@@ -49,12 +49,12 @@ Write the line as $P(t) = P_0 + tD$, with $D = P_1 - P_0$ and $t \in [0, 1]$. **
 
 $$t_i = \frac{N_i \cdot (P_{E_i} - P_0)}{N_i \cdot D} \;=\; \frac{-N_i\cdot(P_0 - P_{E_i})}{N_i \cdot D}$$
 
-## Seeing Cyrus–Beck on a diamond window
-<!-- bite: afbee786-4266-4137-80ee-af0e5fbc9f65 -->
+## Seeing Cyrus–Beck
+<!-- bite: 6c2f8a1d-4e7b-4a9c-8d3f-5b1e7a9c2046 -->
 
 ![Cyrus-Beck on a diamond-shaped window with corners (4, 0), (8, 4), (4, 8) and (0, 4). The line runs from (1, 1) to (7, 6). Each edge has an outward normal; the line enters across the lower-left edge at t = 2/11, the point (2.09, 1.91), and leaves across the upper-right edge at t = 10/11, the point (6.45, 5.55). The kept part is between them](images/sweep-cyrus-beck.svg)
 
-Each edge gives one $t$ from the formula. The line enters across the edges where $N_i \cdot D < 0$, and the largest of those, $t = 2/11$, is where it really enters; it leaves across the others, and the smallest of those, $t = 10/11$, is where it really leaves.
+Each edge gives one $t$ from the formula. The line enters across the edges where $N_i \cdot D < 0$, and the largest of those, $t = 2/11$, is where it really enters; it leaves across the others, and the smallest of those, $t = 10/11$, is where it really leaves. The next bite turns that into the rule; worked example 1 below does the arithmetic in full.
 
 ## Cyrus–Beck: classifying each edge
 <!-- bite: a84bbb8f-d6dc-4ca3-8374-0f7ba683566f -->
@@ -62,10 +62,79 @@ Each edge gives one $t$ from the formula. The line enters across the edges where
 Then classify each edge:
 - **$N_i \cdot D < 0$**: entering. Keep the **largest** such $t$ as $t_E$ (start at 0).
 - **$N_i \cdot D > 0$**: leaving. Keep the **smallest** such $t$ as $t_L$ (start at 1).
-- **$N_i \cdot D = 0$**: parallel to that edge. Reject if the line lies outside it.
+- **$N_i \cdot D = 0$**: parallel to that edge. Reject if the line lies outside it — that is, if $N_i \cdot (P_0 - P_{E_i}) > 0$. If it is inside that half-plane, the edge gives no limit at all.
 - **If $t_E > t_L$, reject.** Otherwise the visible part runs from $P(t_E)$ to $P(t_L)$.
 
+The normals must point **out** of the window. For corners listed anticlockwise, the outward normal of the edge from $a$ to $b$ is $(e_y, -e_x)$, where $e = b - a$ — one formula, no judging each edge by eye.
+
 > **Stopping after finding $t$ is the usual incomplete answer.** The classification into entering/leaving and the $t_E > t_L$ test are the algorithm.
+
+## Worked example 1: Cyrus–Beck on a diamond window
+<!-- bite: 2b2ce1c9-7a1d-4b5e-9c3f-1a8d2e6b4071 -->
+
+A diamond window with corners $(4, 0)$, $(8, 4)$, $(4, 8)$ and $(0, 4)$, listed anticlockwise, and the line $(1, 1)$ to $(7, 6)$. Four edges, so four crossings to classify — the picture after the working shows which two of them matter.
+
+**Formula.** $t_i = \dfrac{N_i \cdot (P_{E_i} - P_0)}{N_i \cdot D}$, with $D = P_1 - P_0$. Entering edges ($N_i \cdot D < 0$) compete for the largest $t$; leaving edges ($N_i \cdot D > 0$) for the smallest.
+
+**Knowns:** $P_0 = (1, 1)$, $D = (6, 5)$. The edges in order, each with its outward normal $N_i$ and its start corner taken as $P_{E_i}$: $(4,0) \to (8,4)$ with $N = (4, -4)$; $(8,4) \to (4,8)$ with $N = (4, 4)$; $(4,8) \to (0,4)$ with $N = (-4, 4)$; $(0,4) \to (4,0)$ with $N = (-4, -4)$.
+
+**Unknowns:** each $t_i = ?$, then $t_E = ?$, $t_L = ?$ and the two kept points $= ?$
+
+## Worked example 1 continued: the four edges
+<!-- bite: 5e8a1d3c-2f4b-4a9e-8c1d-3b7e5a9f6024 -->
+
+**Put in the values.** One row per edge; the numerator uses $P_{E_i} - P_0$, the denominator $D = (6, 5)$:
+
+| Edge | $N_i$ | $N_i \cdot (P_{E_i} - P_0)$ | $N_i \cdot D$ | $t_i$ | Type |
+|---|---|---|---|---|---|
+| $(4,0) \to (8,4)$ | $(4, -4)$ | $16$ | $4$ | $4$ | Leaving |
+| $(8,4) \to (4,8)$ | $(4, 4)$ | $40$ | $44$ | $10/11$ | Leaving |
+| $(4,8) \to (0,4)$ | $(-4, 4)$ | $16$ | $-4$ | $-4$ | Entering |
+| $(0,4) \to (4,0)$ | $(-4, -4)$ | $-8$ | $-44$ | $2/11$ | Entering |
+
+The first row, slowly: $P_{E_i} - P_0 = (4,0) - (1,1) = (3, -1)$, so $N_i \cdot (P_{E_i} - P_0) = 4 \times 3 + (-4) \times (-1) = 16$, and $N_i \cdot D = 4 \times 6 + (-4) \times 5 = 4$. The other rows are the same two dot products with their own $N_i$.
+
+$t_E = \max(0, -4, 2/11) = \mathbf{2/11}$ and $t_L = \min(1, 4, 10/11) = \mathbf{10/11}$. The wild values $4$ and $-4$ are crossings with the edge *lines extended*, past the segment's own ends — the starting values $0$ and $1$ are exactly what clamp them away. $P(2/11) = (2.09, 1.91)$ and $P(10/11) = (6.45, 5.55)$: **the kept part runs from $(2.09, 1.91)$ to $(6.45, 5.55)$.**
+
+## Seeing worked example 1
+<!-- bite: afbee786-4266-4137-80ee-af0e5fbc9f65 -->
+
+![Cyrus-Beck on a diamond-shaped window with corners (4, 0), (8, 4), (4, 8) and (0, 4). The line runs from (1, 1) to (7, 6). Each edge has an outward normal; the line enters across the lower-left edge at t = 2/11, the point (2.09, 1.91), and leaves across the upper-right edge at t = 10/11, the point (6.45, 5.55). The kept part is between them](images/sweep-cyrus-beck.svg)
+
+The same picture as the seeing bite above, now with the table behind it: the two leaving edges ($N_i \cdot D > 0$, on the right) give $t = 4$ and $t = 10/11$, the two entering edges ($N_i \cdot D < 0$, on the left) give $t = -4$ and $t = 2/11$. Only the nearest entering and leaving crossings survive the max/min against $0$ and $1$ — the other two fall on the edge lines extended past the segment, which is why their $t$ values lie outside $[0, 1]$.
+
+## Worked example 2: Cyrus–Beck on a triangle, with a parallel edge
+<!-- bite: 9c4f2a7e-1b8d-4e6a-a5c2-7d3b9e1f8056 -->
+
+The case a rectangle method cannot do at all: a triangular window with corners $(0, 0)$, $(6, 0)$ and $(0, 6)$, listed anticlockwise, and a horizontal line $(-1, 2)$ to $(7, 2)$ straight through it. One edge will turn out parallel to the line — watch what the method does with it.
+
+**Formula.** The same $t_i = \dfrac{N_i \cdot (P_{E_i} - P_0)}{N_i \cdot D}$, and the same entering/largest, leaving/smallest rule. $N_i \cdot D = 0$ means parallel: outside that edge's half-plane rejects, inside gives no limit.
+
+**Knowns:** $P_0 = (-1, 2)$, $D = (8, 0)$. Edges with outward normals and start corners as $P_{E_i}$: bottom $(0,0) \to (6,0)$, $N = (0, -6)$, $P_E = (0, 0)$; hypotenuse $(6,0) \to (0,6)$, $N = (6, 6)$, $P_E = (6, 0)$; left edge $(0,6) \to (0,0)$, $N = (-6, 0)$, $P_E = (0, 6)$.
+
+**Unknowns:** each edge's type and $t_i = ?$, then $t_E = ?$, $t_L = ?$ and the kept points $= ?$
+
+## Worked example 2 continued: no limit from the parallel edge
+<!-- bite: 4a9e7b2d-8c1f-4d5a-b6e3-2f8a1c7d9045 -->
+
+**Put in the values:**
+
+| Edge | $N_i \cdot (P_{E_i} - P_0)$ | $N_i \cdot D$ | $t_i$ | Type |
+|---|---|---|---|---|
+| Bottom | $(0, -6) \cdot (1, -2) = 12$ | $0$ | — | Parallel |
+| Hypotenuse | $(6, 6) \cdot (7, -2) = 30$ | $48$ | $5/8$ | Leaving |
+| Left | $(-6, 0) \cdot (1, 4) = -6$ | $-48$ | $1/8$ | Entering |
+
+The bottom edge is parallel ($N_i \cdot D = 0$), so there is no $t_i$ to compute — and no rejection either, because $N_i \cdot (P_0 - P_{E_i}) = (0, -6) \cdot (-1, 2) = -12 < 0$: the line is *inside* that edge's half-plane. Parallel only rejects when the line is outside.
+
+$t_E = \mathbf{1/8}$ and $t_L = \mathbf{5/8}$, giving $P(1/8) = (0, 2)$ on the left edge and $P(5/8) = (4, 2)$ on the hypotenuse — check: $4 + 2 = 6$, on the hypotenuse. **Kept part: $(0, 2)$ to $(4, 2)$.** Scaling an $N_i$ by any positive number scales both dot products alike and leaves $t_i$ unchanged, so unit normals would give the same table with smaller numbers.
+
+## Seeing worked example 2
+<!-- bite: 7d3b9e1f-5a8c-4b2d-9e6f-1c4a7d8b2059 -->
+
+![Cyrus-Beck against a triangular window with corners (0, 0), (6, 0) and (0, 6). The line runs from (-1, 2) to (7, 2). It is parallel to the bottom edge and inside that edge's half-plane, so that edge gives no limit. It enters through the left edge at t = 1/8, the point (0, 2), and leaves through the hypotenuse at t = 5/8, the point (4, 2). The kept part runs from (0, 2) to (4, 2)](images/sweep-cb-triangle.svg)
+
+The orange arrows are the outward normals. The bottom one points straight down, the line runs straight across — perpendicular to the normal, which is exactly $N_i \cdot D = 0$ drawn as a picture.
 
 ## 2. Liang–Barsky
 <!-- bite: af5ee131-a62c-493a-bfaf-a97cc601e46d -->
@@ -107,10 +176,21 @@ The line from $(-1, 7)$ to $(11, 1)$ against the window $x$ from 0 to 8, $y$ fro
 4. $t_L = \min(1,\; q_k/p_k \text{ for every } p_k > 0)$.
 5. **$t_E > t_L$ → reject.** Otherwise the clipped line is $P(t_E)$ to $P(t_L)$. (Equal means it only touches the window at one point, such as a corner.)
 
-## Liang–Barsky worked: line (0,4) to (6,8)
+## Worked example 3: Liang–Barsky on the line from Clipping 1
+<!-- bite: 6b1d8f4a-3c7e-4a2b-9d5f-8e1a4c7b3062 -->
+
+Now the rectangle version, on the exact line Cohen–Sutherland clipped in worked example 3 of [[computer-graphics/15-clipping-1|Clipping 1]]: $(0, 4)$ to $(6, 8)$ against $[2, 8] \times [2, 6]$. Same kept points, reached in one pass — that is the check that the $p_k$, $q_k$ machinery is doing the same job.
+
+**Formula.** $p_k$, $q_k$ from the table above, then $t_E = \max(0, \text{every entering } q_k/p_k)$ and $t_L = \min(1, \text{every leaving } q_k/p_k)$; reject if $t_E > t_L$.
+
+**Knowns:** window $[2, 8] \times [2, 6]$, $dx = 6$, $dy = 4$.
+
+**Unknowns:** the four $p_k$, $q_k$ and ratios $= ?$, then $t_E = ?$, $t_L = ?$ and the kept points $= ?$
+
+## Worked example 3 continued: the four limits
 <!-- bite: 9d66847f-369b-4efd-b431-b7a1ec5554ed -->
 
-Window $[2, 8] \times [2, 6]$, $dx = 6$, $dy = 4$.
+**Put in the values:**
 
 | k | Edge | $p_k$ | $q_k$ | $q_k/p_k$ | Type | $t_E$ / $t_L$ after |
 |---|---|---|---|---|---|---|
@@ -119,20 +199,112 @@ Window $[2, 8] \times [2, 6]$, $dx = 6$, $dy = 4$.
 | 3 | Bottom | −4 | 2 | −1/2 | Entering | $t_E = 1/3$ |
 | 4 | Top | 4 | 2 | 1/2 | Leaving | $t_L = 1/2$ |
 
-$t_E = 1/3 < t_L = 1/2$: accept. $P(1/3) = (2, 5.33)$, $P(1/2) = (3, 6)$ — **the Cohen–Sutherland answer from [[computer-graphics/15-clipping-1|Clipping 1]].**
+$t_E = 1/3 < t_L = 1/2$: accept. The Right edge's $4/3$ never bites because $t_L$ started at $1$, and the Bottom edge's $-1/2$ never bites because $t_E$ started at $0$ — the clamping is doing quiet work in both rows. $P(1/3) = (2, 5.33)$, $P(1/2) = (3, 6)$ — **the Cohen–Sutherland answer from [[computer-graphics/15-clipping-1|Clipping 1]], with no cutting and no recoding.**
 
-Here is that line against the window. Both algorithms keep the same red part:
+## Seeing worked example 3
+<!-- bite: 1f8a4c7b-6d3e-4b9a-a2c5-7e8d1b4f5093 -->
 
-![The line from (0,4) to (6,8) crosses the window (2,8) by (2,6); only the part from (2, 5.33) to (3, 6) is kept.](images/clip-worked-example.svg)
+![Clipping the line from (0, 4) to (6, 8) against the window x from 2 to 8, y from 2 to 6. The start (0, 4) has code 0001 and the end (6, 8) has code 1000. Cut at the left edge gives (2, 5.33) and cut at the top edge gives (3, 6), both code 0000, so the kept part runs from (2, 5.33) to (3, 6).](images/clip-worked-example.svg)
 
-## Liang–Barsky worked: two rejections, and the several-clips line
+Both algorithms keep the same red part — the picture from Clipping 1, kept here because the two answers agreeing is the whole point of the example.
+
+## Worked example 4: Liang–Barsky on the several-clips line
+<!-- bite: 3e7a9c2b-5d1f-4e8a-b4c6-9f2d5a8e7014 -->
+
+The line that made Cohen–Sutherland come round its loop twice in [[computer-graphics/15-clipping-1|Clipping 1]] (worked example 5 there): $(-1, 5)$ to $(15, 11)$ against the bigger window $[2, 12] \times [2, 8]$.
+
+**Formula.** The same $p_k$, $q_k$ table and $t_E$/$t_L$ clamping as worked example 3.
+
+**Knowns:** $dx = 16$, $dy = 6$.
+
+**Unknowns:** the four ratios $= ?$, then $t_E = ?$, $t_L = ?$ and the kept points $= ?$
+
+## Worked example 4 continued: both ends out, one pass
+<!-- bite: 8f2d5a8e-4b6c-4d1a-9e7b-3c8f2a6d9047 -->
+
+**Put in the values:**
+
+| Edge | $p_k$ | $q_k$ | $q_k/p_k$ | Type |
+|---|---|---|---|---|
+| Left | −16 | −3 | $3/16$ | Entering |
+| Right | 16 | 13 | $13/16$ | Leaving |
+| Bottom | −6 | 3 | $-1/2$ | Entering |
+| Top | 6 | 3 | $1/2$ | Leaving |
+
+$t_E = \max(0, 3/16, -1/2) = \mathbf{3/16}$ (the Left edge), $t_L = \min(1, 13/16, 1/2) = \mathbf{1/2}$ (the Top edge). $P(3/16) = (2, 6.125)$ and $P(1/2) = (7, 8)$: **kept part $(2, 6.125)$ to $(7, 8)$ — the same two points Cohen–Sutherland took two rounds to reach, here with no recomputation between them.** Note the Right edge's $13/16$ loses to the Top edge's $1/2$: the line leaves through the top first, so the right edge never gets a say.
+
+## Seeing worked example 4
+<!-- bite: 2a6d9047-9e7b-4c1d-8f2d-5a8e3b7c1096 -->
+
+![Liang-Barsky clips the line from (-1, 5) to (15, 11) against the window x from 2 to 12, y from 2 to 8. The left edge gives tE = 3/16, the point (2, 6.125); the top edge gives tL = 1/2, the point (7, 8). Both ends are found in one pass, with no recoding between cuts. The kept part runs from (2, 6.125) to (7, 8).](images/sweep-lb-several.svg)
+
+## Worked example 5: two rejections, for two different reasons
+<!-- bite: 7c1096e3-2b5d-4a8f-9c1e-6d4a7b2f8035 -->
+
+Not every line comes back with points. Against the window $[2, 8] \times [2, 6]$, two lines are rejected — one at the last step of the method, one at the second — and telling the reasons apart is most of what the exam is testing.
+
+**Formula.** Step 2: any $p_k = 0$ with $q_k < 0$ rejects at once. Step 5: after all ratios, $t_E > t_L$ rejects.
+
+**Knowns:** line A $(0, 0)$ to $(1, 5)$, with $dx = 1$, $dy = 5$; line B $(3, 1)$ to $(7, 1)$, with $dx = 4$, $dy = 0$.
+
+**Unknowns:** each line's ratios, $t_E$ and $t_L$, and the step at which it is rejected $=?$
+
+## Worked example 5 continued: entering past the end of the segment
 <!-- bite: f07501b6-eaaf-4210-bc4a-b246b805eb9b -->
 
-**Two rejections (same window, $[2, 8] \times [2, 6]$):**
-- $(0,0)$ to $(1,5)$: Left gives $p = -1$, $q = -2$, $r = 2$, so $t_E = 2$. Right gives $t_L = \min(1, 8) = 1$. $2 > 1$ → reject.
-- $(3,1)$ to $(7,1)$: $dy = 0$, so Bottom has $p = 0$, $q = 1 - 2 = -1 < 0$. Parallel and outside → reject.
+**Put in the values — line A.** The line runs up the left side of the window and never reaches it:
 
-**Worked — the several-clips line from Clipping 1:** $(-1,5)$ to $(15,11)$, window $[2,12] \times [2,8]$, $dx = 16$, $dy = 6$. Ratios: Left $3/16$ (entering), Right $13/16$ (leaving), Bottom $-1/2$ (entering), Top $1/2$ (leaving). $t_E = 3/16$, $t_L = 1/2$ → $(2, 6.125)$ to $(7, 8)$. **Same as Cohen–Sutherland, with no repeated recomputation.**
+| Edge | $p_k$ | $q_k$ | $q_k/p_k$ | Type |
+|---|---|---|---|---|
+| Left | −1 | −2 | $2$ | Entering |
+| Right | 1 | 8 | $8$ | Leaving |
+| Bottom | −5 | −2 | $2/5$ | Entering |
+| Top | 5 | 6 | $6/5$ | Leaving |
+
+$t_E = \max(0, 2, 2/5) = \mathbf{2}$ — the line would enter through the left edge at $t = 2$, but the segment ends at $t = 1$. $t_L = \min(1, 8, 6/5) = 1$. **$t_E = 2 > t_L = 1$: reject at step 5.** Every ratio had to be computed before the method could say so — Cohen–Sutherland rejected this same line instantly, because both end points shared the Left bit.
+
+## Worked example 5 continued: outside and parallel
+<!-- bite: 5a8e3b7c-1d9f-4e6a-b2c8-4f7a9d3e6058 -->
+
+**Put in the values — line B.** $(3, 1)$ to $(7, 1)$ is horizontal, so $dy = 0$ and the two horizontal edges get $p_k = 0$:
+
+- Bottom: $p = 0$, $q = y_0 - yw_{min} = 1 - 2 = -1 < 0$. **Parallel and outside → reject at step 2**, before any ratio is formed. Dividing here would be dividing by zero; $q_k < 0$ *is* the answer.
+- Top, for completeness: $p = 0$, $q = yw_{max} - y_0 = 5 \ge 0$ — parallel but inside that half-plane, so no limit. (It never matters: the Bottom row already ended the line.)
+
+## Seeing worked example 5
+<!-- bite: 9d3e6058-7a4f-4c2b-8e1d-3b6a9f2d7081 -->
+
+![Two lines rejected by Liang-Barsky against the window x from 2 to 8, y from 2 to 6. The line from (0, 0) to (1, 5) never reaches the window: the left edge gives tE = 2 but tL starts at 1, so tE is past tL. The horizontal line from (3, 1) to (7, 1) is parallel to the bottom edge and below it: p = 0 and q = -1, so it is rejected. Nothing of either line is kept.](images/sweep-lb-rejects.svg)
+
+## Worked example 6: Liang–Barsky on a line that only touches a corner
+<!-- bite: 4f7a9d3e-8b2c-4d6e-a9f1-5c3b7a2e9064 -->
+
+The boundary case the steps warn about: $(-2, 4)$ to $(6, 8)$ against $[2, 8] \times [2, 6]$. It passes exactly through the window's top-left corner $(2, 6)$ — and nowhere inside.
+
+**Formula.** The same table and clamping; then compare $t_E$ with $t_L$: greater rejects, **equal accepts a single point**.
+
+**Knowns:** $dx = 8$, $dy = 4$.
+
+**Unknowns:** the four ratios $= ?$, then $t_E = ?$, $t_L = ?$ and the kept part $= ?$
+
+## Worked example 6 continued: $t_E = t_L$ is a point, not a rejection
+<!-- bite: 8e9064a2-3d5c-4f7a-b1e9-6a4c8b3f2077 -->
+
+**Put in the values:**
+
+| Edge | $p_k$ | $q_k$ | $q_k/p_k$ | Type |
+|---|---|---|---|---|
+| Left | −8 | −4 | $1/2$ | Entering |
+| Right | 8 | 10 | $5/4$ | Leaving |
+| Bottom | −4 | 2 | $-1/2$ | Entering |
+| Top | 4 | 2 | $1/2$ | Leaving |
+
+$t_E = \max(0, 1/2, -1/2) = \mathbf{1/2}$ and $t_L = \min(1, 5/4, 1/2) = \mathbf{1/2}$. Equal, so the line is **accepted — as the single point $P(1/2) = (2, 6)$, the corner itself.** Before that $t$ the line is left of the window; after it, above the window. Drawing one pixel there is correct; rejecting it would lose the corner.
+
+## Seeing worked example 6
+<!-- bite: 3b7a2e90-6f1d-4c8a-9b5e-2d7f4a1c3089 -->
+
+![Liang-Barsky on the line from (-2, 4) to (6, 8) against the window x from 2 to 8, y from 2 to 6. The line touches only the top-left corner (2, 6): the left edge gives tE = 1/2 and the top edge gives tL = 1/2, so the visible part is that single point.](images/sweep-lb-corner.svg)
 
 ## Why Liang–Barsky is faster, and how it relates to Cyrus–Beck
 <!-- bite: 40c92d4c-3217-4d1a-9029-7156b5d0b7c6 -->
@@ -192,10 +364,16 @@ def liang_barsky(x0, y0, x1, y1, xmin, ymin, xmax, ymax):
         return None
     return (x0 + tE * dx, y0 + tE * dy), (x0 + tL * dx, y0 + tL * dy)
 
-print(liang_barsky(0, 4, 6, 8, 2, 2, 8, 6))     # ((2.0, 5.33...), (3.0, 6.0))
+print(liang_barsky(0, 4, 6, 8, 2, 2, 8, 6))     # ((2.0, 5.33...), (3.0, 6.0))  worked example 3
 print(liang_barsky(7, 9, 11, 4, 4, 4, 10, 8))   # ((7.8, 8.0), (10.0, 5.25))
 print(liang_barsky(1, 5, 4, 1, 4, 4, 10, 8))    # None
+print(liang_barsky(-1, 5, 15, 11, 2, 2, 12, 8)) # ((2.0, 6.125), (7.0, 8.0))  worked example 4
+print(liang_barsky(0, 0, 1, 5, 2, 2, 8, 6))     # None  worked example 5: tE = 2 > tL = 1
+print(liang_barsky(3, 1, 7, 1, 2, 2, 8, 6))     # None  worked example 5: parallel and outside
+print(liang_barsky(-2, 4, 6, 8, 2, 2, 8, 6))    # ((2.0, 6.0), (2.0, 6.0))  worked example 6: one point
 ```
+
+Save it as `liang_barsky.py` and run `python3 liang_barsky.py`. You should see worked example 3's line clipped to $(2, 5.33)$–$(3, 6)$, the line $(7, 9)$–$(11, 4)$ clipped to $(7.8, 8)$–$(10, 5.25)$ against its window, `None` for the near-corner line, worked example 4's $(2, 6.125)$–$(7, 8)$, `None` twice for worked example 5's two rejections, and worked example 6 coming back as the single corner point $(2, 6)$ twice — $t_E = t_L$, accepted.
 
 ## Common pitfalls
 <!-- bite: dcb7543e-639a-4fe5-9ac7-c5e7d73b5b5b -->
@@ -203,7 +381,9 @@ print(liang_barsky(1, 5, 4, 1, 4, 4, 10, 8))    # None
 1. **Taking $P_E$ as the intersection point** in Cyrus–Beck. It is any point on the edge.
 2. **A stray $t$ in the Cyrus–Beck denominator.** It is $N_i \cdot D$, nothing else.
 3. **Flipping the inequality the wrong way** in Liang–Barsky: dividing by negative $p_k$ flips $\le$ to $\ge$, which is why entering edges give lower bounds.
-4. **Forgetting the start values** $t_E = 0$ and $t_L = 1$. Without them a line that ends inside the window gets stretched past its own end points.
+4. **Forgetting the start values** $t_E = 0$ and $t_L = 1$. Without them a line that ends inside the window gets stretched past its own end points — in worked example 3 the Right edge's $4/3$ and the Bottom edge's $-1/2$ are both silenced by the clamping alone.
+5. **Dividing by $p_k = 0$.** A parallel edge (worked example 5, line B) has no ratio. Check $q_k$ first: $q_k < 0$ rejects the line, $q_k \ge 0$ gives no limit.
+6. **An inward normal in Cyrus–Beck** — usually from listing the corners clockwise and still using $(e_y, -e_x)$. Every entering edge becomes a leaving edge and the answer inverts. List the corners anticlockwise, or flip every normal to point out.
 
 ## Check your understanding
 <!-- bite: 1c451629-7440-4190-b58c-9957c9be1a0d -->
@@ -238,6 +418,19 @@ Try each one before you open the answer.
    <details><summary>Answer</summary>
 
    The method relies on each edge's inside being a half-plane and the window being their intersection — true only for convex shapes. An L-shape can make a line enter, leave and enter again.
+
+   </details>
+
+4. <!-- q: mcq id="dad7b887-c447-4374-84b0-c55213de4b61" -->
+   In Liang–Barsky, one edge gives $p_k = 0$ and $q_k < 0$. What does that mean?
+
+   - [x] The line is parallel to that edge and outside it — reject the whole line
+   - [ ] The line is entering through that edge, so $t_E$ takes the value $q_k/p_k$
+   - [ ] That edge gives no limit, so carry on with the other three
+
+   <details><summary>Answer</summary>
+
+   Parallel and outside: reject at step 2, before any ratio is formed (worked example 5, line B). No limit is the $p_k = 0$ with $q_k \ge 0$ case — that is how the bottom edge behaved in worked example 2's Cyrus–Beck table.
 
    </details>
 
@@ -277,6 +470,33 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+4. <!-- q: gap id="c28f1201-4c6f-45a8-b4ef-a1772982a34b" answers="0.25|1/4;0.75|3/4" -->
+   Fill in the gaps. Liang–Barsky: the diagonal line (1, 1) to (9, 9) against the window $[3, 7] \times [3, 7]$. $t_E$ = ___ and $t_L$ = ___.
+
+   <details><summary>Answer</summary>
+
+   $t_E = 1/4$ and $t_L = 3/4$. dx = dy = 8. Left and Bottom both give $t \ge 2/8 = 1/4$ (entering); Right and Top both give $t \le 6/8 = 3/4$ (leaving). The kept part runs corner to corner, from (3, 3) to (7, 7).
+
+   </details>
+
+5. <!-- q: points id="609ac504-e77a-478a-854a-eaaf2fd7508a" xmin="0" xmax="8" ymin="-2" ymax="10" step="1" answer="4,2 4,6" labels="P(t_E),P(t_L)" tolerance="0.2" ghost="1,2 7,2 7,6 1,6" polygon="true" -->
+   The window (shown faintly) is [1, 7] × [2, 6]. Clip the vertical line from (4, -1) to (4, 9) with Liang–Barsky, and place the two end points of the visible part: the entering point first, then the leaving point.
+
+   <details><summary>Answer</summary>
+
+   (4, 2) and (4, 6). dx = 0, so Left and Right are parallel with $q = 3 \ge 0$ — no limit, and no division by zero. dy = 10: Bottom gives $t \ge 3/10$, so $P(0.3) = (4, 2)$; Top gives $t \le 7/10$, so $P(0.7) = (4, 6)$.
+
+   </details>
+
+6. <!-- q: gap id="30b9014d-fd9f-4d5e-8996-26038707b962" answers="0.333|1/3;0.333|1/3" -->
+   Fill in the gaps. Liang–Barsky: the line (0, 4) to (6, 10) against the window $[2, 8] \times [2, 6]$. $t_E$ = ___ and $t_L$ = ___.
+
+   <details><summary>Answer</summary>
+
+   $t_E = 1/3$ and $t_L = 1/3$ — equal, so this is accepted as a single point, not rejected. dx = dy = 6. Left gives $t \ge 2/6 = 1/3$ (entering) and Top gives $t \le 2/6 = 1/3$ (leaving), so the only visible point is $P(1/3) = (2, 6)$, the window's top-left corner.
+
+   </details>
+
 ## Practice — independent tasks
 <!-- bite: 275883b0-aeea-4ca0-8c9a-f5b1e2a9d127 -->
 
@@ -287,7 +507,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 66f55df4-40dc-4f2a-9865-66b2951018ca -->
 
-You can clip a line with Liang–Barsky, classify Cyrus–Beck edges as entering or leaving, and say how clipping extends to 3D and to curves. **Next:** [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2: Matrices in 3D]]. The 3D frustum above needs shapes in 3D. Transformations 2 takes the 3 × 3 matrices from [[computer-graphics/14-2d-and-3d-transformations-1|Transformations 1]] up to 4 × 4: one more coordinate, three rotation axes, and planning a move from an object's features.
+You can clip a line with Liang–Barsky, classify Cyrus–Beck edges as entering or leaving — including parallel edges, both kinds of rejection, and a line that only touches a corner — and say how clipping extends to 3D and to curves. **Next:** [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2: Matrices in 3D]]. The 3D frustum above needs shapes in 3D. Transformations 2 takes the 3 × 3 matrices from [[computer-graphics/14-2d-and-3d-transformations-1|Transformations 1]] up to 4 × 4: one more coordinate, three rotation axes, and planning a move from an object's features.
 
 ## Related
 <!-- bite: 5ea11992-f3e2-4dc5-a900-9433f93360f8 -->
@@ -298,6 +518,6 @@ You can clip a line with Liang–Barsky, classify Cyrus–Beck edges as entering
 ## About this lesson
 <!-- bite: 671fbeb2-9f0a-4a77-be26-66baa2ca95b9 -->
 
-**Level:** Intermediate. **Covers:** Parametric clipping: Cyrus–Beck for any convex window, Liang–Barsky for rectangles, how they compare with Cohen–Sutherland, and extending clipping to a 3D frustum and to Bézier curves.
+**Level:** Intermediate. **Covers:** Parametric clipping: Cyrus–Beck for any convex window, Liang–Barsky for rectangles (six worked examples, each pictured: a diamond and a triangle by Cyrus–Beck; a plain clip, a several-clips line, two rejections and a corner-touch by Liang–Barsky), how they compare with Cohen–Sutherland, and extending clipping to a 3D frustum and to Bézier curves.
 
 Part 1 of the course. The 3D, clip-space version of this lives in [[computer-graphics/28-the-transform-pipeline|note 28]] ("Clip space and NDC") — this note is where the algorithms behind it are worked by hand.

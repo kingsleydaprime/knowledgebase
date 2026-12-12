@@ -11,6 +11,7 @@ import math
 import os
 import random
 import sys
+from fractions import Fraction
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import INK, Svg  # noqa: E402
@@ -440,6 +441,9 @@ def cyrus_beck(poly, p0, p1):
         N = (e[1], -e[0])          # outward for an anticlockwise polygon
         num = N[0] * (a[0] - p0[0]) + N[1] * (a[1] - p0[1])
         den = N[0] * D[0] + N[1] * D[1]
+        if den == 0:
+            rows.append((a, b, N, None, 'parallel'))
+            continue
         t = num / den
         kind = 'entering' if den < 0 else 'leaving'
         rows.append((a, b, N, t, kind))
@@ -493,6 +497,155 @@ def cyrus_beck_picture():
     s.text(x, y + 60, 't_leave = smallest leaving, with 1', 12, anchor='start')
     s.text(x, y + 88, 'kept: t from 2/11 to 10/11', 13, GREEN, 'start', 'bold')
     s.save('sweep-cyrus-beck.svg', OUT)
+
+
+# ---------------------------------------------------------------- lesson 16: Liang-Barsky
+def lb_clip(p0, p1, w):
+    """Liang-Barsky in exact fractions. Returns (kept_or_None, rows, tE, tL, parallel_outside);
+    each row is (edge name, p, q, q/p_or_None, kind)."""
+    xmin, ymin, xmax, ymax = w
+    x0, y0 = p0
+    dx, dy = p1[0] - x0, p1[1] - y0
+    specs = [('Left', -dx, x0 - xmin), ('Right', dx, xmax - x0),
+             ('Bottom', -dy, y0 - ymin), ('Top', dy, ymax - y0)]
+    tE, tL, rows, parallel_outside = Fraction(0), Fraction(1), [], False
+    for name, p, q in specs:
+        if p == 0:
+            kind = 'parallel outside' if q < 0 else 'parallel, no limit'
+            parallel_outside = parallel_outside or q < 0
+            rows.append((name, p, q, None, kind))
+        elif p < 0:
+            r = Fraction(q, p)
+            rows.append((name, p, q, r, 'entering'))
+            tE = max(tE, r)
+        else:
+            r = Fraction(q, p)
+            rows.append((name, p, q, r, 'leaving'))
+            tL = min(tL, r)
+    if parallel_outside or tE > tL:
+        return None, rows, tE, tL, parallel_outside
+    kept = ((x0 + tE * dx, y0 + tE * dy), (x0 + tL * dx, y0 + tL * dy))
+    return kept, rows, tE, tL, parallel_outside
+
+
+def cyrus_beck_triangle():
+    # Worked example 2: (-1, 2) to (7, 2) against the triangle (0,0), (6,0), (0,6).
+    tri = [(0, 0), (6, 0), (0, 6)]
+    p0, p1 = (-1, 2), (7, 2)
+    tE, tL, rows = cyrus_beck(tri, p0, p1)
+    assert rows[0][4] == 'parallel', rows          # bottom edge: N = (0, -6), D = (8, 0), N.D = 0
+    a, b, N, _, _ = rows[0]
+    assert N[0] * (p0[0] - a[0]) + N[1] * (p0[1] - a[1]) < 0   # inside that half-plane: no limit, no reject
+    assert close(tE, 1 / 8, 1e-9) and close(tL, 5 / 8, 1e-9), (tE, tL)
+    pin, pout = lerp(p0, p1, tE), lerp(p0, p1, tL)
+    assert close(pin, (0, 2), 1e-9) and close(pout, (4, 2), 1e-9), (pin, pout)
+    s = Svg(720, 430, 'Cyrus-Beck against a triangular window with corners (0, 0), (6, 0) and (0, 6). The line runs from '
+                      '(-1, 2) to (7, 2). It is parallel to the bottom edge and inside that edge\'s half-plane, so that edge '
+                      'gives no limit. It enters through the left edge at t = 1/8, the point (0, 2), and leaves through the '
+                      'hypotenuse at t = 5/8, the point (4, 2). The kept part runs from (0, 2) to (4, 2)')
+    A = Axes(s, 70, 370, 42, (-2, 8), (-1, 7))
+    A.poly(tri, BLUE, 2, fill=FILL)
+    A.seg(p0, p1, GREY, 2.5, '6 4')
+    A.seg(pin, pout, GREEN, 3.5)
+    A.dot(pin, GREEN, 5.5)
+    A.label(pin, 'enter t = 1/8', -12, 20, GREEN, 'end', 12, 'bold')
+    A.dot(pout, GREEN, 5.5)
+    A.label(pout, 'leave t = 5/8', 12, 20, GREEN, 'start', 12, 'bold')
+    A.label(p0, '(-1, 2)', -8, -14, GREY, 'end', 11.5, 'bold')
+    A.label(p1, '(7, 2)', 8, -14, GREY, 'start', 11.5, 'bold')
+    for m, tip in (((3, 0), (3, -0.9)), ((3, 3), (3.8, 3.8)), ((0, 3), (-0.9, 3))):
+        aarrow(A, m, tip, ORANGE, 2)
+    s.text(360, 412, 'Orange arrows: outward normals. Bottom edge: parallel to the line, so no limit from that edge.', 12, weight='bold')
+    s.text(360, 40, 'Grey dashed: the whole line. Green: the part inside the triangle, from (0, 2) to (4, 2).', 12, weight='bold')
+    s.save('sweep-cb-triangle.svg', OUT)
+
+
+def clip_lb_several():
+    # Worked example 3 (the (0,4)-(6,8) line) and worked example 4 (several clips, one pass),
+    # each checked against the Cohen-Sutherland answer from lesson 15.
+    kept, _, tE, tL, par = lb_clip((0, 4), (6, 8), (2, 2, 8, 6))
+    assert not par and tE == Fraction(1, 3) and tL == Fraction(1, 2), (tE, tL)
+    assert kept == ((2, Fraction(16, 3)), (3, 6)), kept
+    cs_kept, _ = cs_clip((0, 4), (6, 8), (2, 2, 8, 6))
+    assert all(abs(float(x) - float(y)) < 1e-9 for pa, pb in zip(kept, cs_kept) for x, y in zip(pa, pb)), (kept, cs_kept)
+    w = (2, 2, 12, 8)
+    kept, rows, tE, tL, par = lb_clip((-1, 5), (15, 11), w)
+    assert not par and tE == Fraction(3, 16) and tL == Fraction(1, 2), (tE, tL)
+    assert kept == ((2, Fraction(49, 8)), (7, 8)), kept
+    cs_kept, _ = cs_clip((-1, 5), (15, 11), w)
+    assert all(abs(float(x) - float(y)) < 1e-9 for pa, pb in zip(kept, cs_kept) for x, y in zip(pa, pb)), (kept, cs_kept)
+    s = Svg(760, 470, 'Liang-Barsky clips the line from (-1, 5) to (15, 11) against the window x from 2 to 12, y from 2 to 8. '
+                      'The left edge gives tE = 3/16, the point (2, 6.125); the top edge gives tL = 1/2, the point (7, 8). '
+                      'Both ends are found in one pass, with no recoding between cuts. The kept part runs from (2, 6.125) to (7, 8)')
+    A = Axes(s, 60, 420, 36, (-2, 16), (1, 12))
+    A.poly([(2, 2), (12, 2), (12, 8), (2, 8)], BLUE, 2, fill=FILL)
+    A.label((7, 2), 'window', 0, 22, BLUE, 'middle', 12, 'bold')
+    A.seg((-1, 5), (15, 11), GREY, 2.5, '6 4')
+    A.seg((2, 6.125), (7, 8), GREEN, 3.5)
+    A.dot((-1, 5), GREY)
+    A.dot((15, 11), GREY)
+    A.dot((2, 6.125), ORANGE, 5.5)
+    A.label((2, 6.125), '(2, 6.125)  tE = 3/16', 8, 20, ORANGE, size=11.5, weight='bold')
+    A.dot((7, 8), ORANGE, 5.5)
+    A.label((7, 8), '(7, 8)  tL = 1/2', 8, 20, ORANGE, size=11.5, weight='bold')
+    s.text(380, 455, 'Grey dashed: the whole line. Orange dots: the two ends. Green: the kept part, found in one pass.', 12, weight='bold')
+    s.save('sweep-lb-several.svg', OUT)
+
+
+def clip_lb_rejects():
+    # Worked example 5: two rejections against [2, 8] x [2, 6], for two different reasons.
+    w = (2, 2, 8, 6)
+    kept, rows, tE, tL, par = lb_clip((0, 0), (1, 5), w)
+    assert kept is None and not par and tE == 2 and tL == 1, (kept, tE, tL)
+    assert rows[0][3] == 2 and rows[2][3] == Fraction(2, 5), rows
+    kept, rows, tE, tL, par = lb_clip((3, 1), (7, 1), w)
+    assert kept is None and par and rows[2][1] == 0 and rows[2][2] == -1, rows
+    s = Svg(740, 470, 'Two lines rejected by Liang-Barsky against the window x from 2 to 8, y from 2 to 6. The line from '
+                      '(0, 0) to (1, 5) never reaches the window: the left edge gives tE = 2 but tL starts at 1, so tE is past '
+                      'tL. The horizontal line from (3, 1) to (7, 1) is parallel to the bottom edge and below it: p = 0 and '
+                      'q = -1, so it is rejected. Nothing of either line is kept')
+    A = Axes(s, 70, 420, 44, (-1, 10), (0, 9))
+    A.poly([(2, 2), (8, 2), (8, 6), (2, 6)], BLUE, 2, fill=FILL)
+    A.label((5, 2), 'window', 0, 22, BLUE, 'middle', 12, 'bold')
+    A.seg((0, 0), (1, 5), GREY, 2.5, '6 4')
+    A.dot((0, 0), GREY)
+    A.dot((1, 5), GREY)
+    A.label((0, 0), '(0, 0)', -8, 16, GREY, 'end', 11.5, 'bold')
+    A.label((1, 5), '(1, 5)', 8, 18, GREY, 'start', 11.5, 'bold')
+    A.label((0.5, 2.5), 'tE = 2 > tL = 1', 14, 0, RED, 'start', 11.5, 'bold')
+    A.seg((3, 1), (7, 1), GREY, 2.5, '6 4')
+    A.dot((3, 1), GREY)
+    A.dot((7, 1), GREY)
+    A.label((3, 1), '(3, 1)', -8, -14, GREY, 'end', 11.5, 'bold')
+    A.label((7, 1), '(7, 1)', 8, -14, GREY, 'start', 11.5, 'bold')
+    A.label((5, 1), 'p = 0, q = -1: parallel and outside', 0, 30, RED, 'middle', 11.5, 'bold')
+    s.text(370, 455, 'Grey dashed: the two lines. Each is rejected for a different reason, so nothing is kept.', 12, weight='bold')
+    s.save('sweep-lb-rejects.svg', OUT)
+
+
+def clip_lb_corner():
+    # Worked example 6: (-2, 4) to (6, 8) touches only the window corner (2, 6): tE = tL = 1/2.
+    w = (2, 2, 8, 6)
+    kept, rows, tE, tL, par = lb_clip((-2, 4), (6, 8), w)
+    assert not par and tE == Fraction(1, 2) == tL, (tE, tL)
+    assert kept == ((2, 6), (2, 6)), kept
+    cs_kept, _ = cs_clip((-2, 4), (6, 8), w)
+    assert all(abs(float(x) - float(y)) < 1e-9 for pa, pb in zip(kept, cs_kept) for x, y in zip(pa, pb)), (kept, cs_kept)
+    s = Svg(740, 470, 'Liang-Barsky on the line from (-2, 4) to (6, 8) against the window x from 2 to 8, y from 2 to 6. The '
+                      'line touches only the top-left corner (2, 6): the left edge gives tE = 1/2 and the top edge gives '
+                      'tL = 1/2, so the visible part is that single point')
+    A = Axes(s, 70, 420, 44, (-3, 9), (0, 9))
+    A.poly([(2, 2), (8, 2), (8, 6), (2, 6)], BLUE, 2, fill=FILL)
+    A.label((5, 2), 'window', 0, 22, BLUE, 'middle', 12, 'bold')
+    A.seg((-2, 4), (6, 8), GREY, 2.5, '6 4')
+    A.dot((-2, 4), GREY)
+    A.label((-2, 4), '(-2, 4)', -8, 16, GREY, 'end', 11.5, 'bold')
+    A.dot((6, 8), GREY)
+    A.label((6, 8), '(6, 8)', 8, -8, GREY, 'start', 11.5, 'bold')
+    A.dot((2, 6), ORANGE, 6)
+    A.label((2, 6), '(2, 6): tE = tL = 1/2', 12, 22, ORANGE, 'start', 11.5, 'bold')
+    s.text(370, 455, 'Grey dashed: the whole line. Orange dot: the one visible point, the window corner itself.', 12, weight='bold')
+    s.save('sweep-lb-corner.svg', OUT)
 
 
 # ---------------------------------------------------------------- lesson 17: 3D
@@ -1662,6 +1815,7 @@ if __name__ == '__main__':
                flatness_picture, bspline_basis, plane_depth, rendering_eq, clip_space, depth_precision, normal_matrix,
                scene_graph, edge_functions, blend_order, microfacets, fbm_picture, ray_cast, mc_noise, slerp_picture,
                skinning, rigid_body, exercise_map, level_set, translate_scale, compose_steps, compose_final, bspline_pieces,
-               clip_classes, clip_corner_reject, clip_several, clip_midpoint):
+               clip_classes, clip_corner_reject, clip_several, clip_midpoint,
+               cyrus_beck_triangle, clip_lb_several, clip_lb_rejects, clip_lb_corner):
         fn()
     print('computer graphics sweep diagrams: done')
