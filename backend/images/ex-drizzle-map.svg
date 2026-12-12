@@ -1,0 +1,46 @@
+<svg role="img" width="986pt" height="129pt"
+ viewBox="0.00 0.00 986.00 129.00" xmlns="http://www.w3.org/2000/svg">
+<title>Drizzle in Mama Put: a schema in TypeScript describes the same tables as migrations 001 and 002, drizzle-kit can generate the SQL for it to read before it runs, and a Drizzle menu repository implements the same MenuRepository type, so services and routes never notice</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 110.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-110.58 968.15,-110.58 968.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M174.6,-50.58C174.6,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 174.6,0 174.6,0 180.6,0 186.6,-6 186.6,-12 186.6,-12 186.6,-38.58 186.6,-38.58 186.6,-44.58 180.6,-50.58 174.6,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="93.3" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">src/db/schema.ts</text>
+<text xml:space="preserve" text-anchor="middle" x="93.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pgTable dishes and orders</text>
+<text xml:space="preserve" text-anchor="middle" x="93.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the same tables as 001/002</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M409.7,-92.58C409.7,-92.58 268.1,-92.58 268.1,-92.58 262.1,-92.58 256.1,-86.58 256.1,-80.58 256.1,-80.58 256.1,-54 256.1,-54 256.1,-48 262.1,-42 268.1,-42 268.1,-42 409.7,-42 409.7,-42 415.7,-42 421.7,-48 421.7,-54 421.7,-54 421.7,-80.58 421.7,-80.58 421.7,-86.58 415.7,-92.58 409.7,-92.58"/>
+<text xml:space="preserve" text-anchor="middle" x="338.9" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">drizzle&#45;kit generate</text>
+<text xml:space="preserve" text-anchor="middle" x="338.9" y="-61.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prints SQL you can read</text>
+<text xml:space="preserve" text-anchor="middle" x="338.9" y="-48.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">before anything runs it</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M187.09,-41.29C206.59,-44.65 227.14,-48.19 246.59,-51.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="245.88,-54.27 254.24,-52.87 246.84,-48.75 245.88,-54.27"/>
+<text xml:space="preserve" text-anchor="middle" x="221.35" y="-50.85" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">optional</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M684.8,-37.83C684.8,-37.83 466.7,-37.83 466.7,-37.83 460.7,-37.83 454.7,-31.83 454.7,-25.83 454.7,-25.83 454.7,-12.75 454.7,-12.75 454.7,-6.75 460.7,-0.75 466.7,-0.75 466.7,-0.75 684.8,-0.75 684.8,-0.75 690.8,-0.75 696.8,-6.75 696.8,-12.75 696.8,-12.75 696.8,-25.83 696.8,-25.83 696.8,-31.83 690.8,-37.83 684.8,-37.83"/>
+<text xml:space="preserve" text-anchor="middle" x="575.75" y="-20.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu.drizzle&#45;repository.ts</text>
+<text xml:space="preserve" text-anchor="middle" x="575.75" y="-6.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the MenuRepository, made by Drizzle</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M187.22,-24.13C260.5,-23.21 363.57,-21.93 445,-20.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="444.83,-23.71 452.8,-20.81 444.76,-18.11 444.83,-23.71"/>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M422.04,-50.5C438.11,-47.22 455.15,-43.73 471.8,-40.33"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="472.24,-43.1 479.52,-38.75 471.12,-37.61 472.24,-43.1"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M938.15,-37.83C938.15,-37.83 741.8,-37.83 741.8,-37.83 735.8,-37.83 729.8,-31.83 729.8,-25.83 729.8,-25.83 729.8,-12.75 729.8,-12.75 729.8,-6.75 735.8,-0.75 741.8,-0.75 741.8,-0.75 938.15,-0.75 938.15,-0.75 944.15,-0.75 950.15,-6.75 950.15,-12.75 950.15,-12.75 950.15,-25.83 950.15,-25.83 950.15,-31.83 944.15,-37.83 938.15,-37.83"/>
+<text xml:space="preserve" text-anchor="middle" x="839.97" y="-20.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MenuRepository type</text>
+<text xml:space="preserve" text-anchor="middle" x="839.97" y="-6.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unchanged: services never notice</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M697.12,-19.29C704.78,-19.29 712.48,-19.29 720.13,-19.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="719.92,-22.09 727.92,-19.29 719.92,-16.49 719.92,-22.09"/>
+</g>
+</g>
+</svg>

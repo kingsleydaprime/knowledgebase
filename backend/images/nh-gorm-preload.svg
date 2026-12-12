@@ -1,0 +1,22 @@
+<svg role="img" width="516pt" height="73pt"
+ viewBox="0.00 0.00 516.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>Reading 50 orders with their dishes: touching each order Dish one by one sends 1 + 50 = 51 queries, while Preload loads all the dishes in one extra batched query, 2 queries in all, whatever the page size</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 498.2,-55.08 498.2,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M166.35,-37.08C166.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 166.35,0 166.35,0 172.35,0 178.35,-6 178.35,-12 178.35,-12 178.35,-25.08 178.35,-25.08 178.35,-31.08 172.35,-37.08 166.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="89.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">touch order.Dish per order</text>
+<text xml:space="preserve" text-anchor="middle" x="89.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 + 50 = 51 queries</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M468.2,-37.08C468.2,-37.08 250.85,-37.08 250.85,-37.08 244.85,-37.08 238.85,-31.08 238.85,-25.08 238.85,-25.08 238.85,-12 238.85,-12 238.85,-6 244.85,0 250.85,0 250.85,0 468.2,0 468.2,0 474.2,0 480.2,-6 480.2,-12 480.2,-12 480.2,-25.08 480.2,-25.08 480.2,-31.08 474.2,-37.08 468.2,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="359.53" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Preload(&quot;Dish&quot;)</text>
+<text xml:space="preserve" text-anchor="middle" x="359.53" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders + 1 batched query = 2 queries</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M178.79,-18.54C194.89,-18.54 211.98,-18.54 228.98,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="228.89,-21.34 236.89,-18.54 228.89,-15.74 228.89,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="208.6" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">the fix</text>
+</g>
+</g>
+</svg>

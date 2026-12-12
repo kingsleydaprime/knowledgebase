@@ -37,6 +37,13 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 10. [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|011 — Data with PostgreSQL 1: Tables and Migrations]]: Postgres in a container, `.env`, tables with constraints, and a migration runner.
 11. [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|012 — Data with PostgreSQL 2: The Pool and a Real Repository]]: `pg.Pool`, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection.
 12. [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|013 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction, and one line in the composition root.
+
+**Optional detour: ORMs (013a–013e)** — after 013, in any order; the main track continues at 014 with `pg`.
+- [[backend/frameworks/express/02-the-core-backend/013a-do-you-need-an-orm|013a — Optional: Do You Need an ORM?]]: `pg`, Kysely, Drizzle or Prisma — the spectrum, when teams switch, and the hybrid pattern production actually runs.
+- [[backend/frameworks/express/02-the-core-backend/013b-prisma-1-the-menu-repository|013b — Optional: Prisma 1: The Menu Repository]]: `schema.prisma` describing migrations 001/002, a generated client on your `pg` pool, and the same `MenuRepository` made by Prisma.
+- [[backend/frameworks/express/02-the-core-backend/013c-prisma-2-orders-relations-and-raw-sql|013c — Optional: Prisma 2: Orders, Relations and Raw SQL]]: the last plate in an interactive transaction, the `$queryRaw` version that keeps lesson 013's guarantee, `include` counted, and who owns migrations now.
+- [[backend/frameworks/express/02-the-core-backend/013d-drizzle-1-the-menu-repository|013d — Optional: Drizzle 1: The Menu Repository]]: a schema in TypeScript, `drizzle-kit generate` read before it runs, and the same repository in SQL-shaped builder calls.
+- [[backend/frameworks/express/02-the-core-backend/013e-drizzle-2-orders-joins-and-raw-sql|013e — Optional: Drizzle 2: Orders, Joins and Raw SQL]]: the guarded update with `returning()`, a typed kitchen join in one query, relational `with`, and the `sql` template.
 12. [[backend/frameworks/express/02-the-core-backend/014-transactions-and-isolation-1|014 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot.
 12. [[backend/frameworks/express/02-the-core-backend/015-transactions-and-isolation-2|015 — Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]: the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order.
 

@@ -3656,6 +3656,65 @@ def tf_flow():
       pr -> ap; ap -> dr [style=dashed];""")
 
 
+# ---------------------------------------------------------------- optional ORM lessons (013a-013e)
+
+def orm_spectrum_ex():
+    graph('orm-spectrum', 'Four ways to reach Postgres from Express: pg, where you write every query and map every row; '
+          'Kysely, a typed query builder where you still write the queries; Drizzle, a schema in TypeScript with an '
+          'SQL-shaped builder; and Prisma, where a generated client writes the SQL from your schema', f"""
+      pg [label="pg\\nyou write every query\\nand map every row", fillcolor="{FILL['client']}"];
+      ky [label="Kysely\\ntyped query builder\\nyou still write the queries"];
+      dz [label="Drizzle\\nschema in TypeScript\\nSQL-shaped query builder"];
+      pr [label="Prisma\\nschema.prisma + generated client\\nthe client writes the SQL", fillcolor="{FILL['ok']}"];
+      pg -> ky -> dz -> pr [label="more of the SQL is written for you, less of it you can see"];""")
+
+
+def prisma_map():
+    graph('prisma-map', 'Prisma in Mama Put: schema.prisma describes the same dishes and orders tables as migrations 001 and 002, '
+          'prisma generate builds a typed client, and a Prisma menu repository implements the same MenuRepository type, so services '
+          'and routes never notice; the pg repository stays in the project for comparison', f"""
+      sc [label="prisma/schema.prisma\\nmodels matching migrations 001/002", fillcolor="{FILL['client']}"];
+      gen [label="prisma generate\\nbuilds the client in src/generated/prisma"];
+      repo [label="menu.prisma-repository.ts\\nthe MenuRepository, made by Prisma"];
+      iface [label="MenuRepository type\\nunchanged: services never notice", fillcolor="{FILL['ok']}"];
+      old [label="menu.pg-repository.ts\\nstays, kept for comparison", style="rounded,dashed,filled"];
+      sc -> gen -> repo -> iface; old -> iface [style=dashed];""")
+
+
+def prisma_orders():
+    graph('prisma-orders', 'Placing an order with Prisma: one interactive transaction reads the dish price, runs a guarded '
+          'updateMany that only decrements portions_left when enough remain (a count of zero means too late), then creates the order; '
+          'the raw SQL version from Data with PostgreSQL 3 is the escape hatch that also returns the price in the same statement', f"""
+      tx [label="$transaction, interactive\\none transaction: everything or nothing", fillcolor="{FILL['client']}"];
+      upd [label="dish.updateMany\\nwhere available and portionsLeft >= quantity\\ndecrement; count 0 = too late"];
+      ord [label="order.create\\ncharged at the price read\\ninside the transaction", fillcolor="{FILL['ok']}"];
+      raw [label="$queryRaw escape hatch\\nUPDATE ... RETURNING price_naira\\nthe exact statement from lesson 013", style="rounded,dashed,filled"];
+      tx -> upd -> ord; upd -> raw [style=dashed, label="when the price must come back\\nin the same statement"];""")
+
+
+def drizzle_map():
+    graph('drizzle-map', 'Drizzle in Mama Put: a schema in TypeScript describes the same tables as migrations 001 and 002, '
+          'drizzle-kit can generate the SQL for it to read before it runs, and a Drizzle menu repository implements the same '
+          'MenuRepository type, so services and routes never notice', f"""
+      sc [label="src/db/schema.ts\\npgTable dishes and orders\\nthe same tables as 001/002", fillcolor="{FILL['client']}"];
+      kit [label="drizzle-kit generate\\nprints SQL you can read\\nbefore anything runs it"];
+      repo [label="menu.drizzle-repository.ts\\nthe MenuRepository, made by Drizzle"];
+      iface [label="MenuRepository type\\nunchanged: services never notice", fillcolor="{FILL['ok']}"];
+      sc -> kit [label="optional"]; kit -> repo [style=dashed];
+      sc -> repo -> iface;""")
+
+
+def drizzle_orders():
+    graph('drizzle-orders', 'Placing an order with Drizzle: one transaction runs a guarded UPDATE ... RETURNING that takes the '
+          'portions and hands back the price in the same statement, then inserts the order; no row back means too late, and the '
+          'transaction rolls back', f"""
+      tx [label="db.transaction\\none transaction: everything or nothing", fillcolor="{FILL['client']}"];
+      upd [label="update dishes set portions_left = portions_left - ?\\nwhere available and portions_left >= ?\\nreturning price_naira"];
+      ord [label="insert the order\\ncharged at the returned price", fillcolor="{FILL['ok']}"];
+      non [label="no row back\\ntoo late: return null,\\nthe transaction rolls back"];
+      tx -> upd -> ord; upd -> non [style=dashed, label="0 rows"];""")
+
+
 if __name__ == '__main__':
     setup()
     request_path()
@@ -3694,5 +3753,6 @@ if __name__ == '__main__':
               reset_rules, session_end, scenario_map, openapi_walk, scenario_results,
               scale_copies, lb_sick, rolling_drain, one_copy, scrape_random, pg_budget_pic,
               replica_setup, replica_route, read_your_writes, outbox_partitions, partition_prune, attach_old,
-              dns_records, ttl_move, cert_renewal, k8s_objects, k8s_rolling, pod_stop, tf_plan, tf_flow):
+              dns_records, ttl_move, cert_renewal, k8s_objects, k8s_rolling, pod_stop, tf_plan, tf_flow,
+              orm_spectrum_ex, prisma_map, prisma_orders, drizzle_map, drizzle_orders):
         f()

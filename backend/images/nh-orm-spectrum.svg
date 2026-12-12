@@ -1,0 +1,67 @@
+<svg role="img" width="348pt" height="542pt"
+ viewBox="0.00 0.00 348.00 542.00" xmlns="http://www.w3.org/2000/svg">
+<title>Six ways to reach Postgres from Go, from writing every query and Scan yourself with pgx, through the standard library database/sql interface and sqlc, where you still write the SQL and code is generated, to Bun, GORM and Ent, where more of the SQL is written for you and less of it you can see</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 524.23)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-524.23 329.55,-524.23 329.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M150.6,-506.23C150.6,-506.23 48,-506.23 48,-506.23 42,-506.23 36,-500.23 36,-494.23 36,-494.23 36,-467.65 36,-467.65 36,-461.65 42,-455.65 48,-455.65 48,-455.65 150.6,-455.65 150.6,-455.65 156.6,-455.65 162.6,-461.65 162.6,-467.65 162.6,-467.65 162.6,-494.23 162.6,-494.23 162.6,-500.23 156.6,-506.23 150.6,-506.23"/>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-488.84" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pgx</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-475.34" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write the SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-461.84" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and every Scan</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M181.35,-412.4C181.35,-412.4 17.25,-412.4 17.25,-412.4 11.25,-412.4 5.25,-406.4 5.25,-400.4 5.25,-400.4 5.25,-373.82 5.25,-373.82 5.25,-367.82 11.25,-361.82 17.25,-361.82 17.25,-361.82 181.35,-361.82 181.35,-361.82 187.35,-361.82 193.35,-367.82 193.35,-373.82 193.35,-373.82 193.35,-400.4 193.35,-400.4 193.35,-406.4 187.35,-412.4 181.35,-412.4"/>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-395.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">database/sql</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-381.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stdlib interface</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-368.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you still write SQL and Scan</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M99.3,-455.33C99.3,-445.14 99.3,-433.15 99.3,-422.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="102.1,-422.3 99.3,-414.3 96.5,-422.3 102.1,-422.3"/>
+<text xml:space="preserve" text-anchor="middle" x="205.43" y="-429.2" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">more is written for you, less of it you can see</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M177.22,-318.57C177.22,-318.57 21.38,-318.57 21.38,-318.57 15.38,-318.57 9.38,-312.57 9.38,-306.57 9.38,-306.57 9.38,-279.99 9.38,-279.99 9.38,-273.99 15.38,-267.99 21.38,-267.99 21.38,-267.99 177.22,-267.99 177.22,-267.99 183.22,-267.99 189.22,-273.99 189.22,-279.99 189.22,-279.99 189.22,-306.57 189.22,-306.57 189.22,-312.57 183.22,-318.57 177.22,-318.57"/>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-301.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sqlc</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-287.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write the SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-274.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Go code is generated for it</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M99.3,-361.5C99.3,-351.31 99.3,-339.32 99.3,-328.31"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="102.1,-328.47 99.3,-320.47 96.5,-328.47 102.1,-328.47"/>
+<text xml:space="preserve" text-anchor="middle" x="205.43" y="-335.37" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">more is written for you, less of it you can see</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M152.47,-224.74C152.47,-224.74 46.12,-224.74 46.12,-224.74 40.12,-224.74 34.12,-218.74 34.12,-212.74 34.12,-212.74 34.12,-186.16 34.12,-186.16 34.12,-180.16 40.12,-174.16 46.12,-174.16 46.12,-174.16 152.47,-174.16 152.47,-174.16 158.47,-174.16 164.47,-180.16 164.47,-186.16 164.47,-186.16 164.47,-212.74 164.47,-212.74 164.47,-218.74 158.47,-224.74 152.47,-224.74"/>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-207.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bun</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-193.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SQL&#45;first builder</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-180.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">with ORM features</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M99.3,-267.67C99.3,-257.48 99.3,-245.49 99.3,-234.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="102.1,-234.64 99.3,-226.64 96.5,-234.64 102.1,-234.64"/>
+<text xml:space="preserve" text-anchor="middle" x="205.43" y="-241.54" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">more is written for you, less of it you can see</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M186.6,-130.91C186.6,-130.91 12,-130.91 12,-130.91 6,-130.91 0,-124.91 0,-118.91 0,-118.91 0,-105.83 0,-105.83 0,-99.83 6,-93.83 12,-93.83 12,-93.83 186.6,-93.83 186.6,-93.83 192.6,-93.83 198.6,-99.83 198.6,-105.83 198.6,-105.83 198.6,-118.91 198.6,-118.91 198.6,-124.91 192.6,-130.91 186.6,-130.91"/>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-113.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GORM</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">models in, generated SQL out</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M99.3,-173.84C99.3,-163.47 99.3,-151.36 99.3,-140.71"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="102.1,-140.95 99.3,-132.95 96.5,-140.95 102.1,-140.95"/>
+<text xml:space="preserve" text-anchor="middle" x="205.43" y="-147.71" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">more is written for you, less of it you can see</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M163.72,-50.58C163.72,-50.58 34.88,-50.58 34.88,-50.58 28.88,-50.58 22.88,-44.58 22.88,-38.58 22.88,-38.58 22.88,-12 22.88,-12 22.88,-6 28.88,0 34.88,0 34.88,0 163.72,0 163.72,0 169.72,0 175.72,-6 175.72,-12 175.72,-12 175.72,-38.58 175.72,-38.58 175.72,-44.58 169.72,-50.58 163.72,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ent</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">schema codegen</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">graph&#45;shaped queries</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M99.3,-93.33C99.3,-83.72 99.3,-71.59 99.3,-60.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="102.1,-60.6 99.3,-52.6 96.5,-60.6 102.1,-60.6"/>
+<text xml:space="preserve" text-anchor="middle" x="205.43" y="-67.38" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">more is written for you, less of it you can see</text>
+</g>
+</g>
+</svg>

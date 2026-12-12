@@ -1,0 +1,48 @@
+<svg role="img" width="1091pt" height="135pt"
+ viewBox="0.00 0.00 1091.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Prisma in Mama Put: schema.prisma describes the same dishes and orders tables as migrations 001 and 002, prisma generate builds a typed client, and a Prisma menu repository implements the same MenuRepository type, so services and routes never notice; the pg repository stays in the project for comparison</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 1072.65,-117.08 1072.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M226.35,-99.08C226.35,-99.08 12,-99.08 12,-99.08 6,-99.08 0,-93.08 0,-87.08 0,-87.08 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 226.35,-62 226.35,-62 232.35,-62 238.35,-68 238.35,-74 238.35,-74 238.35,-87.08 238.35,-87.08 238.35,-93.08 232.35,-99.08 226.35,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="119.18" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prisma/schema.prisma</text>
+<text xml:space="preserve" text-anchor="middle" x="119.18" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">models matching migrations 001/002</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M516.2,-99.08C516.2,-99.08 282.35,-99.08 282.35,-99.08 276.35,-99.08 270.35,-93.08 270.35,-87.08 270.35,-87.08 270.35,-74 270.35,-74 270.35,-68 276.35,-62 282.35,-62 282.35,-62 516.2,-62 516.2,-62 522.2,-62 528.2,-68 528.2,-74 528.2,-74 528.2,-87.08 528.2,-87.08 528.2,-93.08 522.2,-99.08 516.2,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="399.28" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prisma generate</text>
+<text xml:space="preserve" text-anchor="middle" x="399.28" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">builds the client in src/generated/prisma</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M238.92,-80.54C246.08,-80.54 253.32,-80.54 260.55,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="260.19,-83.34 268.19,-80.54 260.19,-77.74 260.19,-83.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M790.3,-99.08C790.3,-99.08 572.2,-99.08 572.2,-99.08 566.2,-99.08 560.2,-93.08 560.2,-87.08 560.2,-87.08 560.2,-74 560.2,-74 560.2,-68 566.2,-62 572.2,-62 572.2,-62 790.3,-62 790.3,-62 796.3,-62 802.3,-68 802.3,-74 802.3,-74 802.3,-87.08 802.3,-87.08 802.3,-93.08 796.3,-99.08 790.3,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="681.25" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu.prisma&#45;repository.ts</text>
+<text xml:space="preserve" text-anchor="middle" x="681.25" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the MenuRepository, made by Prisma</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M528.79,-80.54C536.07,-80.54 543.39,-80.54 550.67,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="550.35,-83.34 558.35,-80.54 550.35,-77.74 550.35,-83.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1042.65,-68.08C1042.65,-68.08 846.3,-68.08 846.3,-68.08 840.3,-68.08 834.3,-62.08 834.3,-56.08 834.3,-56.08 834.3,-43 834.3,-43 834.3,-37 840.3,-31 846.3,-31 846.3,-31 1042.65,-31 1042.65,-31 1048.65,-31 1054.65,-37 1054.65,-43 1054.65,-43 1054.65,-56.08 1054.65,-56.08 1054.65,-62.08 1048.65,-68.08 1042.65,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="944.48" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MenuRepository type</text>
+<text xml:space="preserve" text-anchor="middle" x="944.48" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unchanged: services never notice</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M802.92,-66.22C810.16,-65.36 817.44,-64.5 824.67,-63.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="824.68,-66.46 832.29,-62.73 824.02,-60.9 824.68,-66.46"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" stroke-dasharray="5,2" d="M756.92,-37.08C756.92,-37.08 605.58,-37.08 605.58,-37.08 599.58,-37.08 593.58,-31.08 593.58,-25.08 593.58,-25.08 593.58,-12 593.58,-12 593.58,-6 599.58,0 605.58,0 605.58,0 756.92,0 756.92,0 762.92,0 768.92,-6 768.92,-12 768.92,-12 768.92,-25.08 768.92,-25.08 768.92,-31.08 762.92,-37.08 756.92,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="681.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu.pg&#45;repository.ts</text>
+<text xml:space="preserve" text-anchor="middle" x="681.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stays, kept for comparison</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M769.23,-28.86C787.01,-30.97 806,-33.23 824.67,-35.44"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="824.32,-38.22 832.6,-36.38 824.98,-32.66 824.32,-38.22"/>
+</g>
+</g>
+</svg>

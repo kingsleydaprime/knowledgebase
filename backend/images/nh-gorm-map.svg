@@ -1,0 +1,43 @@
+<svg role="img" width="1080pt" height="87pt"
+ viewBox="0.00 0.00 1080.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>GORM in Mama Put: the SQL migrations from Data with PostgreSQL 1 stay the source of truth, GORM models with tags must match them, and a GormStore implements the same menu.Store interface, so services never notice; turning on the SQL logger while developing shows every query GORM sends</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 1062.15,-68.58 1062.15,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M141.6,-43.83C141.6,-43.83 12,-43.83 12,-43.83 6,-43.83 0,-37.83 0,-31.83 0,-31.83 0,-18.75 0,-18.75 0,-12.75 6,-6.75 12,-6.75 12,-6.75 141.6,-6.75 141.6,-6.75 147.6,-6.75 153.6,-12.75 153.6,-18.75 153.6,-18.75 153.6,-31.83 153.6,-31.83 153.6,-37.83 147.6,-43.83 141.6,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="76.8" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">migrations/001 + 002</text>
+<text xml:space="preserve" text-anchor="middle" x="76.8" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">still the source of truth</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M451.7,-50.58C451.7,-50.58 253.1,-50.58 253.1,-50.58 247.1,-50.58 241.1,-44.58 241.1,-38.58 241.1,-38.58 241.1,-12 241.1,-12 241.1,-6 247.1,0 253.1,0 253.1,0 451.7,0 451.7,0 457.7,0 463.7,-6 463.7,-12 463.7,-12 463.7,-38.58 463.7,-38.58 463.7,-44.58 457.7,-50.58 451.7,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="352.4" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GORM models</text>
+<text xml:space="preserve" text-anchor="middle" x="352.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">tags name the columns</text>
+<text xml:space="preserve" text-anchor="middle" x="352.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">models must match the migrations</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M154.01,-25.29C177.99,-25.29 205.07,-25.29 231.32,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="231.05,-28.09 239.05,-25.29 231.05,-22.49 231.05,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="197.35" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">must match</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M725.05,-43.83C725.05,-43.83 542.95,-43.83 542.95,-43.83 536.95,-43.83 530.95,-37.83 530.95,-31.83 530.95,-31.83 530.95,-18.75 530.95,-18.75 530.95,-12.75 536.95,-6.75 542.95,-6.75 542.95,-6.75 725.05,-6.75 725.05,-6.75 731.05,-6.75 737.05,-12.75 737.05,-18.75 737.05,-18.75 737.05,-31.83 737.05,-31.83 737.05,-37.83 731.05,-43.83 725.05,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="634" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GORM with the request context</text>
+<text xml:space="preserve" text-anchor="middle" x="634" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SQL logged while developing</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M464.31,-25.29C482.96,-25.29 502.33,-25.29 521.01,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="520.89,-28.09 528.89,-25.29 520.89,-22.49 520.89,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="497.32" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">queries</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1032.15,-43.83C1032.15,-43.83 835.8,-43.83 835.8,-43.83 829.8,-43.83 823.8,-37.83 823.8,-31.83 823.8,-31.83 823.8,-18.75 823.8,-18.75 823.8,-12.75 829.8,-6.75 835.8,-6.75 835.8,-6.75 1032.15,-6.75 1032.15,-6.75 1038.15,-6.75 1044.15,-12.75 1044.15,-18.75 1044.15,-18.75 1044.15,-31.83 1044.15,-31.83 1044.15,-37.83 1038.15,-43.83 1032.15,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="933.97" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu.Store interface</text>
+<text xml:space="preserve" text-anchor="middle" x="933.97" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unchanged: services never notice</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M737.55,-25.29C762.21,-25.29 788.76,-25.29 814.1,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="813.86,-28.09 821.86,-25.29 813.86,-22.49 813.86,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="780.42" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">implements</text>
+</g>
+</g>
+</svg>

@@ -253,6 +253,11 @@ Predict before you run it: how many get `201`, and what does the other one get? 
 
 Then stop the app, start it again, and `curl http://localhost:3000/orders/1`. The order is still there. Okay!!!!! Mama's notebook works.
 
+## Do you need an ORM?
+<!-- bite: ae1a3424-20bc-4a93-ac84-2be1c10635ce -->
+
+Express gives you a router and nothing else — no database layer, no ORM. Everything you just built by hand (the pool, the repositories, the row mapping, the guarded `UPDATE`) is machinery a library could do for you: an **ORM** writes the SQL from your types and maps rows to objects. Production Express apps very often add one — Prisma is the best known, Drizzle the lighter SQL-shaped alternative — and just as often keep hand-written SQL for the queries that matter, behind the same repository interfaces you built in Structuring an Express App. The main track of this subject stays on `pg`, because you should feel both sides. But there are **optional lessons right after this one** that build both roads — Prisma (013b–013c) and Drizzle (013d–013e) — behind the same `MenuRepository` and `OrdersRepository` types, last plate and all. [[backend/frameworks/express/02-the-core-backend/013a-do-you-need-an-orm|Optional 013a: Do You Need an ORM?]] is the choosing lesson; the main track continues at 014 with `pg` whenever you're ready (or never, if a detour convinces you).
+
 ## The TypeScript in this lesson
 <!-- bite: 9df71d69-f997-4f74-81c1-45f295bc4c92 -->
 

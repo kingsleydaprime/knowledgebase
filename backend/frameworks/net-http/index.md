@@ -36,6 +36,13 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 - [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|011 — Data with PostgreSQL 1: Tables and Migrations]]: Postgres in a container, `.env`, tables with constraints, and a migration runner.
 - [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|012 — Data with PostgreSQL 2: The Pool and a Real Repository]]: a connection pool, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection.
 - [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|013 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction, and one line in the composition root.
+
+**Optional detour: ORMs and code generation (013a–013e)** — after 013, in any order; the main track continues at 014 with pgx.
+- [[backend/frameworks/net-http/02-the-core-backend/013a-do-you-need-an-orm|013a — Optional: Do You Need an ORM?]]: pgx, `database/sql`, sqlc, Bun, GORM or Ent — the spectrum, when teams switch, and the hybrid pattern production actually runs.
+- [[backend/frameworks/net-http/02-the-core-backend/013b-gorm-1-the-menu-store|013b — Optional: GORM 1: The Menu Store]]: models that must match your migrations, the struct-update trap that cannot patch `false`, and `AutoMigrate` refused on purpose.
+- [[backend/frameworks/net-http/02-the-core-backend/013c-gorm-2-orders-preload-and-raw-sql|013c — Optional: GORM 2: Orders, Preload and Raw SQL]]: the last plate kept exact with `Raw ... RETURNING`, `Preload` counted at 2 queries against 51, and hooks refused for business rules.
+- [[backend/frameworks/net-http/02-the-core-backend/013d-sqlc-1-dish-queries|013d — Optional: sqlc 1: Dish Queries, Generated]]: your SQL in `.sql` files, checked against the real migrations, generated Go inside the same `PostgresStore` — `run()` untouched.
+- [[backend/frameworks/net-http/02-the-core-backend/013e-sqlc-2-orders-and-the-last-plate|013e — Optional: sqlc 2: Orders and the Last Plate]]: `TakePortions` and `WithTx` transactions, where sqlc stops (dynamic listing queries), and the two-line CI check that keeps generated code honest.
 - [[backend/frameworks/net-http/02-the-core-backend/014-transactions-and-isolation-1|014 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot.
 - [[backend/frameworks/net-http/02-the-core-backend/015-transactions-and-isolation-2|015 — Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]: the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order.
 

@@ -1,0 +1,44 @@
+<svg role="img" width="1018pt" height="163pt"
+ viewBox="0.00 0.00 1018.00 163.00" xmlns="http://www.w3.org/2000/svg">
+<title>Placing an order with Prisma: one interactive transaction reads the dish price, runs a guarded updateMany that only decrements portions_left when enough remain (a count of zero means too late), then creates the order; the raw SQL version from Data with PostgreSQL 3 is the escape hatch that also returns the price in the same statement</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 144.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-144.58 999.8,-144.58 999.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M233.1,-81.83C233.1,-81.83 12,-81.83 12,-81.83 6,-81.83 0,-75.83 0,-69.83 0,-69.83 0,-56.75 0,-56.75 0,-50.75 6,-44.75 12,-44.75 12,-44.75 233.1,-44.75 233.1,-44.75 239.1,-44.75 245.1,-50.75 245.1,-56.75 245.1,-56.75 245.1,-69.83 245.1,-69.83 245.1,-75.83 239.1,-81.83 233.1,-81.83"/>
+<text xml:space="preserve" text-anchor="middle" x="122.55" y="-64.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">$transaction, interactive</text>
+<text xml:space="preserve" text-anchor="middle" x="122.55" y="-50.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one transaction: everything or nothing</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M548.7,-88.58C548.7,-88.58 290.1,-88.58 290.1,-88.58 284.1,-88.58 278.1,-82.58 278.1,-76.58 278.1,-76.58 278.1,-50 278.1,-50 278.1,-44 284.1,-38 290.1,-38 290.1,-38 548.7,-38 548.7,-38 554.7,-38 560.7,-44 560.7,-50 560.7,-50 560.7,-76.58 560.7,-76.58 560.7,-82.58 554.7,-88.58 548.7,-88.58"/>
+<text xml:space="preserve" text-anchor="middle" x="419.4" y="-71.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">dish.updateMany</text>
+<text xml:space="preserve" text-anchor="middle" x="419.4" y="-57.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">where available and portionsLeft &gt;= quantity</text>
+<text xml:space="preserve" text-anchor="middle" x="419.4" y="-44.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">decrement; count 0 = too late</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M245.61,-63.29C253.15,-63.29 260.79,-63.29 268.44,-63.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="268.25,-66.09 276.25,-63.29 268.25,-60.49 268.25,-66.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M936.42,-126.58C936.42,-126.58 789.58,-126.58 789.58,-126.58 783.58,-126.58 777.58,-120.58 777.58,-114.58 777.58,-114.58 777.58,-88 777.58,-88 777.58,-82 783.58,-76 789.58,-76 789.58,-76 936.42,-76 936.42,-76 942.42,-76 948.42,-82 948.42,-88 948.42,-88 948.42,-114.58 948.42,-114.58 948.42,-120.58 942.42,-126.58 936.42,-126.58"/>
+<text xml:space="preserve" text-anchor="middle" x="863" y="-109.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order.create</text>
+<text xml:space="preserve" text-anchor="middle" x="863" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">charged at the price read</text>
+<text xml:space="preserve" text-anchor="middle" x="863" y="-82.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">inside the transaction</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M561.34,-75.42C628.67,-81.21 707.44,-87.99 767.47,-93.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="767.22,-95.94 775.43,-93.84 767.7,-90.36 767.22,-95.94"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" stroke-dasharray="5,2" d="M969.8,-50.58C969.8,-50.58 756.2,-50.58 756.2,-50.58 750.2,-50.58 744.2,-44.58 744.2,-38.58 744.2,-38.58 744.2,-12 744.2,-12 744.2,-6 750.2,0 756.2,0 756.2,0 969.8,0 969.8,0 975.8,0 981.8,-6 981.8,-12 981.8,-12 981.8,-38.58 981.8,-38.58 981.8,-44.58 975.8,-50.58 969.8,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="863" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">$queryRaw escape hatch</text>
+<text xml:space="preserve" text-anchor="middle" x="863" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE ... RETURNING price_naira</text>
+<text xml:space="preserve" text-anchor="middle" x="863" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the exact statement from lesson 013</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M560.98,-50.18C566.29,-49.71 571.54,-49.24 576.7,-48.79 628.21,-44.28 684.98,-39.55 734.22,-35.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="734.39,-38.33 742.13,-34.89 733.93,-32.75 734.39,-38.33"/>
+<text xml:space="preserve" text-anchor="middle" x="652.45" y="-60.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">when the price must come back</text>
+<text xml:space="preserve" text-anchor="middle" x="652.45" y="-49.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">in the same statement</text>
+</g>
+</g>
+</svg>

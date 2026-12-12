@@ -3317,6 +3317,78 @@ def tf_flow_nh_picture():
       pr -> ap; ap -> dr [style=dashed];""")
 
 
+# ---------------------------------------------------------------- optional ORM lessons (013a-013e)
+
+def orm_spectrum_nh_picture():
+    graph('orm-spectrum', 'Six ways to reach Postgres from Go, from writing every query and Scan yourself with pgx, through the '
+          'standard library database/sql interface and sqlc, where you still write the SQL and code is generated, to Bun, GORM and Ent, '
+          'where more of the SQL is written for you and less of it you can see', f"""
+      pgx [label="pgx\\nyou write the SQL\\nand every Scan", fillcolor="{FILL['client']}"];
+      dbs [label="database/sql\\nstdlib interface\\nyou still write SQL and Scan"];
+      sqlc [label="sqlc\\nyou write the SQL\\nGo code is generated for it"];
+      bun [label="Bun\\nSQL-first builder\\nwith ORM features"];
+      gorm [label="GORM\\nmodels in, generated SQL out"];
+      ent [label="Ent\\nschema codegen\\ngraph-shaped queries", fillcolor="{FILL['ok']}"];
+      pgx -> dbs -> sqlc -> bun -> gorm -> ent [label="more is written for you, less of it you can see"];""", rankdir='TB')
+
+
+def gorm_map_nh_picture():
+    graph('gorm-map', 'GORM in Mama Put: the SQL migrations from Data with PostgreSQL 1 stay the source of truth, GORM models with '
+          'tags must match them, and a GormStore implements the same menu.Store interface, so services never notice; turning on the '
+          'SQL logger while developing shows every query GORM sends', f"""
+      mig [label="migrations/001 + 002\\nstill the source of truth", fillcolor="{FILL['client']}"];
+      mod [label="GORM models\\ntags name the columns\\nmodels must match the migrations"];
+      db [label="GORM with the request context\\nSQL logged while developing"];
+      iface [label="menu.Store interface\\nunchanged: services never notice", fillcolor="{FILL['ok']}"];
+      mig -> mod [label="must match"]; mod -> db [label="queries"]; db -> iface [label="implements"];""")
+
+
+def gorm_orders_nh_picture():
+    graph('gorm-orders', 'Placing an order with GORM: inside one transaction, a raw guarded UPDATE ... RETURNING takes the portions '
+          'and hands back the price in the same statement, then the order is created; no row back means too late, and the transaction '
+          'rolls back with ErrNotEnoughPortions', f"""
+      tx [label="db.Transaction\\nall or nothing", fillcolor="{FILL['client']}"];
+      raw [label="Raw UPDATE ... RETURNING\\nportions_left >= ? in the WHERE\\nprice comes back with the row"];
+      ins [label="Create the order\\ncharged at that price", fillcolor="{FILL['ok']}"];
+      no [label="no row back: RowsAffected 0\\nErrNotEnoughPortions, rollback", style="rounded,dashed,filled"];
+      tx -> raw -> ins; raw -> no [style=dashed, label="too late"];""")
+
+
+def gorm_preload_nh_picture():
+    orders = 50
+    lazy = 1 + orders
+    preload = 2
+    assert lazy == 51 and preload == 2
+    graph('gorm-preload', 'Reading 50 orders with their dishes: touching each order Dish one by one sends 1 + 50 = 51 queries, '
+          'while Preload loads all the dishes in one extra batched query, 2 queries in all, whatever the page size', f"""
+      lz [label="touch order.Dish per order\\n1 + 50 = 51 queries", fillcolor="{FILL['client']}"];
+      pr [label="Preload(\\"Dish\\")\\norders + 1 batched query = 2 queries", fillcolor="{FILL['ok']}"];
+      lz -> pr [style=dashed, label="the fix"];""")
+
+
+def sqlc_flow_nh_picture():
+    graph('sqlc-flow', 'sqlc in Mama Put: you write the SQL in .sql files, sqlc checks every query against the real migrations schema '
+          'and generates the Go methods and structs for it, and the PostgresStore calls the generated code behind the same menu.Store '
+          'interface, so services never notice', f"""
+      mig [label="migrations/*.sql\\nthe real schema", fillcolor="{FILL['client']}"];
+      qry [label="queries/*.sql\\nyou write the SQL\\n:one and :many"];
+      gen [label="sqlc generate\\nchecked against the schema\\nGo methods + structs"];
+      store [label="PostgresStore calls generated code\\nmenu.Store unchanged", fillcolor="{FILL['ok']}"];
+      qry -> gen; mig -> gen [style=dashed, label="checked against"]; gen -> store;""")
+
+
+def sqlc_orders_nh_picture():
+    graph('sqlc-orders', 'Placing an order with sqlc: the generated queries run on one transaction through WithTx, TakePortions is the '
+          'guarded UPDATE ... RETURNING from the hand-written version, CreateOrder inserts at the returned price, and no row back is '
+          'pgx.ErrNoRows, which becomes ErrNotEnoughPortions', f"""
+      bg [label="pool.BeginTx(ctx)", fillcolor="{FILL['client']}"];
+      tx [label="q.WithTx(tx)\\nevery query on the one connection"];
+      tk [label="TakePortions :one\\nUPDATE ... RETURNING price_naira"];
+      ins [label="CreateOrder :one\\ncharged at that price", fillcolor="{FILL['ok']}"];
+      no [label="pgx.ErrNoRows\\nErrNotEnoughPortions", style="rounded,dashed,filled"];
+      bg -> tx -> tk -> ins; tk -> no [style=dashed, label="too late"];""")
+
+
 if __name__ == '__main__':
 
 
@@ -3366,5 +3438,7 @@ if __name__ == '__main__':
               partition_prune_nh_picture, attach_old_nh_picture, dns_records_nh_picture,
               ttl_move_nh_picture, cert_renewal_nh_picture, compose_system_nh_picture,
               ci_pipeline_nh_picture, deploy_roll_nh_picture, expand_contract_nh_picture,
-              tf_plan_nh_picture, tf_flow_nh_picture, k8s_objects_nh_picture, k8s_rolling_nh_picture, pod_stop_nh_picture):
+              tf_plan_nh_picture, tf_flow_nh_picture, k8s_objects_nh_picture, k8s_rolling_nh_picture, pod_stop_nh_picture,
+              orm_spectrum_nh_picture, gorm_map_nh_picture, gorm_orders_nh_picture, gorm_preload_nh_picture,
+              sqlc_flow_nh_picture, sqlc_orders_nh_picture):
         f()

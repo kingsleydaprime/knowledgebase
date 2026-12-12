@@ -47,7 +47,7 @@ REGISTRY = pathlib.Path("lesson-ids.json")
 NOT_SUBJECTS = {"learning", "projects", "sources", "tools", "journals", "kanban",
                 "notes", "templates", "labs", "blog-drafts",
                 "quartz", "quartz-plugins"}
-NUMBERED = re.compile(r"^\d{2,3}-")
+NUMBERED = re.compile(r"^\d{2,3}[a-z]?-")  # a letter suffix marks an optional lesson (013a-…), inserted after its main number
 NOT_LESSON = re.compile(r"(question-bank|-qb|solutions|formula-sheet|neetcode-150/questions)", re.I)  # the NeetCode pages are a question list, not lessons
 OPT_OUT = re.compile(r"^lesson:\s*false\s*$", re.M)
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)

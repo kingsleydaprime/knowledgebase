@@ -46,6 +46,7 @@ The course's vocabulary, translated. This table is most of what "learning a new 
 | **Controller** | route handler | `@Controller` | `@RestController` | path operation | `MapGet` / action | handler fn |
 | **Service** | (your own) | `@Injectable` | `@Service` | (your own) | registered in DI | (your own) |
 | **Repository** | (your own) | `@Injectable` + ORM | `@Repository` | (your own) | `DbContext` | (your own) |
+| **ORM** | none bundled — `pg` main track, optional Prisma/Drizzle lessons after Data with PostgreSQL 3 | none bundled, Prisma by convention (moving to optional lessons after its pg arc) | JPA/Hibernate, in the main track after the JDBC-level arc | SQLAlchemy, assembled by you | EF Core, in the main track after Dapper | none (`sqlx`, compile-checked SQL); optional Diesel/SeaORM planned |
 | **Middleware** | `app.use` | middleware / interceptors / guards | filters / interceptors | dependencies + middleware | `app.Use…` | `tower` layers |
 | **DI** | manual | built-in container | built-in container | `Depends()` | **built in** | manual / state |
 | **Validation** | manual (zod) | `class-validator` + pipe | Bean Validation | Pydantic | DataAnnotations / FluentValidation | `serde` + validator |
