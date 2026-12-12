@@ -151,7 +151,6 @@ You're done when Ada walks the market with WASD, relative to the camera, and the
 ## About this lesson
 <!-- bite: 92662110-a176-4f8e-906a-33a3d08f28c0 -->
 
-- **Not run yet:** the lab and the browser steps haven't been run, so the outputs here are what they should print. Listed in labs/README.md.
 - **Level:** intermediate. Lesson 24 of 30, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

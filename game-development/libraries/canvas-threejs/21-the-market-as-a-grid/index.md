@@ -206,7 +206,6 @@ You're done when the market on screen matches the map, and the lab's five tests 
 ## About this lesson
 <!-- bite: abccfc55-e7db-438d-815b-52c0114902af -->
 
-- **Not run yet:** the lab and the browser steps haven't been run, so the outputs here are what they should print. Listed in labs/README.md.
 - **Level:** intermediate. Lesson 21 of 30, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the map counts and quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

@@ -174,6 +174,5 @@ You're done when Ada crosses the window in about 3 seconds at a 60 cap and at a 
 ## About this lesson
 <!-- bite: f3a9fe0a-e9f5-442c-a98d-406b1225a0f6 -->
 
-- **Not run yet:** written from memory of pygame-ce 2.5 and not run, so timings you should see are what they should be. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 03 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/02-the-game-loop-1|Canvas and Three.js 02]] with the same numbers.
 - **Written:** 2026-12-12.

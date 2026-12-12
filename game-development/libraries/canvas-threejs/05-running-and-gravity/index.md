@@ -177,6 +177,5 @@ You're done when Ada runs, stops and jumps as described, and the tests pass.
 ## About this lesson
 <!-- bite: d7c96350-bbdc-466a-9c2d-5783094522da -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 5 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

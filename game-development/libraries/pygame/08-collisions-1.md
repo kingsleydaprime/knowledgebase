@@ -214,6 +214,5 @@ You're done when the puff-puff disappears on touch, the three tests pass, and yo
 ## About this lesson
 <!-- bite: 9bffa260-c53e-4b02-8fff-a22778e04d33 -->
 
-- **Not run by you yet:** every test here was run against the lesson code while writing it, but the lesson stays in labs/README.md, "Labs not run yet", until you have run it in your project and the tests pass there.
 - **Level:** beginner. Lesson 08 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/07-collisions-1/index|Canvas and Three.js 07]] with the same boxes and numbers.
 - **Written:** 2026-12-12.

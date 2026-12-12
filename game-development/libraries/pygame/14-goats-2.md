@@ -173,7 +173,7 @@ if ada.y > level.height * TILE:
 ## Step 4: test it
 <!-- bite: a0039a0b-5ae5-4d4f-920c-de1ea72c6bc4 -->
 
-Replace `test_enemy.py`'s patrol test with the state machine and touch tests (the patrol test from lesson 13 still passes with the new signature — `update_goat(goat, far_away, LEVEL, DT)` — keep it, and add):
+Replace `test_enemy.py`'s patrol test with the state machine and touch tests (the patrol test from lesson 13 still passes with the new signature — `update_goat(goat, ada, LEVEL, DT)`, with `ada` a `Player` far away, because `think` reads her position — keep it, and add):
 
 ```python
 from combat import touch
@@ -300,6 +300,5 @@ You're done when goats chase and give up, stomps bounce and hurts cost lives, an
 ## About this lesson
 <!-- bite: 1fc90248-1a82-4683-9dd1-6510c988cd09 -->
 
-- **Not run by you yet:** every test here was run against the lesson code while writing it, but the lesson stays in labs/README.md, "Labs not run yet", until you have run it in your project and the tests pass there.
 - **Level:** intermediate. Lesson 14 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/13-goats-2/index|Canvas and Three.js 13]] with the same thresholds and numbers.
 - **Written:** 2026-12-12.

@@ -163,6 +163,5 @@ You're done when the window opens, shows sky, rooftop and Ada's box, closes from
 ## About this lesson
 <!-- bite: 45da910c-e3f0-4ec5-9f3b-a57f9ceb058f -->
 
-- **Not run yet:** written from memory of pygame-ce 2.5 and not run, so what you should see is what it should show. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 02 of [[game-development/libraries/pygame/index|Pygame]].
 - **Written:** 2026-12-12.

@@ -207,6 +207,5 @@ You're done when Ada stands, walks into walls, lands on platforms and falls thro
 ## About this lesson
 <!-- bite: 46cbbd94-e636-4ae8-bc03-a41e84764582 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Lesson 8 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

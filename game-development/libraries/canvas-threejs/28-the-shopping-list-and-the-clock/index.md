@@ -197,7 +197,6 @@ You're done when you can play a round to a win and to a loss, and the lab's five
 ## About this lesson
 <!-- bite: da149a73-0711-40ae-8c70-12f12a6b70f3 -->
 
-- **Not run yet:** the lab and the browser steps haven't been run, so the outputs here are what they should print. Listed in labs/README.md.
 - **Level:** intermediate. Lesson 28 of 30, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

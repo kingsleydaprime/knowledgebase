@@ -165,7 +165,6 @@ You're done when the camera follows Ada smoothly and swings round her with Q and
 ## About this lesson
 <!-- bite: 062ec09e-7d14-4efb-8051-00ab3530a9f4 -->
 
-- **Not run yet:** the lab and the browser steps haven't been run, so the outputs here are what they should print. Listed in labs/README.md.
 - **Level:** intermediate. Lesson 23 of 30, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

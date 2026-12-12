@@ -153,7 +153,6 @@ You're done when the market has a sun, dim but visible shady sides, and shadows,
 ## About this lesson
 <!-- bite: 660e5371-4355-4f7e-be12-d30499316a35 -->
 
-- **Not run yet:** the lab and the browser steps haven't been run, so the outputs here are what they should print. Listed in labs/README.md.
 - **Level:** intermediate. Lesson 22 of 30, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

@@ -200,6 +200,5 @@ You're done when the overlay works, the culling draws correctly, and the tests p
 ## About this lesson
 <!-- bite: a6b9358f-d642-4298-8a12-358f7e6d446c -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Lesson 17 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

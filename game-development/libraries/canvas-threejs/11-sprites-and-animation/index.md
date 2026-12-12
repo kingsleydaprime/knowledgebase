@@ -182,6 +182,5 @@ You're done when Ada animates and faces both ways, and the tests pass.
 ## About this lesson
 <!-- bite: 17f2bcd5-8594-4b33-af10-53112c639c07 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 11 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

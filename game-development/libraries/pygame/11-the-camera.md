@@ -219,6 +219,5 @@ You're done when the whole level scrolls into view as Ada runs, the view stops d
 ## About this lesson
 <!-- bite: 24756079-90b1-4ac1-80b9-c84b49af5e93 -->
 
-- **Not run by you yet:** every test here was run against the lesson code while writing it, but the lesson stays in labs/README.md, "Labs not run yet", until you have run it in your project and the tests pass there.
 - **Level:** beginner. Lesson 11 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/10-the-camera/index|Canvas and Three.js 10]] with the same dead zone and numbers.
 - **Written:** 2026-12-12.

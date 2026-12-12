@@ -183,6 +183,5 @@ You're done when the game has a beginning, a pause and two endings, and the test
 ## About this lesson
 <!-- bite: 56b28da1-06ff-419d-a5f3-b1b9858ca9ab -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 15 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

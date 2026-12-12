@@ -185,6 +185,5 @@ You're done when level 1 is drawn from the text file and the tests pass.
 ## About this lesson
 <!-- bite: 1defe0ba-ddaf-4b4a-a50b-f091a53f791d -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 6 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

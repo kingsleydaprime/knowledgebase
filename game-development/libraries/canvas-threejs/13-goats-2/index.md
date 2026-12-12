@@ -221,6 +221,5 @@ You're done when goats chase, stomps and hurts work, and the tests pass.
 ## About this lesson
 <!-- bite: 5a40a822-5eac-472d-83ae-82c098eb85be -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Lesson 13 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

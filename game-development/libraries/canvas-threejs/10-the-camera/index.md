@@ -155,6 +155,5 @@ You're done when the whole level scrolls into view as Ada runs and the HUD stays
 ## About this lesson
 <!-- bite: 245281f2-87e1-4dd5-b04a-9a7bc7165eee -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 10 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

@@ -321,7 +321,7 @@ You're done when Market Maze is on itch.io and someone else has played a round.
 ## About this lesson
 <!-- bite: 91eaca37-7fdf-4465-a9f0-4719374f45b7 -->
 
-- **Not run yet:** neither the build nor the browser game has been run, so `main.ts` above is checked by reading, not by the compiler. Listed in labs/README.md under "Market Maze in the browser". The download size is an estimate.
+- **Not run yet (partly):** the build was run in the 2026-12-12 run-queue session (the `main.ts` above compiled under `tsc --noEmit` strict and built with Vite, preview served), but playing the browser game and the upload haven't been done yet. Listed in labs/README.md under "Market Maze in the browser". The download size is an estimate.
 - **Level:** intermediate. Lesson 30 of 30, the last on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

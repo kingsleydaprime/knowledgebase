@@ -188,6 +188,5 @@ You're done when the box moves both ways, the page stays still, and the tests pa
 ## About this lesson
 <!-- bite: f307cc53-ee31-4732-b44e-1a6fb8572c9d -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 4 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

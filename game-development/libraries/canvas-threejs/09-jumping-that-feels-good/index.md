@@ -178,6 +178,5 @@ You're done when the three rules work in play and the tests pass.
 ## About this lesson
 <!-- bite: c87b50f5-f538-4ae7-841f-764fa67a6c84 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Lesson 9 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

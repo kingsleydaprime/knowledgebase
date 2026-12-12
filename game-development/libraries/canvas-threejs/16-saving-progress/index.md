@@ -187,6 +187,5 @@ You're done when best times survive refreshes and the tests pass.
 ## About this lesson
 <!-- bite: 013a962c-61d2-49da-889c-add825a28f42 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 16 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

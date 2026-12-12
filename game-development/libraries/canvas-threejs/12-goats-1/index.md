@@ -167,6 +167,5 @@ You're done when the goat patrols its roof for ever and the tests pass.
 ## About this lesson
 <!-- bite: 1f77650b-9e7d-4ee2-be84-74253099861c -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Lesson 12 of 18 on Rooftop Runner, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

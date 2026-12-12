@@ -242,6 +242,10 @@ class TestPlayer(unittest.TestCase):
 and `test_collide.py` gains the movement tests (keep lesson 08's overlap tests above them):
 
 ```python
+from collide import move_x, move_y
+from level import parse_level
+
+
 class Body(Box):
     vx = 0.0
     vy = 0.0
@@ -347,6 +351,5 @@ You're done when Ada stands on the rooftops, walks into walls, lands on platform
 ## About this lesson
 <!-- bite: 52fe5220-9b36-4cdc-aa13-a84137a1090b -->
 
-- **Not run by you yet:** every test here was run against the lesson code while writing it, but the lesson stays in labs/README.md, "Labs not run yet", until you have run it in your project and the tests pass there.
 - **Level:** intermediate. Lesson 09 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/08-collisions-2/index|Canvas and Three.js 08]] with the same push-backs and numbers.
 - **Written:** 2026-12-12.

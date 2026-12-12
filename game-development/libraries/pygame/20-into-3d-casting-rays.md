@@ -232,6 +232,5 @@ You're done when the debug view's rays all stop on stall faces and the three tes
 ## About this lesson
 <!-- bite: 47f0c77f-3393-4a43-b28f-2697c08f5052 -->
 
-- **Not run by you yet:** every test here was run against the lesson code while writing it, but the lesson stays in labs/README.md, "Labs not run yet", until you have run it in your project and the tests pass there.
 - **Level:** beginner. Lesson 20 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/19-into-3d|Canvas and Three.js 19]] in building Market Maze (there, a Three.js scene; here, a raycaster).
 - **Written:** 2026-12-12.

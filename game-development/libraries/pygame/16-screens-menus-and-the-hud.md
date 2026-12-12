@@ -287,6 +287,5 @@ You're done when the game has a beginning, a pause and two endings, the tests pa
 ## About this lesson
 <!-- bite: f2989784-4008-48ba-8358-d30add871691 -->
 
-- **Not run by you yet:** every test here was run against the lesson code while writing it, but the lesson stays in labs/README.md, "Labs not run yet", until you have run it in your project and the tests pass there.
 - **Level:** beginner. Lesson 16 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/15-screens-menus-and-the-hud/index|Canvas and Three.js 15]] with the same table and events.
 - **Written:** 2026-12-12.

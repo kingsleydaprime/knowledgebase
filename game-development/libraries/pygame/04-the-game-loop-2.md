@@ -224,6 +224,5 @@ You're done when the three tests pass, the box moves as before, and a ten-second
 ## About this lesson
 <!-- bite: 61df6f55-9ce1-4807-88f9-2c09bb5b70da -->
 
-- **Not run yet:** the test file hasn't been run, so the outputs here are what they should print, not what they printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 04 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/03-the-game-loop-2/index|Canvas and Three.js 03]] with the same numbers.
 - **Written:** 2026-12-12.

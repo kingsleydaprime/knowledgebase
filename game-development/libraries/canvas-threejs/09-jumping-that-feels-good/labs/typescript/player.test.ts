@@ -24,14 +24,14 @@ function inAir(coyote: number) {
 test("coyote time: a press with coyote left still jumps", () => {
   const p = inAir(3), input = new Input();
   input.keyDown("Space");
-  updatePlayer(p, input, DT);
+  updatePlayer(p, input, level, DT);
   assert.ok(p.vy < 0, `vy ${p.vy}`);
 });
 
 test("no coyote left: the press doesn't jump", () => {
   const p = inAir(0), input = new Input();
   input.keyDown("Space");
-  updatePlayer(p, input, DT);
+  updatePlayer(p, input, level, DT);
   assert.ok(p.vy > 0);
 });
 
@@ -39,21 +39,21 @@ test("jump buffer: pressed a step before landing, jumps the step after", () => {
   const p = newPlayer(1, 4), input = new Input();   // feet 1 px above the row-5 floor
   p.y -= 1; p.vy = 120;
   input.keyDown("Space");
-  updatePlayer(p, input, DT); input.endStep();      // lands this step, not jumping yet
+  updatePlayer(p, input, level, DT); input.endStep();      // lands this step, not jumping yet
   assert.ok(p.onGround);
-  updatePlayer(p, input, DT); input.endStep();      // the remembered press fires
+  updatePlayer(p, input, level, DT); input.endStep();      // the remembered press fires
   assert.ok(p.vy < 0);
 });
 
 test("jump cut: letting go after 5 steps peaks at 57.6 px instead of 101.7", () => {
   const peak = (releaseAfter: number | null) => {
     const p = newPlayer(1, 4), input = new Input();
-    for (let i = 0; i < 3; i++) { updatePlayer(p, input, DT); input.endStep(); }   // settle
+    for (let i = 0; i < 3; i++) { updatePlayer(p, input, level, DT); input.endStep(); }   // settle
     const start = p.y;
     input.keyDown("Space");
     let best = 0;
     for (let i = 1; i <= 60; i++) {
-      updatePlayer(p, input, DT); input.endStep();
+      updatePlayer(p, input, level, DT); input.endStep();
       if (releaseAfter !== null && i === releaseAfter) input.keyUp("Space");
       best = Math.max(best, start - p.y);
     }

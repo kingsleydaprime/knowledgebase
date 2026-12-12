@@ -255,6 +255,5 @@ You're done when level 1 is drawn from the text file, the tests pass, the real f
 ## About this lesson
 <!-- bite: 3834d2b6-4540-4f61-beec-5fb86464c610 -->
 
-- **Not run yet:** the test file hasn't been run, so the outputs here are what they should print, not what they printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Lesson 07 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/06-the-level-as-a-grid/index|Canvas and Three.js 06]] with the same level and numbers.
 - **Written:** 2026-12-12.

@@ -213,6 +213,5 @@ You're done when the goat patrols its roof between the gap and the wall, for eve
 ## About this lesson
 <!-- bite: c786270f-470f-4445-ba4e-12ae47754b46 -->
 
-- **Not run by you yet:** every test here was run against the lesson code while writing it, but the lesson stays in labs/README.md, "Labs not run yet", until you have run it in your project and the tests pass there.
 - **Level:** intermediate. Lesson 13 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/12-goats-1/index|Canvas and Three.js 12]] with the same patrol route and numbers.
 - **Written:** 2026-12-12.

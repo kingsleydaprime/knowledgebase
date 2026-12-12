@@ -285,6 +285,6 @@ You're done when the web build on itch.io and the desktop build both play a full
 ## About this lesson
 <!-- bite: b601dc7d-7a52-468b-bace-29cf9bfb8ecf -->
 
-- **Not run by you yet:** every test here was run against the lesson code while writing it, but the lesson stays in labs/README.md, "Labs not run yet", until you have run it in your project and the tests pass there.
+- **Not run by you yet:** the tests and both builds (pygbag web build and archive, PyInstaller desktop) were re-run in the 2026-12-12 run-queue session against the lesson code, and the desktop binary starts headless, but playing the web build and uploading to itch.io are still yours to do — the lesson stays in labs/README.md, "Labs not run yet", until then.
 - **Level:** beginner. Lesson 27 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/30-shipping-market-maze|Canvas and Three.js 30]] — same assembled game, shipped by pygbag and PyInstaller instead of Vite.
 - **Written:** 2026-12-12.

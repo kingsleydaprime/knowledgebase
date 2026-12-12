@@ -306,6 +306,5 @@ You're done when a round can be won and lost, the goat's three behaviours all sh
 ## About this lesson
 <!-- bite: 9eb2ef19-e46f-4249-9b0f-d2c4ecd6fd34 -->
 
-- **Not run by you yet:** every test here was run against the lesson code while writing it, but the lesson stays in labs/README.md, "Labs not run yet", until you have run it in your project and the tests pass there.
 - **Level:** beginner. Lesson 26 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/28-the-shopping-list-and-the-clock/index|Canvas and Three.js 28]] — same 120 seconds, same 10-second bump, same selector, in cell units.
 - **Written:** 2026-12-12.
