@@ -8,7 +8,7 @@
 
 ## The lessons
 
-This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Godot way, in GDScript. Lesson 01 is written; the rest are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Godot way, in GDScript. Lessons 01–07 are written (Rooftop Runner running, jumping and scrolling); the rest are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
 ### Rooftop Runner (2D)
 
@@ -17,7 +17,7 @@ This subject builds the same two games as [[game-development/libraries/canvas-th
 3. [[game-development/engines/godot/03-nodes-scenes-and-the-game-loop|03 — Nodes, Scenes and the Game Loop]]: Ada as a scene of her own, and `_process` vs `_physics_process`.
 4. [[game-development/engines/godot/04-input-and-running|04 — Input and Running]]: The Input Map, and a CharacterBody2D that runs.
 5. [[game-development/engines/godot/05-jumping-that-feels-good|05 — Jumping That Feels Good]]: Gravity, `move_and_slide`, coyote time, jump buffering and the jump cut.
-6. [[game-development/engines/godot/06-the-level-as-a-tilemap|06 — The Level as a TileMap]]: A tile set with collisions, and painting the level.
+6. [[game-development/engines/godot/06-the-level-as-a-tilemap|06 — The Level as a TileMap]]: A TileSet built in code with collision polygons, and the level placed from `level1.txt`.
 7. [[game-development/engines/godot/07-the-camera|07 — The Camera]]: Camera2D with limits and drag margins.
 8. [[game-development/engines/godot/08-sprites-and-animation|08 — Sprites and Animation]]: AnimatedSprite2D from Ada's sprite sheet.
 9. [[game-development/engines/godot/09-goats|09 — Goats: Patrol, Chase and Stomp]]: An enemy scene, a state machine, and who wins a collision.

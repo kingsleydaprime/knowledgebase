@@ -167,7 +167,7 @@ rooftop-runner/
 
 You're done when F5 opens your empty project in a window and the export templates are installed.
 
-**Next:** [[game-development/engines/godot/02-your-first-scene|Your First Scene]] (coming soon). The project is ready; next we build the sky and Ada from nodes and attach our first script.
+**Next:** [[game-development/engines/godot/02-your-first-scene|Your First Scene]]. The project is ready; next we build the sky and Ada from nodes and attach our first script.
 
 ## About this lesson
 <!-- bite: 6a7d5dcd-01af-4332-9396-4df49a9f0079 -->
