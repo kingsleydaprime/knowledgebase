@@ -142,7 +142,7 @@ fn unpack(cursor: &str) -> Result<Bookmark, ApiError> {
 }
 ```
 
-**`URL_SAFE_NO_PAD`** is base64 using only letters, digits, `-` and `_`, with no `=` at the end, so it goes in a URL without escaping. `{"after":2}` becomes `eyJhZnRlciI6Mn0`. It isn't secret (anyone can decode it), and it doesn't need to be: a client that forges one can only skip ahead in a list it was allowed to see. [[backend/frameworks/axum/04-who-can-do-what/028-authorization-2|Authorization 2]] decides who may see which orders — the cursor is a bookmark, never a permission.
+**`URL_SAFE_NO_PAD`** is base64 using only letters, digits, `-` and `_`, with no `=` at the end, so it goes in a URL without escaping. `{"after":2}` becomes `eyJhZnRlciI6Mn0`. It isn't secret (anyone can decode it), and it doesn't need to be: a client that forges one can only skip ahead in a list it was allowed to see. [[backend/frameworks/axum/04-who-can-do-what/029-authorization-2|Authorization 2]] decides who may see which orders — the cursor is a bookmark, never a permission.
 
 The handler, and its query string:
 
@@ -334,7 +334,7 @@ Try each one before you open the answer. (The menu-list questions — allowlists
 
    <details><summary>Answer</summary>
 
-   Skipping ahead is all a forged bookmark can do. It carries no rights: who may see which orders is decided by the staff key and [[backend/frameworks/axum/04-who-can-do-what/028-authorization-2|Authorization 2]]'s ownership checks, on every request, cursor or not. That is why the cursor need not be secret — and why it must stay opaque (clients must not depend on its insides) rather than signed-and-trusted.
+   Skipping ahead is all a forged bookmark can do. It carries no rights: who may see which orders is decided by the staff key and [[backend/frameworks/axum/04-who-can-do-what/029-authorization-2|Authorization 2]]'s ownership checks, on every request, cursor or not. That is why the cursor need not be secret — and why it must stay opaque (clients must not depend on its insides) rather than signed-and-trusted.
 
    </details>
 
@@ -362,15 +362,15 @@ Try each one before you open the answer. (The menu-list questions — allowlists
 
 Mama Put's lists now behave like a real API's: a page at a time, filtered and sorted in the database, searched safely, trimmed for small screens, and, for the kitchen, paged with a cursor that can't skip an order. And you've seen where Rust's compile-time SQL checks stop, at dynamic SQL, and how to keep that gap small.
 
-Now Mama has a new problem, and it's a happy one. Paystack works in **kobo**, not naira, and the phone team wants prices as `{"amount": 150000, "currency": "NGN"}`. That changes the shape of every dish in every response. But last month's app, on thousands of phones, expects `priceNaira`.
+But the indexes under all this were added on trust: `0003_listing_indexes` was written when the menu had six dishes and the kitchen forty orders. Do those indexes actually get used? What does the kitchen's page cost at half a million orders? Nobody has looked.
 
-**Next:** [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1: Breaking Changes and Presenters]]. Versioning, with v1 and v2 side by side, and retiring v1 properly.
+**Next:** [[backend/frameworks/axum/03-designing-the-api-properly/018-indexes-and-query-plans-1|Indexes and Query Plans 1: Reading Mama Put's Plans]]. Half a million test orders, `EXPLAIN ANALYZE` read from the bottom, and the rule for column order.
 
 ## Related
 <!-- bite: 6766d056-a113-42ad-a605-cf6d9b601f11 -->
 
 - [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Previous: Listing 1 — Filters, Sorting and Pages]]
-- [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Next: Versioning]]
+- [[backend/frameworks/axum/03-designing-the-api-properly/018-indexes-and-query-plans-1|Next: Indexes and Query Plans 1]]
 - [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|The same lesson in net/http]] — a query reader that collects every mistake, and building SQL by hand
 - [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL]] — bind parameters, and the checked queries this lesson sometimes gives up
 - [[databases/index|Databases]] — indexes, and why `OFFSET` gets slow

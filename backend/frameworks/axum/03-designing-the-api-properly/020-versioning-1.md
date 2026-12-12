@@ -4,24 +4,29 @@ id: 9b98edb7-9730-4a59-b1f4-cb24f6e177af
 
 # Versioning 1: Breaking Changes and Presenters
 
-**Versioning an API means letting it change in ways that would break existing clients, without breaking them: old clients keep the old version, new clients get the new one, and the old one is retired on a date everyone was told about.** In Axum, the versions are just routers nested under `/v1` and `/v2`. The interesting part is Rust's: one set of handlers, written once, made generic over a **version trait** whose associated types are each version's shapes.
+Paystack works in kobo, and the phone team wants prices as `{amount, currency}` — but last month's app, on thousands of phones, reads `priceNaira`. Change the shape, and their app breaks. Don't change it, and the new app can't move forward. So how does an API change without breaking anyone?
 
 ## Before you start
 <!-- bite: 35614707-cff7-4e54-bdf6-acc18e7620f6 -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|lesson 9]], so the menu and orders have filtered, sorted, paged lists, and `cargo test` passes.
-2. Met traits with associated types, like `Iterator`'s `type Item`. If not, skim [[languages/03-rust/09-traits|Traits]].
+1. Finished [[backend/frameworks/axum/03-designing-the-api-properly/019-indexes-and-query-plans-2|Indexes and Query Plans 2]], so the orders table has its `(created_at, id)` index, migrations run through `sqlx migrate run`, and `cargo test` passes.
+2. Met traits with associated types, like `Iterator`'s `type Item`. If not, skim [[languages/03-rust/09-traits|Traits]] — part 2 needs them.
 
 After this lesson you will be able to:
 
 1. Say which changes break clients and which don't, and prefer adding to changing.
 2. Choose between versioning in the path, a header, the media type or the query.
-3. Keep the app's own types separate from what each version sends, and store money in kobo.
-4. Write handlers once, generic over a `MenuVersion` trait with associated types, and serve v1 and v2 from them.
-5. Validate nested JSON and report its fields as `price.amount`.
-6. Deprecate v1 with `Deprecation`, `Sunset` and `Link` headers, and answer 410 Gone after the date.
+3. Keep the app's own types separate from what each version sends, with `From` between them.
+4. Store money in kobo as a type of its own, in a migration the checked queries flag the moment a column changes.
+
+## What API versioning is
+<!-- bite: 20e566e1-1a6f-413d-a6d8-1a12b3544956 -->
+
+**Versioning an API means letting it change in ways that would break existing clients, without breaking them: old clients keep the old version, new clients get the new one, and the old one is retired on a date everyone was told about.** In Axum, the versions are just routers nested under `/v1` and `/v2`, sharing one service and one database.
+
+This is part 1 of 2. Here we say what counts as breaking, choose how to name a version, and separate the app's own types from what each version sends — including storing money in kobo. Part 2 writes the handlers once, generic over a **version trait**, serves v1 and v2 side by side, and retires v1.
 
 ## Where we stopped
 <!-- bite: 73283865-1be9-46ec-8fdb-149ca0aaf8c9 -->
@@ -71,7 +76,7 @@ Before choosing *how* to version, know *when* you need to. Most changes don't ne
 
 A good habit: **add, don't change.** If clients can have the new thing next to the old thing, you don't need a new version. We could add `price` beside `priceNaira` in v1, and often that's the right call. We'll build a real v2 anyway, because one day you'll need to, and because v2 also lets new clients *send* prices in kobo.
 
-One thing to admit: `deny_unknown_fields` from lesson 6 makes one "safe" change unsafe for *us*. A client that sends a new optional field to an old server gets a 400. That's the trade we chose: typos are caught, and servers must be updated before clients start sending new fields.
+One thing to admit: `deny_unknown_fields` from [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input Validation 1]] makes one "safe" change unsafe for *us*. A client that sends a new optional field to an old server gets a 400. That's the trade we chose: typos are caught, and servers must be updated before clients start sending new fields.
 
 ## Step 2: the four ways to say which version
 <!-- bite: f434a029-7b29-449c-aa2f-ad9bfa2c89d3 -->
@@ -85,7 +90,7 @@ One thing to admit: `deny_unknown_fields` from lesson 6 makes one "safe" change 
 
 There's a fifth style worth knowing: **dated versions**, like Stripe's `Stripe-Version: 2026-11-01`. Every breaking change gets a date, and each client is pinned to the date it signed up. Powerful, and a lot of work.
 
-For Mama Put we choose **the path**, like the Go and Express versions. It's what most public APIs do, and anyone can see the version in a log line. Practice 4 does it with a header instead; the handlers wouldn't change at all.
+For Mama Put we choose **the path**, like the Go and Express versions. It's what most public APIs do, and anyone can see the version in a log line. Part 2's practice does it with a header instead; the handlers wouldn't change at all.
 
 ## Step 3: separate what the app knows from what it sends
 <!-- bite: e23b3e3d-a838-4f17-a349-b35426acde03 -->
@@ -159,7 +164,7 @@ impl From<Amount> for Kobo {
 
 ### Store kobo, without the API noticing
 
-`migrations/0004_prices_in_kobo.sql`:
+`migrations/0006_prices_in_kobo.sql`:
 
 ```sql
 -- Paystack works in kobo, and so do we from now on. ₦1 is 100 kobo.
@@ -170,9 +175,9 @@ ALTER TABLE orders RENAME COLUMN total_naira TO total_kobo;
 UPDATE orders SET total_kobo = total_kobo * 100;
 ```
 
-sqlx runs each migration in a transaction, so it's either fully done or not at all. Run `sqlx migrate run`, then build: **the compiler now lists every query that mentions `price_naira`**, because lesson 8's checked queries ask the database, and that column is gone. That's the payoff of checked SQL, on the day you need it most. In each one, `price_naira` becomes `price_kobo AS "price: Kobo"` (and `total_naira` becomes `total_kobo AS "total: Kobo"`), and values sent in use the number inside: `new.price.0`.
+sqlx runs each migration in a transaction, so it's either fully done or not at all. Run `sqlx migrate run`, then build: **the compiler now lists every query that mentions `price_naira`**, because [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]]'s checked queries ask the database, and that column is gone. That's the payoff of checked SQL, on the day you need it most. In each one, `price_naira` becomes `price_kobo AS "price: Kobo"` (and `total_naira` becomes `total_kobo AS "total: Kobo"`), and values sent in use the number inside: `new.price.0`.
 
-One honest warning. This migration is safe here because Mama Put isn't live yet: we stop the app, migrate, start the new code. On a live system, the old code would still be reading `price_naira` for a few seconds after the rename, and fail. Live systems change columns in steps ("add the new column, write both, switch reads, drop the old"), which lesson 39 shows.
+One honest warning. This migration is safe here because Mama Put isn't live yet: we stop the app, migrate, start the new code. On a live system, the old code would still be reading `price_naira` for a few seconds after the rename, and fail. Live systems change columns in steps ("add the new column, write both, switch reads, drop the old"), which CI and Deployment 3 shows.
 
 ### The domain types
 
@@ -216,11 +221,135 @@ pub struct DishChanges {
 
 `DishFilter`'s `min_price` and `max_price` become `Option<Kobo>`, and `DishField::PriceNaira` becomes `DishField::Price`, whose `column()` is `"price_kobo"`. `DishField` no longer has an `api_name`, because that depends on the version. The service's rules compare kobo: `if new.price <= Kobo(0)`.
 
-`#[sqlx(rename = "price_kobo")]` is for lesson 9's `QueryBuilder` list, which builds a `Dish` from columns by name; the checked queries rename it themselves, with `AS "price: Kobo"`. In `orders/model.rs`, `Order` loses `Serialize` the same way, and its `total_naira: i64` becomes `total: Kobo`. `NewOrder` and `StatusChange` stay as they are: they have no money in them, so they're the same in both versions.
+`#[sqlx(rename = "price_kobo")]` is for [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]]'s `QueryBuilder` list, which builds a `Dish` from columns by name; the checked queries rename it themselves, with `AS "price: Kobo"`. In `orders/model.rs`, `Order` loses `Serialize` the same way, and its `total_naira: i64` becomes `total: Kobo`. `NewOrder` and `StatusChange` stay as they are: they have no money in them, so they're the same in both versions.
 
-**Next:** [[backend/frameworks/axum/03-designing-the-api-properly/021-versioning-2|Versioning 2: Running Two Versions and Retiring One]].
+## Seeing one dish, two ways
+<!-- bite: 1413a11d-35c8-4688-b0cf-f4641e4eb8bf -->
+
+The same domain dish, priced in kobo, sent two ways — the shapes part 2 will build.
+
+![One domain Dish with price Kobo(150000), shown two ways: v1 sends priceNaira 1500 in whole naira (kobo divided by 100), v2 sends price as amount 150000 with currency NGN; the domain type carries neither shape, and 20050 kobo can only show in v1 as 200](../../../images/ax-presenters.svg)
+
+## The Rust in this lesson
+<!-- bite: b2e86d56-986b-4893-834b-083483b2ee3f -->
+
+1. **Domain types and wire types**, kept apart and connected with `From` both ways, so renaming a field in Rust can't silently rename it in the API.
+2. **A newtype for money, `struct Kobo(pub i64)`**, with **`#[sqlx(transparent)]`** to store it as whatever is inside (`bigint`), and `Currency`, an enum with one variant today.
+3. **`#[sqlx(rename = "price_kobo")]`** on a domain field, for code that builds the type from column names.
+4. **Checked queries as a rename alarm**: change a column in a migration, and the compiler lists every query that still names the old one.
+
+## Your project so far
+<!-- bite: c4766f76-71ba-4eb6-84ad-fd44ffdc0b1f -->
+
+```text
+mama-put/
+├── migrations/
+│   └── 0006_prices_in_kobo.sql   ← NEW: price_naira → price_kobo (×100), total_naira → total_kobo
+└── src/
+    ├── lib.rs                    ← + pub mod money;
+    ├── money.rs                  ← NEW: Kobo, Currency, Amount
+    ├── menu/model.rs             ← domain only: Dish (price: Kobo), no serde; DishField::Price
+    └── orders/model.rs           ← Order { total: Kobo }; no serde
+```
+
+Only the new and changed files are shown. (The migrations from Indexes and Query Plans 2, `0004` and `0005`, are already in the folder.)
+
+## Common mistakes
+<!-- bite: d1c0cc70-6b2c-4c3c-b17b-a66b955594cb -->
+
+1. **Changing a field's meaning without changing its name.** `price` in kobo where it used to be naira: nothing errors, and every old client shows prices 100 times too big.
+2. **One struct for the database, the code and the wire.** A rename in Rust renames your public API. Keep domain and wire types apart, and convert with `From`.
+3. **Money as a bare `i64`.** Is this number naira or kobo? Nothing in the type says. A `Kobo` newtype makes the units part of the type, so mixing them stops compiling.
+4. **Editing a migration that has already run.** sqlx stores a checksum and refuses. Write the next migration instead.
+
+## Check your understanding
+<!-- bite: 7d8e6633-d44d-429d-a1e0-37cbc1f6e7c3 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: open id="85b844c8" -->
+   Which is more dangerous: renaming `priceNaira` to `price`, or keeping the name `priceNaira` and storing kobo in it? Why?
+
+   <details><summary>Answer</summary>
+
+   Keeping the name. A renamed field breaks old clients loudly: the field they read is missing. The same name with a new meaning breaks them silently: they show ₦150,000 jollof and nothing errors.
+
+   </details>
+
+2. <!-- q: open id="6b75ce19" -->
+   Why does `Dish` no longer derive `Serialize`?
+
+   <details><summary>Answer</summary>
+
+   Because it's the domain type, shaped for the code, and it's never sent as it is. Each version has its own wire type to send. If `Dish` were still `Serialize`, a handler could send it straight out and leak the code's shape into the API.
+
+   </details>
+
+3. <!-- q: mcq id="9d188fa7" -->
+   Which of these is safe to do in the same version, with no new version needed?
+
+   - [x] Adding a new optional field to a response
+   - [ ] Removing a field clients read
+   - [ ] Making an optional request field required
+   - [ ] Making a validation rule stricter
+
+   <details><summary>Answer</summary>
+
+   Adding an optional field: clients that don't know it ignore it. The other three break a client that was working — a missing field, a body now refused, a body now refused.
+
+   </details>
+
+4. <!-- q: open id="4fdf8a1d" -->
+   Why is money a `Kobo` newtype instead of a plain `i64`?
+
+   <details><summary>Answer</summary>
+
+   So the compiler keeps the units apart: a function expecting `Kobo` won't accept a naira amount by accident, and the only ways in are `Kobo(n)` (already kobo) and `Kobo::from_naira(n)` (which multiplies by 100). `Kobo(1500)` and `1500` are different types.
+
+   </details>
+
+5. <!-- q: mcq id="d3ae6fba" -->
+   Which way of naming a version puts it in every URL, log line and browser address?
+
+   - [x] In the path: `GET /v2/menu`
+   - [ ] In a header: `Api-Version: 2`
+   - [ ] By media type: `Accept: application/vnd.mamaput.v2+json`
+   - [ ] By query parameter: `GET /menu?api-version=2`
+
+   <details><summary>Answer</summary>
+
+   In the path. The other three hide the version where a browser bar and a plain log line can't show it — which is why Mama Put chooses the path.
+
+   </details>
+
+## Practice
+<!-- bite: 475c97b6-c39a-406c-8ae7-fdcf1fd5c6d1 -->
+
+1. Sort these into safe-in-this-version and needs-a-new-version: adding an optional `description` to a dish response; allowing dish names up to 120 characters instead of 80; renaming `priceNaira` to `price`; removing the `special` filter; adding a new optional query parameter.
+2. Run migration `0006`, then change one checked query back to `price_naira` on purpose and read the compiler's error. Put it back. (This is the alarm working; on a live system you'd do the column change in steps instead.)
+3. Add a unit test beside `Kobo` pinning: `Kobo::from_naira(1500) == Kobo(150000)`, `Kobo(150000).naira() == 1500`, and `Kobo(20050).naira() == 200`.
+
+**Done when** prices are stored in kobo, `Dish` and `Order` are domain types with no serde derives, every checked query compiles against `price_kobo`/`total_kobo`, and `cargo test` passes.
+
+## Before moving on
+<!-- bite: 4800c3a4-8529-4530-b153-306cbed815bf -->
+
+Mama Put can now change its money without changing its API: kobo is stored as a type, the domain types speak for the code alone, and the compiler stands guard over every column rename.
+
+But nothing sends the new shape yet. v1 and v2 need wire types, one set of handlers to serve both, and a way to retire v1 without stranding the phones still on it.
+
+**Next:** [[backend/frameworks/axum/03-designing-the-api-properly/021-versioning-2|Versioning 2: One Set of Handlers, Two Shapes]]. One set of handlers, generic over a version trait — the compiler makes one checked copy per version.
+
+## Related
+<!-- bite: 219e8719-daca-447c-b94a-85dcf3a244c5 -->
+
+- [[backend/frameworks/axum/03-designing-the-api-properly/019-indexes-and-query-plans-2|Previous: Indexes and Query Plans 2]]
+- [[backend/frameworks/express/03-designing-the-api-properly/020-versioning-1|The same lesson in Express]] — presenters turning one dish into two shapes
+- [[languages/03-rust/09-traits|Traits]] — associated types, which part 2 builds the version trait from
 
 ## About this lesson
-<!-- bite: d8e14588-a7bb-4959-a535-8b57dce04c65 -->
+<!-- bite: 7ed44244-31ff-4c06-9d66-86f968bcef47 -->
 
-Part 1 of 2 of the old lesson *Versioning*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/axum/03-designing-the-api-properly/021-versioning-2|Versioning 2: Running Two Versions and Retiring One]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, "What API versioning is" bite, outcomes trimmed to part 1, stale "lesson N" mentions now named links, its own Rust list, project tree, mistakes, tagged quiz and practice split from part 2, picture) without running the code again.
+- **Level:** Advanced. Lesson 20, part 1 of 2 on versioning, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later, Axum 0.8 and sqlx 0.9. Covers safe and breaking changes, the four ways to name a version (and dated versions), domain types separated from per-version wire types, a `Kobo` newtype with `#[sqlx(transparent)]`, a migration to kobo that the checked queries flag, and `deny_unknown_fields` making one safe change unsafe for us.
+- **Written:** split from the old lesson *Versioning* on 2026-12-10 into 2 parts; this is part 1. Brought to the standard on 2026-12-12.

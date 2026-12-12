@@ -1,0 +1,57 @@
+<svg role="img" width="543pt" height="345pt"
+ viewBox="0.00 0.00 543.00 345.00" xmlns="http://www.w3.org/2000/svg">
+<title>Adding orders_created_id_idx at lunchtime: a plain CREATE INDEX locks orders against writes for the whole build, so three orders placed during it wait until it finishes; CREATE INDEX CONCURRENTLY reads the table, reads again for the rows written meanwhile, waits for older transactions, and marks the index valid, while the same three orders go straight in</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 327.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-327.08 524.98,-327.08 524.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M242.85,-309.08C242.85,-309.08 12,-309.08 12,-309.08 6,-309.08 0,-303.08 0,-297.08 0,-297.08 0,-284 0,-284 0,-278 6,-272 12,-272 12,-272 242.85,-272 242.85,-272 248.85,-272 254.85,-278 254.85,-284 254.85,-284 254.85,-297.08 254.85,-297.08 254.85,-303.08 248.85,-309.08 242.85,-309.08"/>
+<text xml:space="preserve" text-anchor="middle" x="127.43" y="-291.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">plain CREATE INDEX</text>
+<text xml:space="preserve" text-anchor="middle" x="127.43" y="-278.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">locks orders: reads and waits, no writes</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M164.48,-240C164.48,-240 90.38,-240 90.38,-240 84.38,-240 78.38,-234 78.38,-228 78.38,-228 78.38,-216 78.38,-216 78.38,-210 84.38,-204 90.38,-204 90.38,-204 164.48,-204 164.48,-204 170.48,-204 176.48,-210 176.48,-216 176.48,-216 176.48,-228 176.48,-228 176.48,-234 170.48,-240 164.48,-240"/>
+<text xml:space="preserve" text-anchor="middle" x="127.43" y="-216.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order 1 waits</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M127.43,-271.36C127.43,-264.69 127.43,-257 127.43,-249.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="130.23,-249.76 127.43,-241.76 124.63,-249.76 130.23,-249.76"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M164.48,-172C164.48,-172 90.38,-172 90.38,-172 84.38,-172 78.38,-166 78.38,-160 78.38,-160 78.38,-148 78.38,-148 78.38,-142 84.38,-136 90.38,-136 90.38,-136 164.48,-136 164.48,-136 170.48,-136 176.48,-142 176.48,-148 176.48,-148 176.48,-160 176.48,-160 176.48,-166 170.48,-172 164.48,-172"/>
+<text xml:space="preserve" text-anchor="middle" x="127.43" y="-148.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order 2 waits</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M127.43,-203.66C127.43,-196.89 127.43,-188.98 127.43,-181.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="130.23,-181.97 127.43,-173.97 124.63,-181.97 130.23,-181.97"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M164.48,-104C164.48,-104 90.38,-104 90.38,-104 84.38,-104 78.38,-98 78.38,-92 78.38,-92 78.38,-80 78.38,-80 78.38,-74 84.38,-68 90.38,-68 90.38,-68 164.48,-68 164.48,-68 170.48,-68 176.48,-74 176.48,-80 176.48,-80 176.48,-92 176.48,-92 176.48,-98 170.48,-104 164.48,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="127.43" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order 3 waits</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M127.43,-135.66C127.43,-128.89 127.43,-120.98 127.43,-113.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="130.23,-113.97 127.43,-105.97 124.63,-113.97 130.23,-113.97"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M238.35,-36C238.35,-36 16.5,-36 16.5,-36 10.5,-36 4.5,-30 4.5,-24 4.5,-24 4.5,-12 4.5,-12 4.5,-6 10.5,0 16.5,0 16.5,0 238.35,0 238.35,0 244.35,0 250.35,-6 250.35,-12 250.35,-12 250.35,-24 250.35,-24 250.35,-30 244.35,-36 238.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="127.43" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">index built; the three orders go in, late</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M127.43,-67.66C127.43,-60.89 127.43,-52.98 127.43,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="130.23,-45.97 127.43,-37.97 124.63,-45.97 130.23,-45.97"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M494.98,-309.08C494.98,-309.08 291.88,-309.08 291.88,-309.08 285.88,-309.08 279.88,-303.08 279.88,-297.08 279.88,-297.08 279.88,-284 279.88,-284 279.88,-278 285.88,-272 291.88,-272 291.88,-272 494.98,-272 494.98,-272 500.98,-272 506.98,-278 506.98,-284 506.98,-284 506.98,-297.08 506.98,-297.08 506.98,-303.08 500.98,-309.08 494.98,-309.08"/>
+<text xml:space="preserve" text-anchor="middle" x="393.43" y="-291.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CREATE INDEX CONCURRENTLY</text>
+<text xml:space="preserve" text-anchor="middle" x="393.43" y="-278.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders keep arriving throughout</text>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M472.48,-240C472.48,-240 314.38,-240 314.38,-240 308.38,-240 302.38,-234 302.38,-228 302.38,-228 302.38,-216 302.38,-216 302.38,-210 308.38,-204 314.38,-204 314.38,-204 472.48,-204 472.48,-204 478.48,-204 484.48,-210 484.48,-216 484.48,-216 484.48,-228 484.48,-228 484.48,-234 478.48,-240 472.48,-240"/>
+<text xml:space="preserve" text-anchor="middle" x="393.43" y="-216.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders 1, 2, 3 go straight in</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M393.43,-271.36C393.43,-264.69 393.43,-257 393.43,-249.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="396.23,-249.76 393.43,-241.76 390.63,-249.76 396.23,-249.76"/>
+</g>
+</g>
+</svg>

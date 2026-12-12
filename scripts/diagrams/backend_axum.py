@@ -725,6 +725,221 @@ def cursor_skip():
       p1 -> shift -> off; shift -> cur;''', rankdir='TB')
 
 
+# ---------------------------------------------------------------- 018 indexes 1
+
+def seed_statuses(n=500000):
+    return [g for g in range(1, n + 1) if g % 1000 == 0]
+
+
+def kitchen_plan():
+    pending = seed_statuses()
+    assert len(pending) == 500
+    assert 500000 - len(pending) == 499500     # rows removed by the filter
+    graph('kitchen-plan', 'The kitchen pending page over 500,000 orders: with orders_status_id_idx, an Index Scan '
+          'reads 21 entries from the start of the pending section and the Limit takes them, no sort needed; '
+          'without it, a Seq Scan reads all 500,000 rows, throws away 499,500, a Sort waits for all 500 pending '
+          'orders, and the Limit takes 21', f'''
+      wi [label="with the index\\nIndex Scan using orders_status_id_idx\\nreads 21 entries, already in id order", fillcolor="{FILL['ok']}"];
+      wo1 [label="without it\\nSeq Scan on orders reads 500,000 rows", fillcolor="{FILL['bad']}"];
+      wo2 [label="Filter keeps 500 pending, throws away 499,500\\nSort by id takes all 500 before Limit can stop"];
+      wo3 [label="Limit takes 21"];
+      wi -> lim [label="Limit 21"];
+      lim [label="Limit 21", fillcolor="{FILL['client']}"];
+      wo1 -> wo2 -> wo3;''', rankdir='TB')
+
+
+def index_order():
+    # (status, id) sorts by status first: three sections, each in id order.
+    rows = [(s, i) for i, s in zip(range(1, 61), ['collected'] * 30 + ['pending'] * 20 + ['ready'] * 10)]
+    by_index = sorted(rows)
+    assert [s for s, _ in by_index] == sorted(s for s, _ in rows)
+    graph('index-order', 'An index on (status, id) holds three sections, collected, pending and ready, each in id '
+          'order: "pending, oldest first" reads 21 entries from the start of one section, but "any status, by time" '
+          'fits no section and not the (id) primary key either, so Postgres reads all 500,000 rows and sorts; an '
+          'index on (created_at, id) is one list in time order, so it reads 21', f'''
+      sec [label="(status, id): collected | pending | ready\\neach section in id order", fillcolor="{FILL['client']}"];
+      pend [label="status = pending, by id\\nreads 21 from one section start", fillcolor="{FILL['ok']}"];
+      anyv [label="any status, by created_at, id\\nno section and no (id) key is in time order\\nreads 500,000 and sorts", fillcolor="{FILL['bad']}"];
+      newidx [label="new index (created_at, id)\\none list in time order: reads 21", fillcolor="{FILL['ok']}"];
+      sec -> pend; sec -> anyv -> newidx;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 019 indexes 2
+
+def concurrently():
+    waiting = [1, 2, 3]                      # orders placed during a plain build
+    inserted_now = [1, 2, 3]                 # the same orders during a concurrent build
+    assert waiting == inserted_now           # same orders; only the waiting differs
+    graph('concurrently', 'Adding orders_created_id_idx at lunchtime: a plain CREATE INDEX locks orders against '
+          'writes for the whole build, so three orders placed during it wait until it finishes; CREATE INDEX '
+          'CONCURRENTLY reads the table, reads again for the rows written meanwhile, waits for older transactions, '
+          'and marks the index valid, while the same three orders go straight in', f'''
+      plain [label="plain CREATE INDEX\\nlocks orders: reads and waits, no writes", fillcolor="{FILL['bad']}"];
+      w1 [label="order 1 waits"];
+      w2 [label="order 2 waits"];
+      w3 [label="order 3 waits"];
+      done1 [label="index built; the three orders go in, late"];
+      conc [label="CREATE INDEX CONCURRENTLY\\norders keep arriving throughout", fillcolor="{FILL['ok']}"];
+      o [label="orders 1, 2, 3 go straight in"];
+      plain -> w1 -> w2 -> w3 -> done1;
+      conc -> o;''', rankdir='TB')
+
+
+ORDERS_INDEXES = ['orders_pkey (id)', 'orders_dish_id_idx (dish_id)',
+                  'orders_status_id_idx (status, id)', 'orders_created_id_idx (created_at, id)']
+
+
+def index_cost():
+    writes = 1 + len(ORDERS_INDEXES)
+    assert writes == 5                       # the row plus one entry per index
+    assert len(ORDERS_INDEXES) == 4
+    graph('index-cost', 'Placing one order writes the row to the orders table and one entry to each of its four '
+          'indexes, the primary key, dish_id, (status, id) and (created_at, id): five writes; on the 50-dish menu, '
+          'dishes_name_trgm_idx has been used 0 times, because reading the menu table beats reading the index and '
+          'then the table', f'''
+      row [label="one order: the row in orders\\n+ 1 entry in each index = 5 writes", fillcolor="{FILL['client']}"];
+      i1 [label="orders_pkey (id)"];
+      i2 [label="orders_dish_id_idx (dish_id)"];
+      i3 [label="orders_status_id_idx (status, id)"];
+      i4 [label="orders_created_id_idx (created_at, id)"];
+      unused [label="dishes_name_trgm_idx: used 0 times\\n50 dishes fit in a page or two", fillcolor="{FILL['bad']}"];
+      row -> i1; row -> i2; row -> i3; row -> i4;''', rankdir='TB')
+
+
+def trigrams_of(word):
+    padded = '  ' + word + ' '
+    return {padded[i:i + 3] for i in range(len(padded) - 2)}
+
+
+def trigram():
+    egusi = trigrams_of('egusi')
+    assert egusi == {'  e', ' eg', 'egu', 'gus', 'usi', 'si '}, egusi
+    name_words = 'pounded yam and egusi'.split()
+    name_tris = set().union(*(trigrams_of(w) for w in name_words))
+    pattern_tris = {'egu', 'gus', 'usi'}                    # the search pattern's own trigrams
+    assert pattern_tris <= name_tris
+    assert 'egusi' in 'pounded yam and egusi'
+    fake = 'begun gust usin'                                # all three pattern trigrams, no "egusi"
+    fake_tris = set().union(*(trigrams_of(w) for w in fake.split()))
+    assert pattern_tris <= fake_tris and 'egusi' not in fake
+    graph('trigram', 'The pattern %egusi% gives the trigrams egu, gus and usi; the dish name Pounded yam and egusi '
+          'gives, for the word egusi, the trigrams " e", "eg", egu, gus, usi, "si "; the index finds the names '
+          'holding all three of the pattern trigrams, and each candidate is rechecked against the real pattern '
+          'before it is returned (begun gust usin holds all three but is not egusi)', f'''
+      pat [label="pattern %egusi%\\nlooks up: egu, gus, usi", fillcolor="{FILL['client']}"];
+      hit [label="Pounded yam and egusi\\nhas all three, and the recheck passes", fillcolor="{FILL['ok']}"];
+      fake [label="begun gust usin\\nhas all three, the recheck refuses it", fillcolor="{FILL['bad']}"];
+      out [label="returned only after the recheck"];
+      pat -> hit -> out; pat -> fake -> out;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 020 versioning 1
+
+def version_trait():
+    forms = {'V1': ('/v1', 'priceNaira', 'DishV1'), 'V2': ('/v2', 'price', 'DishV2')}
+    handlers = ['get_one', 'add', 'list']
+    copies = [f'{h}::<{v}>' for v in forms for h in handlers]
+    assert len(copies) == 2 * len(handlers) == 6
+    assert forms['V1'][1] != forms['V2'][1]          # priceNaira vs price
+    graph('version-trait', 'The MenuVersion trait as a form: V1 fills in PREFIX /v1, PRICE priceNaira and '
+          'Dish = DishV1; V2 fills in /v2, price and Dish = DishV2; each handler is generic over the trait, so '
+          'the compiler checks one copy per version (get_one::<V1>, get_one::<V2>, ...), and every copy calls '
+          'the one shared MenuService', f'''
+      form [label="trait MenuVersion\\nPREFIX, PRICE, type Dish / NewDish / DishChanges", fillcolor="{FILL['client']}"];
+      v1 [label="V1 fills it in\\n/v1, priceNaira, DishV1", fillcolor="{{FILL['ok']}}"];
+      v2 [label="V2 fills it in\\n/v2, price, DishV2", fillcolor="{{FILL['ok']}}"];
+      copies [label="handlers generic over V\\none checked copy per version"];
+      svc [label="one MenuService, one store\\nthe service never knows which version called", fillcolor="{FILL['client']}"];
+      form -> v1; form -> v2; v1 -> copies; v2 -> copies; copies -> svc;''', rankdir='TB')
+
+
+def presenters():
+    kobo_jollof = 150000                     # ₦1,500 in kobo
+    assert kobo_jollof == 1500 * 100
+    assert kobo_jollof // 100 == 1500        # v1 shows whole naira
+    assert 20050 // 100 == 200               # ₦200.50 shows as 200 in v1
+    graph('presenters', 'One domain Dish, price Kobo(150000), shown two ways: v1 sends priceNaira 1500 (whole '
+          'naira, kobo divided by 100), v2 sends price as amount 150000 with currency NGN; the domain type never '
+          'carries either shape, and v1 cannot show 20050 kobo except as 200', f'''
+      dish [label="domain Dish\\nprice: Kobo(150000), no Serialize", fillcolor="{FILL['client']}"];
+      v1 [label="DishV1\\npriceNaira: 1500", fillcolor="{FILL['ok']}"];
+      v2 [label="DishV2\\nprice: amount 150000, currency NGN", fillcolor="{FILL['ok']}"];
+      dish -> v1; dish -> v2;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 021 versioning 2
+
+DOCUMENTED_OPS = [('GET', '/v2/menu'), ('GET', '/v2/menu/{id}'), ('POST', '/v2/menu'),
+                  ('PATCH', '/v2/menu/{id}'), ('DELETE', '/v2/menu/{id}'), ('POST', '/v2/orders'),
+                  ('GET', '/v2/orders'), ('GET', '/v2/orders/{id}'), ('PATCH', '/v2/orders/{id}/status')]
+
+
+def version_routers():
+    assert len(DOCUMENTED_OPS) == 9
+    graph('version-routers', 'One set of handlers, one service, one database: each handler is generic over a '
+          'version trait, so serving v1 makes one copy with v1 wire types and v2 another with v2 wire types; '
+          'the v1 router is nested under /v1 and also merged at the old unversioned paths, the v2 router under '
+          '/v2, and only v1 carries the deprecation layer that later answers 410', f'''
+      svc [label="MenuService, orders service, store, database\\nshared by both versions", fillcolor="{FILL['client']}"];
+      trait [label="MenuVersion / OrderVersion\\nV1 and V2 fill in their wire types"];
+      v1 [label="v1 router\\n/v1/... and the old /menu, /orders\\n+ deprecation layer", fillcolor="{FILL['ok']}"];
+      v2 [label="v2 router\\n/v2/...\\nprice as amount and currency", fillcolor="{FILL['ok']}"];
+      svc -> trait -> v1; trait -> svc; svc -> v2;''', rankdir='TB')
+
+
+def sunset():
+    from datetime import datetime, timezone
+    deprecated = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    sunset_at = datetime(2027, 6, 1, tzinfo=timezone.utc)
+    assert int(deprecated.timestamp()) == 1796083200
+    assert sunset_at.strftime('%a, %d %b %Y') == 'Tue, 01 Jun 2027'
+    assert (sunset_at - deprecated).days == 182
+    graph('sunset', 'Retiring v1: deprecated 1 December 2026 (Deprecation: @1796083200), every v1 answer carries '
+          'Deprecation, Sunset and Link headers naming the guide; 182 days later, on 1 June 2027, the sunset '
+          'passes and the same routes answer 410 Gone, while v2 answers as usual', f'''
+      dep [label="1 Dec 2026: v1 deprecated\\nDeprecation: @1796083200 on every answer", fillcolor="{FILL['client']}"];
+      warn [label="heads-up headers: Sunset Tue, 01 Jun 2027\\nLink to the moving-to-v2 guide\\nwho still calls v1 is counted"];
+      gone [label="1 Jun 2027: the sunset\\nv1 answers 410 Gone with the guide link", fillcolor="{FILL['bad']}"];
+      v2ok [label="v2 throughout: no deprecation headers", fillcolor="{FILL['ok']}"];
+      dep -> warn -> gone; dep -> v2ok;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 022 api docs 1
+
+def utoipa_schemas():
+    fields = ['id', 'name', 'price', 'available', 'special', 'portionsLeft']   # DishV2, camelCase
+    assert 'portionsLeft' in fields and 'portions_left' not in fields
+    schema_range = (1, 100_000_000)            # #[schema(minimum, maximum)] on Amount.amount
+    validator_range = (1, 100_000_000)         # #[validate(range(...))] on the same field
+    assert schema_range == validator_range     # written twice; the lesson keeps them agreeing
+    graph('utoipa-schemas', 'utoipa derives the schema from the real wire type: serde rename_all camelCase makes '
+          'portionsLeft, Amount becomes a schema of its own, and limits are written twice, once for validator to '
+          'enforce and once for the schema to tell, here agreeing at 1 to 100000000 kobo', f'''
+      ty [label="DishV2 (the real wire type)\\n#[derive(Serialize, ToSchema)], rename_all camelCase", fillcolor="{FILL['client']}"];
+      sch [label="JSON Schema\\nportionsLeft, price -> Amount schema", fillcolor="{FILL['ok']}"];
+      lim1 [label="validator: 1 to 100,000,000 kobo\\nthe door enforces it"];
+      lim2 [label="#[schema]: minimum 1, maximum 100000000\\nthe docs tell it"];
+      ty -> sch; lim1 -> lim2;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 023 api docs 2
+
+def openapi_docs():
+    assert len(DOCUMENTED_OPS) == 9
+    ok_codes = {401, 404, 400}                                  # answers that prove a route exists
+    bad_codes = {'route-not-found', 'method-not-allowed'}       # the two that mean the docs lie
+    assert not (ok_codes & {200}) and len(bad_codes) == 2
+    graph('openapi-docs', 'docs.rs describes nine v2 operations on empty functions (the real handlers are '
+          'generic), ApiDoc gathers them with schemas derived from the real types, and the app serves the spec '
+          'at /v2/openapi.json and a Scalar page at /v2/docs; a contract test sends each documented operation '
+          'to the real app and fails only on route-not-found or method-not-allowed', f'''
+      types [label="real v2 wire types\\nToSchema schemas cannot drift", fillcolor="{FILL['client']}"];
+      paths [label="docs.rs: nine #[utoipa::path] descriptions\\non empty functions"];
+      doc [label="ApiDoc::openapi()\\n/v2/openapi.json and /v2/docs", fillcolor="{FILL['ok']}"];
+      test [label="contract test: send all 9 operations\\nfail on route-not-found only"];
+      types -> doc; paths -> doc; doc -> test;''', rankdir='TB')
+
+
 if __name__ == '__main__':
     setup()
     four_layers()
@@ -750,4 +965,15 @@ if __name__ == '__main__':
     deadlock_pic()
     listing_menu()
     cursor_skip()
+    kitchen_plan()
+    index_order()
+    concurrently()
+    index_cost()
+    trigram()
+    presenters()
+    version_trait()
+    version_routers()
+    sunset()
+    utoipa_schemas()
+    openapi_docs()
     print('axum pictures done')

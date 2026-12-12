@@ -177,7 +177,7 @@ error: error returned from database: relation "dishes" does not exist
    | |_________^
 ```
 
-It's the database's own error, at the line of the query. That's the deal sqlx offers: **building needs a database.** On your laptop, that's the container. For CI, where there may not be one, `cargo sqlx prepare` saves every query's checked description into a `.sqlx/` folder you commit, and builds use that instead ([[backend/frameworks/axum/08-production/093-ci-and-deployment-1|CI and Deployment 1]] sets it up).
+It's the database's own error, at the line of the query. That's the deal sqlx offers: **building needs a database.** On your laptop, that's the container. For CI, where there may not be one, `cargo sqlx prepare` saves every query's checked description into a `.sqlx/` folder you commit, and builds use that instead ([[backend/frameworks/axum/08-production/094-ci-and-deployment-1|CI and Deployment 1]] sets it up).
 
 Adding, changing and removing:
 

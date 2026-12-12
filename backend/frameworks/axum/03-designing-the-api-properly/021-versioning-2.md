@@ -2,9 +2,45 @@
 id: 3de2c1c7-c6a4-448c-8762-c994c3ea120a
 ---
 
-# Versioning 2: Running Two Versions and Retiring One
+# Versioning 2: One Set of Handlers, Two Shapes
 
-**This lesson carries on from [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1: Breaking Changes and Presenters]].**
+[[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1]] separated what the app knows from what it sends, and stored money in kobo. Now both shapes have to come from one set of handlers: write the handler code once, and let the compiler check one copy for v1 and one for v2. How does Rust do that?
+
+## Before you start
+<!-- bite: 9e96a9a1-67e1-4abe-bb8c-063e3f6479af -->
+
+You should have:
+
+1. Finished [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1]], so `Dish` and `Order` are domain types with no serde, money is stored in kobo (migration `0006`), and `cargo test` passes.
+2. Traits with associated types fresh — this lesson builds a `MenuVersion` trait out of them. [[languages/03-rust/09-traits|Traits]] is the refresher.
+
+After this lesson you will be able to:
+
+1. Fill in a version trait — associated types, constants and one default method — so each version brings its own wire types and field names.
+2. Write handlers once, generic over the trait, and have the compiler make one checked copy per version.
+3. Validate nested JSON and report its fields as `price.amount`.
+4. Give orders the same treatment with a smaller trait, one type implementing two traits.
+
+## What a version trait is
+<!-- bite: 9e368826-5d53-4bbc-8590-5e88b84ccaaf -->
+
+**A version trait is a trait whose associated types and constants are one version's shapes: each implementation — `V1`, `V2` — fills in its own wire types, prefix and field names, and generic code written over the trait gets one checked copy per version.**
+
+This is part 2 of 3 on versioning. Here the handlers become generic and both versions' wire types exist. [[backend/frameworks/axum/03-designing-the-api-properly/022-versioning-3|Versioning 3]] nests the two routers so both run side by side, and retires v1.
+
+## Where we stopped
+<!-- bite: 70634395-d805-4b54-99b9-d04d33b8fdf2 -->
+
+[[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1]] split the domain types from the wire, and `Dish` stopped deriving `Serialize`. But the wire types themselves don't exist yet, the handlers still send the domain `Dish` straight out, and every price still has exactly one shape. Step 4 fixes all three at once.
+
+## Terms used in this lesson
+<!-- bite: 1392046c-5a27-49c2-ba7c-d8dc414f564d -->
+
+1. **Version trait**: This is a trait like `MenuVersion` whose associated types and constants are one version's shapes. `V1` and `V2` each implement it, choosing their own types.
+2. **Associated constant**: This is a constant each implementation fixes, like `const PREFIX: &'static str = "/v1";`.
+3. **Turbofish**: This is the `::<V>` spelling that names a generic function's type parameter explicitly, as in `get(get_one::<V>)`.
+4. **`PhantomData<V>`**: This is a zero-size field that lets a struct mention a type it doesn't store, so `ListParams<V>` can use `V` in its validation rules.
+5. **Nested validation**: This is `#[validate(nested)]`, which runs a field's own type's rules too — `Amount`'s range rules run inside `NewDishV2` — and reports their errors nested under the field's name.
 
 ## Step 4: one set of handlers, two versions
 <!-- bite: 53aeb4e3-7e02-4493-bbff-2ab540ef3c45 -->
@@ -124,7 +160,7 @@ impl From<Dish> for DishV1 {
 }
 ```
 
-and `NewDishV1` is lesson 6's `NewDish`, moved here, with a `From` that turns `price_naira` into `Kobo::from_naira(...)`. v2's carry an `Amount`:
+and `NewDishV1` is [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input Validation 1]]'s `NewDish`, moved here, with a `From` that turns `price_naira` into `Kobo::from_naira(...)`. v2's carry an `Amount`:
 
 ```rust
 #[derive(Serialize)]
@@ -206,11 +242,11 @@ where
 }
 ```
 
-**`get_one::<V>`** is the turbofish from lesson 6: "the `get_one` for this `V`". The compiler makes a separate copy of each handler for `V1` and for `V2`, each with its own types, checked separately. There's no `match version` anywhere, and no way to send a v2 dish from a v1 route: the types wouldn't line up. (`remove` has no `V`: it sends nothing back but a 204, so it's the same in every version.)
+**`get_one::<V>`** is the turbofish from [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input Validation 1]]: "the `get_one` for this `V`". The compiler makes a separate copy of each handler for `V1` and for `V2`, each with its own types, checked separately. There's no `match version` anywhere, and no way to send a v2 dish from a v1 route: the types wouldn't line up. (`remove` has no `V`: it sends nothing back but a 204, so it's the same in every version.)
 
 ### The list, per version
 
-Lesson 9's `ListParams` becomes generic too, so `sort` and `fields` accept each version's own names:
+[[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]]'s `ListParams` becomes generic too, so `sort` and `fields` accept each version's own names:
 
 ```rust
 /// `GET /menu`'s query string, in this version's own words.
@@ -273,7 +309,7 @@ impl OrderVersion for crate::menu::V2 {
 
 Send v2 a price of 0 kobo, and the answer is a 400 `invalid-fields`... with no `errors` list at all. The client is told something is wrong, and not what.
 
-Here's why. Lesson 7's `From<ValidationErrors>` read `errors.field_errors()`, which gives the errors of *this* struct's own fields. But `price.amount` belongs to the nested `Amount`, and validator reports it as a whole struct of errors under `price`. `field_errors()` skips those. Nothing nested existed until now, so nobody noticed.
+Here's why. [[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors 1]]'s `From<ValidationErrors>` read `errors.field_errors()`, which gives the errors of *this* struct's own fields. But `price.amount` belongs to the nested `Amount`, and validator reports it as a whole struct of errors under `price`. `field_errors()` skips those. Nothing nested existed until now, so nobody noticed.
 
 The fix walks the errors all the way down, in `src/http/extract.rs`:
 
@@ -300,7 +336,7 @@ fn collect_fields(errors: &ValidationErrors, prefix: &str, out: &mut Vec<FieldEr
 
 and `From<ValidationErrors>` starts with `let mut fields = Vec::new(); collect_fields(&errors, "", &mut fields);`, then sorts as before.
 
-1. **`ValidationErrorsKind`** has three variants: errors on a plain field, a nested struct's errors, or a list's errors by position. The `match` must handle all three, so lists (lesson 17's basket of several dishes) are covered before they exist.
+1. **`ValidationErrorsKind`** has three variants: errors on a plain field, a nested struct's errors, or a list's errors by position. The `match` must handle all three, so a list of nested things is covered before one exists.
 2. **It calls itself** for nested structs and lists: a **recursive** function. Each level adds its name to the `prefix`, so `price` then `amount` becomes `price.amount`.
 
 Now a v2 dish with no name and a price of 0:
@@ -310,314 +346,133 @@ Now a v2 dish with no name and a price of 0:
           {"field":"price.amount","message":"must be from 1 kobo to ₦1,000,000"}]
 ```
 
-## Step 6: both versions in one app
-<!-- bite: 1abb399d-3bfb-4e93-bec1-a43d740b4a2f -->
+## Seeing the trait filled in two ways
+<!-- bite: cffd1831-d6ee-4c1b-a019-8d1caa615405 -->
 
-In `src/lib.rs`'s `app`:
+The form, the two versions filling it in, and the copies the compiler checks.
 
-```rust
-    let key = &state.staff_key;
-    let v1 = Router::new()
-        .merge(menu::router::<_, menu::V1>(key.clone()))
-        .merge(orders::router::<_, menu::V1>(key.clone()))
-        .layer(middleware::from_fn_with_state(state.v1.clone(), http::deprecated));
-    let v2 = Router::new()
-        .merge(menu::router::<_, menu::V2>(key.clone()))
-        .merge(orders::router::<_, menu::V2>(key.clone()));
-
-    Router::new()
-        .route("/", get(|| async { "Mama Put is open!" }))
-        .nest("/v1", v1.clone())
-        .merge(v1) // the old paths with no version, /menu and /orders, are v1 too
-        .nest("/v2", v2)
-        .fallback(http::route_not_found)
-        .method_not_allowed_fallback(http::method_not_allowed)
-        .with_state(state)
-        .layer(layers)
-```
-
-1. **`menu::router::<_, menu::V1>(...)`**: the `_` lets the compiler work out the state type (it's `AppState`, from `with_state` below); `menu::V1` picks the version.
-2. **`v1` gets a layer of its own**, the deprecation middleware (step 7), so every v1 route carries it and no v2 route does.
-3. **`.nest("/v1", v1.clone())`** puts every v1 route under `/v1`: `/menu/{id}` becomes `/v1/menu/{id}`.
-4. **`.merge(v1)` as well.** Clients from before this lesson call `/menu` and `/orders`, with no version. Those *are* v1, so the same v1 router is merged in at the root too. A route clients use is a promise; you don't break it because you've started numbering versions. (A `Router` is cheap to clone: its routes are shared, not copied.)
-
-From a run of this lesson's code:
-
-```bash
-curl -s localhost:8080/v1/menu/2
-# {"data":{"id":2,"name":"Beans and plantain","priceNaira":1200,"available":true,"special":false,"portionsLeft":22}}
-curl -s localhost:8080/v2/menu/2
-# {"data":{"id":2,"name":"Beans and plantain","price":{"amount":120000,"currency":"NGN"},"available":true,...}}
-curl -s localhost:8080/menu/2
-# the v1 answer: the old path still works
-
-curl -s -X POST localhost:8080/v2/menu -H 'x-staff-key: sekret' -H 'content-type: application/json' \
-  -d '{"name":"Puff puff","price":{"amount":20050,"currency":"NGN"},"portionsLeft":60}'
-# 201 {"data":{"id":7,"name":"Puff puff","price":{"amount":20050,"currency":"NGN"},...}}
-curl -s localhost:8080/v1/menu/7
-# {"data":{"id":7,"name":"Puff puff","priceNaira":200,...}}
-```
-
-That last one is worth noticing. v1 can only show whole naira, so ₦200.50 shows as 200. That's v1's honest limit, and a good reason for its clients to move. A unit test in `versions.rs` pins it down:
-
-```rust
-    #[test]
-    fn v1_can_only_show_whole_naira() {
-        let dish = Dish {
-            id: 1,
-            name: "Puff puff".into(),
-            price: Kobo(20050),
-            available: true,
-            special: false,
-            portions_left: 60,
-        };
-        assert_eq!(DishV1::from(dish.clone()).price_naira, 200);
-        assert_eq!(DishV2::from(dish).price.amount, 20050);
-    }
-```
-
-The lists speak each version's language:
-
-```bash
-curl -s 'localhost:8080/v2/menu?sort=-price&fields=name,price&limit=2&maxPrice=200000'
-# {"data":[{"id":1,"name":"Jollof rice","price":{"amount":150000,"currency":"NGN"}},...],"meta":{...}}
-curl -s 'localhost:8080/v2/menu?sort=priceNaira'
-# 400 ..."errors":[{"field":"sort","message":"each name must be one of: id, name, price, available, special, portionsLeft"}]
-curl -s 'localhost:8080/v1/menu?sort=-priceNaira&fields=name,priceNaira&limit=2&maxPrice=2000'
-# {"data":[{"id":1,"name":"Jollof rice","priceNaira":1500},{"id":2,"name":"Beans and plantain","priceNaira":1200}],...}
-```
-
-`maxPrice=200000` on v2 and `maxPrice=2000` on v1 are the same ₦2,000.
-
-### The header way, in a sentence
-
-To choose the version from an `Api-Version` header instead of the path, you'd keep the two routers exactly as they are, and put a small middleware in front that reads the header and sends the request to one or the other (practice 4). Two things to get right if you do: send **`Vary: Api-Version`**, so caches know the answer depends on that header, and default to **the oldest supported version** when there's none, so clients that never heard of versioning keep getting what they always got. With path versioning, you need neither: the URLs differ. That's one of the quiet reasons it's popular.
-
-## Step 7: deprecating v1
-<!-- bite: 79200e39-9665-4fd1-bdae-e1a1af09bbe3 -->
-
-A version you never retire is a version you maintain forever. Retiring one well is four things.
-
-**1. Tell clients, in every response.** Two standard headers do it. `Deprecation` (RFC 9745) says when the version was deprecated, as `@` and a Unix time. `Sunset` (RFC 8594) says when it stops working, as an HTTP date. A `Link` points to the migration guide. `src/http/deprecation.rs`:
-
-```rust
-/// When a version was deprecated, when it stops, and where to read about moving on.
-#[derive(Clone)]
-pub struct Deprecation {
-    pub version: &'static str,
-    pub deprecated_at: Timestamp,
-    pub sunset_at: Timestamp,
-    pub guide: &'static str,
-    pub clock: Clock,
-}
-
-/// Wraps a whole version. Before the sunset: answers as usual, with headers saying it's going.
-/// After: 410 Gone, saying where to go instead.
-pub async fn deprecated(State(policy): State<Deprecation>, req: Request, next: Next) -> Response {
-    if policy.clock.now() >= policy.sunset_at {
-        let detail = format!(
-            "API {} stopped working on {}. See {}",
-            policy.version,
-            policy.sunset_at.strftime("%-d %B %Y"),
-            policy.guide
-        );
-        return ApiError::new(StatusCode::GONE, "version-retired", "This API version has been retired", detail)
-            .into_response();
-    }
-
-    // Who's still on it? This line becomes a metric in lesson 37.
-    let client = req.headers().get(header::USER_AGENT).and_then(|v| v.to_str().ok()).unwrap_or("").to_owned();
-    // Inside `nest("/v1", ...)` the path has lost its `/v1`; the original is kept for us.
-    let path = req.extensions().get::<OriginalUri>().map_or(req.uri().path(), |uri| uri.path()).to_owned();
-    tracing::info!(version = policy.version, path, client, "deprecated version used");
-
-    let mut response = next.run(req).await;
-    let headers = response.headers_mut();
-    let deprecation = format!("@{}", policy.deprecated_at.as_second());
-    let sunset = policy.sunset_at.strftime("%a, %d %b %Y %H:%M:%S GMT").to_string();
-    let link = format!("<{}>; rel=\"deprecation\"", policy.guide);
-    for (name, value) in [("deprecation", deprecation), ("sunset", sunset), ("link", link)] {
-        headers.insert(name, HeaderValue::from_str(&value).expect("these headers are plain text"));
-    }
-    response
-}
-```
-
-1. **It takes a `Clock`**, for the same reason the orders service does: so a test can check "after the sunset it answers 410" without waiting until June.
-2. **`strftime`** formats a moment as text. `%a, %d %b %Y %H:%M:%S GMT` is the date format HTTP headers use; a `Timestamp` is always formatted in UTC, which is what `GMT` means here. `as_second()` is the Unix time.
-3. **`OriginalUri`**: inside a nested router, Axum strips the prefix, so `req.uri().path()` is `/menu/2` for a call to `/v1/menu/2`. The first run of this lesson's code logged exactly that, and couldn't tell `/v1/menu/2` from the old `/menu/2`. Axum keeps the full URI in the request's extensions as `OriginalUri`; `map_or` falls back to the plain path if it's not there.
-
-The policy is built in `main` and carried in `AppState`, in a new field `v1: http::Deprecation`:
-
-```rust
-    let v1 = Deprecation {
-        version: "v1",
-        deprecated_at: "2026-12-01T00:00:00Z".parse()?,
-        sunset_at: "2027-06-01T00:00:00Z".parse()?,
-        guide: "https://mamaput.example/docs/moving-to-v2",
-        clock: Clock::system(),
-    };
-    let state = AppState { menu, orders, staff_key: StaffKey::from_env()?, v1 };
-```
-
-```bash
-curl -si localhost:8080/v1/menu/1 | grep -iE "^(deprecation|sunset|link)"
-# deprecation: @1796083200
-# sunset: Tue, 01 Jun 2027 00:00:00 GMT
-# link: <https://mamaput.example/docs/moving-to-v2>; rel="deprecation"
-```
-
-and v2's responses have none of them.
-
-**2. Measure who's still on it.** That log line fires for every v1 request, with the client's user agent:
-
-```text
-INFO request{method=GET path="/v1/menu/2" ...}: mama_put::http::deprecation: deprecated version used version="v1" path="/v1/menu/2" client="curl/8.18.0"
-```
-
-In lesson 37 it becomes a proper metric, "v1 requests per day". You switch v1 off when that number is near zero, not just because the calendar says so.
-
-**3. Tell people directly.** Headers are for programs. Humans need an email, a changelog entry, a note in the docs. If the phone app is yours, ship an update that moves to v2 *before* the sunset.
-
-**4. Switch it off kindly.** From the sunset, the middleware answers **410 Gone** with a problem saying what happened and where to go. A clear 410 is far better than a confusing 404 or, worse, quietly sending v2 data to a v1 client. Two tests check both sides of the date, at the bottom of `deprecation.rs`:
-
-```rust
-    async fn ask_at(now: &str) -> Response {
-        let app = Router::new()
-            .route("/menu", get(|| async { "the menu" }))
-            .layer(middleware::from_fn_with_state(policy_at(now), deprecated));
-        app.oneshot(Request::get("/menu").body(Body::empty()).unwrap()).await.unwrap()
-    }
-
-    #[tokio::test]
-    async fn before_the_sunset_it_works_and_warns() {
-        let response = ask_at("2027-01-15T12:00:00Z").await;
-        assert_eq!(response.status(), StatusCode::OK);
-        assert_eq!(response.headers()["sunset"], "Tue, 01 Jun 2027 00:00:00 GMT");
-    }
-
-    #[tokio::test]
-    async fn from_the_sunset_it_is_gone() {
-        let response = ask_at("2027-06-01T00:00:00Z").await;
-        assert_eq!(response.status(), StatusCode::GONE);
-    }
-```
-
-(`policy_at(now)` builds v1's policy with `Clock::fixed` stopped at `now`.) **`oneshot`** sends one request through a router and gives back the response, with no network and no port: a `Router` is a Tower `Service`, and `tower::ServiceExt::oneshot` calls it once. It needs tower's `util` feature: `cargo add tower --features util`. Lesson 16 builds the whole test suite on it.
-
-`cargo test` now runs 11: the database tests from lesson 8, the unit tests, and these two.
+![The MenuVersion trait as a form each version fills in: V1 chooses PREFIX /v1, PRICE priceNaira and Dish = DishV1; V2 chooses /v2, price and Dish = DishV2; each handler is generic over the trait (get_one::<V1>, get_one::<V2>, ...) so the compiler checks one copy per version, and every copy calls the one shared MenuService, which never knows which version asked](../../../images/ax-version-trait.svg)
 
 ## The Rust in this lesson
-<!-- bite: 60c2cc0a-35be-4de6-862e-7fca1ecc8356 -->
+<!-- bite: 2d6949b6-c6a9-4eef-9da4-8e4f3458c697 -->
 
-1. **Domain types and wire types**, connected with `From` both ways, and `.into()`.
-2. **A newtype for money, `struct Kobo(pub i64)`**, with **`#[sqlx(transparent)]`** to store it as what's inside.
-3. **Traits with associated types, `type Dish: Serialize + From<Dish> + Send;`**: each implementation chooses its own type, with bounds.
-4. **Associated constants, `const PREFIX: &'static str;`**.
-5. **Default methods** in a trait, using `Self::PRICE`.
-6. **Empty structs as type-level names, `pub struct V1;`**, and one type implementing two traits.
-7. **Generic handlers, `async fn get_one<V: MenuVersion>(...)`**, chosen with the turbofish, `get(get_one::<V>)`.
-8. **`PhantomData<V>`**: a zero-size field that lets a struct mention a type it doesn't store.
-9. **`#[validate(nested)]`**, and **`ValidationErrorsKind`**'s three variants.
-10. **A recursive function**, `collect_fields`, building names as it goes down.
-11. **`Router::nest`**, and **`OriginalUri`** for the full path inside a nested router.
-12. **`Timestamp::strftime`, `as_second`, and parsing a `Timestamp` from text with `.parse()?`**.
-13. **`tower::ServiceExt::oneshot`**: one request through a router, in a test.
+1. **Traits with associated types, `type Dish: Serialize + From<Dish> + Send;`**: each implementation chooses its own type, with bounds. (Domain and wire types, and the `Kobo` newtype, are [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1]]'s list.)
+2. **Associated constants, `const PREFIX: &'static str;`**.
+3. **Default methods** in a trait, using `Self::PRICE`.
+4. **Empty structs as type-level names, `pub struct V1;`**, and one type implementing two traits.
+5. **Generic handlers, `async fn get_one<V: MenuVersion>(...)`**, chosen with the turbofish, `get(get_one::<V>)`.
+6. **`PhantomData<V>`**: a zero-size field that lets a struct mention a type it doesn't store.
+7. **`#[validate(nested)]`**, and **`ValidationErrorsKind`**'s three variants.
+8. **A recursive function**, `collect_fields`, building names as it goes down.
 
 ## Your project so far
-<!-- bite: 306ccf3f-5a96-470b-a6e7-e48a80c8bfee -->
+<!-- bite: fab1027a-5d67-4d10-8132-14579578b649 -->
 
 ```text
 mama-put/
-├── Cargo.toml             ← tower + util
-├── migrations/
-│   └── 0004_prices_in_kobo.sql
 └── src/
-    ├── main.rs            ← + the v1 Deprecation policy
-    ├── lib.rs             ← + pub mod money; AppState.v1; /v1 (deprecated, also at the root) and /v2
-    ├── money.rs           ← Kobo, Currency, Amount
     ├── http/
-    │   ├── deprecation.rs ← Deprecation, deprecated (headers, then 410), 2 oneshot tests
     │   └── extract.rs     ← collect_fields: nested and list errors as price.amount, items[0]
     ├── menu/
-    │   ├── model.rs       ← domain only: Dish (price: Kobo), NewDish, DishChanges, DishField::Price
-    │   ├── versions.rs    ← MenuVersion, V1, V2; DishV1/V2, NewDishV1/V2, DishChangesV1/V2; 3 tests
-    │   ├── handlers.rs    ← every handler generic over V; ListParams<V>
-    │   └── store.rs       ← price_kobo AS "price: Kobo"
+    │   ├── versions.rs    ← NEW: MenuVersion, V1, V2; DishV1/V2, NewDishV1/V2, DishChangesV1/V2
+    │   └── handlers.rs    ← every handler generic over V; ListParams<V>
     └── orders/
-        ├── model.rs       ← Order { total: Kobo }; NewOrder and StatusChange shared by both versions
-        ├── versions.rs    ← OrderVersion for V1 and V2; OrderV1, OrderV2
+        ├── versions.rs    ← NEW: OrderVersion for V1 and V2; OrderV1, OrderV2
         └── handlers.rs    ← every handler generic over V
 ```
 
-## Common mistakes
-<!-- bite: 0aaca994-af10-437e-b3f9-f7a7b68a680b -->
+Only the new and changed files are shown. (The routers in `lib.rs` don't nest the versions yet — that's [[backend/frameworks/axum/03-designing-the-api-properly/022-versioning-3|Versioning 3]].)
 
-1. **Changing a field's meaning without changing its name.** `price` in kobo where it used to be naira: nothing errors, and every old client shows prices 100 times too big.
-2. **One struct for the database, the code and the wire.** A rename in Rust renames your public API. Keep domain and wire types apart.
-3. **A `match version` inside handlers.** It grows with every version and every handler. Let the trait's associated types carry the difference.
-4. **Breaking the unversioned paths.** Clients use `/menu`. Keep serving it, as v1.
-5. **Defaulting to the newest version** when a client doesn't say. Every new version then breaks every old client.
-6. **Header versioning without `Vary`.** A cache hands the v2 answer to a v1 client.
-7. **Switching a version off by date alone.** Measure who's still using it.
-8. **A 404 after the sunset.** Say 410 Gone, and where to go.
-9. **Trusting `req.uri()` inside a nested router.** The prefix is gone; use `OriginalUri`.
+## Common mistakes
+<!-- bite: daab9ff4-0424-41a9-a67e-ae7133fb0759 -->
+
+1. **A `match version` inside handlers.** It grows with every version and every handler. Let the trait's associated types carry the difference.
+2. **One pasted handler per version.** Two copies of the same logic drift apart the first time one is fixed and the other isn't. Write it once, generic over the trait.
+3. **Reading only `field_errors()` after touching nested types.** validator puts the nested struct's errors under its field name, so `price.amount` silently vanishes from the answer — the client is told something is wrong, and not what. Walk all three kinds.
+4. **Accepting either version's names everywhere.** `sort=priceNaira` on v2 must be refused with v2's names listed. The custom rules go through `V::field_named`, per version.
+
+(Breaking the unversioned paths, header versioning without `Vary`, and switching a version off by date alone are [[backend/frameworks/axum/03-designing-the-api-properly/022-versioning-3|Versioning 3]]'s mistakes.)
 
 ## Check your understanding
-<!-- bite: 5f22b18d-6d30-4f83-9b84-3338a2efd91d -->
+<!-- bite: 59297a70-9509-482d-b4fb-f19529af5664 -->
 
-1. Which is more dangerous: renaming `priceNaira` to `price`, or keeping the name `priceNaira` and storing kobo in it? Why?
-2. Why does `Dish` no longer derive `Serialize`?
-3. In `MenuVersion`, what does `type NewDish: DeserializeOwned + Validate + Into<NewDish> + Send;` promise, and who chooses the type?
-4. How does `ValidatedJson<V::NewDish>` read `priceNaira` on one route and `price` on another, from the same line of code?
-5. Why does `ListParams<V>` need a `PhantomData<V>` field?
-6. A v2 dish with a price of 0 got a 400 with no `errors`. Why, and what fixed it?
-7. Why is the v1 router both nested under `/v1` and merged at the root?
-8. What does `deprecated` log, and why is that line important for retiring v1?
+Try each one before you open the answer. (The first two questions — which change is more dangerous, and why `Dish` no longer derives `Serialize` — are [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1]]'s quiz now.)
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="a8eef18f" -->
+   In `MenuVersion`, what does `type NewDish: DeserializeOwned + Validate + Into<NewDish> + Send;` promise, and who chooses the type?
 
-1. Keeping the name. A renamed field breaks old clients loudly: the field they read is missing. The same name with a new meaning breaks them silently: they show ₦150,000 jollof and nothing errors.
-2. Because it's the domain type, shaped for the code, and it's never sent as it is. Each version has its own wire type to send. If `Dish` were still `Serialize`, a handler could send it straight out and leak the code's shape into the API.
-3. That whatever type a version picks can be read from JSON into owned data, has validator rules, can be turned into the domain `NewDish`, and can move between threads. Each version chooses its own type in its `impl MenuVersion`: `NewDishV1` for `V1`, `NewDishV2` for `V2`.
-4. The handler is generic: `add::<V1>` and `add::<V2>` are two separate copies made by the compiler. In the first, `V::NewDish` is `NewDishV1`, which reads `priceNaira`; in the second, it's `NewDishV2`, which reads `price`.
-5. Because a struct can't have a type parameter it doesn't use, and nothing else in `ListParams` mentions `V`. The parameter is there so the custom rules can be `known_sort::<V>`. `PhantomData<V>` uses `V` without storing anything, and `#[serde(skip)]` keeps it out of the query.
-6. validator reports a nested struct's errors as a struct of errors under `price`, and lesson 7's code only read `field_errors()`, this struct's own fields, so `price.amount` was skipped. `collect_fields` walks nested structs and lists too, building names like `price.amount`.
-7. Nested under `/v1` for clients that ask for v1 by name, and merged at the root because clients from before versioning call `/menu` and `/orders`, and those are v1. Both go through v1's deprecation layer.
-8. The version, the full path and the client's user agent, for every v1 request. Counting those lines (lesson 37 makes it a metric) tells you who still uses v1, so you can switch it off when almost nobody does, not just when the date comes.
+   <details><summary>Answer</summary>
 
-</details>
+   That whatever type a version picks can be read from JSON into owned data, has validator rules, can be turned into the domain `NewDish`, and can move between threads. Each version chooses its own type in its `impl MenuVersion`: `NewDishV1` for `V1`, `NewDishV2` for `V2`.
+
+   </details>
+
+2. <!-- q: open id="e28e2bb9" -->
+   How does `ValidatedJson<V::NewDish>` read `priceNaira` on one route and `price` on another, from the same line of code?
+
+   <details><summary>Answer</summary>
+
+   The handler is generic: `add::<V1>` and `add::<V2>` are two separate copies made by the compiler. In the first, `V::NewDish` is `NewDishV1`, which reads `priceNaira`; in the second, it's `NewDishV2`, which reads `price`.
+
+   </details>
+
+3. <!-- q: open id="5603f12b" -->
+   Why does `ListParams<V>` need a `PhantomData<V>` field?
+
+   <details><summary>Answer</summary>
+
+   Because a struct can't have a type parameter it doesn't use, and nothing else in `ListParams` mentions `V`. The parameter is there so the custom rules can be `known_sort::<V>`. `PhantomData<V>` uses `V` without storing anything, and `#[serde(skip)]` keeps it out of the query.
+
+   </details>
+
+4. <!-- q: open id="fd6ba456" -->
+   A v2 dish with a price of 0 got a 400 with no `errors`. Why, and what fixed it?
+
+   <details><summary>Answer</summary>
+
+   validator reports a nested struct's errors as a struct of errors under `price`, and [[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors 1]]'s code only read `field_errors()`, this struct's own fields, so `price.amount` was skipped. `collect_fields` walks nested structs and lists too, building names like `price.amount`.
+
+   </details>
+
+5. <!-- q: open id="15afbcf2" -->
+   `field_name` is written once in the trait, yet answers `priceNaira` for V1 and `price` for V2. How?
+
+   <details><summary>Answer</summary>
+
+   The price arm reads `Self::PRICE` — an associated constant each implementation fixes (`"priceNaira"` in `impl MenuVersion for V1`, `"price"` in V2's). It's a default method: one body, and `Self` is whichever version the copy was made for.
+
+   </details>
 
 ## Practice
-<!-- bite: 20d956c1-8687-4f6f-ad3a-37b0755962ed -->
+<!-- bite: 80e20c5d-1ea1-4265-8fb2-6fa8c60b3778 -->
 
-1. Add a `description: Option<String>` to dishes, in **both** versions, without a new version. Which kind of change from step 1 is it, and what does `deny_unknown_fields` mean for clients that send it to an old server?
-2. Write a `#[sqlx::test]` that adds a dish through v2's types at ₦200.50 and reads it back through v1's, checking the 200.
-3. Make the `Deprecation` log line skip the user agent when it's empty, and add `version` to the request's span instead of each line.
-4. Choose the version from an `Api-Version` header instead: a `from_fn` middleware that reads it (default `1`), and calls one of two routers, built from the same `menu::router::<_, V1>` and `::<_, V2>`. Send `Vary: Api-Version`. What's harder to see in the logs now?
-5. Set the sunset to yesterday in `main`, and check every v1 path, including `/menu`, now answers 410 with the guide's link, while v2 is untouched.
+1. Write a `#[sqlx::test]` that adds a dish through v2's types at ₦200.50 and reads it back through v1's, checking the 200.
+2. Test the per-version list rules: `sort=priceNaira` is refused on v2 with a message listing v2's names (`price`, not `priceNaira`), and accepted on v1; `fields=name,price` works on v2 and is refused on v1.
+3. Validate a `NewDishV2` with an empty name and a price of 0 through the same path the handler uses, and assert both errors come back named `name` and `price.amount`. Then break `collect_fields` back to `field_errors()` only, watch the test fail, and put it back.
 
-**Done when** prices are stored in kobo, `Dish` and `Order` are domain types with no serde, v1 and v2 are served by the same generic handlers with each version's wire types, v1 is also served at the old unversioned paths, nested validation errors are reported as `price.amount`, every v1 response carries `Deprecation`, `Sunset` and `Link`, v1 answers 410 after its sunset, and `cargo test` passes.
+**Done when** every menu and order handler is generic over its version trait with per-version wire types, `sort`/`fields` speak each version's own names, nested validation errors are reported as `price.amount`, and `cargo test` passes. (Nothing serves the versions by URL yet — the router builder can make either version's routes, but `lib.rs` doesn't choose between them.)
 
 ## Before moving on
-<!-- bite: 86641df1-368e-496f-9914-ec684f42456c -->
+<!-- bite: a3228825-209e-40d3-96f0-acc2f903fdad -->
 
-Mama Put can now change without breaking anyone. The code has its own types, each version has its shapes, and the handlers are written once, with the compiler making one copy per version. v1 tells every client when it's going, logs who still uses it, and leaves politely on the date.
+The handlers are written once now. Each version fills in the trait's form — its wire types, its prefix, its price's name — and the compiler checks a separate copy of every handler for each, calling the same service underneath. And the nested-validation hole the new shape found is closed: `price.amount` reaches the client by name.
 
-The phone team has a new question, though: "what exactly does v2 send and accept?" Right now the honest answer is "read the Rust". Next lesson: API docs, with an OpenAPI description generated from the same types the handlers use, so the docs can't drift from the code.
+But in the running app nothing has changed: there are still no versioned URLs, and clients from before versioning still call `/menu` with no prefix at all.
+
+**Next:** [[backend/frameworks/axum/03-designing-the-api-properly/022-versioning-3|Versioning 3: Running Two Versions and Retiring One]]. Both routers nested in one app — `/v1`, the old paths, and `/v2` — the header way, and v1 retired with a sunset date.
 
 ## Related
-<!-- bite: b565f012-37a5-466b-8d43-82ef0099282d -->
+<!-- bite: 75fd805c-4977-48a2-af8d-370e15e2d4fb -->
 
-- [[backend/frameworks/axum/03-designing-the-api-properly/022-api-docs-1|Next: API Docs]]
+- [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Previous: Versioning 1]]
+- [[backend/frameworks/axum/03-designing-the-api-properly/022-versioning-3|Next: Versioning 3]]
 - [[backend/frameworks/net-http/03-designing-the-api-properly/021-versioning-1|The same lesson in net/http]] — a `Version` value passed to handlers, and a mux inside a mux
 - [[backend/03-api-engineering/index|API Design]] — resources, and what makes a change breaking
 - [[languages/03-rust/09-traits|Traits]] — associated types, constants and default methods
 
 ## About this lesson
-<!-- bite: 26639003-19c1-423e-af71-a7fd6739f485 -->
+<!-- bite: 01a9d87a-ce08-467a-89f0-637b6a8d9a05 -->
 
-**Level:** Advanced. Lesson 10 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, sqlx 0.9, validator 0.21 and jiff 1.0. Covers breaking and safe changes, the four ways to name a version, domain types separated from per-version wire types, a `Kobo` newtype with `#[sqlx(transparent)]` and a migration to kobo that checked queries flag, a `MenuVersion` trait with associated types, constants and default methods so handlers are written once and instantiated per version with the turbofish, `PhantomData` for a generic query struct, `#[validate(nested)]` and a recursive walk of `ValidationErrorsKind` for `price.amount`, v1 nested under `/v1` and merged at the root, a deprecation middleware with `Deprecation`, `Sunset` and `Link` headers, `OriginalUri` inside nested routers, a 410 after the sunset tested with a fixed clock and `oneshot`, and what header versioning would need (`Vary`, defaulting to the oldest).
-
-Split from the old lesson *Versioning* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1: Breaking Changes and Presenters]].
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, front matter, picture, tagged quiz, stale "lesson N" mentions now named links), then split again the same day (his call) — steps 6–7 moved to [[backend/frameworks/axum/03-designing-the-api-properly/022-versioning-3|Versioning 3]] and 022–098 renumbered +1 — without running the code again.
+- **Level:** Advanced. Lesson 21, part 2 of 3 on versioning, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later, Axum 0.8, sqlx 0.9 and validator 0.21. Covers a `MenuVersion` trait with associated types, constants and default methods so handlers are written once and instantiated per version with the turbofish, `OrderVersion` with one type implementing two traits, `PhantomData` for a generic query struct whose `sort`/`fields` rules are per-version, and `#[validate(nested)]` with a recursive walk of `ValidationErrorsKind` reporting `price.amount`. Serving both versions and retiring v1 are in [[backend/frameworks/axum/03-designing-the-api-properly/022-versioning-3|Versioning 3]]; breaking changes, domain/wire split and the `Kobo` newtype are in [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1]].
+- **Written:** split from the old lesson *Versioning* on 2026-12-10 into 2 parts; this part (steps 4–5) split again on 2026-12-12 into parts 2 and 3 of 3.

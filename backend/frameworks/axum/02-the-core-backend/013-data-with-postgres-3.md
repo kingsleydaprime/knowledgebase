@@ -277,7 +277,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 (the rest of `main` is as before; `sample_dishes` is gone, replaced by `seed.sql`).
 
 1. **`dotenvy::dotenv().ok()`** loads `.env` if there is one. `.ok()` throws away the error, because "no `.env` file" is normal in production.
-2. **`sqlx::migrate!()`** copies every file in `migrations/` **into the program**, at compile time. `.run(&pool)` runs any that haven't run on this database. So the program can never be started against a database that's missing a table it needs. ([[backend/frameworks/axum/08-production/093-ci-and-deployment-1|CI and Deployment 1]] moves this to a separate step of the deploy, so two copies starting at once don't race.)
+2. **`sqlx::migrate!()`** copies every file in `migrations/` **into the program**, at compile time. `.run(&pool)` runs any that haven't run on this database. So the program can never be started against a database that's missing a table it needs. ([[backend/frameworks/axum/08-production/094-ci-and-deployment-1|CI and Deployment 1]] moves this to a separate step of the deploy, so two copies starting at once don't race.)
 3. **Two lines changed in the wiring**, exactly as [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] promised: `PgMenuStore` and `PgOrderStore` instead of the memory stores. Nothing above the stores knew.
 
 ## Step 8: trying the last plate

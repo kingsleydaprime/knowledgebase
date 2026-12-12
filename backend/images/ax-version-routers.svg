@@ -1,0 +1,45 @@
+<svg role="img" width="509pt" height="238pt"
+ viewBox="0.00 0.00 509.00 238.00" xmlns="http://www.w3.org/2000/svg">
+<title>One set of handlers, one service, one database: each handler is generic over a version trait, so serving v1 makes one copy with v1 wire types and v2 another with v2 wire types; the v1 router is nested under /v1 and also merged at the old unversioned paths, the v2 router under /v2, and only v1 carries the deprecation layer that later answers 410</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 220.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-220.24 490.98,-220.24 490.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M277.35,-202.24C277.35,-202.24 12,-202.24 12,-202.24 6,-202.24 0,-196.24 0,-190.24 0,-190.24 0,-177.16 0,-177.16 0,-171.16 6,-165.16 12,-165.16 12,-165.16 277.35,-165.16 277.35,-165.16 283.35,-165.16 289.35,-171.16 289.35,-177.16 289.35,-177.16 289.35,-190.24 289.35,-190.24 289.35,-196.24 283.35,-202.24 277.35,-202.24"/>
+<text xml:space="preserve" text-anchor="middle" x="144.68" y="-184.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MenuService, orders service, store, database</text>
+<text xml:space="preserve" text-anchor="middle" x="144.68" y="-171.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shared by both versions</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M237.6,-126.41C237.6,-126.41 51.75,-126.41 51.75,-126.41 45.75,-126.41 39.75,-120.41 39.75,-114.41 39.75,-114.41 39.75,-101.33 39.75,-101.33 39.75,-95.33 45.75,-89.33 51.75,-89.33 51.75,-89.33 237.6,-89.33 237.6,-89.33 243.6,-89.33 249.6,-95.33 249.6,-101.33 249.6,-101.33 249.6,-114.41 249.6,-114.41 249.6,-120.41 243.6,-126.41 237.6,-126.41"/>
+<text xml:space="preserve" text-anchor="middle" x="144.68" y="-109.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MenuVersion / OrderVersion</text>
+<text xml:space="preserve" text-anchor="middle" x="144.68" y="-95.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">V1 and V2 fill in their wire types</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M136.51,-164.83C135.3,-156.19 135,-145.63 135.6,-136.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.36,-136.57 136.35,-128.34 132.78,-136.03 138.36,-136.57"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M460.98,-133.16C460.98,-133.16 286.38,-133.16 286.38,-133.16 280.38,-133.16 274.38,-127.16 274.38,-121.16 274.38,-121.16 274.38,-94.58 274.38,-94.58 274.38,-88.58 280.38,-82.58 286.38,-82.58 286.38,-82.58 460.98,-82.58 460.98,-82.58 466.98,-82.58 472.98,-88.58 472.98,-94.58 472.98,-94.58 472.98,-121.16 472.98,-121.16 472.98,-127.16 466.98,-133.16 460.98,-133.16"/>
+<text xml:space="preserve" text-anchor="middle" x="373.68" y="-115.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">v2 router</text>
+<text xml:space="preserve" text-anchor="middle" x="373.68" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/v2/...</text>
+<text xml:space="preserve" text-anchor="middle" x="373.68" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">price as amount and currency</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M200.99,-164.54C227.03,-156.15 258.54,-145.99 287.48,-136.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="288.18,-139.38 294.93,-134.26 286.46,-134.05 288.18,-139.38"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M152.85,-126.83C154.05,-135.49 154.35,-146.05 153.75,-155.65"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="150.99,-155.09 152.99,-163.32 156.56,-155.64 150.99,-155.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M239.85,-50.58C239.85,-50.58 49.5,-50.58 49.5,-50.58 43.5,-50.58 37.5,-44.58 37.5,-38.58 37.5,-38.58 37.5,-12 37.5,-12 37.5,-6 43.5,0 49.5,0 49.5,0 239.85,0 239.85,0 245.85,0 251.85,-6 251.85,-12 251.85,-12 251.85,-38.58 251.85,-38.58 251.85,-44.58 245.85,-50.58 239.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="144.68" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">v1 router</text>
+<text xml:space="preserve" text-anchor="middle" x="144.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/v1/... and the old /menu, /orders</text>
+<text xml:space="preserve" text-anchor="middle" x="144.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">+ deprecation layer</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M144.68,-88.99C144.68,-80.64 144.68,-70.41 144.68,-60.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="147.48,-60.67 144.68,-52.67 141.88,-60.67 147.48,-60.67"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,42 @@
+<svg role="img" width="535pt" height="210pt"
+ viewBox="0.00 0.00 535.00 210.00" xmlns="http://www.w3.org/2000/svg">
+<title>The pattern %egusi% gives the trigrams egu, gus and usi; the dish name Pounded yam and egusi gives, for the word egusi, the trigrams " e", "eg", egu, gus, usi, "si "; the index finds the names holding all three of the pattern trigrams, and each candidate is rechecked against the real pattern before it is returned (begun gust usin holds all three but is not egusi)</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 192.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-192.16 516.85,-192.16 516.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M318.35,-174.16C318.35,-174.16 188,-174.16 188,-174.16 182,-174.16 176,-168.16 176,-162.16 176,-162.16 176,-149.08 176,-149.08 176,-143.08 182,-137.08 188,-137.08 188,-137.08 318.35,-137.08 318.35,-137.08 324.35,-137.08 330.35,-143.08 330.35,-149.08 330.35,-149.08 330.35,-162.16 330.35,-162.16 330.35,-168.16 324.35,-174.16 318.35,-174.16"/>
+<text xml:space="preserve" text-anchor="middle" x="253.18" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pattern %egusi%</text>
+<text xml:space="preserve" text-anchor="middle" x="253.18" y="-143.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">looks up: egu, gus, usi</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M232.35,-105.08C232.35,-105.08 12,-105.08 12,-105.08 6,-105.08 0,-99.08 0,-93.08 0,-93.08 0,-80 0,-80 0,-74 6,-68 12,-68 12,-68 232.35,-68 232.35,-68 238.35,-68 244.35,-74 244.35,-80 244.35,-80 244.35,-93.08 244.35,-93.08 244.35,-99.08 238.35,-105.08 232.35,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="122.18" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Pounded yam and egusi</text>
+<text xml:space="preserve" text-anchor="middle" x="122.18" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">has all three, and the recheck passes</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M217.72,-136.47C201.71,-128.26 182.62,-118.49 165.74,-109.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="167.4,-107.55 159,-106.4 164.85,-112.54 167.4,-107.55"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M486.85,-105.08C486.85,-105.08 281.5,-105.08 281.5,-105.08 275.5,-105.08 269.5,-99.08 269.5,-93.08 269.5,-93.08 269.5,-80 269.5,-80 269.5,-74 275.5,-68 281.5,-68 281.5,-68 486.85,-68 486.85,-68 492.85,-68 498.85,-74 498.85,-80 498.85,-80 498.85,-93.08 498.85,-93.08 498.85,-99.08 492.85,-105.08 486.85,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="384.18" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">begun gust usin</text>
+<text xml:space="preserve" text-anchor="middle" x="384.18" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">has all three, the recheck refuses it</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M288.63,-136.47C304.64,-128.26 323.73,-118.49 340.61,-109.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="341.5,-112.54 347.35,-106.4 338.95,-107.55 341.5,-112.54"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M343.1,-36C343.1,-36 163.25,-36 163.25,-36 157.25,-36 151.25,-30 151.25,-24 151.25,-24 151.25,-12 151.25,-12 151.25,-6 157.25,0 163.25,0 163.25,0 343.1,0 343.1,0 349.1,0 355.1,-6 355.1,-12 355.1,-12 355.1,-24 355.1,-24 355.1,-30 349.1,-36 343.1,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="253.18" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">returned only after the recheck</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M157.97,-67.36C174.25,-59.09 193.63,-49.25 210.64,-40.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="211.56,-43.28 217.43,-37.16 209.03,-38.28 211.56,-43.28"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M348.38,-67.36C332.1,-59.09 312.72,-49.25 295.71,-40.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="297.32,-38.28 288.92,-37.16 294.79,-43.28 297.32,-38.28"/>
+</g>
+</g>
+</svg>

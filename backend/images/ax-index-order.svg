@@ -1,0 +1,40 @@
+<svg role="img" width="533pt" height="225pt"
+ viewBox="0.00 0.00 533.00 225.00" xmlns="http://www.w3.org/2000/svg">
+<title>An index on (status, id) holds three sections, collected, pending and ready, each in id order: "pending, oldest first" reads 21 entries from the start of one section, but "any status, by time" fits no section and not the (id) primary key either, so Postgres reads all 500,000 rows and sorts; an index on (created_at, id) is one list in time order, so it reads 21</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 206.74)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-206.74 515.48,-206.74 515.48,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M345.48,-188.74C345.48,-188.74 121.38,-188.74 121.38,-188.74 115.38,-188.74 109.38,-182.74 109.38,-176.74 109.38,-176.74 109.38,-163.66 109.38,-163.66 109.38,-157.66 115.38,-151.66 121.38,-151.66 121.38,-151.66 345.48,-151.66 345.48,-151.66 351.48,-151.66 357.48,-157.66 357.48,-163.66 357.48,-163.66 357.48,-176.74 357.48,-176.74 357.48,-182.74 351.48,-188.74 345.48,-188.74"/>
+<text xml:space="preserve" text-anchor="middle" x="233.43" y="-171.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(status, id): collected | pending | ready</text>
+<text xml:space="preserve" text-anchor="middle" x="233.43" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each section in id order</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M194.85,-112.91C194.85,-112.91 12,-112.91 12,-112.91 6,-112.91 0,-106.91 0,-100.91 0,-100.91 0,-87.83 0,-87.83 0,-81.83 6,-75.83 12,-75.83 12,-75.83 194.85,-75.83 194.85,-75.83 200.85,-75.83 206.85,-81.83 206.85,-87.83 206.85,-87.83 206.85,-100.91 206.85,-100.91 206.85,-106.91 200.85,-112.91 194.85,-112.91"/>
+<text xml:space="preserve" text-anchor="middle" x="103.43" y="-95.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">status = pending, by id</text>
+<text xml:space="preserve" text-anchor="middle" x="103.43" y="-82.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads 21 from one section start</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M201.62,-151.14C184.08,-141.17 162.11,-128.7 143.41,-118.08"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="145,-115.76 136.66,-114.25 142.24,-120.63 145,-115.76"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M485.48,-119.66C485.48,-119.66 243.38,-119.66 243.38,-119.66 237.38,-119.66 231.38,-113.66 231.38,-107.66 231.38,-107.66 231.38,-81.08 231.38,-81.08 231.38,-75.08 237.38,-69.08 243.38,-69.08 243.38,-69.08 485.48,-69.08 485.48,-69.08 491.48,-69.08 497.48,-75.08 497.48,-81.08 497.48,-81.08 497.48,-107.66 497.48,-107.66 497.48,-113.66 491.48,-119.66 485.48,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">any status, by created_at, id</text>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no section and no (id) key is in time order</text>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads 500,000 and sorts</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M265.47,-151.14C279.53,-143.21 296.41,-133.7 312.2,-124.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="313.43,-127.32 319.03,-120.96 310.68,-122.44 313.43,-127.32"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M453.23,-37.08C453.23,-37.08 275.62,-37.08 275.62,-37.08 269.62,-37.08 263.62,-31.08 263.62,-25.08 263.62,-25.08 263.62,-12 263.62,-12 263.62,-6 269.62,0 275.62,0 275.62,0 453.23,0 453.23,0 459.23,0 465.23,-6 465.23,-12 465.23,-12 465.23,-25.08 465.23,-25.08 465.23,-31.08 459.23,-37.08 453.23,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new index (created_at, id)</text>
+<text xml:space="preserve" text-anchor="middle" x="364.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one list in time order: reads 21</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M364.43,-68.79C364.43,-61.75 364.43,-54.04 364.43,-46.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="367.23,-46.99 364.43,-38.99 361.63,-46.99 367.23,-46.99"/>
+</g>
+</g>
+</svg>

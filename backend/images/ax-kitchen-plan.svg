@@ -1,0 +1,44 @@
+<svg role="img" width="593pt" height="236pt"
+ viewBox="0.00 0.00 593.00 236.00" xmlns="http://www.w3.org/2000/svg">
+<title>The kitchen pending page over 500,000 orders: with orders_status_id_idx, an Index Scan reads 21 entries from the start of the pending section and the Limit takes them, no sort needed; without it, a Seq Scan reads all 500,000 rows, throws away 499,500, a Sort waits for all 500 pending orders, and the Limit takes 21</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 217.91)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-217.91 575.1,-217.91 575.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M239.85,-199.91C239.85,-199.91 12,-199.91 12,-199.91 6,-199.91 0,-193.91 0,-187.91 0,-187.91 0,-161.33 0,-161.33 0,-155.33 6,-149.33 12,-149.33 12,-149.33 239.85,-149.33 239.85,-149.33 245.85,-149.33 251.85,-155.33 251.85,-161.33 251.85,-161.33 251.85,-187.91 251.85,-187.91 251.85,-193.91 245.85,-199.91 239.85,-199.91"/>
+<text xml:space="preserve" text-anchor="middle" x="125.93" y="-182.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">with the index</text>
+<text xml:space="preserve" text-anchor="middle" x="125.93" y="-169.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Index Scan using orders_status_id_idx</text>
+<text xml:space="preserve" text-anchor="middle" x="125.93" y="-155.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">reads 21 entries, already in id order</text>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M147.98,-105.54C147.98,-105.54 103.88,-105.54 103.88,-105.54 97.88,-105.54 91.88,-99.54 91.88,-93.54 91.88,-93.54 91.88,-81.54 91.88,-81.54 91.88,-75.54 97.88,-69.54 103.88,-69.54 103.88,-69.54 147.98,-69.54 147.98,-69.54 153.98,-69.54 159.98,-75.54 159.98,-81.54 159.98,-81.54 159.98,-93.54 159.98,-93.54 159.98,-99.54 153.98,-105.54 147.98,-105.54"/>
+<text xml:space="preserve" text-anchor="middle" x="125.93" y="-81.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Limit 21</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M125.93,-149.01C125.93,-138.49 125.93,-126.18 125.93,-115.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="128.73,-115.59 125.93,-107.59 123.13,-115.59 128.73,-115.59"/>
+<text xml:space="preserve" text-anchor="middle" x="144.68" y="-122.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">Limit 21</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M526.73,-193.16C526.73,-193.16 289.12,-193.16 289.12,-193.16 283.12,-193.16 277.12,-187.16 277.12,-181.16 277.12,-181.16 277.12,-168.08 277.12,-168.08 277.12,-162.08 283.12,-156.08 289.12,-156.08 289.12,-156.08 526.73,-156.08 526.73,-156.08 532.73,-156.08 538.73,-162.08 538.73,-168.08 538.73,-168.08 538.73,-181.16 538.73,-181.16 538.73,-187.16 532.73,-193.16 526.73,-193.16"/>
+<text xml:space="preserve" text-anchor="middle" x="407.93" y="-175.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">without it</text>
+<text xml:space="preserve" text-anchor="middle" x="407.93" y="-162.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Seq Scan on orders reads 500,000 rows</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M545.1,-106.08C545.1,-106.08 270.75,-106.08 270.75,-106.08 264.75,-106.08 258.75,-100.08 258.75,-94.08 258.75,-94.08 258.75,-81 258.75,-81 258.75,-75 264.75,-69 270.75,-69 270.75,-69 545.1,-69 545.1,-69 551.1,-69 557.1,-75 557.1,-81 557.1,-81 557.1,-94.08 557.1,-94.08 557.1,-100.08 551.1,-106.08 545.1,-106.08"/>
+<text xml:space="preserve" text-anchor="middle" x="407.93" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Filter keeps 500 pending, throws away 499,500</text>
+<text xml:space="preserve" text-anchor="middle" x="407.93" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Sort by id takes all 500 before Limit can stop</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M407.93,-155.58C407.93,-144.07 407.93,-128.94 407.93,-115.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="410.73,-116.07 407.93,-108.07 405.13,-116.07 410.73,-116.07"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M447.6,-36C447.6,-36 368.25,-36 368.25,-36 362.25,-36 356.25,-30 356.25,-24 356.25,-24 356.25,-12 356.25,-12 356.25,-6 362.25,0 368.25,0 368.25,0 447.6,0 447.6,0 453.6,0 459.6,-6 459.6,-12 459.6,-12 459.6,-24 459.6,-24 459.6,-30 453.6,-36 447.6,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="407.93" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Limit takes 21</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M407.93,-68.44C407.93,-61.41 407.93,-53.21 407.93,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="410.73,-45.73 407.93,-37.73 405.13,-45.73 410.73,-45.73"/>
+</g>
+</g>
+</svg>

@@ -82,6 +82,7 @@ everywhere at once.
 | **JSON** | JavaScript object notation |
 | **JVM** | Java virtual machine |
 | **JWT** | JSON web token |
+| **KB** | kilobyte |
 | **KV** | key-value |
 | **LAPACK** | linear algebra package |
 | **LIFO** | last in, first out |
@@ -96,6 +97,7 @@ everywhere at once.
 | **MTU** | maximum transmission unit |
 | **MVC** | model-view-controller |
 | **NAT** | network address translation |
+| **NGN** | the ISO currency code for the Nigerian naira |
 | **NP** | nondeterministic polynomial time |
 | **NTFS** | new technology file system |
 | **ODE** | ordinary differential equation |
@@ -137,12 +139,15 @@ everywhere at once.
 | **UART** | universal asynchronous receiver-transmitter |
 | **UDP** | user datagram protocol |
 | **UI** | user interface |
+| **URI** | uniform resource identifier |
 | **URL** | uniform resource locator |
 | **USB** | universal serial bus |
 | **UTF** | unicode transformation format |
+| **UTC** | Coordinated Universal Time |
 | **VM** | virtual machine |
 | **XOR** | exclusive or |
 | **XSS** | cross-site scripting |
+| **YAML** | YAML Ain't Markup Language (a data format, JSON's readable cousin) |
 | **ZOH** | zero-order hold |
 
 ## Deliberately not expanded
