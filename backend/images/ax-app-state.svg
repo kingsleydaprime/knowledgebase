@@ -1,0 +1,58 @@
+<svg role="img" width="735pt" height="197pt"
+ viewBox="0.00 0.00 735.00 197.00" xmlns="http://www.w3.org/2000/svg">
+<title>main is the composition root: it builds the memory stores, the Clock and the sample dishes, and hands them over as one AppState; each handler takes only the slice it needs with State&lt;MenuService&gt; or State&lt;Clock&gt; through FromRef, and a test builds an AppState with an empty or fake store instead</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-179.08 717.05,-179.08 717.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M218.85,-130.08C218.85,-130.08 12,-130.08 12,-130.08 6,-130.08 0,-124.08 0,-118.08 0,-118.08 0,-105 0,-105 0,-99 6,-93 12,-93 12,-93 218.85,-93 218.85,-93 224.85,-93 230.85,-99 230.85,-105 230.85,-105 230.85,-118.08 230.85,-118.08 230.85,-124.08 224.85,-130.08 218.85,-130.08"/>
+<text xml:space="preserve" text-anchor="middle" x="115.42" y="-112.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">main (composition root)</text>
+<text xml:space="preserve" text-anchor="middle" x="115.42" y="-99.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">builds stores, Clock, sample dishes</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M508.7,-99.08C508.7,-99.08 395.6,-99.08 395.6,-99.08 389.6,-99.08 383.6,-93.08 383.6,-87.08 383.6,-87.08 383.6,-74 383.6,-74 383.6,-68 389.6,-62 395.6,-62 395.6,-62 508.7,-62 508.7,-62 514.7,-62 520.7,-68 520.7,-74 520.7,-74 520.7,-87.08 520.7,-87.08 520.7,-93.08 514.7,-99.08 508.7,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="452.15" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">AppState</text>
+<text xml:space="preserve" text-anchor="middle" x="452.15" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu, orders, clock</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M231.15,-100.91C278.3,-96.55 331.66,-91.61 374.02,-87.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="374.22,-90.48 381.93,-86.95 373.7,-84.9 374.22,-90.48"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M686.67,-161.08C686.67,-161.08 566.08,-161.08 566.08,-161.08 560.08,-161.08 554.08,-155.08 554.08,-149.08 554.08,-149.08 554.08,-136 554.08,-136 554.08,-130 560.08,-124 566.08,-124 566.08,-124 686.67,-124 686.67,-124 692.67,-124 698.67,-130 698.67,-136 698.67,-136 698.67,-149.08 698.67,-149.08 698.67,-155.08 692.67,-161.08 686.67,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="626.38" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">State&lt;MenuService&gt;</text>
+<text xml:space="preserve" text-anchor="middle" x="626.38" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">FromRef slice</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M506.23,-99.65C524.32,-106.16 544.7,-113.5 563.42,-120.24"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="562.28,-122.8 570.75,-122.88 564.17,-117.53 562.28,-122.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M687.05,-99.08C687.05,-99.08 565.7,-99.08 565.7,-99.08 559.7,-99.08 553.7,-93.08 553.7,-87.08 553.7,-87.08 553.7,-74 553.7,-74 553.7,-68 559.7,-62 565.7,-62 565.7,-62 687.05,-62 687.05,-62 693.05,-62 699.05,-68 699.05,-74 699.05,-74 699.05,-87.08 699.05,-87.08 699.05,-93.08 693.05,-99.08 687.05,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="626.38" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">State&lt;OrderService&gt;</text>
+<text xml:space="preserve" text-anchor="middle" x="626.38" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">FromRef slice</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M521.22,-80.54C528.7,-80.54 536.38,-80.54 544.01,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="543.76,-83.34 551.76,-80.54 543.76,-77.74 543.76,-83.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M665.3,-37.08C665.3,-37.08 587.45,-37.08 587.45,-37.08 581.45,-37.08 575.45,-31.08 575.45,-25.08 575.45,-25.08 575.45,-12 575.45,-12 575.45,-6 581.45,0 587.45,0 587.45,0 665.3,0 665.3,0 671.3,0 677.3,-6 677.3,-12 677.3,-12 677.3,-25.08 677.3,-25.08 677.3,-31.08 671.3,-37.08 665.3,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="626.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">State&lt;Clock&gt;</text>
+<text xml:space="preserve" text-anchor="middle" x="626.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">FromRef slice</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M506.23,-61.43C525.17,-54.61 546.63,-46.89 566.06,-39.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="566.83,-42.59 573.4,-37.25 564.93,-37.32 566.83,-42.59"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M215.47,-68.08C215.47,-68.08 15.37,-68.08 15.37,-68.08 9.37,-68.08 3.37,-62.08 3.37,-56.08 3.37,-56.08 3.37,-43 3.37,-43 3.37,-37 9.37,-31 15.37,-31 15.37,-31 215.47,-31 215.47,-31 221.47,-31 227.47,-37 227.47,-43 227.47,-43 227.47,-56.08 227.47,-56.08 227.47,-62.08 221.47,-68.08 215.47,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="115.42" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a test</text>
+<text xml:space="preserve" text-anchor="middle" x="115.42" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">AppState with an empty/fake store</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#d97706" stroke-dasharray="5,2" d="M228.07,-58.63C271.63,-62.33 321.97,-66.79 367.6,-71.29 369.67,-71.49 371.76,-71.7 373.87,-71.92"/>
+<polygon fill="#d97706" stroke="#d97706" points="373.47,-74.69 381.72,-72.73 374.05,-69.12 373.47,-74.69"/>
+<text xml:space="preserve" text-anchor="middle" x="307.22" y="-72.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">same shape, nothing real</text>
+</g>
+</g>
+</svg>

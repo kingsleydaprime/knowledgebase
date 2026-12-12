@@ -1,0 +1,51 @@
+<svg role="img" width="903pt" height="166pt"
+ viewBox="0.00 0.00 903.00 166.00" xmlns="http://www.w3.org/2000/svg">
+<title>Extractors at the door: Path turns abc into a 400 before list_dishes-style handlers run, a body missing priceNaira is a 422 rejection, and only a request that parses reaches your handler with typed values; /menu/specials also wins over /menu/{id} because an exact path beats a capture</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 148.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-148.08 884.8,-148.08 884.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M145.35,-51.08C145.35,-51.08 12,-51.08 12,-51.08 6,-51.08 0,-45.08 0,-39.08 0,-39.08 0,-26 0,-26 0,-20 6,-14 12,-14 12,-14 145.35,-14 145.35,-14 151.35,-14 157.35,-20 157.35,-26 157.35,-26 157.35,-39.08 157.35,-39.08 157.35,-45.08 151.35,-51.08 145.35,-51.08"/>
+<text xml:space="preserve" text-anchor="middle" x="78.67" y="-33.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu/abc</text>
+<text xml:space="preserve" text-anchor="middle" x="78.67" y="-20.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /menu (no price)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M506.45,-99.08C506.45,-99.08 298.1,-99.08 298.1,-99.08 292.1,-99.08 286.1,-93.08 286.1,-87.08 286.1,-87.08 286.1,-74 286.1,-74 286.1,-68 292.1,-62 298.1,-62 298.1,-62 506.45,-62 506.45,-62 512.45,-62 518.45,-68 518.45,-74 518.45,-74 518.45,-87.08 518.45,-87.08 518.45,-93.08 512.45,-99.08 506.45,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="402.27" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">extractors</text>
+<text xml:space="preserve" text-anchor="middle" x="402.27" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Path&lt;u64&gt;, Query, Json&lt;NewDish&gt;</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M157.94,-44.22C193.47,-49.52 236.38,-55.93 276.21,-61.87"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="275.63,-64.62 283.96,-63.03 276.46,-59.08 275.63,-64.62"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M500.07,-37.08C500.07,-37.08 304.47,-37.08 304.47,-37.08 298.47,-37.08 292.47,-31.08 292.47,-25.08 292.47,-25.08 292.47,-12 292.47,-12 292.47,-6 298.47,0 304.47,0 304.47,0 500.07,0 500.07,0 506.07,0 512.07,-6 512.07,-12 512.07,-12 512.07,-25.08 512.07,-25.08 512.07,-31.08 506.07,-37.08 500.07,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="402.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/menu/specials beats /menu/{id}</text>
+<text xml:space="preserve" text-anchor="middle" x="402.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">an exact path wins over a capture</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#d97706" stroke-dasharray="5,2" d="M157.94,-29.13C195.36,-27.5 240.96,-25.52 282.54,-23.71"/>
+<polygon fill="#d97706" stroke="#d97706" points="282.51,-26.51 290.38,-23.37 282.27,-20.92 282.51,-26.51"/>
+<text xml:space="preserve" text-anchor="middle" x="221.72" y="-29.2" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">GET /menu/specials</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M817.3,-130.08C817.3,-130.08 652.45,-130.08 652.45,-130.08 646.45,-130.08 640.45,-124.08 640.45,-118.08 640.45,-118.08 640.45,-105 640.45,-105 640.45,-99 646.45,-93 652.45,-93 652.45,-93 817.3,-93 817.3,-93 823.3,-93 829.3,-99 829.3,-105 829.3,-105 829.3,-118.08 829.3,-118.08 829.3,-124.08 823.3,-130.08 817.3,-130.08"/>
+<text xml:space="preserve" text-anchor="middle" x="734.88" y="-112.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rejection before the handler</text>
+<text xml:space="preserve" text-anchor="middle" x="734.88" y="-99.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400 bad path, 422 bad body</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M518.9,-91.38C555.22,-94.79 595.07,-98.52 630.49,-101.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="630.14,-104.63 638.37,-102.58 630.66,-99.05 630.14,-104.63"/>
+<text xml:space="preserve" text-anchor="middle" x="560.7" y="-97.77" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">can&#39;t parse</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M854.8,-68.08C854.8,-68.08 614.95,-68.08 614.95,-68.08 608.95,-68.08 602.95,-62.08 602.95,-56.08 602.95,-56.08 602.95,-43 602.95,-43 602.95,-37 608.95,-31 614.95,-31 614.95,-31 854.8,-31 854.8,-31 860.8,-31 866.8,-37 866.8,-43 866.8,-43 866.8,-56.08 866.8,-56.08 866.8,-62.08 860.8,-68.08 854.8,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="734.88" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">your handler</text>
+<text xml:space="preserve" text-anchor="middle" x="734.88" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">id is already a u64, body already a struct</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M518.9,-69.7C542.84,-67.45 568.32,-65.06 593.04,-62.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="593.27,-65.54 600.97,-62 592.75,-59.96 593.27,-65.54"/>
+<text xml:space="preserve" text-anchor="middle" x="560.7" y="-68.62" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">parses</text>
+</g>
+</g>
+</svg>

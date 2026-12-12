@@ -1,0 +1,60 @@
+<svg role="img" width="742pt" height="285pt"
+ viewBox="0.00 0.00 742.00 285.00" xmlns="http://www.w3.org/2000/svg">
+<title>Order is behaviour: logger outside the panic catcher logs the 500; with the catcher outside, the panic flies straight past the logger, its after-code never runs, and the one request you most needed to see is not in the log</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 267.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-267.08 724,-267.08 724,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#059669" points="8,-8.54 8,-241.08 349,-241.08 349,-8.54 8,-8.54"/>
+<text xml:space="preserve" text-anchor="middle" x="178.5" y="-224.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">... CatchPanicLayer, then log_requests last (outermost)</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="357,-8 357,-241.08 698,-241.08 698,-8 357,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="527.5" y="-224.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">... log_requests, then CatchPanicLayer last (outermost)</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M195.43,-211.58C195.43,-211.58 120.58,-211.58 120.58,-211.58 114.58,-211.58 108.58,-205.58 108.58,-199.58 108.58,-199.58 108.58,-187.58 108.58,-187.58 108.58,-181.58 114.58,-175.58 120.58,-175.58 120.58,-175.58 195.43,-175.58 195.43,-175.58 201.43,-175.58 207.43,-181.58 207.43,-187.58 207.43,-187.58 207.43,-199.58 207.43,-199.58 207.43,-205.58 201.43,-211.58 195.43,-211.58"/>
+<text xml:space="preserve" text-anchor="middle" x="158" y="-187.98" font-family="Helvetica,Arial,sans-serif" font-size="13.00">log_requests</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M200.68,-132.33C200.68,-132.33 115.33,-132.33 115.33,-132.33 109.33,-132.33 103.33,-126.33 103.33,-120.33 103.33,-120.33 103.33,-108.33 103.33,-108.33 103.33,-102.33 109.33,-96.33 115.33,-96.33 115.33,-96.33 200.68,-96.33 200.68,-96.33 206.68,-96.33 212.68,-102.33 212.68,-108.33 212.68,-108.33 212.68,-120.33 212.68,-120.33 212.68,-126.33 206.68,-132.33 200.68,-132.33"/>
+<text xml:space="preserve" text-anchor="middle" x="158" y="-108.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">handler panics</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M158,-175.05C158,-165.37 158,-153.14 158,-142.28"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160.8,-142.3 158,-134.3 155.2,-142.3 160.8,-142.3"/>
+<text xml:space="preserve" text-anchor="middle" x="215" y="-149.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">caught inside the logger</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M219.8,-52.54C219.8,-52.54 96.2,-52.54 96.2,-52.54 90.2,-52.54 84.2,-46.54 84.2,-40.54 84.2,-40.54 84.2,-28.54 84.2,-28.54 84.2,-22.54 90.2,-16.54 96.2,-16.54 96.2,-16.54 219.8,-16.54 219.8,-16.54 225.8,-16.54 231.8,-22.54 231.8,-28.54 231.8,-28.54 231.8,-40.54 231.8,-40.54 231.8,-46.54 225.8,-52.54 219.8,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="158" y="-28.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">500 sent, and logged</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M158,-96.07C158,-86.16 158,-73.52 158,-62.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160.8,-62.54 158,-54.54 155.2,-62.54 160.8,-62.54"/>
+<text xml:space="preserve" text-anchor="middle" x="215" y="-69.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">caught inside the logger</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M562.3,-211.58C562.3,-211.58 465.7,-211.58 465.7,-211.58 459.7,-211.58 453.7,-205.58 453.7,-199.58 453.7,-199.58 453.7,-187.58 453.7,-187.58 453.7,-181.58 459.7,-175.58 465.7,-175.58 465.7,-175.58 562.3,-175.58 562.3,-175.58 568.3,-175.58 574.3,-181.58 574.3,-187.58 574.3,-187.58 574.3,-199.58 574.3,-199.58 574.3,-205.58 568.3,-211.58 562.3,-211.58"/>
+<text xml:space="preserve" text-anchor="middle" x="514" y="-187.98" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CatchPanicLayer</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M551.42,-132.33C551.42,-132.33 476.57,-132.33 476.57,-132.33 470.57,-132.33 464.57,-126.33 464.57,-120.33 464.57,-120.33 464.57,-108.33 464.57,-108.33 464.57,-102.33 470.57,-96.33 476.57,-96.33 476.57,-96.33 551.42,-96.33 551.42,-96.33 557.42,-96.33 563.42,-102.33 563.42,-108.33 563.42,-108.33 563.42,-120.33 563.42,-120.33 563.42,-126.33 557.42,-132.33 551.42,-132.33"/>
+<text xml:space="preserve" text-anchor="middle" x="514" y="-108.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">log_requests</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M514,-175.05C514,-165.37 514,-153.14 514,-142.28"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="516.8,-142.3 514,-134.3 511.2,-142.3 516.8,-142.3"/>
+<text xml:space="preserve" text-anchor="middle" x="560.5" y="-149.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">flies past the logger</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M567.92,-53.08C567.92,-53.08 460.07,-53.08 460.07,-53.08 454.07,-53.08 448.07,-47.08 448.07,-41.08 448.07,-41.08 448.07,-28 448.07,-28 448.07,-22 454.07,-16 460.07,-16 460.07,-16 567.92,-16 567.92,-16 573.92,-16 579.92,-22 579.92,-28 579.92,-28 579.92,-41.08 579.92,-41.08 579.92,-47.08 573.92,-53.08 567.92,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="514" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after&#45;code skipped</text>
+<text xml:space="preserve" text-anchor="middle" x="514" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no log line at all</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M514,-96.07C514,-86.3 514,-73.87 514,-62.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="516.8,-63.08 514,-55.08 511.2,-63.08 516.8,-63.08"/>
+<text xml:space="preserve" text-anchor="middle" x="560.5" y="-69.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">flies past the logger</text>
+</g>
+</g>
+</svg>

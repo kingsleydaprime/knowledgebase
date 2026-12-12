@@ -4,14 +4,14 @@ id: 3a6f8bd4-1f7b-4813-89d1-97b6e6be1c2c
 
 # Structuring an Axum Service
 
-**Structuring a service means deciding which code lives in which file, so each part has one job and you can find it, change it and test it without touching the rest.** In Rust, the tool for this is the **module**: a named box of code with a wall around it. Inside the wall, everything can see everything. From outside, you only see what the module chooses to make `pub`.
+Middleware left everything in one `main.rs` of well over two hundred lines, with Mama's rules and HTTP tangled together. So when the file outgrows one table, where does each piece live?
 
 ## Before you start
 <!-- bite: 09958f10-0d0e-4bc5-a0bb-886187ec480c -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/02-the-core-backend/004-middleware|lesson 3]], so Mama Put API has the six menu routes, a logger, a panic catcher and the staff key, all in `main.rs`.
+1. Finished [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]], so Mama Put API has the six menu routes, a logger, a panic catcher and the staff key, all in `main.rs`.
 2. Read, or at least skimmed, [[backend/04-structuring-a-backend/01-layers-1/index|Layers: Controllers, Services and Repositories]]. This lesson puts that idea into Rust.
 
 After this lesson you will be able to:
@@ -22,6 +22,13 @@ After this lesson you will be able to:
 4. Give each feature its own error enum, and turn it into a status code in one place, with `IntoResponse`.
 5. Decide what a module shows the outside with `pub` and `pub use`, and read the two privacy errors.
 6. Explain why Rust, unlike Go, will happily let two modules use each other, and what you do about it.
+
+## What structuring a service is
+<!-- bite: 552d6494-4e23-4f73-a527-c410b4dfc3d7 -->
+
+**Structuring a service means deciding which code lives in which file, so each part has one job and you can find it, change it and test it without touching the rest.** In Rust, the tool for this is the **module**: a named box of code with a wall around it. Inside the wall, everything can see everything. From outside, you only see what the module chooses to make `pub`.
+
+In this lesson the app becomes a library crate beside a short `main`, each feature (menu, then orders) gets a folder with a model, a store, a service and handlers, and `pub use` decides what the outside may see.
 
 ## What to install
 <!-- bite: aa9418ea-a420-40a9-a48f-ce246b928522 -->
@@ -37,7 +44,7 @@ cargo add thiserror
 
 Everything is in `main.rs`: the dish types, the menu behind `Arc<Mutex<>>`, six handlers, three middleware and `main`. That's well over two hundred lines. Orders come in this lesson too, and they would double it.
 
-And there's no line between HTTP and Mama's rules. `add_dish` takes a dish with a price of ₦0 and stores it happily, because there's nowhere obvious for a rule to live. If there were, it would end up inside a handler, and the background jobs in lesson 18, which have no HTTP request, couldn't use it.
+And there's no line between HTTP and Mama's rules. `add_dish` takes a dish with a price of ₦0 and stores it happily, because there's nowhere obvious for a rule to live. If there were, it would end up inside a handler, and the background jobs in [[backend/frameworks/axum/05-what-real-products-need/038-background-jobs-1|Background Jobs 1]], which have no HTTP request, couldn't use it.
 
 ## Think of it like this
 <!-- bite: b8a7ee75-3df1-4af6-bcb8-86f546152d22 -->
@@ -60,7 +67,7 @@ Each place is a module. The front of each place, the part customers can see, is 
 5. **Re-export**: This is `pub use`, which takes a name from deep inside a module and offers it one level up, so the outside sees `menu::MenuService` instead of `menu::service::MenuService`.
 6. **Handler layer**: This is the code that speaks HTTP. It reads the request, calls the service, and turns the result into a response. It knows about status codes and JSON; it doesn't know Mama's rules.
 7. **Service**: This is the code that holds the business rules: "a dish needs a price", "at most 20 plates per order". It knows nothing about HTTP.
-8. **Store**: This is the code that keeps and finds data, also called a **repository**. Today it's in memory; in lesson 8 it's PostgreSQL. Nothing above it should care which.
+8. **Store**: This is the code that keeps and finds data, also called a **repository**. Today it's in memory; in [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]] it's PostgreSQL. Nothing above it should care which.
 
 ## The layout
 <!-- bite: 73e774b7-2d9a-419e-9e28-b0bf94f5c3a5 -->
@@ -100,6 +107,13 @@ Each part is there for a reason.
 
 Notice what's **not** there: no `utils.rs` or `common.rs`. A module's name should say what it gives you. "Utils" says nothing, so everything ends up in it. And no `models/` module with every type in the app: a type lives with the feature that owns it, so a dish is `menu::Dish`.
 
+## Seeing the feature shape
+<!-- bite: f9dd4a54-9e13-4695-86dd-4d34b58a8b5f -->
+
+Here's the shape every feature takes in this lesson, before we cut the files:
+
+![One feature, four files with one job each: handlers speak HTTP and call the service, the service holds Mama Put rules and calls the store, the store keeps and finds data, and the model types are shared; menu/mod.rs re-exports only the front-counter names](../../../images/ax-feature-shape.svg)
+
 ## Step 1: a library crate, and a short main
 <!-- bite: 6639ca0b-8806-4e8c-9496-e47117db0d11 -->
 
@@ -114,8 +128,8 @@ That's all it takes. Cargo sees `src/lib.rs` and builds a library crate called `
 
 Why bother? Three reasons, and each comes up later:
 
-1. **Tests.** The tests in lesson 16 live in their own crate, under `tests/`, and they need to build the whole app without starting a server. They can call `mama_put::app(...)` only if it's in a library. A binary crate can't be used by anything.
-2. **More programs.** Lesson 8 adds a program that runs database migrations, and lesson 29 a second service. Each is a small file under `src/bin/`, using the same library.
+1. **Tests.** The tests in [[backend/frameworks/axum/04-who-can-do-what/033-testing-1|Testing 1]] live in their own crate, under `tests/`, and they need to build the whole app without starting a server. They can call `mama_put::app(...)` only if it's in a library. A binary crate can't be used by anything.
+2. **More programs.** [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]] adds a program that runs database migrations, and [[backend/frameworks/axum/07-more-than-one-service/062-splitting-out-a-microservice-1|Splitting Out a Microservice 1]] a second service. Each is a small file under `src/bin/`, using the same library.
 3. **`main.rs` only sees `pub`.** The program is outside the library's wall, so it can only use what the library made public. That keeps you honest about what's really the library's front door.
 
 ## Step 2: modules, and how Rust finds them
@@ -164,7 +178,7 @@ So `mod.rs` is the menu's front counter. It's the one file you read to learn wha
 ## Step 3: the model
 <!-- bite: 62c1eda0-65f1-4aa7-974b-9e6965ed1912 -->
 
-`src/menu/model.rs` is the three types from lesson 2, moved, with `pub` added:
+`src/menu/model.rs` is the three types from [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]], moved, with `pub` added:
 
 ```rust
 use serde::{Deserialize, Serialize};
@@ -206,12 +220,12 @@ pub struct DishChanges {
 
 1. **`pub` on the struct, and `pub` on each field.** In Rust, a struct's fields are private even when the struct is public. `pub struct Dish` lets other modules *name* a `Dish`; `pub id` lets them read its `id`. These are plain data, read by the store, the service and the orders feature, so every field is `pub`.
 2. **`yes` has no `pub`.** Only serde, inside this file, calls it.
-3. **`Debug` and `PartialEq`** are new: `Debug` lets you print a value with `{:?}`, and `PartialEq` lets you compare two with `==`. The tests in lesson 16 need both.
+3. **`Debug` and `PartialEq`** are new: `Debug` lets you print a value with `{:?}`, and `PartialEq` lets you compare two with `==`. The tests in [[backend/frameworks/axum/04-who-can-do-what/033-testing-1|Testing 1]] need both.
 
 ## Step 4: the store
 <!-- bite: 82edb638-402c-48f0-bced-4001c6664cd7 -->
 
-`src/menu/store.rs` is the `Menu` from lesson 2, renamed `MenuStore`, with the lock moved *inside* it:
+`src/menu/store.rs` is the `Menu` from [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]], renamed `MenuStore`, with the lock moved *inside* it:
 
 ```rust
 use std::sync::Mutex;
@@ -299,9 +313,9 @@ impl MenuStore {
 ```
 
 1. **`use super::model::...`**: `super` means "the module above this one", here `menu`. So `super::model` is the menu's model module, the file beside this one.
-2. **`Inner` is private**, and so is the `inner` field. Nobody outside this file knows there's a `Vec` and a `Mutex` in here. In lesson 8, `MenuStore` holds a database pool instead, and nothing outside this file will notice.
+2. **`Inner` is private**, and so is the `inner` field. Nobody outside this file knows there's a `Vec` and a `Mutex` in here. In [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]], `MenuStore` holds a database pool instead, and nothing outside this file will notice.
 3. **Every method takes `&self`, even the ones that change things.** You'd expect `add` to need `&mut self`. It doesn't, because the `Mutex` hands out a changeable guard to whoever holds the lock. That's called **interior mutability**: the store looks unchangeable from outside, and is safe to share, because the lock guards every change inside.
-4. **The lock is taken and let go inside each method.** No caller can hold it too long, or across an `.await`, because no caller ever sees it. The `Send` error from lesson 2 can't happen to code that never touches the guard.
+4. **The lock is taken and let go inside each method.** No caller can hold it too long, or across an `.await`, because no caller ever sees it. The `Send` error from [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]] can't happen to code that never touches the guard.
 5. **The `?` in `change`**: `find` gives an `Option`, and `?` on an `Option` returns `None` straight away if there's nothing there. The same `?` as for `Result`.
 6. **`new` takes the dishes**, and `with_sample_dishes` gives Mama's three. The store doesn't decide what Mama sells; whoever builds it does.
 
@@ -385,7 +399,7 @@ impl MenuService {
 }
 ```
 
-Read through it and look for anything about HTTP. There's none: no `StatusCode`, no `Json`, no extractors. The service takes plain Rust values and returns plain Rust values and errors. A background job, a test, or the GraphQL API in lesson 21 can call `MenuService::add`, and "a dish needs a price" holds for all of them.
+Read through it and look for anything about HTTP. There's none: no `StatusCode`, no `Json`, no extractors. The service takes plain Rust values and returns plain Rust values and errors. A background job, a test, or the GraphQL API in [[backend/frameworks/axum/06-other-ways-to-talk/051-graphql-1|GraphQL 1]] can call `MenuService::add`, and "a dish needs a price" holds for all of them.
 
 ### The error enum
 
@@ -399,7 +413,7 @@ Read through it and look for anything about HTTP. There's none: no `StatusCode`,
 
 Every handler gets its own copy of the service (that's how `State` works: it clones what you gave `with_state`). We want every copy to share **one** store, not each have a fresh one with Mama's three sample dishes. So the service holds an `Arc<MenuStore>`, and `#[derive(Clone)]` clones the `Arc`: one more owner of the same store, not a copy of it.
 
-That's the `Arc<Mutex<Menu>>` from lesson 2, split in two. The `Mutex` is inside the store, because the store is what needs locking. The `Arc` is in the service, because the service is what gets shared.
+That's the `Arc<Mutex<Menu>>` from [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]], split in two. The `Mutex` is inside the store, because the store is what needs locking. The `Arc` is in the service, because the service is what gets shared.
 
 ### New rules, now they have a home
 
@@ -497,19 +511,19 @@ async fn remove(State(menu): State<MenuService>, Path(id): Path<u64>) -> Result<
 
 A few things to see here.
 
-**`router` is the feature's one way in.** The handlers are private (`async fn list`, no `pub`). From outside, the menu's HTTP side is a single function: "give me a service and the staff key, and I'll give you a router with the menu's routes". The public and kitchen routers from lesson 3 now live here, with the routes they guard.
+**`router` is the feature's one way in.** The handlers are private (`async fn list`, no `pub`). From outside, the menu's HTTP side is a single function: "give me a service and the staff key, and I'll give you a router with the menu's routes". The public and kitchen routers from [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]] now live here, with the routes they guard.
 
-**`.with_state(menu)` is called inside the feature.** It returns a `Router` whose state is already filled in, so the app can merge it with routers that have different state (the orders router holds an `OrderService`). Each feature gets exactly what it needs and nothing else. Lesson 5 looks at the other way: one `AppState` for everything.
+**`.with_state(menu)` is called inside the feature.** It returns a `Router` whose state is already filled in, so the app can merge it with routers that have different state (the orders router holds an `OrderService`). Each feature gets exactly what it needs and nothing else. [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] looks at the other way: one `AppState` for everything.
 
 **`impl IntoResponse for MenuError` is the one place a menu error becomes a status code.** The service says `NotFound`; only this `match` knows that means 404. Then every handler can return `Result<_, MenuError>`, and Axum turns an `Err` into a response by calling `into_response`. No handler writes a status code for an error.
 
-**422 for a broken rule.** That matches what the `Json` extractor already says for a body of the wrong shape (lesson 2): the request was read fine, but what it asks for isn't allowed.
+**422 for a broken rule.** That matches what the `Json` extractor already says for a body of the wrong shape ([[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]]): the request was read fine, but what it asks for isn't allowed.
 
 **The `?` does the work.** In `get_one`, `menu.get(id)?` either gives the dish, or returns the `MenuError` from the handler right there. Each handler is one line of real work: read, call, answer.
 
 **The impl lives in `handlers.rs`, beside the HTTP code.** Rust lets you write `impl SomeTrait for SomeType` in any module of the crate that owns either one, so we put it where HTTP lives, and `service.rs` never mentions `IntoResponse`. Look at the `use` lines at the top of each file: only `handlers.rs` imports from `axum`.
 
-**`[(header::LOCATION, ...)]`**: an array of (name, value) pairs is a response part too, so this is a shorter way to set the `Location` header than lesson 2's `HeaderMap`.
+**`[(header::LOCATION, ...)]`**: an array of (name, value) pairs is a response part too, so this is a shorter way to set the `Location` header than the `HeaderMap` in [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]].
 
 ## Step 7: the wall, and the two errors you'll meet
 <!-- bite: 1b66327d-2cf2-4eab-b742-6ded42a92bd3 -->
@@ -793,12 +807,12 @@ Anyone may place an order and look one up. Only the kitchen moves an order to "r
 
 **409 Conflict** is for "your request is fine, but it clashes with how things are right now": the dish is sold out, or the order has already moved past that status. Try again later, or with something else, and it may work. A 422 means the request itself is wrong and will never work as sent.
 
-(Anyone who guesses an order number can look it up. That's fine for now; lesson 13 makes orders belong to the customer who placed them.)
+(Anyone who guesses an order number can look it up. That's fine for now; [[backend/frameworks/axum/04-who-can-do-what/028-authorization-2|Authorization 2]] makes orders belong to the customer who placed them.)
 
 ## Step 9: what every feature shares
 <!-- bite: 14acb18d-3d22-40fd-8bc0-a7fc81a8e6f4 -->
 
-`src/http.rs` takes the two middleware from lesson 3, made `pub`, and a new type for the staff key:
+`src/http.rs` takes the two middleware from [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]], made `pub`, and a new type for the staff key:
 
 ```rust
 //! Middleware and helpers every feature can use. Knows nothing about dishes or orders.
@@ -851,7 +865,7 @@ pub async fn kitchen_only(State(key): State<StaffKey>, req: Request, next: Next)
 }
 ```
 
-**`StaffKey` is a newtype**: a struct with one field, `struct StaffKey(Arc<str>)`, that wraps another type to give it a name of its own. Lesson 3 used `State<String>`. That worked, but a `String` could be anything: a database address, a Paystack key. With `State<StaffKey>`, the type says what it is, and you can't hand the middleware the wrong string by mistake. The field is private, so only this module can read the secret.
+**`StaffKey` is a newtype**: a struct with one field, `struct StaffKey(Arc<str>)`, that wraps another type to give it a name of its own. [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]] used `State<String>`. That worked, but a `String` could be anything: a database address, a Paystack key. With `State<StaffKey>`, the type says what it is, and you can't hand the middleware the wrong string by mistake. The field is private, so only this module can read the secret.
 
 **`Arc<str>`** instead of `String`: the key is cloned into each feature's router, and it never changes. Cloning an `Arc` just adds an owner; cloning a `String` copies the text.
 
@@ -891,7 +905,7 @@ pub fn app(staff_key: http::StaffKey) -> Router {
 }
 ```
 
-`app` builds the stores and services, gives each feature its router, merges them, and wraps the lot in the layers from lesson 3, in the same order. Reading it top to bottom tells you everything the app has. It takes the staff key as an argument instead of reading the environment itself, so a test can pass in any key it likes.
+`app` builds the stores and services, gives each feature its router, merges them, and wraps the lot in the layers from [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]], in the same order. Reading it top to bottom tells you everything the app has. It takes the staff key as an argument instead of reading the environment itself, so a test can pass in any key it likes.
 
 `src/main.rs` is now just the program:
 
@@ -952,7 +966,7 @@ curl -i -X POST localhost:8080/menu -H 'x-staff-key: sekret' -H 'content-type: a
 
 `orders` uses `menu`, because placing an order needs the menu. So `menu` should **never** use `orders`. If the menu needed to know about orders (say, "don't delete a dish with pending orders"), and orders needed the menu, each would have to change whenever the other did. Over time, everything ends up tangled with everything.
 
-In Go, that tangle doesn't compile: two packages importing each other is an `import cycle not allowed` error ([[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|lesson 4 of net/http]]). **Rust allows it.** I added `use crate::orders::OrderService;` to `menu/service.rs` and built: no error at all. Modules in one crate are compiled together, as one unit, so they can use each other in any direction.
+In Go, that tangle doesn't compile: two packages importing each other is an `import cycle not allowed` error ([[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|Structuring a Go Service in net/http]]). **Rust allows it.** I added `use crate::orders::OrderService;` to `menu/service.rs` and built: no error at all. Modules in one crate are compiled together, as one unit, so they can use each other in any direction.
 
 So the arrows are yours to keep. Inside Mama Put:
 
@@ -1038,28 +1052,84 @@ Only the `handlers.rs` files, `http.rs`, `lib.rs` and `main.rs` use Axum. Servic
 ## Check your understanding
 <!-- bite: d44ec224-9d83-4ad3-a760-f8a7f7a2fad1 -->
 
-1. You make `src/menu/prices.rs` and write a function in it, but nothing can find the function. What's missing?
-2. Give two reasons to put the app in `lib.rs` instead of `main.rs`.
-3. `MenuService` is `pub`, and has a `store` field. Why can't `handlers.rs`, in the same feature, write `menu.store`?
-4. What does `pub use service::MenuService;` in `menu/mod.rs` let the rest of the crate do, and what does it let you change later without breaking anyone?
-5. Why does `MenuService` hold an `Arc<MenuStore>`, while the `Mutex` is inside `MenuStore`?
-6. Where does a `MenuError::NotFound` become a 404, and why not in the service?
-7. Why is moving an order from "ready" back to "pending" a 409, but ordering 21 plates a 422?
-8. Go refuses an import cycle between packages. What does Rust do with `menu` using `orders` and `orders` using `menu`, and how could you make the compiler refuse it?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: mcq id="056461c9" -->
+   You make `src/menu/prices.rs` and write a function in it, but nothing can find the function. What's missing?
 
-1. `mod prices;` in `src/menu/mod.rs`. A file isn't part of the crate until a module declaration names it. (And the function needs `pub`, or `pub(super)`, if anything outside `prices` should call it.)
-2. Tests in `tests/` can build the whole app by calling `mama_put::app(...)`, which they couldn't do with a binary crate. Other programs (a migration tool, a second service) can live in `src/bin/` and use the same library. And `main.rs` can only use what's `pub`, which keeps the library's front door honest.
-3. Fields are private to the module where the struct is written, here `menu::service`, even if the struct is `pub`. `handlers` is a different module. The handler has to go through the service's methods, so it can't skip the rules.
-4. It lets everyone write `menu::MenuService` instead of `menu::service::MenuService`, without the `service` module being public. You can later move `MenuService` to another file inside the menu, or split `service.rs` in two, and nothing outside the menu changes.
-5. The `Mutex` guards the data, so it sits with the data in the store, and no caller ever touches the lock. The `Arc` is for sharing: every handler gets a clone of the service, and they must all share one store. Cloning an `Arc` adds an owner; it doesn't copy the dishes.
-6. In `impl IntoResponse for MenuError`, in `handlers.rs`. The service is for rules and knows nothing about HTTP, so a background job, a test or the GraphQL API can use it too. Only the HTTP layer decides what a rule's "no" means as a status code.
-7. 409 Conflict means the request is fine but clashes with the current state of things: the order has already moved on. 422 means the request itself can never work as sent: 21 plates is never allowed.
-8. Rust compiles it without a word, because modules in one crate are compiled as one unit. To make it refuse, put the features in separate crates in a Cargo workspace; Cargo won't allow crates to depend on each other in a circle.
+   - [x] A `mod prices;` declaration in `src/menu/mod.rs` naming the file
+   - [ ] A `pub use` of the function in `lib.rs`
+   - [ ] Renaming `prices.rs` to `prices/mod.rs`, and nothing else
+   - [ ] An `import`-style line in `main.rs`
 
-</details>
+   <details><summary>Answer</summary>
+
+   `mod prices;` in `src/menu/mod.rs`. A file isn't part of the crate until a module declaration names it. (And the function needs `pub`, or `pub(super)`, if anything outside `prices` should call it.)
+
+   </details>
+
+2. <!-- q: open id="c26b941b" -->
+   Give two reasons to put the app in `lib.rs` instead of `main.rs`.
+
+   <details><summary>Answer</summary>
+
+   Tests in `tests/` can build the whole app by calling `mama_put::app(...)`, which they couldn't do with a binary crate. Other programs (a migration tool, a second service) can live in `src/bin/` and use the same library. And `main.rs` can only use what's `pub`, which keeps the library's front door honest.
+
+   </details>
+
+3. <!-- q: open id="b33d27e3" -->
+   `MenuService` is `pub`, and has a `store` field. Why can't `handlers.rs`, in the same feature, write `menu.store`?
+
+   <details><summary>Answer</summary>
+
+   Fields are private to the module where the struct is written, here `menu::service`, even if the struct is `pub`. `handlers` is a different module. The handler has to go through the service's methods, so it can't skip the rules.
+
+   </details>
+
+4. <!-- q: open id="5d3fef93" -->
+   What does `pub use service::MenuService;` in `menu/mod.rs` let the rest of the crate do, and what does it let you change later without breaking anyone?
+
+   <details><summary>Answer</summary>
+
+   It lets everyone write `menu::MenuService` instead of `menu::service::MenuService`, without the `service` module being public. You can later move `MenuService` to another file inside the menu, or split `service.rs` in two, and nothing outside the menu changes.
+
+   </details>
+
+5. <!-- q: open id="c881ad01" -->
+   Why does `MenuService` hold an `Arc<MenuStore>`, while the `Mutex` is inside `MenuStore`?
+
+   <details><summary>Answer</summary>
+
+   The `Mutex` guards the data, so it sits with the data in the store, and no caller ever touches the lock. The `Arc` is for sharing: every handler gets a clone of the service, and they must all share one store. Cloning an `Arc` adds an owner; it doesn't copy the dishes.
+
+   </details>
+
+6. <!-- q: open id="d78346f8" -->
+   Where does a `MenuError::NotFound` become a 404, and why not in the service?
+
+   <details><summary>Answer</summary>
+
+   In `impl IntoResponse for MenuError`, in `handlers.rs`. The service is for rules and knows nothing about HTTP, so a background job, a test or the GraphQL API can use it too. Only the HTTP layer decides what a rule's "no" means as a status code.
+
+   </details>
+
+7. <!-- q: open id="4519ee34" -->
+   Why is moving an order from "ready" back to "pending" a 409, but ordering 21 plates a 422?
+
+   <details><summary>Answer</summary>
+
+   409 Conflict means the request is fine but clashes with the current state of things: the order has already moved on. 422 means the request itself can never work as sent: 21 plates is never allowed.
+
+   </details>
+
+8. <!-- q: open id="20220f51" -->
+   Go refuses an import cycle between packages. What does Rust do with `menu` using `orders` and `orders` using `menu`, and how could you make the compiler refuse it?
+
+   <details><summary>Answer</summary>
+
+   Rust compiles it without a word, because modules in one crate are compiled as one unit. To make it refuse, put the features in separate crates in a Cargo workspace; Cargo won't allow crates to depend on each other in a circle.
+
+   </details>
 
 ## Practice
 <!-- bite: e541f43b-e883-4294-8e64-29c3f66fd612 -->
@@ -1079,9 +1149,12 @@ Mama Put is now a library with a short program in front of it. Each feature has 
 
 There's one thing `app()` still does by hand: it builds every store and service itself, with the sample dishes, so a test can't give it an empty menu or a fake store. Next lesson: state and dependency injection, with one `AppState`, `FromRef`, and the store behind a trait, so tests can swap it.
 
+**Next:** [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]]. Stores behind traits, the clock handed in, and one `AppState` every handler takes its slice of, so a test can swap in a fake.
+
 ## Related
 <!-- bite: 8706d0e0-93fc-4ce3-a8d7-845d37f7f90c -->
 
+- [[backend/frameworks/axum/02-the-core-backend/004-middleware|Previous: Middleware]]
 - [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|Next: State and Dependency Injection]]
 - [[backend/frameworks/net-http/02-the-core-backend/005-structuring-a-go-service|The same lesson in net/http]] — `cmd/` and `internal/`, and import cycles that don't compile
 - [[backend/04-structuring-a-backend/index|Structuring a Backend]] — layers, and organising by feature
@@ -1090,4 +1163,6 @@ There's one thing `app()` still does by hand: it builds every store and service 
 ## About this lesson
 <!-- bite: c57cab0e-e6bd-4238-8be8-1b157df5f78e -->
 
-**Level:** Intermediate. Lesson 4 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, tower-http 0.7 and thiserror 2. Covers a library crate beside the binary and why, how `mod` finds files, privacy by default for items and for struct fields separately, `pub use` re-exports as a feature's front counter, `crate::` and `super::` paths, organising by feature into model, store, service and handlers, interior mutability with the lock inside the store and `Arc` in the service, per-feature error enums with thiserror and `IntoResponse`, `map_err` between features, the orders feature with an ordered `Status` enum and a status check under the lock, a `StaffKey` newtype with no `Debug`, the two privacy errors (E0616, E0603), why Rust allows cycles between modules but not crates, and naming types in Rust compared with Go.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz, named lesson links) without running the code again.
+- **Level:** Intermediate. Lesson 05 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, tower-http 0.7 and thiserror 2. Covers a library crate beside the binary and why, how `mod` finds files, privacy by default for items and for struct fields separately, `pub use` re-exports as a feature's front counter, `crate::` and `super::` paths, organising by feature into model, store, service and handlers, interior mutability with the lock inside the store and `Arc` in the service, per-feature error enums with thiserror and `IntoResponse`, `map_err` between features, the orders feature with an ordered `Status` enum and a status check under the lock, a `StaffKey` newtype with no `Debug`, the two privacy errors (E0616, E0603), why Rust allows cycles between modules but not crates, and naming types in Rust compared with Go.
+- **Written:** 2026-12-12. Brought to the standard on 2026-12-12.

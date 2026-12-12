@@ -1,0 +1,58 @@
+<svg role="img" width="1195pt" height="135pt"
+ viewBox="0.00 0.00 1195.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>One request, GET /menu: curl connects to the Tokio listener, hyper turns bytes into a request, the Axum router matches GET /menu, your handler returns a value that becomes the response; an unknown path is 404 and a known path with the wrong method is 405 with an allow header</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 1177.25,-117.08 1177.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M76.35,-51.08C76.35,-51.08 12,-51.08 12,-51.08 6,-51.08 0,-45.08 0,-39.08 0,-39.08 0,-26 0,-26 0,-20 6,-14 12,-14 12,-14 76.35,-14 76.35,-14 82.35,-14 88.35,-20 88.35,-26 88.35,-26 88.35,-39.08 88.35,-39.08 88.35,-45.08 82.35,-51.08 76.35,-51.08"/>
+<text xml:space="preserve" text-anchor="middle" x="44.17" y="-33.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. curl</text>
+<text xml:space="preserve" text-anchor="middle" x="44.17" y="-20.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M272.7,-51.08C272.7,-51.08 133.35,-51.08 133.35,-51.08 127.35,-51.08 121.35,-45.08 121.35,-39.08 121.35,-39.08 121.35,-26 121.35,-26 121.35,-20 127.35,-14 133.35,-14 133.35,-14 272.7,-14 272.7,-14 278.7,-14 284.7,-20 284.7,-26 284.7,-26 284.7,-39.08 284.7,-39.08 284.7,-45.08 278.7,-51.08 272.7,-51.08"/>
+<text xml:space="preserve" text-anchor="middle" x="203.02" y="-33.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. TcpListener accepts</text>
+<text xml:space="preserve" text-anchor="middle" x="203.02" y="-20.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">hyper reads the request</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M88.87,-32.54C95.96,-32.54 103.52,-32.54 111.25,-32.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="111.22,-35.34 119.22,-32.54 111.22,-29.74 111.22,-35.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M455.55,-51.08C455.55,-51.08 329.7,-51.08 329.7,-51.08 323.7,-51.08 317.7,-45.08 317.7,-39.08 317.7,-39.08 317.7,-26 317.7,-26 317.7,-20 323.7,-14 329.7,-14 329.7,-14 455.55,-14 455.55,-14 461.55,-14 467.55,-20 467.55,-26 467.55,-26 467.55,-39.08 467.55,-39.08 467.55,-45.08 461.55,-51.08 455.55,-51.08"/>
+<text xml:space="preserve" text-anchor="middle" x="392.62" y="-33.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. Router matches</text>
+<text xml:space="preserve" text-anchor="middle" x="392.62" y="-20.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu &#45;&gt; menu()</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M285.22,-32.54C292.67,-32.54 300.23,-32.54 307.7,-32.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="307.59,-35.34 315.59,-32.54 307.59,-29.74 307.59,-35.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M755.52,-99.08C755.52,-99.08 664.17,-99.08 664.17,-99.08 658.17,-99.08 652.17,-93.08 652.17,-87.08 652.17,-87.08 652.17,-74 652.17,-74 652.17,-68 658.17,-62 664.17,-62 664.17,-62 755.52,-62 755.52,-62 761.52,-62 767.52,-68 767.52,-74 767.52,-74 767.52,-87.08 767.52,-87.08 767.52,-93.08 761.52,-99.08 755.52,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="709.85" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. your async fn</text>
+<text xml:space="preserve" text-anchor="middle" x="709.85" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">returns a value</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M467.93,-43.85C520.88,-51.92 591.43,-62.66 642.49,-70.44"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="641.96,-73.19 650.29,-71.62 642.81,-67.65 641.96,-73.19"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M861.65,-37.08C861.65,-37.08 558.05,-37.08 558.05,-37.08 552.05,-37.08 546.05,-31.08 546.05,-25.08 546.05,-25.08 546.05,-12 546.05,-12 546.05,-6 552.05,0 558.05,0 558.05,0 861.65,0 861.65,0 867.65,0 873.65,-6 873.65,-12 873.65,-12 873.65,-25.08 873.65,-25.08 873.65,-31.08 867.65,-37.08 861.65,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="709.85" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">path unknown: 404</text>
+<text xml:space="preserve" text-anchor="middle" x="709.85" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">path known, method wrong: 405 + allow: GET,HEAD</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M467.93,-29.24C488.75,-28.32 512.29,-27.27 536.3,-26.2"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="536.14,-29.01 544.01,-25.86 535.89,-23.42 536.14,-29.01"/>
+<text xml:space="preserve" text-anchor="middle" x="506.8" y="-29.2" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">otherwise</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1147.25,-99.08C1147.25,-99.08 918.65,-99.08 918.65,-99.08 912.65,-99.08 906.65,-93.08 906.65,-87.08 906.65,-87.08 906.65,-74 906.65,-74 906.65,-68 912.65,-62 918.65,-62 918.65,-62 1147.25,-62 1147.25,-62 1153.25,-62 1159.25,-68 1159.25,-74 1159.25,-74 1159.25,-87.08 1159.25,-87.08 1159.25,-93.08 1153.25,-99.08 1147.25,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="1032.95" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5. IntoResponse: status, headers, body</text>
+<text xml:space="preserve" text-anchor="middle" x="1032.95" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">back to curl as bytes</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M767.89,-80.54C803.8,-80.54 851.76,-80.54 896.94,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="896.73,-83.34 904.73,-80.54 896.73,-77.74 896.73,-83.34"/>
+</g>
+</g>
+</svg>

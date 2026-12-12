@@ -4,14 +4,14 @@ id: 89abf20e-3168-41ca-8163-a34f7b00c5c8
 
 # Routing and Extractors
 
-**Routing is deciding which function answers which request, by its method and path. Extractors are how that function gets what it needs from the request: you write the parameter's type (`Path<u64>`, `Json<NewDish>`), and Axum fills it in, or answers the request with an error before your function ever runs.** In Axum, the list of a handler's arguments *is* the list of what it reads from the request, checked by the compiler.
+In Your First Axum Server, `/menu` answered with a JSON string we typed by hand. So how does a customer ask for one dish, change it, or add a new one — and how does your handler get what it needs from the request?
 
 ## Before you start
 <!-- bite: 8eb1f4dc-771e-402d-97a7-e6dfd273788c -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|lesson 1]], with the server running.
+1. Finished [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Your First Axum Server]], with the server running.
 2. Met structs, enums, `Option` and `Result` in Rust. If not, read [[languages/03-rust/06-structs-enums-and-pattern-matching|Structs, Enums and Pattern Matching]] and [[languages/03-rust/07-option-and-result|Option and Result]].
 3. Heard of `Arc` and `Mutex`. If not, skim [[languages/03-rust/13-concurrency|Concurrency]]; this lesson explains what we need.
 
@@ -22,6 +22,13 @@ After this lesson you will be able to:
 3. Share the menu between requests with `State`, `Arc` and `Mutex`, and say why the compiler insists.
 4. Return the right status codes, with `Result` and tuples.
 5. Read the two compiler errors every Axum beginner meets, and make them readable with `#[axum::debug_handler]`.
+
+## What routing and extractors are
+<!-- bite: e896ab65-7d68-4143-99a0-5f60d559529d -->
+
+**Routing is deciding which function answers which request, by its method and path. Extractors are how that function gets what it needs from the request: you write the parameter's type (`Path<u64>`, `Json<NewDish>`), and Axum fills it in, or answers the request with an error before your function ever runs.** In Axum, the list of a handler's arguments *is* the list of what it reads from the request, checked by the compiler.
+
+In this lesson the menu gets its real routes — list, specials, one dish, add, change, remove — and every handler reads the path, the query or the body with an extractor, so a request it can't parse is refused before the handler runs.
 
 ## What to install
 <!-- bite: 875cea66-a9d7-419f-a566-b7eb8d2fd334 -->
@@ -43,7 +50,7 @@ cargo add axum --features macros
 ## Where we stopped
 <!-- bite: 4449b9b8-8a04-451b-bd5e-6bc287a47427 -->
 
-Lesson 1's `/menu` returns a string we typed by hand. A real menu changes: the kitchen adds a dish, changes a price, marks egusi as finished. And customers want to see one dish, or only the dishes still available.
+In [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Your First Axum Server]], `/menu` returns a string we typed by hand. A real menu changes: the kitchen adds a dish, changes a price, marks egusi as finished. And customers want to see one dish, or only the dishes still available.
 
 ## Think of it like this
 <!-- bite: 912148d2-3fd4-45d5-b2a3-6382da585e7b -->
@@ -66,6 +73,13 @@ When you ask for "dish number 2", the helper at the counter checks it really is 
 7. **`Arc`**: This means "atomically reference counted": a pointer that lets many owners share one value, safely across threads. The value is freed when the last owner is gone.
 8. **`Mutex`**: This is a lock: only one thread at a time can be inside it. `lock()` waits your turn and gives you a **guard**; the lock is released when the guard goes away.
 9. **Rejection**: This is the error response an extractor sends when it can't make sense of the request.
+
+## Seeing the extractor door
+<!-- bite: 62608438-b3e1-497e-98a1-b08145a17ddb -->
+
+Here's the door every request passes through, and the two rejections it can send back:
+
+![Extractors at the door: a path that will not parse is a 400 rejection before the handler runs, a body missing a field is a 422 rejection, and only a request that parses reaches your handler with typed values; /menu/specials also wins over /menu/{id} because an exact path beats a capture](../../../images/ax-extractor-door.svg)
 
 ## Step 1: the routes for the menu
 <!-- bite: 98dad607-55a0-42ba-8adc-a59a1b5f763c -->
@@ -95,8 +109,8 @@ let app = Router::new()
     .layer(TimeoutLayer::with_status_code(StatusCode::REQUEST_TIMEOUT, Duration::from_secs(10)));
 ```
 
-1. **One `.route` per path**, and the methods for that path chained on it: `get(list_dishes).post(add_dish)`. Each method only goes to its own handler; any other method on that path gets lesson 1's 405, with an `allow` header listing the real ones.
-2. **`{id}`** captures one path segment. In lesson 1's common mistakes: the old `:id` form from Axum 0.7 now stops the program at start-up. I tried it:
+1. **One `.route` per path**, and the methods for that path chained on it: `get(list_dishes).post(add_dish)`. Each method only goes to its own handler; any other method on that path gets the 405 from [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Your First Axum Server]], with an `allow` header listing the real ones.
+2. **`{id}`** captures one path segment. In [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Your First Axum Server]]'s common mistakes: the old `:id` form from Axum 0.7 now stops the program at start-up. I tried it:
 
    ```text
    thread 'main' panicked at src/main.rs:90:10:
@@ -127,7 +141,7 @@ struct Dish {
 1. **`#[derive(Serialize)]`** writes the code that turns a `Dish` into JSON, at compile time, from the field names and types. No reflection at run time, and no chance of a typo in a field name: the code is generated from the struct itself.
 2. **`#[serde(rename_all = "camelCase")]`**: Rust names fields in `snake_case` (`price_naira`); JSON APIs usually use `camelCase` (`priceNaira`). This line converts every field's name. The API's clients never see Rust's naming style.
 3. **`#[derive(Clone)]`** lets us copy a dish with `.clone()`, which we'll need to hand a copy out while the original stays in the menu.
-4. **`i64` for the price.** Whole naira, as a signed 64-bit number. (Lesson 10 moves prices to kobo, as the Go and Express subjects do. Money is never a floating-point number.)
+4. **`i64` for the price.** Whole naira, as a signed 64-bit number. ([[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|Listing 2]] moves prices to kobo, as the Go and Express subjects do. Money is never a floating-point number.)
 
 What clients send to add a dish is a **different type** from a dish:
 
@@ -169,12 +183,19 @@ struct DishChanges {
 
 Three types for one dish (what's stored, what's sent to add, what's sent to change) feels like a lot at first. It's what keeps each request honest: the type says exactly what a client may send, and the compiler won't let you mix them up.
 
+## Seeing the shared menu
+<!-- bite: e62360dd-622e-4019-abef-026caa49dbdb -->
+
+And here's the sharing step 3 builds — one `Arc`, one lock, one menu:
+
+![One menu, many requests: State hands every handler a clone of the same Arc, the Mutex inside lets one request at a time reach the Vec, and the guard unlocks itself when it goes out of scope at the end of the function](../../../images/ax-shared-menu.svg)
+
 ## Step 3: a menu many requests can share
 <!-- bite: b9570ddc-3d0c-4540-9de5-42fc5acb5293 -->
 
 The menu needs to live somewhere every handler can reach, and change. Here's where Rust differs from every other language in these subjects.
 
-Tokio runs requests on several threads at once, one per CPU core. Two `POST /menu` requests can really run at the same moment. In Go, two goroutines can change the same slice at once, and the program compiles; you find the bug with the race detector, if you think to run it ([[backend/frameworks/net-http/02-the-core-backend/003-routing|lesson 2 of net/http]] does exactly that). In Rust, **a program where two threads can change the same value without a lock doesn't compile.** So we must say how the menu is shared, in its type:
+Tokio runs requests on several threads at once, one per CPU core. Two `POST /menu` requests can really run at the same moment. In Go, two goroutines can change the same slice at once, and the program compiles; you find the bug with the race detector, if you think to run it ([[backend/frameworks/net-http/02-the-core-backend/003-routing|Routing in net/http]] does exactly that). In Rust, **a program where two threads can change the same value without a lock doesn't compile.** So we must say how the menu is shared, in its type:
 
 ```rust
 use std::sync::{Arc, Mutex};
@@ -236,9 +257,9 @@ async fn specials(State(menu): State<SharedMenu>) -> Json<Vec<Dish>> {
 
 1. **`State(menu): State<SharedMenu>`** is a **pattern** in the argument list: the argument is a `State<SharedMenu>`, and `State(menu)` takes it apart, so `menu` is the `Arc<Mutex<Menu>>` inside. Every extractor is used this way.
 2. **`menu.lock()`** waits for the lock and returns a **guard**. `.unwrap()` is because `lock` returns a `Result`: it fails only if another thread *panicked* while holding the lock, which would mean a bug elsewhere, so stopping is the right response.
-3. **The guard unlocks when it goes away**, at the end of the function. There's no `unlock()` to forget, and no `defer` to write: when the guard's variable goes out of scope, Rust runs its clean-up (`Drop`) and the lock is released. This is called **RAII**, and you'll meet it again for database transactions in lesson 8.
+3. **The guard unlocks when it goes away**, at the end of the function. There's no `unlock()` to forget, and no `defer` to write: when the guard's variable goes out of scope, Rust runs its clean-up (`Drop`) and the lock is released. This is called **RAII**, and you'll meet it again for database transactions in [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]].
 4. **`.iter().filter(...).cloned().collect()`**: go through the dishes, keep the specials, copy each one, and gather them into a new `Vec<Dish>`. The copies leave the function; the originals stay in the menu.
-5. **`Json(...)`** wraps the `Vec<Dish>`, and Axum turns it into a JSON response with `content-type: application/json`. Lesson 1's hand-written JSON is gone.
+5. **`Json(...)`** wraps the `Vec<Dish>`, and Axum turns it into a JSON response with `content-type: application/json`. The hand-written JSON from [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Your First Axum Server]] is gone.
 
 The state is given to the router *as a type*, so it's checked too: if a handler asks for `State<SomethingElse>`, the program doesn't compile. Nothing is looked up by name at run time.
 
@@ -272,7 +293,7 @@ async fn get_dish(State(menu): State<SharedMenu>, Path(id): Path<u64>) -> Result
    Invalid URL: Cannot parse `abc` to a `u64`
    ```
 
-   That's a **rejection**: the extractor's own error response. In the handler, `id` is *always* a valid `u64`. There's no "parse it and check the error" code, because there's no way to get past the extractor with a bad one. (Lesson 7 changes these plain-text rejections into the same JSON error shape as everything else.)
+   That's a **rejection**: the extractor's own error response. In the handler, `id` is *always* a valid `u64`. There's no "parse it and check the error" code, because there's no way to get past the extractor with a bad one. ([[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]] changes these plain-text rejections into the same JSON error shape as everything else.)
 2. **The return type is `Result<Json<Dish>, StatusCode>`.** `Ok(Json(dish))` sends the dish with 200; `Err(StatusCode::NOT_FOUND)` sends 404. Axum implements `IntoResponse` for `Result` when both sides implement it, so a handler can return "this, or that error".
 3. **`.find(|d| d.id == id)`** gives an `Option<&Dish>`: `Some` with a reference to the dish, or `None`. `match` handles both, and the compiler checks we didn't forget one. There's no way to use a dish we didn't find.
 
@@ -374,7 +395,7 @@ async fn change_dish(
 ```
 
 1. **`iter_mut()`** goes through the dishes so they can be changed; `find` gives an `Option<&mut Dish>`.
-2. **`.ok_or(StatusCode::NOT_FOUND)?`** turns `None` into `Err(NOT_FOUND)`, and `?` returns it straight away. The same `?` as lesson 1, for our own errors now.
+2. **`.ok_or(StatusCode::NOT_FOUND)?`** turns `None` into `Err(NOT_FOUND)`, and `?` returns it straight away. The same `?` as in [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Your First Axum Server]], for our own errors now.
 3. **`if let Some(name) = changes.name`** runs only if the field was sent. Finding the dish and changing it happen under one lock, so nobody can remove it half-way.
 
 **Removing a dish:**
@@ -513,31 +534,73 @@ mama-put/
 ## Check your understanding
 <!-- bite: a176d7dc-ccac-46f1-8d09-3c9a6f352c64 -->
 
-1. Why does `GET /menu/specials` reach `specials` and not `get_dish`, even though `{id}` could match `specials`?
-2. A client calls `GET /menu/abc`. What runs, what's sent back, and why does `get_dish` never need to check that `id` is a number?
-3. Read `Arc<Mutex<Menu>>` from the inside out, and say what each layer is for.
-4. Why does `NewDish` have no `id` field?
-5. What does the compiler say when a `MutexGuard` is held across an `.await`, in plain words, and what would have happened at lunchtime if it had compiled?
-6. Why must `Json<DishChanges>` be the last argument of `change_dish`?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="e9c8b823" -->
+   Why does `GET /menu/specials` reach `specials` and not `get_dish`, even though `{id}` could match `specials`?
 
-1. Axum's router always prefers a path written out exactly to one with a capture, whatever order the routes were added in. `/menu/specials` matches exactly, so it wins.
-2. The `Path<u64>` extractor tries to turn `abc` into a `u64`, fails, and sends a 400 with "Cannot parse `abc` to a `u64`". `get_dish` is never called. Inside it, `id` can only ever be a valid `u64`, because there's no way past the extractor with anything else.
-3. `Menu` is the data. `Mutex<Menu>` puts it behind a lock, so the only way to reach the dishes is to hold the lock, one request at a time. `Arc<...>` lets every request share the same mutex: cloning it adds an owner, not a copy of the menu.
-4. Because the server chooses IDs. With no `id` field in the input type, a client has nowhere to send one, so they can't pick an ID or overwrite another dish.
-5. That the request's future can't be sent between threads, because a `std::sync::MutexGuard`, which isn't `Send`, is still held when the `.await` happens. If it had compiled, the lock would stay held for the whole slow call, and every other request needing the menu would wait behind it.
-6. Because the body can only be read once, so only one extractor may consume it, and Axum makes that one go last. The others (state, path) only look at parts of the request that can be read any number of times.
+   <details><summary>Answer</summary>
 
-</details>
+   Axum's router always prefers a path written out exactly to one with a capture, whatever order the routes were added in. `/menu/specials` matches exactly, so it wins.
+
+   </details>
+
+2. <!-- q: mcq id="7b0303c3" -->
+   A client calls `GET /menu/abc`. What runs, what's sent back, and why does `get_dish` never need to check that `id` is a number?
+
+   - [x] A 400 rejection from the `Path` extractor; `get_dish` never runs
+   - [ ] A 404 from `get_dish`, which checks the id itself and finds nothing
+   - [ ] The handler runs and is handed the text `"abc"` to parse itself
+   - [ ] A 500 panic inside `get_dish` on the bad id
+
+   <details><summary>Answer</summary>
+
+   The `Path<u64>` extractor tries to turn `abc` into a `u64`, fails, and sends a 400 with "Cannot parse `abc` to a `u64`". `get_dish` is never called. Inside it, `id` can only ever be a valid `u64`, because there's no way past the extractor with anything else.
+
+   </details>
+
+3. <!-- q: open id="50d74a8a" -->
+   Read `Arc<Mutex<Menu>>` from the inside out, and say what each layer is for.
+
+   <details><summary>Answer</summary>
+
+   `Menu` is the data. `Mutex<Menu>` puts it behind a lock, so the only way to reach the dishes is to hold the lock, one request at a time. `Arc<...>` lets every request share the same mutex: cloning it adds an owner, not a copy of the menu.
+
+   </details>
+
+4. <!-- q: open id="0d957bc5" -->
+   Why does `NewDish` have no `id` field?
+
+   <details><summary>Answer</summary>
+
+   Because the server chooses IDs. With no `id` field in the input type, a client has nowhere to send one, so they can't pick an ID or overwrite another dish.
+
+   </details>
+
+5. <!-- q: open id="8e8d95aa" -->
+   What does the compiler say when a `MutexGuard` is held across an `.await`, in plain words, and what would have happened at lunchtime if it had compiled?
+
+   <details><summary>Answer</summary>
+
+   That the request's future can't be sent between threads, because a `std::sync::MutexGuard`, which isn't `Send`, is still held when the `.await` happens. If it had compiled, the lock would stay held for the whole slow call, and every other request needing the menu would wait behind it.
+
+   </details>
+
+6. <!-- q: open id="8804195c" -->
+   Why must `Json<DishChanges>` be the last argument of `change_dish`?
+
+   <details><summary>Answer</summary>
+
+   Because the body can only be read once, so only one extractor may consume it, and Axum makes that one go last. The others (state, path) only look at parts of the request that can be read any number of times.
+
+   </details>
 
 ## Practice
 <!-- bite: fb54399d-58e8-4986-8236-fefd84f69aaa -->
 
 1. Add `GET /menu/{id}/price` that returns just `{"priceNaira": 1500}`, using a small struct with `#[derive(Serialize)]`.
 2. Add `?special=true` to `GET /menu` alongside `available`, and make both filters work together.
-3. Refuse a `POST /menu` with an empty name or a price of 0 or less, with 422 and no body (`StatusCode::UNPROCESSABLE_ENTITY`). Lesson 6 does this properly; do it by hand once.
+3. Refuse a `POST /menu` with an empty name or a price of 0 or less, with 422 and no body (`StatusCode::UNPROCESSABLE_ENTITY`). [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input Validation 1]] does this properly; do it by hand once.
 4. Make `remove_dish` return the removed dish with 200 instead of 204, and decide which you prefer for an API, and why.
 5. Hold the lock across an `.await` on purpose, read both versions of the error, then fix it with a block: `let specials = { let menu = menu.lock().unwrap(); ... };` then the `.await`.
 
@@ -550,9 +613,12 @@ The menu is a real REST resource now: six routes, each handler reading exactly w
 
 Every request is handled, but none is *recorded*: nothing says what came in, how long it took, or what went wrong. And anyone can change the menu. Next lesson: middleware, the layers that wrap every request, for logging, catching panics and keeping the kitchen's routes for the kitchen.
 
+**Next:** [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]]. Layers that wrap every request: logging with `tracing`, catching panics, and keeping the kitchen's write routes for kitchen staff only.
+
 ## Related
 <!-- bite: 44154353-df8f-4523-930c-5889f0b53cc5 -->
 
+- [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Previous: Your First Axum Server]]
 - [[backend/frameworks/axum/02-the-core-backend/004-middleware|Next: Middleware]]
 - [[backend/frameworks/net-http/02-the-core-backend/003-routing|The same lesson in net/http]] — a mutex you must remember, and the race detector to prove it
 - [[languages/03-rust/12-smart-pointers-and-interior-mutability|Smart Pointers and Interior Mutability]] — `Arc`, `Mutex` and why they fit together
@@ -561,4 +627,6 @@ Every request is handled, but none is *recorded*: nothing says what came in, how
 ## About this lesson
 <!-- bite: bcd44c5c-1571-4e95-9974-f707a0fe1250 -->
 
-**Level:** Beginner → Intermediate. Lesson 2 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later, Axum 0.8 with its `macros` feature, and serde 1. Covers REST routes in a `Router` with method chaining, `{id}` captures and their start-up checks, exact paths beating captures, serde derives with renaming and defaults, separate types for stored, new and changed data, the `Path`, `Query`, `Json` and `State` extractors and their rejections (400, 415, 422), shared state with `Arc<Mutex<>>` and guards released by `Drop`, `std::sync::Mutex` versus Tokio's, `Result` and tuples as responses with 201 and `Location`, 204 and 404, and the two classic compile errors (a guard held across `.await`, and a body extractor that isn't last) made readable with `#[axum::debug_handler]`.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz, named lesson links) without running the code again.
+- **Level:** Beginner → Intermediate. Lesson 03 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later, Axum 0.8 with its `macros` feature, and serde 1. Covers REST routes in a `Router` with method chaining, `{id}` captures and their start-up checks, exact paths beating captures, serde derives with renaming and defaults, separate types for stored, new and changed data, the `Path`, `Query`, `Json` and `State` extractors and their rejections (400, 415, 422), shared state with `Arc<Mutex<>>` and guards released by `Drop`, `std::sync::Mutex` versus Tokio's, `Result` and tuples as responses with 201 and `Location`, 204 and 404, and the two classic compile errors (a guard held across `.await`, and a body extractor that isn't last) made readable with `#[axum::debug_handler]`.
+- **Written:** 2026-12-12. Brought to the standard on 2026-12-12.

@@ -1,0 +1,80 @@
+<svg role="img" width="445pt" height="513pt"
+ viewBox="0.00 0.00 445.00 513.00" xmlns="http://www.w3.org/2000/svg">
+<title>The chain in Middleware: a request reaches log_requests first (the last layer added is the outermost), then the timeout, then CatchPanicLayer, then the router; kitchen_only guards only the write routes, and the response travels back out through every layer</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 494.98)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-494.98 426.8,-494.98 426.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M288.35,-476.98C288.35,-476.98 118.25,-476.98 118.25,-476.98 112.25,-476.98 106.25,-470.98 106.25,-464.98 106.25,-464.98 106.25,-452.98 106.25,-452.98 106.25,-446.98 112.25,-440.98 118.25,-440.98 118.25,-440.98 288.35,-440.98 288.35,-440.98 294.35,-440.98 300.35,-446.98 300.35,-452.98 300.35,-452.98 300.35,-464.98 300.35,-464.98 300.35,-470.98 294.35,-476.98 288.35,-476.98"/>
+<text xml:space="preserve" text-anchor="middle" x="203.3" y="-453.38" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /menu with X&#45;Staff&#45;Key</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M285.73,-407.98C285.73,-407.98 120.88,-407.98 120.88,-407.98 114.88,-407.98 108.88,-401.98 108.88,-395.98 108.88,-395.98 108.88,-382.9 108.88,-382.9 108.88,-376.9 114.88,-370.9 120.88,-370.9 120.88,-370.9 285.73,-370.9 285.73,-370.9 291.73,-370.9 297.73,-376.9 297.73,-382.9 297.73,-382.9 297.73,-395.98 297.73,-395.98 297.73,-401.98 291.73,-407.98 285.73,-407.98"/>
+<text xml:space="preserve" text-anchor="middle" x="203.3" y="-390.59" font-family="Helvetica,Arial,sans-serif" font-size="13.00">log_requests (outermost)</text>
+<text xml:space="preserve" text-anchor="middle" x="203.3" y="-377.09" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copies method and path first</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M203.3,-440.59C203.3,-433.66 203.3,-425.52 203.3,-417.84"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="206.1,-417.99 203.3,-409.99 200.5,-417.99 206.1,-417.99"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M191.23,-337.9C191.23,-337.9 113.38,-337.9 113.38,-337.9 107.38,-337.9 101.38,-331.9 101.38,-325.9 101.38,-325.9 101.38,-312.82 101.38,-312.82 101.38,-306.82 107.38,-300.82 113.38,-300.82 113.38,-300.82 191.23,-300.82 191.23,-300.82 197.23,-300.82 203.23,-306.82 203.23,-312.82 203.23,-312.82 203.23,-325.9 203.23,-325.9 203.23,-331.9 197.23,-337.9 191.23,-337.9"/>
+<text xml:space="preserve" text-anchor="middle" x="152.3" y="-320.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">TimeoutLayer</text>
+<text xml:space="preserve" text-anchor="middle" x="152.3" y="-307.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 seconds</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M189.9,-370.55C184.26,-363.03 177.6,-354.14 171.46,-345.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="173.73,-344.3 166.69,-339.58 169.25,-347.66 173.73,-344.3"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M193.47,-267.82C193.47,-267.82 57.12,-267.82 57.12,-267.82 51.12,-267.82 45.12,-261.82 45.12,-255.82 45.12,-255.82 45.12,-242.74 45.12,-242.74 45.12,-236.74 51.12,-230.74 57.12,-230.74 57.12,-230.74 193.47,-230.74 193.47,-230.74 199.47,-230.74 205.47,-236.74 205.47,-242.74 205.47,-242.74 205.47,-255.82 205.47,-255.82 205.47,-261.82 199.47,-267.82 193.47,-267.82"/>
+<text xml:space="preserve" text-anchor="middle" x="125.3" y="-250.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CatchPanicLayer</text>
+<text xml:space="preserve" text-anchor="middle" x="125.3" y="-236.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a panic becomes a 500</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M145.21,-300.47C142.35,-293.26 138.99,-284.79 135.85,-276.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.55,-276.1 133,-269.69 133.34,-278.16 138.55,-276.1"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M196.85,-187.49C196.85,-187.49 23.75,-187.49 23.75,-187.49 17.75,-187.49 11.75,-181.49 11.75,-175.49 11.75,-175.49 11.75,-162.41 11.75,-162.41 11.75,-156.41 17.75,-150.41 23.75,-150.41 23.75,-150.41 196.85,-150.41 196.85,-150.41 202.85,-150.41 208.85,-156.41 208.85,-162.41 208.85,-162.41 208.85,-175.49 208.85,-175.49 208.85,-181.49 202.85,-187.49 196.85,-187.49"/>
+<text xml:space="preserve" text-anchor="middle" x="110.3" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">router</text>
+<text xml:space="preserve" text-anchor="middle" x="110.3" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">public routes + kitchen routes</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M121.82,-230.11C119.95,-220.33 117.6,-208.05 115.51,-197.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="118.3,-196.84 114.04,-189.51 112.8,-197.89 118.3,-196.84"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M198.6,-117.41C198.6,-117.41 12,-117.41 12,-117.41 6,-117.41 0,-111.41 0,-105.41 0,-105.41 0,-92.33 0,-92.33 0,-86.33 6,-80.33 12,-80.33 12,-80.33 198.6,-80.33 198.6,-80.33 204.6,-80.33 210.6,-86.33 210.6,-92.33 210.6,-92.33 210.6,-105.41 210.6,-105.41 210.6,-111.41 204.6,-117.41 198.6,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="105.3" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen_only (route_layer)</text>
+<text xml:space="preserve" text-anchor="middle" x="105.3" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">writes only, matched routes only</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M108.99,-150.06C108.47,-143.08 107.87,-134.92 107.31,-127.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.11,-127.16 106.73,-119.38 104.53,-127.57 110.11,-127.16"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M283.85,-37.08C283.85,-37.08 212.75,-37.08 212.75,-37.08 206.75,-37.08 200.75,-31.08 200.75,-25.08 200.75,-25.08 200.75,-12 200.75,-12 200.75,-6 206.75,0 212.75,0 212.75,0 283.85,0 283.85,0 289.85,0 295.85,-6 295.85,-12 295.85,-12 295.85,-25.08 295.85,-25.08 295.85,-31.08 289.85,-37.08 283.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="248.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">add_dish</text>
+<text xml:space="preserve" text-anchor="middle" x="248.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">201 Created</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M138.47,-79.7C158.95,-68.48 185.4,-54 207.2,-42.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="208.31,-44.64 213.99,-38.34 205.62,-39.72 208.31,-44.64"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M163.47,-37.08C163.47,-37.08 39.12,-37.08 39.12,-37.08 33.12,-37.08 27.12,-31.08 27.12,-25.08 27.12,-25.08 27.12,-12 27.12,-12 27.12,-6 33.12,0 39.12,0 39.12,0 163.47,0 163.47,0 169.47,0 175.47,-6 175.47,-12 175.47,-12 175.47,-25.08 175.47,-25.08 175.47,-31.08 169.47,-37.08 163.47,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="101.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 kitchen staff only</text>
+<text xml:space="preserve" text-anchor="middle" x="101.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(handler never runs)</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#dc2626" d="M104.37,-79.7C103.88,-70.01 103.26,-57.89 102.71,-47.07"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="105.5,-46.97 102.3,-39.12 99.91,-47.25 105.5,-46.97"/>
+<text xml:space="preserve" text-anchor="middle" x="128.29" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">wrong key</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#d97706" stroke-dasharray="5,2" d="M248.3,-37.58C248.3,-53.46 248.3,-77.2 248.3,-97.87 248.3,-320.36 248.3,-320.36 248.3,-320.36 248.3,-336.32 239.59,-351.41 229.83,-363.31"/>
+<polygon fill="#d97706" stroke="#d97706" points="227.88,-361.3 224.69,-369.15 232.08,-365 227.88,-361.3"/>
+<text xml:space="preserve" text-anchor="middle" x="328.55" y="-204.29" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">response back out: status in hand</text>
+</g>
+</g>
+</svg>

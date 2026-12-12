@@ -4,14 +4,14 @@ id: 6c180128-3120-41ce-bb43-f64b9319b63b
 
 # Middleware
 
-**Middleware is code that runs around your handlers: it sees each request before the handler does, can stop it or pass it on, and sees the response on the way back out.** In Axum, middleware are **layers**, from the Tower crate. Each layer wraps everything inside it, like the skins of an onion, and the same layers work for HTTP servers, HTTP clients and gRPC alike.
+Routing and Extractors gave the menu six working routes, but nothing is recorded and anyone can change a dish. So what runs around every handler, before it and after it, and why does the order it stands in matter?
 
 ## Before you start
 <!-- bite: 4f02d12e-d5cc-4b8a-a6f9-91f4cd8b25d4 -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|lesson 2]], with the six menu routes working.
+1. Finished [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]], with the six menu routes working.
 2. Met traits and generics in Rust. If not, skim [[languages/03-rust/09-traits|Traits]]; this lesson uses them more than it explains them.
 
 After this lesson you will be able to:
@@ -21,6 +21,13 @@ After this lesson you will be able to:
 3. Turn a panic in a handler into a 500 with `CatchPanicLayer`, instead of a dropped connection.
 4. Guard some routes but not others with `route_layer`, and pass settings to middleware with `from_fn_with_state`.
 5. Get the order of layers right, and say why order is behaviour.
+
+## What middleware is
+<!-- bite: f01316b0-b883-42a1-8e78-fa045ef9cdca -->
+
+**Middleware is code that runs around your handlers: it sees each request before the handler does, can stop it or pass it on, and sees the response on the way back out.** In Axum, middleware are **layers**, from the Tower crate. Each layer wraps everything inside it, like the skins of an onion, and the same layers work for HTTP servers, HTTP clients and gRPC alike.
+
+In this lesson Mama Put gets three layers: a logger that writes every request, a panic catcher that turns a crash into a 500, and a staff-key check on the routes that change the menu — and the order those layers stand in decides what each one can see.
 
 ## What to install
 <!-- bite: 8ea684ac-1830-4f98-ac3d-af0381c94c25 -->
@@ -32,7 +39,7 @@ cargo add tower-http --features timeout,catch-panic
 cargo add subtle
 ```
 
-1. **`tracing`** is how Rust programs record what they're doing: log lines with named fields (`status = 200`), and later (lesson 36) spans that time pieces of work. Almost every async crate uses it, including Axum and Tower.
+1. **`tracing`** is how Rust programs record what they're doing: log lines with named fields (`status = 200`), and later ([[backend/frameworks/axum/08-production/077-observability-2|Observability 2]]) spans that time pieces of work. Almost every async crate uses it, including Axum and Tower.
 2. **`tracing-subscriber`** decides what happens to those records: print them, filter them, format them as JSON. `env-filter` lets you choose how much to see with a setting like `mama_put=info`.
 3. **`catch-panic`** adds tower-http's panic catcher to the `timeout` you already have.
 4. **`subtle`** compares secrets safely (step 4).
@@ -63,6 +70,13 @@ Each helper is a middleware. The notebook is the log. The kitchen-door helper is
 5. **`tracing`**: This is Rust's library for recording events with named fields, and the **subscriber** is what prints or sends them.
 6. **Panic**: This is Rust stopping the current piece of work because something happened that the code said can't happen (an index past the end, an `unwrap` on `None`).
 7. **Constant-time comparison**: This is comparing two secrets in a way that takes the same time whether they differ at the first character or the last.
+
+## Seeing the chain
+<!-- bite: 902d24f2-2407-42ad-8e96-61ba20599e4d -->
+
+Here's the finished chain we build in this lesson, before we write any of it:
+
+![The chain in Middleware: a request reaches log_requests first (the last layer added is the outermost), then the timeout, then CatchPanicLayer, then the router; kitchen_only guards only the write routes, and the response travels back out through every layer](../../../images/ax-middleware-chain.svg)
 
 ## Step 1: the shape of every middleware
 <!-- bite: 508bcc65-dde0-403a-8973-1a762ea8dc7d -->
@@ -103,7 +117,7 @@ First, switch on `tracing`'s output, at the top of `main`:
 tracing_subscriber::fmt().with_env_filter("mama_put=info,tower_http=info").init();
 ```
 
-That prints every event from our crate (`mama_put`) and from tower-http at `info` level or above, to the terminal, with the time. Lesson 35 switches it to JSON and reads the filter from an environment variable, `RUST_LOG`.
+That prints every event from our crate (`mama_put`) and from tower-http at `info` level or above, to the terminal, with the time. [[backend/frameworks/axum/08-production/076-observability-1|Observability 1]] switches it to JSON and reads the filter from an environment variable, `RUST_LOG`.
 
 Now the logger:
 
@@ -124,7 +138,7 @@ async fn log_requests(req: Request, next: Next) -> Response {
 
 1. **Copy what we need from the request *before* `next.run(req)`.** `next.run` takes the request by value: it's moved inside, and we can't look at it again afterwards. So the method and path are copied first (`.clone()`, `.to_owned()`). This is Rust's ownership rule at work: once you've given something away, it's not yours.
 2. **`Instant::now()` and `start.elapsed()`** measure how long the inside took.
-3. **The response is a value we get back**, so its status is right there: `response.status()`. In Go, a logger can't see the status without wrapping the writer in a "status recorder" ([[backend/frameworks/net-http/02-the-core-backend/004-middleware|lesson 3 of net/http]] builds one). In Axum, the handler *returns* the response, so the middleware simply has it.
+3. **The response is a value we get back**, so its status is right there: `response.status()`. In Go, a logger can't see the status without wrapping the writer in a "status recorder" ([[backend/frameworks/net-http/02-the-core-backend/004-middleware|Middleware in net/http]] builds one). In Axum, the handler *returns* the response, so the middleware simply has it.
 4. **`info!(...)`** records an event with named fields. `%method` means "record it using its `Display` text" (`GET`); `path` on its own means "a field called `path` with this variable's value"; `status = ...` names a field explicitly. The last argument is the message.
 
 From a run of this lesson's code (colours removed):
@@ -139,7 +153,7 @@ INFO mama_put: request method=GET path="/nope" status=404 took_ms=0
 
 Every request, including the 401s and the router's own 404s, because the logger wraps everything (step 5).
 
-(tower-http has a ready-made logging layer, `TraceLayer`, which also opens a `tracing` *span* per request. We'll switch to it in lesson 7, when we add request IDs; writing one by hand first shows there's no magic in it.)
+(tower-http has a ready-made logging layer, `TraceLayer`, which also opens a `tracing` *span* per request. We'll switch to it in [[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]], when we add request IDs; writing one by hand first shows there's no magic in it.)
 
 ## Step 3: catching panics
 <!-- bite: 98dfbf7a-463d-46dc-83b7-3c686d3cd931 -->
@@ -188,7 +202,7 @@ ERROR tower_http::catch_panic: Service panicked: index out of bounds: the len is
 INFO mama_put: request method=GET path="/boom" status=500 took_ms=0
 ```
 
-A proper 500, logged with its cause. (Lesson 7 makes this 500 the same JSON problem response as every other error, and hides "Service panicked" from the client.)
+A proper 500, logged with its cause. ([[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]] makes this 500 the same JSON problem response as every other error, and hides "Service panicked" from the client.)
 
 Panics should be rare in Rust code, because Rust's errors are values (`Result`) that you handle, not exceptions that fly. A panic means a bug: an `unwrap()` on something that wasn't there, an index past the end. That's exactly why the catcher matters: bugs happen in production, and one bug in one route must not cut customers off without a word.
 
@@ -197,7 +211,7 @@ Delete `/boom` when you've tried it.
 ## Step 4: kitchen staff only
 <!-- bite: fb242637-52c4-40ff-959d-997861c9ca87 -->
 
-Only the kitchen may change the menu. Proper logins come in lesson 12. For now, the kitchen has a secret **staff key**, and every request that changes the menu must send it in a header, `X-Staff-Key`.
+Only the kitchen may change the menu. Proper logins come in [[backend/frameworks/axum/04-who-can-do-what/024-authentication-1|Authentication 1]]. For now, the kitchen has a secret **staff key**, and every request that changes the menu must send it in a header, `X-Staff-Key`.
 
 The key must not be written in the code, where anyone who sees the code sees the key. It comes from an **environment variable**, read once in `main`:
 
@@ -287,10 +301,7 @@ let app = public
 
 **Each `.layer` wraps everything above it.** So the **last** one added is the **outermost**. A request travels in from the bottom of this list to the top, and the response travels back out from the top to the bottom:
 
-```text
-request → log_requests → timeout → catch panics → router → kitchen_only (some routes) → handler
-response ← log_requests ← timeout ← catch panics ← router ← ...
-```
+![Order is behaviour: with the logger outside the panic catcher, a panic becomes a 500 and is logged; swapped, the panic flies out past the logger and the request is never logged](../../../images/ax-middleware-order.svg)
 
 That reversal ("the last line runs first") catches everyone at least once. Read a chain of `.layer` calls from the bottom up.
 
@@ -310,7 +321,7 @@ The rules that hold in almost every app:
 2. **The panic catcher goes just inside it**, so it protects everything else, and its 500 is logged.
 3. **Checks that can stop a request (the staff key, later the login) go close to the handlers they guard**, with `route_layer`, so they don't block routes that don't need them.
 
-(There's also `tower::ServiceBuilder`, which lists layers in the other order, outermost first, top to bottom, and reads more naturally. Lesson 7 uses it once the list gets long. Either way, the rule is the same: know which one is outside.)
+(There's also `tower::ServiceBuilder`, which lists layers in the other order, outermost first, top to bottom, and reads more naturally. [[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]] uses it once the list gets long. Either way, the rule is the same: know which one is outside.)
 
 ## The Rust in this lesson
 <!-- bite: 32c9799c-e207-4bd2-936d-54ab039a858a -->
@@ -350,29 +361,71 @@ mama-put/
 5. **A guard added with `layer` instead of `route_layer`.** It also runs for paths that don't exist.
 6. **Comparing secrets with `==`.** It leaks timing. `ct_eq`.
 7. **A secret written in the code, or a default key when the variable is missing.** Read it from the environment, and refuse to start without it.
-8. **Writing a full Tower `Service` for every middleware.** `from_fn` covers almost everything; write a real `Layer` only when you need what it alone can do (lesson 33 meets one).
+8. **Writing a full Tower `Service` for every middleware.** `from_fn` covers almost everything; write a real `Layer` only when you need what it alone can do ([[backend/frameworks/axum/07-more-than-one-service/070-calling-services-safely-3|Calling Other Services Safely 3]] meets one).
 
 ## Check your understanding
 <!-- bite: 0fc795d4-4a89-439b-a4b4-22bbd4326661 -->
 
-1. Why does `log_requests` copy the method and path before calling `next.run(req)`?
-2. How does a Go logging middleware find out the response's status, and why doesn't an Axum one need to?
-3. What does a client see when a handler panics with no `CatchPanicLayer`, and with one?
-4. Why is the staff check added with `route_layer` on its own router, and not with `layer` on the whole app?
-5. In `.layer(A).layer(B).layer(C)`, which one does a request reach first?
-6. The panic catcher is moved outside the logger. What changes for the client, and what changes in the logs?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="99c811b0" -->
+   Why does `log_requests` copy the method and path before calling `next.run(req)`?
 
-1. Because `next.run(req)` takes ownership of the request: it's moved inside, and the middleware can't use it afterwards. Anything it wants to log must be copied out first.
-2. In Go, the handler writes the status into a `ResponseWriter`, so a logger must wrap the writer to see it. In Axum, the handler returns the response as a value, so `next.run(req).await` hands it straight back to the middleware, status and all.
-3. With none: the connection is dropped, and curl reports an empty reply, while the server keeps running. With one: a proper `500 Internal Server Error`, and the panic's message in the log.
-4. So the guard only runs for the routes that change the menu, and only for routes that matched. Reads stay open, and with `layer` the check would also run on the fallback for paths that don't exist.
-5. `C`. Each `.layer` wraps everything before it, so the last one added is the outermost and sees the request first.
-6. The client still gets a 500. But the panic now flies out through the logger before it's caught, so the logger's "after" code never runs and that request has no log line.
+   <details><summary>Answer</summary>
 
-</details>
+   Because `next.run(req)` takes ownership of the request: it's moved inside, and the middleware can't use it afterwards. Anything it wants to log must be copied out first.
+
+   </details>
+
+2. <!-- q: open id="5162197c" -->
+   How does a Go logging middleware find out the response's status, and why doesn't an Axum one need to?
+
+   <details><summary>Answer</summary>
+
+   In Go, the handler writes the status into a `ResponseWriter`, so a logger must wrap the writer to see it. In Axum, the handler returns the response as a value, so `next.run(req).await` hands it straight back to the middleware, status and all.
+
+   </details>
+
+3. <!-- q: mcq id="8753a7e9" -->
+   What does a client see when a handler panics with no `CatchPanicLayer`, and with one?
+
+   - [x] The connection is dropped with no layer; a proper 500 comes back with `CatchPanicLayer`
+   - [ ] A 500 either way; only the log line differs
+   - [ ] The whole server process dies with no layer; one request dies with the layer
+   - [ ] A 404 either way, because a panicking route matches nothing
+
+   <details><summary>Answer</summary>
+
+   With none: the connection is dropped, and curl reports an empty reply, while the server keeps running. With one: a proper `500 Internal Server Error`, and the panic's message in the log.
+
+   </details>
+
+4. <!-- q: open id="02f9008e" -->
+   Why is the staff check added with `route_layer` on its own router, and not with `layer` on the whole app?
+
+   <details><summary>Answer</summary>
+
+   So the guard only runs for the routes that change the menu, and only for routes that matched. Reads stay open, and with `layer` the check would also run on the fallback for paths that don't exist.
+
+   </details>
+
+5. <!-- q: exact id="d6467a4e" answer="C" -->
+   In `.layer(A).layer(B).layer(C)`, which one does a request reach first?
+
+   <details><summary>Answer</summary>
+
+   `C`. Each `.layer` wraps everything before it, so the last one added is the outermost and sees the request first.
+
+   </details>
+
+6. <!-- q: open id="0a1ecfcc" -->
+   The panic catcher is moved outside the logger. What changes for the client, and what changes in the logs?
+
+   <details><summary>Answer</summary>
+
+   The client still gets a 500. But the panic now flies out through the logger before it's caught, so the logger's "after" code never runs and that request has no log line.
+
+   </details>
 
 ## Practice
 <!-- bite: 482370fe-c4e3-4e84-ae7b-1efb2c3ca0e1 -->
@@ -392,9 +445,12 @@ Every request is now logged, a panic is a 500 instead of a dropped connection, a
 
 `main.rs` is now well over two hundred lines: dishes, the store, six handlers, three middleware and `main`, all in one file. Orders are coming next, and they'd double it. Next lesson: structuring a Rust service, with a module per feature, a library crate beside the binary, and Rust's privacy rules doing the work.
 
+**Next:** [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Structuring an Axum Service]]. A library crate beside a short `main`, a module per feature, and the wall `pub` builds between them.
+
 ## Related
 <!-- bite: bc0d955c-7b6c-495b-ad69-5b9a80bf6bc0 -->
 
+- [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Previous: Routing and Extractors]]
 - [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Next: Structuring an Axum Service]]
 - [[backend/frameworks/net-http/02-the-core-backend/004-middleware|The same lesson in net/http]] — `func(Handler) Handler`, and a status recorder to see the status
 - [[backend/04-structuring-a-backend/index|Structuring a Backend]] — where middleware fits in a backend's layers
@@ -403,4 +459,6 @@ Every request is now logged, a panic is a 500 instead of a dropped connection, a
 ## About this lesson
 <!-- bite: 64ac3ae7-8fe6-4c93-9606-d274393a6b3a -->
 
-**Level:** Intermediate. Lesson 3 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later, Axum 0.8, tower-http 0.7, tracing and subtle. Covers Tower layers and services, middleware as async functions with `from_fn` and `from_fn_with_state`, ownership of the request across `next.run`, logging with `tracing` and why the status is simply in the returned response, what a panic does with and without `CatchPanicLayer`, a staff key from the environment compared in constant time, route groups as separate routers joined with `merge`, `route_layer` versus `layer`, and why the last layer added is the outermost and why order is behaviour.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz, named lesson links) without running the code again.
+- **Level:** Intermediate. Lesson 04 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later, Axum 0.8, tower-http 0.7, tracing and subtle. Covers Tower layers and services, middleware as async functions with `from_fn` and `from_fn_with_state`, ownership of the request across `next.run`, logging with `tracing` and why the status is simply in the returned response, what a panic does with and without `CatchPanicLayer`, a staff key from the environment compared in constant time, route groups as separate routers joined with `merge`, `route_layer` versus `layer`, and why the last layer added is the outermost and why order is behaviour.
+- **Written:** 2026-12-12. Brought to the standard on 2026-12-12.

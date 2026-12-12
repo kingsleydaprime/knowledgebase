@@ -4,14 +4,14 @@ id: b5434062-be3a-4423-9bd8-ee8ea835b937
 
 # State and Dependency Injection
 
-**Dependency injection means every part of the app is handed the things it needs, instead of building or finding them itself, and one place at the top builds them all and connects them.** In Rust you do it with plain code: services that take their dependencies as arguments, traits that say what a dependency must be able to do, and a `main` that builds everything. In Axum, what `main` builds is the **app state**: one struct holding everything the handlers need.
+Structuring an Axum Service put each feature in its own folder, but the services still build their own stores and read the real clock. So how does a part get what it needs handed to it — and how does a test hand it something else?
 
 ## Before you start
 <!-- bite: cebf4dae-58d9-4dc4-8399-00c5b4bf5cca -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|lesson 4]], so Mama Put is a library crate with `menu` and `orders` modules, each with a model, store, service and handlers.
+1. Finished [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Structuring an Axum Service]], so Mama Put is a library crate with `menu` and `orders` modules, each with a model, store, service and handlers.
 2. Met traits in Rust. If not, read [[languages/03-rust/09-traits|Traits]] first; this lesson leans on them.
 
 After this lesson you will be able to:
@@ -23,6 +23,13 @@ After this lesson you will be able to:
 5. Build everything in `main`, the one place that knows which parts are real.
 6. Write and run your first Rust tests.
 
+## What state and dependency injection are
+<!-- bite: 2deded16-9705-4de8-b576-6b8324dd6ca3 -->
+
+**Dependency injection means every part of the app is handed the things it needs, instead of building or finding them itself, and one place at the top builds them all and connects them.** In Rust you do it with plain code: services that take their dependencies as arguments, traits that say what a dependency must be able to do, and a `main` that builds everything. In Axum, what `main` builds is the **app state**: one struct holding everything the handlers need.
+
+In this lesson the stores move behind traits handed in as `Arc<dyn …>`, the clock becomes a dependency a test can fake, and one `AppState` holds everything, with `main` as the one place that decides what is real.
+
 ## What to install
 <!-- bite: 53dc3324-2780-45d5-b27e-2aaf45fce087 -->
 
@@ -30,14 +37,14 @@ After this lesson you will be able to:
 cargo add jiff
 ```
 
-**`jiff`** is a date and time library. Rust's standard library can measure how long something took (`Instant`, lesson 3), but it doesn't know about dates, hours or time zones. Mama Put needs "what hour is it in Lagos?", so we need jiff.
+**`jiff`** is a date and time library. Rust's standard library can measure how long something took (`Instant`, [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]]), but it doesn't know about dates, hours or time zones. Mama Put needs "what hour is it in Lagos?", so we need jiff.
 
 ## Where we stopped
 <!-- bite: a4bf0f27-1cea-4670-9bd7-9e38b01081f4 -->
 
 `OrderService` holds an `Arc<OrderStore>` and a `MenuService`, and both stores are memory stores, written into the types. That works when the app runs. But:
 
-1. **Lesson 8 swaps the memory stores for PostgreSQL.** Today, that means changing the services too, even though their rules don't change.
+1. **[[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]] swaps the memory stores for PostgreSQL.** Today, that means changing the services too, even though their rules don't change.
 2. **There's no way to test the rules on their own.** `app()` builds the real stores, with Mama's three sample dishes, every time.
 3. **Mama closes at 9pm.** A rule about the time can only be tested at that time, unless the time is something you can hand in.
 
@@ -78,7 +85,7 @@ pub trait MenuStore: Send + Sync {
 }
 ```
 
-The memory store from lesson 4 keeps its code, under a new name, `MemoryMenuStore`. Its five methods move into an `impl MenuStore for MemoryMenuStore` block, and lose their `pub` (a trait's methods are as public as the trait):
+The memory store from [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Structuring an Axum Service]] keeps its code, under a new name, `MemoryMenuStore`. Its five methods move into an `impl MenuStore for MemoryMenuStore` block, and lose their `pub` (a trait's methods are as public as the trait):
 
 ```rust
 /// Dishes kept in memory, safe to use from many requests at once.
@@ -98,7 +105,7 @@ impl MenuStore for MemoryMenuStore {
         self.inner.lock().unwrap().dishes.clone()
     }
 
-    // ... find, add, change and remove, exactly as in lesson 4
+    // ... find, add, change and remove, exactly as in Structuring an Axum Service
 }
 ```
 
@@ -122,7 +129,7 @@ Nothing else in the service changes. `self.store.list()` works the same: Rust lo
 
 Read `Arc<dyn MenuStore>` from the inside out:
 
-1. **`dyn MenuStore`**: "some type that implements `MenuStore`; I don't know which until the program runs". Today it's a `MemoryMenuStore`. In lesson 8, a `PgMenuStore`. In a test, whatever the test likes.
+1. **`dyn MenuStore`**: "some type that implements `MenuStore`; I don't know which until the program runs". Today it's a `MemoryMenuStore`. In [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]], a `PgMenuStore`. In a test, whatever the test likes.
 2. **`Arc<...>`**: shared, as before. A `dyn` value can be any size, so it always lives behind a pointer. `Arc` is the pointer that can be shared between threads.
 
 **`Send + Sync` after the trait's name** means "anything that implements `MenuStore` must also be safe to send to another thread (`Send`) and to use from several threads at once (`Sync`)". Without it, Rust can't let the store into Axum's state, which is used by requests on every thread. `Mutex` is what makes `MemoryMenuStore` `Sync`, so it qualifies; a store holding a plain `RefCell` (a lock-free, single-thread cell) wouldn't, and the compiler would say so.
@@ -135,12 +142,12 @@ pub use store::{MemoryMenuStore, MenuStore};
 
 ### Where does the trait go?
 
-In Go, the code that *uses* an interface declares it, because any type with the right methods satisfies it automatically ([[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|lesson 5 of net/http]]). Rust doesn't work that way: a type implements a trait only when someone writes `impl MenuStore for ...`. So the trait goes with the feature that owns the idea, here the menu, beside its first implementation. The service in the same feature uses it, and a Postgres store will implement it.
+In Go, the code that *uses* an interface declares it, because any type with the right methods satisfies it automatically ([[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies in net/http]]). Rust doesn't work that way: a type implements a trait only when someone writes `impl MenuStore for ...`. So the trait goes with the feature that owns the idea, here the menu, beside its first implementation. The service in the same feature uses it, and a Postgres store will implement it.
 
 ## Step 2: when the compiler says "not dyn compatible"
 <!-- bite: 8cae2986-7aff-4f4e-8005-487032d2ac6a -->
 
-Do the same to orders: a trait `OrderStore`, the memory one renamed `MemoryOrderStore`, and `Arc<dyn OrderStore>` in the service. Copy `set_status` into the trait just as it was in lesson 4:
+Do the same to orders: a trait `OrderStore`, the memory one renamed `MemoryOrderStore`, and `Arc<dyn OrderStore>` in the service. Copy `set_status` into the trait just as it was in [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Structuring an Axum Service]]:
 
 ```rust
 pub trait OrderStore: Send + Sync {
@@ -203,7 +210,7 @@ That's a **generic**: the compiler makes a separate `MenuService` for each store
 
 The cost is that `S` spreads. Every type that holds a `MenuService` now needs an `S` too (`OrderService<S, O>`), so does the app state, and so does every handler's `State<MenuService<S>>`. In a web app, that's a lot of angle brackets for no gain you could measure: one vtable lookup is a few nanoseconds, next to a database call that takes milliseconds.
 
-So: **in a service's dependencies, use `Arc<dyn Trait>`.** Use generics where speed in a tight loop really matters, or in a library others build on. (Lesson 8 adds a wrinkle: database calls are `async fn`, and an `async fn` in a trait isn't dyn compatible either. That lesson shows the way round it.)
+So: **in a service's dependencies, use `Arc<dyn Trait>`.** Use generics where speed in a tight loop really matters, or in a library others build on. ([[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]] adds a wrinkle: database calls are `async fn`, and an `async fn` in a trait isn't dyn compatible either. That lesson shows the way round it.)
 
 ## Step 4: the clock is a dependency too
 <!-- bite: b0b82e84-5f25-48e0-8a0e-ae2a8783bbf3 -->
@@ -251,7 +258,7 @@ impl Clock {
 3. **`Clock::system()`** wraps jiff's own `Timestamp::now`. A function's name, without brackets, is a value you can store.
 4. **`Clock::fixed(at)`** wraps a closure that always returns `at`. **`move`** makes the closure keep its own copy of `at`, so it can outlive the function that made it.
 5. **`(self.0)()`**: `self.0` is the function inside; the brackets around it tell Rust "call the field", not "call a method named `0`".
-6. **A newtype again**, like `StaffKey` in lesson 4, so the type says what it is. `Clock` reads better than `Arc<dyn Fn() -> Timestamp + Send + Sync>` everywhere it's used.
+6. **A newtype again**, like `StaffKey` in [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Structuring an Axum Service]], so the type says what it is. `Clock` reads better than `Arc<dyn Fn() -> Timestamp + Send + Sync>` everywhere it's used.
 
 Now `OrderService` takes a clock, and finds the Lagos time zone once, when it's made:
 
@@ -275,7 +282,7 @@ impl OrderService {
         if !(7..21).contains(&hour) {
             return Err(OrderError::ShopClosed);
         }
-        // ... the quantity, dish and availability checks from lesson 4
+        // ... the quantity, dish and availability checks from Structuring an Axum Service
 ```
 
 with a new variant at the top of `OrderError`:
@@ -292,12 +299,19 @@ with a new variant at the top of `OrderError`:
 
 Why the time zone, and not just the computer's hour? Because the server might not be in Lagos. Most cloud servers run on **UTC**, an hour behind Lagos. Without it, Mama would open at 8am Lagos time and close at 10pm. Time zones are part of your rules.
 
-(Small Docker images, in lesson 38, don't have time zone rules on them. jiff has a feature that puts a copy inside your program; that lesson switches it on.)
+(Small Docker images, in [[backend/frameworks/axum/08-production/087-production-config-and-docker-2|Production Config and Docker 2]], don't have time zone rules on them. jiff has a feature that puts a copy inside your program; that lesson switches it on.)
+
+## Seeing the app state
+<!-- bite: 9a4df866-5593-414d-9026-4119a49e14fe -->
+
+Here's the wiring step 5 builds — one `AppState`, built in `main`, sliced by `FromRef`:
+
+![main is the composition root: it builds the memory stores, the Clock and the sample dishes, and hands them over as one AppState; each handler takes only the slice it needs with State<MenuService> or State<Clock> through FromRef, and a test builds an AppState with an empty or fake store instead](../../../images/ax-app-state.svg)
 
 ## Step 5: one AppState, and `FromRef`
 <!-- bite: 74c5fe5a-f2ad-40b7-bf42-7edab09dbc4a -->
 
-In lesson 4, each feature's router called `.with_state(...)` on its own service. Now we want one place listing everything the handlers can use. In `src/lib.rs`:
+In [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Structuring an Axum Service]], each feature's router called `.with_state(...)` on its own service. Now we want one place listing everything the handlers can use. In `src/lib.rs`:
 
 ```rust
 /// Everything the handlers need, built once in `main` (or in a test).
@@ -309,7 +323,7 @@ pub struct AppState {
 }
 ```
 
-with `use axum::extract::FromRef;` at the top. (`FromRef`'s derive needs Axum's `macros` feature, which you switched on in lesson 2.)
+with `use axum::extract::FromRef;` at the top. (`FromRef`'s derive needs Axum's `macros` feature, which you switched on in [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]].)
 
 **`#[derive(FromRef)]`** writes one small piece of code per field: "from an `AppState`, you can get a `MenuService`, by cloning the `menu` field", and the same for `OrderService` and `StaffKey`. That's what lets the handlers stay exactly as they were. `list` still asks for `State<MenuService>`, not the whole `AppState`. Axum sees the router's state is `AppState`, finds `FromRef`, and hands over just the menu.
 
@@ -317,7 +331,7 @@ That matters. A handler that asks for `State<MenuService>` says, in its signatur
 
 ### Routers that don't know `AppState`
 
-Now the feature routers. The obvious change is `pub fn router() -> Router<AppState>`. But `AppState` lives in `lib.rs`, at the top of the crate, and the menu module would have to use it: an arrow pointing *up*, the thing lesson 4 said to avoid. The menu shouldn't care what else is in the app.
+Now the feature routers. The obvious change is `pub fn router() -> Router<AppState>`. But `AppState` lives in `lib.rs`, at the top of the crate, and the menu module would have to use it: an arrow pointing *up*, the thing [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Structuring an Axum Service]] said to avoid. The menu shouldn't care what else is in the app.
 
 So the router says what it needs from the state, instead of naming the state. In `src/menu/handlers.rs`:
 
@@ -352,7 +366,7 @@ and add `FromRef` to the `extract::{...}` line at the top.
 
 Do the same in `src/orders/handlers.rs`, with `OrderService: FromRef<S>`.
 
-Forget the `FromRef` line, and the error is the one from lesson 2 again:
+Forget the `FromRef` line, and the error is the one from [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]] again:
 
 ```text
 error[E0277]: the trait bound `fn(State<OrderService>, Json<...>) -> ... {place}: Handler<..., ...>` is not satisfied
@@ -454,7 +468,7 @@ For that, `StaffKey::from_env` returns a `Result` now, instead of stopping the p
     }
 ```
 
-1. **`Ok(key) if !key.is_empty()`** is a **match guard**: this arm only matches if the variable is set *and* not empty. `STAFF_KEY= cargo run` (set to nothing) is refused too, which lesson 3's `expect` let through.
+1. **`Ok(key) if !key.is_empty()`** is a **match guard**: this arm only matches if the variable is set *and* not empty. `STAFF_KEY= cargo run` (set to nothing) is refused too, which the `expect` in [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]] let through.
 2. **`_ =>`** matches everything else: not set, or empty.
 3. **`&'static str`** is a piece of text written into the program, which lives as long as it runs. `?` in `main` turns it into a `Box<dyn Error>`.
 
@@ -555,7 +569,7 @@ mod tests {
 ```
 
 1. **`#[cfg(test)]`** means "only compile this when testing". The tests aren't in the real program at all.
-2. **`mod tests`** is a child module of `service`, so **`use super::*`** brings in everything from the file above it, *including private things*. A child module can see its parent's private items (lesson 4), so unit tests can test private functions too.
+2. **`mod tests`** is a child module of `service`, so **`use super::*`** brings in everything from the file above it, *including private things*. A child module can see its parent's private items ([[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Structuring an Axum Service]]), so unit tests can test private functions too.
 3. **`#[test]`** marks a function `cargo test` should run. A test passes if it returns without panicking.
 4. **`assert_eq!(got, want)`** panics, and fails the test, if the two aren't equal, printing both. That's why the models and errors derive `Debug` and `PartialEq`. The `"{name}"` after them is a message printed on failure, so you know which case it was.
 5. **The cases are a list.** `place_refuses` is a **table-driven test**: each row is a name, an hour, a dish, a quantity and the error expected, and one loop checks them all. Adding a case is one line.
@@ -593,9 +607,9 @@ The lock is now hidden inside each memory store, so it's worth one look at wheth
 
 1. **`std::sync::Mutex`, held for a moment, never across an `.await`.** That's what we have. It's right for small, quick changes, and the store's design (the lock never leaves a method) makes misuse impossible.
 2. **`std::sync::RwLock`** lets many readers in at once, but only one writer. Worth it when reads far outnumber writes *and* each read holds the lock for a while. Copying a short `Vec` of dishes doesn't, so a `Mutex` is just as fast here and simpler.
-3. **Not locking at all** is often best. Data that never changes after start-up (settings, the staff key) needs no lock: `Arc` alone shares it. And where one task can own the data and others send it messages (the **actor** pattern), there's nothing to lock. Lesson 20's live kitchen screen works that way.
+3. **Not locking at all** is often best. Data that never changes after start-up (settings, the staff key) needs no lock: `Arc` alone shares it. And where one task can own the data and others send it messages (the **actor** pattern), there's nothing to lock. The live kitchen screen in [[backend/frameworks/axum/05-what-real-products-need/047-real-time-1|Real-time Updates 1]] works that way.
 
-The rule from lesson 2 still holds: **never hold a lock across an `.await`.** If you do, every other request that needs the lock waits for the slow thing too, and your server serves one request at a time.
+The rule from [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]] still holds: **never hold a lock across an `.await`.** If you do, every other request that needs the lock waits for the slow thing too, and your server serves one request at a time.
 
 ## The Rust in this lesson
 <!-- bite: b94b108e-dc47-4d05-8126-1bda2eed8948 -->
@@ -660,28 +674,84 @@ mama-put/
 ## Check your understanding
 <!-- bite: 90eb0672-50b9-487f-a7b2-88bac74e34e8 -->
 
-1. What does `Arc<dyn MenuStore>` let `MenuService` do that `Arc<MemoryMenuStore>` didn't, and what does it cost?
-2. Why must `MenuStore` say `Send + Sync`?
-3. Why is a trait with a method taking `impl Fn(Status) -> bool` not dyn compatible, and what's the fix?
-4. Give one reason to choose `Arc<dyn Trait>` over a generic `MenuService<S>` in a web service.
-5. Why is the clock passed in, and why doesn't it need a trait of its own?
-6. What does `#[derive(FromRef)]` on `AppState` let the `list` handler keep doing?
-7. Why is the menu's router generic over `S` instead of returning `Router<AppState>`?
-8. Why don't the order tests need a fake menu, when Go's version had one?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="3e20659a" -->
+   What does `Arc<dyn MenuStore>` let `MenuService` do that `Arc<MemoryMenuStore>` didn't, and what does it cost?
 
-1. It lets the service work with any store that implements the trait: the memory one, a PostgreSQL one in lesson 8, or anything a test likes, without the service changing. The cost is a vtable lookup on each call, a few nanoseconds.
-2. The store is shared through `Arc` inside the app state, which is used by requests on every thread. `Send` lets it move between threads, `Sync` lets several use it at once. Without the bound, Rust couldn't prove a `dyn MenuStore` is safe there, and the state wouldn't compile.
-3. A `dyn` call goes through a vtable with one entry per method. A generic method is really a different method for every closure type, so there's no single entry to put in the table. Take the closure as `&dyn Fn(Status) -> bool`: one method, which calls whatever function it's given.
-4. Generics spread: every struct holding the service, the app state and every handler's `State` would need the type parameter. `dyn` keeps the types simple, and its cost is tiny next to a database call.
-5. Code that reads the clock itself gives a different answer depending on when it runs, so "closed at 6am" could only be tested at 6am. Passed in, a test can stop the clock at any hour. It has one job, telling the time, so a function is enough.
-6. Ask for `State<MenuService>` instead of the whole `AppState`. Axum uses the generated `FromRef` to get the menu out of the state, and the handler's signature says it can only touch the menu.
-7. So the menu module doesn't depend on `AppState`, which lives at the top of the crate and knows about every feature. The router only demands "a `MenuService` can come out of the state", and works in any app, or test, that provides one.
-8. Because `MemoryMenuStore` with two test dishes is already fast, in-memory and easy to set up, so a real `MenuService` on top of it is a perfect test menu. Only things outside the program, like the clock, need swapping.
+   <details><summary>Answer</summary>
 
-</details>
+   It lets the service work with any store that implements the trait: the memory one, a PostgreSQL one in [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]], or anything a test likes, without the service changing. The cost is a vtable lookup on each call, a few nanoseconds.
+
+   </details>
+
+2. <!-- q: open id="668c054d" -->
+   Why must `MenuStore` say `Send + Sync`?
+
+   <details><summary>Answer</summary>
+
+   The store is shared through `Arc` inside the app state, which is used by requests on every thread. `Send` lets it move between threads, `Sync` lets several use it at once. Without the bound, Rust couldn't prove a `dyn MenuStore` is safe there, and the state wouldn't compile.
+
+   </details>
+
+3. <!-- q: mcq id="04eb52ef" -->
+   Why is a trait with a method taking `impl Fn(Status) -> bool` not dyn compatible, and what's the fix?
+
+   - [x] Pass the closure as `&dyn Fn(Status) -> bool` instead of a generic parameter
+   - [ ] Make the trait generic over the closure type instead
+   - [ ] Box the trait object in an `Arc` so the method can be generic
+   - [ ] Mark the method `async` so the compiler can find it
+
+   <details><summary>Answer</summary>
+
+   A `dyn` call goes through a vtable with one entry per method. A generic method is really a different method for every closure type, so there's no single entry to put in the table. Take the closure as `&dyn Fn(Status) -> bool`: one method, which calls whatever function it's given.
+
+   </details>
+
+4. <!-- q: open id="1db874f3" -->
+   Give one reason to choose `Arc<dyn Trait>` over a generic `MenuService<S>` in a web service.
+
+   <details><summary>Answer</summary>
+
+   Generics spread: every struct holding the service, the app state and every handler's `State` would need the type parameter. `dyn` keeps the types simple, and its cost is tiny next to a database call.
+
+   </details>
+
+5. <!-- q: open id="8bf9f0a6" -->
+   Why is the clock passed in, and why doesn't it need a trait of its own?
+
+   <details><summary>Answer</summary>
+
+   Code that reads the clock itself gives a different answer depending on when it runs, so "closed at 6am" could only be tested at 6am. Passed in, a test can stop the clock at any hour. It has one job, telling the time, so a function is enough.
+
+   </details>
+
+6. <!-- q: open id="69d00f43" -->
+   What does `#[derive(FromRef)]` on `AppState` let the `list` handler keep doing?
+
+   <details><summary>Answer</summary>
+
+   Ask for `State<MenuService>` instead of the whole `AppState`. Axum uses the generated `FromRef` to get the menu out of the state, and the handler's signature says it can only touch the menu.
+
+   </details>
+
+7. <!-- q: open id="eeeebf6d" -->
+   Why is the menu's router generic over `S` instead of returning `Router<AppState>`?
+
+   <details><summary>Answer</summary>
+
+   So the menu module doesn't depend on `AppState`, which lives at the top of the crate and knows about every feature. The router only demands "a `MenuService` can come out of the state", and works in any app, or test, that provides one.
+
+   </details>
+
+8. <!-- q: open id="ce78d619" -->
+   Why don't the order tests need a fake menu, when Go's version had one?
+
+   <details><summary>Answer</summary>
+
+   Because `MemoryMenuStore` with two test dishes is already fast, in-memory and easy to set up, so a real `MenuService` on top of it is a perfect test menu. Only things outside the program, like the clock, need swapping.
+
+   </details>
 
 ## Practice
 <!-- bite: cf622972-c400-4fb2-a605-a0321c895c20 -->
@@ -697,14 +767,17 @@ mama-put/
 ## Before moving on
 <!-- bite: b2e2955a-cb8c-44ee-9f9e-a41b244befbb -->
 
-The app's dependencies are now handed in, not reached for. The stores are traits, so lesson 8's database can slot in without touching a rule. The clock is a dependency, so time-based rules can be tested at any hour. One `AppState` holds everything, each handler takes just its part through `FromRef`, and `main` is the one place that decides what's real. And you've written your first Rust tests.
+The app's dependencies are now handed in, not reached for. The stores are traits, so [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]]'s database can slot in without touching a rule. The clock is a dependency, so time-based rules can be tested at any hour. One `AppState` holds everything, each handler takes just its part through `FromRef`, and `main` is the one place that decides what's real. And you've written your first Rust tests.
 
 The service checks a few rules by hand (`if new.name.is_empty()`, `if new.price_naira <= 0`), and the `Json` extractor's errors still look different from ours. Next lesson: input validation, with the `validator` crate, and a `ValidatedJson` extractor of our own, so a handler can't be reached with a body that breaks the rules.
+
+**Next:** [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input Validation 1]]. Describing good input so a handler can't be reached with a bad body — unknown fields refused, and every value checked in one place.
 
 ## Related
 <!-- bite: 7e9ef6a7-a2a8-47bc-a770-a5599764fd74 -->
 
-- [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Next: Input Validation]]
+- [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Previous: Structuring an Axum Service]]
+- [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Next: Input Validation 1: Describing Good Input]]
 - [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|The same lesson in net/http]] — interfaces declared by the user, a `run` function, and a fake menu
 - [[backend/04-structuring-a-backend/07-dependency-injection-1/index|Dependency Injection and Wiring]] — the idea, across languages
 - [[languages/03-rust/09-traits|Traits]] — traits, trait objects and generics in the language itself
@@ -713,4 +786,6 @@ The service checks a few rules by hand (`if new.name.is_empty()`, `if new.price_
 ## About this lesson
 <!-- bite: 6222a7e5-735b-4daa-9ed7-f030252aa18a -->
 
-**Level:** Intermediate → Advanced. Lesson 5 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8 and jiff 1.0. Covers stores as traits with `Send + Sync` supertraits, `Arc<dyn Trait>` and vtables, the "not dyn compatible" error and `&dyn Fn` as the fix, `dyn` versus generics in a web service, the clock as an injected function in a `Clock` newtype, a shop-hours rule in Lagos time with jiff and why the time zone matters on UTC servers, one `AppState` with `#[derive(FromRef)]`, feature routers generic over the state with `FromRef` bounds so features don't depend on the app, `main` as the composition root returning `Result<(), Box<dyn Error>>`, why there's no DI container, first unit tests with `#[cfg(test)]`, table-driven cases and `assert_eq!`, using the memory store instead of hand-written fakes, and when to use `Mutex`, `RwLock` or no lock at all.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz, named lesson links) without running the code again.
+- **Level:** Intermediate → Advanced. Lesson 06 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8 and jiff 1.0. Covers stores as traits with `Send + Sync` supertraits, `Arc<dyn Trait>` and vtables, the "not dyn compatible" error and `&dyn Fn` as the fix, `dyn` versus generics in a web service, the clock as an injected function in a `Clock` newtype, a shop-hours rule in Lagos time with jiff and why the time zone matters on UTC servers, one `AppState` with `#[derive(FromRef)]`, feature routers generic over the state with `FromRef` bounds so features don't depend on the app, `main` as the composition root returning `Result<(), Box<dyn Error>>`, why there's no DI container, first unit tests with `#[cfg(test)]`, table-driven cases and `assert_eq!`, using the memory store instead of hand-written fakes, and when to use `Mutex`, `RwLock` or no lock at all.
+- **Written:** 2026-12-12. Brought to the standard on 2026-12-12.
