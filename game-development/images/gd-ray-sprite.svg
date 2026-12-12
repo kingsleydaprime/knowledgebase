@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img">
+<title>A goat 2 cells ahead projects to a 240 px sprite centred on screen; the same goat 4 cells ahead is 120 px; behind Ada there is no sprite</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="320.0" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Sprites size by depth: size = 480 / transformY</text>
+<rect x="60.0" y="60.0" width="250.0" height="310.0" fill="#bae6fd" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<line x1="60.0" y1="215.0" x2="310.0" y2="215.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="89.0" y="203.0" width="192.0" height="132.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<rect x="146.6" y="143.0" width="76.8" height="60.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="185.0" y="395.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2 cells ahead: 240 px</text>
+<rect x="350.0" y="60.0" width="250.0" height="310.0" fill="#92400e" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<line x1="350.0" y1="215.0" x2="600.0" y2="215.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="427.0" y="209.0" width="96.0" height="66.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<rect x="455.8" y="179.0" width="38.4" height="30.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="475.0" y="395.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4 cells ahead: 120 px</text>
+</svg>

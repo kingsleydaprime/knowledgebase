@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img">
+<title>Wall strips for the 640 by 480 window: a wall 1 cell away fills the height, 2 cells away is half, 4 cells away a quarter</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="320.0" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">One strip per column: height = 480 / distance</text>
+<rect x="60.0" y="60.0" width="520.0" height="190.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="60.0" y="250.0" width="520.0" height="130.0" fill="#92400e" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="85.0" y="190.0" width="64.0" height="120.0" fill="#b45309" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="117.0" y="395.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4 cells</text>
+<text x="117.0" y="180.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">120 px</text>
+<rect x="185.0" y="154.0" width="64.0" height="192.0" fill="#b45309" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="217.0" y="395.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2.5 cells</text>
+<text x="217.0" y="144.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">192 px</text>
+<rect x="285.0" y="130.0" width="64.0" height="240.0" fill="#78350f" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="317.0" y="395.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2 cells</text>
+<text x="317.0" y="120.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">240 px</text>
+<rect x="385.0" y="60.0" width="64.0" height="380.0" fill="#b45309" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="417.0" y="395.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1 cells</text>
+<text x="417.0" y="460.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">480 px</text>
+<rect x="485.0" y="60.0" width="64.0" height="380.0" fill="#b45309" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="517.0" y="395.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.5 cells</text>
+<text x="517.0" y="460.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">960 px</text>
+<text x="320.0" y="405.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">half a cell away (960 px) is taller than the window, so the strip is clipped top and bottom</text>
+</svg>

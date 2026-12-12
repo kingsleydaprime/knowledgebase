@@ -6,7 +6,7 @@
 
 ## The lessons
 
-This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Pygame way, in Python. Lessons 01–19 are written (written, not run by him — every lesson carries a "Not run yet" line and a row in `labs/README.md` until it has been run in the project and the tests pass; his call 2026-12-12: write everything first, run everything after): set-up, first window, the loop twice, input, gravity, the level as a grid, collisions, jump feel, camera, sprites, goats, sound, screens, saving, performance, and shipping. Lessons 20–27 (Market Maze as a raycaster) are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Pygame way, in Python. All 27 lessons are written (written, not run by him — every lesson carries a "Not run yet" line and a row in `labs/README.md` until it has been run in the project and the tests pass; his call 2026-12-12: write everything first, run everything after): set-up, first window, the loop twice, input, gravity, the level as a grid, collisions, jump feel, camera, sprites, goats, sound, screens, saving, performance, and shipping — then Market Maze as a raycaster: casting rays, the market grid, walls in perspective, turning and walking, colliding with stalls, goats that find their way, the shopping list and the clock, and shipping. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
 ### Rooftop Runner (2D)
 
@@ -32,7 +32,7 @@ This subject builds the same two games as [[game-development/libraries/canvas-th
 
 ### Market Maze (3D)
 
-Pygame has no 3D drawing of its own, so Market Maze here is a **raycaster**: a first-person 3D view drawn from the flat market map, the technique behind the first 3D shooters. Revisit when these lessons are written (a Python 3D library such as Ursina is the other option).
+Pygame has no 3D drawing of its own, so Market Maze here is a **raycaster**: a first-person 3D view drawn from the flat market map, the technique behind the first 3D shooters. (A Python 3D library such as Ursina is the other way to build this game in Python — the raycaster keeps it in the same flat-grid world as Rooftop Runner.)
 
 20. [[game-development/libraries/pygame/20-into-3d-casting-rays|20 — Into 3D: Casting Rays]]: How a raycaster draws a 3D view from a flat grid, the trick behind the first 3D shooters.
 21. [[game-development/libraries/pygame/21-the-market-as-a-grid|21 — The Market as a Grid]]: Reading `market.txt` into a grid of stalls and walkways.
@@ -45,4 +45,4 @@ Pygame has no 3D drawing of its own, so Market Maze here is a **raycaster**: a f
 
 ## About this subject
 
-Status: lessons 01–19 written 2026-12-12 (batch 1: window, loops, input, gravity, level grid; batch 2: collisions, feel, camera, sprites, goats, sound, screens, saving, performance, shipping — the complete Rooftop Runner), not run by him; 20–27 still stubs. Part of [[game-development/libraries/index|Game Libraries]]. The game's rules and pictures are shared with the other two library subjects.
+Status: lessons 01–27 written 2026-12-12 (batch 1: window, loops, input, gravity, level grid; batch 2: collisions, feel, camera, sprites, goats, sound, screens, saving, performance, shipping — the complete Rooftop Runner; batch 3: the raycaster Market Maze, 20–27), not run by him. Part of [[game-development/libraries/index|Game Libraries]]. The game's rules and pictures are shared with the other two library subjects.
