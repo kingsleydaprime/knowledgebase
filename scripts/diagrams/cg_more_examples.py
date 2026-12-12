@@ -889,6 +889,202 @@ def vectors_lesson_11():
     vec_normal_bug()
 
 
+# ---------- lesson 12: lerp, rays and triangles ----------
+
+def lerp_exact(a, b, t):
+    return tuple(Fraction(x) + t * (Fraction(y) - Fraction(x)) for x, y in zip(a, b))
+
+
+def bary_exact(ws, cs):
+    return tuple(sum(w * Fraction(c[i]) for w, c in zip(ws, cs)) for i in range(3))
+
+
+def vec_trimmed_stroke():
+    """Worked example: only t = 0.2 to 0.8 of the segment (2, 2) to (12, 10) is drawn."""
+    A, B = (2, 2), (12, 10)
+    p_lo = lerp_exact(A, B, Fraction(1, 5))
+    p_hi = lerp_exact(A, B, Fraction(4, 5))
+    assert p_lo == (4, Fraction(18, 5)) and p_hi == (10, Fraction(42, 5))
+    s = new_svg(600, 390, 'Trimming the segment from A (2, 2) to B (12, 10): drawing only t = 0.2 to 0.8 leaves '
+                          'the endpoints P(0.2) = (4, 3.6) and P(0.8) = (10, 8.4). The grey dashed parts are cut off')
+    A_ax = Axes(s, 50, 340, 28, (0, 13), (0, 11))
+    A_ax.seg(A, B, GREY, 2, '6 5')
+    A_ax.seg(tuple(float(v) for v in p_lo), tuple(float(v) for v in p_hi), ORANGE, 4)
+    A_ax.dot(A, GREY, 5)
+    A_ax.dot(B, GREY, 5)
+    A_ax.dot(tuple(float(v) for v in p_lo), PIX, 6)
+    A_ax.dot(tuple(float(v) for v in p_hi), PIX, 6)
+    A_ax.label(A, 'A (2, 2)', -6, 20, GREY, 'start', 11, 'bold')
+    A_ax.label(tuple(float(v) for v in p_lo), 'P(0.2) = (4, 3.6)', -6, 20, PIX, 'start', 12, 'bold')
+    A_ax.label(tuple(float(v) for v in p_hi), 'P(0.8) = (10, 8.4)', 8, -10, PIX, 'start', 12, 'bold')
+    A_ax.label(B, 'B (12, 10)', 8, -8, GREY, 'start', 11, 'bold')
+    s.text(300, 24, 'Only t = 0.2 to 0.8 is drawn: the grey dashed ends are trimmed off', 13, weight='bold')
+    s.text(300, 372, 'Orange: the drawn part. Grey dashed: the trimmed-off ends.', 11)
+    s.save('vec-trimmed-stroke.svg', OUT)
+
+
+def vec_lerp_halfway_colour():
+    """Worked example: halfway from (40, 80, 120) to (200, 40, 0) is (120, 60, 60)."""
+    a, b, mid = (40, 80, 120), (200, 40, 0), lerp_exact((40, 80, 120), (200, 40, 0), Fraction(1, 2))
+    assert mid == (120, 60, 60)
+    s = new_svg(620, 210, 'Lerp from (40, 80, 120) to (200, 40, 0). At t = 0.5 every channel is halfway, '
+                          'giving (120, 60, 60)')
+    x0, w, n = 40, 540, 48
+    for i in range(n):
+        t = Fraction(i, n - 1)
+        r, g, bl = lerp_exact(a, b, t)
+        s.rect(x0 + i * w / n, 55, w / n + 0.6, 56, f'rgb({float(r):.0f},{float(g):.0f},{float(bl):.0f})')
+    for t, lab in ((0, 't = 0: (40, 80, 120)'), (Fraction(1, 2), 't = 0.5: (120, 60, 60)'),
+                   (1, 't = 1: (200, 40, 0)')):
+        x = x0 + float(t) * (w - w / n) + w / n / 2
+        s.line(x, 113, x, 125, INK, 1.5)
+        s.text(x, 142, lab, 11, INK, 'middle', 'bold' if t == Fraction(1, 2) else 'normal')
+    s.text(310, 36, 'Halfway between two colours: every channel is halfway too', 13, weight='bold')
+    s.text(310, 186, 'R: (40 + 200)/2 = 120    G: (80 + 40)/2 = 60    B: (120 + 0)/2 = 60', 11)
+    s.save('vec-lerp-halfway-colour.svg', OUT)
+
+
+def vec_ray_negative_direction():
+    """Worked example: O = (5, 4), D = (-1, -0.5) reaches the wall x = 1 at t = 4, point (1, 2)."""
+    O, D = (5, 4), (Fraction(-1), Fraction(-1, 2))
+    t = (Fraction(1) - O[0]) / D[0]
+    hit = (O[0] + t * D[0], O[1] + t * D[1])
+    assert t == 4 and hit == (1, 2)
+    s = new_svg(540, 360, 'A ray from O (5, 4) in direction D = (-1, -0.5) travels down and to the left. It '
+                          'reaches the wall x = 1 when 5 - t = 1, so t = 4, at the point (1, 2)')
+    A = Axes(s, 60, 300, 48, (0, 6), (0, 5))
+    A.seg((1, 0), (1, 5), INK, 5)
+    A.label((1, 5), 'wall x = 1', -8, -10, INK, 'end', 12, 'bold')
+    varrow(A, O, tuple(float(v) for v in hit), ORANGE, 3)
+    A.dot(O, PIX, 6)
+    A.dot(tuple(float(v) for v in hit), PIX, 6)
+    A.label(O, 'O (5, 4)', 8, -10, PIX, 'start', 12, 'bold')
+    A.label(tuple(float(v) for v in hit), 'hit (1, 2) at t = 4', 8, 20, PIX, 'start', 12, 'bold')
+    A.label((3, 3.4), 'D = (-1, -0.5)', 0, -10, ORANGE, 'middle', 12, 'bold')
+    s.text(270, 24, 'A ray going down and to the left: solve 5 - t = 1 to get t = 4', 13, weight='bold')
+    s.text(270, 340, '5 + t(-1) = 1  gives  -t = -4,  so t = 4. Then P(4) = (5 - 4, 4 - 2) = (1, 2).', 11)
+    s.save('vec-ray-negative-direction.svg', OUT)
+
+
+def vec_ray_nearest_hit():
+    """Worked example: hits at t = -2, 3 and 5 on one ray; the camera sees the smallest positive, t = 3."""
+    hits = (('sphere, far side', Fraction(-2)), ('sphere, near side', Fraction(3)), ('wall', Fraction(5)))
+    positives = [t for _, t in hits if t > 0]
+    assert min(positives) == 3 and all(t > 0 for t in positives) and len(positives) == 2
+    s = new_svg(620, 230, 'One ray meets a sphere at t = -2 and t = 3 and a wall at t = 5. The hit at t = -2 is '
+                          'behind the camera, so it is crossed out. Of the forward hits, t = 3 is smallest, so the '
+                          'camera sees the sphere there')
+    X = lambda t: 80 + (float(t) + 3) * 48
+    s.line(X(-3), 120, X(6), 120, INK, 2)
+    for t in range(-3, 7):
+        s.line(X(t), 114, X(t), 126, INK, 1.2)
+        s.text(X(t), 146, str(t), 11)
+    s.text(X(-1), 92, 't: behind the camera      in front of the camera', 11, INK, 'middle')
+    plan = ((Fraction(-2), 'sphere at t = -2: behind', TRUE, True),
+            (Fraction(3), 'sphere at t = 3: nearest forward hit', ACCENT, False),
+            (Fraction(5), 'wall at t = 5: hidden behind the sphere', GREY, False))
+    for t, lab, col, crossed in plan:
+        x = X(t)
+        if crossed:
+            s.line(x - 9, 108, x + 9, 132, TRUE, 3)
+            s.line(x - 9, 132, x + 9, 108, TRUE, 3)
+            s.text(x, 62, lab, 12, TRUE, 'middle', 'bold')
+        else:
+            s.circle(x, 120, 8, col)
+            dy = -52 if t == 3 else 52
+            anchor = 'middle'
+            s.text(x, 120 + dy, lab, 12, col, anchor, 'bold')
+            s.line(x, 112 if dy < 0 else 128, x, 120 + dy + (14 if dy < 0 else -14), col, 1.4)
+    s.circle(X(3), 120, 12, 'none', ACCENT)
+    s.text(310, 24, 'Keep the smallest positive t', 14, weight='bold')
+    s.text(310, 205, 't = -2 is thrown away. Between 3 and 5, the camera sees 3.', 11)
+    s.save('vec-ray-nearest-hit.svg', OUT)
+
+
+def vec_barycentric_mixed_colours():
+    """Worked example: weights 1/4, 1/2, 1/4 on (200,100,0), (0,100,200), (100,0,100) give (75, 75, 125)."""
+    cs = ((200, 100, 0), (0, 100, 200), (100, 0, 100))
+    ws = (Fraction(1, 4), Fraction(1, 2), Fraction(1, 4))
+    got = bary_exact(ws, cs)
+    assert got == (75, 75, 125) and sum(ws) == 1
+    A, B, C = (1, 1), (9, 1), (5, 8)
+    P = tuple(float(sum(w * Fraction(p[i]) for w, p in zip(ws, (A, B, C)))) for i in range(2))
+    assert P == (6.0, 2.75)
+    s = new_svg(700, 400, 'Blending a triangle corner colours (200, 100, 0), (0, 100, 200) and (100, 0, 100) with '
+                          'barycentric weights 0.25, 0.5 and 0.25. The pixel at those weights, inside the triangle, '
+                          'gets the colour (75, 75, 125): a quarter of the first, half of the second, a quarter of the third')
+    A_ax = Axes(s, 50, 340, 34, (0, 10), (0, 9))
+    A_ax.poly((A, B, C), INK, 2)
+    for p, c, lab in ((A, cs[0], 'C1'), (B, cs[1], 'C2'), (C, cs[2], 'C3')):
+        A_ax.dot(p, f'rgb({c[0]},{c[1]},{c[2]})', 9)
+        A_ax.label(p, lab, 10, -8, INK, 'start', 12, 'bold')
+    A_ax.dot(P, 'rgb(75,75,125)', 9)
+    A_ax.label(P, 'pixel P', 10, 18, INK, 'start', 12, 'bold')
+    s.text(350, 24, 'A pixel blended from three different corner colours', 13, weight='bold')
+    x = 440
+    rows = (('C1 (200, 100, 0)', 'x 1/4 = (50, 25, 0)'), ('C2 (0, 100, 200)', 'x 1/2 = (0, 50, 100)'),
+            ('C3 (100, 0, 100)', 'x 1/4 = (25, 0, 25)'))
+    for i, (a, b) in enumerate(rows):
+        s.text(x, 90 + i * 34, a, 12, INK, 'start', 'bold')
+        s.text(x, 108 + i * 34, b, 11, INK, 'start')
+    s.rect(x, 214, 22, 22, 'rgb(75,75,125)')
+    s.text(x + 32, 232, '(75, 75, 125)', 13, INK, 'start', 'bold')
+    s.text(x, 268, 'Add the three parts channel by channel.', 11, INK, 'start')
+    s.text(x, 290, 'Weights 1/4 + 1/2 + 1/4 = 1, so nothing is lost.', 11, INK, 'start')
+    s.save('vec-barycentric-mixed-colours.svg', OUT)
+
+
+def vec_barycentric_edge():
+    """Worked example: weights 1/2, 1/2, 0 put the pixel midway along edge C1-C2, colour (127.5, 127.5, 0)."""
+    cs = ((255, 0, 0), (0, 255, 0), (0, 0, 255))
+    ws = (Fraction(1, 2), Fraction(1, 2), Fraction(0))
+    got = bary_exact(ws, cs)
+    assert got == (Fraction(255, 2), Fraction(255, 2), 0) and sum(ws) == 1
+    A, B, C = (1, 1), (9, 1), (5, 8)
+    P = tuple(float(sum(w * Fraction(p[i]) for w, p in zip(ws, (A, B, C)))) for i in range(2))
+    assert P == (5.0, 1.0) == ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2)
+    s = new_svg(700, 400, 'A pixel on the edge between the red corner C1 and the green corner C2, with barycentric '
+                          'weights 0.5, 0.5 and 0. The third corner contributes nothing, so the colour is halfway '
+                          'between red and green: (127.5, 127.5, 0)')
+    A_ax = Axes(s, 50, 340, 34, (0, 10), (0, 9))
+    A_ax.poly((A, B, C), INK, 2)
+    A_ax.seg(A, B, ORANGE, 4)
+    for p, c, lab in ((A, cs[0], 'C1 red, weight 0.5'), (B, cs[1], 'C2 green, weight 0.5'),
+                      (C, cs[2], 'C3 blue, weight 0')):
+        A_ax.dot(p, f'rgb({c[0]},{c[1]},{c[2]})', 9)
+        A_ax.label(p, lab, 10, -8, INK, 'start', 11, 'bold')
+    A_ax.dot(P, 'rgb(128,128,0)', 10)
+    A_ax.label(P, 'pixel P, midway along C1-C2', 0, 24, INK, 'middle', 12, 'bold')
+    s.text(350, 24, 'On an edge, one weight is 0', 13, weight='bold')
+    x = 440
+    s.text(x, 100, '0.5 x (255, 0, 0) = (127.5, 0, 0)', 12, INK, 'start')
+    s.text(x, 132, '0.5 x (0, 255, 0) = (0, 127.5, 0)', 12, INK, 'start')
+    s.text(x, 164, '0 x (0, 0, 255) = (0, 0, 0)', 12, INK, 'start')
+    s.rect(x, 196, 22, 22, 'rgb(128,128,0)')
+    s.text(x + 32, 214, 'pixel colour (127.5, 127.5, 0)', 12, INK, 'start', 'bold')
+    s.text(x, 252, 'Halfway red to green is yellowish.', 11, INK, 'start')
+    s.text(x, 274, 'No blue: the blue corner has weight 0.', 11, INK, 'start')
+    s.save('vec-barycentric-edge.svg', OUT)
+
+
+def vectors_lesson_12():
+    vec_trimmed_stroke()
+    vec_lerp_halfway_colour()
+    vec_ray_negative_direction()
+    vec_ray_nearest_hit()
+    vec_barycentric_mixed_colours()
+    vec_barycentric_edge()
+    assert bary_exact((Fraction(1, 2), Fraction(3, 10), Fraction(1, 5)),
+                      ((255, 0, 0), (0, 255, 0), (0, 0, 255))) == (Fraction(255, 2), Fraction(153, 2), 51)
+    assert lerp_exact((255, 0, 0), (0, 0, 255), Fraction(3, 10)) == (Fraction(357, 2), 0, Fraction(153, 2))
+    # quiz checks
+    assert lerp_exact((0, 100, 200), (200, 100, 0), Fraction(1, 4)) == (50, 100, 150)
+    assert (Fraction(-1) - 3) / Fraction(-1) == 4                       # floor y = -1 from O = (2, 3), D = (0.5, -1)
+    assert bary_exact((Fraction(1, 4), Fraction(1, 2), Fraction(1, 4)),
+                      ((100, 0, 0), (0, 200, 0), (0, 0, 100))) == (25, 100, 25)
+    assert Fraction(7, 10) + Fraction(1, 5) + Fraction(1, 5) == Fraction(11, 10)   # the too-bright weights question
+
+
 if __name__ == '__main__':
     dda_lesson_03()
     drift_lesson_04()
@@ -899,3 +1095,4 @@ if __name__ == '__main__':
     circle_lesson_09()
     polygon_lesson_10()
     vectors_lesson_11()
+    vectors_lesson_12()

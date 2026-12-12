@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img">
+<title>A pixel on the edge between the red corner C1 and the green corner C2, with barycentric weights 0.5, 0.5 and 0. The third corner contributes nothing, so the colour is halfway between red and green: (127.5, 127.5, 0)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="340.0" x2="50.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="50.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="84.0" y1="340.0" x2="84.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="84.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="118.0" y1="340.0" x2="118.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="118.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="152.0" y1="340.0" x2="152.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="152.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="186.0" y1="340.0" x2="186.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="186.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="220.0" y1="340.0" x2="220.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="220.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="254.0" y1="340.0" x2="254.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="254.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="288.0" y1="340.0" x2="288.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="288.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="322.0" y1="340.0" x2="322.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="322.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="356.0" y1="340.0" x2="356.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="356.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="390.0" y1="340.0" x2="390.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="390.0" y="355.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="50.0" y1="340.0" x2="390.0" y2="340.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="344.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="50.0" y1="306.0" x2="390.0" y2="306.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="310.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="50.0" y1="272.0" x2="390.0" y2="272.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="276.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="50.0" y1="238.0" x2="390.0" y2="238.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="242.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="50.0" y1="204.0" x2="390.0" y2="204.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="208.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="50.0" y1="170.0" x2="390.0" y2="170.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="174.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="50.0" y1="136.0" x2="390.0" y2="136.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="140.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="50.0" y1="102.0" x2="390.0" y2="102.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="106.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="50.0" y1="68.0" x2="390.0" y2="68.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="72.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="50.0" y1="34.0" x2="390.0" y2="34.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="43.0" y="38.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<path d="M 84.0 306.0 L 356.0 306.0 L 220.0 68.0 Z" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="84.0" y1="306.0" x2="356.0" y2="306.0" stroke="#f59e0b" stroke-width="4"/>
+<circle cx="84.0" cy="306.0" r="9" fill="rgb(255,0,0)" stroke="none"/>
+<text x="94.0" y="298.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">C1 red, weight 0.5</text>
+<circle cx="356.0" cy="306.0" r="9" fill="rgb(0,255,0)" stroke="none"/>
+<text x="366.0" y="298.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">C2 green, weight 0.5</text>
+<circle cx="220.0" cy="68.0" r="9" fill="rgb(0,0,255)" stroke="none"/>
+<text x="230.0" y="60.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">C3 blue, weight 0</text>
+<circle cx="220.0" cy="306.0" r="10" fill="rgb(128,128,0)" stroke="none"/>
+<text x="220.0" y="330.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pixel P, midway along C1-C2</text>
+<text x="350.0" y="24.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">On an edge, one weight is 0</text>
+<text x="440.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.5 x (255, 0, 0) = (127.5, 0, 0)</text>
+<text x="440.0" y="132.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.5 x (0, 255, 0) = (0, 127.5, 0)</text>
+<text x="440.0" y="164.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0 x (0, 0, 255) = (0, 0, 0)</text>
+<rect x="440.0" y="196.0" width="22.0" height="22.0" fill="rgb(128,128,0)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="472.0" y="214.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">pixel colour (127.5, 127.5, 0)</text>
+<text x="440.0" y="252.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Halfway red to green is yellowish.</text>
+<text x="440.0" y="274.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">No blue: the blue corner has weight 0.</text>
+</svg>

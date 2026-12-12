@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 210" width="620" height="210" role="img">
+<title>Lerp from (40, 80, 120) to (200, 40, 0). At t = 0.5 every channel is halfway, giving (120, 60, 60)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="55.0" width="11.8" height="56.0" fill="rgb(40,80,120)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="51.2" y="55.0" width="11.8" height="56.0" fill="rgb(43,79,117)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="62.5" y="55.0" width="11.8" height="56.0" fill="rgb(47,78,115)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="73.8" y="55.0" width="11.8" height="56.0" fill="rgb(50,77,112)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="85.0" y="55.0" width="11.8" height="56.0" fill="rgb(54,77,110)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="96.2" y="55.0" width="11.8" height="56.0" fill="rgb(57,76,107)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="107.5" y="55.0" width="11.8" height="56.0" fill="rgb(60,75,105)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="118.8" y="55.0" width="11.8" height="56.0" fill="rgb(64,74,102)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="130.0" y="55.0" width="11.8" height="56.0" fill="rgb(67,73,100)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="141.2" y="55.0" width="11.8" height="56.0" fill="rgb(71,72,97)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="152.5" y="55.0" width="11.8" height="56.0" fill="rgb(74,71,94)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="163.8" y="55.0" width="11.8" height="56.0" fill="rgb(77,71,92)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="175.0" y="55.0" width="11.8" height="56.0" fill="rgb(81,70,89)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="186.2" y="55.0" width="11.8" height="56.0" fill="rgb(84,69,87)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="197.5" y="55.0" width="11.8" height="56.0" fill="rgb(88,68,84)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="208.8" y="55.0" width="11.8" height="56.0" fill="rgb(91,67,82)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="220.0" y="55.0" width="11.8" height="56.0" fill="rgb(94,66,79)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="231.2" y="55.0" width="11.8" height="56.0" fill="rgb(98,66,77)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="242.5" y="55.0" width="11.8" height="56.0" fill="rgb(101,65,74)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="253.8" y="55.0" width="11.8" height="56.0" fill="rgb(105,64,71)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="265.0" y="55.0" width="11.8" height="56.0" fill="rgb(108,63,69)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="276.2" y="55.0" width="11.8" height="56.0" fill="rgb(111,62,66)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="287.5" y="55.0" width="11.8" height="56.0" fill="rgb(115,61,64)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="298.8" y="55.0" width="11.8" height="56.0" fill="rgb(118,60,61)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="310.0" y="55.0" width="11.8" height="56.0" fill="rgb(122,60,59)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="321.2" y="55.0" width="11.8" height="56.0" fill="rgb(125,59,56)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="332.5" y="55.0" width="11.8" height="56.0" fill="rgb(129,58,54)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="343.8" y="55.0" width="11.8" height="56.0" fill="rgb(132,57,51)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="355.0" y="55.0" width="11.8" height="56.0" fill="rgb(135,56,49)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="366.2" y="55.0" width="11.8" height="56.0" fill="rgb(139,55,46)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="377.5" y="55.0" width="11.8" height="56.0" fill="rgb(142,54,43)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="388.8" y="55.0" width="11.8" height="56.0" fill="rgb(146,54,41)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="400.0" y="55.0" width="11.8" height="56.0" fill="rgb(149,53,38)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="411.2" y="55.0" width="11.8" height="56.0" fill="rgb(152,52,36)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="422.5" y="55.0" width="11.8" height="56.0" fill="rgb(156,51,33)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="433.8" y="55.0" width="11.8" height="56.0" fill="rgb(159,50,31)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="445.0" y="55.0" width="11.8" height="56.0" fill="rgb(163,49,28)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="456.2" y="55.0" width="11.8" height="56.0" fill="rgb(166,49,26)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="467.5" y="55.0" width="11.8" height="56.0" fill="rgb(169,48,23)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="478.8" y="55.0" width="11.8" height="56.0" fill="rgb(173,47,20)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="490.0" y="55.0" width="11.8" height="56.0" fill="rgb(176,46,18)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="501.2" y="55.0" width="11.8" height="56.0" fill="rgb(180,45,15)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="512.5" y="55.0" width="11.8" height="56.0" fill="rgb(183,44,13)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="523.8" y="55.0" width="11.8" height="56.0" fill="rgb(186,43,10)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="535.0" y="55.0" width="11.8" height="56.0" fill="rgb(190,43,8)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="546.2" y="55.0" width="11.8" height="56.0" fill="rgb(193,42,5)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="557.5" y="55.0" width="11.8" height="56.0" fill="rgb(197,41,3)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="568.8" y="55.0" width="11.8" height="56.0" fill="rgb(200,40,0)" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="45.6" y1="113.0" x2="45.6" y2="125.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="45.6" y="142.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">t = 0: (40, 80, 120)</text>
+<line x1="310.0" y1="113.0" x2="310.0" y2="125.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="310.0" y="142.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">t = 0.5: (120, 60, 60)</text>
+<line x1="574.4" y1="113.0" x2="574.4" y2="125.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="574.4" y="142.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">t = 1: (200, 40, 0)</text>
+<text x="310.0" y="36.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Halfway between two colours: every channel is halfway too</text>
+<text x="310.0" y="186.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">R: (40 + 200)/2 = 120    G: (80 + 40)/2 = 60    B: (120 + 0)/2 = 60</text>
+</svg>
