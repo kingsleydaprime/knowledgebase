@@ -1,0 +1,48 @@
+<svg role="img" width="806pt" height="135pt"
+ viewBox="0.00 0.00 806.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>The last plate: Ada and Bayo both run the guarded UPDATE (portions_left &gt;= quantity) in a transaction; Postgres locks the dish row for the first, the second waits, then re-checks the WHERE, finds 0 left and updates nothing, so exactly one gets an order and the other gets not-enough-portions; taking the plate and inserting the order commit together or not at all</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 788.05,-117.08 788.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M156.6,-99.08C156.6,-99.08 38.25,-99.08 38.25,-99.08 32.25,-99.08 26.25,-93.08 26.25,-87.08 26.25,-87.08 26.25,-74 26.25,-74 26.25,-68 32.25,-62 38.25,-62 38.25,-62 156.6,-62 156.6,-62 162.6,-62 168.6,-68 168.6,-74 168.6,-74 168.6,-87.08 168.6,-87.08 168.6,-93.08 162.6,-99.08 156.6,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="97.42" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada orders 1</text>
+<text xml:space="preserve" text-anchor="middle" x="97.42" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">begins a transaction</text>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M461.45,-68.08C461.45,-68.08 238.85,-68.08 238.85,-68.08 232.85,-68.08 226.85,-62.08 226.85,-56.08 226.85,-56.08 226.85,-43 226.85,-43 226.85,-37 232.85,-31 238.85,-31 238.85,-31 461.45,-31 461.45,-31 467.45,-31 473.45,-37 473.45,-43 473.45,-43 473.45,-56.08 473.45,-56.08 473.45,-62.08 467.45,-68.08 461.45,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="350.15" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE ... WHERE portions_left &gt;= 1</text>
+<text xml:space="preserve" text-anchor="middle" x="350.15" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the dish row locked while it changes</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M168.93,-71.82C184.09,-69.95 200.57,-67.91 217.21,-65.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="217.37,-68.65 224.97,-64.89 216.68,-63.1 217.37,-68.65"/>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M182.85,-37.08C182.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 182.85,0 182.85,0 188.85,0 194.85,-6 194.85,-12 194.85,-12 194.85,-25.08 194.85,-25.08 194.85,-31.08 188.85,-37.08 182.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="97.42" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo orders 1, same moment</text>
+<text xml:space="preserve" text-anchor="middle" x="97.42" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">begins a transaction</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M195.36,-30.53C202.53,-31.41 209.83,-32.31 217.16,-33.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="216.67,-35.98 224.96,-34.18 217.36,-30.42 216.67,-35.98"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M720.17,-99.08C720.17,-99.08 555.33,-99.08 555.33,-99.08 549.33,-99.08 543.33,-93.08 543.33,-87.08 543.33,-87.08 543.33,-74 543.33,-74 543.33,-68 549.33,-62 555.33,-62 555.33,-62 720.17,-62 720.17,-62 726.17,-62 732.17,-68 732.17,-74 732.17,-74 732.17,-87.08 732.17,-87.08 732.17,-93.08 726.17,-99.08 720.17,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="637.75" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one update returns the price</text>
+<text xml:space="preserve" text-anchor="middle" x="637.75" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">insert the order, commit</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M473.93,-62.87C493.81,-65.02 514.21,-67.24 533.57,-69.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="533.21,-72.12 541.47,-70.2 533.82,-66.55 533.21,-72.12"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M758.05,-37.08C758.05,-37.08 517.45,-37.08 517.45,-37.08 511.45,-37.08 505.45,-31.08 505.45,-25.08 505.45,-25.08 505.45,-12 505.45,-12 505.45,-6 511.45,0 517.45,0 517.45,0 758.05,0 758.05,0 764.05,0 770.05,-6 770.05,-12 770.05,-12 770.05,-25.08 770.05,-25.08 770.05,-31.08 764.05,-37.08 758.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="637.75" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the other updates nothing</text>
+<text xml:space="preserve" text-anchor="middle" x="637.75" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">None: roll back, 422 not&#45;enough&#45;portions</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M473.93,-36.21C481.16,-35.43 488.45,-34.64 495.75,-33.84"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="495.82,-36.65 503.47,-33.01 495.21,-31.09 495.82,-36.65"/>
+</g>
+</g>
+</svg>

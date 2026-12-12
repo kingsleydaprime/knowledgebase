@@ -4,25 +4,29 @@ id: 6aa271be-5a4a-46f1-958e-a94b2ca0023d
 
 # Errors and Structured Responses 1: One Shape, in Business Words
 
-**A structured response means every answer your API gives has the same, predictable shape: successes look one way, errors look another, and every error says what went wrong in words a program can check and a person can read.** In Rust, errors are ordinary values that functions return, and Axum lets any value become a response. So the design is: every handler and extractor returns one error type, and a single piece of code decides how every error looks on the wire.
+Mama Put answers in five different shapes, and a customer who quotes an error at 12:40 leaves nothing to search in the logs. So how does every refusal — a missing dish, a bad body, a bad path — become one error type with one written shape, and the real cause kept only in the log?
 
 ## Before you start
 <!-- bite: 494a1e51-cb3f-4ee1-87d5-c6f4c1114755 -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/02-the-core-backend/007-validation-1|lesson 6]], so every body goes through `ValidatedJson` and `cargo test` passes.
+1. Finished [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2: Checking Every Request]], so every body goes through `ValidatedJson` and `cargo test` passes.
 2. Read [[backend/08-cross-cutting/04-error-handling/index|Error Handling]] if you want the idea first. It's not required.
 
 After this lesson you will be able to:
 
 1. Give the app one error type, `ApiError`, and turn each feature's errors into it with `From`, so `?` does the converting.
-2. Make every extractor refuse with that same type.
-3. Write every error in one place, as RFC 9457 problem details, and keep internal causes out of the response.
-4. Give every request an ID that's in the response, the error body and every log line.
-5. Answer unknown routes, wrong methods, panics and timeouts in the same shape.
-6. Wrap every success in `{"data": ...}`.
-7. Read a stack of layers written with `ServiceBuilder`.
+2. Make every extractor — `ValidatedJson`, `Path`, `Query` — refuse with that same type.
+3. Write every error in one place, as RFC 9457 problem details, carried out of the handler in the response extensions.
+4. Keep internal causes out of the response: the client gets a fixed sentence, the log gets the truth.
+
+Request IDs, tracing and the envelope are in part 2.
+
+## What a structured response is
+<!-- bite: 829385f2-0b40-43f4-b304-31f678b34f92 -->
+
+**A structured response means every answer your API gives has the same, predictable shape: successes look one way, errors look another, and every error says what went wrong in words a program can check and a person can read.** In Rust, errors are ordinary values that functions return, and Axum lets any value become a response. So the design is: every handler and extractor returns one error type, and a single piece of code decides how every error looks on the wire. This is part 1 of 2; the request ID, the tracing span, the fallbacks and the success envelope are in part 2.
 
 ## What to install
 <!-- bite: dcd82048-b4d5-461b-8f95-c273f352e77c -->
@@ -33,7 +37,7 @@ cargo add tower-http --features timeout,catch-panic,trace,request-id
 ```
 
 1. **`tower`** gives us `ServiceBuilder`, a neater way to list many layers (step 8). Axum already uses it underneath; now we use it directly.
-2. **`trace`** adds tower-http's `TraceLayer`, which logs every request and opens a `tracing` *span* for it. Lesson 3 promised we'd switch to it once there were request IDs.
+2. **`trace`** adds tower-http's `TraceLayer`, which logs every request and opens a `tracing` *span* for it. [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]] promised we'd switch to it once there were request IDs.
 3. **`request-id`** adds the layers that give each request an ID and copy it into the response.
 
 ## Where we stopped
@@ -68,11 +72,8 @@ The form is the problem-details response. The short word is the `code`. The numb
 
 1. **Problem details**: This is a standard shape for HTTP error bodies, from RFC 9457: `type`, `title`, `status` and `detail`, sent as `application/problem+json`. Clients and tools may already know how to read it.
 2. **Error code**: This is a short, fixed word for a kind of error, like `dish-not-found`, for programs to check. Messages can change; codes don't.
-3. **Request ID**: This is a unique label given to each request when it arrives, sent back in the `X-Request-Id` header and written on every log line about it.
-4. **Span**: This is `tracing`'s name for a piece of work with a start and an end, like one request. Fields on a span (the request ID) appear on every log line recorded inside it.
-5. **Envelope**: This is a fixed wrapper around every success, here `{"data": ...}`, so successes and errors are told apart by shape, and there's room to add things later (paging links, lesson 9).
-6. **Response extensions**: This is a place on a response to keep any typed value, for code further out to find. The client never sees it.
-7. **Fallback**: This is the handler a router calls when no route matches.
+3. **Response extensions**: This is a place on a response to keep any typed value, for code further out to find. The client never sees it.
+4. **Internal error**: This is a failure nobody planned for — the database is down, a file is missing. The client gets a fixed sentence; the real cause goes only to the log, through `ApiError::internal`.
 
 ## Step 1: one error type for the app
 <!-- bite: d625cdd9-aea5-4e81-91fc-19c32e78885f -->
@@ -133,13 +134,13 @@ impl ApiError {
 1. **It holds a `StatusCode` directly.** In the Go version of this lesson, the app-wide error has a "kind" that isn't HTTP, because Go services return it. Ours don't: the services return `MenuError` and `OrderError`, which are already free of HTTP. `ApiError` lives in the `http` module and is only ever made by HTTP code, so a status code is exactly what it should hold.
 2. **`code` and `title` are `&'static str`**: fixed text written into the program. A code is never made up at run time; it's one of a list you could print.
 3. **`detail: impl Into<String>`** in `new` lets callers pass a `&str` or a `String`. `.into()` turns either into a `String`.
-4. **`ApiError::internal(cause)` is the most important function here.** It takes the real cause, logs it at `error` level, and throws it away. What the client gets is a fixed sentence. Use it for every failure nobody planned for: a database down, a file missing. In lesson 8, every sqlx error goes through it.
-5. **`FieldError` moved here** from `validation.rs`, because `ApiError` needs it. Lesson 6's `BadInput` is gone; `ApiError` with `fields` does its job.
+4. **`ApiError::internal(cause)` is the most important function here.** It takes the real cause, logs it at `error` level, and throws it away. What the client gets is a fixed sentence. Use it for every failure nobody planned for: a database down, a file missing. In [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]], every sqlx error goes through it.
+5. **`FieldError` moved here** from `validation.rs`, because `ApiError` needs it. [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input Validation 1]]'s `BadInput` is gone; `ApiError` with `fields` does its job.
 
 ## Step 2: feature errors become `ApiError`, with `From`
 <!-- bite: 65bdb409-ae09-48b9-87b0-fa71184cc726 -->
 
-In lesson 4, each feature had `impl IntoResponse for MenuError`. Replace that with **`From`**. In `src/menu/handlers.rs`:
+In [[backend/frameworks/axum/02-the-core-backend/005-structuring-an-axum-service|Structuring an Axum Service]], each feature had `impl IntoResponse for MenuError`. Replace that with **`From`**. In `src/menu/handlers.rs`:
 
 ```rust
 impl From<MenuError> for ApiError {
@@ -196,7 +197,7 @@ And the kitchen's guard in `src/http/mod.rs` answers with one too:
 ## Step 3: extractors refuse with `ApiError` too
 <!-- bite: 022889b1-2b8e-4277-a116-659e6eb0b4c2 -->
 
-Lesson 6's `ValidatedJson` refused with `BadInput`. Rename `src/http/validation.rs` to `src/http/extract.rs` (and `mod validation;` to `mod extract;`), and make it refuse with `ApiError`:
+[[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input Validation 1]]'s `ValidatedJson` refused with `BadInput`. Rename `src/http/validation.rs` to `src/http/extract.rs` (and `mod validation;` to `mod extract;`), and make it refuse with `ApiError`:
 
 ```rust
 impl<S, T> FromRequest<S> for ValidatedJson<T>
@@ -251,7 +252,7 @@ impl From<ValidationErrors> for ApiError {
 }
 ```
 
-`JsonRejection::BytesRejection` is what reading the body fails with when it's over the limit from lesson 6, so it gets 413. Everything else wrong with the body is a 400, as lesson 6 decided. (`camel_case` and its test stay as they were.)
+`JsonRejection::BytesRejection` is what reading the body fails with when it's over the limit from [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2]], so it gets 413. Everything else wrong with the body is a 400, as [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input Validation 1]] decided. (`camel_case` and its test stay as they were.)
 
 ### `Path` and `Query`, with our refusal
 
@@ -407,9 +408,9 @@ pub async fn write_problems(req: Request, next: Next) -> Response {
 }
 ```
 
-1. **The request ID is copied before `next.run(req)`**, because `req` is moved inside and gone afterwards (lesson 3). It's the ID the layer in step 5 put on the request.
+1. **The request ID is copied before `next.run(req)`**, because `req` is moved inside and gone afterwards ([[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]]). It's the ID the layer in step 5 of part 2 put on the request.
 2. **`response.extensions().get::<ApiError>()`**: "is there an `ApiError` in this response?". If not, and it isn't a timeout, it's a success or something we don't touch, and it goes out unchanged.
-3. **`None if ... =>`**: a match guard (lesson 5). The timeout layer is tower-http's and doesn't know `ApiError`; it answers with a bare 408. This arm gives it the same shape as everything else.
+3. **`None if ... =>`**: a match guard ([[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]]). The timeout layer is tower-http's and doesn't know `ApiError`; it answers with a bare 408. This arm gives it the same shape as everything else.
 4. **`struct Problem<'a>` borrows**: `&'a str` fields point into the `ApiError` instead of copying its text. `'a` is a **lifetime**: "these borrowed fields live no longer than the error they point into". The struct only exists for the length of this function, so that's easy for the compiler to check.
 5. **`r#type`**: `type` is a Rust keyword. `r#` makes it a plain name, and serde writes it as `"type"`.
 6. **`"<[_]>::is_empty"`**: `errors` is a borrowed slice, `&[FieldError]`, and that's how you name a slice's `is_empty` in an attribute.
@@ -418,9 +419,138 @@ pub async fn write_problems(req: Request, next: Next) -> Response {
 
 Why is this the right shape? **Every error in the app becomes a body in exactly one function.** A handler's `ApiError`, an extractor's refusal, the kitchen guard, the fallbacks and the panic catcher (step 6) all produce an `ApiError` in a response, and they all pass through `write_problems` on the way out. Change the shape here, and every error changes.
 
-**Next:** [[backend/frameworks/axum/02-the-core-backend/010-errors-2|Errors and Structured Responses 2: One Error Handler]].
+## Seeing the error chain
+<!-- bite: c21f265d-d515-4b8f-9c74-bdbde5692478 -->
+
+Here's the whole journey, from a rule in a service to the body on the wire:
+
+![Feature errors and extractor refusals become one ApiError with From, so ? converts; ApiError tucks itself into the response extensions and the one write_problems middleware writes the problem body; an internal error logs its real cause and shows the client only a fixed sentence](../../../images/ax-error-chain.svg)
+
+## The Rust in this lesson
+<!-- bite: 518b9595-0a0f-47ec-841e-b45cca92e0b9 -->
+
+1. **`impl From<MenuError> for ApiError`**, and **`?` converting with `From`**: when the error types differ, `?` calls `From::from` on the way out, so handlers stay one line.
+2. **`impl Into<String>` as a parameter**, and `.into()`: accept anything that can become a `String`.
+3. **`&'static str` fields**: text fixed in the program, for codes and titles that are never made at run time.
+4. **Response extensions**, `extensions_mut().insert(x)` and `extensions().get::<T>()`: a typed box on a response, keyed by type — how the error reaches the middleware that writes it.
+5. **A struct that borrows, `struct Problem<'a>`**: fields of type `&'a str` point into another value; the lifetime `'a` says they can't outlive it.
+6. **Raw identifiers, `r#type`**: use a Rust keyword as a name.
+7. **`"<[_]>::is_empty"`** in an attribute: how you name a slice's `is_empty` when the field is a borrowed slice.
+8. **The tuple `(status, [(header, value)], Json(...))`**: build a response with its status and a header that replaces the one `Json` set.
+9. **`HeaderMap::entry(...).or_insert_with(...)`**: add a header only if it isn't there already — how `Allow` on a 405 survives the rewrite.
+
+## Your project so far
+<!-- bite: 0f7779e5-3e1b-403a-a31b-640cee74980f -->
+
+```text
+mama-put/
+├── Cargo.toml             ← + tower; tower-http + trace, request-id (used in part 2)
+└── src/
+    ├── main.rs
+    ├── lib.rs             ← unchanged in this part (the stack is rebuilt in part 2)
+    ├── clock.rs
+    ├── http/
+    │   ├── mod.rs         ← mod error, extract; pub use ApiError, Data, Path, Query, ValidatedJson...
+    │   ├── error.rs       ← ApiError, FieldError, write_problems, Problem
+    │   └── extract.rs     ← was validation.rs: ValidatedJson, Path, Query, From<…Rejection> for ApiError
+    ├── menu/
+    │   ├── handlers.rs    ← From<MenuError> for ApiError; handlers return Result<_, ApiError>
+    │   └── ...
+    └── orders/
+        ├── handlers.rs    ← From<OrderError> for ApiError; the same
+        └── ...
+```
+
+## Common mistakes
+<!-- bite: 1e49cb7c-bce5-48d3-a2d3-1507363fc3cb -->
+
+1. **Sending an internal error's message to the client.** Database errors hold table names and customer data. `ApiError::internal`: log it, hide it.
+2. **Writing error bodies in more than one place.** Then the shapes drift. One `write_problems`, outside everything that can fail.
+3. **Codes made from messages.** Messages get reworded; clients break. Codes are fixed words, chosen once.
+4. **`map_err` everywhere.** Write the `From` once; `?` uses it.
+5. **Bodies written by `into_response`.** It can't see the request ID. Tuck the error in the extensions, and let the one middleware that has the request write the body.
+
+## Check your understanding
+<!-- bite: f7a9a792-1e70-4a94-ab87-9fe1c6b08e5f -->
+
+Try each one before you open the answer.
+
+1. <!-- q: open id="c4170ee5" -->
+   `menu.get(id)?` is inside a handler that returns `Result<_, ApiError>`, and `get` returns `Result<_, MenuError>`. What makes that compile?
+
+   <details><summary>Answer</summary>
+
+   `impl From<MenuError> for ApiError`. When `?` returns an error whose type differs from the function's, it calls `From::from` to convert it.
+
+   </details>
+
+2. <!-- q: open id="67405f01" -->
+   Why does `ApiError` hold a `StatusCode`, when the Go version's app-wide error deliberately doesn't know HTTP?
+
+   <details><summary>Answer</summary>
+
+   Because our services already return their own HTTP-free enums (`MenuError`, `OrderError`). `ApiError` is only made by HTTP code (handlers, extractors, middleware), so a status code is exactly what it should hold.
+
+   </details>
+
+3. <!-- q: open id="1f6ec3be" -->
+   Why doesn't `impl IntoResponse for ApiError` write the JSON body itself?
+
+   <details><summary>Answer</summary>
+
+   Because `into_response` gets only the error, not the request, so it can't know the request ID. It puts the error in the response's extensions, and `write_problems`, which has the request, writes the body.
+
+   </details>
+
+4. <!-- q: mcq id="f841a809" -->
+   What does the client see when a database error goes through `ApiError::internal`, and where do the details go?
+
+   - [ ] The database's own message, so they can report it precisely
+   - [x] A 500 with the code `internal` and a fixed sentence asking them to quote the request ID; the real cause is logged at `error` level
+   - [ ] Nothing: the connection is dropped without a response
+
+   <details><summary>Answer</summary>
+
+   A 500 with the code `internal` and a fixed sentence asking them to quote the request ID. The real cause is logged at `error` level, inside the request's span, so it's under the same ID.
+
+   </details>
+
+5. <!-- q: open id="d4210e13" -->
+   Why do our `Path` and `Query` exist, and what happens if a handler imports Axum's instead?
+
+   <details><summary>Answer</summary>
+
+   So that a bad path or query is refused with an `ApiError`, the same shape as every other error. A handler that imports Axum's `Path` gets Axum's plain-text refusal back.
+
+   </details>
+
+## Practice
+<!-- bite: f5e4df08-a2f5-42b4-9f73-67eff6d9b400 -->
+
+1. Check that `DELETE /menu/99` says *which* dish was missing, in `detail`. Then make `OrderError::BadStatusChange`'s detail use lower case (`ready`, not `Ready`), the way the JSON spells statuses.
+2. Write a unit test for `From<OrderError> for ApiError` that checks every variant gets a code that's lower case with dashes, and no two variants share a code.
+
+**Done when** every handler and extractor returns `ApiError`, feature errors convert with `From` and `?`, every error body is `application/problem+json` written by the one `write_problems`, internal causes appear only in the log, and `cargo test` passes. Request IDs, the tracing span, the fallbacks and the envelope are next.
+
+## Before moving on
+<!-- bite: 35f1bac8-1017-46c6-820f-c455ae3d200f -->
+
+Every refusal now has one type and one written shape. But the problem body can't carry the request ID yet (part 2 fixes that with the ID layers), unknown routes still answer empty, panics still say "Service panicked" in plain text, and successes are still bare JSON. Next lesson: request IDs and `TraceLayer`, the fallbacks and the panic catcher in the same shape, `{"data": ...}` around every success, and the whole stack read top down with `ServiceBuilder`.
+
+**Next:** [[backend/frameworks/axum/02-the-core-backend/010-errors-2|Errors and Structured Responses 2: One Error Handler]]. Request IDs on every answer and log line, and one shape for the answers nobody wrote a handler for.
+
+## Related
+<!-- bite: 35b27ec6-e37f-4914-8244-597f751bc10e -->
+
+- [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Previous: Input Validation 2: Checking Every Request]]
+- [[backend/frameworks/axum/02-the-core-backend/010-errors-2|Next: Errors and Structured Responses 2: One Error Handler]]
+- [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|The same lesson in net/http]] — wrapped errors, `errors.As`, and handlers that return errors
+- [[backend/08-cross-cutting/04-error-handling/index|Error Handling]] — the idea, across languages
+- [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]] — why the order of layers decides what each sees
 
 ## About this lesson
 <!-- bite: 51d30ebc-5230-4c48-a61f-0e966c8e4e93 -->
 
-Part 1 of 2 of the old lesson *Errors and Structured Responses*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/axum/02-the-core-backend/010-errors-2|Errors and Structured Responses 2: One Error Handler]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, picture, tagged quiz split from part 2, named lesson links) without running the code again.
+- **Level:** Intermediate → Advanced. Lesson 9 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8 and tower-http 0.7. Covers one `ApiError` on the HTTP side while services keep their own enums, `From` impls so `?` converts feature errors, extractors refusing with `ApiError` including the `#[derive(FromRequestParts)]` wrappers for `Path` and `Query`, RFC 9457 problem details written in one middleware from response extensions (`write_problems`, `Problem<'a>` borrowing from the error), hiding internal causes with `ApiError::internal`, and keeping headers like `Allow` when the body is rewritten. Request IDs, `TraceLayer`, the fallbacks, panics, the envelope and `ServiceBuilder` are in [[backend/frameworks/axum/02-the-core-backend/010-errors-2|Errors and Structured Responses 2: One Error Handler]].
+- **Written:** split from the old lesson *Errors and Structured Responses* into 2 parts on 2026-12-10; this is part 1. Brought to the standard on 2026-12-12.

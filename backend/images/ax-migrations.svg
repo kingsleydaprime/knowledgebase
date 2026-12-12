@@ -1,0 +1,49 @@
+<svg role="img" width="1240pt" height="135pt"
+ viewBox="0.00 0.00 1240.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Migrations: numbered SQL files in git (0001 dishes, 0002 orders) run in order on every database and are recorded in _sqlx_migrations, so running again does nothing and editing a file that has run makes sqlx refuse; seed.sql is sample data run by hand, never a migration, because production must not get Mama's starting menu</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 1221.65,-117.08 1221.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M324.6,-99.08C324.6,-99.08 12,-99.08 12,-99.08 6,-99.08 0,-93.08 0,-87.08 0,-87.08 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 324.6,-62 324.6,-62 330.6,-62 336.6,-68 336.6,-74 336.6,-74 336.6,-87.08 336.6,-87.08 336.6,-93.08 330.6,-99.08 324.6,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="168.3" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">migrations/</text>
+<text xml:space="preserve" text-anchor="middle" x="168.3" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0001 dishes, 0002 orders (checks, foreign key, index)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M544.95,-99.08C544.95,-99.08 381.6,-99.08 381.6,-99.08 375.6,-99.08 369.6,-93.08 369.6,-87.08 369.6,-87.08 369.6,-74 369.6,-74 369.6,-68 375.6,-62 381.6,-62 381.6,-62 544.95,-62 544.95,-62 550.95,-62 556.95,-68 556.95,-74 556.95,-74 556.95,-87.08 556.95,-87.08 556.95,-93.08 550.95,-99.08 544.95,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="463.27" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sqlx migrate run</text>
+<text xml:space="preserve" text-anchor="middle" x="463.27" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">or sqlx::migrate!() at start&#45;up</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M337.18,-80.54C344.82,-80.54 352.38,-80.54 359.78,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="359.54,-83.34 367.54,-80.54 359.54,-77.74 359.54,-83.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M778.05,-99.08C778.05,-99.08 601.95,-99.08 601.95,-99.08 595.95,-99.08 589.95,-93.08 589.95,-87.08 589.95,-87.08 589.95,-74 589.95,-74 589.95,-68 595.95,-62 601.95,-62 601.95,-62 778.05,-62 778.05,-62 784.05,-62 790.05,-68 790.05,-74 790.05,-74 790.05,-87.08 790.05,-87.08 790.05,-93.08 784.05,-99.08 778.05,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="690" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">_sqlx_migrations</text>
+<text xml:space="preserve" text-anchor="middle" x="690" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each file once, checksum kept</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M557.3,-80.54C564.86,-80.54 572.53,-80.54 580.18,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="579.98,-83.34 587.98,-80.54 579.98,-77.74 579.98,-83.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1191.65,-51.08C1191.65,-51.08 958.55,-51.08 958.55,-51.08 952.55,-51.08 946.55,-45.08 946.55,-39.08 946.55,-39.08 946.55,-26 946.55,-26 946.55,-20 952.55,-14 958.55,-14 958.55,-14 1191.65,-14 1191.65,-14 1197.65,-14 1203.65,-20 1203.65,-26 1203.65,-26 1203.65,-39.08 1203.65,-39.08 1203.65,-45.08 1197.65,-51.08 1191.65,-51.08"/>
+<text xml:space="preserve" text-anchor="middle" x="1075.1" y="-33.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres 18 in Docker</text>
+<text xml:space="preserve" text-anchor="middle" x="1075.1" y="-20.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DATABASE_URL from .env (never in git)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M790.65,-68.05C835.23,-62.47 888.5,-55.79 936.76,-49.75"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="936.94,-52.55 944.53,-48.77 936.24,-46.99 936.94,-52.55"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M758.92,-37.08C758.92,-37.08 621.07,-37.08 621.07,-37.08 615.07,-37.08 609.07,-31.08 609.07,-25.08 609.07,-25.08 609.07,-12 609.07,-12 609.07,-6 615.07,0 621.07,0 621.07,0 758.92,0 758.92,0 764.92,0 770.92,-6 770.92,-12 770.92,-12 770.92,-25.08 770.92,-25.08 770.92,-31.08 764.92,-37.08 758.92,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="690" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">seed.sql, by hand, once</text>
+<text xml:space="preserve" text-anchor="middle" x="690" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">40 + 25 + 0 portions</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#d97706" stroke-dasharray="5,2" d="M771.31,-21.47C819.22,-23.23 881.33,-25.5 936.82,-27.52"/>
+<polygon fill="#d97706" stroke="#d97706" points="936.41,-30.31 944.51,-27.8 936.62,-24.71 936.41,-30.31"/>
+<text xml:space="preserve" text-anchor="middle" x="868.3" y="-28.01" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">sample data, not structure</text>
+</g>
+</g>
+</svg>

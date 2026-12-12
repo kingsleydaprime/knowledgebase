@@ -1,0 +1,40 @@
+<svg role="img" width="988pt" height="135pt"
+ viewBox="0.00 0.00 988.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>sqlx checking a query while compiling: query_as! sends the SQL to the real database at DATABASE_URL (migrations applied) and checks the tables, the column types against the struct and the argument types; at run time the value goes as a bind parameter ($1), so a name like x' OR '1'='1 is compared as data and can never become SQL; building needs a database, or the saved checks from cargo sqlx prepare</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 969.8,-117.08 969.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M301.35,-67.54C301.35,-67.54 12,-67.54 12,-67.54 6,-67.54 0,-61.54 0,-55.54 0,-55.54 0,-43.54 0,-43.54 0,-37.54 6,-31.54 12,-31.54 12,-31.54 301.35,-31.54 301.35,-31.54 307.35,-31.54 313.35,-37.54 313.35,-43.54 313.35,-43.54 313.35,-55.54 313.35,-55.54 313.35,-61.54 307.35,-67.54 301.35,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="156.67" y="-43.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">query_as!(Dish, &quot;SELECT ... WHERE id = $1&quot;, id)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M580.95,-68.08C580.95,-68.08 358.35,-68.08 358.35,-68.08 352.35,-68.08 346.35,-62.08 346.35,-56.08 346.35,-56.08 346.35,-43 346.35,-43 346.35,-37 352.35,-31 358.35,-31 358.35,-31 580.95,-31 580.95,-31 586.95,-31 592.95,-37 592.95,-43 592.95,-43 592.95,-56.08 592.95,-56.08 592.95,-62.08 586.95,-68.08 580.95,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="469.65" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">at compile time</text>
+<text xml:space="preserve" text-anchor="middle" x="469.65" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SQL checked against the real schema</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M313.62,-49.54C321.38,-49.54 329.13,-49.54 336.81,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="336.61,-52.34 344.61,-49.54 336.61,-46.74 336.61,-52.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M926.67,-99.08C926.67,-99.08 748.33,-99.08 748.33,-99.08 742.33,-99.08 736.33,-93.08 736.33,-87.08 736.33,-87.08 736.33,-74 736.33,-74 736.33,-68 742.33,-62 748.33,-62 748.33,-62 926.67,-62 926.67,-62 932.67,-62 938.67,-68 938.67,-74 938.67,-74 938.67,-87.08 938.67,-87.08 938.67,-93.08 932.67,-99.08 926.67,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="837.5" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no table? compile error</text>
+<text xml:space="preserve" text-anchor="middle" x="837.5" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">relation &quot;dishes&quot; does not exist</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M593.49,-59.95C636.53,-63.6 684.55,-67.67 726.48,-71.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="726.16,-74 734.37,-71.89 726.63,-68.42 726.16,-74"/>
+<text xml:space="preserve" text-anchor="middle" x="658.07" y="-69.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">migrations not run</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M939.8,-37.08C939.8,-37.08 735.2,-37.08 735.2,-37.08 729.2,-37.08 723.2,-31.08 723.2,-25.08 723.2,-25.08 723.2,-12 723.2,-12 723.2,-6 729.2,0 735.2,0 735.2,0 939.8,0 939.8,0 945.8,0 951.8,-6 951.8,-12 951.8,-12 951.8,-25.08 951.8,-25.08 951.8,-31.08 945.8,-37.08 939.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="837.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">at run time</text>
+<text xml:space="preserve" text-anchor="middle" x="837.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">$1 sent as data, rows become Dish</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M593.49,-39.13C632.12,-35.86 674.77,-32.24 713.41,-28.97"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="713.38,-31.78 721.12,-28.32 712.91,-26.2 713.38,-31.78"/>
+<text xml:space="preserve" text-anchor="middle" x="658.07" y="-38.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">schema and types fit</text>
+</g>
+</g>
+</svg>

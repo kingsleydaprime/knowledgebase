@@ -1,0 +1,61 @@
+<svg role="img" width="1050pt" height="166pt"
+ viewBox="0.00 0.00 1050.00 166.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two layers of checks: the door (ValidatedJson, Path, Query, and the 16 KB body limit) refuses what the request alone shows is wrong with a 400 or 413, before any handler runs; the service refuses what needs the world (a name that is only spaces, a dish that is gone, the shop closed) with 404, 409 or 422, and it still checks its own rules because jobs and tests never pass through the door</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 148.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-148.08 1031.65,-148.08 1031.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M140.85,-99.08C140.85,-99.08 12,-99.08 12,-99.08 6,-99.08 0,-93.08 0,-87.08 0,-87.08 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 140.85,-62 140.85,-62 146.85,-62 152.85,-68 152.85,-74 152.85,-74 152.85,-87.08 152.85,-87.08 152.85,-93.08 146.85,-99.08 140.85,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="76.42" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a request</text>
+<text xml:space="preserve" text-anchor="middle" x="76.42" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">body, path, query, size</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M425.7,-99.08C425.7,-99.08 197.85,-99.08 197.85,-99.08 191.85,-99.08 185.85,-93.08 185.85,-87.08 185.85,-87.08 185.85,-74 185.85,-74 185.85,-68 191.85,-62 197.85,-62 197.85,-62 425.7,-62 425.7,-62 431.7,-62 437.7,-68 437.7,-74 437.7,-74 437.7,-87.08 437.7,-87.08 437.7,-93.08 431.7,-99.08 425.7,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="311.77" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the door</text>
+<text xml:space="preserve" text-anchor="middle" x="311.77" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ValidatedJson, Path, Query, 16 KB limit</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.19,-80.54C160.57,-80.54 168.2,-80.54 175.94,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="175.91,-83.34 183.91,-80.54 175.91,-77.74 175.91,-83.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M694.92,-130.08C694.92,-130.08 605.82,-130.08 605.82,-130.08 599.82,-130.08 593.82,-124.08 593.82,-118.08 593.82,-118.08 593.82,-105 593.82,-105 593.82,-99 599.82,-93 605.82,-93 605.82,-93 694.92,-93 694.92,-93 700.92,-93 706.92,-99 706.92,-105 706.92,-105 706.92,-118.08 706.92,-118.08 706.92,-124.08 700.92,-130.08 694.92,-130.08"/>
+<text xml:space="preserve" text-anchor="middle" x="650.37" y="-112.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400 or 413</text>
+<text xml:space="preserve" text-anchor="middle" x="650.37" y="-99.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fix your request</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M438.11,-92.08C487.71,-96.65 542.64,-101.71 584.05,-105.52"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="583.74,-108.31 591.97,-106.25 584.26,-102.73 583.74,-108.31"/>
+<text xml:space="preserve" text-anchor="middle" x="492.32" y="-101.43" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">the slip is wrong</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M741.8,-68.08C741.8,-68.08 558.95,-68.08 558.95,-68.08 552.95,-68.08 546.95,-62.08 546.95,-56.08 546.95,-56.08 546.95,-43 546.95,-43 546.95,-37 552.95,-31 558.95,-31 558.95,-31 741.8,-31 741.8,-31 747.8,-31 753.8,-37 753.8,-43 753.8,-43 753.8,-56.08 753.8,-56.08 753.8,-62.08 747.8,-68.08 741.8,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="650.37" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the service</text>
+<text xml:space="preserve" text-anchor="middle" x="650.37" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Mama&#39;s rules, against the world</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M438.11,-69C470.61,-66 505.39,-62.8 537.16,-59.87"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="537.26,-62.68 544.97,-59.16 536.75,-57.1 537.26,-62.68"/>
+<text xml:space="preserve" text-anchor="middle" x="492.32" y="-67.7" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">the slip is fine</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M987.4,-99.08C987.4,-99.08 895.3,-99.08 895.3,-99.08 889.3,-99.08 883.3,-93.08 883.3,-87.08 883.3,-87.08 883.3,-74 883.3,-74 883.3,-68 889.3,-62 895.3,-62 895.3,-62 987.4,-62 987.4,-62 993.4,-62 999.4,-68 999.4,-74 999.4,-74 999.4,-87.08 999.4,-87.08 999.4,-93.08 993.4,-99.08 987.4,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="941.35" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">404, 409 or 422</text>
+<text xml:space="preserve" text-anchor="middle" x="941.35" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Mama said no</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M754.07,-60.56C793.83,-64.82 838.21,-69.58 873.68,-73.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="873.21,-76.15 881.46,-74.22 873.8,-70.58 873.21,-76.15"/>
+<text xml:space="preserve" text-anchor="middle" x="811.42" y="-71.31" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">the world says no</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1001.65,-37.08C1001.65,-37.08 881.05,-37.08 881.05,-37.08 875.05,-37.08 869.05,-31.08 869.05,-25.08 869.05,-25.08 869.05,-12 869.05,-12 869.05,-6 875.05,0 881.05,0 881.05,0 1001.65,0 1001.65,0 1007.65,0 1013.65,-6 1013.65,-12 1013.65,-12 1013.65,-25.08 1013.65,-25.08 1013.65,-31.08 1007.65,-37.08 1001.65,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="941.35" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the handler&#39;s answer</text>
+<text xml:space="preserve" text-anchor="middle" x="941.35" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">201, 200...</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M754.07,-38.52C788.77,-34.8 826.99,-30.7 859.73,-27.19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="859.65,-30.01 867.3,-26.38 859.05,-24.45 859.65,-30.01"/>
+<text xml:space="preserve" text-anchor="middle" x="811.42" y="-37.62" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">both say yes</text>
+</g>
+</g>
+</svg>

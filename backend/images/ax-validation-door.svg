@@ -1,0 +1,41 @@
+<svg role="img" width="951pt" height="135pt"
+ viewBox="0.00 0.00 951.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>ValidatedJson at the door: serde with deny_unknown_fields refuses a field nobody asked for (prise, or totalNaira on an order), then validator checks every value rule and reports every bad field at once, in camel case; only a body that passes both reaches the handler as a type that cannot exist otherwise</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 933.05,-117.08 933.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M176.85,-68.08C176.85,-68.08 12,-68.08 12,-68.08 6,-68.08 0,-62.08 0,-56.08 0,-56.08 0,-43 0,-43 0,-37 6,-31 12,-31 12,-31 176.85,-31 176.85,-31 182.85,-31 188.85,-37 188.85,-43 188.85,-43 188.85,-56.08 188.85,-56.08 188.85,-62.08 182.85,-68.08 176.85,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="94.42" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /menu</text>
+<text xml:space="preserve" text-anchor="middle" x="94.42" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">{&quot;prise&quot;:1800} or a bad price</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M497.7,-68.08C497.7,-68.08 233.85,-68.08 233.85,-68.08 227.85,-68.08 221.85,-62.08 221.85,-56.08 221.85,-56.08 221.85,-43 221.85,-43 221.85,-37 227.85,-31 233.85,-31 233.85,-31 497.7,-31 497.7,-31 503.7,-31 509.7,-37 509.7,-43 509.7,-43 509.7,-56.08 509.7,-56.08 509.7,-62.08 503.7,-68.08 497.7,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="365.77" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ValidatedJson&lt;NewDish&gt;</text>
+<text xml:space="preserve" text-anchor="middle" x="365.77" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">serde (deny_unknown_fields), then validate()</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M189.25,-49.54C196.7,-49.54 204.33,-49.54 212.04,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="211.97,-52.34 219.97,-49.54 211.97,-46.74 211.97,-52.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M903.05,-99.08C903.05,-99.08 681.95,-99.08 681.95,-99.08 675.95,-99.08 669.95,-93.08 669.95,-87.08 669.95,-87.08 669.95,-74 669.95,-74 669.95,-68 675.95,-62 681.95,-62 681.95,-62 903.05,-62 903.05,-62 909.05,-62 915.05,-68 915.05,-74 915.05,-74 915.05,-87.08 915.05,-87.08 915.05,-93.08 909.05,-99.08 903.05,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="792.5" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400 BadInput</text>
+<text xml:space="preserve" text-anchor="middle" x="792.5" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">both fields named, camel case, sorted</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M510.27,-60.01C558.8,-63.56 612.7,-67.49 660.23,-70.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="659.95,-73.75 668.13,-71.54 660.36,-68.16 659.95,-73.75"/>
+<text xml:space="preserve" text-anchor="middle" x="589.82" y="-70.43" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">unknown field or bad value</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M869.3,-37.08C869.3,-37.08 715.7,-37.08 715.7,-37.08 709.7,-37.08 703.7,-31.08 703.7,-25.08 703.7,-25.08 703.7,-12 703.7,-12 703.7,-6 709.7,0 715.7,0 715.7,0 869.3,0 869.3,0 875.3,0 881.3,-6 881.3,-12 881.3,-12 881.3,-25.08 881.3,-25.08 881.3,-31.08 875.3,-37.08 869.3,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="792.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">your handler</text>
+<text xml:space="preserve" text-anchor="middle" x="792.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the dish passed every rule</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M510.27,-39.07C570.69,-34.66 639.45,-29.64 693.86,-25.67"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="693.87,-28.47 701.65,-25.1 693.46,-22.89 693.87,-28.47"/>
+<text xml:space="preserve" text-anchor="middle" x="589.82" y="-38.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">both checks pass</text>
+</g>
+</g>
+</svg>

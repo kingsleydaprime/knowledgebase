@@ -4,23 +4,27 @@ id: ac1c7535-3e50-4ca4-9562-fd1cba10fbf9
 
 # Input Validation 1: Describing Good Input
 
-**Input validation means checking everything a request brings in (the body, the path, the query) at the door, before any of it reaches your rules or your data, and refusing it with a clear message if it's the wrong shape.** Axum's extractors already check that the JSON has the right fields with the right types. This lesson makes them strict about fields nobody asked for, adds one crate, `validator`, to check the values, and puts both checks in one extractor of our own, so a handler can't be reached with a bad body.
+The services still check a few rules by hand, and a typo in a field name sails through as a silent no-op. So how does a handler refuse a body with fields nobody asked for and bad values — every problem at once — before its first line runs?
 
 ## Before you start
 <!-- bite: ebd7e660-d1e2-4b54-85a6-ebc921316d57 -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|lesson 5]], so Mama Put has stores behind traits, one `AppState`, and `cargo test` passes.
+1. Finished [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]], so Mama Put has stores behind traits, one `AppState`, and `cargo test` passes.
 2. Read [[backend/08-cross-cutting/01-validation-and-dtos-1/index|Validation and DTOs]] if you want the idea before the Rust version. It's not required.
 
 After this lesson you will be able to:
 
 1. Refuse JSON with fields the API doesn't know, with `deny_unknown_fields`.
 2. Write value rules on a struct with `#[derive(Validate)]`, and report every bad field at once.
-3. Write your own extractor, `ValidatedJson`, by implementing `FromRequest`.
-4. Cap the size of a request body.
-5. Say which checks belong at the door and which belong in the service.
+3. Write your own extractor, `ValidatedJson`, by implementing Axum's `FromRequest`, so a handler can't be reached with a bad body.
+4. Say which checks belong at the door and which belong in the service.
+
+## What input validation is
+<!-- bite: feeab2cc-16fc-4f58-afd9-342fef1881fe -->
+
+**Input validation means checking everything a request brings in (the body, the path, the query) at the door, before any of it reaches your rules or your data, and refusing it with a clear message if it's the wrong shape.** Axum's extractors already check that the JSON has the right fields with the right types. This lesson makes them strict about fields nobody asked for, adds one crate, `validator`, to check the values, and puts both checks in one extractor of our own. That is part 1 of 2; [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2: Checking Every Request]] puts the extractor in every handler, caps the body, and draws the line between validation and Mama's rules.
 
 ## What to install
 <!-- bite: 298d01fb-824e-48cc-b107-e09b7ac0afdb -->
@@ -308,7 +312,7 @@ impl IntoResponse for BadInput {
 1. **`#[serde(skip)]`** leaves the status out of the JSON; it goes in the response's status line instead.
 2. **`skip_serializing_if = "Vec::is_empty"`** leaves `fields` out when there are none, so a broken-JSON answer is just `{"error": "..."}`.
 3. **`from_json` keeps Axum's status, except one.** A missing `content-type` stays 415, a body too big stays 413, broken JSON stays 400. But JSON of the wrong shape (a string where a number goes, an unknown field) is 422 in Axum, and 400 to us. Why: 422 is what our *service* says when a rule is broken ("I understood you, and the answer is no"). Keeping 400 for everything wrong at the door means a client can tell "fix your request" from "Mama said no" by the status alone.
-4. **`rejection.body_text()`** is Axum's message, like "Failed to deserialize the JSON body into the target type: unknown field `prise`...". Good enough for a developer to act on. (Lesson 7 gives every refusal a short code, too.)
+4. **`rejection.body_text()`** is Axum's message, like "Failed to deserialize the JSON body into the target type: unknown field `prise`...". Good enough for a developer to act on. ([[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]] gives every refusal a short code, too.)
 5. **`from_validation`** turns validator's errors into a list. `field_errors()` gives a map from each field's name to its errors; `flat_map` flattens "fields, each with errors" into one list of `FieldError`s; `move |e|` lets the inner closure keep `field`. `e.message.as_deref().unwrap_or(&e.code)` uses our `message` if we wrote one, else validator's code (`"length"`).
 6. **`sort_by`**: the map has no order, so without sorting, the same bad request could list its fields in a different order each time. Tests and client developers both like stable answers.
 
@@ -349,9 +353,157 @@ mod tests {
 
 `c.to_uppercase()` gives an iterator, not a `char`, because some letters become two when made upper case (the German `ß` becomes `SS`). `out.extend(...)` adds all of them.
 
-**Next:** [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2: Checking Every Request]].
+## Seeing the validation door
+<!-- bite: 857a2a04-3ad7-46b3-8b2f-6719517716c9 -->
+
+Here's the door that step 3 built:
+
+![ValidatedJson at the door: serde with deny_unknown_fields refuses a field nobody asked for, then validator checks every value rule and reports every bad field at once in camel case; only a body that passes both reaches the handler](../../../images/ax-validation-door.svg)
+
+## The Rust in this lesson
+<!-- bite: e0874cbe-5f99-41bf-89e6-fcfd9ce17942 -->
+
+1. **`#[serde(deny_unknown_fields)]`**: reading fails on a field the struct doesn't have.
+2. **`#[derive(Validate)]` and `#[validate(length(...))]`, `#[validate(range(...))]`**: rules on fields, checked by a generated `validate()` method that reports every failure at once. On an `Option`, a rule applies only when the field was sent.
+3. **`1_000_000`**: underscores in number literals, for reading.
+4. **`..Default::default()`**: struct update syntax; every field not written comes from another value.
+5. **`src/http/mod.rs`**: a module that's a file can become a folder without anything outside it changing.
+6. **Implementing an Axum trait, `impl<S, T> FromRequest<S> for ValidatedJson<T>`**: generic over two types, with bounds in a `where`.
+7. **`type Rejection = BadInput;`**: an **associated type**, a type each implementation of a trait chooses for itself.
+8. **`DeserializeOwned`**: serde's bound for "can be read, and owns its data".
+9. **`Json::<T>::from_request(...)`**: the **turbofish**, `::<T>`, naming a generic type where Rust can't work it out.
+10. **`async fn` in a trait implementation**.
+11. **`#[serde(skip)]` and `skip_serializing_if`**: leave a field out of the JSON, always or sometimes.
+12. **`flat_map`, and `move` closures inside closures**: flatten a list of lists; let the inner closure keep a value from the outer one.
+13. **`sort_by(|a, b| a.field.cmp(&b.field))`**: sort with your own comparison, so the same bad request always lists its fields in the same order.
+14. **`char::to_uppercase()` and `String::extend`**: case changes can give more than one character.
+
+## Your project so far
+<!-- bite: 97c6619a-07b4-498e-9565-30bae6cf82ad -->
+
+```text
+mama-put/
+├── Cargo.toml             ← + validator (derive)
+└── src/
+    ├── main.rs
+    ├── lib.rs
+    ├── clock.rs
+    ├── http/
+    │   ├── mod.rs         ← was http.rs; + mod validation, pub use ValidatedJson, BadInput, FieldError
+    │   └── validation.rs  ← ValidatedJson (FromRequest), BadInput, camel_case, 1 test
+    ├── menu/
+    │   ├── model.rs       ← NewDish and DishChanges: deny_unknown_fields, Validate rules; 2 tests
+    │   ├── handlers.rs    ← ListParams denies unknown fields (ValidatedJson not used yet)
+    │   └── ...
+    └── orders/
+        ├── model.rs       ← NewOrder (quantity 1 to 20) and StatusChange: deny_unknown_fields, Validate
+        └── ...
+```
+
+## Common mistakes
+<!-- bite: b4967f7c-b280-4d24-99a6-f0e9f39e21b9 -->
+
+1. **Leaving out `deny_unknown_fields`.** A typo in a field name turns into a request that silently does nothing, answered 200.
+2. **Reporting only the first bad field.** `validate()` collects them all; send them all, so the client fixes everything in one go.
+3. **Field names in Rust's spelling.** The client sent `priceNaira`; tell them about `priceNaira`, not `price_naira`.
+4. **Limits in bytes for text people type.** `length` counts characters, which is what a person means by "80 characters" — `ọ` is one character, three bytes.
+5. **Checking values by hand with `if`s scattered through handlers.** The rules belong on the struct, and the checking in the extractor, so no handler can forget.
+
+## Check your understanding
+<!-- bite: 615e8b82-72fe-4df1-8739-51a34c4287ea -->
+
+Try each one before you open the answer.
+
+1. <!-- q: open id="5725d566" -->
+   What does `deny_unknown_fields` change for `{"prise":1800}` sent to `PATCH /menu/1`, and why is the old behaviour worse than an error?
+
+   <details><summary>Answer</summary>
+
+   Before, serde ignored the unknown field `prise`, the `PATCH` changed nothing, and the answer was 200 with the dish unchanged. Now it's a 400 naming the unknown field. The old way hides a client's bug until someone notices prices never change.
+
+   </details>
+
+2. <!-- q: mcq id="eedc97f3" -->
+   A new dish arrives with an empty name and a price of 0. How many problems does the client hear about, and why?
+
+   - [ ] One: `validate()` stops at the first bad field
+   - [x] Both: `validate()` checks every rule on every field and collects all the failures
+   - [ ] None, until the service checks it again
+
+   <details><summary>Answer</summary>
+
+   Both. `validate()` checks every rule on every field and collects all the failures, and `BadInput` lists them all, so the client can fix everything at once.
+
+   </details>
+
+3. <!-- q: open id="fb396a3e" -->
+   Why is `ValidatedJson` an extractor instead of a `validate()` call at the top of each handler?
+
+   <details><summary>Answer</summary>
+
+   So it can't be forgotten. A handler that takes `ValidatedJson<NewDish>` can't run unless both serde and the rules passed; the check is the argument's type, not a line someone might delete.
+
+   </details>
+
+4. <!-- q: open id="6ac28116" -->
+   In `impl<S, T> FromRequest<S> for ValidatedJson<T>`, what do `S` and `T` stand for, and what must `T` be able to do?
+
+   <details><summary>Answer</summary>
+
+   `S` is the app's state type (any, since the extractor doesn't use it) and `T` is the type being read. `T` must be readable from JSON into owned data (`DeserializeOwned`) and have validation rules (`Validate`).
+
+   </details>
+
+5. <!-- q: mcq id="df08ecad" -->
+   Axum answers JSON of the wrong shape with 422. Why does `BadInput` change it to 400?
+
+   - [ ] Because 422 is reserved for bodies that are too large
+   - [x] So the status says who said no: 400 means "your request is wrong, fix it" at the door; 422 means a service rule refused a well-formed request
+   - [ ] Because serde rejects 422 as a status code
+
+   <details><summary>Answer</summary>
+
+   So the status says who said no. 400 always means "your request is wrong, fix it", from the door. 422 means the request was fine but a rule in the service refused it.
+
+   </details>
+
+6. <!-- q: open id="6be3248b" -->
+   `DishChanges { name: None, ..Default::default() }` passes validation, but `name: Some("")` fails. Why, and why is that exactly what `PATCH` needs?
+
+   <details><summary>Answer</summary>
+
+   On an `Option` field the rule applies only when the field was sent. `None` means "not sent, keep the old value", so it isn't checked; `Some("")` was sent and breaks `length(min = 1)`. That is `PATCH` in one rule: absent fields are left alone, present fields must be good.
+
+   </details>
+
+## Practice
+<!-- bite: d48d7c10-6bae-4c84-98f2-248f7c09a0e7 -->
+
+1. Add a rule that a dish name can't start or end with a space, using `validator`'s `regex` rule or a `custom` function. Decide whether it belongs at the door or in the service, and say why.
+2. Write a test for `BadInput::from_validation` (it's private, but the test module can see it) that checks the fields come out sorted and in camel case.
+3. Add `#[validate(length(max = 200))]` to a new optional field on `NewOrder`, `note: Option<String>` ("no pepper, please"), and check that orders without a note still work.
+
+**Done when** `NewDish`, `DishChanges`, `NewOrder` and `StatusChange` all deny unknown fields and carry their rules, `ValidatedJson` exists and refuses with `BadInput` (400 at the door, every bad field named in camel case), unknown fields in bodies and in the menu's query are refused, and `cargo test` passes — handlers don't use the extractor yet; that is the next lesson.
+
+## Before moving on
+<!-- bite: a50eb811-29a6-42dd-9e90-1ca3214fa646 -->
+
+The door is built: serde reads strictly, `validator` checks every value at once, and `ValidatedJson` makes "this body was checked" something the type system knows. But no handler uses it yet, Axum will still read a 2 MB body, and a bad path or query still refuses in plain text. Next lesson puts `ValidatedJson` in every handler, caps the body at 16 KB for this API, and draws the line between the door and Mama's rules.
+
+**Next:** [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2: Checking Every Request]]. Using the extractor in every handler, capping the body, and validation (400) against business rules (422).
+
+## Related
+<!-- bite: 02ac6919-8f44-457e-8668-4e3c0b2f4339 -->
+
+- [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|Previous: State and Dependency Injection]]
+- [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Next: Input Validation 2: Checking Every Request]]
+- [[backend/frameworks/net-http/02-the-core-backend/007-validation-1|The same lesson in net/http]] — a strict decoder by hand, and validator's struct tags
+- [[backend/08-cross-cutting/01-validation-and-dtos-1/index|Validation and DTOs]] — the idea, and where each check belongs
+- [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]] — the extractors this lesson builds on
 
 ## About this lesson
 <!-- bite: 058f8217-0fa4-44aa-be4b-ff096d6d53de -->
 
-Part 1 of 2 of the old lesson *Input Validation*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2: Checking Every Request]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, picture, tagged quiz split from part 2, named lesson links) without running the code again.
+- **Level:** Intermediate. Lesson 7 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, serde and validator 0.21. Covers `deny_unknown_fields` on bodies and the menu's query, value rules with `#[derive(Validate)]` including `length` counting characters and rules on `Option` fields applying only when sent, an extractor of our own, `ValidatedJson<T>`, implementing `FromRequest` with its own `Rejection` (`BadInput`), keeping 400 for the door and 422 for the service, and every bad field reported at once in camel case and in a stable order. Putting it in the handlers, the body cap and the full door-versus-service line are in [[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2: Checking Every Request]].
+- **Written:** split from the old lesson *Input Validation* into 2 parts on 2026-12-10; this is part 1. Brought to the standard on 2026-12-12.

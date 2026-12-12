@@ -4,25 +4,31 @@ id: ad77293c-5635-4be7-9029-6aed2c57963f
 
 # Data with PostgreSQL 1: Tables and Migrations
 
-**A database is where an app keeps its data so it survives restarts and is shared by every copy of the app, and PostgreSQL is the one most backends reach for first.** In Rust, the usual way to talk to it is **sqlx**: you write plain SQL, and sqlx checks every query against your real database **while the program compiles**. A misspelt column, a wrong type or a missing table is a compile error, not a 500 at lunchtime.
+Everything still lives in memory: stop the server and the menu is gone, run two copies and each has its own. So how does Mama Put get tables that every copy shares, that survive a restart, and that every laptop and production build the same way?
 
 ## Before you start
 <!-- bite: e7978d08-85c4-44d3-890e-948e04807a65 -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/02-the-core-backend/009-errors-1|lesson 7]], so every error is a problem response and every success is `{"data": ...}`.
+1. Finished [[backend/frameworks/axum/02-the-core-backend/010-errors-2|Errors and Structured Responses 2]], so every error is a problem response and every success is `{"data": ...}`.
 2. Docker or Podman installed, so you can run Postgres without installing it on your computer.
 3. Written a `SELECT`, an `INSERT` and an `UPDATE` before. If you haven't, [[databases/index|Databases]] starts from zero.
 
 After this lesson you will be able to:
 
-1. Run Postgres in a container and connect to it from Rust with a sized pool.
-2. Write migrations as SQL files, run them with sqlx's tool, and have the program run them at start-up too.
-3. Write queries that the compiler checks against the real schema, with `query_as!`.
-4. Make the lesson 5 store traits async, with `async_trait`, and explain why it's needed.
-5. Use a transaction and a guarded `UPDATE` so the last plate goes to one customer, however many order at once.
-6. Test against a real database, with a fresh one for every test.
+1. Run Postgres 18 in a container, with its connection string in `.env` and out of git.
+2. Write migrations as numbered SQL files, run them with sqlx's tool, and say why a file that has run is never edited.
+3. Read the two tables — identity ids, `CHECK` constraints, a foreign key, an index — and run Mama's starting menu from a separate seed file.
+
+The pool, the checked queries and the last plate are in parts 2 and 3.
+
+## What a database is, here
+<!-- bite: 087ec8ed-dcaf-45bc-9df8-b75107fb348f -->
+
+**A database is where an app keeps its data so it survives restarts and is shared by every copy of the app, and PostgreSQL is the one most backends reach for first.** In Rust, the usual way to talk to it is **sqlx**: you write plain SQL, and sqlx checks every query against your real database **while the program compiles**. A misspelt column, a wrong type or a missing table is a compile error, not a 500 at lunchtime.
+
+This is part 1 of 3 on data. Here we only make the tables: Postgres in a container, migrations, and seed data. [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]] connects Rust to them, and part 3 takes the last plate safely.
 
 ## What to install
 <!-- bite: 192e6d2b-cf64-4d9a-977d-b19b4db4f7f4 -->
@@ -76,13 +82,10 @@ A database is the big notebook on the counter. Everyone writes in the same book,
 <!-- bite: 0f80cd6f-8413-4c0e-80cb-e68d5fd31611 -->
 
 1. **Connection string**: This is one line saying where the database is and how to log in: `postgres://user:password@host:5432/dbname`. It holds a password, so it's a secret.
-2. **Connection pool**: This is a set of open connections to the database that requests borrow and give back. Opening a connection is slow, so a pool opens a few and reuses them.
-3. **Migration**: This is a numbered file of SQL that changes the database's structure, like creating a table. Migrations run in order, once each, and are never edited after they've run anywhere.
-4. **Bind parameter**: This is a marker in SQL, like `$1`, where a value goes. The value is sent separately from the SQL, so it can never be read as SQL.
-5. **SQL injection**: This is an attack where someone sends text that becomes part of your SQL, so they can read or change data they shouldn't. Bind parameters stop it completely.
-6. **Transaction**: This is a group of SQL statements that either all happen or none do. It starts with `BEGIN` and ends with `COMMIT` (keep everything) or `ROLLBACK` (undo everything).
-7. **Race condition**: This is a bug where the result depends on which of two things happens first, like two requests both seeing "1 plate left".
-8. **Compile-time checked query**: This is a query that sqlx sends to your database while compiling, to ask "is this valid, and what types come back?". If the answer is no, the program doesn't build.
+2. **Migration**: This is a numbered file of SQL that changes the database's structure, like creating a table. Migrations run in order, once each, and are never edited after they've run anywhere.
+3. **Foreign key**: This is a column that points at another table's key — `orders.dish_id` points at `dishes.id` — so an order can never name a dish that doesn't exist, and a dish with orders can't be deleted out from under them.
+4. **Check constraint**: This is a rule written in the table itself, like `CHECK (price_naira > 0)`. Postgres refuses any row that breaks it, whoever is writing — your Rust, a seed file, or an admin at a prompt.
+5. **Seed data**: This is sample rows loaded by hand once, in a file of its own. It is not structure, so it never goes in a migration — production must not get Mama's starting menu with the tables.
 
 ## Step 1: keep the connection string out of the code
 <!-- bite: b4e6eb76-d38b-4d39-9448-be59b4374770 -->
@@ -174,9 +177,130 @@ INSERT INTO dishes (name, price_naira, available, special, portions_left) VALUES
   ('Egusi and pounded yam', 2500, false, false, 0);
 ```
 
-**Next:** [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2: The Pool and a Real Repository]].
+## Seeing the migrations
+<!-- bite: f76904bd-3f49-4563-942c-3144aa673ee3 -->
+
+Here is how the files, the runner and the seed fit together:
+
+![Numbered migration files (0001 dishes, 0002 orders) run in order and are recorded in _sqlx_migrations with a checksum, so a second run does nothing and editing a file that has run makes sqlx refuse; seed.sql (40 + 25 + 0 portions) is run by hand once, never as a migration](../../../images/ax-migrations.svg)
+
+## The SQL in this lesson
+<!-- bite: 66f5afac-b436-45de-ae11-a88e9fefca67 -->
+
+1. **`<number>_<what it does>.sql`**: sqlx's naming for a migration file, so running them in filename order is running them in the order you wrote them.
+2. **`GENERATED ALWAYS AS IDENTITY`** on a `bigint`: Postgres chooses each new `id`, counting up. In Rust that's an `i64` — Postgres has no unsigned numbers, so earlier `u64` ids become `i64`.
+3. **`CHECK (...)`**: Mama's rules repeated in the database — a price above 0, no negative portions, only three statuses. The database is the last line of defence, and the only one that holds for every program that touches it.
+4. **`REFERENCES dishes (id)`**: a foreign key. An order can't point at a dish that doesn't exist, and a dish with orders can't be deleted (part 3 turns that into a proper answer).
+5. **`timestamptz`**: a moment in time with the time zone handled properly. Always this, not `timestamp`.
+6. **`CREATE INDEX orders_dish_id_idx ON orders (dish_id)`**: makes "orders for this dish" fast. Postgres doesn't create indexes for foreign keys by itself.
+7. **`DEFAULT now()`** on `created_at`: the row stamps itself when it's written.
+
+## Your project so far
+<!-- bite: 87fb6201-1c91-42c1-836d-aa711d05a170 -->
+
+```text
+mama-put/
+├── .env                   ← DATABASE_URL, STAFF_KEY (not in git)
+├── .gitignore             ← /target, .env
+├── Cargo.toml             ← + sqlx (runtime-tokio, postgres, macros, migrate), async-trait, dotenvy
+├── migrations/
+│   ├── 0001_create_dishes.sql
+│   └── 0002_create_orders.sql
+├── seed.sql               ← Mama's three starting dishes, run by hand
+└── src/                   ← unchanged so far: still the memory stores
+```
+
+## Common mistakes
+<!-- bite: 01cc9993-54f2-4543-a64d-10094ff2f890 -->
+
+1. **Editing a migration that has run.** sqlx stores a checksum and refuses to start. Write a new migration (`0003_...sql`) that alters the table.
+2. **Seed data in a migration.** Production gets Mama's sample jollof. Keep sample rows in `seed.sql`, run by hand.
+3. **The connection string in code, or `.env` in git.** It holds a password. It lives in the environment, and `.env` is gitignored on your laptop only.
+4. **Creating tables by typing into Postgres by hand.** Then every database ends up slightly different, and nobody knows how. Migrations in git, run everywhere in the same order.
+5. **A `timestamp` where a moment belongs.** Use `timestamptz`, so the time zone is handled properly instead of assumed.
+
+## Check your understanding
+<!-- bite: 40a8ee3f-6047-452f-9f78-dc0763e90b39 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: open id="464c706d" -->
+   Why does `DATABASE_URL` live in `.env` (and the real environment in production) instead of in the code?
+
+   <details><summary>Answer</summary>
+
+   Because it holds a password, and it is different on your laptop, in CI and in production. In code it would be committed with the project; in `.env` it stays on your machine, gitignored, and production sets it through the environment instead.
+
+   </details>
+
+2. <!-- q: exact id="236b945b" answer="nothing" -->
+   You run `sqlx migrate run` a second time, with no new files. What happens?
+
+   <details><summary>Answer</summary>
+
+   Nothing. Every migration is recorded in `_sqlx_migrations` once it has run, so the runner skips files that have already run and applies only what is new.
+
+   </details>
+
+3. <!-- q: open id="0423954e" -->
+   The dishes table needs a new column, and `0001_create_dishes.sql` has already run on your laptop and in production. What do you do about `0001`, and why?
+
+   <details><summary>Answer</summary>
+
+   Leave `0001` exactly as it is, and write a new migration, `0003_...sql`, that adds the column. sqlx stores a checksum of each file that has run and refuses to start if one has changed — and two databases that ran different versions of `0001` would no longer be the same database.
+
+   </details>
+
+4. <!-- q: mcq id="4c009123" -->
+   Which part of the `dishes` table stops a negative portion count, whoever writes the row?
+
+   - [ ] The `portions_left` column default of 0
+   - [x] `CHECK (portions_left >= 0)` on the column
+   - [ ] The foreign key from `orders`
+   - [ ] The `orders_dish_id_idx` index
+
+   <details><summary>Answer</summary>
+
+   The `CHECK` constraint. It is Mama's rule written in the table itself, so Postgres refuses any row with negative portions — from our Rust, from a seed file, or from anyone else writing to the table.
+
+   </details>
+
+5. <!-- q: open id="399ebb9f" -->
+   Why is Mama's starting menu in `seed.sql`, run by hand, instead of inside `0001_create_dishes.sql`?
+
+   <details><summary>Answer</summary>
+
+   Because sample data is not structure. A migration runs on every database, including production, and production should never get Mama's three sample dishes. `seed.sql` is run once, by hand, where you want the samples.
+
+   </details>
+
+## Practice
+<!-- bite: 8b40defb-1b12-45a2-89f6-62beafa60710 -->
+
+1. Run `sqlx migrate run` twice and confirm the second run applies nothing. Then load `seed.sql` and check the three dishes and their portions (40, 25, 0) with `psql`.
+2. Try to insert a dish with `price_naira` 0, and one with `portions_left` −1, straight into Postgres. Read both errors: which `CHECK` spoke, in each case?
+3. Add a migration, `0003_dish_description.sql`, adding an optional `description text` column. Run it, then run it again. (Part 2's checked queries will want the new column before nothing notices — watch for that.)
+
+**Done when** Postgres is running in a container, `.env` holds `DATABASE_URL` and is gitignored, migrations `0001` and `0002` have run and a second run does nothing, the seed dishes are in the table, and stopping and starting the container keeps them.
+
+## Before moving on
+<!-- bite: 82096982-ae64-43cb-8b32-5d5c561eac81 -->
+
+The tables exist, and every database you make from here gets them the same way. But no Rust code talks to them yet: the app still runs on memory stores, and the store traits from [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] are still synchronous. Next lesson connects them: a sized pool, async traits with `#[async_trait]`, and queries the compiler checks against these tables.
+
+**Next:** [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2: The Pool and a Real Repository]]. The pool, and the menu store on Postgres with compiler-checked queries.
+
+## Related
+<!-- bite: c5cd6d24-809e-4738-8150-d06fdc556ebe -->
+
+- [[backend/frameworks/axum/02-the-core-backend/010-errors-2|Previous: Errors and Structured Responses 2: One Error Handler]]
+- [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Next: Data with PostgreSQL 2: The Pool and a Real Repository]]
+- [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|The same lesson in net/http]] — pgx, a migration runner by hand
+- [[databases/index|Databases]] — SQL, indexes and transactions from zero
 
 ## About this lesson
 <!-- bite: 4c1ba5b4-8b01-4960-ad96-326f529f8227 -->
 
-Part 1 of 3 of the old lesson *Data with PostgreSQL*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3: The Last Plate]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, picture, its own quiz and practice split from part 3, named lesson links) without running the code again.
+- **Level:** Intermediate → Advanced. Lesson 11 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, sqlx 0.9 and PostgreSQL 18. Covers running Postgres in a container (or Podman, same command), `DATABASE_URL` in `.env` kept out of git, the two tables as migrations — identity `bigint` ids, `CHECK` constraints repeating Mama's rules in the database, a foreign key, `timestamptz`, and an index Postgres doesn't make for you — running them with `sqlx migrate run` and the `_sqlx_migrations` record that makes a second run a no-op and an edited file a refusal, and seed data kept out of migrations. The pool, checked queries and async traits are in [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]]; the last plate, transactions and database tests are in [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]].
+- **Written:** split from the old lesson *Data with PostgreSQL* into 3 parts on 2026-12-10; this is part 1. Brought to the standard on 2026-12-12.
