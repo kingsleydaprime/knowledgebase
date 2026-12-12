@@ -8,7 +8,7 @@
 
 ## The lessons
 
-This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Godot way, in GDScript. Lessons 01–07 are written (Rooftop Runner running, jumping and scrolling); the rest are planned and show as *coming soon* until they're written. The ideas behind each step are taught once in [[game-development/index|Game Development]].
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Godot way, in GDScript. All 19 lessons are written (written, not run — every lesson carries a "Not run yet" line and a row in `labs/README.md` until it has been built and pressed F6 in the editor; his call 2026-12-12: write everything first, run everything after): Rooftop Runner (01–12) and Market Maze (13–19), both shipped to itch.io in the lessons. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
 ### Rooftop Runner (2D)
 
