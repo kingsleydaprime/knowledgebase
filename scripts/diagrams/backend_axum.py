@@ -509,6 +509,222 @@ def last_plate_pic():
       ada -> upd; bayo -> upd; upd -> win; upd -> lose;''')
 
 
+# ---------------------------------------------------------------- 013a–013e optional ORM arc
+
+def guarded_decrement(left, qty, available=True):
+    """The last-plate guard, however a library spells it: one statement, check and change together."""
+    if available and left >= qty:
+        return True, left - qty, 1          # taken, new portions, rows affected
+    return False, left, 0
+
+
+def orm_spectrum():
+    assert guarded_decrement(1, 1) == (True, 0, 1)
+    assert guarded_decrement(0, 1) == (False, 0, 0)
+    assert guarded_decrement(5, 3) == (True, 2, 1)
+    graph('orm-spectrum', 'Four ways to reach the same Postgres from Axum: sqlx, where you write every query '
+          'and the compiler checks it against the real schema; Diesel, typed queries in Rust over schema.rs, '
+          'run async with diesel-async; SeaORM, entities and ActiveModels over its own sqlx pool; in every '
+          'case the store traits, services and tests above the repositories do not change', f'''
+      sqlx [label="sqlx (the main track)\\nyou write every query; checked at compile time", fillcolor="{FILL['ok']}"];
+      diesel [label="Diesel + diesel-async\\ntyped query DSL over schema.rs; you still build each query"];
+      sea [label="SeaORM\\nentities, ActiveModel, find and insert calls; it writes the SQL"];
+      db [label="PostgreSQL 18\\nthe same tables and migrations", fillcolor="{FILL['db']}"];
+      sqlx -> db; diesel -> db; sea -> db;''')
+    graph('seaorm-menu', 'SeaORM at the menu boundary: a dish entity Model maps field for field onto the '
+          'domain Dish in to_dish (id, name, price_naira, available, special, portions_left), and nothing '
+          'SeaORM-shaped crosses into the service; an insert builds an ActiveModel with Set on the fields it '
+          'fills and NotSet elsewhere, and gets a fresh Model back', f'''
+      ent [label="dish entity\\nModel, Column, ActiveModel", fillcolor="{FILL['db']}"];
+      conv [label="to_dish(model)\\nthe boundary: map here, nowhere else", fillcolor="{FILL['lb']}"];
+      dom [label="domain Dish\\nwhat the service and handlers see", fillcolor="{FILL['ok']}"];
+      am [label="ActiveModel {{ name: Set(..), ..Default }}\\ninsert returns a fresh Model"];
+      am -> ent; ent -> conv -> dom;''')
+    graph('seaorm-orders', 'Placing an order with SeaORM: one transaction reads the dish, runs a guarded '
+          'update_many (portions_left decremented only where available and enough remain; 0 rows affected '
+          'means too late), then inserts the order; the version that keeps the price read in the same '
+          'statement drops to raw SQL with RETURNING price_naira through the escape hatch', f'''
+      tx [label="db.begin()\\none transaction, one connection", fillcolor="{FILL['client']}"];
+      read [label="find_by_id in the transaction\\nthe price, read before the guard"];
+      upd [label="update_many, col_expr portions_left - qty\\nWHERE available AND portions_left >= qty"];
+      ins [label="order ActiveModel insert\\ncharge price times quantity"];
+      zero [label="0 rows affected\\nrollback: 422 not-enough-portions", fillcolor="{FILL['bad']}"];
+      raw [label="escape hatch: raw SQL\\nUPDATE ... RETURNING price_naira in one statement", fillcolor="{FILL['cache']}"];
+      tx -> read -> upd -> ins;
+      upd -> zero [label="no row matched"];
+      raw -> upd [style=dashed, color="{ORANGE_EDGE}", label="keeps the lesson-013 price guarantee"];''')
+    graph('diesel-menu', 'Diesel at the menu boundary: schema.rs describes the dishes table (every column, '
+          'created_at included), a DishRow loads the rows Diesel selects, and to_dish drops created_at at '
+          'the boundary so the domain Dish the service sees is unchanged', f'''
+      sch [label="schema.rs\\ntable! dishes: 7 columns, created_at included", fillcolor="{FILL['db']}"];
+      row [label="DishRow (Queryable)\\nthe row Diesel hands back"];
+      conv [label="to_dish(row)\\ndrops created_at here", fillcolor="{FILL['lb']}"];
+      dom [label="domain Dish\\n6 fields, as before", fillcolor="{FILL['ok']}"];
+      sch -> row -> conv -> dom;''')
+    graph('diesel-orders', 'Placing an order with Diesel: one async transaction runs a guarded update '
+          '(decrement only where available and portions_left >= quantity), reads its rows affected, and '
+          'inserts the order with insert_into; the version that keeps the price from the same statement '
+          'uses diesel::sql_query with bind parameters and RETURNING price_naira', f'''
+      txn [label="connection.transaction\\none async transaction", fillcolor="{FILL['client']}"];
+      upd [label="diesel::update(dishes.filter(guard))\\n.set(portions_left = portions_left - qty)"];
+      ins [label="insert_into(orders)\\n.get_result returns the new OrderRow"];
+      zero [label="0 rows affected\\nrollback: 422 not-enough-portions", fillcolor="{FILL['bad']}"];
+      raw [label="escape hatch: sql_query + bind\\nUPDATE ... RETURNING price_naira", fillcolor="{FILL['cache']}"];
+      txn -> upd -> ins;
+      upd -> zero [label="guard matched nothing"];
+      raw -> upd [style=dashed, color="{ORANGE_EDGE}", label="price from the same statement"];''')
+
+
+# ---------------------------------------------------------------- 014 transactions 1
+
+def lost_restock():
+    # Sent as totals: both tablets read 3, Tunde writes 13, Kemi writes 8. Last write wins.
+    assert (3 + 10, 3 + 5) == (13, 8)
+    # Sent as changes: each UPDATE adds to the current value under the row lock, in either order.
+    for first, second in [(10, 5), (5, 10)]:
+        assert 3 + first + second == 18
+    graph('lost-restock', 'The lost restock: jollof has 3 portions; sent as totals both tablets read 3 and '
+          'write 13 and 8, so the pot shows 8 while 18 plates are really there; sent as changes, the second '
+          'UPDATE waits for the row lock, then adds 5 to 13, and the pot shows all 18', f'''
+      start [label="jollof: 3 portions\\nTunde cooked 10, Kemi cooked 5", fillcolor="{FILL['client']}"];
+      tot [label="sent as totals\\nboth read 3; writes 13 then 8", fillcolor="{FILL['bad']}"];
+      lost [label="pot shows 8, really 18\\na restock vanished from the books", fillcolor="{FILL['bad']}"];
+      chg [label="sent as changes\\nportions_left = portions_left + 5 waits, then adds to 13", fillcolor="{FILL['ok']}"];
+      kept [label="pot shows 18\\nboth changes landed", fillcolor="{FILL['ok']}"];
+      start -> tot -> lost; start -> chg -> kept;''', rankdir='TB')
+
+
+def order_edit_lock():
+    # No lock: both edits read quantity 2; to 3 takes 1, to 4 takes 2; final quantity 4 needed only 2 more.
+    assert (3 - 2) + (4 - 2) == 3 and 4 - 2 == 2
+    # With FOR UPDATE: edits run one after another; 2->3 takes 1, then 3->4 takes 1; 2 taken in all.
+    qty, taken = 2, 0
+    for target in (3, 4):
+        taken += target - qty; qty = target
+    assert (qty, taken) == (4, 2)
+    graph('order-edit-lock', 'Editing one order twice at the same moment: without FOR UPDATE both edits '
+          'read quantity 2, take 1 and 2 portions (3 in all) while the order ends at 4 plates, which '
+          'needed only 2 more, so a portion vanishes; with SELECT FOR UPDATE the second edit waits, reads '
+          '3, takes 1 more, and the pot matches the order', f'''
+      read [label="both edits read the order\\nquantity 2, still pending", fillcolor="{FILL['client']}"];
+      nolock [label="no lock: take 1 and take 2\\n3 portions taken, order ends at 4", fillcolor="{FILL['bad']}"];
+      vanished [label="1 portion vanishes from the pot\\nthe books disagree", fillcolor="{FILL['bad']}"];
+      lock [label="SELECT FOR UPDATE\\nthe second edit waits for the first commit", fillcolor="{FILL['lb']}"];
+      reread [label="second edit re-reads quantity 3\\ntakes 1 more; 2 taken in all", fillcolor="{FILL['ok']}"];
+      read -> nolock -> vanished; read -> lock -> reread;''', rankdir='TB')
+
+
+def snapshot_model():
+    # 12 pending orders at the snapshot; order 13 commits after query 1.
+    rc = {'orders': 12, 'takings_includes': 13, 'pot_plates': 17}
+    rr = {'orders': 12, 'takings_includes': 12, 'pot_plates': 18}
+    assert rc['orders'] != rc['takings_includes']          # the numbers never coexisted
+    assert rr['orders'] == rr['takings_includes']          # one snapshot, all agree
+    graph('snapshot', 'The kitchen summary with order 13 committed after its first query: at Read '
+          'Committed the first query says 12 orders waiting, the takings already include order 13, and '
+          'the pot is one plate lower, so the three numbers were never true together; at Repeatable Read '
+          'all three see the snapshot from the first query, and order 13 appears in the next summary', f'''
+      q1 [label="query 1: pending count\\n12 orders, 18 plates", fillcolor="{FILL['client']}"];
+      mid [label="order 13 commits\\n1 plate taken, takings up"];
+      rc [label="Read Committed\\n12 waiting, takings with 13, pot at 17: disagree", fillcolor="{FILL['bad']}"];
+      rr [label="Repeatable Read, read only\\n12 waiting, takings without 13, pot at 18: one snapshot", fillcolor="{FILL['ok']}"];
+      q1 -> mid -> rc; mid -> rr;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 015 transactions 2
+
+def write_skew():
+    # Read Committed: both count 28, both add 2 to different rows, 32 waiting.
+    assert 28 + 2 + 2 == 32
+    # Serializable: one commits, the other is refused 40001, retries, counts 30, and is refused by the rule.
+    waiting, placed = 28, 0
+    for _ in range(2):
+        if waiting + 2 <= 30:
+            waiting += 2; placed += 1
+    assert (waiting, placed) == (30, 1)
+    graph('write-skew', 'Write skew against the 30-plate kitchen limit: 28 plates are waiting; at Read '
+          'Committed Ada and Bayo each count 28 (neither sees the other uncommitted order), each adds 2 '
+          'to a different dish row, and both commit, leaving 32 waiting; at Serializable Ada commits, '
+          "Bayo's commit is refused with 40001, his retry counts 30, and the rule itself refuses him", f'''
+      start [label="28 plates waiting\\nlimit 30; Ada orders 2 jollof, Bayo 2 rice", fillcolor="{FILL['client']}"];
+      rc [label="Read Committed\\nboth count 28, different rows, both commit", fillcolor="{FILL['bad']}"];
+      over [label="32 plates waiting\\nthe rule broke with no lock ever contested", fillcolor="{FILL['bad']}"];
+      ser [label="Serializable\\nAda commits; Bayo refused 40001, retries, counts 30", fillcolor="{FILL['lb']}"];
+      kept [label="30 waiting, one order placed\\nBayo gets 422 kitchen-full", fillcolor="{FILL['ok']}"];
+      start -> rc -> over; start -> ser -> kept;''', rankdir='TB')
+
+
+def deadlock_model(order_a, order_b):
+    """Two batch restocks locking dish rows in the given orders: a deadlock needs opposite orders."""
+    held = {order_a[0]: order_a[1][0], order_b[0]: order_b[1][0]}
+    wants = {order_a[0]: order_a[1][1], order_b[0]: order_b[1][1]}
+    # A deadlocks when each holds the row the other wants next.
+    return held[order_a[0]] == wants[order_b[0]] and held[order_b[0]] == wants[order_a[0]]
+
+
+def deadlock_pic():
+    assert deadlock_model(('tunde', [1, 2]), ('kemi', [2, 1])) is True
+    assert deadlock_model(('tunde', [1, 2]), ('kemi', [1, 2])) is False
+    assert deadlock_model(('kemi', [1, 2]), ('tunde', [1, 2])) is False
+    graph('deadlock', 'Two batch restocks: Tunde locks jollof (id 1) then wants rice (id 2) while Kemi '
+          'locks rice then wants jollof, so each waits for the other in a circle until Postgres stops one '
+          'with 40P01 after about a second; sorted by dish id both lock jollof first, so Kemi waits '
+          'before holding anything and Tunde finishes', f'''
+      t [label="Tunde: lock 1 (jollof), then 2 (rice)", fillcolor="{FILL['client']}"];
+      k [label="Kemi: lock 2 (rice), then 1 (jollof)", fillcolor="{FILL['client']}"];
+      circ [label="each waits for the other\\nPostgres stops one: 40P01", fillcolor="{FILL['bad']}"];
+      sorted_ [label="sorted by id: both lock 1 first\\nKemi waits holding nothing; Tunde finishes", fillcolor="{FILL['ok']}"];
+      t -> circ; k -> circ; t -> sorted_; k -> sorted_;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 016–017 listing
+
+def escape_like(text):
+    return text.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
+
+
+def listing_menu():
+    assert escape_like('50%_off') == '50\\%\\_off'
+    sql = ('SELECT id, name, price_naira, available, special, portions_left FROM dishes '
+           'WHERE true AND available = $1 AND price_naira <= $2 ORDER BY price_naira DESC, id LIMIT $3 OFFSET $4')
+    binds = [True, 2000, 20, 0]
+    assert 'price_naira DESC, id' in sql and sql.count('$') == 4 and len(binds) == 4
+    assert 'true' not in [str(b) for b in binds[:1]] or binds[0] is True
+    graph('listing-menu', 'The menu list built per request: the client text is only looked up in the '
+          'DishField allowlist, so a column name reaching the SQL is one of six fixed strings pushed as '
+          'text, while every value (available true, maxPrice 2000, limit 20, offset 0) goes in as a bind '
+          'parameter; ORDER BY price_naira DESC always ends with id, so ties page in the same order', f'''
+      req [label="GET /menu?available=true&maxPrice=2000&sort=-priceNaira", fillcolor="{FILL['client']}"];
+      allow [label="DishField::from_api_name\\nunknown name refused before any SQL exists", fillcolor="{FILL['lb']}"];
+      push [label=".push(fixed text)\\nkeywords and allowlisted column() names only"];
+      bind [label=".push_bind(value)\\n$1 true, $2 2000, $3 20, $4 0: values travel as data"];
+      sql [label="ORDER BY price_naira DESC, id\\nLIMIT $3 OFFSET $4, plus the count query", fillcolor="{FILL['ok']}"];
+      req -> allow -> push -> sql; allow -> bind -> sql;''')
+
+
+def cursor_skip():
+    pending = list(range(1, 23))                    # orders 1..22 waiting
+    page1 = pending[:20]
+    pending.remove(3); pending.remove(7)            # two marked ready while the cook reads
+    offset_page2 = pending[20:40]                   # offset=20 on the shifted list
+    assert page1 == list(range(1, 21))
+    assert offset_page2[0] == 23 if len(offset_page2) > 0 else offset_page2 == []
+    skipped = [i for i in (21, 22) if i not in page1 and i not in offset_page2]
+    # pending now holds 1,2,4,5,6,8..22 (20 rows), so offset 20 returns nothing and 21, 22 were never shown:
+    assert pending[20:40] == []
+    cursor_page2_first = min(i for i in pending if i > 20)
+    assert cursor_page2_first == 21
+    graph('cursor-skip', 'Why offset pagination skips kitchen orders: page 1 shows pending orders 1 to 20; '
+          'orders 3 and 7 are marked ready, so the pending list shifts up by two and offset 20 now starts '
+          'past orders 21 and 22, which were never shown; a cursor asks for id greater than 20, so page 2 '
+          'starts at 21 whatever happened before it', f'''
+      p1 [label="page 1: offset 0\\npending orders 1 to 20", fillcolor="{FILL['client']}"];
+      shift [label="orders 3 and 7 marked ready\\nthe pending list shifts up by two"];
+      off [label="page 2: offset 20\\nstarts past 21 and 22: never shown", fillcolor="{FILL['bad']}"];
+      cur [label="cursor: id > 20\\npage 2 starts at 21, always", fillcolor="{FILL['ok']}"];
+      p1 -> shift -> off; shift -> cur;''', rankdir='TB')
+
+
 if __name__ == '__main__':
     setup()
     four_layers()
@@ -526,4 +742,12 @@ if __name__ == '__main__':
     migrations()
     checked_query()
     last_plate_pic()
+    orm_spectrum()
+    lost_restock()
+    order_edit_lock()
+    snapshot_model()
+    write_skew()
+    deadlock_pic()
+    listing_menu()
+    cursor_skip()
     print('axum pictures done')

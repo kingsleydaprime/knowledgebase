@@ -4,7 +4,43 @@ id: 9673ba61-b715-44f5-b5d2-f7af9f448d8e
 
 # Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen
 
-**This lesson carries on from [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]].**
+The menu pages by offset, and it works — the menu changes slowly. The kitchen's pending list changes *while the cook pages through it*. So how does page 2 not skip an order?
+
+**This lesson carries on from [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]]**, which gave the menu filtered, sorted, offset-paged lists with `QueryBuilder`, and built the `Page<T, M>` envelope and `ValidatedQuery` this lesson reuses.
+
+## Before you start
+<!-- bite: df95ba4b-d518-4b7f-b3ec-9379940afd12 -->
+
+You should have:
+
+1. Finished [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]], so `GET /menu` pages in SQL, `ValidatedQuery` checks query strings, and migration `0003_listing_indexes` (with its `(status, id)` index) has run.
+2. Orders you can place and mark ready by hand (`POST /orders`, the kitchen status route), to feel the skip yourself in step 6.
+
+After this lesson you will be able to:
+
+1. Say exactly how offset pagination skips orders on a list that changes between pages.
+2. Page the kitchen's list with a cursor over a *checked* query, in fixed SQL with optional filters.
+3. Pack and unpack an opaque cursor, and say what a forged one can and cannot do.
+4. Know there is a next page without counting — one extra row, dropped.
+
+## What cursor pagination is
+<!-- bite: ec37dcde-f53d-43bc-bc12-a087ce16e376 -->
+
+**Cursor pagination means each page ends by handing back a bookmark — a cursor — meaning "the last item you saw", and the next request asks for items after it, instead of counting rows from the top.** "After order 22" does not move when orders 3 and 7 leave the pending list; "skip 20" does. This is part 2 of 2 on listing: offset where the list is calm, a cursor where it is not.
+
+## What to install
+<!-- bite: 5c48b045-4679-4051-99ae-c436f2a4e43d -->
+
+```bash
+cargo add base64
+```
+
+**`base64`** turns bytes into text that's safe in a URL, for the cursor in step 6. (`URL_SAFE_NO_PAD` — letters, digits, `-` and `_`, no `=` padding.)
+
+## Where we stopped
+<!-- bite: 91255a35-0f76-4858-9f25-e4d8c97e67bd -->
+
+The menu lists beautifully and the kitchen has no list at all: it can look one order up by id if it knows the id, and the summary from [[backend/frameworks/axum/02-the-core-backend/014-transactions-and-isolation-1|Transactions and Isolation 1]] counts the queue but cannot page through it. Step 6 builds that list — and first shows why the menu's own trick would lose orders on it.
 
 ## Step 6: cursor pagination for the kitchen
 <!-- bite: aadd4270-baa3-4002-a533-c2c9220b0d77 -->
@@ -14,6 +50,11 @@ id: 9673ba61-b715-44f5-b5d2-f7af9f448d8e
 The kitchen screen shows pending orders, oldest first, 20 per page. It loads page 1 (`offset=0`): orders 1 to 20. While the cook is reading, orders 3 and 7 are marked ready, so they're no longer pending. Now the cook taps "next" (`offset=20`). The list has shifted up by two, so items 21 and 22 slid into page 1's positions. Page 2 starts at what used to be item 23. **Orders 21 and 22 were never shown.** Two customers wait forever for food nobody started.
 
 Offset means "skip N rows *as the list is now*", and the list changed. And it gets slow: `OFFSET 10000` makes Postgres find and throw away 10,000 rows first.
+
+## Seeing the skip
+<!-- bite: 1f4ab664-b8c0-4a8e-a0d2-21760f43012f -->
+
+![Why offset pagination skips kitchen orders: page 1 shows pending orders 1 to 20; orders 3 and 7 are marked ready, so the pending list shifts up by two and offset 20 now starts past orders 21 and 22, which were never shown; a cursor asks for id greater than 20, so page 2 starts at 21 whatever happened before it](../../../images/ax-cursor-skip.svg)
 
 ### After a bookmark, instead
 
@@ -101,7 +142,7 @@ fn unpack(cursor: &str) -> Result<Bookmark, ApiError> {
 }
 ```
 
-**`URL_SAFE_NO_PAD`** is base64 using only letters, digits, `-` and `_`, with no `=` at the end, so it goes in a URL without escaping. `{"after":2}` becomes `eyJhZnRlciI6Mn0`. It isn't secret (anyone can decode it), and it doesn't need to be: a client that forges one can only skip ahead in a list it was allowed to see. Lesson 13 decides who may see which orders.
+**`URL_SAFE_NO_PAD`** is base64 using only letters, digits, `-` and `_`, with no `=` at the end, so it goes in a URL without escaping. `{"after":2}` becomes `eyJhZnRlciI6Mn0`. It isn't secret (anyone can decode it), and it doesn't need to be: a client that forges one can only skip ahead in a list it was allowed to see. [[backend/frameworks/axum/04-who-can-do-what/028-authorization-2|Authorization 2]] decides who may see which orders — the cursor is a bookmark, never a permission.
 
 The handler, and its query string:
 
@@ -147,7 +188,7 @@ async fn list(
         .route("/orders/{id}/status", patch(set_status))
 ```
 
-`POST /orders` (public) and `GET /orders` (kitchen) share a path, merged as in lesson 3.
+`POST /orders` (public) and `GET /orders` (kitchen) share a path, merged as in [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]].
 
 ## Trying it
 <!-- bite: af49782f-44e3-4f59-b901-c582aad9613c -->
@@ -205,20 +246,13 @@ There's no `total` and no "jump to page 9" on the kitchen's list. That's the tra
 ## The Rust in this lesson
 <!-- bite: 37291163-3192-45ae-871a-960d9d90d51b -->
 
-1. **An enum as an allowlist**, with `match` methods mapping each variant to fixed `&'static str`s.
-2. **`sqlx::QueryBuilder`, `.push()` and `.push_bind()`**: dynamic SQL, where only fixed text is pushed and every value is bound.
-3. **`build_query_as::<T>()` and `build_query_scalar()`**, with **`#[derive(sqlx::FromRow)]`**: run a built query into a struct or one value.
-4. **`#[validate(custom(function = "..."))]`** and **`ValidationError::new(...).with_message(...)`**: your own rule, reported with the others.
-5. **`FromRequestParts`** and **`&mut Parts`**: an extractor that only reads the request's head.
-6. **`str::split`, `strip_prefix`, `Iterator::all`, `filter_map`**: pulling a comma-separated list apart.
-7. **`serde_json::Value`** and **`Map::retain`**: JSON of any shape, and removing keys.
-8. **Matching a tuple, `if let (Some(a), Value::Object(b)) = (x, &mut y)`**: two patterns at once.
-9. **`Option::transpose`**: `Option<Result<T, E>>` into `Result<Option<T>, E>`, so `?` works.
-10. **Passing a method as a function, `.map(Status::as_str)`**.
-11. **Struct update with a clone, `OrderFilter { limit: ..., ..filter.clone() }`**.
-12. **`Vec::truncate`**: keep the first N.
-13. **A generic struct with two type parameters, `Page<T, M>`**, and its `IntoResponse` for any `T` and `M` that serialize.
-14. **`base64::Engine` and `URL_SAFE_NO_PAD`**: a trait brought into scope so its `encode` and `decode` work on the engine.
+1. **An optional filter in fixed SQL, `($1::text IS NULL OR status = $1)`**: the shape never changes, only the value — so this list stays a compile-time *checked* query where [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]] had to build SQL at run time.
+2. **`Option::transpose`**: `Option<Result<T, E>>` into `Result<Option<T>, E>`, so `?` works on "a cursor may be absent, and filtering it is one `map` away".
+3. **Passing a method as a function, `.map(Status::as_str)`**: `Option<Status>` to `Option<&str>` without a closure.
+4. **Struct update with a clone, `OrderFilter { limit: ..., ..filter.clone() }`** and **`Vec::truncate`**: ask for one more than a page, then keep the first N — how "is there a next page?" is answered without a count.
+5. **`base64::Engine` and `URL_SAFE_NO_PAD`**: a trait brought into scope so its `encode` and `decode` work on the engine; the packed bookmark stays opaque to clients.
+
+(The allowlist enum, `QueryBuilder`, custom validator rules, `FromRequestParts`, `serde_json::Value` field selection and the generic `Page<T, M>` are [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]]'s Rust list; this lesson reuses them, unchanged.)
 
 ## Your project so far
 <!-- bite: 0929057e-1854-4691-88fd-0536ca997338 -->
@@ -249,50 +283,77 @@ mama-put/
 ## Common mistakes
 <!-- bite: 1f4aa0d6-12d4-476c-9e0c-8689481a46b1 -->
 
-1. **Pushing client text with `.push()`.** That's SQL injection with extra steps. Values go through `.push_bind()`; names go through an allowlist.
-2. **No maximum on `limit`.** `limit=1000000` is "send everything" again.
-3. **Sorting without a tie-breaker.** Equal prices come back in any order, and pages overlap. Always end with `id`.
-4. **Offset pagination on a list that changes.** Items get skipped or shown twice. Use a cursor.
-5. **A cursor the client builds.** Then you can never change what's in it. Make it opaque.
-6. **`ILIKE` without escaping.** A search for "50%" matches everything starting "50".
-7. **Silently ignoring an unknown parameter.** `?maxprice=` that does nothing looks like a broken filter. Refuse it.
-8. **Reaching for `QueryBuilder` when the shape is fixed.** You give up the compile-time check for nothing. `($1 IS NULL OR ...)` keeps optional filters in a checked query.
-9. **Column names in the API.** `sort=price_naira` ties clients to your database forever. Use the API's names and map them.
+1. **Offset pagination on a list that changes.** Items get skipped or shown twice. Use a cursor — and say which list is which, out loud, in the design.
+2. **A cursor the client builds.** Then you can never change what's in it. Make it opaque: pack it server-side, unpack it at the door, refuse what does not unpack.
+3. **Reaching for `QueryBuilder` when the shape is fixed.** You give up the compile-time check for nothing. `($1 IS NULL OR ...)` keeps optional filters in a checked query.
 
 ## Check your understanding
 <!-- bite: 42f3ddfd-7b0d-44c3-b042-dc44456c7e33 -->
 
-1. Why can't a column name in `ORDER BY` be a bind parameter, and how does `DishField` keep `sort=` safe anyway?
-2. What's the difference between `.push()` and `.push_bind()` on a `QueryBuilder`, and what may go into each?
-3. What does the menu's list lose by using `QueryBuilder` instead of `query_as!`, and how do we limit the damage?
-4. Why does every `ORDER BY` end with `id`?
-5. A customer searches for `50%`. What does `escape_like` change, and is that about security?
-6. Describe exactly how the kitchen screen skips orders with offset pagination.
-7. How does the service know there's a next page without counting?
-8. The kitchen's list has an optional status filter but stays a checked query. How?
+Try each one before you open the answer. (The menu-list questions — allowlists, `push`/`push_bind`, `escape_like` — are [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]]'s quiz now.)
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: mcq id="e1e26304" -->
+   The kitchen pages pending orders 20 at a time by offset. Orders 3 and 7 are marked ready after page 1. What does page 2 (`offset=20`) show?
 
-1. Because a bind parameter is always a value, never a name in the SQL: `ORDER BY $1` sorts by a constant. So the column must be written into the SQL text. `DishField` makes the client's text only a lookup key: what's written into the SQL is `column()`, one of six fixed strings from our code, and any other name is refused before the SQL is built.
-2. `.push()` adds text to the SQL itself, so only fixed text from our code may go in: keywords, operators, allowlisted column names. `.push_bind()` adds a `$n` placeholder and sends the value separately, so every value from the client goes there.
-3. The compile-time check: the SQL is built at run time, so a mistake shows up as an error when the query runs. The allowlist keeps the possible shapes few, a test of the list runs them, and the queries whose shape is fixed stay `query_as!`.
-4. So rows that tie on the requested sort always come back in the same order. Without it, two dishes at the same price can swap between requests, and a page boundary between them shows one twice and the other never.
-5. It puts a backslash before `%`, `_` and `\`, so they mean themselves in the `ILIKE` pattern, and the search finds names containing the text "50%". It isn't about security, since the text is a bind parameter either way; it's about the search meaning what was typed.
-6. Page 1 shows the first 20 pending orders. Two of them are marked ready, so the pending list shifts up by two. Page 2 asks to skip 20, which now skips two orders that page 1 never showed, so those two are never seen.
-7. It asks the store for one more than the page size. If that extra order comes back, there's a next page: it's dropped, and the cursor points at the last order kept. If not, this is the last page.
-8. With `($1::text IS NULL OR status = $1)`: the SQL is fixed, and sending `NULL` makes the condition true for every row. The shape never changes, so `query_as!` can check it.
+   - [ ] Orders 21 to 40, as page 1 promised
+   - [x] It starts past orders 21 and 22 — they slid into page 1's positions and were never shown
+   - [ ] Orders 19 and 20 again, then 21 onwards
+   - [ ] An error, because the list changed length
 
-</details>
+   <details><summary>Answer</summary>
+
+   Page 1 shows the first 20 pending orders. Two are marked ready, so the pending list shifts up by two. Page 2 asks to skip 20 *of the list as it is now*, which skips two orders page 1 never showed. Offset means "skip N rows now"; a cursor means "after this order", which does not move.
+
+   </details>
+
+2. <!-- q: open id="b2383421" -->
+   How does the service know there's a next page without counting?
+
+   <details><summary>Answer</summary>
+
+   It asks the store for one more than the page size (`limit + 1`). If that extra order comes back, there's a next page: it's dropped (`truncate`), and the cursor points at the last order kept. If not, this is the last page and no cursor is sent. One query, and no count.
+
+   </details>
+
+3. <!-- q: open id="dfbeec65" -->
+   The kitchen's list has an optional status filter but stays a checked query. How?
+
+   <details><summary>Answer</summary>
+
+   With `($1::text IS NULL OR status = $1)`: the SQL is fixed, and sending `NULL` (no status asked for) makes the condition true for every row. The shape never changes, so `query_as!` can check it at compile time — no `QueryBuilder` needed.
+
+   </details>
+
+4. <!-- q: mcq id="df299599" -->
+   A client forges a cursor — decodes `eyJhZnRlciI6Mn0`, changes the id to 10, re-encodes it, and sends it. What can they achieve?
+
+   - [ ] Anything in the database: the cursor is trusted as instructions
+   - [x] Only skip ahead in the kitchen's pending list — the cursor is a bookmark in a list they were allowed to see, never a permission
+   - [ ] Read orders in other statuses, because the cursor carries the filter
+   - [ ] Nothing: the server signature-checks every cursor
+
+   <details><summary>Answer</summary>
+
+   Skipping ahead is all a forged bookmark can do. It carries no rights: who may see which orders is decided by the staff key and [[backend/frameworks/axum/04-who-can-do-what/028-authorization-2|Authorization 2]]'s ownership checks, on every request, cursor or not. That is why the cursor need not be secret — and why it must stay opaque (clients must not depend on its insides) rather than signed-and-trusted.
+
+   </details>
+
+5. <!-- q: open id="7d3c2539" -->
+   Why must the client never build its own cursor (say, send `?after=22` instead)?
+
+   <details><summary>Answer</summary>
+
+   Because then the inside of the bookmark becomes part of the API contract, forever. Ours is opaque — base64 of `{"after":22}` today; it could become a timestamp-and-id tomorrow — and only this server packs and unpacks it. A client-built cursor also smuggles a database detail (`id`) into the API's own words.
+
+   </details>
 
 ## Practice
 <!-- bite: 370cdb7c-33bf-40a3-a513-4bb910fef723 -->
 
-1. Write a `#[sqlx::test]` for `PgMenuStore::list` that runs every sort field, both ways, so a typo in `column()` fails a test instead of a customer's request.
-2. Refuse `minPrice` bigger than `maxPrice`, with a struct-level validator rule: `#[validate(schema(function = "..."))]` on `ListParams`.
-3. Add `GET /orders?dishId=1` to the kitchen's list, keeping the query checked.
-4. Change the cursor to carry the order's `created_at` and `id`, and sort by both. What would you need to change in the migration's index? (`sqlx` needs its `time` or `chrono` feature to read a `timestamptz`.)
-5. Make `fields=` also choose the columns in the SQL. Is it worth it for six small columns?
+1. Add `GET /orders?dishId=1` to the kitchen's list, keeping the query checked.
+2. Change the cursor to carry the order's `created_at` and `id`, and sort by both. What would you need to change in the migration's index? (`sqlx` needs its `time` or `chrono` feature to read a `timestamptz`.)
+
+(The menu-list practice — testing every sort field, refusing `minPrice > maxPrice`, choosing columns in SQL for `fields=` — moved to [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]].)
 
 **Done when** `GET /menu` filters, searches, sorts and pages in SQL with every value bound and every name allowlisted, all its query mistakes come back in one answer, unknown parameters are refused, a search for `50%` means the text, fields can be trimmed, the kitchen's `GET /orders` pages with a cursor that never skips an order, the indexes are in a migration, and `cargo test` passes.
 
@@ -301,11 +362,14 @@ mama-put/
 
 Mama Put's lists now behave like a real API's: a page at a time, filtered and sorted in the database, searched safely, trimmed for small screens, and, for the kitchen, paged with a cursor that can't skip an order. And you've seen where Rust's compile-time SQL checks stop, at dynamic SQL, and how to keep that gap small.
 
-Now Mama has a new problem, and it's a happy one. Paystack works in **kobo**, not naira, and the phone team wants prices as `{"amount": 150000, "currency": "NGN"}`. That changes the shape of every dish in every response. But last month's app, on thousands of phones, expects `priceNaira`. Next lesson: versioning, with v1 and v2 side by side, and retiring v1 properly.
+Now Mama has a new problem, and it's a happy one. Paystack works in **kobo**, not naira, and the phone team wants prices as `{"amount": 150000, "currency": "NGN"}`. That changes the shape of every dish in every response. But last month's app, on thousands of phones, expects `priceNaira`.
+
+**Next:** [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1: Breaking Changes and Presenters]]. Versioning, with v1 and v2 side by side, and retiring v1 properly.
 
 ## Related
 <!-- bite: 6766d056-a113-42ad-a605-cf6d9b601f11 -->
 
+- [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Previous: Listing 1 — Filters, Sorting and Pages]]
 - [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Next: Versioning]]
 - [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|The same lesson in net/http]] — a query reader that collects every mistake, and building SQL by hand
 - [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL]] — bind parameters, and the checked queries this lesson sometimes gives up
@@ -314,6 +378,6 @@ Now Mama has a new problem, and it's a happy one. Paystack works in **kobo**, no
 ## About this lesson
 <!-- bite: 73036952-1f13-47e1-8260-b64f0a9d6d18 -->
 
-**Level:** Intermediate → Advanced. Lesson 9 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, sqlx 0.9 and PostgreSQL 18. Covers designing list parameters in the API's words with a maximum `limit`, a `ValidatedQuery` extractor with `FromRequestParts`, custom validator rules reported together, an enum allowlist mapping API names to columns, dynamic SQL with `QueryBuilder`'s `push` and `push_bind`, a count and a page sharing one filter function, `id` as the last sort key, what dynamic SQL loses and how to keep checked queries where the shape is fixed, `ILIKE` search with escaped wildcards and a `pg_trgm` index, field selection through `serde_json::Value` with `preserve_order`, a generic `Page<T, M>` envelope, why offset pagination skips items in a changing list, cursor pagination with one extra row, opaque base64 cursors, and `Option::transpose`.
-
-Split from the old lesson *Pagination, Filtering, Searching, Sorting and Field Selection* on 2026-12-10 into 2 parts, without re-checking the content; this is part 2. Earlier parts: [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]].
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, Before/Where front matter, picture, tagged quiz and practice split from part 1, stale "lesson N" mentions now named links, `base64` install moved here from Listing 1) without running the code again.
+- **Level:** Intermediate → Advanced. Lesson 17, part 2 of 2 on listing, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, sqlx 0.9 and PostgreSQL 18. Covers why offset pagination skips items in a changing list, cursor pagination with one extra row and no count, an optional status filter kept in *checked* SQL (`($1::text IS NULL OR ...)`), opaque base64 cursors (packed server-side, unpacked at the door, worthless as a permission), and `Option::transpose`. The menu's filtered, sorted, offset-paged list — allowlist, `QueryBuilder`, `ILIKE` search, field selection, the `Page<T, M>` envelope — is in [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]].
+- **Written:** split from the old lesson *Pagination, Filtering, Searching, Sorting and Field Selection* on 2026-12-10 into 2 parts; this is part 2. Brought to the standard on 2026-12-12.

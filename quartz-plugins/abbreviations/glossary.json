@@ -111,6 +111,7 @@
   "DRY": "don't repeat yourself, keep each piece of knowledge in one place",
   "DSA": "data structures and algorithms",
   "DSP": "digital signal processing",
+  "DSL": "domain-specific language, a small language built for one job — Diesel's query DSL builds SQL queries in Rust syntax",
   "DST": "daylight saving time",
   "DSU": "disjoint set union",
   "DTO": "data transfer object, a plain shape for data crossing a boundary such as a request body",

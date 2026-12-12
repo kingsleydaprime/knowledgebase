@@ -1,0 +1,48 @@
+<svg role="img" width="662pt" height="211pt"
+ viewBox="0.00 0.00 662.00 211.00" xmlns="http://www.w3.org/2000/svg">
+<title>Write skew against the 30-plate kitchen limit: 28 plates are waiting; at Read Committed Ada and Bayo each count 28 (neither sees the other uncommitted order), each adds 2 to a different dish row, and both commit, leaving 32 waiting; at Serializable Ada commits, Bayo's commit is refused with 40001, his retry counts 30, and the rule itself refuses him</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 193.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-193.24 643.6,-193.24 643.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M410.1,-175.24C410.1,-175.24 182.25,-175.24 182.25,-175.24 176.25,-175.24 170.25,-169.24 170.25,-163.24 170.25,-163.24 170.25,-150.16 170.25,-150.16 170.25,-144.16 176.25,-138.16 182.25,-138.16 182.25,-138.16 410.1,-138.16 410.1,-138.16 416.1,-138.16 422.1,-144.16 422.1,-150.16 422.1,-150.16 422.1,-163.24 422.1,-163.24 422.1,-169.24 416.1,-175.24 410.1,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="296.18" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">28 plates waiting</text>
+<text xml:space="preserve" text-anchor="middle" x="296.18" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">limit 30; Ada orders 2 jollof, Bayo 2 rice</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M255.98,-106.16C255.98,-106.16 12.38,-106.16 12.38,-106.16 6.38,-106.16 0.38,-100.16 0.38,-94.16 0.38,-94.16 0.38,-81.08 0.38,-81.08 0.38,-75.08 6.38,-69.08 12.38,-69.08 12.38,-69.08 255.98,-69.08 255.98,-69.08 261.98,-69.08 267.98,-75.08 267.98,-81.08 267.98,-81.08 267.98,-94.16 267.98,-94.16 267.98,-100.16 261.98,-106.16 255.98,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="134.18" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Read Committed</text>
+<text xml:space="preserve" text-anchor="middle" x="134.18" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">both count 28, different rows, both commit</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M252.34,-137.55C232.08,-129.16 207.86,-119.13 186.63,-110.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="187.91,-107.84 179.45,-107.37 185.77,-113.01 187.91,-107.84"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M613.6,-106.16C613.6,-106.16 304.75,-106.16 304.75,-106.16 298.75,-106.16 292.75,-100.16 292.75,-94.16 292.75,-94.16 292.75,-81.08 292.75,-81.08 292.75,-75.08 298.75,-69.08 304.75,-69.08 304.75,-69.08 613.6,-69.08 613.6,-69.08 619.6,-69.08 625.6,-75.08 625.6,-81.08 625.6,-81.08 625.6,-94.16 625.6,-94.16 625.6,-100.16 619.6,-106.16 613.6,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="459.18" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Serializable</text>
+<text xml:space="preserve" text-anchor="middle" x="459.18" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada commits; Bayo refused 40001, retries, counts 30</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M340.29,-137.55C360.67,-129.16 385.04,-119.13 406.39,-110.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="407.3,-113 413.63,-107.36 405.17,-107.82 407.3,-113"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M256.35,-37.08C256.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 256.35,0 256.35,0 262.35,0 268.35,-6 268.35,-12 268.35,-12 268.35,-25.08 268.35,-25.08 268.35,-31.08 262.35,-37.08 256.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="134.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">32 plates waiting</text>
+<text xml:space="preserve" text-anchor="middle" x="134.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the rule broke with no lock ever contested</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M134.18,-68.64C134.18,-61.88 134.18,-54.02 134.18,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="136.98,-47.08 134.18,-39.08 131.38,-47.08 136.98,-47.08"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M541.98,-37.08C541.98,-37.08 376.38,-37.08 376.38,-37.08 370.38,-37.08 364.38,-31.08 364.38,-25.08 364.38,-25.08 364.38,-12 364.38,-12 364.38,-6 370.38,0 376.38,0 376.38,0 541.98,0 541.98,0 547.98,0 553.98,-6 553.98,-12 553.98,-12 553.98,-25.08 553.98,-25.08 553.98,-31.08 547.98,-37.08 541.98,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="459.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">30 waiting, one order placed</text>
+<text xml:space="preserve" text-anchor="middle" x="459.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo gets 422 kitchen&#45;full</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M459.18,-68.64C459.18,-61.88 459.18,-54.02 459.18,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="461.98,-47.08 459.18,-39.08 456.38,-47.08 461.98,-47.08"/>
+</g>
+</g>
+</svg>

@@ -4,15 +4,18 @@ id: b7930326-92d6-4913-86d8-f10220dc0f3a
 
 # Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages
 
-**Listing means answering "show me some of these" well: a page at a time (pagination), only the ones that match (filtering and searching), in the order asked for (sorting), with only the fields wanted (field selection).** Every list in every API needs it, because a list that sends everything works with three dishes and falls over with three thousand orders. In Rust, the interesting part is building SQL whose *shape* changes with each request, safely, and that's sqlx's `QueryBuilder`.
+`GET /menu` still sends every dish, in one go. So how does a list answer "some of these, cheapest first, first page only" — in SQL, safely, changing shape with each request?
+
+**Listing means answering "show me some of these" well: a page at a time (pagination), only the ones that match (filtering and searching), in the order asked for (sorting), with only the fields wanted (field selection).** Every list in every API needs it, because a list that sends everything works with three dishes and falls over with three thousand orders. In Rust, the interesting part is building SQL whose *shape* changes with each request, safely, and that's sqlx's `QueryBuilder`. This is part 1 of 2: the menu's offset list. [[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|Listing 2]] pages the kitchen's orders with a cursor, where offset breaks.
 
 ## Before you start
 <!-- bite: 732b0102-b787-41e4-8f92-47f7d145da95 -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|lesson 8]], so the menu and orders are in PostgreSQL and `cargo test` passes.
-2. Read [[backend/03-api-engineering/index|API design]] for the idea of resources and query parameters, if you want it first. Not required.
+1. Finished [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]], [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]] and [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]], so the menu and orders are in PostgreSQL and `cargo test` passes.
+2. Finished [[backend/frameworks/axum/02-the-core-backend/014-transactions-and-isolation-1|Transactions and Isolation 1]] and [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|Transactions and Isolation 2]]; the kitchen limit they add uses this lesson's list next.
+3. Read [[backend/03-api-engineering/index|API design]] for the idea of resources and query parameters, if you want it first. Not required.
 
 After this lesson you will be able to:
 
@@ -20,19 +23,17 @@ After this lesson you will be able to:
 2. Validate a whole query string at once, with a `ValidatedQuery` extractor and custom rules.
 3. Build SQL whose filters and order change per request, with `QueryBuilder`, without ever pasting a client's text into it.
 4. Search with `ILIKE` safely, and index it with trigrams.
-5. Page with an offset where that's right, and with a cursor where it isn't, and say why.
+5. Page the menu with an offset where that's right, and say where it stops being right.
 6. Send only the fields a client asked for.
 
 ## What to install
 <!-- bite: 91c4f4d5-d05a-4903-9e4a-ffb40d1db7c7 -->
 
 ```bash
-cargo add base64
 cargo add serde_json --features preserve_order
 ```
 
-1. **`base64`** turns bytes into text that's safe in a URL, for the cursor (step 6).
-2. **`serde_json`** you've had all along, through Axum. Now we use it directly, to trim fields from a dish (step 5). `preserve_order` keeps a JSON object's keys in the order they were added, so a trimmed dish's fields still come out in the same order as a whole one's.
+**`serde_json`** you've had all along, through Axum. Now we use it directly, to trim fields from a dish (step 5). `preserve_order` keeps a JSON object's keys in the order they were added, so a trimmed dish's fields still come out in the same order as a whole one's. (`base64`, for the cursor, is installed in [[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|Listing 2]], where it is first used.)
 
 ## Where we stopped
 <!-- bite: 36101e10-4753-44d8-8810-7ad519b45364 -->
@@ -80,9 +81,9 @@ Three decisions hide in that table:
 
 1. **Names use the API's words**, the same `priceNaira` the JSON uses, never the database's `price_naira`. Clients shouldn't know or care what the columns are called.
 2. **`limit` has a maximum.** Without one, `limit=1000000` is the "send everything" request we're getting rid of.
-3. **Every parameter is checked, and an unknown one is a 400.** `?maxprice=2000` with a small p would otherwise be silently ignored, and the customer would see dishes they can't afford and think the filter is broken. It's lesson 6's `deny_unknown_fields`, for the query.
+3. **Every parameter is checked, and an unknown one is a 400.** `?maxprice=2000` with a small p would otherwise be silently ignored, and the customer would see dishes they can't afford and think the filter is broken. It's [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input Validation 1]]'s `deny_unknown_fields`, for the query.
 
-And `GET /menu/specials` from lesson 2 is now just `GET /menu?special=true&available=true`. Keep the old route for now (old clients use it); lesson 10 is about retiring routes properly.
+And `GET /menu/specials` from [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]] is now just `GET /menu?special=true&available=true`. Keep the old route for now (old clients use it); [[backend/frameworks/axum/03-designing-the-api-properly/020-versioning-1|Versioning 1]] is about retiring routes properly.
 
 ## Step 2: the filter, in Mama's words
 <!-- bite: a780aa0e-461b-449f-bc1f-02902983d85c -->
@@ -203,7 +204,7 @@ fn twenty() -> i64 {
 }
 ```
 
-The same tools as lesson 6, for a query string: serde reads the types, `deny_unknown_fields` refuses `maxprice`, validator checks the values. Two rules are our own:
+The same tools as [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input Validation 1]], for a query string: serde reads the types, `deny_unknown_fields` refuses `maxprice`, validator checks the values. Two rules are our own:
 
 ```rust
 /// `sort=priceNaira,-name`: each name must be a dish field, with `-` in front for "biggest first".
@@ -257,7 +258,7 @@ where
 }
 ```
 
-**`FromRequestParts`**, not `FromRequest`: the query is in the request's head, so this extractor never touches the body, and can sit anywhere in a handler's arguments. It gets the head as `&mut Parts`. **`Query::<T>`** is *our* `Query` from lesson 7, so a type error is already an `ApiError`. Add `ValidatedQuery` to the `pub use extract::{...}` line in `src/http/mod.rs`, and `http::request::Parts` to the file's imports.
+**`FromRequestParts`**, not `FromRequest`: the query is in the request's head, so this extractor never touches the body, and can sit anywhere in a handler's arguments. It gets the head as `&mut Parts`. **`Query::<T>`** is *our* `Query` from [[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]], so a type error is already an `ApiError`. Add `ValidatedQuery` to the `pub use extract::{...}` line in `src/http/mod.rs`, and `http::request::Parts` to the file's imports.
 
 ## Step 4: dynamic SQL, safely, with `QueryBuilder`
 <!-- bite: cd1fea11-297a-4853-867b-b7732079ff16 -->
@@ -321,7 +322,7 @@ fn push_filters(query: &mut QueryBuilder<Postgres>, filter: &DishFilter) {
 **`QueryBuilder` has exactly two ways to add to the SQL, and the difference is the whole point:**
 
 1. **`.push(text)`** adds text to the SQL itself. We only ever push fixed text from our code: `" AND available = "`, or a `column()` from the allowlist.
-2. **`.push_bind(value)`** adds a `$1`, `$2`, ... to the SQL, and sends the value separately, exactly like lesson 8's bind parameters. Every value from the client goes this way.
+2. **`.push_bind(value)`** adds a `$1`, `$2`, ... to the SQL, and sends the value separately, exactly like [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]]'s bind parameters. Every value from the client goes this way.
 
 So `/menu?available=true&maxPrice=2000&sort=-priceNaira` builds:
 
@@ -340,6 +341,11 @@ Some details:
 3. **Two queries: a count and a page.** `meta.total` says how many match in all, so a client can show "page 2 of 4". The count uses the same `push_filters`, so the two can never disagree about what matches.
 4. **`build_query_as::<Dish>()`** turns each row into a `Dish`, by column name. That needs one more derive on `Dish`: `#[derive(..., sqlx::FromRow)]`.
 5. **`QueryBuilder<Postgres>`** says which database's SQL this is. (In sqlx 0.9 it has no lifetime parameter; older guides write `QueryBuilder<'_, Postgres>`.)
+
+## Seeing the menu's list built
+<!-- bite: d7584018-cfcf-45e3-869f-122273f38166 -->
+
+![The menu list built per request: the client text is only looked up in the DishField allowlist, so a column name reaching the SQL is one of six fixed strings pushed as text, while every value (available true, maxPrice 2000, limit 20, offset 0) goes in as a bind parameter; ORDER BY price_naira DESC always ends with id, so ties page in the same order](../../../images/ax-listing-menu.svg)
 
 ### What dynamic SQL costs
 
@@ -419,7 +425,7 @@ impl<T: Serialize, M: Serialize> IntoResponse for Page<T, M> {
 }
 ```
 
-`M` is generic because the two kinds of page say different things: an offset page has a total, a cursor page has a next cursor. (This is the room beside `data` that lesson 7 promised.)
+`M` is generic because the two kinds of page say different things: an offset page has a total, a cursor page has a next cursor. (This is the room beside `data` that [[backend/frameworks/axum/02-the-core-backend/010-errors-2|Errors and Structured Responses 2]] promised.)
 
 The handler:
 
@@ -493,9 +499,135 @@ fn only_fields(dish: &Dish, fields: Option<&[DishField]>) -> Value {
 
 Field selection doesn't make the *database* do less (it still reads every column). It makes the response smaller, which matters for a phone on a slow connection. If a list's rows were wide (a long description, a photo URL list), you'd also choose the columns in the SQL.
 
-**Next:** [[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen]].
+## The Rust in this lesson
+<!-- bite: e74f235b-913b-4528-b1b0-448b2199abad -->
+
+1. **An enum as an allowlist**, with `match` methods mapping each variant to fixed `&'static str`s — the only names `sort` and `fields` accept, and the only column names that can reach SQL.
+2. **`sqlx::QueryBuilder`, `.push()` and `.push_bind()`**: dynamic SQL, where only fixed text is pushed and every value is bound. What dynamic SQL costs (no compile-time check) is named in step 4.
+3. **`build_query_as::<T>()` and `build_query_scalar()`**, with **`#[derive(sqlx::FromRow)]`**: run a built query into a struct or one value.
+4. **`#[validate(custom(function = "..."))]`** and **`ValidationError::new(...).with_message(...)`**: your own rule, reported with the others.
+5. **`FromRequestParts`** and **`&mut Parts`**: an extractor that only reads the request's head — `ValidatedQuery`, the query's `ValidatedJson`.
+6. **`str::split`, `strip_prefix`, `Iterator::all`, `filter_map`**: pulling a comma-separated list apart, and keeping only what parses.
+7. **`serde_json::Value`** and **`Map::retain`**: JSON of any shape, and removing the keys nobody asked for (field selection), `id` always kept.
+8. **Matching a tuple, `if let (Some(a), Value::Object(b)) = (x, &mut y)`**: two patterns at once.
+9. **A generic struct with two type parameters, `Page<T, M>`**, and its `IntoResponse` for any `T` and `M` that serialize — the envelope [[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|Listing 2]]'s cursor page reuses.
+
+## Your project so far
+<!-- bite: 3a9ce231-bc1e-412e-96f4-3bfc33cff2eb -->
+
+```text
+mama-put/
+├── Cargo.toml             ← + serde_json (preserve_order); base64 arrives in Listing 2
+├── migrations/
+│   ├── 0001_create_dishes.sql
+│   ├── 0002_create_orders.sql
+│   └── 0003_listing_indexes.sql   ← (status, id) on orders; pg_trgm on dish names
+└── src/
+    ├── http/
+    │   ├── error.rs       ← + Page<T, M>
+    │   └── extract.rs     ← + ValidatedQuery (FromRequestParts)
+    └── menu/
+        ├── model.rs       ← + DishFilter, DishSort, DishField (the allowlist); Dish: FromRow
+        ├── store.rs       ← list(filter) with QueryBuilder: count and page; push_filters; escape_like + test
+        ├── service.rs     ← list(filter); specials as a filter
+        └── handlers.rs    ← ListParams with custom rules; parse_sort; only_fields; OffsetMeta
+```
+
+## Common mistakes
+<!-- bite: 302f3044-ac00-4d73-871d-d675d958c8e6 -->
+
+1. **Pushing client text with `.push()`.** That's SQL injection with extra steps. Values go through `.push_bind()`; names go through an allowlist.
+2. **No maximum on `limit`.** `limit=1000000` is "send everything" again.
+3. **Sorting without a tie-breaker.** Equal prices come back in any order, and pages overlap. Always end with `id`.
+4. **`ILIKE` without escaping.** A search for "50%" matches everything starting "50".
+5. **Silently ignoring an unknown parameter.** `?maxprice=` that does nothing looks like a broken filter. Refuse it.
+6. **Column names in the API.** `sort=price_naira` ties clients to your database forever. Use the API's names and map them.
+
+## Check your understanding
+<!-- bite: 39f70882-11bb-4a81-9883-48afb8686c7d -->
+
+Try each one before you open the answer.
+
+1. <!-- q: mcq id="8878cddc" -->
+   Why can't a column name in `ORDER BY` be a bind parameter, and how does `DishField` keep `sort=` safe anyway?
+
+   - [ ] Bind parameters cannot be used in an `ORDER BY` clause at all
+   - [x] A bind parameter is always a value, never a name in the SQL, so the column must be written into the text — and `DishField` makes the client's text only a lookup key: what is written is `column()`, one of six fixed strings from our code, anything else refused before SQL exists
+   - [ ] `QueryBuilder` checks column names against the database at run time
+   - [ ] Postgres forbids parameters after `ORDER BY`
+
+   <details><summary>Answer</summary>
+
+   `ORDER BY $1` sorts by a *constant* — the parameter is a value, so it can never name a column. The column therefore has to be written into the SQL text, and `DishField` is what makes that safe: the client's `sort=priceNaira` is only looked up (`from_api_name`), and `column()` — one of six fixed `&'static str`s written in our code — is what gets pushed. Unknown names are refused by the validator before any SQL is built.
+
+   </details>
+
+2. <!-- q: open id="991c0ee8" -->
+   What's the difference between `.push()` and `.push_bind()` on a `QueryBuilder`, and what may go into each?
+
+   <details><summary>Answer</summary>
+
+   `.push()` adds text to the SQL itself, so only fixed text from our code may go in: keywords, operators, allowlisted column names. `.push_bind()` adds a `$n` placeholder and sends the value separately, so every value from the client goes there.
+
+   </details>
+
+3. <!-- q: open id="d31b3f99" -->
+   What does the menu's list lose by using `QueryBuilder` instead of `query_as!`, and how do we limit the damage?
+
+   <details><summary>Answer</summary>
+
+   The compile-time check: the SQL is built at run time, so a mistake (a misspelt column in `column()`) shows up as an error when the query runs, not when the program builds. The allowlist keeps the possible shapes few, a test of the list runs them, and the queries whose shape is fixed stay `query_as!`.
+
+   </details>
+
+4. <!-- q: open id="91ff1dba" -->
+   Why does every `ORDER BY` end with `id`?
+
+   <details><summary>Answer</summary>
+
+   So rows that tie on the requested sort always come back in the same order. Without it, two dishes at the same price can swap between requests, and a page boundary between them shows one twice and the other never.
+
+   </details>
+
+5. <!-- q: open id="7cc4e6b1" -->
+   A customer searches for `50%`. What does `escape_like` change, and is that about security?
+
+   <details><summary>Answer</summary>
+
+   It puts a backslash before `%`, `_` and `\`, so they mean themselves in the `ILIKE` pattern, and the search finds names containing the text "50%". It isn't about security — the text is a bind parameter either way — it's about the search meaning what was typed.
+
+   </details>
+
+## Practice
+<!-- bite: c3f05202-1f58-4649-b8eb-1fbb483121a4 -->
+
+1. Write a `#[sqlx::test]` for `PgMenuStore::list` that runs every sort field, both ways, so a typo in `column()` fails a test instead of a customer's request.
+2. Refuse `minPrice` bigger than `maxPrice`, with a struct-level validator rule: `#[validate(schema(function = "..."))]` on `ListParams`.
+3. Make `fields=` also choose the columns in the SQL. Is it worth it for six small columns?
+
+**Done when** `GET /menu` filters, searches, sorts and pages in SQL with every value bound and every name allowlisted, all its query mistakes come back in one answer, unknown parameters are refused, a search for `50%` means the text, fields can be trimmed, the indexes are in a migration, and `cargo test` passes.
+
+## Before moving on
+<!-- bite: 18f10e08-17eb-458b-b60d-87481b73ef1e -->
+
+The menu's list behaves like a real API's: a page at a time, filtered and sorted in the database, searched safely, trimmed for small screens. And you've seen where Rust's compile-time SQL checks stop — at dynamic SQL — and how to keep that gap small.
+
+The kitchen's list is a harder problem: it changes while you page through it. That is next.
+
+**Next:** [[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen]]. Offset pages for the menu, a cursor for the kitchen — and why each belongs where it does.
+
+## Related
+<!-- bite: 941e2222-ec39-46bf-a43d-2ddb3bf34bdc -->
+
+- [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|Previous: Transactions and Isolation 2]]
+- [[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|Next: Listing 2 — Cursors for the Kitchen]]
+- [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|The same lesson in net/http]] — a query reader that collects every mistake, and building SQL by hand
+- [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL]] — bind parameters, and the checked queries this lesson sometimes gives up
+- [[databases/index|Databases]] — indexes, and why `OFFSET` gets slow
 
 ## About this lesson
 <!-- bite: a10d252f-e189-4a36-a0e6-15c02631c10b -->
 
-Part 1 of 2 of the old lesson *Pagination, Filtering, Searching, Sorting and Field Selection*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, picture, its own Rust list, project tree, mistakes, tagged quiz and practice split from part 2; `base64` install moved to Listing 2; stale "lesson N" mentions now named links) without running the code again.
+- **Level:** Intermediate → Advanced. Lesson 16, part 1 of 2 on listing, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, sqlx 0.9 and PostgreSQL 18. Covers designing list parameters in the API's words with a maximum `limit`, a `ValidatedQuery` extractor with `FromRequestParts`, custom validator rules reported together, an enum allowlist mapping API names to columns, dynamic SQL with `QueryBuilder`'s `push` and `push_bind`, a count and a page sharing one filter function, `id` as the last sort key, what dynamic SQL loses and how to keep checked queries where the shape is fixed, `ILIKE` search with escaped wildcards and a `pg_trgm` index, field selection through `serde_json::Value` with `preserve_order`, and a generic `Page<T, M>` envelope. Cursor pagination for the kitchen is in [[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|Listing 2]].
+- **Written:** split from the old lesson *Pagination, Filtering, Searching, Sorting and Field Selection* on 2026-12-10; this is part 1. Brought to the standard on 2026-12-12.

@@ -1,0 +1,48 @@
+<svg role="img" width="535pt" height="211pt"
+ viewBox="0.00 0.00 535.00 211.00" xmlns="http://www.w3.org/2000/svg">
+<title>Editing one order twice at the same moment: without FOR UPDATE both edits read quantity 2, take 1 and 2 portions (3 in all) while the order ends at 4 plates, which needed only 2 more, so a portion vanishes; with SELECT FOR UPDATE the second edit waits, reads 3, takes 1 more, and the pot matches the order</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 193.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-193.24 517.23,-193.24 517.23,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M310.1,-175.24C310.1,-175.24 166.25,-175.24 166.25,-175.24 160.25,-175.24 154.25,-169.24 154.25,-163.24 154.25,-163.24 154.25,-150.16 154.25,-150.16 154.25,-144.16 160.25,-138.16 166.25,-138.16 166.25,-138.16 310.1,-138.16 310.1,-138.16 316.1,-138.16 322.1,-144.16 322.1,-150.16 322.1,-150.16 322.1,-163.24 322.1,-163.24 322.1,-169.24 316.1,-175.24 310.1,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="238.18" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">both edits read the order</text>
+<text xml:space="preserve" text-anchor="middle" x="238.18" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">quantity 2, still pending</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M202.35,-106.16C202.35,-106.16 12,-106.16 12,-106.16 6,-106.16 0,-100.16 0,-94.16 0,-94.16 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 202.35,-69.08 202.35,-69.08 208.35,-69.08 214.35,-75.08 214.35,-81.08 214.35,-81.08 214.35,-94.16 214.35,-94.16 214.35,-100.16 208.35,-106.16 202.35,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="107.18" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no lock: take 1 and take 2</text>
+<text xml:space="preserve" text-anchor="middle" x="107.18" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 portions taken, order ends at 4</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M202.72,-137.55C186.71,-129.34 167.62,-119.57 150.74,-110.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.4,-108.63 144,-107.48 149.85,-113.62 152.4,-108.63"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M487.23,-106.16C487.23,-106.16 251.12,-106.16 251.12,-106.16 245.12,-106.16 239.12,-100.16 239.12,-94.16 239.12,-94.16 239.12,-81.08 239.12,-81.08 239.12,-75.08 245.12,-69.08 251.12,-69.08 251.12,-69.08 487.23,-69.08 487.23,-69.08 493.23,-69.08 499.23,-75.08 499.23,-81.08 499.23,-81.08 499.23,-94.16 499.23,-94.16 499.23,-100.16 493.23,-106.16 487.23,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="369.18" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SELECT FOR UPDATE</text>
+<text xml:space="preserve" text-anchor="middle" x="369.18" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the second edit waits for the first commit</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M273.63,-137.55C289.64,-129.34 308.73,-119.57 325.61,-110.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="326.5,-113.62 332.35,-107.48 323.95,-108.63 326.5,-113.62"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M197.48,-37.08C197.48,-37.08 16.88,-37.08 16.88,-37.08 10.88,-37.08 4.88,-31.08 4.88,-25.08 4.88,-25.08 4.88,-12 4.88,-12 4.88,-6 10.88,0 16.88,0 16.88,0 197.48,0 197.48,0 203.48,0 209.48,-6 209.48,-12 209.48,-12 209.48,-25.08 209.48,-25.08 209.48,-31.08 203.48,-37.08 197.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="107.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 portion vanishes from the pot</text>
+<text xml:space="preserve" text-anchor="middle" x="107.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the books disagree</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.18,-68.64C107.18,-61.88 107.18,-54.02 107.18,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="109.98,-47.08 107.18,-39.08 104.38,-47.08 109.98,-47.08"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M460.6,-37.08C460.6,-37.08 277.75,-37.08 277.75,-37.08 271.75,-37.08 265.75,-31.08 265.75,-25.08 265.75,-25.08 265.75,-12 265.75,-12 265.75,-6 271.75,0 277.75,0 277.75,0 460.6,0 460.6,0 466.6,0 472.6,-6 472.6,-12 472.6,-12 472.6,-25.08 472.6,-25.08 472.6,-31.08 466.6,-37.08 460.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="369.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">second edit re&#45;reads quantity 3</text>
+<text xml:space="preserve" text-anchor="middle" x="369.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">takes 1 more; 2 taken in all</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M369.18,-68.64C369.18,-61.88 369.18,-54.02 369.18,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="371.98,-47.08 369.18,-39.08 366.38,-47.08 371.98,-47.08"/>
+</g>
+</g>
+</svg>

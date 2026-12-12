@@ -1,0 +1,39 @@
+<svg role="img" width="645pt" height="197pt"
+ viewBox="0.00 0.00 645.00 197.00" xmlns="http://www.w3.org/2000/svg">
+<title>Four ways to reach the same Postgres from Axum: sqlx, where you write every query and the compiler checks it against the real schema; Diesel, typed queries in Rust over schema.rs, run async with diesel-async; SeaORM, entities and ActiveModels over its own sqlx pool; in every case the store traits, services and tests above the repositories do not change</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-179.08 627.2,-179.08 627.2,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M320.85,-161.08C320.85,-161.08 49.5,-161.08 49.5,-161.08 43.5,-161.08 37.5,-155.08 37.5,-149.08 37.5,-149.08 37.5,-136 37.5,-136 37.5,-130 43.5,-124 49.5,-124 49.5,-124 320.85,-124 320.85,-124 326.85,-124 332.85,-130 332.85,-136 332.85,-136 332.85,-149.08 332.85,-149.08 332.85,-155.08 326.85,-161.08 320.85,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="185.18" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sqlx (the main track)</text>
+<text xml:space="preserve" text-anchor="middle" x="185.18" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write every query; checked at compile time</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M597.2,-99.08C597.2,-99.08 414.35,-99.08 414.35,-99.08 408.35,-99.08 402.35,-93.08 402.35,-87.08 402.35,-87.08 402.35,-74 402.35,-74 402.35,-68 408.35,-62 414.35,-62 414.35,-62 597.2,-62 597.2,-62 603.2,-62 609.2,-68 609.2,-74 609.2,-74 609.2,-87.08 609.2,-87.08 609.2,-93.08 603.2,-99.08 597.2,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="505.78" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgreSQL 18</text>
+<text xml:space="preserve" text-anchor="middle" x="505.78" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the same tables and migrations</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M306.24,-123.4C327.63,-119.68 349.68,-115.66 370.35,-111.54 385.27,-108.57 401.07,-105.16 416.38,-101.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="416.67,-104.52 423.86,-100.02 415.44,-99.06 416.67,-104.52"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M357.98,-99.08C357.98,-99.08 12.38,-99.08 12.38,-99.08 6.38,-99.08 0.38,-93.08 0.38,-87.08 0.38,-87.08 0.38,-74 0.38,-74 0.38,-68 6.38,-62 12.38,-62 12.38,-62 357.98,-62 357.98,-62 363.98,-62 369.98,-68 369.98,-74 369.98,-74 369.98,-87.08 369.98,-87.08 369.98,-93.08 363.98,-99.08 357.98,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="185.18" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Diesel + diesel&#45;async</text>
+<text xml:space="preserve" text-anchor="middle" x="185.18" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">typed query DSL over schema.rs; you still build each query</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M370.58,-80.54C378.03,-80.54 385.41,-80.54 392.64,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="392.21,-83.34 400.21,-80.54 392.21,-77.74 392.21,-83.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M358.35,-37.08C358.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 358.35,0 358.35,0 364.35,0 370.35,-6 370.35,-12 370.35,-12 370.35,-25.08 370.35,-25.08 370.35,-31.08 364.35,-37.08 358.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="185.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SeaORM</text>
+<text xml:space="preserve" text-anchor="middle" x="185.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">entities, ActiveModel, find and insert calls; it writes the SQL</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M306.24,-37.68C327.63,-41.4 349.68,-45.42 370.35,-49.54 385.27,-52.51 401.07,-55.92 416.38,-59.36"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="415.44,-62.02 423.86,-61.06 416.67,-56.56 415.44,-62.02"/>
+</g>
+</g>
+</svg>

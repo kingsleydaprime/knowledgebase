@@ -1,0 +1,50 @@
+<svg role="img" width="1078pt" height="135pt"
+ viewBox="0.00 0.00 1078.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Placing an order with Diesel: one async transaction runs a guarded update (decrement only where available and portions_left &gt;= quantity), reads its rows affected, and inserts the order with insert_into; the version that keeps the price from the same statement uses diesel::sql_query with bind parameters and RETURNING price_naira</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 1059.55,-117.08 1059.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M185.1,-99.08C185.1,-99.08 52.5,-99.08 52.5,-99.08 46.5,-99.08 40.5,-93.08 40.5,-87.08 40.5,-87.08 40.5,-74 40.5,-74 40.5,-68 46.5,-62 52.5,-62 52.5,-62 185.1,-62 185.1,-62 191.1,-62 197.1,-68 197.1,-74 197.1,-74 197.1,-87.08 197.1,-87.08 197.1,-93.08 191.1,-99.08 185.1,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">connection.transaction</text>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one async transaction</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M645.2,-68.08C645.2,-68.08 427.1,-68.08 427.1,-68.08 421.1,-68.08 415.1,-62.08 415.1,-56.08 415.1,-56.08 415.1,-43 415.1,-43 415.1,-37 421.1,-31 427.1,-31 427.1,-31 645.2,-31 645.2,-31 651.2,-31 657.2,-37 657.2,-43 657.2,-43 657.2,-56.08 657.2,-56.08 657.2,-62.08 651.2,-68.08 645.2,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="536.15" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">diesel::update(dishes.filter(guard))</text>
+<text xml:space="preserve" text-anchor="middle" x="536.15" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">.set(portions_left = portions_left &#45; qty)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M197.44,-74.75C255.86,-70.38 337.26,-64.31 405.51,-59.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="405.34,-62.04 413.11,-58.65 404.92,-56.45 405.34,-62.04"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1029.55,-99.08C1029.55,-99.08 811.45,-99.08 811.45,-99.08 805.45,-99.08 799.45,-93.08 799.45,-87.08 799.45,-87.08 799.45,-74 799.45,-74 799.45,-68 805.45,-62 811.45,-62 811.45,-62 1029.55,-62 1029.55,-62 1035.55,-62 1041.55,-68 1041.55,-74 1041.55,-74 1041.55,-87.08 1041.55,-87.08 1041.55,-93.08 1035.55,-99.08 1029.55,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="920.5" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">insert_into(orders)</text>
+<text xml:space="preserve" text-anchor="middle" x="920.5" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">.get_result returns the new OrderRow</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M657.6,-59.31C699.61,-62.71 746.93,-66.55 789.67,-70.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="789.29,-72.79 797.49,-70.65 789.74,-67.21 789.29,-72.79"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M1019.05,-37.08C1019.05,-37.08 821.95,-37.08 821.95,-37.08 815.95,-37.08 809.95,-31.08 809.95,-25.08 809.95,-25.08 809.95,-12 809.95,-12 809.95,-6 815.95,0 821.95,0 821.95,0 1019.05,0 1019.05,0 1025.05,0 1031.05,-6 1031.05,-12 1031.05,-12 1031.05,-25.08 1031.05,-25.08 1031.05,-31.08 1025.05,-37.08 1019.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="920.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0 rows affected</text>
+<text xml:space="preserve" text-anchor="middle" x="920.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rollback: 422 not&#45;enough&#45;portions</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M657.6,-39.77C703.07,-36.09 754.74,-31.9 800.11,-28.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="800.13,-31.03 807.88,-27.59 799.68,-25.45 800.13,-31.03"/>
+<text xml:space="preserve" text-anchor="middle" x="728.32" y="-38.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">guard matched nothing</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M225.6,-37.08C225.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 225.6,0 225.6,0 231.6,0 237.6,-6 237.6,-12 237.6,-12 237.6,-25.08 237.6,-25.08 237.6,-31.08 231.6,-37.08 225.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">escape hatch: sql_query + bind</text>
+<text xml:space="preserve" text-anchor="middle" x="118.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">UPDATE ... RETURNING price_naira</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#d97706" stroke-dasharray="5,2" d="M237.99,-27.36C290.24,-31.26 351.84,-35.86 405.36,-39.85"/>
+<polygon fill="#d97706" stroke="#d97706" points="404.87,-42.62 413.06,-40.43 405.29,-37.04 404.87,-42.62"/>
+<text xml:space="preserve" text-anchor="middle" x="326.35" y="-39.43" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">price from the same statement</text>
+</g>
+</g>
+</svg>

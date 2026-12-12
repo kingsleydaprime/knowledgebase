@@ -30,8 +30,16 @@ This subject builds **one production backend** from the first lesson to the last
 - [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|011 — Data with PostgreSQL 1: Tables and Migrations]]: Postgres in a container, `.env`, tables with constraints, and a migration runner.
 - [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|012 — Data with PostgreSQL 2: The Pool and a Real Repository]]: a connection pool, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection.
 - [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|013 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction, and one line in the composition root.
-- [[backend/frameworks/axum/02-the-core-backend/014-transactions-and-isolation-1|014 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot. *Coming soon.*
-- [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|015 — Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]: the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order. *Coming soon.*
+
+**Optional detour: ORMs (013a–013e)** — after 013, in any order; the main track continues at 014 with sqlx.
+- [[backend/frameworks/axum/02-the-core-backend/013a-do-you-need-an-orm|013a — Optional: Do You Need an ORM?]]: sqlx, Diesel or SeaORM — the spectrum, when teams switch, and the hybrid pattern production actually runs.
+- [[backend/frameworks/axum/02-the-core-backend/013b-seaorm-1-the-menu-store|013b — Optional: SeaORM 1: The Menu Store]]: a hand-written entity for tables you already have, SeaORM on its own sqlx pool, and the same `MenuStore` trait made by SeaORM.
+- [[backend/frameworks/axum/02-the-core-backend/013c-seaorm-2-orders-relations-and-raw-sql|013c — Optional: SeaORM 2: Orders, Relations and Raw SQL]]: the last plate in a transaction closure, the `raw_sql!` version that keeps lesson 013's price guarantee, `find_with_related` counted, and who owns migrations now.
+- [[backend/frameworks/axum/02-the-core-backend/013d-diesel-1-the-menu-store|013d — Optional: Diesel 1: The Menu Store]]: `schema.rs` mirroring your migrations, typed queries over it with diesel-async, and the same store in SQL-shaped Rust.
+- [[backend/frameworks/axum/02-the-core-backend/013e-diesel-2-orders-joins-and-raw-sql|013e — Optional: Diesel 2: Orders, Joins and Raw SQL]]: the guarded async `update`, `sql_query` binds that keep lesson 013's guarantee, a typed kitchen join in one query, counted.
+
+- [[backend/frameworks/axum/02-the-core-backend/014-transactions-and-isolation-1|014 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot.
+- [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|015 — Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]: the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order.
 
 ### Part 2: designing the API properly
 - [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|016 — Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]]: the query contract, allow-lists, safe SQL, offset pages and field selection.

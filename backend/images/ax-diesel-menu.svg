@@ -1,0 +1,39 @@
+<svg role="img" width="877pt" height="73pt"
+ viewBox="0.00 0.00 877.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>Diesel at the menu boundary: schema.rs describes the dishes table (every column, created_at included), a DishRow loads the rows Diesel selects, and to_dish drops created_at at the boundary so the domain Dish the service sees is unchanged</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 858.9,-55.08 858.9,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M275.1,-37.08C275.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 275.1,0 275.1,0 281.1,0 287.1,-6 287.1,-12 287.1,-12 287.1,-25.08 287.1,-25.08 287.1,-31.08 281.1,-37.08 275.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="143.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">schema.rs</text>
+<text xml:space="preserve" text-anchor="middle" x="143.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">table! dishes: 7 columns, created_at included</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M486.2,-37.08C486.2,-37.08 331.1,-37.08 331.1,-37.08 325.1,-37.08 319.1,-31.08 319.1,-25.08 319.1,-25.08 319.1,-12 319.1,-12 319.1,-6 325.1,0 331.1,0 331.1,0 486.2,0 486.2,0 492.2,0 498.2,-6 498.2,-12 498.2,-12 498.2,-25.08 498.2,-25.08 498.2,-31.08 492.2,-37.08 486.2,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="408.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DishRow (Queryable)</text>
+<text xml:space="preserve" text-anchor="middle" x="408.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the row Diesel hands back</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M287.65,-18.54C294.86,-18.54 302.02,-18.54 309.05,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="309.03,-21.34 317.03,-18.54 309.03,-15.74 309.03,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M670.3,-37.08C670.3,-37.08 542.2,-37.08 542.2,-37.08 536.2,-37.08 530.2,-31.08 530.2,-25.08 530.2,-25.08 530.2,-12 530.2,-12 530.2,-6 536.2,0 542.2,0 542.2,0 670.3,0 670.3,0 676.3,0 682.3,-6 682.3,-12 682.3,-12 682.3,-25.08 682.3,-25.08 682.3,-31.08 676.3,-37.08 670.3,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="606.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">to_dish(row)</text>
+<text xml:space="preserve" text-anchor="middle" x="606.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">drops created_at here</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M498.58,-18.54C505.89,-18.54 513.26,-18.54 520.54,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="520.18,-21.34 528.18,-18.54 520.18,-15.74 520.18,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M828.9,-37.08C828.9,-37.08 726.3,-37.08 726.3,-37.08 720.3,-37.08 714.3,-31.08 714.3,-25.08 714.3,-25.08 714.3,-12 714.3,-12 714.3,-6 720.3,0 726.3,0 726.3,0 828.9,0 828.9,0 834.9,0 840.9,-6 840.9,-12 840.9,-12 840.9,-25.08 840.9,-25.08 840.9,-31.08 834.9,-37.08 828.9,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="777.6" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">domain Dish</text>
+<text xml:space="preserve" text-anchor="middle" x="777.6" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6 fields, as before</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M682.52,-18.54C689.84,-18.54 697.27,-18.54 704.57,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="704.21,-21.34 712.21,-18.54 704.21,-15.74 704.21,-21.34"/>
+</g>
+</g>
+</svg>

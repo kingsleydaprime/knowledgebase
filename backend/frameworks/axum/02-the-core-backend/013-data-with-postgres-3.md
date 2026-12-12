@@ -421,6 +421,8 @@ Seven with [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input 
 
 Rust has ORMs: **Diesel** (types generated from your schema, queries written in Rust) and **SeaORM** (async, closer to the ORMs of other languages). They're good. Many Rust teams still choose sqlx, for the same reason as Go teams choose plain SQL: the queries that matter most (the guarded `UPDATE`, a careful `JOIN`, a query that must use an index) are the ones an ORM makes harder to see and to write. sqlx gives you most of an ORM's safety, the types checked against the real schema, without hiding the SQL.
 
+The five optional lessons after this one build that argument instead of making it: [[backend/frameworks/axum/02-the-core-backend/013a-do-you-need-an-orm|Optional 013a: Do You Need an ORM?]] through [[backend/frameworks/axum/02-the-core-backend/013e-diesel-2-orders-joins-and-raw-sql|Optional 013e: Diesel 2]] swap SeaORM, then Diesel, behind these same store traits — each forced to face the last plate, and each handing the price guarantee back through its raw-SQL escape hatch. The main track continues at 014 with sqlx either way.
+
 ## The Rust in this lesson
 <!-- bite: d059abd9-3d3c-4135-a74f-a298e3b4af24 -->
 
@@ -546,15 +548,16 @@ Try each one before you open the answer.
 
 Mama Put remembers now. The menu and orders live in PostgreSQL, the compiler checks every query against the real tables, the last plate goes to exactly one customer however many copies of the app are running, and the tests run against real databases of their own.
 
-But `GET /menu` still sends every dish, in one go, filtered in Rust after loading them all. With three dishes, that's fine. With the kitchen's order history, it isn't. Next lesson: pagination, filtering, searching, sorting and field selection, with SQL built safely for each request, and cursors for the kitchen's list of orders.
+But there are bigger races still open — restocks sent as totals, edits that must read before they decide — and `GET /menu` still sends every dish, in one go, filtered in Rust after loading them all. With three dishes, that's fine. With the kitchen's order history, it isn't.
 
-**Next:** [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]]. One list endpoint that filters, sorts and pages in SQL, safely, for any request.
+**Next:** [[backend/frameworks/axum/02-the-core-backend/014-transactions-and-isolation-1|Transactions and Isolation 1: Lost Updates and Consistent Reads]] — restocks sent as changes, rows locked before deciding, and a summary from one snapshot. **Next (optional detour, anytime):** [[backend/frameworks/axum/02-the-core-backend/013a-do-you-need-an-orm|Optional 013a: Do You Need an ORM?]] — SeaORM and Diesel behind these same store traits, before or after Transactions.
 
 ## Related
 <!-- bite: a386159d-8d89-47c3-8872-86f1954dd1aa -->
 
 - [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Previous: Data with PostgreSQL 2: The Pool and a Real Repository]]
-- [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Next: Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]]
+- [[backend/frameworks/axum/02-the-core-backend/014-transactions-and-isolation-1|Next: Transactions and Isolation 1]]
+- [[backend/frameworks/axum/02-the-core-backend/013a-do-you-need-an-orm|Optional: Do You Need an ORM? (013a–013e)]] — SeaORM and Diesel behind these stores
 - [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|The same lesson in net/http]] — pgx, a migration runner by hand, and `BeginFunc`
 - [[databases/index|Databases]] — SQL, indexes and transactions from zero
 - [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] — the store traits this lesson fills in
