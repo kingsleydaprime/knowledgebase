@@ -1,0 +1,57 @@
+<svg role="img" width="1436pt" height="135pt"
+ viewBox="0.00 0.00 1436.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Prisma in NestJS: schema.prisma describes the same dishes and orders tables as migrations 001 and 002, prisma generate builds a typed client, PrismaService (in the global PrismaModule) runs it on your pool, and a Prisma menu repository implements the same MENU_REPOSITORY token, so MenuService and MenuController never notice; one provider line in MenuModule is the whole swap</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 1418,-117.08 1418,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M226.35,-99.08C226.35,-99.08 12,-99.08 12,-99.08 6,-99.08 0,-93.08 0,-87.08 0,-87.08 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 226.35,-62 226.35,-62 232.35,-62 238.35,-68 238.35,-74 238.35,-74 238.35,-87.08 238.35,-87.08 238.35,-93.08 232.35,-99.08 226.35,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="119.17" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prisma/schema.prisma</text>
+<text xml:space="preserve" text-anchor="middle" x="119.17" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">models matching migrations 001/002</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M516.2,-99.08C516.2,-99.08 282.35,-99.08 282.35,-99.08 276.35,-99.08 270.35,-93.08 270.35,-87.08 270.35,-87.08 270.35,-74 270.35,-74 270.35,-68 276.35,-62 282.35,-62 282.35,-62 516.2,-62 516.2,-62 522.2,-62 528.2,-68 528.2,-74 528.2,-74 528.2,-87.08 528.2,-87.08 528.2,-93.08 522.2,-99.08 516.2,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="399.27" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prisma generate</text>
+<text xml:space="preserve" text-anchor="middle" x="399.27" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">builds the client in src/generated/prisma</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M238.92,-80.54C246.08,-80.54 253.32,-80.54 260.55,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="260.19,-83.34 268.19,-80.54 260.19,-77.74 260.19,-83.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M864.55,-99.08C864.55,-99.08 572.2,-99.08 572.2,-99.08 566.2,-99.08 560.2,-93.08 560.2,-87.08 560.2,-87.08 560.2,-74 560.2,-74 560.2,-68 566.2,-62 572.2,-62 572.2,-62 864.55,-62 864.55,-62 870.55,-62 876.55,-68 876.55,-74 876.55,-74 876.55,-87.08 876.55,-87.08 876.55,-93.08 870.55,-99.08 864.55,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="718.38" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PrismaService extends PrismaClient</text>
+<text xml:space="preserve" text-anchor="middle" x="718.38" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PrismaModule is @Global(), pool from lesson 013</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M528.79,-80.54C535.98,-80.54 543.24,-80.54 550.54,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="550.27,-83.34 558.27,-80.54 550.27,-77.74 550.27,-83.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1140.15,-99.08C1140.15,-99.08 920.55,-99.08 920.55,-99.08 914.55,-99.08 908.55,-93.08 908.55,-87.08 908.55,-87.08 908.55,-74 908.55,-74 908.55,-68 914.55,-62 920.55,-62 920.55,-62 1140.15,-62 1140.15,-62 1146.15,-62 1152.15,-68 1152.15,-74 1152.15,-74 1152.15,-87.08 1152.15,-87.08 1152.15,-93.08 1146.15,-99.08 1140.15,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="1030.35" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PrismaMenuRepository (@Injectable)</text>
+<text xml:space="preserve" text-anchor="middle" x="1030.35" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">provides MENU_REPOSITORY</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M877.09,-80.54C884.45,-80.54 891.8,-80.54 899.08,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="898.74,-83.34 906.74,-80.54 898.74,-77.74 898.74,-83.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1388,-68.08C1388,-68.08 1196.15,-68.08 1196.15,-68.08 1190.15,-68.08 1184.15,-62.08 1184.15,-56.08 1184.15,-56.08 1184.15,-43 1184.15,-43 1184.15,-37 1190.15,-31 1196.15,-31 1196.15,-31 1388,-31 1388,-31 1394,-31 1400,-37 1400,-43 1400,-43 1400,-56.08 1400,-56.08 1400,-62.08 1394,-68.08 1388,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="1292.08" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MenuService unchanged</text>
+<text xml:space="preserve" text-anchor="middle" x="1292.08" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">controllers never notice the swap</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M1152.47,-66.08C1159.81,-65.21 1167.2,-64.33 1174.52,-63.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="1174.65,-66.26 1182.26,-62.53 1173.99,-60.7 1174.65,-66.26"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" stroke-dasharray="5,2" d="M1106.02,-37.08C1106.02,-37.08 954.67,-37.08 954.67,-37.08 948.67,-37.08 942.67,-31.08 942.67,-25.08 942.67,-25.08 942.67,-12 942.67,-12 942.67,-6 948.67,0 954.67,0 954.67,0 1106.02,0 1106.02,0 1112.02,0 1118.02,-6 1118.02,-12 1118.02,-12 1118.02,-25.08 1118.02,-25.08 1118.02,-31.08 1112.02,-37.08 1106.02,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="1030.35" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PgMenuRepository</text>
+<text xml:space="preserve" text-anchor="middle" x="1030.35" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stays, kept for comparison</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M1118.56,-28.95C1136.54,-31.1 1155.75,-33.39 1174.58,-35.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="1174.01,-38.39 1182.29,-36.56 1174.68,-32.83 1174.01,-38.39"/>
+</g>
+</g>
+</svg>

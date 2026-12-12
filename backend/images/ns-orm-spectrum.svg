@@ -1,0 +1,46 @@
+<svg role="img" width="1645pt" height="87pt"
+ viewBox="0.00 0.00 1645.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>Four ways to reach Postgres from NestJS: pg, where you write every query and map every row; Kysely, a typed query builder where you still write the queries; Drizzle, a schema in TypeScript with an SQL-shaped builder; and Prisma, where a generated client writes the SQL from your schema</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 1626.9,-68.58 1626.9,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M134.85,-50.58C134.85,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 134.85,0 134.85,0 140.85,0 146.85,-6 146.85,-12 146.85,-12 146.85,-38.58 146.85,-38.58 146.85,-44.58 140.85,-50.58 134.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="73.42" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pg</text>
+<text xml:space="preserve" text-anchor="middle" x="73.42" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write every query</text>
+<text xml:space="preserve" text-anchor="middle" x="73.42" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and map every row</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M601.7,-50.58C601.7,-50.58 457.85,-50.58 457.85,-50.58 451.85,-50.58 445.85,-44.58 445.85,-38.58 445.85,-38.58 445.85,-12 445.85,-12 445.85,-6 451.85,0 457.85,0 457.85,0 601.7,0 601.7,0 607.7,0 613.7,-6 613.7,-12 613.7,-12 613.7,-38.58 613.7,-38.58 613.7,-44.58 607.7,-50.58 601.7,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="529.77" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Kysely</text>
+<text xml:space="preserve" text-anchor="middle" x="529.77" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">typed query builder</text>
+<text xml:space="preserve" text-anchor="middle" x="529.77" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you still write the queries</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M147.42,-25.29C225.88,-25.29 350.8,-25.29 436.13,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="436.04,-28.09 444.04,-25.29 436.04,-22.49 436.04,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="296.35" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">more of the SQL is written for you, less of it you can see</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1076.8,-50.58C1076.8,-50.58 924.7,-50.58 924.7,-50.58 918.7,-50.58 912.7,-44.58 912.7,-38.58 912.7,-38.58 912.7,-12 912.7,-12 912.7,-6 918.7,0 924.7,0 924.7,0 1076.8,0 1076.8,0 1082.8,0 1088.8,-6 1088.8,-12 1088.8,-12 1088.8,-38.58 1088.8,-38.58 1088.8,-44.58 1082.8,-50.58 1076.8,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="1000.75" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Drizzle</text>
+<text xml:space="preserve" text-anchor="middle" x="1000.75" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">schema in TypeScript</text>
+<text xml:space="preserve" text-anchor="middle" x="1000.75" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SQL&#45;shaped query builder</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M614.35,-25.29C695.19,-25.29 817.64,-25.29 902.75,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="902.64,-28.09 910.64,-25.29 902.64,-22.49 902.64,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="763.2" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">more of the SQL is written for you, less of it you can see</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1596.9,-50.58C1596.9,-50.58 1399.8,-50.58 1399.8,-50.58 1393.8,-50.58 1387.8,-44.58 1387.8,-38.58 1387.8,-38.58 1387.8,-12 1387.8,-12 1387.8,-6 1393.8,0 1399.8,0 1399.8,0 1596.9,0 1596.9,0 1602.9,0 1608.9,-6 1608.9,-12 1608.9,-12 1608.9,-38.58 1608.9,-38.58 1608.9,-44.58 1602.9,-50.58 1596.9,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="1498.35" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Prisma</text>
+<text xml:space="preserve" text-anchor="middle" x="1498.35" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">schema.prisma + generated client</text>
+<text xml:space="preserve" text-anchor="middle" x="1498.35" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the client writes the SQL</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M1089.21,-25.29C1169.46,-25.29 1289.02,-25.29 1378.02,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="1377.84,-28.09 1385.84,-25.29 1377.84,-22.49 1377.84,-28.09"/>
+<text xml:space="preserve" text-anchor="middle" x="1238.3" y="-26.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">more of the SQL is written for you, less of it you can see</text>
+</g>
+</g>
+</svg>

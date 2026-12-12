@@ -197,9 +197,11 @@ You have a spectrum, switch/stay signals, and the hybrid picture. The next two o
 
 - [[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]]: the count that decides whether the easy ORM code is fast enough
 - [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]: the hand-written repositories this detour swaps behind their interfaces
-- [[backend/frameworks/nestjs/02-the-core-backend/012-prisma-setup|Prisma Setup in NestJS]]: the same Prisma 7 setup, inside Nest's modules (being folded into this subject's optional track)
+- [[backend/frameworks/nestjs/02-the-core-backend/014b-prisma-1-the-menu-repository|Prisma 1 in NestJS]]: the same Prisma 7 setup, inside Nest's modules, in that subject's optional track after its Postgres arc
 
 ## About this lesson
 <!-- bite: 025ab824-4c60-4b4f-a73e-162c8bbfccbe -->
+
+- **Not run yet:** written on 2026-12-12 without executing code (illustrative snippets only; the Practice audit is the learner's to run). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
 **Level:** Intermediate, optional. Optional lesson 013a in [[backend/frameworks/express/index|Express]], taken after Data with PostgreSQL 3 (013) and before any of 013b–013e; the main track continues at 014 with the `pg` repositories. Written against the `pg` 8 and PostgreSQL 17 setup of lessons 011–013. Library versions for the following lessons — Prisma 7, Drizzle ORM and Kysely current releases — are pinned in their own "About this lesson" sections; check your installed versions against their docs if a name has moved.

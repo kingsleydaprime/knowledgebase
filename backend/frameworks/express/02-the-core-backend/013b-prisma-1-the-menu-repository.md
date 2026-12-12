@@ -44,7 +44,7 @@ npm i @prisma/client @prisma/adapter-pg
 npm i -D prisma
 ```
 
-Prisma 7 changed a few things the older tutorials will miss — the NestJS setup notes in [[backend/frameworks/nestjs/02-the-core-backend/012-prisma-setup|Prisma Setup (NestJS)]] collect them: the connection URL no longer lives in the schema file, and the client is generated into your source tree. We follow the same shape here, minus Nest's modules.
+Prisma 7 changed a few things the older tutorials will miss — the NestJS setup notes in [[backend/frameworks/nestjs/02-the-core-backend/014b-prisma-1-the-menu-repository|Prisma 1 (NestJS)]] collect them: the connection URL no longer lives in the schema file, and the client is generated into your source tree. We follow the same shape here, minus Nest's modules.
 
 Add `src/generated/` to `.gitignore` — it is build output, like `node_modules`.
 
@@ -376,5 +376,7 @@ The menu runs on Prisma; orders still run on the hand-written `pg` transaction f
 
 ## About this lesson
 <!-- bite: 00de615d-d547-42fd-8dc8-8f28de0ea3c5 -->
+
+- **Not run yet:** written on 2026-12-12 without executing the code (Prisma generate, the menu swap walk and the logged SQL are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
 **Level:** Intermediate, optional. Optional lesson 013b in [[backend/frameworks/express/index|Express]], part 1 of 2 on Prisma, taken after Optional 013a. Written against Prisma 7 (`prisma.config.ts`, `@prisma/adapter-pg` over the `pg` 8 pool from lesson 012) and PostgreSQL 17, on the tables from migrations 001/002. The orders repository, the last plate inside a Prisma transaction, and migration ownership are in 013c.

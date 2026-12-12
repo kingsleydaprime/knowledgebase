@@ -1,0 +1,55 @@
+<svg role="img" width="1090pt" height="149pt"
+ viewBox="0.00 0.00 1090.00 149.00" xmlns="http://www.w3.org/2000/svg">
+<title>Drizzle in NestJS: a schema in TypeScript describes the same tables as migrations 001 and 002, drizzle-kit can generate the SQL for it to read before it runs, DrizzleService wraps drizzle(pool) from the lesson 013 pool, and a Drizzle menu repository implements the same MENU_REPOSITORY token, so one provider line in MenuModule is the whole swap</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 130.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-130.83 1071.65,-130.83 1071.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M194.85,-77.83C194.85,-77.83 12,-77.83 12,-77.83 6,-77.83 0,-71.83 0,-65.83 0,-65.83 0,-39.25 0,-39.25 0,-33.25 6,-27.25 12,-27.25 12,-27.25 194.85,-27.25 194.85,-27.25 200.85,-27.25 206.85,-33.25 206.85,-39.25 206.85,-39.25 206.85,-65.83 206.85,-65.83 206.85,-71.83 200.85,-77.83 194.85,-77.83"/>
+<text xml:space="preserve" text-anchor="middle" x="103.42" y="-60.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">src/shared/database/schema.ts</text>
+<text xml:space="preserve" text-anchor="middle" x="103.42" y="-46.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pgTable dishes and orders</text>
+<text xml:space="preserve" text-anchor="middle" x="103.42" y="-33.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the same tables as 001/002</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M473.07,-112.83C473.07,-112.83 331.47,-112.83 331.47,-112.83 325.47,-112.83 319.47,-106.83 319.47,-100.83 319.47,-100.83 319.47,-74.25 319.47,-74.25 319.47,-68.25 325.47,-62.25 331.47,-62.25 331.47,-62.25 473.07,-62.25 473.07,-62.25 479.07,-62.25 485.07,-68.25 485.07,-74.25 485.07,-74.25 485.07,-100.83 485.07,-100.83 485.07,-106.83 479.07,-112.83 473.07,-112.83"/>
+<text xml:space="preserve" text-anchor="middle" x="402.27" y="-95.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">drizzle&#45;kit generate</text>
+<text xml:space="preserve" text-anchor="middle" x="402.27" y="-81.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prints SQL you can read</text>
+<text xml:space="preserve" text-anchor="middle" x="402.27" y="-68.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">before anything runs it</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M207.42,-64.68C240.78,-68.62 277.54,-72.95 310,-76.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="309.26,-79.51 317.53,-77.67 309.91,-73.95 309.26,-79.51"/>
+<text xml:space="preserve" text-anchor="middle" x="241.6" y="-70.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">optional</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M516.2,-37.08C516.2,-37.08 288.35,-37.08 288.35,-37.08 282.35,-37.08 276.35,-31.08 276.35,-25.08 276.35,-25.08 276.35,-12 276.35,-12 276.35,-6 282.35,0 288.35,0 288.35,0 516.2,0 516.2,0 522.2,0 528.2,-6 528.2,-12 528.2,-12 528.2,-25.08 528.2,-25.08 528.2,-31.08 522.2,-37.08 516.2,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="402.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DrizzleService</text>
+<text xml:space="preserve" text-anchor="middle" x="402.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">drizzle(pool), logger on in development</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M207.42,-40.74C226.5,-38.56 246.69,-36.25 266.55,-33.97"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="266.82,-36.76 274.45,-33.07 266.18,-31.19 266.82,-36.76"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M792.8,-71.08C792.8,-71.08 573.2,-71.08 573.2,-71.08 567.2,-71.08 561.2,-65.08 561.2,-59.08 561.2,-59.08 561.2,-46 561.2,-46 561.2,-40 567.2,-34 573.2,-34 573.2,-34 792.8,-34 792.8,-34 798.8,-34 804.8,-40 804.8,-46 804.8,-46 804.8,-59.08 804.8,-59.08 804.8,-65.08 798.8,-71.08 792.8,-71.08"/>
+<text xml:space="preserve" text-anchor="middle" x="683" y="-53.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DrizzleMenuRepository (@Injectable)</text>
+<text xml:space="preserve" text-anchor="middle" x="683" y="-40.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">provides MENU_REPOSITORY</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M485.39,-77.23C506.14,-74.62 528.94,-71.76 551.43,-68.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="551.61,-71.74 559.2,-67.96 550.91,-66.18 551.61,-71.74"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M528.78,-33.85C536.38,-34.78 544.04,-35.71 551.66,-36.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="551.15,-39.4 559.43,-37.59 551.82,-33.84 551.15,-39.4"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1041.65,-71.08C1041.65,-71.08 849.8,-71.08 849.8,-71.08 843.8,-71.08 837.8,-65.08 837.8,-59.08 837.8,-59.08 837.8,-46 837.8,-46 837.8,-40 843.8,-34 849.8,-34 849.8,-34 1041.65,-34 1041.65,-34 1047.65,-34 1053.65,-40 1053.65,-46 1053.65,-46 1053.65,-59.08 1053.65,-59.08 1053.65,-65.08 1047.65,-71.08 1041.65,-71.08"/>
+<text xml:space="preserve" text-anchor="middle" x="945.72" y="-53.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">MenuService unchanged</text>
+<text xml:space="preserve" text-anchor="middle" x="945.72" y="-40.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">controllers never notice the swap</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M805.2,-52.54C812.86,-52.54 820.56,-52.54 828.2,-52.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="827.96,-55.34 835.96,-52.54 827.96,-49.74 827.96,-55.34"/>
+</g>
+</g>
+</svg>

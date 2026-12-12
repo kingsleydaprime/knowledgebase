@@ -1,0 +1,42 @@
+<svg role="img" width="881pt" height="149pt"
+ viewBox="0.00 0.00 881.00 149.00" xmlns="http://www.w3.org/2000/svg">
+<title>Placing an order with Drizzle in NestJS: one transaction runs a guarded UPDATE ... RETURNING that takes the portions and hands back the price in the same statement, then inserts the order; no row back means too late, and the transaction rolls back</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 130.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-130.83 863.3,-130.83 863.3,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M233.1,-77.83C233.1,-77.83 12,-77.83 12,-77.83 6,-77.83 0,-71.83 0,-65.83 0,-65.83 0,-52.75 0,-52.75 0,-46.75 6,-40.75 12,-40.75 12,-40.75 233.1,-40.75 233.1,-40.75 239.1,-40.75 245.1,-46.75 245.1,-52.75 245.1,-52.75 245.1,-65.83 245.1,-65.83 245.1,-71.83 239.1,-77.83 233.1,-77.83"/>
+<text xml:space="preserve" text-anchor="middle" x="122.55" y="-60.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">db.transaction</text>
+<text xml:space="preserve" text-anchor="middle" x="122.55" y="-46.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one transaction: everything or nothing</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M575.7,-84.58C575.7,-84.58 290.1,-84.58 290.1,-84.58 284.1,-84.58 278.1,-78.58 278.1,-72.58 278.1,-72.58 278.1,-46 278.1,-46 278.1,-40 284.1,-34 290.1,-34 290.1,-34 575.7,-34 575.7,-34 581.7,-34 587.7,-40 587.7,-46 587.7,-46 587.7,-72.58 587.7,-72.58 587.7,-78.58 581.7,-84.58 575.7,-84.58"/>
+<text xml:space="preserve" text-anchor="middle" x="432.9" y="-67.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">update dishes set portions_left = portions_left &#45; ?</text>
+<text xml:space="preserve" text-anchor="middle" x="432.9" y="-53.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">where available and portions_left &gt;= ?</text>
+<text xml:space="preserve" text-anchor="middle" x="432.9" y="-40.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">returning price_naira</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M245.42,-59.29C252.96,-59.29 260.61,-59.29 268.28,-59.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="268.15,-62.09 276.15,-59.29 268.15,-56.49 268.15,-62.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M833.3,-112.83C833.3,-112.83 663.95,-112.83 663.95,-112.83 657.95,-112.83 651.95,-106.83 651.95,-100.83 651.95,-100.83 651.95,-87.75 651.95,-87.75 651.95,-81.75 657.95,-75.75 663.95,-75.75 663.95,-75.75 833.3,-75.75 833.3,-75.75 839.3,-75.75 845.3,-81.75 845.3,-87.75 845.3,-87.75 845.3,-100.83 845.3,-100.83 845.3,-106.83 839.3,-112.83 833.3,-112.83"/>
+<text xml:space="preserve" text-anchor="middle" x="748.62" y="-95.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">insert the order</text>
+<text xml:space="preserve" text-anchor="middle" x="748.62" y="-81.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">charged at the returned price</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M588.01,-76.48C606.48,-78.54 625,-80.61 642.56,-82.57"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="641.87,-85.31 650.13,-83.41 642.49,-79.74 641.87,-85.31"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M822.05,-50.58C822.05,-50.58 675.2,-50.58 675.2,-50.58 669.2,-50.58 663.2,-44.58 663.2,-38.58 663.2,-38.58 663.2,-12 663.2,-12 663.2,-6 669.2,0 675.2,0 675.2,0 822.05,0 822.05,0 828.05,0 834.05,-6 834.05,-12 834.05,-12 834.05,-38.58 834.05,-38.58 834.05,-44.58 828.05,-50.58 822.05,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="748.62" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no row back</text>
+<text xml:space="preserve" text-anchor="middle" x="748.62" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">too late: return null,</text>
+<text xml:space="preserve" text-anchor="middle" x="748.62" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the transaction rolls back</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M588.01,-42.59C610.31,-40.17 632.69,-37.75 653.34,-35.51"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="653.55,-38.3 661.2,-34.66 652.94,-32.73 653.55,-38.3"/>
+<text xml:space="preserve" text-anchor="middle" x="619.82" y="-41.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">0 rows</text>
+</g>
+</g>
+</svg>

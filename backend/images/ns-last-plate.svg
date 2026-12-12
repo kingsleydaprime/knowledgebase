@@ -1,0 +1,94 @@
+<svg role="img" width="637pt" height="347pt"
+ viewBox="0.00 0.00 637.00 347.00" xmlns="http://www.w3.org/2000/svg">
+<title>The last plate: when Ada and Bayo both look and then take, both see 1 left and two orders are made for one plate; with one conditional UPDATE, Ada takes it, Bayo waits on the row lock, finds 0 left, updates nothing and gets 422</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 329.07)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-329.07 619,-329.07 619,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#dc2626" points="8,-78.62 8,-302.53 291,-302.53 291,-78.62 8,-78.62"/>
+<text xml:space="preserve" text-anchor="middle" x="149.5" y="-286.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Look, then take (a race)</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#059669" points="299,-8 299,-303.07 593,-303.07 593,-8 299,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="446" y="-286.72" font-family="Helvetica,Arial,sans-serif" font-size="13.00">One conditional UPDATE</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M121.8,-273.03C121.8,-273.03 28.2,-273.03 28.2,-273.03 22.2,-273.03 16.2,-267.03 16.2,-261.03 16.2,-261.03 16.2,-249.03 16.2,-249.03 16.2,-243.03 22.2,-237.03 28.2,-237.03 28.2,-237.03 121.8,-237.03 121.8,-237.03 127.8,-237.03 133.8,-243.03 133.8,-249.03 133.8,-249.03 133.8,-261.03 133.8,-261.03 133.8,-267.03 127.8,-273.03 121.8,-273.03"/>
+<text xml:space="preserve" text-anchor="middle" x="75" y="-249.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada reads: 1 left</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M125.3,-193.24C125.3,-193.24 34.7,-193.24 34.7,-193.24 28.7,-193.24 22.7,-187.24 22.7,-181.24 22.7,-181.24 22.7,-168.16 22.7,-168.16 22.7,-162.16 28.7,-156.16 34.7,-156.16 34.7,-156.16 125.3,-156.16 125.3,-156.16 131.3,-156.16 137.3,-162.16 137.3,-168.16 137.3,-168.16 137.3,-181.24 137.3,-181.24 137.3,-187.24 131.3,-193.24 125.3,-193.24"/>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-175.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada sets 0,</text>
+<text xml:space="preserve" text-anchor="middle" x="80" y="-162.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">writes her order</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M76.11,-236.65C76.74,-226.82 77.54,-214.3 78.25,-203.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="81.03,-203.52 78.74,-195.36 75.44,-203.17 81.03,-203.52"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M270.8,-273.03C270.8,-273.03 171.2,-273.03 171.2,-273.03 165.2,-273.03 159.2,-267.03 159.2,-261.03 159.2,-261.03 159.2,-249.03 159.2,-249.03 159.2,-243.03 165.2,-237.03 171.2,-237.03 171.2,-237.03 270.8,-237.03 270.8,-237.03 276.8,-237.03 282.8,-243.03 282.8,-249.03 282.8,-249.03 282.8,-261.03 282.8,-261.03 282.8,-267.03 276.8,-273.03 270.8,-273.03"/>
+<text xml:space="preserve" text-anchor="middle" x="221" y="-249.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo reads: 1 left</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M264.18,-193.24C264.18,-193.24 175.82,-193.24 175.82,-193.24 169.82,-193.24 163.82,-187.24 163.82,-181.24 163.82,-181.24 163.82,-168.16 163.82,-168.16 163.82,-162.16 169.82,-156.16 175.82,-156.16 175.82,-156.16 264.18,-156.16 264.18,-156.16 270.18,-156.16 276.18,-162.16 276.18,-168.16 276.18,-168.16 276.18,-181.24 276.18,-181.24 276.18,-187.24 270.18,-193.24 264.18,-193.24"/>
+<text xml:space="preserve" text-anchor="middle" x="220" y="-175.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo sets 0,</text>
+<text xml:space="preserve" text-anchor="middle" x="220" y="-162.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">writes his order</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M220.78,-236.65C220.65,-226.82 220.49,-214.3 220.35,-203.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="223.15,-203.33 220.25,-195.37 217.55,-203.4 223.15,-203.33"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M196.8,-122.62C196.8,-122.62 103.2,-122.62 103.2,-122.62 97.2,-122.62 91.2,-116.62 91.2,-110.62 91.2,-110.62 91.2,-98.62 91.2,-98.62 91.2,-92.62 97.2,-86.62 103.2,-86.62 103.2,-86.62 196.8,-86.62 196.8,-86.62 202.8,-86.62 208.8,-92.62 208.8,-98.62 208.8,-98.62 208.8,-110.62 208.8,-110.62 208.8,-116.62 202.8,-122.62 196.8,-122.62"/>
+<text xml:space="preserve" text-anchor="middle" x="150" y="-99.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 orders, 1 plate</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M98.39,-155.81C106.66,-147.78 116.53,-138.18 125.41,-129.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="127.11,-131.79 130.89,-124.21 123.2,-127.78 127.11,-131.79"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M201.61,-155.81C193.34,-147.78 183.47,-138.18 174.59,-129.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="176.8,-127.78 169.11,-124.21 172.89,-131.79 176.8,-127.78"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M572.67,-273.57C572.67,-273.57 319.32,-273.57 319.32,-273.57 313.32,-273.57 307.32,-267.57 307.32,-261.57 307.32,-261.57 307.32,-248.49 307.32,-248.49 307.32,-242.49 313.32,-236.49 319.32,-236.49 319.32,-236.49 572.67,-236.49 572.67,-236.49 578.67,-236.49 584.67,-242.49 584.67,-248.49 584.67,-248.49 584.67,-261.57 584.67,-261.57 584.67,-267.57 578.67,-273.57 572.67,-273.57"/>
+<text xml:space="preserve" text-anchor="middle" x="446" y="-256.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada: UPDATE ... WHERE portions_left &gt;= 1</text>
+<text xml:space="preserve" text-anchor="middle" x="446" y="-242.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 &#45;&gt; 0, row comes back</text>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M466.8,-193.24C466.8,-193.24 331.2,-193.24 331.2,-193.24 325.2,-193.24 319.2,-187.24 319.2,-181.24 319.2,-181.24 319.2,-168.16 319.2,-168.16 319.2,-162.16 325.2,-156.16 331.2,-156.16 331.2,-156.16 466.8,-156.16 466.8,-156.16 472.8,-156.16 478.8,-162.16 478.8,-168.16 478.8,-168.16 478.8,-181.24 478.8,-181.24 478.8,-187.24 472.8,-193.24 466.8,-193.24"/>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-175.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo: same UPDATE</text>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-162.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">waits for Ada&#39;s row lock</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M435.1,-235.86C429.05,-225.78 421.42,-213.06 414.73,-201.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="417.14,-200.49 410.62,-195.07 412.34,-203.37 417.14,-200.49"/>
+<text xml:space="preserve" text-anchor="middle" x="435.81" y="-210.04" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">then</text>
+</g>
+<g id="node9" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M566.42,-192.7C566.42,-192.7 515.58,-192.7 515.58,-192.7 509.57,-192.7 503.57,-186.7 503.57,-180.7 503.57,-180.7 503.57,-168.7 503.57,-168.7 503.57,-162.7 509.57,-156.7 515.58,-156.7 515.58,-156.7 566.42,-156.7 566.42,-156.7 572.42,-156.7 578.42,-162.7 578.42,-168.7 578.42,-168.7 578.42,-180.7 578.42,-180.7 578.42,-186.7 572.42,-192.7 566.42,-192.7"/>
+<text xml:space="preserve" text-anchor="middle" x="541" y="-169.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada: 201</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M468.03,-235.86C481.29,-224.93 498.3,-210.91 512.57,-199.14"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="514.18,-201.44 518.57,-194.19 510.62,-197.12 514.18,-201.44"/>
+</g>
+<g id="node8" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M472.05,-123.16C472.05,-123.16 325.95,-123.16 325.95,-123.16 319.95,-123.16 313.95,-117.16 313.95,-111.16 313.95,-111.16 313.95,-98.08 313.95,-98.08 313.95,-92.08 319.95,-86.08 325.95,-86.08 325.95,-86.08 472.05,-86.08 472.05,-86.08 478.05,-86.08 484.05,-92.08 484.05,-98.08 484.05,-98.08 484.05,-111.16 484.05,-111.16 484.05,-117.16 478.05,-123.16 472.05,-123.16"/>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-105.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">re&#45;checks: 0 &gt;= 1 is false</text>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-92.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no row comes back</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M399,-155.81C399,-148.83 399,-140.67 399,-132.98"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="401.8,-133.14 399,-125.14 396.2,-133.14 401.8,-133.14"/>
+</g>
+<g id="node10" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M467.55,-53.08C467.55,-53.08 330.45,-53.08 330.45,-53.08 324.45,-53.08 318.45,-47.08 318.45,-41.08 318.45,-41.08 318.45,-28 318.45,-28 318.45,-22 324.45,-16 330.45,-16 330.45,-16 467.55,-16 467.55,-16 473.55,-16 479.55,-22 479.55,-28 479.55,-28 479.55,-41.08 479.55,-41.08 479.55,-47.08 473.55,-53.08 467.55,-53.08"/>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-35.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bayo: 422</text>
+<text xml:space="preserve" text-anchor="middle" x="399" y="-22.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">not enough portions left</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" d="M399,-85.73C399,-78.75 399,-70.59 399,-62.9"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="401.8,-63.06 399,-55.06 396.2,-63.06 401.8,-63.06"/>
+</g>
+</g>
+</svg>
