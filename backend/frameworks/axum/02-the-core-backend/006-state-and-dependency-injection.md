@@ -299,7 +299,7 @@ with a new variant at the top of `OrderError`:
 
 Why the time zone, and not just the computer's hour? Because the server might not be in Lagos. Most cloud servers run on **UTC**, an hour behind Lagos. Without it, Mama would open at 8am Lagos time and close at 10pm. Time zones are part of your rules.
 
-(Small Docker images, in [[backend/frameworks/axum/08-production/088-production-config-and-docker-2|Production Config and Docker 2]], don't have time zone rules on them. jiff has a feature that puts a copy inside your program; that lesson switches it on.)
+(Small Docker images, in [[backend/frameworks/axum/08-production/092-production-config-and-docker-2|Production Config and Docker 2]], don't have time zone rules on them. jiff has a feature that puts a copy inside your program; that lesson switches it on.)
 
 ## Seeing the app state
 <!-- bite: 9a4df866-5593-414d-9026-4119a49e14fe -->
@@ -607,7 +607,7 @@ The lock is now hidden inside each memory store, so it's worth one look at wheth
 
 1. **`std::sync::Mutex`, held for a moment, never across an `.await`.** That's what we have. It's right for small, quick changes, and the store's design (the lock never leaves a method) makes misuse impossible.
 2. **`std::sync::RwLock`** lets many readers in at once, but only one writer. Worth it when reads far outnumber writes *and* each read holds the lock for a while. Copying a short `Vec` of dishes doesn't, so a `Mutex` is just as fast here and simpler.
-3. **Not locking at all** is often best. Data that never changes after start-up (settings, the staff key) needs no lock: `Arc` alone shares it. And where one task can own the data and others send it messages (the **actor** pattern), there's nothing to lock. The live kitchen screen in [[backend/frameworks/axum/05-what-real-products-need/048-real-time-1|Real-time Updates 1]] works that way.
+3. **Not locking at all** is often best. Data that never changes after start-up (settings, the staff key) needs no lock: `Arc` alone shares it. And where one task can own the data and others send it messages (the **actor** pattern), there's nothing to lock. The live kitchen screen in [[backend/frameworks/axum/05-what-real-products-need/052-real-time-1|Real-time Updates 1]] works that way.
 
 The rule from [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|Routing and Extractors]] still holds: **never hold a lock across an `.await`.** If you do, every other request that needs the lock waits for the slow thing too, and your server serves one request at a time.
 

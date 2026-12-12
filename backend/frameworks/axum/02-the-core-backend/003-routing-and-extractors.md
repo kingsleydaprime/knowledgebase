@@ -141,7 +141,7 @@ struct Dish {
 1. **`#[derive(Serialize)]`** writes the code that turns a `Dish` into JSON, at compile time, from the field names and types. No reflection at run time, and no chance of a typo in a field name: the code is generated from the struct itself.
 2. **`#[serde(rename_all = "camelCase")]`**: Rust names fields in `snake_case` (`price_naira`); JSON APIs usually use `camelCase` (`priceNaira`). This line converts every field's name. The API's clients never see Rust's naming style.
 3. **`#[derive(Clone)]`** lets us copy a dish with `.clone()`, which we'll need to hand a copy out while the original stays in the menu.
-4. **`i64` for the price.** Whole naira, as a signed 64-bit number. ([[backend/frameworks/axum/03-designing-the-api-properly/017-listing-2|Listing 2]] moves prices to kobo, as the Go and Express subjects do. Money is never a floating-point number.)
+4. **`i64` for the price.** Whole naira, as a signed 64-bit number. ([[backend/frameworks/axum/03-designing-the-api-properly/024-versioning-1|Versioning 1]] moves prices to kobo, as the Go and Express subjects do. Money is never a floating-point number.)
 
 What clients send to add a dish is a **different type** from a dish:
 

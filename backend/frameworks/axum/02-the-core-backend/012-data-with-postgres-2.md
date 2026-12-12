@@ -177,7 +177,7 @@ error: error returned from database: relation "dishes" does not exist
    | |_________^
 ```
 
-It's the database's own error, at the line of the query. That's the deal sqlx offers: **building needs a database.** On your laptop, that's the container. For CI, where there may not be one, `cargo sqlx prepare` saves every query's checked description into a `.sqlx/` folder you commit, and builds use that instead ([[backend/frameworks/axum/08-production/094-ci-and-deployment-1|CI and Deployment 1]] sets it up).
+It's the database's own error, at the line of the query. That's the deal sqlx offers: **building needs a database.** On your laptop, that's the container. For CI, where there may not be one, `cargo sqlx prepare` saves every query's checked description into a `.sqlx/` folder you commit, and builds use that instead ([[backend/frameworks/axum/08-production/098-ci-and-deployment-1|CI and Deployment 1]] sets it up).
 
 Adding, changing and removing:
 
@@ -253,7 +253,7 @@ let sql = format!("SELECT * FROM dishes WHERE name = '{name}'"); // never
 
 Now a customer searches for the name `x' OR '1'='1`. The SQL becomes `... WHERE name = 'x' OR '1'='1'`, which is true for every row. With `'; DROP TABLE orders; --`, worse. The customer's text became part of your program.
 
-With `$1`, that can't happen. The SQL goes to Postgres first, with a hole in it, and the value is sent separately, as data. However many quotes it has, it's only ever compared as a name. `query!` and `query_as!` make it hard to do anything else: the SQL must be a fixed string written in your code, so there's nowhere to paste a customer's text. ([[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]] builds SQL whose shape changes with the request, and still never pastes a value into it.)
+With `$1`, that can't happen. The SQL goes to Postgres first, with a hole in it, and the value is sent separately, as data. However many quotes it has, it's only ever compared as a name. `query!` and `query_as!` make it hard to do anything else: the SQL must be a fixed string written in your code, so there's nowhere to paste a customer's text. ([[backend/frameworks/axum/03-designing-the-api-properly/018-listing-1|Listing 1]] builds SQL whose shape changes with the request, and still never pastes a value into it.)
 
 ## The Rust in this lesson
 <!-- bite: 74c956b8-838d-4391-ab74-4fcb2440fdae -->

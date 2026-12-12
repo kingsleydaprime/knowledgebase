@@ -38,7 +38,7 @@ Part 1 ended with shapes but no thread between them. A missing dish is a proper 
 
 1. **Request ID**: This is a unique label given to each request when it arrives, sent back in the `X-Request-Id` header and written on every log line about it.
 2. **Span**: This is `tracing`'s name for a piece of work with a start and an end, like one request. Fields on a span (the request ID) appear on every log line recorded inside it.
-3. **Envelope**: This is a fixed wrapper around every success, here `{"data": ...}`, so successes and errors are told apart by shape, and there's room to add things later (paging links, in [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]]).
+3. **Envelope**: This is a fixed wrapper around every success, here `{"data": ...}`, so successes and errors are told apart by shape, and there's room to add things later (paging links, in [[backend/frameworks/axum/03-designing-the-api-properly/018-listing-1|Listing 1]]).
 4. **Fallback**: This is the handler a router calls when no route matches.
 
 ## Step 5: request IDs, and `TraceLayer`
@@ -46,7 +46,7 @@ Part 1 ended with shapes but no thread between them. A missing dish is a proper 
 
 Two layers from tower-http handle the ID:
 
-1. **`SetRequestIdLayer::x_request_id(MakeRequestUuid)`**, outermost: if the request has no `X-Request-Id` header, it makes one, a random **UUID**, a 128-bit number written as 36 characters that's unique for all practical purposes, and puts it on the request. If the request already has one (a phone app that makes its own, or another of our services in [[backend/frameworks/axum/07-more-than-one-service/069-calling-services-safely-1|Calling Other Services Safely 1]]), it keeps it, so one ID can follow a request across systems.
+1. **`SetRequestIdLayer::x_request_id(MakeRequestUuid)`**, outermost: if the request has no `X-Request-Id` header, it makes one, a random **UUID**, a 128-bit number written as 36 characters that's unique for all practical purposes, and puts it on the request. If the request already has one (a phone app that makes its own, or another of our services in [[backend/frameworks/axum/07-more-than-one-service/073-calling-services-safely-1|Calling Other Services Safely 1]]), it keeps it, so one ID can follow a request across systems.
 2. **`PropagateRequestIdLayer::x_request_id()`**: copies the ID onto the response's headers, so the client can see it.
 
 And the logger. [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]] wrote `log_requests` by hand; now **`TraceLayer`** takes over. Delete `log_requests` from `src/http/mod.rs`. In `src/lib.rs`:
@@ -158,7 +158,7 @@ async fn list(State(menu): State<MenuService>, Query(params): Query<ListParams>)
 
 and `(StatusCode::CREATED, location, Data(dish))` for the two that create something. `remove` still returns a bare `204 No Content`: no body, so no envelope.
 
-Why bother? Three reasons. A client can tell success from failure by shape, not just status. There's room beside `data` for things that aren't the data: [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]] adds paging links there. And it's the same on every route, so a client's code to unwrap it is written once.
+Why bother? Three reasons. A client can tell success from failure by shape, not just status. There's room beside `data` for things that aren't the data: [[backend/frameworks/axum/03-designing-the-api-properly/018-listing-1|Listing 1]] adds paging links there. And it's the same on every route, so a client's code to unwrap it is written once.
 
 ## Step 8: the whole stack, with `ServiceBuilder`
 <!-- bite: 8e8995ed-304f-4c62-97d6-712fccc79a3e -->
@@ -299,7 +299,7 @@ INFO request{method=GET path="/menu/99" request_id="1f6c2b0e-..."}: tower_http::
 
 Ask the customer for the request ID on their error, search the log for it, and you have the whole story. (All of the above is from a run of this lesson's code.)
 
-One answer changed from [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]]. `PUT /menu/1` with no staff key used to be a 401, because the kitchen guard ran first. Now it's a **405**, with `allow: GET,HEAD,PATCH,DELETE`: `method_not_allowed_fallback` answers before any route's layers run. That tells a stranger which methods exist on the path, and that's fine. The [[backend/frameworks/axum/03-designing-the-api-properly/023-api-docs-1|API Docs]] publish exactly that to everyone. What matters is that `PATCH` and `DELETE` still need the key.
+One answer changed from [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]]. `PUT /menu/1` with no staff key used to be a 401, because the kitchen guard ran first. Now it's a **405**, with `allow: GET,HEAD,PATCH,DELETE`: `method_not_allowed_fallback` answers before any route's layers run. That tells a stranger which methods exist on the path, and that's fine. The [[backend/frameworks/axum/03-designing-the-api-properly/027-api-docs-1|API Docs]] publish exactly that to everyone. What matters is that `PATCH` and `DELETE` still need the key.
 
 ## The Rust in this lesson
 <!-- bite: c5200e92-b28c-4809-9bc3-93429f8b56a3 -->

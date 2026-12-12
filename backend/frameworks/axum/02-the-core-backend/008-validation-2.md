@@ -65,7 +65,7 @@ In `src/lib.rs`, add `DefaultBodyLimit` to the `extract::{...}` import and one l
         .layer(DefaultBodyLimit::max(16 * 1024))
 ```
 
-16 KB: dozens of times our biggest real body, and tiny for the server. A bigger body gets **413 Payload Too Large**, from the `Json` extractor, before any of it is parsed. ([[backend/frameworks/axum/04-who-can-do-what/031-security-2|Security 2]] adds the other kinds of limit: on uploads, and on how many requests one client can send.)
+16 KB: dozens of times our biggest real body, and tiny for the server. A bigger body gets **413 Payload Too Large**, from the `Json` extractor, before any of it is parsed. ([[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]] adds the other kinds of limit: on uploads, and on how many requests one client can send.)
 
 ## Step 6: the path and the query are input too
 <!-- bite: 6d845e17-ca3e-46fc-86f3-47eea4a21691 -->
@@ -83,7 +83,7 @@ Now there are two layers of checks, and it matters which goes where.
 
 **In the service:** anything that needs to know the state of the world. Does dish 7 exist? Is it available? Is the shop open? Is this status change going forwards? These give 404, 409, or **422 Unprocessable Content**.
 
-Should the service *still* check that a price is positive, now the door does? **Yes.** The service will be called from places that don't go through `ValidatedJson`: a background job, [[backend/frameworks/axum/06-other-ways-to-talk/052-graphql-1|the GraphQL API]], [[backend/frameworks/axum/06-other-ways-to-talk/056-mcp-server-1|the MCP server]], a test. "A dish's price is more than ₦0" is Mama's rule, and the service must hold it whoever calls. The door check is there to give HTTP clients a clear, early, field-by-field answer. It's a kindness and a first defence, not the only one.
+Should the service *still* check that a price is positive, now the door does? **Yes.** The service will be called from places that don't go through `ValidatedJson`: a background job, [[backend/frameworks/axum/06-other-ways-to-talk/056-graphql-1|the GraphQL API]], [[backend/frameworks/axum/06-other-ways-to-talk/060-mcp-server-1|the MCP server]], a test. "A dish's price is more than ₦0" is Mama's rule, and the service must hold it whoever calls. The door check is there to give HTTP clients a clear, early, field-by-field answer. It's a kindness and a first defence, not the only one.
 
 And some checks only the service can do even for a request that passed the door. `"   "` (three spaces) has a length of 3, so it passes `length(min = 1)`. The service trims it first and refuses it with `NoName`, a 422. Both checks, each in its place.
 

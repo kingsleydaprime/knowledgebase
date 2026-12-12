@@ -277,7 +277,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 (the rest of `main` is as before; `sample_dishes` is gone, replaced by `seed.sql`).
 
 1. **`dotenvy::dotenv().ok()`** loads `.env` if there is one. `.ok()` throws away the error, because "no `.env` file" is normal in production.
-2. **`sqlx::migrate!()`** copies every file in `migrations/` **into the program**, at compile time. `.run(&pool)` runs any that haven't run on this database. So the program can never be started against a database that's missing a table it needs. ([[backend/frameworks/axum/08-production/094-ci-and-deployment-1|CI and Deployment 1]] moves this to a separate step of the deploy, so two copies starting at once don't race.)
+2. **`sqlx::migrate!()`** copies every file in `migrations/` **into the program**, at compile time. `.run(&pool)` runs any that haven't run on this database. So the program can never be started against a database that's missing a table it needs. ([[backend/frameworks/axum/08-production/098-ci-and-deployment-1|CI and Deployment 1]] moves this to a separate step of the deploy, so two copies starting at once don't race.)
 3. **Two lines changed in the wiring**, exactly as [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] promised: `PgMenuStore` and `PgOrderStore` instead of the memory stores. Nothing above the stores knew.
 
 ## Step 8: trying the last plate
@@ -536,7 +536,7 @@ Try each one before you open the answer.
 <!-- bite: 46d60e5c-80a8-4c0e-98e2-7c7807d8d720 -->
 
 1. Add a migration, `0003_dish_description.sql`, adding an optional `description text` column. Run it, then try to build: which queries does the compiler now want you to change, and why only those?
-2. Make `GET /menu?available=true` filter in SQL instead of in Rust. ([[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]] does this properly; try it yourself first.)
+2. Make `GET /menu?available=true` filter in SQL instead of in Rust. ([[backend/frameworks/axum/03-designing-the-api-properly/018-listing-1|Listing 1]] does this properly; try it yourself first.)
 3. Write a `#[sqlx::test]` for `MenuService::remove`: a dish with an order gives `HasOrders`, one without is removed.
 4. Set `max_connections(1)` in `db::connect`, start the server, and fire twenty orders at once with a `for` loop of `curl ... &`. They all still get an answer. Why, and what would that feel like for customers at lunchtime? (The tests don't use `db::connect`; `#[sqlx::test]` makes its own pool.)
 5. Make `PATCH /menu/{id}` with `{"portionsLeft": -1}` get past the door (remove the `validate` rule for a moment) and see what Postgres's `CHECK` does. What does the client get, and is that the right answer?

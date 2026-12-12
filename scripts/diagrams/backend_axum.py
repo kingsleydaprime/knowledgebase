@@ -683,6 +683,22 @@ def escape_like(text):
     return text.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
 
 
+def filter_words():
+    # Listing 1's steps 1-3: the query string in the API's own words, checked all at once.
+    checked = {'available': True, 'max_price_kobo_naira': 2000, 'q': 'egusi'}
+    assert checked['max_price_kobo_naira'] == 2000 and checked['q'] == 'egusi'
+    assert 'maxprice' not in {'limit', 'offset', 'available', 'special', 'minPrice', 'maxPrice', 'q', 'sort', 'fields'}
+    assert 1 <= 20 <= 100                       # limit default 20, maximum 100
+    graph('filter-words', 'A menu query in the API\'s own words — available=true, maxPrice=2000, q=egusi, '
+          'sort=-priceNaira — checked all at once by ValidatedQuery before any SQL exists: unknown names like '
+          'maxprice are refused (deny_unknown_fields), limit defaults to 20 and stops at 100, and the checked '
+          'result is a DishFilter of typed values, still knowing nothing about column names', f'''
+      qs [label="GET /menu?available=true&maxPrice=2000&q=egusi&sort=-priceNaira", fillcolor="{FILL['client']}"];
+      door [label="ValidatedQuery (the door)\\nunknown names refused, every mistake in one answer"];
+      filt [label="DishFilter: available, maxPrice 2000, q\\ntyped values, no SQL yet", fillcolor="{FILL['ok']}"];
+      qs -> door -> filt;''', rankdir='TB')
+
+
 def listing_menu():
     assert escape_like('50%_off') == '50\\%\\_off'
     sql = ('SELECT id, name, price_naira, available, special, portions_left FROM dishes '
@@ -963,6 +979,7 @@ if __name__ == '__main__':
     snapshot_model()
     write_skew()
     deadlock_pic()
+    filter_words()
     listing_menu()
     cursor_skip()
     kitchen_plan()

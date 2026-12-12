@@ -44,7 +44,7 @@ cargo add thiserror
 
 Everything is in `main.rs`: the dish types, the menu behind `Arc<Mutex<>>`, six handlers, three middleware and `main`. That's well over two hundred lines. Orders come in this lesson too, and they would double it.
 
-And there's no line between HTTP and Mama's rules. `add_dish` takes a dish with a price of ₦0 and stores it happily, because there's nowhere obvious for a rule to live. If there were, it would end up inside a handler, and the background jobs in [[backend/frameworks/axum/05-what-real-products-need/039-background-jobs-1|Background Jobs 1]], which have no HTTP request, couldn't use it.
+And there's no line between HTTP and Mama's rules. `add_dish` takes a dish with a price of ₦0 and stores it happily, because there's nowhere obvious for a rule to live. If there were, it would end up inside a handler, and the background jobs in [[backend/frameworks/axum/05-what-real-products-need/043-background-jobs-1|Background Jobs 1]], which have no HTTP request, couldn't use it.
 
 ## Think of it like this
 <!-- bite: b8a7ee75-3df1-4af6-bcb8-86f546152d22 -->
@@ -128,8 +128,8 @@ That's all it takes. Cargo sees `src/lib.rs` and builds a library crate called `
 
 Why bother? Three reasons, and each comes up later:
 
-1. **Tests.** The tests in [[backend/frameworks/axum/04-who-can-do-what/034-testing-1|Testing 1]] live in their own crate, under `tests/`, and they need to build the whole app without starting a server. They can call `mama_put::app(...)` only if it's in a library. A binary crate can't be used by anything.
-2. **More programs.** [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]] adds a program that runs database migrations, and [[backend/frameworks/axum/07-more-than-one-service/063-splitting-out-a-microservice-1|Splitting Out a Microservice 1]] a second service. Each is a small file under `src/bin/`, using the same library.
+1. **Tests.** The tests in [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]] live in their own crate, under `tests/`, and they need to build the whole app without starting a server. They can call `mama_put::app(...)` only if it's in a library. A binary crate can't be used by anything.
+2. **More programs.** [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]] adds a program that runs database migrations, and [[backend/frameworks/axum/07-more-than-one-service/067-splitting-out-a-microservice-1|Splitting Out a Microservice 1]] a second service. Each is a small file under `src/bin/`, using the same library.
 3. **`main.rs` only sees `pub`.** The program is outside the library's wall, so it can only use what the library made public. That keeps you honest about what's really the library's front door.
 
 ## Step 2: modules, and how Rust finds them
@@ -220,7 +220,7 @@ pub struct DishChanges {
 
 1. **`pub` on the struct, and `pub` on each field.** In Rust, a struct's fields are private even when the struct is public. `pub struct Dish` lets other modules *name* a `Dish`; `pub id` lets them read its `id`. These are plain data, read by the store, the service and the orders feature, so every field is `pub`.
 2. **`yes` has no `pub`.** Only serde, inside this file, calls it.
-3. **`Debug` and `PartialEq`** are new: `Debug` lets you print a value with `{:?}`, and `PartialEq` lets you compare two with `==`. The tests in [[backend/frameworks/axum/04-who-can-do-what/034-testing-1|Testing 1]] need both.
+3. **`Debug` and `PartialEq`** are new: `Debug` lets you print a value with `{:?}`, and `PartialEq` lets you compare two with `==`. The tests in [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]] need both.
 
 ## Step 4: the store
 <!-- bite: 82edb638-402c-48f0-bced-4001c6664cd7 -->
@@ -399,7 +399,7 @@ impl MenuService {
 }
 ```
 
-Read through it and look for anything about HTTP. There's none: no `StatusCode`, no `Json`, no extractors. The service takes plain Rust values and returns plain Rust values and errors. A background job, a test, or the GraphQL API in [[backend/frameworks/axum/06-other-ways-to-talk/052-graphql-1|GraphQL 1]] can call `MenuService::add`, and "a dish needs a price" holds for all of them.
+Read through it and look for anything about HTTP. There's none: no `StatusCode`, no `Json`, no extractors. The service takes plain Rust values and returns plain Rust values and errors. A background job, a test, or the GraphQL API in [[backend/frameworks/axum/06-other-ways-to-talk/056-graphql-1|GraphQL 1]] can call `MenuService::add`, and "a dish needs a price" holds for all of them.
 
 ### The error enum
 
@@ -807,7 +807,7 @@ Anyone may place an order and look one up. Only the kitchen moves an order to "r
 
 **409 Conflict** is for "your request is fine, but it clashes with how things are right now": the dish is sold out, or the order has already moved past that status. Try again later, or with something else, and it may work. A 422 means the request itself is wrong and will never work as sent.
 
-(Anyone who guesses an order number can look it up. That's fine for now; [[backend/frameworks/axum/04-who-can-do-what/029-authorization-2|Authorization 2]] makes orders belong to the customer who placed them.)
+(Anyone who guesses an order number can look it up. That's fine for now; [[backend/frameworks/axum/04-who-can-do-what/033-authorization-2|Authorization 2]] makes orders belong to the customer who placed them.)
 
 ## Step 9: what every feature shares
 <!-- bite: 14acb18d-3d22-40fd-8bc0-a7fc81a8e6f4 -->

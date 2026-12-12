@@ -2,9 +2,9 @@
 id: 9d49bdb3-1b69-42f7-a486-bc3973bc04bb
 ---
 
-# Transactions and Isolation 1: Lost Updates and Consistent Reads
+# Transactions and Isolation 1: Lost Updates and Row Locks
 
-The last plate now goes to exactly one customer. But that was one race, on one row, fixed with one `UPDATE`. What happens when two staff restock the same pot, or the kitchen reads two numbers that should agree?
+The last plate now goes to exactly one customer. But that was one race, on one row, fixed with one `UPDATE`. What happens when two staff restock the same pot at the same moment, or two customers edit the same pending order?
 
 ## Before you start
 <!-- bite: 8d99d48d-d365-498a-8d9a-667cb8205d6b -->
@@ -15,14 +15,13 @@ After this lesson you will be able to:
 
 1. Spot a lost update, and fix it with an update that works from the current value.
 2. Lock a row with `SELECT ... FOR UPDATE` when the code must read it before deciding.
-3. Read several numbers from one consistent snapshot with Repeatable Read.
 
 ## What isolation is
 <!-- bite: b665b1ba-7283-45f0-a61c-5937cd9ac4bf -->
 
 **Isolation is how much one transaction is allowed to see of the others running at the same time. Postgres lets you choose a level per transaction: Read Committed (the default), Repeatable Read, or Serializable. The higher the level, the more it behaves as if each transaction ran alone, and the more often Postgres has to refuse one and ask you to try again.** A transaction makes its own changes all-or-nothing ([[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]). Isolation is about everyone else's changes, arriving in the middle of yours.
 
-This is part 1 of 2. Here we fix two races that Read Committed allows — a lost restock and a double-edited order — and give the kitchen a summary whose numbers agree. Part 2 meets a rule no single row can protect, and Serializable.
+This is part 1 of 4. Here we fix two races that Read Committed allows — a lost restock and a double-edited order. [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|Transactions and Isolation 2]] gives the kitchen a summary whose numbers agree, and parts 3–4 meet a rule no single row can protect, and Serializable.
 
 ## Where we stopped
 <!-- bite: 18b06209-8987-4430-9892-165ab4071fa3 -->
@@ -45,9 +44,8 @@ The fix is to stop writing the answer and start writing the change: "add 10", "a
 
 1. **Isolation level**: This is the setting that decides what a transaction sees of other transactions' committed changes while it runs.
 2. **Read Committed**: This is Postgres's default level. Each statement sees everything committed before that statement started, so two statements in one transaction can see different data.
-3. **Repeatable Read**: This is the level where the whole transaction sees one **snapshot**: the database as it was when the transaction's first statement ran.
-4. **Lost update**: This is when two transactions read the same value, each computes a new one, and the second write silently replaces the first.
-5. **Row lock**: This is a mark Postgres puts on a row being changed (or read with `FOR UPDATE`). Another transaction that wants to change or lock the same row waits until the first commits or rolls back.
+3. **Lost update**: This is when two transactions read the same value, each computes a new one, and the second write silently replaces the first.
+4. **Row lock**: This is a mark Postgres puts on a row being changed (or read with `FOR UPDATE`). Another transaction that wants to change or lock the same row waits until the first commits or rolls back.
 
 ## Step 1: the lost restock
 <!-- bite: f8c72291-223c-4f11-b7d5-460b281a7cae -->
@@ -109,7 +107,7 @@ fn not_zero(value: &i32) -> Result<(), ValidationError> {
 }
 ```
 
-`#[validate(custom(function = "not_zero"))]` is the same door from [[backend/frameworks/axum/03-designing-the-api-properly/016-listing-1|Listing 1]]'s `known_sort`, on a number this time: our own rule, reported with the others in the one 400.
+`#[validate(custom(function = "not_zero"))]` is the same door from [[backend/frameworks/axum/03-designing-the-api-properly/018-listing-1|Listing 1]]'s `known_sort`, on a number this time: our own rule, reported with the others in the one 400.
 
 The service, in `src/menu/service.rs`, turns the two PostgreSQL answers into Mama Put answers. A correction that would take the pot below zero is refused by the `CHECK (portions_left >= 0)` from [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]], so `StoreError` first learns to recognise that refusal, in `src/db.rs`:
 
@@ -264,174 +262,47 @@ Two edits of one order, at the same moment, without and with `FOR UPDATE`.
 
 ![An order for 2 plates is edited to 3 and to 4 at the same moment: without a lock both read 2, take 1 and 2 portions, 3 in all, while the order ends at 4 plates, which needed only 2 more; with FOR UPDATE the second edit waits, reads 3, takes 1 more, so 2 portions are taken in all and the books match](../../../images/ax-order-edit-lock.svg)
 
-## Step 3: a summary whose numbers agree
-<!-- bite: edea249d-b281-46cb-baf7-79802ef2d4e5 -->
-
-The kitchen wants one screen at the start of each shift: how many orders are waiting, how many plates that is, and today's takings. `GET /orders/summary`, behind the staff key, needs three queries:
-
-```sql
-SELECT count(*)::int AS orders, coalesce(sum(quantity), 0)::int AS plates
-  FROM orders WHERE status = 'pending';
-
-SELECT coalesce(sum(total_naira), 0)::int AS takings
-  FROM orders WHERE created_at >= date_trunc('day', now() AT TIME ZONE 'Africa/Lagos') AT TIME ZONE 'Africa/Lagos';
-
-SELECT name, portions_left FROM dishes WHERE available ORDER BY name;
-```
-
-At Read Committed each statement gets its own fresh view. If an order is placed between the first and the second query, the screen shows "12 orders waiting" next to takings that already include a 13th, and a pot that's already one plate lower. Each number was true; together they never were.
-
-At **Repeatable Read**, all three see the snapshot taken at the first query. In Rust the level is chosen when the transaction begins, so `src/db.rs` grows one small helper beside `connect`:
-
-```rust
-/// The isolation levels this codebase chooses between. Nothing else is ever
-/// put into a BEGIN statement, and no request gets to choose.
-#[derive(Clone, Copy)]
-pub enum Isolation {
-    ReadCommitted,
-    RepeatableRead,
-    Serializable,
-}
-
-/// Begins a transaction at one of our levels, optionally read-only.
-pub async fn begin_at(
-    pool: &PgPool,
-    isolation: Isolation,
-    read_only: bool,
-) -> Result<sqlx::Transaction<'_, sqlx::Postgres>, StoreError> {
-    let level = match isolation {
-        Isolation::ReadCommitted => "READ COMMITTED",
-        Isolation::RepeatableRead => "REPEATABLE READ",
-        Isolation::Serializable => "SERIALIZABLE",
-    };
-    let begin = format!(
-        "BEGIN ISOLATION LEVEL {level}{}",
-        if read_only { " READ ONLY" } else { "" }
-    );
-    Ok(pool.begin_with(&begin).await?)
-}
-```
-
-`pool.begin_with(...)` begins with our statement instead of a plain `BEGIN`. The level text only ever comes from that `match` — three fixed spellings written in our code, the same reason `DishField::column()` is safe in Listing 1. Never let a request choose it.
-
-The store method, in `PgOrderStore`, with its answer type in `src/orders/model.rs`:
-
-```rust
-/// The kitchen's start-of-shift numbers, from one snapshot.
-#[derive(Clone, Debug, PartialEq)]
-pub struct KitchenSummary {
-    pub waiting_orders: i64,
-    pub waiting_plates: i64,
-    pub takings_today_naira: i64,
-    pub dishes: Vec<DishSummary>,
-}
-
-#[derive(Clone, Debug, PartialEq, sqlx::FromRow)]
-pub struct DishSummary {
-    pub name: String,
-    pub portions_left: i32,
-}
-```
-
-```rust
-    async fn summary(&self) -> Result<KitchenSummary, StoreError> {
-        let mut tx = db::begin_at(&self.pool, db::Isolation::RepeatableRead, true).await?;
-
-        #[derive(sqlx::FromRow)]
-        struct Waiting { orders: i64, plates: i64 }
-        let waiting = sqlx::query_as!(
-            Waiting,
-            "SELECT count(*)::bigint AS orders,
-                    coalesce(sum(quantity), 0)::bigint AS plates
-               FROM orders WHERE status = 'pending'"
-        )
-        .fetch_one(&mut *tx)
-        .await?;
-
-        #[derive(sqlx::FromRow)]
-        struct Takings { takings: i64 }
-        let takings = sqlx::query_as!(
-            Takings,
-            "SELECT coalesce(sum(total_naira), 0)::bigint AS takings
-               FROM orders
-              WHERE created_at >= date_trunc('day', now() AT TIME ZONE 'Africa/Lagos') AT TIME ZONE 'Africa/Lagos'"
-        )
-        .fetch_one(&mut *tx)
-        .await?;
-
-        let dishes = sqlx::query_as!(
-            DishSummary,
-            "SELECT name, portions_left FROM dishes WHERE available ORDER BY name"
-        )
-        .fetch_all(&mut *tx)
-        .await?;
-
-        tx.commit().await?;
-        Ok(KitchenSummary {
-            waiting_orders: waiting.orders,
-            waiting_plates: waiting.plates,
-            takings_today_naira: takings.takings,
-            dishes,
-        })
-    }
-```
-
-`READ ONLY` makes Postgres refuse any write in the transaction, which documents the intent and catches a mistake. And a read-only Repeatable Read transaction is never refused: only transactions that *write* can hit the "could not serialize" error that part 2 deals with.
-
-The route joins the kitchen router. One naming moment first: `GET /orders/summary` sits beside `GET /orders/{id}`, and the exact path wins over the capture — the same precedence as `/menu/specials` in Routing and Extractors — so "summary" is never read as an order id.
-
-## Seeing one snapshot
-<!-- bite: 4bf0310e-4b60-415d-bf68-3d6b84d75c76 -->
-
-The same three queries, with order 13 committed after the first one.
-
-![The summary's three queries with order 13 committed after the first one: at Read Committed the first says 12 orders waiting, the second's takings include order 13, and the third shows the pot one plate lower, so the numbers disagree; at Repeatable Read all three see the snapshot from the first query, and order 13 appears in the next summary](../../../images/ax-snapshot.svg)
-
 ## The Rust in this lesson
-<!-- bite: d7022a04-e11d-42ca-ad33-3f8c613897ef -->
+<!-- bite: c95c6ac8-8d1f-45fa-b849-bc5e9adedcc2 -->
 
 1. **`#[validate(custom(function = "not_zero"))]` on an `i32`**: a hand-written rule beside the built-in range, reported in the same 400.
-2. **`match` into a fixed `&str`, then `begin_with(&begin)`**: an enum becomes SQL text only through spellings written in our code — the `DishField::column()` pattern, for transaction levels.
-3. **An outcome enum (`ChangeOutcome`) returned from a store**: the store reports everything it decided under the lock; the service alone turns outcomes into errors.
-4. **`let Some(order) = order else { return ... }` inside a transaction**: every early return drops `tx`, so rollback stays the thing you cannot forget.
-5. **`#[derive(sqlx::FromRow)]` for one-query structs**: `Waiting`, `Takings` — named answers instead of tuples, checked by `query_as!` like everything else.
+2. **An outcome enum (`ChangeOutcome`) returned from a store**: the store reports everything it decided under the lock; the service alone turns outcomes into errors.
+3. **`let Some(order) = order else { return ... }` inside a transaction**: every early return drops `tx`, so rollback stays the thing you cannot forget.
 
 ## Your project so far
-<!-- bite: dfab41e9-fd90-43ce-94af-692b4b4c5e33 -->
+<!-- bite: 955c3263-eb19-4fb4-a81a-017ae6f6113a -->
 
 ```text
 mama-put/
 └── src/
-    ├── db.rs               ← + Isolation, begin_at (level from a match, optional READ ONLY);
-    │                          StoreError::is_check_violation
+    ├── db.rs               ← + StoreError::is_check_violation
     ├── menu/
     │   ├── store.rs        ← + restock(id, add): portions_left = portions_left + $2
     │   ├── service.rs      ← + restock; BadCorrection on a CHECK refusal
-    │   ├── handlers.rs     ← RestockBody (range + not_zero); BadCorrection → 422 not-enough-portions
+    │   ├── handlers.rs     ← RestockBody (range + not_zero); BadCorrection → 422
     │   └── mod.rs          ← POST /menu/{id}/restock (kitchen)
     └── orders/
-        ├── model.rs        ← + ChangeOutcome, KitchenSummary, DishSummary
-        ├── store.rs        ← + change_quantity (FOR UPDATE); + summary at Repeatable Read
-        ├── service.rs      ← + change (404/409/422 by outcome); + summary
-        ├── handlers.rs     ← ChangeQuantityBody; NotPending → 409 order-not-pending; GET /orders/summary (kitchen)
-        └── (routes)        ← PATCH /orders/{id} beside POST; summary beside the kitchen list
+        ├── model.rs        ← + ChangeOutcome
+        ├── store.rs        ← + change_quantity (SELECT ... FOR UPDATE)
+        ├── service.rs      ← + change (404/409/422 by outcome)
+        └── handlers.rs     ← ChangeQuantityBody; NotPending → 409 order-not-pending
 ```
 
-Only the changed files are shown.
+Only the changed files are shown. (`begin_at` and the summary are in [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|Transactions and Isolation 2]].)
 
 ## Common mistakes
-<!-- bite: 3544e723-f2e8-417f-9300-2da841e8b21f -->
+<!-- bite: fc2c0256-5347-4880-862a-dd04b20c8a02 -->
 
 1. **Sending totals for things that are changed by adding.** Two clients, one lost. Send the change and add it in SQL.
 2. **Reading, deciding, then writing without a lock.** Another transaction changes the row in between. `SELECT ... FOR UPDATE`, inside a transaction.
 3. **Taking a lock outside a transaction.** Without `BEGIN`, the lock ends with its own statement and protects nothing.
-4. **Reading related numbers in separate statements at Read Committed.** Each is true; together they may not be. Use one Repeatable Read, read-only transaction.
-5. **Putting a request's text into `BEGIN ISOLATION LEVEL ...`.** Only ever one of our three fixed levels, chosen by code through the `match`.
+
+(Reading related numbers at Read Committed until they disagree, and putting request text into `BEGIN ISOLATION LEVEL ...`, are [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|Transactions and Isolation 2]]'s mistakes.)
 
 ## Check your understanding
-<!-- bite: f8d722b3-f7ce-41b5-ac9c-9ce281b05a62 -->
+<!-- bite: a54038e5-54d4-4c1b-8400-1fbba1013178 -->
 
-Try each one before you open the answer.
+Try each one before you open the answer. (The snapshot questions are [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|Transactions and Isolation 2]]'s quiz now.)
 
 1. <!-- q: open id="889f7663" -->
    Jollof has 3 portions. Tunde's tablet sends `{"portionsLeft": 13}` and Kemi's sends `{"portionsLeft": 8}`, both worked out from 3. How many portions does the database show, and how many are really in the pot?
@@ -479,51 +350,33 @@ Try each one before you open the answer.
 
    </details>
 
-5. <!-- q: gap id="3861f548" answers="Repeatable Read|repeatable read|REPEATABLE READ" -->
-   For the kitchen summary, all three queries should see one snapshot of the database. The isolation level that gives that is ___.
-
-   <details><summary>Answer</summary>
-
-   Repeatable Read. Every statement in the transaction sees the database as it was at the transaction's first query.
-
-   </details>
-
-6. <!-- q: open id="bd004edd" -->
-   The summary runs at Repeatable Read and `READ ONLY`. Can Postgres refuse it with a "could not serialize" error? Why or why not?
-
-   <details><summary>Answer</summary>
-
-   No. That error is for transactions that write something conflicting with another transaction's writes. A read-only transaction only reads its snapshot, so there's nothing to conflict, and it always succeeds.
-
-   </details>
-
 ## Practice
-<!-- bite: 34b9a0b0-5c22-4859-8016-2c2506ba6152 -->
+<!-- bite: 717067a8-bb93-4c67-b108-edebe23f3411 -->
 
 1. Add `POST /menu/{id}/restock`, and change the kitchen tablet's instructions to use it. Keep `PATCH` for name, price and availability.
-2. Add `PATCH /orders/{id}` with `change_quantity`, and the summary route at Repeatable Read.
-3. Run the lost-restock race by hand: two `curl` restocks of `+10` and `+5` started together with `&`, ten times. Then the same with two `PATCH` totals of `13` and `8`.
+2. Run the lost-restock race by hand: two `curl` restocks of `+10` and `+5` started together with `&`, ten times. Then the same with two `PATCH` totals of `13` and `8`.
 
 **Done when** ten runs of the two restocks always add exactly 15 portions; two parallel edits of one order (to 3 and to 4) leave the pot matching the final quantity; and editing an order the kitchen has marked ready gets `409 order-not-pending`.
 
 ## Before moving on
-<!-- bite: 1c7520c6-3c55-4daf-b3b2-a3e7b56a84bb -->
+<!-- bite: ae8c8863-5c56-42b1-b036-89cb5d3b6508 -->
 
-Mama Put no longer loses restocks or miscounts edited orders, and the kitchen's summary shows numbers that were all true at the same moment.
+Mama Put no longer loses restocks or miscounts edited orders: totals became changes added in SQL, and edits that must read before deciding now lock the row inside their transaction.
 
-Every fix so far locked a row that already existed. But Mama has a new rule: the kitchen can only have 30 plates waiting at once. "Is there room?" is a question about many orders, including ones that don't exist yet. There's no single row to lock.
+But the kitchen still reads its numbers for the day in separate statements, each seeing a different moment.
 
-**Next:** [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]. A rule across many rows, Serializable with a retry, and two transactions waiting for each other forever.
+**Next:** [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|Transactions and Isolation 2: A Summary Whose Numbers Agree]]. One snapshot for all three numbers, at Repeatable Read.
 
 ## Related
-<!-- bite: 7947e4d8-272b-445f-9c2f-fb28c58f3a68 -->
+<!-- bite: 8f5db62a-95c8-4313-b16a-a98a613e8c93 -->
 
 - [[backend/05-database-internals/09-isolation-levels-1/index|Isolation Levels 1]]: Read Committed and Repeatable Read, stepped through on two connections
 - [[backend/05-database-internals/08-transactions-2/index|Transactions 2]]: atomic updates and `FOR UPDATE`, in any framework
 - [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Previous: Data with PostgreSQL 3]]
 
 ## About this lesson
-<!-- bite: 7cb9a42c-4919-4384-b516-6de0213ab6aa -->
+<!-- bite: f9f2dc56-6c56-475a-97ad-16c1d872b5d5 -->
 
 - **Not run yet:** written on 2026-12-12 without executing code. Listed with the live checks for this batch; follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line.
-- **Level:** Intermediate. Lesson 14, part 1 of 2 on transactions and isolation, in [[backend/frameworks/axum/index|Axum]]. Covers isolation levels, lost updates from client-side arithmetic and the relative `UPDATE` that fixes them, `SELECT ... FOR UPDATE` for read-decide-write inside a transaction, editing a pending order safely, and a read-only Repeatable Read snapshot for a summary — `begin_at` choosing the level from an enum in `db.rs`, never from a request. The optional ORM detour (013a–013e) sits before this lesson and returns to these sqlx stores. Written against sqlx 0.9 and PostgreSQL 18.
+- **Level:** Intermediate. Lesson 14, part 1 of 4 on transactions and isolation, in [[backend/frameworks/axum/index|Axum]]. Covers lost updates from client-side arithmetic and the relative `UPDATE` that fixes them, and `SELECT ... FOR UPDATE` for read-decide-write inside a transaction, editing a pending order safely with a `ChangeOutcome`. The read-only Repeatable Read snapshot is in [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|Transactions and Isolation 2]]; the optional ORM detour (013a–013e) sits before this lesson and returns to these sqlx stores. Written against sqlx 0.9 and PostgreSQL 18.
+- **Written:** split on 2026-12-12 (his call, over the ~3,300-word rule): step 3 moved to [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-2|Transactions and Isolation 2]], and later lessons renumbered; brought to the standard with its batch the same day.
