@@ -4,23 +4,28 @@ id: 8c176a9e-ab09-4ea8-93fb-b6b1c126cdfe
 
 # Background Jobs and Queues 1: Queues and a Worker
 
-**A background job is work the server writes down to do later, instead of doing it while the customer waits: sending a receipt, shrinking a photo, checking on a payment. A queue is where those jobs wait, and a worker is a separate program that takes them one by one and does them, trying again when something fails.** In this subject the jobs wait in PostgreSQL, the database we already have, so a job can be added in the same transaction as the change it's about. A payment and its receipt job are saved together, or not at all.
+The webhook sender works: a loop, a table, a lease. But Mama now wants a receipt email after every payment, a reminder to anyone who hasn't paid in 15 minutes, a thumbnail for every dish photo, and an hourly check on payments nobody heard back about. Five more little loops, each with its own bugs? How does work nobody is waiting for get done later — safely, however many times it runs, and together with the change it belongs to?
 
 ## Before you start
 <!-- bite: 989698db-26bf-4c90-8e74-8ba6afb1ebab -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|lesson 17]], so payments settle through `settle`, Okada Riders gets webhooks, and `cargo test` runs 54 tests.
+1. Finished [[backend/frameworks/axum/05-what-real-products-need/042-payments-and-webhooks-3|Payments and Webhooks 3]], so payments settle through `settle`, Okada Riders gets webhooks, and `cargo test` passes.
 
 After this lesson you will be able to:
 
 1. Decide which work belongs in a request and which belongs in a job.
-2. Add jobs in the same transaction as the change they're about, so neither can happen without the other.
-3. Run a worker program beside the API, with a worker per queue, each with its own concurrency, retries and backoff.
-4. Make every job safe to run twice, and stop retrying jobs that can never work.
-5. Run jobs later, and on a timetable, without running them twice when several workers are up.
-6. Stop workers politely, watch the queues, and test jobs.
+2. Keep the queue in PostgreSQL, so a job is added in the same transaction as the change it is about.
+3. Add jobs through one door: a `Job` trait, keys of our own choosing, tiny data, and a savepoint around the insert.
+4. Write each job's work as a plain function that is safe to run twice — and hopeless when no retry can help.
+
+## What a background job is
+<!-- bite: fc17ba2a-2caf-4f37-93ed-7a52edd12a4f -->
+
+**A background job is work the server writes down to do later, instead of doing it while the customer waits: sending a receipt, shrinking a photo, checking on a payment. A queue is where those jobs wait, and a worker is a separate program that takes them one by one and does them, trying again when something fails.** In this subject the jobs wait in PostgreSQL, the database we already have, so a job can be added in the same transaction as the change it's about. A payment and its receipt job are saved together, or not at all.
+
+This is part 1 of 3 on background jobs. Here: what belongs in a job, why the queue lives in Postgres, the one door into it, and the work itself as plain functions. [[backend/frameworks/axum/05-what-real-products-need/044-background-jobs-2|Background Jobs 2]] adds the jobs inside their transactions and builds the worker program; [[backend/frameworks/axum/05-what-real-products-need/045-background-jobs-3|Background Jobs 3]] runs them later and on a timetable, stops them politely, and tests them.
 
 ## What to install
 <!-- bite: af5ba6c4-6b7f-45dd-979e-5827de8a92a6 -->
@@ -56,15 +61,15 @@ There's no new server to start. That's the point of the next two steps.
 ## Where we stopped
 <!-- bite: de4dd57b-0892-4965-8820-c9b17fc23fd5 -->
 
-At the end of lesson 17 we had built, without saying so, a little job queue: the `webhook_deliveries` table, a task that wakes every 5 seconds, a lease so two servers don't send the same webhook, backoff with jitter.
+At the end of [[backend/frameworks/axum/05-what-real-products-need/042-payments-and-webhooks-3|Payments and Webhooks 3]] we had built, without saying so, a little job queue: the `webhook_deliveries` table, a task that wakes every 5 seconds, a lease so two servers don't send the same webhook, backoff with jitter.
 
 It works. But look at what's coming:
 
 1. **Receipts.** When a payment succeeds, Ada should get an email.
 2. **Reminders.** If Ada orders and doesn't pay within 15 minutes, a nudge.
-3. **Photos.** Lesson 14 checked uploaded photos by their bytes. Real systems also re-encode every photo and make a small copy for lists. That's a second or two of hard work per photo.
-4. **The safety net.** Lesson 17 promised an hourly check on payments still `started`, in case a webhook never arrived.
-5. **Cleaning up.** Lesson 15 promised that old idempotency keys would be deleted after a day.
+3. **Photos.** [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]] checked uploaded photos by their bytes. Real systems also re-encode every photo and make a small copy for lists. That's a second or two of hard work per photo.
+4. **The safety net.** [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]] promised an hourly check on payments still `started`, in case a webhook never arrived.
+5. **Cleaning up.** [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]] promised that old idempotency keys would be deleted after a day.
 
 Write a table, a loop and a lease for each, and you have five little queues, each with its own bugs. Time for a real one.
 
@@ -87,11 +92,9 @@ The board is the queue. Each slip is a job. The cooks are workers. And the waite
 3. **Producer**: This is the code that adds jobs. Our API is a producer.
 4. **Worker**: This is the code that takes jobs from a queue and runs them. Ours is its own program, `src/bin/worker.rs`, separate from the web server.
 5. **Concurrency**: This is how many jobs one worker runs at the same time.
-6. **Retry** and **backoff**: A retry runs a failed job again; backoff is waiting longer between each try.
-7. **Delayed job**: This is a job that mustn't start until a certain time, like "in 15 minutes".
-8. **Scheduled job**: This is a job added again and again on a timetable, like "at five past every hour", written as a **cron** pattern.
-9. **Killed job**: This is apalis's name for a job that was told it can never work, so it's never tried again. It stays in the table so a person can look.
-10. **`LISTEN` and `NOTIFY`**: These are Postgres's way of sending a message to whoever is listening, the moment a transaction commits. Workers listen, so they hear about a new job at once instead of checking the table over and over.
+6. **`LISTEN` and `NOTIFY`**: These are Postgres's way of sending a message to whoever is listening, the moment a transaction commits. Workers listen, so they hear about a new job at once instead of checking the table over and over.
+
+(Retry and backoff, and the killed job, are [[backend/frameworks/axum/05-what-real-products-need/044-background-jobs-2|Background Jobs 2]]' Terms; delayed and scheduled jobs are [[backend/frameworks/axum/05-what-real-products-need/045-background-jobs-3|Background Jobs 3]]'.)
 
 ## Step 1: what goes in a job?
 <!-- bite: 46897c1c-eda4-45bf-9ffe-bdfbd3687bed -->
@@ -110,7 +113,7 @@ Ask one question about every piece of work in a request: **does the customer nee
 Two more signs something should be a job:
 
 1. **It talks to a service that can be slow or down.** Email providers, partners' servers. You don't want their bad day to become your customer's error.
-2. **It's heavy.** Resizing an image keeps a CPU core busy for a second or more. Tokio runs every request on a few shared threads, and lesson 1 warned that blocking one of them stalls every request waiting behind it. `spawn_blocking` moves the work to a thread of its own, but on a two-core server twenty photos at once still slow everything down. Heavy work belongs in a program you can size and count separately.
+2. **It's heavy.** Resizing an image keeps a CPU core busy for a second or more. Tokio runs every request on a few shared threads, and [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Your First Axum Server]] warned that blocking one of them stalls every request waiting behind it. `spawn_blocking` moves the work to a thread of its own, but on a two-core server twenty photos at once still slow everything down. Heavy work belongs in a program you can size and count separately.
 
 And one sign it should **not** be a job: if the work failing must make the request fail. "Take the plates" can't be a job, because if it fails, Ada must hear "sorry, finished", not "order placed".
 
@@ -200,13 +203,20 @@ pub async fn add_after<J: Job>(conn: &mut PgConnection, job: &J, delay: Duration
 
 Each kind of job is a type that implements `Job`: its data, its queue, how many tries it gets, and its **key**. Four decisions sit in those forty lines.
 
-**Every job has a key we choose.** apalis keeps a unique index on each queue's keys, so a second job with the same key is refused, and `add_after` treats that refusal as success. If the receipt for payment 17 is already queued, or already sent, adding `receipt-17` again does nothing. It's lesson 15's idempotency key again: a name for the work makes "add it again" harmless. And unlike some queues, which forget a key once the job is finished, apalis keeps it for as long as the row is in the table.
+**Every job has a key we choose.** apalis keeps a unique index on each queue's keys, so a second job with the same key is refused, and `add_after` treats that refusal as success. If the receipt for payment 17 is already queued, or already sent, adding `receipt-17` again does nothing. It's [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]]' key again: a name for the work makes "add it again" harmless. And unlike some queues, which forget a key once the job is finished, apalis keeps it for as long as the row is in the table.
 
 **The data is tiny: ids, not copies.** A receipt job carries `{"paymentId": 17}`, not Ada's email and her order. The job might run a minute later, or after retries an hour later, and Ada might have changed her email by then; the job reads the current data when it runs. And job data ends up in dashboards and in logs when a job fails. An id tells nobody anything.
 
 **The connection can be a transaction.** `add` takes a `&mut PgConnection`, and a transaction is one (it derefs to the connection it holds). So a store passes its transaction, and the job becomes part of it.
 
-**The savepoint.** In Postgres, when one statement in a transaction fails, the whole transaction is spoiled: every statement after it is refused until you roll back. So if `push_tasks` hit the unique index inside the payment's transaction, the payment would fail too, just because its receipt was already queued. `conn.begin()` on a connection that's *already* in a transaction doesn't start a new one; sqlx makes a **savepoint** instead, a point inside the transaction to roll back to. If the insert fails, dropping `savepoint` undoes only the insert, and the payment's transaction carries on. Lesson 8's "a transaction rolls back on `Drop`", one level down.
+**The savepoint.** In Postgres, when one statement in a transaction fails, the whole transaction is spoiled: every statement after it is refused until you roll back. So if `push_tasks` hit the unique index inside the payment's transaction, the payment would fail too, just because its receipt was already queued. `conn.begin()` on a connection that's *already* in a transaction doesn't start a new one; sqlx makes a **savepoint** instead, a point inside the transaction to roll back to. If the insert fails, dropping `savepoint` undoes only the insert, and the payment's transaction carries on. [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]' "a transaction rolls back on `Drop`", one level down.
+
+## Seeing the job inside the transaction
+<!-- bite: 9332d568-ebe3-4c76-a139-74a0da394a57 -->
+
+The payment and its receipt job commit together or not at all — and a duplicate key costs only the insert, never the payment.
+
+![The payment and its receipt job are written in one Postgres transaction: the job is added inside it, a duplicate key is refused by a savepoint that undoes only the insert, a rollback loses both together, and a commit keeps both, so no sweeper is needed to find lost jobs](../../../images/ax-job-transaction.svg)
 
 The rest of the file is what the worker needs:
 
@@ -353,7 +363,7 @@ Can we stop that completely? Not here: we can't send an email and write to Postg
 1. **Mark sent, then send**: a crash in between means Ada gets **no** receipt.
 2. **Send, then mark sent**: a crash in between means Ada gets **two**.
 
-For a receipt, two is far better than none, so we send first. The `sent` check at the top still stops every *normal* repeat. For money, lesson 17 made the opposite choice: the guarded `UPDATE` makes "twice" impossible. Every job deserves this question, and the answer depends on what "twice" costs.
+For a receipt, two is far better than none, so we send first. The `sent` check at the top still stops every *normal* repeat. For money, [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1]] made the opposite choice: the guarded `UPDATE` makes "twice" impossible. Every job deserves this question, and the answer depends on what "twice" costs.
 
 **Reminders**, `src/orders/reminders.rs`:
 
@@ -424,16 +434,143 @@ fn jpeg(image: &DynamicImage, quality: u8) -> Result<Vec<u8>, ImageError> {
 
 Four things are going on:
 
-1. **Re-encoding.** `load_from_memory` turns the file into plain pixels, and `JpegEncoder` writes a brand-new file from them. Anything hidden in the original (lesson 14's worry) doesn't survive that, and neither does the metadata, including the GPS position phones put in photos. `to_rgb8` drops any transparency, which JPEG can't hold.
+1. **Re-encoding.** `load_from_memory` turns the file into plain pixels, and `JpegEncoder` writes a brand-new file from them. Anything hidden in the original ([[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]]' worry) doesn't survive that, and neither does the metadata, including the GPS position phones put in photos. `to_rgb8` drops any transparency, which JPEG can't hold.
 2. **`spawn_blocking`.** Decoding and resizing are pure CPU work with no `.await` in them. On Tokio's own threads they'd stall everything else this program is doing; `spawn_blocking` runs them on a thread kept for blocking work, and `.await` waits for the answer. The first `?` after it is for the thread itself (it can panic), the `map_err` for the image.
 3. **`hopeless` for failures no retry can fix.** A file that won't decode will never decode, and a file that's gone won't come back.
 4. **`set_processed_photo` checks the original's name.** Its SQL is `UPDATE dishes SET photo = $3, photo_thumb = $4 WHERE id = $1 AND photo = $2`. If the cook uploaded a *newer* photo while this job was running, the old job's result doesn't overwrite it. Jobs run late, and late work must not undo newer work.
 
 `resize` keeps the shape, so a 2400 × 1600 photo becomes 1200 × 800. `resize_to_fill` crops the middle to make a square. `DishV2` gains `thumbnailUrl`, `null` until the job has made one.
 
-**Next:** [[backend/frameworks/axum/05-what-real-products-need/044-background-jobs-2|Background Jobs and Queues 2: Using Jobs Safely]].
+## The Rust in this lesson
+<!-- bite: 86061ce5-50b2-4e0b-be76-39587f2b00ef -->
+
+1. **A trait with associated constants**, `const QUEUE: &'static str;`: Each type that implements `Job` says its own queue and tries, and generic code reads them as `J::QUEUE`.
+2. **Generic functions over a trait**, `fn add<J: Job>(...)`: One function for every kind of job. `jobs::storage::<SendReceipt>(&pool)` picks the kind with a turbofish.
+3. **`conn.begin()` inside a transaction**: sqlx makes a savepoint, and dropping it without `commit` rolls back to it, not the whole transaction.
+4. **`&mut tx` where a `&mut PgConnection` is wanted**: A transaction derefs to its connection, so it can be passed anywhere a connection can.
+5. **`Box<dyn Error + Send + Sync>`** and **`.is::<T>()`**: Any error at all, boxed, so `?` works with every error type. `is` asks what type is really inside the box.
+6. **`tokio::task::spawn_blocking(move || ...)`**: Runs CPU-heavy or blocking code on a thread kept for it, and gives back a future for the result.
+7. **`match` with a binding and a guard**, `Err(e) if e.kind() == ErrorKind::NotFound => ...`, and **`read => read?`**: A name in a pattern catches whatever is left.
+8. **`rsplit_once('.')`** and **`map_or`**: Splits at the *last* dot. `map_or(default, f)` gives `default` for `None`, or `f` of the value.
+9. **`[profile.dev.package.image] opt-level = 3`**: Optimises one dependency in development builds, leaving your own code quick to compile.
+
+(`src/bin/` programs and the closure blocks that register workers are [[backend/frameworks/axum/05-what-real-products-need/044-background-jobs-2|Background Jobs 2]]' list; `tokio::select!` is [[backend/frameworks/axum/05-what-real-products-need/045-background-jobs-3|Background Jobs 3]]'.)
+
+## Your project so far
+<!-- bite: bbebf500-31df-426a-9624-6af642fa821e -->
+
+```text
+mama-put/
+├── Cargo.toml                    ← apalis, apalis-postgres, apalis-cron (jiff), jiff-cron, image; image crates optimised in dev
+├── migrations/
+│   └── 0012_job_bookkeeping.sql  ← NEW: payments.receipt_sent_at, orders.reminded_at, dishes.photo_thumb
+├── src/
+│   ├── main.rs                   ← jobs::setup after our migrations; jobs::Queue in the state
+│   ├── lib.rs                    ← AppState.jobs
+│   ├── jobs/mod.rs               ← NEW: Job, add/add_after (savepoint, keys), storage (LISTEN + 5 s), retries, hopeless, Queue
+│   ├── mail.rs                   ← NEW: Mailer, LogMailer
+│   ├── money.rs                  ← Kobo::naira_text
+│   ├── menu/
+│   │   ├── process.rs            ← NEW: ProcessPhoto's work: re-encode on spawn_blocking, thumbnail, newer photo wins
+│   │   └── store.rs, model.rs, versions.rs ← photo_thumb, set_processed_photo, thumbnailUrl
+│   ├── orders/
+│   │   └── reminders.rs          ← NEW: RemindUnpaid's work: look again before reminding
+│   └── payments/
+│       ├── receipts.rs           ← NEW: SendReceipt's work: send, then mark sent
+│       └── store.rs              ← receipt_details, mark_receipt_sent
+```
+
+Only the new or changed files of this part are shown. Adding the jobs inside their transactions, the worker program and the timetable are the next two parts' trees.
+
+## Common mistakes
+<!-- bite: 08a722ea-169c-4ba8-8416-0e90b0a55d70 -->
+
+1. **Doing slow work in the request.** The customer waits for your email provider. Add a job.
+2. **Putting whole objects in job data.** Stale by the time it runs, and personal data in dashboards and logs. Put ids in, and read the rest when it runs.
+3. **Jobs that aren't safe to run twice.** They will run twice. Decide which way to be wrong, and check what's already done first.
+4. **Heavy CPU work on Tokio's own threads.** It stalls everything else. Use `spawn_blocking`, and keep heavy queues at a low concurrency.
+
+(Adding outside the transaction, and the savepoint, are [[backend/frameworks/axum/05-what-real-products-need/044-background-jobs-2|Background Jobs 2]]'s; trusting stale truths and long jobs are [[backend/frameworks/axum/05-what-real-products-need/045-background-jobs-3|Background Jobs 3]]'.)
+
+## Check your understanding
+<!-- bite: 7c56682c-511c-474b-abb5-eeb83aedebc3 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: open id="c2086bdc" -->
+   Which of these belong in a job, and why: taking the plates, sending a receipt, making a thumbnail?
+
+   <details><summary>Answer</summary>
+
+   Taking the plates stays in the request: if it fails, the answer must say so. The receipt is a job: Ada doesn't need it in the answer, and the email service can be slow or down. The thumbnail is a job: it's heavy CPU work, and the original photo shows until it's ready.
+
+   </details>
+
+2. <!-- q: open id="72d5b9a1" -->
+   Why does putting the jobs in Postgres remove the need for net/http's sweeper?
+
+   <details><summary>Answer</summary>
+
+   Because the job is written in the same transaction as the payment. If anything fails, both roll back; if it commits, both are there. With the queue in Redis, a crash between the two writes loses the job, so something must look for lost jobs later.
+
+   </details>
+
+3. <!-- q: open id="22568978" -->
+   `add_after` uses a savepoint. What would go wrong without it, in the payment's transaction?
+
+   <details><summary>Answer</summary>
+
+   Postgres spoils a whole transaction when one statement fails. If the receipt's key was already taken, the failed insert would make the payment's transaction fail too. The savepoint undoes only the insert.
+
+   </details>
+
+4. <!-- q: open id="f6e93206" -->
+   The receipt job sends first and marks sent second. What does a crash between the two cost, and why is that the better way round?
+
+   <details><summary>Answer</summary>
+
+   Two receipts instead of one. The other way round, a crash would mean no receipt at all, which is worse: Ada would have paid with nothing to show for it.
+
+   </details>
+
+5. <!-- q: mcq id="c9ff4f92" -->
+   Why does a job carry `{"paymentId": 17}` instead of Ada's email and her order?
+
+   - [ ] Postgres rows can't hold text that long
+   - [x] The job may run much later, when the email or order has changed, and job data shows up in logs and dashboards — an id is current when read, and tells nobody anything
+   - [ ] Apalis refuses jobs with more than one field
+
+   <details><summary>Answer</summary>
+
+   The job reads the current data when it runs, so a changed email is used, not the stale copy. And an id in a log or dashboard says nothing about Ada; her email address would.
+
+   </details>
+
+## Practice
+<!-- bite: 39bee665-51d3-4958-9a81-e74780d89e21 -->
+
+1. Add a test that a photo that isn't really an image (HTML named `.png`) is hopeless: one try, `Killed`, never handed out again.
+2. Write a test at the store level: settle a payment three times concurrently, and check exactly one `receipts` job is waiting — the key refusing the other two must not spoil any transaction.
+
+**Done when** settling a payment leaves exactly one job in the `receipts` queue of `apalis.jobs` however often `settle` runs; a second add of `receipt-17` inside a transaction leaves the payment standing; `send_receipt` run twice sends one email; and `cargo test` passes.
+
+## Before moving on
+<!-- bite: f3513142-467c-4e27-9f8e-1db58c2e4fb4 -->
+
+The queue has a door, and the work is plain functions that survive being run twice. But nothing runs them yet: the receipt is queued, the reminder is due in fifteen minutes, and no program is listening. The API still does every job's adding inside its transactions, and a second program still has to do the doing.
+
+**Next:** [[backend/frameworks/axum/05-what-real-products-need/044-background-jobs-2|Background Jobs 2]]. Using jobs safely: the jobs added inside their transactions, the worker program with a worker per queue, and retries tested for real.
+
+## Related
+<!-- bite: 083f0fa7-bdbf-4128-a945-7645594b4222 -->
+
+- [[backend/frameworks/axum/05-what-real-products-need/042-payments-and-webhooks-3|Previous: Payments and Webhooks 3]]
+- [[backend/frameworks/axum/05-what-real-products-need/044-background-jobs-2|Next: Background Jobs 2]]
+- [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]] — Tower layers, and why their order matters
 
 ## About this lesson
 <!-- bite: 453ee0d8-0a23-4699-b23d-0658217e28fd -->
 
-Part 1 of 3 of the old lesson *Background Jobs and Queues*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/axum/05-what-real-products-need/045-background-jobs-3|Background Jobs and Queues 3: A Scheduler You Can Trust]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, "What a background job is" bite, picture, tagged quiz split from parts 2–3, stale "lesson N" mentions now named links, `**Next:**` and Previous hand-offs, About corrected) without running the code again.
+- **Level:** Advanced. Lesson 43, part 1 of 3 on background jobs, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later (built and checked with 1.96), apalis 1.2 with apalis-postgres and apalis-cron, jiff-cron 0.3 and image 0.25. Covers what belongs in a job, why the queue lives in Postgres and how that closes the gap a Redis queue needs a sweeper for, a `Job` trait with keys and tiny data, adding jobs inside a transaction with a savepoint, `LISTEN`/`NOTIFY` with a 5-second polling fallback, and receipts, reminders and photo re-encoding on `spawn_blocking` as plain functions safe to run twice.
+- **Written:** split from the old lesson *Background Jobs and Queues* on 2026-12-10 into 3 parts; this is part 1. Brought to the standard on 2026-12-12.

@@ -4,7 +4,42 @@ id: 7ecfad12-ea6a-4cfd-a888-3923d2a5c88d
 
 # Payments and Webhooks 3: Sending Our Own Webhooks
 
-**This lesson carries on from [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2: Receiving Paystack's Webhook]].**
+[[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]] believed Paystack's signed news. Now turn it round. When the kitchen marks order 42 ready, Okada Riders needs telling at once — signed, so they trust it really is us; timed inside the signature, so nobody can replay it next week; and written down first, so a crash, or their server being down, loses nothing. What does sending a webhook properly look like?
+
+## Before you start
+<!-- bite: 6b1d1404-d10a-4fd9-beee-c45c532edfd0 -->
+
+You should have:
+
+1. Finished [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]], so paid orders get cooked, `set_status` announces `ready` through `OrderEvents`, and `cargo test` passes.
+
+After this lesson you will be able to:
+
+1. Write a webhook down first and let a sender pick it up, sending a partner only what it needs.
+2. Sign `time.body` with a stable event ID, no redirects and a short timeout, so the receiver can check it and refuse replays.
+3. Claim due webhooks safely with two senders running, and retry with capped backoff and jitter until giving up visibly.
+4. Test the sender against a pretend partner, and the payments against a pretend Paystack.
+
+## What sending a webhook is
+<!-- bite: 071e0e3c-4bd6-4436-b693-9b186689f3ba -->
+
+**Sending a webhook means writing the message down first, then delivering it signed, timed and retried until the partner has it — or giving up where a person can see.** The cook's tap on "ready" never waits for the partner's server: the delivery row is the promise, and the sender is just the messenger who keeps knocking, politely, until someone answers.
+
+This is part 3 of 3 on payments and webhooks. Here our own webhooks go out to Okada Riders with signatures, times, event IDs and a claiming sender. The hand-made queue they grow into is [[backend/frameworks/axum/05-what-real-products-need/043-background-jobs-1|Background Jobs 1]].
+
+## Where we stopped
+<!-- bite: ba04a2f8-2606-40bc-8810-90b2376ba449 -->
+
+`set_status` already calls `self.events.ready(...)` when an order becomes ready, and nothing implements that trait yet. Today, marking an order ready tells nobody. Okada Riders is waiting by a phone that hasn't rung.
+
+## Terms used in this lesson
+<!-- bite: 7adac659-10de-41f8-91f4-6631b14b4ee8 -->
+
+1. **Backoff**: This is waiting longer after each failed try: 30 seconds, then a minute, then two. **Jitter** is a small random extra on each wait, so many retries don't all land at the same moment.
+2. **Event ID**: This is the delivery's ID, sent in the `mamaput-event-id` header and the same on every retry, so the partner can skip duplicates.
+3. **Lease**: This is a claim with an expiry. Claiming a delivery pushes its `next_attempt_at` a minute forward — "mine for a minute" — so a sender that dies halfway delays it, and never loses it.
+
+(Payment provider, checkout, reference, webhook and HTTP client are [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1]]' Terms; signature, HMAC, at-least-once delivery and the verify call are [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]'.)
 
 ## Step 9: sending our own webhooks
 <!-- bite: e3c31ce4-88b2-43e8-80ac-2a08ee68aaea -->
@@ -161,7 +196,7 @@ Why write it down instead of sending at once? Three reasons. The cook's tap on "
 
 The ids are `uuid`s, and the sqlx macros would want the `uuid` crate to read them. We never do anything with an id except pass it back, so `id::text AS "id!"` reads it as text, and `$1::text::uuid` turns it back. `payload` is `jsonb`, which sqlx reads as a `serde_json::Value`. (Postgres keeps `jsonb` keys in its own order, so `dishId` comes back before `orderId`. JSON doesn't care.)
 
-(One honest gap: the status change and the `enqueue` are two separate queries. If the app crashed exactly between them, the order would be ready and the webhook never written. Putting both in one transaction fixes it, and doing that properly, for events between services, is the **outbox** in lesson 29.)
+(One honest gap: the status change and the `enqueue` are two separate queries. If the app crashed exactly between them, the order would be ready and the webhook never written. Putting both in one transaction fixes it, and doing that properly, for events between services, is the **outbox** in [[backend/frameworks/axum/07-more-than-one-service/068-splitting-out-a-microservice-2|Splitting Out a Microservice 2]].)
 
 ### The sender
 
@@ -270,12 +305,19 @@ A lot of small decisions, each one learned the hard way by someone:
 
 ### Claiming work safely
 
-`claim_due` is where two copies of our app could trip over each other. Run two servers (we will, in lesson 38), and both senders wake up every 5 seconds. Without care, both pick the same webhook and send it twice. Two things in its SQL make that safe:
+`claim_due` is where two copies of our app could trip over each other. Run two servers (we will, in [[backend/frameworks/axum/08-production/094-scaling-out-1|Scaling Out 1]]), and both senders wake up every 5 seconds. Without care, both pick the same webhook and send it twice. Two things in its SQL make that safe:
 
 1. **`FOR UPDATE SKIP LOCKED`** locks the rows this sender picks, and tells any other sender looking at the same moment to *skip* locked rows instead of waiting for them. So two senders take different webhooks.
 2. **Pushing `next_attempt_at` a minute forward** is a lease: "this is mine for a minute". If our server dies halfway through a send, the row isn't stuck for ever. A minute later it's due again, and someone else picks it up.
 
-And yes: this is a small, hand-made job queue. In lesson 18 we hand jobs like this to a real queue, and having built one yourself, you'll know exactly what it does for you.
+## Seeing two senders claim safely
+<!-- bite: adbfc5ad-2403-41d2-ae85-14b4638006e5 -->
+
+With two copies running, the locks and the lease split the due webhooks between them — and the waiting between tries doubles from 30 seconds to a 6-hour cap, fifteen tries spanning about 32 hours before giving up.
+
+![Two copies of the sender claim different webhooks: FOR UPDATE SKIP LOCKED locks the rows each takes, the claim pushes next_attempt_at a minute forward as a lease, and backoff doubles 30 seconds up to 6 hours (with jitter), fifteen tries spanning about 32 hours before giving up](../../../images/ax-sender-lease.svg)
+
+And yes: this is a small, hand-made job queue. In [[backend/frameworks/axum/05-what-real-products-need/043-background-jobs-1|Background Jobs 1]] we hand jobs like this to a real queue, and having built one yourself, you'll know exactly what it does for you.
 
 `main` starts it, beside the server:
 
@@ -285,7 +327,7 @@ And yes: this is a small, hand-made job queue. In lesson 18 we hand jobs like th
     tokio::spawn(sender.run(Duration::from_secs(5)));
 ```
 
-`tokio::spawn` starts `run` as its own task and carries on at once, so it ticks away while the server answers requests. When `main` returns, the runtime stops, and the task stops with it at its next `.await`. (Lesson 38 makes stopping tidier, so a delivery half sent is finished first.)
+`tokio::spawn` starts `run` as its own task and carries on at once, so it ticks away while the server answers requests. When `main` returns, the runtime stops, and the task stops with it at its next `.await`. ([[backend/frameworks/axum/08-production/091-production-config-and-docker-1|Production Config and Docker 1]] makes stopping tidier, so a delivery half sent is finished first.)
 
 ### What Okada Riders does with it
 
@@ -317,7 +359,7 @@ pub fn is_from_mama_put(body: &[u8], header: &str, secret: &str, now: jiff::Time
 
 Then they check `mamaput-event-id` against the ids they've already seen, answer 200 quickly, and do their work. It's everything we did for Paystack, from the other side. Good webhook design is being the sender you'd want to receive from.
 
-One more thing worth knowing. Here the URL comes from our own settings. Some products let *customers* type in their own webhook URL. Then you must check it doesn't point inside your own network, or someone sets their URL to `http://169.254.169.254/` or `http://localhost:5432` and makes your server attack itself. That's called **SSRF** (server-side request forgery), and lesson 14's rule applies: treat the URL as hostile input. Check the address *after* the name is looked up, because a friendly-looking name can point anywhere.
+One more thing worth knowing. Here the URL comes from our own settings. Some products let *customers* type in their own webhook URL. Then you must check it doesn't point inside your own network, or someone sets their URL to `http://169.254.169.254/` or `http://localhost:5432` and makes your server attack itself. That's called **SSRF** (server-side request forgery), and [[backend/frameworks/axum/04-who-can-do-what/035-security-2|Security 2]]' rule applies: treat the URL as hostile input. Check the address *after* the name is looked up, because a friendly-looking name can point anywhere.
 
 ## Step 10: a pretend partner, for trying it
 <!-- bite: f36db0aa-87b0-4ef9-ac3b-06e7e11be061 -->
@@ -350,7 +392,7 @@ async fn main() {
 cargo run --example fake_okada
 ```
 
-Run it from the project folder, where `.env` is. (It's a toy on your own machine, so the lesson 1 rule about timeouts doesn't apply. Never ship it.) Pay for an order, mark it ready as staff, and within 5 seconds the pretend partner prints:
+Run it from the project folder, where `.env` is. (It's a toy on your own machine, so the [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|Your First Axum Server]] rule about timeouts doesn't apply. Never ship it.) Pay for an order, mark it ready as staff, and within 5 seconds the pretend partner prints:
 
 ```text
 219fd91f-963f-41c4-9f93-685982a55104 signed=true
@@ -370,9 +412,9 @@ Start it again. Within a couple of minutes the retry arrives, with the same even
 ## Step 11: testing it
 <!-- bite: 441d7d40-9339-491d-bac6-641ef4992bd5 -->
 
-Lesson 16's harness covers all of this without Paystack or Okada Riders running.
+[[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]]' harness covers all of this without Paystack or Okada Riders running.
 
-**First, a test that broke.** `src/docs.rs` had its own test, from lesson 11, that built `AppState` by hand. The two new fields broke it, which is exactly what lesson 16's first practice warned about. It now lives in `tests/docs.rs` and uses `TestApp`, so the next new field changes one place. Another old test broke too: the order service test that empties its tables with `TRUNCATE orders, dishes`. Postgres refuses to empty `orders` while `payments` points at it; `TRUNCATE ... CASCADE` empties the tables that point at it as well.
+**First, a test that broke.** `src/docs.rs` had its own test, from [[backend/frameworks/axum/03-designing-the-api-properly/027-api-docs-1|API Docs 1]], that built `AppState` by hand. The two new fields broke it, which is exactly what [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]]' first practice warned about. It now lives in `tests/docs.rs` and uses `TestApp`, so the next new field changes one place. Another old test broke too: the order service test that empties its tables with `TRUNCATE orders, dishes`. Postgres refuses to empty `orders` while `payments` points at it; `TRUNCATE ... CASCADE` empties the tables that point at it as well.
 
 **Paystack, for the client's own tests, is a real server on a local port.** The real `Paystack` type talks to it, so the code that builds requests and checks answers is tested too. At the end of `src/payments/paystack.rs`:
 
@@ -505,7 +547,7 @@ And the others:
 5. `without_a_webhook_we_ask_paystack_ourselves`: the fake says "success", `GET /v2/payments/{reference}` pays the order, and Bayo gets 404.
 6. `only_paid_orders_get_cooked`: `ready` is 409 until the cook takes cash, and then one `order.ready` delivery is waiting, with nothing about Ada in it.
 
-The permissions table from lesson 16 gets two rows: paying for Ada's order (nobody 401, Ada 201, the cook and the admin 404) and taking cash (nobody 401, Ada 403, the cook 200, and the admin 409, because by then it's paid).
+The permissions table from [[backend/frameworks/axum/04-who-can-do-what/039-testing-2|Testing 2]] gets two rows: paying for Ada's order (nobody 401, Ada 201, the cook and the admin 404) and taking cash (nobody 401, Ada 403, the cook 200, and the admin 409, because by then it's paid).
 
 **The sender is tested against a pretend Okada Riders**, in `tests/webhooks.rs`, which fails twice and then says 200, checking each signature with `is_from_mama_put`:
 
@@ -534,7 +576,7 @@ async fn a_webhook_is_retried_until_it_lands_with_the_same_id(pool: PgPool) {
 
 `run_once` is public for exactly this: the test calls it three times instead of waiting for the timer, and moves `next_attempt_at` back between tries instead of waiting out the backoff. A second test checks `is_from_mama_put` refuses a correct signature that's 6 minutes old.
 
-**A mutation check, as in lesson 16.** Take `AND status = 'started'` out of `mark_succeeded` and run the tests. The race test fails:
+**A mutation check, as in [[backend/frameworks/axum/04-who-can-do-what/039-testing-2|Testing 2]].** Take `AND status = 'started'` out of `mark_succeeded` and run the tests. The race test fails:
 
 ```text
 assertion `left == right` failed: [Paid, OrderWasAlreadyPaid, OrderWasAlreadyPaid]
@@ -548,62 +590,34 @@ The order is still paid once, because of the `paid_at IS NULL` guard on the orde
 cargo test
 ```
 
-54 tests, all passing.
+The payment and webhook tests pass.
 
 ## The Rust in this lesson
 <!-- bite: b113fddb-e8b8-49c0-8d3d-8a07332f5aa4 -->
 
-1. **`reqwest::Client::builder().timeout(...).build()?`**: Builds an HTTP client. It keeps a pool of connections, and cloning it is cheap, so make one and share it. A client has no timeout unless you set one.
-2. **`client.post(url).bearer_auth(key).json(&body).send().await`**: A request built step by step, then sent. `json` turns any `Serialize` value into the body; `bearer_auth` adds `Authorization: Bearer ...`.
-3. **`while let Some(chunk) = response.chunk().await?`**: Reads a response a piece at a time, so the code can stop once it has read too much. `while let` loops for as long as the pattern matches.
-4. **`url.path_segments_mut()...extend(segments)`**: Adds pieces to a URL's path, escaping each one.
-5. **`Bytes`, as an extractor**: The whole body, untouched. A body can be read once, so only a handler's last argument may take it.
-6. **Generic functions with trait bounds**, `fn sign_hex<M: Mac + KeyInit>(...)`: One function for any type with those abilities. The caller picks the type with a **turbofish**, `sign_hex::<HmacSha256>(...)`, when Rust can't work it out alone.
-7. **Type aliases**, `pub type HmacSha512 = Hmac<Sha512>;`: A short name for a longer type. They're the same type, not a new one.
-8. **`mac.verify_slice(&tag)`**: Compares a MAC in constant time, and refuses a tag of the wrong length.
-9. **`serde_json::Value`** and **`serde_json::from_value`**: Any JSON at all, kept to be read later into the type you choose once you know what it is. `#[serde(default)]` lets the field be missing.
-10. **`#[async_trait]` traits as events**, `Arc<dyn OrderEvents>`: The order module announces; whoever `main` plugs in listens. The same tool as lesson 5's stores.
-11. **`bool::then`**, `(attempts < MAX).then(|| backoff(attempts))`: `Some(...)` when true, `None` when false. The closure only runs when it's needed.
-12. **`saturating_pow`, `saturating_mul`, `Duration::min`, `mul_f64`**: Arithmetic that stops at the biggest value instead of overflowing, and a `Duration` multiplied by a fraction.
-13. **`u32::try_from(n).unwrap_or(0)`**: A careful conversion between number types: negative numbers don't fit in a `u32`, so they become 0.
-14. **`tokio::spawn(future)`** and **`tokio::time::interval`**: Runs a future as its own task, beside the server. An interval ticks every period, and its first tick comes at once.
-15. **`split_once('=')`** and **patterns with literals**, `Some(("t", value))`: Splits a string in two at the first `=`; the pattern matches only when the first half is exactly `"t"`.
-16. **`let (Some(a), Some(b)) = (x, y) else { ... }`**: Two things that must both be there, checked in one line.
-17. **`examples/`** and **`cargo run --example name`**: Small extra programs that use your library. They're built only when you ask.
-18. **`TcpListener::bind("127.0.0.1:0")`**: Any free port, for a test server that never clashes with another test.
+1. **`#[async_trait]` traits as events**, `Arc<dyn OrderEvents>`: The order module announces; whoever `main` plugs in listens. The same tool as [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]]' stores.
+2. **`bool::then`**, `(attempts < MAX).then(|| backoff(attempts))`: `Some(...)` when true, `None` when false. The closure only runs when it's needed.
+3. **`saturating_pow`, `saturating_mul`, `Duration::min`, `mul_f64`**: Arithmetic that stops at the biggest value instead of overflowing, and a `Duration` multiplied by a fraction.
+4. **`u32::try_from(n).unwrap_or(0)`**: A careful conversion between number types: negative numbers don't fit in a `u32`, so they become 0.
+5. **`tokio::spawn(future)`** and **`tokio::time::interval`**: Runs a future as its own task, beside the server. An interval ticks every period, and its first tick comes at once.
+6. **`split_once('=')`** and **patterns with literals**, `Some(("t", value))`: Splits a string in two at the first `=`; the pattern matches only when the first half is exactly `"t"`.
+7. **`let (Some(a), Some(b)) = (x, y) else { ... }`**: Two things that must both be there, checked in one line.
+8. **`examples/`** and **`cargo run --example name`**: Small extra programs that use your library. They're built only when you ask.
+9. **`TcpListener::bind("127.0.0.1:0")`**: Any free port, for a test server that never clashes with another test.
+
+(The `reqwest` builders are [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1]]' list; `Bytes`, generics and `verify_slice` are [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]'.)
 
 ## Your project so far
 <!-- bite: ead6af18-7173-4860-81ac-c3d7ded592b9 -->
 
 ```text
 mama-put/
-├── .env                          ← PAYSTACK_SECRET_KEY, PUBLIC_URL, OKADA_WEBHOOK_URL, OKADA_WEBHOOK_SECRET
-├── Cargo.toml                    ← reqwest (json), hmac
-├── migrations/
-│   ├── 0010_payments.sql         ← NEW: payments (one row per attempt); orders.paid_at
-│   └── 0011_webhooks.sql         ← NEW: webhook_events_received; webhook_deliveries (partial index)
 ├── examples/
 │   └── fake_okada.rs             ← NEW: a pretend partner that prints and checks what it receives (never shipped)
 ├── src/
-│   ├── main.rs                   ← Paystack client with an 8 s timeout, payments, Okada Riders, the sender task
-│   ├── lib.rs                    ← payments in v2 behind idempotency; /webhooks/paystack outside the versions
-│   ├── signing.rs                ← NEW: sign_hex, verify_hex, generic over the HMAC
-│   ├── auth/policy.rs            ← OrderPay (owner only), OrderMarkPaid (staff)
+│   ├── main.rs                   ← Okada Riders and the sender task, beside the server (the worker takes it in Background Jobs 2)
 │   ├── orders/
-│   │   ├── model.rs              ← Order.paid
-│   │   ├── store.rs              ← paid in every query; mark_paid
-│   │   ├── service.rs            ← OrderEvents; set_status: not past pending unpaid; mark_paid
-│   │   ├── handlers.rs           ← POST /orders/{id}/paid-in-cash; order-not-paid, order-already-paid
-│   │   └── versions.rs           ← OrderV2.paid
-│   ├── payments/                 ← NEW
-│   │   ├── mod.rs                ← the front counter
-│   │   ├── model.rs              ← Payment, Checkout, Seen, Outcome
-│   │   ├── provider.rs           ← Provider trait, ProviderError (502)
-│   │   ├── paystack.rs           ← start_checkout, verify: escaped URLs, capped and checked answers
-│   │   ├── service.rs            ← start_checkout, settle (the one place), check (the verify backup)
-│   │   ├── store.rs              ← mark_succeeded (guarded UPDATE in a transaction), received events
-│   │   ├── handlers.rs           ← POST /v2/orders/{id}/payments, GET /v2/payments/{reference}
-│   │   └── webhook.rs            ← POST /webhooks/paystack: Bytes, signature, read, skip, settle, record
+│   │   └── service.rs            ← OrderEvents: the trait the order module announces through
 │   └── webhooks/                 ← NEW
 │       ├── mod.rs                ← the front counter
 │       ├── deliveries.rs         ← enqueue, claim_due (SKIP LOCKED + lease), mark_delivered, mark_failed
@@ -611,74 +625,98 @@ mama-put/
 │       └── sender.rs             ← signed time.body, event id, timeout, no redirects, backoff + jitter; is_from_mama_put
 └── tests/
     ├── common/mod.rs             ← FakePaystack, paystack_webhook, raw bodies, order, is_paid
-    ├── docs.rs                   ← NEW: lesson 11's docs test, moved here onto TestApp
+    ├── docs.rs                   ← NEW: API Docs 1's docs test, moved here onto TestApp
     ├── payments.rs               ← NEW: 7 tests
     ├── permissions.rs            ← two more rows: paying, and taking cash
     └── webhooks.rs               ← NEW: retried until delivered with one id; old signatures refused
 ```
 
+Only the new or changed files of this part are shown. The payments module, tables and webhook route are [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1]]' and [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]' trees.
+
 ## Common mistakes
 <!-- bite: 5d1ae4be-adfd-4c8b-a63d-3fc836971915 -->
 
-1. **Marking an order paid from the redirect.** Anyone can visit that URL. Only a signed webhook or your own verify call counts.
-2. **Taking the amount from the request.** Read it from your database.
-3. **Taking the webhook body as `Json<T>`.** The bytes are gone before you can check them. Take `Bytes`, check, then parse.
-4. **Comparing signatures with `==`.** Use `verify_slice`, which takes the same time whatever the answer.
-5. **A `reqwest::Client` with no timeout, or `reqwest::get` for outside calls.** One hanging service hangs your requests. Set a timeout under your own.
-6. **A new `Client` for every request.** It throws away the connection pool, and every call pays for a new TLS handshake. Make one and clone it.
-7. **Recording a webhook as handled before handling it.** A crash in between loses it for ever. Work first, record second, and make the work safe to repeat.
-8. **Answering 404 or 400 to events you don't handle.** The sender retries for days. Answer 200.
-9. **Sending partners more than they need.** No customer details in a "ready" webhook.
-10. **Retrying at a fixed interval, with no jitter.** You'll knock on a struggling partner's door, all at once, again and again.
-11. **Following redirects when sending webhooks.** Stop them, and count them as failures.
+1. **Sending partners more than they need.** No customer details in a "ready" webhook.
+2. **Retrying at a fixed interval, with no jitter.** You'll knock on a struggling partner's door, all at once, again and again.
+3. **Following redirects when sending webhooks.** Stop them, and count them as failures.
+
+(Redirects, amounts and client timeouts are [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1]]'; the `Bytes` and recording-order mistakes are [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]'.)
 
 ## Check your understanding
 <!-- bite: 26f5f3a6-aa8e-49d7-8185-44cfe6814321 -->
 
-1. Why can't Mama Put mark an order paid when Ada's browser lands on `/payment-done`?
-2. Paystack sends the same `charge.success` three times at once. Follow it through: what stops the order being counted three times?
-3. Why does the webhook handler run `settle` *before* recording the event as received?
-4. Why does the webhook handler take `Bytes` and not `Json<Event>`, and why must `body` be its last argument?
-5. The net/http version gave webhooks their own middleware chain. Why doesn't the Axum version need one?
-6. `set_status` checks `paid` first and changes the status after. Why is that safe here, when the last plate needed one guarded statement?
-7. Why is the time inside our outgoing signature, and what does Okada Riders do with it?
-8. Two copies of our app run the sender at the same moment. Why don't they send the same webhook twice?
+Try each one before you open the answer. (The redirect, bytes and record-first questions are in [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1]] and [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]].)
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="5e21506b" -->
+   Why is the time inside our outgoing signature, and what does Okada Riders do with it?
 
-1. Because the browser is the customer's: anyone can type that URL without paying, and a customer who closes the tab early never visits it. Only Paystack, through a signed webhook or our own verify call, can say a payment happened.
-2. All three pass the signature check, and all three may find the event not yet recorded, so all three call `settle`. But `mark_succeeded`'s `UPDATE ... WHERE status = 'started'` changes the row for only one of them; the others find it already `succeeded` and get `AlreadySettled`. The order's `paid_at` is set once.
-3. So a crash in between can't lose the payment. If we recorded first and crashed, Paystack's retry would be skipped as "already seen". Working first means the worst case is running `settle` twice, which is safe.
-4. The signature covers the exact bytes, and `Json` throws them away once it has made the struct; JSON written again can differ byte by byte. `Bytes` hands them over untouched. A body can be read only once, so Axum lets only the last argument take it; `HeaderMap` and `State` read only the head, so they go first.
-5. Because nothing we'd need to leave out runs on every request. The rate limit is only on the password routes, logins are extractors that a handler asks for, and idempotency is only on v2's order and payment routes. The webhook route just doesn't ask for them. All it changes is the body limit, and the innermost limit wins.
-6. Because `paid` only ever goes from no to yes. Between the check and the change, an order can't become unpaid, so the check can't go stale in a way that matters. Plates can be taken by someone else in between, so they needed the check and the change in one statement.
-7. So a recorded webhook can't be replayed later: the signature covers the time it was sent. Okada Riders refuses any webhook whose time is more than 5 minutes from their clock, even when the signature is right.
-8. `FOR UPDATE SKIP LOCKED`: each sender locks the rows it claims, and the other skips locked rows instead of waiting for them. And the claim pushes `next_attempt_at` a minute forward, so even after the lock is released, nobody else picks it up until that lease runs out.
+   <details><summary>Answer</summary>
 
-</details>
+   So a recorded webhook can't be replayed later: the signature covers the time it was sent. Okada Riders refuses any webhook whose time is more than 5 minutes from their clock, even when the signature is right.
+
+   </details>
+
+2. <!-- q: open id="cf970efc" -->
+   Two copies of our app run the sender at the same moment. Why don't they send the same webhook twice?
+
+   <details><summary>Answer</summary>
+
+   `FOR UPDATE SKIP LOCKED`: each sender locks the rows it claims, and the other skips locked rows instead of waiting for them. And the claim pushes `next_attempt_at` a minute forward, so even after the lock is released, nobody else picks it up until that lease runs out.
+
+   </details>
+
+3. <!-- q: mcq id="a294d78b" -->
+   Okada Riders answers one of our webhooks with a `302` redirect to another address. Our sender counts it as:
+
+   - [ ] Delivered, because the partner clearly received something
+   - [x] A failure, retried later with backoff — redirects are switched off, so the 302 comes back to us as a 302
+   - [ ] Delivered only after following the redirect to the new address
+
+   <details><summary>Answer</summary>
+
+   A failure. `redirect::Policy::none()` stops reqwest following it, and only 2xx counts as delivered: we agreed to send to one URL, never to let a partner send us somewhere else.
+
+   </details>
+
+4. <!-- q: open id="e5b36e05" -->
+   A delivery fails its fifteenth try. What happens to its row, and why that instead of deleting it?
+
+   <details><summary>Answer</summary>
+
+   It is left in the table with `next_attempt_at = 'infinity'`, never picked again but there for a person to see, with its last error. Deleting it would make a lost webhook look like a delivered one.
+
+   </details>
+
+5. <!-- q: exact id="9063eaf2" answer="60" -->
+   Backoff with no jitter: 30 s doubling from the first failed try, capped at 6 hours. How long is the wait after the second failed try, in seconds?
+
+   <details><summary>Answer</summary>
+
+   60 seconds: 30 s after the first try, doubling to 60 s after the second, then 120 s, and so on up to the 6-hour cap.
+
+   </details>
 
 ## Practice
 <!-- bite: 2fa04d0e-fa26-42ec-a2e7-7e32345f0e3f -->
 
-1. Add the payment routes to lesson 11's docs: `#[utoipa::path]` on empty functions for `POST /v2/orders/{id}/payments` (with a 502 problem response) and `GET /v2/payments/{reference}`, and `CheckoutV2` and `PaymentV2` in the schemas. The docs test's count goes from 16 to 18, and the test proves both are real routes.
-2. Write a `#[sqlx::test]` for `PgPaymentStore` on its own: `mark_failed` changes only a `started` payment, and `record_event` twice is fine.
-3. Add a test that a webhook to a partner answering `302` counts as a failure, not a delivery.
-4. Add `Paystack::start_checkout` tests like the `verify` ones, including an answer whose `authorization_url` is `http://`.
-5. Do a mutation check of your own: swap the order of `settle` and `record_event` in the webhook handler. Does any test fail? If not, write one that would. (Hint: make `settle` fail once.)
+1. Add the payment routes to [[backend/frameworks/axum/03-designing-the-api-properly/027-api-docs-1|API Docs 1]]' docs: `#[utoipa::path]` on empty functions for `POST /v2/orders/{id}/payments` (with a 502 problem response) and `GET /v2/payments/{reference}`, and `CheckoutV2` and `PaymentV2` in the schemas. The docs test's count goes from 16 to 18, and the test proves both are real routes.
+2. Add a test that a webhook to a partner answering `302` counts as a failure, not a delivery.
 
-**Done when** a test-mode payment marks its order paid through the webhook (with a tunnel) or through `GET /v2/payments/{reference}` (without one); a forged webhook gets 401; the kitchen can't mark an unpaid order ready; `cargo run --example fake_okada` prints a signed `order.ready` event; and `cargo test` runs 54 tests and passes.
+**Done when** `cargo run --example fake_okada` prints a signed `order.ready` event within 5 seconds of marking an order ready; with it stopped, the delivery shows one attempt, not delivered, a retry in about 29 seconds and the connection error; starting it again delivers the retry with the same event ID; and `cargo test` passes, including the seven payment tests and the mutation check.
 
 ## Before moving on
 <!-- bite: 98fd5d9d-40e7-4023-8408-ee10299bafb0 -->
 
 Mama Put API now takes real money. Payments start from our own numbers, become "paid" only on Paystack's signed word or our own check, and count exactly once however many times the news arrives. And Okada Riders hears about every ready order, signed, timed and retried until they've got it.
 
-But look at what the sender really is: a loop in our API process, reading a table every 5 seconds. It's fine for one kind of job. Mama now wants more: a receipt email after payment, a reminder if an order sits unpaid for 15 minutes, a sales summary every night, and those checks on payments left `started`. Each could be its own little loop, but then we'd be writing a job system by hand, badly. That's background jobs, the next lesson.
+But look at what the sender really is: a loop in our API process, reading a table every 5 seconds. It's fine for one kind of job. Mama now wants more: a receipt email after payment, a reminder if an order sits unpaid for 15 minutes, and those checks on payments left `started`. Each could be its own little loop, but then we'd be writing a job system by hand, badly. That's background jobs, the next lesson.
+
+**Next:** [[backend/frameworks/axum/05-what-real-products-need/043-background-jobs-1|Background Jobs 1]]. Queues and a worker: the hand-made loop becomes a real work queue in Postgres.
 
 ## Related
 <!-- bite: 07d3c63a-fffd-4bd3-a78e-31613ea87975 -->
 
+- [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Previous: Payments and Webhooks 2]]
 - [[backend/frameworks/axum/05-what-real-products-need/043-background-jobs-1|Next: Background Jobs and Queues]]
 - [[devops/02-networking-and-web/03-local-https-tunnels|Local HTTPS Tunnels]] — receiving webhooks on your laptop
 - [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|The same lesson in net/http]] — where webhooks need their own middleware chain
@@ -687,6 +725,6 @@ But look at what the sender really is: a loop in our API process, reading a tabl
 ## About this lesson
 <!-- bite: c7d3e011-f549-448c-b5c8-a49882f0e05f -->
 
-**Level:** Advanced. Lesson 17 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, sqlx 0.9, reqwest 0.13 and hmac 0.13, against Paystack's test mode. Covers why payments span requests, a provider trait and a Paystack client with a timeout under the app's own, cancellation by dropping, capped and checked answers and escaped URLs, 502 for an outside service, one idempotent `settle` guarded in SQL, an owner-only payment permission, verifying HMAC-SHA512 webhook signatures on raw `Bytes` with `verify_slice`, why the webhook needs no separate middleware stack and the innermost body limit, the verify call as a backup, paid before cooked and cash at the counter, an `OrderEvents` trait, and signed outgoing webhooks from a Postgres queue with times, event IDs, `SKIP LOCKED` leases, saturating backoff, jitter and no redirects, a pretend partner in `examples/`, and tests with a pretend Paystack on a local port, a fake provider and a mutation check.
-
-Split from the old lesson *Payments and Webhooks* on 2026-12-10 into 3 parts, without re-checking the content; this is part 3. Earlier parts: [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1: Starting a Checkout]], [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2: Receiving Paystack's Webhook]].
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, "What sending a webhook is" bite, picture, tagged quiz split from parts 1–2, stale "lesson N" mentions now named links, `**Next:**` and Previous hand-offs, About corrected) without running the code again.
+- **Level:** Advanced. Lesson 42, part 3 of 3 on payments and webhooks, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, sqlx 0.9, reqwest 0.13 and hmac 0.13, against Paystack's test mode. Covers an `OrderEvents` trait announced by the order module and implemented by Okada Riders with only what a rider needs, writing webhooks down first in a Postgres queue, claiming them with `FOR UPDATE SKIP LOCKED` and a one-minute lease, signing `time.body` with stable event IDs, a 5-second timeout, no redirects, saturating backoff with jitter and giving up at `infinity`, the receiver-side check (`is_from_mama_put`, 5 minutes), SSRF when partners choose their own URLs, a pretend partner in `examples/`, and tests with a pretend Paystack on a local port, a fake provider, a sender run by hand and a mutation check.
+- **Written:** split from the old lesson *Payments and Webhooks* on 2026-12-10 into 3 parts; this is part 3. Brought to the standard on 2026-12-12. Earlier parts: [[backend/frameworks/axum/05-what-real-products-need/040-payments-and-webhooks-1|Payments and Webhooks 1: Starting a Checkout]], [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2: Receiving Paystack's Webhook]].

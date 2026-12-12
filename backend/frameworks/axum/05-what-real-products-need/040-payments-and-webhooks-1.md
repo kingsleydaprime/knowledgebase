@@ -4,23 +4,28 @@ id: a3f6630f-b315-4e4d-b009-3f2cbb3fcee0
 
 # Payments and Webhooks 1: Starting a Checkout
 
-**Taking a payment means sending the customer to a payment company's page, and then waiting for that company to *tell your server*, in a signed message called a webhook, that the money really arrived.** Your server never sees a card number, and it never believes the customer's word that they paid. It believes the payment company, and only after checking that the message really came from them. In Axum, the webhook route takes its body as plain `Bytes`, so the exact bytes the signature covers are there to check before anything reads them as JSON.
+Ada orders jollof, taps "Pay", and types her card details on Paystack's page. Then what? When does Mama's kitchen get to cook — when Ada *says* she paid, or when someone Mama trusts says so? And how does our server know that message really came from them, and hasn't been cooked up by Ada herself?
 
 ## Before you start
 <!-- bite: 19428e14-e689-4a5d-8c3b-299f591c4629 -->
 
 You should have:
 
-1. Finished [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|lesson 16]], so you have `TestApp` in `tests/common/` and `cargo test` runs 41 tests.
+1. Finished [[backend/frameworks/axum/04-who-can-do-what/038-testing-1|Testing 1]], so you have `TestApp` in `tests/common/` and `cargo test` passes.
 2. A free Paystack account in **test mode**, with its test secret key (it starts `sk_test_`). Test mode moves no real money.
 
 After this lesson you will be able to:
 
 1. Explain why a payment can't be finished inside one request, and why the redirect back to your site proves nothing.
 2. Call an outside API from Rust safely: one shared `reqwest::Client` with a timeout, answers checked before use, and a calm 502 for the customer.
-3. Receive Paystack's webhooks: check the HMAC signature on the exact bytes, skip duplicates, and settle each payment exactly once.
-4. Verify a payment yourself, as a backup to the webhook.
-5. Send your own signed webhooks to a partner, from a queue in Postgres, with timestamps, event IDs, retries, backoff and jitter.
+3. Start a checkout for an amount read from our own database, and settle a payment exactly once however often the news arrives.
+
+## What a webhook is
+<!-- bite: cdda4bc2-b2e7-424c-b671-57c2c1ec5b97 -->
+
+**A webhook is a signed message another system sends to a URL on our server, telling us something happened — here, that the money really arrived.** Your server never sees a card number, and it never believes the customer's word that they paid. It believes the payment company, and only after checking that the message really came from them. In Axum, the webhook route takes its body as plain `Bytes`, so the exact bytes the signature covers are there to check before anything reads them as JSON.
+
+This is part 1 of 3 on payments and webhooks. Here: why paying spans requests, the tables, a Paystack client with a timeout under our own, and starting a checkout. [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]] receives Paystack's webhook and checks its signature; [[backend/frameworks/axum/05-what-real-products-need/042-payments-and-webhooks-3|Payments and Webhooks 3]] sends our own signed webhooks to Okada Riders.
 
 ## What to install
 <!-- bite: 2a16ac01-844a-4c1f-a278-a2ce2238f185 -->
@@ -31,7 +36,7 @@ cargo add hmac
 ```
 
 1. **`reqwest`** is the usual HTTP **client** for Rust: the side that *makes* requests. It's built on hyper, the same engine under Axum, so it fits the Tokio runtime we already have. `json` lets it send a body made with `serde`. By default it speaks HTTPS with **rustls**, a TLS library written in Rust, so it needs nothing installed on your computer. The first build takes a minute longer while its cryptography compiles.
-2. **`hmac`** makes and checks HMAC signatures (step 5). It works with any hash from the same family of crates, including the `sha2` we added in lesson 12.
+2. **`hmac`** makes and checks HMAC signatures ([[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]). It works with any hash from the same family of crates, including the `sha2` we added in [[backend/frameworks/axum/04-who-can-do-what/029-authentication-1|Authentication 1]].
 
 And four settings, in `.env`:
 
@@ -76,12 +81,9 @@ The messenger is the webhook. The stamp is the signature. Ada's paper is the red
 2. **Checkout**: This is Paystack's payment page. We ask Paystack to start one, and it gives us a link to send the customer to.
 3. **Reference**: This is a unique name *we* give each payment attempt, like `mp-42-0782ADB6...`. It's how we and Paystack talk about the same payment.
 4. **Webhook**: This is an HTTP POST another system sends to a URL on our server when something happens. Paystack sends one called `charge.success` when a payment succeeds.
-5. **Signature**: This is a code worked out from the webhook's exact body and a secret only the sender and we know. If the code matches, the webhook really came from the sender and wasn't changed on the way.
-6. **HMAC**: This stands for **hash-based message authentication code**. It's the recipe for that code: mix the secret and the message, then hash them. Without the secret, nobody can make a matching code.
-7. **At-least-once delivery**: This means the sender promises every webhook arrives *at least* once, and sometimes more than once. Receivers must cope with duplicates.
-8. **Verify call**: This is an API call *we* make to Paystack, asking "what really happened to payment `mp-42-...`?". It's our backup when we haven't heard a webhook.
-9. **Backoff**: This is waiting longer after each failed try: 30 seconds, then a minute, then two. **Jitter** is a small random extra on each wait, so many retries don't all land at the same moment.
-10. **HTTP client**: This is code that sends requests to other servers, the opposite of everything we've built so far. Ours is `reqwest`.
+5. **HTTP client**: This is code that sends requests to other servers, the opposite of everything we've built so far. Ours is `reqwest`.
+
+(Signature, HMAC, at-least-once delivery and the verify call are [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]' Terms; backoff and jitter are [[backend/frameworks/axum/05-what-real-products-need/042-payments-and-webhooks-3|Payments and Webhooks 3]]'.)
 
 ## Step 1: why paying can't happen in one request
 <!-- bite: df6a74da-80d7-46e9-9b0c-953a421bb158 -->
@@ -178,14 +180,14 @@ and every query in `src/orders/store.rs` that returns an order adds one column t
 paid_at IS NOT NULL AS "paid!"
 ```
 
-`IS NOT NULL` turns the time into a yes or no in SQL. The `!` tells sqlx the answer is never `NULL`, so the type is `bool`, not `Option<bool>`. Because the queries are checked against the database (lesson 8), forgetting the column in any one of them is a compile error: `Order` has a field the query doesn't fill.
+`IS NOT NULL` turns the time into a yes or no in SQL. The `!` tells sqlx the answer is never `NULL`, so the type is `bool`, not `Option<bool>`. Because the queries are checked against the database ([[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]), forgetting the column in any one of them is a compile error: `Order` has a field the query doesn't fill.
 
-`OrderV2` gains `paid: bool` too, so the app can show "paid". Adding a field isn't a breaking change (lesson 10): old clients ignore it. `OrderV1` stays exactly as it was.
+`OrderV2` gains `paid: bool` too, so the app can show "paid". Adding a field isn't a breaking change ([[backend/frameworks/axum/03-designing-the-api-properly/024-versioning-1|Versioning 1]]): old clients ignore it. `OrderV1` stays exactly as it was.
 
 ## Step 3: talking to Paystack
 <!-- bite: 8c96bcfd-492e-4c0a-9b7e-ea2de4990ff5 -->
 
-Every outside service gets one file that knows how to talk to it, and the rest of the app talks to it through a trait we own. It's lesson 5 again: the order service doesn't know about SQL, and the payment service won't know about Paystack's URLs.
+Every outside service gets one file that knows how to talk to it, and the rest of the app talks to it through a trait we own. It's [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] again: the order service doesn't know about SQL, and the payment service won't know about Paystack's URLs.
 
 There's also a new kind of failure. So far every error was the *client's* fault (a 4xx) or ours (a 500). Now there's a third case: Paystack is down, or slow, or answers nonsense. That's nobody's fault in the request. The usual status is **502 Bad Gateway**: "I'm a gateway to another service, and it let me down".
 
@@ -321,12 +323,12 @@ impl Provider for Paystack {
 
 Four habits in there. They matter for every outside service, not just Paystack:
 
-1. **A timeout on every call.** `main` builds the client with `.timeout(Duration::from_secs(8))` (step 4). **A `reqwest::Client` has no timeout unless you give it one**, so if Paystack hangs, Ada's request hangs with it, until our own 10-second layer from lesson 7 gives up with a bare 408. Eight seconds is under that, so a slow Paystack gets *our* clear 502 first. And never use `reqwest::get(...)` for outside calls: it's a shortcut that makes a new client each time, with no timeout. Lesson 33 goes much further with this.
+1. **A timeout on every call.** `main` builds the client with `.timeout(Duration::from_secs(8))` (step 4). **A `reqwest::Client` has no timeout unless you give it one**, so if Paystack hangs, Ada's request hangs with it, until our own 10-second layer from [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]] gives up with a bare 408. Eight seconds is under that, so a slow Paystack gets *our* clear 502 first. And never use `reqwest::get(...)` for outside calls: it's a shortcut that makes a new client each time, with no timeout. [[backend/frameworks/axum/07-more-than-one-service/073-calling-services-safely-1|Calling Other Services Safely 1]] goes much further with this.
 2. **Giving up when Ada does.** If Ada closes the app, hyper drops her request's future, and everything it was awaiting stops with it, our call to Paystack included. In Rust a future does nothing unless something polls it, so cancelling is just dropping. Go needs a `context` passed to every call for this; Rust gets it for free.
-3. **Check what comes *back*.** We validate what clients send us (lesson 6). An outside service's answer is input too. `answer` reads it in pieces with `chunk()`, refusing more than 1 MB, so a broken or hostile server can't fill our memory. Then serde checks its shape, `status: true` and `data` must be there, and a checkout link must be `https://`. If Paystack ever changes its answers, we get a clear `BadResponse`, not an empty link quietly sent to Ada.
+3. **Check what comes *back*.** We validate what clients send us ([[backend/frameworks/axum/02-the-core-backend/008-validation-2|Input Validation 2]]). An outside service's answer is input too. `answer` reads it in pieces with `chunk()`, refusing more than 1 MB, so a broken or hostile server can't fill our memory. Then serde checks its shape, `status: true` and `data` must be there, and a checkout link must be `https://`. If Paystack ever changes its answers, we get a clear `BadResponse`, not an empty link quietly sent to Ada.
 4. **The base URL is a setting.** In production it's `https://api.paystack.co`; in a test it's a pretend Paystack on a local port (step 11), so the real code runs against it. `url()` adds the path with `path_segments_mut`, which escapes each piece. A reference with a `/` or `?` in it can't change which address we call.
 
-`amount` is sent as `amount.0`, in kobo. That's why we moved to kobo in lesson 10: ₦3,000 is `300000`. Send `3000` and Ada is asked to pay ₦30. `Kobo` makes the unit part of the type, so `.0` is the one, visible place it becomes a plain number.
+`amount` is sent as `amount.0`, in kobo. That's why we moved to kobo in [[backend/frameworks/axum/03-designing-the-api-properly/019-listing-2|Listing 2]]: ₦3,000 is `300000`. Send `3000` and Ada is asked to pay ₦30. `Kobo` makes the unit part of the type, so `.0` is the one, visible place it becomes a plain number.
 
 ## Step 4: starting a checkout
 <!-- bite: d3525c52-912a-4e2b-a14b-a44100b5d719 -->
@@ -458,7 +460,7 @@ impl PaymentService {
     }
 ```
 
-Look at what `start_checkout` reuses. `orders.get(order_id, who)` already hides other customers' orders as 404 (lesson 13). Staff can see every order, though, and staff shouldn't start a payment with *their* email on Ada's receipt, so there's one new row in the policy, `OrderPay`, which only the owner has:
+Look at what `start_checkout` reuses. `orders.get(order_id, who)` already hides other customers' orders as 404 ([[backend/frameworks/axum/04-who-can-do-what/033-authorization-2|Authorization 2]]). Staff can see every order, though, and staff shouldn't start a payment with *their* email on Ada's receipt, so there's one new row in the policy, `OrderPay`, which only the owner has:
 
 ```rust
         Action::OrderPay => owns, // only the customer pays online, with their own email on the receipt
@@ -513,7 +515,7 @@ This is the most important function in the lesson. It checks three things before
 2. **The currency and amount are exactly what we asked for.** If someone found a way to pay ₦30 for a ₦3,000 order, this is where it stops. A mismatch is logged at `error` level, because it should never happen and a person must look.
 3. **It hasn't already been counted.** That's inside `mark_succeeded`, next.
 
-And at the end, one awkward case. Ada opens checkout in two tabs and pays in both. Both succeed at Paystack, so she's paid twice. Our database can't undo that, so we log "refund needed", and someone refunds the second payment from the Paystack dashboard. (Doing refunds automatically is a good practice once lesson 18's jobs exist.)
+And at the end, one awkward case. Ada opens checkout in two tabs and pays in both. Both succeed at Paystack, so she's paid twice. Our database can't undo that, so we log "refund needed", and someone refunds the second payment from the Paystack dashboard. (Doing refunds automatically is a good practice once [[backend/frameworks/axum/05-what-real-products-need/043-background-jobs-1|Background Jobs 1]]' jobs exist; that is [[backend/frameworks/axum/05-what-real-products-need/046-payments-and-webhooks-4|Payments and Webhooks 4]].)
 
 `settle` never returns an error for "unknown", "failed" or "mismatch". Those are answers, not failures: the news was received and understood. Only a real problem, like the database being down, is an error, and that's what makes Paystack try again later.
 
@@ -543,9 +545,16 @@ And at the end, one awkward case. Ada opens checkout in two tabs and pays in bot
     }
 ```
 
-The guarded `UPDATE`, for the fourth time in this subject. `WHERE status = 'started'` means only the **first** caller changes the row. If the webhook and the verify call arrive at the same instant, Postgres locks the row for one, and the other finds it already `succeeded` and changes nothing. There's no "check, then update" gap for two callers to slip through. The transaction makes the payment and the order change together, or not at all, and an early `return` drops `tx`, which rolls it back (lesson 8).
+The guarded `UPDATE`, for the fourth time in this subject. `WHERE status = 'started'` means only the **first** caller changes the row. If the webhook and the verify call arrive at the same instant, Postgres locks the row for one, and the other finds it already `succeeded` and changes nothing. There's no "check, then update" gap for two callers to slip through. The transaction makes the payment and the order change together, or not at all, and an early `return` drops `tx`, which rolls it back ([[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]).
 
-The rest of the store (`create`, `find`, `mark_failed` with the same `status = 'started'` guard, and the webhook bookkeeping in step 5) is plain sqlx like lesson 8. `PgPaymentStore` has no trait, like the auth store in lesson 12: tests run it on a real database, and the provider is the part they fake.
+## Seeing one payment settle once
+<!-- bite: 5d1d00a0-3107-4431-9023-e3377209b78b -->
+
+Two tabs pay for order 42; the same news can also arrive twice and by two doors. The guarded `UPDATE` is what makes exactly one of them count — and a second, different payment is still captured, which is how the "refund needed" log line above will know.
+
+![One place, settle, decides when an order is paid: the guarded UPDATE changes a started payment once, so the same news twice settles once, a second payment for a paid order is captured but owes a refund, and the redirect to payment-done is never believed at all](../../../images/ax-checkout-settle.svg)
+
+The rest of the store (`create`, `find`, `mark_failed` with the same `status = 'started'` guard, and the webhook bookkeeping in [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]) is plain sqlx like [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]. `PgPaymentStore` has no trait, like the auth store in [[backend/frameworks/axum/04-who-can-do-what/030-authentication-2|Authentication 2]]: tests run it on a real database, and the provider is the part they fake.
 
 ### The routes
 
@@ -653,9 +662,9 @@ async fn check(
 }
 ```
 
-`From<PaymentError> for ApiError` is lesson 7's pattern: the service says what went wrong, and this one `match` decides what the client sees. An order error is passed on to the order module's own `From` with `e.into()`. A provider error is logged with Paystack's words, and Ada gets a calm sentence and one of three codes. Paystack's messages are written for us, not for her, and can mention things she shouldn't see.
+`From<PaymentError> for ApiError` is [[backend/frameworks/axum/02-the-core-backend/009-errors-1|Errors 1]]' pattern: the service says what went wrong, and this one `match` decides what the client sees. An order error is passed on to the order module's own `From` with `e.into()`. A provider error is logged with Paystack's words, and Ada gets a calm sentence and one of three codes. Paystack's messages are written for us, not for her, and can mention things she shouldn't see.
 
-In `src/lib.rs`, the payment routes join v2, behind lesson 15's idempotency middleware like the order routes:
+In `src/lib.rs`, the payment routes join v2, behind [[backend/frameworks/axum/04-who-can-do-what/037-idempotency-2|Idempotency 2]]' middleware like the order routes:
 
 ```rust
     let idempotent = middleware::from_fn_with_state(state.idempotency.clone(), http::idempotent);
@@ -696,9 +705,135 @@ curl -s -X POST localhost:8080/v2/orders/11/payments \
 
 Send it again with the same key and the same answer comes back, with `idempotent-replayed: true`. Open the link in a browser and you'll see Paystack's test checkout; its docs list test cards that succeed and fail. Pay with one that succeeds. Now Paystack wants to tell us, which brings us to the webhook.
 
-**Next:** [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2: Receiving Paystack's Webhook]].
+## The Rust in this lesson
+<!-- bite: 77afc90f-8b77-4a1d-8643-2d16df17272e -->
+
+1. **`reqwest::Client::builder().timeout(...).build()?`**: Builds an HTTP client. It keeps a pool of connections, and cloning it is cheap, so make one and share it. A client has no timeout unless you set one.
+2. **`client.post(url).bearer_auth(key).json(&body).send().await`**: A request built step by step, then sent. `json` turns any `Serialize` value into the body; `bearer_auth` adds `Authorization: Bearer ...`.
+3. **`while let Some(chunk) = response.chunk().await?`**: Reads a response a piece at a time, so the code can stop once it has read too much. `while let` loops for as long as the pattern matches.
+4. **`url.path_segments_mut()...extend(segments)`**: Adds pieces to a URL's path, escaping each one.
+
+(`Bytes` as an extractor, generic functions and `verify_slice` are [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]' list; the sender's `bool::then`, saturating arithmetic and `tokio::spawn` are [[backend/frameworks/axum/05-what-real-products-need/042-payments-and-webhooks-3|Payments and Webhooks 3]]'.)
+
+## Your project so far
+<!-- bite: bbe7187a-7b26-4f88-8d8d-178a6f80b770 -->
+
+```text
+mama-put/
+├── .env                          ← PAYSTACK_SECRET_KEY, PUBLIC_URL, OKADA_WEBHOOK_URL, OKADA_WEBHOOK_SECRET
+├── Cargo.toml                    ← reqwest (json), hmac
+├── migrations/
+│   ├── 0010_payments.sql         ← NEW: payments (one row per attempt); orders.paid_at
+│   └── 0011_webhooks.sql         ← NEW: webhook_events_received; webhook_deliveries (partial index)
+├── src/
+│   ├── main.rs                   ← Paystack client with an 8 s timeout, the payments service
+│   ├── lib.rs                    ← payments in v2 behind idempotency; paystack_secret in the state
+│   ├── auth/policy.rs            ← OrderPay (owner only)
+│   ├── orders/
+│   │   ├── model.rs              ← Order.paid
+│   │   ├── store.rs              ← paid in every query
+│   │   └── versions.rs           ← OrderV2.paid
+│   └── payments/                 ← NEW
+│       ├── mod.rs                ← the front counter
+│       ├── model.rs              ← Payment, Checkout, Seen, Outcome
+│       ├── provider.rs           ← Provider trait, ProviderError (502)
+│       ├── paystack.rs           ← start_checkout, verify: escaped URLs, capped and checked answers
+│       ├── service.rs            ← start_checkout, settle (the one place)
+│       ├── store.rs              ← mark_succeeded (guarded UPDATE in a transaction)
+│       └── handlers.rs           ← POST /v2/orders/{id}/payments, GET /v2/payments/{reference}
+```
+
+Only the new or changed files are shown. The webhook route, the paid-before-cooked rule and our own sending are the next two parts' trees.
+
+## Common mistakes
+<!-- bite: 42975e37-b87d-43e9-a54f-56df02887a86 -->
+
+1. **Marking an order paid from the redirect.** Anyone can visit that URL. Only a signed webhook or your own verify call counts.
+2. **Taking the amount from the request.** Read it from your database.
+3. **A `reqwest::Client` with no timeout, or `reqwest::get` for outside calls.** One hanging service hangs your requests. Set a timeout under your own.
+4. **A new `Client` for every request.** It throws away the connection pool, and every call pays for a new TLS handshake. Make one and clone it.
+
+(Signature checks, recording order and unhandled events are [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]'; partner payloads, jitter and redirects are [[backend/frameworks/axum/05-what-real-products-need/042-payments-and-webhooks-3|Payments and Webhooks 3]]'.)
+
+## Check your understanding
+<!-- bite: b17f934d-08f5-4e1f-af89-ddc2843361ed -->
+
+Try each one before you open the answer. (The signature, bytes and record-first questions are [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]' quiz now.)
+
+1. <!-- q: open id="73955d7b" -->
+   Why can't Mama Put mark an order paid when Ada's browser lands on `/payment-done`?
+
+   <details><summary>Answer</summary>
+
+   Because the browser is the customer's: anyone can type that URL without paying, and a customer who closes the tab early never visits it. Only Paystack, through a signed webhook or our own verify call, can say a payment happened.
+
+   </details>
+
+2. <!-- q: mcq id="f0191f77" -->
+   Ada's app calls `POST /v2/orders/11/payments` with a body saying `{"amount": 100}`. How much is she asked to pay?
+
+   - [ ] 100 kobo, because that is what she sent
+   - [x] Order 11's total from our database, because the route takes no body at all and the amount is never read from the request
+   - [ ] Whatever Paystack decides to charge for the order
+
+   <details><summary>Answer</summary>
+
+   Order 11's total, from our database. There is no request body, so a client that sends an amount has nowhere to put it; `start_checkout` reads `order.total` and asks Paystack for exactly that.
+
+   </details>
+
+3. <!-- q: open id="2c1f2940" -->
+   Paystack accepts the initialize call but never answers. What does Ada get, and why is it our 502 rather than the app's bare 408?
+
+   <details><summary>Answer</summary>
+
+   A calm 502, `payment-provider-unreachable`. Our `reqwest::Client` has an 8-second timeout, under the app's own 10-second layer from [[backend/frameworks/axum/02-the-core-backend/004-middleware|Middleware]], so the slow call fails as a provider error first — logged with Paystack's words, answered calmly because it is nobody's fault in the request.
+
+   </details>
+
+4. <!-- q: open id="a8f66635" -->
+   Ada closes her app while `start_checkout` is still awaiting Paystack's answer. What happens to the call, and why does Rust need no argument or context object for it?
+
+   <details><summary>Answer</summary>
+
+   The call stops with it. Hyper drops the request's future, and a future does nothing unless something polls it, so cancelling is just dropping. Go needs a `context` passed to every call for this; Rust gets it for free.
+
+   </details>
+
+5. <!-- q: exact id="7fbbb380" answer="150000" -->
+   Order 11's total is ₦1,500. How many kobo do we send Paystack for it?
+
+   <details><summary>Answer</summary>
+
+   150,000 kobo. `amount` is sent as `amount.0`, in kobo — send `1500` and Ada would be asked to pay ₦15.
+
+   </details>
+
+## Practice
+<!-- bite: 867b17b3-a3e7-4c9a-bfad-02e72eccd89a -->
+
+1. Write `start_checkout` tests like the `verify` ones in [[backend/frameworks/axum/05-what-real-products-need/042-payments-and-webhooks-3|Payments and Webhooks 3]], including an answer whose `authorization_url` is `http://` (must become `BadResponse`, never a link sent to Ada).
+2. A test for `answer()`: a `status: false` body and a body over 1 MB both become `BadResponse`, and a 500 becomes `Refused(500)`.
+
+**Done when** a test-mode checkout link comes back for an order you own, a second tap with the same `Idempotency-Key` replays the same link, Bayo gets 404 for Ada's order, and `cargo test` passes.
+
+## Before moving on
+<!-- bite: 75072230-4c83-4ee1-9e27-c8f326aad319 -->
+
+A checkout can be started, and `settle` can make a payment count exactly once. But nothing has told us yet whether Ada actually paid: the link going out proves nothing, and the redirect coming back proves nothing either. The news that counts has to come from Paystack itself, signed, on bytes we check before we read them.
+
+**Next:** [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Payments and Webhooks 2]]. Receiving Paystack's webhook: the exact bytes, the signature, duplicates, the verify backup, and paid before cooked.
+
+## Related
+<!-- bite: 43d46cfb-4831-4847-b609-24d44ced004c -->
+
+- [[backend/frameworks/axum/04-who-can-do-what/039-testing-2|Previous: Testing 2]]
+- [[backend/frameworks/axum/05-what-real-products-need/041-payments-and-webhooks-2|Next: Payments and Webhooks 2]]
+- [[backend/frameworks/axum/04-who-can-do-what/036-idempotency-1|Idempotency 1]] — why "safe to repeat" is the real protection, and why the payment routes sit behind it
 
 ## About this lesson
 <!-- bite: ea4c8e79-3d63-49b5-8cf1-c8ff8ca0a694 -->
 
-Part 1 of 3 of the old lesson *Payments and Webhooks*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/axum/05-what-real-products-need/042-payments-and-webhooks-3|Payments and Webhooks 3: Sending Our Own Webhooks]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12 (question line, "What a webhook is" bite, picture, tagged quiz split from parts 2–3, stale "lesson N" mentions now named links, `**Next:**` and Previous hand-offs, About corrected) without running the code again.
+- **Level:** Advanced. Lesson 40, part 1 of 3 on payments and webhooks, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, sqlx 0.9, reqwest 0.13 and hmac 0.13, against Paystack's test mode. Covers why payments span requests, the payments and webhook tables, a provider trait and a Paystack client with an 8-second timeout under the app's own, cancellation by dropping, capped and checked answers and escaped URLs, a calm 502 for an outside service, starting a checkout for our own amount with an owner-only permission, and one idempotent `settle` guarded in SQL.
+- **Written:** split from the old lesson *Payments and Webhooks* on 2026-12-10 into 3 parts; this is part 1. Brought to the standard on 2026-12-12.

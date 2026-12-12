@@ -1,0 +1,30 @@
+<svg role="img" width="317pt" height="211pt"
+ viewBox="0.00 0.00 317.00 211.00" xmlns="http://www.w3.org/2000/svg">
+<title>Paystack's paid_at is in UTC and Mama's day is in Lagos, one hour ahead: 23:15 UTC on 8 December is 00:15 on the 9th in Lagos, so fetch a day either side and keep only the payments whose Lagos date is the day being reconciled</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 193.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-193.24 299.1,-193.24 299.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M240.6,-175.24C240.6,-175.24 40.5,-175.24 40.5,-175.24 34.5,-175.24 28.5,-169.24 28.5,-163.24 28.5,-163.24 28.5,-150.16 28.5,-150.16 28.5,-144.16 34.5,-138.16 40.5,-138.16 40.5,-138.16 240.6,-138.16 240.6,-138.16 246.6,-138.16 252.6,-144.16 252.6,-150.16 252.6,-150.16 252.6,-163.24 252.6,-163.24 252.6,-169.24 246.6,-175.24 240.6,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Paystack times in UTC</text>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">23:15 on the 8th, 23:30 on the 9th</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M248.1,-106.16C248.1,-106.16 33,-106.16 33,-106.16 27,-106.16 21,-100.16 21,-94.16 21,-94.16 21,-81.08 21,-81.08 21,-75.08 27,-69.08 33,-69.08 33,-69.08 248.1,-69.08 248.1,-69.08 254.1,-69.08 260.1,-75.08 260.1,-81.08 260.1,-81.08 260.1,-94.16 260.1,-94.16 260.1,-100.16 254.1,-106.16 248.1,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fetch from a day before to a day after</text>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">three days fetched, one reported</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M140.55,-137.72C140.55,-130.96 140.55,-123.1 140.55,-115.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="143.35,-116.16 140.55,-108.16 137.75,-116.16 143.35,-116.16"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M269.1,-37.08C269.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 269.1,0 269.1,0 275.1,0 281.1,-6 281.1,-12 281.1,-12 281.1,-25.08 281.1,-25.08 281.1,-31.08 275.1,-37.08 269.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">keep Lagos days only</text>
+<text xml:space="preserve" text-anchor="middle" x="140.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">23:15 UTC the 8th is 00:15 the 9th in Lagos</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M140.55,-68.64C140.55,-61.88 140.55,-54.02 140.55,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="143.35,-47.08 140.55,-39.08 137.75,-47.08 143.35,-47.08"/>
+</g>
+</g>
+</svg>

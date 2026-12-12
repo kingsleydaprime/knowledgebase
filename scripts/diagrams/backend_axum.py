@@ -1287,6 +1287,272 @@ def route_permissions():
       table -> loop -> mut; loop -> race; loop -> sun;''', rankdir='TB')
 
 
+# ---------------------------------------------------------------- 040 payments 1
+
+def checkout_settle():
+    payments, paid_orders = {}, set()                              # reference -> status, orders paid
+
+    def settle(reference, order_id, succeeded=True):
+        if payments.get(reference) == 'succeeded':
+            return 'AlreadySettled'                                # the guarded UPDATE changes nothing
+        if not succeeded:
+            payments[reference] = 'failed'
+            return 'Failed'
+        payments[reference] = 'succeeded'                          # only the first caller gets here
+        if order_id in paid_orders:
+            return 'OrderWasAlreadyPaid'                           # Ada paid in two tabs: a refund is owed
+        paid_orders.add(order_id)
+        return 'Paid'
+
+    assert settle('mp-42-A', 42) == 'Paid'
+    assert settle('mp-42-A', 42) == 'AlreadySettled'               # same news again: counted once
+    assert settle('mp-42-B', 42) == 'OrderWasAlreadyPaid'          # second tab: captured, but a refund is owed
+    assert settle('mp-43-A', 43, succeeded=False) == 'Failed'
+    graph('checkout-settle', 'one place, settle, decides when an order is paid: the guarded UPDATE changes a '
+          'started payment once, so the same news twice settles once, a second payment for a paid order is '
+          'captured but owes a refund, and the redirect to payment-done is never believed at all', f'''
+      ada [label="Ada pays on Paystack's page\\nthe redirect back proves nothing"];
+      news [label="the news, either way\\na signed webhook, or our own verify call"];
+      settle [label="settle, after its three checks\\nknown reference, right amount and currency, not counted yet"];
+      once [label="the first caller changes the row\\npayment succeeded and order paid, together"];
+      twice [label="the same news again changes nothing\\nAlreadySettled; a second payment owes a refund"];
+      ada -> news -> settle -> once; settle -> twice;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 041 payments 2
+
+def webhook_bytes():
+    import hashlib, hmac as hmac_mod
+    body = b'{"event":"charge.success","data":{"id":4099260516,"reference":"mp-11-X","amount":300000,"currency":"NGN","status":"success"}}'
+    secret = b'sk_test_x'
+    sig = hmac_mod.new(secret, body, hashlib.sha512).hexdigest()
+
+    def verify(data, signature):                                   # what verify_hex::<HmacSha512> does
+        return hmac_mod.compare_digest(hmac_mod.new(secret, data, hashlib.sha512).hexdigest(), signature)
+
+    assert verify(body, sig)                                       # the exact bytes, signed: matches
+    changed = body.replace(b'300000', b'30000')
+    assert not verify(changed, sig)                                # one character after signing: refused
+    assert not verify(body, '')                                    # an empty header never matches
+    assert len(sig) == 128                                         # SHA-512 as hex is 128 characters
+    graph('webhook-bytes', 'the webhook handler keeps the exact bytes (Bytes, never Json first), checks the '
+          'HMAC-SHA512 signature on them, and only then reads the JSON: work first and record second, so a '
+          'crash can repeat the work but never lose the payment, and duplicates are skipped afterwards', f'''
+      bytes [label="Bytes: the body untouched\\nJson would throw the bytes away"];
+      sig [label="verify_hex on those bytes\\nbefore reading, before looking anything up"];
+      parse [label="only now, read it\\nevent, then data as a Charge"];
+      work [label="settle (safe twice)\\nthen record the event as received"];
+      dup [label="already recorded? answer 200\\nunhandled events also answer 200"];
+      bytes -> sig -> parse -> work -> dup;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 042 payments 3
+
+def sender_lease():
+    queue = [f'w{i}' for i in range(5)]
+
+    def claim(who, n, locked):
+        got = [w for w in queue if w not in locked][:n]            # FOR UPDATE SKIP LOCKED
+        locked.update(got)
+        return who, got
+
+    locked = set()
+    a, b = claim('A', 3, locked), claim('B', 3, locked)
+    assert a[1] == ['w0', 'w1', 'w2'] and b[1] == ['w3', 'w4']      # two senders, disjoint claims
+    assert set(a[1]).isdisjoint(b[1])
+
+    def backoff(attempts):                                         # 30 s doubling, capped at 6 h, no jitter here
+        return min(30 * 2 ** (attempts - 1), 6 * 3600)
+
+    waits = [backoff(n) for n in range(1, 15)]
+    assert waits[:5] == [30, 60, 120, 240, 480] and waits[-1] == 21600
+    assert sum(waits) == 117090                                    # 15 tries span about 32 hours of waiting
+    graph('sender-lease', 'two copies of the sender claim different webhooks: FOR UPDATE SKIP LOCKED locks the '
+          'rows each takes, the claim pushes next_attempt_at a minute forward as a lease, and backoff doubles '
+          '30 seconds up to 6 hours (with jitter), fifteen tries spanning about 32 hours before giving up', f'''
+      due [label="due webhooks, oldest first\\ndelivered_at IS NULL and next_attempt_at <= now"];
+      claim [label="each sender locks its own rows\\nSKIP LOCKED: the other sender takes different ones"];
+      lease [label="claimed rows pushed a minute forward\\na lease: a dead sender delays them a minute, no more"];
+      send [label="signed time.body, same event id\\n2xx delivered; anything else waits and grows"];
+      giveup [label="after 15 tries, next_attempt_at = infinity\\nnever picked again, left for a person"];
+      due -> claim -> lease -> send -> giveup;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 043 background jobs 1
+
+def job_transaction():
+    state = {'payment': None, 'jobs': []}
+
+    def add_in_tx(tx, key):                                        # inside the caller's transaction
+        if key in [k for k, _ in tx['jobs']]:
+            return 'duplicate refused, savepoint undoes only this insert'
+        tx['jobs'].append((key, True))
+        return 'queued'
+
+    tx = {'payment': 'paid', 'jobs': []}
+    assert add_in_tx(tx, 'receipt-17') == 'queued'
+    assert add_in_tx(tx, 'receipt-17').startswith('duplicate')     # adding again is harmless
+    state['payment'], state['jobs'] = tx['payment'], tx['jobs']    # commit: both are there
+    assert state['jobs'] == [('receipt-17', True)]
+    rolled = {'payment': 'paid', 'jobs': []}                       # a rollback leaves neither behind
+    assert state['jobs'] and rolled['jobs'] == []
+    graph('job-transaction', 'the payment and its receipt job are written in one Postgres transaction: the job '
+          'is added inside it, a duplicate key is refused by a savepoint that undoes only the insert, a '
+          'rollback loses both together, and a commit keeps both, so no sweeper is needed to find lost jobs', f'''
+      tx [label="one transaction\\nmark paid, paid_at, and the receipt job"];
+      key [label="the job's own key, receipt-17\\na second add hits the unique key"];
+      save [label="a savepoint absorbs the refusal\\nthe payment transaction carries on"];
+      both [label="commit: payment and job, or neither\\nPaystack retries from nothing after a rollback"];
+      tx -> key -> save -> both;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 044 background jobs 2
+
+def worker_retries():
+    rows = [('fails twice, then works', 3, 'Done'),
+            ('always fails (4 tries)', 4, 'Failed'),
+            ('hopeless as our own error', 4, 'Failed'),
+            ('hopeless as AbortError', 1, 'Killed')]
+    assert [r[1] for r in rows] == [3, 4, 4, 1]                    # tries each way ends up taking
+    assert rows[3][2] == 'Killed'                                  # only AbortError is never handed out again
+    assert rows[2][1] == 4 and rows[2][2] == 'Failed'              # retry_if alone left attempts to spend
+    graph('worker-retries', 'the worker retries inside its concurrency limit: a job that fails twice then works '
+          'takes three tries, a job that always fails takes its four and is left Failed, a hopeless job written '
+          'as our own error still spent all four tries, and only an AbortError is Killed after one try and '
+          'never handed out again', f'''
+      flaky [label="fails twice, then works: 3 tries\\nDone, waiting about 1 s then 2 s"];
+      always [label="always fails: 4 tries\\nFailed, left for a person to see"];
+      own [label="hopeless, our own error type: 4 tries\\nretry_if stopped, but Failed jobs come back at once"];
+      abort [label="hopeless as AbortError: 1 try\\nKilled, never handed out again"];
+      flaky -> always -> own -> abort;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 045 background jobs 3
+
+def timetable_key():
+    from datetime import datetime, timedelta, timezone
+    lagos = timezone(timedelta(hours=1))                           # Lagos is UTC+1 all year
+    utc = datetime(2026, 11, 22, 21, 5, tzinfo=timezone.utc)       # 5 past, in UTC
+    assert utc.astimezone(lagos).strftime('%Y-%m-%dT%H:%M') == '2026-11-22T22:05'
+    assert (utc + timedelta(hours=1)).astimezone(lagos).hour == 23  # the next tick, 23:05 Lagos
+
+    jobs = {}
+
+    def tick_adds(due):                                            # three workers tick the same timetable
+        key = f'check-unsettled-{due}'
+        if key not in jobs:
+            jobs[key] = 1
+            return 'added'
+        return 'key already taken: ignored'
+
+    assert [tick_adds(1795381500) for _ in range(3)][0] == 'added'
+    assert len(jobs) == 1                                          # the job is added once, whoever ticked first
+    graph('timetable-key', 'three workers tick the same Lagos timetable, but a tick only adds a job keyed by '
+          'the moment it was meant for, check-unsettled-<due>: the first add wins and the other two are '
+          'ignored, so the hourly payment check runs once, and if every worker is down that hour the next '
+          'hour checks the same payments', f'''
+      tick [label="three timetables tick at 5 past\\nin Lagos time, hour after hour"];
+      add [label="a tick only adds a job, keyed by its moment\\ncheck-unsettled-1795381500"];
+      once [label="the first add wins\\nthe other two hit the key and are ignored"];
+      work [label="the check ends in settle anyway\\nsafe twice, whichever way it is reached"];
+      tick -> add -> once -> work;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 046 payments 4
+
+def ledger():
+    def capture(amount, fee):
+        return [('customers', -amount), ('mama_put', amount - fee), ('paystack_fees', fee)]
+
+    def refund(amount):
+        return [('customers', amount), ('mama_put', -amount)]
+
+    cap, ref = capture(300000, 14500), refund(300000)
+    assert sum(v for _, v in cap) == 0 and sum(v for _, v in ref) == 0   # every movement adds up to zero
+    assert dict(cap)['mama_put'] == 285500 and dict(cap)['paystack_fees'] == 14500
+    balances = {}
+    for account, value in cap + ref:
+        balances[account] = balances.get(account, 0) + value
+    assert balances == {'customers': 0, 'mama_put': -14500, 'paystack_fees': 14500}
+    assert sum(v for _, v in capture(200000, 3000)) == 0                  # the quiz's numbers too
+    graph('ledger', 'order 42, N3,000 paid then refunded in full: the capture moves -300,000 kobo from '
+          'customers, +285,500 to mama_put and +14,500 to paystack_fees; the refund moves +300,000 back to '
+          'customers and -300,000 from mama_put; each movement adds up to zero and mama_put ends at -14,500, '
+          'because Paystack keeps its fee on a refund', f'''
+      cap [label="capture:mp-42-...\\ncustomers -300,000, mama_put +285,500, fees +14,500"];
+      ref [label="refund:7\\ncustomers +300,000, mama_put -300,000"];
+      bal [label="balances are sums, never stored\\nmama_put ends at -14,500: the fee was kept"];
+      cap -> ref -> bal;''', rankdir='TB')
+
+
+def refund_states():
+    allowed = {('requested', 'sending'), ('sending', 'pending'), ('sending', 'failed'),
+               ('pending', 'processed'), ('pending', 'failed')}
+    assert ('requested', 'processed') not in allowed               # money posts only when Paystack says done
+    assert ('sending', 'sending') not in allowed                   # no answer: stuck in sending, never resent
+    assert all(frm != 'processed' for frm, _ in allowed)           # processed is final
+    graph('refund-states', "a refund's life: requested (in the deciding transaction), sending (marked before "
+          'Paystack is called, so a timeout leaves it there for a person and it is never resent), pending '
+          'when Paystack accepts, failed when she refuses, and processed only on her webhook, when the '
+          'ledger movement is posted', f'''
+      req [label="requested\\ndecided in a transaction, with its lock"];
+      sending [label="sending\\nmarked BEFORE the call: no answer means stuck here"];
+      pending [label="pending\\nPaystack accepted it and is sending the money"];
+      done [label="processed: the ledger posts now\\nrefund.processed, or failed on refund.failed"];
+      req -> sending -> pending -> done; sending -> done;''', rankdir='TB')
+
+
+# ---------------------------------------------------------------- 047 payments 5
+
+def day_window():
+    from datetime import datetime, timedelta, timezone
+    lagos = timezone(timedelta(hours=1))
+
+    def lagos_day(iso):
+        return datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(lagos).strftime('%Y-%m-%d')
+
+    assert lagos_day('2026-12-08T23:15:00Z') == '2026-12-09'        # 00:15 on the 9th in Lagos
+    assert lagos_day('2026-12-09T23:30:00Z') == '2026-12-10'        # the quiz's payment
+    assert lagos_day('2026-12-09T12:00:00Z') == '2026-12-09'        # midday agrees on both clocks
+    graph('day-window', "Paystack's paid_at is in UTC and Mama's day is in Lagos, one hour ahead: 23:15 UTC "
+          'on 8 December is 00:15 on the 9th in Lagos, so fetch a day either side and keep only the payments '
+          'whose Lagos date is the day being reconciled', f'''
+      utc [label="Paystack times in UTC\\n23:15 on the 8th, 23:30 on the 9th"];
+      win [label="fetch from a day before to a day after\\nthree days fetched, one reported"];
+      lagos [label="keep Lagos days only\\n23:15 UTC the 8th is 00:15 the 9th in Lagos"];
+      utc -> win -> lagos;''', rankdir='TB')
+
+
+def reconcile_kinds():
+    theirs = {'mp-41': (300000, 300000), 'mp-42': (150000, 150000),
+              'mp-43': (450000, 450000), 'mp-44': (200000, 250000)}   # collected, asked
+    ours = {'mp-41': 'succeeded', 'mp-42': 'succeeded', 'mp-43': 'started', 'mp-44': 'started',
+            'mp-45': 'succeeded'}                                     # mp-45 is not on Paystack's list
+
+    def kind(reference):
+        if reference not in ours:
+            return 'theirs-unknown'
+        collected, asked = theirs[reference]
+        if collected != asked:
+            return 'amount-mismatch'
+        if ours[reference] != 'succeeded':
+            return 'missed-webhook'
+        return 'matched'
+
+    kinds = {r: kind(r) for r in theirs}
+    assert kinds == {'mp-41': 'matched', 'mp-42': 'matched',
+                     'mp-43': 'missed-webhook', 'mp-44': 'amount-mismatch'}
+    assert [r for r in ours if r not in theirs] == ['mp-45']          # the other direction: ours only
+    graph('reconcile', 'reconciling 9 December: mp-41 and mp-42 match, mp-43 was paid but is still started '
+          'here (a missed webhook, settled by the job), mp-44 collected 200,000 kobo where 250,000 was asked '
+          '(a person is told), and mp-45 is paid here but Paystack has no record, the most serious line', f'''
+      day [label="Paystack's day, and ours, by reference\\nmp-41 to mp-44 on their list"];
+      match [label="mp-41, mp-42: matched\\nsame amount, both succeeded"];
+      missed [label="mp-43: missed webhook\\npaid there, started here: settle settles it"];
+      bad [label="mp-44 collected 200,000, asked 250,000\\na person looks; mp-45 ours only alerts"];
+      day -> match; day -> missed; day -> bad;''', rankdir='TB')
+
+
 if __name__ == '__main__':
     setup()
     four_layers()
@@ -1335,4 +1601,14 @@ if __name__ == '__main__':
     idempotency_replay()
     test_app()
     route_permissions()
+    checkout_settle()
+    webhook_bytes()
+    sender_lease()
+    job_transaction()
+    worker_retries()
+    timetable_key()
+    ledger()
+    refund_states()
+    day_window()
+    reconcile_kinds()
     print('axum pictures done')

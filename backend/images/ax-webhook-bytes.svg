@@ -1,0 +1,48 @@
+<svg role="img" width="307pt" height="349pt"
+ viewBox="0.00 0.00 307.00 349.00" xmlns="http://www.w3.org/2000/svg">
+<title>the webhook handler keeps the exact bytes (Bytes, never Json first), checks the HMAC-SHA512 signature on them, and only then reads the JSON: work first and record second, so a crash can repeat the work but never lose the payment, and duplicates are skipped afterwards</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 331.4)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-331.4 289.35,-331.4 289.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M231.23,-313.4C231.23,-313.4 40.12,-313.4 40.12,-313.4 34.12,-313.4 28.13,-307.4 28.13,-301.4 28.13,-301.4 28.13,-288.32 28.13,-288.32 28.13,-282.32 34.13,-276.32 40.13,-276.32 40.13,-276.32 231.23,-276.32 231.23,-276.32 237.23,-276.32 243.23,-282.32 243.23,-288.32 243.23,-288.32 243.23,-301.4 243.23,-301.4 243.23,-307.4 237.23,-313.4 231.23,-313.4"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-296.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Bytes: the body untouched</text>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-282.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Json would throw the bytes away</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M259.35,-244.32C259.35,-244.32 12,-244.32 12,-244.32 6,-244.32 0,-238.32 0,-232.32 0,-232.32 0,-219.24 0,-219.24 0,-213.24 6,-207.24 12,-207.24 12,-207.24 259.35,-207.24 259.35,-207.24 265.35,-207.24 271.35,-213.24 271.35,-219.24 271.35,-219.24 271.35,-232.32 271.35,-232.32 271.35,-238.32 265.35,-244.32 259.35,-244.32"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-226.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">verify_hex on those bytes</text>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-213.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">before reading, before looking anything up</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.68,-275.88C135.68,-269.12 135.68,-261.26 135.68,-253.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.48,-254.32 135.68,-246.32 132.88,-254.32 138.48,-254.32"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M220.35,-175.24C220.35,-175.24 51,-175.24 51,-175.24 45,-175.24 39,-169.24 39,-163.24 39,-163.24 39,-150.16 39,-150.16 39,-144.16 45,-138.16 51,-138.16 51,-138.16 220.35,-138.16 220.35,-138.16 226.35,-138.16 232.35,-144.16 232.35,-150.16 232.35,-150.16 232.35,-163.24 232.35,-163.24 232.35,-169.24 226.35,-175.24 220.35,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">only now, read it</text>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">event, then data as a Charge</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.68,-206.8C135.68,-200.04 135.68,-192.18 135.68,-184.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.48,-185.24 135.68,-177.24 132.88,-185.24 138.48,-185.24"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M233.48,-106.16C233.48,-106.16 37.88,-106.16 37.88,-106.16 31.88,-106.16 25.88,-100.16 25.88,-94.16 25.88,-94.16 25.88,-81.08 25.88,-81.08 25.88,-75.08 31.88,-69.08 37.88,-69.08 37.88,-69.08 233.48,-69.08 233.48,-69.08 239.48,-69.08 245.48,-75.08 245.48,-81.08 245.48,-81.08 245.48,-94.16 245.48,-94.16 245.48,-100.16 239.48,-106.16 233.48,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">settle (safe twice)</text>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">then record the event as received</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.68,-137.72C135.68,-130.96 135.68,-123.1 135.68,-115.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.48,-116.16 135.68,-108.16 132.88,-116.16 138.48,-116.16"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M237.6,-37.08C237.6,-37.08 33.75,-37.08 33.75,-37.08 27.75,-37.08 21.75,-31.08 21.75,-25.08 21.75,-25.08 21.75,-12 21.75,-12 21.75,-6 27.75,0 33.75,0 33.75,0 237.6,0 237.6,0 243.6,0 249.6,-6 249.6,-12 249.6,-12 249.6,-25.08 249.6,-25.08 249.6,-31.08 243.6,-37.08 237.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">already recorded? answer 200</text>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unhandled events also answer 200</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.68,-68.64C135.68,-61.88 135.68,-54.02 135.68,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.48,-47.08 135.68,-39.08 132.88,-47.08 138.48,-47.08"/>
+</g>
+</g>
+</svg>

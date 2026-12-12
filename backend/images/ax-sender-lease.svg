@@ -1,0 +1,48 @@
+<svg role="img" width="379pt" height="349pt"
+ viewBox="0.00 0.00 379.00 349.00" xmlns="http://www.w3.org/2000/svg">
+<title>two copies of the sender claim different webhooks: FOR UPDATE SKIP LOCKED locks the rows each takes, the claim pushes next_attempt_at a minute forward as a lease, and backoff doubles 30 seconds up to 6 hours (with jitter), fifteen tries spanning about 32 hours before giving up</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 331.4)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-331.4 360.6,-331.4 360.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M318.6,-313.4C318.6,-313.4 24,-313.4 24,-313.4 18,-313.4 12,-307.4 12,-301.4 12,-301.4 12,-288.32 12,-288.32 12,-282.32 18,-276.32 24,-276.32 24,-276.32 318.6,-276.32 318.6,-276.32 324.6,-276.32 330.6,-282.32 330.6,-288.32 330.6,-288.32 330.6,-301.4 330.6,-301.4 330.6,-307.4 324.6,-313.4 318.6,-313.4"/>
+<text xml:space="preserve" text-anchor="middle" x="171.3" y="-296.01" font-family="Helvetica,Arial,sans-serif" font-size="13.00">due webhooks, oldest first</text>
+<text xml:space="preserve" text-anchor="middle" x="171.3" y="-282.51" font-family="Helvetica,Arial,sans-serif" font-size="13.00">delivered_at IS NULL and next_attempt_at &lt;= now</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M326.1,-244.32C326.1,-244.32 16.5,-244.32 16.5,-244.32 10.5,-244.32 4.5,-238.32 4.5,-232.32 4.5,-232.32 4.5,-219.24 4.5,-219.24 4.5,-213.24 10.5,-207.24 16.5,-207.24 16.5,-207.24 326.1,-207.24 326.1,-207.24 332.1,-207.24 338.1,-213.24 338.1,-219.24 338.1,-219.24 338.1,-232.32 338.1,-232.32 338.1,-238.32 332.1,-244.32 326.1,-244.32"/>
+<text xml:space="preserve" text-anchor="middle" x="171.3" y="-226.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each sender locks its own rows</text>
+<text xml:space="preserve" text-anchor="middle" x="171.3" y="-213.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SKIP LOCKED: the other sender takes different ones</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M171.3,-275.88C171.3,-269.12 171.3,-261.26 171.3,-253.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="174.1,-254.32 171.3,-246.32 168.5,-254.32 174.1,-254.32"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M330.6,-175.24C330.6,-175.24 12,-175.24 12,-175.24 6,-175.24 0,-169.24 0,-163.24 0,-163.24 0,-150.16 0,-150.16 0,-144.16 6,-138.16 12,-138.16 12,-138.16 330.6,-138.16 330.6,-138.16 336.6,-138.16 342.6,-144.16 342.6,-150.16 342.6,-150.16 342.6,-163.24 342.6,-163.24 342.6,-169.24 336.6,-175.24 330.6,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="171.3" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">claimed rows pushed a minute forward</text>
+<text xml:space="preserve" text-anchor="middle" x="171.3" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a lease: a dead sender delays them a minute, no more</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M171.3,-206.8C171.3,-200.04 171.3,-192.18 171.3,-184.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="174.1,-185.24 171.3,-177.24 168.5,-185.24 174.1,-185.24"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M301.73,-106.16C301.73,-106.16 40.88,-106.16 40.88,-106.16 34.88,-106.16 28.88,-100.16 28.88,-94.16 28.88,-94.16 28.88,-81.08 28.88,-81.08 28.88,-75.08 34.88,-69.08 40.88,-69.08 40.88,-69.08 301.73,-69.08 301.73,-69.08 307.73,-69.08 313.73,-75.08 313.73,-81.08 313.73,-81.08 313.73,-94.16 313.73,-94.16 313.73,-100.16 307.73,-106.16 301.73,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="171.3" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">signed time.body, same event id</text>
+<text xml:space="preserve" text-anchor="middle" x="171.3" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2xx delivered; anything else waits and grows</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M171.3,-137.72C171.3,-130.96 171.3,-123.1 171.3,-115.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="174.1,-116.16 171.3,-108.16 168.5,-116.16 174.1,-116.16"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M284.48,-37.08C284.48,-37.08 58.12,-37.08 58.12,-37.08 52.12,-37.08 46.12,-31.08 46.12,-25.08 46.12,-25.08 46.12,-12 46.12,-12 46.12,-6 52.12,0 58.12,0 58.12,0 284.48,0 284.48,0 290.48,0 296.48,-6 296.48,-12 296.48,-12 296.48,-25.08 296.48,-25.08 296.48,-31.08 290.48,-37.08 284.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="171.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after 15 tries, next_attempt_at = infinity</text>
+<text xml:space="preserve" text-anchor="middle" x="171.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">never picked again, left for a person</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M171.3,-68.64C171.3,-61.88 171.3,-54.02 171.3,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="174.1,-47.08 171.3,-39.08 168.5,-47.08 174.1,-47.08"/>
+</g>
+</g>
+</svg>
