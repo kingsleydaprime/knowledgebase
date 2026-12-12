@@ -151,7 +151,6 @@ All in the line drawing notes, [[computer-graphics/03-line-drawing-and-antialias
 
 - Rows 2–5 of the "five areas of improvement in GUI operations" list ([[computer-graphics/01-introduction-to-computer-graphics|note 01]]) — written from slide titles only.
 - Whether there are COMSOL slides for Q3.
-- The lecturer's version of Chaikin's algorithm ([[computer-graphics/18-chaikins-algorithm|note 18]]).
 - The figures and matrices flagged ⚠️ above.
 
 ## Before moving on

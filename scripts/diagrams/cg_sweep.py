@@ -989,6 +989,118 @@ def chaikin_corner():
     s.save('sweep-chaikin-corner.svg', OUT)
 
 
+def chaikin_step(pts, closed=True):
+    idx = [(pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))] if closed else \
+        [(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+    out = []
+    for a, b in idx:
+        out += [lerp(a, b, 0.25), lerp(a, b, 0.75)]
+    return out
+
+
+def chaikin_square():
+    SQ = [(0, 0), (4, 0), (4, 4), (0, 4)]
+    R1 = chaikin_step(SQ)
+    assert R1 == [(1, 0), (3, 0), (4, 1), (4, 3), (3, 4), (1, 4), (0, 3), (0, 1)], R1
+    s = Svg(600, 430, 'One round of Chaikin\'s algorithm on the closed square (0, 0), (4, 0), (4, 4), (0, 4). '
+                      'The eight new points (1, 0), (3, 0), (4, 1), (4, 3), (3, 4), (1, 4), (0, 3), (0, 1) lie on '
+                      'the square\'s edges and join into an octagon. The left edge, drawn red dashed, is the wrap '
+                      'edge from P3 (0, 4) back to P0 (0, 0): a closed square has 4 edges, not 3')
+    A = Axes(s, 100, 350, 65, (0, 4), (0, 4), ticks=False)
+    A.poly(SQ, GREY, 2, dash='6 4')
+    A.seg((0, 4), (0, 0), RED, 2.5, dash='7 5')
+    A.poly(R1, BLUE, 3.5, fill=BLUE + '17')
+    for p, n in zip(SQ, ('P0', 'P1', 'P2', 'P3')):
+        A.dot(p, GREY, 3.5)
+    for p, dx, dy, anc in ((R1[0], 0, 20, 'middle'), (R1[1], 0, 20, 'middle'), (R1[2], 12, 4, 'start'),
+                           (R1[3], 12, 4, 'start'), (R1[4], 0, -10, 'middle'), (R1[5], 0, -10, 'middle'),
+                           (R1[6], -12, 4, 'end'), (R1[7], -12, 4, 'end')):
+        A.dot(p, BLUE, 5.5)
+        A.label(p, f'({fmt(p[0])}, {fmt(p[1])})', dx, dy, BLUE, anc, 12, 'bold')
+    A.label(SQ[0], 'P0 (0, 0)', 0, 20, GREY, 'middle', 11)
+    A.label(SQ[1], 'P1 (4, 0)', 0, 20, GREY, 'middle', 11)
+    A.label(SQ[2], 'P2 (4, 4)', 0, -10, GREY, 'middle', 11)
+    A.label(SQ[3], 'P3 (0, 4)', 0, -10, GREY, 'middle', 11)
+    s.text(300, 28, 'One Chaikin round on the closed square: 4 points become 8', 13, weight='bold')
+    s.text(300, 48, 'red dashed on the left is the wrap edge P3 to P0', 12, RED, 'middle', 'bold')
+    s.save('sweep-chaikin-square.svg', OUT)
+
+
+def chaikin_round2():
+    SQ = [(0, 0), (4, 0), (4, 4), (0, 4)]
+    R1 = chaikin_step(SQ)
+    R2 = chaikin_step(R1)
+    assert len(R2) == 16 and R2[0] == (1.5, 0) and R2[1] == (2.5, 0), R2[:2]
+    assert R2[2] == (3.25, 0.25) and R2[3] == (3.75, 0.75), R2[2:4]
+    s = Svg(600, 430, 'A second round of Chaikin\'s algorithm on the square from the first round\'s octagon: 8 points '
+                      'become 16. The bottom edge (1, 0) to (3, 0) stays on the square\'s side, giving (1.5, 0) and '
+                      '(2.5, 0). The diagonal edge (3, 0) to (4, 1), drawn orange dashed, gives (3.25, 0.25) and '
+                      '(3.75, 0.75), which lie inside the square, off its boundary. The old point (3, 0) is thrown away')
+    A = Axes(s, 100, 350, 65, (0, 4), (0, 4), ticks=False)
+    A.poly(R1, GREY, 2, dash='6 4')
+    A.seg((3, 0), (4, 1), ORANGE, 3, dash='7 5')
+    A.poly(R2, BLUE, 3.5, fill=BLUE + '17')
+    for p in R2:
+        A.dot(p, BLUE, 3.5)
+    for p, dx, dy, anc in ((R2[0], 0, 20, 'middle'), (R2[1], 0, 20, 'middle'),
+                           (R2[2], 10, 18, 'start'), (R2[3], 18, -8, 'start')):
+        A.dot(p, BLUE, 5.5)
+        A.label(p, f'({fmt(p[0])}, {fmt(p[1])})', dx, dy, BLUE, anc, 12, 'bold')
+    A.label((3, 0), 'old (3, 0) thrown away', -10, -14, GREY, 'end', 11.5, 'bold')
+    s.text(300, 28, 'Round 2 on the square: 8 points become 16', 13, weight='bold')
+    s.text(300, 48, 'orange dashed: one round-1 edge, (3, 0) to (4, 1)', 12, ORANGE, 'middle', 'bold')
+    s.save('sweep-chaikin-round2.svg', OUT)
+
+
+def chaikin_open():
+    P = [(0, 0), (4, 4), (8, 0)]
+    dropped = chaikin_step(P, closed=False)
+    assert dropped == [(1, 1), (3, 3), (5, 3), (7, 1)], dropped
+    kept = [P[0]] + dropped + [P[-1]]
+    assert kept == [(0, 0), (1, 1), (3, 3), (5, 3), (7, 1), (8, 0)]
+    s = Svg(760, 380, 'Chaikin\'s algorithm on the open corner P0 (0, 0), P1 (4, 4), P2 (8, 0). Applying the rule to '
+                      'both edges and dropping the endpoints gives (1, 1), (3, 3), (5, 3), (7, 1): the curve shrinks '
+                      'in from both ends, shown by the red dashed segments. Keeping the original endpoints gives '
+                      '(0, 0), (1, 1), (3, 3), (5, 3), (7, 1), (8, 0), the blue polyline, which still starts and ends '
+                      'where the corner did')
+    A = Axes(s, 70, 310, 60, (0, 8), (0, 4), ticks=False)
+    A.poly(P, GREY, 2, dash='6 4', close=False)
+    A.poly(kept, BLUE, 4, close=False)
+    A.seg(P[0], dropped[0], RED, 2.5, dash='7 5')
+    A.seg(dropped[-1], P[-1], RED, 2.5, dash='7 5')
+    for p, n in ((P[0], 'P0 (0, 0)'), (P[1], 'P1 (4, 4)'), (P[-1], 'P2 (8, 0)')):
+        A.dot(p, GREY, 4)
+        A.label(p, n, 0, 20 if p != P[1] else -10, GREY, 'middle', 12)
+    for p in kept:
+        A.dot(p, BLUE, 5)
+    A.label(dropped[0], '(1, 1) new start', -10, -10, BLUE, 'end', 12, 'bold')
+    A.label(dropped[-1], '(7, 1) new end', 10, -10, BLUE, 'start', 12, 'bold')
+    s.text(380, 30, 'Open corner: keep the endpoints (blue), or the curve shrinks in (red dashed)', 13, weight='bold')
+    s.save('sweep-chaikin-open.svg', OUT)
+
+
+def chaikin_triangle():
+    T = [(-4, 0), (4, 0), (0, 6)]
+    R1 = chaikin_step(T)
+    assert R1 == [(-2, 0), (2, 0), (3, 1.5), (1, 4.5), (-1, 4.5), (-3, 1.5)], R1
+    s = Svg(640, 460, 'One round of Chaikin\'s algorithm on the closed triangle (-4, 0), (4, 0), (0, 6). The six new '
+                      'points are (-2, 0), (2, 0), (3, 1.5), (1, 4.5), (-1, 4.5), (-3, 1.5): the sloping edges give '
+                      'exact halves like (3, 1.5), which are the true quarter and three-quarter points, not roundings')
+    A = Axes(s, 110, 380, 55, (-4, 4), (0, 6))
+    A.poly(T, GREY, 2, dash='6 4')
+    A.poly(R1, BLUE, 3.5, fill=BLUE + '17')
+    for p, n, (dx, dy, anc) in zip(T, ('P0 (-4, 0)', 'P1 (4, 0)', 'P2 (0, 6)'),
+                                   ((0, 36, 'middle'), (0, 36, 'middle'), (0, -12, 'middle'))):
+        A.dot(p, GREY, 3.5)
+        A.label(p, n, dx, dy, GREY, anc, 11)
+    for p, dx, dy, anc in ((R1[0], 0, 36, 'middle'), (R1[1], 0, 36, 'middle'), (R1[2], 12, 4, 'start'),
+                           (R1[3], 12, -8, 'start'), (R1[4], -12, -8, 'end'), (R1[5], -12, 4, 'end')):
+        A.dot(p, BLUE, 5.5)
+        A.label(p, f'({fmt(p[0])}, {fmt(p[1])})', dx, dy, BLUE, anc, 12, 'bold')
+    s.text(320, 448, 'Closed triangle, one round: exact halves are exact', 12.5, weight='bold')
+    s.save('sweep-chaikin-triangle.svg', OUT)
+
+
 # ---------------------------------------------------------------- lesson 20: quadratic Bezier
 QP = [(0, 0), (2, 4), (4, 0)]
 
@@ -2052,7 +2164,8 @@ def bspline_pieces():
 
 if __name__ == '__main__':
     for fn in (circle_midpoint, circle_bresenham, rotation_columns, point_clip, cyrus_beck_picture, rotations_3d,
-               homogeneous_blocks, chaikin_corner, two_p1_pieces, bernstein_cubic, cubic_velocity, bezier_split,
+               homogeneous_blocks, chaikin_corner, chaikin_square, chaikin_round2, chaikin_open, chaikin_triangle,
+               two_p1_pieces, bernstein_cubic, cubic_velocity, bezier_split,
                flatness_picture, bspline_basis, plane_depth, rendering_eq, clip_space, depth_precision, normal_matrix,
                scene_graph, edge_functions, blend_order, microfacets, fbm_picture, ray_cast, mc_noise, slerp_picture,
                skinning, rigid_body, exercise_map, level_set, translate_scale, compose_steps, compose_final, bspline_pieces,
