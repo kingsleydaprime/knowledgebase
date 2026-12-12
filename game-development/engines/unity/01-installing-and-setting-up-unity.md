@@ -171,7 +171,7 @@ rooftop-runner/
 
 You're done when your 2D project plays in the editor and scripts will open in your code editor.
 
-**Next:** [[game-development/engines/unity/02-your-first-scene|Your First Scene]] (coming soon). The project is ready; next we place the sky and Ada, and write our first C# script.
+**Next:** [[game-development/engines/unity/02-your-first-scene|Your First Scene]]. The project is ready; next we colour the sky, place Ada, and write our first C# script.
 
 ## About this lesson
 <!-- bite: c89507ad-766d-4018-95e3-9b33094dc8b7 -->

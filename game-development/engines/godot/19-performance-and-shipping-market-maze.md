@@ -198,7 +198,7 @@ Try each one before you open the answer.
 
 You're done when the profiler shows the drop you predicted, Market Maze plays on its public itch.io page, and Rooftop Runner's page still plays beside it.
 
-**Next:** the Godot subject is complete. Pick the next track the same way this one was picked — [[game-development/libraries/index|Pygame or raylib]], or [[game-development/engines/index|Unity or Unreal]] — scaffolded and waiting. Or take the projects ladder in [[game-development/projects|Game Development Projects]] and go and finish something of your own: a jam entry is worth more than any subject's last lesson.
+**Next:** the Godot subject is complete. Pick the next track the same way this one was picked — [[game-development/libraries/index|Pygame or raylib]], or [[game-development/engines/unity/index|Unity]] (written, same two games) or [[game-development/engines/unreal/index|Unreal]] (scaffolded and waiting). Or take the projects ladder in [[game-development/projects|Game Development Projects]] and go and finish something of your own: a jam entry is worth more than any subject's last lesson.
 
 ## About this lesson
 <!-- bite: 24b5f23e-3510-4986-9b78-074aec0a0195 -->
