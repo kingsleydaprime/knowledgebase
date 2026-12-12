@@ -30,6 +30,7 @@ everywhere at once.
 | **ARP** | address resolution protocol |
 | **ASCII** | American standard code for information interchange |
 | **AST** | abstract syntax tree |
+| **ASYNCIFY** | an Emscripten flag letting ordinary synchronous C (a blocking loop) run inside the browser's event loop |
 | **AVL** | Adelson-Velsky and Landis, the inventors of the self-balancing tree |
 | **AWS** | Amazon Web Services |
 | **BFS** | breadth-first search |
@@ -68,6 +69,7 @@ everywhere at once.
 | **FIN** | finish, the TCP flag that begins a connection teardown |
 | **FIR** | finite impulse response |
 | **GC** | garbage collection |
+| **GLSL** | OpenGL Shading Language, the language GPU shader programs are written in |
 | **GPT** | generative pre-trained transformer |
 | **GPU** | graphics processing unit |
 | **HTML** | hypertext markup language |
