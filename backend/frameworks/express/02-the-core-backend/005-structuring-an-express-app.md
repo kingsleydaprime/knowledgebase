@@ -263,7 +263,7 @@ import { kitchenOnly } from "../shared/kitchen-only.ts";
 export const menuRouter = express.Router();
 
 async function loadDish(req: Request, res: Response, next: NextFunction) {
-  const dish = await menuService.get(req.params.id);
+  const dish = await menuService.get(String(req.params.id));
   if (!dish) {
     res.status(404).json({ error: "Dish not found" });
     return;

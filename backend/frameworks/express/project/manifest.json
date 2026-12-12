@@ -1,0 +1,57 @@
+{
+  "subject": "backend/frameworks/express",
+  "project": "mama-put-api",
+  "stages": {
+    "001": {
+      "lesson": "backend/frameworks/express/01-getting-set-up/001-installing-and-setting-up-express.md",
+      "embedded": ["tsconfig.json"],
+      "assembled": [".gitignore", "package.json"],
+      "remove": [],
+      "notes": "package.json: dependency versions from a real npm install of the lesson's commands (2026-12-12), with the lesson's \"type\": \"module\" and dev/check scripts; the lesson shows those settings as a fragment and tells the learner to keep what npm added. .gitignore is the one line the lesson states. src/check.ts is deleted by the lesson itself, so stage 001 has no src files. package-lock.json and node_modules/ are never in a stage (npm regenerates them)."
+    },
+    "002": {
+      "lesson": "backend/frameworks/express/02-the-core-backend/002-what-express-is-and-a-first-app.md",
+      "embedded": ["src/server.ts"],
+      "assembled": [],
+      "remove": [],
+      "notes": ""
+    },
+    "003": {
+      "lesson": "backend/frameworks/express/02-the-core-backend/003-routing.md",
+      "embedded": [],
+      "assembled": ["src/server.ts"],
+      "remove": [],
+      "notes": "server.ts assembled from the lesson's fences in teaching order: the 'start' fence, then the list/one/add/change/remove handlers as printed, /menu/specials moved before /:id (the lesson's fix), the group converted to menuRouter exactly as the Router section shows, then the Practice orders routes (second array + ordersRouter at /orders), which the lesson's own project summary and Middleware's starting point assume. The Router section prints handler bodies as /* ... */ placeholders, so no single fence is the whole file."
+    },
+    "004": {
+      "lesson": "backend/frameworks/express/02-the-core-backend/004-middleware.md",
+      "embedded": [],
+      "assembled": ["src/server.ts"],
+      "remove": [],
+      "notes": "server.ts assembled: stage 003's file with logRequests, loadDish (both verbatim fences), kitchenOnly and loadOrder (Practice 1 and 3, built to the Practice spec: X-Staff-Key header, 401 {\"error\": \"Kitchen staff only\"}; loadOrder mirrors loadDish for orders), kitchenOnly attached to POST/PATCH/DELETE as Practice 2 and the chain picture require, the catch-all 404 and four-argument error handler from the lesson's fences, in the order the lesson's project summary states."
+    },
+    "005": {
+      "lesson": "backend/frameworks/express/02-the-core-backend/005-structuring-an-express-app.md",
+      "embedded": [
+        "src/app.ts",
+        "src/menu/menu.repository.ts",
+        "src/menu/menu.routes.ts",
+        "src/menu/menu.service.ts",
+        "src/menu/menu.types.ts",
+        "src/orders/orders.service.ts",
+        "src/orders/orders.types.ts",
+        "src/server.ts"
+      ],
+      "assembled": [
+        "src/orders/orders.repository.ts",
+        "src/orders/orders.routes.ts",
+        "src/shared/error-handler.ts",
+        "src/shared/kitchen-only.ts",
+        "src/shared/log-requests.ts",
+        "src/shared/not-found.ts"
+      ],
+      "remove": [],
+      "notes": "Run-check fix 2026-12-12: loadDish in menu.routes.ts now reads menuService.get(String(req.params.id)) in the lesson fence and this snapshot together — current @types/express types req.params.id as string | string[], so the printed call failed the lesson's own npm run check (TS2345). orders.repository.ts is never printed in full (the lesson: 'Write it yourself in the practice, or copy the menu one and adjust' — modelled on menu.repository.ts with the create/findById/updateStatus the lesson names). orders.routes.ts is the lesson's fence without its leading '// src/orders/orders.routes.ts' comment line. shared/* are the stage-004 pieces moved into their own files, exported. Practice additions (GET /orders/:id, PATCH /orders/:id/status with the 409 rule) are NOT in this stage: no later lesson's starting point assumes them, and the lesson's tree describes the routes file without them."
+    }
+  }
+}
