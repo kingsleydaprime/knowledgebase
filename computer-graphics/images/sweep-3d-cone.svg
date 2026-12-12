@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 475" width="700" height="475" role="img">
+<title>The SSG 511 cone before and after: grey, apex (0, 1, 0), base centred at the origin, radius 0.5. Blue: apex (-1, 2, -3), base centred at (1, 4, -3), radius 1. The height grows from 1 to 2 square roots of 2, and the axis turns from pointing along y to pointing along (-1, -1, 0)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="350.0" y1="345.0" x2="446.8" y2="345.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="446.8" y1="345.0" x2="437.8" y2="340.7" stroke="#dc2626" stroke-width="2"/>
+<line x1="446.8" y1="345.0" x2="437.8" y2="349.3" stroke="#dc2626" stroke-width="2"/>
+<text x="446.8" y="337.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x</text>
+<line x1="350.0" y1="345.0" x2="350.0" y2="248.2" stroke="#059669" stroke-width="2"/>
+<line x1="350.0" y1="248.2" x2="345.7" y2="257.2" stroke="#059669" stroke-width="2"/>
+<line x1="350.0" y1="248.2" x2="354.3" y2="257.2" stroke="#059669" stroke-width="2"/>
+<text x="350.0" y="240.2" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">y</text>
+<line x1="350.0" y1="345.0" x2="296.8" y2="388.6" stroke="#2563eb" stroke-width="2"/>
+<line x1="296.8" y1="388.6" x2="306.5" y2="386.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="296.8" y1="388.6" x2="301.0" y2="379.5" stroke="#2563eb" stroke-width="2"/>
+<text x="296.8" y="380.6" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">z</text>
+<path d="M 350.0 301.0 L 324.9 349.9 L 325.0 348.8 L 325.6 347.6 L 326.6 346.3 L 328.0 345.0 L 329.8 343.7 L 331.9 342.4 L 334.3 341.2 L 337.0 340.1 L 339.9 339.0 L 343.0 338.0 L 346.2 337.1 L 349.5 336.4 L 352.8 335.9 L 356.0 335.4 L 359.1 335.2 L 362.1 335.1 L 364.9 335.2 L 367.4 335.4 L 369.6 335.9 L 371.5 336.4 L 373.0 337.1 L 374.1 338.0 L 374.8 339.0 L 375.1 340.1 Z" stroke="#6b7280" stroke-width="1.8" fill="#6b72802e"/>
+<path d="M 372.0 345.0 L 370.2 346.3 L 368.1 347.6 L 365.7 348.8 L 363.0 349.9 L 360.1 351.0 L 357.0 352.0 L 353.8 352.9 L 350.5 353.6 L 347.2 354.1 L 344.0 354.6 L 340.9 354.8 L 337.9 354.9 L 335.1 354.8 L 332.6 354.6 L 330.4 354.1 L 328.5 353.6 L 327.0 352.9 L 325.9 352.0 L 325.2 351.0 L 324.9 349.9 L 325.0 348.8 L 325.6 347.6 L 326.6 346.3 L 328.0 345.0 L 329.8 343.7 L 331.9 342.4 L 334.3 341.2 L 337.0 340.1 L 339.9 339.0 L 343.0 338.0 L 346.2 337.1 L 349.5 336.4 L 352.8 335.9 L 356.0 335.4 L 359.1 335.2 L 362.1 335.1 L 364.9 335.2 L 367.4 335.4 L 369.6 335.9 L 371.5 336.4 L 373.0 337.1 L 374.1 338.0 L 374.8 339.0 L 375.1 340.1 L 375.0 341.2 L 374.4 342.4 L 373.4 343.7 Z" stroke="#6b7280" stroke-width="1.8" fill="none"/>
+<circle cx="350.0" cy="301.0" r="5" fill="#6b7280" stroke="none"/>
+<text x="360.0" y="287.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">apex (0, 1, 0)</text>
+<circle cx="350.0" cy="345.0" r="5" fill="#6b7280" stroke="none"/>
+<text x="362.0" y="371.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">base centre: origin, radius 0.5</text>
+<path d="M 378.6 197.6 L 427.2 97.0 L 427.6 92.6 L 428.6 88.4 L 430.3 84.7 L 432.6 81.3 L 435.5 78.5 L 438.9 76.2 L 442.8 74.4 L 447.1 73.3 L 451.8 72.8 L 456.6 72.9 L 461.7 73.6 L 466.9 75.0 L 472.0 76.9 L 477.1 79.4 L 481.9 82.4 L 486.5 85.9 L 490.8 89.8 L 494.7 94.0 L 498.0 98.5 L 500.9 103.2 L 503.1 108.0 L 504.7 112.8 L 505.7 117.6 L 506.0 122.2 Z" stroke="#2563eb" stroke-width="1.8" fill="#2563eb2e"/>
+<path d="M 435.5 78.5 L 432.6 81.3 L 430.3 84.7 L 428.6 88.4 L 427.6 92.6 L 427.2 97.0 L 427.5 101.6 L 428.5 106.4 L 430.1 111.2 L 432.3 116.0 L 435.2 120.7 L 438.5 125.2 L 442.4 129.4 L 446.7 133.3 L 451.3 136.8 L 456.1 139.8 L 461.2 142.3 L 466.3 144.2 L 471.5 145.6 L 476.6 146.3 L 481.4 146.4 L 486.1 145.9 L 490.4 144.8 L 494.3 143.0 L 497.7 140.7 L 500.6 137.9 L 502.9 134.5 L 504.6 130.8 L 505.6 126.6 L 506.0 122.2 L 505.7 117.6 L 504.7 112.8 L 503.1 108.0 L 500.9 103.2 L 498.0 98.5 L 494.7 94.0 L 490.8 89.8 L 486.5 85.9 L 481.9 82.4 L 477.1 79.4 L 472.0 76.9 L 466.9 75.0 L 461.7 73.6 L 456.6 72.9 L 451.8 72.8 L 447.1 73.3 L 442.8 74.4 L 438.9 76.2 Z" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<circle cx="378.6" cy="197.6" r="5" fill="#2563eb" stroke="none"/>
+<text x="366.6" y="183.6" font-size="12" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">apex (-1, 2, -3)</text>
+<circle cx="466.6" cy="109.6" r="5" fill="#2563eb" stroke="none"/>
+<text x="466.6" y="53.6" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">base centre (1, 4, -3), radius 1</text>
+<text x="350.0" y="460.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Grey: before. Blue: after scale (2, 2√2, 2), rotate about z by 135°, then translate (1, 4, -3).</text>
+</svg>

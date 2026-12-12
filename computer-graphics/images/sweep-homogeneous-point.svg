@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410" role="img">
+<title>Three homogeneous spellings of one point: (2, -3, 4, 1), (4, -6, 8, 2) and (8, -12, 16, 4) all divide by their last number to the same point (2, -3, 4). The arrow is the direction (3, 0, 1, 0): last number 0, so it is never divided and translation leaves it alone</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="430.0" y1="145.0" x2="504.8" y2="145.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="504.8" y1="145.0" x2="495.8" y2="140.7" stroke="#dc2626" stroke-width="2"/>
+<line x1="504.8" y1="145.0" x2="495.8" y2="149.3" stroke="#dc2626" stroke-width="2"/>
+<text x="504.8" y="137.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x</text>
+<line x1="430.0" y1="145.0" x2="430.0" y2="70.2" stroke="#059669" stroke-width="2"/>
+<line x1="430.0" y1="70.2" x2="425.7" y2="79.2" stroke="#059669" stroke-width="2"/>
+<line x1="430.0" y1="70.2" x2="434.3" y2="79.2" stroke="#059669" stroke-width="2"/>
+<text x="430.0" y="62.2" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">y</text>
+<line x1="430.0" y1="145.0" x2="388.9" y2="178.7" stroke="#2563eb" stroke-width="2"/>
+<line x1="388.9" y1="178.7" x2="398.6" y2="176.3" stroke="#2563eb" stroke-width="2"/>
+<line x1="388.9" y1="178.7" x2="393.1" y2="169.6" stroke="#2563eb" stroke-width="2"/>
+<text x="388.9" y="170.7" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">z</text>
+<line x1="430.0" y1="145.0" x2="423.2" y2="308.2" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="423.2" cy="308.2" r="6" fill="#2563eb" stroke="none"/>
+<text x="423.2" y="332.2" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the point (2, -3, 4)</text>
+<text x="45.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">all of these are that one point:</text>
+<text x="45.0" y="140.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(2, -3, 4, 1)</text>
+<text x="45.0" y="160.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">divide by the last number: 1</text>
+<line x1="215.0" y1="134.0" x2="368.2" y2="238.2" stroke="#6b7280" stroke-width="1.4"/>
+<text x="45.0" y="195.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(4, -6, 8, 2)</text>
+<text x="45.0" y="215.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">divide by the last number: 2</text>
+<line x1="215.0" y1="189.0" x2="368.2" y2="272.2" stroke="#6b7280" stroke-width="1.4"/>
+<text x="45.0" y="250.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(8, -12, 16, 4)</text>
+<text x="45.0" y="270.0" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">divide by the last number: 4</text>
+<line x1="215.0" y1="244.0" x2="368.2" y2="306.2" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="430.0" y1="145.0" x2="513.3" y2="160.3" stroke="#7c3aed" stroke-width="2.5"/>
+<line x1="513.3" y1="160.3" x2="505.2" y2="154.4" stroke="#7c3aed" stroke-width="2.5"/>
+<line x1="513.3" y1="160.3" x2="503.7" y2="163.0" stroke="#7c3aed" stroke-width="2.5"/>
+<text x="523.3" y="150.3" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(3, 0, 1, 0): a direction</text>
+<text x="523.3" y="168.3" font-size="11.5" fill="#7c3aed" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">W = 0: never divide</text>
+<text x="360.0" y="396.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A point is drawn as a dot. A direction (last number 0) is drawn as an arrow from the origin.</text>
+</svg>

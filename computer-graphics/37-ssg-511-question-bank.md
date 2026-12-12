@@ -40,7 +40,7 @@ The inkjet technology is widely used in industry for marking and coding, and rep
 
 ### Question 4 *(10 marks)*
 
-Consider a cone of height one unit, with apex at $(0,1,0)$ and a base of diameter one unit centred at the origin. Transform it so that the apex is at $(-1,2,-3)$, the base is centred at $(1,4,-3)$, and the base's diameter is two units. What transformations are required, and in what order? Write down the product of the individual transformation matrices. → [[computer-graphics/17-2d-and-3d-transformations-2|note 17]] §6
+Consider a cone of height one unit, with apex at $(0,1,0)$ and a base of diameter one unit centred at the origin. Transform it so that the apex is at $(-1,2,-3)$, the base is centred at $(1,4,-3)$, and the base's diameter is two units. What transformations are required, and in what order? Write down the product of the individual transformation matrices. → [[computer-graphics/17-2d-and-3d-transformations-2|note 17]] (worked example 6)
 
 ### Question 5
 

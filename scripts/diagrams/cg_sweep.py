@@ -723,6 +723,247 @@ def homogeneous_blocks():
     s.save('sweep-homogeneous-blocks.svg', OUT)
 
 
+def matmul4(A, B):
+    return tuple(tuple(sum(A[i][k] * B[k][j] for k in range(4)) for j in range(4)) for i in range(4))
+
+
+def t4(tx, ty, tz):
+    return ((1, 0, 0, tx), (0, 1, 0, ty), (0, 0, 1, tz), (0, 0, 0, 1))
+
+
+def s4(sx, sy, sz):
+    return ((sx, 0, 0, 0), (0, sy, 0, 0), (0, 0, sz, 0), (0, 0, 0, 1))
+
+
+def oblique(cx, cy, k):
+    # x right, y up, z towards the viewer (down-left), as in rotations_3d
+    return lambda v: (cx + k * (v[0] - 0.55 * v[2]), cy - k * (v[1] - 0.45 * v[2]))
+
+
+def axes_at(s, P, origin, names=('x', 'y', 'z')):
+    cols = {'x': RED, 'y': GREEN, 'z': BLUE}
+    ends = {'x': (origin[0] + 2.2, origin[1], origin[2]), 'y': (origin[0], origin[1] + 2.2, origin[2]),
+            'z': (origin[0], origin[1], origin[2] + 2.2)}
+    o = P(origin)
+    for name in names:
+        e = P(ends[name])
+        arrow(s, o[0], o[1], e[0], e[1], cols[name], 2)
+        s.text(e[0], e[1] - 8, name, 13, cols[name], 'middle', 'bold')
+
+
+def translate_scale_3d():
+    P0 = (1, 3, 1, 1)
+    after_t, after_s = matvec(t4(2, -1, 2), P0), matvec(s4(3, 1, 2), P0)
+    assert after_t == (3, 2, 3, 1) and after_s == (3, 3, 2, 1), (after_t, after_s)
+    s = Svg(680, 430, 'A point (1, 3, 1) in 3D. Translation by (2, -1, 2) slides it to (3, 2, 3), the same point moved. '
+                      'Scaling by (3, 1, 2) about the origin stretches it away from the origin to (3, 3, 2)')
+    P = oblique(340, 240, 52)
+    axes_at(s, P, (0, 0, 0))
+    o = P((0, 0, 0))
+    for pt, col in (((1, 3, 1), GREY), ((3, 2, 3), BLUE), ((3, 3, 2), ORANGE)):
+        x, y = P(pt)
+        s.line(o[0], o[1], x, y, col, 1.2, '4 3')
+    a, b, c = P((1, 3, 1)), P((3, 2, 3)), P((3, 3, 2))
+    arrow(s, a[0], a[1], b[0], b[1], BLUE, 2)
+    arrow(s, a[0], a[1], c[0], c[1], ORANGE, 2)
+    for pt, col, lab, dx, dy, anc in (((1, 3, 1), GREY, '(1, 3, 1) start', -12, -12, 'end'),
+                                      ((3, 2, 3), BLUE, '(3, 2, 3) after T(2, -1, 2)', 12, 20, 'start'),
+                                      ((3, 3, 2), ORANGE, '(3, 3, 2) after S(3, 1, 2)', 12, -14, 'start')):
+        x, y = P(pt)
+        s.circle(x, y, 5.5, col)
+        s.text(x + dx, y + dy, lab, 12.5, col, anc, 'bold')
+    s.circle(*o, 3.5, INK)
+    s.text(o[0] - 8, o[1] + 20, 'origin', 11, INK, 'end', 'bold')
+    s.text(340, 414, 'Blue arrow: a slide — every coordinate only gains its shift. Orange: a stretch away from the origin.', 12, weight='bold')
+    s.save('sweep-3d-translate-scale.svg', OUT)
+
+
+def rotz_point():
+    start = matvec(rot('z', 90), (2, 3, 4, 1))[:3]
+    assert close(start, (-3.0, 2.0, 4.0)), start
+    s = Svg(720, 430, 'The point (2, 3, 4) rotated 90 degrees about the z axis to (-3, 2, 4). The z coordinate stays 4 '
+                      'all the way round; the turn happens in the plane z = 4, about its centre (0, 0, 4)')
+    P = oblique(360, 225, 38)
+    axes_at(s, P, (0, 0, 0))
+    z0, z1 = P((0, 0, -1)), P((0, 0, 6.5))
+    s.line(z0[0], z0[1], z1[0], z1[1], GREY, 1.5, '6 4')
+    arc = []
+    for i in range(21):
+        t = math.radians(90 * i / 20)
+        arc.append(P((2 * math.cos(t) - 3 * math.sin(t), 2 * math.sin(t) + 3 * math.cos(t), 4)))
+    s.path('M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in arc), ORANGE, 2.5)
+    arrow(s, arc[-2][0], arc[-2][1], arc[-1][0], arc[-1][1], ORANGE, 2.5)
+    ctr = P((0, 0, 4))
+    for pt, col, lab, dx, dy, anc in (((2, 3, 4), GREY, 'start (2, 3, 4)', 12, -12, 'start'),
+                                      ((-3, 2, 4), BLUE, 'after Rz(90°): (-3, 2, 4)', -12, -14, 'end')):
+        x, y = P(pt)
+        s.circle(x, y, 5.5, col)
+        s.text(x + dx, y + dy, lab, 12.5, col, anc, 'bold')
+    s.circle(*ctr, 5, RED)
+    s.text(ctr[0] + 10, ctr[1] + 22, 'centre of the turn: (0, 0, 4) on the z-axis', 12, RED, 'start', 'bold')
+    s.text(360, 414, 'Orange arc: the path in the plane z = 4. The z-axis itself (dashed) never moves.', 12, weight='bold')
+    s.save('sweep-3d-rotz-point.svg', OUT)
+
+
+def rotxy_point():
+    rx = matvec(rot('x', 90), (2, 3, 4, 1))[:3]
+    ry = matvec(rot('y', 90), (2, 3, 4, 1))[:3]
+    assert close(rx, (2.0, -4.0, 3.0)) and close(ry, (4.0, 3.0, -2.0)), (rx, ry)
+    s = Svg(720, 465, 'The point (2, 3, 4) rotated 90 degrees about x to (2, -4, 3) and about y to (4, 3, -2). '
+                      'About x the x coordinate stays 2; about y the y coordinate stays 3')
+    P = oblique(360, 215, 36)
+    axes_at(s, P, (0, 0, 0))
+    arcx = [P((2, 3 * math.cos(t) - 4 * math.sin(t), 3 * math.sin(t) + 4 * math.cos(t)))
+            for t in (math.radians(90 * i / 20) for i in range(21))]
+    arcy = [P((2 * math.cos(t) + 4 * math.sin(t), 3, -2 * math.sin(t) + 4 * math.cos(t)))
+            for t in (math.radians(90 * i / 20) for i in range(21))]
+    s.path('M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in arcx), ORANGE, 2.5)
+    arrow(s, arcx[-2][0], arcx[-2][1], arcx[-1][0], arcx[-1][1], ORANGE, 2.5)
+    s.path('M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in arcy), BLUE, 2.5)
+    arrow(s, arcy[-2][0], arcy[-2][1], arcy[-1][0], arcy[-1][1], BLUE, 2.5)
+    for pt, col, lab, dx, dy, anc in (((2, 3, 4), GREY, 'start (2, 3, 4)', -12, -14, 'end'),
+                                      ((2, -4, 3), ORANGE, 'after Rx(90°): (2, -4, 3)', -14, -6, 'end'),
+                                      ((4, 3, -2), BLUE, 'after Ry(90°): (4, 3, -2)', 14, 4, 'start')):
+        x, y = P(pt)
+        s.circle(x, y, 5.5, col)
+        s.text(x + dx, y + dy, lab, 12.5, col, anc, 'bold')
+    o = P((0, 0, 0))
+    s.circle(*o, 3.5, INK)
+    s.text(360, 450, 'Orange: about x, x stays 2. Blue: about y, y stays 3 — and the signs are swapped, z → x.', 12, weight='bold')
+    s.save('sweep-3d-rotxy-point.svg', OUT)
+
+
+def homogeneous_point():
+    assert tuple(c / 4 for c in (8, -12, 16)) == (2.0, -3.0, 4.0)
+    assert matvec(t4(5, 5, 5), (3, 0, 1, 0)) == (3, 0, 1, 0)
+    s = Svg(720, 410, 'Three homogeneous spellings of one point: (2, -3, 4, 1), (4, -6, 8, 2) and (8, -12, 16, 4) all '
+                      'divide by their last number to the same point (2, -3, 4). The arrow is the direction (3, 0, 1, 0): '
+                      'last number 0, so it is never divided and translation leaves it alone')
+    P = oblique(430, 145, 34)
+    axes_at(s, P, (0, 0, 0))
+    pt = P((2, -3, 4))
+    o = P((0, 0, 0))
+    s.line(o[0], o[1], pt[0], pt[1], GREY, 1.2, '4 3')
+    s.circle(*pt, 6, BLUE)
+    s.text(pt[0], pt[1] + 24, 'the point (2, -3, 4)', 12.5, BLUE, 'middle', 'bold')
+    s.text(45, 105, 'all of these are that one point:', 13, weight='bold', anchor='start')
+    for k, lab in enumerate(('(2, -3, 4, 1)', '(4, -6, 8, 2)', '(8, -12, 16, 4)')):
+        y = 140 + k * 55
+        s.text(45, y, lab, 14, BLUE, 'start', 'bold')
+        s.text(45, y + 20, 'divide by the last number: ' + ('1' if k == 0 else str(2 ** k)), 11.5, GREY, 'start')
+        s.line(215, y - 6, pt[0] - 55, pt[1] - 70 + k * 34, GREY, 1.4)
+    d = P((3, 0, 1))
+    arrow(s, o[0], o[1], d[0], d[1], PURPLE, 2.5)
+    s.text(d[0] + 10, d[1] - 10, '(3, 0, 1, 0): a direction', 12.5, PURPLE, 'start', 'bold')
+    s.text(d[0] + 10, d[1] + 8, 'W = 0: never divide', 11.5, PURPLE, 'start')
+    s.text(360, 396, 'A point is drawn as a dot. A direction (last number 0) is drawn as an arrow from the origin.', 12, weight='bold')
+    s.save('sweep-homogeneous-point.svg', OUT)
+
+
+def axis_offset():
+    rel = (3 - 2, 1 - 1, 2)
+    rot_pt = (0 * rel[0] - 1 * rel[1], 1 * rel[0] + 0 * rel[1], rel[2])
+    assert rel == (1, 0, 2) and rot_pt == (0, 1, 2)
+    final = tuple(2 * v for v in (rot_pt[0] + 2, rot_pt[1] + 1, rot_pt[2]))
+    assert final == (4, 4, 4), final
+    s = Svg(560, 415, 'Top view (the x, y plane at z = 2) of rotating (3, 1, 2) by 90 degrees about the line through '
+                      '(2, 1, 0) parallel to z, then scaling by 2. The axis is the red point (2, 1); the point swings '
+                      'a quarter circle to (2, 2), then scaling by 2 sends that to (4, 4) — and z from 2 to 4')
+    A = Axes(s, 55, 340, 58, (0, 5), (0, 5))
+    arc = [(2 + math.cos(t), 1 + math.sin(t)) for t in (math.pi / 2 * i / 20 for i in range(21))]
+    A.s.path('M ' + ' L '.join(f'{A.X(x):.1f} {A.Y(y):.1f}' for x, y in arc), ORANGE, 2.5)
+    A.seg((2, 1), (3, 1), GREY, 1.5, '5 4')
+    A.seg((2, 1), (2, 2), GREY, 1.5, '5 4')
+    for p, col, lab, dx, dy, anc in (((3, 1), GREY, 'start (3, 1)', 10, -14, 'start'),
+                                     ((2, 2), BLUE, 'after rotate + move back: (2, 2)', 10, -12, 'start'),
+                                     ((4, 4), ORANGE, 'after scaling by 2: (4, 4)', 10, -8, 'start')):
+        A.dot(p, col, 5.5)
+        A.label(p, lab, dx, dy, col, anc, 12, 'bold')
+    A.dot((2, 1), RED, 6)
+    A.label((2, 1), 'axis point (2, 1)', -10, 24, RED, 'end', 12, 'bold')
+    s.text(280, 400, 'Top view: z stays 2 during the turn, then scaling doubles it to 4. The red point never moves.', 11.5, weight='bold')
+    s.save('sweep-axis-offset.svg', OUT)
+
+
+def draw_cone(s, P, apex, base, rim, col, apex_lab, base_lab, aanc, ldx=10, ldy=-10, banc='start', bdx=10, bdy=16):
+    rim_xy = [P(p) for p in rim]
+    n = len(rim_xy)
+    i_min = min(range(n), key=lambda i: rim_xy[i][0])
+    i_max = max(range(n), key=lambda i: rim_xy[i][0])
+    i_top = min(range(n), key=lambda i: rim_xy[i][1])
+
+    def arc(i, j, step):
+        out, k = [], i
+        while True:
+            out.append(rim_xy[k])
+            if k == j:
+                return out
+            k = (k + step) % n
+
+    def idx_arc(i, j, step):
+        out, k = [], i
+        while True:
+            out.append(k)
+            if k == j:
+                return out
+            k = (k + step) % n
+
+    side = idx_arc(i_min, i_max, 1) if i_top in idx_arc(i_min, i_max, 1) else idx_arc(i_min, i_max, -1)
+    arc_pts = [rim_xy[i] for i in side]
+    ax, ay = P(apex)
+    s.path(f'M {ax:.1f} {ay:.1f} L ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in arc_pts) + ' Z', col, 1.8, fill=col + '2e')
+    s.path('M ' + ' L '.join(f'{x:.1f} {y:.1f}' for x, y in rim_xy) + ' Z', col, 1.8, fill='none')
+    for p, lab, dx, dy, anc in ((apex, apex_lab, ldx, ldy, aanc), (base, base_lab, bdx, bdy, banc)):
+        x, y = P(p)
+        s.circle(x, y, 5, col)
+        s.text(x + dx, y + dy, lab, 12, col, anc, 'bold')
+
+
+def rim_points(base, u, v, r, n=48):
+    return [tuple(base[i] + r * (math.cos(t) * u[i] + math.sin(t) * v[i]) for i in range(3))
+            for t in (2 * math.pi * i / n for i in range(n))]
+
+
+def cone_q4():
+    M = matmul4(t4(1, 4, -3), matmul4(rot('z', 135), s4(2, 2 * math.sqrt(2), 2)))
+    assert close(matvec(M, (0, 1, 0, 1))[:3], (-1.0, 2.0, -3.0)), matvec(M, (0, 1, 0, 1))
+    assert close(matvec(M, (0, 0, 0, 1))[:3], (1.0, 4.0, -3.0))
+    assert round(math.dist(matvec(M, (0.5, 0, 0, 1))[:3], (1, 4, -3)), 6) == 1.0
+    assert abs(math.dist((-1, 2, -3), (1, 4, -3)) - 2 * math.sqrt(2)) < 1e-9
+    s = Svg(700, 475, 'The SSG 511 cone before and after: grey, apex (0, 1, 0), base centred at the origin, radius 0.5. '
+                      'Blue: apex (-1, 2, -3), base centred at (1, 4, -3), radius 1. The height grows from 1 to 2 '
+                      'square roots of 2, and the axis turns from pointing along y to pointing along (-1, -1, 0)')
+    P = oblique(350, 345, 44)
+    axes_at(s, P, (0, 0, 0))
+    draw_cone(s, P, (0, 1, 0), (0, 0, 0), rim_points((0, 0, 0), (1, 0, 0), (0, 0, 1), 0.5), GREY,
+              'apex (0, 1, 0)', 'base centre: origin, radius 0.5', 'start', 10, -14, 'start', 12, 26)
+    rt2 = 1 / math.sqrt(2)
+    rim1 = rim_points((1, 4, -3), (-rt2, rt2, 0), (0, 0, 1), 1.0)
+    draw_cone(s, P, (-1, 2, -3), (1, 4, -3), rim1, BLUE,
+              'apex (-1, 2, -3)', 'base centre (1, 4, -3), radius 1', 'end', -12, -14, 'middle', 0, -56)
+    s.text(350, 460, 'Grey: before. Blue: after scale (2, 2√2, 2), rotate about z by 135°, then translate (1, 4, -3).', 12, weight='bold')
+    s.save('sweep-3d-cone.svg', OUT)
+
+
+def cone_practice():
+    M = matmul4(t4(2, 0, 0), matmul4(rot('z', -90), s4(2, 2, 2)))
+    assert close(matvec(M, (0, 1, 0, 1))[:3], (4.0, 0.0, 0.0)), matvec(M, (0, 1, 0, 1))
+    assert close(matvec(M, (0, 0, 0, 1))[:3], (2.0, 0.0, 0.0))
+    assert close(matvec(M, (0.5, 0, 0, 1))[:3], (2.0, -1.0, 0.0))
+    s = Svg(700, 475, 'A second cone before and after: grey, apex (0, 1, 0), base centred at the origin, radius 0.5. '
+                      'Blue: apex (4, 0, 0), base centred at (2, 0, 0), radius 1, axis along x. Reached by scaling '
+                      'by 2, rotating about z by -90 degrees, then translating by (2, 0, 0)')
+    P = oblique(320, 345, 44)
+    axes_at(s, P, (0, 0, 0))
+    draw_cone(s, P, (0, 1, 0), (0, 0, 0), rim_points((0, 0, 0), (1, 0, 0), (0, 0, 1), 0.5), GREY,
+              'apex (0, 1, 0)', 'base centre: origin, radius 0.5', 'end', -12, -14, 'end', -12, 58)
+    rim1 = rim_points((2, 0, 0), (0, 1, 0), (0, 0, 1), 1.0)
+    draw_cone(s, P, (4, 0, 0), (2, 0, 0), rim1, BLUE,
+              'apex (4, 0, 0)', 'base centre (2, 0, 0), radius 1', 'start', 12, -14, 'middle', 0, 78)
+    s.text(350, 460, 'Grey: before. Blue: after scale by 2, rotate about z by -90°, then translate (2, 0, 0).', 12, weight='bold')
+    s.save('sweep-3d-cone-practice.svg', OUT)
+
+
 # ---------------------------------------------------------------- lesson 18: Chaikin
 def chaikin_corner():
     P = [(0, 0), (4, 4), (8, 0)]
@@ -1816,6 +2057,8 @@ if __name__ == '__main__':
                scene_graph, edge_functions, blend_order, microfacets, fbm_picture, ray_cast, mc_noise, slerp_picture,
                skinning, rigid_body, exercise_map, level_set, translate_scale, compose_steps, compose_final, bspline_pieces,
                clip_classes, clip_corner_reject, clip_several, clip_midpoint,
-               cyrus_beck_triangle, clip_lb_several, clip_lb_rejects, clip_lb_corner):
+               cyrus_beck_triangle, clip_lb_several, clip_lb_rejects, clip_lb_corner,
+               translate_scale_3d, rotz_point, rotxy_point, homogeneous_point, axis_offset,
+               cone_q4, cone_practice):
         fn()
     print('computer graphics sweep diagrams: done')

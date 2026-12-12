@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+<title>A point (1, 3, 1) in 3D. Translation by (2, -1, 2) slides it to (3, 2, 3), the same point moved. Scaling by (3, 1, 2) about the origin stretches it away from the origin to (3, 3, 2)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="340.0" y1="240.0" x2="454.4" y2="240.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="454.4" y1="240.0" x2="445.4" y2="235.7" stroke="#dc2626" stroke-width="2"/>
+<line x1="454.4" y1="240.0" x2="445.4" y2="244.3" stroke="#dc2626" stroke-width="2"/>
+<text x="454.4" y="232.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x</text>
+<line x1="340.0" y1="240.0" x2="340.0" y2="125.6" stroke="#059669" stroke-width="2"/>
+<line x1="340.0" y1="125.6" x2="335.7" y2="134.6" stroke="#059669" stroke-width="2"/>
+<line x1="340.0" y1="125.6" x2="344.3" y2="134.6" stroke="#059669" stroke-width="2"/>
+<text x="340.0" y="117.6" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">y</text>
+<line x1="340.0" y1="240.0" x2="277.1" y2="291.5" stroke="#2563eb" stroke-width="2"/>
+<line x1="277.1" y1="291.5" x2="286.8" y2="289.1" stroke="#2563eb" stroke-width="2"/>
+<line x1="277.1" y1="291.5" x2="281.3" y2="282.4" stroke="#2563eb" stroke-width="2"/>
+<text x="277.1" y="283.5" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">z</text>
+<line x1="340.0" y1="240.0" x2="363.4" y2="107.4" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="340.0" y1="240.0" x2="410.2" y2="206.2" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="340.0" y1="240.0" x2="438.8" y2="130.8" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="363.4" y1="107.4" x2="410.2" y2="206.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="410.2" y1="206.2" x2="410.3" y2="196.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="410.2" y1="206.2" x2="402.4" y2="199.9" stroke="#2563eb" stroke-width="2"/>
+<line x1="363.4" y1="107.4" x2="438.8" y2="130.8" stroke="#f59e0b" stroke-width="2"/>
+<line x1="438.8" y1="130.8" x2="431.5" y2="124.0" stroke="#f59e0b" stroke-width="2"/>
+<line x1="438.8" y1="130.8" x2="428.9" y2="132.3" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="363.4" cy="107.4" r="5.5" fill="#6b7280" stroke="none"/>
+<text x="351.4" y="95.4" font-size="12.5" fill="#6b7280" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">(1, 3, 1) start</text>
+<circle cx="410.2" cy="206.2" r="5.5" fill="#2563eb" stroke="none"/>
+<text x="422.2" y="226.2" font-size="12.5" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(3, 2, 3) after T(2, -1, 2)</text>
+<circle cx="438.8" cy="130.8" r="5.5" fill="#f59e0b" stroke="none"/>
+<text x="450.8" y="116.8" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">(3, 3, 2) after S(3, 1, 2)</text>
+<circle cx="340.0" cy="240.0" r="3.5" fill="#1f2933" stroke="none"/>
+<text x="332.0" y="260.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">origin</text>
+<text x="340.0" y="414.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Blue arrow: a slide — every coordinate only gains its shift. Orange: a stretch away from the origin.</text>
+</svg>
