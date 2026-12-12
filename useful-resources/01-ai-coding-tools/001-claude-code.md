@@ -1,3 +1,7 @@
+---
+id: 522024c6-ae90-4bf6-8a64-6c5c1b1d16f5
+---
+
 # Claude Code
 
 **Claude Code is Anthropic's agentic coding tool: a program that reads your codebase, edits files and runs commands to carry out a task you describe, from the terminal, an IDE extension, a desktop app or the web.**
@@ -10,10 +14,12 @@
 - **Last checked:** 2026-12-11.
 
 ## The word "agent" inside Claude Code
+<!-- bite: e59db969-435c-437c-a491-a203ca51808a -->
 
 Claude Code itself is the coding agent (the product). *Inside* it, there are also sub-agents: extra agent sessions it can spawn on parts of a task and pull results back from. Its Agent SDK is the documented way to build custom agents on the same machinery.
 
 ## Related
+<!-- bite: a0e96b66-5917-4db9-80a0-69a8bfa8f1c9 -->
 
 - [[useful-resources/01-ai-coding-tools/index|AI Coding Tools]] — the group, and the model / agent / tool distinction
 - [[useful-resources/01-ai-coding-tools/002-opencode|002 — OpenCode]] — the open-source, model-agnostic alternative

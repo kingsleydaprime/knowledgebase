@@ -1,3 +1,7 @@
+---
+id: ea8c9489-663a-4c3b-980d-02f5256115d6
+---
+
 # Perch AI
 
 **Perch AI is a general agent harness that runs the same agent across web, desktop and terminal — and Perch Code is that harness pointed at a codebase, with shell, search, file editing, background jobs and a sealed sandbox.**
@@ -10,10 +14,12 @@
 - **Last checked:** 2026-12-11.
 
 ## The word "agent" here
+<!-- bite: c3a5dcb4-4cd8-425e-b4f0-7395bd432aa9 -->
 
 Perch is explicit about the layering this group opens with: the product is an **agent harness**, and inside it the workers are helpers — spawned during a turn (**Workers**), planned as a parallel team (**Flock**), or detached to propose file changes and wait for approval (**Delegate**, where nothing is written until you say so). Helpers can run on a different model from the main agent, so one model can check another's work instead of grading its own.
 
 ## Related
+<!-- bite: 2b1aae71-6c30-4633-9de5-d5ce4095878f -->
 
 - [[useful-resources/01-ai-coding-tools/index|AI Coding Tools]] — the group, and the model / agent / tool distinction
 - [[useful-resources/01-ai-coding-tools/001-claude-code|001 — Claude Code]] — coding-first, one vendor's models

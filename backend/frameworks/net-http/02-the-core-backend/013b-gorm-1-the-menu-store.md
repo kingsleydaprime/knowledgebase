@@ -388,4 +388,6 @@ The menu runs on GORM, PATCH semantics survived translation, and `AutoMigrate` h
 ## About this lesson
 <!-- bite: c430ff69-b4b7-4b97-aa0a-8a279338eb64 -->
 
+- **Not run yet:** written on 2026-12-12 without executing the code (the GORM builds, the false/0 patch persistence and the error mappings are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
+
 **Level:** Intermediate, optional. Optional lesson 013b in [[backend/frameworks/net-http/index|net/http]], part 1 of 2 on GORM. Written against GORM v2 (`gorm.io/gorm`, `gorm.io/driver/postgres`) and Go 1.24 over the PostgreSQL 17 tables from lessons 011–012; the driver is pgx's stdlib underneath. The orders store, transactions, `Preload` and hooks are in 013c. If your GORM version spells a config field differently, its docs for your version win.

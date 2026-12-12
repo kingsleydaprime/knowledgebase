@@ -337,4 +337,6 @@ That completes the second detour: the same three stores — hand-written pgx, GO
 ## About this lesson
 <!-- bite: f2c39dca-8dc9-4366-bbf0-4fc8814f684a -->
 
+- **Not run yet:** written on 2026-12-12 without executing the code (the WithTx race, the status guard query and the generate-diff CI check are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
+
 **Level:** Intermediate, optional. Optional lesson 013e in [[backend/frameworks/net-http/index|net/http]], part 2 of 2 on sqlc, completing the optional ORM track (013a–013e). Written against Go 1.24, pgx v5, sqlc v2 config and PostgreSQL 17. Generated signatures (`WithTx`, scalar `:one`, params structs) follow your sqlc version's output; if yours differs, the generated file in your tree is the documentation to trust, with the workflow unchanged.

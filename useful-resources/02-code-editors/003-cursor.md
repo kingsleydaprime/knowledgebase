@@ -1,3 +1,7 @@
+---
+id: 1f158d2b-4012-426f-a285-3cbd66ef3c44
+---
+
 # Cursor
 
 **Cursor is an AI-native code editor — a fork of VS Code rebuilt around agents that can carry out tasks in the editor, in the cloud and in the terminal, with models from several providers.**
@@ -10,6 +14,7 @@
 - **Last checked:** 2026-12-11.
 
 ## Related
+<!-- bite: f9a7a4f4-d85c-4210-ab34-bdafe8ecbf0c -->
 
 - [[useful-resources/02-code-editors/index|Code Editors]] — the group and its comparison table
 - [[useful-resources/02-code-editors/001-vs-code|001 — Visual Studio Code]] — the editor this one forked from

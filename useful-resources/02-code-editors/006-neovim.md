@@ -1,3 +1,7 @@
+---
+id: f7cda8e8-a562-4d96-8512-ea08875c7817
+---
+
 # Neovim
 
 **Neovim is a free, open-source modal text editor for the terminal — Vim's editing model rebuilt as a hyperextensible platform you configure, in Lua, into the editor you work in.**
@@ -10,6 +14,7 @@
 - **Last checked:** 2026-12-11.
 
 ## Related
+<!-- bite: 88587e98-dbc2-4c19-bace-32e04c9fcb55 -->
 
 - [[useful-resources/02-code-editors/index|Code Editors]] — the group and its comparison table
 - [[tools/neovim/neovim-setup|Setting up Neovim]] — this vault's working configuration notes

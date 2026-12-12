@@ -1,3 +1,7 @@
+---
+id: f07e4fd3-b343-40c9-866c-1b7701c0d713
+---
+
 # OpenCode
 
 **OpenCode is an open-source coding agent for the terminal — with desktop and web interfaces too — that connects to the LLM provider of your choice and gives the model file, search and command tools to work on your code.**
@@ -10,10 +14,12 @@
 - **Last checked:** 2026-12-11.
 
 ## The word "agent" inside OpenCode
+<!-- bite: ebdf2fcb-21cd-40e1-aecb-6fa0b7ce1640 -->
 
 Both uses appear in its own docs, which is where the confusion starts. OpenCode *the product* is "an open source coding agent". Inside it, an *agent* is a named profile: a system prompt, a model preference and permissions, run as either the main agent of a session (**primary**, e.g. Build or Plan) or a child session the main agent launches (**subagent**, e.g. Explore). A subagent starts with fresh context and reports back when it finishes.
 
 ## Related
+<!-- bite: f4a1c54d-b78a-4367-9679-1feb8362d8a0 -->
 
 - [[useful-resources/01-ai-coding-tools/index|AI Coding Tools]] — the group, and the model / agent / tool distinction
 - [[useful-resources/01-ai-coding-tools/001-claude-code|001 — Claude Code]] — the vendor-built alternative this one is compared against

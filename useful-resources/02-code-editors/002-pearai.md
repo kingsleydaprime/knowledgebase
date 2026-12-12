@@ -1,3 +1,7 @@
+---
+id: 9139e1e3-fb41-4aaa-be6e-65028f018bcc
+---
+
 # PearAI
 
 **PearAI is an AI code editor built on VS Code, aimed at makers: an editor where AI chat, debugging and an automated coding agent are part of the product rather than bolted on.**
@@ -10,6 +14,7 @@
 - **Last checked:** 2026-12-11.
 
 ## Related
+<!-- bite: ef755957-0753-426b-b9c7-2decc80ff4f4 -->
 
 - [[useful-resources/02-code-editors/index|Code Editors]] — the group and its comparison table
 - [[useful-resources/02-code-editors/001-vs-code|001 — Visual Studio Code]] — the editor this one is based on

@@ -1,3 +1,7 @@
+---
+id: 59fd40e9-45b8-47cb-a562-17af024db418
+---
+
 # Sublime Text
 
 **Sublime Text is a fast, lightweight graphical editor for code, markup and prose — quick to open, quick to search, and paid for once rather than by subscription.**
@@ -10,6 +14,7 @@
 - **Last checked:** 2026-12-11.
 
 ## Related
+<!-- bite: d4dffb53-f0dc-49d1-ae87-392fb91e99c7 -->
 
 - [[useful-resources/02-code-editors/index|Code Editors]] — the group and its comparison table
 - [[useful-resources/02-code-editors/004-zed|004 — Zed]] — the open-source, collaboration-first editor in the same fast graphical shape

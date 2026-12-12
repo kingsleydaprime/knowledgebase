@@ -1,3 +1,7 @@
+---
+id: 477b7ff4-0052-4a98-ae65-af44f5374b0b
+---
+
 # Helix
 
 **Helix is a free, open-source modal text editor for the terminal, written in Rust, that ships with the IDE features built in — language servers, Tree-sitter syntax and navigation work out of the box.**
@@ -10,6 +14,7 @@
 - **Last checked:** 2026-12-11.
 
 ## Related
+<!-- bite: 5b3e19fd-1ec7-4d84-a8aa-33ab8a7a9f22 -->
 
 - [[useful-resources/02-code-editors/index|Code Editors]] — the group and its comparison table
 - [[useful-resources/02-code-editors/006-neovim|006 — Neovim]] — the assemble-it-yourself modal editor, with the vault's setup note

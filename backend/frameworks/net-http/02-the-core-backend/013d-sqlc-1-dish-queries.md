@@ -352,4 +352,6 @@ The menu store's SQL never changed — only its plumbing did, and `run()` didn't
 ## About this lesson
 <!-- bite: 2e4559e7-f4d0-4723-8684-77690ec8edf9 -->
 
+- **Not run yet:** written on 2026-12-12 without executing the code (sqlc generation and its checked-against-migrations failures, the rebuilt store and the menu walk are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
+
 **Level:** Intermediate, optional. Optional lesson 013d in [[backend/frameworks/net-http/index|net/http]], part 1 of 2 on sqlc. Written against Go 1.24, pgx v5 (`sql_package: pgx/v5`) and sqlc v2 config (`sqlc.yaml`, annotations `:one`/`:many`/`:execrows`, `sqlc.arg`/`narg`) over PostgreSQL 17. Generated type names follow your sqlc version; if yours spells a field differently, its output wins — the workflow (write SQL → generate → call) is the lesson.

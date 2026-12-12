@@ -325,4 +325,6 @@ GORM is now proven against the hardest query in the project — with its guarant
 ## About this lesson
 <!-- bite: 19ad332f-7277-48d3-969a-4f318efa2cfc -->
 
+- **Not run yet:** written on 2026-12-12 without executing the code (both builder and Raw transactions, the race, the Preload counts and the status guard are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
+
 **Level:** Intermediate, optional. Optional lesson 013c in [[backend/frameworks/net-http/index|net/http]], part 2 of 2 on GORM, completing the GORM detour after 013b. Written against GORM v2 (`Transaction`, `Raw`, `Preload`) and Go 1.24 over PostgreSQL 17. The raw statement is lesson 013's, unchanged except placeholder style; if your GORM version reports `RowsAffected` differently for `Raw` scans, its docs — and your log — win.

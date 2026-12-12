@@ -201,4 +201,6 @@ You have a spectrum, switch/stay signals, and the hybrid picture. The next lesso
 ## About this lesson
 <!-- bite: d8027c66-b964-4c6c-be86-db1b45bb84fa -->
 
+- **Not run yet:** written on 2026-12-12 without executing code (illustrative snippets only; the Practice audit is the learner's to run). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
+
 **Level:** Intermediate, optional. Optional lesson 013a in [[backend/frameworks/net-http/index|net/http]], taken after Data with PostgreSQL 3 (013) and before any of 013b–013e; the main track continues at 014 with the pgx stores. Written against the Go 1.24, pgx v5 and PostgreSQL 17 setup of lessons 011–013. GORM, sqlc, Bun and Ent versions are pinned in their own lessons where they are built (013b, 013d) and named here only for orientation.

@@ -293,4 +293,6 @@ Prisma is now proven against the hardest query in the project, relations batch b
 ## About this lesson
 <!-- bite: 5e2fe940-7511-451c-802c-153add502dc0 -->
 
+- **Not run yet:** written on 2026-12-12 without executing the code (both `placeTakingPortions` versions, the 20-for-5 race, the 51-vs-2 counts and the migrate baseline commands are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
+
 **Level:** Intermediate, optional. Optional lesson 013c in [[backend/frameworks/express/index|Express]], part 2 of 2 on Prisma. Written against Prisma 7 (`$transaction` interactive form, `$queryRaw`, `migrate dev`/`deploy`) over the `pg` adapter pool from 013b, PostgreSQL 17. The raw statement is lesson 013's, unchanged; if your Prisma version spells a raw method differently, its docs for your version win.

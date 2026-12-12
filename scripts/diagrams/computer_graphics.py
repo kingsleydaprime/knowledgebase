@@ -270,7 +270,9 @@ def square_rotated_30():
     sq = {'A': (-1, 1), 'B': (1, 1), 'C': (1, -1), 'D': (-1, -1)}
     c, sn = math.cos(math.radians(30)), math.sin(math.radians(30))
     rot = {k: (x * c - y * sn, x * sn + y * c) for k, (x, y) in sq.items()}
-    assert abs(rot['B'][0] - 0.366) < 1e-3 and abs(rot['B'][1] - 1.366) < 1e-3
+    # every corner the lesson tabulates in worked example 6, to 3 decimals
+    assert {k: (round(v[0], 3), round(v[1], 3)) for k, v in rot.items()} == {
+        'A': (-1.366, 0.366), 'B': (0.366, 1.366), 'C': (1.366, -0.366), 'D': (-0.366, -1.366)}, rot
     s = Svg(560, 420, 'Square A(-1,1) B(1,1) C(1,-1) D(-1,-1) and its image after a 30 degree anticlockwise rotation about the origin')
     sc, ox, oy = 110, 280, 200
     X = lambda p: ox + p[0] * sc
@@ -624,6 +626,35 @@ def clip_worked_example():
     s.save('clip-worked-example.svg', OUT)
 
 
+def square_sheared_scaled():
+    # Worked example 4 (row vectors): x' = x + y, y' = 2y on the square A(-1,1) B(1,1) C(1,-1) D(-1,-1).
+    sq = {'A': (-1, 1), 'B': (1, 1), 'C': (1, -1), 'D': (-1, -1)}
+    img = {k: (x + y, 2 * y) for k, (x, y) in sq.items()}
+    assert img == {'A': (0, 2), 'B': (2, 2), 'C': (0, -2), 'D': (-2, -2)}, img
+    s = Svg(560, 420, 'Square A(-1,1) B(1,1) C(1,-1) D(-1,-1) and its image under x prime = x + y, y prime = 2y (worked example 4): '
+                      'a shear in x combined with a scaling by 2 in y. A prime (0, 2), B prime (2, 2), C prime (0, -2), D prime (-2, -2)')
+    sc, ox, oy = 90, 280, 200
+    X = lambda p: ox + p[0] * sc
+    Y = lambda p: oy - p[1] * sc
+    for v in (-3, -2, -1, 1, 2, 3):
+        s.line(X((v, 0)), 20, X((v, 0)), 380, '#eef2f6', 1)
+        s.line(100, Y((0, v)), 460, Y((0, v)), '#eef2f6', 1)
+    s.line(100, oy, 460, oy, INK, 1)
+    s.line(ox, 20, ox, 380, INK, 1)
+    order = 'ABCD'
+    poly = lambda d: 'M ' + ' L '.join(f'{X(d[k]):.1f} {Y(d[k]):.1f}' for k in order) + ' Z'
+    s.path(poly(sq), INK, 2, fill='#e5e7eb')
+    s.path(poly(img), PIX, 2.5, fill='#dbeafe')
+    for k in order:
+        s.circle(X(img[k]), Y(img[k]), 4, PIX)
+        x, y = img[k]
+        dy = -10 if y >= 0 else (20 if k == 'D' else -12)   # C' sits on the caption line; label it from above
+        s.text(X(img[k]) + (14 if x >= 0 else -14), Y(img[k]) + dy,
+               f"{k}' ({x:g}, {y:g})", 11, PIX, 'start' if x >= 0 else 'end', 'bold')
+    s.text(280, 408, "Grey: the square. Blue: after x' = x + y, y' = 2y — sheared in x and stretched in y.", 11)
+    s.save('square-sheared-scaled.svg', OUT)
+
+
 def basic_transforms():
     house = [(0, 0), (2, 0), (2, 1.5), (1, 2.5), (0, 1.5)]
     T = {
@@ -634,6 +665,13 @@ def basic_transforms():
         'Shear in x by 0.5': lambda x, y: (x + 0.5 * y, y),
         'Reflect in the y-axis': lambda x, y: (-x, y),
     }
+    # the roof peak and one wall top under each panel, as the lesson's basic-transforms panel reads
+    assert T['Translate by (2, 1)'](1, 2.5) == (3, 3.5)
+    assert T['Scale by (1.5, 0.5)'](2, 1.5) == (3.0, 0.75)
+    assert T['Shear in x by 0.5'](1, 2.5) == (2.25, 2.5)
+    assert T['Reflect in the y-axis'](1, 2.5) == (-1, 2.5)
+    r45 = T['Rotate 45° about origin'](2, 0)
+    assert abs(r45[0] - math.sqrt(2)) < 1e-9 and abs(r45[1] - math.sqrt(2)) < 1e-9
     s = Svg(620, 470, 'Five basic transforms of a small house shape: translate, scale, rotate, shear and reflect; '
                       'grey is the original, blue is the result')
     for k, (name, f) in enumerate(T.items()):
@@ -1632,6 +1670,7 @@ if __name__ == '__main__':
     bezier_de_casteljau()
     rotate_about_pivot()
     square_rotated_30()
+    square_sheared_scaled()
     bezier_b9()
     bresenham_two_distances()
     bresenham_two_distances_steep()

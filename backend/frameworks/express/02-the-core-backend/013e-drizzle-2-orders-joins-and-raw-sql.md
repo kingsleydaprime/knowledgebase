@@ -281,4 +281,6 @@ That completes both ORM detours. You have now run the same three repositories â€
 ## About this lesson
 <!-- bite: 4bcb25fc-2edf-481f-b782-308308b45bd1 -->
 
+- **Not run yet:** written on 2026-12-12 without executing the code (the transaction race, the join and relational query counts are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
+
 **Level:** Intermediate, optional. Optional lesson 013e in [[backend/frameworks/express/index|Express]], part 2 of 2 on Drizzle, completing the optional ORM track (013aâ€“013e) after Data with PostgreSQL 3. Written against Drizzle ORM current releases (`db.transaction`, the `sql` template, relational queries) over the `pg` pool from lesson 012, PostgreSQL 17. If your Drizzle version spells the relational API or `sql.raw` differently, its docs for your version win; the transaction, guarded update and join are the load-bearing parts.

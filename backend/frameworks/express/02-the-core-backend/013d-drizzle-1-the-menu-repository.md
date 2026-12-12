@@ -340,4 +340,6 @@ The menu is Drizzle's, the SQL in the log is SQL you recognise, and generated mi
 ## About this lesson
 <!-- bite: 70b25c30-352b-4c9d-ac9a-ba763b4e4d3c -->
 
+- **Not run yet:** written on 2026-12-12 without executing the code (drizzle-kit generate output and its diff against 001/002, the menu swap and the logged patches are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
+
 **Level:** Intermediate, optional. Optional lesson 013d in [[backend/frameworks/express/index|Express]], part 1 of 2 on Drizzle, taken after Data with PostgreSQL 3 (013) or after the Prisma detour. Written against Drizzle ORM and drizzle-kit current releases over the `pg` 8 pool from lesson 012 (`drizzle-orm/node-postgres`), PostgreSQL 17. Migration files are generated for inspection only in this lesson; ownership is discussed in 013e.

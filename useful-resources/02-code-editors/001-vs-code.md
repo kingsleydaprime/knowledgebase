@@ -1,3 +1,7 @@
+---
+id: 960c0768-00a1-4a8b-8ed1-b22015290f33
+---
+
 # Visual Studio Code
 
 **Visual Studio Code (VS Code) is Microsoft's free graphical code editor, built on an open-source codebase, with the largest extension ecosystem of any editor in this group.**
@@ -10,6 +14,7 @@
 - **Last checked:** 2026-12-11.
 
 ## Related
+<!-- bite: 77b0b561-1843-4aeb-8b4a-4531304c18f9 -->
 
 - [[useful-resources/02-code-editors/index|Code Editors]] — the group and its comparison table
 - [[useful-resources/02-code-editors/003-cursor|003 — Cursor]] and [[useful-resources/02-code-editors/002-pearai|002 — PearAI]] — the AI-first forks of this editor

@@ -1411,6 +1411,41 @@ def compose_steps():
     s.save('sweep-compose-steps.svg', OUT)
 
 
+def compose_final():
+    # Worked example 5 (row vectors): rotate 60 about (3, 2), scale (2, 0.5) about (3, 2), translate (4, -1).
+    def mm(A, B):
+        return [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+    def vm(p, M):
+        return [sum(p[k] * M[k][j] for k in range(3)) for j in range(3)]
+
+    def Tr(tx, ty):
+        return [[1, 0, 0], [0, 1, 0], [tx, ty, 1]]
+
+    th = math.radians(60)
+    Rr = [[math.cos(th), math.sin(th), 0], [-math.sin(th), math.cos(th), 0], [0, 0, 1]]
+    M = mm(mm(mm(mm(Tr(-3, -2), Rr), [[2, 0, 0], [0, 0.5, 0], [0, 0, 1]]), Tr(3, 2)), Tr(4, -1))
+    assert [[round(v, 3) for v in row] for row in M] == [[1.0, 0.433, 0.0], [-1.732, 0.25, 0.0], [7.464, -0.799, 1.0]], M
+    fin = [tuple(round(v, 3) for v in vm([x, y, 1], M)[:2]) for x, y in TRI14]
+    assert fin == [(7.0, 1.0), (9.0, 1.866), (1.804, 1.75)], fin
+    s = Svg(700, 400, 'Triangle (3, 2), (5, 2), (3, 5) after the full composite in worked example 5, row vectors: rotate 60 degrees '
+                      'about (3, 2), scale by (2, 0.5) about (3, 2), then translate by (4, -1). The pivot (3, 2) lands at (7, 1): '
+                      'it only took the last translation')
+    A = Axes(s, 40, 350, 52, (-1, 10), (0, 6), ticks=False)
+    s.line(A.X(-1), A.Y(0), A.X(10), A.Y(0), GREY, 1.2)
+    s.line(A.X(0), A.Y(0), A.X(0), A.Y(6), GREY, 1.2)
+    A.poly(TRI14, GREY, 2, fill=LIGHT, dash='4 3')
+    A.poly(fin, BLUE, 2.5, fill=BLUE + '33')
+    for p in fin:
+        A.dot(p, BLUE, 4)
+    A.label(fin[0], "(3, 2) → (7, 1)  the pivot check", 8, 16, BLUE, 'start', 12, 'bold')
+    A.label(fin[1], "(9, 1.87)", 6, -8, BLUE, 'start', 12, 'bold')
+    A.label(fin[2], "(1.8, 1.75)", 6, 14, BLUE, 'start', 12, 'bold')
+    A.label((3, 5), "before", 6, -8, GREY, 'start', 12)
+    s.text(350, 382, 'Rotate 60° about (3, 2), scale (2, 0.5) about (3, 2), translate (4, −1). Grey: before. Blue: after.', 12, weight='bold')
+    s.save('sweep-compose-final.svg', OUT)
+
+
 # ---------------------------------------------------------------- lesson 23: B-spline pieces
 BP = [(0, 0), (2, 4), (5, 5), (7, 1), (10, 3)]
 
@@ -1453,6 +1488,6 @@ if __name__ == '__main__':
                homogeneous_blocks, chaikin_corner, two_p1_pieces, bernstein_cubic, cubic_velocity, bezier_split,
                flatness_picture, bspline_basis, plane_depth, rendering_eq, clip_space, depth_precision, normal_matrix,
                scene_graph, edge_functions, blend_order, microfacets, fbm_picture, ray_cast, mc_noise, slerp_picture,
-               skinning, rigid_body, exercise_map, level_set, translate_scale, compose_steps, bspline_pieces):
+               skinning, rigid_body, exercise_map, level_set, translate_scale, compose_steps, compose_final, bspline_pieces):
         fn()
     print('computer graphics sweep diagrams: done')
