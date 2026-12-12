@@ -1,0 +1,41 @@
+<svg role="img" width="714pt" height="139pt"
+ viewBox="0.00 0.00 714.00 139.00" xmlns="http://www.w3.org/2000/svg">
+<title>A read replica: the primary takes every write and streams its write-ahead log to the replica, which replays it and answers reads; the replica was started from a pg_basebackup copy and connects as the replicator user; the API has two pools, one for each</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 120.99)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-120.99 695.8,-120.99 695.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M128.1,-44.03C128.1,-44.03 12,-44.03 12,-44.03 6,-44.03 0,-38.03 0,-32.03 0,-32.03 0,-18.95 0,-18.95 0,-12.95 6,-6.95 12,-6.95 12,-6.95 128.1,-6.95 128.1,-6.95 134.1,-6.95 140.1,-12.95 140.1,-18.95 140.1,-18.95 140.1,-32.03 140.1,-32.03 140.1,-38.03 134.1,-44.03 128.1,-44.03"/>
+<text xml:space="preserve" text-anchor="middle" x="70.05" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">API copy</text>
+<text xml:space="preserve" text-anchor="middle" x="70.05" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">writePool · readPool</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M390.95,-98.35C390.95,-100.91 361.74,-102.99 325.77,-102.99 289.81,-102.99 260.6,-100.91 260.6,-98.35 260.6,-98.35 260.6,-56.64 260.6,-56.64 260.6,-54.08 289.81,-52 325.77,-52 361.74,-52 390.95,-54.08 390.95,-56.64 390.95,-56.64 390.95,-98.35 390.95,-98.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M390.95,-98.35C390.95,-95.79 361.74,-93.72 325.77,-93.72 289.81,-93.72 260.6,-95.79 260.6,-98.35"/>
+<text xml:space="preserve" text-anchor="middle" x="325.77" y="-78.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">postgres (primary)</text>
+<text xml:space="preserve" text-anchor="middle" x="325.77" y="-65.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every write</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M140.72,-39.77C174.92,-46.78 216.15,-55.23 250.9,-62.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="250.17,-65.06 258.57,-63.92 251.3,-59.57 250.17,-65.06"/>
+<text xml:space="preserve" text-anchor="middle" x="200.35" y="-61.47" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">writes, fresh reads</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M677.8,-46.35C677.8,-48.91 637.66,-50.98 588.25,-50.98 538.84,-50.98 498.7,-48.91 498.7,-46.35 498.7,-46.35 498.7,-4.63 498.7,-4.63 498.7,-2.08 538.84,0 588.25,0 637.66,0 677.8,-2.08 677.8,-4.63 677.8,-4.63 677.8,-46.35 677.8,-46.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M677.8,-46.35C677.8,-43.79 637.66,-41.72 588.25,-41.72 538.84,-41.72 498.7,-43.79 498.7,-46.35"/>
+<text xml:space="preserve" text-anchor="middle" x="588.25" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">postgres&#45;replica</text>
+<text xml:space="preserve" text-anchor="middle" x="588.25" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read only, replays the WAL</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M140.35,-21.64C176.23,-19.83 220.75,-17.89 260.6,-16.99 318.52,-15.69 333.03,-15.74 390.95,-16.99 422.92,-17.68 457.8,-19.01 489.17,-20.41"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="488.72,-23.19 496.84,-20.76 488.98,-17.6 488.72,-23.19"/>
+<text xml:space="preserve" text-anchor="middle" x="325.77" y="-29.04" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">reads that can be</text>
+<text xml:space="preserve" text-anchor="middle" x="325.77" y="-17.79" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">a moment old</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M391.5,-64.57C420.97,-58.69 456.49,-51.6 489.15,-45.08"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="489.49,-47.86 496.79,-43.55 488.39,-42.37 489.49,-47.86"/>
+<text xml:space="preserve" text-anchor="middle" x="444.82" y="-72.72" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">WAL stream</text>
+<text xml:space="preserve" text-anchor="middle" x="444.82" y="-61.47" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">(replicator user)</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,70 @@
+<svg role="img" width="242pt" height="382pt"
+ viewBox="0.00 0.00 242.00 382.00" xmlns="http://www.w3.org/2000/svg">
+<title>Where a read goes: writes and the routes marked primary-only always go to the primary; a customer who wrote in the last 5 s reads from the primary; otherwise the replica answers, unless it is 5 s or more behind</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 363.99)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-363.99 224.23,-363.99 224.23,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M173.6,-345.99C173.6,-345.99 137.75,-345.99 137.75,-345.99 131.75,-345.99 125.75,-339.99 125.75,-333.99 125.75,-333.99 125.75,-321.99 125.75,-321.99 125.75,-315.99 131.75,-309.99 137.75,-309.99 137.75,-309.99 173.6,-309.99 173.6,-309.99 179.6,-309.99 185.6,-315.99 185.6,-321.99 185.6,-321.99 185.6,-333.99 185.6,-333.99 185.6,-339.99 179.6,-345.99 173.6,-345.99"/>
+<text xml:space="preserve" text-anchor="middle" x="155.68" y="-322.39" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a read</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M194.23,-276.99C194.23,-276.99 117.13,-276.99 117.13,-276.99 111.13,-276.99 105.13,-270.99 105.13,-264.99 105.13,-264.99 105.13,-251.91 105.13,-251.91 105.13,-245.91 111.13,-239.91 117.13,-239.91 117.13,-239.91 194.23,-239.91 194.23,-239.91 200.23,-239.91 206.23,-245.91 206.23,-251.91 206.23,-251.91 206.23,-264.99 206.23,-264.99 206.23,-270.99 200.23,-276.99 194.23,-276.99"/>
+<text xml:space="preserve" text-anchor="middle" x="155.68" y="-259.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">route marked</text>
+<text xml:space="preserve" text-anchor="middle" x="155.68" y="-246.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">primary&#45;only?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M155.68,-309.6C155.68,-302.67 155.68,-294.53 155.68,-286.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="158.48,-287 155.68,-279 152.88,-287 158.48,-287"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M158.85,-196.66C158.85,-196.66 46.5,-196.66 46.5,-196.66 40.5,-196.66 34.5,-190.66 34.5,-184.66 34.5,-184.66 34.5,-171.58 34.5,-171.58 34.5,-165.58 40.5,-159.58 46.5,-159.58 46.5,-159.58 158.85,-159.58 158.85,-159.58 164.85,-159.58 170.85,-165.58 170.85,-171.58 170.85,-171.58 170.85,-184.66 170.85,-184.66 170.85,-190.66 164.85,-196.66 158.85,-196.66"/>
+<text xml:space="preserve" text-anchor="middle" x="102.68" y="-179.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">this customer wrote</text>
+<text xml:space="preserve" text-anchor="middle" x="102.68" y="-165.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in the last 5 s?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M143.38,-239.28C136.49,-229.1 127.78,-216.23 120.19,-205.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="122.55,-203.5 115.75,-198.44 117.91,-206.64 122.55,-203.5"/>
+<text xml:space="preserve" text-anchor="middle" x="138.35" y="-213.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M186.6,-32.73C186.6,-34.53 171.84,-36 153.68,-36 135.51,-36 120.75,-34.53 120.75,-32.73 120.75,-32.73 120.75,-3.27 120.75,-3.27 120.75,-1.47 135.51,0 153.68,0 171.84,0 186.6,-1.47 186.6,-3.27 186.6,-3.27 186.6,-32.73 186.6,-32.73"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M186.6,-32.73C186.6,-30.92 171.84,-29.45 153.68,-29.45 135.51,-29.45 120.75,-30.92 120.75,-32.73"/>
+<text xml:space="preserve" text-anchor="middle" x="153.68" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">primary</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M166.56,-239.29C172.94,-227.57 180.37,-211.76 183.68,-196.66 195.39,-143.23 177.1,-79.89 164.33,-45.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="167.06,-44.41 161.6,-37.92 161.82,-46.4 167.06,-44.41"/>
+<text xml:space="preserve" text-anchor="middle" x="195.04" y="-133.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M91.35,-116.33C91.35,-116.33 12,-116.33 12,-116.33 6,-116.33 0,-110.33 0,-104.33 0,-104.33 0,-91.25 0,-91.25 0,-85.25 6,-79.25 12,-79.25 12,-79.25 91.35,-79.25 91.35,-79.25 97.35,-79.25 103.35,-85.25 103.35,-91.25 103.35,-91.25 103.35,-104.33 103.35,-104.33 103.35,-110.33 97.35,-116.33 91.35,-116.33"/>
+<text xml:space="preserve" text-anchor="middle" x="51.68" y="-98.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">replica 5 s or</text>
+<text xml:space="preserve" text-anchor="middle" x="51.68" y="-85.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">more behind?</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M90.85,-158.95C84.22,-148.77 75.84,-135.9 68.53,-124.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="70.98,-123.3 64.27,-118.13 66.28,-126.36 70.98,-123.3"/>
+<text xml:space="preserve" text-anchor="middle" x="86.23" y="-133.13" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M108.53,-158.98C117.53,-131.07 134.82,-77.47 145.19,-45.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="147.79,-46.36 147.58,-37.89 142.46,-44.64 147.79,-46.36"/>
+<text xml:space="preserve" text-anchor="middle" x="142.33" y="-92.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M75.33,-78.75C89.8,-67.72 108.43,-53.51 123.89,-41.71"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="125.33,-44.14 129.99,-37.06 121.93,-39.69 125.33,-44.14"/>
+<text xml:space="preserve" text-anchor="middle" x="117.03" y="-52.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M82.35,-32.73C82.35,-34.53 68.6,-36 51.68,-36 34.75,-36 21,-34.53 21,-32.73 21,-32.73 21,-3.27 21,-3.27 21,-1.47 34.75,0 51.68,0 68.6,0 82.35,-1.47 82.35,-3.27 82.35,-3.27 82.35,-32.73 82.35,-32.73"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M82.35,-32.73C82.35,-30.92 68.6,-29.45 51.68,-29.45 34.75,-29.45 21,-30.92 21,-32.73"/>
+<text xml:space="preserve" text-anchor="middle" x="51.68" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">replica</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M51.68,-78.75C51.68,-68.99 51.68,-56.74 51.68,-45.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="54.48,-45.92 51.68,-37.92 48.88,-45.92 54.48,-45.92"/>
+<text xml:space="preserve" text-anchor="middle" x="57.68" y="-52.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+</g>
+</svg>

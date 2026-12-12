@@ -1,0 +1,86 @@
+<svg role="img" width="671pt" height="431pt"
+ viewBox="0.00 0.00 671.00 431.00" xmlns="http://www.w3.org/2000/svg">
+<title>Mama Put on Kubernetes: the Ingress (Traefik, with cert-manager's certificate) sends traffic to the gateway Service; the gateway finds API pods through a headless Service; each Deployment keeps its pods running; migrations run as a Job before each rollout; settings come from a ConfigMap and a Secret; Postgres and Redis stay on their own servers</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 413.31)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-413.31 652.85,-413.31 652.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M146.1,-395.31C146.1,-395.31 12,-395.31 12,-395.31 6,-395.31 0,-389.31 0,-383.31 0,-383.31 0,-370.22 0,-370.22 0,-364.22 6,-358.22 12,-358.22 12,-358.22 146.1,-358.22 146.1,-358.22 152.1,-358.22 158.1,-364.22 158.1,-370.22 158.1,-370.22 158.1,-383.31 158.1,-383.31 158.1,-389.31 152.1,-395.31 146.1,-395.31"/>
+<text xml:space="preserve" text-anchor="middle" x="79.05" y="-377.91" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ingress (Traefik)</text>
+<text xml:space="preserve" text-anchor="middle" x="79.05" y="-364.41" font-family="Helvetica,Arial,sans-serif" font-size="13.00">TLS from cert&#45;manager</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M125.47,-326.23C125.47,-326.23 32.62,-326.23 32.62,-326.23 26.62,-326.23 20.62,-320.23 20.62,-314.23 20.62,-314.23 20.62,-302.23 20.62,-302.23 20.62,-296.23 26.62,-290.23 32.62,-290.23 32.62,-290.23 125.47,-290.23 125.47,-290.23 131.47,-290.23 137.47,-296.23 137.47,-302.23 137.47,-302.23 137.47,-314.23 137.47,-314.23 137.47,-320.23 131.47,-326.23 125.47,-326.23"/>
+<text xml:space="preserve" text-anchor="middle" x="79.05" y="-302.62" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Service gateway</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M79.05,-357.58C79.05,-350.92 79.05,-343.22 79.05,-335.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="81.85,-335.98 79.05,-327.98 76.25,-335.98 81.85,-335.98"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M171.85,-258.23C171.85,-258.23 54.25,-258.23 54.25,-258.23 48.25,-258.23 42.25,-252.23 42.25,-246.23 42.25,-246.23 42.25,-233.15 42.25,-233.15 42.25,-227.15 48.25,-221.15 54.25,-221.15 54.25,-221.15 171.85,-221.15 171.85,-221.15 177.85,-221.15 183.85,-227.15 183.85,-233.15 183.85,-233.15 183.85,-246.23 183.85,-246.23 183.85,-252.23 177.85,-258.23 171.85,-258.23"/>
+<text xml:space="preserve" text-anchor="middle" x="113.05" y="-240.84" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Deployment gateway</text>
+<text xml:space="preserve" text-anchor="middle" x="113.05" y="-227.34" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 pods</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M87.98,-289.74C91.57,-282.73 95.77,-274.5 99.7,-266.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="101.99,-268.49 103.13,-260.09 97,-265.94 101.99,-268.49"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M182.35,-189.15C182.35,-189.15 43.75,-189.15 43.75,-189.15 37.75,-189.15 31.75,-183.15 31.75,-177.15 31.75,-177.15 31.75,-164.07 31.75,-164.07 31.75,-158.07 37.75,-152.07 43.75,-152.07 43.75,-152.07 182.35,-152.07 182.35,-152.07 188.35,-152.07 194.35,-158.07 194.35,-164.07 194.35,-164.07 194.35,-177.15 194.35,-177.15 194.35,-183.15 188.35,-189.15 182.35,-189.15"/>
+<text xml:space="preserve" text-anchor="middle" x="113.05" y="-171.76" font-family="Helvetica,Arial,sans-serif" font-size="13.00">headless Service api</text>
+<text xml:space="preserve" text-anchor="middle" x="113.05" y="-158.26" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(DNS → ready pod IPs)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.05,-220.71C113.05,-213.94 113.05,-206.09 113.05,-198.67"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="115.85,-199.14 113.05,-191.14 110.25,-199.14 115.85,-199.14"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M216.6,-120.06C216.6,-120.06 127.5,-120.06 127.5,-120.06 121.5,-120.06 115.5,-114.06 115.5,-108.06 115.5,-108.06 115.5,-94.99 115.5,-94.99 115.5,-88.99 121.5,-82.99 127.5,-82.99 127.5,-82.99 216.6,-82.99 216.6,-82.99 222.6,-82.99 228.6,-88.99 228.6,-94.99 228.6,-94.99 228.6,-108.06 228.6,-108.06 228.6,-114.06 222.6,-120.06 216.6,-120.06"/>
+<text xml:space="preserve" text-anchor="middle" x="172.05" y="-102.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Deployment api</text>
+<text xml:space="preserve" text-anchor="middle" x="172.05" y="-89.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 pods</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M128.86,-151.63C135.34,-144.26 142.96,-135.6 149.97,-127.63"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.01,-129.54 155.2,-121.69 147.81,-125.85 152.01,-129.54"/>
+</g>
+<g id="node9" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M500.1,-46.35C500.1,-48.91 437.78,-50.98 361.05,-50.98 284.32,-50.98 222,-48.91 222,-46.35 222,-46.35 222,-4.63 222,-4.63 222,-2.08 284.32,0 361.05,0 437.78,0 500.1,-2.08 500.1,-4.63 500.1,-4.63 500.1,-46.35 500.1,-46.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M500.1,-46.35C500.1,-43.79 437.78,-41.72 361.05,-41.72 284.32,-41.72 222,-43.79 222,-46.35"/>
+<text xml:space="preserve" text-anchor="middle" x="361.05" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">data servers:</text>
+<text xml:space="preserve" text-anchor="middle" x="361.05" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres primary + replica, Redis ×2, MinIO</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M218.28,-82.41C239.41,-74.14 264.92,-64.15 288.51,-54.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="289.26,-57.62 295.69,-52.09 287.22,-52.41 289.26,-57.62"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M456.6,-119.53C456.6,-119.53 265.5,-119.53 265.5,-119.53 259.5,-119.53 253.5,-113.53 253.5,-107.53 253.5,-107.53 253.5,-95.53 253.5,-95.53 253.5,-89.53 259.5,-83.53 265.5,-83.53 265.5,-83.53 456.6,-83.53 456.6,-83.53 462.6,-83.53 468.6,-89.53 468.6,-95.53 468.6,-95.53 468.6,-107.53 468.6,-107.53 468.6,-113.53 462.6,-119.53 456.6,-119.53"/>
+<text xml:space="preserve" text-anchor="middle" x="361.05" y="-95.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Deployment worker · notifications</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M361.05,-82.98C361.05,-76.37 361.05,-68.59 361.05,-60.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="363.85,-60.99 361.05,-52.99 358.25,-60.99 363.85,-60.99"/>
+</g>
+<g id="node7" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M622.85,-120.06C622.85,-120.06 505.25,-120.06 505.25,-120.06 499.25,-120.06 493.25,-114.06 493.25,-108.06 493.25,-108.06 493.25,-94.99 493.25,-94.99 493.25,-88.99 499.25,-82.99 505.25,-82.99 505.25,-82.99 622.85,-82.99 622.85,-82.99 628.85,-82.99 634.85,-88.99 634.85,-94.99 634.85,-94.99 634.85,-108.06 634.85,-108.06 634.85,-114.06 628.85,-120.06 622.85,-120.06"/>
+<text xml:space="preserve" text-anchor="middle" x="564.05" y="-102.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Job migrate</text>
+<text xml:space="preserve" text-anchor="middle" x="564.05" y="-89.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(before each rollout)</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M514.39,-82.41C491.61,-74.11 464.06,-64.06 438.63,-54.79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="439.63,-52.17 431.16,-52.06 437.72,-57.43 439.63,-52.17"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M289.35,-326.23C289.35,-326.23 174.75,-326.23 174.75,-326.23 168.75,-326.23 162.75,-320.23 162.75,-314.23 162.75,-314.23 162.75,-302.23 162.75,-302.23 162.75,-296.23 168.75,-290.23 174.75,-290.23 174.75,-290.23 289.35,-290.23 289.35,-290.23 295.35,-290.23 301.35,-296.23 301.35,-302.23 301.35,-302.23 301.35,-314.23 301.35,-314.23 301.35,-320.23 295.35,-326.23 289.35,-326.23"/>
+<text xml:space="preserve" text-anchor="middle" x="232.05" y="-302.62" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ConfigMap + Secret</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M200.78,-289.74C186.24,-281.61 168.77,-271.84 153.26,-263.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="155.02,-260.95 146.67,-259.49 152.29,-265.83 155.02,-260.95"/>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M231.78,-289.78C230.78,-260.32 226.33,-199.31 207.05,-152.07 203.66,-143.76 198.65,-135.5 193.48,-128.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="195.79,-126.58 188.77,-121.83 191.29,-129.92 195.79,-126.58"/>
+</g>
+</g>
+</svg>

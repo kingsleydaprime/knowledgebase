@@ -1,0 +1,42 @@
+<svg role="img" width="684pt" height="135pt"
+ viewBox="0.00 0.00 684.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Ada places an order at 12:00:00.000; the replica is 300 ms behind and has it at 12:00:00.300; her app reloads her orders at 12:00:00.100; from the replica the new order is missing; with the 5-second rule her read goes to the primary and the order is there</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 666.05,-117.08 666.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M119.85,-74.83C119.85,-74.83 12,-74.83 12,-74.83 6,-74.83 0,-68.83 0,-62.83 0,-62.83 0,-36.25 0,-36.25 0,-30.25 6,-24.25 12,-24.25 12,-24.25 119.85,-24.25 119.85,-24.25 125.85,-24.25 131.85,-30.25 131.85,-36.25 131.85,-36.25 131.85,-62.83 131.85,-62.83 131.85,-68.83 125.85,-74.83 119.85,-74.83"/>
+<text xml:space="preserve" text-anchor="middle" x="65.92" y="-57.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:00:00.000</text>
+<text xml:space="preserve" text-anchor="middle" x="65.92" y="-43.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada&#39;s order written</text>
+<text xml:space="preserve" text-anchor="middle" x="65.92" y="-30.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(primary)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M331.2,-68.08C331.2,-68.08 176.85,-68.08 176.85,-68.08 170.85,-68.08 164.85,-62.08 164.85,-56.08 164.85,-56.08 164.85,-43 164.85,-43 164.85,-37 170.85,-31 176.85,-31 176.85,-31 331.2,-31 331.2,-31 337.2,-31 343.2,-37 343.2,-43 343.2,-43 343.2,-56.08 343.2,-56.08 343.2,-62.08 337.2,-68.08 331.2,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="254.02" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:00:00.100</text>
+<text xml:space="preserve" text-anchor="middle" x="254.02" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">her app reloads My orders</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M132.28,-49.54C139.65,-49.54 147.27,-49.54 154.95,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="154.8,-52.34 162.8,-49.54 154.8,-46.74 154.8,-52.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M636.05,-99.08C636.05,-99.08 460.7,-99.08 460.7,-99.08 454.7,-99.08 448.7,-93.08 448.7,-87.08 448.7,-87.08 448.7,-74 448.7,-74 448.7,-68 454.7,-62 460.7,-62 460.7,-62 636.05,-62 636.05,-62 642.05,-62 648.05,-68 648.05,-74 648.05,-74 648.05,-87.08 648.05,-87.08 648.05,-93.08 642.05,-99.08 636.05,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="548.38" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">from the replica:</text>
+<text xml:space="preserve" text-anchor="middle" x="548.38" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no order yet (it arrives at .300)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M343.53,-58.93C373.59,-62.11 407.52,-65.71 438.95,-69.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="438.42,-71.8 446.67,-69.86 439.01,-66.23 438.42,-71.8"/>
+<text xml:space="preserve" text-anchor="middle" x="395.95" y="-68.62" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">without the rule</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M610.55,-37.08C610.55,-37.08 486.2,-37.08 486.2,-37.08 480.2,-37.08 474.2,-31.08 474.2,-25.08 474.2,-25.08 474.2,-12 474.2,-12 474.2,-6 480.2,0 486.2,0 486.2,0 610.55,0 610.55,0 616.55,0 622.55,-6 622.55,-12 622.55,-12 622.55,-25.08 622.55,-25.08 622.55,-31.08 616.55,-37.08 610.55,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="548.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wrote 0.1 s ago &lt; 5 s:</text>
+<text xml:space="preserve" text-anchor="middle" x="548.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">primary, order there</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M343.53,-40.15C381.96,-36.08 426.71,-31.34 464.48,-27.33"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="464.76,-30.12 472.42,-26.49 464.17,-24.55 464.76,-30.12"/>
+<text xml:space="preserve" text-anchor="middle" x="395.95" y="-38.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">with it</text>
+</g>
+</g>
+</svg>

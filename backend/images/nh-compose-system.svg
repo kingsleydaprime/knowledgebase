@@ -1,0 +1,49 @@
+<svg role="img" width="307pt" height="376pt"
+ viewBox="0.00 0.00 307.00 376.00" xmlns="http://www.w3.org/2000/svg">
+<title>The whole system in one Compose file: Caddy is the only service that publishes ports (80 and 443); the gateway is the one door inside; Postgres, both Redis servers and NATS live only on the internal backend network; migrate runs once and exits before the API starts</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 358.47)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-358.47 289.35,-358.47 289.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M167.85,-340.47C167.85,-340.47 103.5,-340.47 103.5,-340.47 97.5,-340.47 91.5,-334.47 91.5,-328.47 91.5,-328.47 91.5,-316.47 91.5,-316.47 91.5,-310.47 97.5,-304.47 103.5,-304.47 103.5,-304.47 167.85,-304.47 167.85,-304.47 173.85,-304.47 179.85,-310.47 179.85,-316.47 179.85,-316.47 179.85,-328.47 179.85,-328.47 179.85,-334.47 173.85,-340.47 167.85,-340.47"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-316.87" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the internet</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M191.1,-261.22C191.1,-261.22 80.25,-261.22 80.25,-261.22 74.25,-261.22 68.25,-255.22 68.25,-249.22 68.25,-249.22 68.25,-236.14 68.25,-236.14 68.25,-230.14 74.25,-224.14 80.25,-224.14 80.25,-224.14 191.1,-224.14 191.1,-224.14 197.1,-224.14 203.1,-230.14 203.1,-236.14 203.1,-236.14 203.1,-249.22 203.1,-249.22 203.1,-255.22 197.1,-261.22 191.1,-261.22"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-243.83" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Caddy :80 :443</text>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-230.33" font-family="Helvetica,Arial,sans-serif" font-size="13.00">HTTPS, certificates</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.68,-304.21C135.68,-294.45 135.68,-282.02 135.68,-270.97"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.48,-271.23 135.68,-263.23 132.88,-271.23 138.48,-271.23"/>
+<text xml:space="preserve" text-anchor="middle" x="158.55" y="-278.02" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">published</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M191.85,-191.14C191.85,-191.14 79.5,-191.14 79.5,-191.14 73.5,-191.14 67.5,-185.14 67.5,-179.14 67.5,-179.14 67.5,-166.06 67.5,-166.06 67.5,-160.06 73.5,-154.06 79.5,-154.06 79.5,-154.06 191.85,-154.06 191.85,-154.06 197.85,-154.06 203.85,-160.06 203.85,-166.06 203.85,-166.06 203.85,-179.14 203.85,-179.14 203.85,-185.14 197.85,-191.14 191.85,-191.14"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-173.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">gateway :8080</text>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-160.25" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the one door inside</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.68,-223.8C135.68,-216.82 135.68,-208.66 135.68,-200.97"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.48,-201.12 135.68,-193.12 132.88,-201.12 138.48,-201.12"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M216.6,-121.06C216.6,-121.06 54.75,-121.06 54.75,-121.06 48.75,-121.06 42.75,-115.06 42.75,-109.06 42.75,-109.06 42.75,-95.99 42.75,-95.99 42.75,-89.99 48.75,-83.99 54.75,-83.99 54.75,-83.99 216.6,-83.99 216.6,-83.99 222.6,-83.99 228.6,-89.99 228.6,-95.99 228.6,-95.99 228.6,-109.06 228.6,-109.06 228.6,-115.06 222.6,-121.06 216.6,-121.06"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-103.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">api (2 copies) · worker</text>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-90.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications · migrate (exits)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.68,-153.72C135.68,-146.74 135.68,-138.58 135.68,-130.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.48,-131.04 135.68,-123.04 132.88,-131.04 138.48,-131.04"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M271.35,-46.35C271.35,-48.91 210.54,-50.98 135.68,-50.98 60.81,-50.98 0,-48.91 0,-46.35 0,-46.35 0,-4.63 0,-4.63 0,-2.08 60.81,0 135.68,0 210.54,0 271.35,-2.08 271.35,-4.63 271.35,-4.63 271.35,-46.35 271.35,-46.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M271.35,-46.35C271.35,-43.79 210.54,-41.72 135.68,-41.72 60.81,-41.72 0,-43.79 0,-46.35"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">postgres · redis&#45;queue · redis&#45;cache · nats</text>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">backend network only (internal)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.68,-83.36C135.68,-76.58 135.68,-68.63 135.68,-60.87"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.48,-61.09 135.68,-53.09 132.88,-61.09 138.48,-61.09"/>
+</g>
+</g>
+</svg>
