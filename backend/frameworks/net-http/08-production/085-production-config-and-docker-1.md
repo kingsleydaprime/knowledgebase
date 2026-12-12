@@ -4,21 +4,23 @@ id: ab1362b5-0b08-47a1-a692-2143729b4aaf
 
 # Production Config and Docker 1: Config, Health and Shutdown
 
-**Getting a backend ready for production means making it predictable: every setting checked the moment the program starts, a way for machines to ask "are you alive, and can you take work?", a polite way to stop without dropping anyone's request, and the whole system packaged so it runs the same everywhere with one command.** Docker does the packaging: each program goes into a small image, and Docker Compose starts all of them, with their databases and helpers, together.
+Today Mama Put runs from `go run` in four terminals, each with a dozen environment variables nobody checks, and deploys kill it mid-request. What would it take to check every setting before the first request, let machines ask "alive? ready?", and stop without dropping anyone?
 
 ## Before you start
 <!-- bite: 89507b59-314c-40e9-99c9-0086fb091300 -->
 
-You should have finished [[backend/frameworks/net-http/08-production/075-observability-1|lesson 27]]. This lesson gathers up promises made all along the way: lesson 1's server timeouts, lesson 8's migrations, lesson 20's streams that need ending, lesson 22's `GracefulStop`, lesson 25's separate databases, and lesson 27's admin port.
+You should have finished [[backend/frameworks/net-http/08-production/077-observability-3|Observability 3]], with every service logging, counting and tracing, on its own admin port. This lesson gathers up promises made all along the way: [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|Your First net/http Server]]' timeouts, [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]]' migrations, [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Real-time Updates 1]]' streams that need ending, [[backend/frameworks/net-http/06-other-ways-to-talk/055-grpc-2|gRPC 2]]' `GracefulStop`, [[backend/frameworks/net-http/07-more-than-one-service/061-splitting-out-a-microservice-1|Splitting Out a Microservice 1]]' separate databases, and [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2]]' admin port.
 
 After this lesson you will be able to:
 
 1. Read every setting once into a typed `Config`, report every problem at once, and keep secrets out of logs.
 2. Serve `/livez` and `/readyz`, and know which one a machine should ask when.
 3. Stop a Go service politely: stop being ready, drain, finish running requests, end streams, then stop everything else, in order.
-4. Give the app a database role that can change rows but never drop tables.
-5. Build each program into a tiny Docker image with nothing in it but the program.
-6. Run the whole system (API, worker, notifications, Postgres, two Redis, NATS, Caddy, Jaeger, Prometheus) with Docker Compose.
+
+## What production config is
+<!-- bite: 265091b9-42a3-4bbb-b09a-8abc0b6d726e -->
+
+**Getting a backend ready for production means making it predictable: every setting checked the moment the program starts, a way for machines to ask "are you alive, and can you take work?", and a polite way to stop without dropping anyone's request.** Docker does the packaging that goes with it: [[backend/frameworks/net-http/08-production/086-production-config-and-docker-2|Production Config and Docker 2]] gives the app a database role that can't drop tables and builds each program into a tiny image, and [[backend/frameworks/net-http/08-production/087-production-config-and-docker-3|Production Config and Docker 3]] runs the whole system with Docker Compose.
 
 ## What to install
 <!-- bite: fa058fdc-1ff2-49ed-98df-b114b9e267d1 -->
@@ -64,15 +66,11 @@ At closing time, she doesn't just walk away. She stops taking new customers, fin
 4. **Readiness**: This answers "can it take work right now?". If not, send work elsewhere, but don't restart it.
 5. **Graceful shutdown**: This is stopping in order: stop accepting new work, finish what's in progress, then exit.
 6. **`SIGTERM`**: This is the signal Docker (and most systems) send a program to ask it to stop. If it hasn't stopped after a grace period, they send `SIGKILL`, which can't be caught.
-7. **Image**: This is a packaged program and everything it needs to run, built from a `Dockerfile`. A **container** is one running copy of an image.
-8. **Multi-stage build**: This is a `Dockerfile` that builds in one image (with the Go compiler) and copies only the result into a second, small image.
-9. **Distroless**: This is a base image with no shell, no package manager and no tools: just what a program needs to run, and nothing an attacker could use.
-10. **Docker Compose**: This is a tool that starts several containers together from one file, `compose.yaml`, with their networks, volumes and secrets.
 
 ## Step 1: config, checked once
 <!-- bite: d05ce1cf-2a92-46a0-9d3e-97ed8132852a -->
 
-Every program has been calling `getenv("SOMETHING")` wherever it needed something, since lesson 5 made `run(getenv, stdout)` the composition root. That was right for learning. For production, three things are wrong with it:
+Every program has been calling `getenv("SOMETHING")` wherever it needed something, since [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]] made `run(getenv, stdout)` the composition root. That was right for learning. For production, three things are wrong with it:
 
 1. **Mistakes show up late.** A missing `PAYSTACK_SECRET_KEY` is only noticed when the first customer pays.
 2. **Mistakes show up one at a time.** Fix one, restart, find the next.
@@ -239,19 +237,24 @@ SHUTDOWN_TIMEOUT: must be a duration like 30s or 5m, not "20"
 DB_MAX_CONNS: must be a whole number from 1 to 100, not "500"
 ```
 
-Nine problems, one start. Look at what makes it work:
+## Seeing the check
+<!-- bite: 89008391-666f-4700-a0ae-654ca48cedd1 -->
+
+![An environment in production with no JWT_SECRET, an http PUBLIC_URL and DB_MAX_CONNS 500: LoadAPI finds all three problems at once, names and wants, never values, and run exits before taking a request](../../../images/nh-config-check.svg)
+
+Nine problems, one start, in the test above. Look at what makes it work:
 
 1. **The reader keeps going.** Each method records a problem and returns something, so `LoadAPI` reads every setting before it gives up. `errors.Join` turns the list into one error that prints as one problem per line (Go 1.20).
 2. **Messages say what's wanted.** "must be a duration like 30s or 5m, not "20"" fixes itself; "invalid SHUTDOWN_TIMEOUT" sends you to the code.
-3. **Production is stricter.** A short JWT secret is fine on a laptop and a disaster on the internet, so the check only bites when `APP_ENV=production`. The default trace sampling drops from 100% to 10% there too (lesson 27).
-4. **`run` reads the environment, and nothing else does.** `cfg, err := config.LoadAPI(getenv)` is the first line of `run`; everything below gets values from `cfg`. Tests pass a map for `getenv`, as since lesson 5.
+3. **Production is stricter.** A short JWT secret is fine on a laptop and a disaster on the internet, so the check only bites when `APP_ENV=production`. The default trace sampling drops from 100% to 10% there too ([[backend/frameworks/net-http/08-production/077-observability-3|Observability 3]]).
+4. **`run` reads the environment, and nothing else does.** `cfg, err := config.LoadAPI(getenv)` is the first line of `run`; everything below gets values from `cfg`. Tests pass a map for `getenv`, as since [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]].
 
 ### Secrets that can't leak
 
 `Secret` is a `string` underneath, so it costs nothing, but it has five methods that change how it behaves:
 
 1. **`String()` and `GoString()`** make `fmt.Println(cfg.JWTSecret)`, `%v`, `%+v` and `%#v` all print `[secret]`.
-2. **`LogValue()`** makes slog print `[secret]` (lesson 27's trick).
+2. **`LogValue()`** makes slog print `[secret]` ([[backend/frameworks/net-http/08-production/075-observability-1|Observability 1]]' trick).
 3. **`MarshalText()`** makes `encoding/json` write `"[secret]"`, so even a config dumped as JSON is safe.
 4. **`Reveal()`** is the only way to get the real value, and it's a word you can search the code for. `pgxpool.New(ctx, cfg.DatabaseURL.Reveal())` is honest about what it's doing.
 
@@ -331,15 +334,20 @@ func writeStatus(w http.ResponseWriter, code int, body any) {
 ```
 
 1. **`/livez` checks nothing but itself.** If the process can answer HTTP at all, it's alive. If it can't, Docker should restart it. It must **never** check the database: if Postgres is down for a minute, restarting every API container would only add to the trouble, and they'd all come back to the same down database.
-2. **`/readyz` checks what's needed to do the job**: for the API, a Postgres `pool.Ping`, a Redis `PING` on the queue Redis, and NATS's `nc.Status() == nats.CONNECTED`. A proxy or orchestrator asks it to decide **where to send work**, not whether to restart. (Not the cache Redis: lesson 19 made the API work without it, so it isn't needed to be ready.)
+2. **`/readyz` checks what's needed to do the job**: for the API, a Postgres `pool.Ping`, a Redis `PING` on the queue Redis, and NATS's `nc.Status() == nats.CONNECTED`. A proxy or orchestrator asks it to decide **where to send work**, not whether to restart. (Not the cache Redis: [[backend/frameworks/net-http/05-what-real-products-need/044-caching-1|Caching with Redis 1]] made the API work without it, so it isn't needed to be ready.)
 3. **The checks run at the same time**, each with the same 1-second budget, so `/readyz` answers in at most about a second even if every dependency hangs.
 4. **It says which check failed, but not how.** From the test, with NATS down: `503 {"nats":"unavailable"}`. The error itself goes to the log; the health endpoint might be asked by things we don't fully control.
 5. **`ready` is an `atomic.Bool`**, which step 3 flips to `false` the moment shutdown begins, before anything else stops.
-6. **Both live on the admin port** (lesson 27's `:9100`), beside `/metrics`, never on the public one.
+6. **Both live on the admin port** ([[backend/frameworks/net-http/08-production/076-observability-2|Observability 2]]' `:9100`), beside `/metrics`, never on the public one.
+
+## Seeing the two answers
+<!-- bite: 007ea34e-d034-40af-bb9c-23a5cbf3d318 -->
+
+![Liveness stays 200 whatever the dependencies do; readiness is 503 when Postgres, the queue Redis or NATS is down, or while shutting down, and stays 200 when only the cache Redis is down](../../../images/nh-health.svg)
 
 ### A health check with no tools
 
-Docker can run a command inside a container to check its health. The usual command is `curl http://localhost:9100/livez`. But step 5's image has **no curl, no shell, nothing**: just our program. So the program checks itself. At the very top of each `main`:
+Docker can run a command inside a container to check its health. The usual command is `curl http://localhost:9100/livez`. But [[backend/frameworks/net-http/08-production/086-production-config-and-docker-2|Production Config and Docker 2]]' image has **no curl, no shell, nothing**: just our program. So the program checks itself. At the very top of each `main`:
 
 ```go
 func main() {
@@ -387,7 +395,7 @@ if err := run(ctx, os.Getenv, os.Stdout); err != nil {
 }
 ```
 
-`signal.NotifyContext` gives a context that's cancelled when the program gets `SIGTERM` (from Docker) or `os.Interrupt` (Ctrl+C in your terminal). That context has been the `ctx` passed to `run` since lesson 5, so every goroutine already watching `ctx.Done()` (lesson 20's event listener, lesson 25's relay and consumer) starts stopping by itself.
+`signal.NotifyContext` gives a context that's cancelled when the program gets `SIGTERM` (from Docker) or `os.Interrupt` (Ctrl+C in your terminal). That context has been the `ctx` passed to `run` since [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]], so every goroutine already watching `ctx.Done()` ([[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Real-time Updates 1]]' event listener, [[backend/frameworks/net-http/07-more-than-one-service/063-splitting-out-a-microservice-3|Splitting Out a Microservice 3]]' relay and consumer) starts stopping by itself.
 
 Then the order matters. `health.Serve` runs the servers and stops them in the right order:
 
@@ -453,8 +461,13 @@ Step by step, when `SIGTERM` arrives:
 1. **Stop being ready.** `/readyz` starts answering 503 `stopping`. Nothing else changes yet: we're still serving.
 2. **Wait a moment (`DrainDelay`, 5 seconds in production).** The proxy in front is still sending us requests; it only stops when it notices. That takes a health-check interval or a failed request. Shutting the listener at once would turn those requests into connection errors. So we keep answering normally for a few seconds while traffic moves away.
 3. **`Shutdown` the public servers.** `http.Server.Shutdown` closes the listener (no new connections), closes idle connections, and **waits for running requests to finish**, up to the context's deadline. If the deadline passes first, `Close` cuts the rest off.
-4. **Stop everything else**, in the order given: lesson 22's gRPC server, lesson 25's consumer, lesson 18's asynq worker, the tracer's last batch (lesson 27).
+4. **Stop everything else**, in the order given: [[backend/frameworks/net-http/06-other-ways-to-talk/055-grpc-2|gRPC 2]]' gRPC server, [[backend/frameworks/net-http/07-more-than-one-service/063-splitting-out-a-microservice-3|Splitting Out a Microservice 3]]' consumer, [[backend/frameworks/net-http/05-what-real-products-need/039-background-jobs-1|Background Jobs and Queues 1]]' asynq worker, the tracer's last batch ([[backend/frameworks/net-http/08-production/077-observability-3|Observability 3]]).
 5. **Stop the admin server last**, so health checks and metrics keep answering until the very end.
+
+## Seeing a polite shutdown
+<!-- bite: 63b0bd54-feaf-44f0-bc50-1cf39eb4f51c -->
+
+![A polite shutdown: SIGTERM flips readiness to 503; 5 s of still answering while the proxy moves traffic; Shutdown the public servers with hub.CloseAll ending the streams; then gRPC, consumers and the tracer's last batch; the admin server last. Our deadline is 20 s, inside Compose's 30 s grace; Docker's default 10 s would be too short](../../../images/nh-shutdown.svg)
 
 From the test, with a 200 ms drain and a 2-second timeout:
 
@@ -473,23 +486,23 @@ Some Go details hold this together:
 
 1. **`errgroup.WithContext`** (from `golang.org/x/sync`) runs each server in its own goroutine. If any of them fails (say the port is taken), `gctx` is cancelled, which starts the same orderly stop, and `g.Wait()` returns the first error. One goroutine per server, and they all live or die together.
 2. **`http.ErrServerClosed`** is what `Serve` returns after a `Shutdown`: the normal ending, not an error.
-3. **`context.WithoutCancel(ctx)`** for the shutdown deadline: `ctx` is already cancelled (that's why we're stopping), so a timeout made from it would be over before it began. Lesson 15's trick again.
+3. **`context.WithoutCancel(ctx)`** for the shutdown deadline: `ctx` is already cancelled (that's why we're stopping), so a timeout made from it would be over before it began. [[backend/frameworks/net-http/04-who-can-do-what/032-idempotency-1|Idempotency 1]]' trick again.
 4. **The listeners are made in `run`** with `net.Listen` and passed in. That's what lets a test use `127.0.0.1:0` (any free port) and find out which port it got.
 
 ### Streams, which never finish
 
-`Shutdown` waits for running requests, and lesson 20's kitchen streams never finish by themselves. They'd hold the shutdown for the whole timeout, then be cut off. The standard library has a hook for exactly this. In `run`:
+`Shutdown` waits for running requests, and [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Real-time Updates 1]]' kitchen streams never finish by themselves. They'd hold the shutdown for the whole timeout, then be cut off. The standard library has a hook for exactly this. In `run`:
 
 ```go
-publicSrv := &http.Server{Handler: handler /* ... lesson 1's timeouts */}
+publicSrv := &http.Server{Handler: handler /* ... Your First Server's timeouts */}
 publicSrv.RegisterOnShutdown(hub.CloseAll)
 ```
 
-`RegisterOnShutdown` runs a function the moment `Shutdown` begins. `hub.CloseAll` (a few lines in lesson 20's hub: lock, close every listener's channel, empty the map) ends every stream at once. Each stream's handler sees its channel closed and returns, the request finishes, and `Shutdown` stops waiting for it. The screens' `EventSource` reconnects in 3 seconds, to a server that's still running. In the test, the stream ended 250 ms after the signal: the drain delay, plus a moment.
+`RegisterOnShutdown` runs a function the moment `Shutdown` begins. `hub.CloseAll` (a few lines added to [[backend/frameworks/net-http/05-what-real-products-need/048-real-time-1|Real-time Updates 1]]' hub: lock, close every listener's channel, empty the map) ends every stream at once. Each stream's handler sees its channel closed and returns, the request finishes, and `Shutdown` stops waiting for it. The screens' `EventSource` reconnects in 3 seconds, to a server that's still running. In the test, the stream ended 250 ms after the signal: the drain delay, plus a moment.
 
 ### gRPC, which waits too
 
-`GracefulStop` on the gRPC server waits for every call, including lesson 22's `WatchPortions` streams, with no timeout of its own. So it goes in `Stop` with one:
+`GracefulStop` on the gRPC server waits for every call, including [[backend/frameworks/net-http/06-other-ways-to-talk/055-grpc-2|gRPC 2]]' `WatchPortions` streams, with no timeout of its own. So it goes in `Stop` with one:
 
 ```go
 func stopGRPC(srv *grpc.Server) func(context.Context) error {
@@ -513,11 +526,139 @@ Polite while there's time, firm when there isn't.
 
 Docker's default grace period is **10 seconds**. Our stop takes up to 5 seconds of drain plus up to 20 of shutdown timeout. So each Go service in Compose gets `stop_grace_period: 30s`, a little more than we need. If the grace period is shorter than the shutdown, `SIGKILL` arrives in the middle of it and all this care is wasted.
 
-The worker and notifications use the same `health.Serve` (they have only the admin server, plus their consumers and relay in `Stop`), and the same grace period. A message being handled when notifications stops is either finished and acked during the drain, or left un-acked and redelivered to another copy after lesson 25's ack wait. Either way, nothing is lost.
+The worker and notifications use the same `health.Serve` (they have only the admin server, plus their consumers and relay in `Stop`), and the same grace period. A message being handled when notifications stops is either finished and acked during the drain, or left un-acked and redelivered to another copy after [[backend/frameworks/net-http/07-more-than-one-service/063-splitting-out-a-microservice-3|Splitting Out a Microservice 3]]' ack wait. Either way, nothing is lost.
 
-**Next:** [[backend/frameworks/net-http/08-production/086-production-config-and-docker-2|Production Config and Docker 2: Least Power and the Dockerfile]].
+## The Go in this lesson
+<!-- bite: f0baaf4a-9bc8-4dc3-aed4-4ff5967b9c09 -->
+
+1. **`errors.Join`**: many errors in, one error out that prints one problem per line. The `Reader` collects them all before `LoadAPI` gives up.
+2. **`Secret`'s five methods**: `String`/`GoString` (fmt), `LogValue` (slog), `MarshalText` (JSON) all print `[secret]`; `Reveal()` is the one honest way back to the value.
+3. **`os.ReadFile` for `_FILE` secrets**: Docker hands secrets over as files under `/run/secrets/`; the reader checks the `NAME_FILE` variable first.
+4. **Concurrent health checks with `sync.WaitGroup` + `sync.Mutex`**: each check in its own goroutine under one 1-second context, so `/readyz` answers in about a second however many dependencies hang.
+5. **`signal.NotifyContext`**: SIGTERM and Ctrl+C become a cancelled context that every goroutine already watching `ctx.Done()` obeys.
+6. **`errgroup.WithContext`**: one goroutine per server, all living and dying together; the first failure cancels the rest.
+7. **`context.WithoutCancel` + `WithTimeout`**: a fresh deadline for stopping, made from a context that is already cancelled.
+8. **`RegisterOnShutdown`**: a hook that runs the moment `Shutdown` begins — where `hub.CloseAll` ends the streams that would otherwise hold the shutdown hostage.
+9. **`atomic.Bool` for readiness**: one goroutine flips it, the health handler reads it, no lock needed.
+
+## Your project so far
+<!-- bite: ad3928e3-1341-4f58-b349-f02f6c274357 -->
+
+```text
+mama-put/
+├── internal/
+│   ├── config/
+│   │   ├── config.go            ← NEW: Reader (collects every problem), Secret
+│   │   └── api.go               ← NEW: LoadAPI (plus Worker, Notifications)
+│   └── health/
+│       ├── health.go            ← NEW: /livez, /readyz, Serve (the polite stop)
+│       └── health_test.go       ← NEW: drain, streams ending, ordered stop
+└── cmd/ (api, worker, notifications, gateway)
+                               ← run starts with Load…, healthcheck subcommand in main
+```
+
+Only the new and changed files are shown. The database roles and the images are [[backend/frameworks/net-http/08-production/086-production-config-and-docker-2|Production Config and Docker 2]]; the one-command system is [[backend/frameworks/net-http/08-production/087-production-config-and-docker-3|Production Config and Docker 3]].
+
+## Common mistakes
+<!-- bite: a75fa4ee-467a-406c-8013-e9f6d492a584 -->
+
+1. **`getenv` scattered through the code.** Mistakes show up late, one at a time, on the first request. Read once, in `run`, into a typed struct that refuses to start.
+2. **Logging a config with plain string fields.** Passwords end up in the logs. A `Secret` type that prints `[secret]` through every interface makes it impossible.
+3. **Liveness checking the database.** Postgres blips restart every container into the same outage. `/livez` checks only itself; dependencies belong to readiness.
+4. **Stopping in the wrong order.** `Shutdown` before flipping readiness drops the requests the proxy still sends you; admin server first blinds every health check. Ready off, drain, public, the rest, admin last.
+5. **A grace period shorter than your shutdown.** Docker's default 10 s kills a 20 s polite stop mid-flight. `stop_grace_period` must be the larger number.
+
+## Check your understanding
+<!-- bite: d966056b-1b68-42b5-946b-b80117794f4c -->
+
+Try each one before you open the answer.
+
+1. <!-- q: mcq id="a9615232" -->
+   A start with a messy environment prints nine problems at once, not one. What makes that possible?
+
+   - [ ] `LoadAPI` retries each setting until it works
+   - [x] The `Reader` records every problem and keeps reading; `errors.Join` prints them all when `run` gives up
+   - [ ] The test prints them from the logs afterwards
+   - [ ] Each setting is checked in its own goroutine
+
+   <details><summary>Answer</summary>
+
+   Each `Reader` method records a problem with `fail` and returns something usable, so `LoadAPI` reads every setting before returning `r.Err()`. Fix-one-restart-find-the-next becomes fix-them-all-at-once.
+
+   </details>
+
+2. <!-- q: open id="3f0e3435" -->
+   The API logs its whole config at start-up, database URLs and JWT secret included, and the log line shows `[secret]` everywhere. Name the three interfaces `Secret` implements to make `fmt`, `slog` and `encoding/json` all safe, and the one method that gives the value back.
+
+   <details><summary>Answer</summary>
+
+   `String()`/`GoString()` for `fmt`, `LogValue() slog.Value` for slog, and `MarshalText()` for JSON — all returning `[secret]`. `Reveal()` is the only way back to the real value, and grep finds every place it's used.
+
+   </details>
+
+3. <!-- q: mcq id="e687a853" -->
+   Postgres goes down for a minute. What do `/livez` and `/readyz` on the admin port answer, and what should Docker/the proxy do with each?
+
+   - [ ] Both 503; restart the container
+   - [x] `/livez` 200 (restart nothing), `/readyz` 503 `{"postgres":"unavailable"}` (send it no traffic)
+   - [ ] Both 200; keep serving, the cache will cover it
+   - [ ] `/livez` 503, `/readyz` 200
+
+   <details><summary>Answer</summary>
+
+   Liveness checks only the process, so it stays 200 and nothing restarts into the same down database. Readiness names the failed check (`postgres`) without its error detail, and the proxy stops routing work there until it passes again.
+
+   </details>
+
+4. <!-- q: open id="0013cc94" -->
+   `SIGTERM` arrives with orders in flight and kitchen screens streaming. Walk the shutdown order, and say why readiness flips *before* the drain, and the admin server stops *last*.
+
+   <details><summary>Answer</summary>
+
+   Flip `ready` to false (so `/readyz` answers 503 `stopping`), wait the drain delay while still answering (the proxy needs a moment to notice), `Shutdown` the public servers — `hub.CloseAll` via `RegisterOnShutdown` ends the streams so `Shutdown` doesn't wait on them forever — then stop gRPC, consumers and the tracer inside the deadline, and the admin server last, so health checks and metrics keep answering until the very end.
+
+   </details>
+
+5. <!-- q: mcq id="f61b4a81" -->
+   Mama Put's polite stop takes up to 5 s of drain plus a 20 s shutdown timeout. Docker's default grace period is 10 s. What happens on a plain `docker stop`, and what's the fix?
+
+   - [ ] Nothing: Docker waits for the process
+   - [x] `SIGKILL` arrives mid-shutdown and in-flight requests are cut off; set `stop_grace_period: 30s` in Compose
+   - [ ] The drain delay is skipped automatically
+   - [ ] The container restarts instead
+
+   <details><summary>Answer</summary>
+
+   After the grace period Docker sends `SIGKILL`, which cannot be caught, in the middle of the drain. The grace period must be the larger number: 30 s in Compose, a little more than the 5 + 20 the stop can take.
+
+   </details>
+
+## Practice
+<!-- bite: 254ee131-4057-49ab-8ca5-b4b2f14064f6 -->
+
+1. Write `internal/config`: the `Reader` (`String`, `Optional`, `Secret` with `_FILE`, `Duration`, `Int`, `Float`, `URL`, `OneOf`, `Err` joining everything) and `LoadAPI` with its production checks. Test it with a map for `getenv` and a messy environment.
+2. Write `internal/health`: `/livez`, `/readyz` with concurrent checks under one context, and the `healthcheck` subcommand in each `main`.
+3. Write `health.Serve` with the ordered stop, `hub.CloseAll` registered on the public server, and the test from step 3 (a slow request finishing during the drain, a stream ending on signal, the port refusing after).
+
+**Done when** a start with nine things wrong prints all nine and exits non-zero before taking a request; no log line ever contains a secret value; with Postgres stopped, `/livez` is 200 and `/readyz` is 503 naming `postgres`; and `SIGTERM` during a slow request and a live stream stops the process cleanly inside the deadline, with the slow request answered.
+
+## Before moving on
+<!-- bite: e6254735-3424-4548-93ce-24695bd0747e -->
+
+Settings are checked when a program starts, secrets can't leak through a log line, machines can ask "alive?" and "ready?" separately, and deploys stop politely. But the programs still connect to Postgres as the user that owns everything — one missed SQL injection away from `DROP TABLE orders` — and they still run from `go run` in four terminals.
+
+**Next:** [[backend/frameworks/net-http/08-production/086-production-config-and-docker-2|Production Config and Docker 2: Least Power and the Dockerfile]]. A database user that can change rows but never drop tables, migrations as their own step, and a small, safe image with nothing in it but the program.
+
+## Related
+<!-- bite: 1d809cdc-719e-4b7d-9cd5-9d9f15802119 -->
+
+- [[backend/frameworks/net-http/08-production/077-observability-3|Previous: Observability 3]]
+- [[backend/frameworks/express/08-production/084-production-config-and-docker-1|The same lesson in Express]] — a zod schema and `process.exit(1)` where Go has a collecting `Reader`
+- [[backend/frameworks/net-http/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]] — the composition root this lesson's config reading completes
 
 ## About this lesson
 <!-- bite: 7902ca78-cc1c-428d-91e0-921885981982 -->
 
-Part 1 of 3 of the old lesson *Production Config and Docker*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/net-http/08-production/087-production-config-and-docker-3|Production Config and Docker 3: The Whole System in Compose]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12, code unchanged; not re-run. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
+- **Level:** Advanced. Lesson 85, part 1 of 3 on production config and Docker, in [[backend/frameworks/net-http/index|net/http]]. Covers reading every setting once into a typed config with every problem reported at once (`errors.Join`), `Secret` types that can't leak through fmt, slog or JSON (and `_FILE` secrets), `/livez` and `/readyz` on the admin port with concurrent checks, a self-healthcheck for tool-less images, and a polite ordered shutdown (`signal.NotifyContext`, drain, `Shutdown`, `RegisterOnShutdown` for streams, a deadline for gRPC, the admin server last). Written for Go 1.24 or later and Docker Compose v2.
+- **History:** part 1 of the old lesson *Production Config and Docker*, split on 2026-12-10; brought to the standard on 2026-12-12. Parts 2 and 3: [[backend/frameworks/net-http/08-production/086-production-config-and-docker-2|Production Config and Docker 2]] and [[backend/frameworks/net-http/08-production/087-production-config-and-docker-3|Production Config and Docker 3]].

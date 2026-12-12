@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 192" width="690" height="192" role="img">
+<title>A CPU profile of the sales report as a flame graph: the handler is 100% of 3,000 samples; grouping is 92%; time.Format inside it is 70%, the widest box at the top, and the per-day filter 20%; JSON is 5%; the database query is too small to see</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="108.0" width="558.0" height="30.0" fill="#fde68a" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="26.0" y="129.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">DishSales 100%</text>
+<rect x="20.0" y="74.0" width="513.2" height="30.0" fill="#fdba74" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="26.0" y="95.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">groupByDay 92%</text>
+<rect x="535.2" y="74.0" width="26.0" height="30.0" fill="#fdba74" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="567.2" y="95.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">json.Marshal 5%</text>
+<rect x="20.0" y="40.0" width="390.0" height="30.0" fill="#f87171" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="26.0" y="61.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">time.Time.Format 70%</text>
+<rect x="412.0" y="40.0" width="110.0" height="30.0" fill="#f87171" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="418.0" y="61.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">filterRows 20%</text>
+<text x="20.0" y="24.0" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">wider = more of the CPU time; read the widest box near the top</text>
+<text x="20.0" y="172.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">bottom row: who called it; top row: what was actually running</text>
+</svg>

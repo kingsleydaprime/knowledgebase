@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" role="img">
+<title>The lunch-rush test: visits a second rise from 0 to 40 over 10 minutes, stay at 40 for 20 minutes, and fall to 0 over 5; 66,000 visits in all, and at the peak 10 orders a second</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M60.0,190.0 L231.4,70.0 L574.3,70.0 L660.0,190.0" stroke="#3b82f6" stroke-width="2.5" fill="#dbeafe"/>
+<text x="52.0" y="194.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0/s</text>
+<text x="52.0" y="134.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20/s</text>
+<text x="52.0" y="74.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40/s</text>
+<text x="60.0" y="208.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12:00</text>
+<text x="231.4" y="208.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12:10</text>
+<text x="574.3" y="208.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12:30</text>
+<text x="660.0" y="208.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12:35</text>
+<text x="360.0" y="40.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">66,000 visits; at 40 visits/s, 1 in 4 orders = 10 orders/s</text>
+</svg>

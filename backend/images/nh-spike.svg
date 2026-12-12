@@ -1,0 +1,33 @@
+<svg role="img" width="443pt" height="175pt"
+ viewBox="0.00 0.00 443.00 175.00" xmlns="http://www.w3.org/2000/svg">
+<title>A promotion brings 400 requests a second for 30 s to a server that does 200: queued, 6,000 are waiting at the end, the last waited 30 s, and it takes 37.5 s more to recover at 40 a second; shedding at 1 s of queue keeps 200 waiting, refuses 5,800 at once with 503 and Retry-After, and recovers in 1.25 s</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 157.33)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-157.33 425.45,-157.33 425.45,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M172.35,-91.58C172.35,-91.58 12,-91.58 12,-91.58 6,-91.58 0,-85.58 0,-79.58 0,-79.58 0,-66.5 0,-66.5 0,-60.5 6,-54.5 12,-54.5 12,-54.5 172.35,-54.5 172.35,-54.5 178.35,-54.5 184.35,-60.5 184.35,-66.5 184.35,-66.5 184.35,-79.58 184.35,-79.58 184.35,-85.58 178.35,-91.58 172.35,-91.58"/>
+<text xml:space="preserve" text-anchor="middle" x="92.18" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">spike: 400/s for 30 s</text>
+<text xml:space="preserve" text-anchor="middle" x="92.18" y="-60.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">capacity 200/s, normal 40/s</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M395.45,-139.33C395.45,-139.33 228.35,-139.33 228.35,-139.33 222.35,-139.33 216.35,-133.33 216.35,-127.33 216.35,-127.33 216.35,-100.75 216.35,-100.75 216.35,-94.75 222.35,-88.75 228.35,-88.75 228.35,-88.75 395.45,-88.75 395.45,-88.75 401.45,-88.75 407.45,-94.75 407.45,-100.75 407.45,-100.75 407.45,-127.33 407.45,-127.33 407.45,-133.33 401.45,-139.33 395.45,-139.33"/>
+<text xml:space="preserve" text-anchor="middle" x="311.9" y="-121.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">queue everything:</text>
+<text xml:space="preserve" text-anchor="middle" x="311.9" y="-108.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6,000 waiting, last waits 30 s</text>
+<text xml:space="preserve" text-anchor="middle" x="311.9" y="-94.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">37.5 s to recover</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M184.88,-90.31C192.07,-91.66 199.36,-93.04 206.63,-94.4"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="205.94,-97.12 214.32,-95.85 206.98,-91.62 205.94,-97.12"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M392.45,-64.08C392.45,-64.08 231.35,-64.08 231.35,-64.08 225.35,-64.08 219.35,-58.08 219.35,-52.08 219.35,-52.08 219.35,-12 219.35,-12 219.35,-6 225.35,0 231.35,0 231.35,0 392.45,0 392.45,0 398.45,0 404.45,-6 404.45,-12 404.45,-12 404.45,-52.08 404.45,-52.08 404.45,-58.08 398.45,-64.08 392.45,-64.08"/>
+<text xml:space="preserve" text-anchor="middle" x="311.9" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shed past 1 s of queue:</text>
+<text xml:space="preserve" text-anchor="middle" x="311.9" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200 waiting, worst wait 1 s</text>
+<text xml:space="preserve" text-anchor="middle" x="311.9" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5,800 told 503 + Retry&#45;After</text>
+<text xml:space="preserve" text-anchor="middle" x="311.9" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1.25 s to recover</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M184.88,-55.77C193.07,-54.23 201.39,-52.66 209.66,-51.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="210.12,-53.87 217.47,-49.63 209.09,-48.36 210.12,-53.87"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+<svg role="img" width="528pt" height="225pt"
+ viewBox="0.00 0.00 528.00 225.00" xmlns="http://www.w3.org/2000/svg">
+<title>Ada logs in at 11:58 and gets an access token with token version 3 that lives until 12:13; she logs out at 12:00, which bumps her version to 4; without a check the copied token works for 13 more minutes; with the version check it is refused at once, and a new login gets version 4</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 206.74)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-206.74 509.6,-206.74 509.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M352.35,-188.74C352.35,-188.74 177.75,-188.74 177.75,-188.74 171.75,-188.74 165.75,-182.74 165.75,-176.74 165.75,-176.74 165.75,-163.66 165.75,-163.66 165.75,-157.66 171.75,-151.66 177.75,-151.66 177.75,-151.66 352.35,-151.66 352.35,-151.66 358.35,-151.66 364.35,-157.66 364.35,-163.66 364.35,-163.66 364.35,-176.74 364.35,-176.74 364.35,-182.74 358.35,-188.74 352.35,-188.74"/>
+<text xml:space="preserve" text-anchor="middle" x="265.05" y="-171.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">11:58 login</text>
+<text xml:space="preserve" text-anchor="middle" x="265.05" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">access token: tv 3, until 12:13</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M364.73,-119.66C364.73,-119.66 165.38,-119.66 165.38,-119.66 159.38,-119.66 153.38,-113.66 153.38,-107.66 153.38,-107.66 153.38,-94.58 153.38,-94.58 153.38,-88.58 159.38,-82.58 165.38,-82.58 165.38,-82.58 364.73,-82.58 364.73,-82.58 370.73,-82.58 376.73,-88.58 376.73,-94.58 376.73,-94.58 376.73,-107.66 376.73,-107.66 376.73,-113.66 370.73,-119.66 364.73,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="265.05" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:00 logout (or new password,</text>
+<text xml:space="preserve" text-anchor="middle" x="265.05" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">or account deleted): tv becomes 4</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M265.05,-151.22C265.05,-144.46 265.05,-136.6 265.05,-129.19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="267.85,-129.66 265.05,-121.66 262.25,-129.66 267.85,-129.66"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M146.1,-50.58C146.1,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 146.1,0 146.1,0 152.1,0 158.1,-6 158.1,-12 158.1,-12 158.1,-38.58 158.1,-38.58 158.1,-44.58 152.1,-50.58 146.1,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="79.05" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">without the check:</text>
+<text xml:space="preserve" text-anchor="middle" x="79.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the copied token works</text>
+<text xml:space="preserve" text-anchor="middle" x="79.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">until 12:13 (13 min)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M219.55,-82.06C198.76,-73.81 173.64,-63.84 150.43,-54.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="151.51,-52.04 143.04,-51.69 149.44,-57.24 151.51,-52.04"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M335.48,-50.58C335.48,-50.58 194.62,-50.58 194.62,-50.58 188.62,-50.58 182.62,-44.58 182.62,-38.58 182.62,-38.58 182.62,-12 182.62,-12 182.62,-6 188.62,0 194.62,0 194.62,0 335.48,0 335.48,0 341.48,0 347.48,-6 347.48,-12 347.48,-12 347.48,-38.58 347.48,-38.58 347.48,-44.58 341.48,-50.58 335.48,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="265.05" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">with the check:</text>
+<text xml:space="preserve" text-anchor="middle" x="265.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">token says 3, Ada is at 4</text>
+<text xml:space="preserve" text-anchor="middle" x="265.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401 at once</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M265.05,-82.25C265.05,-75.65 265.05,-67.93 265.05,-60.37"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="267.85,-60.48 265.05,-52.48 262.25,-60.48 267.85,-60.48"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M479.6,-43.83C479.6,-43.83 384.5,-43.83 384.5,-43.83 378.5,-43.83 372.5,-37.83 372.5,-31.83 372.5,-31.83 372.5,-18.75 372.5,-18.75 372.5,-12.75 378.5,-6.75 384.5,-6.75 384.5,-6.75 479.6,-6.75 479.6,-6.75 485.6,-6.75 491.6,-12.75 491.6,-18.75 491.6,-18.75 491.6,-31.83 491.6,-31.83 491.6,-37.83 485.6,-43.83 479.6,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="432.05" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:05 new login:</text>
+<text xml:space="preserve" text-anchor="middle" x="432.05" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">tv 4, works</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M305.9,-82.06C329.05,-71.82 358.18,-58.95 382.61,-48.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="383.47,-50.83 389.66,-45.03 381.21,-45.71 383.47,-50.83"/>
+</g>
+</g>
+</svg>

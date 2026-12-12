@@ -1,0 +1,43 @@
+<svg role="img" width="464pt" height="334pt"
+ viewBox="0.00 0.00 464.00 334.00" xmlns="http://www.w3.org/2000/svg">
+<title>An environment in production with no JWT_SECRET, an http PUBLIC_URL and DB_MAX_CONNS 500: LoadAPI finds all three problems at once, names and wants, never values, and run exits before taking a request</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 316.32)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-316.32 446.1,-316.32 446.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M339.6,-298.32C339.6,-298.32 88.5,-298.32 88.5,-298.32 82.5,-298.32 76.5,-292.32 76.5,-286.32 76.5,-286.32 76.5,-246.24 76.5,-246.24 76.5,-240.24 82.5,-234.24 88.5,-234.24 88.5,-234.24 339.6,-234.24 339.6,-234.24 345.6,-234.24 351.6,-240.24 351.6,-246.24 351.6,-246.24 351.6,-286.32 351.6,-286.32 351.6,-292.32 345.6,-298.32 339.6,-298.32"/>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-280.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">environment</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-267.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">APP_ENV=production</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-253.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PUBLIC_URL=http://localhost:8080</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-240.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DB_MAX_CONNS=500, no JWT_SECRET</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M302.48,-202.24C302.48,-202.24 125.62,-202.24 125.62,-202.24 119.62,-202.24 113.63,-196.24 113.63,-190.24 113.63,-190.24 113.63,-177.16 113.63,-177.16 113.63,-171.16 119.63,-165.16 125.63,-165.16 125.63,-165.16 302.48,-165.16 302.48,-165.16 308.48,-165.16 314.48,-171.16 314.48,-177.16 314.48,-177.16 314.48,-190.24 314.48,-190.24 314.48,-196.24 308.48,-202.24 302.48,-202.24"/>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-184.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">config.LoadAPI(getenv)</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-171.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Reader collects every problem</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M214.05,-233.89C214.05,-226.6 214.05,-218.9 214.05,-211.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="216.85,-212.13 214.05,-204.13 211.25,-212.13 216.85,-212.13"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M416.1,-133.16C416.1,-133.16 12,-133.16 12,-133.16 6,-133.16 0,-127.16 0,-121.16 0,-121.16 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 416.1,-69.08 416.1,-69.08 422.1,-69.08 428.1,-75.08 428.1,-81.08 428.1,-81.08 428.1,-121.16 428.1,-121.16 428.1,-127.16 422.1,-133.16 416.1,-133.16"/>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-115.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">can&#39;t start:</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">JWT_SECRET: is required (or set JWT_SECRET_FILE)</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PUBLIC_URL: must be https:// in production</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DB_MAX_CONNS: must be a whole number from 1 to 100, not &quot;500&quot;</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M214.05,-164.82C214.05,-158.29 214.05,-150.61 214.05,-142.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="216.85,-143.09 214.05,-135.09 211.25,-143.09 216.85,-143.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M307.35,-37.08C307.35,-37.08 120.75,-37.08 120.75,-37.08 114.75,-37.08 108.75,-31.08 108.75,-25.08 108.75,-25.08 108.75,-12 108.75,-12 108.75,-6 114.75,0 120.75,0 120.75,0 307.35,0 307.35,0 313.35,0 319.35,-6 319.35,-12 319.35,-12 319.35,-25.08 319.35,-25.08 319.35,-31.08 313.35,-37.08 307.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">run returns the error</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">main exits 1, before any request</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M214.05,-68.73C214.05,-61.44 214.05,-53.74 214.05,-46.65"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="216.85,-46.97 214.05,-38.97 211.25,-46.97 216.85,-46.97"/>
+</g>
+</g>
+</svg>

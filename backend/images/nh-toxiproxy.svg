@@ -1,0 +1,72 @@
+<svg role="img" width="862pt" height="194pt"
+ viewBox="0.00 0.00 862.00 194.00" xmlns="http://www.w3.org/2000/svg">
+<title>Toxiproxy sits between the API and what it depends on: the API reaches Postgres at localhost:25432, the cache Redis at localhost:26379 and the fake Paystack at localhost:24010; a chaos script adds a toxic, latency, timeout or cut, through Toxiproxy's own API on 8474, while k6 sends the lunch rush</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-176 844.25,-176 844.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M93.6,-145C93.6,-145 12,-145 12,-145 6,-145 0,-139 0,-133 0,-133 0,-121 0,-121 0,-115 6,-109 12,-109 12,-109 93.6,-109 93.6,-109 99.6,-109 105.6,-115 105.6,-121 105.6,-121 105.6,-133 105.6,-133 105.6,-139 99.6,-145 93.6,-145"/>
+<text xml:space="preserve" text-anchor="middle" x="52.8" y="-121.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">k6: lunch rush</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M194.7,-145C194.7,-145 150.6,-145 150.6,-145 144.6,-145 138.6,-139 138.6,-133 138.6,-133 138.6,-121 138.6,-121 138.6,-115 144.6,-109 150.6,-109 150.6,-109 194.7,-109 194.7,-109 200.7,-109 206.7,-115 206.7,-121 206.7,-121 206.7,-133 206.7,-133 206.7,-139 200.7,-145 194.7,-145"/>
+<text xml:space="preserve" text-anchor="middle" x="172.65" y="-121.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">gateway</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M106.18,-127C113.78,-127 121.54,-127 128.93,-127"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="128.53,-129.8 136.53,-127 128.53,-124.2 128.53,-129.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M357.37,-145C357.37,-145 327.37,-145 327.37,-145 321.37,-145 315.37,-139 315.37,-133 315.37,-133 315.37,-121 315.37,-121 315.37,-115 321.37,-109 327.37,-109 327.37,-109 357.37,-109 357.37,-109 363.37,-109 369.37,-115 369.37,-121 369.37,-121 369.37,-133 369.37,-133 369.37,-139 363.37,-145 357.37,-145"/>
+<text xml:space="preserve" text-anchor="middle" x="342.37" y="-121.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">api</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M207.19,-127C235.62,-127 276.29,-127 305.39,-127"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="305.27,-129.8 313.27,-127 305.27,-124.2 305.27,-129.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M641.15,-104.29C641.15,-104.29 516.05,-104.29 516.05,-104.29 510.05,-104.29 504.05,-98.29 504.05,-92.29 504.05,-92.29 504.05,-65.71 504.05,-65.71 504.05,-59.71 510.05,-53.71 516.05,-53.71 516.05,-53.71 641.15,-53.71 641.15,-53.71 647.15,-53.71 653.15,-59.71 653.15,-65.71 653.15,-65.71 653.15,-92.29 653.15,-92.29 653.15,-98.29 647.15,-104.29 641.15,-104.29"/>
+<text xml:space="preserve" text-anchor="middle" x="578.6" y="-86.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">toxiproxy</text>
+<text xml:space="preserve" text-anchor="middle" x="578.6" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">25432, 26379, 24010</text>
+<text xml:space="preserve" text-anchor="middle" x="578.6" y="-59.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">control API :8474</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M369.79,-121.59C399.89,-115.42 450.59,-105.03 494.38,-96.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="494.85,-98.82 502.12,-94.47 493.72,-93.33 494.85,-98.82"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M811.62,-154.73C811.62,-156.53 786.78,-158 756.2,-158 725.62,-158 700.77,-156.53 700.77,-154.73 700.77,-154.73 700.77,-125.27 700.77,-125.27 700.77,-123.47 725.62,-122 756.2,-122 786.78,-122 811.62,-123.47 811.62,-125.27 811.62,-125.27 811.62,-154.73 811.62,-154.73"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M811.62,-154.73C811.62,-152.92 786.78,-151.45 756.2,-151.45 725.62,-151.45 700.77,-152.92 700.77,-154.73"/>
+<text xml:space="preserve" text-anchor="middle" x="756.2" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">postgres :5432</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M653.56,-104.69C667.86,-109.66 682.67,-114.8 696.4,-119.58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="695.35,-122.17 703.83,-122.16 697.19,-116.88 695.35,-122.17"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M808.62,-97C808.62,-97 703.77,-97 703.77,-97 697.77,-97 691.77,-91 691.77,-85 691.77,-85 691.77,-73 691.77,-73 691.77,-67 697.77,-61 703.77,-61 703.77,-61 808.62,-61 808.62,-61 814.62,-61 820.62,-67 820.62,-73 820.62,-73 820.62,-85 820.62,-85 820.62,-91 814.62,-97 808.62,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="756.2" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cache&#45;redis :6380</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M653.56,-79C662.98,-79 672.62,-79 682.03,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="681.83,-81.8 689.83,-79 681.83,-76.2 681.83,-81.8"/>
+</g>
+<g id="node8" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M814.25,-36C814.25,-36 698.15,-36 698.15,-36 692.15,-36 686.15,-30 686.15,-24 686.15,-24 686.15,-12 686.15,-12 686.15,-6 692.15,0 698.15,0 698.15,0 814.25,0 814.25,0 820.25,0 826.25,-6 826.25,-12 826.25,-12 826.25,-24 826.25,-24 826.25,-30 820.25,-36 814.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="756.2" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fake Paystack :4010</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M653.56,-53.31C666.66,-48.76 680.18,-44.06 692.92,-39.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="693.53,-42.39 700.16,-37.12 691.69,-37.1 693.53,-42.39"/>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M433.05,-83.54C433.05,-83.54 251.7,-83.54 251.7,-83.54 245.7,-83.54 239.7,-77.54 239.7,-71.54 239.7,-71.54 239.7,-58.46 239.7,-58.46 239.7,-52.46 245.7,-46.46 251.7,-46.46 251.7,-46.46 433.05,-46.46 433.05,-46.46 439.05,-46.46 445.05,-52.46 445.05,-58.46 445.05,-58.46 445.05,-71.54 445.05,-71.54 445.05,-77.54 439.05,-83.54 433.05,-83.54"/>
+<text xml:space="preserve" text-anchor="middle" x="342.37" y="-66.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">chaos/experiments (Go helper)</text>
+<text xml:space="preserve" text-anchor="middle" x="342.37" y="-52.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">adds and removes toxics</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M445.43,-71.1C461.81,-72.08 478.6,-73.08 494.47,-74.03"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="494.04,-76.81 502.19,-74.49 494.37,-71.22 494.04,-76.81"/>
+<text xml:space="preserve" text-anchor="middle" x="474.55" y="-74.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">:8474</text>
+</g>
+</g>
+</svg>

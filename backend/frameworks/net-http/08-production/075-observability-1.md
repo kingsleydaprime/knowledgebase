@@ -4,21 +4,28 @@ id: 20198cb2-4690-4f76-a8f9-7950bec1472a
 
 # Observability 1: Logs You Can Search
 
-**Observability is being able to tell what your running system is doing, and why, from the outside, without adding new code first. It comes from three kinds of signal: logs (what happened, line by line), metrics (numbers over time: how many, how fast, how full) and traces (one request's whole journey through every program it touched).** When Ada says "I paid at 12:40 and never got a receipt", observability is the difference between answering in two minutes and guessing for two hours.
+Ada paid at 12:40 and never got a receipt. Support asks you where it stopped. The API's logs? Which copy? The worker's relay says "published 100" every half second. Notifications? Did it get the event, call the API for her contact, open its breaker, fail at the mailer? Five programs, three log streams, no common thread. How do you answer in two minutes instead of guessing for two hours?
 
 ## Before you start
 <!-- bite: 248b184e-cd64-4087-83d4-442a5fe53e8c -->
 
-You should have finished [[backend/frameworks/net-http/07-more-than-one-service/067-calling-services-safely-1|lesson 26]], with the API, the worker and the notifications service running. You've been logging since lesson 3 and putting a request ID in the context since lesson 7; this lesson builds on both.
+You should have:
+
+1. The API, the worker and the notifications service running, from [[backend/frameworks/net-http/07-more-than-one-service/067-calling-services-safely-1|Calling Other Services Safely 1]] onwards.
+2. Logging with `log/slog` from [[backend/frameworks/net-http/02-the-core-backend/004-middleware|Middleware]], and a request ID in the context from [[backend/frameworks/net-http/02-the-core-backend/010-errors-2|Errors and Structured Responses 2]]; this lesson builds on both.
 
 After this lesson you will be able to:
 
 1. Write structured JSON logs with `log/slog`, the same way in every service, with trace IDs on every line.
 2. Follow one request across HTTP, gRPC and NATS with a single trace ID.
 3. Decide what to log and what never to log, and make Go types hide their own secrets.
-4. Measure the four golden signals and the business numbers with Prometheus's Go client, with labels that don't explode.
-5. Trace requests with OpenTelemetry, and see them in Jaeger.
-6. Write a few alerts that matter, and test that your logs and metrics say what you think.
+
+## What observability is
+<!-- bite: 106b21b0-3240-43f3-b376-3dcf2ea327dc -->
+
+**Observability is being able to tell what your running system is doing, and why, from the outside, without adding new code first. It comes from three kinds of signal: logs (what happened, line by line), metrics (numbers over time: how many, how fast, how full) and traces (one request's whole journey through every program it touched).**
+
+This is part 1 of 3. This part is the logs, and the ID that ties them together. [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2]] counts and times everything with metrics. [[backend/frameworks/net-http/08-production/077-observability-3|Observability 3]] traces one request end to end and turns it into alerts.
 
 ## What to install
 <!-- bite: ba801b88-1127-4d74-b26f-d3b1806b2819 -->
@@ -34,7 +41,7 @@ docker run -d --name mamaput-prometheus -p 9090:9090 \
 1. **Jaeger** receives traces and shows them: the web page is `http://localhost:16686`, and `4317` is where services send traces, using **OTLP**, OpenTelemetry's standard protocol.
 2. **Prometheus** collects metrics by asking each service for them every few seconds, and stores them. Its page is `http://localhost:9090`. It reads `deploy/prometheus.yml`, which step 4 writes.
 
-Lesson 28 moves both into Docker Compose with everything else.
+[[backend/frameworks/net-http/08-production/087-production-config-and-docker-3|Production Config and Docker 3]] moves both into Docker Compose with everything else.
 
 And the Go modules:
 
@@ -80,19 +87,14 @@ And for the strange cases, she gives each order a **coloured ribbon**. Whoever t
 
 1. **Structured log**: This is a log line made of named fields (`"order_id": 42`), usually as JSON, instead of a sentence. Machines can search and filter it.
 2. **Log level**: This is how important a line is: `DEBUG`, `INFO`, `WARN` or `ERROR`. Production usually keeps `INFO` and up.
-3. **Metric**: This is a number measured over time. A **counter** only goes up (requests answered); a **gauge** goes up and down (requests in flight); a **histogram** sorts measurements into ranges (request times), so you can work out percentiles.
-4. **Label**: This is a name-value pair that splits a metric into series, like `route="GET /v2/menu/{id}"`. Each combination of labels is a separate series stored over time.
-5. **Cardinality**: This is how many different series a metric has. A label with a million possible values makes a million series, and takes Prometheus down.
-6. **Percentile**: This is "p95 = 120 ms" meaning 95% of requests took 120 ms or less. Averages hide the slow ones; percentiles show them.
-7. **Trace**: This is the whole journey of one request, made of **spans**.
-8. **Span**: This is one piece of work in a trace, with a start, an end, a name and a parent: "the API handled `POST /webhooks/paystack`", "notifications called `GetContact`".
-9. **Context propagation**: This is passing the trace ID from one program to the next, in an HTTP header, gRPC metadata or a message header, so the spans join up into one trace.
-10. **Sampling**: This is keeping only some traces (say 10%), because keeping every one costs too much.
+3. **Trace**: This is the whole journey of one request, made of **spans**. Its ID is one string that every program it touches can log.
+4. **Span**: This is one piece of work in a trace, with a start, an end, a name and a parent: "the API handled `POST /webhooks/paystack`", "notifications called `GetContact`".
+5. **Context propagation**: This is passing the trace ID from one program to the next, in an HTTP header, gRPC metadata or a message header, so the spans join up into one trace.
 
 ## Step 1: structured logs, the same in every service
 <!-- bite: 3bff393c-e452-44f9-9692-67dc0ee4693d -->
 
-Since lesson 3 we've logged with `log/slog`, Go's standard structured logger. Now every service makes its logger the same way, in a small shared package. `internal/obs/logs.go`:
+Since [[backend/frameworks/net-http/02-the-core-backend/004-middleware|Middleware]] we've logged with `log/slog`, Go's standard structured logger. Now every service makes its logger the same way, in a small shared package. `internal/obs/logs.go`:
 
 ```go
 package obs
@@ -131,18 +133,25 @@ Each service's `run` starts with `logger := obs.NewLogger(stdout, "api", version
 {"time":"2026-11-22T07:12:17.545+01:00","level":"INFO","msg":"in handler","service":"api","version":"test","trace_id":"88f9a9f56d5913c89277f9d6b4ec0c06","span_id":"daf0376ca5f8fd9a"}
 ```
 
-1. **A `slog.Handler` wrapper.** slog splits "making a log record" (the `Logger`) from "writing it" (the `Handler`). Our `traceHandler` embeds the JSON handler and changes one method, `Handle`, to add two fields before passing the record on. It's the same embedding trick as lesson 26's `wrappedStream`.
-2. **The trace ID comes from the context.** That's why lesson 7 told you to use `InfoContext(ctx, ...)` and `ErrorContext(ctx, ...)`, not `Info(...)`: without the context, the handler has nothing to read the trace from. Every line logged while handling Ada's payment, in any service, now carries the same `trace_id`.
+1. **A `slog.Handler` wrapper.** slog splits "making a log record" (the `Logger`) from "writing it" (the `Handler`). Our `traceHandler` embeds the JSON handler and changes one method, `Handle`, to add two fields before passing the record on. It's the same embedding trick as [[backend/frameworks/net-http/07-more-than-one-service/068-calling-services-safely-2|Calling Other Services Safely 2]]' `wrappedStream`.
+2. **The trace ID comes from the context.** That's why [[backend/frameworks/net-http/02-the-core-backend/010-errors-2|Errors and Structured Responses 2]] told you to use `InfoContext(ctx, ...)` and `ErrorContext(ctx, ...)`, not `Info(...)`: without the context, the handler has nothing to read the trace from. Every line logged while handling Ada's payment, in any service, now carries the same `trace_id`.
 3. **`WithAttrs` and `WithGroup`** must be wrapped too, or a logger made with `logger.With("order_id", 42)` would quietly lose the trace fields. An easy thing to forget; the test catches it.
-4. **`service` and `version` on every line.** When five programs' logs land in one place, the first question is always "which one said this?", and the second, during a deploy, is "the old version or the new one?". `version` comes from lesson 29's build, through `-ldflags`.
-5. **JSON in production, always.** Lesson 3's text handler is pleasant on a laptop; set `LOG_FORMAT=text` there if you like. A log system can search `trace_id = "88f9..."` in JSON in milliseconds; it can't search sentences.
+4. **`service` and `version` on every line.** When five programs' logs land in one place, the first question is always "which one said this?", and the second, during a deploy, is "the old version or the new one?". `version` comes from [[backend/frameworks/net-http/08-production/086-production-config-and-docker-2|Production Config and Docker 2]]' build, through `-ldflags`.
+5. **JSON in production, always.** [[backend/frameworks/net-http/02-the-core-backend/004-middleware|Middleware]]' text handler is pleasant on a laptop; set `LOG_FORMAT=text` there if you like. A log system can search `trace_id = "88f9..."` in JSON in milliseconds; it can't search sentences.
 
 **Levels.** `INFO` for things that happened (order placed, payment settled, event handled), `WARN` for things that went wrong but were handled (retry, breaker opened, bad event dropped), `ERROR` for things a person should look at (a payment amount mismatch, a panic). `DEBUG` is off in production. `slog.LevelVar` lets you turn it on while running, with an admin route, when you're chasing something.
+
+## Seeing a log line
+<!-- bite: bb12ae76-ad50-4f65-bf81-519d903feb9d -->
+
+![Logging a Contact writes only has_email and has_phone, never the address or number; the JSON line a request leaves carries time, level, msg, service, version, request_id and trace_id](../../../images/nh-log-redact.svg)
+
+The secret never reaches the line in the first place: `LogValue` decides what the type shows, so even a careless `slog.Any("contact", contact)` is safe.
 
 ## Step 2: one ID across every service
 <!-- bite: 713ace6e-05e2-4e02-b3cc-9e56c4594866 -->
 
-Lesson 7's request ID tied together the lines of **one request in one program**. Now a single action (Ada's payment) crosses four: the API receives the webhook, the worker relays the event, notifications handles it, and notifications calls the API back over gRPC. We need an ID that travels with the work.
+[[backend/frameworks/net-http/02-the-core-backend/010-errors-2|Errors and Structured Responses 2]]' request ID tied together the lines of **one request in one program**. Now a single action (Ada's payment) crosses four: the API receives the webhook, the worker relays the event, notifications handles it, and notifications calls the API back over gRPC. We need an ID that travels with the work.
 
 That ID is the **trace ID**, and OpenTelemetry carries it for us in a standard header, `traceparent`:
 
@@ -154,14 +163,21 @@ traceparent: 00-88f9a9f56d5913c89277f9d6b4ec0c06-daf0376ca5f8fd9a-01
 
 `otelhttp` reads it on incoming HTTP requests and writes it on outgoing ones; `otelgrpc` does the same with gRPC metadata. NATS messages are ours to handle (step 5). I tested it end to end: one span started in a test, a gRPC call through `otelgrpc` to a server, and a NATS message's headers; the trace ID was `88f9a9f56d5913c89277f9d6b4ec0c06` in the client, in the server's handler, in the message, and in the log line.
 
-**And the request ID?** Keep it. It's what customers and the phone team see (lesson 7 put it in every problem response), and it's short and simple. Log both on the API's request lines. Support gets "request ID `r-7Gq2...`" from Ada's screenshot, searches the logs for it, finds the `trace_id` on that line, and then searches for the trace ID to see everything, everywhere.
+**And the request ID?** Keep it. It's what customers and the phone team see ([[backend/frameworks/net-http/02-the-core-backend/010-errors-2|Errors and Structured Responses 2]] put it in every problem response), and it's short and simple. Log both on the API's request lines. Support gets "request ID `r-7Gq2...`" from Ada's screenshot, searches the logs for it, finds the `trace_id` on that line, and then searches for the trace ID to see everything, everywhere.
+
+## Seeing one id travel
+<!-- bite: 3d8f4af8-5a4c-4558-95ab-47002567c709 -->
+
+![One trace id, 88f9a9f5..., crosses a payment: the traceparent header on the webhook, the api logs, the outbox trace_parent column, the NATS message header, notifications consumer span and the GetContact gRPC call; one search for the trace id finds every line](../../../images/nh-one-trace.svg)
+
+The outbox hop is the one we carry by hand, in step 5 of [[backend/frameworks/net-http/08-production/077-observability-3|Observability 3]]: the request is long gone by the time the relay publishes, so its `traceparent` rides in the row.
 
 ## Step 3: what to log, and what never to log
 <!-- bite: c701257c-7f26-40ca-a86c-ede9b17ddf6a -->
 
 **Log** what you'd need to answer a question later:
 
-1. **Every request**, once, at the end: method, route, status, duration, request ID (lesson 3 does this).
+1. **Every request**, once, at the end: method, route, status, duration, request ID ([[backend/frameworks/net-http/02-the-core-backend/004-middleware|Middleware]] does this).
 2. **Every change that matters**: order placed (ID, customer ID, dish ID, quantity), payment settled (reference, outcome), status changed, event handled (event ID, type), message sent (event ID, kind, customer ID).
 3. **Every decision the system made by itself**: retry, breaker state change, event dropped, quote expired, rate limit hit.
 4. **Every unexpected error**, in full, at `ERROR`, with the context.
@@ -187,9 +203,133 @@ func (c Contact) LogValue() slog.Value {
 
 Now `log.Info("got contact", "contact", contact)` writes `"contact":{"has_email":true,"has_phone":false}`, not Ada's email. Give the same method to `auth.User` (just the ID and role) and to anything holding a token. The safe thing becomes the thing that happens without anyone remembering.
 
-**Next:** [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2: Metrics]].
+## The Go in this lesson
+<!-- bite: b886f332-0292-43c5-aba3-7b6f0ae5af86 -->
+
+1. **Wrapping a `slog.Handler`**: embed it and replace `Handle` (and `WithAttrs`, `WithGroup`) to add fields to every record.
+2. **`LogValue() slog.Value`**: a type with this method decides how it's logged, so secrets can't leak by accident.
+3. **`*Context` logging, `log.InfoContext(ctx, ...)`**: gives the handler the context, which is where the trace lives.
+4. **`slog.NewJSONHandler` with `HandlerOptions{Level}`**: JSON lines, and the level that filters them.
+5. **`slog.LevelVar`**: a level you can change while the program runs.
+
+## Your project so far
+<!-- bite: ebe334ff-f058-4356-ba14-04111309f158 -->
+
+```text
+mama-put/
+├── internal/
+│   ├── obs/                       ← NEW: shared by every service
+│   │   └── logs.go                ← NewLogger: JSON, service and version, trace_id and span_id
+│   └── notifications/
+│       └── customers.go           ← Contact.LogValue hides the details
+└── cmd/
+    ├── api/main.go                ← obs.NewLogger(stdout, "api", ...)
+    ├── worker/main.go             ← the same, as "worker"
+    └── notifications/main.go      ← the same, as "notifications"
+```
+
+Only the new and changed files are shown. Jaeger and Prometheus from *What to install* are still just `docker run`s; they get their turn in parts 2 and 3, and their permanent home in [[backend/frameworks/net-http/08-production/087-production-config-and-docker-3|Production Config and Docker 3]].
+
+## Common mistakes
+<!-- bite: cb71367d-9011-40a4-ac34-5e2fb7c9a009 -->
+
+1. **Logging sentences.** Nobody can search them. Named fields, as JSON.
+2. **`log.Info` instead of `log.InfoContext`.** The line loses its trace ID.
+3. **Logging personal details or tokens.** Logs are read by many and kept long. IDs only; `LogValue` for anything sensitive.
+4. **Forgetting `WithAttrs` and `WithGroup` on a handler wrapper.** The first `logger.With(...)` quietly loses the fields the wrapper adds.
+5. **One logger shape per service.** Two minutes with Ada's message becomes an afternoon of translating formats.
+
+## Check your understanding
+<!-- bite: b98f36f0-f4fe-4a82-8c74-bc932f93e988 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: mcq id="1d8e9296" -->
+   Support has Ada's request ID from her screenshot. Walk it through at 12:45: what do they search, in what order, to find where her receipt stopped?
+
+   - [ ] Search Jaeger for the request ID
+   - [x] Search the API's logs for the request ID, take the `trace_id` from that line, then search every service's logs for the trace ID
+   - [ ] Search notifications' logs for Ada's email
+   - [ ] Restart the API and watch the logs live
+
+   <details><summary>Answer</summary>
+
+   The request ID is the customer's handle; the trace ID is the system's. The API's request line carries both, so it bridges them: find the line by request ID, read its `trace_id`, then one search for that ID finds the relay, notifications and the `GetContact` call.
+
+   </details>
+
+2. <!-- q: open id="a490c537" -->
+   A handler logs `logger.With("order_id", 42)` where the logger came from `obs.NewLogger`. What two fields could quietly vanish if `traceHandler` forgot `WithAttrs`, and why does the wrapper have to replace it?
+
+   <details><summary>Answer</summary>
+
+   `trace_id` and `span_id`. `NewLogger` returns `slog.New(traceHandler{h}).With("service", ...)`, and `With` builds a new logger through the handler's `WithAttrs`. The embedded handler's version returns the plain JSON handler, unwrapped, so every line from that derived logger loses the trace fields with no error anywhere.
+
+   </details>
+
+3. <!-- q: mcq id="334a05a1" -->
+   A line of code logs a customer's `Contact` by mistake, in a hurry, at 2 a.m. What lands in the log file?
+
+   - [ ] Ada's email and phone, because slog prints the struct
+   - [x] `has_email` and `has_phone` booleans, because `Contact.LogValue` decides what the type shows
+   - [ ] Nothing: slog refuses values with personal data
+   - [ ] The line is dropped, with a warning
+
+   <details><summary>Answer</summary>
+
+   The booleans. Any type with a `LogValue() slog.Value` method is logged as whatever that method returns, here a group of two booleans. The safe thing happens without anyone remembering to redact that call site.
+
+   </details>
+
+4. <!-- q: mcq id="94038b27" -->
+   Why keep the short request ID at all, when every line already carries a `trace_id`?
+
+   - [ ] The trace ID is only inside one program
+   - [x] Customers and the phone team see the request ID; support trades it for the trace ID on the API's request line
+   - [ ] Trace IDs expire after a minute
+   - [ ] The request ID is the one that crosses services
+
+   <details><summary>Answer</summary>
+
+   Roles, not reach: the `traceparent` is what crosses services. The request ID is what a customer can read off a screenshot and quote to support; the API's request line logs both, so support can walk from one to the other in a single search each.
+
+   </details>
+
+5. <!-- q: gap id="9df971fc" answers="traceparent" -->
+   The header that carries one request's trace ID into the next program (over HTTP, in gRPC metadata, and in NATS message headers) is called ___.
+
+   <details><summary>Answer</summary>
+
+   `traceparent`, the W3C trace context header: version, trace ID, parent span, sampled flag. `otelhttp` and `otelgrpc` write and read it for us; step 5 of Observability 3 carries it by hand across the outbox, where the original request no longer exists.
+
+   </details>
+
+## Practice
+<!-- bite: 3ee98a93-bbdd-474e-b7d2-90f542ea2be6 -->
+
+1. Write `internal/obs/logs.go`: a JSON logger with `service` and `version` on every line, and a `traceHandler` that adds `trace_id` and `span_id` from the context, including through `logger.With(...)`.
+2. Give `notifications.Contact` a `LogValue` that shows only `has_email` and `has_phone`, and `auth.User` one that shows only ID and role.
+3. Log one payment end to end with `InfoContext`, then search for its trace ID across the API and notifications log lines.
+
+**Done when** every service's lines are JSON with `service`, `version` and, inside a request or an event, `trace_id`; a test that logs a `Contact` shows no email address or phone number; and you can take one request ID from an error response and find every line that request left, in every service.
+
+## Before moving on
+<!-- bite: 98ced7fc-9648-4327-ac90-f376f18fbbe0 -->
+
+Logs can now answer "what happened, and where did it stop?" for one request. They cannot answer "is the API slow today? Is the outbox backing up right now?" without reading ten thousand lines. For that you need numbers counted over time, in [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2]].
+
+**Next:** [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2: Metrics]]. Counters, histograms and gauges with Prometheus's Go client, and labels that don't explode.
+
+## Related
+<!-- bite: da01c43f-771f-4fd9-a235-1b18561a39e0 -->
+
+- [[backend/frameworks/net-http/07-more-than-one-service/074-cqrs-2|Previous: CQRS 2]]
+- [[backend/frameworks/express/08-production/074-observability-1|The same lesson in Express]] — pino, redaction paths and one request id across Redis Streams
+- [[backend/frameworks/net-http/02-the-core-backend/004-middleware|Middleware]] — the first `slog` logger and status recorder
 
 ## About this lesson
 <!-- bite: 705224bb-f40f-4560-9d05-4feb0c788193 -->
 
-Part 1 of 3 of the old lesson *Observability*, split on 2026-12-10 without re-checking the content. Its quiz, practice and project tree are in [[backend/frameworks/net-http/08-production/077-observability-3|Observability 3: Traces and Alerts]] until it is brought to the standard.
+- **Not run yet:** brought to the standard on 2026-12-12, code unchanged; not re-run. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
+- **Level:** Advanced. Lesson 75, part 1 of 3 on observability, in [[backend/frameworks/net-http/index|net/http]]. Covers structured JSON logs from a wrapped `slog.Handler`, `trace_id` and `span_id` from the context (including through `logger.With`), one trace ID across HTTP, gRPC and NATS with the request ID kept beside it, what to log and what never to log, and `LogValue` types that hide their own secrets. Written for Go 1.24 or later.
+- **History:** part 1 of the old lesson *Observability*, split on 2026-12-10; brought to the standard on 2026-12-12, its Go list, mistakes and quiz trimmed to this part. Parts 2 and 3: [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2: Metrics]] and [[backend/frameworks/net-http/08-production/077-observability-3|Observability 3: Traces and Alerts]].

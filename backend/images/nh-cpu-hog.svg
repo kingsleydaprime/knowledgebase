@@ -1,0 +1,58 @@
+<svg role="img" width="1147pt" height="87pt"
+ viewBox="0.00 0.00 1147.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>One minute of menu requests at 50 a second while the sales report burns a core three times, 3 s each: 450 of 3,000 requests arrive during a run and queue for CPU; the median stays 2 ms, the p95 becomes 2 s and the p99 2.8 s</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 1128.85,-68.58 1128.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M165.6,-50.58C165.6,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 165.6,0 165.6,0 171.6,0 177.6,-6 177.6,-12 177.6,-12 177.6,-38.58 177.6,-38.58 177.6,-44.58 171.6,-50.58 165.6,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="88.8" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:40:00</text>
+<text xml:space="preserve" text-anchor="middle" x="88.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">report burns a core 3 s</text>
+<text xml:space="preserve" text-anchor="middle" x="88.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">150 menu requests queue</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M351.95,-43.83C351.95,-43.83 221.6,-43.83 221.6,-43.83 215.6,-43.83 209.6,-37.83 209.6,-31.83 209.6,-31.83 209.6,-18.75 209.6,-18.75 209.6,-12.75 215.6,-6.75 221.6,-6.75 221.6,-6.75 351.95,-6.75 351.95,-6.75 357.95,-6.75 363.95,-12.75 363.95,-18.75 363.95,-18.75 363.95,-31.83 363.95,-31.83 363.95,-37.83 357.95,-43.83 351.95,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="286.77" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">17 s clear:</text>
+<text xml:space="preserve" text-anchor="middle" x="286.77" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu answers in 2 ms</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M178.04,-25.29C185.33,-25.29 192.69,-25.29 199.95,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="199.59,-28.09 207.59,-25.29 199.59,-22.49 199.59,-28.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M548.05,-43.83C548.05,-43.83 407.95,-43.83 407.95,-43.83 401.95,-43.83 395.95,-37.83 395.95,-31.83 395.95,-31.83 395.95,-18.75 395.95,-18.75 395.95,-12.75 401.95,-6.75 407.95,-6.75 407.95,-6.75 548.05,-6.75 548.05,-6.75 554.05,-6.75 560.05,-12.75 560.05,-18.75 560.05,-18.75 560.05,-31.83 560.05,-31.83 560.05,-37.83 554.05,-43.83 548.05,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="478" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:40:20</text>
+<text xml:space="preserve" text-anchor="middle" x="478" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">report again: 150 queue</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M364.47,-25.29C371.67,-25.29 379.02,-25.29 386.33,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="386.06,-28.09 394.06,-25.29 386.06,-22.49 386.06,-28.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M660.15,-43.29C660.15,-43.29 604.05,-43.29 604.05,-43.29 598.05,-43.29 592.05,-37.29 592.05,-31.29 592.05,-31.29 592.05,-19.29 592.05,-19.29 592.05,-13.29 598.05,-7.29 604.05,-7.29 604.05,-7.29 660.15,-7.29 660.15,-7.29 666.15,-7.29 672.15,-13.29 672.15,-19.29 672.15,-19.29 672.15,-31.29 672.15,-31.29 672.15,-37.29 666.15,-43.29 660.15,-43.29"/>
+<text xml:space="preserve" text-anchor="middle" x="632.1" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">17 s clear</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M560.39,-25.29C567.87,-25.29 575.28,-25.29 582.33,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="582.18,-28.09 590.18,-25.29 582.18,-22.49 582.18,-28.09"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M856.25,-43.83C856.25,-43.83 716.15,-43.83 716.15,-43.83 710.15,-43.83 704.15,-37.83 704.15,-31.83 704.15,-31.83 704.15,-18.75 704.15,-18.75 704.15,-12.75 710.15,-6.75 716.15,-6.75 716.15,-6.75 856.25,-6.75 856.25,-6.75 862.25,-6.75 868.25,-12.75 868.25,-18.75 868.25,-18.75 868.25,-31.83 868.25,-31.83 868.25,-37.83 862.25,-43.83 856.25,-43.83"/>
+<text xml:space="preserve" text-anchor="middle" x="786.2" y="-26.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12:40:40</text>
+<text xml:space="preserve" text-anchor="middle" x="786.2" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">report again: 150 queue</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M672.67,-25.29C679.56,-25.29 686.98,-25.29 694.6,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="694.11,-28.09 702.11,-25.29 694.11,-22.49 694.11,-28.09"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M1098.85,-50.58C1098.85,-50.58 912.25,-50.58 912.25,-50.58 906.25,-50.58 900.25,-44.58 900.25,-38.58 900.25,-38.58 900.25,-12 900.25,-12 900.25,-6 906.25,0 912.25,0 912.25,0 1098.85,0 1098.85,0 1104.85,0 1110.85,-6 1110.85,-12 1110.85,-12 1110.85,-38.58 1110.85,-38.58 1110.85,-44.58 1104.85,-50.58 1098.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="1005.55" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the minute: 3,000 requests</text>
+<text xml:space="preserve" text-anchor="middle" x="1005.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">450 queued (15%)</text>
+<text xml:space="preserve" text-anchor="middle" x="1005.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">median 2 ms, p95 2 s, p99 2.8 s</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M868.75,-25.29C875.87,-25.29 883.15,-25.29 890.46,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="890.22,-28.09 898.22,-25.29 890.22,-22.49 890.22,-28.09"/>
+</g>
+</g>
+</svg>

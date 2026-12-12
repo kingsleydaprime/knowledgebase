@@ -1,0 +1,46 @@
+<svg role="img" width="413pt" height="225pt"
+ viewBox="0.00 0.00 413.00 225.00" xmlns="http://www.w3.org/2000/svg">
+<title>Ten looping users (closed model) send 40 requests a second while answers take 250 ms, but only 5 a second when answers take 2 s, so the test eases off just when the server struggles; an arrival rate (open model) keeps sending 40 a second, like real customers who don't know the server is slow</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 206.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-206.58 394.7,-206.58 394.7,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M162.98,-78.83C162.98,-78.83 19.12,-78.83 19.12,-78.83 13.12,-78.83 7.13,-72.83 7.13,-66.83 7.13,-66.83 7.13,-53.75 7.13,-53.75 7.13,-47.75 13.13,-41.75 19.13,-41.75 19.13,-41.75 162.98,-41.75 162.98,-41.75 168.98,-41.75 174.98,-47.75 174.98,-53.75 174.98,-53.75 174.98,-66.83 174.98,-66.83 174.98,-72.83 168.98,-78.83 162.98,-78.83"/>
+<text xml:space="preserve" text-anchor="middle" x="91.05" y="-61.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">closed: 10 users,</text>
+<text xml:space="preserve" text-anchor="middle" x="91.05" y="-47.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each waits for its answer</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M364.7,-112.83C364.7,-112.83 226.1,-112.83 226.1,-112.83 220.1,-112.83 214.1,-106.83 214.1,-100.83 214.1,-100.83 214.1,-87.75 214.1,-87.75 214.1,-81.75 220.1,-75.75 226.1,-75.75 226.1,-75.75 364.7,-75.75 364.7,-75.75 370.7,-75.75 376.7,-81.75 376.7,-87.75 376.7,-87.75 376.7,-100.83 376.7,-100.83 376.7,-106.83 370.7,-112.83 364.7,-112.83"/>
+<text xml:space="preserve" text-anchor="middle" x="295.4" y="-95.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">answers in 250 ms:</text>
+<text xml:space="preserve" text-anchor="middle" x="295.4" y="-81.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 / 0.25 = 40 a second</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M175.52,-74.32C185.09,-75.92 194.88,-77.57 204.53,-79.19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="203.88,-81.92 212.23,-80.48 204.81,-76.4 203.88,-81.92"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M351.58,-50.58C351.58,-50.58 239.23,-50.58 239.23,-50.58 233.23,-50.58 227.23,-44.58 227.23,-38.58 227.23,-38.58 227.23,-12 227.23,-12 227.23,-6 233.23,0 239.23,0 239.23,0 351.58,0 351.58,0 357.58,0 363.58,-6 363.58,-12 363.58,-12 363.58,-38.58 363.58,-38.58 363.58,-44.58 357.58,-50.58 351.58,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="295.4" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">answers in 2 s:</text>
+<text xml:space="preserve" text-anchor="middle" x="295.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 / 2 = 5 a second</text>
+<text xml:space="preserve" text-anchor="middle" x="295.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the test backs off</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M175.52,-45.85C189.54,-43.43 204.03,-40.92 217.87,-38.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="217.95,-41.35 225.36,-37.23 217,-35.84 217.95,-41.35"/>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M170.1,-181.83C170.1,-181.83 12,-181.83 12,-181.83 6,-181.83 0,-175.83 0,-169.83 0,-169.83 0,-156.75 0,-156.75 0,-150.75 6,-144.75 12,-144.75 12,-144.75 170.1,-144.75 170.1,-144.75 176.1,-144.75 182.1,-150.75 182.1,-156.75 182.1,-156.75 182.1,-169.83 182.1,-169.83 182.1,-175.83 176.1,-181.83 170.1,-181.83"/>
+<text xml:space="preserve" text-anchor="middle" x="91.05" y="-164.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">open: 40 arrivals a second,</text>
+<text xml:space="preserve" text-anchor="middle" x="91.05" y="-150.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">whatever the answers do</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M344.45,-188.58C344.45,-188.58 246.35,-188.58 246.35,-188.58 240.35,-188.58 234.35,-182.58 234.35,-176.58 234.35,-176.58 234.35,-150 234.35,-150 234.35,-144 240.35,-138 246.35,-138 246.35,-138 344.45,-138 344.45,-138 350.45,-138 356.45,-144 356.45,-150 356.45,-150 356.45,-176.58 356.45,-176.58 356.45,-182.58 350.45,-188.58 344.45,-188.58"/>
+<text xml:space="preserve" text-anchor="middle" x="295.4" y="-171.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">answers in 2 s:</text>
+<text xml:space="preserve" text-anchor="middle" x="295.4" y="-157.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">still 40 a second</text>
+<text xml:space="preserve" text-anchor="middle" x="295.4" y="-144.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the queue shows</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M182.57,-163.29C196.68,-163.29 211.07,-163.29 224.62,-163.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="224.34,-166.09 232.34,-163.29 224.34,-160.49 224.34,-166.09"/>
+</g>
+</g>
+</svg>

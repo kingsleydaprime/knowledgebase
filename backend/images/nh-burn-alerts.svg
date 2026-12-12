@@ -1,0 +1,55 @@
+<svg role="img" width="395pt" height="315pt"
+ viewBox="0.00 0.00 395.00 315.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three burn-rate alerts: 14.4 times too fast for 1 hour spends 2% of the month and pages; 6 times for 6 hours spends 5% and pages; once for 3 days spends 10% and opens a ticket; each also needs the short window still burning, and at least 50 orders in the hour, because 1 failure in 5 night orders is a burn of 40</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 296.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-296.58 376.7,-296.58 376.7,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M137.1,-202.58C137.1,-202.58 31.5,-202.58 31.5,-202.58 25.5,-202.58 19.5,-196.58 19.5,-190.58 19.5,-190.58 19.5,-164 19.5,-164 19.5,-158 25.5,-152 31.5,-152 31.5,-152 137.1,-152 137.1,-152 143.1,-152 149.1,-158 149.1,-164 149.1,-164 149.1,-190.58 149.1,-190.58 149.1,-196.58 143.1,-202.58 137.1,-202.58"/>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-185.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">burn 14.4 over 1 h</text>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-171.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(and over 5 min)</text>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-158.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">= 2% of the month</text>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M336.58,-119.29C336.58,-119.29 222.73,-119.29 222.73,-119.29 216.73,-119.29 210.73,-113.29 210.73,-107.29 210.73,-107.29 210.73,-95.29 210.73,-95.29 210.73,-89.29 216.73,-83.29 222.73,-83.29 222.73,-83.29 336.58,-83.29 336.58,-83.29 342.58,-83.29 348.58,-89.29 348.58,-95.29 348.58,-95.29 348.58,-107.29 348.58,-107.29 348.58,-113.29 342.58,-119.29 336.58,-119.29"/>
+<text xml:space="preserve" text-anchor="middle" x="279.65" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">page someone now</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M149.68,-151.98C173.35,-142.68 199.94,-132.23 222.8,-123.24"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="223.54,-125.96 229.96,-120.43 221.49,-120.75 223.54,-125.96"/>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M137.1,-126.58C137.1,-126.58 31.5,-126.58 31.5,-126.58 25.5,-126.58 19.5,-120.58 19.5,-114.58 19.5,-114.58 19.5,-88 19.5,-88 19.5,-82 25.5,-76 31.5,-76 31.5,-76 137.1,-76 137.1,-76 143.1,-76 149.1,-82 149.1,-88 149.1,-88 149.1,-114.58 149.1,-114.58 149.1,-120.58 143.1,-126.58 137.1,-126.58"/>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-109.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">burn 6 over 6 h</text>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(and over 30 min)</text>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-82.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">= 5% of the month</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M149.68,-101.29C166.09,-101.29 183.9,-101.29 200.89,-101.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="200.72,-104.09 208.72,-101.29 200.72,-98.49 200.72,-104.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M140.85,-278.58C140.85,-278.58 27.75,-278.58 27.75,-278.58 21.75,-278.58 15.75,-272.58 15.75,-266.58 15.75,-266.58 15.75,-240 15.75,-240 15.75,-234 21.75,-228 27.75,-228 27.75,-228 140.85,-228 140.85,-228 146.85,-228 152.85,-234 152.85,-240 152.85,-240 152.85,-266.58 152.85,-266.58 152.85,-272.58 146.85,-278.58 140.85,-278.58"/>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-261.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">burn 1 over 3 days</text>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-247.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(and over 6 h)</text>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-234.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">= 10% of the month</text>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M346.7,-271.29C346.7,-271.29 212.6,-271.29 212.6,-271.29 206.6,-271.29 200.6,-265.29 200.6,-259.29 200.6,-259.29 200.6,-247.29 200.6,-247.29 200.6,-241.29 206.6,-235.29 212.6,-235.29 212.6,-235.29 346.7,-235.29 346.7,-235.29 352.7,-235.29 358.7,-241.29 358.7,-247.29 358.7,-247.29 358.7,-259.29 358.7,-259.29 358.7,-265.29 352.7,-271.29 346.7,-271.29"/>
+<text xml:space="preserve" text-anchor="middle" x="279.65" y="-247.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ticket for working hours</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.47,-253.29C165.51,-253.29 178.2,-253.29 190.7,-253.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="190.69,-256.09 198.69,-253.29 190.69,-250.49 190.69,-256.09"/>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M156.6,-50.58C156.6,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 156.6,0 156.6,0 162.6,0 168.6,-6 168.6,-12 168.6,-12 168.6,-38.58 168.6,-38.58 168.6,-44.58 162.6,-50.58 156.6,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and only with 50+ orders</text>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in the hour: 1 bad of 5</text>
+<text xml:space="preserve" text-anchor="middle" x="84.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">at night = burn 40</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M151.03,-51.13C174.32,-60.28 200.29,-70.49 222.69,-79.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="221.53,-81.85 230,-82.17 223.58,-76.64 221.53,-81.85"/>
+</g>
+</g>
+</svg>

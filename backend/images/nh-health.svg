@@ -1,0 +1,59 @@
+<svg role="img" width="437pt" height="266pt"
+ viewBox="0.00 0.00 437.00 266.00" xmlns="http://www.w3.org/2000/svg">
+<title>Liveness stays 200 whatever the dependencies do; readiness is 503 when Postgres, the queue Redis or NATS is down, or while shutting down, and stays 200 when only the cache Redis is down</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 248.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-248.08 418.85,-248.08 418.85,18 -18,18"/>
+<g id="node1" class="node">
+<polygon fill="none" stroke="#1f2933" points="10.8,-197.54 10.8,-225.04 184.47,-225.04 184.47,-197.54 10.8,-197.54"/>
+<text xml:space="preserve" text-anchor="start" x="55.63" y="-206.69" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="13.00">what&#39;s wrong</text>
+<polygon fill="none" stroke="#1f2933" points="184.47,-197.54 184.47,-225.04 280.13,-225.04 280.13,-197.54 184.47,-197.54"/>
+<text xml:space="preserve" text-anchor="start" x="216.18" y="-206.69" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="13.00">/livez</text>
+<polygon fill="none" stroke="#1f2933" points="280.13,-197.54 280.13,-225.04 390.05,-225.04 390.05,-197.54 280.13,-197.54"/>
+<text xml:space="preserve" text-anchor="start" x="311.84" y="-206.69" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="13.00">/readyz</text>
+<polygon fill="none" stroke="#1f2933" points="10.8,-170.04 10.8,-197.54 184.47,-197.54 184.47,-170.04 10.8,-170.04"/>
+<text xml:space="preserve" text-anchor="start" x="17.8" y="-180.79" font-family="Helvetica,Arial,sans-serif" font-size="13.00">all up</text>
+<polygon fill="none" stroke="#1f2933" points="184.47,-170.04 184.47,-197.54 280.13,-197.54 280.13,-170.04 184.47,-170.04"/>
+<text xml:space="preserve" text-anchor="start" x="221.05" y="-180.79" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+<polygon fill="#d1fae5" stroke="none" points="280.13,-170.04 280.13,-197.54 390.05,-197.54 390.05,-170.04 280.13,-170.04"/>
+<polygon fill="none" stroke="#1f2933" points="280.13,-170.04 280.13,-197.54 390.05,-197.54 390.05,-170.04 280.13,-170.04"/>
+<text xml:space="preserve" text-anchor="start" x="323.84" y="-180.79" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+<polygon fill="none" stroke="#1f2933" points="10.8,-142.54 10.8,-170.04 184.47,-170.04 184.47,-142.54 10.8,-142.54"/>
+<text xml:space="preserve" text-anchor="start" x="17.8" y="-153.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres down</text>
+<polygon fill="none" stroke="#1f2933" points="184.47,-142.54 184.47,-170.04 280.13,-170.04 280.13,-142.54 184.47,-142.54"/>
+<text xml:space="preserve" text-anchor="start" x="221.05" y="-153.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+<polygon fill="#fee2e2" stroke="none" points="280.13,-142.54 280.13,-170.04 390.05,-170.04 390.05,-142.54 280.13,-142.54"/>
+<polygon fill="none" stroke="#1f2933" points="280.13,-142.54 280.13,-170.04 390.05,-170.04 390.05,-142.54 280.13,-142.54"/>
+<text xml:space="preserve" text-anchor="start" x="323.84" y="-153.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">503</text>
+<polygon fill="none" stroke="#1f2933" points="10.8,-115.04 10.8,-142.54 184.47,-142.54 184.47,-115.04 10.8,-115.04"/>
+<text xml:space="preserve" text-anchor="start" x="17.8" y="-125.79" font-family="Helvetica,Arial,sans-serif" font-size="13.00">queue Redis down</text>
+<polygon fill="none" stroke="#1f2933" points="184.47,-115.04 184.47,-142.54 280.13,-142.54 280.13,-115.04 184.47,-115.04"/>
+<text xml:space="preserve" text-anchor="start" x="221.05" y="-125.79" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+<polygon fill="#fee2e2" stroke="none" points="280.13,-115.04 280.13,-142.54 390.05,-142.54 390.05,-115.04 280.13,-115.04"/>
+<polygon fill="none" stroke="#1f2933" points="280.13,-115.04 280.13,-142.54 390.05,-142.54 390.05,-115.04 280.13,-115.04"/>
+<text xml:space="preserve" text-anchor="start" x="323.84" y="-125.79" font-family="Helvetica,Arial,sans-serif" font-size="13.00">503</text>
+<polygon fill="none" stroke="#1f2933" points="10.8,-87.54 10.8,-115.04 184.47,-115.04 184.47,-87.54 10.8,-87.54"/>
+<text xml:space="preserve" text-anchor="start" x="17.8" y="-98.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">NATS down</text>
+<polygon fill="none" stroke="#1f2933" points="184.47,-87.54 184.47,-115.04 280.13,-115.04 280.13,-87.54 184.47,-87.54"/>
+<text xml:space="preserve" text-anchor="start" x="221.05" y="-98.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+<polygon fill="#fee2e2" stroke="none" points="280.13,-87.54 280.13,-115.04 390.05,-115.04 390.05,-87.54 280.13,-87.54"/>
+<polygon fill="none" stroke="#1f2933" points="280.13,-87.54 280.13,-115.04 390.05,-115.04 390.05,-87.54 280.13,-87.54"/>
+<text xml:space="preserve" text-anchor="start" x="323.84" y="-98.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">503</text>
+<polygon fill="none" stroke="#1f2933" points="10.8,-60.04 10.8,-87.54 184.47,-87.54 184.47,-60.04 10.8,-60.04"/>
+<text xml:space="preserve" text-anchor="start" x="17.8" y="-70.79" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cache Redis down</text>
+<polygon fill="none" stroke="#1f2933" points="184.47,-60.04 184.47,-87.54 280.13,-87.54 280.13,-60.04 184.47,-60.04"/>
+<text xml:space="preserve" text-anchor="start" x="221.05" y="-70.79" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+<polygon fill="#d1fae5" stroke="none" points="280.13,-60.04 280.13,-87.54 390.05,-87.54 390.05,-60.04 280.13,-60.04"/>
+<polygon fill="none" stroke="#1f2933" points="280.13,-60.04 280.13,-87.54 390.05,-87.54 390.05,-60.04 280.13,-60.04"/>
+<text xml:space="preserve" text-anchor="start" x="323.84" y="-70.79" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+<polygon fill="none" stroke="#1f2933" points="10.8,-32.54 10.8,-60.04 184.47,-60.04 184.47,-32.54 10.8,-32.54"/>
+<text xml:space="preserve" text-anchor="start" x="17.8" y="-43.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">shutting down</text>
+<polygon fill="none" stroke="#1f2933" points="184.47,-32.54 184.47,-60.04 280.13,-60.04 280.13,-32.54 184.47,-32.54"/>
+<text xml:space="preserve" text-anchor="start" x="221.05" y="-43.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+<polygon fill="#fee2e2" stroke="none" points="280.13,-32.54 280.13,-60.04 390.05,-60.04 390.05,-32.54 280.13,-32.54"/>
+<polygon fill="none" stroke="#1f2933" points="280.13,-32.54 280.13,-60.04 390.05,-60.04 390.05,-32.54 280.13,-32.54"/>
+<text xml:space="preserve" text-anchor="start" x="323.84" y="-43.29" font-family="Helvetica,Arial,sans-serif" font-size="13.00">503</text>
+<polygon fill="none" stroke="#1f2933" points="10.8,-5.04 10.8,-32.54 390.05,-32.54 390.05,-5.04 10.8,-5.04"/>
+<text xml:space="preserve" text-anchor="start" x="17.8" y="-15.79" font-family="Helvetica,Arial,sans-serif" font-size="13.00">livez fails: the platform restarts it. readyz fails: it gets no traffic.</text>
+</g>
+</g>
+</svg>

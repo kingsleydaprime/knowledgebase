@@ -1,0 +1,42 @@
+<svg role="img" width="404pt" height="239pt"
+ viewBox="0.00 0.00 404.00 239.00" xmlns="http://www.w3.org/2000/svg">
+<title>One test file walks the committed openapi/v2.yaml: every operation with a body gets an empty body and must answer 400 (or 401 first); every operation marked secured gets no token and must answer 401; every string field must have a maxLength; in this sample of 8 operations that is 6 empty-body checks, 6 no-token checks, and every text field already has a maximum, from API Docs 1</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 220.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-220.58 385.7,-220.58 385.7,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M149.1,-119.83C149.1,-119.83 12,-119.83 12,-119.83 6,-119.83 0,-113.83 0,-107.83 0,-107.83 0,-94.75 0,-94.75 0,-88.75 6,-82.75 12,-82.75 12,-82.75 149.1,-82.75 149.1,-82.75 155.1,-82.75 161.1,-88.75 161.1,-94.75 161.1,-94.75 161.1,-107.83 161.1,-107.83 161.1,-113.83 155.1,-119.83 149.1,-119.83"/>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-102.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">openapi/v2.yaml</text>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-88.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(committed, embedded)</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M336.57,-202.58C336.57,-202.58 224.22,-202.58 224.22,-202.58 218.22,-202.58 212.22,-196.58 212.22,-190.58 212.22,-190.58 212.22,-164 212.22,-164 212.22,-158 218.22,-152 224.22,-152 224.22,-152 336.57,-152 336.57,-152 342.57,-152 348.57,-158 348.57,-164 348.57,-164 348.57,-190.58 348.57,-190.58 348.57,-196.58 342.57,-202.58 336.57,-202.58"/>
+<text xml:space="preserve" text-anchor="middle" x="280.4" y="-185.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">has a body?</text>
+<text xml:space="preserve" text-anchor="middle" x="280.4" y="-171.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">send {}: expect 400</text>
+<text xml:space="preserve" text-anchor="middle" x="280.4" y="-158.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(6 here)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M131.48,-120.47C153.19,-128.81 179.12,-138.77 203.16,-148.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="202.04,-150.57 210.51,-150.83 204.05,-145.35 202.04,-150.57"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M341.07,-126.58C341.07,-126.58 219.72,-126.58 219.72,-126.58 213.72,-126.58 207.72,-120.58 207.72,-114.58 207.72,-114.58 207.72,-88 207.72,-88 207.72,-82 213.72,-76 219.72,-76 219.72,-76 341.07,-76 341.07,-76 347.07,-76 353.07,-82 353.07,-88 353.07,-88 353.07,-114.58 353.07,-114.58 353.07,-120.58 347.07,-126.58 341.07,-126.58"/>
+<text xml:space="preserve" text-anchor="middle" x="280.4" y="-109.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">secured?</text>
+<text xml:space="preserve" text-anchor="middle" x="280.4" y="-95.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no token: expect 401</text>
+<text xml:space="preserve" text-anchor="middle" x="280.4" y="-82.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(6 here)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M161.74,-101.29C173.66,-101.29 185.95,-101.29 197.89,-101.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="197.87,-104.09 205.87,-101.29 197.87,-98.49 197.87,-104.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M355.7,-50.58C355.7,-50.58 205.1,-50.58 205.1,-50.58 199.1,-50.58 193.1,-44.58 193.1,-38.58 193.1,-38.58 193.1,-12 193.1,-12 193.1,-6 199.1,0 205.1,0 205.1,0 355.7,0 355.7,0 361.7,0 367.7,-6 367.7,-12 367.7,-12 367.7,-38.58 367.7,-38.58 367.7,-44.58 361.7,-50.58 355.7,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="280.4" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">string field?</text>
+<text xml:space="preserve" text-anchor="middle" x="280.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">must have maxLength</text>
+<text xml:space="preserve" text-anchor="middle" x="280.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(all have one: API Docs 1)</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M131.48,-82.11C153.19,-73.77 179.12,-63.81 203.16,-54.57"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="204.05,-57.23 210.51,-51.75 202.04,-52.01 204.05,-57.23"/>
+</g>
+</g>
+</svg>

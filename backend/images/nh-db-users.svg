@@ -1,0 +1,54 @@
+<svg role="img" width="527pt" height="237pt"
+ viewBox="0.00 0.00 527.00 237.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three database users: mamaput_migrate owns mamaput and runs migrations; mamaput_app, used by the API and worker, can only read and write rows; notifications owns mamaput_notifications and can't connect to mamaput</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 219.29)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-219.29 508.7,-219.29 508.7,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M192.6,-201.29C192.6,-201.29 49.5,-201.29 49.5,-201.29 43.5,-201.29 37.5,-195.29 37.5,-189.29 37.5,-189.29 37.5,-162.71 37.5,-162.71 37.5,-156.71 43.5,-150.71 49.5,-150.71 49.5,-150.71 192.6,-150.71 192.6,-150.71 198.6,-150.71 204.6,-156.71 204.6,-162.71 204.6,-162.71 204.6,-189.29 204.6,-189.29 204.6,-195.29 198.6,-201.29 192.6,-201.29"/>
+<text xml:space="preserve" text-anchor="middle" x="121.05" y="-183.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mamaput_migrate</text>
+<text xml:space="preserve" text-anchor="middle" x="121.05" y="-170.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CREATE, ALTER, DROP</text>
+<text xml:space="preserve" text-anchor="middle" x="121.05" y="-156.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(migrations only)</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M452.07,-114.73C452.07,-116.53 434.96,-118 413.9,-118 392.84,-118 375.72,-116.53 375.72,-114.73 375.72,-114.73 375.72,-85.27 375.72,-85.27 375.72,-83.47 392.84,-82 413.9,-82 434.96,-82 452.07,-83.47 452.07,-85.27 452.07,-85.27 452.07,-114.73 452.07,-114.73"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M452.07,-114.73C452.07,-112.92 434.96,-111.45 413.9,-111.45 392.84,-111.45 375.72,-112.92 375.72,-114.73"/>
+<text xml:space="preserve" text-anchor="middle" x="413.9" y="-94.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mamaput</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M205.01,-154.32C257.25,-140.67 322.78,-123.55 366.15,-112.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="366.83,-114.93 373.86,-110.2 365.41,-109.51 366.83,-114.93"/>
+<text xml:space="preserve" text-anchor="middle" x="289.6" y="-141.08" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">owns</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M230.1,-125.29C230.1,-125.29 12,-125.29 12,-125.29 6,-125.29 0,-119.29 0,-113.29 0,-113.29 0,-86.71 0,-86.71 0,-80.71 6,-74.71 12,-74.71 12,-74.71 230.1,-74.71 230.1,-74.71 236.1,-74.71 242.1,-80.71 242.1,-86.71 242.1,-86.71 242.1,-113.29 242.1,-113.29 242.1,-119.29 236.1,-125.29 230.1,-125.29"/>
+<text xml:space="preserve" text-anchor="middle" x="121.05" y="-107.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mamaput_app</text>
+<text xml:space="preserve" text-anchor="middle" x="121.05" y="-94.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SELECT, INSERT, UPDATE, DELETE</text>
+<text xml:space="preserve" text-anchor="middle" x="121.05" y="-80.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(api, worker)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M242.45,-100C285.83,-100 332.28,-100 365.71,-100"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="365.7,-102.8 373.7,-100 365.7,-97.2 365.7,-102.8"/>
+<text xml:space="preserve" text-anchor="middle" x="289.6" y="-100.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">rows only</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M186.98,-43.54C186.98,-43.54 55.12,-43.54 55.12,-43.54 49.12,-43.54 43.13,-37.54 43.13,-31.54 43.13,-31.54 43.13,-18.46 43.13,-18.46 43.13,-12.46 49.13,-6.46 55.13,-6.46 55.13,-6.46 186.98,-6.46 186.98,-6.46 192.98,-6.46 198.98,-12.46 198.98,-18.46 198.98,-18.46 198.98,-31.54 198.98,-31.54 198.98,-37.54 192.98,-43.54 186.98,-43.54"/>
+<text xml:space="preserve" text-anchor="middle" x="121.05" y="-26.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications</text>
+<text xml:space="preserve" text-anchor="middle" x="121.05" y="-12.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">owns its own database</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="1,5" d="M196.2,-44.12C249.73,-57.92 320.39,-76.14 366.23,-87.97"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="365.43,-90.65 373.87,-89.94 366.82,-85.23 365.43,-90.65"/>
+<text xml:space="preserve" text-anchor="middle" x="289.6" y="-76.54" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626">can&#39;t connect</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M490.7,-32.73C490.7,-34.53 456.28,-36 413.9,-36 371.52,-36 337.1,-34.53 337.1,-32.73 337.1,-32.73 337.1,-3.27 337.1,-3.27 337.1,-1.47 371.52,0 413.9,0 456.28,0 490.7,-1.47 490.7,-3.27 490.7,-3.27 490.7,-32.73 490.7,-32.73"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M490.7,-32.73C490.7,-30.92 456.28,-29.45 413.9,-29.45 371.52,-29.45 337.1,-30.92 337.1,-32.73"/>
+<text xml:space="preserve" text-anchor="middle" x="413.9" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mamaput_notifications</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M199.36,-19.5C218.54,-18.36 239.06,-17.33 258.1,-16.75 286.09,-15.9 293.1,-16.56 321.1,-16.75 323.17,-16.76 325.27,-16.78 327.39,-16.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="327.22,-19.6 335.25,-16.87 327.27,-14 327.22,-19.6"/>
+<text xml:space="preserve" text-anchor="middle" x="289.6" y="-17.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">owns</text>
+</g>
+</g>
+</svg>

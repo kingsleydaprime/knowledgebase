@@ -4,7 +4,37 @@ id: 89789bd6-cfbc-4637-b38d-410ffa1be14a
 
 # Observability 3: Traces and Alerts
 
-**This lesson carries on from [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2: Metrics]].**
+Ada's receipt was late, not lost. Metrics show the API is slow; logs show payment settled at 12:40:03 and the receipt sent at 12:40:41. Where did those 38 seconds go, and which program was holding them? How do you watch one request's whole journey, and wake a person only when customers would feel it?
+
+## Before you start
+<!-- bite: dbacae20-a3cf-437b-a664-49c76bf493fb -->
+
+You should have:
+
+1. The shared logger, trace IDs and `internal/obs` from [[backend/frameworks/net-http/08-production/075-observability-1|Observability 1]], and the metrics and admin port from [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2]].
+2. The outbox the trace must cross, from [[backend/frameworks/net-http/07-more-than-one-service/062-splitting-out-a-microservice-2|Splitting Out a Microservice 2]], and the gRPC client and server from [[backend/frameworks/net-http/06-other-ways-to-talk/054-grpc-1|gRPC 1]] and [[backend/frameworks/net-http/06-other-ways-to-talk/055-grpc-2|gRPC 2]].
+
+After this lesson you will be able to:
+
+1. Trace a request through HTTP, gRPC, the outbox and NATS with OpenTelemetry, and read it in Jaeger.
+2. Keep whole traces or none, with parent-based sampling.
+3. Write alerts on symptoms customers feel, with a `for:` that stops blips paging.
+4. Test the logs, metrics and traces themselves.
+
+## What a trace is
+<!-- bite: ae39f7e8-0d4b-49f5-9d51-b8bd3442dd9c -->
+
+**A trace is one request's whole journey, made of spans: pieces of work with a start, an end, a name and a parent. OpenTelemetry starts them for HTTP and gRPC automatically, carries the trace ID between programs, and sends them to Jaeger; the outbox hop is ours to carry by hand, saved with the event.**
+
+This is part 3 of 3. [[backend/frameworks/net-http/08-production/075-observability-1|Observability 1]] wrote the logs, [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2]] counted the numbers. This part follows one request.
+
+## Terms used in this lesson
+<!-- bite: 87721444-feab-40e4-a3c8-811ef335aa55 -->
+
+1. **Span**: This is one piece of work in a trace, with a start, an end, a name and a parent: "the API handled `POST /webhooks/paystack`", "notifications called `GetContact`".
+2. **Sampling**: This is keeping only some traces (say 10%), because keeping every one costs too much. **Parent-based** sampling means a service follows its caller's decision, so a trace is kept whole or not at all.
+3. **Symptom**: This is what customers feel (5xx rate, p95 latency, events stuck). A **cause** is what produced it (a down database, a full pool). Alert on symptoms; keep causes as tickets and dashboards.
+4. **Alertmanager**: This is Prometheus's companion: Prometheus decides when an alert fires, Alertmanager decides who hears about it, and stops the same alert arriving fifty times.
 
 ## Step 5: traces with OpenTelemetry
 <!-- bite: 348abab5-a39f-47ac-a0f8-f8754c56c899 -->
@@ -68,7 +98,7 @@ defer shutdownTracing(context.WithoutCancel(ctx))
 1. **The propagator** decides how trace IDs travel: `TraceContext` is the W3C `traceparent` header from step 2. Set it once, globally, and every instrumented library uses it.
 2. **The resource** says who's sending: `service.name` is how Jaeger groups spans by service.
 3. **The sampler.** `TraceIDRatioBased(0.1)` keeps 10% of traces; `1.0` keeps them all (development). `ParentBased` means "if the caller's trace was kept, keep mine too", so a trace is never kept in one service and dropped in the next. In production, 10% of Mama Put's traffic is plenty to see where time goes.
-4. **`WithBatcher`** sends spans in batches in the background, so tracing never slows a request down by waiting on Jaeger. The shutdown function sends the last batch: without it, the spans from the final seconds before a restart are lost. It gets `context.WithoutCancel` because `ctx` is already cancelled by the time it runs (lesson 15's trick).
+4. **`WithBatcher`** sends spans in batches in the background, so tracing never slows a request down by waiting on Jaeger. The shutdown function sends the last batch: without it, the spans from the final seconds before a restart are lost. It gets `context.WithoutCancel` because `ctx` is already cancelled by the time it runs ([[backend/frameworks/net-http/04-who-can-do-what/032-idempotency-1|Idempotency 1]]' trick).
 5. **No endpoint, no sending**, but spans and trace IDs still exist, so logs still carry `trace_id`. Tests and laptops don't need Jaeger running.
 
 ### HTTP in, HTTP out
@@ -79,7 +109,7 @@ Wrap the whole root handler in `run`:
 srv := &http.Server{
 	Addr:    getenv("ADDR"),
 	Handler: otelhttp.NewHandler(app.New(deps), "http.server"),
-	// ... lesson 1's timeouts
+	// ... [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|Your First net/http Server]]' timeouts
 }
 ```
 
@@ -91,7 +121,7 @@ trace.SpanFromContext(r.Context()).SetName(r.Method + " " + route)
 
 Now spans are named `GET /v2/menu/{id}`, the same as the metrics' labels.
 
-For calls out, give lesson 17's Paystack client a traced transport:
+For calls out, give [[backend/frameworks/net-http/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1]]' Paystack client a traced transport:
 
 ```go
 client := &http.Client{Timeout: 10 * time.Second, Transport: otelhttp.NewTransport(http.DefaultTransport)}
@@ -101,7 +131,7 @@ Every call to Paystack becomes a span, with its duration and status, inside what
 
 ### gRPC
 
-One option on each side, lesson 22's server and lesson 25's client:
+One option on each side, [[backend/frameworks/net-http/06-other-ways-to-talk/054-grpc-1|gRPC 1]]' server and [[backend/frameworks/net-http/06-other-ways-to-talk/055-grpc-2|gRPC 2]]' client:
 
 ```go
 grpc.NewServer(grpc.StatsHandler(otelgrpc.NewServerHandler()), /* interceptors as before */)
@@ -158,6 +188,13 @@ defer span.End()
 
 Now open Jaeger, pick the `api` service, and find Ada's payment. One trace, in order: the API receiving Paystack's webhook and settling, then (after a short gap while the event waited for the relay) notifications handling `order.paid`, calling `GetContact` (a span in notifications *and* its twin in the API), calling `GetDish`, and sending. The gap is the outbox's wait, measured. If the receipt never came, the trace stops where it went wrong, and the log lines with that `trace_id` say why.
 
+## Seeing one payment's trace
+<!-- bite: ef5cf781-0dc8-438e-99de-56292d5de169 -->
+
+![One payment trace: the webhook 48 ms (Postgres and Redis 12 ms of it), the relay 3 ms, then handling order.paid in notifications 412 ms, of which GetContact is 6 ms, GetDish 3 ms and the email provider 398 ms, the slow step](../../../images/nh-trace.svg)
+
+The email provider's 398 ms is the trace earning its keep: the logs say "receipt sent, eventually", the trace says which step ate the time, in which program.
+
 **Databases.** For a span per query, add `github.com/exaring/otelpgx` as pgx's tracer (`config.ConnConfig.Tracer = otelpgx.NewTracer()`). Useful when you're hunting a slow query; leave it off until then, because a span per query is a lot of spans.
 
 **Your own spans** for work worth seeing: `ctx, span := otel.Tracer("payments").Start(ctx, "settle")` and `defer span.End()`. On failure, `span.RecordError(err)` and `span.SetStatus(codes.Error, "...")`. Don't wrap every function; wrap the steps someone would ask about.
@@ -203,7 +240,7 @@ groups:
 
 The breaker opening, a retry, a dropped event: those are `WARN` logs and dashboard graphs, not alerts. If notifications' breaker is open for long, `EventsStuck` won't fire (the outbox is fine), but receipts are late; add a gentler alert, sent to a chat channel instead of a phone, for `mamaput_breaker_open == 1` for 10 minutes.
 
-Prometheus decides when an alert fires; a companion program, **Alertmanager**, decides who hears about it (email, chat, phone) and stops the same alert arriving fifty times. Lesson 29's server runs it beside Prometheus.
+Prometheus decides when an alert fires; a companion program, **Alertmanager**, decides who hears about it (email, chat, phone) and stops the same alert arriving fifty times. [[backend/frameworks/net-http/08-production/094-ci-and-deployment-2|CI and Deployment 2]]' server runs it beside Prometheus.
 
 ## Step 7: testing what you log and measure
 <!-- bite: b88b03d9-4152-47d3-8010-51ef237c0b25 -->
@@ -246,121 +283,137 @@ Four requests, three series, and no `/v2/menu/1` or `/wp-admin.php` in sight. Th
 3. **Traces**: `tracetest.NewInMemoryExporter()` from the OpenTelemetry SDK, with `sdktrace.WithSyncer(exp)` so spans arrive at once. Make a gRPC call through `bufconn` with both stats handlers and check the client's and server's spans share a trace ID; publish through the relay with a span in the context and check the message's `traceparent` header has that trace ID. (These ran while writing this lesson.)
 
 ## The Go in this lesson
-<!-- bite: 62c5d744-3a60-425c-ab3d-e869ef88531c -->
+<!-- bite: c7117a36-6095-4142-8ad8-b88998333f0d -->
 
-1. **Wrapping a `slog.Handler`**: Embed it and replace `Handle` (and `WithAttrs`, `WithGroup`) to add fields to every record.
-2. **`LogValue() slog.Value`**: The `slog.LogValuer` interface. A type with it decides how it's logged, so secrets can't leak by accident.
-3. **`*Context` logging, `log.InfoContext(ctx, ...)`**: Gives the handler the context, which is where the trace lives.
-4. **`r.Pattern`** (Go 1.23): The route pattern a `ServeMux` matched, set on the request it handled. Copies made with `r.WithContext` don't see it.
-5. **`promauto.With(reg)`**: Makes metrics already registered on your own registry. `CounterVec`, `HistogramVec` and `Gauge` are the shapes; `WithLabelValues` picks a series.
-6. **`NewGaugeFunc`**: A gauge whose value comes from your function each time Prometheus asks.
-7. **`promhttp.HandlerFor(reg, ...)`**: An `http.Handler` that serves a registry's metrics in Prometheus's text format.
-8. **`otel.SetTracerProvider` and `otel.SetTextMapPropagator`**: Set once in `run`; every instrumented library uses them.
-9. **`otelhttp.NewHandler`, `otelhttp.NewTransport`**: Spans for HTTP in and out, with the trace in the context and the `traceparent` header.
-10. **`grpc.StatsHandler(otelgrpc.NewServerHandler())`**: Spans for every gRPC call, on each side.
-11. **`propagation.MapCarrier` and `propagation.HeaderCarrier`**: Somewhere to write and read trace headers: a map for the outbox, `http.Header` (and so `nats.Header`) for messages.
-12. **A type conversion between same-shaped maps, `http.Header(msg.Headers())`**: Both are `map[string][]string`, so Go converts one to the other directly.
-13. **`testutil.GatherAndCompare`** and **`tracetest.NewInMemoryExporter`**: Check exactly which metrics and spans your code produced.
+1. **`otel.SetTracerProvider` and `otel.SetTextMapPropagator`**: set once in `run`; every instrumented library uses them.
+2. **`otelhttp.NewHandler`, `otelhttp.NewTransport`**: spans for HTTP in and out, with the trace in the context and the `traceparent` header.
+3. **`grpc.StatsHandler(otelgrpc.NewServerHandler())`**: spans for every gRPC call, on each side.
+4. **`propagation.MapCarrier` and `propagation.HeaderCarrier`**: somewhere to write and read trace headers: a map for the outbox, `http.Header` (and so `nats.Header`) for messages.
+5. **A type conversion between same-shaped maps, `http.Header(msg.Headers())`**: both are `map[string][]string`, so Go converts one to the other directly.
+6. **`tracetest.NewInMemoryExporter`**: collects spans in a test, so propagation can be checked without Jaeger.
 
 ## Your project so far
-<!-- bite: 6062e113-c3f0-4cf9-acf9-e6b93c598af7 -->
+<!-- bite: da97d0b0-d8c6-4aa0-a232-614dd1f2c323 -->
 
 ```text
 mama-put/
-├── go.mod                         ← client_golang, otel, otel/sdk, otlptracegrpc, otelhttp, otelgrpc
+├── go.mod                         ← otel, otel/sdk, otlptracegrpc, otelhttp, otelgrpc
 ├── deploy/
-│   ├── prometheus.yml             ← NEW: scrape api, worker and notifications every 15 s
+│   ├── prometheus.yml             ← from Observability 2, + rule_files for alerts
 │   └── alerts.yml                 ← NEW: errors, latency, events stuck, payment mismatch, no orders
 ├── migrations/
 │   └── 017_outbox_trace.sql       ← NEW: outbox.trace_parent
-├── cmd/
-│   ├── api/main.go                ← obs.NewLogger, SetupTracing, otelhttp.NewHandler, admin server with /metrics
-│   ├── worker/main.go             ← the same, on :9101
-│   └── notifications/main.go      ← the same, on :9102; otelgrpc client handler
 └── internal/
-    ├── obs/                       ← NEW: shared by every service
-    │   ├── logs.go                ← NewLogger: JSON, service and version, trace_id and span_id
-    │   ├── tracing.go             ← SetupTracing: propagator, resource, sampler, batcher, shutdown
-    │   ├── metrics.go             ← HTTPMetrics.Wrap at the mux, labelled by r.Pattern; renames the span
-    │   └── obs_test.go            ← trace fields in logs, route labels, gRPC and NATS propagation
-    ├── app/app.go                 ← HTTPMetrics.Wrap around each mux
+    ├── obs/
+    │   ├── logs.go · metrics.go   ← from Observability 1-2
+    │   └── tracing.go             ← NEW: SetupTracing: propagator, resource, sampler, batcher, shutdown
     ├── outbox/outbox.go           ← Add saves traceparent; the relay publishes it as a header
-    ├── orders/ · payments/        ← business counters; outbox age, pool and stream gauges
     ├── grpcapi/server.go          ← otelgrpc server handler
     └── notifications/
-        ├── consumer.go            ← a consumer span from the message's traceparent; events_handled_total
-        └── customers.go           ← Contact.LogValue hides the details
+        └── consumer.go            ← a consumer span from the message's traceparent
 ```
 
-## Common mistakes
-<!-- bite: 8dea43b3-6dd2-4322-b379-5fc31ff3ec7b -->
+Only the new and changed files are shown. Each `cmd/*/main.go` also gains its `SetupTracing` call, the `otelhttp.NewHandler` wrap, and the admin server from part 2.
 
-1. **Logging sentences.** Nobody can search them. Named fields, as JSON.
-2. **`log.Info` instead of `log.InfoContext`.** The line loses its trace ID.
-3. **Logging personal details or tokens.** Logs are read by many and kept long. IDs only; `LogValue` for anything sensitive.
-4. **A label from the raw path, a user ID or an email.** Cardinality explodes. Labels come from small fixed sets: route patterns, status codes, outcomes.
-5. **Metrics middleware outside the `r.WithContext` copies.** `r.Pattern` is empty. Wrap the mux itself.
-6. **Averages instead of percentiles.** The average hides the customers who waited 8 seconds.
-7. **`/metrics` on the public port.** It tells strangers a lot. A separate admin port.
-8. **No tracer shutdown.** The last spans before every restart are lost.
-9. **Losing the trace across the outbox.** Save `traceparent` with the event.
-10. **Sampling each service separately.** Half-kept traces are useless. `ParentBased`.
-11. **Alerts on causes, and too many of them.** People learn to ignore them. Alert on what customers feel, with `for:`.
-12. **No test for the logs and metrics.** They break silently, and you find out during the incident.
+## Common mistakes
+<!-- bite: bd5d2305-e529-43f7-af66-1b1f93cadd9c -->
+
+1. **No tracer shutdown.** The last spans before every restart are lost.
+2. **Losing the trace across the outbox.** Save `traceparent` with the event.
+3. **Sampling each service separately.** Half-kept traces are useless. `ParentBased`.
+4. **Alerts on causes, and too many of them.** People learn to ignore them. Alert on what customers feel, with `for:`.
+5. **No test for the traces.** Propagation breaks silently, and you find out during the incident.
+6. **Tracing on the public path with a global registry someone else overwrites.** Set the provider and propagator once, in `run`, in every service the same way.
 
 ## Check your understanding
-<!-- bite: 5f214173-9114-4779-a2ff-017db272c711 -->
+<!-- bite: 1573e275-9b14-4170-a9da-d793c8fe3d2b -->
 
-1. Ada never got her receipt. Walk through how you'd find out why, starting from the request ID on her payment screen.
-2. Why is `route="GET /v2/menu/{id}"` a good label, and `path="/v2/menu/7"` a dangerous one?
-3. A metrics middleware placed first in the chain reports every request as `unmatched`. Why, and where should it go?
-4. Why does the outbox save `traceparent`, when `otelhttp` and `otelgrpc` carry it automatically?
-5. Which single metric would tell you that receipts, partner webhooks and kitchen updates are all behind, and why does it catch so many different causes?
-6. Why `ParentBased(TraceIDRatioBased(0.1))`, and not just `TraceIDRatioBased(0.1)` in each service?
+Try each one before you open the answer.
 
-<details>
-<summary>Answers, after your attempt</summary>
+1. <!-- q: open id="9e24f26b" -->
+   Ada never got her receipt. Walk through how you'd find out why, starting from the request ID on her payment screen, using everything parts 1 to 3 built.
 
-1. Search the API's logs for the request ID; that line has the `trace_id`. Open the trace in Jaeger (or search all logs for the `trace_id`): it shows the webhook being settled, then whether notifications handled `order.paid`, whether `GetContact` and `GetDish` worked, and whether the send happened. Wherever the trace stops is where it went wrong, and the log lines with that `trace_id` from that service give the error. If there's no notifications part at all, check `mamaput_outbox_oldest_unpublished_seconds`: the event may still be waiting.
-2. A route pattern comes from a small, fixed set (one per route in the code), so it makes a handful of series. A raw path has a new value for every dish ID, order ID and bot's guess, so each becomes a new series stored forever, until Prometheus runs out of memory.
-3. The mux writes `r.Pattern` onto the request it was given, and the middleware below the first one made copies with `r.WithContext`, so the first middleware's request is never filled in. Put `Wrap` directly around the mux, inside the chain.
-4. Because the event leaves the request behind: it waits in a table and is published later by another program, the relay, where the original request's context no longer exists. Saving `traceparent` with the event lets the relay put it on the message, so notifications can continue the same trace.
-5. `mamaput_outbox_oldest_unpublished_seconds`. Every one of those depends on events leaving the outbox, so NATS being down, the relay being stuck or the worker not running all show up as one number climbing.
-6. With `ParentBased`, a service follows its caller's decision: if the trace was kept upstream, it's kept here too, so every trace is either whole or not kept at all. Sampling 10% separately in each service would keep a different 10% in each, leaving traces with missing pieces.
+   <details><summary>Answer</summary>
 
-</details>
+   Search the API's logs for the request ID; that line also has the `trace_id`. Open the trace in Jaeger (or search all logs for the `trace_id`): it shows the webhook being settled, then whether notifications handled `order.paid`, whether `GetContact` and `GetDish` worked, and whether the send happened. Wherever the trace stops is where it went wrong, and the log lines with that `trace_id` from that service give the error. If there is no notifications part at all, check `mamaput_outbox_oldest_unpublished_seconds`: the event may still be waiting in the outbox.
+
+   </details>
+
+2. <!-- q: open id="57ac3cba" -->
+   Why does the outbox save `traceparent`, when `otelhttp` and `otelgrpc` carry it automatically?
+
+   <details><summary>Answer</summary>
+
+   Because the event leaves the request behind: it waits in a table and is published later by another program, the relay, where the original request's context no longer exists. Saving `traceparent` with the event lets the relay put it on the message, so notifications can continue the same trace, gap and all.
+
+   </details>
+
+3. <!-- q: mcq id="43415bc4" -->
+   Why `ParentBased(TraceIDRatioBased(0.1))`, and not just `TraceIDRatioBased(0.1)` in each service?
+
+   - [ ] 0.1 is too low for a single service
+   - [x] With `ParentBased`, a service follows its caller's decision, so every trace is whole or not kept at all
+   - [ ] Sampling must never happen twice
+   - [ ] The ratio applies to spans, not traces
+
+   <details><summary>Answer</summary>
+
+   Sampling 10% separately in each service keeps a different 10% in each, leaving traces with missing pieces — the API's half of a payment and no notifications half. `ParentBased` makes the root's decision stick, so a kept trace is complete.
+
+   </details>
+
+4. <!-- q: open id="b76e0faa" -->
+   Which alert catches "receipts, partner webhooks and the kitchen are all behind", and why does one alert cover so many causes? When would you *not* want it paging at 3 a.m.?
+
+   <details><summary>Answer</summary>
+
+   `EventsStuck`: `mamaput_outbox_oldest_unpublished_seconds > 60` for 2 minutes. Everything customers feel next travels through the outbox, so NATS down, a stuck relay and a dead worker all arrive as one climbing number — a symptom, not three cause alerts. It pages only with its `for:` met; a blip under two minutes stays a graph, not a phone call. (Add the gentler chat-channel alert for a breaker open 10 minutes, which delays receipts without stalling the outbox.)
+
+   </details>
+
+5. <!-- q: mcq id="22ead0ee" -->
+   An alert stops firing one minute after the underlying problem ends, even though its long window still looks bad. Which part of the rule did that?
+
+   - [ ] The `for:` duration
+   - [x] The short-window half of the condition (`and ... rate5m > ...`), which must also hold
+   - [ ] Alertmanager's repeat interval
+   - [ ] The annotation
+
+   <details><summary>Answer</summary>
+
+   The short window. Each symptom alert checks a long window (real damage?) and a short one (still happening?); when the short one clears, the alert resolves at once instead of lingering for the long window's sake.
+
+   </details>
 
 ## Practice
-<!-- bite: 6e246705-06d6-4753-ab8e-e3dd2d644d29 -->
+<!-- bite: ddd6b0b1-ab3c-4460-a8a2-b7834709912f -->
 
-1. Write `internal/obs` and its tests: trace fields in logs (including through `logger.With`), the route-label test above, and gRPC propagation with `tracetest`.
-2. Add `LogValue` to `notifications.Contact` and `auth.User`, and a test that a logged user shows only the ID and role.
-3. Add the business counters and the gauges (outbox age, pool, kitchen streams, breakers), and look at each in Prometheus while you place and pay for orders.
-4. Save `traceparent` in the outbox, publish it as a header, continue it in notifications, and find one payment's whole trace in Jaeger, across three services.
-5. Load `deploy/alerts.yml` into Prometheus (`rule_files:` in `prometheus.yml`), stop the worker, and watch `EventsStuck` go from pending to firing on Prometheus's Alerts page.
-6. Make a small Prometheus dashboard (or Grafana, if you like) with the four golden signals for the API.
+1. Wire tracing into every service: `SetupTracing` in each `run`, `otelhttp.NewHandler`/`NewTransport`, the otelgrpc stats handlers, and the span rename after routing.
+2. Save `traceparent` in the outbox (`017_outbox_trace`), publish it as a header from the relay, and continue it in notifications. Find one payment's whole trace in Jaeger, across three services.
+3. Load `deploy/alerts.yml` into Prometheus, stop the worker, and watch `EventsStuck` go from pending to firing on Prometheus's Alerts page.
+4. Write the tests from step 7 for traces: a `bufconn` gRPC call sharing one trace ID, and a relay publish carrying the header.
 
-**Done when** every log line is JSON with `service`, `version` and, inside a request or event, `trace_id`; no log line contains an email address, phone number or token; `/metrics` on the admin port shows `http_requests_total` labelled by route pattern; one payment shows as a single trace across the API and notifications in Jaeger; stopping the worker makes `EventsStuck` fire; and `make test` passes.
+**Done when** one payment shows as a single trace across the API and notifications in Jaeger, with the outbox wait visible as a gap; stopping the worker makes `EventsStuck` fire; and the trace tests pass in `make test`.
 
 ## Before moving on
-<!-- bite: 86d18a73-159f-4ee9-a60a-f94833bed8d9 -->
+<!-- bite: 8d698674-a290-4c56-b71f-f2b9befbcba0 -->
 
 Mama Put can see itself now. Every service writes the same JSON lines with the same trace ID; Prometheus counts and times what matters, with labels that stay small; a trace follows Ada's payment from Paystack's webhook through the outbox and NATS into notifications and back to the API; and five alerts say "act now" only when customers would notice.
 
-All of it, so far, runs on your laptop as separate `go run` commands and `docker run`s, with settings scattered across environment variables you have to remember. Production needs it packaged and predictable: settings checked when a program starts, health checks a machine can ask, programs that stop politely, small images, and the whole system started with one command. That's the next lesson.
+All of it, so far, was found after customers felt it. At 12:41 the p95 alert fires: the traces show the menu handler taking 2 ms and the request taking 2 seconds. Where did the other time go, and why is one route making every route slow?
+
+**Next:** [[backend/frameworks/net-http/08-production/078-profiling|Profiling: Where Lunchtime's Time Goes]]. CPU and heap profiles with `runtime/pprof`, flame graphs, and the goroutine nobody missed.
 
 ## Related
-<!-- bite: a29019c8-29cf-4159-bff4-843a7a7eb677 -->
+<!-- bite: 34636879-d775-41b9-b9fa-1722cbda9c45 -->
 
-- [[backend/frameworks/net-http/08-production/085-production-config-and-docker-1|Next: Production Config and Docker]]
-- [[backend/frameworks/express/08-production/074-observability-1|The same lesson in Express]] — pino, prom-client and the Node OpenTelemetry SDK
-- [[backend/frameworks/net-http/02-the-core-backend/004-middleware|Middleware]] — the first logger and the status recorder
-- [[backend/frameworks/net-http/02-the-core-backend/009-errors-1|Errors and Structured Responses]] — request IDs in the context
-- [[backend/frameworks/net-http/07-more-than-one-service/061-splitting-out-a-microservice-1|Splitting Out a Microservice]] — the outbox the trace now passes through
+- [[backend/frameworks/net-http/08-production/076-observability-2|Previous: Observability 2]]
+- [[backend/frameworks/express/08-production/076-observability-3|The same lesson in Express]] — the Node OpenTelemetry SDK and `x-request-id` across Redis Streams
+- [[backend/frameworks/net-http/07-more-than-one-service/062-splitting-out-a-microservice-2|Splitting Out a Microservice 2]] — the outbox the trace now passes through
 
 ## About this lesson
 <!-- bite: c276e078-cbdf-43ba-8ce7-82232a0a9072 -->
 
-**Level:** Advanced. Lesson 27 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later (`r.Pattern` needs 1.23), Prometheus's `client_golang`, and OpenTelemetry for Go with the `otelhttp` and `otelgrpc` instrumentation. Covers logs, metrics and traces and what each answers, a shared JSON `slog` logger with trace IDs through a wrapped handler, request IDs and trace IDs together, what never to log and `LogValue` for types that hide their own secrets, the four golden signals and business metrics, route labels from `r.Pattern` and why the middleware must wrap the mux, cardinality, gauges computed at scrape time, the Go and process collectors, an admin port for `/metrics`, PromQL basics, OpenTelemetry setup with a propagator, resource, parent-based sampling and a batching OTLP exporter, tracing HTTP in and out, gRPC with stats handlers, carrying the trace through the outbox and NATS headers, alerts on symptoms with Alertmanager, and testing logs, metrics and traces.
-
-Split from the old lesson *Observability* on 2026-12-10 into 3 parts, without re-checking the content; this is part 3. Earlier parts: [[backend/frameworks/net-http/08-production/075-observability-1|Observability 1: Logs You Can Search]], [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2: Metrics]].
+- **Not run yet:** brought to the standard on 2026-12-12, code unchanged; not re-run. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
+- **Level:** Advanced. Lesson 77, part 3 of 3 on observability, in [[backend/frameworks/net-http/index|net/http]]. Covers OpenTelemetry setup with a propagator, resource, parent-based sampling and a batching OTLP exporter, tracing HTTP in and out, gRPC with stats handlers, carrying the trace through the outbox and NATS headers, alerts on symptoms with Alertmanager, and testing traces. Written for Go 1.24 or later, OpenTelemetry for Go with the `otelhttp` and `otelgrpc` instrumentation.
+- **History:** part 3 of the old lesson *Observability*, split on 2026-12-10; brought to the standard on 2026-12-12, its Go list, mistakes and quiz trimmed to this part. Parts 1 and 2: [[backend/frameworks/net-http/08-production/075-observability-1|Observability 1: Logs You Can Search]] and [[backend/frameworks/net-http/08-production/076-observability-2|Observability 2: Metrics]].
