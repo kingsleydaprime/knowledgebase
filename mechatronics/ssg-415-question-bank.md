@@ -117,7 +117,7 @@ These two papers ask the same questions on the same topics, Questions 2 to 5 inc
 
 ### Question 4: a one-link robot arm
 
-- A one-link arm obeys $\tau = \tfrac{1}{3}ma^2\ddot\theta + \tfrac{1}{2}mga\sin\theta$. Linearise it about $\theta = 0$, write it in state-space form with $x_1 = \theta$ and $x_2 = \dot\theta$, and find $\Theta(s)/\tau(s)$. → [[mechatronics/35-robot-dynamics|35 — Robot Dynamics: Newton–Euler and Lagrangian]], [[control-theory/03-modelling-1|Control Theory 03 — Modelling 1]] and [[control-theory/33-state-space-1|Control Theory 33 — State Space 1]]
+- A one-link arm obeys $\tau = \tfrac{1}{3}ma^2\ddot\theta + \tfrac{1}{2}mga\sin\theta$. Linearise it about $\theta = 0$, write it in state-space form with $x_1 = \theta$ and $x_2 = \dot\theta$, and find $\Theta(s)/\tau(s)$. → [[mechatronics/35-robot-dynamics|35 — Robot Dynamics: Newton–Euler and Lagrangian]], [[control-theory/03-modelling-1|Control Theory 03 — Modelling 1]] and [[control-theory/55-state-space-1|Control Theory 55 — State Space 1]]
 
   <details><summary>Check</summary>
 
@@ -131,7 +131,7 @@ These two papers ask the same questions on the same topics, Questions 2 to 5 inc
 
   <details><summary>Check</summary>
 
-  $F = \bar A\bar B + \bar A\bar D + AD + \bar B\bar C$ (four terms, eight literals; no three terms can cover it).
+  $F = \bar A\bar B + \bar A\bar D + AD + \bar B\bar C$ (four terms, eight literals; no three terms can cover it). $\bar BD$ can take the place of $\bar A\bar B$, which is just as small: $F = AD + \bar BD + \bar B\bar C + \bar A\bar D$.
 
   </details>
 
@@ -139,8 +139,8 @@ These two papers ask the same questions on the same topics, Questions 2 to 5 inc
 
 ## Quizzes and the tutorial
 
-- **Quiz 1.** Reduce five block diagrams, built from forward blocks $G_1$ to $G_4$ and feedback blocks $H_1$ and $H_2$, to $C/R$. → [[mechatronics/17-block-diagram-reduction|17 — Block Diagram Reduction]]
-- **Quiz 2.** For ten translational and rotational systems, draw the free-body diagram and the mechanical network, write the differential equations, draw the force–voltage and force–current analogous circuits, and find $X_1/F$ or $\theta_1/T$. → [[mechatronics/14-translational-systems|14 — Translational Systems: Free-Body Diagrams and Networks]], [[mechatronics/15-transfer-functions|15 — Transfer Functions]], [[mechatronics/16-rotational-systems|16]] and [[mechatronics/18-electrical-systems-and-analogies|18]]
+- **Quiz 1.** Reduce five block diagrams, built from forward blocks $G_1$ to $G_4$ and feedback blocks $H_1$ and $H_2$, to $C/R$. The diagrams are drawn, and the quiz worked, in lesson 17. → [[mechatronics/17-block-diagram-reduction|17 — Block Diagram Reduction]]
+- **Quiz 2.** For ten translational and rotational systems, draw the free-body diagram and the mechanical network, write the differential equations, draw the force–voltage and force–current analogous circuits, and find $X_1/F$ or $\theta_1/T$. The systems are drawn and worked in lessons 14 to 19. → [[mechatronics/14-translational-systems|14 — Translational Systems: Free-Body Diagrams and Networks]], [[mechatronics/15-transfer-functions|15 — Transfer Functions]], [[mechatronics/16-rotational-systems|16]], [[mechatronics/18-electrical-systems-and-analogies|18]] and [[mechatronics/19-two-mass-coupled-systems|19]]
 - **Tutorial.** Minimise $F = \sum m(0, 1, 2, 5, 7, 8, 10, 13, 15)$. → [[mechatronics/20-karnaugh-maps|20]]
 
   <details><summary>Check</summary>

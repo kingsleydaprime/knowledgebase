@@ -85,6 +85,8 @@ def kmaps():
     n_ = lambda x: 1 - x
     kmap({1, 3, 4, 6, 8, 9, 11, 13, 15}, {0, 2, 14},
          lambda A, B, C, D: (n_(A) and n_(B)) or (n_(A) and n_(D)) or (A and D) or (n_(B) and n_(C)))
+    kmap({1, 3, 4, 6, 8, 9, 11, 13, 15}, {0, 2, 14},
+         lambda A, B, C, D: (A and D) or (n_(B) and D) or (n_(B) and n_(C)) or (n_(A) and n_(D)))
     # no three product terms cover it, so four is the minimum
     terms = []
     for lits in itertools.product((0, 1, None), repeat=4):
