@@ -136,6 +136,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/25-sensitivity-analysis#Advantages and limits|Advantages and limits]]
 17. **[[engineering-economics/41-software-for-engineering-economics|Software for engineering economic analysis]]**
 
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/ecn-451-mock-exam-1|Mock Exam 1: the real 2025/2026 paper (set as GEG 501)]]
+- [[engineering-economics/geg-501-question-bank|The GEG 501 question bank: the 2025/2026 and 2017/2018 papers and the practice booklet]]
+- [[old-unilag-systems-engineering/500l/ecn-451-mock-exam-2|Mock Exam 2]]
+- [[old-unilag-systems-engineering/500l/ecn-451-mock-exam-3|Mock Exam 3]]
+
 ## About this page
 
 The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The programme document gives this course no outline, so its topics are the usual ones for a course of this name. A topic whose lesson isn't written yet opens its Coming soon page. A topic marked *coming soon* gets its parts listed once its lesson is written.

@@ -57,12 +57,10 @@ Start at section 01 and go in order. Each section uses only what came before it,
 
 ## Test yourself
 
-- [[machine-learning/mock-exam-1|Mock Exam 1: SSG 535, 2025/2026]]: the real exam, solved. Six questions, answer any four, 2 hours.
-- [[machine-learning/mock-exam-2|Mock Exam 2]]: a second paper in the same format, with new questions: the Gini Index, naive Bayes, KNN with scaling, three-class metrics and ROC, K-means, and cross-validation.
-- [[machine-learning/mock-exam-3|Mock Exam 3]]: a third paper in the same format, on the topics the first two left out: Bayesian networks, pattern recognition, parametric and non-parametric classifiers, kernels and SVMs, LVQ and PCA, ILP and logistic regression.
-- [[machine-learning/mock-exam-4|Mock Exam 4]]: the last paper, mixing the whole course, with section 11 too: information gain and ensembles, regression metrics and log loss, a SOM step, rational decision making, the kinds of learning, RL and recommenders.
 - [[machine-learning/question-bank|Machine Learning Question Bank]]: extra practice for every section, including every SSG 535 practice and exam question, with worked solutions. No timer, no points.
 - Checkpoints after sections 04, 05 and 08 (the ones ending nearest 25%, 50% and 75% of the lessons) come as those sections are rebuilt.
+
+The 4 mock exams in the real exam's format are on the course page, [[old-unilag-systems-engineering/500l/ssg-535-introduction-to-machine-learning|SSG 535 Introduction to Machine Learning]], because they follow that course's paper.
 
 ## Where the content comes from
 

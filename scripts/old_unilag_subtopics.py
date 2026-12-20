@@ -24,7 +24,7 @@ DT = "machine-learning/06-classical-ml/"
 EV = "machine-learning/05-model-evaluation/"
 MLB = "machine-learning/question-bank#"
 AIB = "artificial-intelligence/question-bank#"
-AM1 = "artificial-intelligence/mock-exam-1#"
+AM1 = "old-unilag-systems-engineering/500l/ssg-518-mock-exam-1#"
 T26 = " (SSG 518 class test, 2026)"
 AIS = "artificial-intelligence/02-uninformed-search/"
 AIH = "artificial-intelligence/03-heuristic-search/"
@@ -273,14 +273,14 @@ SUBTOPICS = {
 
 PAPERS = {
   "SSG 535": [
-    ("Mock Exam 1: the real SSG 535 2025/26 paper", "machine-learning/mock-exam-1"),
+    ("Mock Exam 1: the real SSG 535 2025/26 paper", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-1"),
     ("The SSG 535 past paper (year unknown): 30 multiple-choice questions and Section B", MLB + "SSG 535 past paper (year unknown)"),
-    ("Mock Exam 2", "machine-learning/mock-exam-2"), ("Mock Exam 3", "machine-learning/mock-exam-3"), ("Mock Exam 4", "machine-learning/mock-exam-4"),
+    ("Mock Exam 2", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-2"), ("Mock Exam 3", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-3"), ("Mock Exam 4", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-4"),
   ],
   "SSG 518": [
-    ("Mock Exam 1: the real SSG 518 2025/26 paper", "artificial-intelligence/mock-exam-1"),
+    ("Mock Exam 1: the real SSG 518 2025/26 paper", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-1"),
     ("The 2026 SSG 518 class test", AIB + "SSG 518 class test (2026)"),
-    ("Mock Exam 2", "artificial-intelligence/mock-exam-2"), ("Mock Exam 3", "artificial-intelligence/mock-exam-3"), ("Mock Exam 4", "artificial-intelligence/mock-exam-4"),
+    ("Mock Exam 2", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-2"), ("Mock Exam 3", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-3"), ("Mock Exam 4", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-4"),
   ],
 }
 
@@ -292,7 +292,7 @@ def S(name, target, what, asked=False):
 
 CG = "computer-graphics/"
 CGB = "computer-graphics/question-bank#"
-CGM = "computer-graphics/mock-exam-1#"
+CGM = "old-unilag-systems-engineering/500l/ssg-511-mock-exam-1#"
 ED = "engineering-design-and-prototyping/"
 CM = "continuum-mechanics/"
 
@@ -494,9 +494,9 @@ SUBTOPICS.update({
 
 PAPERS.update({
   "SSG 511": [
-    ("Mock Exam 1: the real SSG 511 2025/26 paper", "computer-graphics/mock-exam-1"),
+    ("Mock Exam 1: the real SSG 511 2025/26 paper", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-1"),
     ("The SSG 511 question bank: exam, assignments and supplementary questions", "computer-graphics/37-ssg-511-question-bank"),
-    ("Mock Exam 2", "computer-graphics/mock-exam-2"), ("Mock Exam 3", "computer-graphics/mock-exam-3"),
+    ("Mock Exam 2", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-2"), ("Mock Exam 3", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-3"),
     ("Checkpoint 1: screens and lines", "computer-graphics/checkpoint-1"),
     ("Checkpoint 2: circles, clipping, vectors and transformations", "computer-graphics/checkpoint-2"),
     ("Checkpoint 3: curves and visible surfaces", "computer-graphics/checkpoint-3"),
@@ -1098,4 +1098,27 @@ SUBTOPICS.update({
     "The gamma distribution": dict(subs=_dist[::2]),
     "Reliability models": dict(subs=_rel[3:]),
   },
+})
+
+
+# ---------------- course mocks moved into the guide (2026-12-20) ----------------
+# Exam-format mocks belong to the course they copy; subject mocks test the subject.
+_G = "old-unilag-systems-engineering/500l/"
+PAPERS.update({
+  "SSG 513": [
+    ("Mock Exam 1: the real SSG 513 2024/25 paper", _G + "ssg-513-mock-exam-1"),
+    ("The SSG 513 question bank: the 2019/20 to 2024/25 papers and practice questions", "planning-and-scheduling/ssg-513-question-bank"),
+    ("Mock Exam 2", _G + "ssg-513-mock-exam-2"), ("Mock Exam 3", _G + "ssg-513-mock-exam-3"),
+  ],
+  "SSG 517": [
+    ("Mock Exam 1: the 2025/26 SSG 517 paper format", _G + "ssg-517-mock-exam-1"),
+    ("The SSG 418 and SSG 517 question bank", "systems-simulation/ssg-517-question-bank"),
+    ("Mock Exam 2: queues, GPSS and random numbers", _G + "ssg-517-mock-exam-2"),
+    ("Mock Exam 3: output, data and continuous systems", _G + "ssg-517-mock-exam-3"),
+  ],
+  "ECN 451": [
+    ("Mock Exam 1: the real 2025/2026 paper (set as GEG 501)", _G + "ecn-451-mock-exam-1"),
+    ("The GEG 501 question bank: the 2025/2026 and 2017/2018 papers and the practice booklet", "engineering-economics/geg-501-question-bank"),
+    ("Mock Exam 2", _G + "ecn-451-mock-exam-2"), ("Mock Exam 3", _G + "ecn-451-mock-exam-3"),
+  ],
 })

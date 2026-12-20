@@ -493,9 +493,9 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[computer-graphics/09-circle-drawing\|computer-graphics/09-circle-drawing]] | Python | — |
 | other | [[computer-graphics/16-clipping-2\|computer-graphics/16-clipping-2]] | Python | — |
 | other | [[computer-graphics/22-curves-4\|computer-graphics/22-curves-4]] | Python | — |
-| other | [[computer-graphics/mock-exam-1\|computer-graphics/mock-exam-1]] | Python | — |
-| other | [[computer-graphics/mock-exam-2\|computer-graphics/mock-exam-2]] | Python | — |
-| other | [[computer-graphics/mock-exam-3\|computer-graphics/mock-exam-3]] | Python | — |
+| other | [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-1\|old-unilag-systems-engineering/500l/ssg-511-mock-exam-1]] | Python | — |
+| other | [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-2\|old-unilag-systems-engineering/500l/ssg-511-mock-exam-2]] | Python | — |
+| other | [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-3\|old-unilag-systems-engineering/500l/ssg-511-mock-exam-3]] | Python | — |
 | other | [[concepts/01-best-practices/08-data-migrations\|concepts/01-best-practices/08-data-migrations]] | TS/JS | — |
 | other | [[control-theory/22-pid-control-2\|control-theory/22-pid-control-2]] | Python | — |
 | other | [[cybersecurity/01-fundamentals/04-security-principles\|cybersecurity/01-fundamentals/04-security-principles]] | Python | — |

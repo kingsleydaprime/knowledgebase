@@ -72,7 +72,7 @@ Stop at $(8, 8)$ because $x = y$.
 
 **The plot (1 mark).**
 
-![The first octant of the midpoint circle with radius 11 about the origin, from (0,11) to (8,8): the pixels in blue, each showing the p that chose it; y drops on the pixels outlined in orange](images/paper-m3-circle-r11.svg)
+![The first octant of the midpoint circle with radius 11 about the origin, from (0,11) to (8,8): the pixels in blue, each showing the p that chose it; y drops on the pixels outlined in orange](../../computer-graphics/images/paper-m3-circle-r11.svg)
 
 **The eight from $(7, 8)$ (1 mark).** $(\pm7, \pm8)$ and $(\pm8, \pm7)$, each plus $(3, 4)$: $(10,12), (11,11), (-4,12), (-5,11), (10,-4), (11,-3), (-4,-4), (-5,-3)$.
 
@@ -143,7 +143,7 @@ For the cubic Bézier curve with control points $P_0 = (0,0)$, $P_1 = (1,4)$, $P
 
 **The sketch (2 marks).**
 
-![The cubic with control points P0(0,0), P1(1,4), P2(5,4), P3(6,0): it rises from P0 towards P1, is level at its top B(1/2) = (3, 3), and comes down into P3 from P2; B(1/4) = (1.22, 2.25) is marked](images/paper-m3-q1c-curve.svg)
+![The cubic with control points P0(0,0), P1(1,4), P2(5,4), P3(6,0): it rises from P0 towards P1, is level at its top B(1/2) = (3, 3), and comes down into P3 from P2; B(1/4) = (1.22, 2.25) is marked](../../computer-graphics/images/paper-m3-q1c-curve.svg)
 
 **What to check in your drawing:**
 
@@ -195,7 +195,7 @@ $[x\ y\ 1]M = (8 - 2y,\ x)$.
 - $B' = (8 - 4,\ 4) = (4, 4)$
 - $C' = (8 - 6,\ 2) = (2, 2)$
 
-![The triangle A(2,2), B(4,2), C(2,3), dashed grey, and its image in green after a 90 degree anticlockwise turn about (2,2) and then doubling x: A'(4,2), B'(4,4), C'(2,2)](images/paper-m3-q2-composite.svg)
+![The triangle A(2,2), B(4,2), C(2,3), dashed grey, and its image in green after a 90 degree anticlockwise turn about (2,2) and then doubling x: A'(4,2), B'(4,4), C'(2,2)](../../computer-graphics/images/paper-m3-q2-composite.svg)
 
 **What to check in your drawing:**
 
@@ -310,7 +310,7 @@ The window runs from $(10, 10)$ to $(50, 40)$. Use Cohen–Sutherland on the thr
 
 $L_2$ is kept whole, from $(20, 15)$ to $(45, 35)$; $L_3$ isn't drawn.
 
-![The window from (10,10) to (50,40) and three lines: L1 from (0,20) to (30,50) keeps (10,30) to (20,40); L2 is inside and kept whole; L3 lies right of the window and is rejected](images/paper-m3-q5-clipping.svg)
+![The window from (10,10) to (50,40) and three lines: L1 from (0,20) to (30,50) keeps (10,30) to (20,40); L2 is inside and kept whole; L3 lies right of the window and is rejected](../../computer-graphics/images/paper-m3-q5-clipping.svg)
 
 **Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
 

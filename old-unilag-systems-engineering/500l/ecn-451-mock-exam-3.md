@@ -5,7 +5,7 @@ minutes: 120
 choose: 3
 ---
 
-# Engineering Economics Mock Exam 3
+# ECN 451 Mock Exam 3
 
 A full 2-hour paper in the genuine GEG 501 format (Question 1 compulsory, then any two others), with fresh numbers throughout and a wider spread across the subject than Mocks 1–2. Sit it closed-book, on paper, in one go.
 
@@ -251,7 +251,7 @@ On one axes, sketch demand $Q_d = 120 - 3P$ and supply $Q_s = 30 + 2P$, and mark
 
 <details><summary>Solution</summary>
 
-![Equilibrium sketch answer for demand Qd equals 120 minus 3P and supply Qs equals 30 plus 2P: the curves cross at price 18 and quantity 66](images/ee-mock3-equilibrium.svg)
+![Equilibrium sketch answer for demand Qd equals 120 minus 3P and supply Qs equals 30 plus 2P: the curves cross at price 18 and quantity 66](../../engineering-economics/images/ee-mock3-equilibrium.svg)
 
 What to check in your drawing:
 

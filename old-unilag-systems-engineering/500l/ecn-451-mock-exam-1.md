@@ -5,7 +5,7 @@ minutes: 120
 choose: 3
 ---
 
-# Engineering Economics Mock Exam 1: The 2025/2026 Paper
+# ECN 451 Mock Exam 1: The 2025/2026 GEG 501 Paper
 
 This is the real 2025/2026 first-semester ECO 471 / GEG 501 (Engineering Economics) exam, set out as a timed paper with worked answers. Sit it like the real thing: closed book, on paper, with a calculator, in one go.
 

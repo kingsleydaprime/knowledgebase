@@ -46,7 +46,7 @@ Draw the run of part (a) on a timeline from $0$ to $13$, one row per customer, s
 
 <details><summary>Solution</summary>
 
-![A timeline for mock 2 from minute 0 to 13: customer 1 is served 0 to 4, customer 2 waits 2 to 4 and is served 4 to 7, customer 3 waits 5 to 7 and is served 7 to 9, and customer 4 is served 11 to 13 with no wait.](images/ss-m2-timeline.svg)
+![A timeline for mock 2 from minute 0 to 13: customer 1 is served 0 to 4, customer 2 waits 2 to 4 and is served 4 to 7, customer 3 waits 5 to 7 and is served 7 to 9, and customer 4 is served 11 to 13 with no wait.](../../systems-simulation/images/ss-m2-timeline.svg)
 
 What to check:
 - customer 1 served $0$–$4$ with no wait;
@@ -108,7 +108,7 @@ Draw the block diagram for this telephone model: `GENERATE 1.667,1`; `GATE SNF S
 
 <details><summary>Solution</summary>
 
-![Mock 2 telephone block diagram: GENERATE flows to a GATE checking the two-line storage; a free line goes through ENTER, ADVANCE 3,1, LEAVE, TABULATE and TERMINATE, while both lines busy sends the caller to Occupied for the redial wait and back through TRANSFER to the GATE.](images/ss-m2-gpss.svg)
+![Mock 2 telephone block diagram: GENERATE flows to a GATE checking the two-line storage; a free line goes through ENTER, ADVANCE 3,1, LEAVE, TABULATE and TERMINATE, while both lines busy sends the caller to Occupied for the redial wait and back through TRANSFER to the GATE.](../../systems-simulation/images/ss-m2-gpss.svg)
 
 What to check:
 - GATE as the decision diamond, with the yes path ENTER → ADVANCE → LEAVE → TABULATE → TERMINATE;

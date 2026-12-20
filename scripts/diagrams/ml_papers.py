@@ -6,7 +6,7 @@ Mock Exam 1 is the real 2025/2026 SSG 535 paper. Its worked solutions already li
 machine-learning/question-bank.md; this script recomputes every number in them
 (entropy and gains for Question 1, the error metrics for Question 2, the confusion-matrix
 metrics for Question 3), asserts that the bank shows those numbers, and then writes
-machine-learning/mock-exam-1.md from the bank, so the paper and the bank can never
+old-unilag-systems-engineering/500l/ssg-535-mock-exam-1.md from the bank, so the paper and the bank can never
 disagree. Edit the bank, not the mock; then rerun this.
 """
 import math
@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import INK, FONT, save_dot  # noqa: E402
 
 BANK = 'machine-learning/question-bank.md'
-MOCK1 = 'machine-learning/mock-exam-1.md'
+MOCK1 = 'old-unilag-systems-engineering/500l/ssg-535-mock-exam-1.md'
 MOCK1_ID = 'da7567a1-7336-4352-88c5-7eff51d95aaa'   # never change: attempts are stored against it
 
 
@@ -181,8 +181,8 @@ def build_mock1(expected_numbers):
         assert num in past, f'{num} is not in the bank solutions'
     assert [q[0] for q in qs] == [1, 2, 3, 4, 5, 6]
     out = ['---', f'id: {MOCK1_ID}', 'kind: exam', 'minutes: 120', 'choose: 4', '---', '',
-           '# Machine Learning Mock Exam 1: SSG 535, 2025/2026', '',
-           'The real SSG 535 (Introduction to Machine Learning) first-semester exam for 2025/2026, solved. '
+           '# SSG 535 Mock Exam 1: The 2025/26 Paper', '',
+           '**Mock exam 1 is the real SSG 535 (Introduction to Machine Learning) first-semester exam for 2025/2026, solved.**', '',
            'Take it when you have finished the classic models and model evaluation (sections 05 and 06), '
            'or as a final rehearsal before the exam.', '',
            '**Instructions:** there are **6 questions**. Answer **any 4**. Each question carries 15 marks, so the paper '
@@ -214,7 +214,7 @@ def build_mock1(expected_numbers):
 
 # ======================================================================
 # MOCK EXAM 2 (new questions, SSG 535 format). Every number in
-# machine-learning/mock-exam-2.md is asserted here.
+# old-unilag-systems-engineering/500l/ssg-535-mock-exam-2.md is asserted here.
 # ======================================================================
 
 def mock2():
@@ -363,7 +363,7 @@ def mock2():
 
 
 # ======================================================================
-# MOCK EXAM 3. Every number in machine-learning/mock-exam-3.md is asserted here.
+# MOCK EXAM 3. Every number in old-unilag-systems-engineering/500l/ssg-535-mock-exam-3.md is asserted here.
 # ======================================================================
 
 def mock3():
@@ -467,7 +467,7 @@ def mock3():
 
 
 # ======================================================================
-# MOCK EXAM 4. Every number in machine-learning/mock-exam-4.md is asserted here.
+# MOCK EXAM 4. Every number in old-unilag-systems-engineering/500l/ssg-535-mock-exam-4.md is asserted here.
 # ======================================================================
 
 def mock4():

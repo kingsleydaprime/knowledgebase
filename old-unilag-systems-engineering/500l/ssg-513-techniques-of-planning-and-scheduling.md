@@ -288,11 +288,10 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[planning-and-scheduling/ssg-513-question-bank#2019/20 paper|2019/20 paper]]
-- [[planning-and-scheduling/ssg-513-question-bank#2020/21 marking scheme|2020/21 marking scheme]]
-- [[planning-and-scheduling/ssg-513-question-bank#2023/24 paper|2023/24 paper]]
-- [[planning-and-scheduling/ssg-513-question-bank#2024/25 paper|2024/25 paper]]
-- [[planning-and-scheduling/ssg-513-question-bank#Class exercises and assignments|Class exercises and assignments]]
+- [[old-unilag-systems-engineering/500l/ssg-513-mock-exam-1|Mock Exam 1: the real SSG 513 2024/25 paper]]
+- [[planning-and-scheduling/ssg-513-question-bank|The SSG 513 question bank: the 2019/20 to 2024/25 papers and practice questions]]
+- [[old-unilag-systems-engineering/500l/ssg-513-mock-exam-2|Mock Exam 2]]
+- [[old-unilag-systems-engineering/500l/ssg-513-mock-exam-3|Mock Exam 3]]
 
 ## About this page
 

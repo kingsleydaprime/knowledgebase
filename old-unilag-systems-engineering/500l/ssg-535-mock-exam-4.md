@@ -5,7 +5,7 @@ minutes: 120
 choose: 4
 ---
 
-# Machine Learning Mock Exam 4
+# SSG 535 Mock Exam 4
 
 **Mock exam 4 is the fourth and last full practice paper in the format of the real SSG 535 exam, with new questions.**
 
@@ -81,7 +81,7 @@ Distance wins, and both its branches are pure, so the tree is finished.
 
 **Step 5: the tree (1 mark).**
 
-![The Saturday class tree built with information gain: Exam soon at the root; Yes gives Yes; No goes to Distance (Near gives Yes, Far gives No). Weather is never used.](images/paper-ml-m4-saturday-tree.svg)
+![The Saturday class tree built with information gain: Exam soon at the root; Yes gives Yes; No goes to Distance (Near gives Yes, Far gives No). Weather is never used.](../../machine-learning/images/paper-ml-m4-saturday-tree.svg)
 
 As rules: **if an exam is soon, the student attends; if not, they attend only if they live near.** Weather isn't used.
 

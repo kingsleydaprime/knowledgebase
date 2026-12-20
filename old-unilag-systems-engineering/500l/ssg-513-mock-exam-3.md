@@ -70,7 +70,7 @@ Sketch total cost against duration for the project in part (a) from 9 days down 
 
 <details><summary>Solution</summary>
 
-![Total cost in thousands of naira against duration for a three-activity chain: 7.2 at 9 days falling to an optimum of 6.9 at 7 days then rising to 7.3 at full crash on day 5](images/ps-mock3-crash.svg)
+![Total cost in thousands of naira against duration for a three-activity chain: 7.2 at 9 days falling to an optimum of 6.9 at 7 days then rising to 7.3 at full crash on day 5](../../planning-and-scheduling/images/ps-mock3-crash.svg)
 
 **What to check:**
 - points plotted at each duration $9, 8, 7, 6, 5$ with totals $7.2, 7.0, 6.9, 7.1, 7.3$ (thousands);

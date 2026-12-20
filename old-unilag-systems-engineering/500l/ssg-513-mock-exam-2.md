@@ -114,7 +114,7 @@ Draw the AOA diagram, with every event's earliest and latest time, for activitie
 
 <details><summary>Solution</summary>
 
-![An arrow network sketch answer: 1-2 runs 3 days, 1-3 runs 5, a dummy runs 2 to 3, 2-4 runs 4, 3-4 runs 2 and 4-5 runs 3; event times are 0 and 0, 3 and 3, 5 and 5, 7 and 7, and 10 and 10; every arrow except the dummy is critical in orange](images/ps-mock2-aoa.svg)
+![An arrow network sketch answer: 1-2 runs 3 days, 1-3 runs 5, a dummy runs 2 to 3, 2-4 runs 4, 3-4 runs 2 and 4-5 runs 3; event times are 0 and 0, 3 and 3, 5 and 5, 7 and 7, and 10 and 10; every arrow except the dummy is critical in orange](../../planning-and-scheduling/images/ps-mock2-aoa.svg)
 
 What to check:
 - event $3$ at $\max(5,\ 3 + 0) = 5$ — the dummy carries day $3$ in but does not set the event;
@@ -152,7 +152,7 @@ Sketch the PERT duration curve for an activity with a = 3, m = 5 and b = 7 days,
 
 <details><summary>Solution</summary>
 
-![A symmetric beta curve on a time axis from 2 to 8 days: it starts at a = 3, peaks above m = 5, and ends at b = 7, with the expected time t_e = 5 marked by an orange dashed line exactly at the peak, since both tails are equally long](images/ps-beta-symmetric.svg)
+![A symmetric beta curve on a time axis from 2 to 8 days: it starts at a = 3, peaks above m = 5, and ends at b = 7, with the expected time t_e = 5 marked by an orange dashed line exactly at the peak, since both tails are equally long](../../planning-and-scheduling/images/ps-beta-symmetric.svg)
 
 **What to check:**
 - curve from $a = 3$ to $b = 7$, peaking over $m = 5$, symmetric (equal tails);

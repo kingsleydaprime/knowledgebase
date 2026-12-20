@@ -1,4 +1,4 @@
-"""Solve and draw the AI mock exams (artificial-intelligence/mock-exam-2.md onwards).
+"""Solve and draw the AI mock exams (old-unilag-systems-engineering/500l/ssg-518-mock-exam-2.md onwards).
 
     python3 scripts/diagrams/ai_mocks.py      # run from the vault root
 

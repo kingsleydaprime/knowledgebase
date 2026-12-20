@@ -715,9 +715,11 @@ The quiz at the end of each lesson tests one lesson. A subject also tests you ac
 
 1. **A question bank** holds extra practice questions for every section, each with a worked solution. You can open it any time and pick any question. It keeps growing.
 2. **Checkpoint exams** are 1-hour papers after the sections that end nearest to 25%, 50% and 75% of the subject. Each one covers everything so far, not just the last section.
-3. **Mock exams** are 3 to 5 full papers at the end of the subject, each 2 to 3 hours long. Where the subject follows a real exam, they copy its format exactly, and Mock 1 is the most recent real paper.
+3. **Mock exams** are 3 to 5 full papers at the end of the subject, each 2 to 3 hours long. They test the subject: the whole of it, in a good university format, not any one course's paper.
 
-All three are pages inside the subject folder. They don't need a number in their file name. A field at the top, `kind`, tells EruditeMe what each one is. `scripts/lesson-ids.py` gives each one a page id but no bite ids, because a paper is one item on the platform, not a set of bites. The artificial-intelligence subject was the first to get all three: `question-bank.md`, `checkpoint-1.md` and `mock-exam-1.md`.
+All three are pages inside the subject folder.
+
+**Course mock exams are separate (his call, 2026-12-20).** A mock that copies a real course's exam (its code, its format, Mock 1 = its latest real paper) belongs to that course, not to a subject, because a course's paper can span several subjects and carries the course's code. It lives beside the course's guide page, as `<guide subject>/<level>/<course code>-mock-exam-N.md` (for example `old-unilag-systems-engineering/500l/ssg-535-mock-exam-1.md`), is listed on that course page under "Whole papers and mock exams" (the `PAPERS` map in `scripts/old_unilag_subtopics.py`), and the subject's `## Test yourself` points to the course page in one line. A course mock keeps the same paper shape and `kind: exam`. Moving a paper never changes its `id`, because attempts are stored against it. They don't need a number in their file name. A field at the top, `kind`, tells EruditeMe what each one is. `scripts/lesson-ids.py` gives each one a page id but no bite ids, because a paper is one item on the platform, not a set of bites. The artificial-intelligence subject was the first to get all three: `question-bank.md`, `checkpoint-1.md` and `mock-exam-1.md`.
 
 ### The question bank
 
@@ -761,7 +763,7 @@ The worked solution.
 
 ### Checkpoints and mock exams
 
-A checkpoint is `<subject>/checkpoint-N.md` and a mock exam is `<subject>/mock-exam-N.md`. Both use the same paper shape:
+A checkpoint is `<subject>/checkpoint-N.md`, a subject mock exam is `<subject>/mock-exam-N.md`, and a course mock exam is `<guide subject>/<level>/<course code>-mock-exam-N.md`. All three use the same paper shape:
 
 ```markdown
 ---
@@ -834,9 +836,9 @@ The rules:
 **Mock exams:**
 
 - **How many:** 3 to 5 per subject.
-- **Format:** if the subject follows a real exam, copy its format exactly: the number of questions, "answer any N", marks per question and the time allowed. Mock 1 is the most recent real paper, and the rest use new questions in the same style. If there's no real exam, write 2- to 3-hour papers that look like a good university exam on the subject.
+- **Format:** a subject mock is a 2- to 3-hour paper that looks like a good university exam on the subject. A course mock copies the course's real exam exactly: the number of questions, "answer any N", marks per question and the time allowed. Course Mock 1 is the most recent real paper, and the rest use new questions in the same style.
 - **Coverage:** the whole subject, mixing calculation, drawing and theory questions as the real exam does.
-- **Where it's linked:** as a bullet in a `## Test yourself` section of the subject index, after the section lists, together with the question bank and a line about the checkpoints.
+- **Where it's linked:** a subject mock is a bullet in a `## Test yourself` section of the subject index, after the section lists, together with the question bank and a line about the checkpoints. A course mock is listed on its course page, and `## Test yourself` has one line pointing there.
 
 **How EruditeMe runs a paper** (built 2026-11-26; the full rules are in EruditeMe's SPEC.md):
 
@@ -960,7 +962,7 @@ For a whole subject, once its lessons are written:
 
 - [ ] It has a `question-bank.md` (`kind: reference`) with a `##` for every section.
 - [ ] It has checkpoints after the sections nearest 25%, 50% and 75%, each linked as a bullet after its section's lesson list.
-- [ ] It has 3 to 5 mock exams, linked in `## Test yourself`. Where there's a real exam, Mock 1 is the latest real paper.
+- [ ] It has 3 to 5 subject mock exams that test the whole subject, linked in `## Test yourself`. Where a course has a real exam, its exam-format mocks sit with the course (Mock 1 = the latest real paper), and `## Test yourself` points to them.
 - [ ] Every paper question has `marks=`, a solution ending in a **Revise:** link, and numbers asserted by a script. Every question that asks for a drawing has the answer picture and a "What to check" list.
 - [ ] `python3 scripts/check-papers.py <subject>` reports 0 problems. It checks the markers, unique ids, `minutes`, `choose`, and that "out of N marks" and "all N questions" in the instructions match the paper.
 - [ ] `python3 scripts/lesson-ids.py` reports 0 problems.

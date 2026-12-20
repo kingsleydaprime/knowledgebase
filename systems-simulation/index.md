@@ -109,7 +109,8 @@ If you're revising for the SSG 418 or SSG 517 exam, the [[systems-simulation/ssg
 
 - **Question bank**: [[systems-simulation/ssg-517-question-bank|SSG 418 and SSG 517 Question Bank]]: the collected past papers and practice questions, unsolved, plus new solved practice for every part of the subject, each pointing to the lesson that teaches it.
 - **Checkpoint exams**: 1-hour papers after lessons 12, 23 and 35, each covering everything so far. Each sits in the lesson list above at the end of its lessons: [[systems-simulation/checkpoint-1|Checkpoint 1]], [[systems-simulation/checkpoint-2|Checkpoint 2]] and [[systems-simulation/checkpoint-3|Checkpoint 3]].
-- **Mock exams**: 2-hour papers in the real SSG 517 format (answer four of six, 15 marks each): [[systems-simulation/mock-exam-1|Mock Exam 1: The 2025/26 Paper Format]], [[systems-simulation/mock-exam-2|Mock Exam 2: Queues, GPSS and Random Numbers]] and [[systems-simulation/mock-exam-3|Mock Exam 3: Output, Data and Continuous Systems]].
+
+The 3 mock exams in the real exam's format are on the course page, [[old-unilag-systems-engineering/500l/ssg-517-systems-simulation-ii|SSG 517 Systems Simulation II]], because they follow that course's paper.
 
 ## Key ideas to remember
 

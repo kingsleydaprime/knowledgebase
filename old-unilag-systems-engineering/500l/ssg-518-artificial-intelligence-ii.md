@@ -223,11 +223,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[artificial-intelligence/mock-exam-1|Mock Exam 1: the real SSG 518 2025/26 paper]]
+- [[old-unilag-systems-engineering/500l/ssg-518-mock-exam-1|Mock Exam 1: the real SSG 518 2025/26 paper]]
 - [[artificial-intelligence/question-bank#SSG 518 class test (2026)|The 2026 SSG 518 class test]]
-- [[artificial-intelligence/mock-exam-2|Mock Exam 2]]
-- [[artificial-intelligence/mock-exam-3|Mock Exam 3]]
-- [[artificial-intelligence/mock-exam-4|Mock Exam 4]]
+- [[old-unilag-systems-engineering/500l/ssg-518-mock-exam-2|Mock Exam 2]]
+- [[old-unilag-systems-engineering/500l/ssg-518-mock-exam-3|Mock Exam 3]]
+- [[old-unilag-systems-engineering/500l/ssg-518-mock-exam-4|Mock Exam 4]]
 
 ## About this page
 

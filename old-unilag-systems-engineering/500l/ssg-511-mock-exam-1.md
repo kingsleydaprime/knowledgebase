@@ -51,7 +51,7 @@ With illustration, derive an expression to execute Bresenham's algorithm with sl
 5. **The update (1 mark).** $p_{k+1} - p_k = 2dx - 2dy\,(x_{k+1} - x_k)$, so $p_{k+1} = p_k + 2dx$ if $x$ stayed, and $p_{k+1} = p_k + 2dx - 2dy$ if $x$ moved.
 6. **The start (1 mark).** At the first end point, $p_0 = 2dx - dy$.
 
-![Bresenham from (1,1) to (3,11), slope 5: y steps every time; p is written beside each row and x moves only on the rows outlined in orange, where p was 0 or more](images/paper-m1-bresenham-1-1-to-3-11.svg)
+![Bresenham from (1,1) to (3,11), slope 5: y steps every time; p is written beside each row and x moves only on the rows outlined in orange, where p was 0 or more](../../computer-graphics/images/paper-m1-bresenham-1-1-to-3-11.svg)
 
 **The table (4 marks).** $dx = 2$, $dy = 10$, so $2dx = 4$, $2dx - 2dy = -16$ and $p_0 = 4 - 10 = -6$.
 
@@ -161,7 +161,7 @@ With row vectors this is a **60° anticlockwise rotation about the origin**: $x'
 
 $A'(0.366, -1.366)$, $B'(-1.366, -0.366)$, $C'(-0.366, 1.366)$, $D'(1.366, 0.366)$. The square keeps its size and shape and its dividing lines turn with it.
 
-![The square A(-1,-1), B(-1,1), C(1,1), D(1,-1), dashed grey, and its image in green under each matrix, with row vectors: (a) turned 60 degrees anticlockwise about the origin; (b) sheared to (x + y, 3y), a parallelogram from y = -3 to 3; (c) divided by w = 1 + 0.5x, so the left side grows to x = -2 and the right side shrinks to x = 0.667, a trapezium; the two dividing lines go with it](images/paper-m1-q2-square.svg)
+![The square A(-1,-1), B(-1,1), C(1,1), D(1,-1), dashed grey, and its image in green under each matrix, with row vectors: (a) turned 60 degrees anticlockwise about the origin; (b) sheared to (x + y, 3y), a parallelogram from y = -3 to 3; (c) divided by w = 1 + 0.5x, so the left side grows to x = -2 and the right side shrinks to x = 0.667, a trapezium; the two dividing lines go with it](../../computer-graphics/images/paper-m1-q2-square.svg)
 
 **What to check in your drawing (panel a):**
 
@@ -308,7 +308,7 @@ $x_{min} = -3$, $x_{max} = 2$, $y_{min} = 1$, $y_{max} = 6$. Codes are TBRL. Abo
 
 **$P_7P_8$**, slope $m = -5/3$. Top edge $y = 6$: $x = 0 + (6 - 7)/(-\tfrac53) = 0.6$. Right edge $x = 2$: $y = 7 - \tfrac53(2) = 3.667$. Kept: **$(0.6, 6)$ to $(2, 3.667)$**.
 
-![The window from (-3,1) to (2,6) with the five lines dashed; the kept parts in green: P3P4 from (-3, 3.67) to (-1.6, 6), all of P5P6, and P7P8 from (0.6, 6) to (2, 3.67); P1P2 and P9P10 are rejected](images/paper-m1-q5-clipping.svg)
+![The window from (-3,1) to (2,6) with the five lines dashed; the kept parts in green: P3P4 from (-3, 3.67) to (-1.6, 6), all of P5P6, and P7P8 from (0.6, 6) to (2, 3.67); P1P2 and P9P10 are rejected](../../computer-graphics/images/paper-m1-q5-clipping.svg)
 
 **Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
 

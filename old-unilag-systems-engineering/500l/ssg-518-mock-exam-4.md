@@ -33,7 +33,7 @@ With the aid of diagrams, distinguish classification from clustering in pattern 
 
 **The diagrams (2 marks):**
 
-![Classification versus clustering. Left, classification: the training points carry labels, class A as blue circles and class B as orange squares, and the classifier learns a boundary between them. Right, clustering: the same kind of points with no labels, grouped into two clusters by similarity alone, each circled](images/mock4-classify-vs-cluster.svg)
+![Classification versus clustering. Left, classification: the training points carry labels, class A as blue circles and class B as orange squares, and the classifier learns a boundary between them. Right, clustering: the same kind of points with no labels, grouped into two clusters by similarity alone, each circled](../../artificial-intelligence/images/mock4-classify-vs-cluster.svg)
 
 **What to check in your diagrams:**
 
@@ -100,7 +100,7 @@ With the aid of a sketch, explain what an ROC curve shows and what the area unde
 
 **The sketch (2 marks).** For example, this classifier, scored on ten cases:
 
-![An ROC curve for a classifier scored on ten cases: the curve steps from (0, 0) up and to the right to (1, 1), staying well above the dashed diagonal of random guessing; the area under it is 0.84](images/mock4-roc.svg)
+![An ROC curve for a classifier scored on ten cases: the curve steps from (0, 0) up and to the right to (1, 1), staying well above the dashed diagonal of random guessing; the area under it is 0.84](../../artificial-intelligence/images/mock4-roc.svg)
 
 **What to check in your sketch:**
 
@@ -183,7 +183,7 @@ With the aid of diagrams, explain the difference between a state space and a sea
 
 **The diagrams (2 marks):**
 
-![Left: a state space of five states, A joined to B and C, B and C both joined to D, and D joined to E. Right: the search tree from A down to depth 3 has 17 nodes, because the same state appears once for every path to it: A appears 3 times and B and C 5 times each; nodes repeating a state already on their own path are shaded yellow](images/mock4-space-vs-tree.svg)
+![Left: a state space of five states, A joined to B and C, B and C both joined to D, and D joined to E. Right: the search tree from A down to depth 3 has 17 nodes, because the same state appears once for every path to it: A appears 3 times and B and C 5 times each; nodes repeating a state already on their own path are shaded yellow](../../artificial-intelligence/images/mock4-space-vs-tree.svg)
 
 **What to check in your diagrams:**
 
@@ -415,7 +415,7 @@ Draw the complete game tree, writing each position as its stack sizes with whose
 
 From 6, MAX can split into 5-1 or 4-2. A stack of 1 or 2 can't be split (2 would make 1 and 1, which are equal), so the game ends when every stack is 1 or 2.
 
-![The Nim game tree from one stack of 6, MAX to move first: 6 splits to 5-1 or 4-2; 5-1 splits to 4-1-1 or 3-2-1, and 4-2 to 3-2-1; 4-1-1 leads to 3-1-1-1 and then the terminal 2-1-1-1-1, while 3-2-1 leads to the terminal 2-2-1-1. Each state shows whose turn it is and its minimax value; the root value is 1, so MAX wins](images/mock4-nim.svg)
+![The Nim game tree from one stack of 6, MAX to move first: 6 splits to 5-1 or 4-2; 5-1 splits to 4-1-1 or 3-2-1, and 4-2 to 3-2-1; 4-1-1 leads to 3-1-1-1 and then the terminal 2-1-1-1-1, while 3-2-1 leads to the terminal 2-2-1-1. Each state shows whose turn it is and its minimax value; the root value is 1, so MAX wins](../../artificial-intelligence/images/mock4-nim.svg)
 
 **Backing up the values:**
 
@@ -455,4 +455,4 @@ Describe MAX's winning strategy, and explain why minimax can solve Nim completel
 
 ## About this paper
 
-Written for the AI subject on 2026-11-26 in the format of the 2025/26 SSG 518 paper ([[artificial-intelligence/mock-exam-1|Mock Exam 1]]): six questions on the same topics, answer any four in 2 hours. The questions are new, not taken from the lessons, the checkpoints or the past papers; the [[artificial-intelligence/question-bank|AI question bank]] has more practice. Every number, trace and diagram is computed and asserted by `scripts/diagrams/ai_mocks.py`, which also draws the four answer pictures. The results table in Question 2(b) is invented to show overfitting, not taken from a study. The mark split inside each worked answer is a guide for marking yourself, not an official scheme.
+Written for the AI subject on 2026-11-26 in the format of the 2025/26 SSG 518 paper ([[old-unilag-systems-engineering/500l/ssg-518-mock-exam-1|Mock Exam 1]]): six questions on the same topics, answer any four in 2 hours. The questions are new, not taken from the lessons, the checkpoints or the past papers; the [[artificial-intelligence/question-bank|AI question bank]] has more practice. Every number, trace and diagram is computed and asserted by `scripts/diagrams/ai_mocks.py`, which also draws the four answer pictures. The results table in Question 2(b) is invented to show overfitting, not taken from a study. The mark split inside each worked answer is a guide for marking yourself, not an official scheme.

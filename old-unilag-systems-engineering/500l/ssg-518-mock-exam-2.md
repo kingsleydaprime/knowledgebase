@@ -225,7 +225,7 @@ Draw the A\* search tree from the initial state to the goal using the Manhattan-
 
 **The tree (5 marks).** Every node on the solution path has $f = 6$, because here the Manhattan distance happens to equal the true number of moves left. Each side branch has $f = 8$, so A\* never expands it.
 
-![The A star search tree for Mock 2, using Manhattan distance: from 2 3 blank, 1 5 6, 4 7 8, the six-move solution path is shaded yellow and joined by orange arrows; every node on it has f equal to 6, and each node shows g, h and f.](images/mock2-8puzzle-astar.svg)
+![The A star search tree for Mock 2, using Manhattan distance: from 2 3 blank, 1 5 6, 4 7 8, the six-move solution path is shaded yellow and joined by orange arrows; every node on it has f equal to 6, and each node shows g, h and f.](../../artificial-intelligence/images/mock2-8puzzle-astar.svg)
 
 **What to check in your drawing:**
 
@@ -382,7 +382,7 @@ Start with $\alpha = -\infty$, $\beta = +\infty$ at the root.
 8. **Right MIN node:** min(12, 13) = **12**.
 9. **Root:** max(7, 12) = **12**. MAX should take the **right** branch.
 
-![The Mock 2 tree solved with alpha-beta: four levels MAX, MIN, MAX, MIN over sixteen leaves; the two MIN nodes under the root are 7 and 12, so the root is 12; the fourth leaf (14), the MIN node over 1 and 3, the tenth leaf (7) and the MIN node over 8 and 10 are pruned and greyed out.](images/mock2-alphabeta.svg)
+![The Mock 2 tree solved with alpha-beta: four levels MAX, MIN, MAX, MIN over sixteen leaves; the two MIN nodes under the root are 7 and 12, so the root is 12; the fourth leaf (14), the MIN node over 1 and 3, the tenth leaf (7) and the MIN node over 8 and 10 are pruned and greyed out.](../../artificial-intelligence/images/mock2-alphabeta.svg)
 
 **What to check in your drawing:**
 
@@ -397,4 +397,4 @@ Start with $\alpha = -\infty$, $\beta = +\infty$ at the root.
 
 ## About this paper
 
-Written for the AI subject on 2026-11-26 in the format of the 2025/26 SSG 518 paper ([[artificial-intelligence/mock-exam-1|Mock Exam 1]]): six questions on the same topics, answer any four in 2 hours. The questions are new, not taken from the lessons, the checkpoints or the past papers; the [[artificial-intelligence/question-bank|AI question bank]] has more practice. Every number, trace and diagram is computed and asserted by `scripts/diagrams/ai_mocks.py`, which also draws the two answer pictures. The mark split inside each worked answer is a guide for marking yourself, not an official scheme.
+Written for the AI subject on 2026-11-26 in the format of the 2025/26 SSG 518 paper ([[old-unilag-systems-engineering/500l/ssg-518-mock-exam-1|Mock Exam 1]]): six questions on the same topics, answer any four in 2 hours. The questions are new, not taken from the lessons, the checkpoints or the past papers; the [[artificial-intelligence/question-bank|AI question bank]] has more practice. Every number, trace and diagram is computed and asserted by `scripts/diagrams/ai_mocks.py`, which also draws the two answer pictures. The mark split inside each worked answer is a guide for marking yourself, not an official scheme.

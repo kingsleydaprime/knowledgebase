@@ -198,11 +198,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[machine-learning/mock-exam-1|Mock Exam 1: the real SSG 535 2025/26 paper]]
+- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-1|Mock Exam 1: the real SSG 535 2025/26 paper]]
 - [[machine-learning/question-bank#SSG 535 past paper (year unknown)|The SSG 535 past paper (year unknown): 30 multiple-choice questions and Section B]]
-- [[machine-learning/mock-exam-2|Mock Exam 2]]
-- [[machine-learning/mock-exam-3|Mock Exam 3]]
-- [[machine-learning/mock-exam-4|Mock Exam 4]]
+- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-2|Mock Exam 2]]
+- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-3|Mock Exam 3]]
+- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-4|Mock Exam 4]]
 
 ## About this page
 

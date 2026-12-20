@@ -132,7 +132,7 @@ Sketch $y(t) = 10(1 - e^{-t/2})$ volts for $0 \\le t \\le 4$ seconds, marking th
 
 <details><summary>Solution</summary>
 
-![Answer trajectory sketch for mock 3: the exact RC rise from 0 toward 10 volts over 4 seconds passing through 3.93 volts at t 1, with Euler h 1 points at 5 and 7.5 volts above the curve at t 1 and t 2.](images/ss-m3-trajectory.svg)
+![Answer trajectory sketch for mock 3: the exact RC rise from 0 toward 10 volts over 4 seconds passing through 3.93 volts at t 1, with Euler h 1 points at 5 and 7.5 volts above the curve at t 1 and t 2.](../../systems-simulation/images/ss-m3-trajectory.svg)
 
 What to check:
 - starts at $(0, 0)$, concave‑down rise toward $10$ without reaching it;

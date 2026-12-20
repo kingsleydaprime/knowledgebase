@@ -69,7 +69,7 @@ With illustration, derive the decision parameter and its update for Bresenham's 
 
 **The plot (3 marks).**
 
-![Bresenham from (2,3) to (12,7), slope 0.4: x steps every time; p is written under each column and y moves only on the columns outlined in orange, where p was 0 or more](images/paper-m2-bresenham-2-3-to-12-7.svg)
+![Bresenham from (2,3) to (12,7), slope 0.4: x steps every time; p is written under each column and y moves only on the columns outlined in orange, where p was 0 or more](../../computer-graphics/images/paper-m2-bresenham-2-3-to-12-7.svg)
 
 **What to check in your drawing:**
 
@@ -96,7 +96,7 @@ A particle moves in $\mathbb{R}^2$ along a cubic Bézier curve $B(t)$, $0 \le t 
 - $P_1 = P_0 + \tfrac13(9,3) = (4,3)$.
 - $P_2 = P_3 - \tfrac13(3,-6) = (10,2) - (1,-2) = (9,4)$.
 
-![The particle path: control points P0(1,2), P1(4,3), P2(9,4), P3(10,2) with the control polygon dashed; the curve leaves P0 towards P1 and arrives at P3 from P2, passing B(1/2) = (6.25, 3.125)](images/paper-m2-q1c-particle.svg)
+![The particle path: control points P0(1,2), P1(4,3), P2(9,4), P3(10,2) with the control polygon dashed; the curve leaves P0 towards P1 and arrives at P3 from P2, passing B(1/2) = (6.25, 3.125)](../../computer-graphics/images/paper-m2-q1c-particle.svg)
 
 **Revise:** [[computer-graphics/21-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
 
@@ -156,7 +156,7 @@ $$\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$$ (4 marks)
 
 $[x\ y\ 1]$ times this gives $(y, x)$: a **reflection in the line $y = x$**. $P'(1,1)$, $Q'(1,4)$, $R'(3,1)$. $P$ lies on the mirror line, so it stays put.
 
-![The triangle P(1,1), Q(4,1), R(1,3), dashed grey, and its image in green: (a) reflected in the line y = x to (1,1), (1,4), (3,1); (b) sheared in x by half of y to (1.5,1), (4.5,1), (2.5,3); (c) reflected in the line x = 2 to (3,1), (0,1), (3,3)](images/paper-m2-q2-triangle.svg)
+![The triangle P(1,1), Q(4,1), R(1,3), dashed grey, and its image in green: (a) reflected in the line y = x to (1,1), (1,4), (3,1); (b) sheared in x by half of y to (1.5,1), (4.5,1), (2.5,3); (c) reflected in the line x = 2 to (3,1), (0,1), (3,3)](../../computer-graphics/images/paper-m2-q2-triangle.svg)
 
 **What to check in your drawing (panel a):**
 
@@ -291,7 +291,7 @@ $dx = 12$, $dy = -6$.
 
 $t_E = \max(0, \tfrac1{12}, \tfrac16) = \tfrac16$ and $t_L = \min(1, \tfrac34, \tfrac56) = \tfrac34$. Since $t_E < t_L$ the line is visible from $t = \tfrac16$, the point $(-1 + 2,\ 7 - 1) = (1, 6)$ on the top edge, to $t = \tfrac34$, the point $(-1 + 9,\ 7 - 4.5) = (8, 2.5)$ on the right edge.
 
-![Liang-Barsky on the line from (-1,7) to (11,1) against the window x 0 to 8, y 2 to 6: it enters at t = 1/6, the point (1, 6) on the top edge, and leaves at t = 3/4, the point (8, 2.5) on the right edge](images/paper-m2-q5-liang-barsky.svg)
+![Liang-Barsky on the line from (-1,7) to (11,1) against the window x 0 to 8, y 2 to 6: it enters at t = 1/6, the point (1, 6) on the top edge, and leaves at t = 3/4, the point (8, 2.5) on the right edge](../../computer-graphics/images/paper-m2-q5-liang-barsky.svg)
 
 **Revise:** [[computer-graphics/16-clipping-2|Clipping 2]].
 

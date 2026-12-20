@@ -26,7 +26,7 @@ Evaluate the pattern recognition system and the steps to achieve the pattern rec
 
 **The steps, with the diagram (4 marks).** Draw the five boxes in a line with arrows, from "Start" to "Termination":
 
-![The steps in pattern recognition: data collection, feature choice, model choice, training the classifier, then evaluating the classifier, after which the process terminates.](images/qb-pr-steps.svg)
+![The steps in pattern recognition: data collection, feature choice, model choice, training the classifier, then evaluating the classifier, after which the process terminates.](../../artificial-intelligence/images/qb-pr-steps.svg)
 
 1. **Data collection**: gather the data used to train and test the system.
 2. **Feature choice**: choose the characteristics of the data that are relevant to the pattern.
@@ -66,7 +66,7 @@ Follow the steps and phases, filling each with the plant problem. One mark or so
 
 **The block diagram** earns the diagram marks. Yours can be drawn top to bottom or left to right:
 
-![A plant disease detection system as a block diagram: a phone camera photographs a leaf; preprocessing resizes it, removes the background and normalises colour; features such as colour, texture and lesion shape are extracted; a classifier trained on about 80 percent of labelled leaves is tested on the other 20 percent; the deployed phone app gives the farmer a diagnosis and treatment advice.](images/qb-plant-disease-system.svg)
+![A plant disease detection system as a block diagram: a phone camera photographs a leaf; preprocessing resizes it, removes the background and normalises colour; features such as colour, texture and lesion shape are extracted; a classifier trained on about 80 percent of labelled leaves is tested on the other 20 percent; the deployed phone app gives the farmer a diagnosis and treatment advice.](../../artificial-intelligence/images/qb-plant-disease-system.svg)
 
 **What to check in your diagram:**
 
@@ -227,7 +227,7 @@ Initial state, row by row: 1 2 3 / 4 8 _ / 7 6 5. Goal state: 1 2 3 / 4 5 6 / 7 
 
 **The tree (6 marks).** Each node shows $g$, $h$ and $f$; the solution path is shaded.
 
-![The A star search tree for the exam 8-puzzle, using misplaced tiles: from 1 2 3, 4 8 blank, 7 6 5, the solution path of five moves is shaded yellow and joined by orange arrows; each node shows g, h and f.](images/qb-8puzzle-astar.svg)
+![The A star search tree for the exam 8-puzzle, using misplaced tiles: from 1 2 3, 4 8 blank, 7 6 5, the solution path of five moves is shaded yellow and joined by orange arrows; each node shows g, h and f.](../../artificial-intelligence/images/qb-8puzzle-astar.svg)
 
 **The expansions, in order:**
 
@@ -384,7 +384,7 @@ Search left to right with $\alpha = -\infty$, $\beta = +\infty$ at the root.
 9. **Right MIN node:** min(11, 8) = **8**.
 10. **Root:** max(7, 8) = **8**. MAX should take the **right** branch.
 
-![The 2025/26 exam tree solved with alpha-beta: four levels MAX, MIN, MAX, MIN over sixteen leaves; the two MIN nodes under the root are 7 and 8, so the root is 8; the MIN node over leaves 9 and 8, the tenth leaf (12) and the last leaf (10) are pruned and greyed out.](images/qb-2526-alphabeta.svg)
+![The 2025/26 exam tree solved with alpha-beta: four levels MAX, MIN, MAX, MIN over sixteen leaves; the two MIN nodes under the root are 7 and 8, so the root is 8; the MIN node over leaves 9 and 8, the tenth leaf (12) and the last leaf (10) are pruned and greyed out.](../../artificial-intelligence/images/qb-2526-alphabeta.svg)
 
 **Answer: the root value is 8.** Three prunes (the MIN node over 9 and 8, the leaf 12, and the leaf 10), so 12 of the 16 leaves are examined. Plain minimax gives the same 8.
 

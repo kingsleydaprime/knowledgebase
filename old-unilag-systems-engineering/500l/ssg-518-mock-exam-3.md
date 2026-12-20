@@ -39,7 +39,7 @@ With the aid of a block diagram, design a pattern-recognition system that takes 
 
 **The block diagram (3 marks):**
 
-![A fingerprint attendance system as a block diagram: a scanner captures the print; preprocessing enhances, binarises and thins the ridges; feature extraction finds the minutiae; the minutiae are matched against each student's enrolled template; a match marks the student present, no match asks for another scan; the attendance record is saved and reported to the lecturer.](images/mock3-fingerprint-system.svg)
+![A fingerprint attendance system as a block diagram: a scanner captures the print; preprocessing enhances, binarises and thins the ridges; feature extraction finds the minutiae; the minutiae are matched against each student's enrolled template; a match marks the student present, no match asks for another scan; the attendance record is saved and reported to the lecturer.](../../artificial-intelligence/images/mock3-fingerprint-system.svg)
 
 **What to check in your diagram:**
 
@@ -221,7 +221,7 @@ With the aid of a diagram of a state-space landscape, explain the following: glo
 
 **The diagram (2 marks).** Any landscape that shows all four regions, labelled. For example:
 
-![A landscape over states 0 to 14 with values 2, 5, 3, 4, 4, 4, 7, 9, 12, 5, 6, 6, 6, 4, 2: a local maximum of 5 at state 1, a shoulder (a flat stretch of 4 at states 3 to 5 that rises again), the global maximum 12 at state 8, and a flat local maximum of 6 at states 10 to 12.](images/mock3-landscape.svg)
+![A landscape over states 0 to 14 with values 2, 5, 3, 4, 4, 4, 7, 9, 12, 5, 6, 6, 6, 4, 2: a local maximum of 5 at state 1, a shoulder (a flat stretch of 4 at states 3 to 5 that rises again), the global maximum 12 at state 8, and a flat local maximum of 6 at states 10 to 12.](../../artificial-intelligence/images/mock3-landscape.svg)
 
 **What to check in your diagram:**
 
@@ -383,7 +383,7 @@ Draw the tree and solve it with alpha-beta pruning, searching left to right. Sho
 3. **Third MIN node, with $\alpha = 5$:** 10 gives $\beta = 10$; then 4 gives $\beta = 4 \le 5$: **prune 12**. Value 4.
 4. **Root:** max(5, 2, 4) = **5**.
 
-![The Mock 3 tree solved with alpha-beta: a MAX root over three MIN nodes with leaves 5, 9, 7; 2, 11, 8; and 10, 4, 12; the MIN nodes are 5, 2 and 4, so the root is 5; the leaves 11 and 8 under the second MIN node and the leaf 12 under the third are pruned and greyed out.](images/mock3-alphabeta.svg)
+![The Mock 3 tree solved with alpha-beta: a MAX root over three MIN nodes with leaves 5, 9, 7; 2, 11, 8; and 10, 4, 12; the MIN nodes are 5, 2 and 4, so the root is 5; the leaves 11 and 8 under the second MIN node and the leaf 12 under the third are pruned and greyed out.](../../artificial-intelligence/images/mock3-alphabeta.svg)
 
 **What to check in your drawing:**
 
@@ -410,4 +410,4 @@ Real games are far too big to search to the end. Explain how a game program uses
 
 ## About this paper
 
-Written for the AI subject on 2026-11-26 in the format of the 2025/26 SSG 518 paper ([[artificial-intelligence/mock-exam-1|Mock Exam 1]]): six questions on the same topics, answer any four in 2 hours. The questions are new, not taken from the lessons, the checkpoints or the past papers; the [[artificial-intelligence/question-bank|AI question bank]] has more practice. Every number, trace and diagram is computed and asserted by `scripts/diagrams/ai_mocks.py`, which also draws the three answer pictures. The mark split inside each worked answer is a guide for marking yourself, not an official scheme.
+Written for the AI subject on 2026-11-26 in the format of the 2025/26 SSG 518 paper ([[old-unilag-systems-engineering/500l/ssg-518-mock-exam-1|Mock Exam 1]]): six questions on the same topics, answer any four in 2 hours. The questions are new, not taken from the lessons, the checkpoints or the past papers; the [[artificial-intelligence/question-bank|AI question bank]] has more practice. Every number, trace and diagram is computed and asserted by `scripts/diagrams/ai_mocks.py`, which also draws the three answer pictures. The mark split inside each worked answer is a guide for marking yourself, not an official scheme.

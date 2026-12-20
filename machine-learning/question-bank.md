@@ -9,7 +9,7 @@ kind: reference
 
 Use it alongside the quizzes at the end of each lesson and the four mock exams. Each question points to the lesson that teaches the method, and the solution is hidden under **Solution**, so you attempt it first.
 
-**How to use this:** when you finish a section, try its questions closed-book, on paper, with a calculator. Open the solution only after you have an answer, then compare step by step. For timed practice in the SSG 535 format, sit the mock exams: [[machine-learning/mock-exam-1|Mock Exam 1]] is the real 2025/26 paper.
+**How to use this:** when you finish a section, try its questions closed-book, on paper, with a calculator. Open the solution only after you have an answer, then compare step by step. For timed practice in the SSG 535 format, sit the mock exams: [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-1|Mock Exam 1]] is the real 2025/26 paper.
 
 **Where the questions come from:** the SSG 535 (Introduction to Machine Learning) 2025/26 exam and its two practice questions, labelled with their source; plus new questions written from the lessons, with no label. The six exam questions are here in the section they belong to, and together they make up Mock Exam 1. An older SSG 535 paper (year unknown) has its own section near the end, [[machine-learning/question-bank#SSG 535 past paper (year unknown)|SSG 535 past paper (year unknown)]], with its 30 multiple-choice questions and its Section B.
 

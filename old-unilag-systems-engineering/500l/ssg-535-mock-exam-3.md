@@ -5,7 +5,7 @@ minutes: 120
 choose: 4
 ---
 
-# Machine Learning Mock Exam 3
+# SSG 535 Mock Exam 3
 
 **Mock exam 3 is a third full practice paper in the format of the real SSG 535 exam, with new questions.**
 
@@ -44,7 +44,7 @@ What is a Bayesian network, and what is a conditional probability table (CPT)? D
 2. **CPT (1 mark).** Each node's table gives its probability for every combination of its parents' values. A node with no parents just has its own probability.
 3. **The drawing (1 mark).**
 
-![The Bayesian network for Question 1: Rain and Outage both point to Late; Late points to Boss complains and to Misses breakfast. Rain and Outage have no parents.](images/paper-ml-m3-late-network.svg)
+![The Bayesian network for Question 1: Rain and Outage both point to Late; Late points to Boss complains and to Misses breakfast. Rain and Outage have no parents.](../../machine-learning/images/paper-ml-m3-late-network.svg)
 
 4. **Counting (1 mark).** R needs 1 number, O 1, L 4 (one per combination of R and O), C 2 and M 2: **10** in all. A full joint table of five yes/no variables has $2^5 = 32$ rows, and **31** independent numbers (the last is 1 minus the rest). The network saves numbers because each variable only depends on its parents.
 
@@ -220,7 +220,7 @@ With the aid of a diagram, explain the margin and the support vectors of a suppo
 2. **Support vectors (1 mark).** The training points that lie on the edge of the margin. They alone decide where the boundary goes: moving any other point (without crossing the margin) changes nothing.
 3. **Diagram (1 mark).**
 
-![Two classes of points with the SVM boundary x + y = 6 between them and dashed margin lines on either side touching four circled support vectors.](images/svm-margin.svg)
+![Two classes of points with the SVM boundary x + y = 6 between them and dashed margin lines on either side touching four circled support vectors.](../../machine-learning/images/svm-margin.svg)
 
 4. **Kernel trick (2 marks).** When the classes can't be separated by a straight line, map the data into a higher-dimensional space where they can. A kernel function $K(x, y)$ gives the dot product $\phi(x) \cdot \phi(y)$ in that space directly from the original points, without ever computing $\phi$. So the SVM gets a curved boundary at little extra cost. Common kernels: linear, polynomial, RBF and sigmoid.
 

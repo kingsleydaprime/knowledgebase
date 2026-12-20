@@ -5,7 +5,7 @@ minutes: 120
 choose: 3
 ---
 
-# Engineering Economics Mock Exam 2
+# ECN 451 Mock Exam 2
 
 A full 2-hour paper in the genuine GEG 501 format (the 2025/2026 paper: Question 1 compulsory, then any two others), with fresh numbers throughout. Sit it closed-book, on paper, in one go.
 
@@ -257,7 +257,7 @@ Draw the break-even chart for the product in part (b) (price ₦150, variable co
 
 <details><summary>Solution</summary>
 
-![Break-even chart answer for price 150, variable cost 105 and fixed cost 1,600,000 naira: revenue and total cost cross at 35,556 units (35,555.6 exactly), with the target-profit point for 200,000 naira profit at 40,000 units beyond it](images/ee-mock2-be-chart.svg)
+![Break-even chart answer for price 150, variable cost 105 and fixed cost 1,600,000 naira: revenue and total cost cross at 35,556 units (35,555.6 exactly), with the target-profit point for 200,000 naira profit at 40,000 units beyond it](../../engineering-economics/images/ee-mock2-be-chart.svg)
 
 What to check in your drawing:
 

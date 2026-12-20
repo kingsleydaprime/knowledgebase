@@ -193,7 +193,7 @@ $$z = \frac{-Ax - By - D}{C},\qquad z(x+1, y) = z - \frac AC,\qquad z(x, y-1) = 
 
 ## Before moving on
 
-**Next:** this is the last note of the subject. Test yourself under exam conditions with [[computer-graphics/mock-exam-1|Mock Exam 1]].
+**Next:** this is the last note of the subject. Test yourself under exam conditions with [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-1|Mock Exam 1]].
 
 ## Related
 - [[computer-graphics/37-ssg-511-question-bank|Question bank]]

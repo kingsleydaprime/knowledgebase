@@ -225,7 +225,7 @@ Inter‑arrival times are exponential with mean $5$ minutes; service times are n
 
 <details><summary>Solution</summary>
 
-![The mock 1 bank flowchart: CREATE with exponential arrivals of mean 5 minutes feeds PROCESS where the teller seizes, delays NORM(4,1) and releases, then DISPOSE removes the customer.](images/ss-m1-arena-flow.svg)
+![The mock 1 bank flowchart: CREATE with exponential arrivals of mean 5 minutes feeds PROCESS where the teller seizes, delays NORM(4,1) and releases, then DISPOSE removes the customer.](../../systems-simulation/images/ss-m1-arena-flow.svg)
 
 What to check:
 - CREATE (EXPO(5)) flowing into PROCESS, then DISPOSE, connected in that order;

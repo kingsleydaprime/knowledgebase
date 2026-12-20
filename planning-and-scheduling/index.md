@@ -102,11 +102,10 @@ If you're revising for the SSG 513 exam, the [[planning-and-scheduling/ssg-513-q
 
 ## Test yourself
 
-- [[planning-and-scheduling/mock-exam-1|SSG 513 Mock Exam 1: The 2024/25 Paper]]: the most recent real paper as a 3-hour timed paper (Question 1 plus any two others), with worked answers.
-- [[planning-and-scheduling/mock-exam-2|SSG 513 Mock Exam 2]]: a second 3-hour paper in the same format, with new questions.
-- [[planning-and-scheduling/mock-exam-3|SSG 513 Mock Exam 3]]: a third 3-hour paper in the same format, with new questions.
 - [[planning-and-scheduling/ssg-513-question-bank|SSG 513 question bank]]: every question from the 2019/20, 2020/21, 2023/24 and 2024/25 papers, unsolved, plus new practice questions for each part. No timer, no points.
 - **Checkpoint exams**: 1-hour papers after lessons 11, 23 and 33, each covering everything so far. Each sits in the lesson list above at its point: [[planning-and-scheduling/checkpoint-1|Checkpoint 1]], [[planning-and-scheduling/checkpoint-2|Checkpoint 2]] and [[planning-and-scheduling/checkpoint-3|Checkpoint 3]].
+
+The 3 mock exams in the real exam's format are on the course page, [[old-unilag-systems-engineering/500l/ssg-513-techniques-of-planning-and-scheduling|SSG 513 Techniques of Planning and Scheduling]], because they follow that course's paper.
 
 ## Key ideas to remember
 

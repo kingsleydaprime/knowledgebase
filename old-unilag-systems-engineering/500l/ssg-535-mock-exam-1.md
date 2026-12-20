@@ -5,7 +5,7 @@ minutes: 120
 choose: 4
 ---
 
-# Machine Learning Mock Exam 1: SSG 535, 2025/2026
+# SSG 535 Mock Exam 1: The 2025/26 Paper
 
 **Mock exam 1 is the real SSG 535 (Introduction to Machine Learning) first-semester exam for 2025/2026, solved.**
 

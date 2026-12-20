@@ -5,7 +5,7 @@ minutes: 120
 choose: 4
 ---
 
-# Machine Learning Mock Exam 2
+# SSG 535 Mock Exam 2
 
 **Mock exam 2 is a full practice paper in the format of the real SSG 535 exam, with new questions.**
 
@@ -81,7 +81,7 @@ Payday has the smaller index (0), and both its branches are pure, so the tree st
 
 **Step 5: the tree (1 mark).**
 
-![The jollof delivery tree built with the Gini Index: Day at the root; Weekday gives No; Weekend goes to Payday (Yes gives Yes, No gives No). Weather is never used.](images/paper-ml-m2-jollof-tree.svg)
+![The jollof delivery tree built with the Gini Index: Day at the root; Weekday gives No; Weekend goes to Payday (Yes gives Yes, No gives No). Weather is never used.](../../machine-learning/images/paper-ml-m2-jollof-tree.svg)
 
 As rules: **if it is a weekday, No; if it is a weekend in a payday week, Yes; if it is a weekend outside a payday week, No.** Weather isn't needed at all.
 
@@ -349,7 +349,7 @@ Six customers are described by two features: $P_1(1,1)$, $P_2(2,1)$, $P_3(1,3)$,
 
 **Sketch (1 mark).**
 
-![K-means with k = 2 on P1(1,1), P2(2,1), P3(1,3), P4(5,4), P5(6,5), P6(7,4): cluster 1 (P1, P2, P3) in blue with its final centroid (1.33, 1.67) as a cross; cluster 2 (P4, P5, P6) in orange with centroid (6, 4.33). The hollow rings are the starting centroids P1 and P3.](images/paper-ml-m2-kmeans.svg)
+![K-means with k = 2 on P1(1,1), P2(2,1), P3(1,3), P4(5,4), P5(6,5), P6(7,4): cluster 1 (P1, P2, P3) in blue with its final centroid (1.33, 1.67) as a cross; cluster 2 (P4, P5, P6) in orange with centroid (6, 4.33). The hollow rings are the starting centroids P1 and P3.](../../machine-learning/images/paper-ml-m2-kmeans.svg)
 
 **What to check in your drawing:** the six points plotted and labelled; $P_1$, $P_2$, $P_3$ grouped together and $P_4$, $P_5$, $P_6$ together; each centroid marked inside its group, at $(1.33, 1.67)$ and $(6, 4.33)$.
 

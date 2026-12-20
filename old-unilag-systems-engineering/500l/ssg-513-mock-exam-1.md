@@ -174,7 +174,7 @@ Explain the three-point estimate and sketch the PERT duration curve for an activ
 
 <details><summary>Solution</summary>
 
-![A skewed beta curve on a time axis from 1 to 8 days for erecting the fence: it starts at a = 2, peaks above m = 3, and tails off to b = 7; a dashed line marks the expected time 3.5, slightly right of the peak](images/ps-beta.svg)
+![A skewed beta curve on a time axis from 1 to 8 days for erecting the fence: it starts at a = 2, peaks above m = 3, and tails off to b = 7; a dashed line marks the expected time 3.5, slightly right of the peak](../../planning-and-scheduling/images/ps-beta.svg)
 
 **What to check:**
 - optimistic $a = 2$ if things go well, most likely $m = 3$, pessimistic $b = 7$ if things go badly (3 marks for the three estimates defined);
