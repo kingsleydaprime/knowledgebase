@@ -43,9 +43,41 @@ Read the topics in order. Under each topic is every part you read, in the order 
 12. **[[mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl|Divergence and curl]]**
 13. **[[mathematics/06-calculus/07-vector-calculus/03-line-integrals|Line integrals, with areas and volumes]]**
 14. **[[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Functions of a complex variable]]**
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#What a complex function is|What a complex function is]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Regions in the complex plane|Regions in the complex plane]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Worked example 1: sketching regions (2025/26 Q3a)|Worked example 1: sketching regions (2025/26 Q3a)]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Limits and continuity|Limits and continuity]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Worked example 2: a limit that does not exist|Worked example 2: a limit that does not exist]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#The exponential|The exponential]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Trigonometric and hyperbolic functions|Trigonometric and hyperbolic functions]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#The logarithm|The logarithm]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Worked example 3: logarithms and a power|Worked example 3: logarithms and a power]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Your turn: solving $e^z = 1 + i\sqrt3$|Your turn: solving $e^z = 1 + i\sqrt3$]]
 15. **[[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations|The Cauchy–Riemann equations]]**
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#What the Cauchy–Riemann equations are|What the Cauchy–Riemann equations are]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Deriving the equations|Deriving the equations]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Necessary, and when sufficient|Necessary, and when sufficient]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 1: three functions from class|Worked example 1: three functions from class]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Functions of $\bar z$ fail|Functions of $\bar z$ fail]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#The polar form|The polar form]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 2: where is it differentiable?|Worked example 2: where is it differentiable?]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Your turn: test $e^z$|Your turn: test $e^z$]]
 16. **[[mathematics/06-calculus/09-complex-analysis/03-analytic-functions|Analytic functions]]**
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#What analytic functions are|What analytic functions are]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Worked example 1: where is it analytic?|Worked example 1: where is it analytic?]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Harmonic functions|Harmonic functions]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Harmonic conjugates|Harmonic conjugates]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Worked example 2: a harmonic conjugate (class example)|Worked example 2: a harmonic conjugate (class example)]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Level curves cross at right angles|Level curves cross at right angles]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Your turn: a cubic|Your turn: a cubic]]
 17. **[[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions|Mapping by elementary functions]]**
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#What a mapping is|What a mapping is]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#The linear map $w = az + b$|The linear map $w = az + b$]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#The map $w = z^2$|The map $w = z^2$]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#The map $w = 1/z$|The map $w = 1/z$]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#The map $w = e^z$|The map $w = e^z$]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#Worked example: the image of a line under $z^2$|Worked example: the image of a line under $z^2$]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#Your turn: a horizontal line under $1/z$|Your turn: a horizontal line under $1/z$]]
 
 ## About this page
 

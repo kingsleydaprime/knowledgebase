@@ -41,8 +41,8 @@ The order matters more here than anywhere else in the vault: each subject depend
 - [[mathematics/01-core/01-numbers/01-number-bases/04-hexadecimal|Hexadecimal]]: base sixteen, and why a byte is two hex digits.
 - [[mathematics/01-core/01-numbers/03-indices-and-logarithms/01-indices-and-logarithms|Indices and Logarithms]]: powers and their opposite, worked out rather than memorised.
 - [[mathematics/01-core/01-numbers/04-sets/01-sets|Sets]]: groups of things, and Venn diagrams.
-- [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex Numbers]]: coming soon — the complex number system, the Argand diagram, polar form and complex arithmetic.
-- [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|De Moivre's Theorem and Roots of Unity]]: coming soon — powers and roots of complex numbers.
+- [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex Numbers]]: the complex number system, the Argand diagram, polar form and complex arithmetic.
+- [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|De Moivre's Theorem and Roots of Unity]]: powers and roots of complex numbers.
 - [[mathematics/01-core/02-algebra/02-linear-equations/01-linear-equations|Linear Equations]]: solving equations, including two at once.
 - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations|The Theory of Quadratic Equations]]: solving quadratics, the nature of the roots, and sums and products of roots. *Coming soon.*
 - [[mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities|Systems of Inequalities]]: coming soon — solving inequalities in one and two variables and shading their regions.
@@ -145,15 +145,17 @@ Read in order; each lesson names what it needs.
 
 **Complex analysis**
 
-56. [[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Complex Functions]]: coming soon — complex numbers as points, and the elementary functions of a complex variable.
-57. [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations|The Cauchy–Riemann Equations]]: coming soon — the test for whether a complex function has a derivative.
-58. [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions|Analytic Functions]]: coming soon — functions that are differentiable everywhere in a region, and harmonic functions.
-59. [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions|Mapping by Elementary Functions]]: coming soon — how complex functions stretch and bend the plane.
-60. [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping|Conformal Mapping]]: coming soon — mappings that keep angles, and using them to solve problems.
-61. [[mathematics/06-calculus/09-complex-analysis/06-complex-integration|Complex Integration]]: coming soon — integrating along a path in the complex plane.
-62. [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]]: coming soon — why closed integrals of analytic functions vanish, and the integral formula.
-63. [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Taylor and Laurent Series]]: coming soon — power series of a complex function, and series with negative powers.
-64. [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus|Residue Calculus]]: coming soon — residues and using them to evaluate real integrals.
+56. [[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Complex Functions]]: complex numbers as points, and the elementary functions of a complex variable.
+57. [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations|The Cauchy–Riemann Equations]]: the test for whether a complex function has a derivative.
+58. [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions|Analytic Functions]]: functions that are differentiable everywhere in a region, and harmonic functions.
+59. [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions|Mapping by Elementary Functions]]: how complex functions stretch and bend the plane.
+60. [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping|Conformal Mapping]]: mappings that keep angles, and using them to solve problems.
+61. [[mathematics/06-calculus/09-complex-analysis/06-complex-integration|Complex Integration]]: integrating along a path in the complex plane.
+62. [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]]: why closed integrals of analytic functions vanish, and the integral formula.
+   - Optional part: [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|07a — Cauchy's Integral Formula]]: evaluating closed integrals with poles of any order.
+63. [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Taylor and Laurent Series]]: power series of a complex function, and series with negative powers.
+64. [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus|Residue Calculus]]: residues and using them to evaluate real integrals.
+   - Test yourself: [[mathematics/06-calculus/09-complex-analysis/ssg-433-question-bank|SSG 433 question bank]], the 2025/26 paper with model answers.
 
 **Fourier series and transforms**
 
@@ -221,7 +223,7 @@ Read in order; each lesson names what it needs.
 ## About this course
 
 - **What's written:** foundations, number bases, discrete maths, geometry and trigonometry, linear algebra, probability and statistics, Calculus 1–3 and numerical methods are written in full, with worked examples and problems.
-- **Not written yet:** most of school algebra (variation, quadratics, inequalities, sequences, the binomial theorem), modular arithmetic at school level (the university version is in discrete maths), surds, complex numbers, abstract algebra, the SS3 calculus introduction, differential equations, vector calculus, real and complex analysis, Fourier series and transforms, and the WAEC/NECO and JAMB practice papers. The empty folders are kept so the full shape stays visible.
+- **Not written yet:** most of school algebra (variation, quadratics, inequalities, sequences, the binomial theorem), modular arithmetic at school level (the university version is in discrete maths), surds, abstract algebra, the SS3 calculus introduction, differential equations, vector calculus, real analysis, Fourier series and transforms, and the WAEC/NECO and JAMB practice papers. The empty folders are kept so the full shape stays visible.
 - **The two curricula:** [[mathematics/ss1-ss3-course-outline|Senior Secondary (SS1–SS3)]], the Nigerian NERDC syllabus, and [[mathematics/uni-math-course-outline|University Mathematics]], a combined pure and applied degree.
 
 ## The full topic map

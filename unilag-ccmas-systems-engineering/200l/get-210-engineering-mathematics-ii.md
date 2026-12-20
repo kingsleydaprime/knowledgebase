@@ -37,11 +37,50 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#5. Polar coordinates|5. Polar coordinates]]
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#6. Practice — problems|6. Practice — problems]]
 8. **[[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Functions of a complex variable: limits and continuity]]**
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#What a complex function is|What a complex function is]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Regions in the complex plane|Regions in the complex plane]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Worked example 1: sketching regions (2025/26 Q3a)|Worked example 1: sketching regions (2025/26 Q3a)]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Limits and continuity|Limits and continuity]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Worked example 2: a limit that does not exist|Worked example 2: a limit that does not exist]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#The exponential|The exponential]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Trigonometric and hyperbolic functions|Trigonometric and hyperbolic functions]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#The logarithm|The logarithm]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Worked example 3: logarithms and a power|Worked example 3: logarithms and a power]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Your turn: solving $e^z = 1 + i\sqrt3$|Your turn: solving $e^z = 1 + i\sqrt3$]]
 9. **[[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations|Derivatives and the Cauchy-Riemann equations]]**
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#What the Cauchy–Riemann equations are|What the Cauchy–Riemann equations are]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Deriving the equations|Deriving the equations]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Necessary, and when sufficient|Necessary, and when sufficient]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 1: three functions from class|Worked example 1: three functions from class]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Functions of $\bar z$ fail|Functions of $\bar z$ fail]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#The polar form|The polar form]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 2: where is it differentiable?|Worked example 2: where is it differentiable?]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Your turn: test $e^z$|Your turn: test $e^z$]]
 10. **[[mathematics/06-calculus/04-calculus-3/07-differentiation-under-the-integral-sign|Differentiating integrals]]**
 11. **[[mathematics/06-calculus/09-complex-analysis/03-analytic-functions|Harmonic functions]]**
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#What analytic functions are|What analytic functions are]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Worked example 1: where is it analytic?|Worked example 1: where is it analytic?]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Harmonic functions|Harmonic functions]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Harmonic conjugates|Harmonic conjugates]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Worked example 2: a harmonic conjugate (class example)|Worked example 2: a harmonic conjugate (class example)]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Level curves cross at right angles|Level curves cross at right angles]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Your turn: a cubic|Your turn: a cubic]]
 12. **[[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping|Conformal mapping and its applications]]**
+   - [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping#What conformal mapping is|What conformal mapping is]]
+   - [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping#Why angles are kept|Why angles are kept]]
+   - [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping#How conformal maps solve problems|How conformal maps solve problems]]
+   - [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping#The Joukowski map|The Joukowski map]]
+   - [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping#Worked example: the image of $|z| = 1$ under $w = z + 4/z$ (2025/26 Q5a)|Worked example: the image of $|z| = 1$ under $w = z + 4/z$ (2025/26 Q5a)]]
+   - [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping#Your turn: a bigger circle|Your turn: a bigger circle]]
 13. **[[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Complex integration and Cauchy's integral theorem and formula]]**
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#What Cauchy's theorem is|What Cauchy's theorem is]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Proof sketch|Proof sketch]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Deforming a contour|Deforming a contour]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#The extended theorem|The extended theorem]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 1: round a square (class examples)|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Antiderivatives and path independence|Antiderivatives and path independence]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 4: along a circle (2025/26 Q4c)|Worked example 4: along a circle (2025/26 Q4c)]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Your turn: a rational function|Your turn: a rational function]]
 14. **[[mathematics/06-calculus/05-ode/12-special-functions|Special functions]]**
 
 ## About this page

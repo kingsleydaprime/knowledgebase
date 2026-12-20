@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img">
+<title>Principal argument in each quadrant: 1 + i has Arg π/4; −1 + i has 3π/4; −1 − i has −3π/4; 1 − i has −π/4. A calculator's tan⁻¹(y/x) gives π/4 for −1 − i, which is in the wrong quadrant</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="210.0" y1="175.0" x2="510.0" y2="175.0" stroke="#6b7280" stroke-width="1.3"/>
+<line x1="510.0" y1="175.0" x2="502.6" y2="171.9" stroke="#6b7280" stroke-width="1.3"/>
+<line x1="510.0" y1="175.0" x2="502.6" y2="178.1" stroke="#6b7280" stroke-width="1.3"/>
+<line x1="360.0" y1="325.0" x2="360.0" y2="25.0" stroke="#6b7280" stroke-width="1.3"/>
+<line x1="360.0" y1="25.0" x2="356.9" y2="32.4" stroke="#6b7280" stroke-width="1.3"/>
+<line x1="360.0" y1="25.0" x2="363.1" y2="32.4" stroke="#6b7280" stroke-width="1.3"/>
+<text x="506.0" y="193.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Re z</text>
+<text x="368.0" y="37.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Im z</text>
+<line x1="360.0" y1="175.0" x2="453.8" y2="81.2" stroke="#059669" stroke-width="2.2"/>
+<line x1="453.8" y1="81.2" x2="444.5" y2="85.0" stroke="#059669" stroke-width="2.2"/>
+<line x1="453.8" y1="81.2" x2="450.0" y2="90.5" stroke="#059669" stroke-width="2.2"/>
+<path d="M 386.2 175.0 L 386.2 174.5 L 386.2 174.0 L 386.2 173.5 L 386.2 172.9 L 386.1 172.4 L 386.1 171.9 L 386.0 171.4 L 385.9 170.9 L 385.8 170.4 L 385.7 169.9 L 385.6 169.4 L 385.5 168.9 L 385.4 168.4 L 385.3 167.9 L 385.1 167.4 L 385.0 166.9 L 384.8 166.4 L 384.6 165.9 L 384.4 165.4 L 384.3 165.0 L 384.0 164.5 L 383.8 164.0 L 383.6 163.5 L 383.4 163.1 L 383.2 162.6 L 382.9 162.2 L 382.6 161.7 L 382.4 161.3 L 382.1 160.8 L 381.8 160.4 L 381.5 160.0 L 381.2 159.6 L 380.9 159.2 L 380.6 158.7 L 380.3 158.3 L 380.0 158.0 L 379.6 157.6 L 379.3 157.2 L 378.9 156.8 L 378.6 156.4" stroke="#059669" stroke-width="1.6" fill="none"/>
+<text x="463.8" y="73.2" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1 + i</text>
+<text x="463.8" y="91.2" font-size="12" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Arg = π/4</text>
+<line x1="360.0" y1="175.0" x2="266.2" y2="81.2" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="266.2" y1="81.2" x2="270.0" y2="90.5" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="266.2" y1="81.2" x2="275.5" y2="85.0" stroke="#2563eb" stroke-width="2.2"/>
+<path d="M 391.9 175.0 L 391.8 173.1 L 391.7 171.3 L 391.4 169.4 L 391.0 167.6 L 390.5 165.7 L 389.9 164.0 L 389.2 162.2 L 388.4 160.5 L 387.5 158.9 L 386.5 157.3 L 385.4 155.8 L 384.2 154.3 L 383.0 152.9 L 381.6 151.6 L 380.2 150.4 L 378.7 149.2 L 377.2 148.2 L 375.6 147.2 L 373.9 146.3 L 372.2 145.6 L 370.4 144.9 L 368.7 144.3 L 366.8 143.9 L 365.0 143.5 L 363.1 143.3 L 361.3 143.1 L 359.4 143.1 L 357.5 143.2 L 355.6 143.4 L 353.8 143.7 L 352.0 144.2 L 350.2 144.7 L 348.4 145.3 L 346.7 146.1 L 345.0 146.9 L 343.3 147.8 L 341.8 148.8 L 340.3 150.0 L 338.8 151.2 L 337.5 152.5" stroke="#2563eb" stroke-width="1.6" fill="none"/>
+<text x="256.2" y="73.2" font-size="13" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">−1 + i</text>
+<text x="256.2" y="91.2" font-size="12" fill="#2563eb" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Arg = 3π/4</text>
+<line x1="360.0" y1="175.0" x2="266.2" y2="268.8" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="266.2" y1="268.8" x2="275.5" y2="265.0" stroke="#dc2626" stroke-width="2.2"/>
+<line x1="266.2" y1="268.8" x2="270.0" y2="259.5" stroke="#dc2626" stroke-width="2.2"/>
+<path d="M 397.5 175.0 L 397.4 177.2 L 397.2 179.4 L 396.9 181.6 L 396.5 183.8 L 395.9 185.9 L 395.2 188.0 L 394.4 190.0 L 393.4 192.0 L 392.4 194.0 L 391.2 195.8 L 389.9 197.6 L 388.5 199.4 L 387.0 201.0 L 385.5 202.5 L 383.8 204.0 L 382.0 205.3 L 380.2 206.6 L 378.3 207.7 L 376.4 208.7 L 374.4 209.6 L 372.3 210.4 L 370.2 211.1 L 368.0 211.6 L 365.9 212.0 L 363.7 212.3 L 361.5 212.5 L 359.3 212.5 L 357.1 212.4 L 354.9 212.1 L 352.7 211.8 L 350.5 211.3 L 348.4 210.7 L 346.3 209.9 L 344.3 209.1 L 342.3 208.1 L 340.4 207.0 L 338.6 205.8 L 336.8 204.4 L 335.1 203.0 L 333.5 201.5" stroke="#dc2626" stroke-width="1.6" fill="none"/>
+<text x="256.2" y="286.8" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">−1 − i</text>
+<text x="256.2" y="302.8" font-size="12" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Arg = −3π/4</text>
+<line x1="360.0" y1="175.0" x2="453.8" y2="268.8" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="453.8" y1="268.8" x2="450.0" y2="259.5" stroke="#7c3aed" stroke-width="2.2"/>
+<line x1="453.8" y1="268.8" x2="444.5" y2="265.0" stroke="#7c3aed" stroke-width="2.2"/>
+<path d="M 403.1 175.0 L 403.1 175.8 L 403.1 176.7 L 403.1 177.5 L 403.0 178.4 L 402.9 179.2 L 402.8 180.1 L 402.7 180.9 L 402.6 181.7 L 402.5 182.6 L 402.3 183.4 L 402.1 184.2 L 401.9 185.1 L 401.7 185.9 L 401.5 186.7 L 401.3 187.5 L 401.0 188.3 L 400.7 189.1 L 400.5 189.9 L 400.2 190.7 L 399.8 191.5 L 399.5 192.3 L 399.2 193.1 L 398.8 193.8 L 398.4 194.6 L 398.0 195.3 L 397.6 196.1 L 397.2 196.8 L 396.8 197.5 L 396.3 198.3 L 395.9 199.0 L 395.4 199.7 L 394.9 200.3 L 394.4 201.0 L 393.9 201.7 L 393.3 202.4 L 392.8 203.0 L 392.2 203.6 L 391.7 204.3 L 391.1 204.9 L 390.5 205.5" stroke="#7c3aed" stroke-width="1.6" fill="none"/>
+<text x="463.8" y="286.8" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1 − i</text>
+<text x="463.8" y="302.8" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Arg = −π/4</text>
+<text x="360.0" y="352.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Arg is measured from the positive real axis: anticlockwise positive, clockwise negative, −π &lt; Arg ≤ π</text>
+</svg>

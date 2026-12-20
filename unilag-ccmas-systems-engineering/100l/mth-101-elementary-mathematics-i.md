@@ -34,7 +34,25 @@ Read the topics in order. Under each topic is every part you read, in the order 
 6. **[[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations|The theory of quadratic equations]]**
 7. **[[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem|The binomial theorem]]**
 8. **[[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex numbers, their algebra and the Argand diagram]]**
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#What complex numbers are|What complex numbers are]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Arithmetic|Arithmetic]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Worked example 1: arithmetic|Worked example 1: arithmetic]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#The complex plane and the modulus|The complex plane and the modulus]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Argument and polar form|Argument and polar form]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Worked example 2: modulus and argument (2025/26 Q1b)|Worked example 2: modulus and argument (2025/26 Q1b)]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#The quadrant rule|The quadrant rule]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Your turn: polar form|Your turn: polar form]]
 9. **[[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|De Moivre's theorem and nth roots of unity]]**
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#What De Moivre's theorem is|What De Moivre's theorem is]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Products, quotients and Euler's formula|Products, quotients and Euler's formula]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#De Moivre's theorem: proof by induction|De Moivre's theorem: proof by induction]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Worked example 1: proof by the binomial expansion (2025/26 Q1c)|Worked example 1: proof by the binomial expansion (2025/26 Q1c)]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Using it the other way: multiple angles|Using it the other way: multiple angles]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Worked example 2: powers|Worked example 2: powers]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Roots of a complex number|Roots of a complex number]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Worked example 3: the cube roots of 8i|Worked example 3: the cube roots of 8i]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Roots of unity|Roots of unity]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Your turn: fourth roots of −16|Your turn: fourth roots of −16]]
 10. **[[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities|Circular measure, the unit circle and trigonometric functions of any angle]]**
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#1. Why this exists|1. Why this exists]]
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#2. The unit circle definition|2. The unit circle definition]]

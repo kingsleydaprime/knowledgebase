@@ -72,10 +72,48 @@ Read the topics in order. Under each topic is every part you read, in the order 
 11. **[[mathematics/06-calculus/07-vector-calculus/03-line-integrals|Line and surface integrals]]**
 12. **[[mathematics/06-calculus/07-vector-calculus/06-greens-theorem|Gauss's, Green's and Stokes' theorems]]**
 13. **[[mathematics/06-calculus/09-complex-analysis/03-analytic-functions|Single-valued, multivalued and analytic functions]]**
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#What analytic functions are|What analytic functions are]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Worked example 1: where is it analytic?|Worked example 1: where is it analytic?]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Harmonic functions|Harmonic functions]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Harmonic conjugates|Harmonic conjugates]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Worked example 2: a harmonic conjugate (class example)|Worked example 2: a harmonic conjugate (class example)]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Level curves cross at right angles|Level curves cross at right angles]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Your turn: a cubic|Your turn: a cubic]]
 14. **[[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations|The Cauchy-Riemann equations]]**
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#What the Cauchy–Riemann equations are|What the Cauchy–Riemann equations are]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Deriving the equations|Deriving the equations]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Necessary, and when sufficient|Necessary, and when sufficient]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 1: three functions from class|Worked example 1: three functions from class]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Functions of $\bar z$ fail|Functions of $\bar z$ fail]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#The polar form|The polar form]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 2: where is it differentiable?|Worked example 2: where is it differentiable?]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Your turn: test $e^z$|Your turn: test $e^z$]]
 15. **[[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Singularities and zeros]]**
+   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#What Taylor and Laurent series are|What Taylor and Laurent series are]]
+   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Standard series|Standard series]]
+   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 1: a Maclaurin series (2025/26 Q5b)|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Convergence tests|Convergence tests]]
+   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 3: absolute convergence (2025/26 Q5d)|Worked example 3: absolute convergence (2025/26 Q5d)]]
+   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Laurent series|Laurent series]]
+   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 4: one function, two annuli|Worked example 4: one function, two annuli]]
+   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Your turn: a Taylor series about 1|Your turn: a Taylor series about 1]]
 16. **[[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Contour integration and Cauchy's integral theorems]]**
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#What Cauchy's theorem is|What Cauchy's theorem is]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Proof sketch|Proof sketch]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Deforming a contour|Deforming a contour]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#The extended theorem|The extended theorem]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 1: round a square (class examples)|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Antiderivatives and path independence|Antiderivatives and path independence]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 4: along a circle (2025/26 Q4c)|Worked example 4: along a circle (2025/26 Q4c)]]
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Your turn: a rational function|Your turn: a rational function]]
 17. **[[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions|The bilinear transformation]]**
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#What a mapping is|What a mapping is]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#The linear map $w = az + b$|The linear map $w = az + b$]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#The map $w = z^2$|The map $w = z^2$]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#The map $w = 1/z$|The map $w = 1/z$]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#The map $w = e^z$|The map $w = e^z$]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#Worked example: the image of a line under $z^2$|Worked example: the image of a line under $z^2$]]
+   - [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions#Your turn: a horizontal line under $1/z$|Your turn: a horizontal line under $1/z$]]
 
 ## About this page
 

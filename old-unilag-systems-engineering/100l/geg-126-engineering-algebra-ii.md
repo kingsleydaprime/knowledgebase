@@ -19,9 +19,28 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/01-core/00-foundations/01-number-systems#1.1 Natural Numbers|1.1 Natural Numbers]]
    - [[mathematics/01-core/00-foundations/01-number-systems#Something interesting happens with decimals|Something interesting happens with decimals]]
 2. **[[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|The complex number system]]**
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#What complex numbers are|What complex numbers are]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Arithmetic|Arithmetic]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Worked example 1: arithmetic|Worked example 1: arithmetic]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#The complex plane and the modulus|The complex plane and the modulus]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Argument and polar form|Argument and polar form]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Worked example 2: modulus and argument (2025/26 Q1b)|Worked example 2: modulus and argument (2025/26 Q1b)]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#The quadrant rule|The quadrant rule]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Your turn: polar form|Your turn: polar form]]
 3. **[[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex numbers: representation and algebra]]**
+   - Taught together with The complex number system above: the same parts
 4. **[[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|Roots of unity]]**
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Roots of unity|Roots of unity]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Your turn: fourth roots of −16|Your turn: fourth roots of −16]]
 5. **[[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|De Moivre's theorem and its applications]]**
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#What De Moivre's theorem is|What De Moivre's theorem is]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Products, quotients and Euler's formula|Products, quotients and Euler's formula]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#De Moivre's theorem: proof by induction|De Moivre's theorem: proof by induction]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Worked example 1: proof by the binomial expansion (2025/26 Q1c)|Worked example 1: proof by the binomial expansion (2025/26 Q1c)]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Using it the other way: multiple angles|Using it the other way: multiple angles]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Worked example 2: powers|Worked example 2: powers]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Roots of a complex number|Roots of a complex number]]
+   - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Worked example 3: the cube roots of 8i|Worked example 3: the cube roots of 8i]]
 6. **[[mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities|Systems of inequalities]]**
 7. **[[mathematics/02-discrete-math/05-induction-and-recursion|Mathematical induction]]**
    - [[mathematics/02-discrete-math/05-induction-and-recursion#The idea|The idea]]
@@ -51,6 +70,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
 11. **[[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Applications of matrices]]**
    - Taught together with Systems of linear equations: row reduction and echelon form above: [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|read the same lesson]]
 12. **[[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Complex functions]]**
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#What a complex function is|What a complex function is]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Regions in the complex plane|Regions in the complex plane]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Worked example 1: sketching regions (2025/26 Q3a)|Worked example 1: sketching regions (2025/26 Q3a)]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Limits and continuity|Limits and continuity]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Worked example 2: a limit that does not exist|Worked example 2: a limit that does not exist]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#The exponential|The exponential]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Trigonometric and hyperbolic functions|Trigonometric and hyperbolic functions]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#The logarithm|The logarithm]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Worked example 3: logarithms and a power|Worked example 3: logarithms and a power]]
+   - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Your turn: solving $e^z = 1 + i\sqrt3$|Your turn: solving $e^z = 1 + i\sqrt3$]]
 13. **[[operations-research/03-the-geometry-of-linear-programs|An introduction to linear programming]]**
    - [[operations-research/03-the-geometry-of-linear-programs#1. Why this exists|1. Why this exists]]
    - [[operations-research/03-the-geometry-of-linear-programs#2. Solving the workshop graphically|2. Solving the workshop graphically]]

@@ -1196,3 +1196,10 @@ PAPERS.update({
   "SSG 432": [("2021/22 paper", QCB + "2021/22 paper"), ("2023/24 paper", QCB + "2023/24 paper"),
               ("Practice set", QCB + "Practice set")],
 })
+
+
+# ---------------- SSG 433 past papers (2026-12-20) ----------------
+CXB = "mathematics/06-calculus/09-complex-analysis/ssg-433-question-bank#"
+PAPERS.update({
+  "SSG 433": [("2025/26 exam", CXB + "2025/26 exam")],
+})
