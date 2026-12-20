@@ -1,0 +1,5 @@
+{
+  "lesson": "databases/25-transactions-and-acid-3/in-other-languages.md",
+  "run": [["sh", "../shared/with-postgres.sh", "sh", "container.sh"]],
+  "embedded": ["Isolation/Program.cs"]
+}

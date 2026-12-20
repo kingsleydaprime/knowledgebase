@@ -12,7 +12,7 @@ id: faa07d7c-1fd7-431b-9c54-2a2a7e122145
 You need:
 
 - the snapshot and AOF trails from [[databases/engines/redis/06-how-it-stores-data|06 — How It Stores Data]] on your scratch servers;
-- the theory counterpart first: [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for recovery points, restore floors and the recovery time and recovery point objectives. This lesson teaches Redis's two mechanisms as backup practice, and links back instead of repeating those objectives. One honesty headline up front: Redis has no minute-picker — no restore-to-14:32 dial between snapshots. Recovery points are whole snapshots and flush boundaries.
+- the theory counterpart first: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for recovery points, restore floors and the recovery time and recovery point objectives. This lesson teaches Redis's two mechanisms as backup practice, and links back instead of repeating those objectives. One honesty headline up front: Redis has no minute-picker — no restore-to-14:32 dial between snapshots. Recovery points are whole snapshots and flush boundaries.
 
 **After this lesson you will be able to:**
 
@@ -28,7 +28,7 @@ You need:
 
 A snapshot file and a day-book file are the whole recovery story, so how do you back them up, restore them, and know what you lost? There is no backup command to run and no archive format to learn — `BGSAVE` writes the snapshot, the AOF appends itself, and copying files is the backup. Recovery is the mirror: place the files in a fresh server's data directory, start it, and count. Copying must happen at rest or between `BGSAVE`s (a copy catching a snapshot mid-write is lesson 06's pitfall), and the copy must leave the machine — a snapshot beside the process it protects against is a photograph in the burning shop.
 
-The recovery point objectives [[databases/10-durability-and-recovery|10 — Durability and Recovery]] names are answered here by mechanism, not by dial: snapshot recovery promises "everything up to the photograph", AOF recovery with `everysec` promises "all but about a second's writes", AOF with `always` promises "all but the in-flight write". Mama Put's Redis lanes are rebuildable from PostgreSQL (lesson 02), so these promises protect convenience and counters, never the order book alone — the honest framing that makes a one-second window acceptable here where it would not be for money.
+The recovery point objectives [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] names are answered here by mechanism, not by dial: snapshot recovery promises "everything up to the photograph", AOF recovery with `everysec` promises "all but about a second's writes", AOF with `always` promises "all but the in-flight write". Mama Put's Redis lanes are rebuildable from PostgreSQL (lesson 02), so these promises protect convenience and counters, never the order book alone — the honest framing that makes a one-second window acceptable here where it would not be for money.
 
 ## Think of it like this
 <!-- bite: b5fd3da8-adf6-41a1-a22c-7391b43c9607 -->
@@ -137,7 +137,7 @@ Recovery time floors at copy time: archive size divided by copy rate, before loa
 ## Worked example 4 continued: the copy-time floor
 <!-- bite: 7d88355e-f415-4980-8910-70618cf4b696 -->
 
-**Put in the values:** $250 \div 250 = \mathbf{1\ s}$; $2000 \div 250 = \mathbf{8\ s}$; $10000 \div 250 = \mathbf{40\ s}$ — all before the server loads or replays a byte. The scratch 149-byte file's instant copy proves the restore path, never the floor at scale: floors are sized from your archive's real megabytes (`ls`, not memory of the dataset's RAM size, since snapshot and AOF bytes differ from both). Budget recovery time as floor plus load plus verification, and rehearse the sum, or the objective in [[databases/10-durability-and-recovery|10 — Durability and Recovery]] is fiction.
+**Put in the values:** $250 \div 250 = \mathbf{1\ s}$; $2000 \div 250 = \mathbf{8\ s}$; $10000 \div 250 = \mathbf{40\ s}$ — all before the server loads or replays a byte. The scratch 149-byte file's instant copy proves the restore path, never the floor at scale: floors are sized from your archive's real megabytes (`ls`, not memory of the dataset's RAM size, since snapshot and AOF bytes differ from both). Budget recovery time as floor plus load plus verification, and rehearse the sum, or the objective in [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] is fiction.
 
 ![Seconds to copy an archive before replay, at a modelled 250 MB per second: 1, 8 and 40.](images/rd-08-restore-floor.svg)
 
@@ -280,7 +280,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 9335fad6-83ac-4548-a09d-5983b4f9002d -->
 
-- Theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]], for objectives this engine answers by mechanism.
+- Theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]], for objectives this engine answers by mechanism.
 - Trails introduced: [[databases/engines/redis/06-how-it-stores-data|06 — How It Stores Data]].
 - Subject home: [[databases/engines/redis/index|Redis]].
 

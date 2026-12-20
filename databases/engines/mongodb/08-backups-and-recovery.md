@@ -12,7 +12,7 @@ id: d6c4cdf4-67e7-49b7-a8ef-b78454f6999c
 You need:
 
 - the seeded collections from lesson 02 and the replica-set shapes from lesson 07, though this lesson's dumps run against a single server happily;
-- the theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for recovery points and restore floors as ideas. This lesson teaches MongoDB's dump tools, snapshot cautions and oplog replay, and links back instead of repeating the theory.
+- the theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for recovery points and restore floors as ideas. This lesson teaches MongoDB's dump tools, snapshot cautions and oplog replay, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 
@@ -285,7 +285,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 7025efe9-95c6-4479-924a-ee2c190ad376 -->
 
-- Theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
+- Theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
 - The durability machinery a restore replays: [[databases/engines/mongodb/06-how-it-stores-data|06 — How It Stores Data]].
 - Base-copy thinking in the relational engine: [[databases/engines/postgresql/08-backups-and-recovery|PostgreSQL 08 — Backups and Recovery]], where dump round trips and point-in-time targets were observed on scratch runs.
 - Subject home: [[databases/engines/mongodb/index|MongoDB]].

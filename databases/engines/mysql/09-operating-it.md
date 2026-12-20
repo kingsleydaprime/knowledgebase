@@ -12,7 +12,7 @@ id: 3698327c-d8a6-4cc2-bf88-b96257db99d0
 You need:
 
 - the replicated, recoverable server from [[databases/engines/mysql/08-backups-and-recovery|08 — Backups and Recovery]], with its binary log chain understood;
-- the theory counterpart [[databases/12-operating-a-database|12 — Operating a Database]] for operating as a discipline rather than a rescue habit. This lesson teaches MySQL's own instruments: variables, process lists, the performance schema and the slow log.
+- the theory counterpart [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for operating as a discipline rather than a rescue habit. This lesson teaches MySQL's own instruments: variables, process lists, the performance schema and the slow log.
 
 **After this lesson you will be able to:**
 1. read the settings that budget connections, memory and waits, and say which scope a change belongs to;
@@ -305,7 +305,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: fcd33b4b-a6ba-4be2-b0aa-ed8a86744590 -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]].
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]].
 - The PostgreSQL counterpart [[databases/engines/postgresql/09-operating-it|09 — Operating It]] reads its ledger in megabytes and blames blockers by pid; compare the instruments.
 - Subject home: [[databases/engines/mysql/index|MySQL]].
 

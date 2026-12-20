@@ -304,7 +304,7 @@ Copies make reads cheap, but every one of them still starts from one orders tabl
 
 - [[backend/06-data-modelling/03-denormalisation-1/index|Denormalisation 1]]: the copy kept right on every write.
 - [[backend/05-database-internals/13-migrations-on-a-live-table/index|Migrations on a Live Table]]: the lock queue, which a plain refresh joins.
-- [[databases/06-the-query-pipeline|The query pipeline]]: what the database does with the query inside a view.
+- [[databases/17-the-query-pipeline-1|The query pipeline]]: what the database does with the query inside a view.
 
 ## About this lesson
 <!-- bite: c617a5e7-5b10-4720-8182-13868c8dedad -->

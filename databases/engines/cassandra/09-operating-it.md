@@ -12,7 +12,7 @@ id: 38d876e3-2cba-49ed-a714-f248786d1c08
 You need:
 
 - the modelled ring and tables from [[databases/engines/cassandra/08-backups-and-recovery|08 — Backups and Recovery]];
-- the theory counterpart [[databases/12-operating-a-database|12 — Operating a Database]] for total-work ranking and instrument windows. This lesson is Cassandra's own gauges: `nodetool` views, the slow query log, table statistics and the partition and tombstone warnings.
+- the theory counterpart [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for total-work ranking and instrument windows. This lesson is Cassandra's own gauges: `nodetool` views, the slow query log, table statistics and the partition and tombstone warnings.
 
 **After this lesson you will be able to:**
 1. grow a modelled status-only partition for a year and say why the day bucket exists;
@@ -276,11 +276,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 3a85eb0a-7f18-4a4e-bd4a-ac22cf8db0d7 -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]].
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]].
 - Storage the gauges watch: [[databases/engines/cassandra/06-how-it-stores-data|06 — How It Stores Data]].
 - Subject home: [[databases/engines/cassandra/index|Cassandra]].
 
 ## About this lesson
 <!-- bite: 79ef31ac-2395-4759-8a59-fd26105d7c35 -->
 
-**Level:** Intermediate. Lesson 09 of the Cassandra subject. Covers hot partitions counted at 730 modelled rows a year without a day bucket, total-work ranking at 5,000,000 against 40,000 modelled rows a day, compaction backlog inflow-minus-outflow at 60 pending after 30 modelled days, and the `nodetool` instrument map. Folded in spirit from [[databases/12-operating-a-database|Operating a Database]]: total-time ranking and window honesty carried over, Cassandra gauges taught in their own names. **Written, not run:** no `nodetool` view, slow log entry or tombstone warning was observed on a server while writing; instrument names are real, output layouts are queued for the live run on 5.0, and every count is a Python model asserted in the diagram script.
+**Level:** Intermediate. Lesson 09 of the Cassandra subject. Covers hot partitions counted at 730 modelled rows a year without a day bucket, total-work ranking at 5,000,000 against 40,000 modelled rows a day, compaction backlog inflow-minus-outflow at 60 pending after 30 modelled days, and the `nodetool` instrument map. Folded in spirit from [[databases/35-operating-a-database-1|Operating a Database]]: total-time ranking and window honesty carried over, Cassandra gauges taught in their own names. **Written, not run:** no `nodetool` view, slow log entry or tombstone warning was observed on a server while writing; instrument names are real, output layouts are queued for the live run on 5.0, and every count is a Python model asserted in the diagram script.

@@ -12,7 +12,7 @@ id: ef3efe70-edf7-4ab7-8622-0e3852e76aa5
 You need:
 
 - the replicated modelled tables from [[databases/engines/cassandra/07-replication-and-scaling|07 — Replication and Scaling]], with deletable experiment rows prepared;
-- the theory counterpart [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for recovery time and recovery point objectives, copied here as the vocabulary of the trade. This lesson is Cassandra's three tools: snapshots, incremental backups, and node replacement by streaming.
+- the theory counterpart [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for recovery time and recovery point objectives, copied here as the vocabulary of the trade. This lesson is Cassandra's three tools: snapshots, incremental backups, and node replacement by streaming.
 
 **After this lesson you will be able to:**
 1. take a snapshot with `nodetool snapshot` and say what hard links do and do not save;
@@ -274,11 +274,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 31c74f93-61b9-46a5-b350-a77caed6a0a9 -->
 
-- Theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
+- Theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
 - Streaming and repair used here: [[databases/engines/cassandra/07-replication-and-scaling|07 — Replication and Scaling]].
 - Subject home: [[databases/engines/cassandra/index|Cassandra]].
 
 ## About this lesson
 <!-- bite: eebca41d-11de-46cb-81b4-1d937aa58854 -->
 
-**Level:** Intermediate. Lesson 08 of the Cassandra subject. Covers `nodetool snapshot` hard-link accounting at 540 modelled bytes, incremental backups at 720 modelled bytes per cycle, a restore floor of 200 modelled seconds for 50 GB at 250 MB per second, and node replacement streaming a 200-of-1000 arc followed by repair. Folded in part from the durability vocabulary of [[databases/10-durability-and-recovery|Durability and Recovery]]; Cassandra-specific snapshot and incremental mechanics are this lesson's own. **Written, not run:** no snapshot, incremental copy or node replacement was executed on a server while writing; command spellings and output shapes are queued for the live run to confirm against 5.0, and every size is a Python model asserted in the diagram script.
+**Level:** Intermediate. Lesson 08 of the Cassandra subject. Covers `nodetool snapshot` hard-link accounting at 540 modelled bytes, incremental backups at 720 modelled bytes per cycle, a restore floor of 200 modelled seconds for 50 GB at 250 MB per second, and node replacement streaming a 200-of-1000 arc followed by repair. Folded in part from the durability vocabulary of [[databases/29-durability-and-recovery-1|Durability and Recovery]]; Cassandra-specific snapshot and incremental mechanics are this lesson's own. **Written, not run:** no snapshot, incremental copy or node replacement was executed on a server while writing; command spellings and output shapes are queued for the live run to confirm against 5.0, and every size is a Python model asserted in the diagram script.

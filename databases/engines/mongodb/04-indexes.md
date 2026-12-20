@@ -12,7 +12,7 @@ id: 170de2b9-92bd-4122-a0b3-1836997ab945
 You need:
 
 - the seeded collections and pipeline habits from [[databases/engines/mongodb/03-querying|03 — Querying]];
-- the theory counterpart: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]] explains what an index is and why entries are sorted. This lesson teaches MongoDB's index kinds, its compound prefix rule, and how to read `explain()` shapes here.
+- the theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]] explains what an index is and why entries are sorted. This lesson teaches MongoDB's index kinds, its compound prefix rule, and how to read `explain()` shapes here.
 
 **After this lesson you will be able to:**
 
@@ -297,7 +297,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: a7602ba1-fdeb-4a25-9e82-eb9d698fea16 -->
 
-- Theory counterpart: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]].
+- Theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]].
 - The same scale question in the relational engine: [[databases/engines/postgresql/04-indexes|PostgreSQL 04 — Indexes]], where B-tree, multi-value and range-summarising indexes were observed on scratch runs this subject can only model.
 - Subject home: [[databases/engines/mongodb/index|MongoDB]].
 

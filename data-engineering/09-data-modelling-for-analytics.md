@@ -16,7 +16,7 @@ Analytical modelling deliberately does the opposite: **organise data around the 
 ## Why analytical modelling inverts OLTP modelling
 <!-- bite: a3943ff8-8889-4060-af04-62068f3c9c45 -->
 
-[[databases/02-the-relational-model|Operational databases normalise]] — eliminate redundancy so that every fact lives in one place and updates can't create inconsistencies. That's right for OLTP: many small writes, and correctness under concurrent updates.
+[[databases/06-the-relational-model-1|Operational databases normalise]] — eliminate redundancy so that every fact lives in one place and updates can't create inconsistencies. That's right for OLTP: many small writes, and correctness under concurrent updates.
 
 **Analytics has the opposite profile:** few bulk writes, enormous reads, and no concurrent-update correctness worry (the data is a snapshot). So the priorities flip:
 
@@ -89,7 +89,7 @@ Kimball's dimensional modelling is from the 1990s, and two things have shifted i
 
 ## Related
 <!-- bite: 27b6add8-b647-4228-acca-dd52bb24b633 -->
-- [[databases/02-the-relational-model|the relational model]] — normalisation, the thing this deliberately inverts
+- [[databases/06-the-relational-model-1|the relational model]] — normalisation, the thing this deliberately inverts
 - [[data-engineering/07-transformation-and-dbt|transformation and dbt]] — where models get built
 - [[data-engineering/02-warehouses-lakes-and-lakehouses|warehouses]] — where they live, and why columnar makes wide tables cheap
 - [[databases/database-design-reference|database design reference]]

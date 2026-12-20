@@ -12,7 +12,7 @@ id: 2e1b22ce-19d8-427a-826f-9b5fcec950d7
 You need:
 
 - the file connection from [[databases/engines/sqlite/01-installing-sqlite-and-connecting|01 — Installing SQLite and Connecting]];
-- the theory counterpart: [[databases/02-the-relational-model|02 — The Relational Model]] explains why data sits in tables with keys instead of copied around. This lesson teaches SQLite's own type affinities and `STRICT` tables, and links back instead of repeating the theory.
+- the theory counterpart: [[databases/06-the-relational-model-1|06 — The Relational Model 1: Codd's Idea and Tables as Relations]] explains why data sits in tables with keys instead of copied around. This lesson teaches SQLite's own type affinities and `STRICT` tables, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. recite the five affinities and predict stored types with `typeof`;
@@ -385,7 +385,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 2b7d3627-64e2-4f06-b15f-441f63579c2c -->
 
-- Theory counterpart: [[databases/02-the-relational-model|02 — The Relational Model]].
+- Theory counterpart: [[databases/06-the-relational-model-1|06 — The Relational Model 1: Codd's Idea and Tables as Relations]].
 - Lookup: [[databases/sql-reference|SQL reference]] for type and function details.
 
 ## About this lesson

@@ -12,7 +12,7 @@ id: 0f87b7e4-044a-4d35-bf90-c2120233b16f
 You need:
 
 - the seeded tables from [[databases/engines/cassandra/05-transactions-and-concurrency|05 — Transactions and Concurrency]], plus permission to experiment on a throwaway table;
-- the home-subject theory first: [[databases/05-lsm-trees|05 — LSM Trees]] owns log-structured merge theory, memtable and compaction ideas in general. This lesson teaches Cassandra's own machinery: its commit log, per-table memtables, SSTable files with bloom filters, and its compaction strategies, and links back instead of repeating the theory.
+- the home-subject theory first: [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] owns log-structured merge theory, memtable and compaction ideas in general. This lesson teaches Cassandra's own machinery: its commit log, per-table memtables, SSTable files with bloom filters, and its compaction strategies, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. trace one write through commit log and memtable to a flush;
@@ -277,11 +277,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 3bb308ac-a552-4439-9237-b8740096ef86 -->
 
-- Home-subject theory: [[databases/05-lsm-trees|05 — LSM Trees]].
+- Home-subject theory: [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]].
 - Operating consequences: [[databases/engines/cassandra/09-operating-it|09 — Operating It]] in this subject.
 - Subject home: [[databases/engines/cassandra/index|Cassandra]].
 
 ## About this lesson
 <!-- bite: 759b0d81-e70d-4df7-896b-4fd5e9a9a1df -->
 
-**Level:** Intermediate. Lesson 06 of the Cassandra subject. Covers the commit log and memtable write path, flushes producing immutable SSTables, layered reads with bloom filters, tombstones, and size-tiered versus leveled compaction accounted at 540 to 200 modelled bytes on the menu table. The LSM theory is credited to and linked from [[databases/05-lsm-trees|LSM Trees]] in the databases subject; this lesson teaches Cassandra's per-table machinery only. Folded in part from the former NoSQL reference section 5.1's write-optimised summary, credited here. **Written, not run:** no flush or compaction was observed on a server while writing; byte sizes are uncompressed teaching models asserted in the diagram script, and observing real SSTables, `nodetool compactionstats` and tombstone drop timing is queued for the live run.
+**Level:** Intermediate. Lesson 06 of the Cassandra subject. Covers the commit log and memtable write path, flushes producing immutable SSTables, layered reads with bloom filters, tombstones, and size-tiered versus leveled compaction accounted at 540 to 200 modelled bytes on the menu table. The LSM theory is credited to and linked from [[databases/15-lsm-trees-1|LSM Trees]] in the databases subject; this lesson teaches Cassandra's per-table machinery only. Folded in part from the former NoSQL reference section 5.1's write-optimised summary, credited here. **Written, not run:** no flush or compaction was observed on a server while writing; byte sizes are uncompressed teaching models asserted in the diagram script, and observing real SSTables, `nodetool compactionstats` and tombstone drop timing is queued for the live run.

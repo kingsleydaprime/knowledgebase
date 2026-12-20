@@ -295,7 +295,7 @@ Replicas spread the reads. Every replica still holds all the data, though, and e
 <!-- bite: 0225bbbd-97b3-435e-b6ae-6b22e564da22 -->
 
 - [[backend/06-data-modelling/07-read-replicas-1/index|Read Replicas 1]]: the replica, lag and the read-your-own-write bug.
-- [[databases/11-replication-and-scaling|Replication and scaling]]: failover, synchronous replication and consistency, as theory.
+- [[databases/32-replication-and-scaling-1|Replication and scaling]]: failover, synchronous replication and consistency, as theory.
 - [[backend/03-api-engineering/09-idempotency-and-retries-2/index|Idempotency and Retries 2]]: retrying safely after a lost commit.
 
 ## About this lesson

@@ -12,7 +12,7 @@ id: 8bd2f46d-c74d-409d-8444-5d63019e888f
 You need:
 
 - the seeded tables from [[databases/engines/cassandra/02-modelling-the-data|02 — Modelling the Data]]: nine events, six dishes, eight orders on 2026-12-10;
-- the theory counterparts [[databases/01-your-first-sql|01 — Your First SQL Queries]] for what a query is, and [[databases/15-nosql-models|15 — NoSQL Models]] for why wide-column questions live inside one partition. This lesson is the Cassandra dialect: CQL statements the server accepts, and the exact shape of the ones it refuses.
+- the theory counterparts [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] for what a query is, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] for why wide-column questions live inside one partition. This lesson is the Cassandra dialect: CQL statements the server accepts, and the exact shape of the ones it refuses.
 
 **After this lesson you will be able to:**
 1. run partition reads and clustering ranges in CQL and predict the rows and order returned;
@@ -320,7 +320,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: b2d065bd-fb66-4cb4-b0e0-1e44cb51e7dd -->
 
-- Theory counterparts: [[databases/01-your-first-sql|01 — Your First SQL Queries]] and [[databases/15-nosql-models|15 — NoSQL Models]].
+- Theory counterparts: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 - Index counterpart in this subject: [[databases/engines/cassandra/04-indexes|04 — Indexes]].
 - Subject home: [[databases/engines/cassandra/index|Cassandra]].
 

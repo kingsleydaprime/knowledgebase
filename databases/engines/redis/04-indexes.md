@@ -12,7 +12,7 @@ id: 5a0003aa-699e-4dce-828e-bbdcda68c22d
 You need:
 
 - the dish hashes, tag-ready sets and leaderboard from [[databases/engines/redis/02-modelling-the-data|02 — Modelling the Data]];
-- the theory counterpart first: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]] explains what an index is and why sorted entries turn a scan into a search. This lesson teaches the Redis-shaped answer — maintained sets and sorted sets beside the primary keys — and links back instead of repeating B-tree theory. A Redis sorted set is ordered by score; it is not a B-tree you asked the server to build.
+- the theory counterpart first: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]] explains what an index is and why sorted entries turn a scan into a search. This lesson teaches the Redis-shaped answer — maintained sets and sorted sets beside the primary keys — and links back instead of repeating B-tree theory. A Redis sorted set is ordered by score; it is not a B-tree you asked the server to build.
 
 **After this lesson you will be able to:**
 
@@ -183,7 +183,7 @@ Three disciplines keep the bill honest. Write both structures in one pipeline (s
 - **Combinations cost algebra, not magic.** `SINTER` of two large sets computes the intersection at read time over both sets' sizes. Precompute hot combinations into their own sets, written at write time.
 - **No uniqueness, no foreign keys.** Nothing stops two dishes claiming one id in a tray, or a tray naming a deleted dish. Application discipline and rebuilds hold the line the server will not.
 - **Range fractions still cost their hits.** A band naming 19,800 of 20,000 dishes examines 19,800 ids however it is read. Indexes narrow; they do not repeal the size of the answer.
-- **The relational index is still the right tool for unplanned questions.** This lesson's structures serve standing questions. Ad-hoc joins and filters belong to PostgreSQL, per [[databases/15-nosql-models|15 — NoSQL Models]].
+- **The relational index is still the right tool for unplanned questions.** This lesson's structures serve standing questions. Ad-hoc joins and filters belong to PostgreSQL, per [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 
 ## Check your understanding
 <!-- bite: a80d5d62-6604-495f-be6b-1247c704b085 -->
@@ -305,8 +305,8 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: c405c423-e91e-4ff7-8aa3-3056e6f5cd6c -->
 
-- Theory counterpart: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]], for what an index buys in engines that maintain one for you.
-- Home model: [[databases/15-nosql-models|15 — NoSQL Models]], for why the access pattern names the structure.
+- Theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]], for what an index buys in engines that maintain one for you.
+- Home model: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]], for why the access pattern names the structure.
 - Subject home: [[databases/engines/redis/index|Redis]].
 
 ## About this lesson

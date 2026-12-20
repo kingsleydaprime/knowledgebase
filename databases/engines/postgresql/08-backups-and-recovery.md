@@ -12,7 +12,7 @@ id: c781d63a-15b2-44d9-971e-fadc59403102
 You need:
 
 - the seeded database from [[databases/engines/postgresql/07-replication-and-scaling|07 — Replication and Scaling]], on scratch containers if you follow the checks;
-- the theory counterpart [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for WAL, checkpoints and the recovery time and recovery point objectives. This lesson is PostgreSQL's three tools: `pg_dump` and `pg_restore`, `pg_basebackup`, and archived-WAL point-in-time recovery (PITR).
+- the theory counterpart [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for WAL, checkpoints and the recovery time and recovery point objectives. This lesson is PostgreSQL's three tools: `pg_dump` and `pg_restore`, `pg_basebackup`, and archived-WAL point-in-time recovery (PITR).
 
 **After this lesson you will be able to:**
 1. take a custom-format dump and restore it into a fresh database, proving row counts equal;
@@ -328,7 +328,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 8690612d-025d-4b3a-b190-7fee4cb6bfc9 -->
 
-- Theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
+- Theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
 - Replication, the copy that propagates mistakes: [[databases/engines/postgresql/07-replication-and-scaling|07 — Replication and Scaling]].
 - Reference: [[databases/migrations-reference|Migrations reference]] for schema-side safety alongside data-side backups.
 

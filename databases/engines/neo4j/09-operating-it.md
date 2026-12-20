@@ -12,7 +12,7 @@ id: 4ef1ba23-1b18-454f-a144-4b761f050e1c
 You need:
 
 - the backups drill of [[databases/engines/neo4j/08-backups-and-recovery|08 — Backups and Recovery]];
-- the theory counterpart first: [[databases/12-operating-a-database|12 — Operating a Database]] owns operating discipline in the large. This lesson teaches Neo4j's operating panel — `PROFILE` plan reading, the slow query log, page-cache pressure and connection limits — and links back instead of repeating operations theory.
+- the theory counterpart first: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] owns operating discipline in the large. This lesson teaches Neo4j's operating panel — `PROFILE` plan reading, the slow query log, page-cache pressure and connection limits — and links back instead of repeating operations theory.
 
 **After this lesson you will be able to:**
 
@@ -343,7 +343,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: e2ba9d0a-6363-4250-b224-cb923ee98cc6 -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]], whose discipline this panel spells.
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], whose discipline this panel spells.
 - Plans and panels in rows: [[databases/engines/postgresql/09-operating-it|PostgreSQL 09 — Operating It]].
 - Subject home: [[databases/engines/neo4j/index|Neo4j]].
 

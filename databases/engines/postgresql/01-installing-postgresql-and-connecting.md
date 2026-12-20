@@ -13,7 +13,7 @@ You need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so PostgreSQL can run in a container instead of being installed as a system service;
-- the theory counterpart first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files, and [[databases/01-your-first-sql|01 — Your First SQL Queries]] teaches the SQL itself. This subject teaches what PostgreSQL does with those ideas, and links back instead of repeating them.
+- the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] teaches the SQL itself. This subject teaches what PostgreSQL does with those ideas, and links back instead of repeating them.
 
 You do not need a programming language for this lesson.
 
@@ -332,18 +332,18 @@ You are ready for the next note when you can, without looking:
 
 **Recap:** PostgreSQL runs as a server, usually in a container here, pinned to `postgres:17` in the commands. `psql` connects as a client, `\` meta-commands are `psql`'s own, and `version()` plus the identity pair tell you the truth about who answered. Scratch checking for this subject ran 16.14 and says so wherever its outputs are quoted.
 
-**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is|00 — What a Database Is]].
+**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]].
 
 **Next:** [[databases/engines/postgresql/02-modelling-the-data|02 — Modelling the Data]]. The empty database gets its tables, types, and the rules the server itself will enforce.
 
 ## Related
 <!-- bite: 5211b18d-9a8b-4471-a76e-8c239fc66a4e -->
 
-- Theory counterpart: [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/01-your-first-sql|01 — Your First SQL Queries]].
+- Theory counterpart: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]].
 - [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]]: the same container start inside the Express backend subject, where the app joins in lesson 10 of this subject.
 - Subject home: [[databases/engines/postgresql/index|PostgreSQL]].
 
 ## About this lesson
 <!-- bite: 8845d251-5dd0-4289-a6c0-2ca0bb92ee4c -->
 
-**Level:** Beginner. Lesson 01 of the PostgreSQL subject, after [[databases/01-your-first-sql|Your First SQL Queries]] in the databases subject. Covers starting the pinned `postgres:17` container with a persistent volume, connecting with `psql`, and the meta-commands used throughout. Checked on scratch PostgreSQL 16.14 (`postgres:16-alpine`): version string shape, identity answers, fresh database list and the timing probe result were reproduced there and are labelled scratch; execution times are machine-shaped examples, and any 17-specific output on your machine is yours to confirm with the same three proof statements.
+**Level:** Beginner. Lesson 01 of the PostgreSQL subject, after [[databases/03-your-first-sql-1|Your First SQL Queries]] in the databases subject. Covers starting the pinned `postgres:17` container with a persistent volume, connecting with `psql`, and the meta-commands used throughout. Checked on scratch PostgreSQL 16.14 (`postgres:16-alpine`): version string shape, identity answers, fresh database list and the timing probe result were reproduced there and are labelled scratch; execution times are machine-shaped examples, and any 17-specific output on your machine is yours to confirm with the same three proof statements.

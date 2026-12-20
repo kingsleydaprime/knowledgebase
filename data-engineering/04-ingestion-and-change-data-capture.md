@@ -41,7 +41,7 @@ Those caveats — especially missing deletes — are exactly what CDC fixes.
 ## Change Data Capture — the elegant solution
 <!-- bite: 88e1fad8-9762-4646-bbc6-8fb3a496f555 -->
 
-**Every transactional database already keeps a log of every change it makes**, for its own crash recovery and replication — Postgres's WAL, MySQL's binlog → [[databases/10-durability-and-recovery|durability and recovery]]. **CDC reads that log** and turns each committed change into an event:
+**Every transactional database already keeps a log of every change it makes**, for its own crash recovery and replication — Postgres's WAL, MySQL's binlog → [[databases/29-durability-and-recovery-1|durability and recovery]]. **CDC reads that log** and turns each committed change into an event:
 
 ```text
 Postgres WAL:  INSERT id=5 ... → { op: insert, id: 5, after: {...} }
@@ -94,7 +94,7 @@ Ingestion inherits the distributed-systems delivery problem:
 <!-- bite: a0e8833e-4dad-4bf3-8ff5-2017b634db95 -->
 - [[data-engineering/05-kafka-and-event-streaming|Kafka and event streaming]] — where CDC events flow
 - [[data-engineering/02-warehouses-lakes-and-lakehouses|warehouses and lakes]] — the destination, and why upserts matter
-- [[databases/10-durability-and-recovery|durability and recovery]] — the WAL that CDC reads
+- [[databases/29-durability-and-recovery-1|durability and recovery]] — the WAL that CDC reads
 - [[data-engineering/08-orchestration|orchestration]] — idempotency and retries
 
 ## About this lesson

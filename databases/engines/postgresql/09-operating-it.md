@@ -12,7 +12,7 @@ id: 019b764d-157a-419b-a27e-c6a2da7c89ea
 You need:
 
 - the seeded database plus the big copies from [[databases/engines/postgresql/08-backups-and-recovery|08 — Backups and Recovery]] still running;
-- the theory counterpart [[databases/12-operating-a-database|12 — Operating a Database]] for total-time ranking and the lock-queue shape. This lesson is PostgreSQL's own instruments: `pg_stat_activity`, `pg_stat_database`, `pg_stat_user_tables`, `pg_stat_statements`, settings from `pg_settings`, and the session timeouts that keep accidents short.
+- the theory counterpart [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for total-time ranking and the lock-queue shape. This lesson is PostgreSQL's own instruments: `pg_stat_activity`, `pg_stat_database`, `pg_stat_user_tables`, `pg_stat_statements`, settings from `pg_settings`, and the session timeouts that keep accidents short.
 
 **After this lesson you will be able to:**
 1. convert the settings that matter from `pg_settings` units into MB and counts, from the real rows;
@@ -329,7 +329,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 429792a3-9a20-4242-805f-f0bac8e54605 -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]].
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]].
 - Storage counters behind the dead-tuple story: [[databases/engines/postgresql/06-how-it-stores-data|06 — How It Stores Data]].
 - Application side next: [[databases/engines/postgresql/10-from-a-backend|10 — From a Backend]].
 

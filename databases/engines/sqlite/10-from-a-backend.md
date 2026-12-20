@@ -12,7 +12,7 @@ id: 66beaef5-b6d7-480b-8229-6d2bd3078321
 You need:
 
 - the pragma ledger and per-connection functions from [[databases/engines/sqlite/09-operating-it|09 — Operating It]];
-- the theory counterpart [[databases/12-operating-a-database|12 — Operating a Database]] for connection budgeting and migration discipline in general. This lesson teaches the SQLite-facing side of backend work: connections without a server, bound parameters, guarded updates, and `user_version` migrations, and links back instead of repeating the theory.
+- the theory counterpart [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for connection budgeting and migration discipline in general. This lesson teaches the SQLite-facing side of backend work: connections without a server, bound parameters, guarded updates, and `user_version` migrations, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. explain why a connection pool cannot multiply writers on one SQLite file, with the busy refusal as evidence;
@@ -300,7 +300,7 @@ This lesson closes the SQLite subject. You are ready to operate it when you can,
 ## Related
 <!-- bite: 426b0307-cd8e-4b19-b190-5e318e20eac5 -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]].
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]].
 - Subject home: [[databases/engines/sqlite/index|SQLite]].
 
 ## About this lesson

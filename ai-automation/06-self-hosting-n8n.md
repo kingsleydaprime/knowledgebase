@@ -83,7 +83,7 @@ The default is one process doing everything. Past a few hundred executions an ho
 ## Operating it
 <!-- bite: 0aafec68-7073-4bde-93e2-2a1894b7d8fd -->
 
-**Backups:** the Postgres database **and** the encryption key, tested by actually restoring → [[databases/12-operating-a-database|operating a database]].
+**Backups:** the Postgres database **and** the encryption key, tested by actually restoring → [[databases/35-operating-a-database-1|operating a database]].
 
 **Upgrades:** pin a version tag rather than `latest`, read the release notes for breaking node changes, and **test on a copy first.** Workflows can break on upgrade when a node's behaviour changes.
 
@@ -109,7 +109,7 @@ The default is one process doing everything. Past a few hundred executions an ho
 - [[ai-automation/05-error-handling-and-retries|error handling and retries]]
 - [[devops/03-docker/index|Docker]] · [[devops/04-vps/vps-setup|VPS setup]]
 - [[devops/06-secret-management/index|secret management]] — the encryption-key argument
-- [[databases/12-operating-a-database|operating a database]]
+- [[databases/35-operating-a-database-1|operating a database]]
 
 ## About this lesson
 <!-- bite: f18ac7da-97e8-45d3-8cc1-ecc138e2466c -->

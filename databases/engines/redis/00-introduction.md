@@ -13,7 +13,7 @@ Before lesson 01, you will need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so Redis can run in a container instead of being installed as a system service;
-- the theory counterparts first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files, and [[databases/15-nosql-models|15 — NoSQL Models]] owns the key-value model as an idea, including the session key with a lifetime counted in seconds. This subject teaches what Redis does with those ideas, and links back instead of repeating them.
+- the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the key-value model as an idea, including the session key with a lifetime counted in seconds. This subject teaches what Redis does with those ideas, and links back instead of repeating them.
 
 You do not need a programming language for lesson 01.
 

@@ -12,7 +12,7 @@ id: 7df88181-29ef-4c76-af37-f2f1503bcdff
 You need:
 
 - the seeded structures from lessons 02 to 05 on your scratch server;
-- the theory counterparts first: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] for pages and blocks, [[databases/05-lsm-trees|05 — LSM Trees]] for the contrasting log-structured shape, and [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for logs before data and recovery points. This lesson teaches Redis's own machinery — RDB snapshots, the AOF (append-only file), and eviction under a memory cap — and links back instead of repeating page theory. Eviction policy names only are given here; why LRU (least recently used) is a sensible cache choice is cache theory, linked, not re-taught.
+- the theory counterparts first: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] for pages and blocks, [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] for the contrasting log-structured shape, and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for logs before data and recovery points. This lesson teaches Redis's own machinery — RDB snapshots, the AOF (append-only file), and eviction under a memory cap — and links back instead of repeating page theory. Eviction policy names only are given here; why LRU (least recently used) is a sensible cache choice is cache theory, linked, not re-taught.
 
 **After this lesson you will be able to:**
 
@@ -158,7 +158,7 @@ Three readings recur. `MEMORY USAGE key` answers the bytes one key costs, overhe
 ## Limits: where this storage bends
 <!-- bite: 07fa97d4-6fd2-401c-9555-2e35145a99f1 -->
 
-- **No point-in-time picker.** RDB gives whole photographs; AOF gives a tail. There is no "restore to 14:32" dial between them — recovery points are snapshots and flush boundaries, priced in lesson 08 against [[databases/10-durability-and-recovery|10 — Durability and Recovery]]'s objectives.
+- **No point-in-time picker.** RDB gives whole photographs; AOF gives a tail. There is no "restore to 14:32" dial between them — recovery points are snapshots and flush boundaries, priced in lesson 08 against [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]]'s objectives.
 - **Fork cost on big, churny datasets.** `BGSAVE` copy-on-write can spike memory while saving; the snapshot that protects you can also pressure the cap, and eviction policy decides the consequences.
 - **AOF replay time grows with history between rewrites.** Restart latency is the day-book's length until rewrites keep it short. Fast datasets with rare rewrites restart slowly.
 - **Eviction is silent data loss by design.** Under `allkeys-*`, the cap deletes without asking. Anything irreplaceable belongs under `noeviction` with an alarm, in PostgreSQL by preference.
@@ -284,7 +284,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 807408e2-66ba-4dd7-ba7d-c913a3835fa4 -->
 
-- Theory counterparts: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]], [[databases/05-lsm-trees|05 — LSM Trees]] and [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
+- Theory counterparts: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]], [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
 - Cache theory behind eviction: [[backend/09-caching/01-redis-1/index|Redis 1]].
 - Subject home: [[databases/engines/redis/index|Redis]].
 

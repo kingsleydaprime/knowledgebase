@@ -290,7 +290,7 @@ Redis can store a value, count safely, forget on schedule, and make room when fu
 <!-- bite: 1fdf08bc-e687-4e5c-85bc-921b584aae2c -->
 
 - [[architecture/02-building-blocks/02-caching/index|Caching]]: the ideas behind every lesson in this section, with a cache built from scratch.
-- [[databases/15-nosql-models|NoSQL Models]]: key-value stores, and where Redis sits among them.
+- [[databases/40-nosql-models-1|NoSQL Models]]: key-value stores, and where Redis sits among them.
 - [[backend/05-database-internals/08-transactions-2/index|Transactions 2]]: the lost update that `INCR` avoids.
 
 ## About this lesson

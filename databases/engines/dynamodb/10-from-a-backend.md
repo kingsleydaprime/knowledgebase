@@ -12,7 +12,7 @@ id: e4feafe0-14f1-4a91-8c50-87baa5bc1abe
 You need:
 
 - the whole subject behind you: keys, reads, indexes, transactions, units, streams and operating signals, lessons 01 to 09;
-- the theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]] for connection and client discipline in the large. This closing lesson teaches the AWS SDK v3 shapes for DynamoDB from application code, in the vault's JavaScript idiom, and links back instead of repeating backend theory. Every code shape here is **written-not-run**: no SDK was installed, no Local container was started, and no AWS endpoint was called for this subject.
+- the theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for connection and client discipline in the large. This closing lesson teaches the AWS SDK v3 shapes for DynamoDB from application code, in the vault's JavaScript idiom, and links back instead of repeating backend theory. Every code shape here is **written-not-run**: no SDK was installed, no Local container was started, and no AWS endpoint was called for this subject.
 
 **After this lesson you will be able to:**
 
@@ -366,7 +366,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 705b472a-c41e-4dcc-b013-7ea9d0d62160 -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]].
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]].
 - Transaction and condition contracts: [[databases/engines/dynamodb/05-transactions-and-concurrency|05 — Transactions and Concurrency]].
 - Subject home: [[databases/engines/dynamodb/index|DynamoDB]].
 

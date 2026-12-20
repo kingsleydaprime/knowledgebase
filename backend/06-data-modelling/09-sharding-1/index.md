@@ -345,7 +345,7 @@ Four shards, chosen by `crc32(phone) % 4`, spread the customers evenly. Mama Put
 ## Related
 <!-- bite: 462d28d6-a0b1-4403-a131-0d5318e4c16d -->
 
-- [[databases/11-replication-and-scaling|Replication and scaling]]: partitioning and sharding, as theory.
+- [[databases/32-replication-and-scaling-1|Replication and scaling]]: partitioning and sharding, as theory.
 - [[architecture/04-distributed-systems/10-distributed-transactions|Distributed transactions]]: why one transaction across two shards is hard.
 - [[backend/06-data-modelling/04-denormalisation-2/index|Denormalisation 2]]: read models, for the questions sharding makes slow.
 

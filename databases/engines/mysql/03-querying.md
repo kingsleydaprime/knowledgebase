@@ -12,7 +12,7 @@ id: 03e3f2df-dbb0-411e-a44a-5ab3af0c6869
 You need:
 
 - the seeded four tables from [[databases/engines/mysql/02-modelling-the-data|02 — Modelling the Data]]: five customers, six dishes, eight orders with one cancelled, seven payments;
-- the SQL basics from the theory counterpart [[databases/01-your-first-sql|01 — Your First SQL Queries]]: `SELECT`, `WHERE`, `GROUP BY`, `JOIN`. This lesson teaches the MySQL-shaped next layer: named subqueries, window functions, MySQL string and date functions, and the dialect places where a familiar-looking query silently means something else.
+- the SQL basics from the theory counterpart [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]]: `SELECT`, `WHERE`, `GROUP BY`, `JOIN`. This lesson teaches the MySQL-shaped next layer: named subqueries, window functions, MySQL string and date functions, and the dialect places where a familiar-looking query silently means something else.
 
 **After this lesson you will be able to:**
 1. write the evening report: takings excluding cancelled orders, per customer including customers with none;
@@ -336,7 +336,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 1ec68fbd-62c3-451c-914a-3673d2f937dc -->
 
-- Theory counterpart: [[databases/01-your-first-sql|01 — Your First SQL Queries]], and for the shared SQL surface [[databases/sql-reference|SQL reference]].
+- Theory counterpart: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]], and for the shared SQL surface [[databases/sql-reference|SQL reference]].
 - The PostgreSQL counterpart [[databases/engines/postgresql/03-querying|03 — Querying]] runs the same report with timezone-aware timestamps; compare the day-boundary handling.
 - Subject home: [[databases/engines/mysql/index|MySQL]].
 

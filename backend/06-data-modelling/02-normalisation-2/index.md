@@ -373,7 +373,7 @@ The normalised design stores each fact once, and the database can check it with 
 <!-- bite: dbcad787-9724-4159-a3a7-114a2a5d3023 -->
 
 - [[databases/database-design-reference|Database design reference]]: the normal forms, BCNF and beyond, with worked examples.
-- [[databases/02-the-relational-model|The relational model]]: keys and integrity, where dependencies come from.
+- [[databases/06-the-relational-model-1|The relational model]]: keys and integrity, where dependencies come from.
 - [[backend/05-database-internals/13-migrations-on-a-live-table/index|Migrations on a Live Table]]: making splits like Step 7 safely on a table that's in use.
 
 ## About this lesson

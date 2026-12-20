@@ -32,7 +32,7 @@ Each lesson grows `cache/`, beside `store/` from sections 05 and 06. Its lab run
 ## Go deeper elsewhere
 
 - [[architecture/02-building-blocks/02-caching/index|Caching]] in the Architecture subject: the ideas behind every lesson here, with a cache built from scratch.
-- [[databases/15-nosql-models|NoSQL Models]]: key-value stores, and where Redis sits among them.
+- [[databases/40-nosql-models-1|NoSQL Models]]: key-value stores, and where Redis sits among them.
 
 ## Related
 - [[backend/index|Backend course]]

@@ -9,7 +9,7 @@ id: 593ad788-ce8f-48b4-82da-ba3d101cecb7
 ## Before you start
 <!-- bite: ef75406e-e13c-4990-9777-284dddec505d -->
 
-You should know [[databases/01-your-first-sql|basic SQL]] and what a [[databases/index|database]] does. Some Python helps, because pipelines are maintained programs, but no language is required before lesson 01. Nothing needs installing here.
+You should know [[databases/03-your-first-sql-1|basic SQL]] and what a [[databases/index|database]] does. Some Python helps, because pipelines are maintained programs, but no language is required before lesson 01. Nothing needs installing here.
 
 Before lesson 01, picture a business whose records live in several places: an app here, payments there, logs elsewhere. That scattered picture makes each later lesson placeable.
 

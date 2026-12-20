@@ -12,7 +12,7 @@ id: a7aeae40-90ee-423d-954a-a48a9f1e092b
 You need:
 
 - a terminal you can type commands into, with Docker and `curl` (the command-line HTTP client) available;
-- the theory counterparts first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files and names Elasticsearch as the relevance-ranking answer, and [[databases/15-nosql-models|15 — NoSQL Models]] owns document and search models as ideas. This subject teaches what Elasticsearch does with those ideas, and links back instead of repeating them.
+- the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files and names Elasticsearch as the relevance-ranking answer, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns document and search models as ideas. This subject teaches what Elasticsearch does with those ideas, and links back instead of repeating them.
 
 You do not need a programming language for this lesson.
 
@@ -311,18 +311,18 @@ You are ready for the next note when you can, without looking:
 
 **Recap:** Elasticsearch runs here as one node of a one-node cluster, pinned to the `8` line and labelled unverified. `GET /` names the answering version, `GET /_cluster/health` names the assignment, security-off and single-node discovery are laptop-only spellings, and every shape in this subject is written-not-run until a live eight-line run confirms it.
 
-**Previous:** none in this subject; this lesson opens it. For the theory it builds on, read [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/15-nosql-models|15 — NoSQL Models]].
+**Previous:** none in this subject; this lesson opens it. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 
 **Next:** [[databases/engines/elasticsearch/02-modelling-the-data|02 — Modelling the Data]]. The empty index gets its mapping: fields declared before any document, text against keyword, and the dishes index beside PostgreSQL.
 
 ## Related
 <!-- bite: ddb2c983-0c97-453b-ba47-ed3da1ff20fe -->
 
-- Theory counterparts: [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/15-nosql-models|15 — NoSQL Models]].
+- Theory counterparts: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 - System of record beside this search copy: [[databases/engines/postgresql/index|PostgreSQL]], whose six canonical dishes lesson 02 indexes.
 - Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
 
 ## About this lesson
 <!-- bite: 0475455b-3ef9-40e3-9134-3100d438d2c2 -->
 
-**Level:** Beginner. Lesson 01 of the Elasticsearch subject, after [[databases/00-what-a-database-is|What a Database Is]] in the databases subject. Covers the single-node pinned container, the laptop-only security and discovery spellings with the never-in-production warning, the version and health probes, heap naming, and indexing a first dish document. **WRITTEN-NOT-RUN throughout:** at writing time `docker images` on the author's machine listed no Elasticsearch image (many other images were present), nothing was pulled or installed, and no server was run, so the pin `docker.elastic.co/elasticsearch/elasticsearch:8` is labelled unverified and every reply field is a modelled shape asserted in `scripts/diagrams/db_engines_elasticsearch.py`, never observed `curl` output. The concepts fold in the former NoSQL reference §7.1 and §7.2 (what Elasticsearch is; index, document, shard and replica), adapted to Mama Put and credited here rather than copied, with ageing tutorial shapes corrected rather than carried: no typed-endpoint assumptions beyond the current `_doc` shape are relied on, and no reply is quoted as if seen.
+**Level:** Beginner. Lesson 01 of the Elasticsearch subject, after [[databases/00-what-a-database-is-1|What a Database Is]] in the databases subject. Covers the single-node pinned container, the laptop-only security and discovery spellings with the never-in-production warning, the version and health probes, heap naming, and indexing a first dish document. **WRITTEN-NOT-RUN throughout:** at writing time `docker images` on the author's machine listed no Elasticsearch image (many other images were present), nothing was pulled or installed, and no server was run, so the pin `docker.elastic.co/elasticsearch/elasticsearch:8` is labelled unverified and every reply field is a modelled shape asserted in `scripts/diagrams/db_engines_elasticsearch.py`, never observed `curl` output. The concepts fold in the former NoSQL reference §7.1 and §7.2 (what Elasticsearch is; index, document, shard and replica), adapted to Mama Put and credited here rather than copied, with ageing tutorial shapes corrected rather than carried: no typed-endpoint assumptions beyond the current `_doc` shape are relied on, and no reply is quoted as if seen.

@@ -31,7 +31,7 @@ How does an index actually work, and when does it *not* help?
 
 **Detail worth adding:** A covering index holds every column the query needs, so the database answers from the index alone (an index-only scan) and never touches the table. That saves one random page read per row, which is often a bigger win than another index on a different column.
 
-**Revise:** [[databases/04-b-trees-and-indexes/index|B-Trees and Indexes]].
+**Revise:** [[databases/12-b-trees-and-indexes-1/index|B-Trees and Indexes]].
 
 </details>
 
@@ -54,7 +54,7 @@ A query is slow. Walk me through how you'd find out why.
 
 **Detail worth adding:** A nested loop is good when one side is tiny, a hash join suits two large unsorted sets as long as the hash table fits in memory, and a merge join suits two inputs that are already sorted on the join key. You don't pick the method yourself; you steer the planner with good statistics and useful indexes.
 
-**Revise:** [[databases/06-the-query-pipeline|The Query Pipeline]], [[databases/07-join-algorithms-and-the-optimiser/index|Join Algorithms and the Optimiser]].
+**Revise:** [[databases/17-the-query-pipeline-1|The Query Pipeline]], [[databases/20-join-algorithms-and-the-optimiser-1/index|Join Algorithms and the Optimiser]].
 
 </details>
 
@@ -79,7 +79,7 @@ Explain ACID. Which property is the interesting one?
 
 **Detail worth adding:** The write-ahead log. The database writes what it is about to do to a sequential log and `fsync`s it before changing any data page, so after a crash it can replay or undo the log. Sequential log writes are much cheaper than random page writes, so the WAL is a speed trick as well as a safety one.
 
-**Revise:** [[databases/08-transactions-and-acid/index|Transactions and ACID]], [[databases/10-durability-and-recovery|Durability and Recovery]].
+**Revise:** [[databases/23-transactions-and-acid-1/index|Transactions and ACID]], [[databases/29-durability-and-recovery-1|Durability and Recovery]].
 
 </details>
 
@@ -102,7 +102,7 @@ Walk me through the isolation levels and the anomalies each one still allows.
 
 **Detail worth adding:** Write skew. Two transactions each read overlapping data, each makes a decision that is valid on its own snapshot, and together they break a rule: two doctors each see the other still on call, and both go off call. Only `SERIALIZABLE` stops it. The mechanism underneath is MVCC: readers see a snapshot instead of waiting for writers, which is why old row versions pile up and `VACUUM` exists.
 
-**Revise:** [[databases/08-transactions-and-acid/index|Transactions and ACID]], [[databases/09-mvcc-and-concurrency-control/index|MVCC and Concurrency Control]].
+**Revise:** [[databases/23-transactions-and-acid-1/index|Transactions and ACID]], [[databases/26-mvcc-and-concurrency-control-1/index|MVCC and Concurrency Control]].
 
 </details>
 
@@ -149,7 +149,7 @@ SQL or NoSQL: how do you actually decide?
 
 **Detail worth adding:** What PostgreSQL can't do for that feature, measured, not assumed. A second datastore means a second thing to back up, monitor, upgrade and keep consistent with the first, and the data between them can disagree. If `JSONB` and an index cover the need, the cheapest database is the one you already run.
 
-**Revise:** [[databases/00-what-a-database-is|What a Database Is]], [[databases/15-nosql-models|NoSQL Models]].
+**Revise:** [[databases/00-what-a-database-is-1|What a Database Is]], [[databases/40-nosql-models-1|NoSQL Models]].
 
 </details>
 
@@ -171,7 +171,7 @@ What are the trade-offs of using a UUID as the primary key?
 
 **Detail worth adding:** With an increasing key, every insert goes to the last leaf page, which stays in memory. With random keys, each insert can hit any leaf, so once the index is bigger than memory most inserts need a disk read first, and half-full pages from splits waste the space you do have.
 
-**Revise:** [[databases/04-b-trees-and-indexes/index|B-Trees and Indexes]], [[languages/01-java/06-applied-systems/02-id-generation-and-idempotency|ID generation and idempotency]].
+**Revise:** [[databases/12-b-trees-and-indexes-1/index|B-Trees and Indexes]], [[languages/01-java/06-applied-systems/02-id-generation-and-idempotency|ID generation and idempotency]].
 
 </details>
 
@@ -196,7 +196,7 @@ How does a connection pool work, and how do you size one?
 
 **Detail worth adding:** Each function instance keeps its own pool, so 500 instances with 10 connections each ask for 5,000 connections. Put a proxy in front, such as PgBouncer or RDS Proxy, so many short-lived clients share a small, fixed set of real connections.
 
-**Revise:** [[databases/12-operating-a-database|Operating a Database]], [[backend/01-foundations/09-runtime-and-concurrency-models-4/index|Runtime and Concurrency Models 4]].
+**Revise:** [[databases/35-operating-a-database-1|Operating a Database]], [[backend/01-foundations/09-runtime-and-concurrency-models-4/index|Runtime and Concurrency Models 4]].
 
 </details>
 
@@ -219,7 +219,7 @@ What happens when a read replica lags behind, and how do you make sure users see
 
 **Detail worth adding:** A monotonic read means you never see time go backwards: once you've seen a value, you never see an older one. If one request hits a replica that's up to date and the next hits one that's further behind, a comment can appear and then vanish. Pinning a user to one replica gives monotonic reads.
 
-**Revise:** [[databases/11-replication-and-scaling|Replication and Scaling]], [[architecture/04-distributed-systems/04-consistency-models|Consistency models]].
+**Revise:** [[databases/32-replication-and-scaling-1|Replication and Scaling]], [[architecture/04-distributed-systems/04-consistency-models|Consistency models]].
 
 </details>
 
@@ -242,6 +242,6 @@ How would you safely add a `NOT NULL` column to a 500-million-row table in produ
 
 **Detail worth adding:** Expand, migrate, contract: every schema change must work with the code that is running right now, because the deploy and the migration never happen at the same instant and you must be able to roll back. The same rule covers renaming a column, changing its type or splitting a table.
 
-**Revise:** [[databases/12-operating-a-database|Operating a Database]], [[databases/migrations-reference|Migrations reference]].
+**Revise:** [[databases/35-operating-a-database-1|Operating a Database]], [[databases/migrations-reference|Migrations reference]].
 
 </details>

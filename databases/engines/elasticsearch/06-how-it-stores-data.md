@@ -12,7 +12,7 @@ id: 3f2dcf7d-1c2f-4a5b-a6af-ec115425a85b
 You need:
 
 - the refresh and translog promises made in [[databases/engines/elasticsearch/05-transactions-and-concurrency|05 — Transactions and Concurrency]];
-- the theory counterparts first: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] owns pages and on-disk layout as an idea, and the LSM kinship is credited where it belongs, to [[databases/05-lsm-trees|05 — LSM Trees]]: buffered writes flushing into immutable sorted runs, background compaction folding runs together. This lesson teaches Elasticsearch's own machinery on that kinship — Lucene segments, the per-shard transaction log, refresh cuts and background merges — and links back instead of re-deriving it.
+- the theory counterparts first: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] owns pages and on-disk layout as an idea, and the LSM kinship is credited where it belongs, to [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]]: buffered writes flushing into immutable sorted runs, background compaction folding runs together. This lesson teaches Elasticsearch's own machinery on that kinship — Lucene segments, the per-shard transaction log, refresh cuts and background merges — and links back instead of re-deriving it.
 
 **After this lesson you will be able to:**
 
@@ -220,7 +220,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   [[databases/05-lsm-trees|05 — LSM Trees]]: immutable runs from flushed buffers, background compaction discarding dead versions — the shape Lucene segments wear here (section 1).
+   [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]]: immutable runs from flushed buffers, background compaction discarding dead versions — the shape Lucene segments wear here (section 1).
    </details>
 
 ## Check your understanding: worked problems
@@ -288,7 +288,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: f806a70f-2927-4a74-94d9-5231cb649075 -->
 
-- Theory counterparts: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] for on-disk layout as an idea, [[databases/05-lsm-trees|05 — LSM Trees]] for the credited flush-and-compact kinship, and [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for log-before-acknowledgement thinking.
+- Theory counterparts: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] for on-disk layout as an idea, [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] for the credited flush-and-compact kinship, and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for log-before-acknowledgement thinking.
 - The visibility contract built on these segments: [[databases/engines/elasticsearch/05-transactions-and-concurrency|05 — Transactions and Concurrency]].
 - Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
 

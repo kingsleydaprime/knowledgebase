@@ -131,7 +131,7 @@ This is also where lesson 11's reflection honesty lands: the restriction above i
 
 **1. Algorithm.** `List.Contains` in a loop → `HashSet`. No runtime feature rescues $O(n^2)$ → [[dsa/index|DSA]].
 
-**2. I/O.** Most "slow C#" in production is an N+1 query, a missing index, or serial HTTP calls that should be `Task.WhenAll` → [[databases/13-practice-exercises|databases]] · [[languages/07-csharp/07-async-await-and-tasks|note 07]].
+**2. I/O.** Most "slow C#" in production is an N+1 query, a missing index, or serial HTTP calls that should be `Task.WhenAll` → [[databases/38-practice-exercises|databases]] · [[languages/07-csharp/07-async-await-and-tasks|note 07]].
 
 **3. Allocation.** Then `Span<T>`, `ArrayPool<T>`, structs, avoiding boxing and capturing lambdas → [[languages/07-csharp/08-memory-gc-and-spans|note 08]].
 

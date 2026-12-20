@@ -972,6 +972,6 @@ For a whole subject, once its lessons are written:
 ## First pilots and rollout
 
 - [[languages/06-python/06-iterators-generators-and-comprehensions|Python iterators and generators]] — tracing suspended state, then implementing a lazy variation.
-- [[databases/03-storage-and-page-layout|Database page layout]] — tracing byte offsets, then implementing compaction with stable slots.
+- [[databases/09-storage-and-page-layout-1|Database page layout]] — tracing byte offsets, then implementing compaction with stable slots.
 
 These are revised pilots, not a declaration that either full course is converted. [[BUILD-PLAN|The build plan]] tracks the remaining work.

@@ -13,7 +13,7 @@ Before lesson 01, you will need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so MongoDB can run in a container instead of being installed as a system service;
-- the theory counterpart first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files. This subject teaches what MongoDB does with that idea, and links back instead of repeating it.
+- the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files. This subject teaches what MongoDB does with that idea, and links back instead of repeating it.
 
 You do not need a programming language for lesson 01.
 

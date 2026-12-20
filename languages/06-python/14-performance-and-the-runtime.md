@@ -124,7 +124,7 @@ An $O(n^2)$ loop is not rescued by a faster language. `x in list` inside a loop 
 ## The ordered list: stage 2, fix the I/O
 <!-- bite: b722d5be-5df6-4e13-adec-47311cb0216e -->
 
-Most "slow Python" in real systems is N+1 queries, an unindexed column, or serial network calls that should be concurrent → [[databases/04-b-trees-and-indexes/index|indexes]], [[languages/06-python/12-concurrency-and-the-gil|concurrency]]. **Check this before touching the code.** Worked example 3 stages the serial-calls half with a simulated fetch — a sleep standing in for the wait, labelled as such — because the fix (overlap the waits) is the same shape lesson 12 measured, and here it takes its place in the order: after the algorithm, before any cleverness with the code itself.
+Most "slow Python" in real systems is N+1 queries, an unindexed column, or serial network calls that should be concurrent → [[databases/12-b-trees-and-indexes-1/index|indexes]], [[languages/06-python/12-concurrency-and-the-gil|concurrency]]. **Check this before touching the code.** Worked example 3 stages the serial-calls half with a simulated fetch — a sleep standing in for the wait, labelled as such — because the fix (overlap the waits) is the same shape lesson 12 measured, and here it takes its place in the order: after the algorithm, before any cleverness with the code itself.
 
 ## The ordered list: stage 3, use the right built-ins
 <!-- bite: 485fae14-5208-42cc-81a8-3bcf3d2582af -->

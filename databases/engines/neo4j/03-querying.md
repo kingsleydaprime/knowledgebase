@@ -12,7 +12,7 @@ id: da60f13d-ce07-475d-8abe-a2dc1b35e40e
 You need:
 
 - the seeded graph from [[databases/engines/neo4j/02-modelling-the-data|02 — Modelling the Data]];
-- the theory counterpart first: [[databases/01-your-first-sql|01 — Your First SQL]] owns asking questions of stored data generally, and the relational joins behind it. This lesson teaches Cypher's pattern answering on the same Mama Put questions, and contrasts the two only where the graph shape changes the work.
+- the theory counterpart first: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] owns asking questions of stored data generally, and the relational joins behind it. This lesson teaches Cypher's pattern answering on the same Mama Put questions, and contrasts the two only where the graph shape changes the work.
 
 **After this lesson you will be able to:**
 
@@ -360,7 +360,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 8cda4a5b-af46-4170-a00f-1ccb068c47b3 -->
 
-- Theory counterpart: [[databases/01-your-first-sql|01 — Your First SQL]], whose join questions this lesson re-asks as walks.
+- Theory counterpart: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]], whose join questions this lesson re-asks as walks.
 - The same takings as SQL windows: [[databases/engines/postgresql/03-querying|PostgreSQL 03 — Querying]].
 - Subject home: [[databases/engines/neo4j/index|Neo4j]].
 

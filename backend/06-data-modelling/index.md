@@ -36,7 +36,7 @@ Each lesson grows `store/model/` beside the database from section 05, and its la
 The [[databases/index|Databases]] subject has the depth behind each lesson here; every lesson links the part it builds on. Also:
 
 - [[databases/database-design-reference|Database design reference]]: entities, keys, relationships and the normal forms.
-- [[databases/11-replication-and-scaling|Replication and scaling]]: replicas, failover, partitioning and sharding, as theory.
+- [[databases/32-replication-and-scaling-1|Replication and scaling]]: replicas, failover, partitioning and sharding, as theory.
 
 ## Related
 - [[backend/index|Backend course]]

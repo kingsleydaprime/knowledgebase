@@ -193,7 +193,7 @@ After: `Aggregate` over a `Hash Join`, whose children are an `Index Scan on orde
 
 The index replaced the scan, as expected. But the join changed too. Without the index, getting the day's orders is expensive (a full scan), so the planner does it once, keeps the rows (`Materialize`), and loops over the 5 dishes matching them. With the index, the day's 288 orders are cheap, so it reads them once and matches each against a small in-memory table of the menu (`Hash`).
 
-The planner doesn't pick each step on its own. It compares whole plans. One cheaper step can make a different join method the cheapest overall. How each join method works, and when each wins, is in [[databases/07-join-algorithms-and-the-optimiser/index|join algorithms and the optimiser]].
+The planner doesn't pick each step on its own. It compares whole plans. One cheaper step can make a different join method the cheapest overall. How each join method works, and when each wins, is in [[databases/20-join-algorithms-and-the-optimiser-1/index|join algorithms and the optimiser]].
 
 ## Step 4: your turn
 <!-- bite: 5a00d2ab-b316-4f0b-89a5-6fd374db24cf -->
@@ -281,8 +281,8 @@ Every number in this lesson was a guess: `rows=217` when the truth was 200. Here
 ## Related
 <!-- bite: 0d97a6f2-55a5-4d3d-b02a-dd4e12aa83fd -->
 
-- [[databases/06-the-query-pipeline|The query pipeline]]: parse, rewrite, plan, execute.
-- [[databases/07-join-algorithms-and-the-optimiser/index|Join algorithms and the optimiser]]: nested loop, hash and merge joins, and how the cost model chooses.
+- [[databases/17-the-query-pipeline-1|The query pipeline]]: parse, rewrite, plan, execute.
+- [[databases/20-join-algorithms-and-the-optimiser-1/index|Join algorithms and the optimiser]]: nested loop, hash and merge joins, and how the cost model chooses.
 - [[backend/05-database-internals/02-indexes-2/index|Indexes 2]]: the kitchen query's index.
 
 ## About this lesson

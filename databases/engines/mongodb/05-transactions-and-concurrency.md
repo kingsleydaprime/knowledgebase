@@ -12,7 +12,7 @@ id: 64977d42-d651-40a7-b26a-483e3c60e02f
 You need:
 
 - the compound index and modelling habits from [[databases/engines/mongodb/04-indexes|04 — Indexes]] and [[databases/engines/mongodb/02-modelling-the-data|02 — Modelling the Data]];
-- the theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] for what together-or-not-at-all means, [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]] for snapshots, and the consistency discussion in [[databases/15-nosql-models|15 — NoSQL Models]] for copied facts changing one by one. This lesson teaches MongoDB's transaction shapes, and links back instead of repeating the theory.
+- the theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] for what together-or-not-at-all means, [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] for snapshots, and the consistency discussion in [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] for copied facts changing one by one. This lesson teaches MongoDB's transaction shapes, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 
@@ -304,8 +304,8 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 14299a85-6ff2-4118-9aa6-884ffe106da5 -->
 
-- Theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]].
-- Consistency as a modelling pressure: [[databases/15-nosql-models|15 — NoSQL Models]].
+- Theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]].
+- Consistency as a modelling pressure: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 - The same kitchen limit resisted a stronger isolation level in [[databases/engines/postgresql/05-transactions-and-concurrency|PostgreSQL 05 — Transactions and Concurrency]]; here the cure is a guard document instead.
 - Subject home: [[databases/engines/mongodb/index|MongoDB]].
 

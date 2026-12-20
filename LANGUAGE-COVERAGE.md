@@ -50,10 +50,10 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | SWE 103 core | [[backend/01-foundations/06-runtime-and-concurrency-models-1/index\|backend/01-foundations/06-runtime-and-concurrency-models-1/index]] | TS/JS | — |
 | SWE 103 core | [[backend/07-auth/03-authentication-3/index\|backend/07-auth/03-authentication-3/index]] | TS/JS | — |
 | SWE 103 core | [[backend/07-auth/07-oauth-1/index\|backend/07-auth/07-oauth-1/index]] | TS/JS | — |
-| SWE 103 core | [[databases/04-b-trees-and-indexes/index\|databases/04-b-trees-and-indexes/index]] | Python | [[databases/04-b-trees-and-indexes/in-other-languages\|✅]] |
-| SWE 103 core | [[databases/07-join-algorithms-and-the-optimiser/index\|databases/07-join-algorithms-and-the-optimiser/index]] | Python | [[databases/07-join-algorithms-and-the-optimiser/in-other-languages\|✅]] |
-| SWE 103 core | [[databases/08-transactions-and-acid/index\|databases/08-transactions-and-acid/index]] | Python | [[databases/08-transactions-and-acid/in-other-languages\|✅]] |
-| SWE 103 core | [[databases/09-mvcc-and-concurrency-control/index\|databases/09-mvcc-and-concurrency-control/index]] | Python | [[databases/09-mvcc-and-concurrency-control/in-other-languages\|✅]] |
+| SWE 103 core | [[databases/12-b-trees-and-indexes-1/index\|databases/12-b-trees-and-indexes-1/index]] | Python | [[databases/14-b-trees-and-indexes-3/in-other-languages\|✅]] |
+| SWE 103 core | [[databases/20-join-algorithms-and-the-optimiser-1/index\|databases/20-join-algorithms-and-the-optimiser-1/index]] | Python | [[databases/22-join-algorithms-and-the-optimiser-3/in-other-languages\|✅]] |
+| SWE 103 core | [[databases/23-transactions-and-acid-1/index\|databases/23-transactions-and-acid-1/index]] | Python | [[databases/25-transactions-and-acid-3/in-other-languages\|✅]] |
+| SWE 103 core | [[databases/26-mvcc-and-concurrency-control-1/index\|databases/26-mvcc-and-concurrency-control-1/index]] | Python | [[databases/28-mvcc-and-concurrency-control-3/in-other-languages\|✅]] |
 | SWE 103 core | [[networking/10-dns-in-depth/index\|networking/10-dns-in-depth/index]] | TS/JS | [[networking/10-dns-in-depth/in-other-languages\|✅]] |
 | SWE 103 core | [[networking/11-http-evolution/index\|networking/11-http-evolution/index]] | TS/JS | [[networking/11-http-evolution/in-other-languages\|✅]] |
 | SWE 103 core | [[networking/12-tls-and-transport-security/index\|networking/12-tls-and-transport-security/index]] | TS/JS | [[networking/12-tls-and-transport-security/in-other-languages\|✅]] |
@@ -69,7 +69,7 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | SWE 103 optional | [[backend/07-auth/05-authorization-1/index\|backend/07-auth/05-authorization-1/index]] | TS/JS | — |
 | SWE 103 optional | [[cybersecurity/05-cryptography/03-hashing-and-integrity\|cybersecurity/05-cryptography/03-hashing-and-integrity]] | Python | — |
 | SWE 103 optional | [[cybersecurity/05-cryptography/05-digital-signatures-and-pki\|cybersecurity/05-cryptography/05-digital-signatures-and-pki]] | Python | — |
-| SWE 103 optional | [[databases/12-operating-a-database\|databases/12-operating-a-database]] | Python | — |
+| SWE 103 optional | [[databases/35-operating-a-database-1\|databases/35-operating-a-database-1]] | Python | — |
 | SWE 103 optional | [[os/06-concurrency-primitives\|os/06-concurrency-primitives]] | C | — |
 | other | [[ai-automation/02-n8n-core-concepts\|ai-automation/02-n8n-core-concepts]] | TS/JS | — |
 | other | [[ai-engineering/18-lab-setup\|ai-engineering/18-lab-setup]] | TS/JS | — |
@@ -515,7 +515,7 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[data-science/03-inferential-statistics\|data-science/03-inferential-statistics]] | Python | — |
 | other | [[data-science/04-exploratory-data-analysis\|data-science/04-exploratory-data-analysis]] | Python | — |
 | other | [[data-science/05-data-visualization\|data-science/05-data-visualization]] | Python | — |
-| other | [[databases/03-storage-and-page-layout\|databases/03-storage-and-page-layout]] | Python | — |
+| other | [[databases/09-storage-and-page-layout-1\|databases/09-storage-and-page-layout-1]] | Python | — |
 | other | [[databases/database-design-reference\|databases/database-design-reference]] | TS/JS | — |
 | other | [[devops/01-linux/12-bash-scripting\|devops/01-linux/12-bash-scripting]] | TS/JS | — |
 | other | [[devops/03-docker/01-new-docker\|devops/03-docker/01-new-docker]] | TS/JS | — |

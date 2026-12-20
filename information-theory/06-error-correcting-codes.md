@@ -141,7 +141,7 @@ $$\text{detect } d-1 \text{ errors} \qquad \text{correct } \left\lfloor\frac{d-1
 
 **Erasure-code cold data, replicate hot data.** Storage saving versus reconstruction cost.
 
-**Test the recovery path.** **An erasure-coded system whose reconstruction has never been exercised is not known to work** — the same argument as untested backups. → [[databases/10-durability-and-recovery|Backups]]
+**Test the recovery path.** **An erasure-coded system whose reconstruction has never been exercised is not known to work** — the same argument as untested backups. → [[databases/29-durability-and-recovery-1|Backups]]
 
 **Next:** [[information-theory/07-where-information-theory-shows-up|Where Information Theory Shows Up]]. You now have the whole toolkit: entropy, mutual information, compression, cross-entropy, capacity and codes. Next, watch the same one measure turn up in cryptography, machine learning, networking, storage and more.
 

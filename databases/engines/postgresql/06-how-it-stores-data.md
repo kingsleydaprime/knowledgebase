@@ -12,7 +12,7 @@ id: 09f2b334-2065-4b65-93b6-47499183d2c8
 You need:
 
 - the seeded tables from [[databases/engines/postgresql/05-transactions-and-concurrency|05 — Transactions and Concurrency]], plus permission to experiment on a throwaway table;
-- the theory counterparts [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] for pages and [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for why a log comes before a page. This lesson is PostgreSQL's own machinery: heap, WAL, LSNs, checkpoints, HOT updates and VACUUM as commands you can run.
+- the theory counterparts [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] for pages and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for why a log comes before a page. This lesson is PostgreSQL's own machinery: heap, WAL, LSNs, checkpoints, HOT updates and VACUUM as commands you can run.
 
 **After this lesson you will be able to:**
 1. read a table's page count and size, and convert pages to bytes yourself;
@@ -320,8 +320,8 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: eeda13e8-b85d-4ec5-a132-bd15a3aa3475 -->
 
-- Theory counterparts: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] and [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
-- [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]] for why dead versions exist at all.
+- Theory counterparts: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
+- [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] for why dead versions exist at all.
 - Next in this subject: [[databases/engines/postgresql/07-replication-and-scaling|07 — Replication and Scaling]].
 
 ## About this lesson

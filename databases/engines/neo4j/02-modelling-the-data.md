@@ -12,7 +12,7 @@ id: 483fd573-6ded-44fb-8152-56eb464d8f16
 You need:
 
 - the running container and connection from [[databases/engines/neo4j/01-installing-neo4j-and-connecting|01 — Installing Neo4j and Connecting]];
-- the home-subject theory first: [[databases/15-nosql-models|15 — NoSQL Models]] owns the graph model as an idea — entities as nodes, connections as first-class relationships with their own properties. This lesson teaches Neo4j's concrete shapes for that same idea on the Mama Put graph, and never re-teaches the survey.
+- the home-subject theory first: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the graph model as an idea — entities as nodes, connections as first-class relationships with their own properties. This lesson teaches Neo4j's concrete shapes for that same idea on the Mama Put graph, and never re-teaches the survey.
 
 **After this lesson you will be able to:**
 
@@ -328,7 +328,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: aba0b09d-0f42-4a58-bb4a-ed7ba25d6379 -->
 
-- Home subject for the graph model: [[databases/15-nosql-models|15 — NoSQL Models]], whose nodes-and-relationships survey this lesson turns into Cypher.
+- Home subject for the graph model: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]], whose nodes-and-relationships survey this lesson turns into Cypher.
 - The same four kinds as tables: [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 — Modelling the Data]].
 - Subject home: [[databases/engines/neo4j/index|Neo4j]].
 

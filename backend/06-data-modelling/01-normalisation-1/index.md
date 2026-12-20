@@ -370,7 +370,7 @@ Splitting the wide table gave each fact one home and stopped the three anomalies
 ## Related
 <!-- bite: fa18ee10-d8ae-4ceb-aacd-008c578cd678 -->
 
-- [[databases/02-the-relational-model|The relational model]]: tables as relations, keys and integrity, the theory under this lesson.
+- [[databases/06-the-relational-model-1|The relational model]]: tables as relations, keys and integrity, the theory under this lesson.
 - [[databases/database-design-reference|Database design reference]]: entities, keys, relationships and normalisation, in depth.
 - [[backend/05-database-internals/05-query-plans-1/index|Query Plans 1]]: what a join costs, read from a plan.
 

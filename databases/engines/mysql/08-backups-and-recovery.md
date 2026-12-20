@@ -12,7 +12,7 @@ id: 16130f01-961a-4946-a113-f4fbf19eb5c1
 You need:
 
 - the seeded database from [[databases/engines/mysql/07-replication-and-scaling|07 — Replication and Scaling]], binary log understood as the shipping log;
-- the theory counterpart [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for recovery point and recovery time as promises with prices. This lesson teaches MySQL's three recovery shapes — dump, physical copy, replay — and links back instead of repeating the theory.
+- the theory counterpart [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for recovery point and recovery time as promises with prices. This lesson teaches MySQL's three recovery shapes — dump, physical copy, replay — and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. take a consistent logical dump under a snapshot and restore it with counts to prove;
@@ -315,7 +315,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: f5effb49-5d27-45fe-9805-36a64da3bdef -->
 
-- Theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
+- Theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
 - The PostgreSQL counterpart [[databases/engines/postgresql/08-backups-and-recovery|08 — Backups and Recovery]] times its replay against a promoted cluster on scratch; compare the stop-point mechanics.
 - Subject home: [[databases/engines/mysql/index|MySQL]].
 

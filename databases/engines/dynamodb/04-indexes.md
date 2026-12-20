@@ -12,7 +12,7 @@ id: 72ed6992-06eb-4c2f-9138-467e2c81ce0b
 You need:
 
 - the evaluated-versus-returned pricing from [[databases/engines/dynamodb/03-querying|03 — Querying]], where a scan paid $26$ evaluated for $2$ pending orders;
-- the theory counterpart: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]] for what an index trades. This lesson teaches DynamoDB's two index kinds, global and local, and links back instead of repeating B-tree theory, because these indexes are keyed tables, not tree decorations on one table.
+- the theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]] for what an index trades. This lesson teaches DynamoDB's two index kinds, global and local, and links back instead of repeating B-tree theory, because these indexes are keyed tables, not tree decorations on one table.
 
 **After this lesson you will be able to:**
 
@@ -347,11 +347,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: ec78686c-0159-4e12-830e-f23497491d0c -->
 
-- Theory counterpart: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]].
+- Theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]].
 - Access paths priced: [[databases/engines/dynamodb/03-querying|03 — Querying]].
 - Subject home: [[databases/engines/dynamodb/index|DynamoDB]].
 
 ## About this lesson
 <!-- bite: 9f104a7a-8e89-4978-92f7-510781b7e794 -->
 
-**Level:** Intermediate. Lesson 04 of the DynamoDB subject, after [[databases/engines/dynamodb/03-querying|03 — Querying]] and [[databases/04-b-trees-and-indexes/index|B-Trees and Indexes]] in the databases subject. Covers GSIs as separate eventually consistent tables, the LSI as a creation-time alternate sort ordering with strong reads, sparse indexes by attribute presence, projection `ALL` at triple modelled order-write cost, and the designed-access-path rule, all counted on the canonical seed. The key-lookup framing is folded from the former NoSQL reference §2.2 and its §8.2 slice, credited in plain text rather than linked because that file is deleted at merge; the §8.2 framing of DynamoDB as the larger-than-RAM key lookup is corrected in-lesson, since the indexes here answer designed neighbourhood questions, not memory-size leftovers. Written-not-run throughout: no Local image was present locally, nothing was pulled or installed, and GSI consistency, LSI behaviour and index limits in Local are flagged verify-on-first-live-run wherever claimed. Entry counts are Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.
+**Level:** Intermediate. Lesson 04 of the DynamoDB subject, after [[databases/engines/dynamodb/03-querying|03 — Querying]] and [[databases/12-b-trees-and-indexes-1/index|B-Trees and Indexes]] in the databases subject. Covers GSIs as separate eventually consistent tables, the LSI as a creation-time alternate sort ordering with strong reads, sparse indexes by attribute presence, projection `ALL` at triple modelled order-write cost, and the designed-access-path rule, all counted on the canonical seed. The key-lookup framing is folded from the former NoSQL reference §2.2 and its §8.2 slice, credited in plain text rather than linked because that file is deleted at merge; the §8.2 framing of DynamoDB as the larger-than-RAM key lookup is corrected in-lesson, since the indexes here answer designed neighbourhood questions, not memory-size leftovers. Written-not-run throughout: no Local image was present locally, nothing was pulled or installed, and GSI consistency, LSI behaviour and index limits in Local are flagged verify-on-first-live-run wherever claimed. Entry counts are Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.

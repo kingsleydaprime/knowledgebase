@@ -12,7 +12,7 @@ id: 67c5f3d0-6f79-4751-8ab4-e10401bf2da2
 You need:
 
 - the operating panel of [[databases/engines/neo4j/09-operating-it|09 — Operating It]];
-- the theory counterpart first: [[databases/12-operating-a-database|12 — Operating a Database]] for connection discipline in the large. This lesson is the Neo4j-facing side of backend work: the driver's session shapes, `executeRead` and `executeWrite`, parameterised Cypher and record mapping — with the reference material's older driver spelling corrected in-lesson.
+- the theory counterpart first: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for connection discipline in the large. This lesson is the Neo4j-facing side of backend work: the driver's session shapes, `executeRead` and `executeWrite`, parameterised Cypher and record mapping — with the reference material's older driver spelling corrected in-lesson.
 
 **After this lesson you will be able to:**
 
@@ -377,7 +377,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 2f85fdaf-49bc-4bca-8806-658dbca2a1a9 -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]], spent from the client side here.
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], spent from the client side here.
 - Clusters these sessions would route through: [[databases/engines/neo4j/07-replication-and-scaling|07 — Replication and Scaling]] (Enterprise, modelled).
 - System of the same record in tables: [[databases/engines/postgresql/index|PostgreSQL]].
 - Subject home: [[databases/engines/neo4j/index|Neo4j]].

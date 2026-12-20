@@ -13,7 +13,7 @@ You need:
 
 - a terminal you can type commands into;
 - Python 3 with its standard library, because this subject runs its scratch server through Python's built-in `sqlite3` module;
-- the theory counterpart first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files. This subject teaches what SQLite does with that idea, and links back instead of repeating it.
+- the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files. This subject teaches what SQLite does with that idea, and links back instead of repeating it.
 
 You do not need a programming language beyond the small Python snippets shown here, and you do not need to install anything.
 
@@ -309,17 +309,17 @@ You are ready for the next note when you can, without looking:
 
 **Recap:** SQLite is a library in your program, version 3.51.2 on the author's scratch Python inside the current 3.4x line, with no server, port or container. A file database persists (2 pages, 8192 bytes for one small table on scratch); `:memory:` dies with its connection. `database_list` and the ledger pragmas tell you the truth about who answered, and shell dot-commands are labelled shell-only because the author's machine had no shell to run them on.
 
-**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is|00 — What a Database Is]].
+**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]].
 
 **Next:** [[databases/engines/sqlite/02-modelling-the-data|02 — Modelling the Data]]. The empty file gets its tables, type affinities and `STRICT` refusals.
 
 ## Related
 <!-- bite: bbaa56de-2de4-44ca-9018-7d049a35ebaf -->
 
-- Theory counterpart: [[databases/00-what-a-database-is|00 — What a Database Is]].
+- Theory counterpart: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]].
 - Lookup: [[databases/sql-reference|SQL reference]] for statement shapes used all subject.
 
 ## About this lesson
 <!-- bite: 3c2fd234-6ca7-4cc0-9ccb-2b2922a1c8d4 -->
 
-**Level:** Beginner. Lesson 01 of the SQLite subject, after [[databases/00-what-a-database-is|00 — What a Database Is]] in the databases subject. Covers opening file and in-memory databases through Python's standard-library `sqlite3` module, proving the linked library version (3.51.2 on scratch), the first pragma ledger, and the shell-versus-Python honesty split. Every quoted answer was run on scratch: the version probe, the 3-row memory-versus-file lifetimes, the `database_list` entries, the 8192-byte two-page file, and the four fresh-file pragmas. The `sqlite3` command-line shell was not installed on the authoring machine (`which sqlite3` finds nothing), so dot-commands such as `.tables` are taught as labelled shell-only forms with Python equivalents run instead; shell display modes and version-specific pragma defaults on the current 3.4x line are queued for live confirmation.
+**Level:** Beginner. Lesson 01 of the SQLite subject, after [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] in the databases subject. Covers opening file and in-memory databases through Python's standard-library `sqlite3` module, proving the linked library version (3.51.2 on scratch), the first pragma ledger, and the shell-versus-Python honesty split. Every quoted answer was run on scratch: the version probe, the 3-row memory-versus-file lifetimes, the `database_list` entries, the 8192-byte two-page file, and the four fresh-file pragmas. The `sqlite3` command-line shell was not installed on the authoring machine (`which sqlite3` finds nothing), so dot-commands such as `.tables` are taught as labelled shell-only forms with Python equivalents run instead; shell display modes and version-specific pragma defaults on the current 3.4x line are queued for live confirmation.

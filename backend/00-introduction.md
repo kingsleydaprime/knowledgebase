@@ -9,7 +9,7 @@ id: de6a8880-e6bb-4802-a34c-2166cf0ad72d
 ## Before you start
 <!-- bite: 5f9ddb09-fb99-4f25-a4fa-a789ff5a9284 -->
 
-You should be able to write basic code. [[programming-fundamentals/index|Programming Fundamentals]] teaches that starting point. Knowing a little about [[networking/index|how the internet works]] helps, and so does [[databases/01-your-first-sql|your first database queries]], but neither is needed before this lesson.
+You should be able to write basic code. [[programming-fundamentals/index|Programming Fundamentals]] teaches that starting point. Knowing a little about [[networking/index|how the internet works]] helps, and so does [[databases/03-your-first-sql-1|your first database queries]], but neither is needed before this lesson.
 
 By the end of this lesson you can:
 

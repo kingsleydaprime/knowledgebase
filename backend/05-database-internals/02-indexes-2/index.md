@@ -301,8 +301,8 @@ The lab built all these indexes on 100,000 orders in under a second each. On a l
 ## Related
 <!-- bite: 29d6f2ba-057c-4703-ace3-c0dfc94652b0 -->
 
-- [[databases/04-b-trees-and-indexes/index|B-trees and indexes]]: index-only scans, covering indexes, and index types beyond B-tree (hash, GIN, BRIN).
-- [[databases/07-join-algorithms-and-the-optimiser/index|Join algorithms and the optimiser]]: how the planner chooses between a scan and an index, and when its guess goes wrong.
+- [[databases/12-b-trees-and-indexes-1/index|B-trees and indexes]]: index-only scans, covering indexes, and index types beyond B-tree (hash, GIN, BRIN).
+- [[databases/20-join-algorithms-and-the-optimiser-1/index|Join algorithms and the optimiser]]: how the planner chooses between a scan and an index, and when its guess goes wrong.
 - [[backend/03-api-engineering/05-pagination-2/index|Pagination 2]]: the `(created_at, id)` index behind cursor pages.
 
 ## About this lesson

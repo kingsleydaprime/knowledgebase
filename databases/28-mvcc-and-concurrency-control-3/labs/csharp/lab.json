@@ -1,0 +1,5 @@
+{
+  "lesson": "databases/28-mvcc-and-concurrency-control-3/in-other-languages.md",
+  "run": [["sh", "../shared/with-postgres.sh", "sh", "container.sh"]],
+  "embedded": ["Mvcc/Program.cs"]
+}

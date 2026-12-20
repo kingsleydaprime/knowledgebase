@@ -12,7 +12,7 @@ id: d631779d-0ee8-4de4-8ddb-ecbb4cdc27b1
 You need:
 
 - the seeded `dishes` table from [[databases/engines/mysql/04-indexes|04 — Indexes]], with dish 4, Suya platter, standing at 12 portions for the experiments;
-- the theory counterparts [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]] for what a transaction promises. This lesson teaches InnoDB's own defaults, snapshots and locks, and links back instead of repeating the theory.
+- the theory counterparts [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] for what a transaction promises. This lesson teaches InnoDB's own defaults, snapshots and locks, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. state MySQL's autocommit default and begin, commit and roll back an explicit transaction;
@@ -324,7 +324,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 564f960c-4cb4-498e-84a7-4f8e546dff34 -->
 
-- Theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]].
+- Theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]].
 - The PostgreSQL counterpart [[databases/engines/postgresql/05-transactions-and-concurrency|05 — Transactions and Concurrency]] runs the same portions story at READ COMMITTED default with no gap locks; compare the defaults.
 - Subject home: [[databases/engines/mysql/index|MySQL]].
 

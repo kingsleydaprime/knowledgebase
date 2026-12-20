@@ -12,7 +12,7 @@ id: f4d11ef2-57ec-4658-a4e2-8d183f1b9dd0
 You need:
 
 - two or three containers on one Docker network, and the seeded schema from [[databases/engines/postgresql/06-how-it-stores-data|06 — How It Stores Data]] loaded on the primary;
-- the theory counterpart [[databases/11-replication-and-scaling|11 — Replication and Scaling]] for lag, quorums and why a replica is not a backup. This lesson is PostgreSQL's two mechanisms and their exact settings, roles and state queries.
+- the theory counterpart [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] for lag, quorums and why a replica is not a backup. This lesson is PostgreSQL's two mechanisms and their exact settings, roles and state queries.
 
 **After this lesson you will be able to:**
 1. bootstrap a streaming standby with `pg_basebackup` and prove it read-only and caught up;
@@ -358,8 +358,8 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 57b652b7-a002-4587-8452-de3ff790b721 -->
 
-- Theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]].
-- Durability background: [[databases/10-durability-and-recovery|10 — Durability and Recovery]], exercised next lesson.
+- Theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]].
+- Durability background: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]], exercised next lesson.
 - Previous lesson: [[databases/engines/postgresql/06-how-it-stores-data|06 — How It Stores Data]].
 
 ## About this lesson

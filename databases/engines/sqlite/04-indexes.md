@@ -12,7 +12,7 @@ id: b3e3b8fb-99bf-4866-b1be-ae82ae7815bd
 You need:
 
 - the seeded tables from [[databases/engines/sqlite/03-querying|03 — Querying]];
-- the theory counterpart [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]] for why an index turns a scan into a search. This lesson teaches SQLite's B-tree indexes, partial and expression indexes, and the exact `EXPLAIN QUERY PLAN` words that describe them.
+- the theory counterpart [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]] for why an index turns a scan into a search. This lesson teaches SQLite's B-tree indexes, partial and expression indexes, and the exact `EXPLAIN QUERY PLAN` words that describe them.
 
 **After this lesson you will be able to:**
 1. grow a 50,000-order copy of the table and read its size in pages;
@@ -331,7 +331,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 1055d706-6b98-4c29-8f58-5522e7b838e0 -->
 
-- Theory counterpart: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]], and for plan choice itself [[databases/06-the-query-pipeline|06 — The Query Pipeline]].
+- Theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]], and for plan choice itself [[databases/17-the-query-pipeline-1|17 — The Query Pipeline 1: Parse, Bind and Rewrite]].
 - Lookup: [[databases/sql-reference|SQL reference]] for `EXPLAIN QUERY PLAN` and index syntax.
 
 ## About this lesson

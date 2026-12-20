@@ -13,7 +13,7 @@ Before lesson 01, you will need:
 
 - a terminal you can type commands into;
 - Docker, so Cassandra can run in a container instead of being installed as a system service;
-- the theory counterpart first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files, and [[databases/15-nosql-models|15 — NoSQL Models]] owns the wide-column idea as a model. This subject teaches what Cassandra does with that idea in CQL, and links back instead of repeating the theory.
+- the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the wide-column idea as a model. This subject teaches what Cassandra does with that idea in CQL, and links back instead of repeating the theory.
 
 You do not need a programming language for lesson 01.
 

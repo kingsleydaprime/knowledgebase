@@ -12,7 +12,7 @@ id: 63c8720a-fda5-4612-a590-988c0500de5f
 You need:
 
 - the health probe of lesson 01, the allocation story of lesson 07 and the rebuild drill of lesson 08;
-- the theory counterpart first: [[databases/12-operating-a-database|12 — Operating a Database]] owns operating discipline in the large — signals before dials, budgets before incidents. This lesson teaches Elasticsearch's own panel: health colours as shard counts, allocation explanation, slow-log thresholds, indexing pressure, and lifecycle policies named for the indexes they fit. It links back instead of re-teaching the discipline.
+- the theory counterpart first: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] owns operating discipline in the large — signals before dials, budgets before incidents. This lesson teaches Elasticsearch's own panel: health colours as shard counts, allocation explanation, slow-log thresholds, indexing pressure, and lifecycle policies named for the indexes they fit. It links back instead of re-teaching the discipline.
 
 **After this lesson you will be able to:**
 
@@ -315,7 +315,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 94b9171b-c835-4602-b7f8-13191ae6a081 -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]], signals-before-dials discipline spent on this panel.
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], signals-before-dials discipline spent on this panel.
 - The recovery roads the panel points to: [[databases/engines/elasticsearch/08-backups-and-recovery|08 — Backups and Recovery]].
 - Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
 

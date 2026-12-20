@@ -177,7 +177,7 @@ One leaf page holds about 600 phone numbers. One root page can point at about 60
 
 A table of 200 million orders needs only one more level: 3 index pages instead of 2. The sequential scan of that table reads about 2.3 million pages. That's why the index is the difference between a query that's fast forever and one that gets slower every day.
 
-The [[databases/04-b-trees-and-indexes/index|B-trees and indexes]] lesson in the Databases subject builds a B-tree by hand and shows how pages split as it grows.
+The [[databases/12-b-trees-and-indexes-1/index|B-trees and indexes]] lesson in the Databases subject builds a B-tree by hand and shows how pages split as it grows.
 
 ## The primary key is already an index
 <!-- bite: 32a52a10-c9f1-4502-a419-a0bee81317fd -->
@@ -272,8 +272,8 @@ One index on one column turned 1,149 pages into 7. But real queries are rarely "
 ## Related
 <!-- bite: 7121a985-1c4c-43fb-a83c-aaa9a83b776e -->
 
-- [[databases/04-b-trees-and-indexes/index|B-trees and indexes]]: building a B-tree, page splits, clustered and secondary indexes, in depth.
-- [[databases/03-storage-and-page-layout|Storage and page layout]]: what's inside one 8 KB page.
+- [[databases/12-b-trees-and-indexes-1/index|B-trees and indexes]]: building a B-tree, page splits, clustered and secondary indexes, in depth.
+- [[databases/09-storage-and-page-layout-1|Storage and page layout]]: what's inside one 8 KB page.
 - [[backend/03-api-engineering/05-pagination-2/index|Pagination 2]]: the cursor query and the index it needs.
 
 ## About this lesson

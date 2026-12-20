@@ -5,7 +5,7 @@ kind: reference
 
 # Databases — Interview Prep
 
-From [[databases/sql-reference|sql-reference]], [[databases/database-design-reference|database-design-reference]], [[databases/15-nosql-models|NoSQL models]] — and now backed by the [[databases/index|numbered course]], whose notes 04 (indexes), 07 (the optimiser), 08 (isolation) and 09 (MVCC) cover exactly what this round asks about.
+From [[databases/sql-reference|sql-reference]], [[databases/database-design-reference|database-design-reference]], [[databases/40-nosql-models-1|NoSQL models]] — and now backed by the [[databases/index|numbered course]], whose notes 04 (indexes), 07 (the optimiser), 08 (isolation) and 09 (MVCC) cover exactly what this round asks about.
 
 ## Files
 1. [[databases/interview/01-sql-modelling-and-internals|SQL, Modelling & Internals]] — indexes, transactions, isolation, query plans, normalisation, SQL vs NoSQL

@@ -12,7 +12,7 @@ id: 2b9f05bb-bbb1-4e82-8aa2-4aec4ffd6564
 You need:
 
 - the operated single server from [[databases/engines/mysql/06-how-it-stores-data|06 — How It Stores Data]], with its storage and durability posture settled;
-- the theory counterpart [[databases/11-replication-and-scaling|11 — Replication and Scaling]] for the stale-window and quorum ideas in engine-independent form. This lesson teaches MySQL's binary log replication and group replication spellings, and links back instead of repeating the theory.
+- the theory counterpart [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] for the stale-window and quorum ideas in engine-independent form. This lesson teaches MySQL's binary log replication and group replication spellings, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. walk the asynchronous primary-to-replica setup: binary log coordinates, replica registration, lag reading;
@@ -294,7 +294,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 21fc7608-beab-4e4c-8b11-f11e858e7a00 -->
 
-- Theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]].
+- Theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]].
 - The PostgreSQL counterpart [[databases/engines/postgresql/07-replication-and-scaling|07 — Replication and Scaling]] streams write-ahead log and publishes logical rows; compare what each log carries.
 - Subject home: [[databases/engines/mysql/index|MySQL]].
 

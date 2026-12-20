@@ -12,7 +12,7 @@ id: bb94016f-9077-4cc3-ab4e-a3504711e52f
 You need:
 
 - the seeded four collections from [[databases/engines/mongodb/02-modelling-the-data|02 — Modelling the Data]]: five customers, six dishes, eight orders with one cancelled, seven payments;
-- the theory counterparts: [[databases/01-your-first-sql|01 — Your First SQL Queries]] for asking questions of stored data at all, and [[databases/15-nosql-models|15 — NoSQL Models]] for why a document aggregate arrives in one read. This lesson teaches MongoDB's query shapes and its pipeline, and links back instead of repeating them.
+- the theory counterparts: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] for asking questions of stored data at all, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] for why a document aggregate arrives in one read. This lesson teaches MongoDB's query shapes and its pipeline, and links back instead of repeating them.
 
 **After this lesson you will be able to:**
 
@@ -356,7 +356,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: cce7754f-f815-4d41-8789-a212d1074a4d -->
 
-- Theory counterparts: [[databases/01-your-first-sql|01 — Your First SQL Queries]] and [[databases/15-nosql-models|15 — NoSQL Models]].
+- Theory counterparts: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 - The same evening report in the relational engine: [[databases/engines/postgresql/03-querying|PostgreSQL 03 — Querying]], where left joins provided the zero rows this lesson's pipeline must start from customers to obtain.
 - Subject home: [[databases/engines/mongodb/index|MongoDB]].
 

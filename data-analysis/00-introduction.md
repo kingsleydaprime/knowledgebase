@@ -9,7 +9,7 @@ id: f5a2ee22-34f5-4434-ad69-bb668b5f0977
 ## Before you start
 <!-- bite: 0607a9fe-02ea-4964-9fee-6eaf2ca447d1 -->
 
-You should be able to write basic SQL before the main skill lessons. [[databases/01-your-first-sql|Your First SQL Queries]] teaches it, and this subject spends its effort on analysis rather than repeating basics. Nothing needs installing here.
+You should be able to write basic SQL before the main skill lessons. [[databases/03-your-first-sql-1|Your First SQL Queries]] teaches it, and this subject spends its effort on analysis rather than repeating basics. Nothing needs installing here.
 
 Before lesson 01, have one business question in mind if you can: why a number changed, where people drop out, whether a change helped. You need neither its data nor answer here.
 

@@ -12,7 +12,7 @@ id: ac071a80-b386-43c6-9cf7-eb6081a1b0f6
 You need:
 
 - the modelled tables and storage path from [[databases/engines/cassandra/06-how-it-stores-data|06 — How It Stores Data]];
-- the theory counterpart [[databases/11-replication-and-scaling|11 — Replication and Scaling]] for lag, quorums and why a replica is not a backup. This lesson is Cassandra's placement machinery: token ranges, replica sets under a datacentre-aware strategy, node growth by streaming, and repair.
+- the theory counterpart [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] for lag, quorums and why a replica is not a backup. This lesson is Cassandra's placement machinery: token ranges, replica sets under a datacentre-aware strategy, node growth by streaming, and repair.
 
 **After this lesson you will be able to:**
 1. place modelled partitions on a five-node ring and name each replica set;
@@ -266,7 +266,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 8d035f33-d165-44bd-bdef-1913136c1cd0 -->
 
-- Theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]].
+- Theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]].
 - Consistency counts used here: [[databases/engines/cassandra/05-transactions-and-concurrency|05 — Transactions and Concurrency]].
 - Subject home: [[databases/engines/cassandra/index|Cassandra]].
 

@@ -12,7 +12,7 @@ id: 465efba9-aeae-4c27-a18d-062f56270fed
 You need:
 
 - the seeded tables from [[databases/engines/cassandra/04-indexes|04 — Indexes]], with Suya platter reset to 12 portions for the race in section 3;
-- the theory counterparts [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] for what atomicity bought in a single-server world, and [[databases/11-replication-and-scaling|11 — Replication and Scaling]] for quorums and lag. This lesson is Cassandra's replacement bargain: tunable consistency per statement, and lightweight transactions for the one-row races that remain.
+- the theory counterparts [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] for what atomicity bought in a single-server world, and [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] for quorums and lag. This lesson is Cassandra's replacement bargain: tunable consistency per statement, and lightweight transactions for the one-row races that remain.
 
 **After this lesson you will be able to:**
 1. compute the quorum for any replication factor and test the strong-pair rule $W + R > RF$;
@@ -302,7 +302,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 6f01b7ac-d9bb-40d8-b1db-254e38fbb25f -->
 
-- Theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] and [[databases/11-replication-and-scaling|11 — Replication and Scaling]].
+- Theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]].
 - Replication mechanics: [[databases/engines/cassandra/07-replication-and-scaling|07 — Replication and Scaling]] in this subject.
 - Subject home: [[databases/engines/cassandra/index|Cassandra]].
 

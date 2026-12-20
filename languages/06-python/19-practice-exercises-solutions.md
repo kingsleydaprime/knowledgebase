@@ -310,7 +310,7 @@ except BaseException:
     os.unlink(tmp); raise
 ```
 
-**`os.replace` is atomic**, so a reader sees the old file or the new one, never a partial one. `fsync` before the rename matters: without it the rename can land while the data is still in the OS cache, and a power loss leaves an empty new file → [[databases/10-durability-and-recovery|durability]].
+**`os.replace` is atomic**, so a reader sees the old file or the new one, never a partial one. `fsync` before the rename matters: without it the rename can land while the data is still in the OS cache, and a power loss leaves an empty new file → [[databases/29-durability-and-recovery-1|durability]].
 
 **Re-run:** in a temporary folder, `"w"` plus a raise left the file at zero bytes; the same crash before the rename in the atomic pattern left the original contents intact and no temp file behind, and a completed atomic write replaced the contents.
 

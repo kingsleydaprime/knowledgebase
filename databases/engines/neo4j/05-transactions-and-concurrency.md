@@ -12,7 +12,7 @@ id: e038d50b-bd0d-4487-a682-fe09cc480976
 You need:
 
 - the indexes and unique constraint of [[databases/engines/neo4j/04-indexes|04 — Indexes]], whose concurrency job this lesson cashes in;
-- the theory counterparts first: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] for together-or-not-at-all, and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]] for snapshots. This lesson teaches Neo4j's transaction shapes — implicit per-statement, explicit `BEGIN`…`COMMIT`, and `MERGE` — and links back instead of repeating ACID theory.
+- the theory counterparts first: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] for together-or-not-at-all, and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] for snapshots. This lesson teaches Neo4j's transaction shapes — implicit per-statement, explicit `BEGIN`…`COMMIT`, and `MERGE` — and links back instead of repeating ACID theory.
 
 **After this lesson you will be able to:**
 
@@ -348,7 +348,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 644be406-b6cc-4192-932c-2fee3a3b3460 -->
 
-- Theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]].
+- Theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]].
 - Guarded writes in SQL dress: [[databases/engines/postgresql/05-transactions-and-concurrency|PostgreSQL 05 — Transactions and Concurrency]].
 - Subject home: [[databases/engines/neo4j/index|Neo4j]].
 

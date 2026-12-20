@@ -12,7 +12,7 @@ id: 5646f276-5f29-4066-9e4b-801235ab86cd
 You need:
 
 - capacity units, provisioned against on-demand and adaptive smoothing from [[databases/engines/dynamodb/06-how-it-stores-data|06 — How It Stores Data]], with their models labelled;
-- the theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]] for operating discipline in the large. This lesson teaches DynamoDB's own signals, throttle metrics, capacity alarms, Contributor Insights and cost levers, and links back instead of repeating operations theory. All signals are service-side; Local exposes none of this panel, and every trace here is modelled.
+- the theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for operating discipline in the large. This lesson teaches DynamoDB's own signals, throttle metrics, capacity alarms, Contributor Insights and cost levers, and links back instead of repeating operations theory. All signals are service-side; Local exposes none of this panel, and every trace here is modelled.
 
 **After this lesson you will be able to:**
 
@@ -325,11 +325,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: ef45d98d-adf0-4399-ab87-e96353cb73d6 -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]].
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]].
 - Capacity shapes under the signals: [[databases/engines/dynamodb/06-how-it-stores-data|06 — How It Stores Data]].
 - Subject home: [[databases/engines/dynamodb/index|DynamoDB]].
 
 ## About this lesson
 <!-- bite: 4ce4b4a3-e6ec-4598-ab9d-cdab4dac93c2 -->
 
-**Level:** Intermediate. Lesson 09 of the DynamoDB subject, after [[databases/engines/dynamodb/08-backups-and-recovery|08 — Backups and Recovery]] and [[databases/12-operating-a-database|Operating a Database]] in the databases subject. Covers throttle-event signals, consumed-against-provisioned headroom and alarm habits, Contributor Insights as modelled top-talker ranking over the canonical seed, and cost levers with their proved counts: provisioned against on-demand units from lesson 06, TTL expiry, sparse GSIs saving $18$ modelled entries, and lean items under lesson 06's ceilings. The eventual-consistency slice folded from the former NoSQL reference §8.4 is credited in plain text rather than linked because that file is deleted at merge, with the correction carried in-lesson that operating signals decide consistency and capacity per read and per table, rather than eventual being an engine fate. Written-not-run throughout: no Local image was present locally, nothing was pulled, Local emits no metrics panel, alarm and metric spellings follow the documented service shapes, burst and adaptive constants are refused as unbanked, and every trace is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.
+**Level:** Intermediate. Lesson 09 of the DynamoDB subject, after [[databases/engines/dynamodb/08-backups-and-recovery|08 — Backups and Recovery]] and [[databases/35-operating-a-database-1|Operating a Database]] in the databases subject. Covers throttle-event signals, consumed-against-provisioned headroom and alarm habits, Contributor Insights as modelled top-talker ranking over the canonical seed, and cost levers with their proved counts: provisioned against on-demand units from lesson 06, TTL expiry, sparse GSIs saving $18$ modelled entries, and lean items under lesson 06's ceilings. The eventual-consistency slice folded from the former NoSQL reference §8.4 is credited in plain text rather than linked because that file is deleted at merge, with the correction carried in-lesson that operating signals decide consistency and capacity per read and per table, rather than eventual being an engine fate. Written-not-run throughout: no Local image was present locally, nothing was pulled, Local emits no metrics panel, alarm and metric spellings follow the documented service shapes, burst and adaptive constants are refused as unbanked, and every trace is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.

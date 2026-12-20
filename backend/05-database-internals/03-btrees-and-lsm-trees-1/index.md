@@ -281,8 +281,8 @@ Every cost in this lesson comes from one decision: change pages in place. It's w
 ## Related
 <!-- bite: 119630ef-5416-4df1-937f-da4478ada532 -->
 
-- [[databases/04-b-trees-and-indexes/index|B-trees and indexes]]: how a B-tree grows and splits, built by hand.
-- [[databases/10-durability-and-recovery|Durability and recovery]]: the WAL and checkpoints in depth.
+- [[databases/12-b-trees-and-indexes-1/index|B-trees and indexes]]: how a B-tree grows and splits, built by hand.
+- [[databases/29-durability-and-recovery-1|Durability and recovery]]: the WAL and checkpoints in depth.
 - [[backend/03-api-engineering/09-idempotency-and-retries-2/index|Idempotency and Retries 2]]: why a client might make its own ids.
 
 ## About this lesson

@@ -12,7 +12,7 @@ id: d90bddd0-b426-4f23-bc4a-480f72585e31
 You need:
 
 - the seeded five tables from [[databases/engines/sqlite/02-modelling-the-data|02 — Modelling the Data]]: five customers, six dishes, ten tag rows, eight orders with one cancelled, seven payments;
-- the SQL basics from the theory counterpart [[databases/01-your-first-sql|01 — Your First SQL Queries]]: `SELECT`, `WHERE`, `GROUP BY`, `JOIN`. This lesson teaches the SQLite-shaped next layer: UTC text times shifted to Lagos, named steps (CTEs), window functions, and reading JSON text and a tags table.
+- the SQL basics from the theory counterpart [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]]: `SELECT`, `WHERE`, `GROUP BY`, `JOIN`. This lesson teaches the SQLite-shaped next layer: UTC text times shifted to Lagos, named steps (CTEs), window functions, and reading JSON text and a tags table.
 
 **After this lesson you will be able to:**
 1. write the evening report: takings excluding cancelled orders, per customer including customers with none;
@@ -355,7 +355,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: b13a072e-be8b-49d0-8385-5c68bf3743cd -->
 
-- Theory counterpart: [[databases/01-your-first-sql|01 — Your First SQL Queries]], and for how the engine chooses a plan, [[databases/06-the-query-pipeline|06 — The Query Pipeline]].
+- Theory counterpart: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]], and for how the engine chooses a plan, [[databases/17-the-query-pipeline-1|17 — The Query Pipeline 1: Parse, Bind and Rewrite]].
 - Lookup: [[databases/sql-reference|SQL reference]] for window functions, date functions and `json_extract` syntax.
 
 ## About this lesson

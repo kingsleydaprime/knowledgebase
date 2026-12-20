@@ -270,8 +270,8 @@ That finishes what the database does when requests overlap. The next problems co
 ## Related
 <!-- bite: e6081b7e-5e15-4370-8582-5ab71f11e993 -->
 
-- [[databases/08-transactions-and-acid/index|Transactions and ACID]]: write skew and Serializable in depth.
-- [[databases/09-mvcc-and-concurrency-control/index|MVCC and concurrency control]]: how PostgreSQL's Serializable tracks reads.
+- [[databases/23-transactions-and-acid-1/index|Transactions and ACID]]: write skew and Serializable in depth.
+- [[databases/26-mvcc-and-concurrency-control-1/index|MVCC and concurrency control]]: how PostgreSQL's Serializable tracks reads.
 - [[backend/03-api-engineering/09-idempotency-and-retries-2/index|Idempotency and Retries 2]]: full jitter, the same random wait used here.
 
 ## About this lesson

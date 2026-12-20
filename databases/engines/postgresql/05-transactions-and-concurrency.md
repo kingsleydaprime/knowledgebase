@@ -13,7 +13,7 @@ You need:
 
 - the seeded `dishes` table from [[databases/engines/postgresql/04-indexes|04 — Indexes]], with dish 4 (Suya platter) reset to 12 portions for the experiments;
 - two terminal windows, or two `psql` sessions, open on the same database at once. Concurrency cannot be studied in one window;
-- the theory counterparts [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]] for why snapshots exist. This lesson is the PostgreSQL behaviour: the four levels as actually offered, and the exact errors.
+- the theory counterparts [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] for why snapshots exist. This lesson is the PostgreSQL behaviour: the four levels as actually offered, and the exact errors.
 
 **After this lesson you will be able to:**
 1. demonstrate a non-repeatable read under Read Committed and its absence under Repeatable Read;
@@ -345,7 +345,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 9b83cdc0-a3a9-45e7-8db5-77fc35ad5ded -->
 
-- Theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]].
+- Theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]].
 - Application version: [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] for the guarded update inside a service transaction.
 - Next in this subject: [[databases/engines/postgresql/06-how-it-stores-data|06 — How It Stores Data]].
 

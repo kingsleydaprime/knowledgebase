@@ -87,7 +87,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 <!-- bite: 64873fe8-ba01-4f79-8468-26bf5417ef77 -->
 
 1. **The software engineer route** (lesson 02), with [[backend/index|Backend]] first.
-2. [[databases/08-transactions-and-acid/index|Transactions and ACID]]: how a database keeps money from vanishing mid-transfer.
+2. [[databases/23-transactions-and-acid-1/index|Transactions and ACID]]: how a database keeps money from vanishing mid-transfer.
 3. [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and retries]]: making sure a retry never charges twice.
 4. [[backend/16-build-real-systems/02-payment-processing/index|Building a payment system]]: ledgers, reconciliation and the whole flow.
 5. Security: [[cybersecurity/04-web-security/index|web security]], [[cybersecurity/14-api-security/index|API security]], [[cybersecurity/05-cryptography/index|cryptography]].

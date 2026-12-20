@@ -12,7 +12,7 @@ id: 86357c48-9350-416c-b546-8f1d4bed289b
 You need:
 
 - the plans, locks and checkpoints from [[databases/engines/sqlite/08-backups-and-recovery|08 — Backups and Recovery]] and the lessons before it;
-- the theory counterpart [[databases/12-operating-a-database|12 — Operating a Database]] for monitoring, capacity and incident habits in general. This lesson teaches the SQLite instruments: the pragma ledger, busy timeouts, `ANALYZE` statistics, the `dbstat` table, and application-defined functions.
+- the theory counterpart [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for monitoring, capacity and incident habits in general. This lesson teaches the SQLite instruments: the pragma ledger, busy timeouts, `ANALYZE` statistics, the `dbstat` table, and application-defined functions.
 
 **After this lesson you will be able to:**
 1. read the pragma ledger and sort each setting into stored-in-file versus per-connection, with unit conversions proved;
@@ -306,7 +306,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 1a11bc76-8780-43d5-b000-7bea92879b52 -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]].
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]].
 - Backend connection discipline continues in [[databases/engines/sqlite/10-from-a-backend|10 — From a Backend]].
 
 ## About this lesson

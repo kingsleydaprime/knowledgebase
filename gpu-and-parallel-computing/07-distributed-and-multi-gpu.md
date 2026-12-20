@@ -190,7 +190,7 @@ Distributed and multi-GPU computing is using many graphics cards together, often
 
 **Watch for stragglers** and for thermal throttling.
 
-**Test checkpoint *restore*, not just save.** Same argument as [[databases/10-durability-and-recovery|backups]] — an untested restore path is not known to work, and finding out three weeks into a training run is expensive.
+**Test checkpoint *restore*, not just save.** Same argument as [[databases/29-durability-and-recovery-1|backups]] — an untested restore path is not known to work, and finding out three weeks into a training run is expensive.
 
 ---
 

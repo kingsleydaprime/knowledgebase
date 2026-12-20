@@ -12,7 +12,7 @@ id: 2ce96b5a-2da8-48e6-a5a3-0f57a42e64b6
 You need:
 
 - the running stand-in and endpoint habit from [[databases/engines/dynamodb/01-installing-dynamodb-local-and-connecting|01 — Installing DynamoDB Local and Connecting]];
-- the home-subject theory first: [[databases/15-nosql-models|15 — NoSQL Models]] owns key-value as an idea, exact key in and value out, and this lesson is its DynamoDB home. The survey's coat-check ticket survives as `GetItem`; everything beyond one exact lookup, the sort-key neighbourhoods and the index keys, is this subject's real content.
+- the home-subject theory first: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns key-value as an idea, exact key in and value out, and this lesson is its DynamoDB home. The survey's coat-check ticket survives as `GetItem`; everything beyond one exact lookup, the sort-key neighbourhoods and the index keys, is this subject's real content.
 
 **After this lesson you will be able to:**
 
@@ -356,11 +356,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: a93079fd-e0ff-4ec3-b31c-19bad20a4e1c -->
 
-- Home subject for the key-value model: [[databases/15-nosql-models|15 — NoSQL Models]].
+- Home subject for the key-value model: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 - Same seed as relational tables: [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 — Modelling the Data]].
 - Subject home: [[databases/engines/dynamodb/index|DynamoDB]].
 
 ## About this lesson
 <!-- bite: 5c2e89f4-4e58-4b95-bfe3-8bd16f0838c7 -->
 
-**Level:** Beginner. Lesson 02 of the DynamoDB subject, after lesson 01 and [[databases/15-nosql-models|NoSQL Models]] in the databases subject. Covers access-pattern-first single-table design, partition and sort keys, adjacency items for orders and payments, creation-time index declaration, and the documented $400$ KB item limit, all on the canonical Mama Put seed of $5$ customers, $6$ dishes at $1500$, $1200$, $2500$, $2000$, $1800$ and $900$, $8$ orders and $7$ payments with live takings $21900$. The key-value framing of exact key in and value out is folded from the former NoSQL reference §2.2, credited in plain text rather than linked because that file is deleted at merge; the reference's giant-hash-map picture is corrected in-lesson, since a partition sorted by sort key is a neighbourhood structure, not a single hash lookup. Written-not-run throughout: no `amazon/dynamodb-local` image was present locally, nothing was pulled, `moto` was not installed, and the create-table spelling, the LSI behaviour in Local and the item-size accounting are queued for the first live run. Every count and the byte model are asserted in Python in `scripts/diagrams/db_engines_dynamodb.py` before drawing.
+**Level:** Beginner. Lesson 02 of the DynamoDB subject, after lesson 01 and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers access-pattern-first single-table design, partition and sort keys, adjacency items for orders and payments, creation-time index declaration, and the documented $400$ KB item limit, all on the canonical Mama Put seed of $5$ customers, $6$ dishes at $1500$, $1200$, $2500$, $2000$, $1800$ and $900$, $8$ orders and $7$ payments with live takings $21900$. The key-value framing of exact key in and value out is folded from the former NoSQL reference §2.2, credited in plain text rather than linked because that file is deleted at merge; the reference's giant-hash-map picture is corrected in-lesson, since a partition sorted by sort key is a neighbourhood structure, not a single hash lookup. Written-not-run throughout: no `amazon/dynamodb-local` image was present locally, nothing was pulled, `moto` was not installed, and the create-table spelling, the LSI behaviour in Local and the item-size accounting are queued for the first live run. Every count and the byte model are asserted in Python in `scripts/diagrams/db_engines_dynamodb.py` before drawing.

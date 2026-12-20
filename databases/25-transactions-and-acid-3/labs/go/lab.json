@@ -1,0 +1,5 @@
+{
+  "lesson": "databases/25-transactions-and-acid-3/in-other-languages.md",
+  "run": [["go", "vet", "./..."], ["sh", "-c", "test -z \"$(gofmt -l .)\""], ["sh", "../shared/with-postgres.sh", "go", "test", "./..."]],
+  "embedded": ["isolation.go", "isolation_test.go"]
+}

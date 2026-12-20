@@ -1,4 +1,4 @@
-"""Pictures and number checks for lesson 15, NoSQL models (databases/15-nosql-models.md).
+"""Pictures and number checks for lesson 15, NoSQL models (databases/40-nosql-models-1.md).
 
     python3 scripts/diagrams/databases_nosql.py      # run from the vault root
 

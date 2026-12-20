@@ -12,7 +12,7 @@ id: 5877305c-6d2c-4573-bdba-fc79a5c08475
 You need:
 
 - the durability promises from [[databases/engines/mongodb/05-transactions-and-concurrency|05 — Transactions and Concurrency]], especially what a journal wait buys;
-- the theory counterparts: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] for pages and blocks, [[databases/05-lsm-trees|05 — LSM Trees (log-structured merge trees)]] for the contrasting storage shape, and [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for logs before data. This lesson teaches MongoDB's storage engine behaviour, and links back instead of repeating the theory.
+- the theory counterparts: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] for pages and blocks, [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] for the contrasting storage shape, and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for logs before data. This lesson teaches MongoDB's storage engine behaviour, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 
@@ -286,7 +286,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 8f2264fb-6efe-46df-9957-2912459bf335 -->
 
-- Theory counterparts: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]], [[databases/05-lsm-trees|05 — LSM Trees]] for the contrasting storage shape, and [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
+- Theory counterparts: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]], [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] for the contrasting storage shape, and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
 - The same write-path question answered in the relational engine: [[databases/engines/postgresql/06-how-it-stores-data|PostgreSQL 06 — How It Stores Data]], where page counts and log positions were measured on scratch runs this subject can only model.
 - Subject home: [[databases/engines/mongodb/index|MongoDB]].
 

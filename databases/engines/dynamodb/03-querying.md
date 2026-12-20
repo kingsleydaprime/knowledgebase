@@ -12,7 +12,7 @@ id: 19de3c18-2903-44ad-874b-c75b4f5cd7e4
 You need:
 
 - the $26$ placed items and their partitions from [[databases/engines/dynamodb/02-modelling-the-data|02 — Modelling the Data]];
-- the theory counterpart: [[databases/01-your-first-sql|01 — Your First SQL]] for what a query is in the relational world, where the engine chooses the path. This lesson teaches DynamoDB's narrower, deliberate shapes, where you choose the path by designing the key, and links back instead of repeating SQL.
+- the theory counterpart: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] for what a query is in the relational world, where the engine chooses the path. This lesson teaches DynamoDB's narrower, deliberate shapes, where you choose the path by designing the key, and links back instead of repeating SQL.
 
 **After this lesson you will be able to:**
 
@@ -70,7 +70,7 @@ Lesson 02 placed $26$ items: Ada's partition `CUSTOMER#1` holds $4$ items, order
 }
 ```
 
-The request is the key-value ticket from [[databases/15-nosql-models|15 — NoSQL Models]] unchanged: whole key in, one value out. A key naming no item returns no item, a normal answer your code must handle, not an error to be surprised by. `PutItem` is the same ticket in the other direction, whole item stored under its key, and `UpdateItem` modifies named attributes at the key, including incrementing `portions_left` for lesson 05's guard and removing attributes when a fact expires. `DeleteItem` removes by the same exact pair. None of the four searches: a read that does not know its key is not one of these operations, which is the API enforcing lesson 02's design discipline.
+The request is the key-value ticket from [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] unchanged: whole key in, one value out. A key naming no item returns no item, a normal answer your code must handle, not an error to be surprised by. `PutItem` is the same ticket in the other direction, whole item stored under its key, and `UpdateItem` modifies named attributes at the key, including incrementing `portions_left` for lesson 05's guard and removing attributes when a fact expires. `DeleteItem` removes by the same exact pair. None of the four searches: a read that does not know its key is not one of these operations, which is the API enforcing lesson 02's design discipline.
 
 ## 2. Query: partition first, sort key second, filter last
 <!-- bite: c9034f8c-6970-4525-ac14-69adab991f69 -->
@@ -381,8 +381,8 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 8be0c4fb-a417-4b11-b840-d48402aeccb9 -->
 
-- Theory counterpart: [[databases/01-your-first-sql|01 — Your First SQL]], for the query freedom this engine deliberately narrows.
-- Index theory: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]].
+- Theory counterpart: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]], for the query freedom this engine deliberately narrows.
+- Index theory: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]].
 - Subject home: [[databases/engines/dynamodb/index|DynamoDB]].
 
 ## About this lesson

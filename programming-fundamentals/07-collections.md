@@ -230,7 +230,7 @@ Try each one before you open the answer.
 - [[programming-fundamentals/08-functions|functions]] — passing collections around (and note 05's sharing trap applies)
 - [[dsa/index|DSA]] — the depth version of this note
 - [[programming-fundamentals/05-variables-and-types|variables and types]] — why `list2 = list1` doesn't copy
-- [[databases/02-the-relational-model|the relational model]] — collections that outlive the program
+- [[databases/06-the-relational-model-1|the relational model]] — collections that outlive the program
 
 ## About this lesson
 <!-- bite: ea71e23b-3e4f-4dc8-a6cb-2ed25f10f37c -->

@@ -12,7 +12,7 @@ id: 7044943b-7890-4417-a8dc-4ae2fa58366d
 You need:
 
 - the operated database from [[databases/engines/postgresql/09-operating-it|09 — Operating It]], with its connection budget and instruments;
-- the theory counterparts [[databases/12-operating-a-database|12 — Operating a Database]] and the migrations reference linked in Related. This lesson is the PostgreSQL-facing side of backend work: what the server sees from an application, which this subject can show you in SQL even where no app framework is present.
+- the theory counterparts [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] and the migrations reference linked in Related. This lesson is the PostgreSQL-facing side of backend work: what the server sees from an application, which this subject can show you in SQL even where no app framework is present.
 
 **After this lesson you will be able to:**
 1. read a connection string part by part and keep its password out of code and version control;
@@ -329,7 +329,7 @@ You are ready to close the subject when you can, without looking:
 ## Related
 <!-- bite: 0361acee-294d-4b7f-a483-cce5c6628086 -->
 
-- Theory counterparts: [[databases/12-operating-a-database|12 — Operating a Database]] and the [[databases/migrations-reference|Migrations reference]].
+- Theory counterparts: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] and the [[databases/migrations-reference|Migrations reference]].
 - The full applications: [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]] and its sequels in the Express subject, where pools and migrations run inside a real service.
 - Engines index: [[databases/engines/index|Database Engines]].
 

@@ -357,7 +357,7 @@ That's the section. Data modelling started with the shape of a single table (one
 <!-- bite: a24bb376-9449-4e88-933a-911489e70e92 -->
 
 - [[backend/06-data-modelling/09-sharding-1/index|Sharding 1]]: routing, fan-out and hot keys.
-- [[databases/11-replication-and-scaling|Replication and scaling]]: sharding and rebalancing, as theory.
+- [[databases/32-replication-and-scaling-1|Replication and scaling]]: sharding and rebalancing, as theory.
 - [[backend/05-database-internals/03-btrees-and-lsm-trees-1/index|B-Trees and LSM Trees 1]]: UUIDv7 and why it suits a B-tree.
 
 ## About this lesson

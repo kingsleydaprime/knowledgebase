@@ -73,7 +73,7 @@ The magic is the **open table format** — a layer over Parquet files that adds 
 
 What the transaction log buys you over raw Parquet:
 
-- **ACID transactions** — concurrent writers don't corrupt each other; a failed job doesn't leave partial data visible → [[databases/08-transactions-and-acid/index|ACID]]
+- **ACID transactions** — concurrent writers don't corrupt each other; a failed job doesn't leave partial data visible → [[databases/23-transactions-and-acid-1/index|ACID]]
 - **Time travel** — query the table as of last Tuesday; the log records every version
 - **Schema evolution** — add or change columns safely
 - **Upserts and deletes** — genuinely hard on raw files, routine with a table format (and needed for GDPR "delete this user")
@@ -107,8 +107,8 @@ Worth knowing, because it pushes against the "everything must be distributed" as
 <!-- bite: c5d0fc68-eb7f-4d7f-b352-d77d31f36def -->
 - [[data-engineering/06-distributed-processing|distributed processing]] — Spark, and when you actually need it
 - [[data-engineering/09-data-modelling-for-analytics|dimensional modelling]] — how to structure what's in the warehouse
-- [[databases/03-storage-and-page-layout|storage and page layout]] — row vs columnar at the engine level
-- [[databases/05-lsm-trees|LSM-trees]] — the write-optimised cousin
+- [[databases/09-storage-and-page-layout-1|storage and page layout]] — row vs columnar at the engine level
+- [[databases/15-lsm-trees-1|LSM-trees]] — the write-optimised cousin
 
 ## About this lesson
 <!-- bite: 9203dcc6-b1c6-422f-8ca2-34487e1d164b -->

@@ -12,7 +12,7 @@ id: bc527564-d8bc-4f7c-94f0-888061095d0a
 You need:
 
 - the storage picture of [[databases/engines/neo4j/06-how-it-stores-data|06 — How It Stores Data]];
-- the theory counterpart first: [[databases/11-replication-and-scaling|11 — Replication and Scaling]] owns replicas, leaders and lag as ideas. This lesson teaches Neo4j's causal cluster — core members, read replicas, Raft-backed agreement and routing — labelled Enterprise throughout, and links back instead of repeating replication theory.
+- the theory counterpart first: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] owns replicas, leaders and lag as ideas. This lesson teaches Neo4j's causal cluster — core members, read replicas, Raft-backed agreement and routing — labelled Enterprise throughout, and links back instead of repeating replication theory.
 
 **After this lesson you will be able to:**
 
@@ -321,7 +321,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 8eaad843-ff53-40b7-8344-7126118ebec1 -->
 
-- Theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]], whose leaders and lag this lesson clusters.
+- Theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]], whose leaders and lag this lesson clusters.
 - The streaming cousin: [[databases/engines/postgresql/07-replication-and-scaling|PostgreSQL 07 — Replication and Scaling]].
 - Subject home: [[databases/engines/neo4j/index|Neo4j]].
 

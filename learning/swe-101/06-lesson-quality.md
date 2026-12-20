@@ -69,15 +69,15 @@
 | SWE 103 | 4 | core | ✅ meets | — | [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/index\|index]] |
 | SWE 103 | 4 | optional | 🟡 partial | kid, start, terms, practice | [[architecture/03-architectural-patterns/03-data-and-integration-patterns\|03-data-and-integration-patterns]] |
 | SWE 103 | 4 | optional | 🟡 partial | kid, start, terms, practice | [[architecture/03-architectural-patterns/04-microservices-patterns\|04-microservices-patterns]] |
-| SWE 103 | 5 | core | ✅ meets | — | [[databases/04-b-trees-and-indexes/index\|index]] |
-| SWE 103 | 5 | core | ✅ meets | — | [[databases/07-join-algorithms-and-the-optimiser/index\|index]] |
-| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/00-what-a-database-is\|00-what-a-database-is]] |
-| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/02-the-relational-model\|02-the-relational-model]] |
-| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/06-the-query-pipeline\|06-the-query-pipeline]] |
-| SWE 103 | 6 | core | ✅ meets | — | [[databases/08-transactions-and-acid/index\|index]] |
-| SWE 103 | 6 | core | ✅ meets | — | [[databases/09-mvcc-and-concurrency-control/index\|index]] |
-| SWE 103 | 6 | optional | 🟡 partial | kid, start, terms, practice | [[databases/12-operating-a-database\|12-operating-a-database]] |
-| SWE 103 | 6 | optional | 🟡 partial | kid, start, terms, practice | [[databases/11-replication-and-scaling\|11-replication-and-scaling]] |
+| SWE 103 | 5 | core | ✅ meets | — | [[databases/12-b-trees-and-indexes-1/index\|index]] |
+| SWE 103 | 5 | core | ✅ meets | — | [[databases/20-join-algorithms-and-the-optimiser-1/index\|index]] |
+| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/00-what-a-database-is-1\|00-what-a-database-is]] |
+| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/06-the-relational-model-1\|02-the-relational-model]] |
+| SWE 103 | 5 | optional | 🟡 partial | kid, start, terms, practice | [[databases/17-the-query-pipeline-1\|06-the-query-pipeline]] |
+| SWE 103 | 6 | core | ✅ meets | — | [[databases/23-transactions-and-acid-1/index\|index]] |
+| SWE 103 | 6 | core | ✅ meets | — | [[databases/26-mvcc-and-concurrency-control-1/index\|index]] |
+| SWE 103 | 6 | optional | 🟡 partial | kid, start, terms, practice | [[databases/35-operating-a-database-1\|12-operating-a-database]] |
+| SWE 103 | 6 | optional | 🟡 partial | kid, start, terms, practice | [[databases/32-replication-and-scaling-1\|11-replication-and-scaling]] |
 | SWE 103 | 7 | core | ✅ meets | — | [[networking/10-dns-in-depth/index\|index]] |
 | SWE 103 | 7 | core | ✅ meets | — | [[networking/11-http-evolution/index\|index]] |
 | SWE 103 | 7 | core | ✅ meets | — | [[networking/12-tls-and-transport-security/index\|index]] |

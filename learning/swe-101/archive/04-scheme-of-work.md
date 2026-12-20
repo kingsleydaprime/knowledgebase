@@ -429,11 +429,11 @@ By Sunday: what must be true before the week closes
 
 # Week 9 — The relational model and SQL
 
-**Read:** [[databases/01-what-a-database-is|what a database is]] · [[databases/02-the-relational-model|the relational model]] · [[databases/sql-reference|SQL reference]] · [[databases/database-design-reference|design reference]]
+**Read:** [[databases/00-what-a-database-is-1|what a database is]] · [[databases/06-the-relational-model-1|the relational model]] · [[databases/sql-reference|SQL reference]] · [[databases/database-design-reference|design reference]]
 
 **Topics**
-- **9.1** What a database actually is → [[databases/01-what-a-database-is|01]]
-- **9.2** The relational model — tables, rows, keys, relationships → [[databases/02-the-relational-model|02]]
+- **9.1** What a database actually is → [[databases/00-what-a-database-is-1|01]]
+- **9.2** The relational model — tables, rows, keys, relationships → [[databases/06-the-relational-model-1|06]]
 - **9.3** Normalisation, and when to denormalise on purpose → [[databases/database-design-reference|design reference]]
 - **9.4** SQL: SELECT, JOIN, GROUP BY, aggregates, subqueries, CTEs → [[databases/sql-reference|SQL reference]]
 
@@ -445,15 +445,15 @@ By Sunday: what must be true before the week closes
 
 # Week 10 — Database internals
 
-**Read:** [[databases/03-storage-and-page-layout|storage]] · [[databases/04-b-trees-and-indexes/index|B-trees]] · [[databases/05-lsm-trees|LSM]] · [[databases/06-the-query-pipeline|query pipeline]] · [[databases/07-join-algorithms-and-the-optimiser/index|joins & optimiser]]
+**Read:** [[databases/09-storage-and-page-layout-1|storage]] · [[databases/12-b-trees-and-indexes-1/index|B-trees]] · [[databases/15-lsm-trees-1|LSM]] · [[databases/17-the-query-pipeline-1|query pipeline]] · [[databases/20-join-algorithms-and-the-optimiser-1/index|joins & optimiser]]
 
 **Topics**
-- **10.1** Storage and page layout → [[databases/03-storage-and-page-layout|03]]
-- **10.2** B-trees and indexes → [[databases/04-b-trees-and-indexes/index|04]]
-- **10.3** LSM trees, and why new engines choose them → [[databases/05-lsm-trees|05]]
-- **10.4** The query pipeline → [[databases/06-the-query-pipeline|06]]
-- **10.5** Join algorithms and the optimiser → [[databases/07-join-algorithms-and-the-optimiser/index|07]]
-- **10.6** **`EXPLAIN ANALYZE` — estimated vs actual rows as *the* diagnostic** → [[databases/07-join-algorithms-and-the-optimiser/index|07]]
+- **10.1** Storage and page layout → [[databases/09-storage-and-page-layout-1|09]]
+- **10.2** B-trees and indexes → [[databases/12-b-trees-and-indexes-1/index|12]]
+- **10.3** LSM trees, and why new engines choose them → [[databases/15-lsm-trees-1|15]]
+- **10.4** The query pipeline → [[databases/17-the-query-pipeline-1|17]]
+- **10.5** Join algorithms and the optimiser → [[databases/20-join-algorithms-and-the-optimiser-1/index|20]]
+- **10.6** **`EXPLAIN ANALYZE` — estimated vs actual rows as *the* diagnostic** → [[databases/20-join-algorithms-and-the-optimiser-1/index|20]]
 
 **DSA:** D10 → [[dsa/04-patterns/10-binary-tree-traversal-pattern|Binary tree traversal]]
 
@@ -463,14 +463,14 @@ By Sunday: what must be true before the week closes
 
 # Week 11 — Transactions, durability, operations
 
-**Read:** [[databases/08-transactions-and-acid/index|ACID]] · [[databases/09-mvcc-and-concurrency-control/index|MVCC]] · [[databases/10-durability-and-recovery|durability]] · [[databases/11-replication-and-scaling|replication]] · [[databases/12-operating-a-database|operations]]
+**Read:** [[databases/23-transactions-and-acid-1/index|ACID]] · [[databases/26-mvcc-and-concurrency-control-1/index|MVCC]] · [[databases/29-durability-and-recovery-1|durability]] · [[databases/32-replication-and-scaling-1|replication]] · [[databases/35-operating-a-database-1|operations]]
 
 **Topics**
-- **11.1** Transactions and ACID → [[databases/08-transactions-and-acid/index|08]]
-- **11.2** Isolation levels and MVCC → [[databases/09-mvcc-and-concurrency-control/index|09]]
-- **11.3** Durability, the WAL, recovery → [[databases/10-durability-and-recovery|10]]
-- **11.4** Replication and scaling — *"replication is not a backup"* → [[databases/11-replication-and-scaling|11]]
-- **11.5** Operating: migrations, `lock_timeout`, pooling, backups → [[databases/12-operating-a-database|12]]
+- **11.1** Transactions and ACID → [[databases/23-transactions-and-acid-1/index|23]]
+- **11.2** Isolation levels and MVCC → [[databases/26-mvcc-and-concurrency-control-1/index|26]]
+- **11.3** Durability, the WAL, recovery → [[databases/29-durability-and-recovery-1|29]]
+- **11.4** Replication and scaling — *"replication is not a backup"* → [[databases/32-replication-and-scaling-1|32]]
+- **11.5** Operating: migrations, `lock_timeout`, pooling, backups → [[databases/35-operating-a-database-1|35]]
 
 **DSA:** D11 → [[dsa/04-patterns/11-dfs-pattern|DFS]]
 

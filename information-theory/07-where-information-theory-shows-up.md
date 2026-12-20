@@ -76,7 +76,7 @@ $$H = \log_2(\text{number of equally likely possibilities})$$
 ## Databases and storage
 <!-- bite: 0f077bad-4deb-40b8-b98d-4830080101e0 -->
 
-**Compression in column stores** works because a single column is homogeneous — **low entropy given the context**, which is exactly why run-length and dictionary encoding get 10× ratios there and not on rows. → [[databases/03-storage-and-page-layout|Storage and Page Layout]]
+**Compression in column stores** works because a single column is homogeneous — **low entropy given the context**, which is exactly why run-length and dictionary encoding get 10× ratios there and not on rows. → [[databases/09-storage-and-page-layout-1|Storage and Page Layout]]
 
 **Bloom filters** are an information-theoretic trade: **accept one-sided error to store far less than the set itself.** The optimal bits-per-element for a target false-positive rate is $-1.44\log_2\epsilon$ — **a hard bound, derived from counting.** → [[dsa/02-data-structures/03-hash-maps|Hash Maps]]
 

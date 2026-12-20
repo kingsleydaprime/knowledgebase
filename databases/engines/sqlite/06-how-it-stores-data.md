@@ -12,7 +12,7 @@ id: 7d585e22-da27-4118-b564-4a1cf35f07bd
 You need:
 
 - the seeded tables and locked transactions from [[databases/engines/sqlite/05-transactions-and-concurrency|05 — Transactions and Concurrency]];
-- the theory counterparts: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] for pages and B-trees, and [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for journals and checkpoints. This lesson teaches SQLite's page file, rollback journal and WAL mode as measured files, and links back instead of repeating the theory.
+- the theory counterparts: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] for pages and B-trees, and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for journals and checkpoints. This lesson teaches SQLite's page file, rollback journal and WAL mode as measured files, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. prove a file's size from `PRAGMA page_count` times `PRAGMA page_size`, and read the 16-byte file header;
@@ -288,7 +288,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 8b72cd17-0020-4b65-b20a-c219306772ce -->
 
-- Theory counterparts: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] and [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
+- Theory counterparts: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
 - Lookup: [[databases/sql-reference|SQL reference]] for `PRAGMA` page and journal settings.
 
 ## About this lesson

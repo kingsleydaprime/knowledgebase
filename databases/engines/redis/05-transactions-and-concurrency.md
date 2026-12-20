@@ -12,7 +12,7 @@ id: 3b5855ac-3aa7-4856-b109-a577b7742bad
 You need:
 
 - the guarded structures and Lua scripts from [[databases/engines/redis/03-querying|03 — Querying]], and the dual-write problem from [[databases/engines/redis/04-indexes|04 — Indexes]];
-- the theory counterparts first: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] for what together-or-not-at-all means, and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]] for snapshots. This lesson teaches Redis's three narrower tools — `MULTI`/`EXEC`, `WATCH`, and atomic scripts — and links back instead of repeating ACID theory. The headline, stated now: Redis transactions are not rollback transactions, and the scratch replies below prove it.
+- the theory counterparts first: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] for what together-or-not-at-all means, and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] for snapshots. This lesson teaches Redis's three narrower tools — `MULTI`/`EXEC`, `WATCH`, and atomic scripts — and links back instead of repeating ACID theory. The headline, stated now: Redis transactions are not rollback transactions, and the scratch replies below prove it.
 
 **After this lesson you will be able to:**
 
@@ -26,7 +26,7 @@ You need:
 ## What transactions in Redis are
 <!-- bite: cb304990-535f-47f8-8445-17bdeb64d68f -->
 
-Queues inside `MULTI` run together until one errors, so what does Redis actually promise when two tills act at once? Atomicity here means isolation of the block, not all-or-nothing durability of its effects: a queued syntax error aborts the whole block before anything runs (`EXECABORT`), while a run-time error (say, incrementing text) is reported inside the `EXEC` array and its neighbours still apply. Two further tools cover the cases `MULTI` cannot: `WATCH` makes an `EXEC` refuse to run if a watched key changed since you read it (optimistic concurrency, retried by your code), and a Lua script makes a read-decide-write sequence one uninterruptible step on the server. Neither tool gives you snapshots, isolation levels or rollback; [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] is where those promises live, and this lesson is honest about living without them.
+Queues inside `MULTI` run together until one errors, so what does Redis actually promise when two tills act at once? Atomicity here means isolation of the block, not all-or-nothing durability of its effects: a queued syntax error aborts the whole block before anything runs (`EXECABORT`), while a run-time error (say, incrementing text) is reported inside the `EXEC` array and its neighbours still apply. Two further tools cover the cases `MULTI` cannot: `WATCH` makes an `EXEC` refuse to run if a watched key changed since you read it (optimistic concurrency, retried by your code), and a Lua script makes a read-decide-write sequence one uninterruptible step on the server. Neither tool gives you snapshots, isolation levels or rollback; [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] is where those promises live, and this lesson is honest about living without them.
 
 Underneath all three tools sits the execution model: one thread runs every command to completion before the next, so single commands — `INCR`, `HINCRBY`, `SADD` — never race at all. Concurrency trouble in Redis begins exactly where one command stops being enough.
 
@@ -112,7 +112,7 @@ Both were scratch-verified below, including the wrong-token refusal. Note the bo
 ## 4. The single thread, stated plainly
 <!-- bite: 534fd2f9-3e6f-4ddf-8a5e-be0a2b109f87 -->
 
-Every command runs to completion before the next begins, on one thread. That is why `INCR` needs no lock, why taken portions cannot be double-sold by two single decrements that each checked first (the take must still be guarded — two separate read-then-decrement commands from two clients can interleave, which is exactly the Lua shape above), and why `MULTI` blocks need no interleaving rule beyond "yours runs whole". The race classes Redis removes are the intra-command ones; the inter-command ones — read, decide, write across separate trips — are yours to script or watch. [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]]'s snapshot machinery answers a different question (steady pictures for readers) that this engine answers by simply having one writer thread and no versions at all.
+Every command runs to completion before the next begins, on one thread. That is why `INCR` needs no lock, why taken portions cannot be double-sold by two single decrements that each checked first (the take must still be guarded — two separate read-then-decrement commands from two clients can interleave, which is exactly the Lua shape above), and why `MULTI` blocks need no interleaving rule beyond "yours runs whole". The race classes Redis removes are the intra-command ones; the inter-command ones — read, decide, write across separate trips — are yours to script or watch. [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]]'s snapshot machinery answers a different question (steady pictures for readers) that this engine answers by simply having one writer thread and no versions at all.
 
 ## Worked example 1: the happy block
 <!-- bite: 3da5a220-fc95-4094-b1be-186e1638fda9 -->
@@ -207,7 +207,7 @@ Every command runs to completion before the next begins, on one thread. That is 
 ## Limits: where these tools bend
 <!-- bite: cb480c15-ef82-4199-9c88-660b531e288f -->
 
-- **No rollback, no snapshots, no isolation levels.** `MULTI` isolates a block's execution; it cannot undo partial application, and readers have no steady picture beyond "the latest value". ACID-shaped needs belong to PostgreSQL; see [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]].
+- **No rollback, no snapshots, no isolation levels.** `MULTI` isolates a block's execution; it cannot undo partial application, and readers have no steady picture beyond "the latest value". ACID-shaped needs belong to PostgreSQL; see [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]].
 - **Scripts are single-node atomic.** Cluster mode restricts a script to keys sharing one hash tag (lesson 07); multi-slot scripts are refused, and no cluster was run for this subject's script claims beyond the statements above.
 - **The single thread is a ceiling.** Atomic scripts and long commands block all clients behind them. Throughput is the thread's speed, which lesson 09 monitors as latency, not as a lock queue.
 - **WATCH retries can starve under contention.** A hot key watched by many tills aborts most attempts; the guarded-take script, deciding on the server, is the better tool when contention is the norm.
@@ -333,7 +333,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 7e04b048-ef83-4a54-9b4d-0809d9765faa -->
 
-- Theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]], for the promises this lesson deliberately does not make.
+- Theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]], for the promises this lesson deliberately does not make.
 - Indexed dual writes made atomic: [[databases/engines/redis/04-indexes|04 — Indexes]].
 - Subject home: [[databases/engines/redis/index|Redis]].
 

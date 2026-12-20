@@ -13,7 +13,7 @@ You need:
 
 - a terminal you can type commands into;
 - Docker, so Cassandra can run in a container instead of being installed as a system service;
-- the theory counterpart first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files, and [[databases/15-nosql-models|15 — NoSQL Models]] owns the wide-column idea as a model. This subject teaches what Cassandra does with that idea in CQL, the Cassandra Query Language, and links back instead of repeating the theory.
+- the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the wide-column idea as a model. This subject teaches what Cassandra does with that idea in CQL, the Cassandra Query Language, and links back instead of repeating the theory.
 
 You do not need a programming language for this lesson.
 
@@ -307,18 +307,18 @@ You are ready for the next note when you can, without looking:
 
 **Recap:** Cassandra runs as equal nodes in a cluster, rehearsed here as one container pinned to `cassandra:5.0`. `cqlsh` connects on port 9042, `nodetool` administers from inside, the keyspace is the namespace, and `release_version` plus the session keyspace tell you the truth about who answered. This lesson was written with no local Cassandra image, so its shapes are modelled and queued for a live run, and it says so wherever that matters.
 
-**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is|00 — What a Database Is]].
+**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]].
 
 **Next:** [[databases/engines/cassandra/02-modelling-the-data|02 — Modelling the Data]]. The empty keyspace gets tables designed backwards from Mama Put's questions, with partitions placed on a modelled token ring.
 
 ## Related
 <!-- bite: 91156180-3e83-4523-a86c-d7ec26434ea1 -->
 
-- Theory counterpart: [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/15-nosql-models|15 — NoSQL Models]].
+- Theory counterpart: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 - Subject home: [[databases/engines/cassandra/index|Cassandra]].
 - Comparison: [[databases/engines/postgresql/01-installing-postgresql-and-connecting|PostgreSQL 01 Installing and Connecting]] builds the same first connection in a relational dialect.
 
 ## About this lesson
 <!-- bite: 08677ba9-a629-4a59-8cb4-affea4547b07 -->
 
-**Level:** Beginner. Lesson 01 of the Cassandra subject, after [[databases/00-what-a-database-is|What a Database Is]] in the databases subject. Covers starting the pinned `cassandra:5.0` container with a persistent volume, connecting with `cqlsh` on port 9042, reaching `nodetool` by `docker exec`, and proving version and keyspace. **Written, not run:** no Cassandra image existed on the author's machine at writing time (docker inventory quoted in the subject report), so no `cqlsh` or `nodetool` output is observed here; every shape is a Python model asserted in `scripts/diagrams/db_engines_cassandra.py` and labelled modelled, and the first real runs are queued in the subject's live-run list.
+**Level:** Beginner. Lesson 01 of the Cassandra subject, after [[databases/00-what-a-database-is-1|What a Database Is]] in the databases subject. Covers starting the pinned `cassandra:5.0` container with a persistent volume, connecting with `cqlsh` on port 9042, reaching `nodetool` by `docker exec`, and proving version and keyspace. **Written, not run:** no Cassandra image existed on the author's machine at writing time (docker inventory quoted in the subject report), so no `cqlsh` or `nodetool` output is observed here; every shape is a Python model asserted in `scripts/diagrams/db_engines_cassandra.py` and labelled modelled, and the first real runs are queued in the subject's live-run list.

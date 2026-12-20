@@ -12,7 +12,7 @@ id: 31f81a0c-84ae-4710-a0f8-37acd5347f2e
 You need:
 
 - the transaction shapes of [[databases/engines/neo4j/05-transactions-and-concurrency|05 — Transactions and Concurrency]];
-- the theory counterpart first: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] owns pages, records and caches as ideas. This lesson teaches Neo4j's native graph store — record families, chained relationships and the page cache — and links back instead of repeating page theory.
+- the theory counterpart first: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] owns pages, records and caches as ideas. This lesson teaches Neo4j's native graph store — record families, chained relationships and the page cache — and links back instead of repeating page theory.
 
 **After this lesson you will be able to:**
 
@@ -331,7 +331,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 77dc2ddf-adfb-4d9b-81ec-bb1929e2833e -->
 
-- Theory counterpart: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]], whose pages and records this lesson graphs.
+- Theory counterpart: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]], whose pages and records this lesson graphs.
 - The same cache pressure in pages: [[databases/engines/postgresql/06-how-it-stores-data|PostgreSQL 06 — How It Stores Data]].
 - Subject home: [[databases/engines/neo4j/index|Neo4j]].
 

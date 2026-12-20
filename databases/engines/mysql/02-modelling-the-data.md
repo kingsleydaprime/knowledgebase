@@ -12,7 +12,7 @@ id: 5cb4cf5c-ad55-4394-abab-8c5b7fb20ea2
 You need:
 
 - the running container and connection from [[databases/engines/mysql/01-installing-mysql-and-connecting|01 — Installing MySQL and Connecting]];
-- the theory counterpart: [[databases/02-the-relational-model|02 — The Relational Model]] explains why data sits in tables with keys instead of copied around. This lesson teaches MySQL's own types and constraints, and links back instead of repeating the theory.
+- the theory counterpart: [[databases/06-the-relational-model-1|06 — The Relational Model 1: Codd's Idea and Tables as Relations]] explains why data sits in tables with keys instead of copied around. This lesson teaches MySQL's own types and constraints, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. create the four Mama Put tables with InnoDB types, `AUTO_INCREMENT` keys and `CHECK` rules;
@@ -403,7 +403,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 3b9013d7-280b-4d80-903e-9f35e67c0151 -->
 
-- Theory counterpart: [[databases/02-the-relational-model|02 — The Relational Model]].
+- Theory counterpart: [[databases/06-the-relational-model-1|06 — The Relational Model 1: Codd's Idea and Tables as Relations]].
 - The PostgreSQL counterpart [[databases/engines/postgresql/02-modelling-the-data|02 — Modelling the Data]] builds the same four tables with identity columns, a native array and timezone-aware timestamps; compare the type choices side by side.
 - Subject home: [[databases/engines/mysql/index|MySQL]].
 

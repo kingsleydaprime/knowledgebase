@@ -12,7 +12,7 @@ id: 64ce6f21-5fd0-4b43-8576-d5ed2951238e
 You need:
 
 - the guarded portions problem and its counts from [[databases/engines/dynamodb/02-modelling-the-data|02 — Modelling the Data]] and lesson 04's write costs;
-- the theory counterparts first: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] for together-or-not-at-all, and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]] for optimistic against pessimistic control. This lesson teaches DynamoDB's narrower tools, transactional writes with conditions and a hand-held version attribute, and links back instead of repeating ACID theory.
+- the theory counterparts first: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] for together-or-not-at-all, and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] for optimistic against pessimistic control. This lesson teaches DynamoDB's narrower tools, transactional writes with conditions and a hand-held version attribute, and links back instead of repeating ACID theory.
 
 **After this lesson you will be able to:**
 
@@ -229,7 +229,7 @@ The modelled item costs $\mathbf{2}$ WCU plain and $\mathbf{4}$ WCU transactiona
 <!-- bite: dc28afda-ee31-4897-bffa-502d4a16e320 -->
 
 - **The request is the whole scope.** $100$ documented items per transactional write request, conditions per item, nothing spanning requests. Larger atomic units are application design with audit, not a bigger verb.
-- **No isolation menu, no snapshots.** Compared with [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]], this engine offers request atomicity and per-item conditions, and steady-picture reading is a transactional get of named keys or nothing.
+- **No isolation menu, no snapshots.** Compared with [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]], this engine offers request atomicity and per-item conditions, and steady-picture reading is a transactional get of named keys or nothing.
 - **Version contention starves the unlucky.** A hot dish under many version-guarded writers retries often; the portions-guard form decides on the value itself and contends less. Choose per hotness, lesson 09 monitors.
 - **Conditions fail as data, not drama.** A refused write is a normal answer with a reason. Code that treats it as a crash loses the retry decision the reason exists to inform.
 
@@ -368,11 +368,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: e22a20c9-bdc7-489c-b11b-7904f7761aa5 -->
 
-- Theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]].
+- Theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]].
 - Guarded shapes from the other side: [[databases/engines/redis/05-transactions-and-concurrency|Redis 05 — Transactions and Concurrency]].
 - Subject home: [[databases/engines/dynamodb/index|DynamoDB]].
 
 ## About this lesson
 <!-- bite: b6e78ef9-7baf-4328-8774-8b64d7ff7f17 -->
 
-**Level:** Intermediate. Lesson 05 of the DynamoDB subject, after [[databases/engines/dynamodb/04-indexes|04 — Indexes]] and [[databases/08-transactions-and-acid/index|Transactions and ACID]] in the databases subject. Covers `TransactWriteItems` scope and its documented $100$ item shape, condition-expression guards on every write kind, optimistic locking with a carried version attribute on the guarded portions take, transactional read grouping, and the documented doubling price for transactional units. The eventual-consistency framing folded from the former NoSQL reference §8.4 is corrected in-lesson in plain text, credited here rather than linked because that file is deleted at merge: transactional writes and conditional writes are strong guarantees on named items, so eventual describes GSI reads and default reads, not the engine's ceiling. Written-not-run throughout: no Local image was present locally, nothing was pulled, transaction support and condition behaviour in DynamoDB Local are flagged verify-on-first-live-run wherever claimed, and every trace is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.
+**Level:** Intermediate. Lesson 05 of the DynamoDB subject, after [[databases/engines/dynamodb/04-indexes|04 — Indexes]] and [[databases/23-transactions-and-acid-1/index|Transactions and ACID]] in the databases subject. Covers `TransactWriteItems` scope and its documented $100$ item shape, condition-expression guards on every write kind, optimistic locking with a carried version attribute on the guarded portions take, transactional read grouping, and the documented doubling price for transactional units. The eventual-consistency framing folded from the former NoSQL reference §8.4 is corrected in-lesson in plain text, credited here rather than linked because that file is deleted at merge: transactional writes and conditional writes are strong guarantees on named items, so eventual describes GSI reads and default reads, not the engine's ceiling. Written-not-run throughout: no Local image was present locally, nothing was pulled, transaction support and condition behaviour in DynamoDB Local are flagged verify-on-first-live-run wherever claimed, and every trace is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.

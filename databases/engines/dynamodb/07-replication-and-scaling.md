@@ -12,7 +12,7 @@ id: e0b5fe12-e143-4119-9de1-5abaf0d71106
 You need:
 
 - partitions, adaptive capacity and pages from [[databases/engines/dynamodb/06-how-it-stores-data|06 — How It Stores Data]];
-- the theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]] for replicas, lag and scale-out in the large. This lesson teaches DynamoDB's service-side scaling, streams as its change feed and Global Tables as its multi-region shape, and links back instead of repeating replication theory. Everything beyond the modelled partition spread is labelled service-only where Local cannot show it.
+- the theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] for replicas, lag and scale-out in the large. This lesson teaches DynamoDB's service-side scaling, streams as its change feed and Global Tables as its multi-region shape, and links back instead of repeating replication theory. Everything beyond the modelled partition spread is labelled service-only where Local cannot show it.
 
 **After this lesson you will be able to:**
 
@@ -318,11 +318,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 2b8f2a2e-cf34-4c18-96db-2cf915fea593 -->
 
-- Theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]].
+- Theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]].
 - Partition ceilings underneath: [[databases/engines/dynamodb/06-how-it-stores-data|06 — How It Stores Data]].
 - Subject home: [[databases/engines/dynamodb/index|DynamoDB]].
 
 ## About this lesson
 <!-- bite: e299d67b-0f27-4b9f-b589-586b1ac3e0c3 -->
 
-**Level:** Intermediate. Lesson 07 of the DynamoDB subject, after [[databases/engines/dynamodb/06-how-it-stores-data|06 — How It Stores Data]] and [[databases/11-replication-and-scaling|Replication and Scaling]] in the databases subject. Covers AWS-side partition spreading as a labelled Python hash model, adaptive capacity in abstract units with no bankable constants, DynamoDB Streams as the change feed with shard-iterator checkpoints, and Global Tables modelled as service-only and absent in DynamoDB Local. The eventual-consistency slice folded from the former NoSQL reference §8.4 is credited in plain text rather than linked because that file is deleted at merge, and the lesson corrects any reading of it as a lag guarantee: lag windows here are model traces, quoted as such, never measured service constants. Written-not-run throughout: no Local image was present locally, nothing was pulled, no AWS account was called, stream behaviour in Local is flagged version-dependent and queued live, and every figure is asserted in Python in `scripts/diagrams/db_engines_dynamodb.py` before drawing.
+**Level:** Intermediate. Lesson 07 of the DynamoDB subject, after [[databases/engines/dynamodb/06-how-it-stores-data|06 — How It Stores Data]] and [[databases/32-replication-and-scaling-1|Replication and Scaling]] in the databases subject. Covers AWS-side partition spreading as a labelled Python hash model, adaptive capacity in abstract units with no bankable constants, DynamoDB Streams as the change feed with shard-iterator checkpoints, and Global Tables modelled as service-only and absent in DynamoDB Local. The eventual-consistency slice folded from the former NoSQL reference §8.4 is credited in plain text rather than linked because that file is deleted at merge, and the lesson corrects any reading of it as a lag guarantee: lag windows here are model traces, quoted as such, never measured service constants. Written-not-run throughout: no Local image was present locally, nothing was pulled, no AWS account was called, stream behaviour in Local is flagged version-dependent and queued live, and every figure is asserted in Python in `scripts/diagrams/db_engines_dynamodb.py` before drawing.

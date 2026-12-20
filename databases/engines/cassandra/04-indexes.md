@@ -12,7 +12,7 @@ id: f4f50356-10bb-4e30-87d6-04b9bec9ddbb
 You need:
 
 - the seeded tables from [[databases/engines/cassandra/03-querying|03 — Querying]], including `customers_by_id` from lesson 02 section 4;
-- the theory counterpart [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]] for what an index buys in a B-tree engine. This lesson is Cassandra's different answer: the primary key is the index, clustering columns sort inside it, and secondary indexes are a separate, narrower tool.
+- the theory counterpart [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]] for what an index buys in a B-tree engine. This lesson is Cassandra's different answer: the primary key is the index, clustering columns sort inside it, and secondary indexes are a separate, narrower tool.
 
 **After this lesson you will be able to:**
 1. explain why the primary key needs no `CREATE INDEX` and what each part of it indexes;
@@ -287,7 +287,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: bc8ee327-3d3f-4901-9b45-089581fd7368 -->
 
-- Theory counterpart: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]].
+- Theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]].
 - Query rules used here: [[databases/engines/cassandra/03-querying|03 — Querying]] in this subject.
 - Subject home: [[databases/engines/cassandra/index|Cassandra]].
 

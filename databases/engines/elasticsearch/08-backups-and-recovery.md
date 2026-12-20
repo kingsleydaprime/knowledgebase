@@ -12,7 +12,7 @@ id: 9b5b365c-df27-4f61-9461-f0c365448173
 You need:
 
 - the shard copies and counts of [[databases/engines/elasticsearch/07-replication-and-scaling|07 — Replication and Scaling]], and the rebuildable-copy rule of lesson 02;
-- the theory counterpart first: [[databases/10-durability-and-recovery|10 — Durability and Recovery]] owns recovery points and restore drills as ideas. This lesson teaches Elasticsearch's two roads back — snapshot repositories with restore-and-count, and the centrepiece rebuild from PostgreSQL — and links back instead of re-teaching the theory.
+- the theory counterpart first: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] owns recovery points and restore drills as ideas. This lesson teaches Elasticsearch's two roads back — snapshot repositories with restore-and-count, and the centrepiece rebuild from PostgreSQL — and links back instead of re-teaching the theory.
 
 **After this lesson you will be able to:**
 
@@ -306,7 +306,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 2a5f406a-a819-42eb-b097-5b3fc8fc6439 -->
 
-- Theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]], recovery points as the idea, snapshot-and-rebuild as this engine's answer.
+- Theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]], recovery points as the idea, snapshot-and-rebuild as this engine's answer.
 - The copy discipline that makes rebuild safe: [[databases/engines/elasticsearch/02-modelling-the-data|02 — Modelling the Data]].
 - Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
 

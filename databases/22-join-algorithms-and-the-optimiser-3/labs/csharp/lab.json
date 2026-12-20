@@ -1,0 +1,5 @@
+{
+  "lesson": "databases/22-join-algorithms-and-the-optimiser-3/in-other-languages.md",
+  "run": [["sh", "../shared/with-postgres.sh", "sh", "container.sh"]],
+  "embedded": ["Joins/Joins.cs", "Joins/Program.cs"]
+}

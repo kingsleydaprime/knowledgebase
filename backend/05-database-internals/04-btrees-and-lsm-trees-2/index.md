@@ -309,8 +309,8 @@ Both designs answer the same question, "where does this row live?", and both hav
 ## Related
 <!-- bite: 12d718ca-f88a-4ca9-a8fd-ec7ff04d6700 -->
 
-- [[databases/05-lsm-trees|LSM trees]]: levelled and size-tiered compaction, Bloom filters and the read, write and space trade-off in depth.
-- [[databases/04-b-trees-and-indexes/index|B-trees and indexes]]: the other side, built by hand.
+- [[databases/15-lsm-trees-1|LSM trees]]: levelled and size-tiered compaction, Bloom filters and the read, write and space trade-off in depth.
+- [[databases/12-b-trees-and-indexes-1/index|B-trees and indexes]]: the other side, built by hand.
 - [[backend/03-api-engineering/09-idempotency-and-retries-2/index|Idempotency and Retries 2]]: the "have I seen this key?" lookup that is a missing key most of the time.
 
 ## About this lesson

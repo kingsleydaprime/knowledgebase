@@ -12,7 +12,7 @@ id: 6334dd2f-9d49-4fd6-bbb7-f259b4752c1f
 You need:
 
 - the query shapes of [[databases/engines/elasticsearch/03-querying|03 — Querying]] running over the six declared dishes;
-- the theory counterpart first: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]] owns secondary structures as an idea — an extra structure, maintained on write, that turns scans into lookups. This lesson teaches Elasticsearch's own such structure, the inverted index, and links back instead of re-teaching the theory. The contrast matters: a B-tree answers exact-key questions in key order, while this index answers word questions by token.
+- the theory counterpart first: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]] owns secondary structures as an idea — an extra structure, maintained on write, that turns scans into lookups. This lesson teaches Elasticsearch's own such structure, the inverted index, and links back instead of re-teaching the theory. The contrast matters: a B-tree answers exact-key questions in key order, while this index answers word questions by token.
 
 **After this lesson you will be able to:**
 
@@ -305,7 +305,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 78b1db24-fcc6-414c-a877-82552329137d -->
 
-- Theory counterpart: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]], secondary structures as the shared idea, B-tree there and inverted index here.
+- Theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]], secondary structures as the shared idea, B-tree there and inverted index here.
 - The documents these lists index: [[databases/engines/elasticsearch/02-modelling-the-data|02 — Modelling the Data]].
 - Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
 

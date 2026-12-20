@@ -12,7 +12,7 @@ id: 7ae9bddc-a7e5-4835-9529-7d95b44fb7e7
 You need:
 
 - the operated server from [[databases/engines/mysql/09-operating-it|09 — Operating It]], with its connection budget and instruments;
-- the theory counterpart [[databases/12-operating-a-database|12 — Operating a Database]] and the migrations reference linked in Related. This lesson is the MySQL-facing side of backend work: what the server sees from an application, which this subject can show you in SQL even where no app framework is present.
+- the theory counterpart [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] and the migrations reference linked in Related. This lesson is the MySQL-facing side of backend work: what the server sees from an application, which this subject can show you in SQL even where no app framework is present.
 
 **After this lesson you will be able to:**
 1. read a connection configuration part by part and keep its password out of code and version control;
@@ -355,7 +355,7 @@ You are ready to close the subject when you can, without looking:
 ## Related
 <!-- bite: 8bea9940-ac95-4aa1-b8b2-3f50084a8f5e -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]], and the [[databases/migrations-reference|Migrations reference]].
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], and the [[databases/migrations-reference|Migrations reference]].
 - A MySQL backend in the vault: [[projects/record-id-generator-java/learning/04-database-mysql-flyway|04 — MySQL and Flyway]], where migrations run inside a real Java service.
 - Engines index: [[databases/engines/index|Database Engines]].
 

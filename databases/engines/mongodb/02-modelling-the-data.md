@@ -12,7 +12,7 @@ id: f1e31290-115d-4fab-bb13-0ae9754b0817
 You need:
 
 - the running container and connection from [[databases/engines/mongodb/01-installing-mongodb-and-connecting|01 — Installing MongoDB and Connecting]];
-- the home-subject theory first: [[databases/15-nosql-models|15 — NoSQL Models]] owns the document model as an idea and already counted embedded against referenced reads on a small menu. This lesson teaches MongoDB's specific behaviour for that same decision, and never re-teaches the survey. The relational starting point is [[databases/02-the-relational-model|02 — The Relational Model]]: the four Mama Put tables this lesson turns into documents.
+- the home-subject theory first: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the document model as an idea and already counted embedded against referenced reads on a small menu. This lesson teaches MongoDB's specific behaviour for that same decision, and never re-teaches the survey. The relational starting point is [[databases/06-the-relational-model-1|06 — The Relational Model 1: Codd's Idea and Tables as Relations]]: the four Mama Put tables this lesson turns into documents.
 
 **After this lesson you will be able to:**
 
@@ -360,8 +360,8 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 51fb4e99-8595-4738-925d-86366f8b807d -->
 
-- Home subject for the document model: [[databases/15-nosql-models|15 — NoSQL Models]], whose embedded-menu counts this lesson grows to the canonical menu.
-- Relational starting point: [[databases/02-the-relational-model|02 — The Relational Model]], and the same four sets as tables in [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 — Modelling the Data]].
+- Home subject for the document model: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]], whose embedded-menu counts this lesson grows to the canonical menu.
+- Relational starting point: [[databases/06-the-relational-model-1|06 — The Relational Model 1: Codd's Idea and Tables as Relations]], and the same four sets as tables in [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 — Modelling the Data]].
 - Subject home: [[databases/engines/mongodb/index|MongoDB]].
 
 ## About this lesson

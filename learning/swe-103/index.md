@@ -55,15 +55,15 @@ No new patterns. **Every week: five problems drawn at random from NeetCode 150 p
 
 ### Week 5 — Databases I: querying well
 
-- **Learn (core):** [[databases/04-b-trees-and-indexes/index|B-trees and indexes]] · [[databases/07-join-algorithms-and-the-optimiser/index|join algorithms, the optimiser, and EXPLAIN ANALYZE]]
-- **Learn (optional):** [[databases/00-what-a-database-is|what a database is]] · [[databases/02-the-relational-model|the relational model]] · [[databases/06-the-query-pipeline|the query pipeline]]
+- **Learn (core):** [[databases/12-b-trees-and-indexes-1/index|B-trees and indexes]] · [[databases/20-join-algorithms-and-the-optimiser-1/index|join algorithms, the optimiser, and EXPLAIN ANALYZE]]
+- **Learn (optional):** [[databases/00-what-a-database-is-1|what a database is]] · [[databases/06-the-relational-model-1|the relational model]] · [[databases/17-the-query-pipeline-1|the query pipeline]]
 - **Design:** **payment system** — from your nextvibe ledger and the direct-debit sandbox. Interviewers can hear experience.
 - **By Sunday:** one slow query from a real project, `EXPLAIN ANALYZE`d and fixed, before and after recorded.
 
 ### Week 6 — Databases II: changing data safely
 
-- **Learn (core):** [[databases/08-transactions-and-acid/index|transactions and ACID]] · [[databases/09-mvcc-and-concurrency-control/index|isolation and MVCC]]
-- **Learn (optional):** [[databases/12-operating-a-database|operating a database]] · [[databases/11-replication-and-scaling|replication and scaling]]
+- **Learn (core):** [[databases/23-transactions-and-acid-1/index|transactions and ACID]] · [[databases/26-mvcc-and-concurrency-control-1/index|isolation and MVCC]]
+- **Learn (optional):** [[databases/35-operating-a-database-1|operating a database]] · [[databases/32-replication-and-scaling-1|replication and scaling]]
 - **By Sunday:** closed-book — *why does adding an index sometimes make things slower?*
 
 ### Week 7 — The web, end to end
@@ -107,7 +107,7 @@ Not a course yet. When the series is done, or once employed, this becomes its ow
 - **How a program runs:** [[compilers/01-what-a-compiler-is|compilers]] · [[os/05-memory-allocation|memory allocation]] · [[os/04-virtual-memory|virtual memory]] · [[os/11-syscalls-interrupts-and-the-abi|syscalls]]
 - **Hardware and performance:** [[computer-architecture/09-the-memory-hierarchy|the memory hierarchy]] · [[computer-architecture/10-caches-in-depth|caches]] · [[computer-architecture/13-performance|performance]]
 - **Theory:** [[theory-of-computation/07-complexity-classes|complexity classes]] · [[theory-of-computation/02-finite-automata|automata]] · [[compilers/02-lexical-analysis|lexing]] · [[compilers/03-parsing|parsing]] · [[compilers/11-garbage-collection|garbage collection]]
-- **Moved here from the old scheme:** [[networking/02-the-link-layer|link layer]] · [[networking/03-ip-addressing-and-subnetting|subnetting]] · [[networking/04-routing|routing]] · [[networking/08-congestion-control|congestion control]] · [[networking/13-quic-and-modern-transport|QUIC]] · [[networking/14-nat-firewalls-and-middleboxes|NAT and firewalls]] · [[databases/03-storage-and-page-layout|page layout]] · [[databases/05-lsm-trees|LSM trees]] · [[databases/10-durability-and-recovery|durability]] · [[architecture/04-distributed-systems/07-consensus-and-paxos|consensus]] · [[architecture/04-distributed-systems/08-raft-in-depth|Raft]]
+- **Moved here from the old scheme:** [[networking/02-the-link-layer|link layer]] · [[networking/03-ip-addressing-and-subnetting|subnetting]] · [[networking/04-routing|routing]] · [[networking/08-congestion-control|congestion control]] · [[networking/13-quic-and-modern-transport|QUIC]] · [[networking/14-nat-firewalls-and-middleboxes|NAT and firewalls]] · [[databases/09-storage-and-page-layout-1|page layout]] · [[databases/15-lsm-trees-1|LSM trees]] · [[databases/29-durability-and-recovery-1|durability]] · [[architecture/04-distributed-systems/07-consensus-and-paxos|consensus]] · [[architecture/04-distributed-systems/08-raft-in-depth|Raft]]
 
 ## Related
 

@@ -12,7 +12,7 @@ id: ff4c7c24-8fff-49c4-95e7-3ffdbc5b00a2
 You need:
 
 - the running container and connection from [[databases/engines/redis/01-installing-redis-and-connecting|01 — Installing Redis and Connecting]];
-- the home-subject theory first: [[databases/15-nosql-models|15 — NoSQL Models]] owns key-value as an idea — exact key in, value out, lifetime by TTL (time to live) — and already counted a session's remaining life. This lesson teaches Redis's specific structures for that same idea, and never re-teaches the survey. The job each structure does below is the per-structure trade-off, which is this subject's real content.
+- the home-subject theory first: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns key-value as an idea — exact key in, value out, lifetime by TTL (time to live) — and already counted a session's remaining life. This lesson teaches Redis's specific structures for that same idea, and never re-teaches the survey. The job each structure does below is the per-structure trade-off, which is this subject's real content.
 
 **After this lesson you will be able to:**
 
@@ -326,8 +326,8 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 472e0445-32a9-4391-9b59-53a14a2f8c2e -->
 
-- Home subject for the key-value model: [[databases/15-nosql-models|15 — NoSQL Models]], whose session lifetime this lesson turns into Redis commands.
-- Relational starting point: [[databases/02-the-relational-model|02 — The Relational Model]], and the same six dishes as tables in [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 — Modelling the Data]].
+- Home subject for the key-value model: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]], whose session lifetime this lesson turns into Redis commands.
+- Relational starting point: [[databases/06-the-relational-model-1|06 — The Relational Model 1: Codd's Idea and Tables as Relations]], and the same six dishes as tables in [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 — Modelling the Data]].
 - Subject home: [[databases/engines/redis/index|Redis]].
 
 ## About this lesson

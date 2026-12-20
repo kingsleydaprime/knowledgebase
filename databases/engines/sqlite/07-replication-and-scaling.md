@@ -12,7 +12,7 @@ id: 9f54aca3-1723-459d-a8f7-8ba2eee67d95
 You need:
 
 - the page and checkpoint mechanics from [[databases/engines/sqlite/06-how-it-stores-data|06 — How It Stores Data]], especially where committed WAL rows live;
-- the theory counterpart [[databases/11-replication-and-scaling|11 — Replication and Scaling]] for replication lag and read scaling in general. This lesson teaches what is true when the "cluster" is one file and its sidecars, and links back instead of repeating the theory.
+- the theory counterpart [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] for replication lag and read scaling in general. This lesson teaches what is true when the "cluster" is one file and its sidecars, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. prove that copying only the main file in WAL mode loses uncheckpointed commits, with counts;
@@ -292,7 +292,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: de453231-1582-4d31-9b9d-9b1ece63b680 -->
 
-- Theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]].
+- Theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]].
 - Next lesson's tooling: [[databases/engines/sqlite/08-backups-and-recovery|08 — Backups and Recovery]] for the backup API in depth.
 
 ## About this lesson

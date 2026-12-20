@@ -12,7 +12,7 @@ id: ffec2157-690b-471a-8aff-a62af0bf25ff
 You need:
 
 - the querying fluency of [[databases/engines/neo4j/03-querying|03 — Querying]];
-- the theory counterpart first: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]] owns what an index is and the prefix rule for composite keys. This lesson teaches Neo4j's property indexes, composite indexes, full-text index and unique constraints, and links back instead of repeating B-tree theory.
+- the theory counterpart first: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]] owns what an index is and the prefix rule for composite keys. This lesson teaches Neo4j's property indexes, composite indexes, full-text index and unique constraints, and links back instead of repeating B-tree theory.
 
 **After this lesson you will be able to:**
 
@@ -343,7 +343,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 8b6fd65c-8a06-4db8-b5b6-90c13263518d -->
 
-- Theory counterpart: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]], whose prefix rule this lesson wears.
+- Theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]], whose prefix rule this lesson wears.
 - The same arrival problem with B-trees: [[databases/engines/postgresql/04-indexes|PostgreSQL 04 — Indexes]].
 - Subject home: [[databases/engines/neo4j/index|Neo4j]].
 

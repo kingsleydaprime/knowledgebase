@@ -267,8 +267,8 @@ Every fix here was about two transactions changing **the same row**. Some proble
 ## Related
 <!-- bite: ab143ef3-0ab2-4536-9af8-2479a1d8668d -->
 
-- [[databases/08-transactions-and-acid/index|Transactions and ACID]]: the lost update and four ways to fix it, in depth.
-- [[databases/09-mvcc-and-concurrency-control/index|MVCC and concurrency control]]: locks and deadlocks inside PostgreSQL.
+- [[databases/23-transactions-and-acid-1/index|Transactions and ACID]]: the lost update and four ways to fix it, in depth.
+- [[databases/26-mvcc-and-concurrency-control-1/index|MVCC and concurrency control]]: locks and deadlocks inside PostgreSQL.
 - [[backend/03-api-engineering/07-rate-limiting-2/index|Rate Limiting 2]]: the same read-then-write race in a token bucket, fixed with one atomic step.
 
 ## About this lesson

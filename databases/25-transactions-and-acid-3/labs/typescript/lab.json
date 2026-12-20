@@ -1,0 +1,6 @@
+{
+  "lesson": "databases/25-transactions-and-acid-3/in-other-languages.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-postgres.sh", "node", "--test", "--test-concurrency=1", "isolation.test.ts"]],
+  "embedded": ["isolation.test.ts"]
+}

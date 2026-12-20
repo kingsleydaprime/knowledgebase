@@ -12,7 +12,7 @@ id: f964c294-d07c-418c-91ae-223be4dec418
 You need:
 
 - the seeded tables from [[databases/engines/postgresql/03-querying|03 — Querying]];
-- the theory counterpart [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]] for why an index turns a scan into a search. This lesson teaches PostgreSQL's three index families in this subject, B-tree, GIN and BRIN, and the exact plan words that describe them.
+- the theory counterpart [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]] for why an index turns a scan into a search. This lesson teaches PostgreSQL's three index families in this subject, B-tree, GIN and BRIN, and the exact plan words that describe them.
 
 **After this lesson you will be able to:**
 1. grow a 50,000-order copy of the table and read its size in pages;
@@ -316,7 +316,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 864cd6bc-4931-427e-aa51-3cafac0cd3ac -->
 
-- Theory counterpart: [[databases/04-b-trees-and-indexes/index|04 — B-Trees and Indexes]], and for plan choice itself [[databases/07-join-algorithms-and-the-optimiser/index|07 — Join Algorithms and the Optimiser]].
+- Theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]], and for plan choice itself [[databases/20-join-algorithms-and-the-optimiser-1/index|20 — Join Algorithms and the Optimiser 1: The Three Join Algorithms]].
 - Lookup: [[databases/sql-reference|SQL reference]] for `EXPLAIN` options.
 - This subject's index page: [[databases/engines/postgresql/index|PostgreSQL]].
 

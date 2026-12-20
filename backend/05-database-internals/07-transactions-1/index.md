@@ -249,7 +249,7 @@ A transaction makes three writes one. It doesn't stop two transactions from gett
 ## Related
 <!-- bite: 53ec73a3-b66d-4f18-bb4c-d2a76fb0ffbb -->
 
-- [[databases/08-transactions-and-acid/index|Transactions and ACID]]: what each of the four promises means, in depth.
+- [[databases/23-transactions-and-acid-1/index|Transactions and ACID]]: what each of the four promises means, in depth.
 - [[backend/04-structuring-a-backend/01-layers-1/index|Layers]]: why the service layer owns the transaction.
 - [[architecture/04-distributed-systems/10-distributed-transactions|Distributed transactions]]: when the work spans more than one database.
 

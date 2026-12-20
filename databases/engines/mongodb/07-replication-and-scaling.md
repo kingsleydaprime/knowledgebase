@@ -12,7 +12,7 @@ id: c4163fba-3e65-4b32-9c7f-54677d930974
 You need:
 
 - the transaction promise from [[databases/engines/mongodb/05-transactions-and-concurrency|05 — Transactions and Concurrency]] and its replica-set requirement, which this lesson finally builds;
-- the theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]] for copies, lag and partitions as ideas. This lesson teaches MongoDB's replica sets and shard routing, and links back instead of repeating the theory.
+- the theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] for copies, lag and partitions as ideas. This lesson teaches MongoDB's replica sets and shard routing, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 
@@ -296,7 +296,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 5cabe689-2ec2-4eba-802c-dd75d6212b90 -->
 
-- Theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]].
+- Theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]].
 - Durability spending that replication presupposes: [[databases/engines/mongodb/05-transactions-and-concurrency|05 — Transactions and Concurrency]] and [[databases/engines/mongodb/06-how-it-stores-data|06 — How It Stores Data]].
 - The same lag and quorum arithmetic in the relational engine: [[databases/engines/postgresql/07-replication-and-scaling|PostgreSQL 07 — Replication and Scaling]].
 - Subject home: [[databases/engines/mongodb/index|MongoDB]].

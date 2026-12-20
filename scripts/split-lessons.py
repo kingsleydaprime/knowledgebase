@@ -19,6 +19,11 @@ Follows COURSE-STANDARD, "When a topic is too big for one lesson", rules 2–5:
   its Covers.
 - Families (`<slug>-<n>.md`, `# <Family> <n>: …`) are renumbered so their parts
   count 1, 2, 3… in reading order; every lesson file number is reassigned in order.
+- Folder lessons (`NN-slug/index.md`) split into one folder per part; the part named by
+  the plan's `assets` (default: the last) takes the old folder, with its labs and companion
+  pages, and links into `labs/` or `in-other-languages` go to it. Numbered teaching headings
+  ("## 4. Clustered indexes") count from 1 again in each part, and anchors follow them.
+  `"index_labels": "title"` labels the index's new items with the plain title.
 - Every `<subject>/NN-slug` path (two or three digits) in the vault's text files is rewritten (links
   without an anchor go to the first part, `#Heading` links to the part holding that
   heading), `NN — Title` and bare `NN` link labels are refreshed, "lesson N" numbers
@@ -50,8 +55,13 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPECIAL = {'before you start', 'before moving on', 'related', 'about this lesson'}
-IGNORE = {'.git', 'node_modules', 'quartz', 'workspace', 'sources', 'public', '.obsidian'}
-TEXT_EXT = ('.md', '.py', '.ts', '.tsx', '.js', '.yml', '.yaml', '.txt')
+IGNORE = {'.git', 'node_modules', 'quartz', 'workspace', 'sources', 'public', '.obsidian', 'target', 'bin', 'obj'}
+TEXT_EXT = ('.md', '.py', '.ts', '.tsx', '.js', '.yml', '.yaml', '.txt', '.json')
+
+
+def stem(f):
+    """a lesson's path without .md: `03-slug` for a file, `04-slug` for a folder lesson."""
+    return f[:-3] if f.endswith('.md') else f
 
 
 def fnum(f):
@@ -115,15 +125,25 @@ def main(plan_path, write):
     subj = plan['subject']
     sdir = os.path.join(ROOT, subj)
     splits = plan['splits']
-    files = sorted((f for f in os.listdir(sdir) if re.match(r'\d{2,3}-.*\.md$', f)), key=fnum)
+    def is_folder_lesson(f):
+        idx = os.path.join(sdir, f, 'index.md')
+        return (re.match(r'\d{2,3}-[a-z0-9-]+$', f) and os.path.isfile(idx)
+                and '<!-- bite:' in open(idx, encoding='utf-8').read())
+    files = sorted((f for f in os.listdir(sdir)
+                    if re.match(r'\d{2,3}-.*\.md$', f) or is_folder_lesson(f)), key=fnum)
+    dirs = {f for f in files if not f.endswith('.md')}
     for f in splits:
         assert f in files, f'{f} not in {subj}'
-    texts = {f: open(os.path.join(sdir, f), encoding='utf-8').read() for f in files}
+
+    def src(f):
+        return os.path.join(sdir, f, 'index.md') if f in dirs else os.path.join(sdir, f)
+    texts = {f: open(src(f), encoding='utf-8').read() for f in files}
+    lesson_rels = {os.path.relpath(src(f), ROOT) for f in files}
 
     # 1. the new reading order: one entry per part
     entries = []  # dicts: old, part, nparts, family, base, sub
     for f in files:
-        slug = f.split('-', 1)[1][:-3]
+        slug = stem(f).split('-', 1)[1]
         h1 = re.search(r'(?m)^# (.+)$', texts[f]).group(1)
         m = re.match(r'(.+?) (\d+): (.+)$', h1)
         fm_ = re.match(r'(.+)-(\d+)$', slug)
@@ -178,7 +198,15 @@ def main(plan_path, write):
         for s, a in zip(secs, assign):
             if isinstance(a, int):
                 words[a] += len(s[2].split())
-        layout[f] = dict(fm=fm, head=head, secs=secs, assign=assign, keep=words.index(max(words)), words=words)
+        # numbered teaching headings ("## 4. Clustered indexes") count from 1 again in each part
+        hmap, seen = {}, {}
+        for s, a in zip(secs, assign):
+            mm = re.match(r'(\d+)\. (.*)$', s[0])
+            if isinstance(a, int) and mm:
+                key = seen.setdefault(a, {})
+                n = key.setdefault(mm.group(1), len(key) + 1)
+                hmap[s[0]] = f'{n}. {mm.group(2)}'
+        layout[f] = dict(fm=fm, head=head, secs=secs, assign=assign, keep=words.index(max(words)), words=words, hmap=hmap)
 
     def part_of_heading(f, heading):
         L = layout[f]
@@ -190,8 +218,15 @@ def main(plan_path, write):
     # 3. rewriting old paths, labels and lesson numbers
     num_first = {fnum(f): by_old[f][0]['num'] for f in files}
     num_last = {fnum(f): by_old[f][-1]['num'] for f in files}
-    old_slugs = {f[:-3]: f for f in files}
-    link_re = re.compile(r'(\[\[)?' + re.escape(subj) + r'/(\d{2,3}-[a-z0-9-]+)(\.md)?(#[^|\]\n"\')]*)?(\|[^\]\n]*)?(\]\])?')
+    old_slugs = {stem(f): f for f in files}
+    link_re = re.compile(r'(\[\[)?' + re.escape(subj) + r'/(\d{2,3}-[a-z0-9-]+)(/index)?(\.md)?(#[^|\]\n"\')]*)?(\|[^\]\n]*)?(\]\])?')
+
+    def assets_part(f):
+        """the part of a folder lesson that keeps its labs and companion pages."""
+        if f not in splits:
+            return 0
+        return splits[f].get('assets', len(splits[f]['subs'])) - 1
+    cur_folder = ['']  # the old folder lesson whose own files are being rewritten
 
     # words that belong to one part only (from its title and teaching headings),
     # used to pick the part an unanchored reference means from its paragraph
@@ -252,11 +287,18 @@ def main(plan_path, write):
 
     def fix_links_line(text, ctx):
         def rep(m):
-            opn, slug, ext, anchor, label, cls = m.groups()
+            opn, slug, idx, ext, anchor, label, cls = m.groups()
             if slug not in old_slugs:
                 return m.group(0)
-            e = new_entry(old_slugs[slug], anchor, ctx)
-            out = (opn or '') + f"{subj}/{e['slug']}" + (ext or '') + (anchor or '')
+            old_f = old_slugs[slug]
+            tail = m.string[m.end():m.end() + 25]
+            if old_f in dirs and not anchor and (cur_folder[0] == old_f or not idx and re.match(r'/(labs|in-other-languages)', tail)):
+                e = by_old[old_f][assets_part(old_f)]
+            else:
+                e = new_entry(old_f, anchor, ctx)
+            if anchor and old_f in splits:
+                anchor = '#' + layout[old_f]['hmap'].get(anchor[1:], anchor[1:])
+            out = (opn or '') + f"{subj}/{e['slug']}" + (idx or '') + (ext or '') + (anchor or '')
             if label:
                 lab = label[1:]
                 if re.match(r'^\d{2,3} — ', lab) and opn:
@@ -314,8 +356,10 @@ def main(plan_path, write):
             rel = os.path.relpath(p, ROOT)
             if not fn.endswith(TEXT_EXT) or rel == 'lesson-ids.json' or rel not in tracked:
                 continue
-            if os.path.dirname(rel) == subj and fn in texts:
+            if rel in lesson_rels:
                 continue
+            folder = next((f for f in dirs if rel.startswith(f'{subj}/{f}/')), '')
+            cur_folder[0] = folder
             if rel.startswith('scripts/split-lessons'):
                 continue
             try:
@@ -339,8 +383,11 @@ def main(plan_path, write):
         fm, head, secs = parse(texts[f])
         layout[f].update(fm=fm, head=head, secs=secs)
 
-    def link(e):
-        return f"[[{subj}/{e['slug']}|{e['num']:02d} — {e['title']}]]"
+    for e in entries:
+        e['dir'] = e['old'] in dirs
+
+    def link(e, label=None):
+        return f"[[{subj}/{e['slug']}{'/index' if e['dir'] else ''}|{label or str(e['num']).zfill(2) + ' — ' + e['title']}]]"
 
     def short(e):
         return f"{e['family']} {e['fi']}" if e['family'] else e['title']
@@ -354,7 +401,7 @@ def main(plan_path, write):
             t = texts[f]
             if e['family']:
                 t = re.sub(r'(?m)^# .+$', '# ' + e['title'].replace('\\', r'\\'), t, count=1)
-            out[e['slug'] + '.md'] = (e, t)
+            out[e['slug'] + ('/index.md' if e['dir'] else '.md')] = (e, t)
             continue
         sp, L = splits[f], layout[f]
         fm_lines = L['fm']
@@ -375,7 +422,7 @@ def main(plan_path, write):
                 bite = b if keep else None
                 if isinstance(a, int):
                     if a == pi:
-                        chunks.append(section_text(h, b, body))
+                        chunks.append(section_text(L['hmap'].get(h, h), b, body))
                 elif a == 'quiz':
                     intro, items = quiz_items(body)
                     worked = 'worked' in h.lower()
@@ -427,7 +474,7 @@ def main(plan_path, write):
             if not fm:
                 head = head.lstrip('\n')
             text = fm + head.rstrip('\n') + '\n\n' + '\n'.join(c.rstrip('\n') + '\n' for c in chunks)
-            out[e['slug'] + '.md'] = (e, text)
+            out[e['slug'] + ('/index.md' if e['dir'] else '.md')] = (e, text)
 
     # 6. Where it sits
     for name, (e, t) in list(out.items()):
@@ -448,13 +495,14 @@ def main(plan_path, write):
     idx = outside.get(idx_path) or open(idx_path, encoding='utf-8').read()
     new_idx = []
     for line in idx.split('\n'):
-        m = re.match(r'^(\d+)\. \[\[' + re.escape(subj) + r'/(\d{2,3}-[a-z0-9-]+)\|[^\]]*\]\](.*)$', line)
+        m = re.match(r'^(\d+)\. \[\[' + re.escape(subj) + r'/(\d{2,3}-[a-z0-9-]+)(?:/index)?\|[^\]]*\]\](.*)$', line)
         if m:
             ent = next((e for e in entries if e['slug'] == m.group(2)), None)
             if ent and ent['old'] in splits:
                 sp = splits[ent['old']]
                 for e in by_old[ent['old']]:
-                    new_idx.append(f"{e['num']}. {link(e)}: {sp['lines'][e['part']]}")
+                    lab = e['title'] if plan.get('index_labels') == 'title' else None
+                    new_idx.append(f"{e['num']}. {link(e, lab)}: {sp['lines'][e['part']]}")
                 continue
             if ent:
                 line = f"{ent['num']}. " + line[len(m.group(1)) + 2:]
@@ -466,7 +514,7 @@ def main(plan_path, write):
         L = layout[f]
         counts = [sum(1 for a, s in zip(L['assign'], L['secs']) if a == i) for i in range(len(splits[f]['subs']))]
         print(f"{f}: bites {counts}, words {L['words']}, id stays with part {L['keep'] + 1}")
-    renamed = sum(1 for n, (e, _) in out.items() if n != e['old'])
+    renamed = sum(1 for n, (e, _) in out.items() if stem(n.replace('/index.md', '')) != stem(e['old']))
     print(f'{len(files)} lessons -> {len(out)}; {renamed} new paths; {len(outside)} other files rewritten')
     for f, a, b in all_changes:
         print(f'  number: {f}: {a!r} -> {b!r}')
@@ -475,11 +523,29 @@ def main(plan_path, write):
     if not write:
         print('dry run: nothing written (add --write)')
         return
+    staged = {}
     for f in files:
-        os.remove(os.path.join(sdir, f))
+        if f in dirs:  # move the folder aside; its assets part takes it back below
+            staged[f] = os.path.join(sdir, '.split-tmp-' + f)
+            os.rename(os.path.join(sdir, f), staged[f])
+            os.remove(os.path.join(staged[f], 'index.md'))
+        else:
+            os.remove(os.path.join(sdir, f))
+    moved = {}  # old folder path -> its new path
     for name, (e, t) in out.items():
+        if e['dir']:
+            d = os.path.join(sdir, name[:-len('/index.md')])
+            if e['part'] == assets_part(e['old']):
+                os.rename(staged.pop(e['old']), d)
+                moved[os.path.join(sdir, e['old']) + os.sep] = d + os.sep
+            else:
+                os.makedirs(d)
         open(os.path.join(sdir, name), 'w', encoding='utf-8').write(t)
+    assert not staged, staged
     for p, t in outside.items():
+        for old, new in moved.items():  # files that lived inside a moved folder
+            if p.startswith(old):
+                p = new + p[len(old):]
         open(p, 'w', encoding='utf-8').write(t)
     print('written')
 

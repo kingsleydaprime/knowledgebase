@@ -1,0 +1,5 @@
+{
+  "lesson": "databases/22-join-algorithms-and-the-optimiser-3/in-other-languages.md",
+  "run": [["go", "vet", "./..."], ["sh", "-c", "test -z \"$(gofmt -l .)\""], ["sh", "../shared/with-postgres.sh", "go", "test", "./..."]],
+  "embedded": ["joins.go", "joins_test.go", "postgres_test.go"]
+}

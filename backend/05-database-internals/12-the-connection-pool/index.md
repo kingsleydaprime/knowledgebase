@@ -230,7 +230,7 @@ One last thing touches every table in a live app: changing its shape. Adding a c
 ## Related
 <!-- bite: c2c9d3f8-fe87-407d-90e3-c2adbb965d7c -->
 
-- [[databases/12-operating-a-database|Operating a database]]: connection limits and monitoring.
+- [[databases/35-operating-a-database-1|Operating a database]]: connection limits and monitoring.
 - [[backend/05-database-internals/07-transactions-1/index|Transactions 1]]: `withTransaction`, which releases in `finally`.
 - [[backend/interview/01-production-debugging|Production debugging]]: pool exhaustion as an interview question.
 

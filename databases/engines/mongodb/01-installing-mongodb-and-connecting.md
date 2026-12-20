@@ -13,7 +13,7 @@ You need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so MongoDB can run in a container instead of being installed as a system service;
-- the theory counterpart first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files. This subject teaches what MongoDB does with that idea, and links back instead of repeating it.
+- the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files. This subject teaches what MongoDB does with that idea, and links back instead of repeating it.
 
 You do not need a programming language for this lesson.
 
@@ -309,18 +309,18 @@ You are ready for the next note when you can, without looking:
 
 **Recap:** MongoDB runs as a server, here in a container pinned to `mongo:7` and labelled unverified because no server was available while writing. `mongosh` connects as a client, `db.getName()` plus `db.version()` tell you the truth about who answered, and the ping ok value is the portable reply. Scratch honesty in this subject is stronger than usual: numbers are Python models, and the first real run is queued in every lesson that quotes a shape.
 
-**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is|00 — What a Database Is]].
+**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]].
 
 **Next:** [[databases/engines/mongodb/02-modelling-the-data|02 — Modelling the Data]]. The empty database gets its collections and documents, and the embed-or-reference decision the whole subject rests on.
 
 ## Related
 <!-- bite: 4a144648-1007-4fca-932c-f6a987569dac -->
 
-- Theory counterpart: [[databases/00-what-a-database-is|00 — What a Database Is]].
+- Theory counterpart: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]].
 - The same project in the relational engine: [[databases/engines/postgresql/01-installing-postgresql-and-connecting|PostgreSQL 01 — Installing PostgreSQL and Connecting]], where a scratch server could be run and says so.
 - Subject home: [[databases/engines/mongodb/index|MongoDB]].
 
 ## About this lesson
 <!-- bite: 5edec92c-5f0e-4058-b575-6ce0be5580de -->
 
-**Level:** Beginner. Lesson 01 of the MongoDB subject, after [[databases/00-what-a-database-is|What a Database Is]] in the databases subject. Covers starting the pinned `mongo:7` container with a persistent volume, connecting with `mongosh`, and proving database and version. Written, not run: no mongo image exists locally (docker image inventory checked while writing, none pulled, nothing installed), so the fresh database list, the version start and the ping value are modelled expectations asserted in `scripts/diagrams/db_engines_mongodb.py`, with the first real runs queued in the live-check list. Material on containers, volumes and connection proof follows the PostgreSQL subject's lesson 01 shape; the MongoDB-specific connection names, ports and system databases are this subject's own, to be confirmed on the `mongo:7` line.
+**Level:** Beginner. Lesson 01 of the MongoDB subject, after [[databases/00-what-a-database-is-1|What a Database Is]] in the databases subject. Covers starting the pinned `mongo:7` container with a persistent volume, connecting with `mongosh`, and proving database and version. Written, not run: no mongo image exists locally (docker image inventory checked while writing, none pulled, nothing installed), so the fresh database list, the version start and the ping value are modelled expectations asserted in `scripts/diagrams/db_engines_mongodb.py`, with the first real runs queued in the live-check list. Material on containers, volumes and connection proof follows the PostgreSQL subject's lesson 01 shape; the MongoDB-specific connection names, ports and system databases are this subject's own, to be confirmed on the `mongo:7` line.

@@ -12,7 +12,7 @@ id: 6eeeb234-23a5-482d-8366-2ba9d9aca1e9
 You need:
 
 - the structures from [[databases/engines/redis/02-modelling-the-data|02 — Modelling the Data]] stored on your scratch server;
-- the theory counterpart first: [[databases/01-your-first-sql|01 — Your First SQL Queries]] teaches asking questions of stored data at all, and [[databases/06-the-query-pipeline|06 — The Query Pipeline]] for how a server turns a question into work. This lesson teaches Redis's command shapes for the same job, and links back instead of repeating them. There is no planner and no optimiser here: you are the planner, and the trip count is your plan cost.
+- the theory counterpart first: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] teaches asking questions of stored data at all, and [[databases/17-the-query-pipeline-1|17 — The Query Pipeline 1: Parse, Bind and Rewrite]] for how a server turns a question into work. This lesson teaches Redis's command shapes for the same job, and links back instead of repeating them. There is no planner and no optimiser here: you are the planner, and the trip count is your plan cost.
 
 **After this lesson you will be able to:**
 
@@ -332,7 +332,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 5a98511d-8973-42b2-b071-5c9bc6e24a6e -->
 
-- Theory counterpart: [[databases/01-your-first-sql|01 — Your First SQL Queries]] for asking questions at all, and [[databases/06-the-query-pipeline|06 — The Query Pipeline]] for the planner Redis conspicuously lacks.
+- Theory counterpart: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] for asking questions at all, and [[databases/17-the-query-pipeline-1|17 — The Query Pipeline 1: Parse, Bind and Rewrite]] for the planner Redis conspicuously lacks.
 - Backend use: [[backend/09-caching/01-redis-1/index|Redis 1]] for the same commands met from application code.
 - Subject home: [[databases/engines/redis/index|Redis]].
 

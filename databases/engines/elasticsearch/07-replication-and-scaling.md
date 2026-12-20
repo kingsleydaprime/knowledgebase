@@ -12,7 +12,7 @@ id: eec41c98-09db-4b8f-b249-b0c953e3521e
 You need:
 
 - the Lucene shard anatomy of [[databases/engines/elasticsearch/06-how-it-stores-data|06 — How It Stores Data]] (segments plus translog per shard copy);
-- the theory counterpart first: [[databases/11-replication-and-scaling|11 — Replication and Scaling]] owns copies, leaders and scaling-out as ideas. This lesson teaches Elasticsearch's own scaling unit — primary and replica shards across nodes — and its allocation and role machinery, linking back instead of re-teaching the theory.
+- the theory counterpart first: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] owns copies, leaders and scaling-out as ideas. This lesson teaches Elasticsearch's own scaling unit — primary and replica shards across nodes — and its allocation and role machinery, linking back instead of re-teaching the theory.
 
 **After this lesson you will be able to:**
 
@@ -289,7 +289,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 40d56d5a-f0d3-4391-ad51-3c4b4c285639 -->
 
-- Theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]], copies and leaders as ideas, shards here.
+- Theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]], copies and leaders as ideas, shards here.
 - The shard anatomy being copied: [[databases/engines/elasticsearch/06-how-it-stores-data|06 — How It Stores Data]].
 - Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
 

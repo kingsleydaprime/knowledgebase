@@ -12,7 +12,7 @@ id: 810e98af-ccdc-41b0-8058-a0b7e0192be2
 You need:
 
 - the safe-copy discipline from [[databases/engines/sqlite/07-replication-and-scaling|07 — Replication and Scaling]], especially why a live main file alone is not a backup in WAL mode;
-- the theory counterpart [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for durability, restore objectives and recovery points. This lesson teaches SQLite's own backup mechanisms as run round trips, and links back instead of repeating the theory.
+- the theory counterpart [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for durability, restore objectives and recovery points. This lesson teaches SQLite's own backup mechanisms as run round trips, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. take a backup through the backup API (application programming interface) with a progress callback, and prove the copy by row counts and `integrity_check`;
@@ -284,7 +284,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 6d061258-c657-42a2-8258-8bc3b7eb170b -->
 
-- Theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
+- Theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
 - Seeding copies: [[databases/engines/sqlite/07-replication-and-scaling|07 — Replication and Scaling]].
 
 ## About this lesson

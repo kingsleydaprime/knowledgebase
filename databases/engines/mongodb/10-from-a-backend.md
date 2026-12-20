@@ -12,7 +12,7 @@ id: cab224d5-01d1-4f01-a01d-aa32e02e66ab
 You need:
 
 - the operating budgets from [[databases/engines/mongodb/09-operating-it|09 — Operating It]], whose stated 500-connection cap this lesson spends from the client side;
-- the theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]] for connection discipline in the large. This lesson teaches MongoDB driver shapes, guarded updates in code, input typing, and document migrations, and links back instead of repeating the theory.
+- the theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for connection discipline in the large. This lesson teaches MongoDB driver shapes, guarded updates in code, input typing, and document migrations, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 
@@ -305,7 +305,7 @@ You are ready to close the subject when you can, without looking:
 ## Related
 <!-- bite: 597bbb15-4ef3-4d82-aa9b-128b0b6483e8 -->
 
-- Operating counterpart: [[databases/12-operating-a-database|12 — Operating a Database]], spent from the client side here.
+- Operating counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], spent from the client side here.
 - The reference layer this lesson builds natively: the former NoSQL reference section 3.11, credited in the About note.
 - The same backend contract in the relational engine: [[databases/engines/postgresql/10-from-a-backend|PostgreSQL 10 — From a Backend]], where pool budgets, prepared parameters and expand-contract backfills were exercised on scratch runs.
 - Subject home: [[databases/engines/mongodb/index|MongoDB]].

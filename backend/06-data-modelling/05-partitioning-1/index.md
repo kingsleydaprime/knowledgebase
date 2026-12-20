@@ -317,7 +317,7 @@ One partition a month made March's question read March. The bigger prize is at t
 
 - [[backend/05-database-internals/02-indexes-2/index|Indexes 2]]: functions hiding a column, the same mistake that stops pruning.
 - [[backend/05-database-internals/05-query-plans-1/index|Query Plans 1]]: reading a plan as a tree.
-- [[databases/11-replication-and-scaling|Replication and scaling]]: partitioning and sharding, as theory.
+- [[databases/32-replication-and-scaling-1|Replication and scaling]]: partitioning and sharding, as theory.
 
 ## About this lesson
 <!-- bite: e67403a2-792f-4c59-9696-ad89d01fd0dd -->

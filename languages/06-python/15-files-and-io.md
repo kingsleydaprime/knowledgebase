@@ -218,7 +218,7 @@ Three details in that function carry the whole pattern. The temp file must be on
 ## Writing safely — the atomic pattern: what databases add
 <!-- bite: 8753a3e7-5e4e-4c66-8b14-c5744ced3dd1 -->
 
-**This is exactly what databases do** — write elsewhere, flush, then atomically swap → [[databases/10-durability-and-recovery|durability and recovery]]. Any config file, cache or state file your program owns deserves this.
+**This is exactly what databases do** — write elsewhere, flush, then atomically swap → [[databases/29-durability-and-recovery-1|durability and recovery]]. Any config file, cache or state file your program owns deserves this.
 
 **Done when** you can explain, step by step, what a reader of the target file sees at each moment of an atomic write that crashes after the temp file is synced but before the rename.
 
@@ -888,7 +888,7 @@ python-course/
 ## Tradeoffs, limits and extensions
 <!-- bite: 9fed4012-8656-4e79-bdd9-9212a3979290 -->
 
-Every safety here is bought with something. `os.fsync` spends a wait on the disk for every file, every time — right for state files and configs written rarely, wrong for a hot log you append to thousands of times a second, where batched syncs are the honest trade. Explicit `encoding="utf-8"` costs one argument and buys identical behaviour on every machine. The atomic pattern guarantees readers never see half a file and that a crash before the rename leaves the original standing; it does not by itself guarantee the rename survives a power cut at the directory level on every filesystem, which is why databases layer more machinery on top → [[databases/10-durability-and-recovery|durability and recovery]] — that layering is reported practice, not measured here, where every run was on one Linux machine, Python 3.14.10, files inside temporary folders. Windows behaviour for the csv newline translation and for `os.replace` over an existing file is likewise as documented, not as measured. The shapes to carry are the measured ones: truncation at open, streaming peaks, the failure pair, and the refused paths.
+Every safety here is bought with something. `os.fsync` spends a wait on the disk for every file, every time — right for state files and configs written rarely, wrong for a hot log you append to thousands of times a second, where batched syncs are the honest trade. Explicit `encoding="utf-8"` costs one argument and buys identical behaviour on every machine. The atomic pattern guarantees readers never see half a file and that a crash before the rename leaves the original standing; it does not by itself guarantee the rename survives a power cut at the directory level on every filesystem, which is why databases layer more machinery on top → [[databases/29-durability-and-recovery-1|durability and recovery]] — that layering is reported practice, not measured here, where every run was on one Linux machine, Python 3.14.10, files inside temporary folders. Windows behaviour for the csv newline translation and for `os.replace` over an existing file is likewise as documented, not as measured. The shapes to carry are the measured ones: truncation at open, streaming peaks, the failure pair, and the refused paths.
 
 ## Before moving on
 <!-- bite: 598cb275-23e0-454a-a128-d2b011e2a559 -->

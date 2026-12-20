@@ -12,7 +12,7 @@ id: c38f798d-22d2-4322-9192-4cc0fd67c2f7
 You need:
 
 - the indexes from [[databases/engines/mongodb/04-indexes|04 — Indexes]], whose keep-or-drop verdicts this lesson finally audits;
-- the theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]] for budgets, slow-query discipline and keeping indexes honest. This lesson teaches MongoDB's operating instruments, and links back instead of repeating the theory.
+- the theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for budgets, slow-query discipline and keeping indexes honest. This lesson teaches MongoDB's operating instruments, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 
@@ -281,7 +281,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: f40dd620-4447-4196-8de7-35f9f016cc7e -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]].
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]].
 - The cache and journal machinery these budgets protect: [[databases/engines/mongodb/06-how-it-stores-data|06 — How It Stores Data]].
 - Measured counterparts in the relational engine: [[databases/engines/postgresql/09-operating-it|PostgreSQL 09 — Operating It]], where settings, budgets and statement totals were read from a scratch server.
 - Subject home: [[databases/engines/mongodb/index|MongoDB]].
@@ -289,4 +289,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 2633e596-c5d6-4d79-8d5b-382a884671bf -->
 
-**Level:** Intermediate. Lesson 09 of the MongoDB subject. Covers connection budgets against stated caps, cache fit against a modelled working set, profiler thresholds and slow counts, ranking query shapes by daily total time, and index access counters with restart-aware verdicts. Built on the PostgreSQL subject's lesson 09 operating shape and credited to the theory counterpart [[databases/12-operating-a-database|12 — Operating a Database]]; no stretch of the former NoSQL reference covers operating instruments, so its read-preference and write-concern passages from section 3.9 inform the budget framing here. Written, not run: a stated 500-connection budget claimed at 200, 500 and 550, a modelled 1,000-query set with 7 over a stated 100-millisecond line totalling 2,300 milliseconds, total-time shapes of 100, 300 and 500 seconds, two modelled zero-access indexes, and a 2,048-megabyte cache fit are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; every instrument reading is queued for a first live server on the pinned `mongo:7`.
+**Level:** Intermediate. Lesson 09 of the MongoDB subject. Covers connection budgets against stated caps, cache fit against a modelled working set, profiler thresholds and slow counts, ranking query shapes by daily total time, and index access counters with restart-aware verdicts. Built on the PostgreSQL subject's lesson 09 operating shape and credited to the theory counterpart [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]]; no stretch of the former NoSQL reference covers operating instruments, so its read-preference and write-concern passages from section 3.9 inform the budget framing here. Written, not run: a stated 500-connection budget claimed at 200, 500 and 550, a modelled 1,000-query set with 7 over a stated 100-millisecond line totalling 2,300 milliseconds, total-time shapes of 100, 300 and 500 seconds, two modelled zero-access indexes, and a 2,048-megabyte cache fit are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; every instrument reading is queued for a first live server on the pinned `mongo:7`.

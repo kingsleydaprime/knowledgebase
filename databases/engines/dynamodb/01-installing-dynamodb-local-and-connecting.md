@@ -13,7 +13,7 @@ You need:
 
 - a terminal you can type commands into;
 - Docker, so the stand-in can run in a container instead of being installed as a system service;
-- the theory counterparts first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats loose files, and [[databases/15-nosql-models|15 — NoSQL Models]] owns the key-value idea, exact key in and value out. This subject teaches what DynamoDB does with that idea, and links back instead of repeating the survey.
+- the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats loose files, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the key-value idea, exact key in and value out. This subject teaches what DynamoDB does with that idea, and links back instead of repeating the survey.
 
 You do not need an AWS account for any lesson in this subject. Never call the real service from these pages: the only endpoint taught here is the local one.
 
@@ -185,7 +185,7 @@ $$\begin{aligned}
 \text{returned by GetItem} &= 1 &&\text{same exact key, same item}
 \end{aligned}$$
 
-The modelled answer is **1 item**, Jollof rice at $1500$, returned by exact key. This is the whole key-value promise of [[databases/15-nosql-models|15 — NoSQL Models]] in one round trip, and it is labelled modelled because the put and get were computed in Python, not sent to a running Local. Lesson 02 designs the keys this round trip will use for all of Mama Put.
+The modelled answer is **1 item**, Jollof rice at $1500$, returned by exact key. This is the whole key-value promise of [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] in one round trip, and it is labelled modelled because the put and get were computed in Python, not sent to a running Local. Lesson 02 designs the keys this round trip will use for all of Mama Put.
 
 ![One modelled PutItem stores the Jollof dish item and an exact-key GetItem returns it.](images/dy-01-put-get-model.svg)
 
@@ -335,18 +335,18 @@ You are ready for the next note when you can, without looking:
 
 **Recap:** DynamoDB is an AWS service reached over an API; DynamoDB Local rehearses those shapes on port $8000$ and differs from the service where it matters. Dummy credentials plus a repeated endpoint flag keep a laptop lesson from ever becoming a billed accident.
 
-**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/15-nosql-models|15 — NoSQL Models]].
+**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 
 **Next:** [[databases/engines/dynamodb/02-modelling-the-data|02 — Modelling the Data]]. The empty stand-in gets its real key design: one table, partition and sort keys, and the Mama Put items placed by access pattern.
 
 ## Related
 <!-- bite: 8cce66f9-6f97-495c-96e4-52fc39d4182d -->
 
-- Theory counterparts: [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/15-nosql-models|15 — NoSQL Models]].
+- Theory counterparts: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 - Same project, relational side: [[databases/engines/postgresql/index|PostgreSQL]].
 - Subject home: [[databases/engines/dynamodb/index|DynamoDB]].
 
 ## About this lesson
 <!-- bite: 73351039-7867-48ef-870f-15f71c82027d -->
 
-**Level:** Beginner. Lesson 01 of the DynamoDB subject, after [[databases/00-what-a-database-is|What a Database Is]] and [[databases/15-nosql-models|NoSQL Models]] in the databases subject. Covers starting DynamoDB Local as the laptop stand-in on port $8000$, dummy session credentials against `http://localhost:8000`, the `aws configure` credential trap, and honest evidence labelling. The key-value framing, exact key in and value out, is folded from the former NoSQL reference §2.2 and the key-lookup slice of §8.2, credited in plain text rather than linked because that file is deleted at merge; the reference's larger-than-RAM decision rule is corrected in-lesson, since the choice here is made by endpoint discipline and access patterns, not memory size. Written-not-run throughout: at authoring time `docker images` on the author's machine listed no `amazon/dynamodb-local` image and the Python `moto` library was not installed, nothing was pulled or installed, and no AWS endpoint was called. Every count is modelled in Python in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing; CLI spellings, the `-inMemory` flag shape and exact reply wrapping are queued for the first live run in the subject's live-check list.
+**Level:** Beginner. Lesson 01 of the DynamoDB subject, after [[databases/00-what-a-database-is-1|What a Database Is]] and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers starting DynamoDB Local as the laptop stand-in on port $8000$, dummy session credentials against `http://localhost:8000`, the `aws configure` credential trap, and honest evidence labelling. The key-value framing, exact key in and value out, is folded from the former NoSQL reference §2.2 and the key-lookup slice of §8.2, credited in plain text rather than linked because that file is deleted at merge; the reference's larger-than-RAM decision rule is corrected in-lesson, since the choice here is made by endpoint discipline and access patterns, not memory size. Written-not-run throughout: at authoring time `docker images` on the author's machine listed no `amazon/dynamodb-local` image and the Python `moto` library was not installed, nothing was pulled or installed, and no AWS endpoint was called. Every count is modelled in Python in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing; CLI spellings, the `-inMemory` flag shape and exact reply wrapping are queued for the first live run in the subject's live-check list.

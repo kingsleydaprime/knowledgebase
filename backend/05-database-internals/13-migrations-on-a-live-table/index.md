@@ -255,9 +255,9 @@ That's the section: how the database finds rows (indexes, B-trees and LSM trees)
 ## Related
 <!-- bite: 9ebcc7ba-0244-4aaa-a0c0-7863b4a1df6c -->
 
-- [[databases/09-mvcc-and-concurrency-control/index|MVCC and concurrency control]]: lock modes and "the migration that queues everything", in depth.
+- [[databases/26-mvcc-and-concurrency-control-1/index|MVCC and concurrency control]]: lock modes and "the migration that queues everything", in depth.
 - [[databases/migrations-reference|Migrations reference]]: migration tools and patterns.
-- [[databases/12-operating-a-database|Operating a database]]: changing a live database safely.
+- [[databases/35-operating-a-database-1|Operating a database]]: changing a live database safely.
 
 ## About this lesson
 <!-- bite: 3db372c6-91a2-4efd-bb15-a4d42497e99f -->

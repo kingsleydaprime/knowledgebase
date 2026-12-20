@@ -12,7 +12,7 @@ id: a6981fa6-a141-46b1-b6d0-ca7a32b024cb
 You need:
 
 - the indexed dishes and query shapes of lessons 02 to 04;
-- the theory counterparts first: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] owns atomicity as an idea, and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]] owns versioned reads under concurrent writers. This lesson teaches Elasticsearch's own answers — near-real-time visibility, per-document optimistic concurrency, bulk shape — and states the missing multi-document transaction plainly, with application-level guards priced instead of implied promises.
+- the theory counterparts first: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] owns atomicity as an idea, and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] owns versioned reads under concurrent writers. This lesson teaches Elasticsearch's own answers — near-real-time visibility, per-document optimistic concurrency, bulk shape — and states the missing multi-document transaction plainly, with application-level guards priced instead of implied promises.
 
 **After this lesson you will be able to:**
 
@@ -330,7 +330,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: f2c76a06-7a56-49fb-80ae-ec15e25b93fc -->
 
-- Theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and ACID]] and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]] — atomicity and versioned reads as ideas, per-document optimism as this engine's answer.
+- Theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] — atomicity and versioned reads as ideas, per-document optimism as this engine's answer.
 - The segment machinery under refresh: [[databases/engines/elasticsearch/06-how-it-stores-data|06 — How It Stores Data]], next.
 - Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
 

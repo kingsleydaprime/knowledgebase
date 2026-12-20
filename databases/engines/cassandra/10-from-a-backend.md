@@ -12,7 +12,7 @@ id: dc370cbd-e8e3-4b5d-8f4a-e7348e13b333
 You need:
 
 - the operated ring from [[databases/engines/cassandra/09-operating-it|09 — Operating It]], with its instruments and watch list;
-- the theory counterpart [[databases/12-operating-a-database|12 — Operating a Database]] and the migrations reference linked in Related. This lesson is the Cassandra-facing side of backend work, taught straight about migrations: possible, necessary, and the acknowledged awkward corner of this engine.
+- the theory counterpart [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] and the migrations reference linked in Related. This lesson is the Cassandra-facing side of backend work, taught straight about migrations: possible, necessary, and the acknowledged awkward corner of this engine.
 
 **After this lesson you will be able to:**
 1. budget driver connections as pool per host times hosts times copies;
@@ -279,7 +279,7 @@ You are ready to close the subject when you can, without looking:
 ## Related
 <!-- bite: ae971fd7-9182-4633-b50c-85652f8904ab -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]].
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]].
 - Migrations discipline: [[databases/migrations-reference|Migrations reference]].
 - Engines index: [[databases/engines/index|Database Engines]].
 

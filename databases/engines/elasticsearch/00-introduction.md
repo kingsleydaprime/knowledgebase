@@ -12,7 +12,7 @@ id: 6ec09060-945b-4b42-9974-ef50f715ea30
 Before lesson 01, you will need:
 
 - a terminal you can type commands into, with Docker and curl available;
-- the theory counterparts first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files and names Elasticsearch as the relevance-ranking answer, and [[databases/15-nosql-models|15 — NoSQL Models]] owns document and search models as ideas. This subject teaches what Elasticsearch does with those ideas, and links back instead of repeating them.
+- the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files and names Elasticsearch as the relevance-ranking answer, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns document and search models as ideas. This subject teaches what Elasticsearch does with those ideas, and links back instead of repeating them.
 
 You do not need a programming language for lesson 01.
 

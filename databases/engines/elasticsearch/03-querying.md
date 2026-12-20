@@ -12,7 +12,7 @@ id: ac1ced38-a0ff-4bb8-9f3f-3890541eef08
 You need:
 
 - the declared `dishes` mapping and six indexed dishes from [[databases/engines/elasticsearch/02-modelling-the-data|02 — Modelling the Data]];
-- the theory counterpart first: [[databases/01-your-first-sql|01 — Your First SQL]] owns asking questions of stored data as an idea — predicates in, matching rows out. This lesson teaches Elasticsearch's query shapes for the same idea: analysed match, exact term, boosted multi-field search, bool composition, and aggregations with no documents returned. It links back instead of re-teaching predicates.
+- the theory counterpart first: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] owns asking questions of stored data as an idea — predicates in, matching rows out. This lesson teaches Elasticsearch's query shapes for the same idea: analysed match, exact term, boosted multi-field search, bool composition, and aggregations with no documents returned. It links back instead of re-teaching predicates.
 
 **After this lesson you will be able to:**
 
@@ -340,7 +340,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 45d47cde-3da6-40f7-8b75-53b0d395dff4 -->
 
-- Theory counterpart: [[databases/01-your-first-sql|01 — Your First SQL]], predicates as the idea this lesson ranks instead of filters.
+- Theory counterpart: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]], predicates as the idea this lesson ranks instead of filters.
 - The same six dishes as tables and B-tree questions: [[databases/engines/postgresql/03-querying|PostgreSQL 03 — Querying]].
 - Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
 

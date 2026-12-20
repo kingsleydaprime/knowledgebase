@@ -12,7 +12,7 @@ id: ba89d8a1-4393-4417-8167-bce9ae3557ea
 You need:
 
 - the running container and connection from [[databases/engines/postgresql/01-installing-postgresql-and-connecting|01 — Installing PostgreSQL and Connecting]];
-- the theory counterpart: [[databases/02-the-relational-model|02 — The Relational Model]] explains why data sits in tables with keys instead of copied around. This lesson teaches PostgreSQL's own types and constraints, and links back instead of repeating the theory.
+- the theory counterpart: [[databases/06-the-relational-model-1|06 — The Relational Model 1: Codd's Idea and Tables as Relations]] explains why data sits in tables with keys instead of copied around. This lesson teaches PostgreSQL's own types and constraints, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. create the four Mama Put tables with PostgreSQL types, identity keys and `CHECK` rules;
@@ -373,7 +373,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: a3843df7-0e8b-4b85-995b-fc1c80c8a27b -->
 
-- Theory counterpart: [[databases/02-the-relational-model|02 — The Relational Model]].
+- Theory counterpart: [[databases/06-the-relational-model-1|06 — The Relational Model 1: Codd's Idea and Tables as Relations]].
 - Canonical tables in [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]]: the dishes and orders declarations this lesson extends with customers, payments, tags and JSONB.
 - Lookup: [[databases/sql-reference|SQL reference]] for type and operator details.
 

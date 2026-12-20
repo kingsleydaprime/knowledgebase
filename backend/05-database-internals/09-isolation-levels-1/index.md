@@ -235,8 +235,8 @@ Repeatable Read gave the report one consistent snapshot and stopped lost updates
 ## Related
 <!-- bite: 7da7370f-5b88-4417-84af-b8cd100c1b8c -->
 
-- [[databases/08-transactions-and-acid/index|Transactions and ACID]]: the anomalies and the four standard levels, in depth.
-- [[databases/09-mvcc-and-concurrency-control/index|MVCC and concurrency control]]: how PostgreSQL keeps old row versions so a snapshot is cheap.
+- [[databases/23-transactions-and-acid-1/index|Transactions and ACID]]: the anomalies and the four standard levels, in depth.
+- [[databases/26-mvcc-and-concurrency-control-1/index|MVCC and concurrency control]]: how PostgreSQL keeps old row versions so a snapshot is cheap.
 
 ## About this lesson
 <!-- bite: 9fa831dd-17dc-4171-9517-5483d76255fe -->

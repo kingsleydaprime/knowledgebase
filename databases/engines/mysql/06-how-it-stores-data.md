@@ -12,7 +12,7 @@ id: c911c175-3bf7-47ac-8f5e-4f3239d6e072
 You need:
 
 - the big copy and the plan vocabulary from [[databases/engines/mysql/04-indexes|04 — Indexes]], plus the locks from [[databases/engines/mysql/05-transactions-and-concurrency|05 — Transactions and Concurrency]];
-- the theory counterparts [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] for pages in general, [[databases/05-lsm-trees|05 — LSM Trees]] for the other great storage family InnoDB does not belong to, and [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for what durability promises cost. This lesson teaches InnoDB's own page, pool and log machinery.
+- the theory counterparts [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] for pages in general, [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] for the other great storage family InnoDB does not belong to, and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for what durability promises cost. This lesson teaches InnoDB's own page, pool and log machinery.
 
 **After this lesson you will be able to:**
 1. state the default page size and what the clustered tree's leaves hold;
@@ -68,7 +68,7 @@ Lesson 05's snapshot reads need the old versions to exist somewhere. InnoDB keep
 
 When an insert lands in a full leaf, the page splits: entries redistribute across two pages, an internal separator rises, and the tree grows a level only when the root itself splits. Sorted appends — the `AUTO_INCREMENT` pattern — concentrate splits at the right edge, which is the clustered tree's happiest case. Deleted and purged space does not shrink files on the spot; it becomes free space inside pages and on free-page lists, reused by later inserts whose keys land there. `OPTIMIZE TABLE` rebuilds a table to reclaim that space wholesale, at the price of a full copy — a maintenance operation lesson 09 schedules deliberately rather than reaches for in a panic.
 
-Against the theory subject's other family: InnoDB updates rows in place in its tree, where the LSM design of [[databases/05-lsm-trees|05 — LSM Trees]] appends sorted runs and compacts them in the background. Same durability problem, opposite trade — in-place trees pay random writes and read-amplifying landings, log-structured designs pay write amplification and background merging. This subject lives on the in-place side.
+Against the theory subject's other family: InnoDB updates rows in place in its tree, where the LSM design of [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] appends sorted runs and compacts them in the background. Same durability problem, opposite trade — in-place trees pay random writes and read-amplifying landings, log-structured designs pay write amplification and background merging. This subject lives on the in-place side.
 
 ## Worked example 1: the modelled page count
 <!-- bite: 39f7240b-34b3-4fdc-9c9e-4371a704d681 -->
@@ -298,7 +298,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 89d79b07-4062-49f8-9e1b-fec5da094cfb -->
 
-- Theory counterparts: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]], [[databases/05-lsm-trees|05 — LSM Trees]] for the other storage family, and [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
+- Theory counterparts: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]], [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] for the other storage family, and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
 - The PostgreSQL counterpart [[databases/engines/postgresql/06-how-it-stores-data|06 — How It Stores Data]] measures a heap and its write-ahead log on scratch; compare what a clustered tree changes.
 - Subject home: [[databases/engines/mysql/index|MySQL]].
 

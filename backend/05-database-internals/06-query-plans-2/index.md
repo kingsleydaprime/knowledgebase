@@ -170,7 +170,7 @@ Autovacuum runs `ANALYZE` on a table once enough rows have changed (by default, 
 2. **A new value appears in large numbers**, like `refunded`, that the statistics have never seen.
 3. **A table is new** and filled in one go: it has no statistics until the first `ANALYZE`.
 
-Other causes of bad guesses are columns that depend on each other (`city` and `state`), and conditions the planner can't see into (a function on a column). [[databases/07-join-algorithms-and-the-optimiser/index|Join algorithms and the optimiser]] covers those, and `CREATE STATISTICS` for related columns.
+Other causes of bad guesses are columns that depend on each other (`city` and `state`), and conditions the planner can't see into (a function on a column). [[databases/20-join-algorithms-and-the-optimiser-1/index|Join algorithms and the optimiser]] covers those, and `CREATE STATISTICS` for related columns.
 
 ## A routine for a slow endpoint
 <!-- bite: c2092a8e-8db2-4bac-80d9-49be9b3238dc -->
@@ -267,8 +267,8 @@ So far every query in this section has been one statement on its own. But placin
 ## Related
 <!-- bite: bc0a88a5-b6d5-4220-9e52-9129cde9838a -->
 
-- [[databases/07-join-algorithms-and-the-optimiser/index|Join algorithms and the optimiser]]: cost estimation, where it fails, and `CREATE STATISTICS`.
-- [[databases/12-operating-a-database|Operating a database]]: monitoring and the slow-query log.
+- [[databases/20-join-algorithms-and-the-optimiser-1/index|Join algorithms and the optimiser]]: cost estimation, where it fails, and `CREATE STATISTICS`.
+- [[databases/35-operating-a-database-1|Operating a database]]: monitoring and the slow-query log.
 - [[backend/interview/01-production-debugging|Production debugging]]: a slow endpoint as an interview question.
 
 ## About this lesson

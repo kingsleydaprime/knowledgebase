@@ -81,7 +81,7 @@ An index keeps rows sorted by its columns, in a tree. To find "the first row aft
 
 ![Rows the database reads for one page of 20: offset reads every row it skips (20, 2,000, 20,000); a cursor reads 20 at any depth](../../images/ba-rows-read.svg)
 
-Without the index, the database sorts the whole table for every page, and the cursor buys you correctness but not speed. Check with `EXPLAIN` that the query uses it; [[databases/06-the-query-pipeline|The Query Pipeline]] shows how to read the plan.
+Without the index, the database sorts the whole table for every page, and the cursor buys you correctness but not speed. Check with `EXPLAIN` that the query uses it; [[databases/17-the-query-pipeline-1|The Query Pipeline]] shows how to read the plan.
 
 ## Making the cursor
 <!-- bite: e9df4db7-c5c8-4d63-aedf-b2eee48b3d7d -->
@@ -282,7 +282,7 @@ The orders list is now correct and fast. But one client can still ask for it a t
 <!-- bite: c581010e-03da-4292-acc6-5ad1b9b7d168 -->
 
 - [[backend/frameworks/express/03-designing-the-api-properly/017-listing-2|Express: listing]] · [[backend/frameworks/net-http/03-designing-the-api-properly/018-listing-3|net/http: listing]]: cursor pagination and its index on the full Mama Put API.
-- [[databases/04-b-trees-and-indexes/index|B-trees and indexes]]: why an index lets the database jump to the cursor.
+- [[databases/12-b-trees-and-indexes-1/index|B-trees and indexes]]: why an index lets the database jump to the cursor.
 - [[backend/02-networking-and-protocols/10-real-time-1/index|Real-time 1]]: telling a screen about new orders instead of making it reload page 1.
 
 ## About this lesson

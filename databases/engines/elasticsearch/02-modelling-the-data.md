@@ -12,7 +12,7 @@ id: 8c9e3044-0211-4846-adab-8244e0f0db86
 You need:
 
 - the running node and probes from [[databases/engines/elasticsearch/01-installing-elasticsearch-and-connecting|01 — Installing Elasticsearch and Connecting]];
-- the home-subject theory first: [[databases/15-nosql-models|15 — NoSQL Models]] owns documents as an idea, and its search slice came from the former NoSQL reference section 7. This lesson teaches Elasticsearch's own modelling — indexes, documents and mappings — for that same idea, and never re-teaches the survey. PostgreSQL stays the system of record throughout; the canonical seed is the one in [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL Lesson 02]]: five customers, six dishes with their names, prices and tags, eight orders and seven payments.
+- the home-subject theory first: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns documents as an idea, and its search slice came from the former NoSQL reference section 7. This lesson teaches Elasticsearch's own modelling — indexes, documents and mappings — for that same idea, and never re-teaches the survey. PostgreSQL stays the system of record throughout; the canonical seed is the one in [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL Lesson 02]]: five customers, six dishes with their names, prices and tags, eight orders and seven payments.
 
 **After this lesson you will be able to:**
 
@@ -328,7 +328,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: b55fc1f6-b323-465b-ac64-68f223e6812f -->
 
-- Home subject for the document idea: [[databases/15-nosql-models|15 — NoSQL Models]], whose search slice this lesson turns into Elasticsearch mappings.
+- Home subject for the document idea: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]], whose search slice this lesson turns into Elasticsearch mappings.
 - The canonical record this copy mirrors: [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 — Modelling the Data]].
 - Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
 

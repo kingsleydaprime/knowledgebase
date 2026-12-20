@@ -12,7 +12,7 @@ id: a38c48df-54c8-440d-aa6e-f3ed6fcccffe
 You need:
 
 - the modelled cluster honesty of [[databases/engines/neo4j/07-replication-and-scaling|07 — Replication and Scaling]];
-- the theory counterpart first: [[databases/10-durability-and-recovery|10 — Durability and Recovery]] owns snapshots, logs and point-in-time ideas. This lesson teaches Neo4j's `neo4j-admin` dump-and-load drill, restore-under-a-second-name verification, and the Enterprise online-backup shape, and links back instead of repeating recovery theory.
+- the theory counterpart first: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] owns snapshots, logs and point-in-time ideas. This lesson teaches Neo4j's `neo4j-admin` dump-and-load drill, restore-under-a-second-name verification, and the Enterprise online-backup shape, and links back instead of repeating recovery theory.
 
 **After this lesson you will be able to:**
 
@@ -80,7 +80,7 @@ Then count both sides, label by label and type by type, and subtract. The modell
 ## 3. Point in time, and what Enterprise online backup adds
 <!-- bite: de0c7194-4897-40dd-9e85-add3d975135e -->
 
-A dump restored tomorrow is the graph as of the dump instant. If the seeded evening's order 9 were written after the dump, the restore shows $8$ orders, not $9$ — the timeline counts this in worked example 3. Between dumps, durability rests on the server's own transaction log and the host subject's recovery theory ([[databases/10-durability-and-recovery|10 — Durability and Recovery]]); this subject does not claim a Community point-in-time-recovery product beyond that, and says so in its limits.
+A dump restored tomorrow is the graph as of the dump instant. If the seeded evening's order 9 were written after the dump, the restore shows $8$ orders, not $9$ — the timeline counts this in worked example 3. Between dumps, durability rests on the server's own transaction log and the host subject's recovery theory ([[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]]); this subject does not claim a Community point-in-time-recovery product beyond that, and says so in its limits.
 
 **Online backup is Enterprise.** It backs up a running cluster member's store incrementally while the cluster serves, the shape lesson 07's topology exists to support. It is named, labelled and modelled here — never drilled, because the lesson-01 container is Community. The subject's runnable recovery story stays dump, second-name load, recount.
 
@@ -327,7 +327,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 2958a2b3-93ab-4cf1-811f-61e0a889653d -->
 
-- Theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]], whose point-in-time ideas this lesson drills.
+- Theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]], whose point-in-time ideas this lesson drills.
 - Dump and restore in rows: [[databases/engines/postgresql/08-backups-and-recovery|PostgreSQL 08 — Backups and Recovery]].
 - Subject home: [[databases/engines/neo4j/index|Neo4j]].
 

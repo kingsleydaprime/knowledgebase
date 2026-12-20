@@ -1,0 +1,5 @@
+{
+  "lesson": "databases/14-b-trees-and-indexes-3/in-other-languages.md",
+  "run": [["sh", "../shared/with-postgres.sh", "sh", "check.sh"]],
+  "embedded": ["src/btree/BTree.java", "src/btree/BTreeCheck.java"]
+}

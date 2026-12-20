@@ -12,7 +12,7 @@ id: bfa676b0-e5c5-4c77-b2c3-d912eaa5f39a
 You need:
 
 - the consistency prices borrowed in [[databases/engines/dynamodb/03-querying|03 — Querying]] and the transactional doubling from lesson 05, both of which this lesson now proves as arithmetic;
-- the theory counterpart: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]] for pages and access-path lengths in the large. This lesson teaches DynamoDB's partition storage and capacity units, and links back instead of repeating page theory, because the service hides its pages behind partitions and units.
+- the theory counterpart: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] for pages and access-path lengths in the large. This lesson teaches DynamoDB's partition storage and capacity units, and links back instead of repeating page theory, because the service hides its pages behind partitions and units.
 
 **After this lesson you will be able to:**
 
@@ -356,11 +356,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: a7edaedf-269b-4a0f-a80a-cbc86a330e5f -->
 
-- Theory counterpart: [[databases/03-storage-and-page-layout|03 — Storage and Page Layout]].
+- Theory counterpart: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]].
 - Units spent by design choices: [[databases/engines/dynamodb/04-indexes|04 — Indexes]].
 - Subject home: [[databases/engines/dynamodb/index|DynamoDB]].
 
 ## About this lesson
 <!-- bite: 4e7549f9-78b8-4a16-ab69-f6a846a2dd3c -->
 
-**Level:** Intermediate. Lesson 06 of the DynamoDB subject, after [[databases/engines/dynamodb/05-transactions-and-concurrency|05 — Transactions and Concurrency]] and [[databases/03-storage-and-page-layout|Storage and Page Layout]] in the databases subject. Covers partition storage by hashed partition key, the $1$ MB evaluated page shape, RCU and WCU rounding arithmetic computed by hand on stated sizes, adaptive and burst capacity named honestly as moving service behaviours, item-size discipline against the documented $400$ KB ceiling from lesson 02, and a units-only provisioned against on-demand argument with no currency invented. The page-and-partition framing connects to the former NoSQL reference §2.2 key-value slice, credited in plain text rather than linked because that file is deleted at merge, and corrected where the reference's hash-map picture hides sort-key neighbourhoods and per-partition ceilings. Written-not-run throughout: no Local image was present locally, nothing was pulled, Local bills no capacity units, the partition hash is undisclosed so spreads are Python-modelled in `scripts/diagrams/db_engines_dynamodb.py`, and every unit figure is the documented model asserted before drawing.
+**Level:** Intermediate. Lesson 06 of the DynamoDB subject, after [[databases/engines/dynamodb/05-transactions-and-concurrency|05 — Transactions and Concurrency]] and [[databases/09-storage-and-page-layout-1|Storage and Page Layout]] in the databases subject. Covers partition storage by hashed partition key, the $1$ MB evaluated page shape, RCU and WCU rounding arithmetic computed by hand on stated sizes, adaptive and burst capacity named honestly as moving service behaviours, item-size discipline against the documented $400$ KB ceiling from lesson 02, and a units-only provisioned against on-demand argument with no currency invented. The page-and-partition framing connects to the former NoSQL reference §2.2 key-value slice, credited in plain text rather than linked because that file is deleted at merge, and corrected where the reference's hash-map picture hides sort-key neighbourhoods and per-partition ceilings. Written-not-run throughout: no Local image was present locally, nothing was pulled, Local bills no capacity units, the partition hash is undisclosed so spreads are Python-modelled in `scripts/diagrams/db_engines_dynamodb.py`, and every unit figure is the documented model asserted before drawing.

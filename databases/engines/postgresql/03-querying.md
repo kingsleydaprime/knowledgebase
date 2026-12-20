@@ -12,7 +12,7 @@ id: 642e6f4d-1d61-4a63-a100-ddb6c25cae59
 You need:
 
 - the seeded four tables from [[databases/engines/postgresql/02-modelling-the-data|02 — Modelling the Data]]: five customers, six dishes, eight orders with one cancelled, seven payments;
-- the SQL basics from the theory counterpart [[databases/01-your-first-sql|01 — Your First SQL Queries]]: `SELECT`, `WHERE`, `GROUP BY`, `JOIN`. This lesson teaches the PostgreSQL-shaped next layer: named subqueries (CTEs), window functions, and timestamptz handling.
+- the SQL basics from the theory counterpart [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]]: `SELECT`, `WHERE`, `GROUP BY`, `JOIN`. This lesson teaches the PostgreSQL-shaped next layer: named subqueries (CTEs), window functions, and timestamptz handling.
 
 **After this lesson you will be able to:**
 1. write the evening report: takings excluding cancelled orders, per customer including customers with none;
@@ -344,7 +344,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: ac1fa703-32dc-46b8-af1c-b359b3bdc1a2 -->
 
-- Theory counterpart: [[databases/01-your-first-sql|01 — Your First SQL Queries]], and for how the server chooses a plan, [[databases/06-the-query-pipeline|06 — The Query Pipeline]].
+- Theory counterpart: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]], and for how the server chooses a plan, [[databases/17-the-query-pipeline-1|17 — The Query Pipeline 1: Parse, Bind and Rewrite]].
 - Lookup: [[databases/sql-reference|SQL reference]] for window functions and CTE syntax.
 - Previous lesson: [[databases/engines/postgresql/02-modelling-the-data|02 — Modelling the Data]].
 

@@ -12,7 +12,7 @@ id: 3fe26259-8416-4450-9d6c-6265eb987da2
 You need:
 
 - the running node and connection from [[databases/engines/cassandra/01-installing-cassandra-and-connecting|01 — Installing Cassandra and Connecting]];
-- the home-subject theory first: [[databases/15-nosql-models|15 — NoSQL Models]] owns the wide-column model as an idea, with one folder per customer from its worked example. This lesson teaches Cassandra's own modelling in CQL and links back instead of repeating the idea.
+- the home-subject theory first: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the wide-column model as an idea, with one folder per customer from its worked example. This lesson teaches Cassandra's own modelling in CQL and links back instead of repeating the idea.
 
 **After this lesson you will be able to:**
 1. create the `mama_put` keyspace and say what its replication setting commits you to;
@@ -342,7 +342,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 7a5b8a7e-196f-4f14-be3c-f539c8e2620a -->
 
-- Home-subject theory: [[databases/15-nosql-models|15 — NoSQL Models]], whose wide-column example this lesson renames and seeds.
+- Home-subject theory: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]], whose wide-column example this lesson renames and seeds.
 - Same project, relational answer: [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 Modelling the Data]].
 - Subject home: [[databases/engines/cassandra/index|Cassandra]].
 

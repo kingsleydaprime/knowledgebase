@@ -13,7 +13,7 @@ You need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so MySQL can run in a container instead of being installed as a system service;
-- the theory counterpart first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files, and [[databases/01-your-first-sql|01 — Your First SQL Queries]] teaches the SQL itself. This subject teaches what MySQL does with those ideas, and links back instead of repeating them.
+- the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] teaches the SQL itself. This subject teaches what MySQL does with those ideas, and links back instead of repeating them.
 
 You do not need a programming language for this lesson.
 
@@ -331,18 +331,18 @@ You are ready for the next note when you can, without looking:
 
 **Recap:** MySQL runs as a server, usually in a container here, pinned to `mysql:8` in the commands. The `mysql` client connects, `\G` vertical display is the client's own, and `VERSION()` plus the identity pair tell you the truth about who answered. This subject is written-not-run: no MySQL image was available locally, so every quoted shape is a labelled model awaiting its first live run.
 
-**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is|00 — What a Database Is]].
+**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]].
 
 **Next:** [[databases/engines/mysql/02-modelling-the-data|02 — Modelling the Data]]. The empty database gets its tables, types, and the rules the server itself will enforce.
 
 ## Related
 <!-- bite: 2a53ab33-996c-4d48-83c3-ba75afa4b35a -->
 
-- Theory counterpart: [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/01-your-first-sql|01 — Your First SQL Queries]].
+- Theory counterpart: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]].
 - The PostgreSQL counterpart [[databases/engines/postgresql/01-installing-postgresql-and-connecting|01 — Installing PostgreSQL and Connecting]] starts the same project database on the other engine.
 - Subject home: [[databases/engines/mysql/index|MySQL]].
 
 ## About this lesson
 <!-- bite: 396fa8fa-0670-4691-acb0-7ef110ae0bc7 -->
 
-**Level:** Beginner. Lesson 01 of the MySQL subject, after [[databases/01-your-first-sql|Your First SQL Queries]] in the databases subject. Covers starting the pinned `mysql:8` container with a persistent volume, connecting with the `mysql` client, proving database, user and version, and creating least-privilege accounts. Written-not-run throughout: no MySQL or MariaDB image existed locally and none was pulled, so the fresh database list (5 in the model), the identity answers and the grant counts are asserted models from `scripts/diagrams/db_engines_mysql.py`, and the readiness wording and exact client output on your `mysql:8` container are yours to confirm with the same proof statements. Folds sections 2 and 3 of the former MySQL reference page into lesson form, with the account pattern from its sections 13.1 and 13.5.
+**Level:** Beginner. Lesson 01 of the MySQL subject, after [[databases/03-your-first-sql-1|Your First SQL Queries]] in the databases subject. Covers starting the pinned `mysql:8` container with a persistent volume, connecting with the `mysql` client, proving database, user and version, and creating least-privilege accounts. Written-not-run throughout: no MySQL or MariaDB image existed locally and none was pulled, so the fresh database list (5 in the model), the identity answers and the grant counts are asserted models from `scripts/diagrams/db_engines_mysql.py`, and the readiness wording and exact client output on your `mysql:8` container are yours to confirm with the same proof statements. Folds sections 2 and 3 of the former MySQL reference page into lesson form, with the account pattern from its sections 13.1 and 13.5.

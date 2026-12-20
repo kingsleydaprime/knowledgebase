@@ -308,8 +308,8 @@ The replica takes reads off the primary, but sends some of them back wrong: the 
 ## Related
 <!-- bite: 5b6a8aa9-c8f6-47df-95da-f98a03c743a3 -->
 
-- [[databases/11-replication-and-scaling|Replication and scaling]]: synchronous and asynchronous replication, and the consistency problem, as theory.
-- [[databases/10-durability-and-recovery|Durability and recovery]]: the WAL a replica replays.
+- [[databases/32-replication-and-scaling-1|Replication and scaling]]: synchronous and asynchronous replication, and the consistency problem, as theory.
+- [[databases/29-durability-and-recovery-1|Durability and recovery]]: the WAL a replica replays.
 - [[backend/05-database-internals/12-the-connection-pool/index|The Connection Pool]]: a second server means a second pool.
 
 ## About this lesson

@@ -6,7 +6,7 @@
 
 This subject teaches every idea in the [[databases/index|databases subject]] from MongoDB's side: how you model data in it, query it, index it, keep it correct when many people write at once, and run it in production. The databases subject stays the theory that is true of every engine; this one is what MongoDB actually does. Kind of database: document.
 
-The document model as an idea lives in its home lesson, [[databases/15-nosql-models|15 — NoSQL Models]]; the MongoDB stretches of the former NoSQL reference page are folded into these lessons and credited in each lesson's About note.
+The document model as an idea lives in its home lesson, [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]]; the MongoDB stretches of the former NoSQL reference page are folded into these lessons and credited in each lesson's About note.
 
 ## The project
 

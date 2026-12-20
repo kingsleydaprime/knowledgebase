@@ -13,7 +13,7 @@ Before lesson 01, you will need:
 
 - a terminal you can type commands into;
 - Docker, so the stand-in can run in a container instead of being installed as a system service;
-- the theory counterparts first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats loose files, and [[databases/15-nosql-models|15 — NoSQL Models]] owns the key-value idea, exact key in and value out. This subject teaches what DynamoDB does with that idea, and links back instead of repeating the survey.
+- the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats loose files, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the key-value idea, exact key in and value out. This subject teaches what DynamoDB does with that idea, and links back instead of repeating the survey.
 
 You do not need an AWS account for any lesson in this subject.
 

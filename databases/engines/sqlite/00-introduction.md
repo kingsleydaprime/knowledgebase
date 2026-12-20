@@ -13,7 +13,7 @@ Before lesson 01, you will need:
 
 - a terminal you can type commands into;
 - Python 3 with its standard library, because this subject runs its scratch work through Python's built-in `sqlite3` module;
-- the theory counterpart first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files. This subject teaches what SQLite does with that idea, and links back instead of repeating it.
+- the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files. This subject teaches what SQLite does with that idea, and links back instead of repeating it.
 
 You do not need a programming language beyond the small Python snippets shown in lesson 01, and you do not need to install anything for it.
 

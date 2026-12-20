@@ -256,7 +256,7 @@ The N+1 page held one database connection for a whole second. How many connectio
 ## Related
 <!-- bite: 9ee5aa43-c0ee-4aa0-a2e6-a99bad91d4af -->
 
-- [[databases/12-operating-a-database|Operating a database]]: ORMs and N+1 from the database's side.
+- [[databases/35-operating-a-database-1|Operating a database]]: ORMs and N+1 from the database's side.
 - [[backend/interview/01-production-debugging|Production debugging]]: an N+1 found from a slow endpoint.
 - [[backend/03-api-engineering/04-pagination-1/index|Pagination 1]]: the page sizes these numbers depend on.
 

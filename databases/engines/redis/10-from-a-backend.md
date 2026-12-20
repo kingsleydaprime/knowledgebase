@@ -12,7 +12,7 @@ id: 941ecfb6-218e-486b-97a8-848d9263cba8
 You need:
 
 - the operating panel from [[databases/engines/redis/09-operating-it|09 — Operating It]] and the command fluency of lessons 02 to 05;
-- the theory counterpart first: [[databases/12-operating-a-database|12 — Operating a Database]] for connection discipline in the large. This lesson is the Redis-facing side of backend work: what the server sees from application code, which this subject teaches in RESP-shaped commands and trip arithmetic even where no driver was run. The vault's backend caching section is the worked home of these patterns: [[backend/09-caching/index|09 — Caching]], opening with [[backend/09-caching/01-redis-1/index|Redis 1]].
+- the theory counterpart first: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for connection discipline in the large. This lesson is the Redis-facing side of backend work: what the server sees from application code, which this subject teaches in RESP-shaped commands and trip arithmetic even where no driver was run. The vault's backend caching section is the worked home of these patterns: [[backend/09-caching/index|09 — Caching]], opening with [[backend/09-caching/01-redis-1/index|Redis 1]].
 
 **After this lesson you will be able to:**
 
@@ -291,7 +291,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: d760491f-4312-4896-ba4f-1e82bfd5b41b -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]], spent from the client side here.
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], spent from the client side here.
 - The measured home of these patterns: [[backend/09-caching/01-redis-1/index|Redis 1]] and [[backend/09-caching/index|09 — Caching]].
 - System of record beside this lane: [[databases/engines/postgresql/index|PostgreSQL]].
 - Subject home: [[databases/engines/redis/index|Redis]].

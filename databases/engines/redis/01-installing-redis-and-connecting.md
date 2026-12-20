@@ -13,7 +13,7 @@ You need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so Redis can run in a container instead of being installed as a system service;
-- the theory counterparts first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files, and [[databases/15-nosql-models|15 — NoSQL Models]] owns the key-value model as an idea, including the session key with a lifetime counted in seconds. This subject teaches what Redis does with those ideas, and links back instead of repeating them.
+- the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the key-value model as an idea, including the session key with a lifetime counted in seconds. This subject teaches what Redis does with those ideas, and links back instead of repeating them.
 
 You do not need a programming language for this lesson.
 
@@ -327,18 +327,18 @@ You are ready for the next note when you can, without looking:
 
 **Recap:** Redis runs as a server, usually in a container here, pinned to `redis:7` in the commands. `redis-cli` connects as a client speaking RESP, `INFO server` plus `DBSIZE` tell you the truth about who answered, and scratch checking for this subject ran 7.4.9 on `redis:7-alpine` and says so wherever its outputs are quoted.
 
-**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/15-nosql-models|15 — NoSQL Models]].
+**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 
 **Next:** [[databases/engines/redis/02-modelling-the-data|02 — Modelling the Data]]. The empty database gets its keys and data structures: strings with lifetimes, hashes, lists, sets, sorted sets and the order-events stream.
 
 ## Related
 <!-- bite: 408c5eda-2c7a-46c3-9607-b99868335bf3 -->
 
-- Theory counterparts: [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/15-nosql-models|15 — NoSQL Models]].
+- Theory counterparts: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 - [[backend/09-caching/01-redis-1/index|Redis 1]]: the same server met from the backend side, where the vault's backend work first uses it.
 - Subject home: [[databases/engines/redis/index|Redis]].
 
 ## About this lesson
 <!-- bite: a6ed58fc-4e1f-4d0d-adb3-53d74d284439 -->
 
-**Level:** Beginner. Lesson 01 of the Redis subject, after [[databases/00-what-a-database-is|What a Database Is]] and [[databases/15-nosql-models|NoSQL Models]] in the databases subject. Covers starting the pinned `redis:7` container with a persistent volume, connecting with `redis-cli`, and the probes used throughout. Checked on scratch Redis 7.4.9 (`redis:7-alpine`, present locally, nothing pulled): the `PONG` and `DBSIZE` answers, the version string shape, the identity lines and the 100-increment probe result were reproduced there and are labelled scratch; elapsed times are machine-shaped examples, and any output on your machine is yours to confirm with the same three proof commands. The in-memory, single-threaded framing folds section 4.1 of the former NoSQL reference, adapted to Mama Put and credited here rather than copied.
+**Level:** Beginner. Lesson 01 of the Redis subject, after [[databases/00-what-a-database-is-1|What a Database Is]] and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers starting the pinned `redis:7` container with a persistent volume, connecting with `redis-cli`, and the probes used throughout. Checked on scratch Redis 7.4.9 (`redis:7-alpine`, present locally, nothing pulled): the `PONG` and `DBSIZE` answers, the version string shape, the identity lines and the 100-increment probe result were reproduced there and are labelled scratch; elapsed times are machine-shaped examples, and any output on your machine is yours to confirm with the same three proof commands. The in-memory, single-threaded framing folds section 4.1 of the former NoSQL reference, adapted to Mama Put and credited here rather than copied.

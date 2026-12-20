@@ -12,7 +12,7 @@ id: f4364711-bb5d-4597-8ceb-90df8d48c07c
 You need:
 
 - the seeded tables from [[databases/engines/sqlite/04-indexes|04 — Indexes]];
-- the theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and Acid]] for atomicity, consistency, isolation and durability (ACID), and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]] for snapshot reading. This lesson teaches SQLite's own single-writer locking, and links back instead of repeating the theory.
+- the theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] for atomicity, consistency, isolation and durability (ACID), and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] for snapshot reading. This lesson teaches SQLite's own single-writer locking, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
 1. predict the `database is locked` refusal (error code 5) when a second connection writes while the first holds the write lock;
@@ -322,7 +322,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 5ab1cf60-3216-44eb-b60c-db649dbe12f6 -->
 
-- Theory counterparts: [[databases/08-transactions-and-acid/index|08 — Transactions and Acid]] and [[databases/09-mvcc-and-concurrency-control/index|09 — MVCC and Concurrency Control]].
+- Theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]].
 - Lookup: [[databases/sql-reference|SQL reference]] for transaction statements.
 
 ## About this lesson

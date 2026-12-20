@@ -13,7 +13,7 @@ You need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so Neo4j can run in a container instead of being installed as a system service;
-- the theory counterparts first: [[databases/00-what-a-database-is|00 — What a Database Is]] explains why a database beats files, and [[databases/15-nosql-models|15 — NoSQL Models]] owns the graph model as an idea, including nodes and relationships. This subject teaches what Neo4j does with those ideas, and links back instead of repeating them.
+- the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the graph model as an idea, including nodes and relationships. This subject teaches what Neo4j does with those ideas, and links back instead of repeating them.
 
 **After this lesson you will be able to:**
 
@@ -318,18 +318,18 @@ You are ready for the next note when you can, without looking:
 
 **Recap:** Neo4j runs as a server, pinned to `neo4j:5` in the commands, with a Browser door on 7474 and a Bolt door on 7687. cypher-shell and drivers speak Bolt; the components probe plus the node count tell you the truth about who answered, and this subject quotes no server output it did not run.
 
-**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/15-nosql-models|15 — NoSQL Models]].
+**Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 
 **Next:** [[databases/engines/neo4j/02-modelling-the-data|02 — Modelling the Data]]. The empty database gets its nodes, labels and relationships: five customers, six dishes, eight orders and seven payments as a graph.
 
 ## Related
 <!-- bite: 68f8f812-7f35-4338-bd9e-61cdc21aa627 -->
 
-- Theory counterparts: [[databases/00-what-a-database-is|00 — What a Database Is]] and [[databases/15-nosql-models|15 — NoSQL Models]], whose graph model this subject teaches from Neo4j's side.
+- Theory counterparts: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]], whose graph model this subject teaches from Neo4j's side.
 - The same project as tables: [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 — Modelling the Data]].
 - Subject home: [[databases/engines/neo4j/index|Neo4j]].
 
 ## About this lesson
 <!-- bite: 2dc4883d-418d-4c68-ba78-0e9a4453051c -->
 
-**Level:** Beginner. Lesson 01 of the Neo4j subject, after [[databases/00-what-a-database-is|What a Database Is]] and [[databases/15-nosql-models|NoSQL Models]] in the databases subject. Covers starting the pinned `neo4j:5` container with auth and a persistent volume, connecting through the Browser on 7474 and cypher-shell over Bolt on 7687, and the probes used throughout. Folded from the former NoSQL reference §6 concepts and §2.4 graph framing, adapted to Mama Put and credited here in plain text rather than copied; §2.4's nodes-and-edges picture is the framing, §6's Cypher patterns arrive in lessons 02 and 03. **Written-not-run:** no `neo4j:5` image was present in local `docker images` when this subject was written and nothing was pulled, so every reply, version string shape and Browser flow here is written-not-run and modelled in Python in `scripts/diagrams/db_engines_neo4j.py`; your own first live run is the check that replaces the model.
+**Level:** Beginner. Lesson 01 of the Neo4j subject, after [[databases/00-what-a-database-is-1|What a Database Is]] and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers starting the pinned `neo4j:5` container with auth and a persistent volume, connecting through the Browser on 7474 and cypher-shell over Bolt on 7687, and the probes used throughout. Folded from the former NoSQL reference §6 concepts and §2.4 graph framing, adapted to Mama Put and credited here in plain text rather than copied; §2.4's nodes-and-edges picture is the framing, §6's Cypher patterns arrive in lessons 02 and 03. **Written-not-run:** no `neo4j:5` image was present in local `docker images` when this subject was written and nothing was pulled, so every reply, version string shape and Browser flow here is written-not-run and modelled in Python in `scripts/diagrams/db_engines_neo4j.py`; your own first live run is the check that replaces the model.

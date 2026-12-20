@@ -79,7 +79,7 @@ If you do only three: **#5** (reproduce a join fan-out — the bug that silently
 <!-- bite: 4efdd862-4537-429d-8651-e476abefd61d -->
 - [[data-analysis/index|the data analysis course]] · [[data-analysis/projects|projects]] — the larger deliverables
 - [[data-analysis/10-practice-exercises-solutions|solutions]]
-- [[databases/13-practice-exercises|the databases exercises]] — deeper on SQL internals
+- [[databases/38-practice-exercises|the databases exercises]] — deeper on SQL internals
 
 ## About this lesson
 <!-- bite: f528e683-41b5-466d-ba39-8d785e7eb13f -->

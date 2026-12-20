@@ -12,7 +12,7 @@ id: 7a9191e7-cdd0-461e-a68c-648ff6bf236b
 You need:
 
 - the single-node fluency of lessons 01 to 06, including the snapshot and AOF trails that replicas copy;
-- the theory counterpart first: [[databases/11-replication-and-scaling|11 — Replication and Scaling]] for copies, lag, quorums and why a replica is not a backup. This lesson teaches Redis's three scaling shapes — async replicas, Sentinel failover, Cluster slots — and links back instead of repeating that theory.
+- the theory counterpart first: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] for copies, lag, quorums and why a replica is not a backup. This lesson teaches Redis's three scaling shapes — async replicas, Sentinel failover, Cluster slots — and links back instead of repeating that theory.
 
 **After this lesson you will be able to:**
 
@@ -26,7 +26,7 @@ You need:
 ## What replication and scaling in Redis are
 <!-- bite: d0c5278e-d25b-43b7-82fd-dfa5cb5a2aa6 -->
 
-One node is one ceiling and one point of failure, so how do replicas, Sentinel and Cluster raise it without raising the lies? A replica is a copy that trails the primary by however long replay takes — reads on it are fast and may be stale, writes belong to the primary. Sentinel is the watcher trio that notices a primary's death, agrees by majority, and promotes a replica, rewriting clients' aim at the new primary. Cluster is the sharded form: the server itself (not a proxy) routes each key to the node owning its slot, answering with a redirect when you guessed wrong, and multi-key commands and scripts only work inside one node's slots — the constraint hash tags exist to satisfy. [[databases/11-replication-and-scaling|11 — Replication and Scaling]] owns the general theory of lag and quorums; this lesson is those ideas wearing Redis names, with the honesty banner that none of it ran here.
+One node is one ceiling and one point of failure, so how do replicas, Sentinel and Cluster raise it without raising the lies? A replica is a copy that trails the primary by however long replay takes — reads on it are fast and may be stale, writes belong to the primary. Sentinel is the watcher trio that notices a primary's death, agrees by majority, and promotes a replica, rewriting clients' aim at the new primary. Cluster is the sharded form: the server itself (not a proxy) routes each key to the node owning its slot, answering with a redirect when you guessed wrong, and multi-key commands and scripts only work inside one node's slots — the constraint hash tags exist to satisfy. [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] owns the general theory of lag and quorums; this lesson is those ideas wearing Redis names, with the honesty banner that none of it ran here.
 
 ## Think of it like this
 <!-- bite: fd414dcd-eef1-4aca-a878-41c5ba6dc10b -->
@@ -281,11 +281,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: b8cade14-9256-4d3b-9267-fe982c317c88 -->
 
-- Theory counterpart: [[databases/11-replication-and-scaling|11 — Replication and Scaling]], for copies, lag and quorums as ideas.
+- Theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]], for copies, lag and quorums as ideas.
 - Script legality by slot: [[databases/engines/redis/05-transactions-and-concurrency|05 — Transactions and Concurrency]].
 - Subject home: [[databases/engines/redis/index|Redis]].
 
 ## About this lesson
 <!-- bite: 821f3a8b-abe8-476d-aa0c-8074b6046c8b -->
 
-**Level:** Intermediate. Lesson 07 of the Redis subject. Covers async primary-to-replica replication with priced lag, Sentinel majority promotion, Redis Cluster's 16384 hash slots with redirects, and hash tags co-locating related keys, all as labelled Python models. Folded from the former NoSQL reference section 4.7 (cluster slots, the 16384 split and the six-node minimum) — the reference carries no replica or Sentinel section, so those shapes are this lesson's modelled design from the theory counterpart [[databases/11-replication-and-scaling|Replication and Scaling]], credited here rather than copied. Not run against any multi-node Redis: no replica, Sentinel or cluster was started, the standalone scratch server answered `ERR This instance has cluster support disabled` to `CLUSTER KEYSLOT`, and slot numbers, failover timing and redirect behaviour are queued for the first live run in the subject's live-check list. Lag, slot-range, majority and hash-tag counts are asserted models in `scripts/diagrams/db_engines_redis.py`; lesson commands still pin `redis:7` for the single-node work they build on. Boundary spellings of the slot ranges (which primary holds slot 5461) are settled by the same live run.
+**Level:** Intermediate. Lesson 07 of the Redis subject. Covers async primary-to-replica replication with priced lag, Sentinel majority promotion, Redis Cluster's 16384 hash slots with redirects, and hash tags co-locating related keys, all as labelled Python models. Folded from the former NoSQL reference section 4.7 (cluster slots, the 16384 split and the six-node minimum) — the reference carries no replica or Sentinel section, so those shapes are this lesson's modelled design from the theory counterpart [[databases/32-replication-and-scaling-1|Replication and Scaling]], credited here rather than copied. Not run against any multi-node Redis: no replica, Sentinel or cluster was started, the standalone scratch server answered `ERR This instance has cluster support disabled` to `CLUSTER KEYSLOT`, and slot numbers, failover timing and redirect behaviour are queued for the first live run in the subject's live-check list. Lag, slot-range, majority and hash-tag counts are asserted models in `scripts/diagrams/db_engines_redis.py`; lesson commands still pin `redis:7` for the single-node work they build on. Boundary spellings of the slot ranges (which primary holds slot 5461) are settled by the same live run.

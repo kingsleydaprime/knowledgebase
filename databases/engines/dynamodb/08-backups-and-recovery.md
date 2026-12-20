@@ -12,7 +12,7 @@ id: 2879e3fb-2619-459b-bf14-c22b55249254
 You need:
 
 - the service-versus-Local boundary from [[databases/engines/dynamodb/07-replication-and-scaling|07 — Replication and Scaling]], because every recovery feature here is a service feature;
-- the theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]] for recovery points and restore honesty in the large. This lesson teaches DynamoDB's three recovery shapes, point-in-time recovery, on-demand backup and export, and links back instead of repeating recovery theory.
+- the theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for recovery points and restore honesty in the large. This lesson teaches DynamoDB's three recovery shapes, point-in-time recovery, on-demand backup and export, and links back instead of repeating recovery theory.
 
 **After this lesson you will be able to:**
 
@@ -334,11 +334,11 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: e3de3297-45b9-412b-bfce-d0724f0c44b4 -->
 
-- Theory counterpart: [[databases/10-durability-and-recovery|10 — Durability and Recovery]].
+- Theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]].
 - The empty stand-in: [[databases/engines/dynamodb/01-installing-dynamodb-local-and-connecting|01 — Installing DynamoDB Local and Connecting]].
 - Subject home: [[databases/engines/dynamodb/index|DynamoDB]].
 
 ## About this lesson
 <!-- bite: a2b380d1-2730-427d-9cf0-19f5745958d4 -->
 
-**Level:** Intermediate. Lesson 08 of the DynamoDB subject, after [[databases/engines/dynamodb/07-replication-and-scaling|07 — Replication and Scaling]] and [[databases/10-durability-and-recovery|Durability and Recovery]] in the databases subject. Covers point-in-time recovery inside the documented $35$ day window shape, restore to a new table name, on-demand backup and restore, export to S3 as the outside copy, and restore drills counted by kind over the canonical $26$ items. The key-value framing folded from the former NoSQL reference §2.2 is credited in plain text rather than linked because that file is deleted at merge, and no part of that framing is carried as a recovery claim: recovery here is whole-table manufactured copies, a deliberate correction to any read of the copy as a rewindable hash map. Written-not-run throughout: no Local image was present locally, nothing was pulled, no AWS endpoint was called, PITR, backup and export are service shapes queued for the first live run, and every drill count is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.
+**Level:** Intermediate. Lesson 08 of the DynamoDB subject, after [[databases/engines/dynamodb/07-replication-and-scaling|07 — Replication and Scaling]] and [[databases/29-durability-and-recovery-1|Durability and Recovery]] in the databases subject. Covers point-in-time recovery inside the documented $35$ day window shape, restore to a new table name, on-demand backup and restore, export to S3 as the outside copy, and restore drills counted by kind over the canonical $26$ items. The key-value framing folded from the former NoSQL reference §2.2 is credited in plain text rather than linked because that file is deleted at merge, and no part of that framing is carried as a recovery claim: recovery here is whole-table manufactured copies, a deliberate correction to any read of the copy as a rewindable hash map. Written-not-run throughout: no Local image was present locally, nothing was pulled, no AWS endpoint was called, PITR, backup and export are service shapes queued for the first live run, and every drill count is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.

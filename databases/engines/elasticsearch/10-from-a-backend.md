@@ -12,7 +12,7 @@ id: 0ad12586-dc35-4511-a9ae-b16706f7bcad
 You need:
 
 - the operated index of [[databases/engines/elasticsearch/09-operating-it|09 — Operating It]], the rebuild drill of lesson 08, and the bulk and conditional shapes of lessons 05 and 03;
-- the theory counterpart first: [[databases/12-operating-a-database|12 — Operating a Database]] for keeping copies honest in the large. This lesson is the Elasticsearch-facing side of backend work: the sync patterns that keep the search copy converging on the PostgreSQL record — dual write, outbox-adjacent events, change-data-capture (CDC) — with the rebuild job as backstop, and REST shapes decided aloud. It links back instead of re-teaching polyglot persistence theory.
+- the theory counterpart first: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]] for keeping copies honest in the large. This lesson is the Elasticsearch-facing side of backend work: the sync patterns that keep the search copy converging on the PostgreSQL record — dual write, outbox-adjacent events, change-data-capture (CDC) — with the rebuild job as backstop, and REST shapes decided aloud. It links back instead of re-teaching polyglot persistence theory.
 
 **After this lesson you will be able to:**
 
@@ -325,7 +325,7 @@ You are ready for the next note when you can, without looking:
 ## Related
 <!-- bite: 7b45f178-e11b-4f06-9b37-877dc396291e -->
 
-- Theory counterpart: [[databases/12-operating-a-database|12 — Operating a Database]], copy-keeping discipline spent on sync patterns here.
+- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], copy-keeping discipline spent on sync patterns here.
 - The rebuild drill this lesson schedules: [[databases/engines/elasticsearch/08-backups-and-recovery|08 — Backups and Recovery]].
 - System of record: [[databases/engines/postgresql/index|PostgreSQL]].
 - Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
