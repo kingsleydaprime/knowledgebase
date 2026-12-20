@@ -22,9 +22,7 @@ After this lesson you will be able to:
 ## What an ADC and a DAC are
 <!-- bite: 0597dcdc-1c7d-4fe3-b248-c42f99cce55f -->
 
-Most sensors give a **voltage** that varies smoothly: a temperature sensor, a potentiometer, a light-dependent resistor. A processor only handles numbers. An **ADC** samples the voltage and gives a number between 0 and $2^n - 1$, where $n$ is its number of bits. A **DAC** does the reverse: a number in, a voltage out.
-
-This lesson builds the conversion formula, works through sensor examples, sets up the PIC18's ADC in C, and ends with a short look at DACs.
+A pin reads only 1 or 0. How does firmware read a temperature? Most sensors give a **voltage** that varies smoothly: a temperature sensor, a potentiometer, a light-dependent resistor. A processor only handles numbers. An **ADC** samples the voltage and gives a number between 0 and $2^n - 1$, where $n$ is its number of bits. A **DAC** does the reverse: a number in, a voltage out.
 
 ## Think of it like this
 <!-- bite: 58e61979-ae89-4fa3-b0a3-452d578bbfaa -->
@@ -93,7 +91,7 @@ $F_{osc}/16$ is ADCS2:ADCS1:ADCS0 = 101: ADCS2 = 1 in ADCON1, ADCS1:ADCS0 = 01 i
 ## Reading a channel in C
 <!-- bite: d3853097-4216-4991-af1f-7295e538b4c7 -->
 
-**Fragment (XC8, PIC18F452; not run here)**, the class notes' routine:
+**Fragment (XC8, PIC18F452; not run here)**, a routine that reads one channel:
 
 ```c
 #define _XTAL_FREQ 8000000

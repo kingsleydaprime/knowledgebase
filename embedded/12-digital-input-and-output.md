@@ -22,9 +22,7 @@ After this lesson you will be able to:
 ## What digital input and output are
 <!-- bite: f9731d7b-0024-4c2b-8b5a-e4c98d38044b -->
 
-A **general-purpose input/output** (GPIO) pin is a pin whose job is chosen by firmware. As an **output** it is connected to the supply (logic 1) or to ground (logic 0), and can light an LED or switch a transistor. As an **input** it reads the voltage on the pin as 1 (near the supply) or 0 (near ground).
-
-This lesson connects the simplest parts, an LED and a push button, then deals with the two problems real buttons bring (floating inputs and bounce), and ends with driving four seven-segment digits from twelve pins.
+Setting a bit in a port register changes a pin. What can a pin do with that? A **general-purpose input/output** (GPIO) pin is a pin whose job is chosen by firmware. As an **output** it is connected to the supply (logic 1) or to ground (logic 0), and can light an LED or switch a transistor. As an **input** it reads the voltage on the pin as 1 (near the supply) or 0 (near ground).
 
 ## Think of it like this
 <!-- bite: ec2bb9e4-8441-42d6-884a-f6da22cdaf9d -->

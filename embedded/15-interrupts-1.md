@@ -22,9 +22,7 @@ After this lesson you will be able to:
 ## What an interrupt is
 <!-- bite: b82f5234-24d8-4009-ad45-bf7aa311ecf2 -->
 
-There are two ways for a processor to find out that something happened. With **polling**, the program keeps checking: "has the button been pressed? has the timer overflowed?" With an **interrupt**, the device signals the processor, which drops what it is doing, runs the **interrupt service routine** (ISR), and goes back.
-
-This lesson compares the two, follows an interrupt step by step, and sets up timer and external-pin interrupts on the PIC18, including its two priority levels.
+A timer sets a flag when it overflows, and a button changes a pin. How does the program find out? There are two ways. With **polling**, the program keeps checking: "has the button been pressed? has the timer overflowed?" With an **interrupt**, the device signals the processor, which drops what it is doing, runs the **interrupt service routine** (ISR), and goes back.
 
 ## Think of it like this
 <!-- bite: fd78303f-e4a6-45c7-bd8a-fb4cb6bf5c92 -->

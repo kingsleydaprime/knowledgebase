@@ -22,14 +22,14 @@ After this lesson you will be able to:
 ## What a state machine is
 <!-- bite: 437ceb22-cef6-4c71-b69d-4edc5f6b38c6 -->
 
-A **finite state machine** has:
+Timers, interrupts and the ADC give firmware its inputs. How do you organise the decisions a washing machine makes from them? With a **finite state machine**, which has:
 
 - a fixed set of **states**, one of which is current (Idle, Fill, Heat…);
 - **events** that can happen (door shut, level reached, timer expired);
 - **transitions**: in state $S$, event $E$ moves the machine to state $T$;
 - **actions**: what the outputs do in each state, or on each transition.
 
-Event-driven firmware waits for events (from interrupts, timers or polled inputs) and feeds each one to the state machine. This lesson builds the machine for the SSG 434 case study, a washing-machine controller.
+Event-driven firmware waits for events (from interrupts, timers or polled inputs) and feeds each one to the state machine. The running example is a washing-machine controller.
 
 ## Think of it like this
 <!-- bite: 350e3013-a7f8-49c5-908b-78d818a910de -->
@@ -41,7 +41,7 @@ Where it stops matching: in a board game every square leads on; in a device, som
 ## The case study: inputs and outputs
 <!-- bite: ebfe85ce-0de2-40f7-b6e5-1f098a27e49c -->
 
-The washing-machine controller in the SSG 434 notes:
+The washing-machine controller:
 
 - **Inputs:** a program selector, the door switch, a water-level (pressure) sensor, a temperature sensor, Start and Stop buttons.
 - **Outputs:**

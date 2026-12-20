@@ -22,9 +22,7 @@ After this lesson you will be able to:
 ## What a timer is
 <!-- bite: 15415d15-f780-4b5d-9e31-0e209549549c -->
 
-A **timer** is a counter register (8 or 16 bits) that adds one on every tick of its clock. When it passes its maximum (255 or 65 535) it **overflows** back to 0 and sets an **interrupt flag**. The tick can come from the instruction clock, divided down by a **prescaler**, which makes it a timer; or from an external pin, which makes it a **counter** of events (pulses from a flow meter, say).
-
-This lesson builds the overflow-time formula, works four examples with the PIC18's Timer0, then looks at Timer1, Timer2 and why software delays are a poor substitute.
+How can firmware wait an exact time without wasting the processor in a busy loop? It hands the counting to hardware. A **timer** is a counter register (8 or 16 bits) that adds one on every tick of its clock. When it passes its maximum (255 or 65 535) it **overflows** back to 0 and sets an **interrupt flag**. The tick can come from the instruction clock, divided down by a **prescaler**, which makes it a timer; or from an external pin, which makes it a **counter** of events (pulses from a flow meter, say).
 
 ## Think of it like this
 <!-- bite: 7e29dcf0-f54d-4532-9858-893daae3bb7c -->

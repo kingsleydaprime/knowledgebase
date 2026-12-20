@@ -22,9 +22,7 @@ After this lesson you will be able to:
 ## What an embedded system is
 <!-- bite: fdddf1e3-5243-4acc-8a27-de4632210ed7 -->
 
-An **embedded system** is a microcontroller- or microprocessor-based system in which hardware and software are designed together for one dedicated task. It may stand alone (a digital watch) or be one part of a larger system (the airbag controller in a car). It has hardware, software (called **firmware**, because it is fixed in the chip's memory) and, in larger systems, a **real-time operating system** (RTOS).
-
-This lesson covers what makes such a system different from a laptop, how it works from sensor to actuator, the kinds of processor used and how embedded systems are classified.
+What is actually inside a microwave's keypad, a car's airbag or a prepaid meter? A microcontroller or microprocessor, with hardware and software designed together for that one task. Such a system may stand alone (a digital watch) or be one part of a larger system (the airbag controller in a car). It has hardware, software (called **firmware**, because it is fixed in the chip's memory) and, in larger systems, a **real-time operating system** (RTOS).
 
 ## Think of it like this
 <!-- bite: f4802150-18c6-4523-bfbd-25b7a1438589 -->
@@ -164,7 +162,7 @@ For each, say whether it is an embedded system and which characteristic decides 
 
 1. **"Embedded means small."** A car has dozens of embedded systems, and an aircraft's flight computer is large. What makes it embedded is the dedicated job, not the size.
 2. **"Real-time means fast."** It means **on time, every time**. A slow system that always meets its deadline is real-time; a fast one that sometimes misses it is not.
-3. **Listing characteristics without examples.** Exam answers earn their marks with one example for each characteristic.
+3. **Listing characteristics without examples.** A characteristic is only clear with an example beside it, so give one for each.
 4. **Forgetting the supporting parts.** A list of components should include the power supply, clock, reset and watchdog, not only the processor and the sensors.
 
 ## Check your understanding

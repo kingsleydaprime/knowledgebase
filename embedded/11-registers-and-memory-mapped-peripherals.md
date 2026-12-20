@@ -21,9 +21,9 @@ After this lesson you will be able to:
 ## What a memory-mapped peripheral is
 <!-- bite: e1cac9e6-4f2f-4106-9c6c-c0d967d8a36d -->
 
-With **memory-mapped I/O**, a peripheral's registers sit at addresses in the processor's ordinary memory map. The CPU reaches them with the same instructions it uses for variables: writing a byte to address 0x90 on an 8051 sets the eight pins of port 1. Microcontrollers (8051, PIC, AVR, ARM) all work this way.
+Once code is on the chip, how does it reach the hardware? Through registers. With **memory-mapped I/O**, a peripheral's registers sit at addresses in the processor's ordinary memory map. The CPU reaches them with the same instructions it uses for variables: writing a byte to address 0x90 on an 8051 sets the eight pins of port 1. Microcontrollers (8051, PIC, AVR, ARM) all work this way.
 
-The alternative is **isolated** or **port-mapped I/O**: devices have their own separate address space, reached only with special instructions (`IN` and `OUT` on the 8085 and x86), and a control line (M/IO) tells the bus whether an address means memory or a device. This lesson works with memory-mapped registers and the bit operations that drive them.
+The alternative is **isolated** or **port-mapped I/O**: devices have their own separate address space, reached only with special instructions (`IN` and `OUT` on the 8085 and x86), and a control line (M/IO) tells the bus whether an address means memory or a device.
 
 ## Think of it like this
 <!-- bite: a67ea7d1-d7c0-464d-b9b7-de3f86d97787 -->

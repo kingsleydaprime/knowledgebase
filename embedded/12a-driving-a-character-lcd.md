@@ -22,9 +22,7 @@ After this lesson you will be able to:
 ## What a character LCD is
 <!-- bite: 091bfa63-21ab-44c7-bf9b-907216218e38 -->
 
-A **character LCD** module has a glass display and a small controller chip, almost always the **HD44780** or a copy of it. The controller holds the character shapes and a small display memory (DDRAM). The microcontroller never draws pixels: it sends **commands** (clear, move the cursor) and **character codes** (ASCII), and the controller does the rest.
-
-This is an optional lesson: the subject's plan has no LCD lesson, and the SSG 434 notes teach the module in Unit III, so it sits here, after digital output.
+Seven-segment digits show numbers. What do you use when a device must show words? A **character LCD** module has a glass display and a small controller chip, almost always the **HD44780** or a copy of it. The controller holds the character shapes and a small display memory (DDRAM). The microcontroller never draws pixels: it sends **commands** (clear, move the cursor) and **character codes** (ASCII), and the controller does the rest.
 
 ## Think of it like this
 <!-- bite: bf8bcf19-cc8b-442c-a7f1-024b1bb1209e -->
@@ -64,7 +62,7 @@ In **8-bit mode** each byte goes over D0 to D7 in one EN pulse: 8 data pins plus
 | Set cursor, line 1 | $80 + c$ | column $c$ (0 to 15) of line 1 |
 | Set cursor, line 2 | $C0 + c$ | column $c$ of line 2 |
 
-A start-up routine sends function set, display on, clear and entry mode, in that order.
+A start-up routine waits at least 15 ms after power-on, then sends function set, display on, clear and entry mode, in that order. The controller always wakes up in 8-bit mode, so in 4-bit mode the routine first sends the nibble $3$ three times and then $2$ (each with its own EN pulse, a few milliseconds apart) before the $28$ function set.
 
 ## Where the characters go
 <!-- bite: 7cbb77e2-7dea-4135-a0c3-1c903e7723d1 -->

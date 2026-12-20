@@ -4,7 +4,7 @@ id: 132676a2-cd71-4f6a-aaed-7e4754a6ee20
 
 # The PIC18 and the 8051
 
-**The PIC18 (Microchip) and the 8051 (first made by Intel) are the two 8-bit microcontroller families the SSG 434 notes and papers use: this lesson goes through what is inside each, block by block, and what their special function registers are.**
+**The PIC18 (from Microchip) and the 8051 (first made by Intel) are two widely taught 8-bit microcontroller families: the PIC18 a RISC chip with separate program and data memories, the 8051 an older CISC design.**
 
 ## Before you start
 <!-- bite: 5595b33d-fa95-4dd1-b9ba-cc7aab48948f -->
@@ -22,9 +22,7 @@ After this lesson you will be able to:
 ## What these two chips are
 <!-- bite: 54170762-1de3-4796-8691-34c8f095275b -->
 
-The **PIC18F452** is an 8-bit RISC, Harvard microcontroller: 32 KB of Flash for the program, 1536 bytes of RAM, 256 bytes of EEPROM, five I/O ports, four timers, a 10-bit ADC and serial ports, in a 40-pin package. The **8051** is an older 8-bit CISC microcontroller, first made by Intel in 1980 and still made, in improved forms, by many companies.
-
-This is an optional lesson: the main route of this subject stays chip-neutral, and this lesson gives the two chips the SSG 434 papers ask about a home.
+Lesson 02 listed four microcontroller families. What is inside two of them? The **PIC18F452** is an 8-bit RISC, Harvard microcontroller: 32 KB of Flash for the program, 1536 bytes of RAM, 256 bytes of EEPROM, five I/O ports, four timers, a 10-bit ADC and serial ports, in a 40-pin package. The **8051** is an older 8-bit CISC microcontroller, first made by Intel in 1980 and still made, in improved forms, by many companies.
 
 ## Think of it like this
 <!-- bite: ce94c38b-cd0e-47b4-9121-158215918b15 -->
@@ -115,11 +113,11 @@ A PIC takes **four oscillator clocks** per instruction cycle, so the instruction
 A microcontroller needs only a few parts around it to run:
 
 - **power:** a regulated 5 V (for example from a 7805 regulator after a transformer and rectifier), with a decoupling capacitor near the chip's supply pins;
-- **clock:** a crystal across the oscillator pins with two small capacitors (15 to 33 pF) to ground, or the internal RC oscillator;
+- **clock:** a crystal across the oscillator pins with two small capacitors (15 to 33 pF) to ground, or, where timing need not be exact, an external resistor–capacitor (RC) network (the PIC18F452 has no internal oscillator; newer PICs do);
 - **reset:** the MCLR pin held high through a resistor of about 10 kΩ, with a push button to ground to reset by hand;
 - **programming header:** for ICSP with a PICkit.
 
-**Advantages of the PIC** that the notes list: low cost and wide availability, a small RISC instruction set, good peripherals, low power and free tools (MPLAB X and the XC8 compiler).
+**Advantages of the PIC:** low cost and wide availability, a small RISC instruction set, good peripherals, low power and free tools (MPLAB X and the XC8 compiler).
 
 ## Your turn: count the cycles
 <!-- bite: 0393f6ee-5bd1-4de8-afb5-fe6dab10e9e3 -->

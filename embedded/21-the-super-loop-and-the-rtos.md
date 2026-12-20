@@ -22,9 +22,9 @@ After this lesson you will be able to:
 ## What the super loop and the RTOS are
 <!-- bite: 67d8db9f-f362-4cb1-8870-28eb1aa89bd7 -->
 
-A **super loop** is the simplest firmware structure: after start-up, the program enters `while (1)` and calls each job (read inputs, compute, drive outputs) in a fixed order, forever. It is needed because there is **no operating system to return to**: if `main()` ended, the processor would run off into empty memory.
+Where does a state machine like the washing machine's actually run? In small firmware, inside a **super loop**, the simplest firmware structure: after start-up, the program enters `while (1)` and calls each job (read inputs, compute, drive outputs) in a fixed order, forever. It is needed because there is **no operating system to return to**: if `main()` ended, the processor would run off into empty memory.
 
-A **real-time operating system** is a small kernel that runs several **tasks**, each with a priority, and switches between them so that every deadline is met. This lesson starts from the super loop, shows where it runs out, and compares the two ways an RTOS can share the CPU.
+A **real-time operating system** is a small kernel that runs several **tasks**, each with a priority, and switches between them so that every deadline is met.
 
 ## Think of it like this
 <!-- bite: cbc7adc0-9ee8-4b78-9c49-9da2d52eab90 -->

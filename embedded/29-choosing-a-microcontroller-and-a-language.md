@@ -21,9 +21,7 @@ After this lesson you will be able to:
 ## What the choice is
 <!-- bite: 3263f1b0-de71-4209-8377-8994a6eb51a1 -->
 
-Every embedded project starts with two decisions that are hard to undo: **which chip** and **which language**. A chip with too few pins or too little RAM forces a redesign of the board; a language with no compiler for the chip, or that nobody on the team knows, stalls the project.
-
-This lesson gives a checklist for each decision, applies the chip checklist to the washing machine from lesson 20, and explains C's place.
+You know now what a microcontroller has to do. How do you pick one for a new product, and the language to write it in? Every embedded project starts with two decisions that are hard to undo: **which chip** and **which language**. A chip with too few pins or too little RAM forces a redesign of the board; a language with no compiler for the chip, or that nobody on the team knows, stalls the project.
 
 ## Think of it like this
 <!-- bite: 0f60f638-4a22-4a76-8b3a-8246cd69b780 -->
@@ -74,7 +72,7 @@ The factors:
 7. **Tools:** debuggers, static analysers, IDE support.
 8. **Cost and licensing** of compilers and libraries.
 
-A short exam answer can take any five of these, each with a sentence on why it matters.
+In a short answer, take any five of these, each with a sentence on why it matters.
 
 ## Why C is the most widely used
 <!-- bite: add741dc-73ee-495d-97b1-128bd835854e -->
@@ -116,7 +114,7 @@ A team must write firmware for an insulin pump on a 32-bit ARM chip. It will be 
 
 1. **The biggest chip "to be safe".** It costs more in every unit built; pick the smallest that meets the needs with a margin.
 2. **Forgetting availability.** A cheap chip that goes out of production forces a redesign.
-3. **Answering "C is fast" and stopping.** The exam answer needs hardware access, efficiency, compiler availability, portability and the skills base.
+3. **Answering "C is fast" and stopping.** A full answer needs hardware access, efficiency, compiler availability, portability and the skills base.
 4. **Choosing by habit.** Arduino is ideal for a prototype and poor for a product that must be certified or squeezed into a cheap chip.
 
 ## Check your understanding

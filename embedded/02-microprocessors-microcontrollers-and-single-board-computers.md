@@ -22,9 +22,7 @@ After this lesson you will be able to:
 ## What the three kinds are
 <!-- bite: 1e4ba85e-390a-4766-9855-6c427a408bff -->
 
-A **microprocessor** (MPU) is a CPU on a chip and nothing else: to make a computer you add memory chips, I/O chips and timers on a shared set of buses. A **microcontroller** (MCU) puts the CPU, Flash, RAM, I/O pins, timers and converters on one chip, so a working computer is the chip, a crystal and a power supply. A **single-board computer** (SBC), such as a Raspberry Pi, is a complete microprocessor system (processor, gigabytes of RAM, storage, USB, network) on one small board, running an operating system like Linux.
-
-This lesson compares the three, then the two big design choices inside any processor: the instruction set (RISC or CISC) and the memory architecture (von Neumann or Harvard), and ends with the four microcontroller families the course names.
+An embedded system needs a processor, but which kind? There are three. A **microprocessor** (MPU) is a CPU on a chip and nothing else: to make a computer you add memory chips, I/O chips and timers on a shared set of buses. A **microcontroller** (MCU) puts the CPU, Flash, RAM, I/O pins, timers and converters on one chip, so a working computer is the chip, a crystal and a power supply. A **single-board computer** (SBC), such as a Raspberry Pi, is a complete microprocessor system (processor, gigabytes of RAM, storage, USB, network) on one small board, running an operating system like Linux.
 
 ## Think of it like this
 <!-- bite: 1db99272-895a-42ba-bb69-e9b79cd513f4 -->
@@ -46,7 +44,7 @@ Where it stops matching: a microcontroller is usually much **slower** than a mic
 | Used for | general computing, PCs, servers | dedicated control: appliances, meters, toys |
 | Examples | Intel Core, AMD Ryzen, Intel 8085 | PIC18F452, ATmega328P, 8051, STM32 |
 
-Three differences are enough for most exam questions: **what is on the chip**, **cost and power**, and **what it is used for**.
+Three differences matter most: **what is on the chip**, **cost and power**, and **what it is used for**.
 
 ## Seeing the difference
 <!-- bite: fe0d883b-fbf0-48e6-89e7-05dd9289d131 -->

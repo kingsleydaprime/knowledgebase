@@ -103,7 +103,7 @@ SSG 434, first semester 2023/24, March 2024 (2 hours; answer any three).
 
   <details><summary>Check</summary>
 
-  Oscillator selection (FOSC) picks the clock source and so sets every timing: HS for an 8 to 20 MHz crystal when timing must be accurate (UART baud rates, a clock), XT for a lower-frequency crystal, internal RC to save the crystal's cost when precision does not matter. Watchdog enable (WDTE) decides whether a hung program is reset automatically: ON in a deployed controller that must recover unattended (a pump or boiler controller), OFF during debugging or if the code cannot clear it in time. Power-up timer (PWRTE) holds the chip in reset for about 72 ms after power-on until the supply settles: ON with a slowly rising supply (battery, large capacitor), possibly OFF with a stable supply where fast start matters.
+  Oscillator selection (FOSC) picks the clock source and so sets every timing: HS for an 8 to 20 MHz crystal when timing must be accurate (UART baud rates, a clock), XT for a lower-frequency crystal, an RC oscillator (a resistor and capacitor, or the internal oscillator on newer chips) to save the crystal's cost when precision does not matter. Watchdog enable (WDTE) decides whether a hung program is reset automatically: ON in a deployed controller that must recover unattended (a pump or boiler controller), OFF during debugging or if the code cannot clear it in time. Power-up timer (PWRTE) holds the chip in reset for about 72 ms after power-on until the supply settles: ON with a slowly rising supply (battery, large capacitor), possibly OFF with a stable supply where fast start matters.
 
   </details>
 

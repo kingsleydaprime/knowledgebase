@@ -22,9 +22,7 @@ After this lesson you will be able to:
 ## What memory on a small chip is
 <!-- bite: 604d61dd-87f4-4db3-a54c-5478b326fdf1 -->
 
-A desktop has gigabytes of RAM and a disk. A PIC18F452 has **32 KB of Flash**, **1536 bytes of RAM** and **256 bytes of EEPROM**. Every kind of memory has a job, and the **linker script** (lesson 10) tells the linker which addresses hold which kind.
-
-This lesson compares the kinds of memory, draws the memory maps, and covers the stack, the heap and file systems on small devices.
+Every task needs a stack, every setting must survive a power cut, and the program itself must live somewhere. Where does it all fit? A desktop has gigabytes of RAM and a disk. A PIC18F452 has **32 KB of Flash**, **1536 bytes of RAM** and **256 bytes of EEPROM**. Every kind of memory has a job, and the **linker script** (lesson 10) tells the linker which addresses hold which kind.
 
 ## Think of it like this
 <!-- bite: 14ef29bc-ca96-407b-9377-9e6c6d5553c5 -->

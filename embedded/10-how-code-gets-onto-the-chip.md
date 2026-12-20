@@ -22,9 +22,7 @@ After this lesson you will be able to:
 ## What the toolchain is
 <!-- bite: 88041db3-29d8-4559-bb37-384a87717323 -->
 
-A **toolchain** is the set of programs that turn your source code into bytes in the chip's Flash. It is a **cross**-toolchain: it runs on a laptop (x86 or ARM) but makes code for a different processor (a PIC). For Microchip parts the toolchain is the **XC8** (8-bit), XC16 or XC32 compiler, inside the **MPLAB X IDE**, with **MPLAB IPE** for programming.
-
-This lesson follows one program through the toolchain, looks inside the HEX file it produces, and then covers the IDE, debugging and the configuration bits that set the chip up before the first instruction runs.
+How does firmware written on a laptop end up in the chip's Flash? Through a **toolchain**, the set of programs that turn your source code into those bytes. It is a **cross**-toolchain: it runs on a laptop (x86 or ARM) but makes code for a different processor (a PIC). For Microchip parts the toolchain is the **XC8** (8-bit), XC16 or XC32 compiler, inside the **MPLAB X IDE**, with **MPLAB IPE** for programming.
 
 ## Think of it like this
 <!-- bite: 10911b69-3af4-4afa-8eca-414ecb089f92 -->
@@ -127,15 +125,15 @@ The **hardware debugger** (in-circuit debugger such as a PICkit or ICD) runs the
 ## Configuration bits
 <!-- bite: ded00dd1-18fb-46e4-86ca-8244d9f0685f -->
 
-**Configuration bits** are settings stored in special Flash locations, read at reset, before any code runs. In XC8 they are set with `#pragma config`. Three the papers ask about:
+**Configuration bits** are settings stored in special Flash locations, read at reset, before any code runs. In XC8 they are set with `#pragma config`. Three that matter on every project:
 
 | Bit | What it sets | Set it like this when… |
 | :--- | :--- | :--- |
-| Oscillator (`FOSC`) | which clock source: LP, XT, HS crystal, RC or internal | HS for an 8 to 20 MHz crystal (accurate timing, serial ports); internal RC to save the crystal's cost when timing need not be exact |
-| Watchdog timer (`WDTE`) | whether the watchdog resets a stuck program | ON in a product that must recover by itself (a pump controller); OFF while debugging or when the code does not clear it |
-| Power-up timer (`PWRTE`) | holds the chip in reset for about 72 ms after power-on | ON when the supply rises slowly, so the chip starts only once the voltage is steady |
+| Oscillator (`OSC`; `FOSC` on PIC16s) | which clock source: LP, XT or HS crystal, HS with the 4× PLL, an external RC network, or an external clock (EC) | HS for an 8 to 20 MHz crystal (accurate timing, serial ports); RC (a resistor and capacitor) to save the crystal's cost when timing need not be exact. Newer PICs, such as the PIC18F4520, also have an internal oscillator |
+| Watchdog timer (`WDT`; `WDTE` on PIC16s) | whether the watchdog resets a stuck program | ON in a product that must recover by itself (a pump controller); OFF while debugging or when the code does not clear it |
+| Power-up timer (`PWRT`; `PWRTE` on PIC16s) | holds the chip in reset for about 72 ms after power-on | ON when the supply rises slowly, so the chip starts only once the voltage is steady |
 
-Wrong configuration bits are the most common reason a correct program "does nothing": with `FOSC` set for a crystal that is not fitted, the chip has no clock.
+Wrong configuration bits are the most common reason a correct program "does nothing": with the oscillator bits set for a crystal that is not fitted, the chip has no clock.
 
 ## Your turn: check a HEX record
 <!-- bite: df4816a5-20a9-4153-9a6f-c25d7a6e56a6 -->
@@ -154,7 +152,7 @@ Two data bytes, `FF` and `00`, at address `0010`, type `00` (data). Sum: $02 + 0
 1. **Confusing the IDE, the compiler and the IPE.** The IDE is the workspace, the compiler translates, the IPE only programs chips.
 2. **Debugging on hardware first.** Logic errors are quicker to find in the simulator; hardware debugging is for timing and wiring.
 3. **Getting the checksum sign wrong.** It is the two's complement of the sum's low byte, so that the whole record adds to zero; the sum itself is not the checksum.
-4. **Leaving the watchdog on during development.** A program that never clears it resets every few milliseconds and seems to "restart randomly".
+4. **Leaving the watchdog on during development.** A program that never clears it is reset every time the watchdog runs out (about 2.3 s on a PIC18F452 with the default postscaler) and seems to "restart randomly".
 
 ## Check your understanding
 <!-- bite: adf1846a-a520-4372-9a9c-97f543d7b774 -->
@@ -192,7 +190,7 @@ Two data bytes, `FF` and `00`, at address `0010`, type `00` (data). Sum: $02 + 0
 
    <details><summary>Answer</summary>
 
-   The oscillator bits choose the clock source, which sets every timing in the program: HS for an 8 to 20 MHz crystal when timing must be accurate (serial communication), internal RC when cost matters more than precision. The watchdog enable decides whether a stuck program is reset automatically: on in a deployed controller that must recover unattended, off during development or when the code cannot clear it in time. The power-up timer holds the chip in reset for about 72 ms after power-on: on when the supply rises slowly (a battery or a large capacitor), so the chip starts only on a steady voltage; it can be off when the supply is already stable.
+   The oscillator bits choose the clock source, which sets every timing in the program: HS for an 8 to 20 MHz crystal when timing must be accurate (serial communication), an RC oscillator (a resistor and capacitor, or the internal oscillator on newer chips) when cost matters more than precision. The watchdog enable decides whether a stuck program is reset automatically: on in a deployed controller that must recover unattended, off during development or when the code cannot clear it in time. The power-up timer holds the chip in reset for about 72 ms after power-on: on when the supply rises slowly (a battery or a large capacitor), so the chip starts only on a steady voltage; it can be off when the supply is already stable.
 
    </details>
 

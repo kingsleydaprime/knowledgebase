@@ -22,14 +22,12 @@ After this lesson you will be able to:
 ## What a task is
 <!-- bite: 35d358e7-573c-4959-b0a8-24b604371917 -->
 
-A **task** (or thread) is one job of the firmware written as its own endless loop, as if it had the processor to itself: "read the sensor every 100 ms", "update the display", "send data when asked". The RTOS keeps, for each task, a **task control block** (TCB):
+An RTOS splits firmware into tasks. What exactly is a task, and what does the RTOS keep about it? A **task** (or thread) is one job of the firmware written as its own endless loop, as if it had the processor to itself: "read the sensor every 100 ms", "update the display", "send data when asked". The RTOS keeps, for each task, a **task control block** (TCB):
 
 - the task's ID and **state**;
 - its **type** (hard or soft deadline) and **priority**;
 - a pointer to its saved **context** (registers) and its **stack pointer**;
 - links to the next task in the scheduler's lists.
-
-This lesson follows a task through its states, then schedules several tasks with deadlines, then shows how tasks share data without corrupting it.
 
 ## Think of it like this
 <!-- bite: 6ff0b116-f255-4584-a155-a9b907b3658f -->
