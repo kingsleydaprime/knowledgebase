@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 310" width="620" height="310" role="img">
+<title>Causal loop diagram for a university: admissions raise the student population (+), the population raises crowding (+), and crowding lowers admissions (minus), a balancing loop B1; the population raises graduations (+), and graduations lower the population (minus), a second balancing loop B2</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="68.0" y="162.0" width="104.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="120.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">admissions</text>
+<rect x="286.0" y="162.0" width="88.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="330.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">students</text>
+<rect x="181.0" y="42.0" width="88.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="225.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">crowding</text>
+<rect x="464.0" y="162.0" width="112.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="520.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">graduations</text>
+<path d="M 170.0 172.0 Q 227.5 172.0 285.0 172.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 274.0 177.0 L 285.0 172.0 L 274.0 167.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="227.5" cy="172.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="227.5" y="177.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<path d="M 300.0 160.0 Q 300.5 109.0 260.0 78.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 271.8 80.7 L 260.0 78.0 L 265.7 88.7 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="290.2" cy="114.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="290.2" y="119.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<path d="M 180.0 70.0 Q 125.0 98.8 115.0 160.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 111.8 148.3 L 115.0 160.0 L 121.7 149.9 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="136.2" cy="106.9" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="136.2" y="111.9" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−</text>
+<path d="M 375.0 170.0 Q 420.0 152.0 465.0 170.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 452.9 170.6 L 465.0 170.0 L 456.6 161.3 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="420.0" cy="161.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="420.0" y="166.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<path d="M 465.0 192.0 Q 420.0 210.0 375.0 192.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 387.1 191.4 L 375.0 192.0 L 383.4 200.7 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="420.0" cy="201.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="420.0" y="206.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−</text>
+<text x="205.0" y="135.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B1</text>
+<text x="420.0" y="240.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B2</text>
+<text x="310.0" y="270.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one minus link in each loop: an odd number, so both loops balance</text>
+<text x="310.0" y="293.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">B = balancing loop</text>
+</svg>

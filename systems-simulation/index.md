@@ -31,7 +31,17 @@ If you're revising for the SSG 418 or SSG 517 exam, the [[systems-simulation/ssg
 3. [[systems-simulation/03-systems-and-their-components|03 — Systems and Their Components]]: the types of system, and the five parts used to describe any system.
 4. [[systems-simulation/04-modelling-1|04 — Modelling 1: Why We Model and How Purpose Shapes the Model]]: why we build models, and why the question decides what the model keeps.
 5. [[systems-simulation/05-modelling-2|05 — Modelling 2: Mathematical Models From First Principles]]: writing a model as equations from physical laws.
+
+**Optional detour (05a)**, after 05; the main sequence continues at 06:
+
+- [[systems-simulation/05a-models-of-technical-systems|05a — Optional: Models of Technical Systems]]: second-order RLC circuits, the pendulum on a moving support, damping, and linearising a tank.
+
 6. [[systems-simulation/06-types-and-components-of-simulation-models|06 — Types and Components of Simulation Models]]: the five kinds of simulation model and what they are built from.
+
+**Optional detour (06a)**, after 06; the main sequence continues at 07:
+
+- [[systems-simulation/06a-system-dynamics-and-causal-loops|06a — Optional: System Dynamics: Stocks, Flows and Causal Loops]]: causal loop diagrams, reinforcing and balancing loops, stocks and flows, and Euler steps by hand.
+
 
 ### Part 2: The simulation study
 

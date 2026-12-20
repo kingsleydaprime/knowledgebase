@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 330" width="580" height="330" role="img">
+<title>Worked example 3: the admissions line falls as students crowd in, the graduations line rises with students; they cross at 6857 students, where the stock stops changing</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="25.0" x2="90.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="90.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="163.3" y1="25.0" x2="163.3" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="163.3" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2000</text>
+<line x1="236.7" y1="25.0" x2="236.7" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="236.7" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4000</text>
+<line x1="310.0" y1="25.0" x2="310.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="310.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6000</text>
+<line x1="383.3" y1="25.0" x2="383.3" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="383.3" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8000</text>
+<line x1="456.7" y1="25.0" x2="456.7" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="456.7" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10000</text>
+<line x1="530.0" y1="25.0" x2="530.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="530.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12000</text>
+<line x1="90.0" y1="265.0" x2="530.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="269.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="90.0" y1="205.0" x2="530.0" y2="205.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="209.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1000</text>
+<line x1="90.0" y1="145.0" x2="530.0" y2="145.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="149.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2000</text>
+<line x1="90.0" y1="85.0" x2="530.0" y2="85.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="89.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3000</text>
+<line x1="90.0" y1="25.0" x2="530.0" y2="25.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="29.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4000</text>
+<line x1="90.0" y1="265.0" x2="530.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="25.0" x2="90.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="310.0" y="301.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">students S</text>
+<text x="44.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 44.0 145.0)">students per year</text>
+<path d="M 90.0 25.0 L 530.0 265.0" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+<path d="M 90.0 265.0 L 530.0 85.0" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<circle cx="341.4" cy="162.1" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="354.3" y="201.1" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">equilibrium 6857</text>
+<text x="181.7" y="43.0" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">admissions 4000(1 − S/12000)</text>
+<text x="405.3" y="118.0" font-size="11" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">graduations S/4</text>
+<circle cx="273.3" cy="125.0" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="273.3" cy="190.0" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<text x="267.8" y="160.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">at 5000: gap 1083 a year</text>
+</svg>

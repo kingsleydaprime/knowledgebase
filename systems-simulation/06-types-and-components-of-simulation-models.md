@@ -287,6 +287,8 @@ Choose from the case itself before you open the answer.
 
 You can name the five types of simulation model, choose between them, and list the components. **Next:** [[systems-simulation/07-the-simulation-study-1|07 — The Simulation Study 1]]: the twelve steps of a study.
 
+**Optional detour:** [[systems-simulation/06a-system-dynamics-and-causal-loops|06a — Optional: System Dynamics]] models totals and feedback loops: stocks, flows and causal loop diagrams.
+
 ## Related
 <!-- bite: 05da7ebc-4494-40c4-8abf-839059fec633 -->
 

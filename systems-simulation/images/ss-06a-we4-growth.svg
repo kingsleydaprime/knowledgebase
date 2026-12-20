@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 330" width="580" height="330" role="img">
+<title>Worked example 4: a reinforcing loop at 3 percent a year grows 1000 to 1030, 1060.9 and 1092.7 in three years, and doubles to 2000 after about 23.1 years</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="25.0" x2="90.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="90.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="163.3" y1="25.0" x2="163.3" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="163.3" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="236.7" y1="25.0" x2="236.7" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="236.7" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="310.0" y1="25.0" x2="310.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="310.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="383.3" y1="25.0" x2="383.3" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="383.3" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="456.7" y1="25.0" x2="456.7" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="456.7" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<line x1="530.0" y1="25.0" x2="530.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="530.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="90.0" y1="265.0" x2="530.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="269.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="90.0" y1="217.0" x2="530.0" y2="217.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="221.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">500</text>
+<line x1="90.0" y1="169.0" x2="530.0" y2="169.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="173.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1000</text>
+<line x1="90.0" y1="121.0" x2="530.0" y2="121.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="125.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1500</text>
+<line x1="90.0" y1="73.0" x2="530.0" y2="73.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="77.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2000</text>
+<line x1="90.0" y1="25.0" x2="530.0" y2="25.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="29.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2500</text>
+<line x1="90.0" y1="265.0" x2="530.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="25.0" x2="90.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="310.0" y="301.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">years</text>
+<text x="44.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 44.0 145.0)">population</text>
+<path d="M 90.0 169.0 L 91.5 168.7 L 92.9 168.4 L 94.4 168.1 L 95.9 167.8 L 97.3 167.5 L 98.8 167.3 L 100.3 167.0 L 101.7 166.7 L 103.2 166.4 L 104.7 166.1 L 106.1 165.8 L 107.6 165.5 L 109.1 165.2 L 110.5 164.9 L 112.0 164.6 L 113.5 164.3 L 114.9 164.0 L 116.4 163.7 L 117.9 163.4 L 119.3 163.1 L 120.8 162.8 L 122.3 162.5 L 123.7 162.1 L 125.2 161.8 L 126.7 161.5 L 128.1 161.2 L 129.6 160.9 L 131.1 160.6 L 132.5 160.3 L 134.0 160.0 L 135.5 159.6 L 136.9 159.3 L 138.4 159.0 L 139.9 158.7 L 141.3 158.4 L 142.8 158.1 L 144.3 157.7 L 145.7 157.4 L 147.2 157.1 L 148.7 156.8 L 150.1 156.4 L 151.6 156.1 L 153.1 155.8 L 154.5 155.5 L 156.0 155.1 L 157.5 154.8 L 158.9 154.5 L 160.4 154.1 L 161.9 153.8 L 163.3 153.5 L 164.8 153.1 L 166.3 152.8 L 167.7 152.5 L 169.2 152.1 L 170.7 151.8 L 172.1 151.4 L 173.6 151.1 L 175.1 150.8 L 176.5 150.4 L 178.0 150.1 L 179.5 149.7 L 180.9 149.4 L 182.4 149.0 L 183.9 148.7 L 185.3 148.3 L 186.8 148.0 L 188.3 147.6 L 189.7 147.3 L 191.2 146.9 L 192.7 146.6 L 194.1 146.2 L 195.6 145.9 L 197.1 145.5 L 198.5 145.1 L 200.0 144.8 L 201.5 144.4 L 202.9 144.1 L 204.4 143.7 L 205.9 143.3 L 207.3 143.0 L 208.8 142.6 L 210.3 142.2 L 211.7 141.9 L 213.2 141.5 L 214.7 141.1 L 216.1 140.7 L 217.6 140.4 L 219.1 140.0 L 220.5 139.6 L 222.0 139.2 L 223.5 138.9 L 224.9 138.5 L 226.4 138.1 L 227.9 137.7 L 229.3 137.3 L 230.8 137.0 L 232.3 136.6 L 233.7 136.2 L 235.2 135.8 L 236.7 135.4 L 238.1 135.0 L 239.6 134.6 L 241.1 134.2 L 242.5 133.8 L 244.0 133.5 L 245.5 133.1 L 246.9 132.7 L 248.4 132.3 L 249.9 131.9 L 251.3 131.5 L 252.8 131.1 L 254.3 130.7 L 255.7 130.3 L 257.2 129.9 L 258.7 129.4 L 260.1 129.0 L 261.6 128.6 L 263.1 128.2 L 264.5 127.8 L 266.0 127.4 L 267.5 127.0 L 268.9 126.6 L 270.4 126.2 L 271.9 125.7 L 273.3 125.3 L 274.8 124.9 L 276.3 124.5 L 277.7 124.1 L 279.2 123.6 L 280.7 123.2 L 282.1 122.8 L 283.6 122.4 L 285.1 121.9 L 286.5 121.5 L 288.0 121.1 L 289.5 120.6 L 290.9 120.2 L 292.4 119.8 L 293.9 119.3 L 295.3 118.9 L 296.8 118.5 L 298.3 118.0 L 299.7 117.6 L 301.2 117.1 L 302.7 116.7 L 304.1 116.2 L 305.6 115.8 L 307.1 115.3 L 308.5 114.9 L 310.0 114.4 L 311.5 114.0 L 312.9 113.5 L 314.4 113.1 L 315.9 112.6 L 317.3 112.2 L 318.8 111.7 L 320.3 111.2 L 321.7 110.8 L 323.2 110.3 L 324.7 109.9 L 326.1 109.4 L 327.6 108.9 L 329.1 108.5 L 330.5 108.0 L 332.0 107.5 L 333.5 107.0 L 334.9 106.6 L 336.4 106.1 L 337.9 105.6 L 339.3 105.1 L 340.8 104.7 L 342.3 104.2 L 343.7 103.7 L 345.2 103.2 L 346.7 102.7 L 348.1 102.2 L 349.6 101.7 L 351.1 101.2 L 352.5 100.8 L 354.0 100.3 L 355.5 99.8 L 356.9 99.3 L 358.4 98.8 L 359.9 98.3 L 361.3 97.8 L 362.8 97.3 L 364.3 96.8 L 365.7 96.3 L 367.2 95.8 L 368.7 95.2 L 370.1 94.7 L 371.6 94.2 L 373.1 93.7 L 374.5 93.2 L 376.0 92.7 L 377.5 92.2 L 378.9 91.6 L 380.4 91.1 L 381.9 90.6 L 383.3 90.1 L 384.8 89.6 L 386.3 89.0 L 387.7 88.5 L 389.2 88.0 L 390.7 87.4 L 392.1 86.9 L 393.6 86.4 L 395.1 85.8 L 396.5 85.3 L 398.0 84.7 L 399.5 84.2 L 400.9 83.7 L 402.4 83.1 L 403.9 82.6 L 405.3 82.0 L 406.8 81.5 L 408.3 80.9 L 409.7 80.4 L 411.2 79.8 L 412.7 79.3 L 414.1 78.7 L 415.6 78.1 L 417.1 77.6 L 418.5 77.0 L 420.0 76.5 L 421.5 75.9 L 422.9 75.3 L 424.4 74.7 L 425.9 74.2 L 427.3 73.6 L 428.8 73.0 L 430.3 72.5 L 431.7 71.9 L 433.2 71.3 L 434.7 70.7 L 436.1 70.1 L 437.6 69.5 L 439.1 69.0 L 440.5 68.4 L 442.0 67.8 L 443.5 67.2 L 444.9 66.6 L 446.4 66.0 L 447.9 65.4 L 449.3 64.8 L 450.8 64.2 L 452.3 63.6 L 453.7 63.0 L 455.2 62.4 L 456.7 61.8 L 458.1 61.2 L 459.6 60.5 L 461.1 59.9 L 462.5 59.3 L 464.0 58.7 L 465.5 58.1 L 466.9 57.5 L 468.4 56.8 L 469.9 56.2 L 471.3 55.6 L 472.8 54.9 L 474.3 54.3 L 475.7 53.7 L 477.2 53.1 L 478.7 52.4 L 480.1 51.8 L 481.6 51.1 L 483.1 50.5 L 484.5 49.8 L 486.0 49.2 L 487.5 48.6 L 488.9 47.9 L 490.4 47.2 L 491.9 46.6 L 493.3 45.9 L 494.8 45.3 L 496.3 44.6 L 497.7 44.0 L 499.2 43.3 L 500.7 42.6 L 502.1 42.0 L 503.6 41.3 L 505.1 40.6 L 506.5 39.9 L 508.0 39.3 L 509.5 38.6 L 510.9 37.9 L 512.4 37.2 L 513.9 36.5 L 515.3 35.9 L 516.8 35.2 L 518.3 34.5 L 519.7 33.8 L 521.2 33.1 L 522.7 32.4 L 524.1 31.7 L 525.6 31.0 L 527.1 30.3 L 528.5 29.6 L 530.0 28.9" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+<circle cx="90.0" cy="169.0" r="4.5" fill="#059669" stroke="#ffffff"/>
+<circle cx="104.7" cy="166.1" r="4.5" fill="#059669" stroke="#ffffff"/>
+<circle cx="119.3" cy="163.2" r="4.5" fill="#059669" stroke="#ffffff"/>
+<circle cx="134.0" cy="160.1" r="4.5" fill="#059669" stroke="#ffffff"/>
+<path d="M 90.0 73.0 L 428.8 73.0" stroke="#9ca3af" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M 428.8 265.0 L 428.8 73.0" stroke="#9ca3af" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+<circle cx="428.8" cy="73.0" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="421.5" y="58.6" font-size="11" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">doubled at 23.1 years</text>
+<text x="141.3" y="145.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">first three Euler steps</text>
+</svg>

@@ -683,6 +683,9 @@ COURSES = [
   dict(level=400, sem=1, code="SSG 418", title="Systems Simulation I", units="2", status="Compulsory", topics=[
     ("The scope of simulation", ["systems-simulation/01-what-simulation-is"]),
     ("Models and simulation", ["systems-simulation/04-modelling-1"]),
+    ("Mathematical modelling principles", ["systems-simulation/05-modelling-2"]),
+    ("Models of technical systems", ["systems-simulation/05a-models-of-technical-systems"]),
+    ("System dynamics", ["systems-simulation/06a-system-dynamics-and-causal-loops"]),
     ("Design of simulation experiments", ["systems-simulation/07-the-simulation-study-1"]),
     ("Constructing and executing simulation models", ["systems-simulation/09-discrete-event-simulation"]),
     ("Simulating queueing systems", ["systems-simulation/10-queueing-systems-1"]),

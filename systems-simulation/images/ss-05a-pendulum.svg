@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" role="img">
+<title>A pendulum hanging from a support that moves sideways: the support is at u, the bob at y, the rod of length l makes angle theta with the vertical, and the rod tension F and the weight mg act on the bob</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="60.0" x2="460.0" y2="60.0" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="180.0" y="46.0" width="60.0" height="16.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="210.0" y="38.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">support at u</text>
+<line x1="210.0" y1="62.0" x2="286.7" y2="200.4" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="210.0" y1="62.0" x2="210.0" y2="230.0" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M 210 112 A 50 50 0 0 0 234.0 105.9" stroke="#059669" stroke-width="1.5" fill="none"/>
+<text x="226.0" y="128.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">θ</text>
+<circle cx="286.7" cy="200.4" r="14" fill="#3b82f6" stroke="#1f2933"/>
+<text x="308.7" y="205.4" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">bob, mass m, at y</text>
+<line x1="286.7" y1="214.4" x2="286.7" y2="270.4" stroke="#dc2626" stroke-width="2"/>
+<path d="M 280.7 260.4 L 286.7 272.4 L 292.7 260.4 Z" stroke="#dc2626" stroke-width="2" fill="#dc2626"/>
+<text x="296.7" y="264.4" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">mg</text>
+<text x="262.0" y="112.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">l</text>
+<text x="276.0" y="150.0" font-size="12" fill="#374151" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">tension F along the rod</text>
+<text x="260.0" y="285.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">lθ″ + g sin θ = −u″ cos θ</text>
+</svg>

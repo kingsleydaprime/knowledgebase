@@ -327,6 +327,8 @@ Formula first, then the values, on each one.
 
 You can state the fundamental axiom, build a small model from a balance and a constitutive relation, and say where a model can be trusted. **Next:** [[systems-simulation/06-types-and-components-of-simulation-models|06 — Types and Components of Simulation Models]].
 
+**Optional detour:** [[systems-simulation/05a-models-of-technical-systems|05a — Optional: Models of Technical Systems]] builds second-order models: RLC circuits and a pendulum on a moving support.
+
 ## Related
 <!-- bite: 72edd460-76d8-4c7e-a32e-a7e24dfbc8e7 -->
 

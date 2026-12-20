@@ -1122,3 +1122,9 @@ PAPERS.update({
     ("Mock Exam 2", _G + "ecn-451-mock-exam-2"), ("Mock Exam 3", _G + "ecn-451-mock-exam-3"),
   ],
 })
+
+
+PAPERS.update({
+  "SSG 418": [("SSG 418, 2023/24 paper", SIB + "SSG 418, 2023/24 paper"), ("SSG 418, 2021/22 paper", SIB + "SSG 418, 2021/22 paper"),
+              ("SSG 418 practice questions", SIB + "SSG 418 practice questions")],
+})

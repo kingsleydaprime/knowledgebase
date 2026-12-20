@@ -5,7 +5,7 @@ kind: reference
 
 # SSG 418 and SSG 517 Question Bank
 
-Every past and practice question from SSG 418 (Systems Simulation 1) and SSG 517 (Systems Simulation 2) that the author collected, in one place. The questions are left unsolved on purpose, and each one points to the lesson that teaches it.
+Every past and practice question from SSG 418 (Systems Simulation 1: the 2021/22 and 2023/24 papers and the practice questions) and SSG 517 (Systems Simulation 2) that the author collected, in one place. The questions are left unsolved on purpose, and each one points to the lesson that teaches it.
 
 **How to use this:** attempt each question closed-book, on paper, as if in the exam. Then open the linked lesson and compare. The value is in the attempt.
 
@@ -68,6 +68,88 @@ Inter-arrival times are exponential with mean 5 minutes, service times are norma
 - **(c)** For a kiosk queue, compare three methods of collecting data, with a strength and a weakness of each. → [[systems-simulation/30-collecting-and-preparing-data|30 — Collecting and Preparing Data]]
 - **(d)** What are the implications of missing or inconsistent data, and how would you handle them? → [[systems-simulation/30-collecting-and-preparing-data|30 — Collecting and Preparing Data]]
 - **(e)** Describe a framework for preprocessing the data. → [[systems-simulation/30-collecting-and-preparing-data|30 — Collecting and Preparing Data]]
+
+---
+
+## SSG 418, 2023/24 paper
+
+### Q1: congestion in a capital city
+
+- **(a)** The government wants to cut traffic congestion in the capital with a bypass, a congestion tax or better public transport. Why can't it simply experiment on the real roads? → [[systems-simulation/02-when-to-simulate|02 — When to Simulate]]
+- **(b)** Outline the steps of a simulation study for this problem. → [[systems-simulation/07-the-simulation-study-1|07 — The Simulation Study 1: The Twelve Steps]]
+- **(c)** What data would the model need? → [[systems-simulation/30-collecting-and-preparing-data|30 — Collecting and Preparing Data]]
+
+### Q2: a network upgrade
+
+- A company plans to replace the switches in its network. Explain how you would use simulation to judge the upgrade: what kind of model, which outputs to measure, and what makes it hard. → [[systems-simulation/10-queueing-systems-1|10 — Queueing Systems 1: Configurations and Characteristics]], [[systems-simulation/12-measuring-a-queue-1|12 — Measuring a Queue 1: The Performance Measures]] and [[systems-simulation/34-output-analysis|34 — Output Analysis]]
+
+### Q3: a robotic assembly line
+
+- Parts arrive at station A, robots carry them to assembly at B and to a quality check at C, and failed parts go back for rework. Explain why this is a system, draw its flow, and name its entities, attributes, activities, resources and queues. → [[systems-simulation/03-systems-and-their-components|03 — Systems and Their Components]] and [[systems-simulation/09-discrete-event-simulation|09 — Discrete-Event Simulation]]
+
+### Q4: the student population of a university
+
+- Draw a causal loop diagram for a university's student population, with admissions, graduations and crowding, and turn it into a stock-and-flow model. → [[systems-simulation/06a-system-dynamics-and-causal-loops|06a — System Dynamics: Stocks, Flows and Causal Loops]]
+
+  <details><summary>Check</summary>
+
+  Admissions → students (+), students → crowding (+), crowding → admissions (−): balancing. Students → graduations (+), graduations → students (−): balancing. Stock: students; inflow: admissions; outflows: graduations ($S$ over the average stay) and dropouts. $dS/dt = \text{admissions} - \text{graduations} - \text{dropouts}$.
+
+  </details>
+
+### Q5: a drill in GPSS/H
+
+- Castings arrive at a drill every $10 \pm 2.5$ minutes and take $13.5 \pm 3.0$ minutes to drill. Write the GPSS/H model, then discuss the report the paper gives (utilisation 0.991, the queue still growing at the end of the run) and recommend a fix. → [[systems-simulation/24-gpss-2|24 — GPSS/H 2: Two Complete Models]]
+
+  <details><summary>Check</summary>
+
+  `GENERATE 10,2.5` / `QUEUE` / `SEIZE DRILL` / `DEPART` / `ADVANCE 13.5,3.0` / `RELEASE DRILL` / `TERMINATE 1`. The traffic intensity is $13.5/10 = 1.35 > 1$, so the queue grows without limit. A second drill gives $1.35/2 = 0.675$ per drill; a drill faster than 10 minutes a casting also works.
+
+  </details>
+
+---
+
+## SSG 418, 2021/22 paper
+
+Only some of this paper's numbering was kept.
+
+### Q3: a pendulum on a moving support
+
+- Derive the equation of motion of a pendulum whose support moves sideways, and linearise it for small swings. → [[systems-simulation/05a-models-of-technical-systems|05a — Models of Technical Systems: Second-Order Circuits and the Moving Pendulum]]
+
+  <details><summary>Check</summary>
+
+  $l\ddot\theta + g\sin\theta = -\ddot u\cos\theta$. For small $\theta$, with $\theta \approx (y - u)/l$: $\ddot y = \dfrac{g}{l}(u - y)$.
+
+  </details>
+
+### Q4: an RLC circuit
+
+- A source $V_a$ feeds a resistor $R$ in series with an inductor $L$ and a capacitor $C$ in parallel. Derive the model for the inductor current. → [[systems-simulation/05a-models-of-technical-systems|05a]]
+
+  <details><summary>Check</summary>
+
+  $V_a = Ri + v$, $i = C\dot v + i_L$ and $v = L\dot i_L$ give $RLC\,\ddot i_L + L\,\dot i_L + R\,i_L = V_a$.
+
+  </details>
+
+### Q5 (c): a TV repair shop in GPSS/H
+
+- One repairman handles three kinds of job: overhauls arriving every $40 \pm 8$ hours ($10 \pm 1$ hours each, lowest priority), customer sets every $5 \pm 1$ hours ($120 \pm 30$ minutes, above overhauls), and on-the-spot repairs every $90 \pm 10$ minutes ($15 \pm 5$ minutes) that take the repairman at once. Write the GPSS/H model. → [[systems-simulation/23-gpss-1|23 — GPSS/H 1: Transactions, Resources and Blocks]] and [[systems-simulation/24-gpss-2|24]]
+
+  <details><summary>Check</summary>
+
+  Three GENERATE segments with PRIORITY values; each does QUEUE, SEIZE (PREEMPT for on-the-spot jobs), DEPART, ADVANCE, RELEASE (RETURN after PREEMPT), TERMINATE. A timer segment (GENERATE the run length, TERMINATE 1) and START 1 end the run.
+
+  </details>
+
+### Short questions (numbering not kept)
+
+- Define a model and a simulation, and compare experimenting on the real system with simulating it. → [[systems-simulation/01-what-simulation-is|01 — What Simulation Is]] and [[systems-simulation/02-when-to-simulate|02]]
+- Draw the ways to study a system (the real system or a model; physical or mathematical; analytical or simulation). → [[systems-simulation/04-modelling-1|04 — Modelling 1: Why We Model and How Purpose Shapes the Model]]
+- State the two principles for building mathematical models, and the procedure for a good one. → [[systems-simulation/05-modelling-2|05 — Modelling 2: Mathematical Models From First Principles]]
+- For an inventory, a production line and a bank, give the entities, attributes, activities, events and state variables. → [[systems-simulation/03-systems-and-their-components|03 — Systems and Their Components]]
+- Say whether each is discrete or continuous: dropping bombs on a target, tossing a coin, water from a tap, light from a bulb. → [[systems-simulation/03-systems-and-their-components|03]]
 
 ---
 

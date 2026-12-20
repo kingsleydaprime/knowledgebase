@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 330" width="580" height="330" role="img">
+<title>Worked example 2: Euler steps of one year take the student stock from 8000 to 8500, 8875 and 9156; the exact curve rises more slowly towards the equilibrium of 10000</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="25.0" x2="90.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="90.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="163.3" y1="25.0" x2="163.3" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="163.3" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="236.7" y1="25.0" x2="236.7" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="236.7" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="310.0" y1="25.0" x2="310.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="310.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="383.3" y1="25.0" x2="383.3" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="383.3" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="456.7" y1="25.0" x2="456.7" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="456.7" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="530.0" y1="25.0" x2="530.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="530.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="90.0" y1="265.0" x2="530.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="269.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7500</text>
+<line x1="90.0" y1="225.0" x2="530.0" y2="225.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="229.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8000</text>
+<line x1="90.0" y1="185.0" x2="530.0" y2="185.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="189.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8500</text>
+<line x1="90.0" y1="145.0" x2="530.0" y2="145.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="149.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9000</text>
+<line x1="90.0" y1="105.0" x2="530.0" y2="105.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="109.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9500</text>
+<line x1="90.0" y1="65.0" x2="530.0" y2="65.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="69.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10000</text>
+<line x1="90.0" y1="25.0" x2="530.0" y2="25.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="29.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10500</text>
+<line x1="90.0" y1="265.0" x2="530.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="25.0" x2="90.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="310.0" y="301.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">years</text>
+<text x="44.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 44.0 145.0)">students</text>
+<path d="M 90.0 225.0 L 93.7 221.0 L 97.3 217.2 L 101.0 213.4 L 104.7 209.8 L 108.3 206.2 L 112.0 202.7 L 115.7 199.3 L 119.3 196.0 L 123.0 192.8 L 126.7 189.6 L 130.3 186.5 L 134.0 183.5 L 137.7 180.6 L 141.3 177.8 L 145.0 175.0 L 148.7 172.3 L 152.3 169.6 L 156.0 167.0 L 159.7 164.5 L 163.3 162.0 L 167.0 159.6 L 170.7 157.3 L 174.3 155.0 L 178.0 152.8 L 181.7 150.6 L 185.3 148.5 L 189.0 146.5 L 192.7 144.5 L 196.3 142.5 L 200.0 140.6 L 203.7 138.7 L 207.3 136.9 L 211.0 135.1 L 214.7 133.4 L 218.3 131.7 L 222.0 130.1 L 225.7 128.4 L 229.3 126.9 L 233.0 125.4 L 236.7 123.9 L 240.3 122.4 L 244.0 121.0 L 247.7 119.6 L 251.3 118.3 L 255.0 116.9 L 258.7 115.7 L 262.3 114.4 L 266.0 113.2 L 269.7 112.0 L 273.3 110.8 L 277.0 109.7 L 280.7 108.6 L 284.3 107.5 L 288.0 106.5 L 291.7 105.5 L 295.3 104.5 L 299.0 103.5 L 302.7 102.5 L 306.3 101.6 L 310.0 100.7 L 313.7 99.8 L 317.3 99.0 L 321.0 98.1 L 324.7 97.3 L 328.3 96.5 L 332.0 95.7 L 335.7 95.0 L 339.3 94.2 L 343.0 93.5 L 346.7 92.8 L 350.3 92.1 L 354.0 91.4 L 357.7 90.8 L 361.3 90.2 L 365.0 89.5 L 368.7 88.9 L 372.3 88.3 L 376.0 87.8 L 379.7 87.2 L 383.3 86.7 L 387.0 86.1 L 390.7 85.6 L 394.3 85.1 L 398.0 84.6 L 401.7 84.1 L 405.3 83.6 L 409.0 83.2 L 412.7 82.7 L 416.3 82.3 L 420.0 81.9 L 423.7 81.4 L 427.3 81.0 L 431.0 80.6 L 434.7 80.3 L 438.3 79.9 L 442.0 79.5 L 445.7 79.2 L 449.3 78.8 L 453.0 78.5 L 456.7 78.1 L 460.3 77.8 L 464.0 77.5 L 467.7 77.2 L 471.3 76.9 L 475.0 76.6 L 478.7 76.3 L 482.3 76.0 L 486.0 75.8 L 489.7 75.5 L 493.3 75.2 L 497.0 75.0 L 500.7 74.7 L 504.3 74.5 L 508.0 74.3 L 511.7 74.0 L 515.3 73.8 L 519.0 73.6 L 522.7 73.4 L 526.3 73.2 L 530.0 73.0" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+<path d="M 90.0 65.0 L 530.0 65.0" stroke="#f59e0b" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<text x="526.3" y="58.6" font-size="11" fill="#b45309" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">equilibrium 10000</text>
+<path d="M 90.0 225.0 L 126.7 185.0 L 163.3 155.0 L 200.0 132.5" stroke="#059669" stroke-width="2" fill="none"/>
+<circle cx="90.0" cy="225.0" r="4.5" fill="#059669" stroke="#ffffff"/>
+<circle cx="126.7" cy="185.0" r="4.5" fill="#059669" stroke="#ffffff"/>
+<circle cx="163.3" cy="155.0" r="4.5" fill="#059669" stroke="#ffffff"/>
+<circle cx="200.0" cy="132.5" r="4.5" fill="#059669" stroke="#ffffff"/>
+<text x="207.3" y="130.6" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Euler: 9156</text>
+<text x="207.3" y="150.6" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">exact: 9055</text>
+</svg>
