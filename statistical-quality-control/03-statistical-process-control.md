@@ -4,7 +4,7 @@ id: 3c7f7ce4-42f8-45d2-88e0-8e80406ffdf6
 
 # Statistical Process Control
 
-A control chart is a test of a hypothesis, repeated every time a sample is taken: "the process is still running as it should". This lesson builds the Shewhart control chart from that idea, explains why its limits sit at three standard deviations, and measures how often it raises false alarms and how fast it catches real changes.
+**Statistical process control (SPC) is watching a running process with control charts, which flag the moment its output stops looking like the work of common causes alone.**
 
 ## Before you start
 <!-- bite: 085b3096-9295-4d5b-be1a-b3b04d4ab91e -->
@@ -21,13 +21,20 @@ After this lesson you will be able to:
 ## What a control chart is
 <!-- bite: 7fff063f-4460-4174-825e-cbe13d2c2d9d -->
 
-A **control chart** is a time-ordered plot of a sample statistic (a mean, a range, a fraction defective) with:
+Lesson 02 split variation into common and special causes. How do you tell, sample by sample, which one you are seeing? With a control chart: a test of the hypothesis "the process is still running as it should", repeated every time a sample is taken. A **control chart** is a time-ordered plot of a sample statistic (a mean, a range, a fraction defective) with:
 
 1. a **centre line (CL)** at the statistic's in-control mean;
 2. an **upper control limit (UCL)** and a **lower control limit (LCL)**;
 3. sometimes **warning limits** at two standard deviations.
 
 A point outside the limits, or a non-random pattern inside them (lesson 03a), signals a special cause. The chart is the detector in the **SPC loop**: process → measure the output → plot → signal → find the root cause → correct → check that the fix worked.
+
+## Think of it like this
+<!-- bite: 135a1de0-f57a-454d-8841-a96e192e8f15 -->
+
+Think of a smoke alarm in a kitchen. Cooking always makes a little smoke, and a good alarm ignores it; a fire makes far more, and the alarm must sound. Set it too sensitive and it shrieks every time you fry plantain, until someone pulls the battery out. Set it too dull and it misses the fire. A control chart's limits are that sensitivity setting.
+
+Where it stops matching: a smoke alarm watches all the time, but a control chart looks at a sample now and then, so a change can slip by between samples.
 
 ## Variables and attributes charts
 <!-- bite: a2712a16-0310-4f50-a28d-1394fcaa6403 -->

@@ -4,7 +4,7 @@ id: c35f898c-3079-4cb7-91e3-fb160dd5c3eb
 
 # Quality Management Systems
 
-Statistical tools fix problems one at a time; a quality management system makes improvement the way a whole organisation works. This lesson covers the ideas exams ask for most: the three quality-management processes, Deming's 14 points and seven deadly diseases, total quality management and why it often fails, ISO 9001, and the Baldrige criteria.
+**A quality management system makes quality part of how a whole organisation works, through quality planning, assurance and control, management principles such as Deming's, and standards such as ISO 9001.**
 
 ## Before you start
 <!-- bite: 061b790b-8649-4bff-a0b6-b48ee551b7a3 -->
@@ -18,14 +18,21 @@ After this lesson you will be able to:
 3. define TQM and explain why TQM programmes fail;
 4. outline ISO 9001 (principles, clauses, documents, benefits) and the Baldrige criteria.
 
-## The three quality-management processes
+## What a quality management system does
 <!-- bite: eaa5d8c7-d3ea-4e5a-b246-2a7f7cc5fab1 -->
 
-Project management practice (the PMBOK guide) splits quality work into three processes:
+Statistical tools fix problems one at a time. How does a whole organisation make improvement its normal way of working? Project management practice (the PMBOK guide) starts by splitting quality work into three processes:
 
 1. **Quality planning:** deciding which standards apply and how to meet them. *Inputs:* the quality policy, scope, product description, standards. *Tools:* cost–benefit analysis, benchmarking, flowcharting, design of experiments, cost of quality. *Outputs:* the quality management plan, operational definitions, checklists.
 2. **Quality assurance:** auditing that the plan is followed and is working. *Output:* quality improvement.
 3. **Quality control:** checking results against the standards with control charts, Pareto charts, sampling, inspection and trend analysis. *Outputs:* acceptance decisions, rework, completed checklists, process adjustments.
+
+## Think of it like this
+<!-- bite: 04a25c15-aeb0-4ae2-8d7c-dd6e9d6a466c -->
+
+Think of a football club. Good players, like the statistical tools, win matches, but a club wins seasons only with a manager, a training routine, a youth system and a way of playing that everyone follows. A quality management system is the club, not the players.
+
+Where it stops matching: a club can buy new players, but an organisation's quality culture cannot be bought; it is built over years.
 
 ## Deming's 14 points
 <!-- bite: 38a663e8-fdfd-4987-8030-dc16ca555302 -->
@@ -79,7 +86,7 @@ Many TQM programmes **failed** because of:
 ## ISO 9001 clauses
 <!-- bite: e7be68a0-f93e-47a0-98ad-904c3e852c01 -->
 
-The clauses examined (2000 to 2008 editions):
+The clauses of the 2000 and 2008 editions:
 
 1. scope;
 2. normative references;

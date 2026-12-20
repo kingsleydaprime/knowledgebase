@@ -4,7 +4,7 @@ id: 9c2153ab-5a81-4502-a48b-8770b0dc8e4e
 
 # What Statistical Quality Control Is
 
-No two parts from a machine are exactly alike. Statistical quality control (SQC) is how engineers decide, from samples and not from checking every part, whether a process is behaving normally and whether its output meets the customer's needs. This lesson sets out what quality means, what SQC is for, and the one distinction the whole course rests on: specification limits against control limits.
+**Statistical quality control (SQC) is the set of statistical methods engineers use to decide, from samples rather than by checking every part, whether a process is running normally and whether its output meets the customer's needs.**
 
 ## Before you start
 <!-- bite: 899529bb-8f4f-492d-aca9-7713fc9e02ac -->
@@ -21,11 +21,18 @@ After this lesson you will be able to:
 ## What quality means
 <!-- bite: 5e58b90c-0631-47ab-bb6f-4979e22444ba -->
 
-Quality has several definitions, and exams ask for them:
+No two parts from a machine are exactly alike. So when is a part good enough? That depends on what quality means, and it has several definitions:
 
 1. **Conformance to specifications** (Philip Crosby): the product meets its design.
 2. **Fitness for use** (Joseph Juran): the product does what the user needs.
 3. Later, customer-centred definitions: satisfying, then delighting, the customer.
+
+## Think of it like this
+<!-- bite: 6a8a5e77-6a6b-4bdf-b2c3-7fbd7fcccab6 -->
+
+Think of a woman frying puff-puff at a roadside stall. No two balls come out exactly the same size, and she does not weigh every one. She glances at a few from each batch: if they are all about the usual size she carries on; if several come out flat, she checks the oil or the batter. That glance at a few, and the decision it leads to, is statistical quality control.
+
+Where it stops matching: her judgement is by eye. SQC replaces the glance with measured samples and calculated limits, so two people looking at the same data reach the same decision.
 
 ## Three meanings of quality
 <!-- bite: 4a2f7d90-2ec5-4114-b5ad-49a57a4a2224 -->

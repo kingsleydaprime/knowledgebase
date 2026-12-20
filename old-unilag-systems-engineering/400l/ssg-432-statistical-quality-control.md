@@ -24,7 +24,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statistical-quality-control/01-what-statistical-quality-control-is#Specification limits and control limits|Specification limits and control limits]]
    - [[statistical-quality-control/01-what-statistical-quality-control-is#A short history|A short history]]
 2. **[[statistical-quality-control/02-modelling-process-quality|Modelling process quality]]**
-   - [[statistical-quality-control/02-modelling-process-quality#Common and special causes|Common and special causes]]
+   - [[statistical-quality-control/02-modelling-process-quality#What process variation is|What process variation is]]
    - [[statistical-quality-control/02-modelling-process-quality#The normal model and the fraction out of specification|The normal model and the fraction out of specification]]
    - [[statistical-quality-control/02-modelling-process-quality#Worked example 1: a centred filling process|Worked examples]] (2): start at the first and work through all 2
    - [[statistical-quality-control/02-modelling-process-quality#The binomial model for defectives|The binomial model for defectives]]
@@ -43,20 +43,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statistical-quality-control/03-statistical-process-control#Rational subgroups, Phase I and Phase II|Rational subgroups, Phase I and Phase II]]
    - [[statistical-quality-control/03-statistical-process-control#Your turn: a two-sigma shift|Your turn: a two-sigma shift]]
 4. **[[statistical-quality-control/03a-patterns-and-run-tests|Patterns and run rules]]**
-   - [[statistical-quality-control/03a-patterns-and-run-tests#Why points inside the limits are not enough|Why points inside the limits are not enough]]
+   - [[statistical-quality-control/03a-patterns-and-run-tests#What run rules are for|What run rules are for]]
    - [[statistical-quality-control/03a-patterns-and-run-tests#The patterns|The patterns]]
    - [[statistical-quality-control/03a-patterns-and-run-tests#The run rules|The run rules]]
    - [[statistical-quality-control/03a-patterns-and-run-tests#Worked example 1: the median run test|Worked examples]] (4): start at the first and work through all 4
    - [[statistical-quality-control/03a-patterns-and-run-tests#Your turn: too few ups and downs|Your turn: too few ups and downs]]
 5. **[[statistical-quality-control/04-control-charts-1|Control charts]]**
-   - [[statistical-quality-control/04-control-charts-1#The x-bar and R charts|The x-bar and R charts]]
+   - [[statistical-quality-control/04-control-charts-1#What the x-bar and R charts are|What the x-bar and R charts are]]
    - [[statistical-quality-control/04-control-charts-1#The chart factors|The chart factors]]
    - [[statistical-quality-control/04-control-charts-1#Where A2 comes from|Where A2 comes from]]
    - [[statistical-quality-control/04-control-charts-1#Worked example 1: bag weights|Worked examples]] (2): start at the first and work through all 2
    - [[statistical-quality-control/04-control-charts-1#Individuals and moving range charts|Individuals and moving range charts]]
    - [[statistical-quality-control/04-control-charts-1#Worked example 3: delivery times|Worked examples]] (2): start at the first and work through all 2
    - [[statistical-quality-control/04-control-charts-1#Your turn: limits from summaries|Your turn: limits from summaries]]
-   - [[statistical-quality-control/05-control-charts-2#Defects, defectives and the four charts|Defects, defectives and the four charts]]
+   - [[statistical-quality-control/05-control-charts-2#What attributes charts are|What attributes charts are]]
    - [[statistical-quality-control/05-control-charts-2#Choosing an attributes chart|Choosing an attributes chart]]
    - [[statistical-quality-control/05-control-charts-2#Worked example 1: a p chart|Worked examples]] (5): start at the first and work through all 5
    - [[statistical-quality-control/05-control-charts-2#Assumptions and overdispersion|Assumptions and overdispersion]]
@@ -76,7 +76,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statistical-quality-control/07-acceptance-sampling#Advantages and limits|Advantages and limits]]
    - [[statistical-quality-control/07-acceptance-sampling#Your turn: zero-acceptance plan|Your turn: zero-acceptance plan]]
 8. **[[statistical-quality-control/08-process-improvement|Process improvement]]**
-   - [[statistical-quality-control/08-process-improvement#The seven QC tools|The seven QC tools]]
+   - [[statistical-quality-control/08-process-improvement#What process improvement uses|What process improvement uses]]
    - [[statistical-quality-control/08-process-improvement#More QC tools: causes, relations and flow|More QC tools: causes, relations and flow]]
    - [[statistical-quality-control/08-process-improvement#Worked example 1: a Pareto analysis|Worked example 1: a Pareto analysis]]
    - [[statistical-quality-control/08-process-improvement#The cost of quality|The cost of quality]]
@@ -87,7 +87,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statistical-quality-control/08-process-improvement#Worked example 3: claims processing time|Worked example 3: claims processing time]]
    - [[statistical-quality-control/08-process-improvement#Your turn: Little's law|Your turn: Little's law]]
 9. **[[statistical-quality-control/08a-quality-management-systems|Quality management]]**
-   - [[statistical-quality-control/08a-quality-management-systems#The three quality-management processes|The three quality-management processes]]
+   - [[statistical-quality-control/08a-quality-management-systems#What a quality management system does|What a quality management system does]]
    - [[statistical-quality-control/08a-quality-management-systems#Deming's 14 points|Deming's 14 points]]
    - [[statistical-quality-control/08a-quality-management-systems#Deming's seven deadly diseases|Deming's seven deadly diseases]]
    - [[statistical-quality-control/08a-quality-management-systems#Total quality management|Total quality management]]
@@ -96,7 +96,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statistical-quality-control/08a-quality-management-systems#ISO 9001: documents and benefits|ISO 9001: documents and benefits]]
    - [[statistical-quality-control/08a-quality-management-systems#The Baldrige criteria|The Baldrige criteria]]
 10. **[[statistical-quality-control/09-six-sigma|Six Sigma]]**
-   - [[statistical-quality-control/09-six-sigma#Where 3.4 per million comes from|Where 3.4 per million comes from]]
+   - [[statistical-quality-control/09-six-sigma#What Six Sigma is|What Six Sigma is]]
    - [[statistical-quality-control/09-six-sigma#Defect metrics|Defect metrics]]
    - [[statistical-quality-control/09-six-sigma#Worked example 1: DPMO and sigma level|Worked examples]] (2): start at the first and work through all 2
    - [[statistical-quality-control/09-six-sigma#Critical-to-quality characteristics|Critical-to-quality characteristics]]

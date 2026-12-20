@@ -25,7 +25,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statistical-quality-control/01-what-statistical-quality-control-is#Specification limits and control limits|Specification limits and control limits]]
    - [[statistical-quality-control/01-what-statistical-quality-control-is#A short history|A short history]]
 2. **[[statistical-quality-control/02-modelling-process-quality|Modelling process quality]]**
-   - [[statistical-quality-control/02-modelling-process-quality#Common and special causes|Common and special causes]]
+   - [[statistical-quality-control/02-modelling-process-quality#What process variation is|What process variation is]]
    - [[statistical-quality-control/02-modelling-process-quality#The normal model and the fraction out of specification|The normal model and the fraction out of specification]]
    - [[statistical-quality-control/02-modelling-process-quality#Worked example 1: a centred filling process|Worked examples]] (2): start at the first and work through all 2
    - [[statistical-quality-control/02-modelling-process-quality#The binomial model for defectives|The binomial model for defectives]]
@@ -44,7 +44,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statistical-quality-control/03-statistical-process-control#Rational subgroups, Phase I and Phase II|Rational subgroups, Phase I and Phase II]]
    - [[statistical-quality-control/03-statistical-process-control#Your turn: a two-sigma shift|Your turn: a two-sigma shift]]
 4. **[[statistical-quality-control/04-control-charts-1|Control charts]]**
-   - [[statistical-quality-control/04-control-charts-1#The x-bar and R charts|The x-bar and R charts]]
+   - [[statistical-quality-control/04-control-charts-1#What the x-bar and R charts are|What the x-bar and R charts are]]
    - [[statistical-quality-control/04-control-charts-1#The chart factors|The chart factors]]
    - [[statistical-quality-control/04-control-charts-1#Where A2 comes from|Where A2 comes from]]
    - [[statistical-quality-control/04-control-charts-1#Worked example 1: bag weights|Worked examples]] (2): start at the first and work through all 2
@@ -59,7 +59,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statistical-quality-control/06-process-capability#Your turn: Cp against Cpk|Your turn: Cp against Cpk]]
 6. **[[statistical-quality-control/10-multivariate-process-monitoring|Multivariate process monitoring and control]]**
 7. **[[statistical-quality-control/08-process-improvement|Designed experiments and process optimisation]]**
-   - [[statistical-quality-control/08-process-improvement#The seven QC tools|The seven QC tools]]
+   - [[statistical-quality-control/08-process-improvement#What process improvement uses|What process improvement uses]]
    - [[statistical-quality-control/08-process-improvement#More QC tools: causes, relations and flow|More QC tools: causes, relations and flow]]
    - [[statistical-quality-control/08-process-improvement#Worked example 1: a Pareto analysis|Worked example 1: a Pareto analysis]]
    - [[statistical-quality-control/08-process-improvement#The cost of quality|The cost of quality]]
@@ -70,7 +70,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statistical-quality-control/08-process-improvement#Worked example 3: claims processing time|Worked example 3: claims processing time]]
    - [[statistical-quality-control/08-process-improvement#Your turn: Little's law|Your turn: Little's law]]
 8. **[[statistical-quality-control/09-six-sigma|DMAIC]]**
-   - [[statistical-quality-control/09-six-sigma#Where 3.4 per million comes from|Where 3.4 per million comes from]]
+   - [[statistical-quality-control/09-six-sigma#What Six Sigma is|What Six Sigma is]]
    - [[statistical-quality-control/09-six-sigma#Defect metrics|Defect metrics]]
    - [[statistical-quality-control/09-six-sigma#Worked example 1: DPMO and sigma level|Worked examples]] (2): start at the first and work through all 2
    - [[statistical-quality-control/09-six-sigma#Critical-to-quality characteristics|Critical-to-quality characteristics]]

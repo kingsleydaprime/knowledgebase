@@ -4,7 +4,7 @@ id: 47c3b2c2-2ecc-4032-ae94-9c4827dd529e
 
 # Six Sigma
 
-Motorola set itself a target in 1987: no more than 3.4 defects per million opportunities. Six Sigma is the method built around that target: a way of measuring quality in defects per million, a five-phase project road map (DMAIC), a way to design new products right first time (DFSS), and a team structure of champions and belts. This lesson covers all four, with the calculations exams set.
+**Six Sigma is a method for reducing variation until a process makes no more than 3.4 defects per million opportunities, run through the DMAIC road map by a team of trained belts.**
 
 ## Before you start
 <!-- bite: 839cdfbd-e7df-4a94-8cf3-201d96073a71 -->
@@ -18,10 +18,19 @@ After this lesson you will be able to:
 3. describe CTQs, DMAIC with its tools, and DFSS, and compare them;
 4. allocate tolerances, use the Taguchi loss function, and describe the Six Sigma organisation.
 
-## Where 3.4 per million comes from
+## What Six Sigma is
 <!-- bite: bf311d26-ac33-4dd5-9adc-8e4be4ebd30f -->
 
+Motorola set itself a target in 1987: no more than 3.4 defects per million opportunities. Where does that odd number come from?
+
 A **Six Sigma** process has its specification limits **six standard deviations** from the target, so $C_p = 2$. Experience shows that a process mean drifts by up to about **1.5$\sigma$** over the long term. Even after that drift, the nearer limit is still $6 - 1.5 = 4.5\sigma$ away, and the tail beyond it is $1 - \Phi(4.5) = 0.0000034$: **3.4 defects per million opportunities (DPMO)**.
+
+## Think of it like this
+<!-- bite: 0f44e924-6c5b-4510-a623-76fc0f114dc7 -->
+
+Think of a danfo driver keeping to the middle of a lane. If the lane is much wider than the bus, a little wobble never touches the line, and even if the driver drifts towards one side over a long day, the bus still almost never crosses it. Six Sigma makes the lane (the specification) wide compared with the wobble (the spread), so that even after a drift the process almost never crosses a limit.
+
+Where it stops matching: a driver can see the line, but a process cannot, so its drift has to be caught with control charts.
 
 ## Seeing Six Sigma
 <!-- bite: 4203b600-abf2-45a3-912c-3c88bb872351 -->

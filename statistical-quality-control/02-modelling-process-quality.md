@@ -4,7 +4,7 @@ id: 61207652-1167-4411-ae7f-efaf8e03be86
 
 # Modelling Process Quality
 
-Every process varies, and the shape of that variation is what lets statistics predict its output. A filling machine's volumes follow a normal curve; the number of faulty items in a sample follows the binomial distribution; the number of scratches on a panel follows the Poisson distribution. This lesson shows how to use the three to answer one question: what fraction of the output will be bad?
+**Every process varies; modelling that variation with the normal, binomial and Poisson distributions lets you predict what fraction of the output will be bad.**
 
 ## Before you start
 <!-- bite: af939232-9532-4786-8d62-a2dd5fc9c6cc -->
@@ -17,13 +17,22 @@ After this lesson you will be able to:
 2. find the fraction of a normal process outside its specification;
 3. use the binomial distribution for defectives in a sample, and the Poisson distribution for defects on a unit.
 
-## Common and special causes
+## What process variation is
 <!-- bite: 7af596cc-4b53-44f0-bdc1-39cfdb43ce9d -->
+
+A filling machine never puts exactly 500 ml in every bottle. Where does that variation come from, and which of it can you remove? Variation has two kinds of cause.
 
 1. **Common causes** (also called chance or random causes) are the many small sources of variation that are always present: tiny differences in material, temperature, vibration. Together they form a **stable system of chance causes**, and the process is **in statistical control**: its output is predictable. Reducing them needs a change to the system itself, which is **management's** job.
 2. **Special causes** (also called assignable causes) are identifiable events: a worn tool, a bad batch of material, an untrained operator, a faulty fixture. They make the process unstable. They must be found and removed, which is the **operator's or engineer's** job.
 
 Variation also shows at three levels: **within a piece** (one shaft thicker at one end), **piece to piece**, and **time to time** (morning against afternoon).
+
+## Think of it like this
+<!-- bite: be11bf83-1376-488b-95da-eb3b635e4113 -->
+
+Think of your bus ride to work. Most days it takes 40 to 50 minutes: traffic lights, passengers boarding and the driver's pace all add small random amounts. That is common-cause variation, and no single fix removes it. One day it takes two hours because a tanker has broken down on the bridge. That is a special cause: one event you can name.
+
+Where it stops matching: you cannot clear the bridge yourself, but in a factory a special cause such as a worn tool can be found and removed.
 
 ## Seeing common and special causes
 <!-- bite: d24ba1d2-a8b1-47b6-a497-6c755623a807 -->

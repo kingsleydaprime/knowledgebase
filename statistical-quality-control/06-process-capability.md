@@ -4,7 +4,7 @@ id: b290064b-7e14-406a-9b5e-cdf78cadb630
 
 # Process Capability
 
-A control chart says whether a process is stable. It does not say whether the stable process is good enough. Process capability compares the natural spread of a stable process with the width of its specification, and condenses the answer into a few indices: Cp, Cpk, Cpm, Pp and Ppk.
+**Process capability is the ability of a stable process to make its output inside the specification limits, measured by indices such as Cp and Cpk.**
 
 ## Before you start
 <!-- bite: 09058d32-19a7-4d2c-b711-0aed16826fdf -->
@@ -21,9 +21,16 @@ After this lesson you will be able to:
 ## What process capability is
 <!-- bite: 479c469b-cb96-4c98-bf83-5e4015f2046f -->
 
-**Process capability** is the ability of a **stable** process to make output within its specification limits. A stable normal process puts almost all its output (99.73%) within $\mu \pm 3\sigma$, so $6\sigma$ is called its **natural tolerance**.
+A control chart says whether a process is stable. Is a stable process therefore good enough? Not always: it can be steady and still too wide for its specification. A stable normal process puts almost all its output (99.73%) within $\mu \pm 3\sigma$, so $6\sigma$ is called its **natural tolerance**.
 
 Capability only makes sense for a process in statistical control: if it is not stable, its future spread cannot be predicted. So check the control charts first, then capability.
+
+## Think of it like this
+<!-- bite: 9a0c803d-0cb9-4f4a-acc0-e216c053a501 -->
+
+Think of parking a car in a garage. The doorway is the specification; the car's width plus your wobble on the way in is the process spread. A small car driven steadily fits easily: capable. A wide car fits only if you drive dead centre: its Cp is fine, but its Cpk depends on centring. A lorry never fits, however well you steer: Cp below 1.
+
+Where it stops matching: a car's width is fixed, but a process's spread can be reduced with better machines and methods.
 
 ## Cp and Cpk
 <!-- bite: 34536d18-3fbd-40b3-9162-03ba221d3357 -->

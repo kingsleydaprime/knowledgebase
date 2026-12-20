@@ -4,7 +4,7 @@ id: e58f3a66-74ba-45f2-95d8-04e729ff2bd6
 
 # Process Improvement
 
-Control charts tell you that something is wrong; they do not tell you what. Process improvement is the toolkit for finding the cause and removing it: Ishikawa's seven basic tools, the cost of quality, the plan–do–check–act cycle, mistake-proofing and 5S, and Little's law for how long work waits.
+**Process improvement is the set of tools for finding the cause of a quality problem and removing it: Ishikawa's seven QC tools, the cost of quality, the PDCA cycle, mistake-proofing and 5S.**
 
 ## Before you start
 <!-- bite: 71a6bc67-64ae-484a-986f-c70dd9011e99 -->
@@ -18,14 +18,21 @@ After this lesson you will be able to:
 3. classify quality costs and show why prevention lowers the total;
 4. explain the PDCA cycle, poka-yoke and 5S, and use Little's law.
 
-## The seven QC tools
+## What process improvement uses
 <!-- bite: 4b24720f-e36a-41de-bd87-3bc4cc75f853 -->
 
-Kaoru Ishikawa's **seven basic tools** solve most quality problems:
+Control charts tell you that something is wrong; they do not tell you what. How do you find the cause? Start with Kaoru Ishikawa's **seven basic tools**, which solve most quality problems:
 
 1. **Check sheet:** a form for collecting data where it happens, such as tallies of defect types.
 2. **Histogram:** the shape and spread of a set of measurements. It ignores time order.
 3. **Pareto chart:** causes ranked by frequency, with a cumulative line. Usually a "vital few" causes give most of the problem (the 80/20 rule), so fix those first.
+## Think of it like this
+<!-- bite: e74981eb-d386-42e7-bd15-ae98b3d226d5 -->
+
+Think of a doctor with a patient who has a fever. The thermometer, like a control chart, says something is wrong but not what. The doctor asks questions, orders tests and rules causes out one by one until the real one is found, then treats it and checks that the fever has gone. The QC tools are the questions and tests; the PDCA cycle below is the treat-and-check loop.
+
+Where it stops matching: a doctor treats one patient, but a process fix changes the system, so every part made afterwards benefits.
+
 ## More QC tools: causes, relations and flow
 <!-- bite: 03987941-5cdc-4f66-88c8-d138c3b4e11b -->
 

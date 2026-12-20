@@ -4,12 +4,12 @@ id: a9a99d7e-6be7-4331-b46a-0dce157faef8
 
 # Patterns and Run Tests
 
-All the points on a chart can be inside the limits and the process still not be random. A steady climb, eight points in a row on one side, or points that jump up and down in turn all point to special causes. This lesson names the patterns, gives the run rules that turn them into signals, and shows the two run tests the course examines: the median test and the up-and-down test.
+**A process can have every point inside its control limits and still not be random; run rules and run tests catch the patterns, such as trends, runs and cycles, that point to special causes.**
 
 ## Before you start
 <!-- bite: 1a5527e2-394a-4e2c-9c88-2f7ea1235d6b -->
 
-You should have read [[statistical-quality-control/03-statistical-process-control|03 — Statistical Process Control]], including zones A, B and C.
+You should have read [[statistical-quality-control/03-statistical-process-control|03 — Statistical Process Control]].
 
 After this lesson you will be able to:
 
@@ -17,10 +17,19 @@ After this lesson you will be able to:
 2. apply the Western Electric run rules;
 3. carry out the median (above-and-below) run test and the up-and-down run test, and judge randomness with $z$.
 
-## Why points inside the limits are not enough
+## What run rules are for
 <!-- bite: f65739db-f605-4e75-8251-8c84f9c19d14 -->
 
-The limits test one point at a time. A random process also has a random **sequence**: about as many points above the centre line as below, no long runs, no steady trends. So "all points inside the limits" is **necessary but not sufficient** for control. Exams ask exactly this: if all the points on an R chart (or on combined charts) are inside the limits, can we say the process is random? No: the pattern must be checked as well, and both the $\bar x$ and R charts must be in control.
+Every point is inside the limits. Is the process then in control?
+
+The limits test one point at a time. A random process also has a random **sequence**: about as many points above the centre line as below, no long runs, no steady trends. So "all points inside the limits" is **necessary but not sufficient** for control. So if every point on an R chart is inside its limits, you still cannot call the process random: the pattern must be checked as well, and both the $\bar x$ and R charts must be in control.
+
+## Think of it like this
+<!-- bite: 406851a0-372b-4f25-b83b-8d4672d851ae -->
+
+Think of tossing a coin twenty times. Heads and tails each come up about ten times, but if the first ten were all heads and the last ten all tails, you would suspect the coin, or the person tossing it. The totals look fair; the order does not. Run tests check the order of the points on a chart the same way.
+
+Where it stops matching: a coin has no reason to drift, but a machine does (a tool wears, the room warms up), which is why trends are the commonest pattern on real charts.
 
 ## The patterns
 <!-- bite: c0d5ac8e-0857-41ac-9e71-2ba5415da4ee -->
@@ -39,6 +48,8 @@ The limits test one point at a time. A random process also has a random **sequen
 
 ## The run rules
 <!-- bite: 043e32d4-e386-4de4-84c8-4efb91643424 -->
+
+First split each side of the centre line into three bands, one standard error wide: **zone C** next to the centre line (within 1$\sigma$), **zone B** from 1$\sigma$ to 2$\sigma$, and **zone A** from 2$\sigma$ to 3$\sigma$, just inside the limit.
 
 The **Western Electric rules** signal a special cause when any of these happens:
 

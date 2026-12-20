@@ -4,7 +4,7 @@ id: 3c1ccc67-cae7-4880-9ae4-c5c961558fd1
 
 # Control Charts 1: Variables
 
-When the quality characteristic is a measurement (a weight, a diameter, a time), two charts watch the process together: one for its centre and one for its spread. This lesson builds the $\bar x$ and R charts from sample data, the $\bar x$ chart when $\sigma$ is known, the s chart, and the individuals and moving range charts for one reading at a time.
+**Variables control charts watch a measured quality characteristic with two charts together: the $\bar x$ chart for the centre of the process and the R (or s) chart for its spread.**
 
 ## Before you start
 <!-- bite: cfc69ff9-a17c-4129-93d1-a5d60496d8c9 -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. compute individuals (I) and moving range (MR) charts, and know when to use them;
 4. revise trial limits in Phase I.
 
-## The x-bar and R charts
+## What the x-bar and R charts are
 <!-- bite: a2c15c94-0a47-4ab5-8e7b-c0bcdc6690df -->
+
+When the quality characteristic is a measurement (a weight, a diameter, a time), what does a chart need to watch? Two things: where the process is centred, and how much it spreads.
 
 Take $m$ samples (subgroups) of $n$ items. For each, find the mean $\bar x$ and the range $R$ (largest minus smallest). Then $\bar{\bar x}$ is the mean of the means and $\bar R$ the mean of the ranges.
 
@@ -27,6 +29,13 @@ Take $m$ samples (subgroups) of $n$ items. For each, find the mean $\bar x$ and 
 |---|---|---|---|
 | $\bar x$ | $\bar{\bar x}$ | $\bar{\bar x} + A_2\bar R$ | $\bar{\bar x} - A_2\bar R$ |
 | R | $\bar R$ | $D_4\bar R$ | $D_3\bar R$ |
+
+## Think of it like this
+<!-- bite: 6a9c2bd9-b3d8-4c18-8279-d25546cedfa8 -->
+
+Think of a shooter at a target. Two things can go wrong: the shots can move away from the bullseye together (the centre shifts), or they can scatter wider around it (the spread grows). A coach watches both. The $\bar x$ chart watches where the group of shots lands; the R chart watches how wide the group is.
+
+Where it stops matching: a coach sees every shot, but the charts see only a sample of a few parts at a time.
 
 ## The chart factors
 <!-- bite: 345856be-c610-4318-99ca-3e12d24cfb78 -->

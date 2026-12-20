@@ -4,7 +4,7 @@ id: f0130e72-4ea4-43ba-85f1-8220f1a0a983
 
 # Acceptance Sampling
 
-A lorry delivers 1,000 bearings. Checking all of them is slow, and if the test destroys the bearing, impossible. Acceptance sampling inspects a random sample and accepts or rejects the whole lot on the result. This lesson shows how a sampling plan behaves, through its operating characteristic (OC) curve, its two risks and its average outgoing quality, and what it can and cannot do.
+**Acceptance sampling inspects a random sample from a lot and accepts or rejects the whole lot on the result.**
 
 ## Before you start
 <!-- bite: fa8ead6d-30c6-4cd7-b6ba-16041e1288cd -->
@@ -21,13 +21,20 @@ After this lesson you will be able to:
 ## What acceptance sampling is
 <!-- bite: ade052f9-e15b-48e3-889e-db8d253363a8 -->
 
-**Acceptance sampling** is inspecting a random sample from a lot and deciding, from the sample alone, whether to accept or reject the whole lot. A **single sampling plan** $(n, c)$ takes $n$ items from a lot of $N$ and accepts if the number of defectives $d \le c$, the **acceptance number**.
+A lorry delivers 1,000 bearings. Checking all of them is slow, and if the test destroys the bearing, impossible. How do you decide whether to take the delivery? With a **sampling plan**. A **single sampling plan** $(n, c)$ takes $n$ items from a lot of $N$ and accepts if the number of defectives $d \le c$, the **acceptance number**.
 
 Other plans:
 
 1. **Double sampling:** a second sample only when the first is inconclusive.
 2. **Multiple** (more stages) and **sequential** sampling (one item at a time until a decision is clear).
 3. **Standard tables:** MIL-STD-105E (now ISO 2859, ANSI Z1.4) give plans by lot size and AQL.
+
+## Think of it like this
+<!-- bite: c880d08b-0fde-4b2a-862d-be1c069a37fd -->
+
+Think of buying oranges by the basket at the market. You cannot taste every orange, so you try a few from the basket. If they are all sweet you buy it; if two or three are sour you walk on. Sometimes unlucky picks make you reject a good basket (the seller's loss), and sometimes lucky picks hide a bad one (your loss). Those are the producer's and the consumer's risks.
+
+Where it stops matching: at the market you choose which oranges to taste, but a sampling plan must pick them at random, or the sample stops telling the truth about the lot.
 
 ## The OC curve
 <!-- bite: b5eb35d1-484a-4832-ba02-a8a139efff42 -->

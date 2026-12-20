@@ -4,7 +4,7 @@ id: 18fc851f-6116-4c6a-be7d-69d302721ac1
 
 # Control Charts 2: Attributes
 
-Many quality checks give a count, not a measurement: a part passes or fails, a bill has an error or not, a panel has some number of scratches. Attributes charts watch those counts. This lesson builds the four of them: the p and np charts for defective units, and the c and u charts for defects.
+**Attributes control charts watch counts instead of measurements: the p and np charts for defective units, and the c and u charts for defects.**
 
 ## Before you start
 <!-- bite: f70ed9a6-6dfc-49f8-9574-457280c9bca5 -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. read the charts and handle a negative lower limit;
 4. state the assumptions behind them and what overdispersion does.
 
-## Defects, defectives and the four charts
+## What attributes charts are
 <!-- bite: 3b2a141a-9fef-41a5-8a07-3c460270ce92 -->
+
+Many checks give a count, not a measurement: a part passes or fails, a bill has an error or not, a panel has some number of scratches. How do you chart a count?
 
 A **defect** (nonconformity) is one flaw. A **defective** (nonconforming unit) is a unit that fails because of one or more defects. A panel with 3 scratches and a dent has 4 defects but is 1 defective.
 
@@ -31,6 +33,13 @@ A **defect** (nonconformity) is one flaw. A **defective** (nonconforming unit) i
 | u | defects per unit; units of varying size | Poisson | $\bar u$ | $\bar u \pm 3\sqrt{\bar u/n}$ |
 
 Here $\bar p$ = total defectives ÷ total inspected, and $\bar u$ = total defects ÷ total units. If a lower limit comes out negative, set it to **0**.
+
+## Think of it like this
+<!-- bite: cdf6ab79-2228-4352-9bff-d3f041fcb43e -->
+
+Think of marking exam scripts. You can count how many students failed (each script is a pass or a fail), or count the mistakes on each script (one script can have many). The first is a count of defectives, the second a count of defects, and each needs its own chart.
+
+Where it stops matching: scripts are all about the same size, but rolls of cloth and invoices are not, which is why the u chart divides by the size of each unit.
 
 ## Choosing an attributes chart
 <!-- bite: 177320c3-3ab8-43dd-a80c-c5a1c7cd5e4c -->
