@@ -353,6 +353,7 @@ Recap: cite every fact, idea, method, dataset and exact phrase that isn't yours 
 - [[research/02-reading-papers|Reading Papers]]: where your Zotero library started.
 - [[research/03-finding-a-problem-and-literature-review|Finding a Problem and the Literature Review]]: the sources you're citing.
 - [[research/15-paper-types-and-writing-styles|Paper Types and Writing Styles]]: the style sheet that names your citation style.
+- [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]: styles by discipline, plagiarism red flags and EndNote imports (GEG 411).
 
 ## About this lesson
 <!-- bite: 9d4fce93-727a-4d17-8e81-4a417ddc6880 -->

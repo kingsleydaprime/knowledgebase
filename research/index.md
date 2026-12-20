@@ -35,6 +35,7 @@ You meet research everywhere at university: a final-year project, a seminar pape
 14. [[research/14-figures-tables-and-presenting-data-2|14 — Figures, Tables and Presenting Data 2: Readable Figures, Drawn from Data]]: figures everyone can read, drawn from the data by a script, captions and Table 1 into the paper, and the honesty check.
 15. [[research/15-paper-types-and-writing-styles|15 — Paper Types and Writing Styles]]: empirical, systems, theory, hardware, survey and position papers, and how fields differ.
 16. [[research/16-citations-referencing-and-tools|16 — Citations, Referencing and Tools]]: citation styles, BibTeX and Zotero, LaTeX and Overleaf, avoiding plagiarism.
+    - [[research/16a-referencing-styles-plagiarism-and-endnote|16a — Referencing Styles, Plagiarism and EndNote]]: the two components, styles by discipline, plagiarism red flags and EndNote imports (GEG 411).
 17. [[research/17-authoring-tools|17 — Authoring Tools]]: word processors used properly: styles, numbered captions and cross-references, templates, tracked changes, and a PDF ready to submit.
 
 ## Part C: Getting it out
@@ -51,6 +52,7 @@ You meet research everywhere at university: a final-year project, a seminar pape
 23. [[research/23-technical-reports|23 — Technical Reports]]: answer first, recommendations people can act on, and a weighted decision matrix with a sensitivity check.
 24. [[research/24-siwes-and-internship-reports|24 — SIWES and Internship Reports]]: the logbook, chapters by theme, the organisation, recommendations and the seminar.
 25. [[research/25-project-and-final-year-reports|25 — Project and Final-Year Reports]]: the five chapters, aim and objectives, a page budget, the timeline, the supervisor and the defence.
+26. [[research/26-technical-proposals|26 — Technical Proposals]]: report against proposal, the questions to answer first, the thirteen sections, and persuading with ethos, logos and pathos.
 
 ## Test yourself
 
@@ -58,6 +60,7 @@ You meet research everywhere at university: a final-year project, a seminar pape
 - [[research/mock-exam-2|Mock Exam 2]]: a second 3-hour whole-subject paper in the same format, with new questions.
 - [[research/mock-exam-3|Mock Exam 3]]: a third 3-hour whole-subject paper in the same format, with new questions.
 - [[research/question-bank|Research and Paper Writing Question Bank]]: extra worked practice questions for every part, with fresh numbers. No timer, no points.
+- [[research/geg-411-question-bank|GEG 411 Question Bank]]: four GEG 411 Technical Communications past papers with model answers, each linked to its lesson.
 - **Checkpoint exams**: 1-hour papers after lessons 06, 13 and 19, each covering everything so far. Each sits in the lesson list above at its point: [[research/checkpoint-1|Checkpoint 1]], [[research/checkpoint-2|Checkpoint 2]] and [[research/checkpoint-3|Checkpoint 3]].
 
 ## How to actually learn this

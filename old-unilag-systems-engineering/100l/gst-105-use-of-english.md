@@ -78,6 +78,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
 9. **[[engineers-in-society/06-logic-and-arguments|Logical and critical thinking: syllogisms, inductive and deductive argument]]**
 10. **[[engineers-in-society/11-ethics-copyright-and-infringement|Ethics, copyright and infringement]]**
 11. **[[english-writing/25-pre-writing|Pre-writing: brainstorming and outlining]]**
+   - [[english-writing/25-pre-writing#The five steps|The five steps]]
+   - [[english-writing/25-pre-writing#Planning: three questions first|Planning: three questions first]]
+   - [[english-writing/25-pre-writing#Brainstorming|Brainstorming]]
+   - [[english-writing/25-pre-writing#Outlining|Outlining]]
+   - [[english-writing/25-pre-writing#Worked example: a memo on lab safety|Worked example: a memo on lab safety]]
+   - [[english-writing/25-pre-writing#Revising, editing and proofreading|Revising, editing and proofreading]]
+   - [[english-writing/25-pre-writing#Your turn: plan an email|Your turn: plan an email]]
 12. **[[english-writing/14-paragraphs|Paragraphing]]**
    - [[english-writing/14-paragraphs#What a paragraph is|What a paragraph is]]
    - [[english-writing/14-paragraphs#Where we stopped|Where we stopped]]
@@ -166,6 +173,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
 19. **[[english-writing/26-essays-and-note-making|Essays and note-making]]**
 20. **[[english-writing/30-ict-in-language-learning|ICT in modern language learning]]**
 21. **[[english-writing/29-public-speaking|The art of public speaking]]**
+   - [[english-writing/29-public-speaking#Prepare for the audience|Prepare for the audience]]
+   - [[english-writing/29-public-speaking#Structure|Structure]]
+   - [[english-writing/29-public-speaking#Slides and visual aids|Slides and visual aids]]
+   - [[english-writing/29-public-speaking#Delivery and non-verbal communication|Delivery and non-verbal communication]]
+   - [[english-writing/29-public-speaking#Handling questions|Handling questions]]
+   - [[english-writing/29-public-speaking#Worked example: ideas for a manager (2021/22)|Worked example: ideas for a manager (2021/22)]]
+   - [[english-writing/29-public-speaking#Your turn: a slide headline|Your turn: a slide headline]]
 
 ## About this page
 

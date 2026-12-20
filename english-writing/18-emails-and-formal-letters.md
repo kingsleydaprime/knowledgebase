@@ -280,6 +280,7 @@ Recap: a specific subject line; *Dear* + title + name; the purpose in the first 
 - [[english-writing/15-cutting-and-editing|Cutting and Editing]]: specific requests.
 - [[english-writing/11-capitals-numbers-and-abbreviations|Capitals, Numbers and Abbreviations]]: titles, dates and money in emails.
 - [[research/24-siwes-and-internship-reports|SIWES and Internship Reports]]: where many of your formal emails will lead.
+- [[english-writing/18a-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]]: writing inside a workplace.
 
 ## About this lesson
 <!-- bite: f7fd2d23-2cba-416c-b6b0-131fa75bb00d -->

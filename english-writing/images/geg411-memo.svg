@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+<title>A memo laid out: organisation name, MEMO, the To, From, Date and Subject block, a rule, then a short body</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="120.0" y="20.0" width="470.0" height="360.0" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" fill-opacity="1"/>
+<text x="360.0" y="48.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ABC AND SONS LTD</text>
+<text x="360.0" y="70.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">INTERNAL MEMO</text>
+<text x="170.0" y="102.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">To:</text>
+<text x="250.0" y="102.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">All staff</text>
+<text x="170.0" y="124.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">From:</text>
+<text x="250.0" y="124.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Head of Human Resources</text>
+<text x="170.0" y="146.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Date:</text>
+<text x="250.0" y="146.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">15 September 2023</text>
+<text x="170.0" y="168.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Subject:</text>
+<text x="250.0" y="168.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">New dress code from 1 October</text>
+<line x1="140.0" y1="186.0" x2="570.0" y2="186.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="140.0" y="210.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">From 1 October, staff may wear smart casual clothes from Monday to</text>
+<text x="140.0" y="230.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Thursday. Friday remains casual. Jeans are allowed if they are clean and</text>
+<text x="140.0" y="250.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">not torn. Shorts, slippers and sportswear are not allowed in the office</text>
+<text x="140.0" y="270.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">or on site. Client meetings and site visits still need full business</text>
+<text x="140.0" y="290.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">dress and safety boots. The aim is to keep a professional image while</text>
+<text x="140.0" y="310.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">letting staff work in comfort. Please speak to your line manager if you</text>
+<text x="140.0" y="330.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">are unsure what to wear.</text>
+<text x="600.0" y="120.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">heading block</text>
+<line x1="575.0" y1="116.0" x2="596.0" y2="116.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="600.0" y="200.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">no greeting</text>
+<line x1="575.0" y1="196.0" x2="596.0" y2="196.0" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="600.0" y="255.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">one topic, short</text>
+<line x1="575.0" y1="251.0" x2="596.0" y2="251.0" stroke="#059669" stroke-width="1.5"/>
+</svg>

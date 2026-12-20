@@ -314,6 +314,7 @@ Recap: write for the decision. Executive summary with the answer, then numbered 
 - [[research/08-analyzing-and-interpreting-results-1|Analysing and Interpreting Results 1]]: the results being translated here.
 - [[engineering-economics/index|Engineering Economics]]: comparing options by cost over time.
 - [[engineering-design-and-prototyping/index|Engineering Design and Prototyping]]: decision matrices in design.
+- [[research/26-technical-proposals|Technical Proposals]]: the persuasive document that comes before the work.
 
 ## About this lesson
 <!-- bite: c240b5fe-066a-483b-8c7c-26677b53dc3a -->

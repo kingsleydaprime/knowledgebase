@@ -1154,3 +1154,10 @@ PAPERS.update({
   "SSG 439": [("2025/26 paper", PPB + "2025/26 paper"), ("2024/25 paper", PPB + "2024/25 paper"),
               ("2023/24 paper", PPB + "2023/24 paper"), ("Class test", PPB + "Class test")],
 })
+
+
+TCB = "research/geg-411-question-bank#"
+PAPERS.update({
+  "GEG 411": [("2025/26 paper", TCB + "2025/26 paper"), ("2024/25 paper", TCB + "2024/25 paper"),
+              ("2023/24 paper", TCB + "2023/24 paper"), ("2021/22 paper", TCB + "2021/22 paper")],
+})

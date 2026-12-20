@@ -66,6 +66,7 @@ Start at lesson 01 and read in order: each lesson uses only what came before. Pa
 16. [[english-writing/16-reading-for-meaning|16 — Reading for Meaning]]: the main idea, fact and opinion, what's implied, and the writer's tone.
 17. [[english-writing/17-summaries|17 — Summaries]]: shortening a passage to its main points, in your own words.
 18. [[english-writing/18-emails-and-formal-letters|18 — Emails and Formal Letters]]: writing to a lecturer, an office or an employer, and getting a reply.
+    - [[english-writing/18a-memos-netiquette-agendas-and-minutes|18a — Memos, Netiquette, Agendas and Minutes]]: writing inside a workplace: request emails, memos, netiquette, agendas and minutes (GEG 411).
 19. [[english-writing/19-editing-a-whole-piece|19 — Editing a Whole Piece]]: seven passes from big to small, and Ada's article finished.
 20. [[english-writing/20-your-finished-piece|20 — Your Finished Piece]]: polishing your own piece, reading your error log, and sharing it.
 
@@ -75,11 +76,12 @@ Start at lesson 01 and read in order: each lesson uses only what came before. Pa
 22. [[english-writing/22-word-formation|22 — Word Formation]]: how English builds words from roots, prefixes and suffixes. *Coming soon.*
 23. [[english-writing/23-modality|23 — Modality]]: can, may, must and the other modal verbs, and what they signal. *Coming soon.*
 24. [[english-writing/24-figures-of-speech|24 — Figures of Speech]]: metaphor, simile, irony and the other figures, and when to use them. *Coming soon.*
-25. [[english-writing/25-pre-writing|25 — Pre-Writing]]: brainstorming and outlining before you write. *Coming soon.*
+25. [[english-writing/25-pre-writing|25 — Pre-Writing and the Writing Process]]: purpose, reader and key message, brainstorming, outlining, and the five steps from planning to proofreading.
 26. [[english-writing/26-essays-and-note-making|26 — Essays and Note-Making]]: structuring an essay, and making notes from what you read and hear. *Coming soon.*
-27. [[english-writing/27-types-and-goals-of-communication|27 — Types and Goals of Communication]]: the kinds of communication and what each one is for. *Coming soon.*
+27. [[english-writing/27-types-and-goals-of-communication|27 — Types and Goals of Communication]]: the six components of the communication process, the kinds and purposes of communication, and choosing a channel.
 28. [[english-writing/28-interpersonal-communication|28 — Interpersonal Communication]]: talking well one-to-one and in small groups. *Coming soon.*
-29. [[english-writing/29-public-speaking|29 — Public Speaking]]: preparing and giving a talk. *Coming soon.*
+29. [[english-writing/29-public-speaking|29 — Public Speaking]]: preparing for the audience, structure, slides, delivery and body language, and handling questions.
+    - [[english-writing/29a-crisis-and-public-communication|29a — Crisis and Public Communication]]: principles, stakeholders, misinformation, press releases, recalls and rewriting a weak public post (GEG 411).
 30. [[english-writing/30-ict-in-language-learning|30 — ICT in Language Learning]]: digital tools for learning and improving a language. *Coming soon.*
 
 

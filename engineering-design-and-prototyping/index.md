@@ -86,6 +86,7 @@ If you're revising for the SSG 532 exam, the [[engineering-design-and-prototypin
 34. [[engineering-design-and-prototyping/34-manufacturing-processes|34 — Manufacturing Processes]]: moulding, casting, forging, extrusion and sheet metal, and when a mould pays for itself.
 35. [[engineering-design-and-prototyping/35-professional-practice|35 — Professional Practice]]: an engineer's duties, protecting ideas, running the project and keeping records.
 36. [[engineering-design-and-prototyping/36-technical-communication|36 — Technical Communication]]: reports, figures and presentations that the right reader can act on.
+    - [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|36a — Technical Communication and Audience Analysis]]: definitions, characteristics, document types, ethics, and writing for experts, technicians, executives and laypersons (GEG 411).
 
 ### Part 10: The whole process on one problem
 

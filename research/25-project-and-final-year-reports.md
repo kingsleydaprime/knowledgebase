@@ -309,6 +309,7 @@ Recap: five chapters: introduction (with a problem statement, aim and checkable 
 - [[research/06-methodology-and-experiment-design-1|Methodology and Experiment Design 1]]: Chapter 3.
 - [[research/20-presenting-and-defending|Presenting and Defending]]: the defence.
 - [[planning-and-scheduling/index|Planning and Scheduling]]: Gantt charts and project timelines in depth.
+- [[research/26-technical-proposals|Technical Proposals]]: writing the proposal for a project.
 
 ## About this lesson
 <!-- bite: d07c2b0d-c45c-4c61-9e07-6db4a78535f9 -->

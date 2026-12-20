@@ -63,6 +63,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[english-writing/12-sentence-length-and-structure#Your writing so far|Your writing so far]]
 5. **[[english-writing/24-figures-of-speech|Figures of speech]]**
 6. **[[english-writing/27-types-and-goals-of-communication|Types and goals of communication; interpersonal communication]]**
+   - [[english-writing/27-types-and-goals-of-communication#The communication process|The communication process]]
+   - [[english-writing/27-types-and-goals-of-communication#Kinds of communication|Kinds of communication]]
+   - [[english-writing/27-types-and-goals-of-communication#Goals: the five purposes|Goals: the five purposes]]
+   - [[english-writing/27-types-and-goals-of-communication#Choosing a channel|Choosing a channel]]
+   - [[english-writing/27-types-and-goals-of-communication#Worked example: rewriting stereotypes (2021/22)|Worked example: rewriting stereotypes (2021/22)]]
+   - [[english-writing/27-types-and-goals-of-communication#Your turn: pick the channel|Your turn: pick the channel]]
 7. **[[research/23-technical-reports|Technical report writing]]**
    - [[research/23-technical-reports#What a technical report is|What a technical report is]]
    - [[research/23-technical-reports#Where we stopped|Where we stopped]]

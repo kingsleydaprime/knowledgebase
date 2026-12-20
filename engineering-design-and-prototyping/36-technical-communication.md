@@ -181,6 +181,7 @@ You can match a message to its audience, structure a design report, write and il
 <!-- bite: 5f1f4232-0511-46a1-99f9-ed292c9aac3a -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
+- [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]]: definitions, document types and the four audience types (GEG 411)
 
 ## About this lesson
 <!-- bite: d5d8335c-8693-4363-a4da-15d76e9b2357 -->
