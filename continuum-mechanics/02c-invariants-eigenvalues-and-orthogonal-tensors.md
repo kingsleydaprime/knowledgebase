@@ -28,7 +28,7 @@ An **invariant** of a tensor is a number computed from it that comes out the sam
 - $I_2(\mathbf{T}) = \tfrac12\left[(\operatorname{tr}\mathbf{T})^2 - \operatorname{tr}(\mathbf{T}^2)\right]$;
 - $I_3(\mathbf{T}) = \det\mathbf{T}$.
 
-An **eigenvector** $\mathbf{n}$ of $\mathbf{T}$ is a direction the tensor only stretches: $\mathbf{T}\mathbf{n} = \lambda\mathbf{n}$, with **eigenvalue** $\lambda$. For stress, these are the principal directions and principal stresses. This lesson connects the two, then turns to orthogonal tensors.
+An **eigenvector** $\mathbf{n}$ of $\mathbf{T}$ is a direction the tensor only stretches: $\mathbf{T}\mathbf{n} = \lambda\mathbf{n}$, with **eigenvalue** $\lambda$. For stress, these are the principal directions and principal stresses.
 
 ## Think of it like this
 <!-- bite: e62206dc-4a06-49bb-98b0-6ca576de3a7f -->
@@ -117,7 +117,7 @@ Taking the trace and using $\operatorname{tr}\mathbf{I} = 3$ gives the determina
 
 $\det\mathbf{T} = \tfrac16\left[(\operatorname{tr}\mathbf{T})^3 - 3\operatorname{tr}\mathbf{T}\operatorname{tr}(\mathbf{T}^2) + 2\operatorname{tr}(\mathbf{T}^3)\right]$.
 
-Both are checked on $\boldsymbol{\sigma}$ above by the lesson's script; the trace formula gives 93 750. Cayley–Hamilton is used in lesson 02d to differentiate $\det\mathbf{T}$.
+On $\boldsymbol{\sigma}$ above, the trace formula gives 93 750, the same as the determinant. Cayley–Hamilton is used in lesson 02d to differentiate $\det\mathbf{T}$.
 
 ## Orthogonal tensors
 <!-- bite: 56a66703-1bd2-407f-90b1-3939fd61a5be -->

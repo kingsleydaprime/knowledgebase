@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 A **field** gives a value at every point: temperature is a scalar field $\phi(\mathbf{x})$, velocity a vector field $\mathbf{v}(\mathbf{x})$, stress a tensor field. The **comma convention** writes a partial derivative as a comma: $\phi_{,i} = \partial\phi/\partial x_i$, $v_{i,j} = \partial v_i/\partial x_j$.
 
-A **field identity** rewrites a derivative of a product, such as $\operatorname{curl}(\phi\mathbf{v})$, in terms of simpler derivatives. They are used constantly when the balance laws are rearranged. This lesson lists the operations, then proves the identities the SSG 431 papers ask for.
+A **field identity** rewrites a derivative of a product, such as $\operatorname{curl}(\phi\mathbf{v})$, in terms of simpler derivatives. They are used constantly when the balance laws are rearranged.
 
 ## Think of it like this
 <!-- bite: b4a6b0f1-6ee6-4983-ac00-c9daf1b3e7df -->

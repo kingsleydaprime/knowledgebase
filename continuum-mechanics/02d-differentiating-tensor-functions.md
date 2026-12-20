@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 Constitutive models write energy and stress as functions of tensors: a strain-energy $W(\mathbf{C})$ depends on the invariants of the Cauchy–Green tensor, and the stress is its derivative. So we need "the derivative of a scalar with respect to a tensor": a tensor $\partial f/\partial\mathbf{S}$ whose components are $\partial f/\partial S_{ij}$.
 
-The **Gateaux differential** gives a single method that works for every kind of argument. This lesson defines it, shows how to read off the derivative, and derives the results examined in SSG 431 (2025/26 Q3 and Class Assignment 2).
+The **Gateaux differential** gives a single method that works for every kind of argument.
 
 ## Think of it like this
 <!-- bite: 235323d7-61b9-4088-bced-918dc0ed6e54 -->
@@ -135,10 +135,8 @@ Two results used in the papers, both from $D\operatorname{tr}(\mathbf{C}\mathbf{
 For symmetric $\mathbf{S}$ the same results come from differentiating components with $\partial S_{\alpha\beta}/\partial S_{ij} = \delta_{i\alpha}\delta_{j\beta}$:
 
 1. $\dfrac{\partial I_1}{\partial S_{ij}} = \dfrac{\partial S_{\alpha\alpha}}{\partial S_{ij}} = \delta_{i\alpha}\delta_{\alpha j} = \delta_{ij}$, so $\mathbf{I}$.
-2. $\dfrac{\partial I_2}{\partial S_{ij}} = \tfrac12\dfrac{\partial}{\partial S_{ij}}(S_{\alpha\alpha}S_{\beta\beta} - S_{\alpha\beta}S_{\beta\alpha}) = \tfrac12(2\delta_{ij}S_{\beta\beta} - S_{ji} - S_{ij}) = I_1\delta_{ij} - S_{ij}$.
+2. $\dfrac{\partial I_2}{\partial S_{ij}} = \tfrac12\dfrac{\partial}{\partial S_{ij}}(S_{\alpha\alpha}S_{\beta\beta} - S_{\alpha\beta}S_{\beta\alpha}) = \tfrac12(2\delta_{ij}S_{\beta\beta} - 2S_{ji}) = I_1\delta_{ij} - S_{ji}$, which is $I_1\delta_{ij} - S_{ij}$ for symmetric $\mathbf{S}$.
 3. $\det\mathbf{S} = \tfrac16\epsilon_{ijk}\epsilon_{rst}S_{ir}S_{js}S_{kt}$; differentiating each of the three equal factors gives $\tfrac12\epsilon_{i\alpha\beta}\epsilon_{jmn}S_{\alpha m}S_{\beta n}$, the cofactor.
-
-The lesson's script also checks every result against finite differences on a random, non-symmetric $\mathbf{S}$.
 
 ## Your turn: a trace of a cube
 <!-- bite: 80d15bb0-4d6e-4b0f-9a84-a41460dbde7a -->
@@ -154,8 +152,8 @@ $3\operatorname{diag}(1, 4, 9) = \operatorname{diag}(3, 12, 27)$. The $(2,2)$ en
 ## Common pitfalls
 <!-- bite: 00f996fe-c11f-41b3-b99f-ba6e7eece38c -->
 
-1. **Dropping the transpose.** $\partial\operatorname{tr}(\mathbf{S}^2)/\partial\mathbf{S} = 2\mathbf{S}^\mathsf{T}$, not $2\mathbf{S}$, unless $\mathbf{S}$ is symmetric. (One slide in the source notes prints $\mathbf{S}^\mathsf{T}$ without the 2.)
-2. **Copying the paper's misprint.** 2025/26 Q3(b) prints $I_2\mathbf{I} - \mathbf{S}$ and $I_2\mathbf{S}^{-1}$; the correct results are $I_1\mathbf{I} - \mathbf{S}$ and $I_3\mathbf{S}^{-1}$.
+1. **Dropping the transpose.** $\partial\operatorname{tr}(\mathbf{S}^2)/\partial\mathbf{S} = 2\mathbf{S}^\mathsf{T}$, not $2\mathbf{S}$, unless $\mathbf{S}$ is symmetric.
+2. **Swapping the invariants.** For symmetric $\mathbf{S}$, $\partial I_2/\partial\mathbf{S} = I_1\mathbf{I} - \mathbf{S}$ and $\partial I_3/\partial\mathbf{S} = I_3\mathbf{S}^{-1}$; writing $I_2$ in either place is wrong.
 3. **Forgetting it is linear in the direction.** If your $DF$ has $\mathbf{H}$ squared, you have not set $\alpha = 0$.
 4. **Cycling a trace wrongly.** $\operatorname{tr}(\mathbf{ABC}) = \operatorname{tr}(\mathbf{BCA})$, but not $\operatorname{tr}(\mathbf{BAC})$.
 

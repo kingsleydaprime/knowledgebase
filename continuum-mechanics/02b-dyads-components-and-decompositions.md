@@ -28,7 +28,7 @@ The **dyad** $\mathbf{u}\otimes\mathbf{v}$ is defined by what it does to a vecto
 
 $(\mathbf{u}\otimes\mathbf{v})\mathbf{w} = (\mathbf{v}\cdot\mathbf{w})\,\mathbf{u}$.
 
-This lesson builds components, products of dyads and the standard splits from that one definition.
+Components, products of dyads and the standard splits all follow from that one definition.
 
 ## Think of it like this
 <!-- bite: 3c41e167-7448-465c-abbf-af9f91965c3e -->

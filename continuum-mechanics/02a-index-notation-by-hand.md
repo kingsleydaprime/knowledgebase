@@ -4,12 +4,12 @@ id: 11806a5e-992f-4807-9003-006f8e813f5a
 
 # Index Notation by Hand
 
-**This lesson practises index notation on paper: using the summation convention, the Kronecker delta and the alternating symbol to write vector products in components, and the ε–δ identity to prove vector identities in a few lines.**
+**Index notation by hand means writing vector products in components with the summation convention, the Kronecker delta and the alternating symbol, and proving vector identities in a few lines with the ε–δ identity.**
 
 ## Before you start
 <!-- bite: 87453c5c-9de5-4536-b39c-08cc66092d1c -->
 
-You should have read [[continuum-mechanics/02-index-notation-and-tensors|Index Notation and Tensors]], which defines the summation convention, $\delta_{ij}$ and $\epsilon_{ijk}$. This part adds the worked practice the SSG 431 papers expect.
+You should have read [[continuum-mechanics/02-index-notation-and-tensors|Index Notation and Tensors]], which defines the summation convention, $\delta_{ij}$ and $\epsilon_{ijk}$.
 
 After this lesson you will be able to:
 
@@ -23,8 +23,6 @@ After this lesson you will be able to:
 <!-- bite: 3ba67136-df34-4b55-a9c2-43cd8cea2d0c -->
 
 Index notation replaces sums and vector pictures with symbols such as $a_i b_i$ and $\epsilon_{ijk} a_j b_k$. Doing it "by hand" means following a few strict rules, so that a long vector identity becomes a short chain of substitutions anyone can check.
-
-This lesson drills the four tools in turn (the summation rules, $\delta_{ij}$, $\epsilon_{ijk}$ and the ε–δ identity) with worked examples and the proofs the course asks for.
 
 ## Think of it like this
 <!-- bite: 9bb0a1b3-44a4-4ae1-b68d-5c0e1af8a313 -->

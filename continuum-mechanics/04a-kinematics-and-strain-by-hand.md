@@ -4,7 +4,7 @@ id: 2083a301-d08d-49ca-ac97-e9436e1d1782
 
 # Kinematics and Strain by Hand
 
-**Given a motion $\mathbf{x} = \boldsymbol{\chi}(\mathbf{X}, t)$, you can invert it, write the displacement both ways, build the deformation gradient $\mathbf{F}$, and from it the strain tensors $\mathbf{C}$ and $\mathbf{E}$, the polar decomposition and the velocity gradient; this lesson does each step with numbers, as the SSG 431 papers ask.**
+**Kinematics by hand means taking a motion $\mathbf{x} = \boldsymbol{\chi}(\mathbf{X}, t)$ and working out, with numbers, its inverse, its displacement both ways, its deformation gradient $\mathbf{F}$, the strains $\mathbf{C}$ and $\mathbf{E}$, the polar decomposition and the velocity gradient.**
 
 ## Before you start
 <!-- bite: 8b8dfacf-234d-4018-8554-4a751925f70d -->
@@ -25,7 +25,7 @@ After this lesson you will be able to:
 
 A **motion** tells you where each particle, labelled by its starting position $\mathbf{X}$, is at time $t$: $\mathbf{x} = \boldsymbol{\chi}(\mathbf{X}, t)$. That is the **Lagrangian** (material) description. Solving for $\mathbf{X}$ in terms of $\mathbf{x}$ gives the **Eulerian** (spatial) description. The **displacement** is $\mathbf{u} = \mathbf{x} - \mathbf{X}$, and can be written in either set of variables.
 
-The **deformation gradient** $F_{iJ} = \partial x_i/\partial X_J$ holds everything about the local stretching and turning. The rest of this lesson is arithmetic on $\mathbf{F}$.
+The **deformation gradient** $F_{iJ} = \partial x_i/\partial X_J$ holds everything about the local stretching and turning. Everything after it is arithmetic on $\mathbf{F}$.
 
 ## Think of it like this
 <!-- bite: 9fb79f47-9319-483f-a359-240a5d9a9669 -->
