@@ -719,7 +719,7 @@ The quiz at the end of each lesson tests one lesson. A subject also tests you ac
 
 All three are pages inside the subject folder.
 
-**Course mock exams are separate (his call, 2026-12-20).** A mock that copies a real course's exam (its code, its format, Mock 1 = its latest real paper) belongs to that course, not to a subject, because a course's paper can span several subjects and carries the course's code. It lives beside the course's guide page, as `<guide subject>/<level>/<course code>-mock-exam-N.md` (for example `old-unilag-systems-engineering/500l/ssg-535-mock-exam-1.md`), is listed on that course page under "Whole papers and mock exams" (the `PAPERS` map in `scripts/old_unilag_subtopics.py`), and the subject's `## Test yourself` points to the course page in one line. A course mock keeps the same paper shape and `kind: exam`. Moving a paper never changes its `id`, because attempts are stored against it. They don't need a number in their file name. A field at the top, `kind`, tells EruditeMe what each one is. `scripts/lesson-ids.py` gives each one a page id but no bite ids, because a paper is one item on the platform, not a set of bites. The artificial-intelligence subject was the first to get all three: `question-bank.md`, `checkpoint-1.md` and `mock-exam-1.md`.
+**Course mock exams are separate (his call, 2026-12-20).** A mock in a course's exam format belongs to that course, not to a subject, whether it is a real past paper or one we write in that format. Where a real paper is held, Mock 1 is the latest one and the rest are ours; where none is held, all of them are ours, in the course's format as far as it is known. Either way it belongs to the course because a course's paper can span several subjects and carries the course's code. It lives beside the course's guide page, as `<guide subject>/<level>/<course code>-mock-exam-N.md` (for example `old-unilag-systems-engineering/500l/ssg-535-mock-exam-1.md`), is listed on that course page under "Whole papers and mock exams" (the `PAPERS` map in `scripts/old_unilag_subtopics.py`), and the subject's `## Test yourself` points to the course page in one line. A course mock keeps the same paper shape and `kind: exam`. Moving a paper never changes its `id`, because attempts are stored against it. They don't need a number in their file name. A field at the top, `kind`, tells EruditeMe what each one is. `scripts/lesson-ids.py` gives each one a page id but no bite ids, because a paper is one item on the platform, not a set of bites. The artificial-intelligence subject was the first to get all three: `question-bank.md`, `checkpoint-1.md` and `mock-exam-1.md`.
 
 ### The question bank
 
@@ -836,7 +836,7 @@ The rules:
 **Mock exams:**
 
 - **How many:** 3 to 5 per subject.
-- **Format:** a subject mock is a 2- to 3-hour paper that looks like a good university exam on the subject. A course mock copies the course's real exam exactly: the number of questions, "answer any N", marks per question and the time allowed. Course Mock 1 is the most recent real paper, and the rest use new questions in the same style.
+- **Format:** a subject mock is a 2- to 3-hour paper that looks like a good university exam on the subject. A course mock follows the course's exam format exactly: the number of questions, "answer any N", marks per question and the time allowed. Where a real paper is held, course Mock 1 is the most recent one and the rest are new questions we write in the same style; where none is held, every course mock is ours.
 - **Coverage:** the whole subject, mixing calculation, drawing and theory questions as the real exam does.
 - **Where it's linked:** a subject mock is a bullet in a `## Test yourself` section of the subject index, after the section lists, together with the question bank and a line about the checkpoints. A course mock is listed on its course page, and `## Test yourself` has one line pointing there.
 
@@ -962,7 +962,7 @@ For a whole subject, once its lessons are written:
 
 - [ ] It has a `question-bank.md` (`kind: reference`) with a `##` for every section.
 - [ ] It has checkpoints after the sections nearest 25%, 50% and 75%, each linked as a bullet after its section's lesson list.
-- [ ] It has 3 to 5 subject mock exams that test the whole subject, linked in `## Test yourself`. Where a course has a real exam, its exam-format mocks sit with the course (Mock 1 = the latest real paper), and `## Test yourself` points to them.
+- [ ] It has 3 to 5 subject mock exams that test the whole subject, linked in `## Test yourself`. Exam-format mocks for a course (real past papers or ones we write in that format) sit with the course, and `## Test yourself` points to them.
 - [ ] Every paper question has `marks=`, a solution ending in a **Revise:** link, and numbers asserted by a script. Every question that asks for a drawing has the answer picture and a "What to check" list.
 - [ ] `python3 scripts/check-papers.py <subject>` reports 0 problems. It checks the markers, unique ids, `minutes`, `choose`, and that "out of N marks" and "all N questions" in the instructions match the paper.
 - [ ] `python3 scripts/lesson-ids.py` reports 0 problems.
