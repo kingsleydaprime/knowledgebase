@@ -12,19 +12,26 @@ Strictly sequential. Inference needs distributions, which need probability, whic
 
 1. [[01-descriptive-statistics/01-descriptive-statistics|Descriptive Statistics]] — **[Beginner]** — mean, median, mode, grouped data, and **Anscombe's quartet**: four datasets agreeing on every statistic and looking nothing alike
 2. [[02-dispersion-and-cumulative-frequency/01-dispersion|Dispersion and Cumulative Frequency]] — **[Beginner]** — range, IQR, variance, ogives, outliers, and **why the variance formula divides by $n-1$**, demonstrated rather than asserted
+   - By hand (GEG 413): [[02-dispersion-and-cumulative-frequency/01a-frequency-tables-by-hand|Frequency Tables by Hand]] — grouped data, interpolated median and quartiles, skewness and kurtosis
 3. [[03-probability/01-probability|Probability]] — **[Beginner → Intermediate]** — sample spaces, the rules, conditional probability, Bayes, and why a **99%-accurate test is wrong 91% of the time it fires**
+   - By hand (GEG 413): [[03-probability/01a-probability-by-hand|Probability by Hand]] — counting, events as subsets, Bayes, switching networks
 4. [[04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]] — **[Intermediate]** — expectation, variance, and the five distributions worth knowing, each tied to the mechanism that produces it
-5. [[04-random-variables-and-distributions/02-the-multinomial-distribution|The Multinomial Distribution]] — coming soon — counts across more than two outcomes
-6. [[04-random-variables-and-distributions/03-the-gamma-distribution|The Gamma Distribution]] — coming soon — waiting times for several events, and the gamma function
-7. [[04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and Correlation]] — coming soon — how two random variables move together, and the correlation coefficient
+   - By hand (GEG 413): [[04-random-variables-and-distributions/01a-random-variables-by-hand|Random Variables by Hand]] (pdf, cdf, moments, percentiles), [[04-random-variables-and-distributions/01b-moment-generating-functions|Moment-Generating Functions]], [[04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[04-random-variables-and-distributions/01d-continuous-distributions-by-hand|Continuous Distributions by Hand]]
+5. [[04-random-variables-and-distributions/02-the-multinomial-distribution|The Multinomial Distribution]] — **[Intermediate]** — counts across more than two outcomes
+6. [[04-random-variables-and-distributions/03-the-gamma-distribution|The Gamma Distribution]] — **[Intermediate]** — waiting times for several events, and the gamma function
+7. [[04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and Correlation]] — **[Intermediate]** — joint, marginal and conditional distributions, and how two random variables move together
+   - [[04-random-variables-and-distributions/04a-functions-of-random-variables|Functions of Random Variables]] — **[Advanced]** — the cdf method, Jacobians, products and polar coordinates
 8. [[04-random-variables-and-distributions/05-the-theory-of-errors|The Theory of Errors]] — coming soon — random and systematic errors in measurement, the normal law of errors, and how errors combine
 9. [[05-inference-and-estimation/01-inference|Inference and Estimation]] — **[Advanced]** — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
-10. [[05-inference-and-estimation/02-regression-analysis|Regression Analysis]] — coming soon — fitting a line by least squares and testing it
-11. [[05-inference-and-estimation/03-analysis-of-variance|Analysis of Variance]] — coming soon — testing whether several group means differ, with the F-test (ANOVA)
+   - By hand (GEG 413): [[05-inference-and-estimation/01a-sampling-distributions-by-hand|Sampling Distributions by Hand]] (CLT, chi-square, t, F), [[05-inference-and-estimation/01b-estimation-mle-and-bayes|Estimation: Maximum Likelihood and Bayes]], [[05-inference-and-estimation/01c-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
+10. [[05-inference-and-estimation/02-regression-analysis|Regression Analysis]] — **[Intermediate]** — fitting a line by least squares and testing it
+11. [[05-inference-and-estimation/03-analysis-of-variance|Analysis of Variance]] — **[Intermediate]** — testing whether several group means differ, with the F-test (ANOVA)
 12. [[06-stochastic-processes/01-markov-chains|Stochastic Processes]] — **[Advanced]** — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
 13. [[06-stochastic-processes/02-continuous-time-stochastic-processes|Continuous-Time Stochastic Processes]] — coming soon — processes that change at any moment: the Poisson process and continuous-time Markov chains
 14. [[06-stochastic-processes/03-renewal-processes|Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
 15. [[06-stochastic-processes/04-replacement-models|Replacement Models]] — coming soon — when to replace equipment that wears out or fails
+
+**Practice:** [[geg-413-question-bank|GEG 413 question bank]] — four past papers with worked answers, each linked to its lesson.
 
 ## Where the two curricula meet
 

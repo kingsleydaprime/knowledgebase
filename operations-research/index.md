@@ -55,6 +55,7 @@ Notes 02–05 build strictly in order. After that, each note lists what it needs
 ### Uncertainty
 
 14. [[operations-research/14-decision-analysis-and-game-theory|Decision Analysis and Game Theory]]: decision trees, what extra information is worth, attitudes to risk, and games against an opponent.
+    - By hand (GEG 413): [[operations-research/14a-payoff-tables-by-hand|Payoff Tables by Hand]]: expected value, risk, EVPI and the criteria for unknown probabilities.
 15. [[operations-research/15-the-analytic-hierarchy-process|The Analytic Hierarchy Process]]: coming soon — ranking options by pairwise comparisons and weights.
 16. [[operations-research/16-decision-support-systems|Decision Support Systems]]: coming soon — information systems that help managers decide.
 17. [[operations-research/17-queueing-theory|Queueing Theory]]: waiting in line, maths version. Why waiting times explode as a system gets close to full, and why one shared queue beats several.

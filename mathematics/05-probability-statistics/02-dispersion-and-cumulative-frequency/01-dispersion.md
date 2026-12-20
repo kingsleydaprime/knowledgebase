@@ -392,6 +392,7 @@ You are done with this lesson when you can:
 - [[01-descriptive-statistics/01-descriptive-statistics|Descriptive Statistics]] — centre, of which this is the other half
 - [[04-random-variables-and-distributions/01-distributions|Distributions]] — where mean and variance become parameters
 - [[05-inference-and-estimation/01-inference|Inference and Estimation]] — where $\sigma/\sqrt{n}$ comes from
+- [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01a-frequency-tables-by-hand|Frequency Tables by Hand]]: grouped tables, ogives, skewness and kurtosis worked by hand (GEG 413)
 
 ## About this lesson
 <!-- bite: 0f7002de-cb11-417d-84e8-c61406529bd2 -->

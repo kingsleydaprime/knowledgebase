@@ -463,6 +463,7 @@ You are done with this lesson when you can:
 - [[04-sets/01-sets|Sets]] — where inclusion–exclusion comes from
 - [[06-stochastic-processes/01-markov-chains|Stochastic Processes]] — probability that evolves over time
 - [[05-inference-and-estimation/01-inference|Inference]] — using probability to reason back from data
+- [[mathematics/05-probability-statistics/03-probability/01a-probability-by-hand|Probability by Hand]]: counting, conditional probability and Bayes worked by hand (GEG 413)
 
 ## About this lesson
 <!-- bite: 84084c51-876d-49de-a2fc-67902e13a8fb -->

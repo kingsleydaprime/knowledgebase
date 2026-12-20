@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" role="img">
+<title>A multinomial probability is (number of orderings) × (probability of one ordering)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="210.0" height="40.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="125.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">outcome</text>
+<rect x="230.0" y="40.0" width="160.0" height="40.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="310.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">orderings</text>
+<rect x="390.0" y="40.0" width="170.0" height="40.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="475.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one ordering</text>
+<rect x="560.0" y="40.0" width="100.0" height="40.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="610.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">probability</text>
+<rect x="20.0" y="80.0" width="210.0" height="40.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="125.0" y="105.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">six dice, one of each face</text>
+<rect x="230.0" y="80.0" width="160.0" height="40.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="310.0" y="105.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6!/(1!·…·1!) = 720</text>
+<rect x="390.0" y="80.0" width="170.0" height="40.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="475.0" y="105.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(1/6)⁶</text>
+<rect x="560.0" y="80.0" width="100.0" height="40.0" fill="#059669" stroke="#d1d5db" stroke-width="1" fill-opacity="0.35"/>
+<text x="610.0" y="105.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.015432</text>
+<rect x="20.0" y="120.0" width="210.0" height="40.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="125.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 cars: 2 red, 1 amber, 2 green</text>
+<rect x="230.0" y="120.0" width="160.0" height="40.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="310.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5!/(2!1!2!) = 30</text>
+<rect x="390.0" y="120.0" width="170.0" height="40.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="475.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5²·0.1·0.4² = 0.004</text>
+<rect x="560.0" y="120.0" width="100.0" height="40.0" fill="#059669" stroke="#d1d5db" stroke-width="1" fill-opacity="0.35"/>
+<text x="610.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.12</text>
+<text x="330.0" y="200.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Every ordering with the same counts has the same probability, so count them and multiply.</text>
+</svg>

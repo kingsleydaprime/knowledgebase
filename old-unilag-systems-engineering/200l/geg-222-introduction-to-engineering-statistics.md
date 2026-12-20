@@ -55,6 +55,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
 13. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Expectation and other moments]]**
    - Taught together with Random variables and expectations above: the same parts
 14. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and correlation]]**
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Joint, marginal and conditional distributions|Joint, marginal and conditional distributions]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 1: sum and difference of two dice|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Covariance and correlation|Covariance and correlation]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 4: red die and total|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Your turn: the half-normal|Your turn: the half-normal]]
 15. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/05-the-theory-of-errors|The theory of errors]]**
 16. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|The De Moivre–Laplace limit theorem]]**
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#1. Why this exists|1. Why this exists]]
@@ -66,6 +71,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
 17. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Estimating variance and correlation]]**
    - Taught together with The De Moivre–Laplace limit theorem: [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|read the same lesson]]
 18. **[[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis|Linear regression]]**
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Least squares|Least squares]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 1: fitting the line|Worked example 1: fitting the line]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#The error measures|The error measures]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 2: how good is the fit?|Worked example 2: how good is the fit?]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Testing the slope|Testing the slope]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 3: is the slope real?|Worked example 3: is the slope real?]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Your turn: a small fit|Your turn: a small fit]]
 19. **[[languages/12-r/01-introduction-to-r|Lab: introduction to R]]**
    - [[languages/12-r/01-introduction-to-r#What introduction to R is|What introduction to R is]]
    - [[languages/12-r/01-introduction-to-r#The key ideas, before you start|The key ideas, before you start]]

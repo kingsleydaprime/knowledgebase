@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" role="img">
+<title>Binomial (500, 0.004) against Poisson (2), and choosing a box size</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="73.3" y1="50.0" x2="73.3" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="73.3" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="100.0" y1="50.0" x2="100.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="100.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="126.7" y1="50.0" x2="126.7" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="126.7" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="153.3" y1="50.0" x2="153.3" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="153.3" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="180.0" y1="50.0" x2="180.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="180.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="206.7" y1="50.0" x2="206.7" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="206.7" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="233.3" y1="50.0" x2="233.3" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="233.3" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="260.0" y1="50.0" x2="260.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="260.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="286.7" y1="50.0" x2="286.7" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="286.7" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="230.0" x2="300.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="234.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.0</text>
+<line x1="60.0" y1="170.0" x2="300.0" y2="170.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="174.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="60.0" y1="110.0" x2="300.0" y2="110.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="114.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<line x1="60.0" y1="50.0" x2="300.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="54.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.3</text>
+<line x1="60.0" y1="230.0" x2="300.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="50.0" x2="60.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="180.0" y="266.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">defective chips, x</text>
+<text x="14.0" y="140.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 14.0 140.0)">p(x)</text>
+<rect x="64.0" y="149.1" width="9.3" height="80.9" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="73.3" y="148.8" width="9.3" height="81.2" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="90.7" y="67.6" width="9.3" height="162.4" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="100.0" y="67.6" width="9.3" height="162.4" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="117.3" y="67.3" width="9.3" height="162.7" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="126.7" y="67.6" width="9.3" height="162.4" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="144.0" y="121.5" width="9.3" height="108.5" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="153.3" y="121.7" width="9.3" height="108.3" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="170.7" y="175.9" width="9.3" height="54.1" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="180.0" y="175.9" width="9.3" height="54.1" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="197.3" y="208.4" width="9.3" height="21.6" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="206.7" y="208.3" width="9.3" height="21.7" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="224.0" y="222.9" width="9.3" height="7.1" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="233.3" y="222.8" width="9.3" height="7.2" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="250.7" y="228.0" width="9.3" height="2.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="260.0" y="227.9" width="9.3" height="2.1" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="277.3" y="229.5" width="9.3" height="0.5" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="286.7" y="229.5" width="9.3" height="0.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="180.0" y="26.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">blue binomial, orange Poisson</text>
+<text x="222.7" y="110.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P(3): 0.18081 vs 0.18045</text>
+<line x1="390.0" y1="50.0" x2="390.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="390.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="450.0" y1="50.0" x2="450.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="450.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="510.0" y1="50.0" x2="510.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="510.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="570.0" y1="50.0" x2="570.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="570.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">150</text>
+<line x1="630.0" y1="50.0" x2="630.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="630.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="390.0" y1="230.0" x2="630.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="384.0" y="234.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.0</text>
+<line x1="390.0" y1="170.0" x2="630.0" y2="170.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="384.0" y="174.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="390.0" y1="110.0" x2="630.0" y2="110.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="384.0" y="114.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<line x1="390.0" y1="50.0" x2="630.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="384.0" y="54.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.3</text>
+<line x1="390.0" y1="230.0" x2="630.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="390.0" y1="50.0" x2="390.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="510.0" y="266.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">items in the box, n</text>
+<text x="344.0" y="140.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 344.0 140.0)">P(2 or more defective)</text>
+<path d="M 392.4 230.0 L 393.6 230.0 L 394.8 229.9 L 396.0 229.9 L 397.2 229.8 L 398.4 229.7 L 399.6 229.6 L 400.8 229.5 L 402.0 229.3 L 403.2 229.2 L 404.4 229.0 L 405.6 228.9 L 406.8 228.7 L 408.0 228.5 L 409.2 228.3 L 410.4 228.1 L 411.6 227.8 L 412.8 227.6 L 414.0 227.3 L 415.2 227.0 L 416.4 226.8 L 417.6 226.5 L 418.8 226.2 L 420.0 225.8 L 421.2 225.5 L 422.4 225.2 L 423.6 224.8 L 424.8 224.4 L 426.0 224.1 L 427.2 223.7 L 428.4 223.3 L 429.6 222.9 L 430.8 222.4 L 432.0 222.0 L 433.2 221.6 L 434.4 221.1 L 435.6 220.6 L 436.8 220.2 L 438.0 219.7 L 439.2 219.2 L 440.4 218.7 L 441.6 218.2 L 442.8 217.7 L 444.0 217.1 L 445.2 216.6 L 446.4 216.0 L 447.6 215.5 L 448.8 214.9 L 450.0 214.3 L 451.2 213.7 L 452.4 213.1 L 453.6 212.5 L 454.8 211.9 L 456.0 211.3 L 457.2 210.7 L 458.4 210.0 L 459.6 209.4 L 460.8 208.7 L 462.0 208.1 L 463.2 207.4 L 464.4 206.7 L 465.6 206.0 L 466.8 205.3 L 468.0 204.6 L 469.2 203.9 L 470.4 203.2 L 471.6 202.5 L 472.8 201.8 L 474.0 201.0 L 475.2 200.3 L 476.4 199.5 L 477.6 198.8 L 478.8 198.0 L 480.0 197.3 L 481.2 196.5 L 482.4 195.7 L 483.6 194.9 L 484.8 194.1 L 486.0 193.3 L 487.2 192.5 L 488.4 191.7 L 489.6 190.9 L 490.8 190.0 L 492.0 189.2 L 493.2 188.4 L 494.4 187.5 L 495.6 186.7 L 496.8 185.8 L 498.0 185.0 L 499.2 184.1 L 500.4 183.2 L 501.6 182.4 L 502.8 181.5 L 504.0 180.6 L 505.2 179.7 L 506.4 178.8 L 507.6 177.9 L 508.8 177.0 L 510.0 176.1 L 511.2 175.2 L 512.4 174.3 L 513.6 173.4 L 514.8 172.4 L 516.0 171.5 L 517.2 170.6 L 518.4 169.6 L 519.6 168.7 L 520.8 167.7 L 522.0 166.8 L 523.2 165.8 L 524.4 164.9 L 525.6 163.9 L 526.8 162.9 L 528.0 162.0 L 529.2 161.0 L 530.4 160.0 L 531.6 159.0 L 532.8 158.0 L 534.0 157.1 L 535.2 156.1 L 536.4 155.1 L 537.6 154.1 L 538.8 153.1 L 540.0 152.1 L 541.2 151.1 L 542.4 150.1 L 543.6 149.0 L 544.8 148.0 L 546.0 147.0 L 547.2 146.0 L 548.4 145.0 L 549.6 143.9 L 550.8 142.9 L 552.0 141.9 L 553.2 140.8 L 554.4 139.8 L 555.6 138.8 L 556.8 137.7 L 558.0 136.7 L 559.2 135.6 L 560.4 134.6 L 561.6 133.5 L 562.8 132.5 L 564.0 131.4 L 565.2 130.4 L 566.4 129.3 L 567.6 128.2 L 568.8 127.2 L 570.0 126.1 L 571.2 125.1 L 572.4 124.0 L 573.6 122.9 L 574.8 121.8 L 576.0 120.8 L 577.2 119.7 L 578.4 118.6 L 579.6 117.5 L 580.8 116.5 L 582.0 115.4 L 583.2 114.3 L 584.4 113.2 L 585.6 112.1 L 586.8 111.0 L 588.0 110.0 L 589.2 108.9 L 590.4 107.8 L 591.6 106.7 L 592.8 105.6 L 594.0 104.5 L 595.2 103.4 L 596.4 102.3 L 597.6 101.2 L 598.8 100.1 L 600.0 99.0 L 601.2 97.9 L 602.4 96.8 L 603.6 95.7 L 604.8 94.6 L 606.0 93.5 L 607.2 92.4 L 608.4 91.3 L 609.6 90.2 L 610.8 89.1 L 612.0 88.0 L 613.2 86.9 L 614.4 85.8 L 615.6 84.7 L 616.8 83.6 L 618.0 82.5 L 619.2 81.4 L 620.4 80.3 L 621.6 79.2 L 622.8 78.1 L 624.0 77.0 L 625.2 75.9 L 626.4 74.8 L 627.6 73.7 L 628.8 72.6 L 630.0 71.5" stroke="#059669" stroke-width="2.5" fill="none"/>
+<path d="M 390.0 170.0 L 630.0 170.0" stroke="#dc2626" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<circle cx="517.2" cy="170.6" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="462.0" y="140.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">n = 106: P = 0.0991</text>
+<text x="510.0" y="26.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">p = 0.005; limit 0.1</text>
+<text x="330.0" y="290.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">np = 2 in both panels on the left; at n = 107 the box would pass the limit (0.1006).</text>
+</svg>

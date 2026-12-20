@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 280" width="660" height="280" role="img">
+<title>Under or over seven: three ₦1 bets with the same expected loss</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="72.9" y1="50.0" x2="72.9" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="72.9" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="95.7" y1="50.0" x2="95.7" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="95.7" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="118.6" y1="50.0" x2="118.6" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="118.6" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="187.1" y1="50.0" x2="187.1" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="187.1" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="50.0" y1="200.0" x2="210.0" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="44.0" y="204.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.0</text>
+<line x1="50.0" y1="125.0" x2="210.0" y2="125.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="44.0" y="129.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="50.0" y1="50.0" x2="210.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="44.0" y="54.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.0</text>
+<line x1="50.0" y1="200.0" x2="210.0" y2="200.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="50.0" y1="50.0" x2="50.0" y2="200.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="130.0" y="236.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">win (₦)</text>
+<text x="4.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 4.0 125.0)"></text>
+<rect x="110.6" y="137.5" width="16.0" height="62.5" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="118.6" y="132.5" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">15/36</text>
+<rect x="64.9" y="112.5" width="16.0" height="87.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="72.9" y="107.5" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">21/36</text>
+<text x="130.0" y="30.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">under 7</text>
+<line x1="282.9" y1="50.0" x2="282.9" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="282.9" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="305.7" y1="50.0" x2="305.7" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="305.7" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="328.6" y1="50.0" x2="328.6" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="328.6" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="397.1" y1="50.0" x2="397.1" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="397.1" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="260.0" y1="200.0" x2="420.0" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="254.0" y="204.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.0</text>
+<line x1="260.0" y1="125.0" x2="420.0" y2="125.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="254.0" y="129.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="260.0" y1="50.0" x2="420.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="254.0" y="54.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.0</text>
+<line x1="260.0" y1="200.0" x2="420.0" y2="200.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="260.0" y1="50.0" x2="260.0" y2="200.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340.0" y="236.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">win (₦)</text>
+<text x="214.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 214.0 125.0)"></text>
+<rect x="320.6" y="137.5" width="16.0" height="62.5" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="328.6" y="132.5" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">15/36</text>
+<rect x="274.9" y="112.5" width="16.0" height="87.5" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="282.9" y="107.5" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">21/36</text>
+<text x="340.0" y="30.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">over 7</text>
+<line x1="492.9" y1="50.0" x2="492.9" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="492.9" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="515.7" y1="50.0" x2="515.7" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="515.7" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="538.6" y1="50.0" x2="538.6" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="538.6" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="607.1" y1="50.0" x2="607.1" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="607.1" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="470.0" y1="200.0" x2="630.0" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="464.0" y="204.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.0</text>
+<line x1="470.0" y1="125.0" x2="630.0" y2="125.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="464.0" y="129.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="470.0" y1="50.0" x2="630.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="464.0" y="54.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.0</text>
+<line x1="470.0" y1="200.0" x2="630.0" y2="200.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="470.0" y1="50.0" x2="470.0" y2="200.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="550.0" y="236.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">win (₦)</text>
+<text x="424.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 424.0 125.0)"></text>
+<rect x="599.1" y="175.0" width="16.0" height="25.0" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="607.1" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6/36</text>
+<rect x="484.9" y="75.0" width="16.0" height="125.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="492.9" y="70.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30/36</text>
+<text x="550.0" y="30.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">exactly 7 (pays ₦4)</text>
+<text x="330.0" y="260.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Each bet: expected value = −₦1/6. The house edge is the same whichever you choose.</text>
+</svg>

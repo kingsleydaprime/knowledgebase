@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" width="640" height="150" role="img">
+<title>Counting outcomes: multiply the number of choices at each stage</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="100.0" height="60.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="70.0" y="66.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<text x="70.0" y="85.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">body styles</text>
+<text x="135.0" y="76.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">×</text>
+<rect x="150.0" y="40.0" width="100.0" height="60.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="200.0" y="66.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<text x="200.0" y="85.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">engines</text>
+<text x="265.0" y="76.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">×</text>
+<rect x="280.0" y="40.0" width="100.0" height="60.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="330.0" y="66.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<text x="330.0" y="85.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">colours</text>
+<text x="395.0" y="76.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">×</text>
+<rect x="410.0" y="40.0" width="100.0" height="60.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="460.0" y="66.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<text x="460.0" y="85.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">trims</text>
+<text x="565.0" y="76.0" font-size="22" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">= 48</text>
+<text x="320.0" y="130.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Each car is one path that makes one choice at every stage.</text>
+</svg>

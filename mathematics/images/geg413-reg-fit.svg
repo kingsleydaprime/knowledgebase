@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" role="img">
+<title>Least-squares line for trips per day against household size</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="50.0" x2="60.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="60.0" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="103.3" y1="50.0" x2="103.3" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="103.3" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="146.7" y1="50.0" x2="146.7" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="146.7" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="190.0" y1="50.0" x2="190.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="190.0" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="233.3" y1="50.0" x2="233.3" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="233.3" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="276.7" y1="50.0" x2="276.7" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="276.7" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="320.0" y1="50.0" x2="320.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="320.0" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="60.0" y1="203.0" x2="320.0" y2="203.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="207.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="60.0" y1="169.0" x2="320.0" y2="169.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="173.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="60.0" y1="135.0" x2="320.0" y2="135.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="139.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="101.0" x2="320.0" y2="101.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="105.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="60.0" y1="67.0" x2="320.0" y2="67.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="71.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="60.0" y1="220.0" x2="320.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="50.0" x2="60.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="190.0" y="256.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">household size x</text>
+<text x="14.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 14.0 135.0)">trips per day y</text>
+<path d="M 60.0 201.3 L 320.0 68.7" stroke="#dc2626" stroke-width="2" fill="none"/>
+<line x1="103.3" y1="186.0" x2="103.3" y2="179.2" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="103.3" cy="186.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<line x1="146.7" y1="152.0" x2="146.7" y2="157.1" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="146.7" cy="152.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<line x1="190.0" y1="135.0" x2="190.0" y2="135.0" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="190.0" cy="135.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<line x1="233.3" y1="101.0" x2="233.3" y2="112.9" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="233.3" cy="101.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<line x1="276.7" y1="101.0" x2="276.7" y2="90.8" stroke="#f59e0b" stroke-width="2"/>
+<circle cx="276.7" cy="101.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="190.0" cy="135.0" r="5" fill="#1f2933" stroke="#ffffff"/>
+<text x="129.3" y="75.5" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ŷ = 2.8 + 1.3x</text>
+<text x="190.0" y="26.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Orange = residuals; the line passes through (4, 8)</text>
+<line x1="432.0" y1="50.0" x2="432.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="432.0" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="476.0" y1="50.0" x2="476.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="476.0" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="520.0" y1="50.0" x2="520.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="520.0" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="564.0" y1="50.0" x2="564.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="564.0" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="608.0" y1="50.0" x2="608.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="608.0" y="236.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="410.0" y1="220.0" x2="630.0" y2="220.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="404.0" y="224.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-1.0</text>
+<line x1="410.0" y1="177.5" x2="630.0" y2="177.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="404.0" y="181.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-0.5</text>
+<line x1="410.0" y1="135.0" x2="630.0" y2="135.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="404.0" y="139.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.0</text>
+<line x1="410.0" y1="92.5" x2="630.0" y2="92.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="404.0" y="96.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="410.0" y1="50.0" x2="630.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="404.0" y="54.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.0</text>
+<line x1="410.0" y1="220.0" x2="630.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="410.0" y1="50.0" x2="410.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="520.0" y="256.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x</text>
+<text x="364.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 364.0 135.0)">residual</text>
+<path d="M 410.0 135.0 L 630.0 135.0" stroke="#6b7280" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<circle cx="432.0" cy="169.0" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="476.0" cy="109.5" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="520.0" cy="135.0" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="564.0" cy="75.5" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="608.0" cy="186.0" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<text x="520.0" y="26.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Residuals −0.4, 0.3, 0, 0.7, −0.6</text>
+<text x="330.0" y="290.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Residuals add to 0. The slight arch is weak evidence of curvature with only five points.</text>
+</svg>

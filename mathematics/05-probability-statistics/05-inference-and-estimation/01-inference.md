@@ -485,6 +485,7 @@ You are done with this lesson when you can:
 - [[04-random-variables-and-distributions/01-distributions|Distributions]] — the normal the CLT delivers
 - [[03-probability/01-probability|Probability]] — Bayes, and the conditional that $p$-values reverse
 - [[06-eigenvalues/01-eigenvalues-and-eigenvectors|Eigenvalues]] — the steady state the next lesson needs
+- [[mathematics/05-probability-statistics/05-inference-and-estimation/01a-sampling-distributions-by-hand|Sampling Distributions by Hand]] and the parts after it: CLT, chi-square, t, F, estimation and tests worked by hand (GEG 413)
 
 ## About this lesson
 <!-- bite: f4c0563a-ffb4-4502-9a77-48277c0f4d70 -->

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" role="img">
+<title>Bayes' theorem as areas: where the defective parts come from</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="40.0" x2="70.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="70.0" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.0</text>
+<line x1="340.0" y1="40.0" x2="340.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="340.0" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="502.0" y1="40.0" x2="502.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="502.0" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.8</text>
+<line x1="610.0" y1="40.0" x2="610.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="610.0" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.0</text>
+<line x1="70.0" y1="210.0" x2="610.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="214.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.00</text>
+<line x1="70.0" y1="161.4" x2="610.0" y2="161.4" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="165.4" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.01</text>
+<line x1="70.0" y1="112.9" x2="610.0" y2="112.9" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="116.9" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.02</text>
+<line x1="70.0" y1="64.3" x2="610.0" y2="64.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="68.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.03</text>
+<line x1="70.0" y1="210.0" x2="610.0" y2="210.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="40.0" x2="70.0" y2="210.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340.0" y="246.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">share of all parts by supplier</text>
+<text x="24.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 125.0)">defect rate</text>
+<rect x="70.0" y="161.4" width="270.0" height="48.6" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.45"/>
+<text x="205.0" y="153.4" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S1: area 0.005</text>
+<rect x="340.0" y="112.9" width="162.0" height="97.1" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.45"/>
+<text x="421.0" y="104.9" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S2: area 0.006</text>
+<rect x="502.0" y="64.3" width="108.0" height="145.7" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.45"/>
+<text x="556.0" y="56.3" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S3: area 0.006</text>
+<text x="330.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">P(D) = 0.005 + 0.006 + 0.006 = 0.017;  P(S3 | D) = 0.006 / 0.017 = 0.3529:</text>
+<text x="330.0" y="286.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">S3 makes only 20% of the parts but 35% of the defectives.</text>
+</svg>
