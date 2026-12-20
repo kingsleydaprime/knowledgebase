@@ -1234,7 +1234,7 @@ def main():
                  "for the B.Eng. Systems Engineering programme (2024–2026), which follows the CCMAS curriculum.")
         if c.get("topics"):
             about += (" Where one line of the course content named several topics, they are split or grouped so each line stands alone,"
-                      " and the topics are listed in the order you learn them. A topic marked *not written yet* has no lesson in the vault yet.")
+                      " and the topics are listed in the order you learn them. A topic whose lesson isn't written yet opens its Coming soon page.")
         if c.get("unlisted"):
             about += " This course has a course content in the handbook but is missing from its tables of courses by level."
         L += ["## About this page", "", about, "", f"Back to [[{SUBJ}/index|all courses]].", ""]
@@ -1252,7 +1252,7 @@ def main():
          "## What this course guide is", "",
          "**This is a guide to the B.Eng. Systems Engineering curriculum at the University of Lagos under CCMAS, the national Core Curriculum and Minimum Academic Standards: every course, and every topic in its course content, linked to the lesson in this vault that teaches it.**",
          "",
-         "Pick your course below. Its page lists the topics from the course content, one per line, and each topic opens the lesson that teaches it. Topics marked *not written yet* have no lesson here yet.",
+         "Pick your course below. Its page lists the topics from the course content, one per line, and each topic opens the lesson that teaches it. A topic whose lesson isn't written yet opens its Coming soon page.",
          "",
          "From 400 Level you take one of five options. Courses for every student come first in each semester, then each option's electives.",
          "",

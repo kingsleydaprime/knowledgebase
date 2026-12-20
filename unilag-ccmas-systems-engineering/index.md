@@ -8,7 +8,7 @@ kind: guide
 
 **This is a guide to the B.Eng. Systems Engineering curriculum at the University of Lagos under CCMAS, the national Core Curriculum and Minimum Academic Standards: every course, and every topic in its course content, linked to the lesson in this vault that teaches it.**
 
-Pick your course below. Its page lists the topics from the course content, one per line, and each topic opens the lesson that teaches it. Topics marked *not written yet* have no lesson here yet.
+Pick your course below. Its page lists the topics from the course content, one per line, and each topic opens the lesson that teaches it. A topic whose lesson isn't written yet opens its Coming soon page.
 
 From 400 Level you take one of five options. Courses for every student come first in each semester, then each option's electives.
 

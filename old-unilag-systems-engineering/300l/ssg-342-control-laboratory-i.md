@@ -17,6 +17,6 @@ The lab introduces the equipment and lab safety, then runs set control-systems e
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic whose lesson isn't written yet opens its Coming soon page.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].

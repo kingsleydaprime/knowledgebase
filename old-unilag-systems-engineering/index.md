@@ -8,7 +8,7 @@ kind: guide
 
 **This is a guide to the old B.Sc. Systems Engineering curriculum at the University of Lagos: every course, and every topic in its outline, linked to the lesson in this vault that teaches it.**
 
-Pick your course below. Its page lists the topics from the departmental course outline, one per line, and each topic opens the lesson that teaches it (the first part, when a topic is split across several lessons). Topics marked *not written yet* have no lesson here yet.
+Pick your course below. Its page lists the topics from the departmental course outline, one per line, and each topic opens the lesson that teaches it (the first part, when a topic is split across several lessons). A topic whose lesson isn't written yet opens its Coming soon page.
 
 This is the old curriculum. Students admitted under the newer COREN-aligned curriculum have a different course list.
 

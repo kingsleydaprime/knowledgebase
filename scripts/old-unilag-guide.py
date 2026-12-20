@@ -1454,7 +1454,7 @@ def main():
               "The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own."
               + (" The programme document gives this course no outline, so its topics are the usual ones for a course of this name." if c.get("topics") and not c.get("outline", True) else "")
               + (" The topics are listed in the order you learn them, which is not always the order of the official outline." if c.get("topics") and c.get("outline", True) else "")
-              + " A topic marked *not written yet* has no lesson in the vault yet."
+              + " A topic whose lesson isn't written yet opens its Coming soon page."
               + (" A topic marked *coming soon* gets its parts listed once its lesson is written." if c.get("topics") else "")
               + (" *(Asked in past papers)* is only shown where a question bank has a question on it." if c["code"] in SUBTOPICS else ""),
               "", f"Back to [[{SUBJ}/index|all courses]].", ""]
@@ -1467,7 +1467,7 @@ def main():
          "## What this course guide is", "",
          "**This is a guide to the old B.Sc. Systems Engineering curriculum at the University of Lagos: every course, and every topic in its outline, linked to the lesson in this vault that teaches it.**",
          "",
-         "Pick your course below. Its page lists the topics from the departmental course outline, one per line, and each topic opens the lesson that teaches it (the first part, when a topic is split across several lessons). Topics marked *not written yet* have no lesson here yet.",
+         "Pick your course below. Its page lists the topics from the departmental course outline, one per line, and each topic opens the lesson that teaches it (the first part, when a topic is split across several lessons). A topic whose lesson isn't written yet opens its Coming soon page.",
          "",
          "This is the old curriculum. Students admitted under the newer COREN-aligned curriculum have a different course list.",
          ""]

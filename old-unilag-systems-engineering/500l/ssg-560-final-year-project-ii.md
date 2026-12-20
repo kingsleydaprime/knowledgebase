@@ -17,6 +17,6 @@ This is the second half of the project started in [[old-unilag-systems-engineeri
 
 ## About this page
 
-The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic marked *not written yet* has no lesson in the vault yet.
+The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. A topic whose lesson isn't written yet opens its Coming soon page.
 
 Back to [[old-unilag-systems-engineering/index|all courses]].
