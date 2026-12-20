@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img">
+<title>A cause-and-effect (fishbone) diagram for the effect "misaligned labels", with the six M bones: man, machine, material, method, measurement and mother nature, each with an example cause</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="150.0" x2="520.0" y2="150.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="520.0" y="125.0" width="110.0" height="50.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="575.0" y="147.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">misaligned</text>
+<text x="575.0" y="162.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">labels</text>
+<line x1="130.0" y1="50.0" x2="190.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<text x="130.0" y="40.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">man</text>
+<text x="164.0" y="100.0" font-size="10" fill="#374151" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">untrained operator</text>
+<line x1="270.0" y1="50.0" x2="330.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<text x="270.0" y="40.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">machine</text>
+<text x="304.0" y="100.0" font-size="10" fill="#374151" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">worn guide roller</text>
+<line x1="410.0" y1="50.0" x2="470.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<text x="410.0" y="40.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">material</text>
+<text x="444.0" y="100.0" font-size="10" fill="#374151" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">curled label stock</text>
+<line x1="130.0" y1="250.0" x2="190.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<text x="130.0" y="268.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">method</text>
+<text x="164.0" y="210.0" font-size="10" fill="#374151" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">no set-up check</text>
+<line x1="270.0" y1="250.0" x2="330.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<text x="270.0" y="268.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">measurement</text>
+<text x="304.0" y="210.0" font-size="10" fill="#374151" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">gauge not calibrated</text>
+<line x1="410.0" y1="250.0" x2="470.0" y2="150.0" stroke="#1f2933" stroke-width="2"/>
+<text x="410.0" y="268.0" font-size="12" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">mother nature</text>
+<text x="444.0" y="210.0" font-size="10" fill="#374151" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">humid store</text>
+</svg>

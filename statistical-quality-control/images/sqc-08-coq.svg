@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>Worked example 2: cost of quality before and after spending 2 million naira more on prevention. Failure costs fall from 22 to 13.2 million, and the total from 30 to 23.2 million</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="235.0" x2="510.0" y2="235.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="239.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="182.5" x2="510.0" y2="182.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="186.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="70.0" y1="130.0" x2="510.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="134.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="70.0" y1="77.5" x2="510.0" y2="77.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="81.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">24</text>
+<line x1="70.0" y1="25.0" x2="510.0" y2="25.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="29.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">32</text>
+<line x1="70.0" y1="235.0" x2="510.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="25.0" x2="70.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="290.0" y="271.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<text x="24.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 130.0)">million naira</text>
+<rect x="130.0" y="215.3" width="120.0" height="19.7" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="130.0" y="182.5" width="120.0" height="32.8" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="130.0" y="123.4" width="120.0" height="59.1" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="130.0" y="38.1" width="120.0" height="85.3" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="190.0" y="31.6" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">total 30.0</text>
+<text x="190.0" y="251.4" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">before</text>
+<rect x="330.0" y="202.2" width="120.0" height="32.8" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="330.0" y="169.4" width="120.0" height="32.8" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="330.0" y="133.9" width="120.0" height="35.4" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<rect x="330.0" y="82.8" width="120.0" height="51.2" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="390.0" y="76.2" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">total 23.2</text>
+<text x="390.0" y="251.4" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">after</text>
+<rect x="450.0" y="60.0" width="14.0" height="14.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="470.0" y="72.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">prevention</text>
+<rect x="450.0" y="84.0" width="14.0" height="14.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="470.0" y="96.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">appraisal</text>
+<rect x="450.0" y="108.0" width="14.0" height="14.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="470.0" y="120.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">internal failure</text>
+<rect x="450.0" y="132.0" width="14.0" height="14.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="470.0" y="144.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">external failure</text>
+</svg>

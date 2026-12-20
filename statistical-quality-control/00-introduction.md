@@ -9,44 +9,44 @@ id: 3ed60e48-f582-4e37-aeab-6c3503fb4c23
 ## Before you start
 <!-- bite: 34626c59-9ee1-4ab7-b909-431104633817 -->
 
-The mathematics it will lean on lives in another subject: [[mathematics/05-probability-statistics/index|probability and statistics]], especially describing data, distributions, and reasoning from samples. Lesson 02 in the plan is about describing a process's output with distributions, so that refresh comes first.
+The mathematics it leans on lives in another subject: [[mathematics/05-probability-statistics/index|probability and statistics]], especially describing data, distributions, and reasoning from samples. Lesson 02 revises the distributions it needs, so a light refresh is enough.
 
 By the end of this lesson you can:
 
 1. say what statistical quality control is and give an everyday factory example;
-2. describe the planned route in order, and say honestly that it is planned;
-3. say which other-subject mathematics to refresh before the first written lesson arrives.
+2. describe the route through the subject in order;
+3. say which other-subject mathematics to refresh before lesson 01.
 
 ## What statistical quality control is
 <!-- bite: 6e633d17-1329-4bb1-96b7-c84d9586ef42 -->
 
 Quality in manufacturing is not a slogan; it is variation that stays within limits customers can accept. No process makes identical items every time. Statistical quality control uses measurements and statistics to describe that variation, watch a process while it runs, signal when it changes, judge whether it can meet its specification, decide whether a batch should be accepted, and remove the causes of unwanted variation.
 
-The subject exists because inspecting finished products one by one is too slow, too costly, or impossible when testing destroys the product. Watching the process with statistics catches drift earlier and cheaper, and it turns arguments about quality into evidence. Every lesson is still coming soon, planned from a university course outline.
+The subject exists because inspecting finished products one by one is too slow, too costly, or impossible when testing destroys the product. Watching the process with statistics catches drift earlier and cheaper, and it turns arguments about quality into evidence.
 
 ## Think of it like this
 <!-- bite: 872dc5dd-622c-4635-aa38-71a5797e4b53 -->
 
 Think of a machine filling bottles. Checking only the last bottle tells you almost nothing about the next hundred. Instead, someone measures bottles regularly, writes the measurements in order, and watches the pattern. If the fill level slowly creeps upward, you adjust the machine before bottles start to spill or fall short. The measurements are a watch kept on the process, not just a judgement on single bottles.
 
-**Where the analogy stops working.** Real factories make many products at once, measurements cost time and money, and some checks destroy the item measured. A chart that looks calm can still hide a problem that only certain kinds of defect would reveal. That is why the planned subject separates measured quantities from counts of defects, and watching a process from accepting or rejecting a finished batch.
+**Where the analogy stops working.** Real factories make many products at once, measurements cost time and money, and some checks destroy the item measured. A chart that looks calm can still hide a problem that only certain kinds of defect would reveal. That is why the subject separates measured quantities from counts of defects, and watching a process from accepting or rejecting a finished batch.
 
 ## What you'll learn in this subject
 <!-- bite: 37fbb3f2-ead0-48e4-8f20-857c688ed1c7 -->
 
-Every lesson below is planned and coming soon.
+1. **What SQC is:** quality, and specification against control limits.
+2. **Modelling process quality:** causes of variation; normal, binomial, Poisson.
+3. **Statistical process control**, then **3a, patterns and run tests**.
+4. **Variables charts:** $\bar x$ and R, known $\sigma$, I-MR.
+5. **Attributes charts:** p, np, c, u.
+6. **Process capability:** Cp, Cpk, Cpm.
+7. **Acceptance sampling:** OC curves, risks, AOQ.
+8. **Process improvement**, then **8a, quality management systems**.
+9. **Six Sigma:** DPMO, RTY, DMAIC, DFSS, Taguchi.
 
-- **What statistical quality control is** — coming soon: what quality means in manufacturing and how statistics controls it, as the planned opening.
-- **Modelling process quality** — coming soon: describing a process's output with distributions.
-- **Statistical process control** — coming soon: designing a system that watches a process and signals when it changes.
-- **Control charts 1: variables** — coming soon: charts for measured quantities, using averages, ranges and standard deviations.
-- **Control charts 2: attributes** — coming soon: charts for counts of defects.
-- **Process capability** — coming soon: whether a process can meet its specification.
-- **Acceptance sampling** — coming soon: sampling plans for accepting or rejecting a batch, and the operating characteristic curve.
-- **Process improvement** — coming soon: finding and removing the causes of variation.
-- **Six Sigma** — coming soon: the Six Sigma method and its improvement cycle.
+Lesson 10 is not written yet; past papers are in the [[statistical-quality-control/ssg-432-question-bank|SSG 432 question bank]].
 
-By the end of the planned subject, you would be expected to describe a process's output, watch it with charts, judge capability against a specification, use sampling plans for batches, and improve a process by removing causes of variation. That is the planned destination, not a description of lessons you can read today.
+By the end of the subject you will describe a process's output, watch it with charts, judge capability against a specification, use sampling plans for batches, and improve a process by removing causes of variation.
 
 Read in order; the route moves from describing process quality to watching a process, judging capability, sampling batches, and improving it.
 
@@ -78,30 +78,30 @@ Try each one before you open the answer.
 
    </details>
 
-3. <!-- q: gap id="277726b0" answers="planned" -->
-   Every lesson in this subject is currently a stub — the route is honestly ___ but not yet written.
+3. <!-- q: gap id="277726b0" answers="capability" -->
+   Whether a stable process can meet its specification is called process ___.
 
    <details><summary>Answer</summary>
 
-   Planned. The lessons are not written yet.
+   Capability, measured by Cp and Cpk in lesson 06.
 
    </details>
 
 ## Before moving on
 <!-- bite: 5eb0694a-feec-4d88-94a6-2a502801c381 -->
 
-Done when you can summarise this subject in your own words: what statistical quality control is, why watching a process beats only judging products, the planned order from modelling quality to improvement, and the honest fact that the lessons are not written yet.
+Done when you can summarise this subject in your own words: what statistical quality control is, why watching a process beats only judging products, and the order from modelling quality to improvement.
 
-**Next:** [[statistical-quality-control/01-what-statistical-quality-control-is|01 — What Statistical Quality Control Is]] — the planned first lesson; expect a stub until it is written.
+**Next:** [[statistical-quality-control/01-what-statistical-quality-control-is|01 — What Statistical Quality Control Is]] — what quality means and how statistics controls it.
 
 ## Related
 <!-- bite: d1deabe9-d1b7-4261-ac5d-301e46595cec -->
 
-- [[statistical-quality-control/index|Statistical Quality Control]] — the subject index, with the planned route and its stub status.
-- [[statistical-quality-control/01-what-statistical-quality-control-is|01 — What Statistical Quality Control Is]] — the planned lesson 01, currently a stub.
+- [[statistical-quality-control/index|Statistical Quality Control]] — the subject index and route.
+- [[statistical-quality-control/01-what-statistical-quality-control-is|01 — What Statistical Quality Control Is]] — where the route starts.
 
 ## About this lesson
 <!-- bite: c47fc8f5-8b46-4512-a46d-a8f5451332ac -->
 
-- **Level:** Beginner. It covers what statistical quality control is and the planned route.
-- **Sources:** the [[statistical-quality-control/index|subject index]] and lesson 01 stub. Read this first; lesson 01 is coming soon.
+- **Level:** Beginner. It covers what statistical quality control is and the route through the subject.
+- **Sources:** the [[statistical-quality-control/index|subject index]] and the SSG 432 course materials. Read this first.

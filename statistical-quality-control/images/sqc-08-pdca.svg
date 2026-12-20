@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>The PDCA cycle as four quarters of a wheel: Plan the change, Do it on a small scale, Check the results, Act to standardise it or go round again</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 300 150 L 300.0 40.0 A 110 110 0 0 1 410.0 150.0 Z" stroke="#1f2933" stroke-width="1.5" fill="#dbeafe"/>
+<text x="342.8" y="103.2" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Plan</text>
+<text x="426.0" y="56.7" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">find the problem,</text>
+<text x="426.0" y="70.7" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plan a change</text>
+<path d="M 300 150 L 410.0 150.0 A 110 110 0 0 1 300.0 260.0 Z" stroke="#1f2933" stroke-width="1.5" fill="#d1fae5"/>
+<text x="342.8" y="188.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Do</text>
+<text x="426.0" y="243.3" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">try it small</text>
+<path d="M 300 150 L 300.0 260.0 A 110 110 0 0 1 190.0 150.0 Z" stroke="#1f2933" stroke-width="1.5" fill="#fef3c7"/>
+<text x="257.2" y="188.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Check</text>
+<text x="174.0" y="243.3" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">measure the</text>
+<text x="174.0" y="257.3" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">result</text>
+<path d="M 300 150 L 190.0 150.0 A 110 110 0 0 1 300.0 40.0 Z" stroke="#1f2933" stroke-width="1.5" fill="#fee2e2"/>
+<text x="257.2" y="103.2" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Act</text>
+<text x="174.0" y="56.7" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">standardise,</text>
+<text x="174.0" y="70.7" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">or repeat</text>
+</svg>

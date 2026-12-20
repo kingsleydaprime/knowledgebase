@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 220" width="620" height="220" role="img">
+<title>The history of quality control as a timeline: Shewhart invents the control chart at Bell Labs in 1924; Dodge and Romig develop acceptance sampling in the 1920s and 30s; military standards in the Second World War; Deming and Juran teach Japan from 1950; TQM and ISO 9000 in the 1980s; Motorola launches Six Sigma in 1987</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="100.0" x2="590.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<circle cx="70.0" cy="100.0" r="7" fill="#3b82f6" stroke="none"/>
+<text x="70.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1924</text>
+<text x="70.0" y="128.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Shewhart</text>
+<text x="70.0" y="143.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">control chart</text>
+<circle cx="165.0" cy="100.0" r="7" fill="#3b82f6" stroke="none"/>
+<text x="165.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1930</text>
+<text x="165.0" y="128.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Dodge and</text>
+<text x="165.0" y="143.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Romig: sampling</text>
+<circle cx="260.0" cy="100.0" r="7" fill="#9ca3af" stroke="none"/>
+<text x="260.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1942</text>
+<text x="260.0" y="128.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">wartime</text>
+<text x="260.0" y="143.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">standards</text>
+<circle cx="355.0" cy="100.0" r="7" fill="#059669" stroke="none"/>
+<text x="355.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1950</text>
+<text x="355.0" y="128.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Deming, Juran</text>
+<text x="355.0" y="143.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">in Japan</text>
+<circle cx="450.0" cy="100.0" r="7" fill="#f59e0b" stroke="none"/>
+<text x="450.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1980</text>
+<text x="450.0" y="128.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">TQM,</text>
+<text x="450.0" y="143.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ISO 9000 (1987)</text>
+<circle cx="545.0" cy="100.0" r="7" fill="#7c3aed" stroke="none"/>
+<text x="545.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1987</text>
+<text x="545.0" y="128.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Motorola</text>
+<text x="545.0" y="143.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Six Sigma</text>
+<text x="310.0" y="190.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">from inspecting the product to controlling, then improving, the process</text>
+</svg>

@@ -1189,3 +1189,10 @@ CMB = "continuum-mechanics/ssg-431-question-bank#"
 PAPERS.update({
   "SSG 431": [("2025/26 exam", CMB + "2025/26 exam"), ("Class Assignment 2", CMB + "Class Assignment 2")],
 })
+
+
+QCB = "statistical-quality-control/ssg-432-question-bank#"
+PAPERS.update({
+  "SSG 432": [("2021/22 paper", QCB + "2021/22 paper"), ("2023/24 paper", QCB + "2023/24 paper"),
+              ("Practice set", QCB + "Practice set")],
+})

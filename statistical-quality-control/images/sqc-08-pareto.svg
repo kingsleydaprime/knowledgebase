@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 320" width="620" height="320" role="img">
+<title>Worked example 1: a Pareto chart of 100 defects. Misaligned labels (48) and scratches (30) are 78 percent of the total; the cumulative line passes 78 percent after two causes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="235.0" x2="530.0" y2="235.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="239.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="182.5" x2="530.0" y2="182.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="186.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<line x1="70.0" y1="130.0" x2="530.0" y2="130.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="134.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="70.0" y1="77.5" x2="530.0" y2="77.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="81.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">75</text>
+<line x1="70.0" y1="25.0" x2="530.0" y2="25.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="29.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="70.0" y1="235.0" x2="530.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="25.0" x2="70.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="300.0" y="271.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<text x="24.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 130.0)">defects (and cumulative %)</text>
+<rect x="89.5" y="134.2" width="67.2" height="100.8" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="123.1" y="127.9" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">48</text>
+<text x="123.1" y="253.9" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">misaligned</text>
+<text x="123.1" y="270.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">labels</text>
+<rect x="177.9" y="172.0" width="67.2" height="63.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="211.5" y="165.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30</text>
+<text x="211.5" y="253.9" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">scratches</text>
+<rect x="266.4" y="209.8" width="67.2" height="25.2" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="300.0" y="203.5" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">12</text>
+<text x="300.0" y="253.9" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dents</text>
+<rect x="354.8" y="222.4" width="67.2" height="12.6" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="388.5" y="216.1" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<text x="388.5" y="253.9" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">wrong</text>
+<text x="388.5" y="270.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">colour</text>
+<rect x="443.3" y="226.6" width="67.2" height="8.4" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="476.9" y="220.3" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<text x="476.9" y="253.9" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">missing</text>
+<text x="476.9" y="270.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">parts</text>
+<path d="M 123.1 134.2 L 211.5 71.2 L 300.0 46.0 L 388.5 33.4 L 476.9 25.0" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<circle cx="123.1" cy="134.2" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="114.2" y="127.9" font-size="10" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">48%</text>
+<circle cx="211.5" cy="71.2" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="202.7" y="64.9" font-size="10" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">78%</text>
+<circle cx="300.0" cy="46.0" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="291.2" y="39.7" font-size="10" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">90%</text>
+<circle cx="388.5" cy="33.4" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="379.6" y="27.1" font-size="10" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">96%</text>
+<circle cx="476.9" cy="25.0" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="468.1" y="18.7" font-size="10" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">100%</text>
+</svg>

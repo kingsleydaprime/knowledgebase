@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img">
+<title>Worked example 2: an x-bar chart with known sigma. Limits 11.91 and 12.09 mm around 12.00 mm; sample 4, with mean 12.10 mm, is above the upper limit</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="115.0" y1="20.0" x2="115.0" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="115.0" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="205.0" y1="20.0" x2="205.0" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="205.0" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="295.0" y1="20.0" x2="295.0" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="295.0" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="385.0" y1="20.0" x2="385.0" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="385.0" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="475.0" y1="20.0" x2="475.0" y2="200.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="475.0" y="216.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="70.0" y1="185.0" x2="520.0" y2="185.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="189.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">11.9</text>
+<line x1="70.0" y1="147.5" x2="520.0" y2="147.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="151.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">11.95</text>
+<line x1="70.0" y1="110.0" x2="520.0" y2="110.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="114.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="70.0" y1="72.5" x2="520.0" y2="72.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="76.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12.05</text>
+<line x1="70.0" y1="35.0" x2="520.0" y2="35.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="39.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12.1</text>
+<line x1="70.0" y1="200.0" x2="520.0" y2="200.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="200.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="295.0" y="236.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">sample</text>
+<text x="24.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 110.0)">mean (mm)</text>
+<path d="M 70.0 42.5 L 520.0 42.5" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<path d="M 70.0 177.5 L 520.0 177.5" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<text x="520.0" y="42.5" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"> UCL 12.09</text>
+<text x="520.0" y="177.5" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"> LCL 11.91</text>
+<path d="M 70.0 110.0 L 520.0 110.0" stroke="#059669" stroke-width="1.5" fill="none"/>
+<text x="520.0" y="110.0" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"> CL 12.00</text>
+<path d="M 115.0 95.0 L 205.0 132.5 L 295.0 72.5 L 385.0 35.0 L 475.0 117.5" stroke="#3b82f6" stroke-width="2" fill="none"/>
+<circle cx="115.0" cy="95.0" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="205.0" cy="132.5" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="295.0" cy="72.5" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="385.0" cy="35.0" r="5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="475.0" cy="117.5" r="4" fill="#3b82f6" stroke="#ffffff"/>
+</svg>

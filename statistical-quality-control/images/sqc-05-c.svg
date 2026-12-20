@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img">
+<title>Worked example 4: a c chart for scratches on ten panels. Centre 5.4, upper limit 12.37; panel 9, with 13 scratches, is above it</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="92.5" y1="20.0" x2="92.5" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="92.5" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="137.5" y1="20.0" x2="137.5" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="137.5" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="182.5" y1="20.0" x2="182.5" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="182.5" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="227.5" y1="20.0" x2="227.5" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="227.5" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="272.5" y1="20.0" x2="272.5" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="272.5" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="317.5" y1="20.0" x2="317.5" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="317.5" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="362.5" y1="20.0" x2="362.5" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="362.5" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="407.5" y1="20.0" x2="407.5" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="407.5" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="452.5" y1="20.0" x2="452.5" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="452.5" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="497.5" y1="20.0" x2="497.5" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="497.5" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="70.0" y1="210.0" x2="520.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="214.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="169.3" x2="520.0" y2="169.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="173.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="128.6" x2="520.0" y2="128.6" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="132.6" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="70.0" y1="87.9" x2="520.0" y2="87.9" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="91.9" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="70.0" y1="47.1" x2="520.0" y2="47.1" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="51.1" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="70.0" y1="210.0" x2="520.0" y2="210.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="210.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="295.0" y="246.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">panel</text>
+<text x="24.0" y="115.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 115.0)">scratches</text>
+<path d="M 70.0 42.1 L 520.0 42.1" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<text x="520.0" y="42.1" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"> UCL 12.37</text>
+<path d="M 70.0 136.7 L 520.0 136.7" stroke="#059669" stroke-width="1.5" fill="none"/>
+<text x="520.0" y="136.7" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"> CL 5.40</text>
+<path d="M 92.5 155.7 L 137.5 128.6 L 182.5 169.3 L 227.5 142.1 L 272.5 101.4 L 317.5 182.9 L 362.5 155.7 L 407.5 142.1 L 452.5 33.6 L 497.5 155.7" stroke="#3b82f6" stroke-width="2" fill="none"/>
+<circle cx="92.5" cy="155.7" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="137.5" cy="128.6" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="182.5" cy="169.3" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="227.5" cy="142.1" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="272.5" cy="101.4" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="317.5" cy="182.9" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="362.5" cy="155.7" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="407.5" cy="142.1" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="452.5" cy="33.6" r="5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="497.5" cy="155.7" r="4" fill="#3b82f6" stroke="#ffffff"/>
+</svg>

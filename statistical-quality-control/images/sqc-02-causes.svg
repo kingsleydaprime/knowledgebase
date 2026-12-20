@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 290" width="620" height="290" role="img">
+<title>Two run charts. Top: only common causes, so the points wander randomly about one level. Bottom: a special cause (a new batch of material at sample 11) shifts the level upwards</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="72.5" y1="20.0" x2="72.5" y2="115.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="72.5" y="131.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="172.5" y1="20.0" x2="172.5" y2="115.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="172.5" y="131.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="297.5" y1="20.0" x2="297.5" y2="115.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="297.5" y="131.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="422.5" y1="20.0" x2="422.5" y2="115.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="422.5" y="131.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="547.5" y1="20.0" x2="547.5" y2="115.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="547.5" y="131.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="60.0" y1="101.4" x2="560.0" y2="101.4" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="105.4" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="74.3" x2="560.0" y2="74.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="78.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="60.0" y1="47.1" x2="560.0" y2="47.1" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="51.1" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="60.0" y1="115.0" x2="560.0" y2="115.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="20.0" x2="60.0" y2="115.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="310.0" y="151.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<text x="14.0" y="67.5" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 14.0 67.5)"></text>
+<path d="M 72.5 76.4 L 97.5 70.1 L 122.5 76.1 L 147.5 76.9 L 172.5 81.9 L 197.5 76.0 L 222.5 65.2 L 247.5 70.8 L 272.5 65.8 L 297.5 72.3 L 322.5 71.1 L 347.5 72.8 L 372.5 87.9 L 397.5 67.3 L 422.5 70.2 L 447.5 70.2 L 472.5 88.1 L 497.5 88.5 L 522.5 81.5 L 547.5 78.1" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+<circle cx="72.5" cy="76.4" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="97.5" cy="70.1" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="122.5" cy="76.1" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="147.5" cy="76.9" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="172.5" cy="81.9" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="197.5" cy="76.0" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="222.5" cy="65.2" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="247.5" cy="70.8" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="272.5" cy="65.8" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="297.5" cy="72.3" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="322.5" cy="71.1" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="347.5" cy="72.8" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="372.5" cy="87.9" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="397.5" cy="67.3" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="422.5" cy="70.2" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="447.5" cy="70.2" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="472.5" cy="88.1" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="497.5" cy="88.5" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="522.5" cy="81.5" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="547.5" cy="78.1" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<text x="72.5" y="28.1" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">common causes only: stable</text>
+<line x1="72.5" y1="155.0" x2="72.5" y2="250.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="72.5" y="266.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="172.5" y1="155.0" x2="172.5" y2="250.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="172.5" y="266.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="297.5" y1="155.0" x2="297.5" y2="250.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="297.5" y="266.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="422.5" y1="155.0" x2="422.5" y2="250.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="422.5" y="266.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="547.5" y1="155.0" x2="547.5" y2="250.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="547.5" y="266.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="60.0" y1="236.4" x2="560.0" y2="236.4" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="240.4" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="60.0" y1="209.3" x2="560.0" y2="209.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="213.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="60.0" y1="182.1" x2="560.0" y2="182.1" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="186.1" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="60.0" y1="250.0" x2="560.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="155.0" x2="60.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="310.0" y="286.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">sample</text>
+<text x="14.0" y="202.5" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 14.0 202.5)"></text>
+<path d="M 72.5 206.8 L 97.5 209.7 L 122.5 205.0 L 147.5 214.5 L 172.5 206.8 L 197.5 206.1 L 222.5 214.7 L 247.5 195.3 L 272.5 204.8 L 297.5 199.5 L 322.5 184.5 L 347.5 185.5 L 372.5 182.2 L 397.5 180.3 L 422.5 174.3 L 447.5 177.4 L 472.5 183.1 L 497.5 187.2 L 522.5 183.7 L 547.5 169.5" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+<circle cx="72.5" cy="206.8" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="97.5" cy="209.7" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="122.5" cy="205.0" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="147.5" cy="214.5" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="172.5" cy="206.8" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="197.5" cy="206.1" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="222.5" cy="214.7" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="247.5" cy="195.3" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="272.5" cy="204.8" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="297.5" cy="199.5" r="3.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="322.5" cy="184.5" r="3.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="347.5" cy="185.5" r="3.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="372.5" cy="182.2" r="3.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="397.5" cy="180.3" r="3.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="422.5" cy="174.3" r="3.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="447.5" cy="177.4" r="3.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="472.5" cy="183.1" r="3.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="497.5" cy="187.2" r="3.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="522.5" cy="183.7" r="3.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="547.5" cy="169.5" r="3.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="72.5" y="163.1" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">special cause at sample 11: shift</text>
+</svg>

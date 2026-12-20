@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" role="img">
+<title>A Shewhart control chart: a centre line at the mean of the plotted statistic, control limits three standard errors above and below it, and zones A, B and C at one, two and three sigma that the run rules use. One point beyond the upper limit signals a special cause</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="78.8" y1="25.0" x2="78.8" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="78.8" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="116.2" y1="25.0" x2="116.2" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="116.2" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="153.8" y1="25.0" x2="153.8" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="153.8" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="191.2" y1="25.0" x2="191.2" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="191.2" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="228.8" y1="25.0" x2="228.8" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="228.8" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="266.2" y1="25.0" x2="266.2" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="266.2" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="303.8" y1="25.0" x2="303.8" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="303.8" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="341.2" y1="25.0" x2="341.2" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="341.2" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="378.8" y1="25.0" x2="378.8" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="378.8" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="416.2" y1="25.0" x2="416.2" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="416.2" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="453.8" y1="25.0" x2="453.8" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="453.8" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">11</text>
+<line x1="491.2" y1="25.0" x2="491.2" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="491.2" y="271.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="60.0" y1="226.2" x2="510.0" y2="226.2" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="230.2" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-3</text>
+<line x1="60.0" y1="197.5" x2="510.0" y2="197.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="201.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="60.0" y1="168.8" x2="510.0" y2="168.8" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="172.8" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="60.0" y1="140.0" x2="510.0" y2="140.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="144.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="111.2" x2="510.0" y2="111.2" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="115.2" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">+1</text>
+<line x1="60.0" y1="82.5" x2="510.0" y2="82.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="86.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">+2</text>
+<line x1="60.0" y1="53.8" x2="510.0" y2="53.8" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="54.0" y="57.8" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">+3</text>
+<line x1="60.0" y1="255.0" x2="510.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="25.0" x2="60.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="285.0" y="291.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">sample</text>
+<text x="14.0" y="140.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 14.0 140.0)">standard errors from CL</text>
+<path d="M 60.0 53.8 L 510.0 53.8" stroke="#dc2626" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<path d="M 60.0 226.2 L 510.0 226.2" stroke="#dc2626" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<path d="M 60.0 82.5 L 510.0 82.5" stroke="#f59e0b" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+<path d="M 60.0 197.5 L 510.0 197.5" stroke="#f59e0b" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+<path d="M 60.0 111.2 L 510.0 111.2" stroke="#9ca3af" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+<path d="M 60.0 168.8 L 510.0 168.8" stroke="#9ca3af" stroke-width="1" fill="none" stroke-dasharray="5 4"/>
+<path d="M 60.0 140.0 L 510.0 140.0" stroke="#059669" stroke-width="1.5" fill="none"/>
+<text x="521.2" y="72.4" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">zone A</text>
+<text x="521.2" y="101.2" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">zone B</text>
+<text x="521.2" y="129.9" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">zone C</text>
+<text x="521.2" y="158.7" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">zone C</text>
+<text x="521.2" y="187.4" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">zone B</text>
+<text x="521.2" y="216.2" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">zone A</text>
+<text x="521.2" y="56.6" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">UCL</text>
+<text x="521.2" y="229.1" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">LCL</text>
+<path d="M 78.8 128.5 L 116.2 163.0 L 153.8 105.5 L 191.2 131.4 L 228.8 183.1 L 266.2 119.9 L 303.8 145.8 L 341.2 42.2 L 378.8 125.6 L 416.2 157.2 L 453.8 111.2 L 491.2 148.6" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+<circle cx="78.8" cy="128.5" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="116.2" cy="163.0" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="153.8" cy="105.5" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="191.2" cy="131.4" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="228.8" cy="183.1" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="266.2" cy="119.9" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="303.8" cy="145.8" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="341.2" cy="42.2" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="378.8" cy="125.6" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="416.2" cy="157.2" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="453.8" cy="111.2" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="491.2" cy="148.6" r="4.5" fill="#3b82f6" stroke="#ffffff"/>
+</svg>

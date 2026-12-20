@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260" role="img">
+<title>Worked example 3: four parts of tolerance plus or minus 0.05 mm stacked end to end. The worst case adds to plus or minus 0.20 mm; the root-sum-square estimate is plus or minus 0.10 mm</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="60.0" width="120.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="120.0" y="82.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">part 1</text>
+<text x="120.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">±0.05</text>
+<rect x="180.0" y="60.0" width="120.0" height="50.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="240.0" y="82.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">part 2</text>
+<text x="240.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">±0.05</text>
+<rect x="300.0" y="60.0" width="120.0" height="50.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="360.0" y="82.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">part 3</text>
+<text x="360.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">±0.05</text>
+<rect x="420.0" y="60.0" width="120.0" height="50.0" fill="#ede9fe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="480.0" y="82.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">part 4</text>
+<text x="480.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">±0.05</text>
+<line x1="60.0" y1="140.0" x2="540.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 530.0 145.0 L 540.0 140.0 L 530.0 135.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<line x1="540.0" y1="140.0" x2="60.0" y2="140.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 70.0 135.0 L 60.0 140.0 L 70.0 145.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="300.0" y="165.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">worst case: 4 × 0.05 = ±0.20 mm</text>
+<text x="300.0" y="195.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">root sum square: √(4 × 0.05²) = ±0.10 mm</text>
+</svg>

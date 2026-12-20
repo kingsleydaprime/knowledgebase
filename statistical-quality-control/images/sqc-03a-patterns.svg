@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img">
+<title>Six patterns that signal special causes even inside the limits: a trend (tool wear), a sudden shift (new material), cycles (shifts or temperature), a run of eight on one side, hugging the centre line (mixed or mis-calculated data) and erratic jumps (over-adjustment)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="40.0" width="180.0" height="110.0" fill="#f9fafb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<path d="M 30.0 46.5 L 210.0 46.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 30.0 143.5 L 210.0 143.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 30.0 95.0 L 210.0 95.0" stroke="#059669" stroke-width="1.2" fill="none"/>
+<path d="M 37.5 124.8 L 52.5 114.8 L 67.5 108.0 L 82.5 108.0 L 97.5 105.8 L 112.5 96.8 L 127.5 90.2 L 142.5 83.4 L 157.5 86.0 L 172.5 81.4 L 187.5 70.1 L 202.5 66.0" stroke="#3b82f6" stroke-width="1.8" fill="none"/>
+<circle cx="37.5" cy="124.8" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="52.5" cy="114.8" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="67.5" cy="108.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="82.5" cy="108.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="97.5" cy="105.8" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="112.5" cy="96.8" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="127.5" cy="90.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="142.5" cy="83.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="157.5" cy="86.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="172.5" cy="81.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="187.5" cy="70.1" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="202.5" cy="66.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<text x="120.0" y="170.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">trend</text>
+<rect x="240.0" y="40.0" width="180.0" height="110.0" fill="#f9fafb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<path d="M 240.0 46.5 L 420.0 46.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 240.0 143.5 L 420.0 143.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 240.0 95.0 L 420.0 95.0" stroke="#059669" stroke-width="1.2" fill="none"/>
+<path d="M 247.5 100.5 L 262.5 103.2 L 277.5 108.4 L 292.5 109.3 L 307.5 95.5 L 322.5 109.3 L 337.5 76.2 L 352.5 77.9 L 367.5 71.9 L 382.5 71.6 L 397.5 74.0 L 412.5 72.7" stroke="#3b82f6" stroke-width="1.8" fill="none"/>
+<circle cx="247.5" cy="100.5" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="262.5" cy="103.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="277.5" cy="108.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="292.5" cy="109.3" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="307.5" cy="95.5" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="322.5" cy="109.3" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="337.5" cy="76.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="352.5" cy="77.9" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="367.5" cy="71.9" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="382.5" cy="71.6" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="397.5" cy="74.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="412.5" cy="72.7" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<text x="330.0" y="170.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">sudden shift</text>
+<rect x="450.0" y="40.0" width="180.0" height="110.0" fill="#f9fafb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<path d="M 450.0 46.5 L 630.0 46.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 450.0 143.5 L 630.0 143.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 450.0 95.0 L 630.0 95.0" stroke="#059669" stroke-width="1.2" fill="none"/>
+<path d="M 457.5 95.0 L 472.5 69.8 L 487.5 69.8 L 502.5 95.0 L 517.5 120.2 L 532.5 120.2 L 547.5 95.0 L 562.5 69.8 L 577.5 69.8 L 592.5 95.0 L 607.5 120.2 L 622.5 120.2" stroke="#3b82f6" stroke-width="1.8" fill="none"/>
+<circle cx="457.5" cy="95.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="472.5" cy="69.8" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="487.5" cy="69.8" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="502.5" cy="95.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="517.5" cy="120.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="532.5" cy="120.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="547.5" cy="95.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="562.5" cy="69.8" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="577.5" cy="69.8" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="592.5" cy="95.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="607.5" cy="120.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="622.5" cy="120.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<text x="540.0" y="170.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cycles</text>
+<rect x="30.0" y="210.0" width="180.0" height="110.0" fill="#f9fafb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<path d="M 30.0 216.5 L 210.0 216.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 30.0 313.5 L 210.0 313.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 30.0 265.0 L 210.0 265.0" stroke="#059669" stroke-width="1.2" fill="none"/>
+<path d="M 37.5 273.4 L 52.5 271.3 L 67.5 269.4 L 82.5 273.7 L 97.5 258.3 L 112.5 245.9 L 127.5 259.6 L 142.5 251.6 L 157.5 260.0 L 172.5 250.4 L 187.5 255.5 L 202.5 249.1" stroke="#3b82f6" stroke-width="1.8" fill="none"/>
+<circle cx="37.5" cy="273.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="52.5" cy="271.3" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="67.5" cy="269.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="82.5" cy="273.7" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="97.5" cy="258.3" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="112.5" cy="245.9" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="127.5" cy="259.6" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="142.5" cy="251.6" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="157.5" cy="260.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="172.5" cy="250.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="187.5" cy="255.5" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="202.5" cy="249.1" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<text x="120.0" y="340.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">run of 8 above</text>
+<rect x="240.0" y="210.0" width="180.0" height="110.0" fill="#f9fafb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<path d="M 240.0 216.5 L 420.0 216.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 240.0 313.5 L 420.0 313.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 240.0 265.0 L 420.0 265.0" stroke="#059669" stroke-width="1.2" fill="none"/>
+<path d="M 247.5 257.0 L 262.5 265.1 L 277.5 263.0 L 292.5 268.2 L 307.5 265.7 L 322.5 263.4 L 337.5 265.2 L 352.5 264.1 L 367.5 264.7 L 382.5 267.4 L 397.5 263.6 L 412.5 267.0" stroke="#3b82f6" stroke-width="1.8" fill="none"/>
+<circle cx="247.5" cy="257.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="262.5" cy="265.1" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="277.5" cy="263.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="292.5" cy="268.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="307.5" cy="265.7" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="322.5" cy="263.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="337.5" cy="265.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="352.5" cy="264.1" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="367.5" cy="264.7" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="382.5" cy="267.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="397.5" cy="263.6" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="412.5" cy="267.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<text x="330.0" y="340.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">hugging the CL</text>
+<rect x="450.0" y="210.0" width="180.0" height="110.0" fill="#f9fafb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<path d="M 450.0 216.5 L 630.0 216.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 450.0 313.5 L 630.0 313.5" stroke="#dc2626" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+<path d="M 450.0 265.0 L 630.0 265.0" stroke="#059669" stroke-width="1.2" fill="none"/>
+<path d="M 457.5 299.4 L 472.5 224.6 L 487.5 303.2 L 502.5 222.9 L 517.5 302.4 L 532.5 224.9 L 547.5 302.2 L 562.5 223.3 L 577.5 301.4 L 592.5 220.9 L 607.5 305.0 L 622.5 225.5" stroke="#3b82f6" stroke-width="1.8" fill="none"/>
+<circle cx="457.5" cy="299.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="472.5" cy="224.6" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="487.5" cy="303.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="502.5" cy="222.9" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="517.5" cy="302.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="532.5" cy="224.9" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="547.5" cy="302.2" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="562.5" cy="223.3" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="577.5" cy="301.4" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="592.5" cy="220.9" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="607.5" cy="305.0" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="622.5" cy="225.5" r="2.8" fill="#3b82f6" stroke="#ffffff"/>
+<text x="540.0" y="340.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">erratic</text>
+</svg>

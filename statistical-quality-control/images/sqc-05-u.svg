@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img">
+<title>Worked example 5: a u chart for five rolls of cloth of different sizes. Centre 6.36 defects per 100 square metres; the upper limits range from 12.54 to 14.82. All points are inside</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="115.0" y1="20.0" x2="115.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="115.0" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="205.0" y1="20.0" x2="205.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="205.0" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="295.0" y1="20.0" x2="295.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="295.0" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="385.0" y1="20.0" x2="385.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="385.0" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="475.0" y1="20.0" x2="475.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="475.0" y="226.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="70.0" y1="210.0" x2="520.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="214.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="162.5" x2="520.0" y2="162.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="166.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="70.0" y1="115.0" x2="520.0" y2="115.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="119.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="70.0" y1="67.5" x2="520.0" y2="67.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="71.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="70.0" y1="20.0" x2="520.0" y2="20.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="24.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="70.0" y1="210.0" x2="520.0" y2="210.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="210.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="295.0" y="246.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">roll</text>
+<text x="24.0" y="115.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 115.0)">defects per 100 m²</text>
+<path d="M 79.0 44.6 L 151.0 44.6" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<path d="M 169.0 61.1 L 241.0 61.1" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<path d="M 169.0 207.8 L 241.0 207.8" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<path d="M 259.0 34.0 L 331.0 34.0" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<path d="M 349.0 52.4 L 421.0 52.4" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<path d="M 439.0 44.6 L 511.0 44.6" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<path d="M 70.0 134.4 L 520.0 134.4" stroke="#059669" stroke-width="1.5" fill="none"/>
+<text x="520.0" y="134.4" font-size="11" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"> CL 6.36</text>
+<path d="M 115.0 138.8 L 205.0 130.8 L 295.0 165.5 L 385.0 120.9 L 475.0 126.9" stroke="#3b82f6" stroke-width="2" fill="none"/>
+<circle cx="115.0" cy="138.8" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="205.0" cy="130.8" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="295.0" cy="165.5" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="385.0" cy="120.9" r="4" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="475.0" cy="126.9" r="4" fill="#3b82f6" stroke="#ffffff"/>
+</svg>

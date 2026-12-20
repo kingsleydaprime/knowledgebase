@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
+<title>The ISO 9001 documentation pyramid: the quality manual (policy) at the top, then procedures (who and when), then work instructions (how), with records and forms (evidence) as the wide base</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 240 20 L 360 20 L 420 82 L 180 82 Z" stroke="#1f2933" stroke-width="1.5" fill="#dbeafe"/>
+<text x="300.0" y="48.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Level 1: quality manual</text>
+<text x="300.0" y="65.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">policy and scope</text>
+<path d="M 180 82 L 420 82 L 480 144 L 120 144 Z" stroke="#1f2933" stroke-width="1.5" fill="#d1fae5"/>
+<text x="300.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Level 2: procedures</text>
+<text x="300.0" y="127.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">who does what, when</text>
+<path d="M 120 144 L 480 144 L 540 206 L 60 206 Z" stroke="#1f2933" stroke-width="1.5" fill="#fef3c7"/>
+<text x="300.0" y="172.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Level 3: work instructions</text>
+<text x="300.0" y="189.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">how a task is done</text>
+<path d="M 60 206 L 540 206 L 600 268 L 0 268 Z" stroke="#1f2933" stroke-width="1.5" fill="#ede9fe"/>
+<text x="300.0" y="234.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Level 4: records and forms</text>
+<text x="300.0" y="251.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">evidence it was done</text>
+</svg>
