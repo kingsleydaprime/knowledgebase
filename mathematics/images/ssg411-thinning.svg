@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" role="img">
+<title>Thinning: one Poisson stream of customers splits into two independent streams</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="140.0" x2="230.0" y2="140.0" stroke="#2563eb" stroke-width="3"/>
+<line x1="230.0" y1="140.0" x2="221.8" y2="136.3" stroke="#2563eb" stroke-width="3"/>
+<line x1="230.0" y1="140.0" x2="221.8" y2="143.7" stroke="#2563eb" stroke-width="3"/>
+<text x="140.0" y="122.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">all customers</text>
+<text x="140.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">λ = 10 an hour</text>
+<circle cx="260.0" cy="140.0" r="26" fill="#ffffff" stroke="#6b7280"/>
+<text x="260.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">p = ½</text>
+<line x1="285.0" y1="125.0" x2="450.0" y2="70.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="450.0" y1="70.0" x2="441.0" y2="69.1" stroke="#f59e0b" stroke-width="3"/>
+<line x1="450.0" y1="70.0" x2="443.4" y2="76.1" stroke="#f59e0b" stroke-width="3"/>
+<line x1="285.0" y1="155.0" x2="450.0" y2="210.0" stroke="#7c3aed" stroke-width="3"/>
+<line x1="450.0" y1="210.0" x2="443.4" y2="203.9" stroke="#7c3aed" stroke-width="3"/>
+<line x1="450.0" y1="210.0" x2="441.0" y2="210.9" stroke="#7c3aed" stroke-width="3"/>
+<text x="530.0" y="62.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">women: rate 5</text>
+<text x="530.0" y="82.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">exactly 10 seen</text>
+<text x="530.0" y="210.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">men: rate 5</text>
+<text x="530.0" y="230.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">P(10) = 0.0181</text>
+<text x="530.0" y="250.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">P(≥ 10) = 0.0318</text>
+<text x="340.0" y="282.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">The two thinned streams are independent, so knowing the women tells you nothing about the men.</text>
+</svg>

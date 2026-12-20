@@ -59,6 +59,7 @@ Notes 02–05 build strictly in order. After that, each note lists what it needs
 15. [[operations-research/15-the-analytic-hierarchy-process|The Analytic Hierarchy Process]]: coming soon — ranking options by pairwise comparisons and weights.
 16. [[operations-research/16-decision-support-systems|Decision Support Systems]]: coming soon — information systems that help managers decide.
 17. [[operations-research/17-queueing-theory|Queueing Theory]]: waiting in line, maths version. Why waiting times explode as a system gets close to full, and why one shared queue beats several.
+    - By hand (SSG 411): [[operations-research/17a-finite-queues-by-hand|Finite Queues by Hand]]: M/M/1 measures, and queues with limited room where customers are turned away.
 18. [[operations-research/18-inventory-models|Inventory Models]]: how much stock to order and when, and how much spare to keep.
 18a. [[operations-research/18a-inventory-policies-by-hand|Inventory Policies by Hand]]: production lots, safety stock with random lead times, the newsvendor and review policies, worked by hand (optional).
 19. [[operations-research/19-simulation|Simulation]]: running thousands of random trials on a computer when the maths is too hard, and checking the results against theory.

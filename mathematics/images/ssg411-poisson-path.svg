@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 322" width="680" height="322" role="img">
+<title>A Poisson process: the count N(t) jumps by one at each event; the gaps are exponential</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="40.0" x2="70.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="70.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="163.3" y1="40.0" x2="163.3" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="163.3" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="256.7" y1="40.0" x2="256.7" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="256.7" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="350.0" y1="40.0" x2="350.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="350.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<line x1="443.3" y1="40.0" x2="443.3" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="443.3" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="536.7" y1="40.0" x2="536.7" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="536.7" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2.5</text>
+<line x1="630.0" y1="40.0" x2="630.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="630.0" y="246.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="230.0" x2="630.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="234.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="182.5" x2="630.0" y2="182.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="186.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="135.0" x2="630.0" y2="135.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="139.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="70.0" y1="87.5" x2="630.0" y2="87.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="91.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="70.0" y1="40.0" x2="630.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="44.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="70.0" y1="230.0" x2="630.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="40.0" x2="70.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="350.0" y="266.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<text x="24.0" y="135.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 135.0)">N(t)</text>
+<text x="350.0" y="286.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">time t (hours)</text>
+<path d="M 70.0 230.0 L 144.7 230.0 L 144.7 206.2 L 210.0 206.2 L 210.0 182.5 L 312.7 182.5 L 312.7 158.8 L 359.3 158.8 L 359.3 135.0 L 462.0 135.0 L 462.0 111.2 L 508.7 111.2 L 508.7 87.5 L 592.7 87.5 L 592.7 63.8 L 630.0 63.8" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<line x1="71.0" y1="256.0" x2="143.7" y2="256.0" stroke="#f59e0b" stroke-width="3"/>
+<text x="107.3" y="270.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T1</text>
+<line x1="145.7" y1="256.0" x2="209.0" y2="256.0" stroke="#f59e0b" stroke-width="3"/>
+<text x="177.3" y="270.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T2</text>
+<line x1="211.0" y1="256.0" x2="311.7" y2="256.0" stroke="#f59e0b" stroke-width="3"/>
+<text x="261.3" y="270.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T3</text>
+<line x1="313.7" y1="256.0" x2="358.3" y2="256.0" stroke="#f59e0b" stroke-width="3"/>
+<text x="336.0" y="270.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">T4</text>
+<circle cx="144.7" cy="230.0" r="3" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="210.0" cy="230.0" r="3" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="312.7" cy="230.0" r="3" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="359.3" cy="230.0" r="3" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="462.0" cy="230.0" r="3" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="508.7" cy="230.0" r="3" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="592.7" cy="230.0" r="3" fill="#dc2626" stroke="#ffffff"/>
+<text x="340.0" y="312.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Red dots: event times S1, S2, ...  Orange: the gaps T1, T2, ..., each exponential with mean 1/λ.</text>
+</svg>

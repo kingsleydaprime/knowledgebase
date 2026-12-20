@@ -1175,3 +1175,10 @@ PAPERS.update({
   "GEG 413": [("2025/26 paper", PSB + "2025/26 paper"), ("2024/25 paper", PSB + "2024/25 paper"),
               ("2019/20 paper", PSB + "2019/20 paper"), ("Undated paper", PSB + "Undated paper")],
 })
+
+
+SPB = "mathematics/05-probability-statistics/06-stochastic-processes/ssg-411-question-bank#"
+PAPERS.update({
+  "SSG 411": [("2025/26 paper", SPB + "2025/26 paper"), ("2024/25 paper", SPB + "2024/25 paper"),
+              ("2023/24 paper", SPB + "2023/24 paper"), ("2021/22 paper", SPB + "2021/22 paper")],
+})

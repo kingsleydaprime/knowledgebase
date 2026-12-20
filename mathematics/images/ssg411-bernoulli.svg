@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" role="img">
+<title>Waiting for the first failure, and counting tagged forms</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="82.3" y1="50.0" x2="82.3" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="82.3" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="102.8" y1="50.0" x2="102.8" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="102.8" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="123.3" y1="50.0" x2="123.3" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="123.3" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="143.8" y1="50.0" x2="143.8" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="143.8" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="164.3" y1="50.0" x2="164.3" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="164.3" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="184.8" y1="50.0" x2="184.8" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="184.8" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="205.2" y1="50.0" x2="205.2" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="205.2" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="225.7" y1="50.0" x2="225.7" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="225.7" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="246.2" y1="50.0" x2="246.2" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="246.2" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="266.7" y1="50.0" x2="266.7" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="266.7" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="287.2" y1="50.0" x2="287.2" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="287.2" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">11</text>
+<line x1="307.7" y1="50.0" x2="307.7" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="307.7" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="70.0" y1="240.0" x2="320.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="244.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.00</text>
+<line x1="70.0" y1="153.6" x2="320.0" y2="153.6" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="157.6" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.05</text>
+<line x1="70.0" y1="67.3" x2="320.0" y2="67.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="71.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.10</text>
+<line x1="70.0" y1="240.0" x2="320.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="50.0" x2="70.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="195.0" y="276.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">use on which the first failure happens, k</text>
+<text x="24.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 145.0)">P(first failure at k)</text>
+<rect x="75.7" y="67.3" width="13.1" height="172.7" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="96.2" y="84.5" width="13.1" height="155.5" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="116.7" y="100.1" width="13.1" height="139.9" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="137.2" y="114.1" width="13.1" height="125.9" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="157.7" y="126.7" width="13.1" height="113.3" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="178.2" y="138.0" width="13.1" height="102.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="198.7" y="148.2" width="13.1" height="91.8" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="219.2" y="157.4" width="13.1" height="82.6" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="239.7" y="165.6" width="13.1" height="74.4" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="260.2" y="173.1" width="13.1" height="66.9" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="280.7" y="179.8" width="13.1" height="60.2" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="301.1" y="185.8" width="13.1" height="54.2" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="217.5" y="70.7" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">k = 4: 0.9³(0.1) = 0.0729</text>
+<text x="195.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Label cutter: geometric, p = 0.1</text>
+<line x1="445.4" y1="50.0" x2="445.4" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="445.4" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="487.7" y1="50.0" x2="487.7" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="487.7" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="530.0" y1="50.0" x2="530.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="530.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="572.3" y1="50.0" x2="572.3" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="572.3" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="614.6" y1="50.0" x2="614.6" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="614.6" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="420.0" y1="240.0" x2="640.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="414.0" y="244.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.00</text>
+<line x1="420.0" y1="176.7" x2="640.0" y2="176.7" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="414.0" y="180.7" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<line x1="420.0" y1="113.3" x2="640.0" y2="113.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="414.0" y="117.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.50</text>
+<line x1="420.0" y1="50.0" x2="640.0" y2="50.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="414.0" y="54.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="420.0" y1="240.0" x2="640.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="420.0" y1="50.0" x2="420.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="530.0" y="276.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">tagged forms in a sample of 4, x</text>
+<text x="374.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 374.0 145.0)">P(X = x)</text>
+<rect x="431.8" y="73.8" width="27.1" height="166.2" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="474.2" y="166.1" width="27.1" height="73.9" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="516.5" y="227.7" width="27.1" height="12.3" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="558.8" y="239.1" width="27.1" height="0.9" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<rect x="601.1" y="240.0" width="27.1" height="0.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="568.1" y="82.9" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P(X &lt; 3) = 0.9963</text>
+<text x="530.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Tagged forms: binomial (4, 0.1)</text>
+<text x="340.0" y="300.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Same Bernoulli trials (p = 0.1) asked two ways: when the first one happens, and how many in 4 trials.</text>
+</svg>

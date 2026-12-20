@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" width="680" height="350" role="img">
+<title>The 2025/26 chain on S1, S2, S3: irreducible, aperiodic, and its steady state</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 154.0 107.9 Q 103.8 163.8 86.2 234.8" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="86.2" y1="234.8" x2="91.8" y2="227.7" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="86.2" y1="234.8" x2="84.6" y2="225.9" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="93.5" y="156.9" width="19.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="103.1" y="168.9" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">.1</text>
+<path d="M 175.8 113.3 Q 193.8 186.2 242.6 240.7" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="242.6" y1="240.7" x2="239.9" y2="232.1" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="242.6" y1="240.7" x2="234.4" y2="237.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="183.1" y="180.3" width="19.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="192.7" y="192.3" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">.7</text>
+<path d="M 96.0 242.1 Q 146.2 186.2 163.8 115.2" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="163.8" y1="115.2" x2="158.2" y2="122.3" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="163.8" y1="115.2" x2="165.4" y2="124.1" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="137.3" y="181.1" width="19.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="146.9" y="193.1" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">.4</text>
+<path d="M 103.2 266.2 Q 170.0 284.0 234.9 266.7" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="234.9" y1="266.7" x2="226.0" y2="265.3" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="234.9" y1="266.7" x2="227.9" y2="272.4" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="159.9" y="279.2" width="19.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="169.5" y="291.2" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">.5</text>
+<path d="M 254.2 236.7 Q 236.2 163.8 187.4 109.3" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="187.4" y1="109.3" x2="190.1" y2="117.9" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="187.4" y1="109.3" x2="195.6" y2="113.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="227.7" y="157.7" width="19.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="237.3" y="169.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">.3</text>
+<path d="M 236.8 253.8 Q 170.0 236.0 105.1 253.3" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="105.1" y1="253.3" x2="114.0" y2="254.7" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="105.1" y1="253.3" x2="112.1" y2="247.6" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="160.9" y="228.8" width="19.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="170.5" y="240.8" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">.4</text>
+<path d="M 157.5 69.5 C 120.1 41.5 219.9 41.5 183.6 67.8" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="183.6" y1="67.8" x2="192.4" y2="66.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="183.6" y1="67.8" x2="188.1" y2="60.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="160.4" y="19.0" width="19.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="170.0" y="31.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">.2</text>
+<path d="M 74.4 283.3 C 81.0 329.6 10.4 259.0 54.7 266.1" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="54.7" y1="266.1" x2="47.2" y2="261.1" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="54.7" y1="266.1" x2="46.0" y2="268.4" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="23.7" y="301.7" width="19.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="33.3" y="313.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">.1</text>
+<path d="M 283.3 265.6 C 329.6 259.0 259.0 329.6 266.1 285.3" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="266.1" y1="285.3" x2="261.1" y2="292.8" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="266.1" y1="285.3" x2="268.4" y2="294.0" stroke="#1f2933" stroke-width="1.8"/>
+<rect x="297.1" y="301.7" width="19.2" height="16.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0.9"/>
+<text x="306.7" y="313.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">.3</text>
+<circle cx="170.0" cy="90.0" r="24" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="2"/>
+<text x="170.0" y="95.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S1</text>
+<circle cx="80.0" cy="260.0" r="24" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="2"/>
+<text x="80.0" y="265.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S2</text>
+<circle cx="260.0" cy="260.0" r="24" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="2"/>
+<text x="260.0" y="265.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S3</text>
+<line x1="467.5" y1="60.0" x2="467.5" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="467.5" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">S1</text>
+<line x1="530.0" y1="60.0" x2="530.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="530.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">S2</text>
+<line x1="592.5" y1="60.0" x2="592.5" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="592.5" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">S3</text>
+<line x1="430.0" y1="240.0" x2="630.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="424.0" y="244.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.00</text>
+<line x1="430.0" y1="150.0" x2="630.0" y2="150.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="424.0" y="154.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<line x1="430.0" y1="60.0" x2="630.0" y2="60.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="424.0" y="64.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.50</text>
+<line x1="430.0" y1="240.0" x2="630.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="430.0" y1="60.0" x2="430.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="530.0" y="276.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">state</text>
+<text x="384.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 384.0 150.0)">long-run share</text>
+<rect x="448.8" y="134.0" width="37.5" height="106.0" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="467.5" y="123.2" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">43/146</text>
+<rect x="511.2" y="153.7" width="37.5" height="86.3" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="530.0" y="142.9" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">35/146</text>
+<rect x="573.8" y="72.3" width="37.5" height="167.7" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.55"/>
+<text x="592.5" y="61.5" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">68/146</text>
+<text x="530.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">π = (0.2945, 0.2397, 0.4658)</text>
+<text x="340.0" y="340.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Every arrow is present, so each state reaches every other (irreducible); self-loops make it aperiodic.</text>
+</svg>

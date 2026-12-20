@@ -416,6 +416,7 @@ You are done with this lesson when you can:
 - [[05-inference-and-estimation/01-inference|Inference]] — the same $\sqrt{n}$, in a different setting
 - [[04-random-variables-and-distributions/01-distributions|Distributions]] — Poisson and exponential
 - [[architecture/index|architecture/]] — where queueing decides capacity in practice
+- [[06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]] — the start of the hand-worked SSG 411 route: n-step probabilities, steady states and absorbing chains by hand
 
 ## About this lesson
 <!-- bite: a1a75a6c-8092-4933-a295-aad6d1914298 -->

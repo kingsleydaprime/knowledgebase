@@ -17,6 +17,7 @@ Strictly sequential. Inference needs distributions, which need probability, whic
    - By hand (GEG 413): [[03-probability/01a-probability-by-hand|Probability by Hand]] — counting, events as subsets, Bayes, switching networks
 4. [[04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]] — **[Intermediate]** — expectation, variance, and the five distributions worth knowing, each tied to the mechanism that produces it
    - By hand (GEG 413): [[04-random-variables-and-distributions/01a-random-variables-by-hand|Random Variables by Hand]] (pdf, cdf, moments, percentiles), [[04-random-variables-and-distributions/01b-moment-generating-functions|Moment-Generating Functions]], [[04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[04-random-variables-and-distributions/01d-continuous-distributions-by-hand|Continuous Distributions by Hand]]
+   - [[04-random-variables-and-distributions/01e-chebyshevs-inequality|Chebyshev's Inequality]] — **[Intermediate]** — how much probability lies near the mean, for any distribution (SSG 411)
 5. [[04-random-variables-and-distributions/02-the-multinomial-distribution|The Multinomial Distribution]] — **[Intermediate]** — counts across more than two outcomes
 6. [[04-random-variables-and-distributions/03-the-gamma-distribution|The Gamma Distribution]] — **[Intermediate]** — waiting times for several events, and the gamma function
 7. [[04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and Correlation]] — **[Intermediate]** — joint, marginal and conditional distributions, and how two random variables move together
@@ -27,11 +28,14 @@ Strictly sequential. Inference needs distributions, which need probability, whic
 10. [[05-inference-and-estimation/02-regression-analysis|Regression Analysis]] — **[Intermediate]** — fitting a line by least squares and testing it
 11. [[05-inference-and-estimation/03-analysis-of-variance|Analysis of Variance]] — **[Intermediate]** — testing whether several group means differ, with the F-test (ANOVA)
 12. [[06-stochastic-processes/01-markov-chains|Stochastic Processes]] — **[Advanced]** — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
-13. [[06-stochastic-processes/02-continuous-time-stochastic-processes|Continuous-Time Stochastic Processes]] — coming soon — processes that change at any moment: the Poisson process and continuous-time Markov chains
+   - By hand (SSG 411): [[06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]], [[06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]], [[06-stochastic-processes/01d-absorbing-chains|Absorbing Markov Chains]]
+13. [[06-stochastic-processes/02-continuous-time-stochastic-processes|Continuous-Time Stochastic Processes]] — **[Intermediate]** — the Poisson process: counts in intervals, exponential gaps, gamma waiting times and Poisson moments
+   - [[06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]] — **[Advanced]** — splitting and merging streams, racing clocks, and the ferry waiting-time problem
 14. [[06-stochastic-processes/03-renewal-processes|Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
 15. [[06-stochastic-processes/04-replacement-models|Replacement Models]] — coming soon — when to replace equipment that wears out or fails
 
 **Practice:** [[geg-413-question-bank|GEG 413 question bank]] — four past papers with worked answers, each linked to its lesson.
+**Practice:** [[06-stochastic-processes/ssg-411-question-bank|SSG 411 question bank]] — four past papers on Markov chains and the Poisson process, with worked answers, each linked to its lesson.
 
 ## Where the two curricula meet
 

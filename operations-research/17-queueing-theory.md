@@ -305,6 +305,7 @@ You're ready when you can apply Little's law in your head, compute M/M/1 waits, 
 
 - [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains|Markov chains]] — the machinery under M/M/1
 - [[operations-research/19-simulation|Simulation]] — for queues the formulas can't handle
+- [[operations-research/17a-finite-queues-by-hand|Finite Queues by Hand]] — M/M/1 and finite-capacity queues worked by hand (SSG 411)
 - [[backend/index|Backend]] — thread pools, connection pools and queues in practice
 - [[devops/index|DevOps]] — autoscaling targets and capacity planning
 - [[operations-research/index|Operations research map]]

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 312" width="680" height="312" role="img">
+<title>Dell and Gateway owners: P(owning a Dell) year by year from each start</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="40.0" x2="80.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="116.0" y1="40.0" x2="116.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="116.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="152.0" y1="40.0" x2="152.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="152.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="188.0" y1="40.0" x2="188.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="188.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="224.0" y1="40.0" x2="224.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="224.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="260.0" y1="40.0" x2="260.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="260.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="296.0" y1="40.0" x2="296.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="296.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="332.0" y1="40.0" x2="332.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="332.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="368.0" y1="40.0" x2="368.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="368.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="404.0" y1="40.0" x2="404.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="404.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="440.0" y1="40.0" x2="440.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="440.0" y="256.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="80.0" y1="240.0" x2="440.0" y2="240.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="244.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.00</text>
+<line x1="80.0" y1="190.0" x2="440.0" y2="190.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="194.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<line x1="80.0" y1="140.0" x2="440.0" y2="140.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="144.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.50</text>
+<line x1="80.0" y1="90.0" x2="440.0" y2="90.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="94.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="80.0" y1="40.0" x2="440.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="44.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.00</text>
+<line x1="80.0" y1="240.0" x2="440.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="40.0" x2="80.0" y2="240.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="260.0" y="276.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">year k</text>
+<text x="34.0" y="140.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 140.0)">P(owns a Dell)</text>
+<path d="M 80.0 40.0 L 116.0 60.0 L 152.0 71.0 L 188.0 77.1 L 224.0 80.4 L 260.0 82.2 L 296.0 83.2 L 332.0 83.8 L 368.0 84.1 L 404.0 84.2 L 440.0 84.3" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<circle cx="80.0" cy="40.0" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="116.0" cy="60.0" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="152.0" cy="71.0" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="188.0" cy="77.1" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="224.0" cy="80.4" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="260.0" cy="82.2" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="296.0" cy="83.2" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="332.0" cy="83.8" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="368.0" cy="84.1" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="404.0" cy="84.2" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="440.0" cy="84.3" r="3.2" fill="#2563eb" stroke="#ffffff"/>
+<path d="M 80.0 240.0 L 116.0 170.0 L 152.0 131.5 L 188.0 110.3 L 224.0 98.7 L 260.0 92.3 L 296.0 88.8 L 332.0 86.8 L 368.0 85.7 L 404.0 85.2 L 440.0 84.8" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<circle cx="80.0" cy="240.0" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="116.0" cy="170.0" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="152.0" cy="131.5" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="188.0" cy="110.3" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="224.0" cy="98.7" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="260.0" cy="92.3" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="296.0" cy="88.8" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="332.0" cy="86.8" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="368.0" cy="85.7" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="404.0" cy="85.2" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="440.0" cy="84.8" r="3.2" fill="#f59e0b" stroke="#ffffff"/>
+<path d="M 80.0 84.4 L 440.0 84.4" stroke="#6b7280" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<circle cx="260.0" cy="82.2" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="260.0" cy="92.3" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="281.6" y="68.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.789</text>
+<text x="281.6" y="108.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.739</text>
+<text x="396.8" y="78.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">7/9</text>
+<line x1="470.0" y1="70.0" x2="494.0" y2="70.0" stroke="#2563eb" stroke-width="3"/>
+<text x="500.0" y="74.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">starts with a Dell</text>
+<line x1="470.0" y1="96.0" x2="494.0" y2="96.0" stroke="#f59e0b" stroke-width="3"/>
+<text x="500.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">starts with a Gateway</text>
+<text x="560.0" y="140.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">P = [0.90 0.10; 0.35 0.65]</text>
+<text x="560.0" y="164.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">gap shrinks by 0.55 a year</text>
+<text x="340.0" y="304.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Year 5 is the 5th power: (P⁵) row 1 for a Dell owner, row 2 for a Gateway owner.</text>
+</svg>

@@ -414,6 +414,7 @@ You are done with this lesson when you can:
 - [[06-error-correcting-codes|Error-Correcting Codes]] — binomial reasoning about bit errors
 - [[05-inference-and-estimation/01-inference|Inference]] — the Central Limit Theorem in full
 - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01a-random-variables-by-hand|Random Variables by Hand]] and the parts after it: pdfs, mgfs and the standard distributions worked by hand (GEG 413)
+- [[04-random-variables-and-distributions/01e-chebyshevs-inequality|Chebyshev's Inequality]] — a bound that needs only the mean and variance
 
 ## About this lesson
 <!-- bite: e48fb7cf-3988-4cbe-b79f-0f7652204301 -->
