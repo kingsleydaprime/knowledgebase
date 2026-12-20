@@ -193,6 +193,7 @@ Ten cells with closed ends, $4$ and $6$ in cells 3 and 4. Each step, the flux ac
 - [[continuum-mechanics/13-computational-methods-and-fem|FEM]] — the applied treatment, and the domain that asked for this
 - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]] — time stepping, which PDEs reuse
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — the huge sparse solves these produce
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|Finite Differences for PDEs by Hand]] — explicit and Crank–Nicolson steps worked by hand
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

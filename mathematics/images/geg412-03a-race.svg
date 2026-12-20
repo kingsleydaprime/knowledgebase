@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+<title>Error against iteration on a log scale for x cubed plus x minus 3: bisection halves its error, regula falsi creeps, the secant and Newton reach a millionth within four or five steps</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="30.0" x2="90.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="90.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="160.0" y1="30.0" x2="160.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="160.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="230.0" y1="30.0" x2="230.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="230.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="300.0" y1="30.0" x2="300.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="300.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="370.0" y1="30.0" x2="370.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="370.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="440.0" y1="30.0" x2="440.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="440.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="510.0" y1="30.0" x2="510.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="510.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="90.0" y1="270.0" x2="510.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="274.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1e-12</text>
+<line x1="90.0" y1="210.0" x2="510.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="214.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1e-9</text>
+<line x1="90.0" y1="150.0" x2="510.0" y2="150.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="154.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1e-6</text>
+<line x1="90.0" y1="90.0" x2="510.0" y2="90.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="94.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1e-3</text>
+<line x1="90.0" y1="30.0" x2="510.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1e0</text>
+<line x1="90.0" y1="270.0" x2="510.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="30.0" x2="90.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="300.0" y="306.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">iteration n</text>
+<text x="44.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 44.0 150.0)">error |xₙ − r|</text>
+<path d="M 160.0 40.9 L 230.0 58.7 L 300.0 51.1 L 370.0 61.7 L 440.0 75.5 L 510.0 69.8" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<circle cx="160.0" cy="40.9" r="3.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="230.0" cy="58.7" r="3.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="300.0" cy="51.1" r="3.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="370.0" cy="61.7" r="3.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="440.0" cy="75.5" r="3.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="510.0" cy="69.8" r="3.5" fill="#f59e0b" stroke="#ffffff"/>
+<rect x="540.0" y="50.0" width="18.0" height="6.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="566.0" y="57.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">bisection</text>
+<path d="M 160.0 51.1 L 230.0 59.0 L 300.0 67.1 L 370.0 75.2 L 440.0 83.3 L 510.0 91.5" stroke="#7c3aed" stroke-width="2.5" fill="none"/>
+<circle cx="160.0" cy="51.1" r="3.5" fill="#7c3aed" stroke="#ffffff"/>
+<circle cx="230.0" cy="59.0" r="3.5" fill="#7c3aed" stroke="#ffffff"/>
+<circle cx="300.0" cy="67.1" r="3.5" fill="#7c3aed" stroke="#ffffff"/>
+<circle cx="370.0" cy="75.2" r="3.5" fill="#7c3aed" stroke="#ffffff"/>
+<circle cx="440.0" cy="83.3" r="3.5" fill="#7c3aed" stroke="#ffffff"/>
+<circle cx="510.0" cy="91.5" r="3.5" fill="#7c3aed" stroke="#ffffff"/>
+<rect x="540.0" y="84.0" width="18.0" height="6.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="566.0" y="91.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">regula falsi</text>
+<path d="M 160.0 51.1 L 230.0 59.0 L 300.0 83.1 L 370.0 115.5 L 440.0 172.0" stroke="#059669" stroke-width="2.5" fill="none"/>
+<circle cx="160.0" cy="51.1" r="3.5" fill="#059669" stroke="#ffffff"/>
+<circle cx="230.0" cy="59.0" r="3.5" fill="#059669" stroke="#ffffff"/>
+<circle cx="300.0" cy="83.1" r="3.5" fill="#059669" stroke="#ffffff"/>
+<circle cx="370.0" cy="115.5" r="3.5" fill="#059669" stroke="#ffffff"/>
+<circle cx="440.0" cy="172.0" r="3.5" fill="#059669" stroke="#ffffff"/>
+<rect x="540.0" y="118.0" width="18.0" height="6.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="566.0" y="125.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">secant</text>
+<path d="M 160.0 58.7 L 230.0 91.2 L 300.0 155.8 L 370.0 270.0" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<circle cx="160.0" cy="58.7" r="3.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="230.0" cy="91.2" r="3.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="300.0" cy="155.8" r="3.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="370.0" cy="270.0" r="3.5" fill="#2563eb" stroke="#ffffff"/>
+<rect x="540.0" y="152.0" width="18.0" height="6.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="566.0" y="159.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Newton</text>
+<text x="540.0" y="210.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Newton: the digits</text>
+<text x="540.0" y="226.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">roughly double each step</text>
+</svg>

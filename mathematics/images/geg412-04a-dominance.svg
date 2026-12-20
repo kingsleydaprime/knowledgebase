@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img">
+<title>Reordering for diagonal dominance: as given, row 1 has 1 on the diagonal against off-diagonal sizes 6 + 2; moving the equation with 7x to the top puts 7, 6 and 5 on the diagonal, each bigger than the rest of its row</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="170.0" y="28.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">as given: not dominant</text>
+<rect x="20.0" y="45.0" width="44.0" height="30.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="42.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x</text>
+<rect x="64.0" y="45.0" width="44.0" height="30.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="86.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">y</text>
+<rect x="108.0" y="45.0" width="44.0" height="30.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="130.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">z</text>
+<rect x="152.0" y="45.0" width="44.0" height="30.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="174.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b</text>
+<rect x="196.0" y="45.0" width="90.0" height="30.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="241.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">|aᵢᵢ| vs rest</text>
+<rect x="20.0" y="75.0" width="44.0" height="30.0" fill="#dc2626" stroke="#d1d5db" stroke-width="1" fill-opacity="0.35"/>
+<text x="42.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="64.0" y="75.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="86.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<rect x="108.0" y="75.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="130.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−2</text>
+<rect x="152.0" y="75.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="174.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="196.0" y="75.0" width="90.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="241.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 vs 8 ✗</text>
+<rect x="20.0" y="105.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="42.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<rect x="64.0" y="105.0" width="44.0" height="30.0" fill="#dc2626" stroke="#d1d5db" stroke-width="1" fill-opacity="0.35"/>
+<text x="86.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−1</text>
+<rect x="108.0" y="105.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="130.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="152.0" y="105.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="174.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">19</text>
+<rect x="196.0" y="105.0" width="90.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="241.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−1 vs 9 ✗</text>
+<rect x="20.0" y="135.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="42.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="64.0" y="135.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="86.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−2</text>
+<rect x="108.0" y="135.0" width="44.0" height="30.0" fill="#059669" stroke="#d1d5db" stroke-width="1" fill-opacity="0.35"/>
+<text x="130.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<rect x="152.0" y="135.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="174.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<rect x="196.0" y="135.0" width="90.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="241.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 vs 3 ✓</text>
+<text x="540.0" y="28.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">reordered: dominant</text>
+<rect x="390.0" y="45.0" width="44.0" height="30.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="412.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x</text>
+<rect x="434.0" y="45.0" width="44.0" height="30.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="456.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">y</text>
+<rect x="478.0" y="45.0" width="44.0" height="30.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">z</text>
+<rect x="522.0" y="45.0" width="44.0" height="30.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="544.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b</text>
+<rect x="566.0" y="45.0" width="90.0" height="30.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="611.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">|aᵢᵢ| vs rest</text>
+<rect x="390.0" y="75.0" width="44.0" height="30.0" fill="#059669" stroke="#d1d5db" stroke-width="1" fill-opacity="0.35"/>
+<text x="412.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<rect x="434.0" y="75.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="456.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−1</text>
+<rect x="478.0" y="75.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="522.0" y="75.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="544.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">19</text>
+<rect x="566.0" y="75.0" width="90.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="611.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7 vs 3 ✓</text>
+<rect x="390.0" y="105.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="412.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="434.0" y="105.0" width="44.0" height="30.0" fill="#059669" stroke="#d1d5db" stroke-width="1" fill-opacity="0.35"/>
+<text x="456.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<rect x="478.0" y="105.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−2</text>
+<rect x="522.0" y="105.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="544.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="566.0" y="105.0" width="90.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="611.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6 vs 3 ✓</text>
+<rect x="390.0" y="135.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="412.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="434.0" y="135.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="456.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−2</text>
+<rect x="478.0" y="135.0" width="44.0" height="30.0" fill="#059669" stroke="#d1d5db" stroke-width="1" fill-opacity="0.35"/>
+<text x="500.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<rect x="522.0" y="135.0" width="44.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="544.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<rect x="566.0" y="135.0" width="90.0" height="30.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="611.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 vs 3 ✓</text>
+<line x1="296.0" y1="105.0" x2="384.0" y2="105.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="384.0" y1="105.0" x2="375.9" y2="101.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="384.0" y1="105.0" x2="375.9" y2="108.9" stroke="#1f2933" stroke-width="2"/>
+<text x="340.0" y="95.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">swap</text>
+<text x="360.0" y="200.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Gauss–Seidel then converges: (2.714, −0.119, 2.410) → (2.009, 0.802, 2.919) → (1.995, 0.974, 2.991) → (2, 1, 3)</text>
+</svg>

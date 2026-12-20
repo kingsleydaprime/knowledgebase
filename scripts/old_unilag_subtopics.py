@@ -1161,3 +1161,10 @@ PAPERS.update({
   "GEG 411": [("2025/26 paper", TCB + "2025/26 paper"), ("2024/25 paper", TCB + "2024/25 paper"),
               ("2023/24 paper", TCB + "2023/24 paper"), ("2021/22 paper", TCB + "2021/22 paper")],
 })
+
+
+NMB = "mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank#"
+PAPERS.update({
+  "GEG 412": [("2025/26 paper", NMB + "2025/26 paper"), ("2023/24 paper (GEG 402)", NMB + "2023/24 paper (GEG 402)"),
+              ("Earlier papers, by topic", NMB + "Earlier papers, by topic")],
+})

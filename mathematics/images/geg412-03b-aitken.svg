@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+<title>Fixed-point iterates of x = e to the minus x from 0.5 zig-zag slowly about 0.567143; Aitken values from three iterates land at 0.567624 and 0.567299, far closer than any single iterate</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="164.0" y1="30.0" x2="164.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="164.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="248.0" y1="30.0" x2="248.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="248.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="332.0" y1="30.0" x2="332.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="332.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="416.0" y1="30.0" x2="416.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="416.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="500.0" y1="30.0" x2="500.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="500.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="80.0" y1="242.3" x2="500.0" y2="242.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="246.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.50</text>
+<line x1="80.0" y1="189.2" x2="500.0" y2="189.2" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="193.2" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.53</text>
+<line x1="80.0" y1="136.2" x2="500.0" y2="136.2" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="140.2" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.56</text>
+<line x1="80.0" y1="83.1" x2="500.0" y2="83.1" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="87.1" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.59</text>
+<line x1="80.0" y1="30.0" x2="500.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.62</text>
+<line x1="80.0" y1="260.0" x2="500.0" y2="260.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="260.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="290.0" y="296.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">iteration n</text>
+<text x="34.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 145.0)">xₙ</text>
+<path d="M 80.0 123.5 L 500.0 123.5" stroke="#dc2626" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<path d="M 80.0 242.3 L 164.0 53.8 L 248.0 162.3 L 332.0 101.3 L 416.0 136.0 L 500.0 116.4" stroke="#2563eb" stroke-width="2" fill="none"/>
+<circle cx="80.0" cy="242.3" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="164.0" cy="53.8" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="248.0" cy="162.3" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="332.0" cy="101.3" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="416.0" cy="136.0" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="500.0" cy="116.4" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="260.6" cy="122.7" r="5" fill="#059669" stroke="#ffffff"/>
+<circle cx="344.6" cy="123.2" r="5" fill="#059669" stroke="#ffffff"/>
+<text x="506.0" y="127.5" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">root 0.567143</text>
+<rect x="530.0" y="160.0" width="14.0" height="6.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="550.0" y="167.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">iterate xₙ</text>
+<circle cx="537.0" cy="193.0" r="5" fill="#059669" stroke="none"/>
+<text x="550.0" y="197.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Aitken from three iterates</text>
+<text x="530.0" y="240.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">x₂ 0.545239 → 0.567624</text>
+<text x="530.0" y="260.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">x₃ 0.579703 → 0.567299</text>
+</svg>

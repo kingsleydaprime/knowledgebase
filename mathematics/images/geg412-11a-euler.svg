@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+<title>Euler's method on y′ = t − y, y(0) = 1, h = 0.1: steps to 0.9, 0.82, 0.758 along the tangent at the start of each step, drifting below the exact curve, which is 0.7816 at t = 0.3</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="211.2" y1="30.0" x2="211.2" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="211.2" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="342.5" y1="30.0" x2="342.5" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="342.5" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<line x1="473.8" y1="30.0" x2="473.8" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="473.8" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.3</text>
+<line x1="80.0" y1="252.9" x2="500.0" y2="252.9" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="256.9" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="80.0" y1="210.0" x2="500.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="214.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.80</text>
+<line x1="80.0" y1="167.1" x2="500.0" y2="167.1" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="171.1" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.85</text>
+<line x1="80.0" y1="124.3" x2="500.0" y2="124.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="128.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.90</text>
+<line x1="80.0" y1="81.4" x2="500.0" y2="81.4" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="85.4" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.95</text>
+<line x1="80.0" y1="38.6" x2="500.0" y2="38.6" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="42.6" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.00</text>
+<line x1="80.0" y1="270.0" x2="500.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="290.0" y="306.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">t</text>
+<text x="34.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 150.0)">y</text>
+<path d="M 80.0 38.6 L 82.1 39.9 L 84.2 41.3 L 86.3 42.7 L 88.4 44.0 L 90.5 45.4 L 92.6 46.7 L 94.7 48.1 L 96.8 49.4 L 98.9 50.7 L 101.0 52.1 L 103.1 53.4 L 105.2 54.7 L 107.3 56.0 L 109.4 57.3 L 111.5 58.7 L 113.6 60.0 L 115.7 61.3 L 117.8 62.6 L 119.9 63.8 L 122.0 65.1 L 124.1 66.4 L 126.2 67.7 L 128.3 69.0 L 130.4 70.2 L 132.5 71.5 L 134.6 72.8 L 136.7 74.0 L 138.8 75.3 L 140.9 76.5 L 143.0 77.8 L 145.1 79.0 L 147.2 80.2 L 149.3 81.5 L 151.4 82.7 L 153.5 83.9 L 155.6 85.2 L 157.7 86.4 L 159.8 87.6 L 161.9 88.8 L 164.0 90.0 L 166.1 91.2 L 168.2 92.4 L 170.3 93.6 L 172.4 94.8 L 174.5 95.9 L 176.6 97.1 L 178.7 98.3 L 180.8 99.5 L 182.9 100.6 L 185.0 101.8 L 187.1 103.0 L 189.2 104.1 L 191.3 105.3 L 193.4 106.4 L 195.5 107.6 L 197.6 108.7 L 199.7 109.8 L 201.8 111.0 L 203.9 112.1 L 206.0 113.2 L 208.1 114.3 L 210.2 115.4 L 212.3 116.5 L 214.4 117.7 L 216.5 118.8 L 218.6 119.9 L 220.7 120.9 L 222.8 122.0 L 224.9 123.1 L 227.0 124.2 L 229.1 125.3 L 231.2 126.4 L 233.3 127.4 L 235.4 128.5 L 237.5 129.6 L 239.6 130.6 L 241.7 131.7 L 243.8 132.7 L 245.9 133.8 L 248.0 134.8 L 250.1 135.9 L 252.2 136.9 L 254.3 137.9 L 256.4 139.0 L 258.5 140.0 L 260.6 141.0 L 262.7 142.0 L 264.8 143.0 L 266.9 144.0 L 269.0 145.0 L 271.1 146.1 L 273.2 147.0 L 275.3 148.0 L 277.4 149.0 L 279.5 150.0 L 281.6 151.0 L 283.7 152.0 L 285.8 153.0 L 287.9 153.9 L 290.0 154.9 L 292.1 155.9 L 294.2 156.8 L 296.3 157.8 L 298.4 158.7 L 300.5 159.7 L 302.6 160.6 L 304.7 161.6 L 306.8 162.5 L 308.9 163.4 L 311.0 164.4 L 313.1 165.3 L 315.2 166.2 L 317.3 167.1 L 319.4 168.1 L 321.5 169.0 L 323.6 169.9 L 325.7 170.8 L 327.8 171.7 L 329.9 172.6 L 332.0 173.5 L 334.1 174.4 L 336.2 175.3 L 338.3 176.1 L 340.4 177.0 L 342.5 177.9 L 344.6 178.8 L 346.7 179.6 L 348.8 180.5 L 350.9 181.4 L 353.0 182.2 L 355.1 183.1 L 357.2 183.9 L 359.3 184.8 L 361.4 185.6 L 363.5 186.5 L 365.6 187.3 L 367.7 188.1 L 369.8 189.0 L 371.9 189.8 L 374.0 190.6 L 376.1 191.4 L 378.2 192.2 L 380.3 193.0 L 382.4 193.9 L 384.5 194.7 L 386.6 195.5 L 388.7 196.3 L 390.8 197.1 L 392.9 197.9 L 395.0 198.6 L 397.1 199.4 L 399.2 200.2 L 401.3 201.0 L 403.4 201.8 L 405.5 202.5 L 407.6 203.3 L 409.7 204.1 L 411.8 204.8 L 413.9 205.6 L 416.0 206.3 L 418.1 207.1 L 420.2 207.8 L 422.3 208.6 L 424.4 209.3 L 426.5 210.0 L 428.6 210.8 L 430.7 211.5 L 432.8 212.2 L 434.9 213.0 L 437.0 213.7 L 439.1 214.4 L 441.2 215.1 L 443.3 215.8 L 445.4 216.5 L 447.5 217.2 L 449.6 217.9 L 451.7 218.6 L 453.8 219.3 L 455.9 220.0 L 458.0 220.7 L 460.1 221.4 L 462.2 222.1 L 464.3 222.7 L 466.4 223.4 L 468.5 224.1 L 470.6 224.7 L 472.7 225.4 L 474.8 226.1 L 476.9 226.7 L 479.0 227.4 L 481.1 228.0 L 483.2 228.7 L 485.3 229.3 L 487.4 230.0 L 489.5 230.6 L 491.6 231.2 L 493.7 231.9 L 495.8 232.5 L 497.9 233.1 L 500.0 233.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 80.0 38.6 L 211.2 124.3 L 342.5 192.9 L 473.8 246.0" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<circle cx="80.0" cy="38.6" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="211.2" cy="124.3" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="342.5" cy="192.9" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="473.8" cy="246.0" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<text x="205.2" y="142.3" font-size="11" fill="#f59e0b" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.9</text>
+<text x="336.5" y="210.9" font-size="11" fill="#f59e0b" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.82</text>
+<text x="467.8" y="264.0" font-size="11" fill="#f59e0b" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.758</text>
+<circle cx="473.8" cy="225.7" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<text x="481.8" y="219.7" font-size="11" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">exact 0.7816</text>
+<rect x="530.0" y="90.0" width="18.0" height="5.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="556.0" y="96.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">exact y = t − 1 + 2e^(−t)</text>
+<rect x="530.0" y="122.0" width="18.0" height="5.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="556.0" y="128.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Euler, h = 0.1</text>
+<text x="530.0" y="180.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">each step uses the slope at</text>
+<text x="530.0" y="198.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">its left end only</text>
+</svg>

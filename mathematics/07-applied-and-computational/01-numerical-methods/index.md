@@ -27,15 +27,20 @@ Computing answers to problems that have no closed form — and knowing how wrong
 1. [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|Why Numerical Methods]] — **[Intermediate]** — truncation vs rounding error, **conditioning vs stability**, orders of convergence, and why smaller steps eventually make things worse
 2. [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|Floating Point and Error]] — **[Intermediate]** — machine epsilon, **catastrophic cancellation**, Kahan summation, forward vs backward error
 3. [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Root Finding]] — **[Intermediate]** — bisection, Newton, secant, and **why Brent's method is what you should actually call**
+   - *By hand (GEG 412):* [[mathematics/07-applied-and-computational/01-numerical-methods/03a-root-finding-by-hand|03a — Root Finding by Hand]] (iteration tables and the four-method relay) and [[mathematics/07-applied-and-computational/01-numerical-methods/03b-fixed-point-aitken-and-systems|03b — Fixed-Point Iteration, Aitken and Newton for Systems]]
 4. [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — **[Intermediate → Advanced]** — **never invert the matrix.** LU, Cholesky, QR, SVD, conditioning, sparse direct vs iterative, preconditioning
+   - *By hand (GEG 412):* [[mathematics/07-applied-and-computational/01-numerical-methods/04a-elimination-and-iterative-solvers|04a — Elimination with Pivoting, Jacobi and Gauss–Seidel]]
 5. [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|Eigenvalues]] — **[Advanced]** — why not the characteristic polynomial, the power method, the QR algorithm, and **why `eigh` beats `eig` for free**
-6. [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|Finite Difference Operators]] — coming soon — the shift, forward, backward and central difference operators and how they relate.
+6. [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|Finite Difference Operators]] — **[Intermediate]** — the shift, forward, backward and central difference operators, difference tables, and derivative formulas with their errors
 7. [[mathematics/07-applied-and-computational/01-numerical-methods/07-difference-equations|Difference Equations]] — coming soon — equations in steps instead of derivatives, and how to solve them.
 8. [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation and Approximation]] — **[Intermediate]** — **the Runge phenomenon**, splines, least squares done properly
-9. [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|Newton's Divided-Difference Interpolation]] — coming soon — building an interpolating polynomial from a divided-difference table.
+   - *By hand (GEG 412):* [[mathematics/07-applied-and-computational/01-numerical-methods/08a-lagrange-interpolation-by-hand|08a — Lagrange Interpolation by Hand]]
+9. [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|Newton's Divided-Difference Interpolation]] — **[Intermediate]** — divided-difference tables, Newton's forward and backward formulas, Aitken's algorithm and inverse interpolation
 10. [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|Numerical Integration]] — **[Intermediate]** — Newton–Cotes, **Gaussian quadrature's factor-of-two**, adaptive rules, Monte Carlo and when dimension forces it
 11. [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Ordinary Differential Equations]] — **[Intermediate → Advanced]** — RK4, adaptive stepping, **stiffness**, and why orbital mechanics uses Verlet instead
+   - *By hand (GEG 412):* [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|11a — Euler, Heun and Runge–Kutta 4 by Hand]]
 12. [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Partial Differential Equations]] — **[Advanced]** — elliptic/parabolic/hyperbolic, **the CFL condition**, finite difference vs volume vs element, and the method of manufactured solutions
+   - *By hand (GEG 412):* [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|12a — Finite Differences for PDEs by Hand]]
 13. [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|Numerical Optimisation]] — **[Intermediate → Advanced]** — gradient descent's conditioning dependence, line search, quasi-Newton, SGD and Adam, convexity
 
 ## The things worth carrying
@@ -87,6 +92,7 @@ Unlike a compiler error or a failing test, **a bad numerical result looks exactl
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises|Practice Exercises]] — twelve short scripts — the finite-difference U-curve, catastrophic cancellation, Hilbert conditioning, Runge's phenomenon, convergence studies
 - [[mathematics/07-applied-and-computational/01-numerical-methods/15-practice-exercises-solutions|Solutions]] — worked answers, **after you've tried**
+- [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]] — exam-style hand calculations from the GEG 412 (formerly GEG 402) papers, with worked answers
 
 ## Related
 - [[control-theory/index|control theory]] · [[continuum-mechanics/index|continuum mechanics]] — the domain that needed this

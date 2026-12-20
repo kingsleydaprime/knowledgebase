@@ -248,6 +248,7 @@ Is A large and sparse?
 - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|Eigenvalues]] — the other big linear-algebra computation
 - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|PDEs]] — where the huge sparse systems come from
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — the theory
+- [[mathematics/07-applied-and-computational/01-numerical-methods/04a-elimination-and-iterative-solvers|Elimination with Pivoting, Jacobi and Gauss–Seidel]] — the same ideas worked by hand on 3 × 3 systems
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

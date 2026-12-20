@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img">
+<title>Aitken table for 1/(1 + x) at x = 1.5 from nodes 0, 1, 2, 3: P01 = 0.25, P02 = 0.499975, P03 = 0.625; P012 = 0.374988, P013 = 0.34375; P0123 = 0.390606 against the true 0.4</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="20.0" width="40.0" height="34.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="40.0" y="42.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">i</text>
+<rect x="60.0" y="20.0" width="50.0" height="34.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="85.0" y="42.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">xᵢ</text>
+<rect x="110.0" y="20.0" width="70.0" height="34.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="145.0" y="42.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x − xᵢ</text>
+<rect x="180.0" y="20.0" width="80.0" height="34.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="220.0" y="42.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Pᵢ</text>
+<rect x="260.0" y="20.0" width="90.0" height="34.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="305.0" y="42.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P₀ᵢ</text>
+<rect x="350.0" y="20.0" width="90.0" height="34.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="395.0" y="42.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P₀₁ᵢ</text>
+<rect x="440.0" y="20.0" width="90.0" height="34.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="485.0" y="42.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">P₀₁₂₃</text>
+<rect x="20.0" y="54.0" width="40.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="40.0" y="76.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="60.0" y="54.0" width="50.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="85.0" y="76.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="110.0" y="54.0" width="70.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="145.0" y="76.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<rect x="180.0" y="54.0" width="80.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="220.0" y="76.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.0</text>
+<rect x="260.0" y="54.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="305.0" y="76.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="350.0" y="54.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="395.0" y="76.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="440.0" y="54.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="485.0" y="76.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="20.0" y="88.0" width="40.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="40.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="60.0" y="88.0" width="50.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="85.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="110.0" y="88.0" width="70.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="145.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<rect x="180.0" y="88.0" width="80.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="220.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<rect x="260.0" y="88.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="305.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.250000</text>
+<rect x="350.0" y="88.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="395.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="440.0" y="88.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="485.0" y="110.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="20.0" y="122.0" width="40.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="40.0" y="144.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="60.0" y="122.0" width="50.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="85.0" y="144.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="110.0" y="122.0" width="70.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="145.0" y="144.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−0.5</text>
+<rect x="180.0" y="122.0" width="80.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="220.0" y="144.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.3333</text>
+<rect x="260.0" y="122.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="305.0" y="144.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.499975</text>
+<rect x="350.0" y="122.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="395.0" y="144.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.374988</text>
+<rect x="440.0" y="122.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="485.0" y="144.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="20.0" y="156.0" width="40.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="40.0" y="178.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="60.0" y="156.0" width="50.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="85.0" y="178.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="110.0" y="156.0" width="70.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="145.0" y="178.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−1.5</text>
+<rect x="180.0" y="156.0" width="80.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="220.0" y="178.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<rect x="260.0" y="156.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="305.0" y="178.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.625000</text>
+<rect x="350.0" y="156.0" width="90.0" height="34.0" fill="#ffffff" stroke="#d1d5db" stroke-width="1" fill-opacity="1"/>
+<text x="395.0" y="178.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.343750</text>
+<rect x="440.0" y="156.0" width="90.0" height="34.0" fill="#059669" stroke="#d1d5db" stroke-width="1" fill-opacity="0.35"/>
+<text x="485.0" y="178.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.390606</text>
+<text x="560.0" y="80.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">each new column:</text>
+<text x="560.0" y="98.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">two linear</text>
+<text x="560.0" y="116.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">interpolations</text>
+<text x="560.0" y="134.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">of the column</text>
+<text x="560.0" y="152.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">before it</text>
+<text x="280.0" y="215.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">true f(1.5) = 1/2.5 = 0.4; the cubic gives 0.390606 (error 0.0094)</text>
+</svg>

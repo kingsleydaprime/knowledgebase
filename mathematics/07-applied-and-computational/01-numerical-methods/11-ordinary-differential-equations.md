@@ -221,6 +221,7 @@ $y'' = 6x$ with $y(0) = 0$ and $y(1) = 2$. Guess $y'(0) = 0$, integrate, and you
 - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|PDEs]] — the same, with space as well as time
 - [[control-theory/81-digital-control-1|Digital Control]] — discretisation from the control side
 - [[robotics/09-dynamics|Robot Dynamics]] — what gets integrated
+- [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|Euler, Heun and RK4 by Hand]] — step tables and error orders worked by hand
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

@@ -199,6 +199,7 @@ $x^2 + y^2 = 4$ and $xy = 1$ cross at $(1.932, 0.518)$ and $(0.518, 1.932)$. Fro
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — solved inside every Newton step
 - [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|Numerical Optimisation]] — minimisation is root-finding on the gradient
 - [[robotics/08-inverse-kinematics|Inverse Kinematics]] — this, applied
+- [[mathematics/07-applied-and-computational/01-numerical-methods/03a-root-finding-by-hand|Root Finding by Hand]] and [[mathematics/07-applied-and-computational/01-numerical-methods/03b-fixed-point-aitken-and-systems|Fixed-Point Iteration, Aitken and Systems]] — every method worked as an iteration table
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

@@ -174,6 +174,7 @@ Each orange square's side is a residual; least squares makes the total area smal
 - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|Numerical Integration]] — built on interpolation
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — least squares solved properly
 - [[machine-learning/06-classical-ml/index|Classical ML]] — regression as statistical fitting
+- [[mathematics/07-applied-and-computational/01-numerical-methods/08a-lagrange-interpolation-by-hand|Lagrange Interpolation by Hand]] and [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|Newton's Divided-Difference Interpolation]] — the formulas worked by hand
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson
