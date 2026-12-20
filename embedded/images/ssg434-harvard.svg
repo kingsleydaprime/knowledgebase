@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img">
+<title>Von Neumann: one memory and one bus for instructions and data. Harvard: separate program and data memories on separate buses, so both can be read at once</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="190.0" y="30.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Von Neumann</text>
+<rect x="40.0" y="90.0" width="110.0" height="70.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="95.0" y="130.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">CPU</text>
+<rect x="240.0" y="80.0" width="120.0" height="90.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="300.0" y="109.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Memory</text>
+<text x="300.0" y="127.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">instructions</text>
+<text x="300.0" y="142.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">and data</text>
+<line x1="150.0" y1="125.0" x2="238.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="238.0" y1="125.0" x2="229.8" y2="121.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="238.0" y1="125.0" x2="229.8" y2="128.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="238.0" y1="125.0" x2="152.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="152.0" y1="125.0" x2="160.2" y2="128.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="152.0" y1="125.0" x2="160.2" y2="121.3" stroke="#1f2933" stroke-width="2"/>
+<text x="195.0" y="115.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one bus</text>
+<text x="190.0" y="215.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">fetch and data access take turns</text>
+<text x="190.0" y="235.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(x86 PCs, ARM Cortex-M0)</text>
+<text x="570.0" y="30.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Harvard</text>
+<rect x="420.0" y="90.0" width="110.0" height="70.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="475.0" y="130.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">CPU</text>
+<rect x="620.0" y="50.0" width="120.0" height="60.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="680.0" y="72.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Program</text>
+<text x="680.0" y="90.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Flash</text>
+<rect x="620.0" y="140.0" width="120.0" height="60.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="680.0" y="162.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Data</text>
+<text x="680.0" y="180.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">RAM</text>
+<line x1="618.0" y1="80.0" x2="532.0" y2="110.0" stroke="#7c3aed" stroke-width="2"/>
+<line x1="532.0" y1="110.0" x2="541.0" y2="110.8" stroke="#7c3aed" stroke-width="2"/>
+<line x1="532.0" y1="110.0" x2="538.6" y2="103.8" stroke="#7c3aed" stroke-width="2"/>
+<line x1="532.0" y1="140.0" x2="618.0" y2="170.0" stroke="#059669" stroke-width="2"/>
+<line x1="618.0" y1="170.0" x2="611.4" y2="163.8" stroke="#059669" stroke-width="2"/>
+<line x1="618.0" y1="170.0" x2="609.0" y2="170.8" stroke="#059669" stroke-width="2"/>
+<line x1="618.0" y1="170.0" x2="532.0" y2="140.0" stroke="#059669" stroke-width="2"/>
+<line x1="532.0" y1="140.0" x2="538.6" y2="146.2" stroke="#059669" stroke-width="2"/>
+<line x1="532.0" y1="140.0" x2="541.0" y2="139.2" stroke="#059669" stroke-width="2"/>
+<text x="570.0" y="75.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">instruction bus</text>
+<text x="570.0" y="185.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">data bus</text>
+<text x="580.0" y="235.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">fetch the next instruction while using data (PIC, AVR, 8051)</text>
+</svg>

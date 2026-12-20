@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img">
+<title>Timer0 in 8-bit mode counts up from the preload to 255; the next tick overflows it to 0, sets TMR0IF, and the software reloads the preload. Overflow time = (4/Fosc) × prescale × (256 − preload)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="230.0" x2="720.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="230.0" x2="70.0" y2="30.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="54.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">255</text>
+<text x="62.0" y="234.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="225.8" x2="258.0" y2="50.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="258.0" y1="50.0" x2="270.0" y2="230.0" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="270.0" y1="230.0" x2="270.0" y2="225.8" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="264.0" cy="40.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="264.0" y="30.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">TMR0IF = 1</text>
+<line x1="270.0" y1="225.8" x2="458.0" y2="50.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="458.0" y1="50.0" x2="470.0" y2="230.0" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="470.0" y1="230.0" x2="470.0" y2="225.8" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="464.0" cy="40.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="464.0" y="30.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">TMR0IF = 1</text>
+<line x1="470.0" y1="225.8" x2="658.0" y2="50.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="658.0" y1="50.0" x2="670.0" y2="230.0" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="670.0" y1="230.0" x2="670.0" y2="225.8" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="664.0" cy="40.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="664.0" y="30.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">TMR0IF = 1</text>
+<text x="170.0" y="252.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">250 counts × 4 µs = 1 ms</text>
+<text x="274.0" y="210.0" font-size="10" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">reload 6</text>
+<text x="400.0" y="270.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Example: 4 MHz clock, 1:4 prescale → one count every 4 µs; preload 6 → 250 counts → a 1 ms tick</text>
+</svg>

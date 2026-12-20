@@ -294,6 +294,7 @@ Try each one before you open the answer.
 <!-- bite: 04d26f80-2a6d-4f44-b360-efb24e0de956 -->
 - [[os/03-scheduling|Scheduling]] — priority inversion, and why spinning is usually wrong
 - [[os/02-processes-and-threads|Processes and Threads]] — what shares what
+- [[embedded/22-rtos-tasks-scheduling-and-queues|RTOS Tasks, Scheduling and Queues]] — semaphores, mutexes and queues inside an RTOS
 - [[languages/03-rust/13-concurrency|Rust: Concurrency]] — these primitives with the races made impossible
 - [[architecture/04-distributed-systems/03-time-and-ordering|Time and Ordering]] — the same problems, without shared memory
 - [[os/index|OS course map]]

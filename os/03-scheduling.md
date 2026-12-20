@@ -267,6 +267,7 @@ Try each one before you open the answer.
 - [[os/02-processes-and-threads|Processes and Threads]] — what's being scheduled
 - [[os/13-isolation-and-containers|Isolation and Containers]] — cgroups in full
 - [[os/06-concurrency-primitives|Concurrency Primitives]] — blocking, and priority inheritance
+- [[embedded/22-rtos-tasks-scheduling-and-queues|RTOS Tasks, Scheduling and Queues]] — rate-monotonic and EDF scheduling with deadlines
 - [[languages/02-go/13-performance-and-runtime|Go: the G-M-P scheduler]] — a user-space scheduler on top of this
 - [[os/index|OS course map]]
 

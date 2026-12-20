@@ -55,6 +55,7 @@ Every MCU has a clock — a crystal or internal oscillator that pulses at a fixe
 - [[hardware/03-embedded-systems|Embedded Systems]] — what you're programming them to do
 - [[hardware/05-communication-protocols|Communication Protocols]] — how they talk to everything else
 - [[hardware/10-kicad-basics|KiCad Basics]] — power pins, crystals, and wiring one onto a board
+- [[embedded/02a-the-pic18-and-the-8051|The PIC18 and the 8051]] — two microcontrollers block by block, with their special function registers
 
 ## About this lesson
 <!-- bite: daee9abd-7c01-4b46-8e51-1e1f903c39a3 -->

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>The washing-machine controller as a state machine: idle, fill, heat, wash, drain, rinse, spin, done. Each arrow is an event such as level reached or timer expired; an open door from any running state goes to a safe pause</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="56.0" width="110.0" height="48.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="70.0" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Idle</text>
+<rect x="165.0" y="56.0" width="110.0" height="48.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="220.0" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Fill</text>
+<rect x="315.0" y="56.0" width="110.0" height="48.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="370.0" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Heat</text>
+<rect x="465.0" y="56.0" width="110.0" height="48.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="520.0" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Wash</text>
+<rect x="615.0" y="56.0" width="110.0" height="48.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="670.0" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Drain</text>
+<rect x="615.0" y="186.0" width="110.0" height="48.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="670.0" y="215.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Rinse</text>
+<rect x="415.0" y="186.0" width="110.0" height="48.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="470.0" y="215.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Spin</text>
+<rect x="215.0" y="186.0" width="110.0" height="48.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="270.0" y="215.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Done</text>
+<line x1="125.0" y1="80.0" x2="163.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="163.0" y1="80.0" x2="154.8" y2="76.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="163.0" y1="80.0" x2="154.8" y2="83.7" stroke="#1f2933" stroke-width="2"/>
+<text x="145.0" y="50.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">start + door shut</text>
+<line x1="275.0" y1="80.0" x2="313.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="313.0" y1="80.0" x2="304.8" y2="76.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="313.0" y1="80.0" x2="304.8" y2="83.7" stroke="#1f2933" stroke-width="2"/>
+<text x="295.0" y="50.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">level reached</text>
+<line x1="425.0" y1="80.0" x2="463.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="463.0" y1="80.0" x2="454.8" y2="76.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="463.0" y1="80.0" x2="454.8" y2="83.7" stroke="#1f2933" stroke-width="2"/>
+<text x="445.0" y="50.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">temp reached</text>
+<line x1="575.0" y1="80.0" x2="613.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="613.0" y1="80.0" x2="604.8" y2="76.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="613.0" y1="80.0" x2="604.8" y2="83.7" stroke="#1f2933" stroke-width="2"/>
+<text x="595.0" y="50.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">wash timer</text>
+<line x1="670.0" y1="104.0" x2="670.0" y2="184.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="670.0" y1="184.0" x2="673.7" y2="175.8" stroke="#1f2933" stroke-width="2"/>
+<line x1="670.0" y1="184.0" x2="666.3" y2="175.8" stroke="#1f2933" stroke-width="2"/>
+<text x="682.0" y="145.0" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">empty</text>
+<line x1="615.0" y1="210.0" x2="527.0" y2="210.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="527.0" y1="210.0" x2="535.2" y2="213.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="527.0" y1="210.0" x2="535.2" y2="206.3" stroke="#1f2933" stroke-width="2"/>
+<text x="570.0" y="180.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">rinse done</text>
+<line x1="415.0" y1="210.0" x2="327.0" y2="210.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="327.0" y1="210.0" x2="335.2" y2="213.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="327.0" y1="210.0" x2="335.2" y2="206.3" stroke="#1f2933" stroke-width="2"/>
+<text x="370.0" y="180.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">spin timer</text>
+<text x="380.0" y="270.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Outputs per state: Fill = inlet valve; Heat = heater; Wash = motor reversing; Drain = pump; Spin = motor fast (PWM)</text>
+<rect x="140.0" y="285.0" width="480.0" height="30.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.1"/>
+<text x="380.0" y="305.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Interlock: door opened or level sensor fault → everything off, lock, buzzer</text>
+</svg>

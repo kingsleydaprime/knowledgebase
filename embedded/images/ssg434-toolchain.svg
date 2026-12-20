@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>From source to chip: the compiler or assembler makes object files, the linker joins them with libraries using the linker script, the result is a HEX file, and a programmer writes it into the chip's Flash</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="90.0" width="112.0" height="80.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="71.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Source</text>
+<text x="71.0" y="140.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">main.c, isr.asm</text>
+<line x1="127.0" y1="130.0" x2="138.0" y2="130.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="138.0" y1="130.0" x2="129.8" y2="126.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="138.0" y1="130.0" x2="129.8" y2="133.7" stroke="#1f2933" stroke-width="2"/>
+<rect x="139.0" y="90.0" width="112.0" height="80.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="195.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Compile /</text>
+<text x="195.0" y="140.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">assemble (XC8)</text>
+<line x1="251.0" y1="130.0" x2="262.0" y2="130.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="262.0" y1="130.0" x2="253.8" y2="126.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="262.0" y1="130.0" x2="253.8" y2="133.7" stroke="#1f2933" stroke-width="2"/>
+<rect x="263.0" y="90.0" width="112.0" height="80.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="319.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Object files</text>
+<text x="319.0" y="140.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">.o (ELF/COFF)</text>
+<line x1="375.0" y1="130.0" x2="386.0" y2="130.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="386.0" y1="130.0" x2="377.8" y2="126.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="386.0" y1="130.0" x2="377.8" y2="133.7" stroke="#1f2933" stroke-width="2"/>
+<rect x="387.0" y="90.0" width="112.0" height="80.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="443.0" y="114.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Link</text>
+<text x="443.0" y="132.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">+ libraries,</text>
+<text x="443.0" y="147.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">linker script</text>
+<line x1="499.0" y1="130.0" x2="510.0" y2="130.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="510.0" y1="130.0" x2="501.8" y2="126.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="510.0" y1="130.0" x2="501.8" y2="133.7" stroke="#1f2933" stroke-width="2"/>
+<rect x="511.0" y="90.0" width="112.0" height="80.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="567.0" y="114.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">HEX file</text>
+<text x="567.0" y="132.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">.hex (+ .elf</text>
+<text x="567.0" y="147.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">for the debugger)</text>
+<line x1="623.0" y1="130.0" x2="634.0" y2="130.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="634.0" y1="130.0" x2="625.8" y2="126.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="634.0" y1="130.0" x2="625.8" y2="133.7" stroke="#1f2933" stroke-width="2"/>
+<rect x="635.0" y="90.0" width="112.0" height="80.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="691.0" y="114.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Program</text>
+<text x="691.0" y="132.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">PICkit/ICD</text>
+<text x="691.0" y="147.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">via IPE</text>
+<rect x="15.0" y="55.0" width="608.0" height="22.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.1"/>
+<text x="319.0" y="71.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">MPLAB X IDE: write, build and debug in one window</text>
+<rect x="635.0" y="180.0" width="112.0" height="22.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.1"/>
+<text x="691.0" y="196.0" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">IPE: program only</text>
+<rect x="15.0" y="215.0" width="732.0" height="50.0" fill="#6b7280" stroke="#6b7280" stroke-width="1" fill-opacity="0.08"/>
+<text x="381.0" y="236.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Debug: simulator first (no hardware), then the in-circuit debugger on the real chip:</text>
+<text x="381.0" y="254.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">breakpoints, stepping, watch windows, stopwatch</text>
+</svg>

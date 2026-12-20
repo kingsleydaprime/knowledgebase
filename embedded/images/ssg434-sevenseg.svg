@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>Multiplexing four seven-segment digits: the segment lines are shared, and the digit enables turn on one digit at a time for 5 ms each, so every digit is refreshed 50 times a second</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="60.0" x2="130.0" y2="60.0" stroke="#dc2626" stroke-width="8"/>
+<text x="100.0" y="52.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a</text>
+<line x1="130.0" y1="60.0" x2="130.0" y2="120.0" stroke="#dc2626" stroke-width="8"/>
+<text x="144.0" y="90.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b</text>
+<line x1="130.0" y1="120.0" x2="130.0" y2="180.0" stroke="#dc2626" stroke-width="8"/>
+<text x="144.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">c</text>
+<line x1="70.0" y1="180.0" x2="130.0" y2="180.0" stroke="#dc2626" stroke-width="8"/>
+<text x="100.0" y="200.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">d</text>
+<line x1="70.0" y1="120.0" x2="70.0" y2="180.0" stroke="#dc2626" stroke-width="8"/>
+<text x="56.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">e</text>
+<line x1="70.0" y1="60.0" x2="70.0" y2="120.0" stroke="#dc2626" stroke-width="8"/>
+<text x="56.0" y="90.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f</text>
+<line x1="70.0" y1="120.0" x2="130.0" y2="120.0" stroke="#dc2626" stroke-width="8"/>
+<text x="100.0" y="112.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">g</text>
+<text x="100.0" y="230.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">bit 0 = a … bit 6 = g</text>
+<text x="100.0" y="250.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">"5" = acdfg = 0x6D</text>
+<text x="500.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">digit enables (one on at a time)</text>
+<text x="250.0" y="88.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">digit 1</text>
+<path d="M 260 96 L 260 96 L 260 74 L 380 74 L 380 96 L 740 96" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<text x="250.0" y="130.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">digit 2</text>
+<path d="M 260 138 L 380 138 L 380 116 L 500 116 L 500 138 L 740 138" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<text x="250.0" y="172.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">digit 3</text>
+<path d="M 260 180 L 500 180 L 500 158 L 620 158 L 620 180 L 740 180" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<text x="250.0" y="214.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">digit 4</text>
+<path d="M 260 222 L 620 222 L 620 200 L 740 200 L 740 222 L 740 222" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<line x1="260.0" y1="240.0" x2="260.0" y2="248.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="260.0" y="262.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 ms</text>
+<line x1="380.0" y1="240.0" x2="380.0" y2="248.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="380.0" y="262.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 ms</text>
+<line x1="500.0" y1="240.0" x2="500.0" y2="248.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="500.0" y="262.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10 ms</text>
+<line x1="620.0" y1="240.0" x2="620.0" y2="248.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="620.0" y="262.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15 ms</text>
+<line x1="740.0" y1="240.0" x2="740.0" y2="248.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="740.0" y="262.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20 ms</text>
+<text x="500.0" y="288.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4 digits × 5 ms = 20 ms per round → 50 Hz per digit; pins: 8 + 4 = 12, not 32</text>
+</svg>

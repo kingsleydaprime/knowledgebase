@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>An ADC turns a voltage into a whole number: here a 3-bit converter for clarity, whose output steps up by one code for every step of input voltage; a 10-bit converter has 1024 codes, each about 4.9 mV wide with a 5 V reference</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="250.0" x2="670.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="250.0" x2="90.0" y2="30.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M 90 250 L 90.0 250.0 L 160.0 250.0 L 160.0 221.42857142857142 L 230.0 221.42857142857142 L 230.0 192.85714285714286 L 300.0 192.85714285714286 L 300.0 164.28571428571428 L 370.0 164.28571428571428 L 370.0 135.71428571428572 L 440.0 135.71428571428572 L 440.0 107.14285714285714 L 510.0 107.14285714285714 L 510.0 78.57142857142858 L 580.0 78.57142857142858 L 580.0 50.0 L 650.0 50.0" stroke="#2563eb" stroke-width="2.4" fill="none"/>
+<line x1="90.0" y1="250.0" x2="650.0" y2="50.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="80.0" y="254.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">000</text>
+<text x="80.0" y="225.4" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">001</text>
+<text x="80.0" y="196.9" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">010</text>
+<text x="80.0" y="168.3" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">011</text>
+<text x="80.0" y="139.7" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<text x="80.0" y="111.1" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">101</text>
+<text x="80.0" y="82.6" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">110</text>
+<text x="80.0" y="54.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">111</text>
+<text x="650.0" y="270.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Vref</text>
+<text x="90.0" y="270.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 V</text>
+<text x="370.0" y="290.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">input voltage</text>
+<text x="30.0" y="150.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">code</text>
+<text x="230.0" y="90.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one step = Vref / (2ⁿ − 1)</text>
+<text x="230.0" y="112.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10-bit, 5 V: 5/1023 ≈ 4.89 mV</text>
+</svg>

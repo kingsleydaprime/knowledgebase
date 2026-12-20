@@ -97,6 +97,7 @@ gpio_set_level(GPIO_NUM_2, 1);  // HIGH
 - [[hardware/02-digital-and-analog|Digital vs Analog]] — what GPIO and ADC pins are reading
 - [[os/index|Operating Systems]] — the same scheduling ideas, with megabytes instead of kilobytes
 - [[devops/01-linux/19-the-boot-process|The Boot Process]] — the grown-up version of a bootloader handing off
+- [[embedded/01-what-embedded-systems-are|What Embedded Systems Are]] — the full lesson: characteristics, components and classification, with past questions
 
 ## About this lesson
 <!-- bite: 42a7839a-7b35-446c-908f-425e76178e19 -->

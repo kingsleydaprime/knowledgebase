@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img">
+<title>A pressed button bounces: the raw signal flips several times for a few milliseconds. Sampling every 5 ms and accepting a change only after four equal samples gives one clean edge 20 ms later</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 80 60 L 210 60 L 210 110 L 223 110 L 223 60 L 236 60 L 236 110 L 255.5 110 L 255.5 60 L 262 60 L 262 110 L 269.79999999999995 110 L 269.79999999999995 60 L 293.2 60 L 293.2 110 L 704 110" stroke="#dc2626" stroke-width="2.2" fill="none"/>
+<text x="70.0" y="90.0" font-size="12" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">raw pin</text>
+<text x="249.0" y="50.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">bounce (≈ 7 ms)</text>
+<circle cx="80.0" cy="60.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="80.0" y1="125.0" x2="80.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="80.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<circle cx="145.0" cy="60.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="145.0" y1="125.0" x2="145.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="145.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<circle cx="210.0" cy="110.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="210.0" y1="125.0" x2="210.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="210.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<circle cx="275.0" cy="60.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="275.0" y1="125.0" x2="275.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="275.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<circle cx="340.0" cy="110.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="340.0" y1="125.0" x2="340.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="340.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<circle cx="405.0" cy="110.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="405.0" y1="125.0" x2="405.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="405.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<circle cx="470.0" cy="110.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="470.0" y1="125.0" x2="470.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="470.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<circle cx="535.0" cy="110.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="535.0" y1="125.0" x2="535.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="535.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">35</text>
+<circle cx="600.0" cy="110.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="600.0" y1="125.0" x2="600.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="600.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<circle cx="665.0" cy="110.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="665.0" y1="125.0" x2="665.0" y2="132.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="665.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">45</text>
+<text x="714.0" y="146.0" font-size="10" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ms</text>
+<path d="M 80 175 L 535 175 L 535 220 L 704 220" stroke="#059669" stroke-width="2.6" fill="none"/>
+<text x="70.0" y="200.0" font-size="12" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">debounced</text>
+<text x="704.0" y="245.0" font-size="11" fill="#059669" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">four low samples in a row (20, 25, 30, 35 ms): one press</text>
+</svg>

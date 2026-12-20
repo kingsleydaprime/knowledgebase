@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img">
+<title>Block diagram of the PIC18F452: the CPU with its W register and ALU, 32 KB program Flash, 1536 bytes of data RAM holding the GPRs and SFRs, 256 bytes of EEPROM, a 31-level stack, ports A to E and the peripherals</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="40.0" width="720.0" height="330.0" fill="#2563eb" stroke="#2563eb" stroke-width="2" fill-opacity="0.04"/>
+<text x="380.0" y="30.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">PIC18F452 (one chip)</text>
+<rect x="40.0" y="60.0" width="170.0" height="90.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="125.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Program Flash</text>
+<text x="125.0" y="107.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">32 KB, holds the code</text>
+<text x="125.0" y="122.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">read by the PC</text>
+<rect x="40.0" y="170.0" width="170.0" height="60.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="125.0" y="192.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Stack</text>
+<text x="125.0" y="210.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">31 return addresses</text>
+<rect x="250.0" y="60.0" width="200.0" height="170.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="350.0" y="113.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">CPU</text>
+<text x="350.0" y="131.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">W register (accumulator)</text>
+<text x="350.0" y="146.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ALU, control unit</text>
+<text x="350.0" y="161.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">program counter</text>
+<text x="350.0" y="176.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4 clocks per instruction</text>
+<rect x="490.0" y="60.0" width="230.0" height="90.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="605.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Data RAM</text>
+<text x="605.0" y="107.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1536 bytes: GPRs (variables)</text>
+<text x="605.0" y="122.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">+ SFRs (control registers)</text>
+<rect x="490.0" y="170.0" width="230.0" height="60.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="605.0" y="192.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">EEPROM</text>
+<text x="605.0" y="210.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">256 bytes, kept without power</text>
+<line x1="210.0" y1="105.0" x2="248.0" y2="105.0" stroke="#7c3aed" stroke-width="2"/>
+<line x1="248.0" y1="105.0" x2="239.8" y2="101.3" stroke="#7c3aed" stroke-width="2"/>
+<line x1="248.0" y1="105.0" x2="239.8" y2="108.7" stroke="#7c3aed" stroke-width="2"/>
+<line x1="450.0" y1="105.0" x2="488.0" y2="105.0" stroke="#059669" stroke-width="2"/>
+<line x1="488.0" y1="105.0" x2="479.8" y2="101.3" stroke="#059669" stroke-width="2"/>
+<line x1="488.0" y1="105.0" x2="479.8" y2="108.7" stroke="#059669" stroke-width="2"/>
+<line x1="488.0" y1="120.0" x2="452.0" y2="120.0" stroke="#059669" stroke-width="2"/>
+<line x1="452.0" y1="120.0" x2="460.2" y2="123.7" stroke="#059669" stroke-width="2"/>
+<line x1="452.0" y1="120.0" x2="460.2" y2="116.3" stroke="#059669" stroke-width="2"/>
+<text x="229.0" y="95.0" font-size="10" fill="#7c3aed" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">instr.</text>
+<text x="469.0" y="95.0" font-size="10" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">data</text>
+<line x1="40.0" y1="265.0" x2="720.0" y2="265.0" stroke="#1f2933" stroke-width="4"/>
+<text x="380.0" y="258.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">internal data bus: every peripheral is controlled through its SFRs</text>
+<rect x="40.0" y="285.0" width="90.0" height="60.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="85.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Ports A–E</text>
+<text x="85.0" y="325.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">TRIS, PORT, LAT</text>
+<line x1="85.0" y1="265.0" x2="85.0" y2="285.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="137.0" y="285.0" width="90.0" height="60.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="182.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Timers 0–3</text>
+<text x="182.0" y="325.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">T0CON…</text>
+<line x1="182.0" y1="265.0" x2="182.0" y2="285.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="234.0" y="285.0" width="90.0" height="60.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="279.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10-bit ADC</text>
+<text x="279.0" y="325.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8 channels</text>
+<line x1="279.0" y1="265.0" x2="279.0" y2="285.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="331.0" y="285.0" width="90.0" height="60.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="376.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">USART</text>
+<text x="376.0" y="325.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">TX, RX</text>
+<line x1="376.0" y1="265.0" x2="376.0" y2="285.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="428.0" y="285.0" width="90.0" height="60.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="473.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">MSSP</text>
+<text x="473.0" y="325.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">SPI, I²C</text>
+<line x1="473.0" y1="265.0" x2="473.0" y2="285.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="525.0" y="285.0" width="90.0" height="60.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="570.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">CCP</text>
+<text x="570.0" y="325.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">capture, PWM</text>
+<line x1="570.0" y1="265.0" x2="570.0" y2="285.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="622.0" y="285.0" width="90.0" height="60.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="667.0" y="307.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">WDT, osc</text>
+<text x="667.0" y="325.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">reset, sleep</text>
+<line x1="667.0" y1="265.0" x2="667.0" y2="285.0" stroke="#1f2933" stroke-width="2"/>
+</svg>

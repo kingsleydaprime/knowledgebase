@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img">
+<title>A super loop runs the same tasks in order forever: read the dial, read the sensor, control the boiler, update the display, 10 ms a round. An event that happens just after its check waits almost a whole round to be seen</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="60.0" width="250.0" height="170.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.6" fill-opacity="0.06"/>
+<text x="155.0" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">while (1) {</text>
+<text x="60.0" y="112.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">read_dial();</text>
+<text x="255.0" y="112.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1 ms</text>
+<text x="60.0" y="138.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">read_sensor();</text>
+<text x="255.0" y="138.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2 ms</text>
+<text x="60.0" y="164.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">control_boiler();</text>
+<text x="255.0" y="164.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1 ms</text>
+<text x="60.0" y="190.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">update_display();</text>
+<text x="255.0" y="190.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6 ms</text>
+<text x="155.0" y="218.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">}   10 ms a round, forever</text>
+<path d="M 280 205 C 320 180, 320 100, 282 80" stroke="#2563eb" stroke-width="2" fill="none"/>
+<line x1="282.0" y1="80.0" x2="287.4" y2="87.2" stroke="#2563eb" stroke-width="2"/>
+<line x1="282.0" y1="80.0" x2="291.0" y2="80.8" stroke="#2563eb" stroke-width="2"/>
+<rect x="350.0" y="80.0" width="36.0" height="34.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.25"/>
+<text x="368.0" y="101.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dial</text>
+<rect x="386.0" y="80.0" width="72.0" height="34.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.25"/>
+<text x="422.0" y="101.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">read sensor</text>
+<rect x="458.0" y="80.0" width="36.0" height="34.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" fill-opacity="0.25"/>
+<text x="476.0" y="101.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">boiler</text>
+<rect x="494.0" y="80.0" width="216.0" height="34.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1" fill-opacity="0.25"/>
+<text x="602.0" y="101.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">update display</text>
+<text x="350.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="386.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="422.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="458.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="494.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="530.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="566.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<text x="602.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<text x="638.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<text x="674.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<text x="710.0" y="132.0" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<text x="530.0" y="64.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one round of the loop (ms)</text>
+<line x1="396.8" y1="150.0" x2="396.8" y2="175.0" stroke="#dc2626" stroke-width="2"/>
+<text x="396.8" y="192.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dial turned here</text>
+<text x="530.0" y="225.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">just missed: it is read at the next round, up to 10 ms later</text>
+</svg>
