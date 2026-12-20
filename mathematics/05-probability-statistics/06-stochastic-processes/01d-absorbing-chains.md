@@ -4,7 +4,7 @@ id: 1cc77fd3-912c-470c-b20a-074dbee5910a
 
 # Absorbing Markov Chains
 
-Some chains end. A farm sold to a developer is never farmed again; a gambler with no money stops playing. States you can enter but never leave are **absorbing**, and the questions change: not "what fraction of time in each state?" but "where does it end up, and how long does that take?". One matrix inverse answers both.
+**An absorbing state is a state a Markov chain can enter but never leave; an absorbing chain is one that can reach such a state from every state.**
 
 ## Before you start
 <!-- bite: 1a6fb19e-7bd4-4ec9-b173-6bad49d32910 -->
@@ -18,10 +18,10 @@ After this lesson you will be able to:
 3. compute the fundamental matrix $F = (I - Q)^{-1}$ and the absorption probabilities $FR$;
 4. find the expected number of steps before absorption.
 
-## Absorbing states and absorbing chains
+## What absorbing chains are
 <!-- bite: e38a872a-2324-43a6-ab69-9b54cb42c503 -->
 
-A state $i$ is **absorbing** if $p_{ii} = 1$: its row is all zeros except a 1 on the diagonal, and in the diagram its only arrow is a self-loop labelled 1.
+Some chains end. A farm sold to a developer is never farmed again; a gambler with no money stops playing. Once a chain can stop, the questions change: not "what fraction of time in each state?" but "where does it end up, and how long does that take?". One matrix inverse answers both. In symbols, state $i$ is **absorbing** if $p_{ii} = 1$: its row is all zeros except a 1 on the diagonal, and in the diagram its only arrow is a self-loop labelled 1.
 
 A chain is an **absorbing chain** if
 
@@ -30,17 +30,24 @@ A chain is an **absorbing chain** if
 
 The other states are **transient** (non-absorbing): the chain passes through them and eventually leaves for good.
 
+## Think of it like this
+<!-- bite: bed5d366-808f-4b20-81dc-93dfb3634076 -->
+
+Think of a ball bouncing round a pinball table with two holes. It may bounce for a while, but once it drops into a hole it stays there. The holes are the absorbing states, the bumpers are the transient states, and the questions are which hole it falls into and how many bounces that takes.
+
+Where it stops matching: a real ball follows physics. In a chain every bounce is a fresh throw of the dice that depends only on where the ball is now.
+
 ## Properties and examples
 <!-- bite: 6448f97e-a526-4082-898d-ed1467c7ab9e -->
 
-**Properties** (2024/25 asks for three): an absorbing state has a self-loop of probability 1 and no outgoing arrows; once entered it is never left; with probability 1 the chain is eventually absorbed; the chain is not regular, since powers of $P$ keep the zeros in the absorbing rows.
+**Properties:** an absorbing state has a self-loop of probability 1 and no outgoing arrows; once entered it is never left; with probability 1 the chain is eventually absorbed; the chain is not regular, since powers of $P$ keep the zeros in the absorbing rows.
 
 **Examples:** gambler's ruin (absorbed at 0 or at the target); a birth-death population with extinction at 0; a random walk with absorbing barriers; a customer journey ending in "bought" or "left"; farms bought by companies.
 
 ## A chain with absorbing states that is not an absorbing chain
 <!-- bite: 8fa0dc5e-7a28-4e85-9129-77b580cf76fa -->
 
-The class notes give
+Take
 
 $P = \begin{bmatrix} 0.6 & 0 & 0.4 & 0 \\ 0 & 1 & 0 & 0 \\ 0.9 & 0 & 0.1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}.$
 
@@ -91,7 +98,7 @@ $$
 
 $F = 2$ also says a farm stays in farming for 2 years on average, counting the first.
 
-## Worked example 2: one transient state (class notes)
+## Worked example 2: one transient state
 <!-- bite: b227e109-b479-4a51-9b77-c217cf783bce -->
 
 **Formula.** With one transient state, $F = 1/(1 - q)$ and $FR = R/(1 - q)$.
@@ -149,12 +156,12 @@ $Q = [0.6]$, $R = [0.3\ \ 0.1]$. $F = 1/0.4 = 2.5$ minutes; $FR = [0.75\ \ 0.25]
 ## Check your understanding
 <!-- bite: 190a8f0e-048c-43ad-864a-22695765c85d -->
 
-1. <!-- q: exact id="c89f7dca-082a-4811-b660-f3a0b31a2525" answer="0.8" sigfigs="1" -->
-   In the farms example, what share of the farms does company B buy in the long run?
+1. <!-- q: exact id="c89f7dca-082a-4811-b660-f3a0b31a2525" answer="0.6" sigfigs="1" -->
+   Each year 20% of farmers sell to company A, 30% sell to company B, and the rest keep farming. Neither company ever sells. What share of the farms does company B end up with?
 
    <details><summary>Answer</summary>
 
-   $FR = 2[0.1\ \ 0.4] = [0.2\ \ 0.8]$: 80%.
+   $F = 1/(1 - 0.5) = 2$, so $FR = 2[0.2\ \ 0.3] = [0.4\ \ 0.6]$: 60%.
 
    </details>
 
@@ -182,11 +189,11 @@ $Q = [0.6]$, $R = [0.3\ \ 0.1]$. $F = 1/0.4 = 2.5$ minutes; $FR = [0.75\ \ 0.25]
    </details>
 
 4. <!-- q: open id="811effe2-dc39-463e-9b79-125dd58b88cd" -->
-   States 2 and 4 of the class-notes matrix have a 1 on the diagonal. Why is the chain still not an absorbing chain?
+   A chain has $P = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0.5 & 0.5 \\ 0 & 0.3 & 0.7 \end{bmatrix}$. State 1 has a 1 on the diagonal. Why is the chain still not an absorbing chain?
 
    <details><summary>Answer</summary>
 
-   From states 1 and 3 the chain only moves between 1 and 3, so it can never reach 2 or 4. An absorbing chain needs every state to be able to reach an absorbing state.
+   From states 2 and 3 the chain only moves between 2 and 3, so it can never reach state 1. An absorbing chain needs every state to be able to reach an absorbing state.
 
    </details>
 

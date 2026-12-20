@@ -4,7 +4,7 @@ id: c882264a-efd4-4f4b-b804-e4f37571a02d
 
 # Markov Chains: n-Step Probabilities by Hand
 
-The exam's Markov questions start the same way: read a story (drivers, computer brands, item quality), write the transition matrix, draw the diagram, and push a starting distribution forward a few steps. This lesson does that by hand, in the **row convention** the SSG 411 papers use.
+**A Markov chain is a process in which the probability of the next state depends only on the present state, not on how the chain got there.**
 
 ## Before you start
 <!-- bite: 3313274e-b7c8-4101-95d1-aba1ea892a9d -->
@@ -18,26 +18,33 @@ After this lesson you will be able to:
 3. list the properties of a transition matrix;
 4. compute $S_k = S_0P^k$ and read $k$-step probabilities from $P^k$.
 
-## The Markov property
+## What a Markov chain is
 <!-- bite: 59c9488e-4d15-4196-9b28-ecbd6602b434 -->
 
-A **Markov chain** is a process on a finite (or countable) set of states in which the probability of the next state depends only on the present state:
+How do you step a process like the car each morning forward in time? With one rule, the **Markov property**. On a finite (or countable) set of states:
 
 $P(X_{n+1} = j \mid X_n = i,\ X_{n-1}, \dots, X_0) = P(X_{n+1} = j \mid X_n = i) = p_{ij}.$
 
-The chain "never looks back": once today's state is known, knowing yesterday's changes nothing about tomorrow. If the $p_{ij}$ do not change with $n$ the chain is **stationary** (time-homogeneous); every chain in this course is.
+The chain "never looks back": once today's state is known, knowing yesterday's changes nothing about tomorrow. If the $p_{ij}$ do not change with $n$ the chain is **stationary** (time-homogeneous); every chain here is.
+
+## Think of it like this
+<!-- bite: 309fbe94-5fff-40ec-a072-d62f3ba51222 -->
+
+Think of a board game where you roll a die and move. Where you go next depends only on the square you stand on and the roll, not on the squares you passed through to get there. A transition matrix is the rule book: for each square, the chance of each next square.
+
+Where it stops matching: a board game has a finish square. Many chains run forever, and where they settle is the next lesson.
 
 ## The transition matrix
 <!-- bite: 43378a15-5af9-4283-90ae-1e4c92e08f78 -->
 
-Put $p_{ij}$, the probability of moving **from** state $i$ **to** state $j$, in row $i$ and column $j$. Its properties (2025/26 asks for four):
+Put $p_{ij}$, the probability of moving **from** state $i$ **to** state $j$, in row $i$ and column $j$. Its properties:
 
 1. It is **square**, one row and one column per state.
 2. Every entry is a probability: $0 \le p_{ij} \le 1$.
 3. **Each row adds to 1**, because from state $i$ the chain must go somewhere.
 4. Its powers are transition matrices too: entry $(i, j)$ of $P^k$ is the probability of going from $i$ to $j$ in exactly $k$ steps.
 
-**A warning about convention.** The earlier lesson [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains|Stochastic Processes]] and the handwritten notes put "from" in the column, so columns add to 1 and the update is $P\mathbf{x}$. The exam papers use rows. The two matrices are transposes of each other; just be consistent.
+**A warning about convention.** The earlier lesson [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains|Stochastic Processes]] and some books, put "from" in the column, so columns add to 1 and the update is $P\mathbf{x}$. From here on rows are used, as in most exam papers. The two matrices are transposes of each other; just be consistent.
 
 ## The transition diagram
 <!-- bite: daf968e4-8b4d-44c8-badd-54cb6c61f99a -->
@@ -186,12 +193,12 @@ $P = \begin{bmatrix} 0.7 & 0.3 \\ 0.2 & 0.8 \end{bmatrix}$, $S_0 = [0.6, 0.4]$. 
 ## Check your understanding
 <!-- bite: 002b4242-f890-4d16-a334-cacd8fe0f4d0 -->
 
-1. <!-- q: exact id="3da9ad1e-d2d1-49ba-9335-639f4d98a933" answer="0.972" sigfigs="3" -->
-   In worked example 1, what is the probability a driver is low-risk two years from now?
+1. <!-- q: exact id="3da9ad1e-d2d1-49ba-9335-639f4d98a933" answer="0.825" sigfigs="3" -->
+   Drivers in the low-risk class stay there next year with probability 0.9; drivers outside it move in with probability 0.6. This year half of all drivers are low-risk. What is the probability a driver is low-risk two years from now?
 
    <details><summary>Answer</summary>
 
-   $S_1 = [0.96, 0.04]$, then $0.96(0.98) + 0.04(0.78) = 0.972$.
+   $S_1$: $0.5(0.9) + 0.5(0.6) = 0.75$. $S_2$: $0.75(0.9) + 0.25(0.6) = 0.675 + 0.15 = 0.825$.
 
    </details>
 

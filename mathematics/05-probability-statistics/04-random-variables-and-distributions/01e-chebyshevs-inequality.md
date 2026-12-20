@@ -4,7 +4,7 @@ id: 4dbe1edd-3998-486b-847a-c0fd6088b1f5
 
 # Chebyshev's Inequality
 
-Sometimes you know a quantity's mean and standard deviation but not its distribution. **Chebyshev's inequality** still lets you say how much probability lies near the mean, for **any** distribution. The SSG 411 2025/26 paper asks you to outline and explain it; this lesson states it, proves it in four lines and uses it.
+**Chebyshev's inequality says that for any distribution with mean $\mu$ and standard deviation $\sigma$, the probability of landing $k$ or more standard deviations from the mean is at most $1/k^2$.**
 
 ## Before you start
 <!-- bite: 9f55d852-cf07-45db-9b63-388308a3975d -->
@@ -18,14 +18,21 @@ After this lesson you will be able to:
 3. use it to bound a probability, and to choose a sample size;
 4. compare its guarantee with what a normal distribution actually gives.
 
-## The inequality
+## What Chebyshev's inequality is
 <!-- bite: 1f86f1df-fbd9-4309-82da-374e1aa639a0 -->
 
-Let $X$ have mean $\mu$ and finite variance $\sigma^2$. For any $k > 0$,
+What can you say about a quantity when you know only its mean and standard deviation, not its distribution? More than you might expect. Let $X$ have mean $\mu$ and finite variance $\sigma^2$. For any $k > 0$,
 
 $P\big(|X - \mu| \ge k\sigma\big) \le \frac{1}{k^2}, \qquad\text{equivalently}\qquad P\big(|X - \mu| < k\sigma\big) \ge 1 - \frac{1}{k^2}.$
 
-In words: the probability of landing $k$ or more standard deviations from the mean is at most $1/k^2$. At least 75% of any distribution lies within 2 standard deviations, and at least 88.9% within 3. It is only useful for $k > 1$ (for $k \le 1$ the bound is 1 or more, which says nothing).
+So at least 75% of any distribution lies within 2 standard deviations, and at least 88.9% within 3. It is only useful for $k > 1$ (for $k \le 1$ the bound is 1 or more, which says nothing).
+
+## Think of it like this
+<!-- bite: 6c954b1e-3de3-40a2-a5f6-974bae1a3cc9 -->
+
+Think of a class whose average mark is 50, with a standard deviation of 10, and you know nothing else about the marks. Could half the class have scored above 70? Chebyshev says no: at most a quarter of the class can be 20 or more marks away from 50, however the marks are spread. To push more students that far out, the spread itself would have to grow.
+
+Where it stops matching: a real class has a shape you could look at. Chebyshev is for when you cannot, so it gives the worst case, not the actual share.
 
 ## Why it is true
 <!-- bite: a18610f4-8f8d-4ce4-adb0-fc9de63e0127 -->

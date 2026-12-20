@@ -4,7 +4,7 @@ id: 6743aee1-4e56-4aa9-b564-331c2de26e68
 
 # Memoryless Times, Superposition and Thinning
 
-The exponential gaps of a Poisson process forget how long you have already waited. That single fact, the **memoryless property**, solves most of the harder Poisson questions on the SSG 411 papers: splitting customers into men and women, racing clocks, a hitchhiker waiting for a lift, passengers waiting for a ferry, and a machine that breaks down if maintenance is late.
+**The exponential distribution is memoryless: having already waited a time $s$ does not change the chance of waiting a further time $t$.**
 
 ## Before you start
 <!-- bite: 075a84df-297a-413c-b668-5313303f6fa2 -->
@@ -18,14 +18,21 @@ After this lesson you will be able to:
 3. find which of several exponential clocks rings first, and when;
 4. use the uniformity of event times to find expected total waiting times.
 
-## The memoryless property
+## What the memoryless property is
 <!-- bite: 7c2b8130-5e76-405d-b046-22b8aa97e535 -->
 
-$X \sim \text{Exp}(\lambda)$ has $P(X > t) = e^{-\lambda t}$, mean $1/\lambda$ and variance $1/\lambda^2$. It is **memoryless**:
+The gaps between Poisson events are exponential. What happens to the wait still ahead once you have already waited a while? Nothing changes, and that one fact solves most of the harder Poisson questions. $X \sim \text{Exp}(\lambda)$ has $P(X > t) = e^{-\lambda t}$, mean $1/\lambda$ and variance $1/\lambda^2$. It is **memoryless**:
 
 $P(X > s + t \mid X > s) = \frac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = e^{-\lambda t} = P(X > t).$
 
-Having already waited $s$ makes no difference to the wait still ahead. The exponential is the only continuous distribution with this property (the geometric is the discrete one). For example, with $\lambda = 0.5$ per hour, $P(X > 3 \mid X > 1) = P(X > 2) = e^{-1} = 0.3679$.
+The exponential is the only continuous distribution with this property (the geometric is the discrete one). For example, with $\lambda = 0.5$ per hour, $P(X > 3 \mid X > 1) = P(X > 2) = e^{-1} = 0.3679$.
+
+## Think of it like this
+<!-- bite: a8b50c5d-71e4-4f0e-a5ab-873cb5aa6282 -->
+
+Think of waiting at a bus stop where buses come at random, with no timetable. After 20 minutes you may feel a bus is "due". With truly random arrivals it is not: your expected wait from now is the same as when you first arrived. The stop has no memory of how long you have stood there.
+
+Where it stops matching: real buses run to rough timetables, so a long wait does make a bus more likely soon. Only purely random arrivals forget.
 
 ## Superposition and thinning
 <!-- bite: 4eda734e-ed80-4e0a-886c-b7715cb14d19 -->

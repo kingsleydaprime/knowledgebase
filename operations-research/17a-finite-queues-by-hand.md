@@ -4,7 +4,7 @@ id: 601d3097-1ac1-4ee9-93a9-8731b526059d
 
 # Finite Queues by Hand
 
-[[operations-research/17-queueing-theory|Queueing Theory]] explains why waits explode as a server gets busy. This lesson works the queue questions the SSG 411 exam sets, by hand: an M/M/1 drive-in where the space at the window is limited, and an M/M/1 queue with room for only five customers, where people who find it full are turned away.
+**A finite queue is a queue with room for at most $N$ customers; anyone who arrives when it is full is turned away and lost.**
 
 ## Before you start
 <!-- bite: 8f7ac800-b973-4a99-86ab-de411a867443 -->
@@ -17,6 +17,18 @@ After this lesson you will be able to:
 2. compute $p_0$, $p_n$, $L$, $L_q$, $W$ and $W_q$ for an M/M/1 queue, and the chance the line passes a limit;
 3. compute the same measures for a finite-capacity queue, using the effective arrival rate;
 4. say how many customers are lost, and at what rate.
+
+## What a finite queue is
+<!-- bite: a4076626-1040-45a4-8209-840292c45fb1 -->
+
+[[operations-research/17-queueing-theory|Queueing Theory]] showed why waits explode as a server gets busy. What changes when the waiting room is small? The line can never grow without limit, but now you must count the customers who are lost. Kendall notation, below, says which kind of queue you have, and the ordinary M/M/1 queue comes first because the finite one builds on it.
+
+## Think of it like this
+<!-- bite: cd429d85-dec2-4d49-a89a-a6651e44983b -->
+
+Think of a barber's shop with three chairs. When all three are taken, a new customer looks in, sees no seat and walks on to another shop. The barber never faces an endless line, but he loses those customers' money.
+
+Where it stops matching: real customers may wait outside or come back later. In the model a turned-away customer is gone for good.
 
 ## Kendall notation
 <!-- bite: 53d79992-535b-45ab-8c8b-393fc2dcd047 -->

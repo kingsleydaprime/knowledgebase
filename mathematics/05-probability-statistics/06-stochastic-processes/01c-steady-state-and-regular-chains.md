@@ -4,7 +4,7 @@ id: c1e52201-e09f-4e3b-bcd0-2d31a31999d2
 
 # The Steady State and Regular Chains
 
-Push a chain forward long enough and, for most chains, the distribution stops changing. That limit is the **steady state**, and nearly every SSG 411 paper asks for one: weather on the Island of Joy, car makers' market shares, cable companies. This lesson says when a steady state exists, solves 2- and 3-state ones by hand, and uses one to find a long-run cost.
+**A steady state of a Markov chain is a distribution $\pi$ that one more step leaves unchanged: $\pi P = \pi$.**
 
 ## Before you start
 <!-- bite: 57d286fd-aa65-45c7-a951-0916c18795dc -->
@@ -18,19 +18,25 @@ After this lesson you will be able to:
 3. solve $\pi P = \pi$, $\sum \pi_i = 1$ for 2 and 3 states;
 4. list the properties of a steady state and use it for long-run averages.
 
-## Steady state, in words and in symbols
+## What a steady state is
 <!-- bite: eb9bab27-e3a5-4765-afd4-7ad3d53e904b -->
 
-A **steady state** (stationary or equilibrium distribution) is a row vector $\pi$ that one step leaves unchanged:
+Push a chain forward long enough and, for most chains, the distribution stops changing. How do you find where it settles without multiplying matrices forever? Solve for the row vector $\pi$ (also called the **stationary** or **equilibrium distribution**):
 
 $\pi P = \pi, \qquad \pi_1 + \pi_2 + \dots + \pi_r = 1, \qquad \pi_i \ge 0.$
 
 If the chain starts in $\pi$ it stays in $\pi$ forever. For a regular chain, $S_0P^k \to \pi$ from **every** start, so $\pi_i$ is also the long-run fraction of time spent in state $i$.
 
+## Think of it like this
+<!-- bite: bcd19e50-a565-49ca-af7e-9c7c2e2c3b16 -->
+
+Think of a market where traders move between stalls all day. Each minute some people leave a stall and others arrive, but after a while the crowd at each stall stays about the same size, because as many walk in as walk out. The people keep moving; the numbers stop changing. That balance is the steady state.
+
+Where it stops matching: a real market empties in the evening. A Markov chain's rules never change, so its balance holds forever.
+
 ## Three properties of a steady state
 <!-- bite: f9550b9f-9c45-48c6-afb7-e372b27d95b0 -->
 
-**Three properties** (2024/25 and 2025/26 ask for them):
 
 1. **Stationarity:** the distribution is the same at every step.
 2. **Independence of the start:** for a regular chain every row of $P^k$ tends to $\pi$, so the initial state is forgotten.
@@ -41,7 +47,7 @@ If the chain starts in $\pi$ it stays in $\pi$ forever. For a regular chain, $S_
 
 A chain is **regular** if some power $P^n$ has **every entry strictly positive**: after $n$ steps you can be anywhere from anywhere.
 
-Properties of a regular chain (2023/24 asks for four):
+Properties of a regular chain:
 
 1. It has a **unique** steady state $\pi$, with every $\pi_i > 0$.
 2. $P^n$ converges to the matrix whose rows are all $\pi$.
@@ -73,7 +79,7 @@ For $P = \begin{bmatrix} 1 - a & a \\ b & 1 - b \end{bmatrix}$ the balance equat
 
 $\pi_1 = \frac{b}{a + b}, \qquad \pi_2 = \frac{a}{a + b}.$
 
-This is the **ON/OFF switch** of 2025/26 Q6(d): if the switch goes from 0 to 1 with probability $a$ and from 1 to 0 with probability $b$, its stationary distribution is $\nu = \left(\frac{b}{a+b}, \frac{a}{a+b}\right)$, whatever $\nu_0$ was.
+A classic case is an **ON/OFF switch**: if it goes from 0 to 1 with probability $a$ and from 1 to 0 with probability $b$, its stationary distribution is $\nu = \left(\frac{b}{a+b}, \frac{a}{a+b}\right)$, whatever $\nu_0$ was.
 
 ## Worked example 1: Dell and Gateway in the long run (2023/24)
 <!-- bite: 0afe492f-1461-474e-880e-3c1179dadbc4 -->
@@ -184,12 +190,12 @@ $P = \begin{bmatrix} 0.85 & 0.10 & 0.05 \\ 0.10 & 0.80 & 0.10 \\ 0.25 & 0.15 & 0
 ## Check your understanding
 <!-- bite: 3ee2ed9e-1482-406c-830f-4423c1dd4c10 -->
 
-1. <!-- q: exact id="b18d9293-7878-419a-a447-23dc7d137a0e" answer="0.596" sigfigs="3" -->
-   In the Island of Joy, what fraction of days is sunny in the long run?
+1. <!-- q: exact id="b18d9293-7878-419a-a447-23dc7d137a0e" answer="0.8" sigfigs="1" -->
+   Each day a machine is working or broken. A working machine breaks by the next day with probability 0.1; a broken one is fixed by the next day with probability 0.4. What fraction of days is it working in the long run?
 
    <details><summary>Answer</summary>
 
-   $90/151 = 0.596$.
+   $b/(a + b) = 0.4/(0.1 + 0.4) = 0.8$.
 
    </details>
 

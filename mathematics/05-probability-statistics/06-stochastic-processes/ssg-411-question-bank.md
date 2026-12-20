@@ -273,7 +273,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
   <details><summary>Check</summary>
 
-  The paper prints the last row as 0.1, 0.2, 0.1, which adds to 0.4, so it cannot be a transition matrix; the marking guide and class notes use 0.7, as above. Then $\pi = (14/83,\ 19/83,\ 50/83) = (0.1687,\ 0.2289,\ 0.6024)$. In the diagram, every pair of states is joined both ways and each state has a self-loop.
+  The paper prints the last row as 0.1, 0.2, 0.1, which adds to 0.4, so it cannot be a transition matrix; the intended last row is 0.1, 0.2, 0.7, as above. Then $\pi = (14/83,\ 19/83,\ 50/83) = (0.1687,\ 0.2289,\ 0.6024)$. In the diagram, every pair of states is joined both ways and each state has a self-loop.
 
   </details>
 

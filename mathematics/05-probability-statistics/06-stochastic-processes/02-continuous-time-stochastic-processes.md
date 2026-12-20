@@ -4,7 +4,7 @@ id: 974ffbbf-6685-429f-ac83-44ffedce96c0
 
 # Continuous-Time Stochastic Processes: the Poisson Process
 
-Customers walk into a shop, calls reach a switchboard, accidents happen on a site: at random moments, any time of day, not at fixed steps. The **Poisson process** is the standard model for such arrivals, and it is the continuous-time process the SSG 411 papers ask about most. This lesson defines it three equivalent ways, computes counts in intervals, and derives the moments the exam asks for.
+**A Poisson process counts events that happen one at a time, at random moments, independently of each other, at a constant average rate $\lambda$.**
 
 ## Before you start
 <!-- bite: 049bf7d8-2ff7-4a58-a2a5-4581dc1d0b44 -->
@@ -19,12 +19,19 @@ After this lesson you will be able to:
 4. find the distribution of the time of the $n$th event, and derive $E[X^2] = \lambda^2 + \lambda$;
 5. describe the non-stationary and Markov-modulated batch Poisson processes.
 
-## Counting processes
+## What a Poisson process counts
 <!-- bite: 6117df5d-8280-46be-a5d6-34960a53ddd5 -->
 
-A **counting process** $N(t)$ is the number of events in $(0, t]$. It starts at 0, takes whole-number values and only ever steps up. The number in an interval $(t_1, t_2]$ is the increment $N(t_2) - N(t_1)$.
+Customers walk into a shop, calls reach a switchboard, accidents happen on a site: at random moments, any time of day, not at fixed steps. How do you model the count of such events? Start with a **counting process**: $N(t)$ is the number of events in $(0, t]$. It starts at 0, takes whole-number values and only ever steps up. The number in an interval $(t_1, t_2]$ is the increment $N(t_2) - N(t_1)$.
 
 It has **independent increments** if the counts in non-overlapping intervals are independent: what happened between 10:00 and 10:20 tells you nothing about 10:20 to 11:00.
+
+## Think of it like this
+<!-- bite: 09cf8631-ad54-4133-af85-12561f1518f0 -->
+
+Think of raindrops landing on one roof tile during steady rain. You cannot say when the next drop will land, but each minute brings about the same number, and the drops in one minute tell you nothing about the next. That is a Poisson process: random moments, a steady average rate, no memory.
+
+Where it stops matching: real rain gets heavier and lighter. A Poisson process keeps $\lambda$ fixed; the non-stationary version at the end of this lesson lets it change.
 
 ## The Poisson process
 <!-- bite: 705452d9-e5e1-492d-a1a9-ca92e2de6583 -->
@@ -42,7 +49,7 @@ $\lambda$ is the **arrival rate**: the mean number of events per unit time. The 
 ## Three equivalent descriptions
 <!-- bite: 380bc9ef-33db-48d5-ac44-69983d9ebcf0 -->
 
-Any one of these implies the other two (the notes call them a "similarity relation"):
+Any one of these implies the other two:
 
 1. **Pure birth:** in a tiny interval $dt$ there is one arrival with probability $\lambda\,dt$ and none otherwise, independently of everything outside it.
 2. **Poisson counts:** the count in an interval of length $t$ is Poisson$(\lambda t)$, and counts in non-overlapping intervals are independent.

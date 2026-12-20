@@ -4,7 +4,7 @@ id: 15c3c8a5-b409-49e5-9312-e2fbfebd6779
 
 # Stochastic Processes and the Bernoulli Process
 
-[[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains|Stochastic Processes]] gave the big picture. This lesson slows down on the first questions of the SSG 411 exam: what a stochastic process is, the four types (sorted by how time and the state are measured), and the simplest process of all, the Bernoulli process, with the geometric and binomial questions it produces.
+**A stochastic process is a family of random variables $X(t)$, one for each moment $t$: a model of something that changes by chance over time.**
 
 ## Before you start
 <!-- bite: cacd87bb-6965-423d-a469-2bb86305db14 -->
@@ -21,20 +21,27 @@ After this lesson you will be able to:
 ## What a stochastic process is
 <!-- bite: 90d331ec-a9fd-46ee-9e56-a942af5e51a8 -->
 
-A **stochastic process** is a family of random variables $\{X(t),\ t \in T\}$, one for each moment $t$. It is the mathematical model of something that evolves by chance, so that we can compute probabilities of events in its future.
+[[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains|Stochastic Processes]] gave the big picture. How do you describe one precisely enough to compute probabilities about its future? Write it as $\{X(t),\ t \in T\}$ and name two sets.
 
 - The **index set** $T$ is the set of times. If it is $\{0, 1, 2, \dots\}$ we write $X_n$ and call the process **discrete-time**; if it is an interval such as $[0, \infty)$ the process is **continuous-time**.
 - The **state space** $S$ is the set of values $X(t)$ can take. It can be a short list (OK, faulty), a count $\{0, 1, 2, \dots\}$, or the real line.
 
+## Think of it like this
+<!-- bite: 8881cca1-245c-41f3-a897-4ffa959c31d5 -->
+
+Think of the number of passengers on a danfo bus through the day. At each moment there is one number, and you cannot say in advance what it will be. The whole day's list of numbers is one run of the process. Tomorrow's run will be different, but it follows the same rules of chance.
+
+Where it stops matching: a passenger count is one kind of process, a whole number watched all the time. Others are read only once a day, or take any real value, as the four types below show.
+
 ## An example: the car each morning
 <!-- bite: e2418381-5ab7-439b-9a48-df3051cf8b3f -->
 
-**The course's car example.** Each morning you record whether a car is *Faulty* (the ignition does not work) or *OK*. The state space is $\{\text{OK}, \text{Faulty}\}$ and the index set is the mornings $n = 0, 1, 2, \dots$, so this is a discrete-time process: the state is only registered once a day, not continuously.
+Each morning you record whether a car is *Faulty* (the ignition does not work) or *OK*. The state space is $\{\text{OK}, \text{Faulty}\}$ and the index set is the mornings $n = 0, 1, 2, \dots$, so this is a discrete-time process: the state is only registered once a day, not continuously.
 
 ## The four types
 <!-- bite: e1fe7f86-0055-4654-8350-790cd4af561a -->
 
-Crossing the two choices gives four types. The 2024/25 paper asks you to discuss them; give each a definition and an example.
+Crossing the two choices gives four types.
 
 | | Discrete state | Continuous state |
 | :--- | :--- | :--- |
@@ -55,7 +62,7 @@ Named processes sit inside this grid:
 
 Dots mean the process only exists at whole steps; a line means it exists at every instant. Levels you can list (OK, Slow, Faulty; 0, 1, 2, ...) mean a discrete state; any real value means a continuous one.
 
-## Words the short-note questions use
+## Five more words
 <!-- bite: 7c915d7c-b6e2-477a-97aa-4241356ad005 -->
 
 - **State space:** the set of all values the process can take.

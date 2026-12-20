@@ -45,7 +45,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[digital-signal-processing/03-the-frequency-domain#Key insight|Key insight]]
 5. **[[mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform|The Laplace transform]]**
 6. **[[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|Random processes]]**
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Counting processes|Counting processes]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#What a Poisson process counts|What a Poisson process counts]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#The Poisson process|The Poisson process]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Three equivalent descriptions|Three equivalent descriptions]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Worked example 1: injuries in a week (2021/22 and 2023/24)|Worked examples]] (3): start at the first and work through all 3
