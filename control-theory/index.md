@@ -91,6 +91,10 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 40. [[control-theory/40-root-locus-design-1|40 — Design by Root Locus 1: Lead and Lag Compensators]]: reshaping the locus with lead and lag compensators to meet a specification.
 41. [[control-theory/41-root-locus-design-2|41 — Design by Root Locus 2: Lead and Lag, Worked]]: a lead design and a lag design worked with fresh numbers, and what one added pole costs.
 
+**Optional detour (41a)**, after 41; the main sequence continues at 42:
+
+- [[control-theory/41a-robust-design-with-the-root-locus|41a — Optional: Robust Design with the Root Locus]]: gain margin from the locus, root contours for uncertain parameters, root sensitivity, and a nominal gain that keeps the spec over the whole plant range.
+
 ### Part 7: Frequency response and Nyquist
 
 42. [[control-theory/42-frequency-response-1|42 — Frequency Response 1: Bode Plots]]: how a system treats slow and fast wiggles, and sketching its Bode plot from the pieces.
@@ -178,6 +182,10 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 110. [[control-theory/110-nonlinear-design-2|110 — Nonlinear Design 2: Describing Functions and Scheduling, Worked]]: the saturation describing function at three amplitudes, a bigger relay, and an interpolated gain schedule.
 111. [[control-theory/111-nonlinear-design-3|111 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]]: cancelling, overpowering or learning a nonlinearity.
 112. [[control-theory/112-nonlinear-design-4|112 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]]: cancelling a pendulum coefficient, what a wrong coefficient leaves, and sliding-mode numbers with a boundary layer.
+
+**Optional detour (112a)**, after 112; the main sequence continues at 113:
+
+- [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators|112a — Optional: Adaptive Control: MRAC and Self-Tuning Regulators]]: why adaptation needs estimation, the MIT rule, recursive least squares and the self-tuning regulator.
 113. [[control-theory/113-where-control-is-going|113 — Where Control Is Going]]: where control is heading, and what to take away from the subject.
 
 ### Further topics
@@ -202,6 +210,7 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 - [[control-theory/mock-exam-2|Mock Exam 2]]: a second 3-hour whole-subject paper in the same format, with new questions.
 - [[control-theory/mock-exam-3|Mock Exam 3]]: a third 3-hour whole-subject paper in the same format, with new questions.
 - [[control-theory/question-bank|Control Theory Question Bank]]: extra worked practice questions for every part, with fresh numbers. No timer, no points.
+- [[control-theory/ssg-435-question-bank|SSG 435 Question Bank]]: every question from the 2021/22, 2023/24 and 2024/25 SSG 435 papers, each pointing to its lesson, with final figures to check against.
 - **Checkpoint exams**: 1-hour papers after lessons 24, 55 and 85, each covering everything so far. Each sits in the lesson list above at its point: [[control-theory/checkpoint-1|Checkpoint 1]], [[control-theory/checkpoint-2|Checkpoint 2]] and [[control-theory/checkpoint-3|Checkpoint 3]].
 
 ## Key ideas to remember
