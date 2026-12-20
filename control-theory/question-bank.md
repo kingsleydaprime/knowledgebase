@@ -7,7 +7,7 @@ kind: reference
 
 Extra worked practice questions for every part of the subject, for when you want more problems than the lessons and papers give you. Attempt each question closed-book on paper first, then open the solution.
 
-**About these questions:** they are newly written from the 66 lessons, with fresh numbers, and every solution ends with a **Revise:** link to its lesson. No real SSG 531, SSG 435 or SSG 522 past paper is held in this vault (checked in `sources/` — only course listings are held), so nothing here recreates a real paper. Every number is asserted in `scripts/diagrams/control_testing.py` before it appears. The optimal-control problem bank already in this subject covers the optimal-control sheets separately; this bank covers the whole subject.
+**About these questions:** they are newly written from the 66 lessons, with fresh numbers, and every solution ends with a **Revise:** link to its lesson. Nothing here recreates a real paper. The SSG 435 past papers have their own page, the [[control-theory/ssg-435-question-bank|SSG 435 question bank]]. Every number is asserted in `scripts/diagrams/control_testing.py` before it appears. The optimal-control problem bank already in this subject covers the optimal-control sheets separately; this bank covers the whole subject.
 
 ---
 

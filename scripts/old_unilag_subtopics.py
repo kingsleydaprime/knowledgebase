@@ -1210,3 +1210,10 @@ PAPERS.update({
   "SSG 434": [("2023/24 exam", ESB + "2023/24 exam"), ("2023/24 test", ESB + "2023/24 test"),
               ("2020/21 paper", ESB + "2020/21 paper")],
 })
+
+
+CTB = "control-theory/ssg-435-question-bank#"
+PAPERS.update({
+  "SSG 435": [("2024/25 paper", CTB + "2024/25 paper"), ("2023/24 paper", CTB + "2023/24 paper"),
+              ("2021/22 paper", CTB + "2021/22 paper"), ("Other questions from the earlier papers", CTB + "Other questions from the earlier papers")],
+})
