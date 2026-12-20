@@ -92,17 +92,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/81-digital-control-1#The z-transform|The z-transform]]
    - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
    - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
-   - [[control-theory/81-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/81-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
-12. **[[control-theory/90-lyapunov-stability-1|Lyapunov methods for non-linear stability]]**
-   - [[control-theory/90-lyapunov-stability-1#Why we need a careful definition|Why we need a careful definition]]
-   - [[control-theory/90-lyapunov-stability-1#The definitions|The definitions]]
-   - [[control-theory/90-lyapunov-stability-1#Asymptotic, marginal and unstable|Asymptotic, marginal and unstable]]
-   - [[control-theory/90-lyapunov-stability-1#Converging isn't enough|Converging isn't enough]]
-   - [[control-theory/90-lyapunov-stability-1#Linear systems|Linear systems]]
-   - [[control-theory/90-lyapunov-stability-1#The Jordan-block catch|The Jordan-block catch]]
-   - [[control-theory/90-lyapunov-stability-1#Linear time-varying systems|Linear time-varying systems]]
-   - [[control-theory/90-lyapunov-stability-1#Worked example 1: two decaying modes|Worked examples]] (8): start at the first and work through all 8
+12. **[[control-theory/98-lyapunov-stability-1|Lyapunov methods for non-linear stability]]**
+   - [[control-theory/98-lyapunov-stability-1#Why we need a careful definition|Why we need a careful definition]]
+   - [[control-theory/98-lyapunov-stability-1#The definitions|The definitions]]
+   - [[control-theory/98-lyapunov-stability-1#Asymptotic, marginal and unstable|Asymptotic, marginal and unstable]]
+   - [[control-theory/98-lyapunov-stability-1#Converging isn't enough|Converging isn't enough]]
+   - [[control-theory/98-lyapunov-stability-1#Linear systems|Linear systems]]
+   - [[control-theory/98-lyapunov-stability-1#The Jordan-block catch|The Jordan-block catch]]
+   - [[control-theory/98-lyapunov-stability-1#Linear time-varying systems|Linear time-varying systems]]
 
 ## About this page
 

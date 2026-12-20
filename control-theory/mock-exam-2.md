@@ -253,7 +253,7 @@ An actuator saturates at $\pm4$: output $= 4$ for any input $\ge 4$, input other
 
 (i) $+4$ and $-4$ (2 marks). (ii) Outputs for $6$ and $-6$ sum to $0$, matching the linear answer — but outputs for $6$ and $2$ give $4 + 2 = 6$, while the summed input $8$ saturates to $4$: $\mathbf{6 \ne 4}$ (3 marks). A hard nonlinearity has no single gain; its effective gain depends on where you push it.
 
-**Revise:** [[control-theory/83-nonlinear-systems|83 — Nonlinear Systems]].
+**Revise:** [[control-theory/85-nonlinear-systems|85 — Nonlinear Systems]].
 
 </details>
 
@@ -266,7 +266,7 @@ For $\dot{x} = x + y^2$, $\dot{y} = -y$, linearise at the origin and classify it
 
 Jacobian at $(0,0)$: $\begin{bmatrix}1 & 2y \\ 0 & -1\end{bmatrix}$ evaluated gives $\begin{bmatrix}1 & 0 \\ 0 & -1\end{bmatrix}$ (3 marks). Eigenvalues $+1$ and $-1$: a $\mathbf{saddle}$ — stable along the $y$ axis, unstable along $x$ (2 marks).
 
-**Revise:** [[control-theory/86-phase-plane-3|86 — Phase Plane 3: Linearising Around an Equilibrium]].
+**Revise:** [[control-theory/90-phase-plane-5|90 — Phase Plane 5: Linearising Around an Equilibrium]].
 
 </details>
 
@@ -279,7 +279,7 @@ The Van der Pol oscillator is $\ddot{x} - \mu(1-x^2)\dot{x} + x = 0$ with $\mu =
 
 The damping term $-\mu(1-x^2)\dot{x}$ is negative damping (energy input) for $|x| < 1$ and positive (loss) for $|x| > 1$ (3 marks). With $\mu = 5$ the cycle is a relaxation oscillation: slow creep along the outer branches, fast jumps across — a limit cycle, not a sine (2 marks).
 
-**Revise:** [[control-theory/89-lienards-equation-and-relaxation-oscillations|89 — Liénard's Equation and Relaxation Oscillations]].
+**Revise:** [[control-theory/96-lienards-equation-1|96 — Liénard's Equation 1: The Transformation and When a Cycle Exists]].
 
 </details>
 
@@ -292,7 +292,7 @@ For $\dot{x} = -x^3$, $\dot{y} = -y^3$ with $V = x^2 + y^2$, show global asympto
 
 $\dot{V} = -2x^4 - 2y^4$, negative definite (3 marks). And $V \to \infty$ as $|(x,y)| \to \infty$ (radially unbounded), so no trajectory can escape to infinity or settle on a finite cycle outside the origin's basin: $\mathbf{globally\ asymptotically\ stable}$ (2 marks).
 
-**Revise:** [[control-theory/92-lyapunov-stability-3|92 — Lyapunov Stability 3: Global Stability, LaSalle and Discrete Time]].
+**Revise:** [[control-theory/102-lyapunov-stability-5|102 — Lyapunov Stability 5: Global Stability, LaSalle and Discrete Time]].
 
 </details>
 
@@ -309,7 +309,7 @@ At $\omega = 3$, $G(j\omega) = -0.4 - 0.5j$ for a loop whose nonlinearity lies i
 
 Value $= -0.4 - 3q(-0.5) + 0.2 = -0.2 + 1.5q > 0$ (3 marks), so $q > 0.2/1.5 \approx \mathbf{0.133}$ (2 marks). Positive $q$ helps here because $\mathrm{Im}\,G < 0$ at this (lag) frequency — the multiplier tilts the locus back toward the safe side.
 
-**Revise:** [[control-theory/95-absolute-stability-2|95 — Absolute Stability 2: The Popov Criterion]].
+**Revise:** [[control-theory/107-absolute-stability-2|107 — Absolute Stability 2: The Popov Criterion]].
 
 </details>
 
@@ -322,7 +322,7 @@ A pendulum-like plant obeys $\ddot{x} = -\sin x + u$. The control $u = \sin x + 
 
 Substituting: $\ddot{x} = -\sin x + \sin x + v = \mathbf{v}$ — a pure double integrator (3 marks). At $x = 0.5$ the cancelled term is $\sin(0.5) \approx \mathbf{0.479}$ (2 marks). The nonlinearity is not removed from the world; it is measured and subtracted, so model error in it reappears as disturbance.
 
-**Revise:** [[control-theory/98-nonlinear-design-2|98 — Nonlinear Design 2: Feedback Linearisation, Sliding Mode and Adaptive Control]].
+**Revise:** [[control-theory/111-nonlinear-design-3|111 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]].
 
 </details>
 
@@ -354,4 +354,4 @@ Newton: $m\dot{x}_2 = u - bx_2 - kx_1$, so $\dot{x}_2 = (20 - 4(0.5) - 50(0.1))/
 
 ## About this mock exam
 
-Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 01, 02, 07, 11, 15, 19, 25, 30, 36, 42, 48, 53, 55, 58, 61, 67, 73, 79, 83, 86, 89, 92, 95 and 98. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the Nyquist picture comes from the same script run on the sketch part's own plant.
+Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 01, 02, 07, 11, 15, 19, 25, 30, 36, 42, 48, 53, 55, 58, 61, 67, 73, 79, 85, 90, 96, 102, 107 and 111. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the Nyquist picture comes from the same script run on the sketch part's own plant.

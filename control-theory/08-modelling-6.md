@@ -229,6 +229,6 @@ You can model inertias, gears and a DC motor and join them into one block diagra
 
 **Level:** Intermediate. **Covers:** Rotating systems, gear trains and the DC motor, joined into one block diagram.
 
-**Where it sits:** lesson 8 of 105, part 6 of 10 on modelling.
+**Where it sits:** lesson 8 of 119, part 6 of 10 on modelling.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 6 (sections 5 and 7, examples 6, 10 and 13). Numbers and the original diagrams from `scripts/diagrams/control_theory.py`; new worked-example pictures and their numbers from `scripts/diagrams/control_sweep.py`.

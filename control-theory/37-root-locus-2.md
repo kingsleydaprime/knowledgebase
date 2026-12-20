@@ -202,6 +202,6 @@ You can sketch a locus and read the response off it. **Next:** [[control-theory/
 
 **Level:** Intermediate. **Covers:** Four fresh loci worked by the rules, and what adding a zero or a pole does to the shape.
 
-**Where it sits:** lesson 37 of 105, part 2 of 4 on root locus.
+**Where it sits:** lesson 37 of 119, part 2 of 4 on root locus.
 
 **Source:** `[reference]`, assembled from standard control texts. The locus is computed and drawn by `scripts/diagrams/control_theory.py`, which also checks the breakaway and crossing points.

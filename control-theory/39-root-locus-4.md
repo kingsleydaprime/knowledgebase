@@ -186,6 +186,6 @@ You can test points, find gains, compute departure angles and sketch a complemen
 
 **Level:** Intermediate. **Covers:** The point test, departure and arrival angles and the positive-feedback locus, each worked with fresh numbers.
 
-**Where it sits:** lesson 39 of 105, part 4 of 4 on root locus, before design.
+**Where it sits:** lesson 39 of 119, part 4 of 4 on root locus, before design.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 10 (sections 2.1 to 3). Angles and gains checked in `scripts/diagrams/control_theory.py`.

@@ -165,7 +165,7 @@ Sometimes the gain is fixed, say a constant $K$ you already chose, and you just 
 
 $$S_k = A_c^TS_{k+1}A_c + Q + K^TRK$$
 
-That's the discrete **Lyapunov equation**: the Riccati equation with no optimisation in it. Its steady version, $S = A_c^TSA_c + Q'$, has a unique solution exactly when $A_c$ is stable. Lesson 93 meets its continuous-time twin as a stability test. Lewis problem 2.2-2 asks you to solve one by hand; see the [[control-theory/optimal-control-problem-bank|problem bank]].
+That's the discrete **Lyapunov equation**: the Riccati equation with no optimisation in it. Its steady version, $S = A_c^TSA_c + Q'$, has a unique solution exactly when $A_c$ is stable. Lesson 104 meets its continuous-time twin as a stability test. Lewis problem 2.2-2 asks you to solve one by hand; see the [[control-theory/optimal-control-problem-bank|problem bank]].
 
 The Riccati update can also be written in the **Joseph-stabilised** form, which keeps $S$ symmetric and positive despite rounding (Lewis problem 2.2-3). The same trick appears in the Kalman filter (lesson 67), because the filter's covariance obeys the dual Riccati equation.
 
@@ -246,6 +246,6 @@ You can sweep the Riccati equation, build the feedback, and price any gain. **Ne
 
 **Level:** Advanced. **Covers:** Turning an optimal plan into feedback with the Riccati sweep, and pricing a fixed gain.
 
-**Where it sits:** lesson 73 of 105, part 5 of 8 on optimal control.
+**Where it sits:** lesson 73 of 119, part 5 of 8 on optimal control.
 
 **Source:** the author's optimal-control problem sheets, from F. L. Lewis, *Optimal Control*, section 2.2 (problems 2.2-2, 2.2-3 and 2.2-4c). Numbers checked in `scripts/diagrams/control_theory.py`.

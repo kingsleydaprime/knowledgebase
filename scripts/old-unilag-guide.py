@@ -475,7 +475,7 @@ COURSES = [
     ("The matrix exponential", ["control-theory/56-state-space-2"]),
     ("The Pontryagin maximum principle", ["control-theory/69-optimal-control-1"]),
     ("Discrete-time systems", ["control-theory/81-digital-control-1"]),
-    ("Lyapunov methods for non-linear stability", ["control-theory/90-lyapunov-stability-1"]),
+    ("Lyapunov methods for non-linear stability", ["control-theory/98-lyapunov-stability-1"]),
   ]),
   dict(level=300, sem=2, code="SSG 324", title="Algorithms and Data Structures", units="2", status="Compulsory", prereq="SSG 215", topics=[
     ("Flowcharts", ["programming-fundamentals/11-planning-before-you-type"]),
@@ -892,15 +892,15 @@ COURSES = [
             "shows principles from courses taken across the degree. The "
             "[[research/index|Research]] subject covers running a study and writing it up."),
   dict(level=500, sem=1, code="SSG 531", title="Control Theory II", units="2", status=f"Elective ({AEMC})", topics=[
-    ("The phase plane portrait", ["control-theory/84-phase-plane-1"]),
-    ("Linearisation of non-linear second-order systems (Lyapunov's first method)", ["control-theory/86-phase-plane-3"]),
-    ("Limit cycles", ["control-theory/87-limit-cycles-1"]),
-    ("Relaxation oscillations", ["control-theory/89-lienards-equation-and-relaxation-oscillations"]),
-    ("Liénard's equation", ["control-theory/89-lienards-equation-and-relaxation-oscillations"]),
-    ("Gradient system decomposition", ["control-theory/93-lyapunov-stability-4"]),
-    ("The circle criterion", ["control-theory/94-absolute-stability-1"]),
-    ("The Popov criterion", ["control-theory/95-absolute-stability-2"]),
-    ("Envelope methods", ["control-theory/96-envelope-methods"]),
+    ("The phase plane portrait", ["control-theory/86-phase-plane-1"]),
+    ("Linearisation of non-linear second-order systems (Lyapunov's first method)", ["control-theory/90-phase-plane-5"]),
+    ("Limit cycles", ["control-theory/92-limit-cycles-1"]),
+    ("Relaxation oscillations", ["control-theory/96-lienards-equation-1"]),
+    ("Liénard's equation", ["control-theory/96-lienards-equation-1"]),
+    ("Gradient system decomposition", ["control-theory/104-lyapunov-stability-7"]),
+    ("The circle criterion", ["control-theory/106-absolute-stability-1"]),
+    ("The Popov criterion", ["control-theory/107-absolute-stability-2"]),
+    ("Envelope methods", ["control-theory/108-envelope-methods"]),
   ]),
   dict(level=500, sem=1, code="SSG 532", title="Engineering Design and Prototyping", units="2", status="Compulsory", topics=[
     ("A holistic view of engineering design", ["engineering-design-and-prototyping/01-introduction-to-engineering-design-and-prototyping"]),

@@ -94,7 +94,7 @@ Because the state is a point $(x_1, x_2)$, you can draw it moving. Push the susp
 
 ![The suspension's state plotted as position against speed after being released from 5 centimetres below rest: the point spirals clockwise into the origin; on the first swing the speed peaks at 0.22 metres per second and the body overshoots rest by 8 millimetres, and each turn is smaller.](images/ct-suspension-state.svg)
 
-That picture is a **trajectory** in the **state plane**. Lesson 84 turns this one picture into a whole method for nonlinear systems.
+That picture is a **trajectory** in the **state plane**. Lesson 86 turns this one picture into a whole method for nonlinear systems.
 
 ## Many coordinate choices, one system
 <!-- bite: 7cf0f4bf-e8a4-4e7d-925d-af72fe5ac259 -->
@@ -338,7 +338,7 @@ You can choose states and write a system as $A$, $B$, $C$, $D$. **Next:** [[cont
 <!-- bite: 6856d7f1-e67a-4912-803a-d58b53bbbfa5 -->
 
 - Previous: [[control-theory/54-inverse-nyquist-plots-2|54 — Inverse Nyquist Plots 2: The Inverse Plot, Worked]] — the last classical lesson before this change of language.
-- [[control-theory/84-phase-plane-1|84 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]]: the state plane, used for nonlinear systems.
+- [[control-theory/86-phase-plane-1|86 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]]: the state plane, used for nonlinear systems.
 - [[mathematics/04-linear-algebra/index|Linear algebra]]: matrices and vectors.
 - [[control-theory/index|Control theory map]]
 
@@ -347,6 +347,6 @@ You can choose states and write a system as $A$, $B$, $C$, $D$. **Next:** [[cont
 
 **Level:** Advanced. **Covers:** the state-space form, what a state is and how to choose one, the suspension as a state-space model, changes of coordinates, why state space, and many-input systems.
 
-**Where it sits:** lesson 55 of 105, part 1 of 5 on state space, and the first lesson of modern control.
+**Where it sits:** lesson 55 of 119, part 1 of 5 on state space, and the first lesson of modern control.
 
 **Source:** `[reference]`, assembled from standard control texts. Questions 2 and 3 are based on problems 3.2-3 and 3.2-4 of the author's optimal-control problem sheets (see the [[control-theory/optimal-control-problem-bank|problem bank]]). The trajectory comes from `scripts/diagrams/control_theory.py`.

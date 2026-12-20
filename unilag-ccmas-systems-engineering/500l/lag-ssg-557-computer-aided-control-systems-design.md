@@ -35,8 +35,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/81-digital-control-1#The z-transform|The z-transform]]
    - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
    - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
-   - [[control-theory/81-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/81-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
 3. **[[control-theory/77-lqr-1|Linear quadratic regulators]]**
    - [[control-theory/77-lqr-1#What LQR is|What LQR is]]
    - [[control-theory/77-lqr-1#The LQR solution|The LQR solution]]
@@ -53,7 +51,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/79-lqg-and-mpc-1#Constraints are the whole point|Constraints are the whole point]]
    - [[control-theory/79-lqg-and-mpc-1#What MPC costs|What MPC costs]]
    - [[control-theory/79-lqg-and-mpc-1#Practical guidance|Practical guidance]]
-5. **[[control-theory/101-h2-and-h-infinity-control|H-infinity and H2 optimisation and performance tests]]**
+5. **[[control-theory/115-h2-and-h-infinity-control|H-infinity and H2 optimisation and performance tests]]**
 6. **[[control-theory/30-sensitivity-to-parameter-changes-1|Sensitivity and robust stability]]**
    - [[control-theory/30-sensitivity-to-parameter-changes-1#What sensitivity to parameter changes is|What sensitivity to parameter changes is]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#The two functions, derived|The two functions, derived]]
@@ -77,7 +75,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/48-nyquist-1#Reading margins off the plot|Reading margins off the plot]]
    - [[control-theory/48-nyquist-1#Margins can lie|Margins can lie]]
    - [[control-theory/48-nyquist-1#What a good $M_s$ guarantees|What a good $M_s$ guarantees]]
-9. **[[control-theory/102-intelligent-controllers|Intelligent controllers]]**
+9. **[[control-theory/116-intelligent-controllers|Intelligent controllers]]**
 
 ## About this page
 

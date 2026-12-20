@@ -73,8 +73,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/81-digital-control-1#The z-transform|The z-transform]]
    - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
    - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
-   - [[control-theory/81-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/81-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
 
 ## About this page
 

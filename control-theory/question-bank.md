@@ -357,7 +357,7 @@ $x_1 = \mathbf{8}$, $x_2 = \mathbf{6.4}$, $x_3 = \mathbf{5.12}$ — each step mu
 
 Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) = (1-0.3)/(1+0.3) = \mathbf{0.538}$. Both stay inside the unit circle here; they differ in where imaginary-axis poles land, which is why the choice of method is a design decision, not a detail.
 
-**Revise:** [[control-theory/82-digital-control-2|82 — Digital Control 2: Discretising and Implementing a Controller]].
+**Revise:** [[control-theory/83-digital-control-3|83 — Digital Control 3: Discretising and Implementing a Controller]].
 
 </details>
 
@@ -373,7 +373,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 (a) Equilibria at $x = 0, \pm 1$. The slope $1 - 3x^2$ is $+1$ at $0$ (unstable) and $-2$ at $\pm1$ (stable): perturbations near $\pm1$ are pushed back. (b) $\dot{x} = y = 0$ is the horizontal line $\mathbf{y = 0}$; on it the trajectory is vertical.
 
-**Revise:** [[control-theory/83-nonlinear-systems|83 — Nonlinear Systems]] and [[control-theory/84-phase-plane-1|84 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]].
+**Revise:** [[control-theory/85-nonlinear-systems|85 — Nonlinear Systems]] and [[control-theory/86-phase-plane-1|86 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]].
 
 </details>
 
@@ -385,7 +385,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 (a) Trace $-2$, determinant $5$: eigenvalues $-1 \pm 2j$, a $\mathbf{stable\ spiral}$. (b) Jacobian at $(1,1)$ is $\begin{bmatrix}0 & 1 \\ 2 & -2\end{bmatrix}$, trace $-2$, determinant $-2$: eigenvalues $-1 \pm \sqrt{3} \approx 0.73, -2.73$ — opposite signs, a $\mathbf{saddle}$. (c) $\dot{r} > 0$ inside $r=1$ and $\dot{r} < 0$ outside it, so both starts settle onto the $\mathbf{stable\ limit\ cycle}$ at $r = 1$.
 
-**Revise:** [[control-theory/85-phase-plane-2|85 — Phase Plane 2: The Equilibria of Linear Systems]], [[control-theory/86-phase-plane-3|86 — Phase Plane 3: Linearising Around an Equilibrium]] and [[control-theory/87-limit-cycles-1|87 — Limit Cycles 1: Stable, Unstable and Semi-Stable]].
+**Revise:** [[control-theory/88-phase-plane-3|88 — Phase Plane 3: The Equilibria of Linear Systems]], [[control-theory/90-phase-plane-5|90 — Phase Plane 5: Linearising Around an Equilibrium]] and [[control-theory/92-limit-cycles-1|92 — Limit Cycles 1: Stable, Unstable and Semi-Stable]].
 
 </details>
 
@@ -397,7 +397,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 (a) Divergence $= (1 - 3x^2) - 2 = -1 - 3x^2 < 0$ everywhere: areas only shrink, so $\mathbf{no\ closed\ orbit}$ exists in any region. (b) $\dot{V} = -4x^2 - 2y^2$, negative definite: the origin is $\mathbf{(globally)\ asymptotically\ stable}$. (c) $V_{k+1} - V_k = (0.36 - 1)x_k^2 = \mathbf{-0.64x_k^2} \le 0$: decreasing, so stable. (d) $P = -q/(2a) = 18/6 = \mathbf{3}$.
 
-**Revise:** [[control-theory/88-limit-cycles-2|88 — Limit Cycles 2: Proving They Exist or Don't]], [[control-theory/90-lyapunov-stability-1|90 — Lyapunov Stability 1: What Stable Means]], [[control-theory/91-lyapunov-stability-2|91 — Lyapunov Stability 2: The Direct Method]], [[control-theory/92-lyapunov-stability-3|92 — Lyapunov Stability 3: Global Stability, LaSalle and Discrete Time]] and [[control-theory/93-lyapunov-stability-4|93 — Lyapunov Stability 4: The Lyapunov Equation and the Indirect Method]].
+**Revise:** [[control-theory/94-limit-cycles-3|94 — Limit Cycles 3: Proving They Exist or Don't]], [[control-theory/98-lyapunov-stability-1|98 — Lyapunov Stability 1: What Stable Means]], [[control-theory/100-lyapunov-stability-3|100 — Lyapunov Stability 3: The Direct Method]], [[control-theory/102-lyapunov-stability-5|102 — Lyapunov Stability 5: Global Stability, LaSalle and Discrete Time]] and [[control-theory/104-lyapunov-stability-7|104 — Lyapunov Stability 7: The Lyapunov Equation and the Indirect Method]].
 
 </details>
 
@@ -409,7 +409,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 (a) The disc joining $-1/1$ and $-1/2$ has centre $\mathbf{-0.75}$ and radius $\mathbf{0.25}$. (b) Balance needs $N(A)|L| = 1$, so $N = 2$; with $N = 4M/(\pi A) = 12/(\pi A)$, $A = 12/(2\pi) = \mathbf{6/\pi \approx 1.91}$. (c) Linear interpolation: $2 + 4 \times (1.25/2) = \mathbf{4.5}$. (d) $s = 2 + 3 = \mathbf{5 \ne 0}$: the state is off the surface, so the control drives it back toward $s = 0$ and holds it there by switching.
 
-**Revise:** [[control-theory/94-absolute-stability-1|94 — Absolute Stability 1: The Circle Criterion]], [[control-theory/96-envelope-methods|96 — Envelope Methods]], [[control-theory/97-nonlinear-design-1|97 — Nonlinear Design 1: Describing Functions and Gain Scheduling]] and [[control-theory/98-nonlinear-design-2|98 — Nonlinear Design 2: Feedback Linearisation, Sliding Mode and Adaptive Control]].
+**Revise:** [[control-theory/106-absolute-stability-1|106 — Absolute Stability 1: The Circle Criterion]], [[control-theory/108-envelope-methods|108 — Envelope Methods]], [[control-theory/109-nonlinear-design-1|109 — Nonlinear Design 1: Describing Functions and Gain Scheduling]] and [[control-theory/111-nonlinear-design-3|111 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]].
 
 </details>
 
@@ -421,7 +421,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 Model predictive control (MPC) is spreading from process plants into vehicles and buildings because it handles limits directly, at the price of solving an optimisation at every step. Learning-based tuning and estimation (learned models inside the loop) promise better models from data, at the price of guarantees: a learned model needs the same stability and robustness checks as any other model, and data that never excited a mode cannot certify it. The classical limits in Part 7 do not retire; they become the acceptance tests for the new designs.
 
-**Revise:** [[control-theory/99-where-control-is-going|99 — Where Control Is Going]].
+**Revise:** [[control-theory/113-where-control-is-going|113 — Where Control Is Going]].
 
 </details>
 

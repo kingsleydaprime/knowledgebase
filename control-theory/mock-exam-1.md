@@ -248,7 +248,7 @@ A pole at $s = -6$ is discretised with $T = 0.2\ \text{s}$ by the Tustin substit
 
 $z = (1 + sT/2)/(1 - sT/2) = (1 - 0.6)/(1 + 0.6) = \mathbf{0.25}$ (3 marks). Inside the unit circle, so a stable pole stays stable (2 marks). Tustin also puts the whole left half-plane inside the circle — the mapping's one guarantee.
 
-**Revise:** [[control-theory/82-digital-control-2|82 — Digital Control 2: Discretising and Implementing a Controller]].
+**Revise:** [[control-theory/83-digital-control-3|83 — Digital Control 3: Discretising and Implementing a Controller]].
 
 </details>
 
@@ -266,7 +266,7 @@ What to check:
 - trajectories from different starts curving the same rotational sense (counterclockwise here) while shrinking;
 - arrowheads pointing along decreasing radius — a stable spiral, eigenvalues $-1 \pm 2j$, not closed orbits and not a centre.
 
-**Revise:** [[control-theory/85-phase-plane-2|85 — Phase Plane 2: The Equilibria of Linear Systems]].
+**Revise:** [[control-theory/88-phase-plane-3|88 — Phase Plane 3: The Equilibria of Linear Systems]].
 
 </details>
 
@@ -279,7 +279,7 @@ For $\dot{x} = x - x^3 - y$, $\dot{y} = x - 3y$, compute the divergence and stat
 
 Divergence $= \partial\dot{x}/\partial x + \partial\dot{y}/\partial y = (1 - 3x^2) - 3 = \mathbf{-2 - 3x^2} < 0$ everywhere (3 marks). Areas strictly shrink under the flow, so no closed orbit can exist in any simply connected region (2 marks). Failing the test would prove nothing; passing it is decisive.
 
-**Revise:** [[control-theory/88-limit-cycles-2|88 — Limit Cycles 2: Proving They Exist or Don't]].
+**Revise:** [[control-theory/94-limit-cycles-3|94 — Limit Cycles 3: Proving They Exist or Don't]].
 
 </details>
 
@@ -292,7 +292,7 @@ For $\dot{x} = -x$, $\dot{y} = -2y$ with $V = x^2 + 2y^2$, find $\dot{V}$ along 
 
 $\dot{V} = 2x(-x) + 4y(-2y) = \mathbf{-2x^2 - 8y^2}$ (3 marks), negative definite and zero only at the origin, so the origin is asymptotically stable — globally, since $V \to \infty$ as the state grows (2 marks).
 
-**Revise:** [[control-theory/91-lyapunov-stability-2|91 — Lyapunov Stability 2: The Direct Method]].
+**Revise:** [[control-theory/100-lyapunov-stability-3|100 — Lyapunov Stability 3: The Direct Method]].
 
 </details>
 
@@ -309,7 +309,7 @@ A nonlinearity lies in sector $[0.5, 2]$. Find the centre and radius of the disc
 
 The disc joins $-1/0.5 = -2$ and $-1/2 = -0.5$: centre $\mathbf{-1.25}$, radius $\mathbf{0.75}$ (3 marks). Test: the locus of $G(j\omega)$ must stay outside this disc (with the linear part stable) for absolute stability for every nonlinearity in the sector (2 marks).
 
-**Revise:** [[control-theory/94-absolute-stability-1|94 — Absolute Stability 1: The Circle Criterion]].
+**Revise:** [[control-theory/106-absolute-stability-1|106 — Absolute Stability 1: The Circle Criterion]].
 
 </details>
 
@@ -322,7 +322,7 @@ An ideal relay of height $M = 4$ sits in a loop whose linear part has $|L(j\omeg
 
 Balance needs $N(A)|L| = 1$, so $N(A) = 1/0.4 = 2.5$ (2 marks). Relay: $N = 4M/(\pi A) = 16/(\pi A) = 2.5$, giving $A = 16/(2.5\pi) \approx \mathbf{2.04}$ (3 marks). Frequency comes from the linear side (the crossover); amplitude comes from this balance.
 
-**Revise:** [[control-theory/97-nonlinear-design-1|97 — Nonlinear Design 1: Describing Functions and Gain Scheduling]].
+**Revise:** [[control-theory/109-nonlinear-design-1|109 — Nonlinear Design 1: Describing Functions and Gain Scheduling]].
 
 </details>
 
@@ -354,4 +354,4 @@ $\dot{x}_1 = 2$ (1 mark). $\dot{x}_2 = -6(1) - 5(2) + 3 = -6 - 10 + 3 = \mathbf{
 
 ## About this mock exam
 
-Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 01, 05, 10, 14, 17, 19, 23, 28, 34, 40, 46, 51, 55, 56, 60, 65, 71, 77, 82, 85, 88, 91, 94 and 97. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the phase-portrait picture comes from the same script run on the sketch part's own system.
+Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 01, 05, 10, 14, 17, 19, 23, 28, 34, 40, 46, 51, 55, 56, 60, 65, 71, 77, 83, 88, 94, 100, 106 and 109. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the phase-portrait picture comes from the same script run on the sketch part's own system.

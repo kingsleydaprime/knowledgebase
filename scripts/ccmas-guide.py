@@ -336,7 +336,7 @@ COURSES = [
     ("Sensitivity analysis", ["control-theory/30-sensitivity-to-parameter-changes-1"]),
     ("Frequency-domain design, lag and lead compensation", ["control-theory/42-frequency-response-1"]),
     ("PID controllers", ["control-theory/32-pid-control-1"]),
-    ("Elements of non-linear control", ["control-theory/83-nonlinear-systems"]),
+    ("Elements of non-linear control", ["control-theory/85-nonlinear-systems"]),
   ]),
   # ---------------- 200 Level, second semester ----------------
   C(200, 2, "GST 212", "Philosophy, Logic and Human Existence", "2", "C", topics=[
@@ -830,12 +830,12 @@ COURSES = [
   C(400, 1, "LAG-SSG 461", "Digital Systems Control", "3", "E", options=[4], topics=[
     ("Key features of digital control; discrete-time signals", ["control-theory/81-digital-control-1"]),
     ("Idealised approximation, the frequency spectrum and reconstruction", ["digital-signal-processing/02-sampling-and-aliasing"]),
-    ("Z-transform techniques, analysis and design methods", ["control-theory/82-digital-control-2"]),
-    ("Digital control algorithms", ['control-theory/103-digital-control-algorithms']),
+    ("Z-transform techniques, analysis and design methods", ["control-theory/83-digital-control-3"]),
+    ("Digital control algorithms", ['control-theory/117-digital-control-algorithms']),
     ("Hardware for implementation: microcontrollers and PLCs", ["hardware/04-microcontrollers"]),
-    ("Optimisation and simulation", ['control-theory/104-optimising-and-simulating-control-systems']),
+    ("Optimisation and simulation", ['control-theory/118-optimising-and-simulating-control-systems']),
     ("Modelling physical systems", ["control-theory/03-modelling-1"]),
-    ("Networked control systems", ['control-theory/105-networked-control-systems']),
+    ("Networked control systems", ['control-theory/119-networked-control-systems']),
   ]),
   C(400, 1, "LAG-SSG 471", "Energy Efficiency & Conservation", "2", "E", options=[5], topics=[
     ("Energy efficiency and conservation engineering; efficient use of electricity", ['energy-engineering/20-energy-efficiency-and-conservation', 'energy-engineering/21-using-electricity-efficiently']),
@@ -882,9 +882,9 @@ COURSES = [
     ("Fault tree analysis", ["reliability-engineering/09-reliability-evaluation-methods"]),
   ]),
   C(500, 1, "LAG-SSG 553", "Non-Linear Dynamics", "3", "E", options=[1], topics=[
-    ("Graphical solutions of non-linear differential equations: phase portraits", ["control-theory/84-phase-plane-1"]),
-    ("Fixed points and their stability", ["control-theory/86-phase-plane-3"]),
-    ("Limit cycles", ["control-theory/87-limit-cycles-1"]),
+    ("Graphical solutions of non-linear differential equations: phase portraits", ["control-theory/86-phase-plane-1"]),
+    ("Fixed points and their stability", ["control-theory/90-phase-plane-5"]),
+    ("Limit cycles", ["control-theory/92-limit-cycles-1"]),
     ("Bifurcations", ['nonlinear-dynamics-and-chaos/03-bifurcations-1', 'nonlinear-dynamics-and-chaos/06-bifurcations-2']),
     ("Strange attractors, Poincaré maps and Lorenz maps", ['nonlinear-dynamics-and-chaos/08-strange-attractors', 'nonlinear-dynamics-and-chaos/09-poincar-and-lorenz-maps']),
     ("Multiscale perturbation theory", ['nonlinear-dynamics-and-chaos/14-multiscale-perturbation-theory']),
@@ -996,11 +996,11 @@ COURSES = [
     ("Digital control with MATLAB and Simulink", ["control-theory/81-digital-control-1"]),
     ("Linear quadratic regulators", ["control-theory/77-lqr-1"]),
     ("The linear quadratic Gaussian regulator", ["control-theory/79-lqg-and-mpc-1"]),
-    ("H-infinity and H2 optimisation and performance tests", ['control-theory/101-h2-and-h-infinity-control']),
+    ("H-infinity and H2 optimisation and performance tests", ['control-theory/115-h2-and-h-infinity-control']),
     ("Sensitivity and robust stability", ["control-theory/30-sensitivity-to-parameter-changes-1"]),
     ("MIMO systems", ["control-theory/55-state-space-1"]),
     ("Asymptotic stability and the Nyquist criterion", ["control-theory/48-nyquist-1"]),
-    ("Intelligent controllers", ['control-theory/102-intelligent-controllers']),
+    ("Intelligent controllers", ['control-theory/116-intelligent-controllers']),
   ]),
   C(500, 1, "LAG-SSG 573", "Image Processing", "3", "E", options=[4], topics=[
     ("What image processing is and its applications", ["image-processing/01-what-image-processing-is"]),
@@ -1160,7 +1160,7 @@ COURSES = [
   ]),
   C(500, 2, "LAG-EEG 526", "Synthesis and Analysis of Control Systems", "2", "E", options=[4], topics=[
     ("PID control and three-term controllers", ["control-theory/32-pid-control-1"]),
-    ("Lead, lag, lead-lag and lag-lead compensators", ['control-theory/100-compensator-design']),
+    ("Lead, lag, lead-lag and lag-lead compensators", ['control-theory/114-compensator-design']),
     ("Designing compensators with root locus", ["control-theory/40-root-locus-design-1"]),
     ("Designing compensators with Bode plots", ["control-theory/42-frequency-response-1"]),
     ("State-space models and solving the state equations", ["control-theory/55-state-space-1"]),
@@ -1168,9 +1168,9 @@ COURSES = [
     ("Pole placement by state feedback", ["control-theory/63-pole-placement-1"]),
     ("Observers and observer-based state feedback", ["control-theory/65-observers-1"]),
     ("Optimal control, state regulators and the differential Riccati equation", ["control-theory/73-optimal-control-5"]),
-    ("Lyapunov stability and the direct method", ["control-theory/90-lyapunov-stability-1"]),
+    ("Lyapunov stability and the direct method", ["control-theory/98-lyapunov-stability-1"]),
     ("Digital simulation and discrete design with z-transforms", ["control-theory/81-digital-control-1"]),
-    ("Non-linearities in control systems", ["control-theory/83-nonlinear-systems"]),
+    ("Non-linearities in control systems", ["control-theory/85-nonlinear-systems"]),
   ]),
   C(500, 2, "LAG-SSG 572", "Energy Conservation and Environmental Protection", "3", "E", options=[5], topics=[
     ("The environment and ecosystems; how industrialisation has affected them", ["engineering-materials-and-the-environment/12-materials-and-the-environment"]),

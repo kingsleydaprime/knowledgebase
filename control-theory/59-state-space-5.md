@@ -312,7 +312,7 @@ You can solve the state equation by Laplace and diagonalise a system. **Next:** 
 <!-- bite: ea6d32fc-8362-4acb-af58-a0c8f8843ed7 -->
 
 - Previous: [[control-theory/58-state-space-4|58 — State Space 4: From Transfer Function to State Space]] — the model solved here.
-- [[control-theory/90-lyapunov-stability-1|90 — Lyapunov Stability 1: What Stable Means]]: Jordan blocks and stability.
+- [[control-theory/98-lyapunov-stability-1|98 — Lyapunov Stability 1: What Stable Means]]: Jordan blocks and stability.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -320,6 +320,6 @@ You can solve the state equation by Laplace and diagonalise a system. **Next:** 
 
 **Level:** Intermediate. **Covers:** the state equation in the $s$ domain, the resolvent and state transition matrix, zero-input and zero-state responses, a full worked solution, and diagonalisation.
 
-**Where it sits:** lesson 59 of 105, part 5 of 5 on state space.
+**Where it sits:** lesson 59 of 119, part 5 of 5 on state space.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 5 (sections 7 to 10, examples 21 to 25). The solution is checked against a simulation in `scripts/diagrams/control_theory.py`.

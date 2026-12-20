@@ -171,6 +171,6 @@ You can design an observer by placing its poles and explain separation. **Next:*
 
 **Level:** Advanced. **Covers:** Observer error dynamics with numbers, a two-state observer gain, one innovation's correction, and separation's pole list.
 
-**Where it sits:** lesson 66 of 105, part 2 of 2 on observers.
+**Where it sits:** lesson 66 of 119, part 2 of 2 on observers.
 
 **Source:** `[reference]`, assembled from standard control texts. The observer simulation comes from `scripts/diagrams/control_theory.py`.

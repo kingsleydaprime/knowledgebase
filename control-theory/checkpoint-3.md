@@ -6,7 +6,7 @@ minutes: 60
 
 # Control Theory Checkpoint 3: State Space, Optimal and Digital Control, Nonlinear Systems
 
-A 1-hour test on lessons 01 to 83, leaning on the newest stretch: state space and estimation, optimal control, digital control, and nonlinear systems. Take it when you have finished lesson 83, before lesson 84.
+A 1-hour test on lessons 01 to 85, leaning on the newest stretch: state space and estimation, optimal control, digital control, and nonlinear systems. Take it when you have finished lesson 85, before lesson 86.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -214,7 +214,7 @@ A pole at $s = -2$ is discretised by the Tustin (bilinear) substitution with $T 
 
 $z = (1 + sT/2)/(1 - sT/2) = (1 - 0.5)/(1 + 0.5) = 0.5/1.5 \approx \mathbf{0.333}$.
 
-**Revise:** [[control-theory/82-digital-control-2|82 — Digital Control 2: Discretising and Implementing a Controller]].
+**Revise:** [[control-theory/83-digital-control-3|83 — Digital Control 3: Discretising and Implementing a Controller]].
 
 </details>
 
@@ -232,7 +232,7 @@ For $\dot{x} = x - x^3$, the equilibrium at $x = 1$ is:
 
 $1 - 1 = 0$, so $x=1$ is an equilibrium; the slope $f'(1) = 1 - 3 = -2 < 0$ pushes perturbations back, so it is (locally) stable. The equilibrium at $0$ has slope $+1$ and is the unstable one.
 
-**Revise:** [[control-theory/83-nonlinear-systems|83 — Nonlinear Systems]].
+**Revise:** [[control-theory/85-nonlinear-systems|85 — Nonlinear Systems]].
 
 </details>
 
@@ -282,4 +282,4 @@ Each channel solves independently: $X_1(s) = 6/(s+1)$ and $X_2(s) = 8/(s+4)$, so
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–83, leaning on the newest stretch with at least one question on every lesson from 34 to 50 (Q1–Q17 map one-to-one onto lessons 56–83; Q18–Q20 reinforce lessons 56, 59, 77, 79 and 81). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the sampled-signal picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.
+Where the questions came from: fresh examples written from lessons 01–85, leaning on the newest stretch with at least one question on every lesson from 34 to 50 (Q1–Q17 map one-to-one onto lessons 56–85; Q18–Q20 reinforce lessons 56, 59, 77, 79 and 81). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the sampled-signal picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.

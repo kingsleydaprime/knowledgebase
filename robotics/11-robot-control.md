@@ -108,7 +108,7 @@ The problems you don't have with a single motor:
 
 **Joint flexibility.** Harmonic drives, belts and long links are springy, so motor position ≠ joint position. **This creates a resonance that caps your achievable bandwidth**, and it's usually the real limit on how fast an arm can be tuned. Push the gains past it and the arm rings. → [[control-theory/42-frequency-response-1|Resonance]]
 
-**Backlash.** Free play in the gearbox. A hard nonlinearity that no tuning removes, and it causes limit cycling around a setpoint. → [[control-theory/83-nonlinear-systems|Nonlinear Control]]
+**Backlash.** Free play in the gearbox. A hard nonlinearity that no tuning removes, and it causes limit cycling around a setpoint. → [[control-theory/85-nonlinear-systems|Nonlinear Control]]
 
 ## Compliance and interaction
 <!-- bite: 895a394c-9209-4e4b-b176-3114b78c687d -->

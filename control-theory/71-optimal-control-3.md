@@ -223,6 +223,6 @@ You can solve a minimum-energy problem with the recipe or the Gramian, and desig
 
 **Level:** Advanced. **Covers:** Reaching a target with the least effort, and the fastest possible discrete controller.
 
-**Where it sits:** lesson 71 of 105, part 3 of 8 on optimal control.
+**Where it sits:** lesson 71 of 119, part 3 of 8 on optimal control.
 
 **Source:** the author's optimal-control problem sheets, from F. L. Lewis, *Optimal Control*, section 2.2 (problems 2.2-4 and 2.2-5). Numbers checked in `scripts/diagrams/control_theory.py`.

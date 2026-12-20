@@ -4,12 +4,12 @@ id: 3fbc3200-03d6-4175-846e-d43a63087867
 
 # Envelope Methods
 
-Lessons 94 and 95 asked only whether a loop with a bounded nonlinearity stays stable. But relays and saturations do oscillate, honestly and predictably. How big is the oscillation, and how fast? Envelope balance answers by tracking one slowly-changing quantity — the amplitude envelope — until the loop's gain around it balances.
+Lessons 106 and 107 asked only whether a loop with a bounded nonlinearity stays stable. But relays and saturations do oscillate, honestly and predictably. How big is the oscillation, and how fast? Envelope balance answers by tracking one slowly-changing quantity — the amplitude envelope — until the loop's gain around it balances.
 
 ## Before you start
 <!-- bite: 94e6074d-17ba-41be-987c-7318b266669d -->
 
-You should have read [[control-theory/95-absolute-stability-2|95 — Absolute Stability 2: The Popov Criterion]], [[control-theory/48-nyquist-1|48 — Nyquist 1: The Nyquist Criterion]] (magnitude and phase of $L(j\omega)$), and [[control-theory/87-limit-cycles-1|87 — Limit Cycles 1: Stable, Unstable and Semi-Stable]] (what a self-sustained oscillation is).
+You should have read [[control-theory/107-absolute-stability-2|107 — Absolute Stability 2: The Popov Criterion]], [[control-theory/48-nyquist-1|48 — Nyquist 1: The Nyquist Criterion]] (magnitude and phase of $L(j\omega)$), and [[control-theory/92-limit-cycles-1|92 — Limit Cycles 1: Stable, Unstable and Semi-Stable]] (what a self-sustained oscillation is).
 
 After this lesson you will be able to:
 
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 In words first: pretend the oscillation is a pure sine wave whose size $A$ changes only slowly. The nonlinearity, fed that sine, behaves — for its fundamental component — like a linear gain $N(A)$ that depends on the size. If around the loop the gain is bigger than 1, the envelope grows; smaller than 1, it shrinks. Where the envelope stops is the balance point, and that is the predicted oscillation size.
 
-Formally, with linear part $L(s)$ and nonlinearity replaced by $N(A)$ (lesson 97 gives this device its full name, the describing function), a self-sustained oscillation needs
+Formally, with linear part $L(s)$ and nonlinearity replaced by $N(A)$ (lesson 109 gives this device its full name, the describing function), a self-sustained oscillation needs
 
 $$N(A)\,|L(j\omega)| = 1 \quad\text{at the frequency where } \angle L(j\omega) = -180^\circ$$
 
@@ -45,7 +45,7 @@ Pumping a swing: push in time with it and the arc grows; mistime the pushes and 
 <!-- bite: 349be629-b1af-46c2-bccf-8e3dab731017 -->
 
 1. **Amplitude envelope**: This is also known as the **slowly varying amplitude**. It is the size $A(t)$ of the near-sinusoidal oscillation, imagined as changing slowly compared with one period. The steady oscillation size is where this envelope stops moving.
-2. **Equivalent gain $N(A)$**: This is also known as the **describing function** (lesson 97's term). For an ideal relay switching at $\pm M$, $N(A) = 4M/(\pi A)$; for a saturation, $N$ falls from its small-signal slope towards 0 as $A$ grows past the limit.
+2. **Equivalent gain $N(A)$**: This is also known as the **describing function** (lesson 109's term). For an ideal relay switching at $\pm M$, $N(A) = 4M/(\pi A)$; for a saturation, $N$ falls from its small-signal slope towards 0 as $A$ grows past the limit.
 3. **Envelope balance**: This is the condition $N(A)|L(j\omega_c)| = 1$ at the phase-crossover frequency $\omega_c$. Amplitudes with balance gain above 1 grow; below 1, they shrink.
 4. **Crossover frequency $\omega_c$**: This is the frequency where $\angle L(j\omega_c) = -180^\circ$. Envelope predictions are made there first, because that is where a self-sustained oscillation can live.
 
@@ -174,7 +174,7 @@ Against the envelope prediction of 0.85 and 4.44 s from worked example 1: close,
 ## Limits: an approximation with a sine inside
 <!-- bite: acf00017-e850-4163-9482-f1742e69646f -->
 
-- **The sine-wave assumption is the method.** Everything rests on the linear part filtering harmonics so the oscillation is nearly sinusoidal. Plants with insufficient roll-off violate it, and lesson 97's pitfalls revisit exactly this.
+- **The sine-wave assumption is the method.** Everything rests on the linear part filtering harmonics so the oscillation is nearly sinusoidal. Plants with insufficient roll-off violate it, and lesson 109's pitfalls revisit exactly this.
 - **Crossings can be unstable cycles.** Envelope balance finds amplitudes whose envelope is momentarily still; only downward crossings attract. Upward crossings exist in the same arithmetic and must be read as repellers.
 - **Multiple frequencies.** A locus can cross the −180° axis more than once; each crossing is a candidate oscillation, and the balance curve must be drawn per candidate.
 - **Ideal nonlinearities.** Real relays have dead time and hysteresis; real saturations soften. The predicted amplitude inherits those modelling errors on top of the harmonic error.
@@ -293,13 +293,13 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 39a67599-4af4-4b0d-bf51-f013e001c77b -->
 
-You can balance an amplitude envelope, read existence and stability off its curve, and price the prediction against simulation. **Next:** [[control-theory/97-nonlinear-design-1|97 — Nonlinear Design 1: Describing Functions and Gain Scheduling]], which turns this balance into a design tool — predicting oscillations in loops you are about to build, and scheduling gains where the nonlinearity is smooth.
+You can balance an amplitude envelope, read existence and stability off its curve, and price the prediction against simulation. **Next:** [[control-theory/109-nonlinear-design-1|109 — Nonlinear Design 1: Describing Functions and Gain Scheduling]], which turns this balance into a design tool — predicting oscillations in loops you are about to build, and scheduling gains where the nonlinearity is smooth.
 
 ## Related
 <!-- bite: c2136f7a-3bdd-47fd-8fe6-a5da800d1e75 -->
 
-- Previous: [[control-theory/95-absolute-stability-2|95 — Absolute Stability 2: The Popov Criterion]] — its "not certified" verdicts are exactly where prediction by envelope balance takes over.
-- [[control-theory/97-nonlinear-design-1|97 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]: the same equivalent gain, used for design and auto-tuning.
+- Previous: [[control-theory/107-absolute-stability-2|107 — Absolute Stability 2: The Popov Criterion]] — its "not certified" verdicts are exactly where prediction by envelope balance takes over.
+- [[control-theory/109-nonlinear-design-1|109 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]: the same equivalent gain, used for design and auto-tuning.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -307,6 +307,6 @@ You can balance an amplitude envelope, read existence and stability off its curv
 
 **Level:** Advanced. **Covers:** envelope balance for near-sinusoidal oscillations, equivalent gains for relay and saturation, solving the balance for a predicted amplitude and frequency, reading existence and amplitude stability off the balance curve, and checking predictions against simulation — four formula-first worked examples, each pictured, and a runnable relay simulation checked against them.
 
-**Where it sits:** lesson 96 of 105, the bridge from absolute stability (94–95) into nonlinear design (97–98).
+**Where it sits:** lesson 108 of 119, the bridge from absolute stability (106–107) into nonlinear design (109–112).
 
 Planned from the SSG 531 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave34.py`; the runnable check was extracted and run with the output shown.

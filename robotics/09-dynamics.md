@@ -42,7 +42,7 @@ $$\boxed{M(\boldsymbol\theta)\ddot{\boldsymbol\theta} + C(\boldsymbol\theta, \do
 
 **Three properties worth carrying:**
 
-**$M$ is configuration-dependent.** An extended arm has far more inertia about the shoulder than a folded one — by a large factor. **So a fixed-gain joint controller is well-tuned in one configuration and badly tuned in another**, which is the practical reason gain scheduling appears in robotics. → [[control-theory/83-nonlinear-systems|Gain scheduling]]
+**$M$ is configuration-dependent.** An extended arm has far more inertia about the shoulder than a folded one — by a large factor. **So a fixed-gain joint controller is well-tuned in one configuration and badly tuned in another**, which is the practical reason gain scheduling appears in robotics. → [[control-theory/85-nonlinear-systems|Gain scheduling]]
 
 **$M$ is symmetric and positive definite.** Always invertible, which is what makes forward dynamics well-posed.
 
@@ -111,7 +111,7 @@ $$\boldsymbol\tau = M(\boldsymbol\theta)\left[\ddot{\boldsymbol\theta}_d + K_v\d
 
 $$\ddot{\mathbf{e}} + K_v\dot{\mathbf{e}} + K_p\mathbf{e} = 0$$
 
-**Each joint now behaves like an independent second-order system with whatever poles you choose** — and crucially, **the same gains work in every configuration**, because the configuration-dependence has been cancelled. → [[control-theory/83-nonlinear-systems|Feedback linearisation]]
+**Each joint now behaves like an independent second-order system with whatever poles you choose** — and crucially, **the same gains work in every configuration**, because the configuration-dependence has been cancelled. → [[control-theory/85-nonlinear-systems|Feedback linearisation]]
 
 **What it needs, and where it fails:**
 

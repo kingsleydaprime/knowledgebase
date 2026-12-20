@@ -184,6 +184,6 @@ You can explain why LQG needs checking and when MPC earns its cost. **Next:** [[
 
 It carries three hand-worked examples (candidate MPC plans priced, re-planning stepped sample by sample, and an LQG estimate catching up), each pictured, plus a runnable candidate-scoring check.
 
-**Where it sits:** lesson 80 of 105, part 2 of 2 on LQG and MPC, the second of two on modern optimal controllers.
+**Where it sits:** lesson 80 of 119, part 2 of 2 on LQG and MPC, the second of two on modern optimal controllers.
 
 **Source:** `[reference]`, assembled from standard control texts.

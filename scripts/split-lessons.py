@@ -19,7 +19,7 @@ Follows COURSE-STANDARD, "When a topic is too big for one lesson", rules 2–5:
   its Covers.
 - Families (`<slug>-<n>.md`, `# <Family> <n>: …`) are renumbered so their parts
   count 1, 2, 3… in reading order; every lesson file number is reassigned in order.
-- Every `<subject>/NN-slug` path in the vault's text files is rewritten (links
+- Every `<subject>/NN-slug` path (two or three digits) in the vault's text files is rewritten (links
   without an anchor go to the first part, `#Heading` links to the part holding that
   heading), `NN — Title` and bare `NN` link labels are refreshed, "lesson N" numbers
   in the subject's own files are remapped (a range end goes to the last part), the
@@ -52,6 +52,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPECIAL = {'before you start', 'before moving on', 'related', 'about this lesson'}
 IGNORE = {'.git', 'node_modules', 'quartz', 'workspace', 'sources', 'public', '.obsidian'}
 TEXT_EXT = ('.md', '.py', '.ts', '.tsx', '.js', '.yml', '.yaml', '.txt')
+
+
+def fnum(f):
+    """the lesson number a file name starts with (two or three digits)."""
+    return int(f.split('-', 1)[0])
 
 
 def parse(text):
@@ -110,7 +115,7 @@ def main(plan_path, write):
     subj = plan['subject']
     sdir = os.path.join(ROOT, subj)
     splits = plan['splits']
-    files = sorted(f for f in os.listdir(sdir) if re.match(r'\d\d-.*\.md$', f))
+    files = sorted((f for f in os.listdir(sdir) if re.match(r'\d{2,3}-.*\.md$', f)), key=fnum)
     for f in splits:
         assert f in files, f'{f} not in {subj}'
     texts = {f: open(os.path.join(sdir, f), encoding='utf-8').read() for f in files}
@@ -118,7 +123,7 @@ def main(plan_path, write):
     # 1. the new reading order: one entry per part
     entries = []  # dicts: old, part, nparts, family, base, sub
     for f in files:
-        slug = f[3:-3]
+        slug = f.split('-', 1)[1][:-3]
         h1 = re.search(r'(?m)^# (.+)$', texts[f]).group(1)
         m = re.match(r'(.+?) (\d+): (.+)$', h1)
         fm_ = re.match(r'(.+)-(\d+)$', slug)
@@ -136,7 +141,7 @@ def main(plan_path, write):
     for e in entries:
         if e['family']:
             fam_count[e['base']] = fam_count.get(e['base'], 0) + 1
-    start = int(files[0][:2])
+    start = fnum(files[0])
     for i, e in enumerate(entries):
         e['num'] = start + i
         if e['family']:
@@ -183,10 +188,10 @@ def main(plan_path, write):
         return 0
 
     # 3. rewriting old paths, labels and lesson numbers
-    num_first = {int(f[:2]): by_old[f][0]['num'] for f in files}
-    num_last = {int(f[:2]): by_old[f][-1]['num'] for f in files}
+    num_first = {fnum(f): by_old[f][0]['num'] for f in files}
+    num_last = {fnum(f): by_old[f][-1]['num'] for f in files}
     old_slugs = {f[:-3]: f for f in files}
-    link_re = re.compile(r'(\[\[)?' + re.escape(subj) + r'/(\d\d-[a-z0-9-]+)(\.md)?(#[^|\]\n"\')]*)?(\|[^\]\n]*)?(\]\])?')
+    link_re = re.compile(r'(\[\[)?' + re.escape(subj) + r'/(\d{2,3}-[a-z0-9-]+)(\.md)?(#[^|\]\n"\')]*)?(\|[^\]\n]*)?(\]\])?')
 
     # words that belong to one part only (from its title and teaching headings),
     # used to pick the part an unanchored reference means from its paragraph
@@ -254,15 +259,15 @@ def main(plan_path, write):
             out = (opn or '') + f"{subj}/{e['slug']}" + (ext or '') + (anchor or '')
             if label:
                 lab = label[1:]
-                if re.match(r'^\d\d — ', lab) and opn:
+                if re.match(r'^\d{2,3} — ', lab) and opn:
                     lab = f"{e['num']:02d} — {e['title']}"
-                elif re.match(r'^\d\d$', lab) and opn:
+                elif re.match(r'^\d{2,3}$', lab) and opn:
                     lab = f"{e['num']:02d}"
                 out += '|' + lab
             return out + (cls or '')
         return link_re.sub(rep, text)
 
-    num_re = re.compile(r'\b([Ll]essons?) (\d{1,2})((?:(?:\s*[–-]\s*|, | and | or | to )\d{1,2}\b)*)')
+    num_re = re.compile(r'\b([Ll]essons?) (\d{1,3})((?:(?:\s*[–-]\s*|, | and | or | to )\d{1,3}\b)*)')
 
     cur_line = ['']
 
@@ -273,7 +278,7 @@ def main(plan_path, write):
             word, first, rest = m.groups()
             if int(first) not in num_first:
                 return m.group(0)
-            old_f = next(f for f in files if int(f[:2]) == int(first))
+            old_f = next(f for f in files if fnum(f) == int(first))
             nf = pick(old_f, cur_line[0])['num'] if not rest else num_first[int(first)]
             out = f'{word} {nf:02d}' if len(first) == 2 else f'{word} {nf}'
 
@@ -283,7 +288,7 @@ def main(plan_path, write):
                     return mm.group(0)
                 new = num_last[n] if '–' in sep or '-' in sep or 'to' in sep else num_first[n]
                 return f'{sep}{new:02d}' if len(mm.group(2)) == 2 else f'{sep}{new}'
-            out += re.sub(r'(\s*[–-]\s*|, | and | or | to )(\d{1,2})\b', rrep, rest)
+            out += re.sub(r'(\s*[–-]\s*|, | and | or | to )(\d{1,3})\b', rrep, rest)
             if out != m.group(0):
                 changes.append((m.group(0), out))
             return out
@@ -293,7 +298,7 @@ def main(plan_path, write):
             cur_line[0] = context_of(all_lines, i)
             line = num_re.sub(rep, line)
             if line.startswith('**Where it sits:**'):
-                line = re.sub(r'\((\d{1,2})–(\d{1,2})\)',
+                line = re.sub(r'\((\d{1,3})–(\d{1,3})\)',
                               lambda mm: f'({num_first.get(int(mm.group(1)), int(mm.group(1)))}–{num_last.get(int(mm.group(2)), int(mm.group(2)))})', line)
             new.append(line)
         return '\n'.join(new), changes
@@ -443,7 +448,7 @@ def main(plan_path, write):
     idx = outside.get(idx_path) or open(idx_path, encoding='utf-8').read()
     new_idx = []
     for line in idx.split('\n'):
-        m = re.match(r'^(\d+)\. \[\[' + re.escape(subj) + r'/(\d\d-[a-z0-9-]+)\|[^\]]*\]\](.*)$', line)
+        m = re.match(r'^(\d+)\. \[\[' + re.escape(subj) + r'/(\d{2,3}-[a-z0-9-]+)\|[^\]]*\]\](.*)$', line)
         if m:
             ent = next((e for e in entries if e['slug'] == m.group(2)), None)
             if ent and ent['old'] in splits:

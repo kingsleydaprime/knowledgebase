@@ -209,6 +209,6 @@ You can go from a physical balance to a transfer function, and read its poles an
 
 **Level:** Intermediate. **Covers:** What a transfer function's poles and zeros tell you, worked on a tank and a suspension.
 
-**Where it sits:** lesson 4 of 105, part 2 of 10 on modelling.
+**Where it sits:** lesson 4 of 119, part 2 of 10 on modelling.
 
 **Source:** `[reference]`, assembled from standard control texts. Original diagrams and numbers from `scripts/diagrams/control_theory.py`; new worked-example pictures from `scripts/diagrams/control_sweep.py`, which asserts their numbers.

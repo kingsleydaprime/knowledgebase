@@ -54,8 +54,8 @@ The standard textbook example is the pendulum, $\ddot\theta + (g/L)\sin\theta = 
 Three things to keep in mind:
 
 1. **A linearised model is local.** It holds near the operating point and nowhere else. A drone model linearised at hover doesn't describe a fast dive.
-2. **Gain scheduling** is the practical answer: linearise at several points, design a controller for each, and switch between them. → [[control-theory/97-nonlinear-design-1|97 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]
-3. **Some nonlinearities can't be linearised away**: actuator limits, gear play, friction that sticks. Those need the nonlinear methods from lesson 83 on.
+2. **Gain scheduling** is the practical answer: linearise at several points, design a controller for each, and switch between them. → [[control-theory/109-nonlinear-design-1|109 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]
+3. **Some nonlinearities can't be linearised away**: actuator limits, gear play, friction that sticks. Those need the nonlinear methods from lesson 85 on.
 
 ## System identification
 <!-- bite: 43aee48c-de52-4235-934a-26f970280bc1 -->
@@ -215,7 +215,7 @@ Try each one before you open the answer.
 ## Limits: local models, measured honestly
 <!-- bite: e8956654-3000-47a0-8bdc-ce6d897c3d49 -->
 
-- **Linearisation is a neighbourhood, not a plant.** Worked example 1's tangent is 6% low five units away and worse beyond; gain scheduling (several linear models, switched) is the practical answer lesson 97 develops.
+- **Linearisation is a neighbourhood, not a plant.** Worked example 1's tangent is 6% low five units away and worse beyond; gain scheduling (several linear models, switched) is the practical answer lesson 109 develops.
 - **Identification sees only what the test excited.** A slow step says nothing about fast behaviour, and saturated data fits the limit, not the plant — the traps above are not optional extras.
 - **Standard forms assume the plant really is first or second order.** Lesson 21 shows when dominant poles let a big plant pretend, and what delay does to that pretence.
 
@@ -283,7 +283,7 @@ You can linearise, identify and recognise standard forms. **Next:** [[control-th
 <!-- bite: 6ea85f4d-fd67-4505-9a57-b837e28bffc5 -->
 
 - Previous: [[control-theory/09-modelling-7|09 — Modelling 7: Rotational Systems and the DC Motor, Worked]] — the last plant modelled from first principles before models are measured instead.
-- [[control-theory/86-phase-plane-3|86 — Phase Plane 3: Linearising Around an Equilibrium]]: linearisation again, for nonlinear systems with several equilibria.
+- [[control-theory/90-phase-plane-5|90 — Phase Plane 5: Linearising Around an Equilibrium]]: linearisation again, for nonlinear systems with several equilibria.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -291,6 +291,6 @@ You can linearise, identify and recognise standard forms. **Next:** [[control-th
 
 **Level:** Intermediate. **Covers:** linearisation about an operating point, its limits, system identification and its traps, and the standard first- and second-order forms.
 
-**Where it sits:** lesson 10 of 105, part 8 of 10 on modelling.
+**Where it sits:** lesson 10 of 119, part 8 of 10 on modelling.
 
 **Source:** `[reference]`, assembled from standard control texts. Original diagrams and numbers from `scripts/diagrams/control_theory.py`; new worked-example pictures from `scripts/diagrams/control_sweep.py`, which asserts their numbers.

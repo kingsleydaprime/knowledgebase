@@ -333,6 +333,6 @@ You can patch first- and second-order equations, set initial conditions, and con
 
 **Level:** Advanced. **Covers:** the analogue-computer paradigm — integrators, summers and coefficient pots as the historical machine — patching first- and second-order equations from lessons 55 to 59 with initial conditions set on the integrators, traced numeric runs checked against Laplace solutions, time scaling and amplitude scaling with saturation, and a runnable pure-Python integrator simulation of the same equations. No analogue computer is in this vault or in hand; every picture is a labelled schematic, and no machine, menu or version is claimed.
 
-**Where it sits:** lesson 60 of 105, between solving the state equation with Laplace (36) and controllability and observability (38).
+**Where it sits:** lesson 60 of 119, between solving the state equation with Laplace (36) and controllability and observability (38).
 
 Planned from the SSG 435 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave32.py`; the runnable check was extracted from the lesson text and run, with its output reproduced verbatim.

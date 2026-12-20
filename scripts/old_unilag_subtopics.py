@@ -753,34 +753,34 @@ CT = "control-theory/"
 EDB = "engineering-design-and-prototyping/ssg-532-question-bank#"
 EE = "engineering-economics/"
 _lin = [
-  S("Linearising around an equilibrium", CT + "86-phase-plane-3#What linearising around an equilibrium means", "Near an equilibrium a non-linear system behaves almost like a linear one, found from the Jacobian."),
-  S("The Jacobian", CT + "86-phase-plane-3#The Jacobian", "The Jacobian is the matrix of partial derivatives, evaluated at the equilibrium."),
-  S("The pendulum's two equilibria", CT + "86-phase-plane-3#The pendulum's two equilibria", "Hanging down is a stable centre or focus; standing up is a saddle."),
-  S("When linearisation fails", CT + "86-phase-plane-3#When linearisation fails: the centre", "If the linear part is a centre, the non-linear terms decide, so Lyapunov's first method gives no answer."),
+  S("Linearising around an equilibrium", CT + "90-phase-plane-5#What linearising around an equilibrium means", "Near an equilibrium a non-linear system behaves almost like a linear one, found from the Jacobian."),
+  S("The Jacobian", CT + "90-phase-plane-5#The Jacobian", "The Jacobian is the matrix of partial derivatives, evaluated at the equilibrium."),
+  S("The pendulum's two equilibria", CT + "90-phase-plane-5#The pendulum's two equilibria", "Hanging down is a stable centre or focus; standing up is a saddle."),
+  S("When linearisation fails", CT + "90-phase-plane-5#When linearisation fails: the centre", "If the linear part is a centre, the non-linear terms decide, so Lyapunov's first method gives no answer."),
 ]
 _513 = lambda t: SUBTOPICS["SSG 513"][t]["subs"]
 
 SUBTOPICS.update({
   "SSG 531": {
     "The phase plane portrait": dict(subs=[
-      S("Why use the phase plane", CT + "84-phase-plane-1#Why use the phase plane", "Plotting position against velocity shows every possible motion of a second-order system in one picture."),
-      S("The vector field", CT + "84-phase-plane-1#The vector field", "An arrow at each point shows which way the state moves from there."),
-      S("The isocline method", CT + "84-phase-plane-1#The isocline method", "Isoclines are curves where the trajectories all have the same slope, used to sketch the portrait by hand."),
-      S("The six linear portraits", CT + "85-phase-plane-2#The six portraits", "The eigenvalues decide whether an equilibrium is a node, saddle, focus or centre, stable or unstable."),
+      S("Why use the phase plane", CT + "86-phase-plane-1#Why use the phase plane", "Plotting position against velocity shows every possible motion of a second-order system in one picture."),
+      S("The vector field", CT + "86-phase-plane-1#The vector field", "An arrow at each point shows which way the state moves from there."),
+      S("The isocline method", CT + "86-phase-plane-1#The isocline method", "Isoclines are curves where the trajectories all have the same slope, used to sketch the portrait by hand."),
+      S("The six linear portraits", CT + "88-phase-plane-3#The six portraits", "The eigenvalues decide whether an equilibrium is a node, saddle, focus or centre, stable or unstable."),
     ] + _lin),
     "Linearisation of non-linear second-order systems (Lyapunov's first method)": dict(subs=_lin + [
-      S("The indirect method in full", CT + "93-lyapunov-stability-4#What the indirect method says, in full", "Lyapunov's first method: the linearised system's eigenvalues decide local stability, unless one has zero real part."),
+      S("The indirect method in full", CT + "104-lyapunov-stability-7#What the indirect method says, in full", "Lyapunov's first method: the linearised system's eigenvalues decide local stability, unless one has zero real part."),
     ]),
     "Limit cycles": dict(subs=[
-      S("What a limit cycle is", CT + "87-limit-cycles-1#What a limit cycle is", "A limit cycle is an isolated closed path that nearby trajectories spiral toward or away from."),
-      S("The three types", CT + "87-limit-cycles-1#Limit cycles and their three types", "Stable, unstable and semi-stable limit cycles."),
-      S("Bendixson's criterion", CT + "88-limit-cycles-2#Bendixson's criterion: no limit cycles", "If the divergence keeps one sign in a region, there is no limit cycle there."),
-      S("Poincaré–Bendixson", CT + "88-limit-cycles-2#Poincaré–Bendixson: a limit cycle exists", "A region that trajectories can't leave and that has no equilibrium must hold a limit cycle."),
-      S("The index theorem", CT + "88-limit-cycles-2#The index theorem", "Any limit cycle must circle equilibria whose indices add up to +1."),
+      S("What a limit cycle is", CT + "92-limit-cycles-1#What a limit cycle is", "A limit cycle is an isolated closed path that nearby trajectories spiral toward or away from."),
+      S("The three types", CT + "92-limit-cycles-1#Limit cycles and their three types", "Stable, unstable and semi-stable limit cycles."),
+      S("Bendixson's criterion", CT + "94-limit-cycles-3#Bendixson's criterion: no limit cycles", "If the divergence keeps one sign in a region, there is no limit cycle there."),
+      S("Poincaré–Bendixson", CT + "94-limit-cycles-3#Poincaré–Bendixson: a limit cycle exists", "A region that trajectories can't leave and that has no equilibrium must hold a limit cycle."),
+      S("The index theorem", CT + "94-limit-cycles-3#The index theorem", "Any limit cycle must circle equilibria whose indices add up to +1."),
     ]),
     "Gradient system decomposition": dict(subs=[
-      S("The Lyapunov equation", CT + "93-lyapunov-stability-4#What the Lyapunov equation is", "$A^T P + P A = -Q$ gives a Lyapunov function for a linear system."),
-      S("Gradient systems", CT + "93-lyapunov-stability-4#Gradient systems and gradient descent", "A gradient system always moves downhill on a function, which then serves as its Lyapunov function."),
+      S("The Lyapunov equation", CT + "104-lyapunov-stability-7#What the Lyapunov equation is", "$A^T P + P A = -Q$ gives a Lyapunov function for a linear system."),
+      S("Gradient systems", CT + "104-lyapunov-stability-7#Gradient systems and gradient descent", "A gradient system always moves downhill on a function, which then serves as its Lyapunov function."),
     ]),
   },
   "SSG 532": {

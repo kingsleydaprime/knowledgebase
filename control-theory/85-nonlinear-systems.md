@@ -4,7 +4,7 @@ id: dfe59854-4dfd-43ec-a2de-beeed1978784
 
 # Nonlinear Systems
 
-Lesson 82 finished the linear, sampled story — what happens when doubling the input no longer doubles the output?
+Lesson 83 finished the linear, sampled story — what happens when doubling the input no longer doubles the output?
 
 ## Before you start
 <!-- bite: 37d9f3f6-26a4-4400-96ef-e0f59cfe330e -->
@@ -75,15 +75,15 @@ An **equilibrium point** is a state where, once there, the system stays for ever
 
 For the pendulum: $x_2 = 0$ and $-10\sin x_1 = 0$, so $x_1 = 0, \pm\pi, \pm2\pi, \ldots$ Physically there are just two: **hanging straight down** ($x_1 = 0$) and **balanced straight up** ($x_1 = \pi$). Before reading on: which is stable?
 
-Hanging down: nudge it and it swings back. Balanced up: nudge it and it falls. A linear system has exactly one equilibrium (or a whole line of them); **a nonlinear system can have several isolated ones, with different stability.** Lesson 86 shows how to classify each from its linearisation.
+Hanging down: nudge it and it swings back. Balanced up: nudge it and it falls. A linear system has exactly one equilibrium (or a whole line of them); **a nonlinear system can have several isolated ones, with different stability.** Lesson 90 shows how to classify each from its linearisation.
 
 ## Behaviours with no linear equivalent
 <!-- bite: d7d5f0ec-869e-4f67-bea1-d80cf86e2c79 -->
 
-1. **Multiple equilibria**: the pendulum's two, a switch with two stable states (lesson 86's tunnel-diode circuit).
-2. **Limit cycles**: a self-sustaining oscillation at a fixed size, whatever the starting point. A linear oscillator's size depends on how you started it; a limit cycle's doesn't (lessons 87 and 88).
+1. **Multiple equilibria**: the pendulum's two, a switch with two stable states (lesson 90's tunnel-diode circuit).
+2. **Limit cycles**: a self-sustaining oscillation at a fixed size, whatever the starting point. A linear oscillator's size depends on how you started it; a limit cycle's doesn't (lessons 92 and 94).
 3. **Finite escape time**: blowing up to infinity in a *finite* time, not just growing exponentially. $\dot{x} = x^2$ from $x(0) = 1$ has solution $x = 1/(1 - t)$, which reaches infinity at $t = 1$.
-4. **Chaos**: bounded, perfectly deterministic, yet unpredictable in practice, as in the Lorenz weather model (lesson 92).
+4. **Chaos**: bounded, perfectly deterministic, yet unpredictable in practice, as in the Lorenz weather model (lesson 102).
 5. **Amplitude-dependent behaviour**: small and large inputs give different *kinds* of response, like the swing going over the top.
 
 ## Stability becomes local
@@ -93,14 +93,14 @@ That last behaviour breaks the mental model most. For a linear system, stability
 
 The pendulum shows it: from hanging down, a small nudge just swings and settles (with friction), but a big enough shove sends it over the top. So stability becomes a property of an equilibrium **plus a region around it**: the **region of attraction**, the set of starting states that end up there.
 
-Remember this one: for nonlinear systems, "is it stable?" becomes "**stable for which starting states?**" The next nine lessons give the tools: the phase plane, which draws the answer for two-state systems (lessons 84 to 86), and Lyapunov's method, which proves it for any number of states (lessons 90 to 93).
+Remember this one: for nonlinear systems, "is it stable?" becomes "**stable for which starting states?**" The next nine lessons give the tools: the phase plane, which draws the answer for two-state systems (lessons 86 to 91), and Lyapunov's method, which proves it for any number of states (lessons 98 to 105).
 
 ## Worked example 1: three equilibria, classified
 <!-- bite: bac5b44f-5bf6-4f0a-90b2-5021700fcaa0 -->
 
 In words first: a cubic restoring term creates three resting states — the middle one throws you off, the outer two hold you.
 
-**Formula.** Equilibria from $f(\mathbf{x}) = 0$; types from the Jacobian eigenvalues at each (lesson 86's recipe, previewed here): all real parts negative is stable, any positive is unstable.
+**Formula.** Equilibria from $f(\mathbf{x}) = 0$; types from the Jacobian eigenvalues at each (lesson 90's recipe, previewed here): all real parts negative is stable, any positive is unstable.
 
 **Knowns:** $\dot{x}_1 = x_2$, $\dot{x}_2 = 2x_1 - x_1^3 - 0.5x_2$.
 
@@ -187,7 +187,7 @@ Two stable foci ($\pm1.41$) and one saddle (origin), matching the picture — an
 <!-- bite: b339ee99-8d9b-42ca-a0a9-db97b35d5748 -->
 
 5. **Linearising away from an equilibrium.** A Jacobian evaluated mid-flight describes no rest state and classifies nothing. Solve $f(\mathbf{x}) = 0$ first, then differentiate there.
-6. **Reading a centre from the Jacobian alone.** Eigenvalues on the imaginary axis decide nothing by themselves (lesson 86); the cubic terms you dropped are the tie-breakers.
+6. **Reading a centre from the Jacobian alone.** Eigenvalues on the imaginary axis decide nothing by themselves (lesson 90); the cubic terms you dropped are the tie-breakers.
 
 ## Limits: local truth, global surprises
 <!-- bite: decd6586-45a3-4517-90b7-5926c2d3777e -->
@@ -310,11 +310,11 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: a4f1a7df-a5ca-4ea1-860f-6e89b92feaa0 -->
 
-You can find equilibria, name hard nonlinearities and say why stability is local. **Next:** [[control-theory/84-phase-plane-1|84 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]], a way of *seeing* every possible motion of a two-state system in one picture.
+You can find equilibria, name hard nonlinearities and say why stability is local. **Next:** [[control-theory/86-phase-plane-1|86 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]], a way of *seeing* every possible motion of a two-state system in one picture.
 
 ## Related
 <!-- bite: 2432212e-4328-45a2-bb27-b61ff0bcfe9f -->
-- Previous: [[control-theory/82-digital-control-2|82 — Digital Control 2: Discretising and Implementing a Controller]] — the last of the linear story; this lesson leaves superposition behind.
+- Previous: [[control-theory/84-digital-control-4|84 — Digital Control 4: Discretising a Controller, Worked]] — the last of the linear story; this lesson leaves superposition behind.
 
 
 - [[control-theory/10-modelling-8|10 — Modelling 8: Linearisation and System Identification]]: linearisation and its limits.
@@ -328,6 +328,6 @@ You can find equilibria, name hard nonlinearities and say why stability is local
 
 It carries three formula-first worked examples (three equilibria classified, finite escape times, and a failed superposition test), each pictured, plus a runnable equilibrium-classification check.
 
-**Where it sits:** lesson 83 of 105, the opening of the nonlinear part (lessons 83 to 99).
+**Where it sits:** lesson 85 of 119, the opening of the nonlinear part (lessons 85 to 113).
 
 **Source:** `[reference]`, assembled from standard control texts, with the pendulum example from the author's nonlinear-control lecture notes (F. Abdollahi, *Nonlinear Control*, lecture 2, Amirkabir University of Technology). Diagram from `scripts/diagrams/control_theory.py`.

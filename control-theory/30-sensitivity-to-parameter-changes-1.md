@@ -185,6 +185,6 @@ You can derive $S$ and $T$ and use them to compare open- and closed-loop drift i
 
 **Level:** Intermediate. **Covers:** How much a loop's output shifts when the plant's gain drifts, and how feedback shrinks that.
 
-**Where it sits:** lesson 30 of 105, part 1 of 2 on sensitivity to parameter changes, between steady-state error (19) and PID control (21).
+**Where it sits:** lesson 30 of 119, part 1 of 2 on sensitivity to parameter changes, between steady-state error (19) and PID control (21).
 
 Planned from the SSG 522 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave30.py`; the runnable check was extracted and run with the output shown.

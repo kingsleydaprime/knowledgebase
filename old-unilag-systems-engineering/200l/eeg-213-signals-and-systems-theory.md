@@ -63,8 +63,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/81-digital-control-1#The z-transform|The z-transform]]
    - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
    - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
-   - [[control-theory/81-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/81-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
 9. **[[signals-and-systems/23-analog-filters|Analog and digital filters]]**
    - [[digital-signal-processing/07-digital-filters#What a filter is|What a filter is]]
    - [[digital-signal-processing/07-digital-filters#FIR — Finite Impulse Response|FIR — Finite Impulse Response]]
@@ -124,14 +122,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/32-pid-control-1#Worked example 3: windup counted in units, before it is seen|Worked examples]] (2): start at the first and work through all 2
    - [[control-theory/32-pid-control-1#Windup in the car|Windup in the car]]
    - [[control-theory/32-pid-control-1#Three fixes for windup|Three fixes for windup]]
-16. **[[control-theory/83-nonlinear-systems|Elements of non-linear control]]**
-   - [[control-theory/83-nonlinear-systems#What a nonlinear system is|What a nonlinear system is]]
-   - [[control-theory/83-nonlinear-systems#Hard nonlinearities|Hard nonlinearities]]
-   - [[control-theory/83-nonlinear-systems#Equilibrium points|Equilibrium points]]
-   - [[control-theory/83-nonlinear-systems#Behaviours with no linear equivalent|Behaviours with no linear equivalent]]
-   - [[control-theory/83-nonlinear-systems#Stability becomes local|Stability becomes local]]
-   - [[control-theory/83-nonlinear-systems#Worked example 1: three equilibria, classified|Worked examples]] (6): start at the first and work through all 6
-   - [[control-theory/83-nonlinear-systems#Runnable check: classify the three equilibria|Runnable check: classify the three equilibria]]
+16. **[[control-theory/85-nonlinear-systems|Elements of non-linear control]]**
+   - [[control-theory/85-nonlinear-systems#What a nonlinear system is|What a nonlinear system is]]
+   - [[control-theory/85-nonlinear-systems#Hard nonlinearities|Hard nonlinearities]]
+   - [[control-theory/85-nonlinear-systems#Equilibrium points|Equilibrium points]]
+   - [[control-theory/85-nonlinear-systems#Behaviours with no linear equivalent|Behaviours with no linear equivalent]]
+   - [[control-theory/85-nonlinear-systems#Stability becomes local|Stability becomes local]]
+   - [[control-theory/85-nonlinear-systems#Worked example 1: three equilibria, classified|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/85-nonlinear-systems#Runnable check: classify the three equilibria|Runnable check: classify the three equilibria]]
 
 ## About this page
 

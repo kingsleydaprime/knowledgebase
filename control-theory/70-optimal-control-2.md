@@ -149,6 +149,6 @@ You can write the Hamiltonian, the three equations and the boundary conditions, 
 
 **Level:** Advanced. **Covers:** Candidate plans scored, the costate run backwards with numbers, and a free end against a fixed end.
 
-**Where it sits:** lesson 70 of 105, part 2 of 8 on optimal control.
+**Where it sits:** lesson 70 of 119, part 2 of 8 on optimal control.
 
 **Source:** the author's optimal-control problem sheets, from F. L. Lewis, *Optimal Control*, chapter 2 (problems 2.1-1, 2.1-2, 2.2-6). Numbers and the cost curve are checked in `scripts/diagrams/control_theory.py`.

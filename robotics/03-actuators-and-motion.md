@@ -96,7 +96,7 @@ $$\text{Output torque} = \tau_{motor} \times N \times \eta \qquad \text{Output s
 | **Worm** | low | **low** (~50%) | **self-locking** — holds without power |
 | **Belt/cable** | low | high | moves the motor mass off the joint |
 
-**Backlash is the one that ruins control.** Free play between gear teeth means the output doesn't move when you reverse direction — until it does, suddenly. **It's a hard nonlinearity, it cannot be tuned away, and it causes limit cycles in a position loop.** → [[control-theory/83-nonlinear-systems|Nonlinear Control]]
+**Backlash is the one that ruins control.** Free play between gear teeth means the output doesn't move when you reverse direction — until it does, suddenly. **It's a hard nonlinearity, it cannot be tuned away, and it causes limit cycles in a position loop.** → [[control-theory/85-nonlinear-systems|Nonlinear Control]]
 
 Which is why precision arms use harmonic drives despite the cost, and why a cheap gearbox caps your achievable accuracy no matter how good your controller is.
 

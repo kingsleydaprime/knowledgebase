@@ -175,6 +175,6 @@ You can compute $S$ and $T$, predict percentage changes, and say where feedback 
 
 **Level:** Intermediate. **Covers:** Drift in a time constant, why sensor drift passes straight through, and why the two sensitivity functions always add to one.
 
-**Where it sits:** lesson 31 of 105, part 2 of 2 on sensitivity to parameter changes, between steady-state error (19) and PID control (21).
+**Where it sits:** lesson 31 of 119, part 2 of 2 on sensitivity to parameter changes, between steady-state error (19) and PID control (21).
 
 Planned from the SSG 522 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave30.py`; the runnable check was extracted and run with the output shown.

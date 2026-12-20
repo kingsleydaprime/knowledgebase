@@ -248,7 +248,7 @@ You can explain what P and I each do, why P alone leaves an offset, and how to s
 
 **Level:** Intermediate. **Covers:** What P, I and D each do, the offset P leaves, and the integral windup bug and its fixes.
 
-**Where it sits:** lesson 32 of 105, part 1 of 4 on PID control.
+**Where it sits:** lesson 32 of 119, part 1 of 4 on PID control.
 
 **Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`, which simulates the same controller as lesson 35's program.
 The new worked examples are pictured with `ct-w30-21-` images from `scripts/diagrams/control_wave30.py`, which asserts every term, offset, windup excess and filter gain before drawing.

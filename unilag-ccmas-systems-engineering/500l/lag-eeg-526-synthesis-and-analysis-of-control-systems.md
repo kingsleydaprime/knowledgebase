@@ -26,7 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/32-pid-control-1#Worked example 3: windup counted in units, before it is seen|Worked examples]] (2): start at the first and work through all 2
    - [[control-theory/32-pid-control-1#Windup in the car|Windup in the car]]
    - [[control-theory/32-pid-control-1#Three fixes for windup|Three fixes for windup]]
-2. **[[control-theory/100-compensator-design|Lead, lag, lead-lag and lag-lead compensators]]**
+2. **[[control-theory/114-compensator-design|Lead, lag, lead-lag and lag-lead compensators]]**
 3. **[[control-theory/40-root-locus-design-1|Designing compensators with root locus]]**
    - [[control-theory/40-root-locus-design-1#What design by root locus is|What design by root locus is]]
    - [[control-theory/40-root-locus-design-1#What adding poles and zeros does|What adding poles and zeros does]]
@@ -95,15 +95,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/73-optimal-control-5#The worked problem: running it forwards|The worked problem: running it forwards]]
    - [[control-theory/73-optimal-control-5#The steady state, and a surprise|The steady state, and a surprise]]
    - [[control-theory/73-optimal-control-5#Pricing a fixed gain: the Lyapunov equation|Pricing a fixed gain: the Lyapunov equation]]
-10. **[[control-theory/90-lyapunov-stability-1|Lyapunov stability and the direct method]]**
-   - [[control-theory/90-lyapunov-stability-1#Why we need a careful definition|Why we need a careful definition]]
-   - [[control-theory/90-lyapunov-stability-1#The definitions|The definitions]]
-   - [[control-theory/90-lyapunov-stability-1#Asymptotic, marginal and unstable|Asymptotic, marginal and unstable]]
-   - [[control-theory/90-lyapunov-stability-1#Converging isn't enough|Converging isn't enough]]
-   - [[control-theory/90-lyapunov-stability-1#Linear systems|Linear systems]]
-   - [[control-theory/90-lyapunov-stability-1#The Jordan-block catch|The Jordan-block catch]]
-   - [[control-theory/90-lyapunov-stability-1#Linear time-varying systems|Linear time-varying systems]]
-   - [[control-theory/90-lyapunov-stability-1#Worked example 1: two decaying modes|Worked examples]] (8): start at the first and work through all 8
+10. **[[control-theory/98-lyapunov-stability-1|Lyapunov stability and the direct method]]**
+   - [[control-theory/98-lyapunov-stability-1#Why we need a careful definition|Why we need a careful definition]]
+   - [[control-theory/98-lyapunov-stability-1#The definitions|The definitions]]
+   - [[control-theory/98-lyapunov-stability-1#Asymptotic, marginal and unstable|Asymptotic, marginal and unstable]]
+   - [[control-theory/98-lyapunov-stability-1#Converging isn't enough|Converging isn't enough]]
+   - [[control-theory/98-lyapunov-stability-1#Linear systems|Linear systems]]
+   - [[control-theory/98-lyapunov-stability-1#The Jordan-block catch|The Jordan-block catch]]
+   - [[control-theory/98-lyapunov-stability-1#Linear time-varying systems|Linear time-varying systems]]
 11. **[[control-theory/81-digital-control-1|Digital simulation and discrete design with z-transforms]]**
    - [[control-theory/81-digital-control-1#What digital control is|What digital control is]]
    - [[control-theory/81-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
@@ -114,16 +113,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/81-digital-control-1#The z-transform|The z-transform]]
    - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
    - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
-   - [[control-theory/81-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/81-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
-12. **[[control-theory/83-nonlinear-systems|Non-linearities in control systems]]**
-   - [[control-theory/83-nonlinear-systems#What a nonlinear system is|What a nonlinear system is]]
-   - [[control-theory/83-nonlinear-systems#Hard nonlinearities|Hard nonlinearities]]
-   - [[control-theory/83-nonlinear-systems#Equilibrium points|Equilibrium points]]
-   - [[control-theory/83-nonlinear-systems#Behaviours with no linear equivalent|Behaviours with no linear equivalent]]
-   - [[control-theory/83-nonlinear-systems#Stability becomes local|Stability becomes local]]
-   - [[control-theory/83-nonlinear-systems#Worked example 1: three equilibria, classified|Worked examples]] (6): start at the first and work through all 6
-   - [[control-theory/83-nonlinear-systems#Runnable check: classify the three equilibria|Runnable check: classify the three equilibria]]
+12. **[[control-theory/85-nonlinear-systems|Non-linearities in control systems]]**
+   - [[control-theory/85-nonlinear-systems#What a nonlinear system is|What a nonlinear system is]]
+   - [[control-theory/85-nonlinear-systems#Hard nonlinearities|Hard nonlinearities]]
+   - [[control-theory/85-nonlinear-systems#Equilibrium points|Equilibrium points]]
+   - [[control-theory/85-nonlinear-systems#Behaviours with no linear equivalent|Behaviours with no linear equivalent]]
+   - [[control-theory/85-nonlinear-systems#Stability becomes local|Stability becomes local]]
+   - [[control-theory/85-nonlinear-systems#Worked example 1: three equilibria, classified|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/85-nonlinear-systems#Runnable check: classify the three equilibria|Runnable check: classify the three equilibria]]
 
 ## About this page
 

@@ -186,6 +186,6 @@ You can say why simulating alone fails, write the observer's error dynamics and 
 
 **Level:** Advanced. **Covers:** Estimating the states you can't measure with a model that corrects itself, and the separation principle.
 
-**Where it sits:** lesson 65 of 105, part 1 of 2 on observers.
+**Where it sits:** lesson 65 of 119, part 1 of 2 on observers.
 
 **Source:** `[reference]`, assembled from standard control texts. The observer simulation comes from `scripts/diagrams/control_theory.py`.

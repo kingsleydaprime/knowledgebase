@@ -151,6 +151,6 @@ You can solve a minimum-energy problem with the recipe or the Gramian, and desig
 
 **Level:** Advanced. **Covers:** Effort spread on a cart that only adds, a stable plant that pushes late, and two-state deadbeat in two steps.
 
-**Where it sits:** lesson 72 of 105, part 4 of 8 on optimal control.
+**Where it sits:** lesson 72 of 119, part 4 of 8 on optimal control.
 
 **Source:** the author's optimal-control problem sheets, from F. L. Lewis, *Optimal Control*, section 2.2 (problems 2.2-4 and 2.2-5). Numbers checked in `scripts/diagrams/control_theory.py`.

@@ -224,6 +224,6 @@ You can turn $s$ into $j\omega$, use decibels, and sketch a Bode plot from its p
 
 **Level:** Intermediate. **Covers:** How a system treats slow and fast wiggles, and sketching its Bode plot from the pieces.
 
-**Where it sits:** lesson 42 of 105, part 1 of 6 on frequency response.
+**Where it sits:** lesson 42 of 119, part 1 of 6 on frequency response.
 
 **Source:** `[reference]`, assembled from standard control texts. Plots computed by `scripts/diagrams/control_theory.py`.

@@ -193,6 +193,6 @@ You can read a Bode plot backwards, design by gain adjustment, and link closed-l
 
 **Level:** Intermediate. **Covers:** Reading a Bode plot backwards, setting margins by choosing the gain, and closed-loop bandwidth.
 
-**Where it sits:** lesson 46 of 105, part 5 of 6 on frequency response.
+**Where it sits:** lesson 46 of 119, part 5 of 6 on frequency response.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 12 (sections 6 and 7, examples 2 to 7). Numbers checked in `scripts/diagrams/control_theory.py`.

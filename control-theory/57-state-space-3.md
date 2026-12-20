@@ -164,7 +164,7 @@ You can solve the state equation, find poles as eigenvalues, convert to and from
 
 - Previous: [[control-theory/56-state-space-2|56 — State Space 2: Solution, Eigenvalues and Conversions]] — solving the state equation, why the eigenvalues are the poles, converting to transfer functions, and discretising.
 - [[control-theory/03-modelling-1|03 — Modelling 1: From Physics to Transfer Functions]]: poles from the other side.
-- [[control-theory/90-lyapunov-stability-1|90 — Lyapunov Stability 1: What Stable Means]]: eigenvalue stability tests, made rigorous.
+- [[control-theory/98-lyapunov-stability-1|98 — Lyapunov Stability 1: What Stable Means]]: eigenvalue stability tests, made rigorous.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -172,6 +172,6 @@ You can solve the state equation, find poles as eigenvalues, convert to and from
 
 **Level:** Advanced. **Covers:** A repeated pole from a mechanics model, a sign slip that makes a model unstable, the matrix exponential series, and discretising.
 
-**Where it sits:** lesson 57 of 105, part 3 of 5 on state space.
+**Where it sits:** lesson 57 of 119, part 3 of 5 on state space.
 
 **Source:** `[reference]`, assembled from standard control texts. Numbers checked in `scripts/diagrams/control_theory.py`.

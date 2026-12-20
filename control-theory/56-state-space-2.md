@@ -241,7 +241,7 @@ You can solve the state equation, find poles as eigenvalues, convert to and from
 
 - Previous: [[control-theory/55-state-space-1|55 — State Space 1: States and the State Equation]] — the model this lesson solves.
 - [[control-theory/03-modelling-1|03 — Modelling 1: From Physics to Transfer Functions]]: poles from the other side.
-- [[control-theory/90-lyapunov-stability-1|90 — Lyapunov Stability 1: What Stable Means]]: eigenvalue stability tests, made rigorous.
+- [[control-theory/98-lyapunov-stability-1|98 — Lyapunov Stability 1: What Stable Means]]: eigenvalue stability tests, made rigorous.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -249,6 +249,6 @@ You can solve the state equation, find poles as eigenvalues, convert to and from
 
 **Level:** Advanced. **Covers:** Solving the state equation, why the eigenvalues are the poles, converting to transfer functions, and discretising.
 
-**Where it sits:** lesson 56 of 105, part 2 of 5 on state space.
+**Where it sits:** lesson 56 of 119, part 2 of 5 on state space.
 
 **Source:** `[reference]`, assembled from standard control texts. Numbers checked in `scripts/diagrams/control_theory.py`.

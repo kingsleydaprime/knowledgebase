@@ -181,7 +181,7 @@ You can tell when a third pole can be ignored and what a delay does to a loop. *
 
 **Level:** Intermediate. **Covers:** When a high-order plant acts like a second-order one, and why delay is so harmful.
 
-**Where it sits:** lesson 21 of 105, part 3 of 4 on time response.
+**Where it sits:** lesson 21 of 119, part 3 of 4 on time response.
 
 **Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-15-` images from `scripts/diagrams/control_wave30.py`, which asserts every ratio, zero and step-test number before drawing.

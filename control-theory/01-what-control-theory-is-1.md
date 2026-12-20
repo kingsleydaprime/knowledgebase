@@ -310,6 +310,6 @@ You can name every part of a loop and show with numbers what feedback does to a 
 
 **Level:** Beginner. **Covers:** why commanding a system isn't enough, open and closed loops, the names of a loop's parts, and what feedback buys, worked through the cruise control on a hill.
 
-**Where it sits:** lesson 1 of 105, part 1 of 2 on what control theory is.
+**Where it sits:** lesson 1 of 119, part 1 of 2 on what control theory is.
 
 **Source:** `[reference]`, assembled from standard control texts, not from tuning real systems. The original diagrams come from `scripts/diagrams/control_theory.py`, which also checks the cruise-control numbers; the new worked-example pictures come from `scripts/diagrams/control_sweep.py`, which asserts their numbers.
