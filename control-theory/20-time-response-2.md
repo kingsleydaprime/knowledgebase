@@ -252,7 +252,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 8e70c61c-d44e-4d20-bb76-d271d46eecf2 -->
 
-You can sketch first- and second-order step responses and calculate the four specifications. **Next:** [[control-theory/21-time-response-3|21 — Time Response 3: Dominant Poles and Time Delay]], which deals with higher-order plants, delay, and getting a model from a step test.
+You can sketch first- and second-order step responses and calculate the four specifications. **Next:** [[control-theory/21-time-response-3|21 — Time Response 3: Dominant Poles and Time Delay]], because real plants have more than two poles and often a delay, and you need to know when the second-order formulas still hold.
 
 ## Related
 <!-- bite: 10eeb856-c904-4c16-bd1f-070ef0b67ec5 -->
