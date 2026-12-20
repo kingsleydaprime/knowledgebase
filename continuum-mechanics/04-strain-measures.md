@@ -158,6 +158,7 @@ Strain is one of the few quantities here you measure directly.
 - [[continuum-mechanics/05-stress|Stress]] — the conjugate quantity
 - [[continuum-mechanics/08-linear-elasticity|Linear Elasticity]] — strain's first real use
 - [[continuum-mechanics/10-finite-deformation|Finite Deformation]] — when small strain fails
+- [[continuum-mechanics/04a-kinematics-and-strain-by-hand|Kinematics and Strain by Hand]] — $\mathbf{C}$ and $\mathbf{E}$ worked by hand
 - [[continuum-mechanics/index|Continuum mechanics map]]
 
 ## About this lesson

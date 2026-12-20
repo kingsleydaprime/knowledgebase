@@ -37,6 +37,17 @@ Notes 01–07 are the foundation and build strictly on each other. Notes 08–13
 6. [[continuum-mechanics/06-conservation-laws|Conservation Laws]]: the laws every material obeys, and why they're deliberately not enough on their own.
 7. [[continuum-mechanics/07-constitutive-models|Constitutive Models]]: the missing piece: how a particular material responds. This is where most of the uncertainty lives.
 
+### Optional parts, worked by hand
+
+These sit beside lessons 02 and 04 and work through the tensor algebra and kinematics that the SSG 431 papers examine, with numbers. Read each after the lesson it sits beside.
+
+- [[continuum-mechanics/02a-index-notation-by-hand|02a — Index Notation by Hand]]: the summation rules, the Kronecker delta and the alternating symbol, with proofs such as BAC–CAB.
+- [[continuum-mechanics/02b-dyads-components-and-decompositions|02b — Dyads, Components and Decompositions]]: dyads, chains of dyads, symmetric, skew, spherical and deviatoric parts, and the vector cross.
+- [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors|02c — Invariants, Eigenvalues and Orthogonal Tensors]]: principal invariants, principal stresses, Cayley–Hamilton and rotations.
+- [[continuum-mechanics/02d-differentiating-tensor-functions|02d — Differentiating Tensor Functions]]: the Gateaux differential, and the derivatives of the trace and the invariants.
+- [[continuum-mechanics/02e-field-identities-in-index-notation|02e — Field Identities in Index Notation]]: grad, div and curl in index notation, and proofs of product identities.
+- [[continuum-mechanics/04a-kinematics-and-strain-by-hand|04a — Kinematics and Strain by Hand]]: inverting a motion, displacement, F, C and E, polar decomposition and the velocity gradient.
+
 ### Applications
 
 8. [[continuum-mechanics/08-linear-elasticity|Linear Elasticity]]: materials that spring back, like steel under normal loads, and why stress gathers around holes and corners.
@@ -55,6 +66,10 @@ Notes 01–07 are the foundation and build strictly on each other. Notes 08–13
 ## Practice
 
 - [[continuum-mechanics/projects|Projects]]: hands-on tasks with a clear "done when".
+
+## Test yourself
+
+- [[continuum-mechanics/ssg-431-question-bank|SSG 431 question bank]]: the 2025/26 paper and Class Assignment 2, with model answers.
 
 ## Key ideas to remember
 

@@ -192,6 +192,7 @@ Almost everything above collapses when displacement gradients are small ($|\nabl
 - [[continuum-mechanics/04-strain-measures|Strain Measures]] — quantifying what $\mathbf{F}$ describes
 - [[continuum-mechanics/06-conservation-laws|Conservation Laws]] — where the material derivative earns its keep
 - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Navier–Stokes]] — $\mathbf{D}$ in action
+- [[continuum-mechanics/04a-kinematics-and-strain-by-hand|Kinematics and Strain by Hand]] — inverting a motion, $\mathbf{F}$ and polar decomposition with numbers
 - [[continuum-mechanics/index|Continuum mechanics map]]
 
 ## About this lesson

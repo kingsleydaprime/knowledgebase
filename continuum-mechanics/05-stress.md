@@ -141,6 +141,7 @@ With acceleration it's Cauchy's equation of motion, and it's the same equation t
 - [[continuum-mechanics/04-strain-measures|Strain Measures]] — the conjugate quantity
 - [[continuum-mechanics/06-conservation-laws|Conservation Laws]] — where equilibrium comes from
 - [[continuum-mechanics/12-failure-and-yield|Failure and Yield]] — what principal stresses predict
+- [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors|Invariants, Eigenvalues and Orthogonal Tensors]] — principal stresses found by hand
 - [[continuum-mechanics/index|Continuum mechanics map]]
 
 ## About this lesson

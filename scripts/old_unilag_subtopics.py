@@ -1182,3 +1182,10 @@ PAPERS.update({
   "SSG 411": [("2025/26 paper", SPB + "2025/26 paper"), ("2024/25 paper", SPB + "2024/25 paper"),
               ("2023/24 paper", SPB + "2023/24 paper"), ("2021/22 paper", SPB + "2021/22 paper")],
 })
+
+
+# ---------------- SSG 431 past papers (2026-12-20) ----------------
+CMB = "continuum-mechanics/ssg-431-question-bank#"
+PAPERS.update({
+  "SSG 431": [("2025/26 exam", CMB + "2025/26 exam"), ("Class Assignment 2", CMB + "Class Assignment 2")],
+})

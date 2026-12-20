@@ -504,6 +504,7 @@ Try these on paper before looking anything up.
 - [[continuum-mechanics/03-kinematics-of-deformation|Kinematics of Deformation]] — the first real use
 - [[continuum-mechanics/05-stress|Stress]] — the tensor that motivates all of this
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — eigenvalues, at the level ML needs
+- [[continuum-mechanics/02a-index-notation-by-hand|Index Notation by Hand]] — optional parts 02a to 02e work this lesson's ideas through with numbers
 - [[continuum-mechanics/index|Continuum mechanics map]]
 
 ## About this lesson

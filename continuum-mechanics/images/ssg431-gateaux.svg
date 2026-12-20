@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 345" width="720" height="345" role="img">
+<title>The Gateaux differential as a slope: f(S) = tr S² along the direction H = I from S = diag(1, 2) gives the curve f(S + αH) = (1 + α)² + (2 + α)². Its slope at α = 0 is 6, which equals 2Sᵀ : H = 2 tr S, so df/dS = 2Sᵀ</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="30.0" x2="90.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="90.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="230.0" y1="30.0" x2="230.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="230.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-0.5</text>
+<line x1="370.0" y1="30.0" x2="370.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="370.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="510.0" y1="30.0" x2="510.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="510.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="650.0" y1="30.0" x2="650.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="650.0" y="276.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="90.0" y1="260.0" x2="650.0" y2="260.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="264.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="90.0" y1="227.1" x2="650.0" y2="227.1" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="231.1" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="90.0" y1="194.3" x2="650.0" y2="194.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="198.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="90.0" y1="161.4" x2="650.0" y2="161.4" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="165.4" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="90.0" y1="128.6" x2="650.0" y2="128.6" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="132.6" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="90.0" y1="95.7" x2="650.0" y2="95.7" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="99.7" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="90.0" y1="62.9" x2="650.0" y2="62.9" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="66.9" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="90.0" y1="30.0" x2="650.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="84.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">14</text>
+<line x1="90.0" y1="260.0" x2="650.0" y2="260.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="30.0" x2="90.0" y2="260.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="370.0" y="296.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">α (distance along H)</text>
+<text x="44.0" y="145.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 44.0 145.0)">f(S + αH)</text>
+<path d="M 90.0 243.6 L 95.6 242.9 L 101.2 242.2 L 106.8 241.5 L 112.4 240.7 L 118.0 240.0 L 123.6 239.2 L 129.2 238.3 L 134.8 237.5 L 140.4 236.6 L 146.0 235.7 L 151.6 234.8 L 157.2 233.8 L 162.8 232.8 L 168.4 231.8 L 174.0 230.8 L 179.6 229.7 L 185.2 228.6 L 190.8 227.5 L 196.4 226.3 L 202.0 225.2 L 207.6 224.0 L 213.2 222.8 L 218.8 221.5 L 224.4 220.2 L 230.0 218.9 L 235.6 217.6 L 241.2 216.2 L 246.8 214.9 L 252.4 213.5 L 258.0 212.0 L 263.6 210.6 L 269.2 209.1 L 274.8 207.6 L 280.4 206.0 L 286.0 204.5 L 291.6 202.9 L 297.2 201.3 L 302.8 199.6 L 308.4 198.0 L 314.0 196.3 L 319.6 194.5 L 325.2 192.8 L 330.8 191.0 L 336.4 189.2 L 342.0 187.4 L 347.6 185.5 L 353.2 183.7 L 358.8 181.7 L 364.4 179.8 L 370.0 177.9 L 375.6 175.9 L 381.2 173.9 L 386.8 171.8 L 392.4 169.8 L 398.0 167.7 L 403.6 165.6 L 409.2 163.4 L 414.8 161.2 L 420.4 159.0 L 426.0 156.8 L 431.6 154.6 L 437.2 152.3 L 442.8 150.0 L 448.4 147.7 L 454.0 145.3 L 459.6 142.9 L 465.2 140.5 L 470.8 138.1 L 476.4 135.7 L 482.0 133.2 L 487.6 130.7 L 493.2 128.1 L 498.8 125.6 L 504.4 123.0 L 510.0 120.4 L 515.6 117.7 L 521.2 115.0 L 526.8 112.4 L 532.4 109.6 L 538.0 106.9 L 543.6 104.1 L 549.2 101.3 L 554.8 98.5 L 560.4 95.6 L 566.0 92.8 L 571.6 89.9 L 577.2 86.9 L 582.8 84.0 L 588.4 81.0 L 594.0 78.0 L 599.6 74.9 L 605.2 71.9 L 610.8 68.8 L 616.4 65.7 L 622.0 62.5 L 627.6 59.4 L 633.2 56.2 L 638.8 52.9 L 644.4 49.7 L 650.0 46.4" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<path d="M 174.0 246.9 L 622.0 89.1" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<circle cx="370.0" cy="177.9" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="390.0" y="195.9" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">f = 5 at α = 0</text>
+<text x="244.0" y="112.1" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">tangent at α = 0: slope 6 = DF(S, H)</text>
+<text x="370.0" y="337.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">One ordinary derivative in α: d/dα[(1+α)² + (2+α)²] at α = 0 is 2 + 4 = 6</text>
+</svg>
