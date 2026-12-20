@@ -4,7 +4,7 @@ id: f3bd5ae4-458a-4a75-b997-003a7c384c21
 
 # Finite Difference Operators
 
-On a row of equally spaced points, derivatives become differences. This lesson names the operators that do the differencing (shift $E$, forward $\Delta$, backward $\nabla$, central $\delta$, average $\mu$), shows how they relate, builds difference tables, and turns Taylor series into the derivative formulas that finite-difference methods for ODEs and PDEs are made of.
+**Finite difference operators are the symbols (shift $E$, forward $\Delta$, backward $\nabla$, central $\delta$ and average $\mu$) that turn values at equally spaced points into differences, and differences into approximate derivatives.**
 
 ## Before you start
 <!-- bite: 5782c05a-fbb2-4069-973c-42de498b9bb0 -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. find a wrong entry in a table from its pattern in the differences;
 4. derive forward, backward and central formulas for $f'$ and $f''$, with their orders of error.
 
-## Points and notation
+## What the operators work on
 <!-- bite: 78224b3d-3132-487d-9fd3-e635cfdc6799 -->
+
+Calculus works on smooth curves, but measurements arrive as a table of values at equal steps. How do you take the derivative of a table? You subtract neighbours: derivatives become differences.
 
 Take equally spaced points $x_k = x_0 + kh$ with step $h$, and write $f_k = f(x_k)$. Half-steps, $x_{k + 1/2} = x_k + h/2$, are used by the central operators.
 
@@ -43,6 +45,13 @@ The identity operator is written $1$: $1 \cdot f = f$. Powers mean repeats: $E^n
 <!-- bite: 6c02e4d8-c083-40d0-829c-b91baa46d41d -->
 
 ![A row of equally spaced points x − h, x, x + h, x + 2h, with the half points x − h/2 and x + h/2 between them. Arrows show E f(x) = f(x + h) shifting one step, the forward difference reaching ahead to x + h, the backward difference reaching back to x − h, and the central difference spanning the two half points.](../../images/geg412-06-operators.svg)
+
+## Think of it like this
+<!-- bite: 8839cb2d-d7a9-4023-8be8-70d386baf42a -->
+
+Think of a row of storey buildings along a street, equally spaced, with their heights written on a list. $E$ says "go to the next building". $\Delta$ says "how much taller is the next one than this one"; $\nabla$ says "how much taller is this one than the last". $\delta$ compares the points halfway to each neighbour, and $\mu$ averages them. Each operator is an instruction you can repeat or combine, which is why they can be added and multiplied like numbers.
+
+Where it stops matching: the street has buildings only at whole steps, but $\delta$ and $\mu$ use half-steps; in practice they are applied twice, or paired, so that only whole-step values are needed.
 
 ## How they relate
 <!-- bite: 6df525bb-ebf9-44cf-b471-eb7f85066ae4 -->
@@ -154,7 +163,7 @@ $f'(2) \approx (22 - 0)/2 = 11$; exact $10$. The error, 1, is exactly $\tfrac{h^
 ## Common pitfalls
 <!-- bite: 96acfda5-eb8d-4796-8114-c283e7e906f0 -->
 
-1. **Reading $\Delta$ and $\nabla$ the wrong way round.** $\Delta$ looks forward, $\nabla$ looks back. (Some lecture notes use $\nabla$ for the forward difference; say which you mean.)
+1. **Reading $\Delta$ and $\nabla$ the wrong way round.** $\Delta$ looks forward, $\nabla$ looks back. (Some books use $\nabla$ for the forward difference; say which you mean.)
 2. **Forgetting $h$:** $\Delta^n f = a\,n!\,h^n$, not $a\,n!$, when $h \ne 1$.
 3. **Dividing the central difference by $h$** instead of $2h$.
 4. **Taking $h$ too small** for derivatives from computed values: rounding error grows like $\varepsilon/h$.

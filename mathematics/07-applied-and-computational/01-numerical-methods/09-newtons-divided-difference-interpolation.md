@@ -4,7 +4,7 @@ id: 9f574092-142f-4d0d-bf64-9b86011dd2d1
 
 # Newton's Divided-Difference Interpolation
 
-The Lagrange form rebuilds everything when you add a point. Newton's form adds one term instead, and that term doubles as an error estimate. This lesson builds the divided-difference table, specialises it to Newton's forward and backward formulas for equal steps, runs Aitken's algorithm, and turns interpolation round to find $x$ for a given $f$.
+**Newton's divided-difference interpolation builds the same polynomial as Lagrange's, but one term at a time, so adding a data point adds a term instead of starting again.**
 
 ## Before you start
 <!-- bite: ecdfd560-fc57-4e19-9c99-82f4f2024f57 -->
@@ -19,8 +19,10 @@ After this lesson you will be able to:
 4. run Aitken's (Neville's) algorithm as a table;
 5. do inverse interpolation.
 
-## One term at a time
+## What Newton's form is
 <!-- bite: da00dbd3-bec2-4ac9-8a04-23ba75bebfdc -->
+
+Lagrange's form rebuilds every weight when you add a point. Can the polynomial be written so that the old work is kept?
 
 Write the interpolating polynomial in nested form:
 
@@ -38,6 +40,13 @@ The coefficients turn out to be **divided differences**, $a_k = f[x_0, x_1, \dot
 - $f[x_i, \dots, x_{i+k}] = \dfrac{f[x_{i+1}, \dots, x_{i+k}] - f[x_i, \dots, x_{i+k-1}]}{x_{i+k} - x_i}$.
 
 Each entry is "difference of the two entries to its left, divided by the spread of the $x$ values it covers". The nodes need **not** be equally spaced.
+
+## Think of it like this
+<!-- bite: f2c67a11-1faa-41b8-8058-b3d097adc030 -->
+
+Think of building a block wall course by course. Each new course sits on the ones below without disturbing them, and you stop when the wall is high enough. Each Newton term is one course: it keeps the fit at all the old points and adds one more, and how much the newest course changes the answer tells you whether another is worth laying.
+
+Where it stops matching: every course makes a wall taller, but good Newton terms get smaller as you go. If they stop shrinking, more points of the same kind will not help.
 
 ## Worked example 1: a divided-difference table
 <!-- bite: 82f38464-a283-4fcf-b03a-f37da8b7014d -->

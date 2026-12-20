@@ -46,7 +46,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues#The SVD|The SVD]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues#Practical notes|Practical notes]]
 7. **[[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|Finite differences]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Points and notation|Points and notation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#What the operators work on|What the operators work on]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#The six operators|The six operators]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#How they relate|How they relate]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]

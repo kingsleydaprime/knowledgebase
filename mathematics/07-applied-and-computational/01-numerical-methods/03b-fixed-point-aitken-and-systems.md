@@ -4,7 +4,7 @@ id: e69882f8-0696-4689-9ff3-8679eaabcadf
 
 # Fixed-Point Iteration, Aitken's Acceleration and Newton for Systems
 
-Three more root-finding tools, each worked by hand: fixed-point iteration (rewrite the equation as $x = g(x)$ and repeat), Aitken's $\Delta^2$ process (squeeze a much better estimate out of three slow iterates), and Newton–Raphson for two equations in two unknowns.
+**Fixed-point iteration solves $f(x) = 0$ by rewriting it as $x = g(x)$ and feeding each answer back in, $x_{n+1} = g(x_n)$, until the value settles.**
 
 ## Before you start
 <!-- bite: 0721622f-39be-4cc9-b3b2-744aea76c4b9 -->
@@ -18,16 +18,25 @@ After this lesson you will be able to:
 3. apply Aitken's $\Delta^2$ formula to three iterates;
 4. carry out Newton–Raphson steps for a pair of non-linear equations using the Jacobian.
 
-## Fixed-point iteration
+## What fixed-point iteration is
 <!-- bite: 5af7c2f8-f78b-48e2-b61d-289afff21d26 -->
 
-**Idea.** Rearrange $f(x) = 0$ into $x = g(x)$. A root $r$ of $f$ is then a **fixed point** of $g$: $g(r) = r$. Start from $x_0$ and repeat $x_{n+1} = g(x_n)$.
+The methods in 03a attack $f(x) = 0$ directly. Is there a simpler loop, one where each answer is just fed back into a formula?
+
+**Idea.** After the rearrangement, a root $r$ of $f$ is a **fixed point** of $g$, a value that $g$ leaves unchanged: $g(r) = r$. Start from $x_0$ and keep applying $g$.
 
 **Convergence test.** Near the root, $x_{n+1} - r = g(x_n) - g(r) \approx g'(r)(x_n - r)$, so each error is about $g'(r)$ times the one before. The iteration converges if
 
 $$|g'(x)| \le K < 1 \quad \text{on an interval around the root,}$$
 
 and the error then shrinks like $K^n$ (**linear** convergence). Test $|g'|$ **before** iterating: rearrangements of one equation behave very differently. If $g' > 0$ the iterates creep in from one side; if $g' < 0$ they jump from side to side. If $|g'| > 1$ they run away.
+
+## Think of it like this
+<!-- bite: 93a1fbcc-fbf7-46ae-b522-ed7b5ef06f69 -->
+
+Think of pressing the cos button on a calculator (in radians) again and again, starting from any number. The display jumps about at first, then settles at 0.739085 and stays there: that is the fixed point of cos, the number with $\cos x = x$. It settles because cos is gentle there: its slope has size 0.67, less than 1, so each press shrinks the gap. Do the same with a steep function such as $x^3$ from 2 and the display explodes.
+
+Where it stops matching: the calculator presses cost nothing, but by hand each step is work, so you test $|g'| < 1$ before starting rather than finding out after twenty steps.
 
 ## Seeing the convergence test
 <!-- bite: 681f5930-c318-4fd8-a66f-d02982e1671d -->

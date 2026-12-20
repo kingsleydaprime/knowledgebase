@@ -4,7 +4,7 @@ id: ea4a7b22-d31f-416b-a1b9-b12a4563faec
 
 # Euler, Heun and Runge–Kutta 4 by Hand
 
-[[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Ordinary Differential Equations]] explains stiffness, adaptive steps and why libraries use the methods they do. This lesson does the three one-step methods the course examines, by hand, on the same problem so their accuracy can be compared: Euler, Heun (improved Euler) and classical fourth-order Runge–Kutta.
+**Euler, Heun and Runge–Kutta 4 solve $y' = f(t, y)$ step by step: from a known point, estimate the slope, move a short step along it, and repeat.**
 
 ## Before you start
 <!-- bite: a601eca3-11ce-4734-b93d-fa6c84212450 -->
@@ -21,12 +21,21 @@ After this lesson you will be able to:
 
 Most examples use $y' = t - y$, $y(0) = 1$, whose exact solution is $y = t - 1 + 2e^{-t}$.
 
-## Euler's method
+## What Euler's method is
 <!-- bite: dec0eb92-2f30-4c0f-b499-ee4182ad5d1d -->
+
+[[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Ordinary Differential Equations]] explained stiffness and adaptive steps. When a differential equation has no formula for its solution, how do you get numbers out of it? Walk along it one short step at a time. The simplest walk is Euler's.
 
 **Formula.** $y_{n+1} = y_n + h\,f(t_n, y_n)$, $t_{n+1} = t_n + h$: new value = old value + slope × step, with the slope taken at the **start** of the step.
 
 **Where it comes from.** Taylor: $y(t + h) = y + h y' + \tfrac{h^2}{2}y'' + \dots$ Keeping only the first two terms gives Euler. The dropped $\tfrac{h^2}{2}y''$ is the **local truncation error**, $O(h^2)$ per step. Over a fixed interval there are about $1/h$ steps, and the errors carry forward (**propagated error**), so the **global error** is $O(h)$: Euler is a **first-order** method. Rounding error is separate and grows as $h$ shrinks and the number of steps rises.
+
+## Think of it like this
+<!-- bite: 1b3c9424-5208-48c9-9fc8-cb246464598c -->
+
+Think of crossing a dark field with a compass that shows the right direction only where you stand. You read it, walk ten paces that way, and read it again. Short legs keep you near the path; long legs drift off it, because the right direction changes while you walk. Euler reads the compass once per leg, at the start. Heun reads it at both ends and averages. RK4 reads it four times and takes a weighted average.
+
+Where it stops matching: a walker who drifts can look up and correct, but a numerical method cannot see the true path, so every error is carried into the steps after it.
 
 ## Worked example 1: Euler steps
 <!-- bite: 282cdb47-8505-4c6e-a1ff-cd164c505459 -->

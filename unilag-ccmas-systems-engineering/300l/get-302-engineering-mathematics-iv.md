@@ -25,7 +25,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 8. **[[mathematics/06-calculus/10-fourier-and-transforms/09-the-mellin-hankel-and-hilbert-transforms|Mellin, Hankel and Hilbert transforms]]**
 9. **[[mathematics/06-calculus/10-fourier-and-transforms/05-the-convolution-theorem|Convolution integrals]]**
 10. **[[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|The calculus of finite differences and interpolation formulae]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Points and notation|Points and notation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#What the operators work on|What the operators work on]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#The six operators|The six operators]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#How they relate|How they relate]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]

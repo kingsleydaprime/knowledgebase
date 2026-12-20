@@ -4,7 +4,7 @@ id: 6685064f-ca0d-412a-ad55-f2acfd1bae47
 
 # Lagrange Interpolation by Hand
 
-[[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation and Approximation]] explains the ideas, Runge's phenomenon and splines. This lesson is the hand version of the formula examined most: the Lagrange interpolating polynomial, built from weights, with its error term and its weaknesses.
+**Lagrange interpolation builds the one polynomial that passes exactly through a set of data points, as a weighted sum of the data values.**
 
 ## Before you start
 <!-- bite: efbf2c02-d13b-4e73-8607-f6c99f15cc70 -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. bound the interpolation error with the $f^{(n+1)}$ term;
 4. state the method's practical weaknesses, which the Newton forms fix.
 
-## The exact-fit idea
+## What Lagrange interpolation is
 <!-- bite: e1c82924-144e-4d51-b277-fd20b00b18d6 -->
+
+[[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation and Approximation]] explained the ideas, Runge's phenomenon and splines. A table gives $\ln 2$ and $\ln 3$; what is $\ln 2.4$? Fit a curve through the points you have and read the value off it.
 
 Given $n + 1$ points $(x_0, f_0), \dots, (x_n, f_n)$ with distinct $x_k$, there is exactly one polynomial $P_n$ of degree at most $n$ that passes through all of them: $P_n(x_k) = f_k$. That is the **exact-fit** criterion (a least-squares fit, by contrast, only passes near the points).
 
@@ -33,6 +35,13 @@ $P_n(x) = \sum_{k=0}^{n} L_k(x)\,f_k$, with weights $L_k(x) = \prod_{j \ne k} \d
 Each $L_k$ is a polynomial of degree $n$ that equals 1 at $x_k$ and 0 at every other node, which is why $P_n(x_k) = f_k$. At any $x$ the weights **add to 1**: a free check on your arithmetic.
 
 For two points this is ordinary linear interpolation: $P_1(x) = \dfrac{x_1 - x}{x_1 - x_0}f_0 + \dfrac{x - x_0}{x_1 - x_0}f_1$.
+
+## Think of it like this
+<!-- bite: 7c5a783f-ee50-4a56-9311-a591797606b0 -->
+
+Think of the data points as judges scoring a contestant at $x$. Each judge's score is a data value $f_k$, and each judge's vote carries a weight $L_k(x)$. The weights always total 1, like shares of 100%. When $x$ sits exactly on a node, that node's judge gets all the weight and the others get none, so the curve passes through every point.
+
+Where it stops matching: a judge's share can never be negative, but a Lagrange weight can (−0.12 in worked example 1). That is the polynomial bending, and it is why far-off points can pull the answer the wrong way.
 
 ## Worked example 1: linear and quadratic
 <!-- bite: d881bd5b-cc79-4a7a-a322-6be7ae80bd75 -->

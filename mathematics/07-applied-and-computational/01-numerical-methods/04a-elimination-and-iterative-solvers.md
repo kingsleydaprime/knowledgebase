@@ -4,7 +4,7 @@ id: 43b5138b-d7c5-4c2b-a2cc-bf3a29d013fd
 
 # Linear Systems by Hand: Elimination with Pivoting, Jacobi and Gauss–Seidel
 
-[[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] explains why libraries factorise instead of inverting. This lesson does the two things the exam asks by hand: solve a 3 × 3 system with the augmented matrix and partial pivoting, and iterate with Jacobi and Gauss–Seidel, including how to reorder the equations so the iteration converges.
+**Solving a linear system by hand means either eliminating the unknowns column by column (Gaussian elimination) or guessing the answer and improving the guess sweep by sweep (Jacobi and Gauss–Seidel).**
 
 ## Before you start
 <!-- bite: 36f80877-3e05-4548-97af-663d0cc13336 -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. carry out Jacobi and Gauss–Seidel iterations and compare their speed;
 4. test for diagonal dominance and reorder equations to get it.
 
-## Gaussian elimination with partial pivoting
+## What elimination with pivoting is
 <!-- bite: c7728541-d129-4cfa-8a4f-e8992b5fd3ec -->
+
+[[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] explained why libraries factorise instead of inverting. How do you solve a 3 × 3 system yourself, without a matrix inverse? Clear the unknowns out one column at a time.
 
 Write the system as the **augmented matrix** $[A \mid b]$. For each column $k$ in turn:
 
@@ -29,6 +31,13 @@ Write the system as the **augmented matrix** $[A \mid b]$. For each column $k$ i
 The result is upper triangular. **Back-substitute** from the last row up.
 
 **Why pivot?** Dividing by a zero pivot is impossible, and dividing by a small one multiplies every rounding error by a large factor. Choosing the largest pivot keeps every multiplier $|m_{ik}| \le 1$, so errors are not amplified.
+
+## Think of it like this
+<!-- bite: c44a8937-e1ff-44f4-bc17-f507b64800b4 -->
+
+Think of the simultaneous equations from secondary school. You used one equation to remove $x$ from the other two, then one of those to remove $y$, leaving $z$ alone; then you worked back up. Gaussian elimination is exactly that, written as a table of numbers, with one extra habit: always divide by the biggest number available.
+
+Where it stops matching: school questions were built to come out in whole numbers, so dividing by a small number did no harm. With real data every division carries rounding error, and dividing by a small pivot magnifies it, which is why pivoting matters.
 
 ## Worked example 1: a 3 × 3 system with pivoting
 <!-- bite: af0ddde6-1439-4795-8082-21e43a033280 -->

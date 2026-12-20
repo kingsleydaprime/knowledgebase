@@ -230,7 +230,7 @@ From GEG 402 papers 2013/14 to 2018/19 (finals and mid-semester tests) and SSG 4
 ### Partial differential equations → [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|12a]]
 
 1. Classify parabolic, elliptic and hyperbolic equations with an example of each, and define Dirichlet, Neumann and Robin conditions. (2018/19)
-2. $U_t = U_{xx}$, $U = 2x$ for $x \le \tfrac12$ and $2(1 - x)$ after, ends at 0: explicit method with $\delta x = 0.1$, $r = 0.1$, first time step. (SSG 401, GEG 402 notes)
+2. $U_t = U_{xx}$, $U = 2x$ for $x \le \tfrac12$ and $2(1 - x)$ after, ends at 0: explicit method with $\delta x = 0.1$, $r = 0.1$, first time step. (SSG 401, GEG 402)
 3. Convection–diffusion–reaction with $\Delta x = 0.1$, $\Delta t = 0.005$: compute the Courant, diffusion, Peclet and reaction numbers. (2018/19, 2014/15)
 4. Crank–Nicolson for the same rod with $\delta x = 0.1$, written as $AU = b$ and solved by Gaussian elimination. (2017/18, SSG 401)
 

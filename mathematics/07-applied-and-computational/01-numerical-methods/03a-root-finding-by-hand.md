@@ -4,7 +4,7 @@ id: d57e2caf-77ae-411b-99a3-259d1e108ba8
 
 # Root Finding by Hand: Bisection, Regula Falsi, Newton and Secant
 
-[[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Root Finding]] explains the methods and when to use them. This lesson is the hand version: every method run as an iteration table on one equation, so you can compare them step for step, then a "relay" that hands the estimate from a safe method to a fast one, the way the exam asks.
+**Root finding by hand is running bisection, regula falsi, Newton–Raphson and the secant method as iteration tables, one row per step, until the estimate stops changing.**
 
 ## Before you start
 <!-- bite: 2fa7ef92-5661-4522-bf71-1bb14502f3fc -->
@@ -20,14 +20,23 @@ After this lesson you will be able to:
 
 All the worked examples use $f(x) = x^3 + x - 3$, whose root is $r = 1.213412$, so you can watch the methods race.
 
-## Two families of method
+## What the hand methods are
 <!-- bite: b1deb2af-1686-40da-89d2-746bcccc5ec9 -->
+
+[[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Root Finding]] explained the methods and when to use each. How do they behave when you run them yourself, step by step? They fall into two families.
 
 **Bracketing methods** rest on the **Intermediate Value Theorem**: if $f$ is continuous and $f(a)f(b) < 0$, there is at least one simple root in $[a, b]$. Bisection and regula falsi keep a sign change inside the bracket, so they **cannot fail**, but they are slow.
 
 **Open methods** rest on the **Mean Value Theorem**: close to a point, a curve looks like a straight line, so follow a line to the axis. Newton–Raphson and the secant method are fast, but only once you are close; from a bad start they can wander off.
 
 **Check the bracket first.** For $x^3 + x - 3$ on $[1, 2]$: $f(1) = -1$ and $f(2) = 7$, opposite signs, so a root lies inside. $f'(x) = 3x^2 + 1$ is never 0, so it is a simple (first-order) root and the only one.
+
+## Think of it like this
+<!-- bite: fcd3c47e-e548-412c-986d-fb66cc86c34e -->
+
+Think of the game "guess my number between 1 and 1,000", where the only answer you get is "higher" or "lower". If you always guess the middle, you are sure to find it within ten guesses, however the number was chosen. That is bisection: it uses only the sign of $f$, so it is safe but gains one binary digit per guess. A friend who also says "warm, very warm" lets you jump much faster, but if the hints mislead you, you jump the wrong way. That is an open method such as Newton's: it uses the size of $f$ and its slope.
+
+Where it stops matching: the game has an exact answer you eventually say out loud, but a root is usually irrational, so you stop at a tolerance and quote the error.
 
 ## Bisection
 <!-- bite: ea321f47-66f2-4471-86a0-dec4053bdc33 -->
@@ -194,7 +203,7 @@ $f(1) = -1 < 0$ and $f(1.5) = 1.875 > 0$. Midpoints: $1.25$ ($f > 0$, keep $[1, 
 ## Common pitfalls
 <!-- bite: 3bb3610d-5e09-494f-a9cf-dbf42af2e7b9 -->
 
-1. **Not checking the bracket.** If $f(a)$ and $f(b)$ have the same sign, bisection and regula falsi have nothing to work on. Say so, and look for a better interval (the 2025/26 paper printed one with no root in it).
+1. **Not checking the bracket.** If $f(a)$ and $f(b)$ have the same sign, bisection and regula falsi have nothing to work on. Say so, and look for a better interval.
 2. **Mixing up regula falsi and secant.** Same formula; regula falsi keeps the sign change, the secant keeps the two newest points.
 3. **Using degrees.** In $\sin x$ or $\cos x$, $x$ is in radians.
 4. **Stopping on $|f(x)|$ alone** for a very flat or very steep function.

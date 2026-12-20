@@ -4,7 +4,7 @@ id: ad15deda-316b-404b-aba3-83b93b2319ef
 
 # Finite Differences for PDEs by Hand
 
-[[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Partial Differential Equations]] surveys the field. This lesson does what the exam asks by hand: classify a second-order PDE, march the heat equation with the explicit scheme, see the stability limit bite, compute the Courant, diffusion and Peclet numbers for advection–diffusion, and take one Crank–Nicolson step.
+**Finite differences for PDEs replace the derivatives in a partial differential equation with differences on a grid of points in space and time, turning it into arithmetic you can march step by step.**
 
 ## Before you start
 <!-- bite: cdd1a2f2-955d-453a-a847-5dc4fc53c8b8 -->
@@ -19,8 +19,10 @@ After this lesson you will be able to:
 4. compute Courant, diffusion and Peclet numbers and judge a grid with them;
 5. set up and solve one Crank–Nicolson step.
 
-## Classifying second-order PDEs
+## What a PDE's type tells you
 <!-- bite: 07a48821-bb14-4680-818e-071a0913ddc9 -->
+
+[[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Partial Differential Equations]] surveyed the field. Before you choose a grid scheme, what sort of equation is it? A second-order PDE is one of three types, and the type decides how it behaves.
 
 For $a u_{xx} + b u_{xy} + c u_{yy} + (\text{lower-order terms}) = 0$:
 
@@ -47,6 +49,13 @@ A time-marching problem such as $u_t = \alpha u_{xx}$ on $0 \le x \le L$ needs a
 - **Robin (mixed):** a combination, e.g. $u_x = -\beta u$ (heat lost by convection). In a finite-difference scheme, derivative conditions use a central difference and a **fictitious node** outside the domain.
 
 **Non-dimensionalising** ($x' = x/L$, $t' = \alpha t/L^2$, $u' = u/u_0$) turns any such problem into $u_t = u_{xx}$ on $0 \le x \le 1$, which is why textbook examples look so tidy.
+
+## Think of it like this
+<!-- bite: 6f6ebe79-aadb-4ec4-b35d-c6f0b715c32e -->
+
+Think of a row of people on a cold night, each warming the neighbours either side. Every minute, each person's temperature moves part of the way towards the average of the two beside them. That is the explicit scheme: one new value from three old ones. If the minute is too long, people overshoot: the cold one ends up hotter than both neighbours, and the next minute colder, and the row starts to swing. That swing is what happens when $r > \tfrac12$.
+
+Where it stops matching: real heat flows all the time, but the grid updates only at ticks of $k$; that gap is the source of both the error and the stability limit.
 
 ## The explicit scheme (FTCS)
 <!-- bite: a665f578-7e5f-46c9-8341-15d7d51d31fd -->
@@ -127,7 +136,7 @@ A reaction term $-\kappa u$ adds a **reaction number** $\kappa k$, which should 
 | B | 0.02 | 0.04 | 1.0 | 1.0 | 1.0 |
 | C | 0.02 | 0.02 | 0.5 | 0.5 | 1.0 |
 
-A is stable but $Pe > 2$, so use upwind advection. B breaks $r \le \tfrac12$. C passes all three. On grid A, with $u_i^{\text{new}} = u_i - C(u_i - u_{i-1}) + r(u_{i+1} - 2u_i + u_{i-1})$ and the peak $u = 0.6, 1.0, 0.6$ around node 3: $u_3 = 1 - 0.4(0.4) + 0.16(-0.8) = 0.712$, and $u_4 = 0.6 + 0.16 + 0 = 0.76$. The peak drops and moves downstream.
+A is stable but $Pe > 2$, so use upwind advection. B breaks $r \le \tfrac12$. C passes all three. On grid A, with $u_i^{\text{new}} = u_i - C(u_i - u_{i-1}) + r(u_{i+1} - 2u_i + u_{i-1})$ and the profile $u = 0, 0.2, 0.6, 1.0, 0.6, 0.2, 0$ at nodes 0 to 6: $u_3 = 1 - 0.4(1.0 - 0.6) + 0.16(0.6 - 2 + 0.6) = 1 - 0.16 - 0.128 = 0.712$, and $u_4 = 0.6 - 0.4(0.6 - 1.0) + 0.16(0.2 - 1.2 + 1.0) = 0.6 + 0.16 + 0 = 0.76$. The peak drops and moves downstream.
 
 ## Seeing worked example 4
 <!-- bite: 3848b58c-1b35-4992-ac50-27bdd99b606f -->
