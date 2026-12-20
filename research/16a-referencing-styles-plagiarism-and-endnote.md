@@ -4,7 +4,7 @@ id: 56f12891-71ee-4bbc-90d0-54a2828c0ecf
 
 # Referencing Styles, Plagiarism and EndNote
 
-[[research/16-citations-referencing-and-tools|Citations, Referencing and Tools]] taught when and how to cite, and how to run Zotero with BibTeX. This lesson adds what the GEG 411 exam asks about referencing: the two components, why referencing matters, which style each discipline uses, explaining and spotting plagiarism, and importing references into EndNote.
+[[research/16-citations-referencing-and-tools|Citations, Referencing and Tools]] taught when and how to cite, and how to run Zotero with BibTeX. But which style do you use, and what exactly counts as plagiarism? Each discipline has its own referencing style, and every style has the same two parts: a citation in the text and an entry in the reference list.
 
 ## Before you start
 <!-- bite: afe2bff0-be72-48d2-b794-6048bbaf0374 -->

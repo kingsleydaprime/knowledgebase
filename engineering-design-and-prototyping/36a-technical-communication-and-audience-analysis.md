@@ -4,7 +4,7 @@ id: d658edf3-ae96-45cc-947e-a5dcaa1b380d
 
 # Technical Communication and Audience Analysis
 
-[[engineering-design-and-prototyping/36-technical-communication|Technical Communication]] showed how a design report and a design review work. This lesson adds the definitions and lists the GEG 411 exam asks for: what technical communication is, its characteristics, the skills it needs, why it matters, the types of technical document, its ethics, and the audience analysis that every document starts from.
+[[engineering-design-and-prototyping/36-technical-communication|Technical Communication]] showed how a design report and a design review work. But who is the document for? Technical communication is getting technical information to a particular reader so they can understand it and act on it, and every document starts from knowing that reader.
 
 ## Before you start
 <!-- bite: a9bf9ee1-d08b-4b94-824c-62ca98994938 -->

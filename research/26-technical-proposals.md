@@ -4,7 +4,7 @@ id: 9eb2b899-8f66-46a9-a110-e863dd95b9b8
 
 # Technical Proposals
 
-A report says what was done and found. A **proposal** asks for permission, money or a contract to do something that has not been done yet, so it must persuade as well as inform. This lesson covers how a proposal differs from a report, the questions to answer before writing, the standard sections, and the persuasive techniques that win approval, using the kind of systems-engineering case set as the GEG 411 term paper.
+A report says what was done and found. What if the work has not been done yet? A **proposal** asks for permission, money or a contract to do something new, so it must persuade as well as inform.
 
 ## Before you start
 <!-- bite: 445cab8a-ef39-45f8-9029-dc177ef016b9 -->

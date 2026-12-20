@@ -4,7 +4,7 @@ id: afc8ebb2-3be5-41c2-8e2a-0e022056759b
 
 # Types and Goals of Communication
 
-Every email, report and talk goes through the same process: someone turns an idea into a message, sends it through a channel, and someone else decodes it and responds. Knowing the parts of that process tells you where a message can fail. This lesson covers the communication process (a GEG 411 exam question), the kinds of communication, what each is for, and how to choose a channel.
+Why do messages go wrong? Every email, report and talk goes through the same process: someone turns an idea into a message, sends it through a channel, and someone else decodes it and responds. Each part of that process is a place where the message can fail.
 
 ## Before you start
 <!-- bite: 74b7dd3e-7a28-4394-89bf-c199378fb0d3 -->

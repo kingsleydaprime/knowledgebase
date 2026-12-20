@@ -4,7 +4,7 @@ id: 9d223a4f-486d-4a48-914e-18e90a55f506
 
 # Crisis and Public Communication
 
-When something goes wrong in public (an outage, a recall, a fire), what an organisation says in the first hours decides how much trust it keeps. This lesson covers the principles of crisis communication, ranking stakeholders, correcting misinformation, writing a press release, the ethics of a recall, and improving a weak public statement: the scenario questions GEG 411 has set every year since 2023/24.
+What should an organisation say when something goes wrong in public? In an outage, a recall or a fire, what it says in the first hours decides how much trust it keeps, so crisis communication is planned before the crisis comes.
 
 ## Before you start
 <!-- bite: 4535dd26-ed1a-49f8-9218-a65e1bfaadca -->

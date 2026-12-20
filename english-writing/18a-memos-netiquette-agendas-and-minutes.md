@@ -4,7 +4,7 @@ id: 7d6704c0-9fdc-4a3c-8aac-5db384dc75e2
 
 # Memos, Netiquette, Agendas and Minutes
 
-[[english-writing/18-emails-and-formal-letters|Emails and Formal Letters]] covered writing to people outside your organisation or above you. Inside a workplace, most writing is shorter and more routine: memos to staff, emails to colleagues, the agenda before a meeting and the minutes after it. This lesson covers those, plus the tone and etiquette that keep them professional.
+[[english-writing/18-emails-and-formal-letters|Emails and Formal Letters]] covered writing to people outside your organisation or above you. What about writing inside it? Most workplace writing is shorter and more routine: memos to staff, emails to colleagues, the agenda before a meeting and the minutes after it, each with its own tone and etiquette.
 
 ## Before you start
 <!-- bite: ac82237d-e70a-43f0-aec1-4045ef680efa -->

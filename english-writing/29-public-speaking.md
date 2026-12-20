@@ -4,7 +4,7 @@ id: 70571ec6-8ca4-4506-a5ac-1189a32a8bd0
 
 # Public Speaking
 
-Engineers present all the time: a design review, a project defence, a proposal to management, a safety briefing. A talk is not a report read aloud. This lesson covers preparing a talk for its audience, structuring it, designing slides, delivering it (including what your body says), and handling questions.
+What changes when the reader becomes a listener? Engineers present all the time: a design review, a project defence, a proposal to management, a safety briefing. A talk is not a report read aloud: the audience hears it once, at your pace, and watches you while you speak.
 
 ## Before you start
 <!-- bite: f1789b9c-fd55-4a16-9d5a-e379a8f9282e -->

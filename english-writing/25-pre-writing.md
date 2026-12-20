@@ -4,7 +4,7 @@ id: c7bfa989-9c06-48d3-9304-6ec26abf704d
 
 # Pre-Writing and the Writing Process
 
-Good documents are rarely written in one go. They are planned, drafted, revised, edited and proofread, in that order. This lesson covers the planning that comes before the first sentence (brainstorming and outlining) and the five steps of the writing process that GEG 411 asks you to describe.
+Where does a good document start? Rarely with the first sentence. Good documents are planned, drafted, revised, edited and proofread, in that order, and the planning (brainstorming and outlining) comes before any writing at all.
 
 ## Before you start
 <!-- bite: 9098daf9-4a6c-46ff-9f6c-233a3e7cb7d3 -->
