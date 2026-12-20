@@ -82,11 +82,10 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/05-pmbok-2#Worked example 1: sorting fence decisions|Worked examples]] (3): start at the first and work through all 3
    - [[planning-and-scheduling/05-pmbok-2#Methodologies and certifications|Methodologies and certifications]]
    - [[planning-and-scheduling/05-pmbok-2#Limits: ten boxes, one project|Limits: ten boxes, one project]]
-6. **[[planning-and-scheduling/07-rolling-wave-planning-and-reserves|Risk management]]**
+6. **[[systems-engineering/11-risk-and-failure-analysis|Risk management]]**
    - [[planning-and-scheduling/07-rolling-wave-planning-and-reserves#What reserves are|What reserves are]] *(asked in past papers)*
    - [[planning-and-scheduling/07-rolling-wave-planning-and-reserves#The three differences|The three differences]] *(asked in past papers)*
    - [[planning-and-scheduling/07-rolling-wave-planning-and-reserves#Worked example 1: the estate, planned in waves|Worked examples]] (6): start at the first and work through all 6
-   - [[planning-and-scheduling/07-rolling-wave-planning-and-reserves#Limits: honest vagueness has its own risks|Limits: honest vagueness has its own risks]]
 7. **[[planning-and-scheduling/19-pert-1|Project time estimation]]**
    - [[planning-and-scheduling/19-pert-1#The three estimates|PERT: the three-point estimate]] *(asked in past papers)*
    - [[planning-and-scheduling/19-pert-1#The beta distribution|The beta distribution]]

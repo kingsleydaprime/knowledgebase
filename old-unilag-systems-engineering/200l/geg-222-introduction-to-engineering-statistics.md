@@ -68,6 +68,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 18. **[[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis|Linear regression]]**
 19. **[[languages/12-r/01-introduction-to-r|Lab: introduction to R]]**
    - [[languages/12-r/01-introduction-to-r#What introduction to R is|What introduction to R is]]
+   - [[languages/12-r/01-introduction-to-r#The key ideas, before you start|The key ideas, before you start]]
    - [[languages/12-r/01-introduction-to-r#Where we stopped|Where we stopped]]
    - [[languages/12-r/01-introduction-to-r#Step 1: installing R and RStudio — and writing down what landed|Step 1: installing R and RStudio — and writing down what landed]]
    - [[languages/12-r/01-introduction-to-r#Step 1: installing: checking and recording the version|Step 1: installing: checking and recording the version]]

@@ -17,12 +17,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[reliability-engineering/01-what-reliability-engineering-is|Reliability over the system life cycle]]**
 2. **[[reliability-engineering/05-life-distribution-measurements|Failure, the failure rate and the bath-tub curve]]**
-3. **[[systems-simulation/28-input-analysis-2|Reliability distributions: exponential, normal, lognormal, Weibull and gamma]]**
-   - [[systems-simulation/28-input-analysis-2#What choosing a distribution means|What choosing a distribution means]]
-   - [[systems-simulation/28-input-analysis-2#The five questions|The five questions]]
-   - [[systems-simulation/28-input-analysis-2#Discrete distributions|Discrete distributions]]
-   - [[systems-simulation/28-input-analysis-2#Continuous distributions|Continuous distributions]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 1: fifteen arrivals an hour, counted two ways|Worked examples]] (7): start at the first and work through all 7
+3. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Reliability distributions: exponential, normal, lognormal, Weibull and gamma]]**
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#1. Why this exists|1. Why this exists]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#2. Terminology|2. Terminology]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#3. Expectation and variance|3. Expectation and variance]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#4. The distributions worth knowing|4. The distributions worth knowing]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#5. Poisson as a limit of binomial|5. Poisson as a limit of binomial]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#Worked example — runnable|Worked example — runnable]]
 4. **[[reliability-engineering/06-non-maintained-systems|Redundancy and reliability models]]**
 5. **[[reliability-engineering/07-maintained-systems|Maintainability and availability]]**
 6. **[[reliability-engineering/08-maintenance-management|Maintenance and its types]]**

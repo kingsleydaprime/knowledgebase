@@ -15,16 +15,9 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[artificial-intelligence/01-foundations/06-history-of-ai-2|Expert systems]]**
+1. **[[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems|Expert systems]]**
    - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The 1980s boom|The 1980s expert system boom]]
    - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The wall: why expert systems failed|Why expert systems failed]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#Neural nets come back|Neural nets come back]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The 1990s: learning from data|The 1990s: learning from data]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#1997: Deep Blue, a win for search|1997: Deep Blue, a win for search]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#2012: deep learning takes over|2012: deep learning takes over]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#2016 to today: search and learning together|2016 to today: search and learning together]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The pattern: each era fixed the last one's wall|The pattern: each era fixed the last one's wall]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The course's four periods|The course's four periods]]
 2. **[[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge|Representing knowledge]]**
    - [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge#What representing knowledge is|What representing knowledge is]]
    - [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge#Four ways to write knowledge down|Four ways to write knowledge down]]

@@ -873,7 +873,7 @@ COURSES = [
   C(500, 1, "LAG-SSG 551", "Systems Reliability and Maintainability", "2", "C", topics=[
     ("Reliability over the system life cycle", ["reliability-engineering/01-what-reliability-engineering-is"]),
     ("Failure, the failure rate and the bath-tub curve", ["reliability-engineering/05-life-distribution-measurements"]),
-    ("Reliability distributions: exponential, normal, lognormal, Weibull and gamma", ["systems-simulation/28-input-analysis-2"]),
+    ("Reliability distributions: exponential, normal, lognormal, Weibull and gamma", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions", "mathematics/05-probability-statistics/04-random-variables-and-distributions/03-the-gamma-distribution", "reliability-engineering/05-life-distribution-measurements"]),
     ("Redundancy and reliability models", ["reliability-engineering/06-non-maintained-systems"]),
     ("Maintainability and availability", ["reliability-engineering/07-maintained-systems"]),
     ("Maintenance and its types", ["reliability-engineering/08-maintenance-management"]),

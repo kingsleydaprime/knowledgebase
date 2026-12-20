@@ -41,18 +41,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/01-foundations/01-what-ai-is#Two ways to build intelligence|Two ways to build intelligence]]
    - [[artificial-intelligence/01-foundations/01-what-ai-is#AI, machine learning and deep learning|AI, machine learning and deep learning]]
    - [[artificial-intelligence/01-foundations/01-what-ai-is#The areas of AI|The areas of AI]]
-4. **[[artificial-intelligence/01-foundations/06-history-of-ai-2|Expert systems]]**
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#What this lesson covers|What this lesson covers]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The way out of the first winter: knowledge|The way out of the first winter: knowledge]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The 1980s boom|The 1980s boom]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The wall: why expert systems failed|The wall: why expert systems failed]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#Neural nets come back|Neural nets come back]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The 1990s: learning from data|The 1990s: learning from data]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#1997: Deep Blue, a win for search|1997: Deep Blue, a win for search]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#2012: deep learning takes over|2012: deep learning takes over]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#2016 to today: search and learning together|2016 to today: search and learning together]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The pattern: each era fixed the last one's wall|The pattern: each era fixed the last one's wall]]
-   - [[artificial-intelligence/01-foundations/06-history-of-ai-2#The course's four periods|The course's four periods]]
+4. **[[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems|Expert systems]]**
+   - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#What an expert system is|What an expert system is]]
+   - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#The three parts|The three parts]]
+   - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#Eliciting knowledge into rules|Eliciting knowledge into rules]]
+   - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#Worked example 1: the knowledge base|Worked examples]] (4): start at the first and work through all 4
+   - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#The plant doctor in Python|The plant doctor in Python]]
+   - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#The plant doctor in Python: what it prints|The plant doctor in Python: what it prints]]
 5. **[[artificial-intelligence/02-uninformed-search/01-what-search-is|Conventional search techniques]]**
    - [[artificial-intelligence/02-uninformed-search/01-what-search-is#What search is|What search is]]
    - [[artificial-intelligence/02-uninformed-search/01-what-search-is#Formulation versus search|Formulation versus search]]

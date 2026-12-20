@@ -41,7 +41,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/11-other-architectures/04-self-organising-systems-1#Why AI cares about self-organisation|Why AI cares about self-organisation]]
    - [[machine-learning/11-other-architectures/04-self-organising-systems-1#How it works: the three components|How it works: the three components]]
 7. **[[machine-learning/11-other-architectures/05-self-organising-systems-2|Neural networks for clustering]]**
-   - [[machine-learning/11-other-architectures/05-self-organising-systems-2#What this part covers|What this part covers]]
+   - [[machine-learning/11-other-architectures/05-self-organising-systems-2#What a self-organising map is|What a self-organising map is]]
    - [[machine-learning/11-other-architectures/05-self-organising-systems-2#The self-organising map, in words|The self-organising map, in words]]
    - [[machine-learning/11-other-architectures/05-self-organising-systems-2#Worked example 1: a SOM step, finding the winner|Worked examples]] (4): start at the first and work through all 4
 8. **[[machine-learning/11-other-architectures/06-self-organising-systems-3|Swarm intelligence algorithms]]**

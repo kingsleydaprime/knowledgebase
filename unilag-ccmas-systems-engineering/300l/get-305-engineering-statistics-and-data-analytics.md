@@ -60,6 +60,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[data-engineering/01-what-data-engineering-is#Key insight|Key insight]]
 8. **[[languages/12-r/01-introduction-to-r|The R language: R as a calculator, vectors, matrices, factors and data frames]]**
    - [[languages/12-r/01-introduction-to-r#What introduction to R is|What introduction to R is]]
+   - [[languages/12-r/01-introduction-to-r#The key ideas, before you start|The key ideas, before you start]]
    - [[languages/12-r/01-introduction-to-r#Where we stopped|Where we stopped]]
    - [[languages/12-r/01-introduction-to-r#Step 1: installing R and RStudio — and writing down what landed|Step 1: installing R and RStudio — and writing down what landed]]
    - [[languages/12-r/01-introduction-to-r#Step 1: installing: checking and recording the version|Step 1: installing: checking and recording the version]]
