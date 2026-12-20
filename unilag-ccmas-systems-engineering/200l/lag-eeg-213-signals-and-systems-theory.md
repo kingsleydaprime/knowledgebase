@@ -44,6 +44,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[digital-signal-processing/03-the-frequency-domain#Key insight|Key insight]]
 5. **[[mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform|The Laplace transform]]**
 6. **[[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|Random processes]]**
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Counting processes|Counting processes]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#The Poisson process|The Poisson process]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Three equivalent descriptions|Three equivalent descriptions]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Worked example 1: injuries in a week (2021/22 and 2023/24)|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#When the events happen: the gamma waiting time|When the events happen: the gamma waiting time]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Worked example 4: waiting for the 10th event|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Two variations|Two variations]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Your turn: calls to a help line|Your turn: calls to a help line]]
 7. **[[signals-and-systems/20-sampling|Sampled signals and systems]]**
    - [[digital-signal-processing/02-sampling-and-aliasing#Sampling|Sampling]]
    - [[digital-signal-processing/02-sampling-and-aliasing#The Nyquist–Shannon sampling theorem|The Nyquist–Shannon sampling theorem]]

@@ -16,6 +16,16 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[bio-inspired-computing/01-what-bio-inspired-computing-is|Systemic concepts: emergence and self-organisation]]**
+   - [[bio-inspired-computing/01-what-bio-inspired-computing-is#What bio-inspired computing is|What bio-inspired computing is]]
+   - [[bio-inspired-computing/01-what-bio-inspired-computing-is#Emergence|Emergence]]
+   - [[bio-inspired-computing/01-what-bio-inspired-computing-is#Cooperation|Cooperation]]
+   - [[bio-inspired-computing/01-what-bio-inspired-computing-is#Hamilton's rule|Hamilton's rule]]
+   - [[bio-inspired-computing/01-what-bio-inspired-computing-is#Worked example 1: help a sibling or a cousin?|Worked example 1: help a sibling or a cousin?]]
+   - [[bio-inspired-computing/01-what-bio-inspired-computing-is#Symbiosis|Symbiosis]]
+   - [[bio-inspired-computing/01-what-bio-inspired-computing-is#Self-organisation|Self-organisation]]
+   - [[bio-inspired-computing/01-what-bio-inspired-computing-is#Adaptation and fitness|Adaptation and fitness]]
+   - [[bio-inspired-computing/01-what-bio-inspired-computing-is#Worked example 2: relative fitness and one generation|Worked example 2: relative fitness and one generation]]
+   - [[bio-inspired-computing/01-what-bio-inspired-computing-is#Your turn: a half-sibling|Your turn: a half-sibling]]
 2. **[[bio-inspired-computing/02-embodiment|Embodiment]]**
 3. **[[machine-learning/11-other-architectures/04-self-organising-systems-1|Cooperative phenomena in nature]]**
    - [[machine-learning/11-other-architectures/04-self-organising-systems-1#What a self-organising system is|What a self-organising system is]]
@@ -35,6 +45,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms#How good are genetic algorithms?|How good are genetic algorithms?]]
    - [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms#Choosing a heuristic or local method|Choosing a heuristic or local method]]
 5. **[[bio-inspired-computing/07-particle-swarm-optimisation|Swarm intelligence and particle swarm optimisation]]**
+   - [[bio-inspired-computing/07-particle-swarm-optimisation#What swarm intelligence is|What swarm intelligence is]]
+   - [[bio-inspired-computing/07-particle-swarm-optimisation#The two update equations|The two update equations]]
+   - [[bio-inspired-computing/07-particle-swarm-optimisation#The algorithm|The algorithm]]
+   - [[bio-inspired-computing/07-particle-swarm-optimisation#Worked example 1: one particle moves|Worked examples]] (4): start at the first and work through all 4
+   - [[bio-inspired-computing/07-particle-swarm-optimisation#Your turn: one velocity update|Your turn: one velocity update]]
+   - [[bio-inspired-computing/07-particle-swarm-optimisation#Choosing the parameters|Choosing the parameters]]
 6. **[[machine-learning/11-other-architectures/06-self-organising-systems-3|Ant colony optimisation]]**
    - [[machine-learning/11-other-architectures/06-self-organising-systems-3#What swarm intelligence is|What swarm intelligence is]]
    - [[machine-learning/11-other-architectures/06-self-organising-systems-3#Swarm intelligence|Swarm intelligence]]
@@ -43,7 +59,21 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/11-other-architectures/06-self-organising-systems-3#Advantages and challenges|Advantages and challenges]]
    - [[machine-learning/11-other-architectures/06-self-organising-systems-3#Where it is going|Where it is going]]
 7. **[[bio-inspired-computing/08-teaching-learning-based-optimisation|Teaching-learning-based optimisation (TLBO)]]**
+   - [[bio-inspired-computing/08-teaching-learning-based-optimisation#What TLBO is|What TLBO is]]
+   - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The key terms|The key terms]]
+   - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The two update rules|The two update rules]]
+   - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The running example|Worked examples]] (5): start at the first and work through all 5
+   - [[bio-inspired-computing/08-teaching-learning-based-optimisation#Your turn: a teacher-phase step|Your turn: a teacher-phase step]]
 8. **[[bio-inspired-computing/03-biological-neural-networks|Biological neural networks]]**
+   - [[bio-inspired-computing/03-biological-neural-networks#The biological neuron|The biological neuron]]
+   - [[bio-inspired-computing/03-biological-neural-networks#The artificial neuron|The artificial neuron]]
+   - [[bio-inspired-computing/03-biological-neural-networks#Activation functions|Activation functions]]
+   - [[bio-inspired-computing/03-biological-neural-networks#Worked example 1: a neuron that computes AND|Worked examples]] (2): start at the first and work through all 2
+   - [[bio-inspired-computing/03-biological-neural-networks#Why the bias matters|Why the bias matters]]
+   - [[bio-inspired-computing/03-biological-neural-networks#Networks: feedforward and feedback|Networks: feedforward and feedback]]
+   - [[bio-inspired-computing/03-biological-neural-networks#How networks learn|How networks learn]]
+   - [[bio-inspired-computing/03-biological-neural-networks#Worked example 3: Hebb's rule|Worked example 3: Hebb's rule]]
+   - [[bio-inspired-computing/03-biological-neural-networks#Your turn: design a neuron|Your turn: design a neuron]]
 9. **[[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Artificial neural networks]]**
    - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#What a neural network is|What a neural network is]]
    - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#The perceptron — one neuron|The perceptron — one neuron]]

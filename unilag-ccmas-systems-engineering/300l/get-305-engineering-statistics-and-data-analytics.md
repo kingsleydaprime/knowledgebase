@@ -51,6 +51,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#5. Hypothesis testing|5. Hypothesis testing]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#Worked example — runnable|Worked example — runnable]]
 6. **[[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis|Regression and correlation]]**
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Least squares|Least squares]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 1: fitting the line|Worked example 1: fitting the line]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#The error measures|The error measures]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 2: how good is the fit?|Worked example 2: how good is the fit?]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Testing the slope|Testing the slope]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 3: is the slope real?|Worked example 3: is the slope real?]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Your turn: a small fit|Your turn: a small fit]]
 7. **[[data-engineering/01-what-data-engineering-is|Big data analytics and cloud computing]]**
    - [[data-engineering/01-what-data-engineering-is#The one distinction: operational vs analytical|The one distinction: operational vs analytical]]
    - [[data-engineering/01-what-data-engineering-is#The shape of a data pipeline|The shape of a data pipeline]]

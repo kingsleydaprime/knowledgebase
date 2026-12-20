@@ -48,7 +48,25 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation#Multidimensional|Multidimensional]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation#Practical notes|Practical notes]]
 5. **[[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|Newton's divided difference interpolation]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation#One term at a time|One term at a time]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation#Divided differences|Divided differences]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation#Worked example 1: a divided-difference table|Worked example 1: a divided-difference table]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation#The next term estimates the error|The next term estimates the error]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation#Equal steps: Newton's forward and backward formulas|Equal steps: Newton's forward and backward formulas]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation#Worked examples 2 and 3: forward and backward|Worked examples 2 and 3: forward and backward]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation#Aitken's algorithm|Aitken's algorithm]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation#Worked example 4: an Aitken table|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation#Your turn: one more forward estimate|Your turn: one more forward estimate]]
 6. **[[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|Finite difference approximations and numerical differentiation]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Points and notation|Points and notation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#The six operators|The six operators]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#How they relate|How they relate]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Difference tables|Difference tables]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]
 7. **[[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules|Numerical integration: Newton-Cotes formulas and Gaussian quadrature]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Why|Why]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Newton–Cotes rules|Newton–Cotes rules]]

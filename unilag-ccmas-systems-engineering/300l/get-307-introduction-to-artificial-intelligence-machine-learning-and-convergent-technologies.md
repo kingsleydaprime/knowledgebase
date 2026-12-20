@@ -154,6 +154,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[cybersecurity/01-fundamentals/01-what-is-cybersecurity#Worked example — rank Mama Put's risks|Worked examples]] (2): start at the first and work through all 2
 15. **[[emerging-concepts-and-technologies/05-intelligent-web-technologies|Intelligent web technologies]]**
 16. **[[emerging-concepts-and-technologies/06-convergent-technologies|Convergent technologies and their engineering applications]]**
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Integration and convergence|Integration and convergence]]
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Cyber-physical systems and digital twins|Cyber-physical systems and digital twins]]
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Additive manufacturing|Additive manufacturing]]
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Recycling PET bottles into filament|Recycling PET bottles into filament]]
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Prospects and challenges of PET filament|Prospects and challenges of PET filament]]
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Risks of poor integration|Risks of poor integration]]
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Future trends|Future trends]]
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Opportunities for Nigeria|Opportunities for Nigeria]]
 
 ## About this page
 

@@ -29,6 +29,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/02-production-planning-and-control#Worked example: a memo on missed deadlines|Worked examples]] (2): start at the first and work through all 2
    - [[production-planning-and-inventory-control/02-production-planning-and-control#Measuring how well PPC works|Measuring how well PPC works]]
 4. **[[statistical-quality-control/01-what-statistical-quality-control-is|Total quality management]]**
+   - [[statistical-quality-control/01-what-statistical-quality-control-is#What quality means|What quality means]]
+   - [[statistical-quality-control/01-what-statistical-quality-control-is#Three meanings of quality|Three meanings of quality]]
+   - [[statistical-quality-control/01-what-statistical-quality-control-is#Garvin's eight dimensions of quality|Garvin's eight dimensions of quality]]
+   - [[statistical-quality-control/01-what-statistical-quality-control-is#What SQC is|What SQC is]]
+   - [[statistical-quality-control/01-what-statistical-quality-control-is#Objectives and advantages of SQC|Objectives and advantages of SQC]]
+   - [[statistical-quality-control/01-what-statistical-quality-control-is#Specification limits and control limits|Specification limits and control limits]]
+   - [[statistical-quality-control/01-what-statistical-quality-control-is#A short history|A short history]]
 5. **[[logistics-and-supply-chains/02-logistics-in-the-economy-and-the-organisation|Logistics and supply chain management]]**
 6. **[[human-factors-and-ergonomics/01-what-ergonomics-is|Human factors and ergonomics]]**
 7. **[[planning-and-scheduling/01-what-a-project-is|Project management]]**
