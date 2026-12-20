@@ -51,7 +51,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#5. Hypothesis testing|5. Hypothesis testing]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#Worked example — runnable|Worked example — runnable]]
 6. **[[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis|Regression and correlation]]**
-   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Least squares|Least squares]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#What least squares does|What least squares does]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 1: fitting the line|Worked example 1: fitting the line]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#The error measures|The error measures]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 2: how good is the fit?|Worked example 2: how good is the fit?]]

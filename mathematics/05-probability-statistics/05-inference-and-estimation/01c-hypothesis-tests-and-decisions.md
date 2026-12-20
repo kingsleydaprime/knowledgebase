@@ -4,7 +4,7 @@ id: a2a474dc-c776-49ff-803d-4a27e4e4c819
 
 # Hypothesis Tests and Decisions
 
-[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Inference and Estimation]] introduces hypothesis tests and $p$-values. This lesson works them by hand the way GEG 413 teaches them, as **decision theory**: split the possible observations into an acceptance and a rejection region, compute the two error probabilities, and choose the split by a rule (maximum likelihood, MAP, Neyman–Pearson or Bayes).
+**A hypothesis test splits the possible observations into an acceptance region and a rejection region, and chooses the split by weighing the probabilities of the two kinds of error.**
 
 ## Before you start
 <!-- bite: e943325d-5b53-4867-b7eb-0613a044ce44 -->
@@ -19,10 +19,15 @@ After this lesson you will be able to:
 4. apply the maximum-likelihood and MAP tests, and state the Bayes and minimax tests;
 5. test a claim from a binomial or Poisson count.
 
-## Hypotheses, regions and errors
+## What a hypothesis test decides
 <!-- bite: cc503101-b1c7-44b9-abdc-2fb556a58f15 -->
 
+[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Inference and Estimation]] introduced hypothesis tests and $p$-values. Here they are treated as decisions. Before seeing the data, how do you decide which results will make you reject a claim?
+
 A **statistical hypothesis** is a statement about the distribution of the data. $H_0$ (the null) is tested against $H_1$ (the alternative). A hypothesis is **simple** if it fixes every parameter ($p = 0.05$) and **composite** otherwise ($p < 0.05$).
+
+## The two kinds of error
+<!-- bite: 15eb5de2-6468-4174-a474-3510c462c7be -->
 
 A test splits the possible observations into $R_0$ (accept $H_0$) and $R_1$ (the **critical region**: reject $H_0$). Four outcomes:
 
@@ -32,6 +37,13 @@ A test splits the possible observations into $R_0$ (accept $H_0$) and $R_1$ (the
 | $H_1$ true | **Type II error**, probability $\beta$ | correct; $1 - \beta$ is the **power** |
 
 For a fixed sample size, shrinking one error grows the other. Only more data reduces both.
+
+## Think of it like this
+<!-- bite: 6743647b-108e-43fb-b609-0e23bd08dbb9 -->
+
+Think of a court trial. The accused is presumed innocent: that is $H_0$. Convicting an innocent person is a Type I error; freeing a guilty one is a Type II error. Demanding more proof before convicting makes the first error rarer and the second more common; only more evidence overall, a bigger sample, reduces both.
+
+Where it stops matching: a court never learns the truth for certain, but in a designed test you can calculate both error probabilities before collecting any data.
 
 ## Worked example 1: the size of a test
 <!-- bite: b1b66505-205d-41da-81fe-6e18512b80af -->
@@ -156,12 +168,12 @@ $P(X \ge 15 \mid p = 0.5) = \sum_{k=15}^{20}\binom{20}{k}/2^{20} = 0.0207 < 0.05
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="ac7843ea-a34c-4a5c-8853-c4f9145b7cc1" answer="0.1587" sigfigs="4" -->
-   In worked example 3, what is $\alpha$?
+1. <!-- q: exact id="ac7843ea-a34c-4a5c-8853-c4f9145b7cc1" answer="0.0228" sigfigs="3" -->
+   $H_0$: $\mu = 100$ against $H_1$: $\mu = 104$. The sample mean has standard deviation 1.5, and $H_0$ is rejected when $\bar x > 103$. What is $\alpha$?
 
    <details><summary>Answer</summary>
 
-   $1 - \Phi\big((52 - 50)/2\big) = 1 - \Phi(1) = 0.1587$.
+   $1 - \Phi\big((103 - 100)/1.5\big) = 1 - \Phi(2) = 0.0228$.
 
    </details>
 
@@ -179,12 +191,12 @@ Try each one before you open the answer.
 
    </details>
 
-3. <!-- q: exact id="84878276-bed2-4b1f-9b17-220fea87438f" answer="1.193" sigfigs="4" -->
-   In worked example 5, what is the MAP threshold on $x$ when $P(H_0) = 2/3$?
+3. <!-- q: exact id="84878276-bed2-4b1f-9b17-220fea87438f" answer="1.599" sigfigs="4" -->
+   A received signal $x$ is $N(0, 1)$ under $H_0$ and $N(1, 1)$ under $H_1$, so the likelihood ratio is $e^{x - 1/2}$. With $P(H_0) = 3/4$, the MAP rule decides $H_1$ when the ratio exceeds $P(H_0)/P(H_1)$. What is the threshold on $x$?
 
    <details><summary>Answer</summary>
 
-   $e^{x - 1/2} > 2 \iff x > 0.5 + \ln 2 = 1.193$.
+   $e^{x - 1/2} > 3 \iff x > 0.5 + \ln 3 = 1.599$.
 
    </details>
 

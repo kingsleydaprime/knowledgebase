@@ -55,7 +55,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 13. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Expectation and other moments]]**
    - Taught together with Random variables and expectations above: the same parts
 14. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and correlation]]**
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Joint, marginal and conditional distributions|Joint, marginal and conditional distributions]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#What a joint distribution is|What a joint distribution is]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 1: sum and difference of two dice|Worked examples]] (3): start at the first and work through all 3
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Covariance and correlation|Covariance and correlation]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 4: red die and total|Worked examples]] (2): start at the first and work through all 2
@@ -71,7 +71,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 17. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Estimating variance and correlation]]**
    - Taught together with The De Moivre–Laplace limit theorem: [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|read the same lesson]]
 18. **[[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis|Linear regression]]**
-   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Least squares|Least squares]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#What least squares does|What least squares does]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 1: fitting the line|Worked example 1: fitting the line]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#The error measures|The error measures]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 2: how good is the fit?|Worked example 2: how good is the fit?]]

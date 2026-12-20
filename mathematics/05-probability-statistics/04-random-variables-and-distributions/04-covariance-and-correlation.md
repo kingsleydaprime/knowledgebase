@@ -4,7 +4,7 @@ id: 55b2bdcc-53c9-4cec-822d-523b3fdb43f1
 
 # Covariance and Correlation
 
-Most engineering questions involve two random quantities at once: load and strength, input and noise, two funds in one portfolio. This lesson describes a pair with a **joint distribution**, pulls out each one's own (**marginal**) distribution and its **conditional** distribution given the other, tests **independence**, and measures how they move together with **covariance** and the **correlation coefficient**.
+**A joint distribution describes two random variables together; from it come each one's marginal and conditional distributions, and covariance and correlation measure how the two move together.**
 
 ## Before you start
 <!-- bite: 532a92af-32f8-4c5a-84d2-435343dc672f -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. compute covariance and the correlation coefficient, and interpret their signs;
 4. explain why zero correlation does not mean independence.
 
-## Joint, marginal and conditional distributions
+## What a joint distribution is
 <!-- bite: 137ff654-0206-41c7-a583-64886ee2a20d -->
+
+Most engineering questions involve two random quantities at once: load and strength, input and noise, two funds in one portfolio. How do you describe a pair?
 
 | | Discrete | Continuous |
 | :--- | :--- | :--- |
@@ -28,6 +30,13 @@ After this lesson you will be able to:
 | Conditional of $Y$ given $X = x$ | $p(y \mid x) = p(x, y)/p_X(x)$ | $f(y \mid x) = f(x, y)/f_X(x)$ |
 
 $X$ and $Y$ are **independent** exactly when the joint factorises: $p(x, y) = p_X(x)p_Y(y)$ (or $f = f_Xf_Y$) for **every** $x, y$. One pair where it fails proves dependence. A quick warning sign: if the region where $f > 0$ is not a rectangle, they are dependent.
+
+## Think of it like this
+<!-- bite: e9d1b2b5-9046-400b-9e93-5b3cdbd0b7d2 -->
+
+Think of a class register that records each student's height and weight together. The whole table is the joint distribution. The height column on its own is the marginal distribution of height. The heights of only the students who weigh 60 kg form a conditional distribution. Covariance asks whether taller students tend to be heavier.
+
+Where it stops matching: a register is a finite list of people, while a joint pdf spreads probability over every possible pair of values.
 
 ## Worked example 1: sum and difference of two dice
 <!-- bite: cfb2cf12-922f-40c1-9012-654c742dcd5a -->
@@ -161,12 +170,12 @@ Given $X > 0$ the pdf doubles: $f(x \mid X > 0) = \dfrac{2}{\sigma\sqrt{2\pi}}e^
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="d6e0c6b7-3fa9-4441-90f0-56692f9ef11c" answer="2.92" sigfigs="3" -->
-   In worked example 4, what is $\operatorname{Cov}(X, Y)$?
+1. <!-- q: exact id="d6e0c6b7-3fa9-4441-90f0-56692f9ef11c" answer="1.25" sigfigs="3" -->
+   $X$ is the score on a fair four-sided die (1 to 4), and $Y = X + Z$, where $Z$ is an independent roll of the same die. What is $\operatorname{Cov}(X, Y)$?
 
    <details><summary>Answer</summary>
 
-   $\operatorname{Var}(X) = 35/12 = 2.92$.
+   $\operatorname{Cov}(X, X + Z) = \operatorname{Var}(X) + \operatorname{Cov}(X, Z) = \operatorname{Var}(X) + 0$. $E(X) = 2.5$, $E(X^2) = 30/4 = 7.5$, so $\operatorname{Var}(X) = 7.5 - 6.25 = 1.25$.
 
    </details>
 
@@ -184,12 +193,12 @@ Try each one before you open the answer.
 
    </details>
 
-3. <!-- q: exact id="dce8334e-4cc2-4c99-b949-4f8aff7b9f74" answer="-19275" sigfigs="5" -->
-   In worked example 5, what is the covariance of the two funds?
+3. <!-- q: exact id="dce8334e-4cc2-4c99-b949-4f8aff7b9f74" answer="-49" sigfigs="2" -->
+   Two funds' returns $(X, Y)$, in percent, are $(10, -5)$ with probability 0.5 and $(-4, 9)$ with probability 0.5. What is $\operatorname{Cov}(X, Y)$?
 
    <details><summary>Answer</summary>
 
-   $-12\,045 + 262.5 - 7\,492.5 = -19\,275$.
+   $E(X) = 3$, $E(Y) = 2$, $E(XY) = 0.5(-50) + 0.5(-36) = -43$, so $\operatorname{Cov} = -43 - 3 \times 2 = -49$.
 
    </details>
 

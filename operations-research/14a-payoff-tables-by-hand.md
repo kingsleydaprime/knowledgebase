@@ -4,7 +4,7 @@ id: 5f5458be-f4f7-40d6-af19-b2b84b915652
 
 # Payoff Tables by Hand
 
-[[operations-research/14-decision-analysis-and-game-theory|Decision Analysis and Game Theory]] builds decision trees and values information. This lesson works the simpler tool the GEG 413 exam uses: a **payoff table**, with one row per action and one column per state of nature. You will choose an action by expected value, measure the risk of that choice, value perfect information, and apply the criteria for when the probabilities are unknown.
+**A payoff table lists the gain from each action under each state of nature, so an action can be chosen by expected value, by its risk, or by a decision criterion when the probabilities are unknown.**
 
 ## Before you start
 <!-- bite: 4097afd7-8360-40aa-b47c-a4736a6b9f9d -->
@@ -19,14 +19,23 @@ After this lesson you will be able to:
 4. compute the expected value of perfect information (EVPI);
 5. apply the maximax, maximin, minimax-regret, Laplace and Hurwicz criteria.
 
-## Payoff tables and expected value
+## What a payoff table is
 <!-- bite: ac26e4d4-f084-4c25-a407-e560b7b42b03 -->
+
+[[operations-research/14-decision-analysis-and-game-theory|Decision Analysis and Game Theory]] built decision trees and valued information. When there is one decision and one uncertain state, is there a simpler tool?
 
 Rows are the **actions** you can choose; columns are the **states of nature** you cannot control; each cell is the payoff. With state probabilities $p_j$:
 
 - $\text{EMV}(a) = \sum_j p_j\,x_{aj}$; under risk, choose the largest.
 - $\operatorname{Var}(a) = \sum_j p_j(x_{aj} - \text{EMV}(a))^2$ measures how much the result can swing.
 - With perfect information you would always pick the best action for the actual state: $\text{EV with PI} = \sum_j p_j\max_a x_{aj}$, and $\text{EVPI} = \text{EV with PI} - \max_a \text{EMV}(a)$, the most a perfect forecast is worth.
+
+## Think of it like this
+<!-- bite: 1f884ab4-5f20-41f0-86a7-243fb9e2882d -->
+
+Think of a farmer choosing between maize, cassava and yam before the rains. The payoff table has one row per crop and one column per kind of season: dry, normal, wet. If the weather service gives the chances, the farmer weights each row by them and takes the best average. If not, a cautious farmer picks the crop whose worst season is least bad, and a bold one picks the best best case.
+
+Where it stops matching: a farmer can plant a mix of crops, but a payoff table assumes you choose exactly one action.
 
 ## The bridge bidding problem
 <!-- bite: 56abeba1-88d4-4897-acd2-98fd23039197 -->

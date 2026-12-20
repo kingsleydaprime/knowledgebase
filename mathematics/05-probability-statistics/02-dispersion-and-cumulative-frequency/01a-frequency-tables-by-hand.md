@@ -4,7 +4,7 @@ id: 6a780399-86ba-4013-85f1-fd6d5a27e09c
 
 # Frequency Tables by Hand
 
-[[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Descriptive Statistics]] and [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01-dispersion|Dispersion]] explain what the mean, median, mode and standard deviation mean. This lesson does them by hand from a **frequency table**, the way the exam sets them, and adds the two shape measures it also asks for: the moment coefficients of **skewness** and **kurtosis**.
+**A frequency table lists each value, or each class of values, with how many times it occurs, and the mean, median, mode and spread can all be worked straight from it.**
 
 ## Before you start
 <!-- bite: 6eb1033c-a9be-4de4-9dc7-b3e9e3a68878 -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. draw a histogram (with frequency density for unequal classes) and an ogive, and read quartiles off the ogive;
 4. compute the moment coefficients of skewness and kurtosis, and combine the means of two groups.
 
-## The frequency-table columns
+## What a frequency table holds
 <!-- bite: bb640e3d-e58c-4c32-89c9-72fea1e50d2d -->
+
+[[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Descriptive Statistics]] and [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01-dispersion|Dispersion]] explained what the mean, median, mode and standard deviation mean. When the data arrive already counted, as a table, how do you work them out?
 
 A frequency table lists each value $x$ with its frequency $f$. Add these columns and every summary follows:
 
@@ -31,6 +33,13 @@ A frequency table lists each value $x$ with its frequency $f$. Add these columns
 | cumulative frequency $F$ | the median and quartiles |
 
 The **mode** is the $x$ with the largest $f$. The **median** is the value in position $(n + 1)/2$ once the data are in order; find that position in the cumulative column.
+
+## Think of it like this
+<!-- bite: c0dbeef1-2eb0-4e5c-aa4f-e012dd624243 -->
+
+Think of a shoe seller who keeps no list of every pair sold, only a tally: size 40, eleven pairs; size 41, seventeen; size 42, nine. To find the average size sold she does not write 41 seventeen times; she multiplies 41 by 17. That product is the $fx$ column, and the whole table is worked the same way.
+
+Where it stops matching: a grouped table records only "sizes 40 to 42", not the exact sizes, so you use each class's midpoint and the answers become estimates.
 
 ## Worked example 1: an ungrouped table
 <!-- bite: 095cc1d5-3cb0-425a-a312-d34977e652db -->
@@ -135,7 +144,7 @@ $g_1 = 6.75/3^{1.5} = \mathbf{1.299}$ (right-skewed); $b_2 = 34.5/9 = \mathbf{3.
 
 **Put in the values:** $\dfrac{40(12) + 60(15)}{100} = \dfrac{480 + 900}{100} = \mathbf{13.8}$ units, not the plain average 13.5. The bigger group pulls the answer towards its own mean.
 
-## Your turn: the exam table
+## Your turn: a full frequency table
 <!-- bite: 4cfa394c-c39c-4394-b6c1-59b36735b1c6 -->
 
 For $x = 0, 1, \dots, 8$ with frequencies 3, 6, 3, 2, 4, 1, 0, 0, 1, find the mean, mode, median and standard deviation.
@@ -160,12 +169,12 @@ $n = 20$, $\sum fx = 47$, so $\bar x = 2.35$. Mode 1. Cumulative 3, 9, 12, …: 
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="d77b8347-38ea-47b7-b58f-c2f52b83236d" answer="1.6" sigfigs="2" -->
-   In worked example 1, what is the mean number of goals?
+1. <!-- q: exact id="d77b8347-38ea-47b7-b58f-c2f52b83236d" answer="1.48" sigfigs="3" -->
+   A survey of 25 households counts the children in each: 5 households have 0, 8 have 1, 7 have 2 and 5 have 3. What is the mean number of children per household?
 
    <details><summary>Answer</summary>
 
-   $32/20 = 1.6$.
+   $\sum fx = 0 + 8 + 14 + 15 = 37$, so the mean is $37/25 = 1.48$.
 
    </details>
 
@@ -183,12 +192,12 @@ Try each one before you open the answer.
 
    </details>
 
-3. <!-- q: exact id="09eab9d5-7e62-4a88-8f65-9731fa3641fc" answer="24.44" sigfigs="4" -->
-   In worked example 2, what is the median lifetime (hundreds of hours)?
+3. <!-- q: exact id="09eab9d5-7e62-4a88-8f65-9731fa3641fc" answer="24.29" sigfigs="4" -->
+   The lifetimes of 60 bulbs, in hundreds of hours, fall in classes 0–10, 10–20, 20–30, 30–40 and 40–50 with frequencies 6, 15, 21, 12 and 6. What is the median lifetime?
 
    <details><summary>Answer</summary>
 
-   $20 + \frac{25 - 17}{18}(10) = 24.44$.
+   $n/2 = 30$; the cumulative frequency reaches 21 by 20, so the median class is 20–30: $20 + \frac{30 - 21}{21}(10) = 24.29$.
 
    </details>
 

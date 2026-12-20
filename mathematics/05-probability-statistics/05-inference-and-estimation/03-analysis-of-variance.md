@@ -4,7 +4,7 @@ id: 629d86ec-1492-457e-9173-60d6964afd6b
 
 # Analysis of Variance
 
-Three processes, four fertilisers, five suppliers: do their means really differ, or is it noise? Testing every pair with a $t$-test inflates the chance of a false alarm. **One-way analysis of variance** (ANOVA) asks the single question "are all the means equal?" by comparing the spread **between** group means with the spread **within** groups.
+**One-way analysis of variance (ANOVA) tests whether several group means are all equal by comparing the spread between the group means with the spread within the groups.**
 
 ## Before you start
 <!-- bite: 4edc17bc-44ef-425c-83c7-93f923575c52 -->
@@ -18,14 +18,23 @@ After this lesson you will be able to:
 3. build an ANOVA table and compute $F$;
 4. compare $F$ with the table value and state a conclusion.
 
-## The idea and the table
+## What ANOVA compares
 <!-- bite: 12a6266a-c250-4566-a420-4cf7668c2be0 -->
+
+Three processes, four fertilisers, five suppliers: do their means really differ, or is it noise? Testing every pair with a $t$-test inflates the chance of a false alarm.
 
 $k$ groups, $n_j$ observations in group $j$, $N$ in total, group means $\bar x_j$ and grand mean $\bar x$. $H_0$: $\mu_1 = \cdots = \mu_k$; $H_1$: not all equal. Assume independent normal samples with a common variance.
 
 - $\text{SSB} = \sum_j n_j(\bar x_j - \bar x)^2$: between groups, $k - 1$ degrees of freedom.
 - $\text{SSW} = \sum_j\sum_i(x_{ij} - \bar x_j)^2$: within groups, $N - k$ degrees of freedom.
 - $\text{SST} = \text{SSB} + \text{SSW}$, $N - 1$ degrees of freedom.
+
+## Think of it like this
+<!-- bite: 9a6e410d-a5ee-44af-9e6e-539d3014aa68 -->
+
+Think of three classes sitting the same test. If the class averages differ by a few marks but the marks inside each class run from 20 to 90, the gap between classes is lost in the noise. If each class's marks are tightly bunched and the averages are far apart, the classes really differ. ANOVA's $F$ ratio is the spread between classes divided by the spread within them.
+
+Where it stops matching: a large $F$ tells you that some means differ, not which ones; that needs a follow-up comparison.
 
 ## The ANOVA table
 <!-- bite: 9758aadc-163b-4ccb-b85c-282a1ef2ba81 -->

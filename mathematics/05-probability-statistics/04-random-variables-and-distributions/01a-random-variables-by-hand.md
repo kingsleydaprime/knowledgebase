@@ -4,7 +4,7 @@ id: 41166afb-e2fd-4afe-97b8-cc66a05609aa
 
 # Random Variables by Hand
 
-[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]] introduces random variables, expectation and the common distributions. This lesson does the calculus the exam asks for: finding the constant in a pdf, probabilities by integration, building a cdf (including a piecewise one), and the mean, variance, moments, mode, median and percentiles of a pdf.
+**A random variable gives a number to each outcome of an experiment; its pmf or pdf says how probability is spread over those numbers, and its cdf adds that probability up.**
 
 ## Before you start
 <!-- bite: 0d4523a6-607f-4dba-8f52-e1952eadf159 -->
@@ -18,14 +18,23 @@ After this lesson you will be able to:
 3. compute $E(X)$, $E(X^2)$, $\operatorname{Var}(X)$ and higher moments about the origin and the mean;
 4. find the mode, median and any percentile of a pdf.
 
-## pmf, pdf and cdf
+## What the pmf, pdf and cdf are
 <!-- bite: ba6197a6-aa20-4eb4-8e01-53aad6c5e5dd -->
+
+[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]] introduced random variables and the common distributions. Given a formula for one, how do you get probabilities, means and medians out of it? Start with the three functions that describe it.
 
 A **random variable** $X$ assigns a number to each outcome.
 
 - **Discrete:** a **pmf** $p(x) = P(X = x)$ with $p(x) \ge 0$ and $\sum p(x) = 1$.
 - **Continuous:** a **pdf** $f(x) \ge 0$ with $\int f(x)\,dx = 1$; probabilities are areas, $P(a < X < b) = \int_a^b f(x)\,dx$, and $P(X = a) = 0$.
 - **cdf:** $F(x) = P(X \le x)$, which rises from 0 to 1. For a pdf, $F(x) = \int_{-\infty}^{x} f(t)\,dt$ and $f = F'$; for a pmf, $F$ is a staircase that jumps by $p(x)$ at each value.
+
+## Think of it like this
+<!-- bite: 2a2c61c0-71b9-47d8-b0f4-b51ab90b8781 -->
+
+Think of sand spread along a ruler. The pdf is how thick the sand lies at each mark, and the probability of an interval is the sand between two marks: an area. The cdf at $x$ is all the sand to the left of $x$, so it climbs from 0 to 1. A pmf is the same sand piled in heaps at separate marks.
+
+Where it stops matching: a pile of real sand can be any size, but probability sand always totals exactly 1. That rule is how you find an unknown constant $k$.
 
 ## Expectation and moments
 <!-- bite: 76f6b356-9e67-4b13-8c18-c0d92e1df1a3 -->
@@ -138,21 +147,21 @@ $F(x) = 0$ for $x < 0$; $x/3$ for $0 \le x < 1$; $\tfrac13 + \tfrac{2(x - 1)}{3}
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="f0cebb0c-dbaf-4b8b-8da9-8601fb89fabb" answer="0.09375" sigfigs="3" -->
-   In worked example 2, what is $k$ as a decimal?
+1. <!-- q: exact id="f0cebb0c-dbaf-4b8b-8da9-8601fb89fabb" answer="0.1111" sigfigs="4" -->
+   A pdf is $f(x) = kx^2$ for $0 \le x \le 3$ and 0 elsewhere. What is $k$ as a decimal?
 
    <details><summary>Answer</summary>
 
-   $k = 3/32 = 0.09375$.
+   $\int_0^3 kx^2\,dx = 9k = 1$, so $k = 1/9 = 0.1111$.
 
    </details>
 
-2. <!-- q: exact id="9d02b812-5fb7-4b50-a5d9-4fdc4aeaf29a" answer="0.36" sigfigs="2" -->
-   In worked example 1, what is the variance of $X$?
+2. <!-- q: exact id="9d02b812-5fb7-4b50-a5d9-4fdc4aeaf29a" answer="0.6" sigfigs="1" -->
+   $X$ takes the values 0, 1 and 2 with probabilities 0.3, 0.4 and 0.3. What is the variance of $X$?
 
    <details><summary>Answer</summary>
 
-   $1.0 - 0.8^2 = 0.36$.
+   $E(X) = 0.4 + 0.6 = 1$ and $E(X^2) = 0.4 + 1.2 = 1.6$, so $\operatorname{Var}(X) = 1.6 - 1^2 = 0.6$.
 
    </details>
 

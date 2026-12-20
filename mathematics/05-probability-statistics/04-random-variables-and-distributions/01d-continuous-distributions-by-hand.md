@@ -4,7 +4,7 @@ id: 66740cff-e709-4c67-8651-936adcec4781
 
 # Continuous Distributions by Hand
 
-This lesson works the three continuous distributions the exam uses (uniform, exponential and normal) by hand, and the lifetime problems built on any pdf: one component's survival probability, then several independent components.
+**The uniform, exponential and normal distributions model measured quantities: a value equally likely anywhere in a range, a waiting time with no memory, and a measurement scattered symmetrically about its mean.**
 
 ## Before you start
 <!-- bite: 00c27a9a-0d23-4f15-9880-7d9ba465ec59 -->
@@ -19,8 +19,10 @@ After this lesson you will be able to:
 4. show the normal pdf integrates to 1;
 5. combine one component's survival probability into "all of $n$" and "at least one" answers.
 
-## The three distributions
+## What the three distributions describe
 <!-- bite: 2e3c53cb-730f-4457-a0df-673f93e371f5 -->
+
+Lesson 01c handled counts. What about quantities measured on a scale, such as a waiting time or a lifetime, where any value in a range can occur?
 
 | Name | pdf | cdf or tail | Mean | Variance |
 | :--- | :--- | :--- | :--- | :--- |
@@ -31,6 +33,13 @@ After this lesson you will be able to:
 **Memoryless:** for the exponential, $P(X > s + t \mid X > s) = e^{-\lambda t} = P(X > t)$. A component that has survived so far is as good as new; that is the right model for random (not wear-out) failures.
 
 **Standardising:** $Z = (X - \mu)/\sigma$ is normal with mean 0 and SD 1. Use $\Phi(-z) = 1 - \Phi(z)$, and remember $\Phi(1.645) = 0.95$ and $\Phi(1.96) = 0.975$.
+
+## Think of it like this
+<!-- bite: a522a6bb-d181-41c8-a9d7-eb6b85c85096 -->
+
+Think of waiting at a bus stop. If buses come exactly every 20 minutes and you arrive at a random moment, any wait from 0 to 20 minutes is equally likely: uniform. If buses come completely at random, the time you have already waited tells you nothing about how much longer you will wait: exponential. The heights of the people in the queue cluster around an average, with very tall and very short equally rare: normal.
+
+Where it stops matching: real buses are neither perfectly regular nor perfectly random; each model is an idealisation to check against data.
 
 ## Worked example 1: uniform waiting time
 <!-- bite: 1b50110a-f2ef-4b91-8050-6db321c0c8ac -->
@@ -128,12 +137,12 @@ $f(x) = 1/8$ on $[2, 10]$. $P = 3/8$. Mean $= 6$. Variance $= 8^2/12 = 16/3 = 5.
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="01f08383-6a60-426e-a1b4-69afe34fe597" answer="0.2231" sigfigs="4" -->
-   In worked example 2, what is $P(X > 3000)$?
+1. <!-- q: exact id="01f08383-6a60-426e-a1b4-69afe34fe597" answer="0.4493" sigfigs="4" -->
+   A fan's lifetime is exponential with mean 5000 hours. What is the probability that it lasts more than 4000 hours?
 
    <details><summary>Answer</summary>
 
-   $e^{-3000/2000} = e^{-1.5} = 0.2231$.
+   $P(X > 4000) = e^{-4000/5000} = e^{-0.8} = 0.4493$.
 
    </details>
 
@@ -160,12 +169,12 @@ Try each one before you open the answer.
 
    </details>
 
-4. <!-- q: exact id="9fb49960-e0b6-4aa0-a1b2-04042677197f" answer="0.8883" sigfigs="4" -->
-   In worked example 4, what is the probability at least one of the four bulbs fails before 1500 h?
+4. <!-- q: exact id="9fb49960-e0b6-4aa0-a1b2-04042677197f" answer="0.271" sigfigs="3" -->
+   Each of three independent pumps survives a year with probability 0.9. What is the probability that at least one fails during the year?
 
    <details><summary>Answer</summary>
 
-   $1 - 0.578125^4 = 0.8883$.
+   All three survive with probability $0.9^3 = 0.729$, so at least one fails with probability $1 - 0.729 = 0.271$.
 
    </details>
 

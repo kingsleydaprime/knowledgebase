@@ -4,7 +4,7 @@ id: c07e7746-cf39-4f4a-9006-f4b15e76e0f0
 
 # Functions of Random Variables
 
-An engineer rarely needs $X$ itself: they need its power $X^2$, its angle $\tan X$, a product $XY$, or a radius $\sqrt{X^2 + Y^2}$. This lesson finds the distribution of such a function, by the **cdf method**, by the **change-of-variable formula**, and, for two or more variables, with the **Jacobian**.
+**A function of a random variable, such as $X^2$ or $\sqrt{X^2 + Y^2}$, is itself random, and its distribution can be found from the original one by the cdf method or the change-of-variable formula.**
 
 ## Before you start
 <!-- bite: 5522e9a0-53bc-4413-a894-a6eaa1c9c7ba -->
@@ -18,12 +18,21 @@ After this lesson you will be able to:
 3. find the pdf of a product $Z = XY$;
 4. transform a joint pdf with a Jacobian, including to polar coordinates and for linear maps.
 
-## Two methods for one variable
+## What the two methods do
 <!-- bite: 7e934758-2a46-4aa9-a85c-a10439c9ff35 -->
+
+An engineer rarely needs $X$ itself; they need its square, its tangent, or a radius $\sqrt{X^2 + Y^2}$. Given the distribution of $X$, how do you get the distribution of the new quantity?
 
 **cdf method.** Write $F_Y(y) = P(g(X) \le y)$, turn the event into one about $X$, then differentiate: $f_Y = F_Y'$. It always works and is the safest.
 
 **Change of variable.** If $g$ is one-to-one with inverse $x = h(y)$, then $f_Y(y) = f_X(h(y))\,\big|h'(y)\big|$. The $|h'(y)|$ stretches or squeezes probability as the axis is stretched or squeezed. If several $x$ give the same $y$, add one such term per branch.
+
+## Think of it like this
+<!-- bite: 4c25c6ed-77b0-4816-94a2-eef7c34462cc -->
+
+Think of pouring sand through a funnel shaped like the function. The amount of sand never changes, but where the funnel narrows the sand piles higher, and where it widens the sand thins out. The factor $|dx/dy|$ in the change-of-variable formula is that narrowing or widening.
+
+Where it stops matching: if two parts of the funnel pour into the same place, as in a two-to-one map such as $y = x^2$, you must add the sand from both, which a single funnel never does.
 
 ## Worked example 1: from uniform to exponential
 <!-- bite: 2023ba19-8e6f-4f2b-bbd4-4c6d6f6d0068 -->
@@ -175,12 +184,12 @@ Try each one before you open the answer.
 
    </details>
 
-3. <!-- q: exact id="4e16c3b3-aa51-49b4-bd37-dc4daaaa0a6a" answer="3" sigfigs="1" -->
-   In worked example 6, what is $|\det A|$?
+3. <!-- q: exact id="4e16c3b3-aa51-49b4-bd37-dc4daaaa0a6a" answer="5" sigfigs="1" -->
+   $\mathbf{Y} = A\mathbf{X}$, where $A$ has rows $(2, 1, 0)$, $(0, 1, 3)$ and $(1, 0, 1)$. What is $|\det A|$, the factor in the Jacobian?
 
    <details><summary>Answer</summary>
 
-   $1(1 - 0) - 1(-1 - 0) + 1(1 - 0) = 3$.
+   Expanding along the first row: $2(1 \cdot 1 - 3 \cdot 0) - 1(0 \cdot 1 - 3 \cdot 1) + 0 = 2 + 3 = 5$.
 
    </details>
 

@@ -4,7 +4,7 @@ id: 560a0ddc-682f-49dc-a6fe-cb8470eb6b7d
 
 # The Multinomial Distribution
 
-The binomial counts successes when each trial has two outcomes. When each trial has **more than two** outcomes (grade A, B or C; red, amber or green; faces 1 to 6), the counts in each category together follow the **multinomial distribution**.
+**The multinomial distribution gives the probability of each set of counts when $n$ independent trials each fall into one of $k$ categories with fixed probabilities.**
 
 ## Before you start
 <!-- bite: 94b9ab60-9931-4a68-8e30-37d1f0b6d4ff -->
@@ -18,14 +18,23 @@ After this lesson you will be able to:
 3. state the mean and variance of each count and the covariance between two counts;
 4. explain why each single count is binomial.
 
-## The multinomial pmf
+## What the multinomial distribution is
 <!-- bite: c36bfb3c-9bed-41f4-b80d-b009e19eb647 -->
+
+The binomial counts successes when each trial has two outcomes. What if each trial has more than two, such as grade A, B or C, or red, amber or green?
 
 Each of $n$ independent trials lands in one of $k$ categories with probabilities $p_1, \dots, p_k$ (adding to 1). Let $X_i$ be the number in category $i$, so $X_1 + \cdots + X_k = n$. Then
 
 $P(X_1 = x_1, \dots, X_k = x_k) = \dfrac{n!}{x_1!\,x_2!\cdots x_k!}\;p_1^{x_1}p_2^{x_2}\cdots p_k^{x_k}$.
 
 **Why:** any one ordering with those counts has probability $p_1^{x_1}\cdots p_k^{x_k}$, and the **multinomial coefficient** $n!/(x_1!\cdots x_k!)$ counts the orderings. With $k = 2$ it is the binomial.
+
+## Think of it like this
+<!-- bite: 02f74238-fb2d-4ec8-b1cc-733b19b86a77 -->
+
+Think of sorting oranges at a market stall into big, medium and small baskets. Each orange goes into exactly one basket, independently of the others, with the same chances every time. After 20 oranges the three basket counts always add to 20, and the multinomial gives the chance of any particular split.
+
+Where it stops matching: a trader sorting by eye may drift as the day goes on; the model assumes the chances stay fixed.
 
 ## Worked example 1: one of each face
 <!-- bite: 7eecceac-47f9-415a-8dcc-4e0317aea1ba -->
@@ -110,12 +119,12 @@ $\dfrac{4!}{2!\,1!\,1!\,0!}(0.45)^2(0.4)(0.1)(0.05)^0 = 12 \times 0.0081 = 0.097
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="4ab85967-2aa3-43b5-a9d2-442118ec96c8" answer="0.12" sigfigs="2" -->
-   In worked example 2, what is $P(2\text{ red}, 1\text{ amber}, 2\text{ green})$?
+1. <!-- q: exact id="4ab85967-2aa3-43b5-a9d2-442118ec96c8" answer="0.096" sigfigs="2" -->
+   A traffic light shows red, amber or green to an arriving car with probabilities 0.4, 0.1 and 0.5. For 4 independent arrivals, what is $P(2\text{ red}, 1\text{ amber}, 1\text{ green})$?
 
    <details><summary>Answer</summary>
 
-   $30 \times 0.25 \times 0.1 \times 0.16 = 0.12$.
+   $\dfrac{4!}{2!\,1!\,1!} = 12$, so $12 \times 0.4^2 \times 0.1 \times 0.5 = 12 \times 0.008 = 0.096$.
 
    </details>
 

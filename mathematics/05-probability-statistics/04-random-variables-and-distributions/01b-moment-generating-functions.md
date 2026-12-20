@@ -4,7 +4,7 @@ id: 48042b19-c03d-464e-b92e-a731c508dba9
 
 # Moment-Generating Functions
 
-Finding $E(X)$, $E(X^2)$, $E(X^3)$ one integral at a time is slow. The **moment-generating function** (mgf) packs every moment into one function: differentiate it and set $t = 0$. It also identifies a distribution, and turns sums of independent variables into products.
+**The moment-generating function of $X$ is $M(t) = E(e^{tX})$, one function whose derivatives at $t = 0$ give every moment of $X$.**
 
 ## Before you start
 <!-- bite: 0f20551f-7fdd-4ca2-a856-8a50d73b0edc -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. derive the mgfs of the binomial, Poisson, geometric, exponential and normal distributions;
 4. recognise a distribution from its mgf, and find the distribution of a sum of independent variables.
 
-## The definition
+## What the mgf is
 <!-- bite: 775e242a-5c6f-4f60-a056-d3e74c6d607a -->
+
+Finding $E(X)$, $E(X^2)$ and $E(X^3)$ one integral at a time is slow. Can one calculation give them all?
 
 $M_X(t) = E(e^{tX})$, that is $\sum e^{tx}p(x)$ or $\int e^{tx}f(x)\,dx$, for $t$ near 0.
 
@@ -28,6 +30,13 @@ Expanding $e^{tX} = 1 + tX + \tfrac{t^2X^2}{2!} + \cdots$ gives $M(t) = 1 + E(X)
 - $M(0) = 1$ always (a quick check);
 - $M'(0) = E(X)$, $M''(0) = E(X^2)$, and in general $M^{(n)}(0) = E(X^n)$;
 - $\operatorname{Var}(X) = M''(0) - [M'(0)]^2$.
+
+## Think of it like this
+<!-- bite: 0df7758a-27a8-4dde-896d-feacf43e41b4 -->
+
+Think of a zipped folder on a computer: one small file holding many documents, each of which comes out when you unzip it. The mgf is the zip for a distribution's moments. Differentiating once at $t = 0$ unzips the mean; twice unzips $E(X^2)$; and so on.
+
+Where it stops matching: any folder can be zipped, but not every distribution has an mgf; for some, $E(e^{tX})$ is infinite for every $t > 0$.
 
 ## Three properties that make it useful
 <!-- bite: 662de446-54e5-4c68-ab98-a4f825e0b4ba -->
@@ -147,12 +156,12 @@ $M(t) = \sum_{x \ge 1} e^{tx}q^{x-1}p = pe^t\sum_{k \ge 0}(qe^t)^k = \dfrac{pe^t
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="f1f3cbbb-9575-4141-bd00-dc0208f57c25" answer="0.49" sigfigs="2" -->
-   In worked example 1, what is the variance?
+1. <!-- q: exact id="f1f3cbbb-9575-4141-bd00-dc0208f57c25" answer="1.5" sigfigs="2" -->
+   A random variable has $M'(0) = 2$ and $M''(0) = 5.5$. What is its variance?
 
    <details><summary>Answer</summary>
 
-   $M''(0) - [M'(0)]^2 = 1.7 - 1.21 = 0.49$.
+   $M''(0) - [M'(0)]^2 = 5.5 - 4 = 1.5$.
 
    </details>
 

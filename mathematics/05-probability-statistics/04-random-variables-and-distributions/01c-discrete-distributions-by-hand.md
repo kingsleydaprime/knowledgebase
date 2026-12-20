@@ -4,7 +4,7 @@ id: 8611c524-492f-4e7a-89fb-8e003156c00a
 
 # Discrete Distributions by Hand
 
-[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]] says which mechanism produces each distribution. This lesson works the four discrete ones the exam uses (Bernoulli, binomial, geometric and Poisson) by hand: proving the probabilities add to 1, computing "at least" and "at most" probabilities, approximating the binomial by the Poisson, and sizing a batch to meet a limit.
+**The Bernoulli, binomial, geometric and Poisson distributions model counts: one trial, the successes in $n$ trials, the trials until the first success, and the events in a fixed interval.**
 
 ## Before you start
 <!-- bite: 874f74d8-e853-4ff0-aa4d-94d39a9dc519 -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. compute exact, "at least" and "at most" probabilities, means and variances;
 4. use the Poisson approximation to the binomial, and find the largest batch that meets a defect limit.
 
-## The four distributions
+## What the four distributions count
 <!-- bite: e53bc8cb-f408-4dfd-8c6f-7c2b2e0e6842 -->
+
+[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]] said which mechanism produces each distribution. How do you turn a word problem into one of them and get a number out?
 
 | Name | Situation | $P(X = x)$ | Mean | Variance |
 | :--- | :--- | :--- | :--- | :--- |
@@ -31,6 +33,13 @@ After this lesson you will be able to:
 Here $q = 1 - p$. **Why each sums to 1:** binomial, $\sum\binom{n}{x}p^xq^{n-x} = (p + q)^n = 1$; geometric, $p\sum q^{x-1} = p/(1 - q) = 1$; Poisson, $e^{-\lambda}\sum\lambda^x/x! = e^{-\lambda}e^{\lambda} = 1$.
 
 **Complements save work.** $P(X \ge 1) = 1 - P(0)$, and $P(X \ge 2) = 1 - P(0) - P(1)$.
+
+## Think of it like this
+<!-- bite: b341472b-c8bc-471f-8f65-bdeb0c47c101 -->
+
+Think of a footballer taking penalties, scoring each with the same chance. One kick, scored or not: Bernoulli. Ten kicks, how many go in: binomial. Kicking until the first goal, how many kicks it takes: geometric. Goals scattered rarely and at random through a whole season: Poisson.
+
+Where it stops matching: a real player tires or gains confidence, so the chance changes from kick to kick; all four models assume it stays fixed.
 
 ## Worked example 1: a binomial batch
 <!-- bite: 740e0b6f-9c23-4d79-ad76-4f3f534501e6 -->
@@ -137,12 +146,12 @@ $P(X > 2) = 1 - e^{-6}(1 + 6 + 18) = 1 - 25e^{-6} = 0.938$.
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="5a206a2f-90b9-4d8a-a0b1-70f7c0b7f539" answer="0.8131" sigfigs="4" -->
-   In worked example 1, what is $P(\text{at least 7 pass})$?
+1. <!-- q: exact id="5a206a2f-90b9-4d8a-a0b1-70f7c0b7f539" answer="0.7765" sigfigs="4" -->
+   Six components are tested; each passes independently with probability 0.85. What is $P(\text{at least 5 pass})$?
 
    <details><summary>Answer</summary>
 
-   $0.4305 + 0.3826 = 0.8131$.
+   $P(6) = 0.85^6 = 0.3771$ and $P(5) = 6(0.85^5)(0.15) = 0.3993$, so the total is $0.7765$ (to 4 d.p.).
 
    </details>
 

@@ -4,7 +4,7 @@ id: 3ae0fcbf-1e64-4fd2-a048-944bb5b1e8eb
 
 # The Gamma Distribution
 
-The exponential distribution is the waiting time for **one** random event. The **gamma distribution** is the waiting time for the $\alpha$-th event, and more generally a flexible family of right-skewed shapes for positive quantities such as rainfall, repair times and loads. It needs the **gamma function**, which extends the factorial to non-whole numbers.
+**The gamma distribution models the waiting time until the $\alpha$-th random event, and more generally any positive, right-skewed quantity; it is built on the gamma function, which extends the factorial to non-whole numbers.**
 
 ## Before you start
 <!-- bite: 120a7b76-1e75-40e7-b399-82a174df09f1 -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. find waiting-time probabilities for the $\alpha$-th event using the Poisson link;
 4. recognise the exponential and chi-square distributions as special gammas.
 
-## The gamma function
+## What the gamma function is
 <!-- bite: dfd07cae-cd0f-4ef5-9f71-1c8620e4c880 -->
+
+The exponential distribution is the waiting time for one random event. What is the waiting time for the third? Its formula needs a factorial that works for any positive number, not only whole ones.
 
 $\Gamma(\alpha) = \int_0^\infty x^{\alpha - 1}e^{-x}\,dx$ for $\alpha > 0$.
 
@@ -43,6 +45,13 @@ $\Gamma(\alpha) = \int_0^\infty x^{\alpha - 1}e^{-x}\,dx$ for $\alpha > 0$.
 <!-- bite: 95d68a97-2dc6-44cf-8838-92ec874b42db -->
 
 ![The curve Γ(α) for α from 0.25 to 5, passing through the factorials 0! = 1, 1! = 1, 2! = 2, 3! = 6 and 4! = 24 at α = 1 to 5, and through Γ(½) = √π and Γ(3.5) = 3.323 between them.](../../images/geg413-gamma-function.svg)
+
+## Think of it like this
+<!-- bite: 6b997da1-092b-4fad-989e-5352b297717f -->
+
+Think of waiting at a motor park for a bus to fill. Passengers arrive at random. The exponential is the wait for the first passenger; the gamma is the wait until the fourteenth. Waiting for more arrivals makes the wait longer and more spread out, but still skewed: now and then the park is very slow.
+
+Where it stops matching: the gamma also allows a non-whole $\alpha$, such as 2.5, which no count of passengers can be. Then it is simply a flexible shape for skewed positive data such as rainfall.
 
 ## The gamma distribution
 <!-- bite: e368fb49-f946-4bc2-9508-d7c49d73cc30 -->
@@ -133,12 +142,12 @@ Try each one before you open the answer.
 
    </details>
 
-2. <!-- q: exact id="80819372-88f5-4424-ade4-69ad7c26ff70" answer="0.2381" sigfigs="4" -->
-   In worked example 2, what is the probability that the third request takes more than 2 minutes?
+2. <!-- q: exact id="80819372-88f5-4424-ade4-69ad7c26ff70" answer="0.1991" sigfigs="4" -->
+   Calls arrive at a switchboard as a Poisson process at 1.5 a minute. What is the probability that the second call takes more than 2 minutes to arrive?
 
    <details><summary>Answer</summary>
 
-   $e^{-4}(1 + 4 + 8) = 0.2381$.
+   The second call is later than 2 minutes exactly when at most one call arrives in 2 minutes. With $\lambda t = 3$: $e^{-3}(1 + 3) = 0.1991$.
 
    </details>
 

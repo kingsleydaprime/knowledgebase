@@ -4,7 +4,7 @@ id: c6697fbb-20dd-4d47-bbb0-5948728b859b
 
 # Probability by Hand
 
-[[mathematics/05-probability-statistics/03-probability/01-probability|Probability]] sets out the rules and why intuition fails. This lesson works the examination types by hand: counting a sample space, writing an event as a subset, conditional probability from given numbers, Bayes' theorem, and the reliability of a switching network.
+**Working probability by hand means listing or counting the possible outcomes, writing each event as a set of them, and combining probabilities with the addition, multiplication, conditional and Bayes rules.**
 
 ## Before you start
 <!-- bite: 5ea697c3-a5bd-48fc-988e-1b7e385d53bc -->
@@ -19,12 +19,21 @@ After this lesson you will be able to:
 4. apply the total-probability rule and Bayes' theorem;
 5. find the probability that a switching network has a closed path.
 
-## Sample spaces and counting
+## What a sample space is
 <!-- bite: a315c77e-601d-4778-9549-fc5026790a7b -->
+
+[[mathematics/05-probability-statistics/03-probability/01-probability|Probability]] set out the rules. Where does any probability calculation start? With the list of everything that could happen.
 
 A **random experiment** is one whose outcome cannot be predicted, though the set of possible outcomes is known. That set is the **sample space** $S$; an **event** is any subset of $S$.
 
 **Multiplication principle.** If a choice is made in $k$ stages with $n_1, n_2, \dots, n_k$ options at each, there are $n_1 n_2 \cdots n_k$ outcomes. Use it to count $S$ when listing it would take too long.
+
+## Think of it like this
+<!-- bite: 7ba6aef0-a73b-481e-b48c-06bad5f463ab -->
+
+Think of every possible result as a marble in a bag, one marble per outcome. An event is a handful of marbles you mark, and when all the marbles are equally likely, its probability is the share of the bag you marked. Conditional probability is throwing away the marbles you know did not happen and taking the share again from what is left.
+
+Where it stops matching: outcomes are not always equally likely, so in general each marble carries its own weight, and you add weights instead of counting marbles.
 
 ## Worked example 1: counting outcomes
 <!-- bite: 7b10399c-1c1f-4dc0-8d53-37b8fbc4f198 -->
@@ -164,12 +173,12 @@ $P(\text{correct}) = 0.75 + 0.25(0.2) = 0.8$, so $P(\text{knew} \mid \text{corre
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="31441604-adb2-4bc6-95c3-d82d45827cae" answer="0.017" sigfigs="2" -->
-   In worked example 4, what is the probability that a part is defective?
+1. <!-- q: exact id="31441604-adb2-4bc6-95c3-d82d45827cae" answer="0.019" sigfigs="2" -->
+   Three suppliers provide 50%, 30% and 20% of a plant's parts, with defect rates 1%, 2% and 4%. What is the probability that a part picked at random is defective?
 
    <details><summary>Answer</summary>
 
-   $0.005 + 0.006 + 0.006 = 0.017$.
+   $0.5(0.01) + 0.3(0.02) + 0.2(0.04) = 0.005 + 0.006 + 0.008 = 0.019$.
 
    </details>
 
@@ -187,12 +196,12 @@ Try each one before you open the answer.
 
    </details>
 
-3. <!-- q: exact id="ef24f231-bd89-49e8-9a21-34e3a244a579" answer="0.625" sigfigs="3" -->
-   In worked example 6, what is the probability of a closed path when $p = 0.5$?
+3. <!-- q: exact id="ef24f231-bd89-49e8-9a21-34e3a244a579" answer="0.744" sigfigs="3" -->
+   Switches A and B are in series, and that pair is in parallel with switch C. Each switch is closed independently with probability 0.6. What is the probability of a closed path?
 
    <details><summary>Answer</summary>
 
-   $1 - (1 - 0.25)(1 - 0.5) = 0.625$.
+   The series pair is closed with probability $0.6^2 = 0.36$. The path fails only if the pair and C both fail: $1 - (1 - 0.36)(1 - 0.6) = 1 - 0.256 = 0.744$.
 
    </details>
 
@@ -206,11 +215,11 @@ Try each one before you open the answer.
    </details>
 
 5. <!-- q: open id="a480d4e0-9b9f-43ce-84ad-9542f779bed3" -->
-   Why is $P(S_3 \mid D)$ in worked example 4 bigger than $S_3$'s 20% share of the parts?
+   Machine M1 makes 70% of a plant's output with a 1% defect rate, and M2 makes 30% with a 5% defect rate. Why is $P(M_2 \mid \text{defective})$ much bigger than M2's 30% share?
 
    <details><summary>Answer</summary>
 
-   $S_3$ has the highest defect rate, so it supplies a bigger share of the defective parts (0.006 of 0.017) than of all parts.
+   M2's defect rate is five times M1's, so it makes $0.3 \times 0.05 = 0.015$ of the $0.007 + 0.015 = 0.022$ defective share: $P(M_2 \mid D) = 0.015/0.022 = 0.68$, far above 0.30.
 
    </details>
 

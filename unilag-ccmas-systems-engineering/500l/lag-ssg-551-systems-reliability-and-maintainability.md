@@ -24,7 +24,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#4. The distributions worth knowing|4. The distributions worth knowing]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#5. Poisson as a limit of binomial|5. Poisson as a limit of binomial]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#Worked example — runnable|Worked example — runnable]]
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-the-gamma-distribution#The gamma function|The gamma function]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-the-gamma-distribution#What the gamma function is|What the gamma function is]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-the-gamma-distribution#Worked example 1: evaluating the gamma function|Worked example 1: evaluating the gamma function]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-the-gamma-distribution#The gamma distribution|The gamma distribution]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-the-gamma-distribution#Worked example 2: waiting for the third request|Worked examples]] (3): start at the first and work through all 3

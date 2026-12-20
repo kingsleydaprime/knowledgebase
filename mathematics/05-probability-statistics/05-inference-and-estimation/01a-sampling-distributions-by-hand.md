@@ -4,7 +4,7 @@ id: fee09da9-cc80-445e-ba3c-af4517b98753
 
 # Sampling Distributions by Hand
 
-[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Inference and Estimation]] explains the Central Limit Theorem and confidence intervals. This lesson works the exam's sampling problems by hand and adds the three distributions every test table relies on: **chi-square**, **t** and **F**, where each comes from and how to read its table.
+**A sampling distribution is the distribution of a statistic, such as the sample mean or variance, over all the samples you might have drawn; the Central Limit Theorem and the chi-square, t and F distributions describe the common ones.**
 
 ## Before you start
 <!-- bite: 75e89d56-236d-49fd-96ad-899208b706d1 -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. say how the chi-square, t and F distributions are built and what each is used for;
 4. read their tables to get a critical value, a confidence interval and a variance-ratio test.
 
-## The sample mean and the CLT
+## What a sampling distribution is
 <!-- bite: 679ca65f-31ce-4203-86fd-ebced9ccd903 -->
+
+[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Inference and Estimation]] explained the Central Limit Theorem and confidence intervals. If you took another sample, your mean would come out different. How different?
 
 For a random sample $X_1, \dots, X_n$ from any population with mean $\mu$ and SD $\sigma$:
 
@@ -27,6 +29,13 @@ For a random sample $X_1, \dots, X_n$ from any population with mean $\mu$ and SD
 - **Central Limit Theorem:** for large $n$ (often $n \ge 30$), $\bar X$ is approximately normal whatever the population's shape, so $Z = \dfrac{\bar X - \mu}{\sigma/\sqrt n}$ is approximately standard normal.
 - The same holds for a total $\sum X_i$ (mean $n\mu$, SD $\sigma\sqrt n$), which is why a Poisson($\lambda$) count with large $\lambda$ is nearly normal with mean and variance $\lambda$.
 - **Continuity correction:** a count $X \le 80$ is the area up to 80.5 under the normal curve.
+
+## Think of it like this
+<!-- bite: 536edb4c-23cf-4d79-a534-0ce7786551c9 -->
+
+Think of tasting a pot of soup with a spoon. One spoonful may be saltier than the pot as a whole; the average of ten spoonfuls from different places is much closer to the truth. The sampling distribution describes how far those spoonful averages scatter around the pot's true taste, and the standard error is the typical size of that scatter.
+
+Where it stops matching: soup can be stirred until every spoonful is the same, but a population cannot, so the scatter never vanishes; it only shrinks like $1/\sqrt n$.
 
 ## Worked example 1: is the claim believable?
 <!-- bite: 6eb880e1-4652-4356-aa71-5c9f5caad63c -->
@@ -136,12 +145,12 @@ SE $= 12/6 = 2$; $z = (53 - 50)/2 = 1.5$; $P = 1 - \Phi(1.5) = 0.0668$.
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="0c16a37b-ca40-459f-bf0e-90ade4df1ea2" answer="11.86" sigfigs="4" -->
-   What is the standard error in worked example 1?
+1. <!-- q: exact id="0c16a37b-ca40-459f-bf0e-90ade4df1ea2" answer="6.788" sigfigs="4" -->
+   A population has standard deviation 48. What is the standard error of the mean of a random sample of 50?
 
    <details><summary>Answer</summary>
 
-   $75/\sqrt{40} = 11.86$.
+   $48/\sqrt{50} = 6.788$.
 
    </details>
 
@@ -168,12 +177,12 @@ Try each one before you open the answer.
 
    </details>
 
-4. <!-- q: exact id="d764f5f0-daef-4cc0-8bca-6f6f7643bf75" answer="0.0256" sigfigs="3" -->
-   In worked example 2, what does the normal approximation with continuity correction give?
+4. <!-- q: exact id="d764f5f0-daef-4cc0-8bca-6f6f7643bf75" answer="0.0446" sigfigs="3" -->
+   A Poisson count has mean 25. Use the normal approximation with continuity correction to find $P(X \le 16)$.
 
    <details><summary>Answer</summary>
 
-   $\Phi(-1.95) = 0.0256$.
+   Mean 25, standard deviation 5: $\Phi\big((16.5 - 25)/5\big) = \Phi(-1.7) = 0.0446$.
 
    </details>
 

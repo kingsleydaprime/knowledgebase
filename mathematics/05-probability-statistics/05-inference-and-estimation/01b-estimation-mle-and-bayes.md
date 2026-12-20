@@ -4,7 +4,7 @@ id: 0e795322-7f16-4d9d-bb9f-7b1aa41017bc
 
 # Estimation: Maximum Likelihood and Bayes
 
-A parameter such as a failure rate $\lambda$ or a mean $\mu$ is unknown; a sample gives clues. This lesson says what makes an estimator good (**unbiased**, **efficient**, **consistent**), then derives estimators two ways: **maximum likelihood**, which picks the value that makes the data most probable, and **Bayes**, which combines the data with a prior belief.
+**An estimator is a rule that turns sample data into a guess at an unknown parameter; maximum likelihood and Bayes are two ways of building one.**
 
 ## Before you start
 <!-- bite: f1fe3717-8426-4982-b7bc-90b94ff0252e -->
@@ -21,11 +21,20 @@ After this lesson you will be able to:
 ## What makes a good estimator
 <!-- bite: 94e0cc44-80df-48e3-a322-fbf89e8ed349 -->
 
+A failure rate $\lambda$ or a mean $\mu$ is unknown, and a sample gives clues. Many rules could turn the clues into a guess; how do you tell a good rule from a bad one?
+
 An **estimator** $\hat\Theta = s(X_1, \dots, X_n)$ is a formula, so it is a random variable; an **estimate** $\hat\theta$ is its value for one sample.
 
 - **Unbiased:** $E(\hat\Theta) = \theta$. The sample mean is unbiased for $\mu$. The variance with divisor $n$ is biased: $E\big[\tfrac1n\sum(X_i - \bar X)^2\big] = \tfrac{n-1}{n}\sigma^2$, which is why $s^2$ divides by $n - 1$.
 - **Efficient:** of two unbiased estimators, the one with smaller variance. Any weighted mean $\sum a_iX_i$ with $\sum a_i = 1$ is unbiased, with variance $\sigma^2\sum a_i^2 \ge \sigma^2/n$; equal weights are best.
 - **Consistent:** $\hat\Theta_n \to \theta$ in probability as $n$ grows. It is enough that $E(\hat\Theta_n) \to \theta$ and $\operatorname{Var}(\hat\Theta_n) \to 0$ (by Chebyshev's inequality).
+
+## Think of it like this
+<!-- bite: bb1dbc9f-f31a-4b9b-a773-8739b3b01348 -->
+
+Think of a detective with a set of clues and a list of suspects. Maximum likelihood picks the suspect who would most probably have left exactly these clues. Bayes also weighs what the detective believed before the clues came in, such as who had a motive, and combines the two.
+
+Where it stops matching: a detective wants one culprit, but Bayes gives a whole spread of belief over the possible values, from which you then choose one.
 
 ## Maximum likelihood
 <!-- bite: ea963427-2575-425b-a772-c6f548dcf576 -->

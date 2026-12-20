@@ -4,7 +4,7 @@ id: 70d14b90-1e97-46d3-87eb-395a3d3b3cc3
 
 # Regression Analysis
 
-Regression fits a straight line $\hat y = b_0 + b_1x$ through paired data so that one variable can be predicted from the other. This lesson fits the line by **least squares**, lists the assumptions behind it and the error measures it produces, and tests whether the slope is real.
+**Regression fits a straight line $\hat y = b_0 + b_1 x$ through paired data by least squares, so that one variable can be predicted from the other.**
 
 ## Before you start
 <!-- bite: c98d7779-47ce-4ff7-8f5a-5785c61912f6 -->
@@ -18,8 +18,10 @@ After this lesson you will be able to:
 3. compute SST, SSR, SSE, the coefficient of determination and the standard error of estimate;
 4. test the slope with a $t$ statistic, interpret it, and predict.
 
-## Least squares
+## What least squares does
 <!-- bite: 8a39f651-93b8-4bc5-a018-67e2cab65416 -->
+
+Paired data, such as household size against trips per day, scatter around a trend. Which straight line describes it best?
 
 Choose $b_0$, $b_1$ to make the sum of squared residuals $\sum(y_i - b_0 - b_1x_i)^2$ as small as possible. Setting both partial derivatives to zero gives:
 
@@ -29,6 +31,13 @@ Choose $b_0$, $b_1$ to make the sum of squared residuals $\sum(y_i - b_0 - b_1x_
 The line always passes through $(\bar x, \bar y)$, and the residuals $e_i = y_i - \hat y_i$ add to zero.
 
 **Assumptions** of the model $y = \beta_0 + \beta_1x + \varepsilon$: (1) the mean of $y$ is linear in $x$; (2) the errors are independent; (3) they have constant variance; (4) they are normally distributed. Check them with a residual plot.
+
+## Think of it like this
+<!-- bite: 54fa7a96-0237-4162-ba5b-5c266f61c2d6 -->
+
+Think of a string stretched across a board of nails, with a small spring from each nail pulling the string straight up or down. The string settles where the springs' total stretch energy is least. That is the least-squares line: big misses pull hardest, because the energy grows with the square of the stretch.
+
+Where it stops matching: real springs can pull at an angle, but least squares counts only the vertical misses, the errors in $y$.
 
 ## Worked example 1: fitting the line
 <!-- bite: a8b4e927-b2f6-404d-a019-c75671a38bbe -->
@@ -87,7 +96,7 @@ To test $H_0$: $\beta_1 = 0$ (no linear relation), use $t = \dfrac{b_1}{s_e/\sqr
 **Put in the values.**
 
 - Standard error of $b_1 = 0.606/\sqrt{10} = 0.192$, so $t = 1.3/0.192 = \mathbf{6.79}$.
-- $t_{0.025}(3) = 3.182$ (two-sided); the one-sided $t_{0.05}(3) = 2.353$ quoted in the exam is smaller still. Either way $6.79$ is far beyond it: **the slope is significant**.
+- $t_{0.025}(3) = 3.182$ (two-sided); the one-sided $t_{0.05}(3) = 2.353$ is smaller still. Either way $6.79$ is far beyond it: **the slope is significant**.
 - Each extra household member adds about **1.3 trips per day**. Prediction for $x = 7$: $2.8 + 9.1 = \mathbf{11.9}$ trips, a mild extrapolation beyond the data.
 
 ## Seeing worked example 3
@@ -120,12 +129,12 @@ $\bar x = 2.5$, $\bar y = 4.5$, $S_{xx} = 5$, $S_{xy} = (-1.5)(-2.5) + (-0.5)(-0
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="25dc7953-254f-47fa-9622-392a9b2d87a6" answer="1.3" sigfigs="2" -->
-   In worked example 1, what is the slope?
+1. <!-- q: exact id="25dc7953-254f-47fa-9622-392a9b2d87a6" answer="1.6" sigfigs="2" -->
+   A data set gives $S_{xy} = 24$ and $S_{xx} = 15$. What is the least-squares slope?
 
    <details><summary>Answer</summary>
 
-   $S_{xy}/S_{xx} = 13/10 = 1.3$.
+   $b_1 = S_{xy}/S_{xx} = 24/15 = 1.6$.
 
    </details>
 
@@ -167,11 +176,11 @@ Try each one before you open the answer.
    </details>
 
 5. <!-- q: open id="6bf1cf33-b16f-45cf-a249-c28cddea69b9" -->
-   Interpret $b_1 = 1.3$ in worked example 1.
+   A regression of a car's fuel use (litres) on distance driven (km) gives $b_1 = 0.08$. Interpret it.
 
    <details><summary>Answer</summary>
 
-   On average, each additional household member is associated with about 1.3 more trips per day.
+   On average, each extra kilometre driven goes with about 0.08 litres more fuel. It describes the average trend in the data, not an exact rule for every trip.
 
    </details>
 
