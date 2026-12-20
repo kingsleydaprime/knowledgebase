@@ -27,7 +27,7 @@ It began in aerospace and defence, where nobody can hold a whole aircraft or pow
 ## Think of it like this
 <!-- bite: ed0b2330-e762-4059-aa8f-a8abe4e3e9cf -->
 
-Think of a large building project with separate teams for structure, power, plumbing and lifts. Each team can finish its own work correctly, yet the finished building can still fail people: the lift shaft was not left where the lift team expected, or the power room cannot be reached for maintenance. Somebody has to own the joins between the teams, not just the work inside each team.
+Think of a large building project with separate teams for structure, power, plumbing and lifts. Each team can finish its own work correctly, yet the finished building can still fail people: the lift shaft was not left where the lift team expected, or the power room cannot be reached for maintenance. Somebody has to own the joins between the teams, not just the work inside each team. That somebody is the systems engineer, which is why systems engineers call themselves the "engineer of engineers": they don't build the structure, the power or the lifts, they make all of those engineers' work fit together and work as one building.
 
 **Where the analogy stops working.** A building mostly stands still once finished. Many systems keep changing, being operated, upgraded and repaired for years, and their failures often appear only in use, under load, or when two changes meet. That is why this subject follows a system through its whole life, not only to the day it is handed over.
 
