@@ -4,7 +4,7 @@ id: 70571ec6-8ca4-4506-a5ac-1189a32a8bd0
 
 # Public Speaking
 
-What changes when the reader becomes a listener? Engineers present all the time: a design review, a project defence, a proposal to management, a safety briefing. A talk is not a report read aloud: the audience hears it once, at your pace, and watches you while you speak.
+**Public speaking is presenting information to a live audience, who hear it once, at your pace, while they watch you.**
 
 ## Before you start
 <!-- bite: f1789b9c-fd55-4a16-9d5a-e379a8f9282e -->
@@ -20,6 +20,8 @@ After this lesson you will be able to:
 
 ## Prepare for the audience
 <!-- bite: 4b50594f-c673-444c-9b9e-d18f54e54be4 -->
+
+What changes when the reader becomes a listener? Engineers present all the time: a design review, a project defence, a proposal to management, a safety briefing. A talk is not a report read aloud.
 
 Before you write a slide, answer:
 

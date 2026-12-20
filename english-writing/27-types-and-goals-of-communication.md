@@ -4,7 +4,7 @@ id: afc8ebb2-3be5-41c2-8e2a-0e022056759b
 
 # Types and Goals of Communication
 
-Why do messages go wrong? Every email, report and talk goes through the same process: someone turns an idea into a message, sends it through a channel, and someone else decodes it and responds. Each part of that process is a place where the message can fail.
+**Communication is the process by which a sender turns an idea into a message, sends it through a channel, and a receiver decodes it and responds.**
 
 ## Before you start
 <!-- bite: 74b7dd3e-7a28-4394-89bf-c199378fb0d3 -->
@@ -20,6 +20,8 @@ After this lesson you will be able to:
 
 ## The communication process
 <!-- bite: 647b1137-aecc-4512-9dea-daf3878697de -->
+
+Why do messages go wrong? Every email, report and talk goes through the same process, and each part of it is a place where the message can fail.
 
 The six basic components:
 

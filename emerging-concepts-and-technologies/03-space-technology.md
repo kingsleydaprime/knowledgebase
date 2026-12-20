@@ -4,7 +4,7 @@ id: 98e2cf4c-077b-48a2-bdea-0938f403498d
 
 # Space Technology
 
-What changes when the machine you build will be 700 km above the Earth? A satellite cannot be repaired after launch, every kilogram is costly to lift, and it must survive vacuum and radiation.
+**Space technology is the engineering of systems that work in or through space: satellites, launch vehicles and the ground stations that run them.**
 
 ## Before you start
 <!-- bite: e3a20648-914f-4d9e-999b-b71314e30e7f -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What space technology is
 <!-- bite: 28a1fe31-f66e-4e9f-bdce-e64afd9286d4 -->
 
-**Space technology** is the engineering of systems that work in or through space: satellites, launch vehicles and the ground stations that run them. It differs from engineering on Earth in four ways.
+What changes when the machine you build will be 700 km above the Earth? Space engineering differs from engineering on Earth in four ways.
 
 1. **No repair after launch,** so a design error is permanent. Designs use **redundancy** and must be **fail-safe** or **fail-operational**.
 2. **Tight mass and power budgets:** mass drives launch cost; power is limited by array area, batteries and eclipses.

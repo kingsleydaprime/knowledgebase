@@ -4,7 +4,7 @@ id: 1733f02f-3926-4357-a966-ac8c636ac80d
 
 # What Bio-Inspired Computing Is
 
-How do ants find the shortest path, or a species adapt to a new climate, with no one in charge? Bio-inspired computing copies those tricks (emergence, cooperation, self-organisation and adaptation) to solve hard problems.
+**Bio-inspired computing is designing algorithms by copying how living things solve problems.**
 
 ## Before you start
 <!-- bite: 82768864-ee63-4c83-969b-b829141810ab -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What bio-inspired computing is
 <!-- bite: f00be132-f5ba-4754-941e-26d71a608d78 -->
 
-**Bio-inspired computing** is designing algorithms by copying how living things solve problems. Nature has had billions of years to find methods that work without a central plan, with noisy parts, and in changing surroundings.
+How do ants find the shortest path, or a species adapt to a new climate, with no one in charge? Nature has had billions of years to find methods that work without a central plan, with noisy parts, and in changing surroundings.
 
 The main families, and where this vault teaches them:
 

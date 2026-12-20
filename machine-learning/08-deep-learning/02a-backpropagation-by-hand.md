@@ -4,7 +4,7 @@ id: 4adf5091-aa22-4bdf-b331-7acc9b5ea30b
 
 # Backpropagation by Hand: One Training Step on a Small Network
 
-How does a network know which weight to blame for an error? Backpropagation passes the error backwards, layer by layer.
+**Backpropagation is the method that trains a neural network by passing the output error backwards, layer by layer, to find how much each weight is to blame, then changing each weight to reduce the error.**
 
 ## Before you start
 <!-- bite: d6bb9459-c09f-4373-9929-5c0ee2e76a82 -->
@@ -19,6 +19,8 @@ After this lesson you will be able to:
 
 ## The recipe
 <!-- bite: 38b5a85b-132d-493e-a125-9f945bea7982 -->
+
+How does a network know which weight to blame for an error? It works backwards from the output, one layer at a time.
 
 With sigmoid units, $E = \tfrac{1}{2}(t - o)^2$ and learning rate $\eta$:
 

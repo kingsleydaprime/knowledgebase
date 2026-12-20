@@ -4,7 +4,7 @@ id: 1634be5d-f435-46c8-923b-83d8506c2a8d
 
 # Teaching-Learning-Based Optimisation
 
-How does a class get better? The teacher lifts the class average, and students learn from each other. Teaching-learning-based optimisation (TLBO) turns those two ideas into a search method with almost no settings to tune.
+**Teaching-learning-based optimisation (TLBO) is a search method that treats candidate answers as a class of learners, improved each iteration by a teacher phase and a learner phase.**
 
 ## Before you start
 <!-- bite: 25abc425-c403-4f44-bc69-bf7c689f22c9 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What TLBO is
 <!-- bite: 4fb96787-4f2a-48fe-8cc6-09a7bc490515 -->
 
-**TLBO**, from Rao and colleagues in 2011, treats a population of candidate answers as a **class of learners**. Each learner's score on the objective function is its "grade". Each iteration has two phases:
+How does a class get better? The teacher lifts the class average, and students learn from each other. TLBO, from Rao and colleagues in 2011, copies both. Each learner's score on the objective function is its "grade". Each iteration has two phases:
 
 1. **Teacher phase:** the best learner becomes the **teacher** and pulls everyone towards itself and away from the class average.
 2. **Learner phase:** each learner picks a random classmate, its **learning partner**, and moves towards the partner if the partner is better, or away from it if it is worse.

@@ -4,7 +4,7 @@ id: 9d223a4f-486d-4a48-914e-18e90a55f506
 
 # Crisis and Public Communication
 
-What should an organisation say when something goes wrong in public? In an outage, a recall or a fire, what it says in the first hours decides how much trust it keeps, so crisis communication is planned before the crisis comes.
+**Crisis communication is how an organisation informs and reassures everyone affected while a crisis runs: customers, staff, regulators, partners, investors, the media and the public.**
 
 ## Before you start
 <!-- bite: 4535dd26-ed1a-49f8-9218-a65e1bfaadca -->
@@ -23,9 +23,9 @@ After this lesson you will be able to:
 ## What crisis communication is
 <!-- bite: d00abee9-2940-402b-a4ac-91407fc4c41e -->
 
-A **crisis** is a sudden event that threatens people's safety, an organisation's operations or its reputation: a software outage, a product defect, an accident, a power failure. **Crisis communication** is how the organisation informs and reassures everyone affected while the crisis runs: customers, staff, regulators, partners, investors, the media and the public.
+What should an organisation say when something goes wrong in public? A **crisis** is a sudden event that threatens people's safety, an organisation's operations or its reputation: a software outage, a product defect, an accident, a power failure. What the organisation says in the first hours decides how much trust it keeps.
 
-It differs from routine writing in three ways. It is urgent, so you write before every fact is known. Its readers are anxious or angry, so tone matters as much as content. And silence is not neutral: if you say nothing, rumours fill the gap.
+Crisis communication differs from routine writing in three ways. It is urgent, so you write before every fact is known. Its readers are anxious or angry, so tone matters as much as content. And silence is not neutral: if you say nothing, rumours fill the gap.
 
 ## Think of it like this
 <!-- bite: 5cd624b4-04e2-4154-a777-35b0cbf3c3bb -->

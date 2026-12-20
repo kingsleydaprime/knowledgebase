@@ -4,7 +4,7 @@ id: 9d10a5df-d97e-4fc1-abad-2fd4a55e079f
 
 # Convergent Technologies
 
-What happens when these technologies meet? The biggest changes now come less from one new technology than from several combining: AI with sensors, satellites with phones, nanomaterials with batteries.
+**Convergence is two or more technologies combining into a new capability that none of them has alone.**
 
 ## Before you start
 <!-- bite: 30ccad23-781b-48ce-bc5f-2dd99da17dd0 -->
@@ -21,9 +21,11 @@ After this lesson you will be able to:
 ## Integration and convergence
 <!-- bite: 34e0af45-5744-4b88-ade9-87777b37ca64 -->
 
+What happens when these technologies meet? The biggest changes now come less from one new technology than from several combining: AI with sensors, satellites with phones, nanomaterials with batteries.
+
 **Technology integration** is designing hardware, software, data, people and policies together, so that the whole system does what no single part can. It moves engineering from single technologies to **systems of systems**.
 
-**Convergence** is two or more technologies combining into a new capability:
+Four examples of convergence:
 
 1. **AI + IoT → intelligent monitoring:** sensors everywhere, with AI reading them.
 2. **Nanotechnology + energy → dense storage:** nano-electrodes in batteries.

@@ -4,7 +4,7 @@ id: 92dc5e6f-71c1-4c18-8273-a513a82913fd
 
 # Biological Neural Networks
 
-How does a brain built from slow, noisy cells recognise a face in a blink? It wires billions of simple neurons together and lets the connections learn. Artificial neural networks copy that design.
+**An artificial neural network is a computing system built from many simple connected units, copied from the neurons of the brain, whose connection strengths are learned.**
 
 ## Before you start
 <!-- bite: de8996c0-dea6-4aa8-8b24-c9e267d88f25 -->
@@ -19,6 +19,8 @@ After this lesson you will be able to:
 
 ## The biological neuron
 <!-- bite: 4857f3c4-3af4-4b19-a187-04684e315997 -->
+
+How does a brain built from slow, noisy cells recognise a face in a blink? It wires billions of simple neurons together and lets the connections learn. Artificial neural networks copy that design, so start with the real neuron.
 
 A **neuron** is a nerve cell that passes signals on. Its parts:
 

@@ -4,7 +4,7 @@ id: 56f12891-71ee-4bbc-90d0-54a2828c0ecf
 
 # Referencing Styles, Plagiarism and EndNote
 
-[[research/16-citations-referencing-and-tools|Citations, Referencing and Tools]] taught when and how to cite, and how to run Zotero with BibTeX. But which style do you use, and what exactly counts as plagiarism? Each discipline has its own referencing style, and every style has the same two parts: a citation in the text and an entry in the reference list.
+**Referencing is acknowledging, in a standard format, every source whose words, ideas, data or figures you used.**
 
 ## Before you start
 <!-- bite: afe2bff0-be72-48d2-b794-6048bbaf0374 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## Referencing and its two components
 <!-- bite: 0bda927d-1184-4796-b9d0-8b7eba1e1fc7 -->
 
-**Referencing** is acknowledging, in a standard format, every source whose words, ideas, data or figures you used. It has two components:
+[[research/16-citations-referencing-and-tools|Citations, Referencing and Tools]] taught when and how to cite, and how to run Zotero with BibTeX. But which style do you use, and what exactly counts as plagiarism? Every style has the same two components:
 
 1. **The in-text citation:** a short marker in the body, at the point you use the source: "(Okafor & Bello, 2021)" or "[3]".
 2. **The reference list** (or bibliography): the full details of every cited source, at the end, so a reader can find it.

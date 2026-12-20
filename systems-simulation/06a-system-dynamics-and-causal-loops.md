@@ -4,7 +4,7 @@ id: 8c524992-56dd-4f64-9795-e08f7a698b66
 
 # System Dynamics: Stocks, Flows and Causal Loops
 
-How do you model a whole university, where nobody tracks one student? System dynamics models the totals and the feedback loops that move them.
+**System dynamics is a way of modelling a system by its aggregate quantities (how many students, how much money, how much water) rather than by its individual entities, with feedback loops deciding how those quantities change.**
 
 ## Before you start
 <!-- bite: b7c1b2cb-8562-4b28-98f7-d772301fb374 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What system dynamics is
 <!-- bite: b878a436-a4d5-41b6-8e0c-fcd2f6f2badd -->
 
-**System dynamics** is a way of modelling a system by its **aggregate quantities** (how many students, how much money, how much water) rather than by its individual entities. The quantities change continuously, and **feedback loops** decide how they change.
+How do you model a whole university, where nobody tracks one student? You track the totals instead. They change continuously, and the **feedback loops** between them decide how.
 
 It is the continuous cousin of discrete-event simulation. Discrete-event simulation follows each customer through a queue; system dynamics asks how the total number of customers rises and falls over months or years. Use it for policy questions: what happens to the student population if admissions grow by 10% a year?
 

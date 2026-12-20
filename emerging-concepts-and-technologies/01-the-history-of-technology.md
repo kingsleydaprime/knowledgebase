@@ -4,7 +4,7 @@ id: db722f1f-f977-405a-add4-969f7e82463c
 
 # The History of Technology
 
-Where did today's technology come from? Every new technology stands on older ones: the steam engine needed iron, the computer needed electricity, and the smart factory needs all three plus data.
+**Technology is the use of scientific knowledge, tools and techniques to solve problems and meet human needs.**
 
 ## Before you start
 <!-- bite: c456935d-572c-444a-9701-b0c3c42c8f88 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What technology is
 <!-- bite: 2ca8a506-463c-4f89-b2ae-455ab4cb3b4d -->
 
-**Technology** is the use of scientific knowledge, tools and techniques to solve problems and meet human needs. It covers things (artefacts), methods (processes) and know-how.
+Where did today's technology come from? Every new technology stands on older ones: the steam engine needed iron, the computer needed electricity, and the smart factory needs all three plus data. Technology covers things (artefacts), methods (processes) and know-how.
 
 An **emerging technology** is one that is still developing but is expected to change society: AI, the Internet of Things (IoT), nanotechnology, space technology, additive manufacturing (3D printing) and quantum computing are examples.
 

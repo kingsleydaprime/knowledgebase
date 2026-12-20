@@ -947,7 +947,7 @@ The project notes in the private repo use the same interview banks and mock inte
 - [ ] Experiments are safe, bounded, and labelled with any unverified requirements.
 - [ ] Core and advanced material have a clear reading route.
 - [ ] Existing useful links still resolve; runnable examples were checked where possible.
-- [ ] The first bite is a `## What <thing> is` intro, then "Think of it like this", then (in a hands-on lesson) "Where we stopped" — never the analogy or the project state first; and the line under the title opens with a question that hands off from the last lesson (one to three short sentences).
+- [ ] The first bite is a `## What <thing> is` intro, then "Think of it like this", then (in a hands-on lesson) "Where we stopped" — never the analogy or the project state first; and the line under the title is one **bold definition** sentence, never a question; the question that hands off from the last lesson opens the `## What <thing> is` paragraph, which must not restate the definition (rule 10; his call 2026-12-15).
 - [ ] Every bite fits one screen (`python3 scripts/long-bites.py <subject>`), apart from quizzes and whole lab programs.
 - [ ] Every new `##` section has a bite id (`python3 scripts/lesson-ids.py --assign`, then `python3 scripts/lesson-ids.py` reports 0 problems).
 - [ ] Every method the learner can calculate has 3 to 5 worked examples, each a different case with every line of working and its own asserted picture.

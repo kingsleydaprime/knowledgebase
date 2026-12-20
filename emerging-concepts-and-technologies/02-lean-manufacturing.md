@@ -4,7 +4,7 @@ id: 8c3899ea-d8a2-41f8-93d7-61ce2bbc9e9a
 
 # Lean Manufacturing
 
-How does a factory stop wasting time? In a typical factory, a part spends a few minutes being worked on and days waiting in piles. Lean manufacturing finds that waiting, and every other kind of waste, and removes it.
+**Lean manufacturing is a way of running production that gives the customer the most value with the least waste.**
 
 ## Before you start
 <!-- bite: bf2265c4-6a23-4e92-a637-21986bcf07af -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What lean is
 <!-- bite: a1a917b8-c668-4461-af08-f1d800d593da -->
 
-**Lean manufacturing** comes from the **Toyota Production System (TPS)**, built by Taiichi Ohno and Shigeo Shingo after the Second World War. Its aim is to give the customer the most value with the least waste.
+How does a factory stop wasting time? In a typical factory, a part spends a few minutes being worked on and days waiting in piles. Lean finds that waiting, and every other kind of waste, and removes it. It comes from the **Toyota Production System (TPS)**, built by Taiichi Ohno and Shigeo Shingo after the Second World War.
 
 ## The five lean principles
 <!-- bite: 17ab1ee6-43d6-4d6d-a0fd-7f1533578753 -->

@@ -4,7 +4,7 @@ id: 9eb2b899-8f66-46a9-a110-e863dd95b9b8
 
 # Technical Proposals
 
-A report says what was done and found. What if the work has not been done yet? A **proposal** asks for permission, money or a contract to do something new, so it must persuade as well as inform.
+**A technical proposal is a document that asks for permission, money or a contract to do work that has not been done yet, so it must persuade as well as inform.**
 
 ## Before you start
 <!-- bite: 445cab8a-ef39-45f8-9029-dc177ef016b9 -->
@@ -20,6 +20,8 @@ After this lesson you will be able to:
 
 ## Report or proposal?
 <!-- bite: 5fcc856e-055f-4060-9c56-c49744d76cbd -->
+
+A report says what was done and found. What if the work has not been done yet? Then you write a proposal, and it differs from a report in almost every way:
 
 | | Technical report | Proposal |
 | :--- | :--- | :--- |

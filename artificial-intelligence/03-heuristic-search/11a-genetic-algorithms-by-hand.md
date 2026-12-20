@@ -4,7 +4,7 @@ id: 16a4237f-983f-409d-9c3b-408572484c77
 
 # Genetic Algorithms by Hand: Decoding, Fitness and One Generation
 
-Can you run a genetic algorithm with only a pencil? Yes, and exams ask you to: decoding, scoring, selecting, crossing and mutating.
+**Running a genetic algorithm by hand means doing each step on paper: decoding each chromosome, scoring it, selecting parents, crossing them and mutating the children.**
 
 ## Before you start
 <!-- bite: f87b12c0-89c7-4fa6-bf87-de912124538e -->
@@ -19,6 +19,8 @@ After this lesson you will be able to:
 
 ## The parameters you fix first
 <!-- bite: b5b443ca-505f-40cc-923d-8ef54dbfdfb9 -->
+
+Can you run a genetic algorithm with only a pencil? Yes, and exams ask you to.
 
 Before generation 0, a genetic algorithm (GA) fixes:
 

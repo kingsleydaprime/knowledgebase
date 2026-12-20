@@ -4,7 +4,7 @@ id: 2982f285-74fd-42dc-bd47-18f8d01b8238
 
 # Particle Swarm Optimisation
 
-How does a flock of birds find food that none of them can see? Each bird remembers where it did best and watches where the flock did best. Particle swarm optimisation searches for the best answer to a problem the same way.
+**Particle swarm optimisation (PSO) is a search method in which a swarm of candidate answers moves through the search space, each one pulled towards its own best find and the swarm's best find.**
 
 ## Before you start
 <!-- bite: 8b4b6699-e477-4be6-b1e1-5a67f404bcba -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What swarm intelligence is
 <!-- bite: 3cb9bf76-8947-4ec5-a7ad-d9e78da4e226 -->
 
-**Swarm intelligence** is the clever group behaviour that comes from many simple agents following local rules, with no leader. Ants find the shortest path to food; birds flock without colliding; fish school to confuse predators.
+How does a flock of birds find food that none of them can see? Each bird remembers where it did best and watches where the flock did best. That is **swarm intelligence**: the clever group behaviour that comes from many simple agents following local rules, with no leader. Ants find the shortest path to food; birds flock without colliding; fish school to confuse predators.
 
 It rests on **self-organisation**: positive feedback spreads good finds, negative feedback stops the group piling up, randomness keeps it exploring, and many interactions share what each agent knows. **Particle swarm optimisation (PSO)**, from Kennedy and Eberhart in 1995, turns the flock into a search method.
 

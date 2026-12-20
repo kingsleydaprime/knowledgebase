@@ -4,7 +4,7 @@ id: c7bfa989-9c06-48d3-9304-6ec26abf704d
 
 # Pre-Writing and the Writing Process
 
-Where does a good document start? Rarely with the first sentence. Good documents are planned, drafted, revised, edited and proofread, in that order, and the planning (brainstorming and outlining) comes before any writing at all.
+**The writing process is the five steps a good document goes through: planning, drafting, revising, editing and proofreading, in that order.**
 
 ## Before you start
 <!-- bite: 9098daf9-4a6c-46ff-9f6c-233a3e7cb7d3 -->
@@ -20,6 +20,8 @@ After this lesson you will be able to:
 
 ## The five steps
 <!-- bite: a00c3791-6bb5-47e2-a800-a857445516a1 -->
+
+Where does a good document start? Rarely with the first sentence. The planning, brainstorming and outlining, comes before any writing at all.
 
 1. **Planning:** decide the purpose and the reader, gather the facts, pick the key messages and outline the structure.
 2. **Drafting:** turn the outline into text, for the reader, without stopping to polish.

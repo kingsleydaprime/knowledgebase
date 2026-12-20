@@ -4,7 +4,7 @@ id: 13db3b8b-7c23-4c7c-96d7-3615379c0cfb
 
 # Models of Technical Systems: Second-Order Circuits and the Moving Pendulum
 
-What happens when a system can store energy in two places? It can overshoot and swing, and its model becomes second order.
+**A second-order model is a model of a system with two energy stores, such as a capacitor and an inductor, so its equation has a second derivative and its output can overshoot and swing before it settles.**
 
 ## Before you start
 <!-- bite: ca2f74bf-9409-41ab-9633-1479002ee5f9 -->
@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What second order means
 <!-- bite: be739d8a-8d6f-4901-8b21-fd19cf6df2fb -->
 
-A first-order model, such as the RC filter in lesson 05, has one place to store energy: the capacitor. It can only creep towards its final value.
+What happens when a system can store energy in two places? A first-order model, such as the RC filter in lesson 05, has one place to store energy: the capacitor. It can only creep towards its final value.
 
-A **second-order** model has two energy stores, such as a capacitor and an inductor, or the height and the speed of a pendulum bob. Energy can slosh between the two, so the output can **overshoot** its final value and swing before it settles. Its equation has a second derivative in it.
+With two stores, such as a capacitor and an inductor, or the height and the speed of a pendulum bob, energy can slosh between them, so the output can **overshoot** its final value.
 
 Think of a swing in a playground. Push it once and it does not just drift to the bottom; it passes the bottom and swings back, because its energy moves between height and speed. Friction (the damping) decides how fast the swinging dies away.
 

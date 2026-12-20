@@ -4,7 +4,7 @@ id: 44475431-a19e-4bff-acf4-8f293b9ed17d
 
 # Nanotechnology
 
-What happens when you make a material very, very small? Gold is yellow, but gold particles 20 nm across are red, and a single sheet of graphite, graphene, is stronger than steel. At the nanometre scale, size itself changes how materials behave.
+**Nanotechnology is the deliberate design, making and use of materials and devices with critical sizes of 1 to 100 nanometres (1 nm = 10⁻⁹ m, a billionth of a metre), using properties that only appear at that size.**
 
 ## Before you start
 <!-- bite: 539d23f8-b257-4140-9397-7839b8caf48f -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What nanotechnology is
 <!-- bite: fd5ec8ac-7677-4d1b-8b32-9d690c50e796 -->
 
-**Nanotechnology** is the deliberate design, making and use of materials and devices with critical sizes of **1 to 100 nanometres** (1 nm = 10⁻⁹ m, a billionth of a metre), using properties that only appear at that size.
+What happens when you make a material very, very small? Gold is yellow, but gold particles 20 nm across are red, and a single sheet of graphite, graphene, is stronger than steel. At the nanometre scale, size itself changes how materials behave.
 
 What makes something nanotechnology is that **its size controls its function**, not just that it is small. A fine dust is small; a quantum dot whose colour is set by its size is nanotechnology.
 

@@ -4,7 +4,7 @@ id: d658edf3-ae96-45cc-947e-a5dcaa1b380d
 
 # Technical Communication and Audience Analysis
 
-[[engineering-design-and-prototyping/36-technical-communication|Technical Communication]] showed how a design report and a design review work. But who is the document for? Technical communication is getting technical information to a particular reader so they can understand it and act on it, and every document starts from knowing that reader.
+**Technical communication is the process of creating, designing and delivering information that helps a specific audience understand and use a product, system or service.**
 
 ## Before you start
 <!-- bite: a9bf9ee1-d08b-4b94-824c-62ca98994938 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What technical communication is
 <!-- bite: 6ec99d25-ffbd-4391-a782-5a1b917bc77c -->
 
-**Technical communication** is the process of creating, designing and delivering information that helps a specific audience understand and use a product, system or service. It conveys complex or specialised information clearly and accurately, as text, graphics or multimedia: manuals, reports, proposals, memos, presentations, websites and videos.
+[[engineering-design-and-prototyping/36-technical-communication|Technical Communication]] showed how a design report and a design review work. But who is the document for? Technical communication starts from that reader. It conveys complex or specialised information clearly and accurately, as text, graphics or multimedia: manuals, reports, proposals, memos, presentations, websites and videos.
 
 Its main goal is that the reader can **understand and act on** the information, efficiently. It is not only for engineers: law, medicine, business and education all depend on it.
 
