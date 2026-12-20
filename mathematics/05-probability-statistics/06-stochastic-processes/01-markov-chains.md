@@ -407,7 +407,7 @@ You are done with this lesson when you can:
 
 **Recap for later lookup:** Markov property — the future depends only on the present; steady state is the eigenvector for $\lambda=1$, unique and reached when the chain is irreducible and aperiodic, at rate $\lvert\lambda_2\rvert$; random walk has $E[X_n]=0$, $\operatorname{Var}=n$, typical distance $\sqrt{2n/\pi}$; Poisson process has exponential, memoryless gaps; M/M/1 gives $L = \frac{\rho}{1-\rho}$, $W = \frac{1}{\mu-\lambda}$; **Little's Law $L=\lambda W$ holds almost always**.
 
-**Where next:** this is the last lesson in probability and statistics. It connects directly to [[06-eigenvalues/01-eigenvalues-and-eigenvectors|eigenvalues]] and to queueing in [[architecture/index|architecture]] and [[os/index|operating systems]].
+**Next:** [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]: the same ideas worked by hand, starting from the simplest process of all, then $n$-step, steady-state and absorbing chains. This lesson also connects directly to [[06-eigenvalues/01-eigenvalues-and-eigenvectors|eigenvalues]] and to queueing in [[architecture/index|architecture]] and [[os/index|operating systems]].
 
 ## Related
 <!-- bite: db8afd9f-4d30-446e-8067-1bb4889e085c -->

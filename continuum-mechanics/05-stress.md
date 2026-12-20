@@ -28,6 +28,11 @@ $$\mathbf{t}(\mathbf{n}) = \boldsymbol{\sigma}\,\mathbf{n} \qquad\qquad t_i = \s
 
 The proof is the **Cauchy tetrahedron**: take a small tetrahedron with three faces on the coordinate planes and one arbitrary face with normal $\mathbf{n}$. Write force balance. Areas scale as $\ell^2$ and volume as $\ell^3$, so as $\ell \to 0$ the body-force and inertia terms vanish faster than the surface terms — leaving a purely geometric relation. That $\ell^2$ vs $\ell^3$ argument is worth remembering; it's used repeatedly.
 
+## Seeing traction on a cut
+<!-- bite: fe8266f9-6c44-4757-864b-fc9e9245a88f -->
+
+![Cauchy's theorem t = σn for σ = ((50, 20), (20, −10)) MPa on a cut whose unit normal is n = (0.6, 0.8). The traction on the cut is t = (46, 4) MPa. It splits into a normal part t · n = 30.8 MPa, pulling the cut open, and a shear part of 34.4 MPa along the cut](images/cm-traction.svg)
+
 ## Reading the components
 <!-- bite: 326d27e2-fafc-4af8-8b65-ffd4f0552d9b -->
 
@@ -67,6 +72,11 @@ Two facts fall out and drive most failure prediction:
 **Maximum shear stress is $\tau_{max} = (\sigma_1 - \sigma_3)/2$**, on planes at 45° to the principal directions. Ductile materials yield by shear, so mild steel in torsion fails on a transverse plane. **Same test, different fracture surface, and the orientation tells you the failure mode.** → [[continuum-mechanics/12-failure-and-yield|Failure and Yield]]
 
 **Mohr's circle** is the graphical construction of this in 2D — a circle of centre $(\sigma_1+\sigma_2)/2$ and radius $\tau_{max}$, on which every plane's stress state is a point. It's how this was done before computers, it's still the fastest way to build intuition, and it's still on every exam.
+
+## Seeing Mohr's circle
+<!-- bite: 6b456a59-c326-4f97-85ae-3d72a94ec37e -->
+
+![Mohr's circle for σ = ((50, 20), (20, −10)) MPa. The points (50, 20) and (−10, −20) lie on a circle with centre 20 MPa and radius 36.06 MPa. Where it crosses the axis are the principal stresses, 56.06 and −16.06 MPa; the principal axes are turned 16.8° from x₁. The top of the circle is the largest shear, 36.06 MPa](images/cm-mohr.svg)
 
 ## The volumetric/deviatoric split
 <!-- bite: 2c4e2a15-c483-40ac-be10-1131d1d01e11 -->
@@ -133,6 +143,8 @@ $$\sigma_{ij,j} + \rho b_i = 0$$
 The divergence of the stress tensor plus body force per unit volume equals zero. Three equations, six unknown stress components — **underdetermined**, which is why you need compatibility and a constitutive law to close the system.
 
 With acceleration it's Cauchy's equation of motion, and it's the same equation that becomes Navier–Stokes for a fluid and the Navier equations for an elastic solid. **One equation, two fields.** → [[continuum-mechanics/06-conservation-laws|Conservation Laws]]
+
+**Next:** [[continuum-mechanics/06-conservation-laws|06 — Conservation Laws]]: the balance laws that every stress field and motion must obey.
 
 ---
 

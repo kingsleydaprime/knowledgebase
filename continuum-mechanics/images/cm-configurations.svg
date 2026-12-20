@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>One motion, x₁ = 1.5X₁ + 0.5X₂, x₂ = X₂, so F = [[1.5, 0.5], [0, 1]]. Left, the reference configuration: a unit square with fibres dX = (1, 0) and (0, 1). Right, the current configuration: the square becomes a parallelogram. F sends (1, 0) to (1.5, 0), stretched by 1.5, and (0, 1) to (0.5, 1), stretched to length 1.118 and tilted 26.6°. The area grows by det F = 1.5</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60.0 270.0 L 180.0 270.0 L 180.0 150.0 L 60.0 150.0 Z" stroke="#6b7280" stroke-width="2" fill="#f3f4f6"/>
+<line x1="60.0" y1="270.0" x2="180.0" y2="270.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 180.0 270.0 L 170.8 273.9 L 170.8 266.1 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="60.0" y1="270.0" x2="60.0" y2="150.0" stroke="#f59e0b" stroke-width="2.8"/>
+<path d="M 60.0 150.0 L 63.9 159.2 L 56.1 159.2 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="120.0" y="292.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dX = (1, 0)</text>
+<text x="52.0" y="210.0" font-size="13" fill="#f59e0b" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">(0, 1)</text>
+<text x="120.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">reference: X</text>
+<text x="120.0" y="62.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">area 1</text>
+<line x1="215.0" y1="225.0" x2="300.0" y2="225.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 300.0 225.0 L 290.8 228.9 L 290.8 221.1 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="257.0" y="213.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">F</text>
+<text x="257.0" y="248.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dx = F dX</text>
+<path d="M 340.0 270.0 L 520.0 270.0 L 580.0 150.0 L 400.0 150.0 Z" stroke="#6b7280" stroke-width="2" fill="#dbeafe"/>
+<line x1="340.0" y1="270.0" x2="520.0" y2="270.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 520.0 270.0 L 510.8 273.9 L 510.8 266.1 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="340.0" y1="270.0" x2="400.0" y2="150.0" stroke="#f59e0b" stroke-width="2.8"/>
+<path d="M 400.0 150.0 L 399.4 160.0 L 392.4 156.5 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="430.0" y="292.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">F(1, 0) = (1.5, 0): stretch 1.5</text>
+<text x="400.0" y="116.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">F(0, 1) = (0.5, 1)</text>
+<text x="400.0" y="134.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">length 1.118, tilt 26.6°</text>
+<text x="460.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">current: x</text>
+<text x="460.0" y="62.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">area det F = 1.5</text>
+</svg>

@@ -200,6 +200,8 @@ Fitting a line to 1,000 points, counting gradients of single points. One full-ba
 
 **Watch for the optimiser exploiting a bug.** If the objective goes far below what's physically possible, **you have a bug in the objective, not a great result.** Optimisers are extremely good at finding them.
 
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises|14 — Practice Exercises]]: problems that mix the methods of the whole subject.
+
 ---
 
 ## Related

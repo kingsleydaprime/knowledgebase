@@ -186,6 +186,8 @@ Ten cells with closed ends, $4$ and $6$ in cells 3 and 4. Each step, the flux ac
 
 **Non-dimensionalise.** Reynolds number, Péclet number, Courant number — **the dimensionless groups tell you which regime you're in and which terms dominate**, and the discretisation should follow.
 
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|12a — Finite Differences for PDEs by Hand]]: classifying a PDE and marching the heat equation by hand.
+
 ---
 
 ## Related

@@ -84,12 +84,7 @@ It maps an infinitesimal material line element from the reference configuration 
 
 $$d\mathbf{x} = \mathbf{F}\,d\mathbf{X}$$
 
-```text
-reference                     current
-   dX  ────────→  F  ────────→  dx
-  (a tiny fibre                (the same fibre,
-   of material)                 stretched and rotated)
-```
+![One motion, x₁ = 1.5X₁ + 0.5X₂, x₂ = X₂, so F = ((1.5, 0.5), (0, 1)). Left, the reference configuration: a unit square with fibres dX = (1, 0) and (0, 1). Right, the current configuration: the square becomes a parallelogram. F sends (1, 0) to (1.5, 0), stretched by 1.5, and (0, 1) to (0.5, 1), stretched to length 1.118 and tilted 26.6°. The area grows by det F = 1.5](images/cm-configurations.svg)
 
 Note the mixed indices — lowercase $i$ for current, uppercase $J$ for reference. **$\mathbf{F}$ is a two-point tensor**, with one foot in each configuration. That's unusual and it's why it doesn't behave like the tensors in note 02 under a single rotation.
 
@@ -134,6 +129,11 @@ Same final state, different order.
 The eigenvalues of $\mathbf{U}$ are the **principal stretches** $\lambda_1, \lambda_2, \lambda_3$ — the stretch ratios along three orthogonal material directions. A stretch of 1 means unchanged; 1.5 means 50% longer.
 
 Computing $\mathbf{R}$ and $\mathbf{U}$ requires a matrix square root, which is why in practice you work with $\mathbf{C} = \mathbf{U}^2$ directly and avoid the decomposition.
+
+## Seeing the polar decomposition
+<!-- bite: cc5a1af5-777c-42b8-b9b5-d3e238150c80 -->
+
+![Polar decomposition F = RU: the unit square is first stretched by U = diag(2, 1), doubling its width with no rotation, then turned 90° by R. The stretch carries all the strain; the rotation carries none.](images/ssg431-polar.svg)
 
 ## The velocity gradient
 <!-- bite: c4a3a48f-6f3a-448b-bf30-1b65c08e3094 -->
@@ -184,6 +184,8 @@ Almost everything above collapses when displacement gradients are small ($|\nabl
 **That last point is why linear elasticity is tractable at all** — you can solve for one load case and add. → [[continuum-mechanics/08-linear-elasticity|Linear Elasticity]]
 
 **When it fails:** rubber, biological tissue, metal forming, buckling, and anything with large rotations. A cantilever tip deflecting 30% of its length has small *strains* and large *rotations*, and the small-strain tensor gets it wrong — a rigid rotation registers as spurious strain. That's the case for finite deformation. → [[continuum-mechanics/10-finite-deformation|Finite Deformation]]
+
+**Next:** [[continuum-mechanics/04-strain-measures|04 — Strain Measures]]: turning the deformation gradient into a number for how much the material is stretched.
 
 ---
 

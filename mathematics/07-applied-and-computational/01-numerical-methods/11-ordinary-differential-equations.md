@@ -214,6 +214,8 @@ $y'' = 6x$ with $y(0) = 0$ and $y(1) = 2$. Guess $y'(0) = 0$, integrate, and you
 
 **Beware discontinuities.** A force that switches abruptly (contact, friction reversal, a control saturating) breaks the smoothness every high-order method assumes. **Detect the event, stop, restart** — don't integrate through it. This is a common source of mysterious inaccuracy in [[robotics/11-robot-control|robot simulation]].
 
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|11a — Euler, Heun and Runge–Kutta 4 by Hand]]: the three one-step methods worked by hand on one problem.
+
 ---
 
 ## Related

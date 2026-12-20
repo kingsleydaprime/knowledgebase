@@ -217,6 +217,8 @@ if x != x:  # x is NaN
 
 **Check convergence empirically.** Halve the step, confirm the error falls as the theory says. **It's the cheapest correctness test available in this whole domain.**
 
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|03 — Root Finding]]: the first problem these tools are aimed at, solving $f(x) = 0$.
+
 ---
 
 ## Related

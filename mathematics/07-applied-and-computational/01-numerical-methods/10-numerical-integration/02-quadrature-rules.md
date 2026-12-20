@@ -174,6 +174,8 @@ The slope of $\sin x$ at $x = 1$ again, measured. The central difference (green)
 
 **Test on something you know.** Integrate a polynomial your rule should handle exactly and confirm you get the exact answer to machine precision. **It catches implementation errors immediately.**
 
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|11 — Ordinary Differential Equations]]: integrating a differential equation instead of a function, one step at a time.
+
 ---
 
 ## Related

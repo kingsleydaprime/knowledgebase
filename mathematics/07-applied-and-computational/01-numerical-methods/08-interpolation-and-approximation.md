@@ -167,6 +167,8 @@ Each orange square's side is a residual; least squares makes the total area smal
 
 **Count your parameters.** Fitting 10 parameters to 12 points is not a fit, it's memorisation. → [[machine-learning/05-model-evaluation/index|Model Evaluation]]
 
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/08a-lagrange-interpolation-by-hand|08a — Lagrange Interpolation by Hand]]: the Lagrange formula worked by hand, with its error bound.
+
 ---
 
 ## Related

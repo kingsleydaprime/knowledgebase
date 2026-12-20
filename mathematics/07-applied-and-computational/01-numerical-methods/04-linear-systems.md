@@ -166,7 +166,8 @@ $A$ stretches $(1, 1)$ by $1.9$ and squashes $(1, -1)$ to $0.1$: $\kappa = 19$. 
 
 **Formats:** CSR (row-wise, good for $Ax$), CSC (column-wise), COO (easy to build, convert before computing).
 
-### Direct sparse solvers
+## Direct sparse solvers
+<!-- bite: 3b3fa535-c8e1-40aa-9f99-665b62f530c7 -->
 
 **Sparse LU or Cholesky, with reordering.**
 
@@ -174,7 +175,8 @@ $A$ stretches $(1, 1)$ by $1.9$ and squashes $(1, -1)$ to $0.1$: $\kappa = 19$. 
 
 **Reordering algorithms** — AMD (approximate minimum degree), METIS nested dissection — **permute rows and columns to minimise fill.** The difference between a good and bad ordering is frequently orders of magnitude in memory and time. **This is what makes sparse direct solvers viable**, and it's why UMFPACK/CHOLMOD/MUMPS are non-trivial software.
 
-### Iterative solvers
+## Iterative solvers
+<!-- bite: ca4a745b-097f-45e3-9c5d-cce6b5798a31 -->
 
 **For very large systems where even sparse factorisation is too expensive.**
 
@@ -192,6 +194,9 @@ $A$ stretches $(1, 1)$ by $1.9$ and squashes $(1, -1)$ to $0.1$: $\kappa = 19$. 
 $$\left(\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}\right)^k$$
 
 **Note the $\sqrt{\kappa}$** — CG's convergence depends on the *square root* of the condition number, which is much better than it sounds.
+
+## Preconditioning
+<!-- bite: 49e8bfd9-ac6a-4bb0-8488-9369d71cf0ce -->
 
 **Preconditioning is what makes iterative methods work.** Solve $M^{-1}Ax = M^{-1}b$ where $M \approx A$ but is cheap to invert:
 
@@ -240,6 +245,8 @@ Is A large and sparse?
 **Scale your variables** to comparable magnitudes. It's the cheapest conditioning fix available.
 
 **Watch memory on sparse direct solvers.** Fill-in can exceed RAM without warning; that's the signal to switch to iterative.
+
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/04a-elimination-and-iterative-solvers|04a — Elimination with Pivoting, Jacobi and Gauss–Seidel]]: elimination and the two classic iterations, worked by hand.
 
 ---
 

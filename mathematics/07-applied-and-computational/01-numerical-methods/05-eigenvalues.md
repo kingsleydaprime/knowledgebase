@@ -184,6 +184,8 @@ $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$: $A^TA$ has eigenvalues $45$,
 
 **Beware the matrix exponential.** $e^{At}$ via eigendecomposition fails for defective matrices. **Use `scipy.linalg.expm`** (scaling and squaring with Padé) — the classic paper is titled *"Nineteen Dubious Ways to Compute the Exponential of a Matrix"*, which tells you how delicate it is. → [[control-theory/55-state-space-1|State Space]]
 
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|06 — Finite Difference Operators]]: how derivatives turn into differences on a table of values.
+
 ---
 
 ## Related

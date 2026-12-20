@@ -233,6 +233,11 @@ A way to remember it: with the shared index first in both, pair "first with firs
 
 Memorise the first one — it's how you prove $\nabla \times (\nabla \times \mathbf{v}) = \nabla(\nabla\cdot\mathbf{v}) - \nabla^2\mathbf{v}$, which appears in both elasticity and fluid dynamics.
 
+## Seeing the alternating symbol
+<!-- bite: b743689b-d452-431b-966a-5b68eea6a61f -->
+
+![The numbers 1, 2 and 3 placed clockwise round a circle with arrows 1 to 2, 2 to 3, 3 to 1. Reading with the arrows (123, 231, 312) gives plus one; against them (132, 321, 213) gives minus one; any repeated index gives zero. Only 6 of the 27 values are non-zero.](images/ssg431-epsilon.svg)
+
 ## Three ways to multiply two vectors
 <!-- bite: 2d111413-d805-4eec-bbae-705afd84bd77 -->
 
@@ -297,6 +302,11 @@ It measures how much $\mathbf{c}$ lines up with $\mathbf{b}$ (a number), then re
 
 **Order matters.** $\mathbf{a}\otimes\mathbf{b} \neq \mathbf{b}\otimes\mathbf{a}$. Swapping them swaps the indices, $a_ib_j$ versus $b_ia_j$, which gives the transpose.
 
+## Seeing the three products
+<!-- bite: 3c12e1bd-f423-40eb-98f2-391b2c9e272b -->
+
+![The three products of a = (2, 1, 0) and b = (1, 2, 0). Dot: a · b = 2 + 2 = 4, one number, and the angle between them is 36.9°. Cross: a × b = (0, 0, 3), a vector straight out of the page whose length 3 is the area of the parallelogram they span. Dyad: a ⊗ b is the 3 × 3 table of products a_i b_j, with rows (2, 4, 0), (1, 2, 0), (0, 0, 0)](images/cm-three-products.svg)
+
 ## Dyads and matrices
 <!-- bite: 37550888-1325-47e1-b04f-a06b6c84d348 -->
 
@@ -344,6 +354,11 @@ The vector with old components $(1, 0)$ gets new components $(\cos\theta, -\sin\
 $$a'_ib'_j = (Q_{ik}a_k)(Q_{jl}b_l) = Q_{ik}Q_{jl}\,(a_kb_l)$$
 
 Since every second-order tensor is a sum of dyads, every one transforms the same way: $T'_{ij} = Q_{ik}Q_{jl}T_{kl}$, or $[\mathbf{T}'] = [\mathbf{Q}][\mathbf{T}][\mathbf{Q}]^\mathsf{T}$. That's where the "one $Q$ per index" rule in the next section comes from.
+
+## Seeing a change of basis
+<!-- bite: aadeb28f-426e-420e-9098-56ea08d6b147 -->
+
+![Left: the basis e₁, e₂, e₃ as the eigenvectors of F = diag(1, 2, 3). Right: after rotating by Q, the eigenvectors of Q F Q^T are Qe₁, Qe₂, Qe₃, with the same eigenvalues 1, 2 and 3.](images/ssg431-rotation.svg)
 
 ## Vectors are not matrices
 <!-- bite: 07715ba4-bf55-4613-94b4-94ede1eacf11 -->
@@ -496,6 +511,8 @@ Try these on paper before looking anything up.
 5. Use the $\epsilon$-$\delta$ identity to show $\mathbf{a}\times(\mathbf{b}\times\mathbf{c}) = \mathbf{b}(\mathbf{a}\cdot\mathbf{c}) - \mathbf{c}(\mathbf{a}\cdot\mathbf{b})$.
 6. For $\mathbf{a} = (1, 2, 0)$ and $\mathbf{b} = (3, 0, 1)$, write the matrix of $\mathbf{a}\otimes\mathbf{b}$ and check its trace equals $\mathbf{a}\cdot\mathbf{b}$.
 7. Explain in two sentences why a column of numbers is not, by itself, a vector.
+
+**Next:** [[continuum-mechanics/03-kinematics-of-deformation|03 — Kinematics of Deformation]]: putting tensors to work to describe how a body moves and deforms. To practise the notation by hand first, start with [[continuum-mechanics/02a-index-notation-by-hand|02a — Index Notation by Hand]].
 
 ---
 

@@ -19,6 +19,11 @@ $$|d\mathbf{x}|^2 = d\mathbf{X}^T\mathbf{F}^T\mathbf{F}\,d\mathbf{X}$$
 
 **Squared lengths, because that avoids a square root and keeps everything polynomial in $\mathbf{F}$.**
 
+## Seeing why small strain fails for rotation
+<!-- bite: e1043a1c-a1e9-426d-99de-bf6298589a23 -->
+
+![A unit square turned 30° as a rigid body, with no stretching at all. The Green–Lagrange strain E = ½(FᵀF − I) is exactly zero. The small-strain measure ε = ½(F + Fᵀ) − I gives ε₁₁ = ε₂₂ = cos 30° − 1 = −0.134, a false 13.4% shortening, because it is only valid for small rotations](images/cm-rigid-rotation.svg)
+
 ## The Cauchy–Green tensors
 <!-- bite: f127d2e7-4484-4a54-ab98-6ae50a2f6e32 -->
 
@@ -118,6 +123,11 @@ All agree to first order for small strain. They diverge fast:
 
 It's also why a **true stress–true strain** curve keeps rising past the ultimate tensile strength while the engineering curve turns over: the engineering curve divides by the original area while the specimen is necking down.
 
+## Seeing the measures side by side
+<!-- bite: 11340044-45be-42a2-bdc8-65843c17b0e6 -->
+
+![Three strain measures for a bar stretched to λ times its length, from λ = 0.5 to 2. Near λ = 1 they agree: at λ = 1.1 engineering strain is 0.100, Green–Lagrange 0.105 and log strain 0.095. At λ = 2 they are 1, 1.5 and 0.693; at λ = 0.5 they are −0.5, −0.375 and −0.693. Only the log strain treats doubling and halving symmetrically](images/cm-strain-compare.svg)
+
 ## Reading a strain state
 <!-- bite: 4b2d4a06-0dad-4647-8da2-52c53990bba9 -->
 
@@ -149,6 +159,8 @@ Strain is one of the few quantities here you measure directly.
 **Extensometers** — direct length measurement across a gauge length. What a tensile test uses.
 
 **You cannot measure stress.** You measure strain (or force and area) and *infer* stress through a constitutive model. That inference is where the modelling assumption enters, and it's worth being conscious of — a "measured stress" is always a computed one. → [[continuum-mechanics/07-constitutive-models|Constitutive Models]]
+
+**Next:** [[continuum-mechanics/04a-kinematics-and-strain-by-hand|04a — Kinematics and Strain by Hand]]: the deformation gradient and strain worked through with numbers.
 
 ---
 

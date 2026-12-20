@@ -192,6 +192,8 @@ $x^2 + y^2 = 4$ and $xy = 1$ cross at $(1.932, 0.518)$ and $(0.518, 1.932)$. Fro
 
 **Use the library.** `brentq` for bracketed 1-D, `newton` when you have a derivative and a good guess, `fsolve`/`root` for systems, `least_squares` for over-determined problems.
 
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/03a-root-finding-by-hand|03a — Root Finding by Hand]]: every method above run by hand as an iteration table.
+
 ---
 
 ## Related

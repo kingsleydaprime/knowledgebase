@@ -191,6 +191,8 @@ Finding $\sqrt 2$, measured. Bisection ($p = 1$) is a straight line on a log sca
 
 **Prerequisites:** calculus (Taylor series especially), [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|linear algebra]], and [[computer-architecture/02-data-representation|floating point]]. **Taylor series is the tool the whole subject runs on** — nearly every method and every error bound comes from truncating one.
 
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|02 — Floating Point and Error]]: where rounding error comes from, and how to keep it small.
+
 ---
 
 ## Related
