@@ -61,7 +61,7 @@ Read in order; each note builds on the one before.
 - [[assembly/index|Assembly]] and [[machine-code/index|Machine Code]]: the instructions underneath.
 - [[computer-architecture/index|Computer Architecture]]: how processors are organised.
 - [[robotics/index|Robotics]]: adding motion, control and autonomy.
-- [[control-theory/index|Control Theory]]: feedback loops, including [[control-theory/64-digital-control-1|running one on a microcontroller]].
+- [[control-theory/index|Control Theory]]: feedback loops, including [[control-theory/81-digital-control-1|running one on a microcontroller]].
 - [[networking/index|Networking]]: the protocols above the physical connection.
 
 ---

@@ -19,7 +19,7 @@ Difficulty: 🟢 starter (hours–days) · 🟡 intermediate (a week or two) · 
 
 - 🟡 ⭐ **Balance a real thing** — a physical inverted pendulum or a reaction wheel with a cheap microcontroller and an IMU. **Done when:** it balances, and your measured settling time is within sight of your simulation's. **This is the rep that closes the gap this folder names** — theory meeting a real actuator with real noise and real latency. Ties to [[hardware/index|hardware]] and [[robotics/index|robotics]].
 
-- 🟡 **A Kalman filter on noisy real data** — log accelerometer data from a phone, fuse it, and compare against a complementary filter. **Done when:** you can show the filter tracking through a period where the raw signal is useless. Exercises: [[control-theory/56-observers|observers]].
+- 🟡 **A Kalman filter on noisy real data** — log accelerometer data from a phone, fuse it, and compare against a complementary filter. **Done when:** you can show the filter tracking through a period where the raw signal is useless. Exercises: [[control-theory/65-observers-1|observers]].
 
 - 🔴 **MPC on a constrained system** — model predictive control with actuator limits, against the same plant you PID-tuned. **Done when:** you can show MPC respecting a constraint that PID violates.
 

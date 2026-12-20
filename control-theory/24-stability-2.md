@@ -75,7 +75,7 @@ Knowing a loop is stable tells you surprisingly little. A pole at $-0.001$ is st
 
 What you need is a **margin**: how much can the plant change before stability is lost? With the loop above, running at $K = 2$ leaves a factor of 3 before $K_u = 6$. That factor is called the **gain margin**.
 
-Lesson 36 shows the poles moving as $K$ grows, which lets you see how close the loop is to the edge. The systematic answer, gain and phase margin read off a frequency plot, comes in lessons 43 and 45, and that's what working engineers design against.
+Lesson 36 shows the poles moving as $K$ grows, which lets you see how close the loop is to the edge. The systematic answer, gain and phase margin read off a frequency plot, comes in lessons 44 and 48, and that's what working engineers design against.
 
 ## Runnable check: the first column as K grows
 <!-- bite: de73294a-b207-40fd-a77e-e772fc8687ba -->
@@ -215,7 +215,7 @@ You can test stability with Routh and find the stable gain range and the ultimat
 - Previous: [[control-theory/23-stability-1|23 — Stability 1: What Stability Means and the Routh Array]] — what makes a loop stable, and counting unstable poles with the Routh array without solving for them.
 
 - [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]]: the ultimate gain in Ziegler–Nichols.
-- [[control-theory/73-lyapunov-stability-1|73 — Lyapunov Stability 1: What Stable Means]]: what stability means for nonlinear systems.
+- [[control-theory/90-lyapunov-stability-1|90 — Lyapunov Stability 1: What Stable Means]]: what stability means for nonlinear systems.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -223,7 +223,7 @@ You can test stability with Routh and find the stable gain range and the ultimat
 
 **Level:** Intermediate. **Covers:** Keeping the gain as a letter in the Routh array to find the stable range, the ultimate gain and the frequency of oscillation.
 
-**Where it sits:** lesson 24 of 88, part 2 of 3 on stability.
+**Where it sits:** lesson 24 of 105, part 2 of 3 on stability.
 
 **Source:** `[reference]`, assembled from standard control texts. The numbers are checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-16-` images from `scripts/diagrams/control_wave30.py`, which asserts every first column, gain range and oscillation frequency before drawing.

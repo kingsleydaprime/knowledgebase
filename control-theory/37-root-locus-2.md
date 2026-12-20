@@ -117,7 +117,7 @@ The second root, $s = -3.786$ at $K = -8.21$, is the slip case in numbers: the d
 <!-- bite: 23157438-8c6a-41ac-906e-f61a323f0bb5 -->
 
 - **The sketch is exact at its marked points, approximate between them.** The centroid, asymptotes, breakaway and crossings are computed exactly; the curve joining them is drawn smoothly and can be a little off in between. Compute a locus with a script, as the pictures here do, when the in-between shape matters.
-- **The rules assume a rational loop.** A pure delay has no poles and zeros to count, so its locus cannot be sketched this way; lesson 43 handles delay in the frequency domain instead.
+- **The rules assume a rational loop.** A pure delay has no poles and zeros to count, so its locus cannot be sketched this way; lesson 44 handles delay in the frequency domain instead.
 - **Positive feedback flips the rules.** Everything here is for the usual negative feedback; the complementary locus of lesson 38 uses an even count and different asymptote angles.
 
 ## Check your understanding
@@ -194,7 +194,7 @@ You can sketch a locus and read the response off it. **Next:** [[control-theory/
 <!-- bite: 40a8491e-b188-48dc-9362-8986b92f04f2 -->
 
 - Previous: [[control-theory/36-root-locus-1|36 — Root Locus 1: Sketching the Locus]] — the six rules for drawing where the closed-loop poles go as the gain rises, used on one loop from start to finish.
-- [[control-theory/55-pole-placement|55 — Pole Placement]]: putting every pole exactly where you want with state feedback.
+- [[control-theory/63-pole-placement-1|63 — Pole Placement 1: State Feedback and Choosing Poles]]: putting every pole exactly where you want with state feedback.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -202,6 +202,6 @@ You can sketch a locus and read the response off it. **Next:** [[control-theory/
 
 **Level:** Intermediate. **Covers:** Four fresh loci worked by the rules, and what adding a zero or a pole does to the shape.
 
-**Where it sits:** lesson 37 of 88, part 2 of 4 on root locus.
+**Where it sits:** lesson 37 of 105, part 2 of 4 on root locus.
 
 **Source:** `[reference]`, assembled from standard control texts. The locus is computed and drawn by `scripts/diagrams/control_theory.py`, which also checks the breakaway and crossing points.

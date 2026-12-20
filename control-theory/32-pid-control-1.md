@@ -240,7 +240,7 @@ You can explain what P and I each do, why P alone leaves an offset, and how to s
 - Previous: [[control-theory/31-sensitivity-to-parameter-changes-2|31 — Sensitivity to Parameter Changes 2: Time Constants, Sensors and Peaking]] — why shaping loop gain is worth three terms.
 
 - [[control-theory/26-steady-state-error-1|26 — Steady-State Error 1: Test Inputs and Error Constants]]: the steady-state error the I term removes.
-- [[control-theory/43-frequency-response-2|43 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]]: what I and D do to phase.
+- [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]]: what I and D do to phase.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -248,7 +248,7 @@ You can explain what P and I each do, why P alone leaves an offset, and how to s
 
 **Level:** Intermediate. **Covers:** What P, I and D each do, the offset P leaves, and the integral windup bug and its fixes.
 
-**Where it sits:** lesson 32 of 88, part 1 of 4 on PID control.
+**Where it sits:** lesson 32 of 105, part 1 of 4 on PID control.
 
 **Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`, which simulates the same controller as lesson 35's program.
 The new worked examples are pictured with `ct-w30-21-` images from `scripts/diagrams/control_wave30.py`, which asserts every term, offset, windup excess and filter gain before drawing.

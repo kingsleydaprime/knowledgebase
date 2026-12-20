@@ -122,7 +122,7 @@ into the analog transfer function. This is **the trapezoidal rule applied to a s
 | Fixable by | pre-warping the design frequencies | nothing — it is inherent |
 | Safe for high-pass? | yes | **no** |
 
-**Bilinear is the default**, and impulse invariance is reached for only when matching the time-domain response matters more than the frequency response. The same bilinear substitution is how a continuous PID controller becomes a difference equation — see [[control-theory/64-digital-control-1|digital control]], which does it from the control side.
+**Bilinear is the default**, and impulse invariance is reached for only when matching the time-domain response matters more than the frequency response. The same bilinear substitution is how a continuous PID controller becomes a difference equation — see [[control-theory/81-digital-control-1|digital control]], which does it from the control side.
 
 **Next:** [[digital-signal-processing/08-modulation-and-sdr|Modulation and SDR]]. Filters shape the frequencies in a signal; modulation moves a whole signal to a new frequency, so it can ride on a radio wave. The next lesson shows how, and how a computer can do a radio's whole job with the sampling, frequency and filter tools you now have.
 

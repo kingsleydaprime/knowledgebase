@@ -6,7 +6,7 @@ minutes: 60
 
 # Control Theory Checkpoint 3: State Space, Optimal and Digital Control, Nonlinear Systems
 
-A 1-hour test on lessons 01 to 66, leaning on the newest stretch: state space and estimation, optimal control, digital control, and nonlinear systems. Take it when you have finished lesson 66, before lesson 67.
+A 1-hour test on lessons 01 to 83, leaning on the newest stretch: state space and estimation, optimal control, digital control, and nonlinear systems. Take it when you have finished lesson 83, before lesson 84.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -19,7 +19,7 @@ For $A = \begin{bmatrix}-3 & 7 \\ 0 & -7\end{bmatrix}$, what is the sum of the e
 
 The eigenvalues sum to the trace: $-3 + (-7) = \mathbf{-10}$ (for a triangular matrix they are the diagonal entries themselves).
 
-**Revise:** [[control-theory/50-state-space-2|50 — State Space 2: Solution, Eigenvalues and Conversions]].
+**Revise:** [[control-theory/56-state-space-2|56 — State Space 2: Solution, Eigenvalues and Conversions]].
 
 </details>
 
@@ -32,7 +32,7 @@ A transfer function has denominator $s^2 + 7s + 12$. In controllable canonical f
 
 The $s$ coefficient of the denominator is $\mathbf{7}$ — it becomes the $-a_1$ entry of the companion matrix's bottom row.
 
-**Revise:** [[control-theory/51-state-space-3|51 — State Space 3: From Transfer Function to State Space]].
+**Revise:** [[control-theory/58-state-space-4|58 — State Space 4: From Transfer Function to State Space]].
 
 </details>
 
@@ -45,7 +45,7 @@ A scalar state obeys $\dot{x} = -2x$ with $x(0) = 6$. Find $x(1)$. (3 marks)
 
 $x(t) = 6e^{-2t}$, so $x(1) = 6e^{-2} \approx \mathbf{0.812}$.
 
-**Revise:** [[control-theory/52-state-space-4|52 — State Space 4: Solving the State Equation with Laplace]].
+**Revise:** [[control-theory/59-state-space-5|59 — State Space 5: Solving the State Equation with Laplace]].
 
 </details>
 
@@ -58,7 +58,7 @@ An analogue integrator with $RC = 0.5\ \text{s}$ receives a constant input of $8
 
 Rate magnitude $= |\text{input}|/RC = 8/0.5 = \mathbf{16}$ units per second (in the negative direction for a positive input on the inverting integrator).
 
-**Revise:** [[control-theory/53-analogue-computer-simulation|53 — Analogue Computer Simulation]].
+**Revise:** [[control-theory/60-analogue-computer-simulation|60 — Analogue Computer Simulation]].
 
 </details>
 
@@ -71,7 +71,7 @@ For $A = \mathrm{diag}(-2, -5)$ and $B = [1, 1]^T$, compute the determinant of t
 
 $[B\ AB] = \begin{bmatrix}1 & -2 \\ 1 & -5\end{bmatrix}$, determinant $= (1)(-5) - (-2)(1) = \mathbf{-3}$: nonzero, so the system is controllable.
 
-**Revise:** [[control-theory/54-controllability-and-observability|54 — Controllability and Observability]].
+**Revise:** [[control-theory/61-controllability-and-observability-1|61 — Controllability and Observability 1: The Rank Tests]].
 
 </details>
 
@@ -84,7 +84,7 @@ A double integrator $\ddot{x} = u$ under $u = -k_1x - k_2\dot{x}$ must have pole
 
 Desired polynomial $(s+1)(s+4) = s^2 + 5s + 4$, so $k_2 = \mathbf{5}$ (and $k_1 = 4$).
 
-**Revise:** [[control-theory/55-pole-placement|55 — Pole Placement]].
+**Revise:** [[control-theory/63-pole-placement-1|63 — Pole Placement 1: State Feedback and Choosing Poles]].
 
 </details>
 
@@ -97,7 +97,7 @@ A scalar plant $\dot{x} = 3x + u$ is observed with $y = x$ and observer gain $L 
 
 Error pole $= a - L = 3 - 13 = \mathbf{-10}$: estimation error decays ten times per second-scale $e^{-10t}$.
 
-**Revise:** [[control-theory/56-observers|56 — Observers]].
+**Revise:** [[control-theory/65-observers-1|65 — Observers 1: The Luenberger Observer]].
 
 </details>
 
@@ -110,7 +110,7 @@ A Kalman filter has prior variance $P = 16$ and measurement variance $R = 4$. Wh
 
 $K = P/(P+R) = 16/20 = \mathbf{0.8}$: the measurement is trusted four times as much as the prediction, in variance terms.
 
-**Revise:** [[control-theory/57-kalman-filter|57 — The Kalman Filter]].
+**Revise:** [[control-theory/67-kalman-filter-1|67 — The Kalman Filter 1: Predict, Update and Tuning]].
 
 </details>
 
@@ -123,7 +123,7 @@ In a discrete optimal plan, stationarity gives $u_k = -\lambda_{k+1}/r$. With $\
 
 $u_k = -10/5 = \mathbf{-2}$.
 
-**Revise:** [[control-theory/58-optimal-control-1|58 — Optimal Control 1: The Performance Index and the Discrete Recipe]].
+**Revise:** [[control-theory/69-optimal-control-1|69 — Optimal Control 1: The Performance Index and the Discrete Recipe]].
 
 </details>
 
@@ -136,7 +136,7 @@ Two steps must achieve $u_0 + u_1 = 8$ minimising $J = \tfrac12(u_0^2 + u_1^2)$.
 
 Equal split is cheapest: $u_0 = u_1 = 4$, cost $= \tfrac12(16+16) = \mathbf{16}$.
 
-**Revise:** [[control-theory/59-optimal-control-2|59 — Optimal Control 2: Minimum-Energy Control and Deadbeat]].
+**Revise:** [[control-theory/71-optimal-control-3|71 — Optimal Control 3: Minimum-Energy Control and Deadbeat]].
 
 </details>
 
@@ -149,7 +149,7 @@ A scalar Riccati sweep has $A = 0.5$, $B = 1$, $Q = 2$, $R = 1$ and next-step $P
 
 Gain $K = APB/(R+B^2P) = (0.5 \times 4)/(1+4) = 0.4$. New $P = Q + A^2P - APBK = 2 + 1 - 0.8 = \mathbf{2.2}$.
 
-**Revise:** [[control-theory/60-optimal-control-3|60 — Optimal Control 3: The Discrete Riccati Equation]].
+**Revise:** [[control-theory/73-optimal-control-5|73 — Optimal Control 5: The Discrete Riccati Equation]].
 
 </details>
 
@@ -162,7 +162,7 @@ Continuous-time stationarity gives $u = -\lambda/(2r)$. With $\lambda = 12$ and 
 
 $u = -12/(2 \times 3) = -12/6 = \mathbf{-2}$.
 
-**Revise:** [[control-theory/61-optimal-control-4|61 — Optimal Control 4: Continuous Time and the Euler–Lagrange Equations]].
+**Revise:** [[control-theory/75-optimal-control-7|75 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]].
 
 </details>
 
@@ -175,7 +175,7 @@ For the linear-quadratic regulator (LQR) with $\dot{x} = u$ (so $a = 0$), $b = 1
 
 $P = \sqrt{16} = \mathbf{4}$ (positive root), so $K = \mathbf{4}$ and the closed-loop pole sits at $-4$.
 
-**Revise:** [[control-theory/62-lqr|62 — LQR]].
+**Revise:** [[control-theory/77-lqr-1|77 — LQR 1: The Riccati Solution and Choosing Weights]].
 
 </details>
 
@@ -188,7 +188,7 @@ A plant obeys $x_{k+1} = 0.5x_k + u_k$ with $x_0 = 8$ and $u_k = 0$. Find $x_2$.
 
 $x_1 = 4$, $x_2 = \mathbf{2}$.
 
-**Revise:** [[control-theory/63-lqg-and-mpc|63 — LQG and MPC]].
+**Revise:** [[control-theory/79-lqg-and-mpc-1|79 — LQG and MPC 1: Lost Margins and Receding Horizons]].
 
 </details>
 
@@ -201,7 +201,7 @@ A pole at $s = -20$ is sampled with $T = 0.1\ \text{s}$. Where does it land in t
 
 $z = e^{sT} = e^{-2} \approx \mathbf{0.135}$.
 
-**Revise:** [[control-theory/64-digital-control-1|64 — Digital Control 1: Sampling and the z-Transform]].
+**Revise:** [[control-theory/81-digital-control-1|81 — Digital Control 1: Sampling and the z-Transform]].
 
 </details>
 
@@ -214,7 +214,7 @@ A pole at $s = -2$ is discretised by the Tustin (bilinear) substitution with $T 
 
 $z = (1 + sT/2)/(1 - sT/2) = (1 - 0.5)/(1 + 0.5) = 0.5/1.5 \approx \mathbf{0.333}$.
 
-**Revise:** [[control-theory/65-digital-control-2|65 — Digital Control 2: Discretising and Implementing a Controller]].
+**Revise:** [[control-theory/82-digital-control-2|82 — Digital Control 2: Discretising and Implementing a Controller]].
 
 </details>
 
@@ -232,7 +232,7 @@ For $\dot{x} = x - x^3$, the equilibrium at $x = 1$ is:
 
 $1 - 1 = 0$, so $x=1$ is an equilibrium; the slope $f'(1) = 1 - 3 = -2 < 0$ pushes perturbations back, so it is (locally) stable. The equilibrium at $0$ has slope $+1$ and is the unstable one.
 
-**Revise:** [[control-theory/66-nonlinear-systems|66 — Nonlinear Systems]].
+**Revise:** [[control-theory/83-nonlinear-systems|83 — Nonlinear Systems]].
 
 </details>
 
@@ -250,7 +250,7 @@ What to check:
 - sample at $0.1\ \text{s}$ marked $+0.951$ and the held level flat until the next sample;
 - sample at $0.3\ \text{s}$ marked $-0.588$, with the held steps joining sample to sample (staircase), not a smooth sine.
 
-**Revise:** [[control-theory/64-digital-control-1|64 — Digital Control 1: Sampling and the z-Transform]].
+**Revise:** [[control-theory/81-digital-control-1|81 — Digital Control 1: Sampling and the z-Transform]].
 
 </details>
 
@@ -263,7 +263,7 @@ A diagonal state system has $A = \mathrm{diag}(-1, -4)$ and $x(0) = [6, 8]$, wit
 
 Each channel solves independently: $X_1(s) = 6/(s+1)$ and $X_2(s) = 8/(s+4)$, so $x_1(t) = 6e^{-t}$ and $x_2(t) = 8e^{-4t}$ (2 marks). At $t=1$: $x_1 = 6e^{-1} \approx \mathbf{2.21}$ and $x_2 = 8e^{-4} \approx \mathbf{0.147}$ (1 mark). The fast channel is effectively finished while the slow one still carries most of its start value.
 
-**Revise:** [[control-theory/50-state-space-2|50 — State Space 2: Solution, Eigenvalues and Conversions]] and [[control-theory/52-state-space-4|52 — State Space 4: Solving the State Equation with Laplace]].
+**Revise:** [[control-theory/56-state-space-2|56 — State Space 2: Solution, Eigenvalues and Conversions]] and [[control-theory/59-state-space-5|59 — State Space 5: Solving the State Equation with Laplace]].
 
 </details>
 
@@ -276,10 +276,10 @@ Each channel solves independently: $X_1(s) = 6/(s+1)$ and $X_2(s) = 8/(s+4)$, so
 
 (a) $-P^2 + 9 = 0$ gives $P = 3$, so $K = \mathbf{3}$ and the pole is at $\mathbf{-3}$ (2 marks). (b) MPC optimises a finite-horizon plan with the input bounds written into the optimisation, so its first move never commands more than the limit; LQR is an unconstrained linear law whose command grows without bound as the state grows (1 mark).
 
-**Revise:** [[control-theory/62-lqr|62 — LQR]] and [[control-theory/63-lqg-and-mpc|63 — LQG and MPC]].
+**Revise:** [[control-theory/77-lqr-1|77 — LQR 1: The Riccati Solution and Choosing Weights]] and [[control-theory/79-lqg-and-mpc-1|79 — LQG and MPC 1: Lost Margins and Receding Horizons]].
 
 </details>
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–66, leaning on the newest stretch with at least one question on every lesson from 34 to 50 (Q1–Q17 map one-to-one onto lessons 50–66; Q18–Q20 reinforce lessons 50, 52, 62, 63 and 64). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the sampled-signal picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.
+Where the questions came from: fresh examples written from lessons 01–83, leaning on the newest stretch with at least one question on every lesson from 34 to 50 (Q1–Q17 map one-to-one onto lessons 56–83; Q18–Q20 reinforce lessons 56, 59, 77, 79 and 81). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the sampled-signal picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.

@@ -108,7 +108,7 @@ The problems you don't have with a single motor:
 
 **Joint flexibility.** Harmonic drives, belts and long links are springy, so motor position ≠ joint position. **This creates a resonance that caps your achievable bandwidth**, and it's usually the real limit on how fast an arm can be tuned. Push the gains past it and the arm rings. → [[control-theory/42-frequency-response-1|Resonance]]
 
-**Backlash.** Free play in the gearbox. A hard nonlinearity that no tuning removes, and it causes limit cycling around a setpoint. → [[control-theory/66-nonlinear-systems|Nonlinear Control]]
+**Backlash.** Free play in the gearbox. A hard nonlinearity that no tuning removes, and it causes limit cycling around a setpoint. → [[control-theory/83-nonlinear-systems|Nonlinear Control]]
 
 ## Compliance and interaction
 <!-- bite: 895a394c-9209-4e4b-b176-3114b78c687d -->
@@ -143,7 +143,7 @@ $$v = \frac{r(\omega_R + \omega_L)}{2}, \qquad \omega = \frac{r(\omega_R - \omeg
 
 **Stanley controller** — used on the DARPA Grand Challenge winner. Combines cross-track error and heading error, measured at the front axle. Better tracking than pure pursuit, more sensitive to noise.
 
-**MPC** — predicts ahead and respects constraints. Increasingly standard in autonomous driving, and the right answer when you have limits that bind. → [[control-theory/62-lqr|MPC]]
+**MPC** — predicts ahead and respects constraints. Increasingly standard in autonomous driving, and the right answer when you have limits that bind. → [[control-theory/77-lqr-1|MPC]]
 
 **Balancing robots** (Segway, two-wheeled) are **unstable open loop** and need fast attitude feedback just to stay upright — the classic inverted pendulum. → [[control-theory/01-what-control-theory-is-1|Stabilising unstable plants]]
 
@@ -165,11 +165,11 @@ Closing the loop on camera images directly.
 
 Roughly in the order you'll meet it:
 
-**Sample rate too low.** Simulates beautifully, oscillates on hardware. The zero-order hold costs $T/2$ of delay. → [[control-theory/64-digital-control-1|Digital Control]]
+**Sample rate too low.** Simulates beautifully, oscillates on hardware. The zero-order hold costs $T/2$ of delay. → [[control-theory/81-digital-control-1|Digital Control]]
 
 **Timing jitter.** A control loop in a `while` loop with a `sleep` has varying $dt$, and therefore varying effective gains. **Use a timer interrupt or a real-time thread.**
 
-**Derivative on a quantised encoder.** Differencing a staircase gives spikes. Filter it, or estimate velocity with an observer. → [[control-theory/56-observers|Observers]]
+**Derivative on a quantised encoder.** Differencing a staircase gives spikes. Filter it, or estimate velocity with an observer. → [[control-theory/65-observers-1|Observers]]
 
 **Integral windup** on a saturated joint — and joints saturate constantly, whenever they hit something or lift a heavy payload. → [[control-theory/32-pid-control-1|Anti-windup]]
 

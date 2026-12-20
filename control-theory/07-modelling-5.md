@@ -116,7 +116,7 @@ That's why the textbook can show (its example 13) a mechanical system and an ele
 ## From the equations to state space
 <!-- bite: a04ab873-ca42-4cca-8322-c4bbf799e24a -->
 
-The same node equations give a state-space model (lesson 49) with each mass's position and speed as states. The textbook's example 5 does this for two masses, with $x_2$ as the output, giving a 4-state model. That's the bridge from this lesson to the modern methods.
+The same node equations give a state-space model (lesson 55) with each mass's position and speed as states. The textbook's example 5 does this for two masses, with $x_2$ as the output, giving a 4-state model. That's the bridge from this lesson to the modern methods.
 
 ## Worked example 1: one mass, spring and damper, with numbers
 <!-- bite: 19fc3a1f-4421-4eb6-9360-4e65e8521a6e -->
@@ -248,7 +248,7 @@ Try each one before you open the answer.
 
 - **Springs stiffen or soften with stretch** in real machines, and dampers are often quadratic in speed (lesson 10). The node equations are exact only for the linear laws in the table.
 - **The ground is assumed fixed.** A moving base changes every spring and damper force from a position to a _difference_ — the picture in worked example 3 has both ends of $k_2$ moving, which is precisely why differences, not absolutes, go in the equations.
-- **Cramer's rule scales badly.** Fine for two masses; a twenty-floor building wants the state-space form of lesson 49, not a 20×20 determinant by hand.
+- **Cramer's rule scales badly.** Fine for two masses; a twenty-floor building wants the state-space form of lesson 55, not a 20×20 determinant by hand.
 
 ## Check your understanding: worked problems
 <!-- bite: 4b735d4c-7ac8-4654-975a-8b337693547e -->
@@ -309,7 +309,7 @@ You can model translational mechanical systems with any number of masses. **Next
 <!-- bite: be464b80-a61e-4ad4-8772-7231eceb5a29 -->
 
 - Previous: [[control-theory/05-modelling-3|05 — Modelling 3: Transfer Functions of Electrical Circuits]] — mesh analysis there is node equations here.
-- [[control-theory/49-state-space-1|49 — State Space 1: States and the State Equation]]: the same equations as states.
+- [[control-theory/55-state-space-1|55 — State Space 1: States and the State Equation]]: the same equations as states.
 - [[continuum-mechanics/index|Continuum Mechanics]]
 - [[control-theory/index|Control theory map]]
 
@@ -318,6 +318,6 @@ You can model translational mechanical systems with any number of masses. **Next
 
 **Level:** Intermediate. **Covers:** mass, spring and damper laws, springs in parallel and series, mechanical networks and node equations, a two-mass system by Cramer's rule, and the force-voltage analogy.
 
-**Where it sits:** lesson 7 of 88, part 5 of 10 on modelling.
+**Where it sits:** lesson 7 of 105, part 5 of 10 on modelling.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 6 (sections 2 to 4, examples 1 to 5 and 13). Numbers checked in `scripts/diagrams/control_theory.py`; new worked-example pictures and their numbers from `scripts/diagrams/control_sweep.py`.

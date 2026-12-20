@@ -184,7 +184,7 @@ You can name a loop's type and read the error constants off its open-loop transf
 
 **Level:** Intermediate. **Covers:** The error left once a response settles, the three test inputs, and how the number of integrators decides it.
 
-**Where it sits:** lesson 26 of 88, part 1 of 4 on steady-state error.
+**Where it sits:** lesson 26 of 105, part 1 of 4 on steady-state error.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapters 7 (introduction) and 8 (sections 1 to 3, example 1); gain design after N. S. Nise. Numbers checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-18-` images from `scripts/diagrams/control_wave30.py`, which asserts every $K_p$, $K_v$, $K_a$ and designed gain before drawing.

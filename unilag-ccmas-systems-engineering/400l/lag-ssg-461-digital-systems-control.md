@@ -16,18 +16,18 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[control-theory/64-digital-control-1|Key features of digital control; discrete-time signals]]**
-   - [[control-theory/64-digital-control-1#What digital control is|What digital control is]]
-   - [[control-theory/64-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
-   - [[control-theory/64-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
-   - [[control-theory/64-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
-   - [[control-theory/64-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
-   - [[control-theory/64-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
-   - [[control-theory/64-digital-control-1#The z-transform|The z-transform]]
-   - [[control-theory/64-digital-control-1#Discrete stability|Discrete stability]]
-   - [[control-theory/64-digital-control-1#The discrete stability test|The discrete stability test]]
-   - [[control-theory/64-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/64-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
+1. **[[control-theory/81-digital-control-1|Key features of digital control; discrete-time signals]]**
+   - [[control-theory/81-digital-control-1#What digital control is|What digital control is]]
+   - [[control-theory/81-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
+   - [[control-theory/81-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
+   - [[control-theory/81-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
+   - [[control-theory/81-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
+   - [[control-theory/81-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
+   - [[control-theory/81-digital-control-1#The z-transform|The z-transform]]
+   - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
+   - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
+   - [[control-theory/81-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
+   - [[control-theory/81-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
 2. **[[digital-signal-processing/02-sampling-and-aliasing|Idealised approximation, the frequency spectrum and reconstruction]]**
    - [[digital-signal-processing/02-sampling-and-aliasing#Sampling|Sampling]]
    - [[digital-signal-processing/02-sampling-and-aliasing#The Nyquist–Shannon sampling theorem|The Nyquist–Shannon sampling theorem]]
@@ -36,31 +36,31 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[digital-signal-processing/02-sampling-and-aliasing#Why the standard rates are what they are|Why the standard rates are what they are]]
    - [[digital-signal-processing/02-sampling-and-aliasing#Quantisation — the other approximation|Quantisation — the other approximation]]
    - [[digital-signal-processing/02-sampling-and-aliasing#Key insight|Key insight]]
-3. **[[control-theory/65-digital-control-2|Z-transform techniques, analysis and design methods]]**
-   - [[control-theory/65-digital-control-2#What discretising a controller is|What discretising a controller is]]
-   - [[control-theory/65-digital-control-2#Four ways to swap s for z|Four ways to swap s for z]]
-   - [[control-theory/65-digital-control-2#The methods compared on one pole|The methods compared on one pole]]
-   - [[control-theory/65-digital-control-2#Difference equations|Difference equations]]
-   - [[control-theory/65-digital-control-2#The car's PI controller as code|The car's PI controller as code]]
-   - [[control-theory/65-digital-control-2#Fixed point|Fixed point]]
-   - [[control-theory/65-digital-control-2#The control loop|The control loop]]
-   - [[control-theory/65-digital-control-2#What actually goes wrong|What actually goes wrong]]
-   - [[control-theory/65-digital-control-2#Networked and distributed control|Networked and distributed control]]
-   - [[control-theory/65-digital-control-2#Worked example 1: ZOH-exact plant, by hand|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/65-digital-control-2#Runnable check: the velocity-form PI as code|Runnable check: the velocity-form PI as code]]
-4. **[[control-theory/86-digital-control-algorithms|Digital control algorithms]]**
+3. **[[control-theory/82-digital-control-2|Z-transform techniques, analysis and design methods]]**
+   - [[control-theory/82-digital-control-2#What discretising a controller is|What discretising a controller is]]
+   - [[control-theory/82-digital-control-2#Four ways to swap s for z|Four ways to swap s for z]]
+   - [[control-theory/82-digital-control-2#The methods compared on one pole|The methods compared on one pole]]
+   - [[control-theory/82-digital-control-2#Difference equations|Difference equations]]
+   - [[control-theory/82-digital-control-2#The car's PI controller as code|The car's PI controller as code]]
+   - [[control-theory/82-digital-control-2#Fixed point|Fixed point]]
+   - [[control-theory/82-digital-control-2#The control loop|The control loop]]
+   - [[control-theory/82-digital-control-2#What actually goes wrong|What actually goes wrong]]
+   - [[control-theory/82-digital-control-2#Networked and distributed control|Networked and distributed control]]
+   - [[control-theory/82-digital-control-2#Worked example 1: ZOH-exact plant, by hand|Worked examples]] (8): start at the first and work through all 8
+   - [[control-theory/82-digital-control-2#Runnable check: the velocity-form PI as code|Runnable check: the velocity-form PI as code]]
+4. **[[control-theory/103-digital-control-algorithms|Digital control algorithms]]**
 5. **[[hardware/04-microcontrollers|Hardware for implementation: microcontrollers and PLCs]]**
    - [[hardware/04-microcontrollers#The Big Players|The Big Players]]
    - [[hardware/04-microcontrollers#How You Program a Microcontroller|How You Program a Microcontroller]]
    - [[hardware/04-microcontrollers#Clocks and Timing|Clocks and Timing]]
-6. **[[control-theory/87-optimising-and-simulating-control-systems|Optimisation and simulation]]**
+6. **[[control-theory/104-optimising-and-simulating-control-systems|Optimisation and simulation]]**
 7. **[[control-theory/03-modelling-1|Modelling physical systems]]**
    - [[control-theory/03-modelling-1#What a model is|What a model is]]
    - [[control-theory/03-modelling-1#The same equation in different clothes|The same equation in different clothes]]
    - [[control-theory/03-modelling-1#Why Laplace|Why Laplace]]
    - [[control-theory/03-modelling-1#The transforms worth knowing|The transforms worth knowing]]
    - [[control-theory/03-modelling-1#The transfer function of the car|The transfer function of the car]]
-8. **[[control-theory/88-networked-control-systems|Networked control systems]]**
+8. **[[control-theory/105-networked-control-systems|Networked control systems]]**
 
 ## About this page
 

@@ -316,6 +316,6 @@ You can move points and reduce nested and overlapping loops. **Next:** [[control
 
 **Level:** Intermediate. **Covers:** moving summing and take-off points, the six-step reduction procedure, nested loops with a parameter, and overlapping loops.
 
-**Where it sits:** lesson 14 of 88, part 2 of 3 on block diagrams.
+**Where it sits:** lesson 14 of 105, part 2 of 3 on block diagrams.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 3 (sections 5.4 to 6.1, examples 5 to 9 and 13). Every reduction is checked numerically in `scripts/diagrams/control_theory.py`, which also draws the diagrams.

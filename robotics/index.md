@@ -95,7 +95,7 @@ These notes should only be trusted once something has actually been made to move
 
 ## Related
 
-- [[control-theory/index|Control Theory]]: the theory of feedback loops; the [[control-theory/56-observers|Kalman filter]] used in note 14 is taught there.
+- [[control-theory/index|Control Theory]]: the theory of feedback loops; the [[control-theory/65-observers-1|Kalman filter]] used in note 14 is taught there.
 - [[hardware/index|Hardware & Embedded]]: microcontrollers, motor drivers, power and sensors.
 - [[machine-learning/09-computer-vision/index|Computer Vision]]: making sense of camera images.
 - [[machine-learning/11-other-architectures/03-reinforcement-learning|Reinforcement Learning]]: robots that learn by trial and error.

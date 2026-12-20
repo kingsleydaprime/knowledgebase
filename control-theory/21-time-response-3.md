@@ -76,7 +76,7 @@ A pure delay of $T$ seconds has transfer function
 
 $$G_{delay}(s) = e^{-sT}$$
 
-It doesn't change how big a signal is at any frequency, but it shifts it later, and the faster the signal wobbles, the bigger that shift is as a fraction of a wobble. Lesson 43 shows this is exactly what eats a loop's safety margin, while giving nothing back.
+It doesn't change how big a signal is at any frequency, but it shifts it later, and the faster the signal wobbles, the bigger that shift is as a fraction of a wobble. Lesson 44 shows this is exactly what eats a loop's safety margin, while giving nothing back.
 
 For analysis, $e^{-sT}$ is often replaced by a ratio of polynomials, the **Padé approximation**:
 
@@ -108,7 +108,7 @@ All of these count, and they add up:
 1. **Transport**: fluid travelling down a pipe, material on a conveyor.
 2. **Sensors**: processing and filtering take time.
 3. **Computation**: the controller takes time to calculate.
-4. **Sampling**: a digital controller holds each command for one sample period, an average delay of half a sample. → [[control-theory/64-digital-control-1|64 — Digital Control 1: Sampling and the z-Transform]]
+4. **Sampling**: a digital controller holds each command for one sample period, an average delay of half a sample. → [[control-theory/81-digital-control-1|81 — Digital Control 1: Sampling and the z-Transform]]
 5. **Networks**: messages between parts of a distributed system.
 
 Delay is why cloud autoscaling oscillates: new servers take minutes to boot, so the controller keeps adding more while the first batch is still starting. The classic remedy is the **Smith predictor**: use a model to predict what the delayed output *will* be and control against the prediction. It works well when the delay is known and steady, and badly when it isn't.
@@ -173,7 +173,7 @@ You can tell when a third pole can be ignored and what a delay does to a loop. *
 <!-- bite: c0956efa-ed97-4488-b589-3365178a3f40 -->
 - Previous: [[control-theory/20-time-response-2|20 — Time Response 2: Second-Order Systems and Step Specifications]] — the formulas this lesson stretches to real plants.
 
-- [[control-theory/43-frequency-response-2|43 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]]: delay and phase margin.
+- [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]]: delay and phase margin.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -181,7 +181,7 @@ You can tell when a third pole can be ignored and what a delay does to a loop. *
 
 **Level:** Intermediate. **Covers:** When a high-order plant acts like a second-order one, and why delay is so harmful.
 
-**Where it sits:** lesson 21 of 88, part 3 of 4 on time response.
+**Where it sits:** lesson 21 of 105, part 3 of 4 on time response.
 
 **Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-15-` images from `scripts/diagrams/control_wave30.py`, which asserts every ratio, zero and step-test number before drawing.

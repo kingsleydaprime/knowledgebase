@@ -194,6 +194,6 @@ You can test a point with the angle condition, find its gain from distances, and
 
 **Level:** Intermediate. **Covers:** Testing whether a point is on the locus, finding the gain there, departure angles, and the positive-feedback locus.
 
-**Where it sits:** lesson 38 of 88, part 3 of 4 on root locus, before design.
+**Where it sits:** lesson 38 of 105, part 3 of 4 on root locus, before design.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 10 (sections 2.1 to 3). Angles and gains checked in `scripts/diagrams/control_theory.py`.

@@ -115,51 +115,45 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/42-frequency-response-1#Our loop's Bode plot|Our loop's Bode plot]]
    - [[control-theory/42-frequency-response-1#Second-order resonance|Second-order resonance]]
    - [[control-theory/42-frequency-response-1#Why resonance is dangerous|Why resonance is dangerous]]
-   - [[control-theory/42-frequency-response-1#Worked example 1: gain and phase at chosen frequencies|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/42-frequency-response-1#Runnable check: evaluate a Bode point anywhere|Runnable check: evaluate a Bode point anywhere]]
-15. **[[control-theory/45-nyquist-1|Nyquist diagrams]]**
-   - [[control-theory/45-nyquist-1#What the Nyquist plot is|What the Nyquist plot is]]
-   - [[control-theory/45-nyquist-1#Why the point −1|Why the point −1]]
-   - [[control-theory/45-nyquist-1#The criterion|The criterion]]
-   - [[control-theory/45-nyquist-1#The two cases in practice|The two cases in practice]]
-   - [[control-theory/45-nyquist-1#Our loop on a Nyquist plot|Our loop on a Nyquist plot]]
-   - [[control-theory/45-nyquist-1#Reading margins off the plot|Reading margins off the plot]]
-   - [[control-theory/45-nyquist-1#Margins can lie|Margins can lie]]
-   - [[control-theory/45-nyquist-1#What a good $M_s$ guarantees|What a good $M_s$ guarantees]]
-   - [[control-theory/45-nyquist-1#Worked example 1: counting encirclements on a fresh contour|Worked examples]] (6): start at the first and work through all 6
-   - [[control-theory/45-nyquist-1#Runnable check: count the wraps by winding|Runnable check: count the wraps by winding]]
-16. **[[control-theory/46-nyquist-2|Polar plots]]**
-   - [[control-theory/46-nyquist-2#What sketching a polar plot is|What sketching a polar plot is]]
-   - [[control-theory/46-nyquist-2#The basic shapes|The basic shapes]]
-   - [[control-theory/46-nyquist-2#The sketching procedure|The sketching procedure]]
-   - [[control-theory/46-nyquist-2#Worked: a type-0 third-order loop|Worked: a type-0 third-order loop]]
-   - [[control-theory/46-nyquist-2#The type-0 loop's plot and verdict|The type-0 loop's plot and verdict]]
-   - [[control-theory/46-nyquist-2#Poles at the origin: closing the contour|Poles at the origin: closing the contour]]
-   - [[control-theory/46-nyquist-2#Worked: our type-1 loop sketched|Worked examples]] (7): start at the first and work through all 7
-   - [[control-theory/46-nyquist-2#Runnable check: the sketch points themselves|Runnable check: the sketch points themselves]]
-17. **[[control-theory/48-inverse-nyquist-plots|Inverse Nyquist plots]]**
-   - [[control-theory/48-inverse-nyquist-plots#What the inverse Nyquist plot is|What the inverse Nyquist plot is]]
-   - [[control-theory/48-inverse-nyquist-plots#The mapping, in rules|The mapping, in rules]]
-   - [[control-theory/48-inverse-nyquist-plots#Reading the margins off the inverse plot|Reading the margins off the inverse plot]]
-   - [[control-theory/48-inverse-nyquist-plots#Counting encirclements on the inverse plot|Counting encirclements on the inverse plot]]
-   - [[control-theory/48-inverse-nyquist-plots#The sensitivity circle, inverted|The sensitivity circle, inverted]]
-   - [[control-theory/48-inverse-nyquist-plots#Worked example 1: reading both margins from the inverse plot|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/48-inverse-nyquist-plots#Runnable check: winding numbers on the contour|Runnable check: winding numbers on the contour]]
-18. **[[control-theory/49-state-space-1|State-space description of control systems]]**
-   - [[control-theory/49-state-space-1#What state space is|What state space is]]
-   - [[control-theory/49-state-space-1#What "state" really means|What "state" really means]]
-   - [[control-theory/49-state-space-1#The suspension in state space|The suspension in state space]]
-   - [[control-theory/49-state-space-1#Watching the state move|Watching the state move]]
-   - [[control-theory/49-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
-   - [[control-theory/49-state-space-1#Why bother|Why bother]]
-   - [[control-theory/49-state-space-1#Many inputs and outputs|Many inputs and outputs]]
-   - [[control-theory/49-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6): start at the first and work through all 6
-   - [[control-theory/49-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
-19. **[[control-theory/53-analogue-computer-simulation|Analogue computer simulation of control systems]]**
-   - [[control-theory/53-analogue-computer-simulation#What analogue computer simulation is|What analogue computer simulation is]]
-   - [[control-theory/53-analogue-computer-simulation#The three building blocks|The three building blocks]]
-   - [[control-theory/53-analogue-computer-simulation#Worked example 1: patching a first-order equation|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/53-analogue-computer-simulation#Runnable check: simulating the patch in Python|Runnable check: simulating the patch in Python]]
+15. **[[control-theory/48-nyquist-1|Nyquist diagrams]]**
+   - [[control-theory/48-nyquist-1#What the Nyquist plot is|What the Nyquist plot is]]
+   - [[control-theory/48-nyquist-1#Why the point −1|Why the point −1]]
+   - [[control-theory/48-nyquist-1#The criterion|The criterion]]
+   - [[control-theory/48-nyquist-1#The two cases in practice|The two cases in practice]]
+   - [[control-theory/48-nyquist-1#Our loop on a Nyquist plot|Our loop on a Nyquist plot]]
+   - [[control-theory/48-nyquist-1#Reading margins off the plot|Reading margins off the plot]]
+   - [[control-theory/48-nyquist-1#Margins can lie|Margins can lie]]
+   - [[control-theory/48-nyquist-1#What a good $M_s$ guarantees|What a good $M_s$ guarantees]]
+16. **[[control-theory/50-nyquist-3|Polar plots]]**
+   - [[control-theory/50-nyquist-3#What sketching a polar plot is|What sketching a polar plot is]]
+   - [[control-theory/50-nyquist-3#The basic shapes|The basic shapes]]
+   - [[control-theory/50-nyquist-3#The sketching procedure|The sketching procedure]]
+   - [[control-theory/50-nyquist-3#Worked: a type-0 third-order loop|Worked: a type-0 third-order loop]]
+   - [[control-theory/50-nyquist-3#The type-0 loop's plot and verdict|The type-0 loop's plot and verdict]]
+   - [[control-theory/50-nyquist-3#Poles at the origin: closing the contour|Poles at the origin: closing the contour]]
+   - [[control-theory/50-nyquist-3#Worked: our type-1 loop sketched|Worked examples]] (7): start at the first and work through all 7
+   - [[control-theory/50-nyquist-3#Runnable check: the sketch points themselves|Runnable check: the sketch points themselves]]
+17. **[[control-theory/53-inverse-nyquist-plots-1|Inverse Nyquist plots]]**
+   - [[control-theory/53-inverse-nyquist-plots-1#What the inverse Nyquist plot is|What the inverse Nyquist plot is]]
+   - [[control-theory/53-inverse-nyquist-plots-1#The mapping, in rules|The mapping, in rules]]
+   - [[control-theory/53-inverse-nyquist-plots-1#Reading the margins off the inverse plot|Reading the margins off the inverse plot]]
+   - [[control-theory/53-inverse-nyquist-plots-1#Counting encirclements on the inverse plot|Counting encirclements on the inverse plot]]
+   - [[control-theory/53-inverse-nyquist-plots-1#The sensitivity circle, inverted|The sensitivity circle, inverted]]
+18. **[[control-theory/55-state-space-1|State-space description of control systems]]**
+   - [[control-theory/55-state-space-1#What state space is|What state space is]]
+   - [[control-theory/55-state-space-1#What "state" really means|What "state" really means]]
+   - [[control-theory/55-state-space-1#The suspension in state space|The suspension in state space]]
+   - [[control-theory/55-state-space-1#Watching the state move|Watching the state move]]
+   - [[control-theory/55-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
+   - [[control-theory/55-state-space-1#Why bother|Why bother]]
+   - [[control-theory/55-state-space-1#Many inputs and outputs|Many inputs and outputs]]
+   - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/55-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
+19. **[[control-theory/60-analogue-computer-simulation|Analogue computer simulation of control systems]]**
+   - [[control-theory/60-analogue-computer-simulation#What analogue computer simulation is|What analogue computer simulation is]]
+   - [[control-theory/60-analogue-computer-simulation#The three building blocks|The three building blocks]]
+   - [[control-theory/60-analogue-computer-simulation#Worked example 1: patching a first-order equation|Worked examples]] (8): start at the first and work through all 8
+   - [[control-theory/60-analogue-computer-simulation#Runnable check: simulating the patch in Python|Runnable check: simulating the patch in Python]]
 
 ## About this page
 

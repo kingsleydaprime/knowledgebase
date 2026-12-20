@@ -140,7 +140,7 @@ Follow the two branches that start at 0 and $-1$, and you have the typical story
 
 That one picture explains the whole $K_p$ row of the PID tuning table: higher gain is faster, overshoots more, and is less stable. The locus is *why*.
 
-Compare our car from lesson 13. It has one pole, so its locus is a single branch running left from $-0.05$ forever: a first-order loop can't go unstable from gain alone. Real cars can, because of delay, which lesson 43 handles.
+Compare our car from lesson 13. It has one pole, so its locus is a single branch running left from $-0.05$ forever: a first-order loop can't go unstable from gain alone. Real cars can, because of delay, which lesson 44 handles.
 
 ## Pole–zero cancellation: a warning
 <!-- bite: bb070c77-a36e-43ac-a6e4-05f0ce9910e2 -->
@@ -148,7 +148,7 @@ Compare our car from lesson 13. It has one pole, so its locus is a single branch
 The locus offers a tempting move: put a controller zero exactly on a bad plant pole to cancel it. Don't rely on it.
 
 1. **It never cancels exactly.** Your model of the pole is approximate, so a tiny pole–zero pair survives where the real pole is.
-2. **If the cancelled pole is unstable, the system is still unstable.** The pole is still there; you've only hidden it from the output. Inside, a state grows without limit while the output looks perfect, until something saturates or breaks. This is the most dangerous mistake in classical design, and lesson 54 gives it a name: the mode has become unobservable.
+2. **If the cancelled pole is unstable, the system is still unstable.** The pole is still there; you've only hidden it from the output. Inside, a state grows without limit while the output looks perfect, until something saturates or breaks. This is the most dangerous mistake in classical design, and lesson 61 gives it a name: the mode has become unobservable.
 3. **Cancelling a stable, well-damped, well-known pole is fine.** Lag design does it on purpose. Cancelling anything near the imaginary axis or in the right half plane is not.
 
 ## Check your understanding
@@ -206,7 +206,7 @@ You can draw a root locus with the six rules and read stability and damping off 
 <!-- bite: 1861934f-657c-4c2b-82b5-9e40b04038d4 -->
 
 - Previous: [[control-theory/35-pid-control-4|35 — PID Control 4: Setpoint Weighting, Implementation and Cascade]] — this lesson draws the pole movement that hand tuning only feels.
-- [[control-theory/55-pole-placement|55 — Pole Placement]]: putting every pole exactly where you want with state feedback.
+- [[control-theory/63-pole-placement-1|63 — Pole Placement 1: State Feedback and Choosing Poles]]: putting every pole exactly where you want with state feedback.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -214,6 +214,6 @@ You can draw a root locus with the six rules and read stability and damping off 
 
 **Level:** Intermediate. **Covers:** The six rules for drawing where the closed-loop poles go as the gain rises, used on one loop from start to finish.
 
-**Where it sits:** lesson 36 of 88, part 1 of 4 on root locus.
+**Where it sits:** lesson 36 of 105, part 1 of 4 on root locus.
 
 **Source:** `[reference]`, assembled from standard control texts. The locus is computed and drawn by `scripts/diagrams/control_theory.py`, which also checks the breakaway and crossing points.

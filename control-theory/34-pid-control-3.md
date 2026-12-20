@@ -248,7 +248,7 @@ You can tune a PID by hand, by Ziegler–Nichols from a step test or the ultimat
 <!-- bite: 095057c1-a0f6-4825-854b-f3a0e4cc1797 -->
 - Previous: [[control-theory/33-pid-control-2|33 — PID Control 2: The Derivative Term]] — what each gain tuned here actually does.
 
-- [[control-theory/64-digital-control-1|64 — Digital Control 1: Sampling and the z-Transform]]: sampling the controller properly.
+- [[control-theory/81-digital-control-1|81 — Digital Control 1: Sampling and the z-Transform]]: sampling the controller properly.
 - [[control-theory/projects|Projects]]: tune a PID on a simulated plant with dead time.
 - [[control-theory/index|Control theory map]]
 
@@ -257,7 +257,7 @@ You can tune a PID by hand, by Ziegler–Nichols from a step test or the ultimat
 
 **Level:** Intermediate. **Covers:** Choosing the three gains by hand, by the Ziegler–Nichols recipes and by lambda tuning.
 
-**Where it sits:** lesson 34 of 88, part 3 of 4 on PID control.
+**Where it sits:** lesson 34 of 105, part 3 of 4 on PID control.
 
 **Source:** `[reference]`, assembled from standard control texts. The program was run as shown; its output and lesson 32's figures come from the same controller in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-22-` images from `scripts/diagrams/control_wave30.py`, which asserts every Ziegler-Nichols, lambda and weighting number before drawing.

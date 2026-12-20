@@ -123,7 +123,7 @@ Both runs are identical for the first 5 s, because the engine is at its 3000 N l
 In order of how often they're got wrong:
 
 1. **A fixed sample time.** The `DT` in the integral and derivative must match reality. Use a timer interrupt or a real-time loop, not `sleep()` in a while loop. If the time step really varies, measure it and use the measured value.
-2. **Sample fast enough.** Roughly 10 to 20 samples per rise time. Too slow adds delay; too fast makes the derivative noisy. → [[control-theory/64-digital-control-1|64 — Digital Control 1: Sampling and the z-Transform]]
+2. **Sample fast enough.** Roughly 10 to 20 samples per rise time. Too slow adds delay; too fast makes the derivative noisy. → [[control-theory/81-digital-control-1|81 — Digital Control 1: Sampling and the z-Transform]]
 3. **Bumpless transfer.** Switching from manual to automatic, or changing gains live, must not jump the output. Set the integral so the new output equals the current one.
 4. **Physical units.** Keep gains in real units (newtons per m/s), so wrong values look wrong.
 
@@ -151,8 +151,8 @@ A robot joint is the standard example: position loop outside, commanding a speed
 PID is remarkable value for three numbers, but it has limits:
 
 1. **Long dead time**: use a Smith predictor or model predictive control.
-2. **Strongly coupled inputs and outputs**: loops fight each other. → [[control-theory/49-state-space-1|49 — State Space 1: States and the State Equation]] and LQR
-3. **Hard limits on states**, not just inputs: model predictive control. → [[control-theory/63-lqg-and-mpc|63 — LQG and MPC]]
+2. **Strongly coupled inputs and outputs**: loops fight each other. → [[control-theory/55-state-space-1|55 — State Space 1: States and the State Equation]] and LQR
+3. **Hard limits on states**, not just inputs: model predictive control. → [[control-theory/79-lqg-and-mpc-1|79 — LQG and MPC 1: Lost Margins and Receding Horizons]]
 4. **Strong nonlinearity** across the operating range: gain scheduling.
 5. **A right-half-plane zero**: it caps the speed no matter how you tune (lesson 04).
 
@@ -240,7 +240,7 @@ You can tune a PID by hand and by recipe, and you've run one with every practica
 <!-- bite: cb765446-7529-4fb3-8c9b-fd94b2a23b71 -->
 - Previous: [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]] — choosing the three gains by hand, by the Ziegler–Nichols recipes and by lambda tuning.
 
-- [[control-theory/64-digital-control-1|64 — Digital Control 1: Sampling and the z-Transform]]: sampling the controller properly.
+- [[control-theory/81-digital-control-1|81 — Digital Control 1: Sampling and the z-Transform]]: sampling the controller properly.
 - [[control-theory/projects|Projects]]: tune a PID on a simulated plant with dead time.
 - [[control-theory/index|Control theory map]]
 
@@ -249,7 +249,7 @@ You can tune a PID by hand and by recipe, and you've run one with every practica
 
 **Level:** Intermediate. **Covers:** Setpoint weighting, a working PID program with every practical fix, and cascade control.
 
-**Where it sits:** lesson 35 of 88, part 4 of 4 on PID control.
+**Where it sits:** lesson 35 of 105, part 4 of 4 on PID control.
 
 **Source:** `[reference]`, assembled from standard control texts. The program was run as shown; its output and lesson 32's figures come from the same controller in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-22-` images from `scripts/diagrams/control_wave30.py`, which asserts every Ziegler-Nichols, lambda and weighting number before drawing.

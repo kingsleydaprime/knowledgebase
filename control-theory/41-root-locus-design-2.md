@@ -167,6 +167,6 @@ You can design lead and lag compensators on the root locus. **Next:** [[control-
 
 **Level:** Intermediate. **Covers:** A lead design and a lag design worked with fresh numbers, and what one added pole costs.
 
-**Where it sits:** lesson 41 of 88, part 2 of 2 on design by root locus, the design lesson after the two root locus lessons.
+**Where it sits:** lesson 41 of 105, part 2 of 2 on design by root locus, the design lesson after the two root locus lessons.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 11 (sections 1 to 4, examples 1 and 2), with the lead example after N. S. Nise and the lag example after K. Ogata. Every angle, pole and gain is checked in `scripts/diagrams/control_theory.py`.

@@ -6,7 +6,7 @@ minutes: 60
 
 # Control Theory Checkpoint 2: Stability Design, PID, Root Locus and Frequency Response
 
-A 1-hour test on lessons 01 to 49, leaning on the newest stretch: Routh's special cases, steady-state error, sensitivity, PID control, the root locus, frequency response, Nyquist, and the first state-space lesson. Take it when you have finished lesson 49, before lesson 50.
+A 1-hour test on lessons 01 to 55, leaning on the newest stretch: Routh's special cases, steady-state error, sensitivity, PID control, the root locus, frequency response, Nyquist, and the first state-space lesson. Take it when you have finished lesson 55, before lesson 56.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -154,7 +154,7 @@ At the gain crossover frequency a loop's phase is $-150^\circ$. What is its phas
 
 PM $= 180^\circ + (-150^\circ) = \mathbf{30^\circ}$.
 
-**Revise:** [[control-theory/43-frequency-response-2|43 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]].
+**Revise:** [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]].
 
 </details>
 
@@ -167,7 +167,7 @@ A Bode magnitude plot falls from the start at $-40\ \text{dB/decade}$. What type
 
 Each integrator contributes $-20\ \text{dB/decade}$ from the start, so $-40$ at low frequency means $\mathbf{2}$ integrators: a type 2 system.
 
-**Revise:** [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Reading Bode Plots and Design by Gain Adjustment]].
+**Revise:** [[control-theory/46-frequency-response-5|46 — Frequency Response 5: Reading Bode Plots and Design by Gain Adjustment]].
 
 </details>
 
@@ -180,7 +180,7 @@ A loop with no unstable open-loop poles ($P = 0$) has a Nyquist curve encircling
 
 $Z = N + P = 2 + 0 = \mathbf{2}$: unstable. (Clockwise counts positive in $N$; stability with $P=0$ needs $N=0$.)
 
-**Revise:** [[control-theory/45-nyquist-1|45 — Nyquist 1: The Nyquist Criterion]].
+**Revise:** [[control-theory/48-nyquist-1|48 — Nyquist 1: The Nyquist Criterion]].
 
 </details>
 
@@ -193,7 +193,7 @@ For $G(s) = 8/(s+4)$, find the imaginary part of $G(j\omega)$ at $\omega = 4$. (
 
 $G(4j) = 8/(4+4j) = 1 - j$, so the imaginary part is $\mathbf{-1}$.
 
-**Revise:** [[control-theory/46-nyquist-2|46 — Nyquist 2: Sketching Polar and Nyquist Plots]].
+**Revise:** [[control-theory/50-nyquist-3|50 — Nyquist 3: Sketching Polar and Nyquist Plots]].
 
 </details>
 
@@ -206,7 +206,7 @@ At a frequency where the (real) sensitivity is $S = 0.15$, what is the complemen
 
 $S + T = 1$ at every frequency, so $T = 1 - 0.15 = \mathbf{0.85}$: where disturbances are rejected, sensor noise is passed almost whole.
 
-**Revise:** [[control-theory/47-nyquist-3|47 — Nyquist 3: Uncertainty and Fundamental Limits]].
+**Revise:** [[control-theory/51-nyquist-4|51 — Nyquist 4: Uncertainty and Fundamental Limits]].
 
 </details>
 
@@ -219,7 +219,7 @@ At one frequency $|G(j\omega)| = 2.5$. What is $|1/G(j\omega)|$ there? (3 marks)
 
 The inverse plot draws the reciprocal: $|1/G| = 1/2.5 = \mathbf{0.4}$ (and the angle flips sign).
 
-**Revise:** [[control-theory/48-inverse-nyquist-plots|48 — Inverse Nyquist Plots]].
+**Revise:** [[control-theory/53-inverse-nyquist-plots-1|53 — Inverse Nyquist Plots 1: Reading the Inverse Plot]].
 
 </details>
 
@@ -232,7 +232,7 @@ A system has $A = \begin{bmatrix}0 & 1 \\ -6 & -5\end{bmatrix}$, $B = [0, 1]^T$,
 
 $\dot{x}_2 = -6x_1 - 5x_2 + u = -6(2) - 5(3) + 1 = -12 - 15 + 1 = \mathbf{-26}$.
 
-**Revise:** [[control-theory/49-state-space-1|49 — State Space 1: States and the State Equation]].
+**Revise:** [[control-theory/55-state-space-1|55 — State Space 1: States and the State Equation]].
 
 </details>
 
@@ -263,7 +263,7 @@ A loop has phase margin $30^\circ$ at a gain crossover of $3\ \text{rad/s}$. A s
 
 Delay margin $= (30\pi/180)/3 = 0.524/3 \approx \mathbf{0.175\ s}$ (2 marks). The added $0.2\ \text{s}$ exceeds it, so the phase margin is spent and the loop is driven unstable (1 mark for the verdict). Delay is priced by the crossover you chose: at a slower crossover the same delay would cost far less phase.
 
-**Revise:** [[control-theory/43-frequency-response-2|43 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]].
+**Revise:** [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]].
 
 </details>
 
@@ -282,4 +282,4 @@ A loop's forward gain at steady state is $15$ and its sensor gain is $H = 0.4$. 
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–49, leaning on the newest stretch with at least one question on every lesson from 17 to 33 (Q1–Q17 map one-to-one onto lessons 25–49; Q18–Q20 reinforce lessons 28, 30, 36 and 43). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the root-locus picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.
+Where the questions came from: fresh examples written from lessons 01–55, leaning on the newest stretch with at least one question on every lesson from 17 to 33 (Q1–Q17 map one-to-one onto lessons 25–55; Q18–Q20 reinforce lessons 28, 30, 36 and 44). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the root-locus picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.

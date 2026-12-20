@@ -30,16 +30,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/03-modelling-1#Why Laplace|Why Laplace]]
    - [[control-theory/03-modelling-1#The transforms worth knowing|The transforms worth knowing]]
    - [[control-theory/03-modelling-1#The transfer function of the car|The transfer function of the car]]
-3. **[[control-theory/49-state-space-1|State-space representation and the matrix exponential]]**
-   - [[control-theory/49-state-space-1#What state space is|What state space is]]
-   - [[control-theory/49-state-space-1#What "state" really means|What "state" really means]]
-   - [[control-theory/49-state-space-1#The suspension in state space|The suspension in state space]]
-   - [[control-theory/49-state-space-1#Watching the state move|Watching the state move]]
-   - [[control-theory/49-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
-   - [[control-theory/49-state-space-1#Why bother|Why bother]]
-   - [[control-theory/49-state-space-1#Many inputs and outputs|Many inputs and outputs]]
-   - [[control-theory/49-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6): start at the first and work through all 6
-   - [[control-theory/49-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
+3. **[[control-theory/55-state-space-1|State-space representation and the matrix exponential]]**
+   - [[control-theory/55-state-space-1#What state space is|What state space is]]
+   - [[control-theory/55-state-space-1#What "state" really means|What "state" really means]]
+   - [[control-theory/55-state-space-1#The suspension in state space|The suspension in state space]]
+   - [[control-theory/55-state-space-1#Watching the state move|Watching the state move]]
+   - [[control-theory/55-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
+   - [[control-theory/55-state-space-1#Why bother|Why bother]]
+   - [[control-theory/55-state-space-1#Many inputs and outputs|Many inputs and outputs]]
+   - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/55-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
 4. **[[control-theory/20-time-response-2|Response analysis of second-order systems]]**
    - [[control-theory/20-time-response-2#Second-order systems: the two numbers|Second-order systems: the two numbers]]
    - [[control-theory/20-time-response-2#Second-order systems: the four shapes|Second-order systems: the four shapes]]
@@ -63,18 +63,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/26-steady-state-error-1#Worked example 1: a position constant and a scaled step|Worked examples]] (2): start at the first and work through all 2
    - [[control-theory/26-steady-state-error-1#The integrator table|The integrator table]]
    - [[control-theory/26-steady-state-error-1#The three error constants|The three error constants]]
-7. **[[control-theory/64-digital-control-1|Discrete-time analysis for digital control]]**
-   - [[control-theory/64-digital-control-1#What digital control is|What digital control is]]
-   - [[control-theory/64-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
-   - [[control-theory/64-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
-   - [[control-theory/64-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
-   - [[control-theory/64-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
-   - [[control-theory/64-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
-   - [[control-theory/64-digital-control-1#The z-transform|The z-transform]]
-   - [[control-theory/64-digital-control-1#Discrete stability|Discrete stability]]
-   - [[control-theory/64-digital-control-1#The discrete stability test|The discrete stability test]]
-   - [[control-theory/64-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/64-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
+7. **[[control-theory/81-digital-control-1|Discrete-time analysis for digital control]]**
+   - [[control-theory/81-digital-control-1#What digital control is|What digital control is]]
+   - [[control-theory/81-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
+   - [[control-theory/81-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
+   - [[control-theory/81-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
+   - [[control-theory/81-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
+   - [[control-theory/81-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
+   - [[control-theory/81-digital-control-1#The z-transform|The z-transform]]
+   - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
+   - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
+   - [[control-theory/81-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
+   - [[control-theory/81-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
 
 ## About this page
 

@@ -36,7 +36,10 @@ Plan format (JSON):
        "lines": ["index line for part 1", "index line for part 2"],
        "leads": ["question under the title of part 2"],          # one per later part, {prev} = part-before name
        "handoffs": ["Before moving on text for part 1, {next} = link to the next part"],
-       "quiz": {"default": "byname" | "A", "B": ["id prefix", …], "A": […]}}}}
+       "quiz": {"default": "byname" | "A", "B": ["id prefix", …], "A": […]},
+       "pick": "first"}}}                  # optional: for a teaching / worked-examples split,
+                                           # unanchored links go to part 1 unless the sentence
+                                           # says "worked example N of lesson …"
   "byname": "Check your understanding" stays in part A, "…: worked problems" goes to
   the last part. Letters A, B, C… name the parts.
 """
@@ -219,6 +222,11 @@ def main(plan_path, write):
             return parts[-1]
         if context.startswith('**Where it sit'):
             return parts[-1]
+        if splits[old_f].get('pick') == 'first':
+            if re.search(r'worked example \d+ (of|in) (lesson|\[\[)', context, re.I):
+                chosen.append((old_f, len(parts), context.strip()[:140]))
+                return parts[-1]
+            return parts[0]
         words = re.findall(r'[a-z][a-z-]{4,}', context.lower())
         scores = [sum(w in bag for w in words) for bag in vocab[old_f]]
         best = scores.index(max(scores))

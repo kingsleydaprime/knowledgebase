@@ -24,9 +24,9 @@ By the end you will be able to:
 
 ## Where to start
 
-**Before you start:** [[mathematics/06-calculus/02-calculus-1/01-preview/01-preview|calculus]], including derivatives, and complex numbers. From lesson 49 on you also need [[mathematics/04-linear-algebra/index|linear algebra]] (matrices and eigenvalues).
+**Before you start:** [[mathematics/06-calculus/02-calculus-1/01-preview/01-preview|calculus]], including derivatives, and complex numbers. From lesson 55 on you also need [[mathematics/04-linear-algebra/index|linear algebra]] (matrices and eigenvalues).
 
-**Start with 01** and read in order. One example runs through most of the subject: a car's cruise control, then its suspension, then a pendulum for the nonlinear part. Parts 2 to 7 (lessons 03 to 45) are classical control and build on each other; parts 8 to 10 are modern control; part 11 is nonlinear systems.
+**Start with 01** and read in order. One example runs through most of the subject: a car's cruise control, then its suspension, then a pendulum for the nonlinear part. Parts 2 to 7 (lessons 03 to 49) are classical control and build on each other; parts 8 to 10 are modern control; part 11 is nonlinear systems.
 
 If you're studying for a university control course, parts 2 to 7 follow the usual first-course syllabus: modelling, block diagrams, signal flow graphs, time response, steady-state error, Routh, root locus, Bode and Nyquist. The [[control-theory/optimal-control-problem-bank|optimal control problem bank]] has every problem from the author's optimal-control sheets, each pointing to its lesson.
 
@@ -93,70 +93,87 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 
 ### Part 7: Frequency response and Nyquist
 
-42. [[control-theory/42-frequency-response-1|42 — Frequency Response 1: Bode Plots]]: how a system treats slow and fast wiggles, drawn as Bode plots.
-43. [[control-theory/43-frequency-response-2|43 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]]: shaping a loop by its Bode plot, and the gain and phase margins that say how safe it is.
-44. [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Reading Bode Plots and Design by Gain Adjustment]]: reading a Bode plot backwards, setting margins by choosing the gain, and closed-loop bandwidth.
-45. [[control-theory/45-nyquist-1|45 — Nyquist 1: The Nyquist Criterion]]: deciding stability by counting how often one curve goes around −1.
-46. [[control-theory/46-nyquist-2|46 — Nyquist 2: Sketching Polar and Nyquist Plots]]: sketching polar and Nyquist plots by hand.
-47. [[control-theory/47-nyquist-3|47 — Nyquist 3: Uncertainty and Fundamental Limits]]: how wrong a model can be, and the limits no controller can beat.
-48. [[control-theory/48-inverse-nyquist-plots|48 — Inverse Nyquist Plots]]: plotting 1/G and reading stability from the inverse plot.
+42. [[control-theory/42-frequency-response-1|42 — Frequency Response 1: Bode Plots]]: how a system treats slow and fast wiggles, and sketching its Bode plot from the pieces.
+43. [[control-theory/43-frequency-response-2|43 — Frequency Response 2: Bode Plots, Worked]]: four Bode problems worked: gain and phase at chosen frequencies, slopes with a zero, resonance, and a delay.
+44. [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]]: shaping a loop by its Bode plot, bandwidth, and the gain and phase margins that say how safe it is.
+45. [[control-theory/45-frequency-response-4|45 — Frequency Response 4: Loop Shaping and Margins, Worked]]: both margins on a fresh loop, sensitivity at two frequencies, the margin a delay costs, and the hard limits checked before tuning.
+46. [[control-theory/46-frequency-response-5|46 — Frequency Response 5: Reading Bode Plots and Design by Gain Adjustment]]: reading a Bode plot backwards, setting margins by choosing the gain, and closed-loop bandwidth.
+47. [[control-theory/47-frequency-response-6|47 — Frequency Response 6: Reading Bode Plots and Gain Adjustment, Worked]]: a type 2 plot read, a transfer function recovered from slopes, a gain chosen for a margin, and closed-loop peak and bandwidth.
+48. [[control-theory/48-nyquist-1|48 — Nyquist 1: The Nyquist Criterion]]: deciding stability by counting how often one curve goes around −1, and the margins on that curve.
+49. [[control-theory/49-nyquist-2|49 — Nyquist 2: The Nyquist Criterion, Worked]]: encirclements counted on a fresh contour, an unstable plant the loop stabilises, and all three margins on one curve.
+50. [[control-theory/50-nyquist-3|50 — Nyquist 3: Sketching Polar and Nyquist Plots]]: sketching polar and Nyquist plots by hand.
+51. [[control-theory/51-nyquist-4|51 — Nyquist 4: Uncertainty and Fundamental Limits]]: how wrong a model can be, the waterbed effect, and the limits no controller can beat.
+52. [[control-theory/52-nyquist-5|52 — Nyquist 5: Uncertainty and Limits, Worked]]: the robust stability test run, the waterbed bill for an unstable pole, feasible and impossible windows, and a loop that fails the checks.
+53. [[control-theory/53-inverse-nyquist-plots-1|53 — Inverse Nyquist Plots 1: Reading the Inverse Plot]]: plotting 1/G, and reading margins, encirclements and the sensitivity disc from the inverse plot.
+54. [[control-theory/54-inverse-nyquist-plots-2|54 — Inverse Nyquist Plots 2: The Inverse Plot, Worked]]: both margins, two clockwise wraps, an unstable plant and the inverted sensitivity disc, all read on the inverse plot.
 
 ### Part 8: State space and estimation
 
-49. [[control-theory/49-state-space-1|49 — State Space 1: States and the State Equation]]: describing a system by a list of numbers, its state, and matrix equations.
-- [[control-theory/checkpoint-2|Checkpoint 2: Stability Design, PID, Root Locus and Frequency Response]]: a 1-hour test on lessons 01–49, leaning on lessons 25–49.
-50. [[control-theory/50-state-space-2|50 — State Space 2: Solution, Eigenvalues and Conversions]]: solving the state equation, and why the eigenvalues are the poles.
-51. [[control-theory/51-state-space-3|51 — State Space 3: From Transfer Function to State Space]]: turning a transfer function into a state-space model.
-52. [[control-theory/52-state-space-4|52 — State Space 4: Solving the State Equation with Laplace]]: solving the state equation with Laplace, and diagonalising.
-53. [[control-theory/53-analogue-computer-simulation|53 — Analogue Computer Simulation]]: simulating a control system with integrators, summers and gains.
-54. [[control-theory/54-controllability-and-observability|54 — Controllability and Observability]]: whether the inputs can steer, and the sensors see, every part of a system.
-55. [[control-theory/55-pole-placement|55 — Pole Placement]]: feeding back every state to put the poles exactly where you choose.
-56. [[control-theory/56-observers|56 — Observers]]: estimating the states you can't measure with a model that corrects itself.
-57. [[control-theory/57-kalman-filter|57 — The Kalman Filter]]: the best estimator when sensors and model are both noisy.
+55. [[control-theory/55-state-space-1|55 — State Space 1: States and the State Equation]]: describing a system by a list of numbers, its state, and matrix equations.
+- [[control-theory/checkpoint-2|Checkpoint 2: Stability Design, PID, Root Locus and Frequency Response]]: a 1-hour test on lessons 01–55, leaning on lessons 25–55.
+56. [[control-theory/56-state-space-2|56 — State Space 2: Solution, Eigenvalues and Conversions]]: solving the state equation, why the eigenvalues are the poles, converting to transfer functions, and discretising.
+57. [[control-theory/57-state-space-3|57 — State Space 3: Solution and Eigenvalues, Worked]]: a repeated pole from a mechanics model, a sign slip that makes a model unstable, the matrix exponential series, and discretising.
+58. [[control-theory/58-state-space-4|58 — State Space 4: From Transfer Function to State Space]]: turning a transfer function into a state-space model.
+59. [[control-theory/59-state-space-5|59 — State Space 5: Solving the State Equation with Laplace]]: solving the state equation with Laplace, and diagonalising.
+60. [[control-theory/60-analogue-computer-simulation|60 — Analogue Computer Simulation]]: simulating a control system with integrators, summers and gains.
+61. [[control-theory/61-controllability-and-observability-1|61 — Controllability and Observability 1: The Rank Tests]]: whether the inputs can steer, and the sensors see, every part of a system, tested by rank.
+62. [[control-theory/62-controllability-and-observability-2|62 — Controllability and Observability 2: Controllability and Observability, Worked]]: both tests worked on fresh models, including an unstable mode the input can't reach and one the sensor can't see.
+63. [[control-theory/63-pole-placement-1|63 — Pole Placement 1: State Feedback and Choosing Poles]]: feeding back every state to put the poles exactly where you choose, where to choose, and integral action.
+64. [[control-theory/64-pole-placement-2|64 — Pole Placement 2: Placing Poles, Worked]]: placing a scalar pole, two poles by matching coefficients, and Ackermann's formula by hand.
+65. [[control-theory/65-observers-1|65 — Observers 1: The Luenberger Observer]]: estimating the states you can't measure with a model that corrects itself, and the separation principle.
+66. [[control-theory/66-observers-2|66 — Observers 2: Observers, Worked]]: observer error dynamics with numbers, a two-state observer gain, one innovation's correction, and separation's pole list.
+67. [[control-theory/67-kalman-filter-1|67 — The Kalman Filter 1: Predict, Update and Tuning]]: the best estimator when sensors and model are both noisy: the update, tuning and checking it.
+68. [[control-theory/68-kalman-filter-2|68 — The Kalman Filter 2: The Kalman Filter, Worked]]: one full predict and update cycle, two cycles of the variance sawtooth, and the steady gain for a noisy model.
 
 ### Part 9: Optimal control
 
-58. [[control-theory/58-optimal-control-1|58 — Optimal Control 1: The Performance Index and the Discrete Recipe]]: choosing the inputs that make a cost smallest, and the Hamiltonian recipe.
-59. [[control-theory/59-optimal-control-2|59 — Optimal Control 2: Minimum-Energy Control and Deadbeat]]: reaching a target with the least effort, and the fastest possible discrete controller.
-60. [[control-theory/60-optimal-control-3|60 — Optimal Control 3: The Discrete Riccati Equation]]: turning an optimal plan into feedback with the Riccati equation.
-61. [[control-theory/61-optimal-control-4|61 — Optimal Control 4: Continuous Time and the Euler–Lagrange Equations]]: the same recipe for continuous-time plants.
-62. [[control-theory/62-lqr|62 — LQR]]: the standard optimal controller, tuned by saying what you care about.
-63. [[control-theory/63-lqg-and-mpc|63 — LQG and MPC]]: adding a Kalman filter to LQR, and model predictive control for systems with limits.
+69. [[control-theory/69-optimal-control-1|69 — Optimal Control 1: The Performance Index and the Discrete Recipe]]: choosing the inputs that make a cost smallest, and the Hamiltonian recipe solved on a two-step problem.
+70. [[control-theory/70-optimal-control-2|70 — Optimal Control 2: The Discrete Recipe, Worked]]: candidate plans scored, the costate run backwards with numbers, and a free end against a fixed end.
+71. [[control-theory/71-optimal-control-3|71 — Optimal Control 3: Minimum-Energy Control and Deadbeat]]: reaching a target with the least effort, and the fastest possible discrete controller.
+72. [[control-theory/72-optimal-control-4|72 — Optimal Control 4: Minimum Energy and Deadbeat, Worked]]: effort spread on a cart that only adds, a stable plant that pushes late, and two-state deadbeat in two steps.
+73. [[control-theory/73-optimal-control-5|73 — Optimal Control 5: The Discrete Riccati Equation]]: turning an optimal plan into feedback with the Riccati sweep, and pricing a fixed gain.
+74. [[control-theory/74-optimal-control-6|74 — Optimal Control 6: The Riccati Equation, Worked]]: one Riccati step, a state priced by the cost-to-go, the steady sweep, and an over-aggressive gain priced with Lyapunov.
+75. [[control-theory/75-optimal-control-7|75 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]]: the same recipe for continuous-time plants: the Euler–Lagrange equations, solved on an inductor.
+76. [[control-theory/76-optimal-control-8|76 — Optimal Control 8: Euler–Lagrange, Worked]]: a leakier plant, a free final state, an unstable plant, and the suspension test solved and simulated.
+77. [[control-theory/77-lqr-1|77 — LQR 1: The Riccati Solution and Choosing Weights]]: the standard optimal controller, tuned by saying what you care about.
+78. [[control-theory/78-lqr-2|78 — LQR 2: LQR, Worked]]: an unstable scalar plant, the double integrator solved exactly, three gains priced, and cheap against dear effort.
+79. [[control-theory/79-lqg-and-mpc-1|79 — LQG and MPC 1: Lost Margins and Receding Horizons]]: adding a Kalman filter to LQR, and model predictive control for systems with limits.
+80. [[control-theory/80-lqg-and-mpc-2|80 — LQG and MPC 2: LQG and MPC, Worked]]: three plans priced by hand, re-planning step by step, and LQG acting on its estimate.
 
 ### Part 10: Digital control
 
-64. [[control-theory/64-digital-control-1|64 — Digital Control 1: Sampling and the z-Transform]]: what running a controller on a computer does to a loop, and the z-transform.
-65. [[control-theory/65-digital-control-2|65 — Digital Control 2: Discretising and Implementing a Controller]]: turning a controller into safe code, and what goes wrong on real hardware.
+81. [[control-theory/81-digital-control-1|81 — Digital Control 1: Sampling and the z-Transform]]: what running a controller on a computer does to a loop, and the z-transform.
+82. [[control-theory/82-digital-control-2|82 — Digital Control 2: Discretising and Implementing a Controller]]: turning a controller into safe code, and what goes wrong on real hardware.
 
 ### Part 11: Nonlinear systems
 
-66. [[control-theory/66-nonlinear-systems|66 — Nonlinear Systems]]: what nonlinearity is, equilibrium points, and why stability becomes local.
-- [[control-theory/checkpoint-3|Checkpoint 3: State Space, Optimal and Digital Control, Nonlinear Systems]]: a 1-hour test on lessons 01–66, leaning on lessons 50–66.
-67. [[control-theory/67-phase-plane-1|67 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]]: drawing every motion of a two-state system as curves in one picture.
-68. [[control-theory/68-phase-plane-2|68 — Phase Plane 2: The Equilibria of Linear Systems]]: the six shapes a linear system's portrait can take.
-69. [[control-theory/69-phase-plane-3|69 — Phase Plane 3: Linearising Around an Equilibrium]]: classifying a nonlinear system's equilibria from its linearisation, and when that fails.
-70. [[control-theory/70-limit-cycles-1|70 — Limit Cycles 1: Stable, Unstable and Semi-Stable]]: self-sustaining oscillations, and their three kinds.
-71. [[control-theory/71-limit-cycles-2|71 — Limit Cycles 2: Proving They Exist or Don't]]: proving an oscillation exists or can't exist, without solving anything.
-72. [[control-theory/72-lienards-equation-and-relaxation-oscillations|72 — Liénard's Equation and Relaxation Oscillations]]: Liénard's equation, when it has a limit cycle, and the slow-fast relaxation oscillations of the Van der Pol circuit.
-73. [[control-theory/73-lyapunov-stability-1|73 — Lyapunov Stability 1: What Stable Means]]: exactly what "stable" means, and why converging isn't enough.
-74. [[control-theory/74-lyapunov-stability-2|74 — Lyapunov Stability 2: The Direct Method]]: proving stability with an energy-like function that never increases.
-75. [[control-theory/75-lyapunov-stability-3|75 — Lyapunov Stability 3: Global Stability, LaSalle and Discrete Time]]: stability for every starting state, LaSalle's idea, and discrete time.
-76. [[control-theory/76-lyapunov-stability-4|76 — Lyapunov Stability 4: The Lyapunov Equation and the Indirect Method]]: computing that function for linear systems, and why linearisation works.
-77. [[control-theory/77-absolute-stability-1|77 — Absolute Stability 1: The Circle Criterion]]: a loop with a sector nonlinearity, and the circle criterion for its stability.
-78. [[control-theory/78-absolute-stability-2|78 — Absolute Stability 2: The Popov Criterion]]: the Popov criterion and the Popov plot.
-79. [[control-theory/79-envelope-methods|79 — Envelope Methods]]: bounding a nonlinear system's response with envelopes.
-80. [[control-theory/80-nonlinear-design-1|80 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]: predicting oscillations caused by hard nonlinearities, and gain scheduling.
-81. [[control-theory/81-nonlinear-design-2|81 — Nonlinear Design 2: Feedback Linearisation, Sliding Mode and Adaptive Control]]: cancelling, overpowering or learning a nonlinearity.
-82. [[control-theory/82-where-control-is-going|82 — Where Control Is Going]]: where control is heading, and what to take away from the subject.
+83. [[control-theory/83-nonlinear-systems|83 — Nonlinear Systems]]: what nonlinearity is, equilibrium points, and why stability becomes local.
+- [[control-theory/checkpoint-3|Checkpoint 3: State Space, Optimal and Digital Control, Nonlinear Systems]]: a 1-hour test on lessons 01–83, leaning on lessons 56–83.
+84. [[control-theory/84-phase-plane-1|84 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]]: drawing every motion of a two-state system as curves in one picture.
+85. [[control-theory/85-phase-plane-2|85 — Phase Plane 2: The Equilibria of Linear Systems]]: the six shapes a linear system's portrait can take.
+86. [[control-theory/86-phase-plane-3|86 — Phase Plane 3: Linearising Around an Equilibrium]]: classifying a nonlinear system's equilibria from its linearisation, and when that fails.
+87. [[control-theory/87-limit-cycles-1|87 — Limit Cycles 1: Stable, Unstable and Semi-Stable]]: self-sustaining oscillations, and their three kinds.
+88. [[control-theory/88-limit-cycles-2|88 — Limit Cycles 2: Proving They Exist or Don't]]: proving an oscillation exists or can't exist, without solving anything.
+89. [[control-theory/89-lienards-equation-and-relaxation-oscillations|89 — Liénard's Equation and Relaxation Oscillations]]: Liénard's equation, when it has a limit cycle, and the slow-fast relaxation oscillations of the Van der Pol circuit.
+90. [[control-theory/90-lyapunov-stability-1|90 — Lyapunov Stability 1: What Stable Means]]: exactly what "stable" means, and why converging isn't enough.
+91. [[control-theory/91-lyapunov-stability-2|91 — Lyapunov Stability 2: The Direct Method]]: proving stability with an energy-like function that never increases.
+92. [[control-theory/92-lyapunov-stability-3|92 — Lyapunov Stability 3: Global Stability, LaSalle and Discrete Time]]: stability for every starting state, LaSalle's idea, and discrete time.
+93. [[control-theory/93-lyapunov-stability-4|93 — Lyapunov Stability 4: The Lyapunov Equation and the Indirect Method]]: computing that function for linear systems, and why linearisation works.
+94. [[control-theory/94-absolute-stability-1|94 — Absolute Stability 1: The Circle Criterion]]: a loop with a sector nonlinearity, and the circle criterion for its stability.
+95. [[control-theory/95-absolute-stability-2|95 — Absolute Stability 2: The Popov Criterion]]: the Popov criterion and the Popov plot.
+96. [[control-theory/96-envelope-methods|96 — Envelope Methods]]: bounding a nonlinear system's response with envelopes.
+97. [[control-theory/97-nonlinear-design-1|97 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]: predicting oscillations caused by hard nonlinearities, and gain scheduling.
+98. [[control-theory/98-nonlinear-design-2|98 — Nonlinear Design 2: Feedback Linearisation, Sliding Mode and Adaptive Control]]: cancelling, overpowering or learning a nonlinearity.
+99. [[control-theory/99-where-control-is-going|99 — Where Control Is Going]]: where control is heading, and what to take away from the subject.
 
 ### Further topics
 
-83. [[control-theory/83-compensator-design|83 — Compensator Design]]: lead, lag, lead-lag and lag-lead compensators designed step by step. *Coming soon.*
-84. [[control-theory/84-h2-and-h-infinity-control|84 — H2 and H-Infinity Control]]: H2 and H-infinity optimisation and performance tests. *Coming soon.*
-85. [[control-theory/85-intelligent-controllers|85 — Intelligent Controllers]]: fuzzy, neural and other intelligent controllers. *Coming soon.*
-86. [[control-theory/86-digital-control-algorithms|86 — Digital Control Algorithms]]: turning a controller into code that runs every sample. *Coming soon.*
-87. [[control-theory/87-optimising-and-simulating-control-systems|87 — Optimising and Simulating Control Systems]]: tuning a controller by optimisation and checking it in simulation. *Coming soon.*
-88. [[control-theory/88-networked-control-systems|88 — Networked Control Systems]]: control over a network with delays and lost messages. *Coming soon.*
+83. [[control-theory/100-compensator-design|100 — Compensator Design]]: lead, lag, lead-lag and lag-lead compensators designed step by step. *Coming soon.*
+84. [[control-theory/101-h2-and-h-infinity-control|101 — H2 and H-Infinity Control]]: H2 and H-infinity optimisation and performance tests. *Coming soon.*
+85. [[control-theory/102-intelligent-controllers|102 — Intelligent Controllers]]: fuzzy, neural and other intelligent controllers. *Coming soon.*
+86. [[control-theory/103-digital-control-algorithms|103 — Digital Control Algorithms]]: turning a controller into code that runs every sample. *Coming soon.*
+87. [[control-theory/104-optimising-and-simulating-control-systems|104 — Optimising and Simulating Control Systems]]: tuning a controller by optimisation and checking it in simulation. *Coming soon.*
+88. [[control-theory/105-networked-control-systems|105 — Networked Control Systems]]: control over a network with delays and lost messages. *Coming soon.*
 
 
 ## Practice
@@ -171,7 +188,7 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 - [[control-theory/mock-exam-2|Mock Exam 2]]: a second 3-hour whole-subject paper in the same format, with new questions.
 - [[control-theory/mock-exam-3|Mock Exam 3]]: a third 3-hour whole-subject paper in the same format, with new questions.
 - [[control-theory/question-bank|Control Theory Question Bank]]: extra worked practice questions for every part, with fresh numbers. No timer, no points.
-- **Checkpoint exams**: 1-hour papers after lessons 24, 49 and 66, each covering everything so far. Each sits in the lesson list above at its point: [[control-theory/checkpoint-1|Checkpoint 1]], [[control-theory/checkpoint-2|Checkpoint 2]] and [[control-theory/checkpoint-3|Checkpoint 3]].
+- **Checkpoint exams**: 1-hour papers after lessons 24, 55 and 83, each covering everything so far. Each sits in the lesson list above at its point: [[control-theory/checkpoint-1|Checkpoint 1]], [[control-theory/checkpoint-2|Checkpoint 2]] and [[control-theory/checkpoint-3|Checkpoint 3]].
 
 ## Key ideas to remember
 
@@ -179,9 +196,9 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 2. **Delay is the enemy.** It costs phase margin and gives nothing back. → [[control-theory/21-time-response-3|21]]
 3. **Each integrator in the loop removes the steady-state error for one more kind of input.** That's why the I in PID matters. → [[control-theory/26-steady-state-error-1|26]]
 4. **Every real PID needs anti-windup, a filtered D, and D taken from the measurement.** → [[control-theory/33-pid-control-2|33]]
-5. **Cancelling an unstable part of a system hides it rather than fixing it.** → [[control-theory/54-controllability-and-observability|54]]
-6. **For nonlinear systems, stability belongs to a region, not the whole system.** → [[control-theory/66-nonlinear-systems|66]]
-7. **A good model beats a clever controller.** Most control failures are really modelling failures. → [[control-theory/82-where-control-is-going|82]]
+5. **Cancelling an unstable part of a system hides it rather than fixing it.** → [[control-theory/61-controllability-and-observability-1|61]]
+6. **For nonlinear systems, stability belongs to a region, not the whole system.** → [[control-theory/83-nonlinear-systems|83]]
+7. **A good model beats a clever controller.** Most control failures are really modelling failures. → [[control-theory/99-where-control-is-going|99]]
 
 ## Related
 

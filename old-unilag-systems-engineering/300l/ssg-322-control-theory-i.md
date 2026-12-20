@@ -62,51 +62,47 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/42-frequency-response-1#Our loop's Bode plot|Our loop's Bode plot]]
    - [[control-theory/42-frequency-response-1#Second-order resonance|Second-order resonance]]
    - [[control-theory/42-frequency-response-1#Why resonance is dangerous|Why resonance is dangerous]]
-   - [[control-theory/42-frequency-response-1#Worked example 1: gain and phase at chosen frequencies|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/42-frequency-response-1#Runnable check: evaluate a Bode point anywhere|Runnable check: evaluate a Bode point anywhere]]
-9. **[[control-theory/50-state-space-2|The matrix exponential]]**
-   - [[control-theory/50-state-space-2#What solving the state equation is|What solving the state equation is]]
-   - [[control-theory/50-state-space-2#The solution|The solution]]
-   - [[control-theory/50-state-space-2#Eigenvalues are the poles|Eigenvalues are the poles]]
-   - [[control-theory/50-state-space-2#Eigenvectors and modes|Eigenvectors and modes]]
-   - [[control-theory/50-state-space-2#Converting to a transfer function|Converting to a transfer function]]
-   - [[control-theory/50-state-space-2#Converting back: many answers|Converting back: many answers]]
-   - [[control-theory/50-state-space-2#Discrete time|Discrete time]]
-   - [[control-theory/50-state-space-2#Discrete-time stability|Discrete-time stability]]
-   - [[control-theory/50-state-space-2#Practical notes|Practical notes]]
-   - [[control-theory/50-state-space-2#Worked example 1: a repeated pole from a mechanics model|Worked examples]] (8): start at the first and work through all 8
-10. **[[control-theory/58-optimal-control-1|The Pontryagin maximum principle]]**
-   - [[control-theory/58-optimal-control-1#What optimal control is|What optimal control is]]
-   - [[control-theory/58-optimal-control-1#The standard performance indices|The standard performance indices]]
-   - [[control-theory/58-optimal-control-1#Why multipliers|Why multipliers]]
-   - [[control-theory/58-optimal-control-1#The recipe: three equations|The recipe: three equations]]
-   - [[control-theory/58-optimal-control-1#The recipe: boundary conditions|The recipe: boundary conditions]]
-   - [[control-theory/58-optimal-control-1#A worked problem: the setup|A worked problem: the setup]]
-   - [[control-theory/58-optimal-control-1#A worked problem: solving it|A worked problem: solving it]]
-   - [[control-theory/58-optimal-control-1#A worked problem: two candidates|A worked problem: two candidates]]
-   - [[control-theory/58-optimal-control-1#Checking by brute force|Checking by brute force]]
-   - [[control-theory/58-optimal-control-1#Worked example 1: scoring fresh candidate plans|Worked examples]] (6): start at the first and work through all 6
-11. **[[control-theory/64-digital-control-1|Discrete-time systems]]**
-   - [[control-theory/64-digital-control-1#What digital control is|What digital control is]]
-   - [[control-theory/64-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
-   - [[control-theory/64-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
-   - [[control-theory/64-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
-   - [[control-theory/64-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
-   - [[control-theory/64-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
-   - [[control-theory/64-digital-control-1#The z-transform|The z-transform]]
-   - [[control-theory/64-digital-control-1#Discrete stability|Discrete stability]]
-   - [[control-theory/64-digital-control-1#The discrete stability test|The discrete stability test]]
-   - [[control-theory/64-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/64-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
-12. **[[control-theory/73-lyapunov-stability-1|Lyapunov methods for non-linear stability]]**
-   - [[control-theory/73-lyapunov-stability-1#Why we need a careful definition|Why we need a careful definition]]
-   - [[control-theory/73-lyapunov-stability-1#The definitions|The definitions]]
-   - [[control-theory/73-lyapunov-stability-1#Asymptotic, marginal and unstable|Asymptotic, marginal and unstable]]
-   - [[control-theory/73-lyapunov-stability-1#Converging isn't enough|Converging isn't enough]]
-   - [[control-theory/73-lyapunov-stability-1#Linear systems|Linear systems]]
-   - [[control-theory/73-lyapunov-stability-1#The Jordan-block catch|The Jordan-block catch]]
-   - [[control-theory/73-lyapunov-stability-1#Linear time-varying systems|Linear time-varying systems]]
-   - [[control-theory/73-lyapunov-stability-1#Worked example 1: two decaying modes|Worked examples]] (8): start at the first and work through all 8
+9. **[[control-theory/56-state-space-2|The matrix exponential]]**
+   - [[control-theory/56-state-space-2#What solving the state equation is|What solving the state equation is]]
+   - [[control-theory/56-state-space-2#The solution|The solution]]
+   - [[control-theory/56-state-space-2#Eigenvalues are the poles|Eigenvalues are the poles]]
+   - [[control-theory/56-state-space-2#Eigenvectors and modes|Eigenvectors and modes]]
+   - [[control-theory/56-state-space-2#Converting to a transfer function|Converting to a transfer function]]
+   - [[control-theory/56-state-space-2#Converting back: many answers|Converting back: many answers]]
+   - [[control-theory/56-state-space-2#Discrete time|Discrete time]]
+   - [[control-theory/56-state-space-2#Discrete-time stability|Discrete-time stability]]
+   - [[control-theory/56-state-space-2#Practical notes|Practical notes]]
+10. **[[control-theory/69-optimal-control-1|The Pontryagin maximum principle]]**
+   - [[control-theory/69-optimal-control-1#What optimal control is|What optimal control is]]
+   - [[control-theory/69-optimal-control-1#The standard performance indices|The standard performance indices]]
+   - [[control-theory/69-optimal-control-1#Why multipliers|Why multipliers]]
+   - [[control-theory/69-optimal-control-1#The recipe: three equations|The recipe: three equations]]
+   - [[control-theory/69-optimal-control-1#The recipe: boundary conditions|The recipe: boundary conditions]]
+   - [[control-theory/69-optimal-control-1#A worked problem: the setup|A worked problem: the setup]]
+   - [[control-theory/69-optimal-control-1#A worked problem: solving it|A worked problem: solving it]]
+   - [[control-theory/69-optimal-control-1#A worked problem: two candidates|A worked problem: two candidates]]
+   - [[control-theory/69-optimal-control-1#Checking by brute force|Checking by brute force]]
+11. **[[control-theory/81-digital-control-1|Discrete-time systems]]**
+   - [[control-theory/81-digital-control-1#What digital control is|What digital control is]]
+   - [[control-theory/81-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
+   - [[control-theory/81-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
+   - [[control-theory/81-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
+   - [[control-theory/81-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
+   - [[control-theory/81-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
+   - [[control-theory/81-digital-control-1#The z-transform|The z-transform]]
+   - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
+   - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
+   - [[control-theory/81-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
+   - [[control-theory/81-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
+12. **[[control-theory/90-lyapunov-stability-1|Lyapunov methods for non-linear stability]]**
+   - [[control-theory/90-lyapunov-stability-1#Why we need a careful definition|Why we need a careful definition]]
+   - [[control-theory/90-lyapunov-stability-1#The definitions|The definitions]]
+   - [[control-theory/90-lyapunov-stability-1#Asymptotic, marginal and unstable|Asymptotic, marginal and unstable]]
+   - [[control-theory/90-lyapunov-stability-1#Converging isn't enough|Converging isn't enough]]
+   - [[control-theory/90-lyapunov-stability-1#Linear systems|Linear systems]]
+   - [[control-theory/90-lyapunov-stability-1#The Jordan-block catch|The Jordan-block catch]]
+   - [[control-theory/90-lyapunov-stability-1#Linear time-varying systems|Linear time-varying systems]]
+   - [[control-theory/90-lyapunov-stability-1#Worked example 1: two decaying modes|Worked examples]] (8): start at the first and work through all 8
 
 ## About this page
 
