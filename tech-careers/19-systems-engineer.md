@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 **A systems engineer designs and manages a whole complex system, a power plant, a telecoms network, an aircraft, a factory, a big software platform, so that all its parts, built by different teams, work together and do what the users actually need.**
 
-Specialists go deep on one part. The systems engineer goes wide: they own the **requirements** (what the whole must do), the **interfaces** (how the parts connect), the **trade-offs** (which option is best overall), and the **testing** (does the finished whole meet the need?).
+Specialists go deep on one part. The systems engineer goes wide: they own the **requirements** (what the whole must do), the **interfaces** (how the parts connect), the **trade-offs** (which option is best overall), and the **testing** (does the finished whole meet the need?). That's why systems engineers call themselves the "engineer of engineers": the other engineers build the parts, and the systems engineer makes their work fit together.
 
 **A warning about the title**: in IT job adverts, "systems engineer" often means a systems administrator (lesson 11): someone who looks after servers. That's a different job. Read the advert.
 
