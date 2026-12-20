@@ -9,7 +9,7 @@ Extra practice questions for the whole mechatronics subject (SSG 415 core plus t
 
 **How to use this:** try each question closed-book on paper first, with fresh numbers worked in full — formula, knowns, values, bold answer — then open the solution and mark step by step.
 
-**Where the questions come from:** all questions here are **written from the lessons** with fresh numbers. No past SSG 415/515 paper is held in the vault's sources for this subject, so no paper question is reproduced and no paper format is claimed anywhere in the testing layer. Teaching values in solutions are the lessons' teaching values unless the question states otherwise.
+**Where the questions come from:** all questions here are **written from the lessons** with fresh numbers. No paper question is reproduced here. The SSG 415 past papers, quizzes and tutorial have their own page, the [[mechatronics/ssg-415-question-bank|SSG 415 question bank]]. Teaching values in solutions are the lessons' teaching values unless the question states otherwise.
 
 ## A. Mechatronics fundamentals
 

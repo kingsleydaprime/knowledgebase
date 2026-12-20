@@ -1128,3 +1128,10 @@ PAPERS.update({
   "SSG 418": [("SSG 418, 2023/24 paper", SIB + "SSG 418, 2023/24 paper"), ("SSG 418, 2021/22 paper", SIB + "SSG 418, 2021/22 paper"),
               ("SSG 418 practice questions", SIB + "SSG 418 practice questions")],
 })
+
+
+MXB = "mechatronics/ssg-415-question-bank#"
+PAPERS.update({
+  "SSG 415": [("2024/25 paper", MXB + "2024/25 paper"), ("2020/21 and 2023/24 papers", MXB + "2020/21 and 2023/24 papers"),
+              ("Quizzes and the tutorial", MXB + "Quizzes and the tutorial")],
+})
