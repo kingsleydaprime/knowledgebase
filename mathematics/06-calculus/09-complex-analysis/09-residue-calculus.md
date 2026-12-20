@@ -92,7 +92,7 @@ The integral becomes $\oint_{|z| = 1}$ of a rational function of $z$: find its p
 
 **Standard result,** for $a > |b|$: $\int_0^{2\pi}\dfrac{d\theta}{a + b\sin\theta} = \dfrac{2\pi}{\sqrt{a^2 - b^2}}$, and the same with $\cos\theta$.
 
-## Worked example 3: the exam integral (2025/26 Q4d)
+## Worked example 3: a real integral (2025/26 Q4d)
 <!-- bite: 67e403cb-4603-4f57-a66f-2799fe64a5bd -->
 
 **Show that $\int_0^{2\pi}\dfrac{d\theta}{2 + \sin\theta} = \dfrac{2\pi}{\sqrt3}$.**
@@ -111,7 +111,7 @@ The integral becomes $\oint_{|z| = 1}$ of a rational function of $z$: find its p
 ## The general case $a + b\sin\theta$
 <!-- bite: 85ae4de9-f169-4f4b-aa34-93cc50ecda64 -->
 
-The same steps with $a$ and $b$ give the integrand $\dfrac{2}{bz^2 + 2aiz - b}$. Its roots are $z = \dfrac{i\left(-a \pm \sqrt{a^2 - b^2}\right)}{b}$; for $a > |b|$ only $z_1 = \dfrac{i\left(-a + \sqrt{a^2 - b^2}\right)}{b}$ is inside the unit circle. Its residue is $\dfrac{2}{b(z_1 - z_2)} = \dfrac{1}{i\sqrt{a^2 - b^2}}$, so the integral is $\dfrac{2\pi}{\sqrt{a^2 - b^2}}$. With $a = 2$, $b = 1$ this is the exam answer again.
+The same steps with $a$ and $b$ give the integrand $\dfrac{2}{bz^2 + 2aiz - b}$. Its roots are $z = \dfrac{i\left(-a \pm \sqrt{a^2 - b^2}\right)}{b}$; for $a > |b|$ only $z_1 = \dfrac{i\left(-a + \sqrt{a^2 - b^2}\right)}{b}$ is inside the unit circle. Its residue is $\dfrac{2}{b(z_1 - z_2)} = \dfrac{1}{i\sqrt{a^2 - b^2}}$, so the integral is $\dfrac{2\pi}{\sqrt{a^2 - b^2}}$. With $a = 2$, $b = 1$ this is worked example 3's answer again.
 
 ## Your turn: a cosine integral
 <!-- bite: a8fe9eec-89fe-49df-a78d-77a91f438415 -->
@@ -175,7 +175,7 @@ With $z = e^{i\theta}$ the integral becomes $\oint\frac{2\,dz}{i(3z^2 + 10z + 3)
 ## Before moving on
 <!-- bite: 8b947619-efad-433c-b915-b86c00ccf956 -->
 
-You can find residues and evaluate closed contour integrals and real trigonometric integrals with them. That completes the complex-analysis topics of SSG 433; test yourself on the [[mathematics/06-calculus/09-complex-analysis/ssg-433-question-bank|SSG 433 question bank]]. **Next:** [[mathematics/06-calculus/10-fourier-and-transforms/01-fourier-series-1|Fourier Series 1: Periodic Functions]].
+You can find residues and evaluate closed contour integrals and real trigonometric integrals with them. **Next:** [[mathematics/06-calculus/10-fourier-and-transforms/01-fourier-series-1|Fourier Series 1: Periodic Functions]].
 
 ## Related
 <!-- bite: ce6ba3c7-732d-492c-937a-5063f25a11ec -->

@@ -57,7 +57,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#What the Cauchy–Riemann equations are|What the Cauchy–Riemann equations are]]
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Deriving the equations|Deriving the equations]]
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Necessary, and when sufficient|Necessary, and when sufficient]]
-   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 1: three functions from class|Worked example 1: three functions from class]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 1: three functions|Worked example 1: three functions]]
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Functions of $\bar z$ fail|Functions of $\bar z$ fail]]
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#The polar form|The polar form]]
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 2: where is it differentiable?|Worked example 2: where is it differentiable?]]
@@ -67,7 +67,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Worked example 1: where is it analytic?|Worked example 1: where is it analytic?]]
    - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Harmonic functions|Harmonic functions]]
    - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Harmonic conjugates|Harmonic conjugates]]
-   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Worked example 2: a harmonic conjugate (class example)|Worked example 2: a harmonic conjugate (class example)]]
+   - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Worked example 2: a harmonic conjugate|Worked example 2: a harmonic conjugate]]
    - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Level curves cross at right angles|Level curves cross at right angles]]
    - [[mathematics/06-calculus/09-complex-analysis/03-analytic-functions#Your turn: a cubic|Your turn: a cubic]]
 17. **[[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions|Mapping by elementary functions]]**

@@ -57,7 +57,7 @@ So $f'(z) = u_x + iv_x = v_y - iu_y$, whichever is easier to compute.
 
 So the usual method is: compute the four partial derivatives, check they are continuous (polynomials, exponentials and so on always are), and find where C-R holds. That set is where $f$ is differentiable.
 
-## Worked example 1: three functions from class
+## Worked example 1: three functions
 <!-- bite: a9ab124e-d890-4bae-90b3-0cb88a1ba9b7 -->
 
 **$f(z) = z^2$:** $u = x^2 - y^2$, $v = 2xy$. Then $u_x = 2x = v_y$ and $u_y = -2y = -v_x$. C-R holds everywhere, and $f'(z) = u_x + iv_x = 2x + 2iy = 2z$.

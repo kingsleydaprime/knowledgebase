@@ -46,7 +46,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 5. **[[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Complex circular functions]]**
    - Taught together with Complex logarithmic functions above: the same parts
 6. **[[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations|Limits, continuity and differentiability of complex functions]]**
-   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 1: three functions from class|Worked example 1: three functions from class]]
+   - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 1: three functions|Worked example 1: three functions]]
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Functions of $\bar z$ fail|Functions of $\bar z$ fail]]
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#The polar form|The polar form]]
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 2: where is it differentiable?|Worked example 2: where is it differentiable?]]
@@ -86,12 +86,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Proof sketch|Proof sketch]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Deforming a contour|Deforming a contour]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#The extended theorem|The extended theorem]]
-   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 1: round a square (class examples)|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 1: round a square|Worked examples]] (3): start at the first and work through all 3
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Antiderivatives and path independence|Antiderivatives and path independence]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 4: along a circle (2025/26 Q4c)|Worked example 4: along a circle (2025/26 Q4c)]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Your turn: a rational function|Your turn: a rational function]]
-13. **[[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's integral formula]]**
-   - Taught together with Cauchy's integral theorem above: the same parts
+13. **[[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|Cauchy's integral formula]]**
+   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula#What Cauchy's integral formula is|What Cauchy's integral formula is]]
+   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula#Why it is true|Why it is true]]
+   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula#Using it to evaluate integrals|Using it to evaluate integrals]]
+   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula#Worked example 1: a simple pole|Worked examples]] (4): start at the first and work through all 4
+   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula#Your turn: a fourth-order pole|Your turn: a fourth-order pole]]
 14. **[[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Laurent series]]**
    - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#What Taylor and Laurent series are|What Taylor and Laurent series are]]
    - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Standard series|Standard series]]
@@ -107,7 +111,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Computing residues|Computing residues]]
    - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Worked example 1: simple poles|Worked examples]] (2): start at the first and work through all 2
    - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Real trigonometric integrals|Real trigonometric integrals]]
-   - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Worked example 3: the exam integral (2025/26 Q4d)|Worked example 3: the exam integral (2025/26 Q4d)]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Worked example 3: a real integral (2025/26 Q4d)|Worked example 3: a real integral (2025/26 Q4d)]]
    - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#The general case $a + b\sin\theta$|The general case $a + b\sin\theta$]]
    - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Your turn: a cosine integral|Your turn: a cosine integral]]
 

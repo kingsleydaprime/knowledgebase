@@ -9,7 +9,7 @@ id: 2887fbf3-a6e5-4630-ae23-812adcb04924
 ## Before you start
 <!-- bite: e1994d60-e75c-40cd-9d7f-bf8236cf0706 -->
 
-You should know [[mathematics/01-core/00-foundations/01-number-systems|the number systems]] and sine, cosine and tangent, including angles in radians.
+You should know [[mathematics/01-core/00-foundations/01-number-systems|the number systems]] and [[mathematics/03-geometry-trigonometry/04-trigonometry/01-ratios-and-right-triangles|sine, cosine and tangent]], including angles in radians.
 
 After this lesson you will be able to:
 

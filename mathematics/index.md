@@ -151,8 +151,8 @@ Read in order; each lesson names what it needs.
 59. [[mathematics/06-calculus/09-complex-analysis/04-mapping-by-elementary-functions|Mapping by Elementary Functions]]: how complex functions stretch and bend the plane.
 60. [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping|Conformal Mapping]]: mappings that keep angles, and using them to solve problems.
 61. [[mathematics/06-calculus/09-complex-analysis/06-complex-integration|Complex Integration]]: integrating along a path in the complex plane.
-62. [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]]: why closed integrals of analytic functions vanish, and the integral formula.
-   - Optional part: [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|07a — Cauchy's Integral Formula]]: evaluating closed integrals with poles of any order.
+62. [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem]]: why closed integrals of analytic functions vanish, and how partial fractions evaluate the rest.
+   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|Cauchy's Integral Formula]]: evaluating closed integrals with poles of any order.
 63. [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Taylor and Laurent Series]]: power series of a complex function, and series with negative powers.
 64. [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus|Residue Calculus]]: residues and using them to evaluate real integrals.
    - Test yourself: [[mathematics/06-calculus/09-complex-analysis/ssg-433-question-bank|SSG 433 question bank]], the 2025/26 paper with model answers.

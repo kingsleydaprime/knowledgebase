@@ -9,7 +9,7 @@ id: 8449ac50-b59a-4f2e-a388-8fc7229f7f96
 ## Before you start
 <!-- bite: ee79da94-28a4-44f9-86d0-f03abf10f329 -->
 
-You should have worked through [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]] (deforming contours and the ML inequality from the lesson before it).
+You should have worked through [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem]] (deforming contours and the ML inequality from the lesson before it).
 
 After this lesson you will be able to:
 
@@ -68,7 +68,7 @@ Read the formulas the other way round:
 
 On $|z| = 1$ instead, 2 is outside and the integral is 0 (Cauchy–Goursat).
 
-## Worked example 2: hyperbolic sine (class example)
+## Worked example 2: hyperbolic sine
 <!-- bite: 688b39a7-87d7-4984-af45-d441815f77da -->
 
 **$\oint_C\dfrac{\sinh z}{z^2 + (\pi/2)^2}\,dz$, where $C$ encloses $i\pi/2$ but not $-i\pi/2$.**
@@ -89,8 +89,6 @@ On $|z| = 1$ instead, 2 is outside and the integral is 0 (Cauchy–Goursat).
 2. **Match the formula:** $(z - z_0)^{n+1}$ with $n + 1 = 3$, so $n = 2$; $f(z) = \cos z$, entire.
 3. **Derivative:** $f''(z) = -\cos z$, so $f''(\pi/4) = -\frac{1}{\sqrt2}$.
 4. **Apply:** $\dfrac{2\pi i}{2!}f''(\pi/4) = \pi i\left(-\dfrac{1}{\sqrt2}\right) = -\dfrac{\pi i}{\sqrt2} \approx -2.221i$.
-
-(The class notes, which use the circle $|z - \pi/4| = 1$, give the same value but drop the minus sign; $f'' = -\cos z$, so the answer is negative.)
 
 ## Seeing the contour
 <!-- bite: 917c9416-7505-4694-b653-f1d1da9cd218 -->
@@ -180,4 +178,4 @@ You can evaluate closed integrals with poles of any order. **Next:** [[mathemati
 ## About this lesson
 <!-- bite: 0c7d3530-aad0-4298-9c5c-aac514207afd -->
 
-**Level:** Intermediate. **Covers:** Cauchy's integral formula and the formula for derivatives, their proof, and integrals with simple, double and higher-order poles, including two poles in one contour. **Sources:** the SSG 433 class notes (section 13) and the 2025/26 paper. Every integral is integrated numerically round its contour, and the picture drawn, by `scripts/diagrams/complex_ssg433.py`. An optional part beside lesson 07.
+**Level:** Intermediate. **Covers:** Cauchy's integral formula and the formula for derivatives, their proof, and integrals with simple, double and higher-order poles, including two poles in one contour. **Sources:** the SSG 433 class notes (section 13) and the 2025/26 paper. Every integral is integrated numerically round its contour, and the picture drawn, by `scripts/diagrams/complex_ssg433.py`.

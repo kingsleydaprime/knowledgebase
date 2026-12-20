@@ -13,7 +13,7 @@ Past questions for SSG 433 Operational Methods II (old UNILAG curriculum), with 
 
 **What comes up:** complex analysis only, although the outline also lists integral transforms: complex numbers and De Moivre's theorem; regions; contour integrals along segments and round contours; Cauchy–Goursat and Cauchy's integral formula; residues and real trigonometric integrals; Taylor and Maclaurin series and convergence tests; the Joukowski map.
 
-**About the wording:** no scan of this paper was available when this bank was written. The questions below are taken from a student's typed summary of the paper, so the wording is close but not exact, and marks are not shown. The figure for question 2c is not reproduced; the answer uses the arrangement drawn in class.
+**About the wording:** no scan of this paper was available when this bank was written. The questions below are taken from a student's typed summary of the paper, so the wording is close but not exact, and marks are not shown. The figure for question 2c is not reproduced; the answer assumes contour $A$ runs anticlockwise round 1, $B$ clockwise round $-1$ and $C$ anticlockwise round $-2$.
 
 ---
 
@@ -65,7 +65,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   </details>
 
-- **(c)** Evaluate $\oint\dfrac{4z^2 + 11z - 3}{z^3 + 2z^2 - z - 2}\,dz$ round the connected contours $A$, $B$, $C$ of the figure. → [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]]
+- **(c)** Evaluate $\oint\dfrac{4z^2 + 11z - 3}{z^3 + 2z^2 - z - 2}\,dz$ round the connected contours $A$, $B$, $C$ of the figure. → [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem]]
 
   <details><summary>Check</summary>
 
@@ -83,7 +83,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   </details>
 
-- **(b)** Evaluate $\oint_{|z| = 2}\left[\dfrac{4}{z - 1} - \dfrac{5}{z + 4}\right]dz$. → [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]]
+- **(b)** Evaluate $\oint_{|z| = 2}\left[\dfrac{4}{z - 1} - \dfrac{5}{z + 4}\right]dz$. → [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem]]
 
   <details><summary>Check</summary>
 
@@ -95,7 +95,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   <details><summary>Check</summary>
 
-  Poles $\pm2$, both inside. Residues $\frac{\sin 2}{4}$ and $\frac{\sin(-2)}{-4} = \frac{\sin 2}{4}$. Integral: $2\pi i \cdot \frac{\sin 2}{2} = \pi i\sin 2 \approx 2.857i$.
+  Poles $\pm2$, both inside. Partial fractions: $\frac{1}{z^2 - 4} = \frac14\left(\frac{1}{z - 2} - \frac{1}{z + 2}\right)$. Cauchy's formula on each piece with $f = \sin z$: $\frac14\left[2\pi i\sin 2 - 2\pi i\sin(-2)\right] = \pi i\sin 2 \approx 2.857i$. (Residues give the same: $\frac{\sin 2}{4}$ at each pole.)
 
   </details>
 
@@ -109,7 +109,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
 ### Question 4: Cauchy's theorems
 
-- **(a)** State the Cauchy–Goursat theorem and Cauchy's integral formula. → [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]]
+- **(a)** State the Cauchy–Goursat theorem and Cauchy's integral formula. → [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem]] and [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|Cauchy's Integral Formula]]
 
   <details><summary>Check</summary>
 
@@ -125,7 +125,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   </details>
 
-- **(c)** Evaluate $\int(4z^2 - 3iz)\,dz$ from $3 + 4i$ to $4 - 3i$ along $|z| = 5$. → [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]]
+- **(c)** Evaluate $\int(4z^2 - 3iz)\,dz$ from $3 + 4i$ to $4 - 3i$ along $|z| = 5$. → [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem]]
 
   <details><summary>Check</summary>
 

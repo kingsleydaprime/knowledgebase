@@ -9,7 +9,7 @@ id: 3b610fb1-a62c-47ce-a082-16e9cdeb8fd7
 ## Before you start
 <!-- bite: a4c4b320-0455-4590-bd6a-931869b76cf8 -->
 
-You should have worked through [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex Numbers]] (polar form and the principal argument) and know the addition formulas for sine and cosine (trigonometry, Graphs and Identities).
+You should have worked through [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex Numbers]] (polar form and the principal argument) and know the addition formulas for sine and cosine, from [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities|Graphs and Identities]].
 
 After this lesson you will be able to:
 

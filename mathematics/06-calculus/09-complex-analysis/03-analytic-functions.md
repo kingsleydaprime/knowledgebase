@@ -71,7 +71,7 @@ If $u$ is harmonic in a simply connected domain, there is a harmonic $v$ with $f
 3. Integrate $\phi'$ to get $\phi$, up to a constant $C$.
 4. Optionally, write $f = u + iv$ in terms of $z$ (set $y = 0$ to guess it: $f(x) = u(x, 0) + iv(x, 0)$, then replace $x$ by $z$).
 
-## Worked example 2: a harmonic conjugate (class example)
+## Worked example 2: a harmonic conjugate
 <!-- bite: 96121dcc-1af6-4b25-9d55-11f17e4ae42e -->
 
 **What we know:** $u = x^2 - y^2 + 2x$.

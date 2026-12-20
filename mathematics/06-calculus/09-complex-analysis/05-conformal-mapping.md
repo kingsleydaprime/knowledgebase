@@ -104,7 +104,7 @@ $A = 3 + 4/3 = 13/3$ and $B = 3 - 4/3 = 5/3$, so the ellipse $\dfrac{u^2}{(13/3)
 1. **Calling a map conformal at a critical point.** Check $f'(z_0) \ne 0$ first.
 2. **Forgetting $1/e^{i\theta} = e^{-i\theta}$.** This is what makes the $\sin\theta$ terms subtract.
 3. **Giving the ellipse without its axes.** State both semi-axes and, if asked, the direction.
-4. **Taking $|r - a^2/r|$ without the modulus.** A semi-axis is positive; the sign only tells you the direction of travel.
+4. **Dropping the modulus in $B = |r - a^2/r|$.** A semi-axis is positive; the sign only tells you the direction of travel.
 
 ## Check your understanding
 <!-- bite: ac6437cc-5163-49c8-be00-9413f6af20bc -->

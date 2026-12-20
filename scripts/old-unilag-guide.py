@@ -191,7 +191,7 @@ COURSES = [
     ("Complex line integrals", ["mathematics/06-calculus/09-complex-analysis/06-complex-integration"]),
     ("Integrating functions of a complex variable", ["mathematics/06-calculus/09-complex-analysis/06-complex-integration"]),
     ("Cauchy's integral theorem", ["mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula"]),
-    ("Cauchy's integral formula", ["mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula"]),
+    ("Cauchy's integral formula", ["mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula"]),
     ("Laurent series", ["mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series"]),
     ("The residue theorem", ["mathematics/06-calculus/09-complex-analysis/09-residue-calculus"]),
   ]),

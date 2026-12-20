@@ -54,7 +54,7 @@ Shapes keep their form: lines go to lines, circles to circles, and angles are ke
 In polar form $z = re^{i\theta}$ gives $w = r^2e^{2i\theta}$: moduli are **squared** and arguments **doubled**.
 
 - The quarter-plane $0 \le \theta \le \pi/2$ opens out to the upper half-plane $0 \le \arg w \le \pi$.
-- The upper half-plane covers the whole $w$-plane; $z$ and $-z$ land on the same $w$.
+- The upper half-plane $\operatorname{Im} z > 0$ already covers the whole $w$-plane except the ray $w \ge 0$; the lower half adds nothing new, since $z$ and $-z$ land on the same $w$.
 
 **In Cartesian form,** $u = x^2 - y^2$ and $v = 2xy$:
 

@@ -31,7 +31,7 @@ Because the input and output are both planes, you cannot draw the graph of $f$ a
 ## Think of it like this
 <!-- bite: 88fc1d6c-f876-4838-9366-8d7ffbebf1d3 -->
 
-Think of a sheet of rubber with a grid drawn on it. A complex function lifts every point of the sheet and puts it down somewhere else on a second sheet, stretching and turning the grid. The functions this course studies do this smoothly, without tearing.
+Think of a sheet of rubber with a grid drawn on it. A complex function lifts every point of the sheet and puts it down somewhere else on a second sheet, stretching and turning the grid. A well-behaved function does this smoothly, without tearing.
 
 Where it stops matching: a real sheet cannot be laid down twice over itself, but $z^2$ covers the $w$-plane twice, since $z$ and $-z$ land on the same point.
 
@@ -92,8 +92,8 @@ $f$ is **continuous** at $z_0$ if $f(z_0)$ is defined and $\lim_{z\to z_0}f(z) =
 Define $e^z = e^{x + iy} = e^x(\cos y + i\sin y)$. This agrees with $e^x$ for real $z$ and with Euler's formula for imaginary $z$.
 
 - $|e^z| = e^x$ and $\arg e^z = y$, so $e^z$ is **never 0**.
-- $e^{z_1}e^{z_2} = e^{z_1 + z_2}$, and $(e^z)' = e^z$.
-- **Period $2\pi i$:** $e^{z + 2\pi i} = e^z$. Every value is taken once in the strip $-\pi < y \le \pi$, the **fundamental region**.
+- $e^{z_1}e^{z_2} = e^{z_1 + z_2}$, and $(e^z)' = e^z$ (the complex derivative comes in the next lesson).
+- **Period $2\pi i$:** $e^{z + 2\pi i} = e^z$. Every value except 0 is taken exactly once in the strip $-\pi < y \le \pi$, the **fundamental region**.
 
 **Example:** $e^{1 + i\pi/2} = e(\cos\frac\pi2 + i\sin\frac\pi2) = ei$.
 

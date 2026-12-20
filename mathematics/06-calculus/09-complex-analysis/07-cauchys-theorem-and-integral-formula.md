@@ -2,7 +2,7 @@
 id: 962bd5fd-15d4-487b-bf4b-201710846016
 ---
 
-# Cauchy's Theorem and Integral Formula
+# Cauchy's Theorem
 
 **If $f$ is analytic on and inside a simple closed contour, $\oint f\,dz = 0$ (the Cauchy–Goursat theorem); so a contour can be shrunk or stretched without changing the integral as long as it crosses no singular point, integrals of analytic functions depend only on their endpoints, and closed integrals of rational functions reduce to $2\pi i$ times the partial-fraction coefficients of the enclosed poles.**
 
@@ -18,8 +18,6 @@ After this lesson you will be able to:
 3. evaluate $\oint$ of a rational function by partial fractions, with contours in either direction;
 4. use antiderivatives for analytic integrands;
 5. decide which poles a contour encloses.
-
-The second half of the topic, Cauchy's integral formula, is in the optional part 07a, Cauchy's Integral Formula, which follows this lesson.
 
 ## What Cauchy's theorem is
 <!-- bite: fc925c6e-45d8-4c36-bd22-607144258ea5 -->
@@ -61,7 +59,7 @@ So **a contour can be shrunk or stretched without changing the integral, as long
 
 In practice: draw a small circle round each singular point inside $C$; the integral round $C$ is the sum of the integrals round the small circles.
 
-## Worked example 1: round a square (class examples)
+## Worked example 1: round a square
 <!-- bite: dbb34c5f-ce03-4cb4-961b-03747da4d40e -->
 
 **$C$ is the square of side 4 centred at the origin, anticlockwise.**
@@ -73,7 +71,7 @@ In practice: draw a small circle round each singular point inside $C$; the integ
 ## Worked example 2: several contours (2025/26 Q2c)
 <!-- bite: 6177ea56-7119-4d5e-af25-e5a74afb31d9 -->
 
-**What we know:** $f(z) = \dfrac{4z^2 + 11z - 3}{z^3 + 2z^2 - z - 2}$, integrated round three contours: $A$ round $z = 1$ (anticlockwise), $B$ round $z = -1$ (clockwise), $C$ round $z = -2$ (anticlockwise), as in the class figure.
+**What we know:** $f(z) = \dfrac{4z^2 + 11z - 3}{z^3 + 2z^2 - z - 2}$, integrated round three contours: $A$ round $z = 1$ (anticlockwise), $B$ round $z = -1$ (clockwise), $C$ round $z = -2$ (anticlockwise).
 
 1. **Factorise:** $z^3 + 2z^2 - z - 2 = z^2(z + 2) - (z + 2) = (z - 1)(z + 1)(z + 2)$.
 2. **Partial fractions:** $f = \dfrac{2}{z - 1} + \dfrac{5}{z + 1} - \dfrac{3}{z + 2}$ (cover-up: at $z = 1$, $\frac{4 + 11 - 3}{2 \cdot 3} = 2$; at $z = -1$, $\frac{4 - 11 - 3}{(-2)(1)} = 5$; at $z = -2$, $\frac{16 - 22 - 3}{(-3)(-1)} = -3$).
@@ -81,7 +79,7 @@ In practice: draw a small circle round each singular point inside $C$; the integ
 4. **$A$:** $2 \cdot 2\pi i = 4\pi i$. **$B$ (clockwise):** $-5 \cdot 2\pi i = -10\pi i$. **$C$:** $-3 \cdot 2\pi i = -6\pi i$.
 5. **Total:** $4\pi i - 10\pi i - 6\pi i = -12\pi i$.
 
-If your paper's figure encloses different poles, apply the same rule to the poles it encloses.
+If the contours enclose different poles, apply the same rule to the poles they enclose.
 
 ## Seeing the contours
 <!-- bite: 647f5787-fa67-49f7-94d5-ed89398d4359 -->
@@ -104,7 +102,7 @@ If $f$ is analytic in a simply connected domain $D$, then $\int_{z_1}^{z_2}f\,dz
 
 **Why:** two paths from $z_1$ to $z_2$ form a closed contour, whose integral is 0 by Cauchy–Goursat.
 
-**Class example:** $\int_{1+i}^{3+4i}z^2\,dz = \left[\tfrac{z^3}3\right]_{1+i}^{3+4i}$. Since $(3 + 4i)^3 = -117 + 44i$ and $(1 + i)^3 = -2 + 2i$, the result is $\frac{-115 + 42i}{3} = -\frac{115}3 + 14i$.
+**Example:** $\int_{1+i}^{3+4i}z^2\,dz = \left[\tfrac{z^3}3\right]_{1+i}^{3+4i}$. Since $(3 + 4i)^3 = -117 + 44i$ and $(1 + i)^3 = -2 + 2i$, the result is $\frac{-115 + 42i}{3} = -\frac{115}3 + 14i$.
 
 ## Worked example 4: along a circle (2025/26 Q4c)
 <!-- bite: 93918537-fd99-47d8-9621-51d6d406c1fa -->
@@ -180,7 +178,7 @@ All three poles are inside $|z| = 3$. By the partial fractions above, the integr
 ## Before moving on
 <!-- bite: ac98181d-cb51-457f-9125-e30b221236a6 -->
 
-You can decide when closed integrals vanish and evaluate them with partial fractions. **Next:** [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|07a — Cauchy's Integral Formula]].
+You can decide when closed integrals vanish and evaluate them with partial fractions. **Next:** [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|Cauchy's Integral Formula]], what a closed integral gives when the pole is multiplied by an analytic function.
 
 ## Related
 <!-- bite: 9ef60c6b-2343-47fa-b729-1d7ad885a20b -->
@@ -191,4 +189,4 @@ You can decide when closed integrals vanish and evaluate them with partial fract
 ## About this lesson
 <!-- bite: acdaff98-7b45-4d10-a47b-a6ff35e44a81 -->
 
-**Level:** Intermediate. **Covers:** the Cauchy–Goursat theorem with Cauchy's proof, deforming contours, the extended theorem, closed integrals by partial fractions with contours in either direction, and antiderivatives and path independence. **Sources:** the SSG 433 class notes (sections 11 and 12) and the 2025/26 paper. Every integral is integrated numerically round its contour, and the picture drawn, by `scripts/diagrams/complex_ssg433.py`. Cauchy's integral formula is in the optional part 07a.
+**Level:** Intermediate. **Covers:** the Cauchy–Goursat theorem with Cauchy's proof, deforming contours, the extended theorem, closed integrals by partial fractions with contours in either direction, and antiderivatives and path independence. **Sources:** the SSG 433 class notes (sections 11 and 12) and the 2025/26 paper. Every integral is integrated numerically round its contour, and the picture drawn, by `scripts/diagrams/complex_ssg433.py`. Cauchy's integral formula follows in lesson 07a.

@@ -52,7 +52,7 @@ Where it stops matching: for a real wind the total usually depends on the route,
 - **Upper semicircle $|z| = \rho$:** $z = \rho e^{i\theta}$, $0 \le \theta \le \pi$.
 - **Horizontal or vertical sides:** use $x$ or $y$ itself: $z = x + ic$ with $dz = dx$, or $z = c + iy$ with $dz = i\,dy$.
 
-**Class example:** from $A(3, 1)$ to $B(5, 7)$ the line is $y = 3x - 8$, so $z = t + i(3t - 8)$, $3 \le t \le 5$. The reverse direction is $z = (5 - T) + i(7 - 3T)$, $0 \le T \le 2$.
+**Example:** from $A(3, 1)$ to $B(5, 7)$ the line is $y = 3x - 8$, so $z = t + i(3t - 8)$, $3 \le t \le 5$. The reverse direction is $z = (5 - T) + i(7 - 3T)$, $0 \le T \le 2$.
 
 ## Worked example 1: round a triangle two ways (2025/26 Q2b)
 <!-- bite: 8cb95dcc-3993-46ba-82b3-a8b9497286b1 -->
@@ -101,7 +101,7 @@ If $|f(z)| \le M$ at every point of $C$ and $C$ has length $L$, then $\left|\int
 
 It follows from $\left|\int f\,dz\right| \le \int|f|\,|dz|$: the size of a sum is at most the sum of the sizes.
 
-**Class example:** bound $\int_C\frac{dz}{z^2 + 1}$ on the upper semicircle $|z| = 2$.
+**Example:** bound $\int_C\frac{dz}{z^2 + 1}$ on the upper semicircle $|z| = 2$.
 
 1. **$M$:** by the triangle inequality, $|z^2 + 1| \ge |z|^2 - 1 = 3$ on $C$, so $\left|\frac1{z^2 + 1}\right| \le \frac13$.
 2. **$L$:** half of a circle of radius 2: $L = 2\pi$.
@@ -172,7 +172,7 @@ $z = e^{i\theta}$, $0 \le \theta \le \pi$, $dz = ie^{i\theta}\,d\theta$, so $\in
 ## Before moving on
 <!-- bite: 2758e387-8177-4159-9013-0dc2b7ae396c -->
 
-You can parametrise contours, evaluate complex integrals and bound them. **Next:** [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem and Integral Formula]], which makes most of these integrals quick.
+You can parametrise contours, evaluate complex integrals and bound them. **Next:** [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem]], which makes most of these integrals quick.
 
 ## Related
 <!-- bite: 584f5d71-bbb3-4b39-808a-571c8090f06d -->
