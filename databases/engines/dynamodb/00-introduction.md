@@ -20,7 +20,7 @@ You do not need an AWS account for any lesson in this subject.
 By the end of this lesson you can:
 
 1. say what DynamoDB is for, in your own words;
-2. name the route through lessons 01 to 10;
+2. name the route through lessons 01 to 17;
 3. say what you will have built by the end of the subject;
 4. know what to have ready before lesson 01.
 
@@ -47,9 +47,9 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 
 1. **You talk to a service, not a server you run.** Amazon runs DynamoDB and you send it requests; on your laptop a local stand-in plays its part (lesson 01).
 2. **Every item is found by its keys.** The partition key, and the optional sort key, are the fast way in; there is no other quick route (lesson 02).
-3. **The table is designed from the questions.** You list every question Mama Put must answer first, then shape the keys so each one is a key lookup, because reading the whole table is slow and costly (lessons 02 and 03).
-4. **Other questions need extra indexes.** A secondary index is a second copy of the data, keyed a different way, for a question the main keys cannot answer (lesson 04).
-5. **You pay for every read and write.** Capacity, set in advance or charged as you go, decides both the bill and when requests get slowed down (lessons 06 and 09).
+3. **The table is designed from the questions.** You list every question Mama Put must answer first, then shape the keys so each one is a key lookup, because reading the whole table is slow and costly (lessons 02 and 04).
+4. **Other questions need extra indexes.** A secondary index is a second copy of the data, keyed a different way, for a question the main keys cannot answer (lesson 06).
+5. **You pay for every read and write.** Capacity, set in advance or charged as you go, decides both the bill and when requests get slowed down (lessons 10 and 14).
 
 ## What you'll learn in this subject
 <!-- bite: ae6e2c90-c6ed-48d9-8992-c38605d6529a -->
@@ -105,7 +105,7 @@ Try each one before you open the answer.
 
 DynamoDB is the managed key-value and document engine this subject uses to build Mama Put's data layer as one designed table, from a first local connection through modelling, querying, extra indexes, guarded writes, capacity, copies, recovery and operating it, to use from a backend.
 
-Done when: you can summarise in your own words what DynamoDB is for, name the route from lesson 01 to lesson 10, and say what you will have built.
+Done when: you can summarise in your own words what DynamoDB is for, name the route from lesson 01 to lesson 16, and say what you will have built.
 
 **Next:** [[databases/engines/dynamodb/01-installing-dynamodb-local-and-connecting|01 — Installing DynamoDB Local and Connecting]], where you run the local stand-in for the first time.
 

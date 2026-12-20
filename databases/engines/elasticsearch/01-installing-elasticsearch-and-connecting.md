@@ -39,7 +39,7 @@ This subject teaches the ideas of the [[databases/index|databases subject]] from
 
 Think of the inverted index as the index at the back of a cookery book. The book's pages are the dishes in order, but at the back every interesting word has its own entry — "rice" sends you to pages 1 and 5, "spicy" to page 4 — so you never read the whole book to answer a word question. Elasticsearch builds that back-of-book index for every word in every document, and ranks the hits instead of merely listing them.
 
-**Where the picture stops working.** A printed book index is finished when the book is printed. A search index is live machinery: new documents are invisible until a refresh (lesson 05), old versions hide inside immutable segments until merges discard them (lesson 06), and the index is split into shard copies across nodes (lesson 07). The catalogue picture gets you the vocabulary; the worked examples price where it bends.
+**Where the picture stops working.** A printed book index is finished when the book is printed. A search index is live machinery: new documents are invisible until a refresh (lesson 08), old versions hide inside immutable segments until merges discard them (lesson 10), and the index is split into shard copies across nodes (lesson 11). The catalogue picture gets you the vocabulary; the worked examples price where it bends.
 
 ## 1. Why this lesson exists
 <!-- bite: ebc924e5-0b70-42c0-9a00-ce78c7c554df -->
@@ -49,7 +49,7 @@ Every later lesson in this subject sends REST requests to a real server. If the 
 ## Terms used in this lesson
 <!-- bite: f909093c-791e-434a-97d9-a79801c8a00d -->
 
-1. **Node**: This is one running Elasticsearch server process. Everything in lessons 01 to 06 runs on one node; lesson 07 adds more.
+1. **Node**: This is one running Elasticsearch server process. Everything in lessons 01 to 10 runs on one node; lesson 11 adds more.
 2. **Cluster**: This is the set of nodes that act as one system and answer as one API. A one-node cluster is still a cluster, with cluster health to read.
 3. **Index**: This is a collection of JSON documents built for searching, roughly a search-optimised table. Lesson 02 defines it fully.
 4. **Document**: This is one JSON object stored in an index, such as one dish with name, price and tags fields.
@@ -71,7 +71,7 @@ docker run --name mama-put-es -d \
   docker.elastic.co/elasticsearch/elasticsearch:8
 ```
 
-Read it piece by piece. `-p 19200:9200` publishes the container's REST port $9200$ as host port $19200$, so a busy $9200$ on your machine never blocks the lesson server. The volume keeps the data directory outside the container. `discovery.type=single-node` tells the node it is the whole cluster, so it never waits for peers that do not exist. `xpack.security.enabled=false` turns the 8 line's default-on security off for this laptop container only, because a passwordless, certificate-free local node is the teaching shape. **Never carry that spelling to production:** a real cluster keeps security on, uses authenticated users or API keys over TLS (transport layer security), and lesson 09 returns to what that costs. The heap spelling sets start and maximum heap equal at $512m$, the small laptop size named in this subject; a busier machine raises both together, and nobody in this subject sizes production heaps from a lesson.
+Read it piece by piece. `-p 19200:9200` publishes the container's REST port $9200$ as host port $19200$, so a busy $9200$ on your machine never blocks the lesson server. The volume keeps the data directory outside the container. `discovery.type=single-node` tells the node it is the whole cluster, so it never waits for peers that do not exist. `xpack.security.enabled=false` turns the 8 line's default-on security off for this laptop container only, because a passwordless, certificate-free local node is the teaching shape. **Never carry that spelling to production:** a real cluster keeps security on, uses authenticated users or API keys over TLS (transport layer security), and lesson 13 returns to what that costs. The heap spelling sets start and maximum heap equal at $512m$, the small laptop size named in this subject; a busier machine raises both together, and nobody in this subject sizes production heaps from a lesson.
 
 On Linux hosts the container can also refuse to start over the host's virtual memory map count. The vault's DevOps reference names the host fix, `sudo sysctl -w vm.max_map_count=262144`, written here as a named trap, not a run performed for this subject.
 
@@ -97,7 +97,7 @@ Four checks cover most of this subject:
 - `GET /` reports cluster name and server version: who answered, in numbers;
 - `GET /_cluster/health` reports status colour, node counts and shard counts: how the cluster is doing;
 - `PUT /dishes/_doc/1` indexes one document under a known id, answering `result` and `_version`;
-- `GET /dishes/_doc/1` reads one document back by id (a real-time read; search visibility is lesson 05's near-real-time story).
+- `GET /dishes/_doc/1` reads one document back by id (a real-time read; search visibility is lesson 08's near-real-time story).
 
 To stop the server without deleting anything: `docker stop mama-put-es`. To start it again: `docker start mama-put-es`. To remove it entirely, volume included only when you mean it: `docker rm mama-put-es`, then `docker volume rm mama-put-es-data`.
 
@@ -113,7 +113,7 @@ To stop the server without deleting anything: `docker stop mama-put-es`. To star
 ## Worked example 1 continued: the fresh single-node health shape
 <!-- bite: ac744f3a-13a3-4bcf-b395-453a870ac407 -->
 
-**Put in the values:** nodes answer $\mathbf{1}$ and data nodes answer $\mathbf{1}$ in the model. Status reads green while the user's shards are all assigned, yellow the moment a replica is requested on this one node with nowhere to go (lesson 07 prices that), and red if a primary shard is lost. A live run may also count system-index shards in its totals; count the fields this subject created and do not panic at the difference, because the model here deliberately counts only the lesson's own shards.
+**Put in the values:** nodes answer $\mathbf{1}$ and data nodes answer $\mathbf{1}$ in the model. Status reads green while the user's shards are all assigned, yellow the moment a replica is requested on this one node with nowhere to go (lesson 11 prices that), and red if a primary shard is lost. A live run may also count system-index shards in its totals; count the fields this subject created and do not panic at the difference, because the model here deliberately counts only the lesson's own shards.
 
 ![Fresh single-node health as modelled fields: one node, one data node, green only with zero replicas requested.](images/es-01-health-shape.svg)
 
@@ -136,7 +136,7 @@ To stop the server without deleting anything: `docker stop mama-put-es`. To star
 ## Worked example 3: index a first dish, then read it back
 <!-- bite: d264890e-e52e-4fa6-9c0d-e024d811086e -->
 
-**Formula.** One document under a known id costs one PUT and answers one modelled reply shape: index name, document id, `result` created, and `_version` $1$ for a first write. Reading back by id is real-time; finding it by search waits for refresh (lesson 05).
+**Formula.** One document under a known id costs one PUT and answers one modelled reply shape: index name, document id, `result` created, and `_version` $1$ for a first write. Reading back by id is real-time; finding it by search waits for refresh (lesson 08).
 
 **Knowns:** dish $1$, Jollof rice at $1500$ naira, with the six document fields lesson 02 declares.
 
@@ -145,7 +145,7 @@ To stop the server without deleting anything: `docker stop mama-put-es`. To star
 ## Worked example 3 continued: index a first dish, then read it back
 <!-- bite: 106b6046-856e-40ff-9604-cb4c3546a4f3 -->
 
-**Put in the values:** the written request is `PUT http://localhost:19200/dishes/_doc/1` with a JSON body naming `name`, `description`, `tags`, `category`, `price` and `available` — $\mathbf{6}$ fields, counted one by one. The modelled reply names `_index` dishes, `_id` $1$, `result` created and `_version` $\mathbf{1}$. A following `GET /dishes/_doc/1` reads the document back at once, while a search for rice may still miss until the next refresh; that split is lesson 05's whole first example, taught there with numbers.
+**Put in the values:** the written request is `PUT http://localhost:19200/dishes/_doc/1` with a JSON body naming `name`, `description`, `tags`, `category`, `price` and `available` — $\mathbf{6}$ fields, counted one by one. The modelled reply names `_index` dishes, `_id` $1$, `result` created and `_version` $\mathbf{1}$. A following `GET /dishes/_doc/1` reads the document back at once, while a search for rice may still miss until the next refresh; that split is lesson 08's whole first example, taught there with numbers.
 
 ![The first dish document replies with modelled fields: index dishes, id 1, created at version 1.](images/es-01-first-dish.svg)
 
@@ -168,20 +168,20 @@ To stop the server without deleting anything: `docker stop mama-put-es`. To star
 ## Common pitfalls
 <!-- bite: 9cf427e9-524e-476a-ada1-1b7a0782fe03 -->
 
-1. **Carrying the security-off spelling to production.** `xpack.security.enabled=false` exists so a laptop container answers anonymous requests while you learn. On any shared network it is an open door with your data behind it; production keeps security on (lesson 09).
+1. **Carrying the security-off spelling to production.** `xpack.security.enabled=false` exists so a laptop container answers anonymous requests while you learn. On any shared network it is an open door with your data behind it; production keeps security on (lesson 13).
 2. **Forgetting single-node discovery.** Without `discovery.type=single-node`, a lone node waits for master-eligible peers and the health probe stalls or reddens for a reason that is configuration, not data.
 3. **Trusting the image tag instead of the version answer.** Only `GET /` tells you who replied. A `7.` answer under an `8` pin means a different server answered.
 4. **Publishing on a busy host port.** If $9200$ is taken, the container fails for a host reason. The lesson publishes $19200$ so the door is free.
 5. **Deleting the container and blaming the lesson for lost data.** Without the volume at `/usr/share/elasticsearch/data`, documents live and die with the container. The lesson command mounts it on purpose.
-6. **Expecting search to see a just-indexed document instantly.** Read-back by id is real-time; search waits for refresh. Lesson 05 makes the miss visible with numbers.
+6. **Expecting search to see a just-indexed document instantly.** Read-back by id is real-time; search waits for refresh. Lesson 08 makes the miss visible with numbers.
 
 ## Limits: where this setup bends
 <!-- bite: f3027e08-5e65-4ec7-9f77-6c9b169bd484 -->
 
 - **Nothing here was run.** No Elasticsearch image existed locally at writing time, so every REST shape, reply field and heap spelling is WRITTEN-NOT-RUN and modelled in Python. Your first live run confirms or corrects each shape; the queued checks in the build list name them one by one.
 - **The pin floats.** `elasticsearch:8` is the whole 8 line, not a patch version. A live run records the exact `version.number` it answered and this subject's shapes are re-checked against it.
-- **A laptop container is not a production setup.** No TLS (transport layer security), no authenticated users, no snapshot repository, no replicas worth the name. Lessons 07 to 09 name what production adds.
-- **Heap sizing is named, not taught.** Start equals maximum at $512m$ is the laptop shape. Production heap sizing against machine memory is an operational discipline this subject points at (lesson 09) and does not pretend to settle.
+- **A laptop container is not a production setup.** No TLS (transport layer security), no authenticated users, no snapshot repository, no replicas worth the name. Lessons 11 to 14 name what production adds.
+- **Heap sizing is named, not taught.** Start equals maximum at $512m$ is the laptop shape. Production heap sizing against machine memory is an operational discipline this subject points at (lesson 13) and does not pretend to settle.
 
 ## Check your understanding
 <!-- bite: 03fee6ef-9097-4cc3-a7f7-5a702f12c69c -->
@@ -224,7 +224,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Yellow means copies unassigned, not data lost: the primary serves reads while its replica waits for a second node. The lesson mapping asks for $0$ replicas on the laptop so health can read green; lesson 07 prices real replicas.
+   Yellow means copies unassigned, not data lost: the primary serves reads while its replica waits for a second node. The lesson mapping asks for $0$ replicas on the laptop so health can read green; lesson 11 prices real replicas.
    </details>
 
 4. <!-- q: mcq id="74f3495b" -->
@@ -313,7 +313,7 @@ You are ready for the next note when you can, without looking:
 
 **Previous:** none in this subject; this lesson opens it. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 
-**Next:** [[databases/engines/elasticsearch/02-modelling-the-data|02 — Modelling the Data]]. The empty index gets its mapping: fields declared before any document, text against keyword, and the dishes index beside PostgreSQL.
+**Next:** [[databases/engines/elasticsearch/02-modelling-the-data-1|02 — Modelling the Data 1: Mappings, Text and Keyword]]. The empty index gets its mapping: fields declared before any document, text against keyword, and the dishes index beside PostgreSQL.
 
 ## Related
 <!-- bite: ddb2c983-0c97-453b-ba47-ed3da1ff20fe -->

@@ -194,7 +194,7 @@ The modelled answer is **1 item**, Jollof rice at $1500$, returned by exact key.
 
 1. **Forgetting the endpoint flag once.** One `create-table` without `--endpoint-url http://localhost:8000` goes to real AWS. Repeat the flag on every command until a missing flag feels like a typo, and keep dummy credentials so even that mistake cannot sign a real request.
 2. **Running `aws configure` for a local lesson.** It stores real credentials where a forgotten flag can reach them. Session-only dummy values are the whole defence.
-3. **Treating Local as the service.** No Global Tables, different streams, different limits. Every lesson flags the gap where it matters; lesson 07 is built on it.
+3. **Treating Local as the service.** No Global Tables, different streams, different limits. Every lesson flags the gap where it matters; lesson 12 is built on it.
 4. **Quoting a version nobody ran.** This subject claims no Local version number, because none was run. Record your own first live digest instead of borrowing one.
 5. **Losing teaching data without noticing.** `-inMemory` forgets everything on restart. That is correct for drills and wrong for a table you spent an hour seeding; lesson 02 says when to drop the flag.
 6. **Proving the wrong server answered.** A leftover container or another service on port $8000$ answers first. The modelled fresh count of $0$ tables is your tripwire.
@@ -204,7 +204,7 @@ The modelled answer is **1 item**, Jollof rice at $1500$, returned by exact key.
 
 - **No live run stands behind these pages.** Commands are written against the documented API shapes, counts are asserted in Python, and the first live run is queued in the subject's live-check list. Exact JSON wrapping on your Local build is yours to confirm with `list-tables`.
 - **Local is not the service.** Features, limits, capacity behaviour and stream semantics differ. Production shapes are taught as the target and labelled service-side wherever Local cannot show them.
-- **Dummy credentials protect only this endpoint.** They are not a security practice for real AWS work, where credentials come from instance roles and short-lived tokens, a topic for later operating work in lesson 09.
+- **Dummy credentials protect only this endpoint.** They are not a security practice for real AWS work, where credentials come from instance roles and short-lived tokens, a topic for later operating work in lesson 14.
 - **One stand-in owns port $8000$ at a time.** A second container needs a second published host port and a matching endpoint URL, or it will answer questions meant for the first.
 
 ## Check your understanding
@@ -337,7 +337,7 @@ You are ready for the next note when you can, without looking:
 
 **Previous:** none; this lesson opens the subject. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 
-**Next:** [[databases/engines/dynamodb/02-modelling-the-data|02 — Modelling the Data]]. The empty stand-in gets its real key design: one table, partition and sort keys, and the Mama Put items placed by access pattern.
+**Next:** [[databases/engines/dynamodb/02-modelling-the-data-1|02 — Modelling the Data 1: One Table from Four Questions]]. The empty stand-in gets its real key design: one table, partition and sort keys, and the Mama Put items placed by access pattern.
 
 ## Related
 <!-- bite: 8cce66f9-6f97-495c-96e4-52fc39d4182d -->

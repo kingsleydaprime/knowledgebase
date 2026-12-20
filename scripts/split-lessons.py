@@ -301,8 +301,9 @@ def main(plan_path, write):
             out = (opn or '') + f"{subj}/{e['slug']}" + (idx or '') + (ext or '') + (anchor or '')
             if label:
                 lab = label[1:]
-                if re.match(r'^\d{2,3} — ', lab) and opn:
-                    lab = f"{e['num']:02d} — {e['title']}"
+                pm = re.match(r'^((?:[A-Z][\w.]* )?)\d{2,3} — ', lab)
+                if pm and opn:  # "07 — Title" or "Redis 07 — Title"
+                    lab = f"{pm.group(1)}{e['num']:02d} — {e['title']}"
                 elif re.match(r'^\d{2,3}$', lab) and opn:
                     lab = f"{e['num']:02d}"
                 out += '|' + lab

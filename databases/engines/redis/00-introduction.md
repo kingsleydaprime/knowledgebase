@@ -20,7 +20,7 @@ You do not need a programming language for lesson 01.
 By the end of this lesson you can:
 
 1. say what Redis is for, in your own words;
-2. name the route through lessons 01 to 10;
+2. name the route through lessons 01 to 19;
 3. say what you will have built by the end of the subject;
 4. know what to have ready before lesson 01.
 
@@ -45,11 +45,11 @@ Picture the whiteboard on the wall of the Mama Put kitchen, right beside the ord
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Everything lives in memory.** That is why it is so fast, and why it usually sits beside a main database as a cache rather than replacing it (lessons 06 and 10).
+1. **Everything lives in memory.** That is why it is so fast, and why it usually sits beside a main database as a cache rather than replacing it (lessons 10 and 18).
 2. **Every value sits under a key, and values have shapes.** A key can hold plain text, a list, a set, a ranking, a small record or a stream of events (lesson 02).
-3. **You find things by key name, not by searching.** There are no queries across the data, so choosing good key names is most of the design (lesson 04).
-4. **Commands run one at a time.** Redis finishes each command before starting the next, so a counter never loses a count when many people update it at once (lesson 05).
-5. **Saving to disk is a choice you make.** It can take snapshots, keep a record of every write, or neither, and a cache can afford to lose its data while a queue cannot (lessons 06 and 08).
+3. **You find things by key name, not by searching.** There are no queries across the data, so choosing good key names is most of the design (lesson 06).
+4. **Commands run one at a time.** Redis finishes each command before starting the next, so a counter never loses a count when many people update it at once (lesson 08).
+5. **Saving to disk is a choice you make.** It can take snapshots, keep a record of every write, or neither, and a cache can afford to lose its data while a queue cannot (lessons 10 and 14).
 
 ## What you'll learn in this subject
 <!-- bite: 7f809e43-a977-4e5c-b726-afd52de42758 -->
@@ -105,7 +105,7 @@ Try each one before you open the answer.
 
 Redis is the in-memory helper this subject builds beside Mama Put's PostgreSQL order book, from a first connection through modelling, querying, findability, grouped commands, saving, copies, recovery and operating it, to use from a backend.
 
-Done when: you can summarise in your own words what Redis is for, name the route from lesson 01 to lesson 10, and say what you will have built.
+Done when: you can summarise in your own words what Redis is for, name the route from lesson 01 to lesson 18, and say what you will have built.
 
 **Next:** [[databases/engines/redis/01-installing-redis-and-connecting|01 — Installing Redis and Connecting]], where you start it on your laptop for the first time.
 

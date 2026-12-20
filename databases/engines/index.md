@@ -8,7 +8,7 @@ subject_group: true
 
 **A database engine is one real database product, like PostgreSQL or MongoDB, and this folder gives each one its own subject.** The [[databases/index|databases subject]] teaches the ideas true of every database. Each subject here teaches the same ideas the way one engine does them, and builds the same project, the data layer for Mama Put, so you can compare engines the way [[backend/frameworks/index|the backend frameworks]] compare.
 
-All nine are written (10 lessons each): PostgreSQL, MySQL, SQLite, MongoDB, Cassandra, Redis, DynamoDB, Neo4j and Elasticsearch.
+All nine are written: PostgreSQL, MySQL, SQLite, MongoDB, Cassandra, Redis, DynamoDB, Neo4j and Elasticsearch. Each covers the same 10 topics. In Redis, DynamoDB, Elasticsearch, MongoDB and MySQL the longer topics come in two parts, so the same topic can have a different lesson number from one engine to the next.
 
 ## The engines
 

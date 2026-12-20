@@ -300,7 +300,7 @@ You are ready for the next note when you can, without looking:
 
 **Previous:** [[databases/engines/mysql/08-backups-and-recovery|08 — Backups and Recovery]].
 
-**Next:** [[databases/engines/mysql/10-from-a-backend|10 — From a Backend]]. Pools, parameters and migrations that respect implicit commits: spending every budget from application code.
+**Next:** [[databases/engines/mysql/10-from-a-backend-1|10 — From a Backend 1: Pools, Parameters and Migrations]]. Pools, parameters and migrations that respect implicit commits: spending every budget from application code.
 
 ## Related
 <!-- bite: fcd33b4b-a6ba-4be2-b0aa-ed8a86744590 -->

@@ -20,7 +20,7 @@ You do not need a programming language for lesson 01.
 By the end of this lesson you can:
 
 1. say what MongoDB is for, in your own words;
-2. name the route through lessons 01 to 10;
+2. name the route through lessons 01 to 12;
 3. say what you will have built by the end of the subject;
 4. know what to have ready before lesson 01.
 
@@ -48,8 +48,8 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 1. **A record is a document.** Each one is JSON-like, with fields that can hold lists and other documents, and documents of one kind sit together in a collection (lesson 02).
 2. **Embed what you read together, reference what you share.** An order can carry its items inside it, while the customer stays a separate document the order points to (lesson 02).
 3. **You find documents, then reshape them in stages.** A query picks the documents, and a pipeline of steps filters, groups and sorts them into a report (lesson 03).
-4. **One document is always written whole.** A change to a single document never half-happens; writing across several documents needs a transaction, which costs more (lesson 05).
-5. **Copies stay in step in a replica set.** Several servers hold the same data, one takes the writes, and another takes over if it fails (lesson 07).
+4. **One document is always written whole.** A change to a single document never half-happens; writing across several documents needs a transaction, which costs more (lesson 06).
+5. **Copies stay in step in a replica set.** Several servers hold the same data, one takes the writes, and another takes over if it fails (lesson 08).
 
 ## What you'll learn in this subject
 <!-- bite: d3f52789-e8f9-43d0-a65b-82dbae714550 -->
@@ -105,7 +105,7 @@ Try each one before you open the answer.
 
 MongoDB is the document engine this subject uses to build Mama Put's data layer as documents, from a first connection through modelling, querying, indexes, safe writing, storage, copies, recovery and operating it, to use from a backend.
 
-Done when: you can summarise in your own words what MongoDB is for, name the route from lesson 01 to lesson 10, and say what you will have built.
+Done when: you can summarise in your own words what MongoDB is for, name the route from lesson 01 to lesson 12, and say what you will have built.
 
 **Next:** [[databases/engines/mongodb/01-installing-mongodb-and-connecting|01 — Installing MongoDB and Connecting]], where you start it on your laptop for the first time.
 

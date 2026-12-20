@@ -19,7 +19,7 @@ You do not need a programming language for lesson 01.
 By the end of this lesson you can:
 
 1. say what Elasticsearch is for, in your own words;
-2. name the route through lessons 01 to 10;
+2. name the route through lessons 01 to 16;
 3. say what you will have built by the end of the subject;
 4. know what to have ready before lesson 01.
 
@@ -44,11 +44,11 @@ Picture the index at the back of a fat cookbook. The recipes themselves sit in p
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **It holds a search copy, not the main records.** Mama Put's orders stay in PostgreSQL; Elasticsearch keeps a copy built for searching, and can be rebuilt from it (lessons 02, 08 and 10).
-2. **An inverted index maps words to documents.** Like the index at the back of a book, it lists each word and where it appears, after text is split into words and lowercased so "Jollof Rice" matches "jollof" (lesson 04).
-3. **Results come ranked by relevance.** A text search does not just say yes or no; it puts the best match first (lesson 03).
-4. **New documents show up after a short pause.** A document becomes searchable at the next refresh, usually within a second, which is why it is called near real time (lessons 05 and 06).
-5. **An index is split into shards, each with copies.** Shards spread the data across machines, and copies keep it searchable when one machine fails (lesson 07).
+1. **It holds a search copy, not the main records.** Mama Put's orders stay in PostgreSQL; Elasticsearch keeps a copy built for searching, and can be rebuilt from it (lessons 02, 12 and 15).
+2. **An inverted index maps words to documents.** Like the index at the back of a book, it lists each word and where it appears, after text is split into words and lowercased so "Jollof Rice" matches "jollof" (lesson 06).
+3. **Results come ranked by relevance.** A text search does not just say yes or no; it puts the best match first (lesson 04).
+4. **New documents show up after a short pause.** A document becomes searchable at the next refresh, usually within a second, which is why it is called near real time (lessons 08 and 10).
+5. **An index is split into shards, each with copies.** Shards spread the data across machines, and copies keep it searchable when one machine fails (lesson 11).
 
 ## What you'll learn in this subject
 <!-- bite: f0170616-97e4-4481-8e83-c555b60723d8 -->
@@ -104,7 +104,7 @@ Try each one before you open the answer.
 
 Elasticsearch is the search engine this subject builds as a rebuildable copy beside Mama Put's PostgreSQL records, from a first connection through modelling, querying, the inverted index, guarded updates, storage, copies, recovery and operating it, to keeping the copy in sync from a backend.
 
-Done when: you can summarise in your own words what Elasticsearch is for, name the route from lesson 01 to lesson 10, and say what you will have built.
+Done when: you can summarise in your own words what Elasticsearch is for, name the route from lesson 01 to lesson 15, and say what you will have built.
 
 **Next:** [[databases/engines/elasticsearch/01-installing-elasticsearch-and-connecting|01 — Installing Elasticsearch and Connecting]], where you run a single node on your laptop for the first time.
 
