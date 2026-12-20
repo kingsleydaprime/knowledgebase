@@ -1,296 +1,323 @@
 ---
-id: 8d76bc56-1650-45b3-9235-468b2493c0d0
+id: 8a21710f-0ded-4cd6-9d07-63fd98c81782
 ---
 
-# Modelling 5: Linearisation and System Identification
+# Modelling 5: Translational Mechanical Systems
 
-Linearisation makes a curved plant straight near one operating point, identification measures a model you can't derive, and most results come out in one of two standard forms.
+A mechanical system moving in straight lines is built from masses, springs and dampers, and writing Newton's law at each moving point gives its transfer function.
 
 ## Before you start
-<!-- bite: 1fc7c658-7460-4f05-9ce0-abea541ebbd5 -->
+<!-- bite: 0c06ea5a-e55d-462b-8ba8-7ec852350ed7 -->
 
-You should have read [[control-theory/06-modelling-4|06 — Modelling 4: Rotational Systems, Gears and the DC Motor]] or at least [[control-theory/03-modelling-1|03 — Modelling 1: From Physics to Transfer Functions]], and be able to differentiate a function.
+You should have read [[control-theory/05-modelling-3|05 — Modelling 3: Transfer Functions of Electrical Circuits]], including mesh analysis with Cramer's rule.
 
 After this lesson you will be able to:
 
-1. linearise a nonlinear equation about an operating point;
-2. say when a linearised model stops being valid;
-3. describe three ways to measure a model, and the traps in each;
-4. recognise the standard first- and second-order forms.
+1. write the force law for a mass, a spring and a damper, and its $s$-domain "impedance";
+2. draw a mechanical network and write the equation at each displacement;
+3. find the transfer function of a two-mass system with Cramer's rule;
+4. combine springs in parallel and in series, and use the force-voltage analogy.
 
 ## What this lesson covers
-<!-- bite: 63fbfb3b-f0f0-4d01-8a0b-c50240901c5f -->
+<!-- bite: d6c5efcd-066b-44c9-95d1-7a7ceeb1399c -->
 
-Every modelling lesson so far assumed the plant was linear and that we knew its numbers. Neither is quite true. Real drag isn't a straight line in speed, and some plants are too messy to write down at all. Linearisation and identification are how engineers get a usable transfer function anyway.
+Lesson 20 met the suspension as one mass on a spring and damper. Real machines have several masses joined by springs and dampers: a car body and its wheels, a train of carriages, a building's floors. This lesson gives the method that handles all of them: write Newton's law at every point that can move, transform, and solve, the same way mesh analysis handled loops.
 
 ## Think of it like this
-<!-- bite: 3947b1e9-73bd-4899-95ad-2499d24ea02e -->
+<!-- bite: 13e06b46-2a2a-4fe4-9a0f-5d6d3baa749e -->
 
-The Earth is round, but a map of your street can be flat, because over a short distance the curve doesn't show. Linearising is drawing that flat map around the point where the machine usually runs. And when you can't survey the land at all, you walk it and measure: that's identification.
+Picture two trolleys joined by a spring, the first also tied to a wall by another spring. Push the first: it moves, stretches the spring between them, and that spring tugs the second. Each trolley only "feels" the springs and dampers touching it. Write down what each one feels, and you've described the whole train.
 
-**Where the analogy stops working.** A street map stays useful however long you use it. A linearised model goes wrong as soon as the machine drifts far from its operating point, and an identified model is only as good as the walk you took.
+**Where the analogy stops working.** Trolleys are easy to picture; a model of a building with twenty floors isn't. The method doesn't care: one equation per moving point, however many there are.
 
-## Linearisation
-<!-- bite: f4aeb468-317b-4e3d-a895-32373124a36f -->
+## The three elements
+<!-- bite: 88a66f03-a5c2-40f0-95b2-c1146b7829ce -->
 
-Transfer functions need a linear plant, and real plants aren't linear. Real air drag grows with speed squared: say $F_d = 2.5v^2$, which is 1000 N at 20 m/s.
+| Element | Force law | In $s$ |
+| --- | --- | --- |
+| Mass $M$ | $F = M\ddot{x}$ | $Ms^2$ |
+| Spring $K$ | $F = K(x_1 - x_2)$ | $K$ |
+| Damper $B$ | $F = B(\dot{x}_1 - \dot{x}_2)$ | $Bs$ |
 
-The fix is to look only at small changes around an **operating point**. Near 20 m/s the curve is almost a straight line: its tangent. The slope of the tangent is the derivative, $dF_d/dv = 5v = 100$ N per m/s at 20 m/s. So near 20 m/s the car behaves like a linear plant with $b = 100$.
+A spring pulls in proportion to how much it's stretched, the **difference** of its two ends' positions; a damper (a dashpot: a piston in oil) resists the **difference** of their speeds. If one end is fixed to the ground, that end's position is zero. $K$ is in N/m and $B$ in N·s/m.
 
-![Drag force 2.5 v squared against speed, with its tangent line at 20 metres per second, where drag is 1000 newtons and the slope is 100 newtons per metre per second. The tangent matches the curve closely between about 15 and 25 metres per second.](images/ct-linearise-drag.svg)
+## Springs together
+<!-- bite: fc168b20-216f-44f3-8be5-6ee8257a7bb2 -->
 
-## Linearisation in general
-<!-- bite: edc5d0f2-f43e-4dc4-9394-d9e03bfd0363 -->
+Two springs on the same mass, side by side (in **parallel**), both stretch by $x$: $F = k_1x + k_2x$, so they act like one spring of stiffness $k_1 + k_2$.
 
-The car's tangent line is one case of a general recipe. For $\dot{x} = f(x, u)$, keep the first-order terms of a Taylor series about $(x_0, u_0)$:
+Two springs end to end (in **series**), with the join at position $y$ (the textbook's example 1): $F = k_2(x - y)$ and $0 = k_1y + k_2(y - x)$. Eliminate $y$ and $F = \dfrac{k_1k_2}{k_1 + k_2}x$: softer than either.
 
-$$\delta\dot{x} \approx \left.\frac{\partial f}{\partial x}\right|_0 \delta x + \left.\frac{\partial f}{\partial u}\right|_0 \delta u$$
+So springs combine like conductances, the opposite of resistors. With $k_1 = 300$ and $k_2 = 600$ N/m: parallel 900, series 200.
 
-## Linearisation: the pendulum and the limits
-<!-- bite: fafedccb-5250-4db8-9b8a-bd0ca59ef85b -->
+## The method: one equation per displacement
+<!-- bite: c40bdf93-eda2-4952-b9ae-b94417204f91 -->
 
-The standard textbook example is the pendulum, $\ddot\theta + (g/L)\sin\theta = 0$. Near hanging straight down, $\sin\theta \approx \theta$, giving the linear $\ddot\theta + (g/L)\theta = 0$. It is accurate to about 20°.
+1. Draw the **mechanical network**: a node for each mass's displacement, with each spring and damper as a link between nodes (or to the ground).
+2. At each node, write: **applied force = mass term + every spring and damper force pulling back**, each using the difference between its two ends.
+3. Take the Laplace transform, starting from rest.
+4. Solve the equations for the output, by substitution or Cramer's rule.
 
-Three things to keep in mind:
+In $s$, the equation at a node always has the same shape: **(sum of everything connected to this node) × this displacement − (what's connected to each neighbour) × that displacement = applied force.** Exactly like mesh analysis.
 
-1. **A linearised model is local.** It holds near the operating point and nowhere else. A drone model linearised at hover doesn't describe a fast dive.
-2. **Gain scheduling** is the practical answer: linearise at several points, design a controller for each, and switch between them. → [[control-theory/64-nonlinear-design-1|64 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]
-3. **Some nonlinearities can't be linearised away**: actuator limits, gear play, friction that sticks. Those need the nonlinear methods from lesson 50 on.
+## A two-mass system
+<!-- bite: 18772c00-fd09-4c5f-ad5a-fecf1c00fe7b -->
 
-## System identification
-<!-- bite: 43aee48c-de52-4235-934a-26f970280bc1 -->
+The textbook's example 3: mass $m_1$ tied to the wall by $k_1$; mass $m_2$ tied to the other wall by $k_3$; between them a spring $k_2$ and a damper $b$. The force $f$ pushes $m_1$.
 
-Often you can't derive a model: the plant is too complicated or its numbers are unknown. So you measure one. This is **system identification**.
+At $x_1$: $F = (m_1s^2 + bs + k_1 + k_2)X_1 - (bs + k_2)X_2$
 
-1. **Step test.** Apply a sudden change, record the output, fit a model. A first-order model with a dead time, $G(s) = Ke^{-\theta s}/(\tau s + 1)$, describes a surprising number of industrial processes with three numbers. Lesson 15 shows how to read them off.
-2. **Frequency sweep.** Inject sine waves of many frequencies and measure how much each is amplified and delayed. This gives the Bode plot directly (lesson 26). Most informative, but slow.
-3. **Least-squares fitting.** Apply a rich, random-looking input, then fit a model numerically. This is what identification software does.
+At $x_2$: $0 = -(bs + k_2)X_1 + (m_2s^2 + bs + k_2 + k_3)X_2$
 
-## Identification: the traps
-<!-- bite: b7faf748-93c5-4d8d-a5cd-07ab1062afee -->
+By Cramer's rule:
 
-1. **Excite the frequencies you care about.** A slow ramp tells you nothing about fast behaviour.
-2. **Stay in the linear region.** Push too hard and you hit the actuator's limit, and fit a model of the limit.
-3. **Check on different data** from the data you fitted, the same discipline as [[machine-learning/05-model-evaluation/index|any model fitting]].
-4. **The model only holds over the range you tested.** Beyond it, you're guessing.
+$$\frac{X_1}{F} = \frac{m_2s^2 + bs + k_2 + k_3}{(m_1s^2 + bs + k_1 + k_2)(m_2s^2 + bs + k_2 + k_3) - (bs + k_2)^2}$$
 
-## Standard forms
-<!-- bite: 76a967da-a106-457d-aaf8-05cb74a6e36d -->
+## Seeing the two-mass system
+<!-- bite: d2ac1b2e-8ede-4372-b64c-f0ea1483f2c3 -->
 
-Most plants look like one of two forms, so learn to recognise them on sight.
+![The two-mass system: m1 tied to the left wall by spring k1, m2 tied to the right wall by spring k3, and between them spring k2 beside damper b. Force f pushes m1; x1 and x2 are the two displacements. Below, the two node equations.](images/sweep-two-mass.svg)
 
-**First order:**
+The picture is the textbook's example 3. Each mass has its own displacement, so there are two equations. Look at what touches each mass: $m_1$ touches $k_1$, $k_2$ and $b$, and its equation's diagonal term collects all of them ($m_1s^2 + bs + k_1 + k_2$). $k_2$ and $b$ touch both masses, so they are the only things that appear off the diagonal, as $-(bs + k_2)$.
 
-$$G(s) = \frac{K}{\tau s + 1}$$
+## The two-mass system with numbers
+<!-- bite: 785cab20-9931-485b-b02c-afa15b78d1a2 -->
 
-$K$ is the DC gain and $\tau$ the **time constant**. The car is first order with $K = 0.02$ and $\tau = 20$ s. Heating, simple circuits and motor speed are too.
+Set every value to 1. Then each diagonal term is $a = s^2 + s + 2$ and the shared term is $b = s + 1$, so the denominator is $a^2 - b^2 = (a - b)(a + b)$:
 
-**Second order:**
+$$\frac{X_1}{F} = \frac{s^2 + s + 2}{(s^2 + 1)(s^2 + 2s + 3)}$$
 
-$$G(s) = \frac{K\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
+Predict before reading on: why is there an undamped pair of poles at $\pm j$, when the system has a damper?
 
-$\omega_n$ is the **natural frequency** and $\zeta$ (zeta) the **damping ratio**. Anything with mass and springiness, like the suspension, is second order. These two numbers decide the whole character of the response, which is the next lesson.
+The poles at $\pm j$ are the mode where **both masses move together**, the same distance in the same direction. The spring and damper between them are never stretched, so the damper does nothing, and the masses bounce on the wall springs for ever. The other pair, $s^2 + 2s + 3$, is the mode where they move in opposite directions, which does work the damper, so it decays. A damper only damps the motions that move its two ends relative to each other.
 
-## Seeing first order
-<!-- bite: 08a3330c-90cf-4281-8bd7-8c94e755169c -->
+## Seeing the two motions
+<!-- bite: e8decc95-1feb-40e5-b85c-861f2f34ab59 -->
 
-![The car's speed after a step of 1000 newtons, rising towards 20 metres per second, reaching 63 percent at 20 seconds, 86 percent at 40, 95 percent at 60 and 98 percent at 80.](images/ct-first-order.svg)
+![With every value 1. Left: both masses start 0.1 m to the right and move together; the middle spring and damper never stretch, so they swing for ever at 1 rad/s, the poles at plus and minus j. Right: the masses start 0.1 m apart in opposite directions; that works the damper, and the motion dies away within about 5 s, the poles of s² + 2s + 3.](images/sweep-two-mass-modes.svg)
 
-First order: the car, $K = 0.02$ and $\tau = 20$ s, after a 1000 N step. $K$ sets where it ends ($0.02 \times 1000 = 20$ m/s). $\tau$ sets how fast: 63% of the way after one $\tau$ (20 s), 95% after three.
+These are the two ways the masses can move on their own, simulated with every value set to 1.
 
-## Seeing second order
-<!-- bite: e5ad3e8a-073f-46b0-9932-0bba3f8ea254 -->
+Left: start both masses 0.1 m to the right. They move as one (the two curves lie on top of each other), the middle spring and damper never change length, and the swing at 1 rad/s never dies. That is $s^2 + 1$.
 
-![Step responses of a second-order system with the same natural frequency and damping ratios 0.2, 0.5, 0.7, 1 and 2: 0.2 rings for a long time, 0.5 overshoots by 16 percent, 0.7 overshoots by under 5 percent, 1 has no overshoot, and 2 is sluggish.](images/ct-second-order-zetas.svg)
+Right: start them 0.1 m apart, one each way. Now they move in opposite directions, the damper is worked hard, and the motion is gone within about 5 s. That is $s^2 + 2s + 3$, with poles at $-1 \pm 1.41j$.
 
-Second order: one $\omega_n$, five values of $\zeta$. Small $\zeta$ wobbles, $\zeta = 1$ just doesn't, and big $\zeta$ is slow. Lesson 14 reads these curves properly.
+## The force-voltage analogy
+<!-- bite: 5fc5e3d8-89dc-4e98-98c5-dc8c6f33297d -->
 
-## Worked example 1: linearising drag at a different operating point
-<!-- bite: 54bb3752-0a2c-4fed-aca5-4960016126c0 -->
+Compare a node equation, $F = (Ms^2 + Bs + K)X$, with a series RLC loop, $V = (Ls + R + 1/(Cs))I$. Writing it with speed $sX$ instead of displacement, they match term by term:
 
-**Formula.** For $F_d = cv^2$, the linearised (incremental) drag near $v_0$ is $\Delta F_d \approx \left.\dfrac{dF_d}{dv}\right|_{v_0}\Delta v = 2cv_0\,\Delta v$, around the operating value $F_{d0} = cv_0^2$.
+1. **Force** ↔ voltage.
+2. **Speed** ↔ current.
+3. **Mass** ↔ inductance, **damper** ↔ resistance, **spring** ↔ 1/capacitance.
 
-**Knowns:** a fan with $F_d = 0.8v^2$ N, operating at $v_0 = 15$ m/s.
+That's why the textbook can show (its example 13) a mechanical system and an electrical circuit with identical transfer functions. Engineers once built analogue computers on exactly this: model the machine as a circuit and measure the circuit.
 
-**Want:** the operating drag, the linearised slope, and the tangent's prediction at 20 m/s against the true value $= ?$
+## From the equations to state space
+<!-- bite: a04ab873-ca42-4cca-8322-c4bbf799e24a -->
 
-## Worked example 1 continued: linearising drag at a different operating point
-<!-- bite: 283fce01-b7cb-490c-b81c-0f96637649e2 -->
+The same node equations give a state-space model (lesson 49) with each mass's position and speed as states. The textbook's example 5 does this for two masses, with $x_2$ as the output, giving a 4-state model. That's the bridge from this lesson to the modern methods.
 
+## Worked example 1: one mass, spring and damper, with numbers
+<!-- bite: 19fc3a1f-4421-4eb6-9360-4e65e8521a6e -->
 
-**Put in the values:** $F_{d0} = 0.8 \times 225 = \mathbf{180}$ N. Slope $= 2 \times 0.8 \times 15 = \mathbf{24}$ N per m/s — near 15 m/s the fan behaves like a linear drag of 24, with the mass term from lesson 03 giving a pole that moves if the operating point moves. At 20 m/s the tangent predicts $180 + 24 \times 5 = \mathbf{300}$ N against the true $0.8 \times 400 = 320$ N: 6% low, five metres per second away. That gap is the model going stale, measured.
+**Formula.** $F = (Ms^2 + Bs + K)X$ at the mass, so $X/F = 1/(Ms^2 + Bs + K)$; settled displacement under a steady $F$ is $F/K$ (put $s = 0$).
 
-![Drag force 0.8 v squared against speed, tangent at 15 metres per second where drag is 180 newtons and the slope is 24 newtons per metre per second. The tangent predicts 300 newtons at 20 metres per second against a true 320, close in the neighbourhood and worse further away.](images/sweep-w29-07-linearise.svg)
+**Knowns:** $M = 3$ kg, $B = 12$ N·s/m, $K = 60$ N/m, all beside the mass, and a steady push $F = 120$ N applied at $t = 0$.
 
-## Worked example 2: identifying a heater from its step test
-<!-- bite: 2a9afd36-a9bb-4413-b49b-9d185a32e218 -->
+**Want:** the transfer function, its poles, and the settled displacement $= ?$
 
-**Formula.** For $G(s) = Ke^{-\theta s}/(\tau s + 1)$: gain $K = \Delta\text{output}/\Delta\text{input}$ from the settled values, and $\tau$ is the time from the end of the dead time to the 63% point.
-
-**Knowns:** a heater is stepped by $+2$ kW. Nothing happens for 2 s (dead time $\theta = 2$ s). The temperature rise reaches 63% of its final value at $t = 12$ s, and finally settles $9$ °C higher.
-
-**Want:** $K$, $\tau$, the model, and the predicted rise at 22 s $= ?$
-
-## Worked example 2 continued: identifying a heater from its step test
-<!-- bite: 1d2a777f-7869-419d-936a-4c9f9f8e9c64 -->
+## Worked example 1 continued: one mass, spring and damper, with numbers
+<!-- bite: 193398af-4a77-46af-bfcb-dc633a5657bf -->
 
 
-**Put in the values:** $K = 9/2 = \mathbf{4.5}$ °C per kW. The 63% point is 10 s after the dead time ended, so $\tau = 12 - 2 = \mathbf{10}$ s and $G(s) = \mathbf{4.5e^{-2s}/(10s + 1)}$. At 22 s the model predicts $9(1 - e^{-(22-2)/10}) = 9(1 - e^{-2}) = \mathbf{7.78}$ °C — a number to check against the real test before trusting the model anywhere else.
+**Put in the values:** $X/F = \mathbf{1/(3s^2 + 12s + 60)}$. Dividing by 3: $s^2 + 4s + 20 = 0$, poles $\mathbf{-2 \pm 4j}$ — a damped wobble ($\omega_n = \sqrt{20} \approx 4.47$, $\zeta \approx 0.45$). Settled displacement $= 120/60 = \mathbf{2}$ m. The picture shows the cost of the light damping: a peak of 2.42 m at about 0.79 s before it rings down to 2 m.
 
-![A step test on a heater: a 2 kilowatt step, output rising after a 2 second dead time towards 9 degrees, reaching 63 percent of the rise, 5.7 degrees, at 12 seconds. The model is 4.5 exp(-2s) over (10s plus 1): gain 9 over 2, time constant 10 seconds once the dead time is subtracted.](images/sweep-w29-07-identify.svg)
+![A mass of 3 kilograms on a spring of 60 newtons per metre with damping 12, pushed by a steady 120 newtons. The transfer function is 1 over (3 s squared plus 12 s plus 60), poles at minus 2 plus or minus 4j. The displacement peaks at 2.42 metres at about 0.79 seconds and settles at 2 metres.](images/sweep-w29-05-single.svg)
 
-## Worked example 3: recognising the standard second-order form
-<!-- bite: 49c1377e-2b3d-4258-8aa1-9682a707c012 -->
+## Worked example 2: springs in parallel, then in series
+<!-- bite: ecf1d516-9ff5-43d3-8a43-c6cee5e94e86 -->
 
-**Formula.** Divide top and bottom to make the denominator monic, then read off $\omega_n^2 = $ constant term and $2\zeta\omega_n = $ the $s$ coefficient. DC gain is the value at $s = 0$.
+**Formula.** Parallel stiffnesses add: $k_{par} = k_1 + k_2$. Series stiffnesses combine as $k_{ser} = k_a k_b/(k_a + k_b)$.
 
-**Knowns:** $G(s) = \dfrac{20}{2s^2 + 6s + 25}$.
+**Knowns:** $k_1 = 200$ N/m and $k_2 = 500$ N/m side by side on one mass; that pair then joined end to end with $k_3 = 350$ N/m.
 
-**Want:** $\omega_n$, $\zeta$, the DC gain, and the poles $= ?$
+**Want:** the parallel stiffness, then the series combination $= ?$
 
-## Worked example 3 continued: recognising the standard second-order form
-<!-- bite: f04d3e75-81ed-4fd4-91eb-098e90cf1136 -->
+## Worked example 2 continued: springs in parallel, then in series
+<!-- bite: fe93d467-dfec-4191-8d2c-1bc87cfd977b -->
 
 
-**Put in the values:** divide by 2: $G = 10/(s^2 + 3s + 12.5)$, so $\omega_n^2 = 12.5$, $\omega_n = \mathbf{3.54}$, and $2\zeta\omega_n = 3$ gives $\zeta = 3/(2 \times 3.54) = \mathbf{0.42}$. DC gain $= 20/25 = \mathbf{0.8}$. Poles: $-1.5 \pm \sqrt{12.5 - 2.25}j = \mathbf{-1.5 \pm 3.19j}$. The picture's overshoot to about 0.98 (23% over the 0.8 settle) is what $\zeta = 0.42$ looks like — lesson 14 reads these curves in detail.
+**Put in the values:** parallel $200 + 500 = \mathbf{700}$ N/m (both springs stretch by the same $x$, so their forces add). Series: $(700 \times 350)/(700 + 350) = 245000/1050 = \mathbf{233}$ N/m. The slip this guards against: adding series springs would claim $700 + 350 = 1050$ N/m, nearly five times too stiff. Series springs share one force, so the softest dominates — exactly the opposite of parallel.
 
-![Step response of 20 over (2 s squared plus 6 s plus 25). In standard form the DC gain is 0.8, natural frequency 3.54 and damping ratio 0.42, with poles at minus 1.5 plus or minus 3.19j. The step overshoots to about 0.98 before settling at 0.8.](images/sweep-w29-07-standard-form.svg)
+![Springs combined. Top: 200 and 500 newtons per metre in parallel on one mass act as one spring of 700 newtons per metre. Bottom: that 700 combination in series with a 350 spring acts as one spring of 233 newtons per metre, softer than either part.](images/sweep-w29-05-springs.svg)
+
+## Worked example 3: the two-mass system with real numbers
+<!-- bite: ea379955-918e-40da-bca4-29a1bd818df9 -->
+
+**Formula.** The node equations from "A two-mass system", with $X_1/F$ by Cramer's rule: numerator $=$ the far diagonal term $M_2s^2 + Bs + k_2 + k_3$, denominator $=$ (near diagonal)(far diagonal) $-$ (shared term)$^2$.
+
+**Knowns:** $m_1 = 1$ kg, $m_2 = 2$ kg, $k_1 = 10$ N/m to the left wall, $k_3 = 30$ N/m to the right wall, and between the masses $k_2 = 20$ N/m with damper $b = 4$ N·s/m. Force $F$ pushes $m_1$.
+
+**Want:** $X_1/F$, and the static deflections under a steady 100 N $= ?$
+
+## Worked example 3 continued: the two-mass system with real numbers
+<!-- bite: 5a86495d-79b0-4528-8ce5-265be9db72c7 -->
+
+
+**Put in the values:** the diagonals are $s^2 + 4s + 30$ and $2s^2 + 4s + 50$, the shared term is $4s + 20$, so
+
+$$\frac{X_1}{F} = \frac{2s^2 + 4s + 50}{2s^4 + 12s^3 + 110s^2 + 160s + 1100}$$
+
+At DC the damper terms vanish and only the springs remain: $X_1/F = 50/1100$, so a steady 100 N gives $x_1 = \mathbf{4.55}$ m and, from the second row, $x_2 = \mathbf{1.82}$ m. Cross-check on the algebra: put $F = 100$ into the static springs, $10x_1 + 20(x_1 - x_2) = 100$ and $20(x_2 - x_1) + 30x_2 = 0$ — the second gives $x_1 = 2.5x_2$, and the first then gives $55x_2 = 100$. Same numbers, no transform needed.
+
+![A two-mass system with m1 equals 1, m2 equals 2, wall springs k1 equals 10 and k3 equals 30, a middle spring k2 equals 20 and damper b equals 4. Force f pushes m1. The transfer function X1 over F has numerator 2 s squared plus 4 s plus 50 and denominator 2 s to the fourth plus 12 s cubed plus 110 s squared plus 160 s plus 1100. Under a steady 100 newtons the static deflections are x1 equals 4.55 metres and x2 equals 1.82 metres.](images/sweep-w29-05-two-mass-values.svg)
 
 ## Common pitfalls
-<!-- bite: 553476da-40a5-4dfc-8939-d65437f54d33 -->
+<!-- bite: 03e19614-1d8b-4e74-b1be-44bf7bc9e076 -->
 
-1. **Linearising about the wrong point.** The slope depends on where you are: the car's linear drag is 100 at 20 m/s but only 50 at 10 m/s.
-2. **Trusting a linear model far from its operating point.** It's local.
-3. **Fitting a model to saturated data.** If the actuator hit its limit during the test, the model is wrong.
-4. **Testing on the fitting data.** Check on fresh data.
-5. **Counting dead time inside $\tau$.** In worked example 2 the 63% point is at 12 s but $\tau = 12 - 2 = 10$ s. Forgetting the subtraction overstates the lag and understates how fast the plant really moves.
-6. **Reading $\omega_n$ off the un-divided denominator.** In $20/(2s^2 + 6s + 25)$ the constant term 25 is not $\omega_n^2$ until the denominator is made monic: $\omega_n^2 = 25/2 = 12.5$.
+1. **Writing a spring force with one end's position only.** Use the difference, unless that end is fixed.
+2. **Getting the off-diagonal sign wrong.** Coupling terms are always subtracted.
+3. **Adding series springs.** Series springs combine as $k_1k_2/(k_1 + k_2)$.
+4. **Expecting a damper to damp every mode.** It only damps motion that stretches it.
+5. **Adding series springs.** Worked example 2: 700 in series with 350 is 233 N/m, not 1050. Series combine by $k_ak_b/(k_a + k_b)$.
+6. **Forgetting the mass term vanishes at DC.** In worked example 3 the settled deflections come from the springs alone; $Ms^2$ and $Bs$ are zero at $s = 0$. A static calculation that keeps them has a spurious term.
 
 ## Check your understanding
-<!-- bite: a149f366-fb00-4ee9-a062-78e332553f83 -->
+<!-- bite: 5819140b-7d7f-4001-844b-4048fe7ea7ca -->
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="7d21e9b4" answer="12" -->
-   A fan's drag torque is $0.5\omega^2$. What is the slope of the linearised drag at $\omega = 12$ rad/s?
+1. <!-- q: exact id="3c8e1d57" answer="240" -->
+   Springs of 400 N/m and 600 N/m are joined end to end. What is their combined stiffness, in N/m?
 
    <details><summary>Answer</summary>
 
-   $d(0.5\omega^2)/d\omega = \omega = 12$ (newton metres per rad/s).
+   $400 \times 600/(400 + 600) = 240$ N/m.
 
    </details>
 
-2. <!-- q: open id="1f5c8e73" -->
-   An engineer identifies a heater model from a step test, but during the test the heater was at full power the whole time. Why is the model untrustworthy?
+2. <!-- q: mcq id="9a4f2b60" -->
+   A mass $M$ is attached to a wall by a spring $K$ and a damper $B$ side by side, and pushed by force $f$. What is $X/F$?
+
+   - [x] $1/(Ms^2 + Bs + K)$
+   - [ ] $Ms^2 + Bs + K$
+   - [ ] $1/(Ms^2 + K)$
+   - [ ] $K/(Ms^2 + Bs)$
 
    <details><summary>Answer</summary>
 
-   The heater was saturated, so the output wasn't responding to the input the model thinks it was. The fitted model describes the limit, not the plant, and the step test should be repeated with a smaller step that stays in the linear range.
+   $F = (Ms^2 + Bs + K)X$, so $X/F = 1/(Ms^2 + Bs + K)$.
 
    </details>
 
-3. <!-- q: mcq id="6a2d9f13" -->
-   Which transfer function is in standard first-order form with time constant 5 s and DC gain 3?
+3. <!-- q: mcq id="e6b30c84" -->
+   In a two-mass system, the coupling spring $k_2$ and damper $b$ join $x_1$ and $x_2$. What is the coefficient of $X_2$ in the equation at $x_1$?
 
-   - [x] $3/(5s + 1)$
-   - [ ] $5/(3s + 1)$
-   - [ ] $3/(s + 5)$
-   - [ ] $15/(s + 1)$
+   - [ ] $+(bs + k_2)$
+   - [x] $-(bs + k_2)$
+   - [ ] $-k_2$ only
+   - [ ] $m_2s^2$
 
    <details><summary>Answer</summary>
 
-   $K/(\tau s + 1)$ with $K = 3$, $\tau = 5$. ($3/(s + 5)$ has time constant 0.2 s and DC gain 0.6.)
+   The coupling elements appear with a minus sign: $-(bs + k_2)X_2$.
 
    </details>
 
-4. <!-- q: exact id="c95e1b04" answer="0.5" accept="1/2" -->
-   A plant is $\dfrac{16}{s^2 + 4s + 16}$. What is its damping ratio?
+4. <!-- q: gap id="1d7c5a38" answers="inductance;resistance" -->
+   In the force-voltage analogy, mass corresponds to ___ and a damper corresponds to ___.
 
    <details><summary>Answer</summary>
 
-   $\omega_n = 4$ and $2\zeta\omega_n = 4$, so $\zeta = 0.5$.
+   Inductance; resistance. (A spring corresponds to 1/capacitance.)
 
    </details>
 
-## Limits: local models, measured honestly
-<!-- bite: e8956654-3000-47a0-8bdc-ce6d897c3d49 -->
+5. <!-- q: open id="b52d9e07" -->
+   Two equal masses are each tied to a wall by a spring, and joined to each other by a damper only. One mode of vibration never dies out. Which one, and why?
 
-- **Linearisation is a neighbourhood, not a plant.** Worked example 1's tangent is 6% low five units away and worse beyond; gain scheduling (several linear models, switched) is the practical answer lesson 64 develops.
-- **Identification sees only what the test excited.** A slow step says nothing about fast behaviour, and saturated data fits the limit, not the plant — the traps above are not optional extras.
-- **Standard forms assume the plant really is first or second order.** Lesson 15 shows when dominant poles let a big plant pretend, and what delay does to that pretence.
+   <details><summary>Answer</summary>
+
+   The mode where the masses move together, in step. The damper sits between them and only resists their relative motion; when they move together it isn't stretched, so it removes no energy, and that mode oscillates on the wall springs for ever.
+
+   </details>
+
+## Limits: linear springs and dampers only
+<!-- bite: 72f902a1-2415-42c5-a2ba-60adffc07678 -->
+
+- **Springs stiffen or soften with stretch** in real machines, and dampers are often quadratic in speed (lesson 10). The node equations are exact only for the linear laws in the table.
+- **The ground is assumed fixed.** A moving base changes every spring and damper force from a position to a _difference_ — the picture in worked example 3 has both ends of $k_2$ moving, which is precisely why differences, not absolutes, go in the equations.
+- **Cramer's rule scales badly.** Fine for two masses; a twenty-floor building wants the state-space form of lesson 49, not a 20×20 determinant by hand.
 
 ## Check your understanding: worked problems
-<!-- bite: 4b8a717c-c5d4-4a76-9cea-71e79b845641 -->
+<!-- bite: 4b735d4c-7ac8-4654-975a-8b337693547e -->
 
 Work each one out on paper first, then type your answer.
 
-1. <!-- q: exact id="18c3792e" answer="30" -->
-   A pump's torque is $0.6\omega^2$. What is the slope of the linearised torque at $\omega = 25$ rad/s, in N·m·s/rad?
+1. <!-- q: exact id="8d496d6e" answer="0.25" sigfigs="2" -->
+   A mass $M = 4$ kg has a damper $B = 2$ N·s/m and a spring $K = 16$ N/m beside it. What is the real part of the poles of $X/F$?
 
    <details><summary>Answer</summary>
 
-   $d(0.6\omega^2)/d\omega = 1.2\omega = 1.2 \times 25 = \mathbf{30}$.
+   $X/F = 1/(4s^2 + 2s + 16)$; dividing by 4, $s^2 + 0.5s + 4 = 0$ gives $s = -0.25 \pm 1.98j$, so the real part is $\mathbf{-0.25}$.
 
    </details>
 
-2. <!-- q: exact id="7be55403" answer="8" -->
-   A heater test: step input, output starts moving after a 3 s dead time and reaches 63% of its final rise at $t = 11$ s. What is the time constant $\tau$, in seconds?
+2. <!-- q: exact id="bafed9f3" answer="171.43" sigfigs="3" -->
+   Springs of 300 N/m and 400 N/m are joined end to end. What is their combined stiffness, in N/m?
 
    <details><summary>Answer</summary>
 
-   $\tau = 11 - 3 = \mathbf{8}$ s. The dead time comes off first, exactly as in worked example 2.
+   Series: $(300 \times 400)/(300 + 400) = 120000/700 = \mathbf{171}$ N/m.
 
    </details>
 
-3. <!-- q: exact id="6a7e703e" answer="3" sigfigs="2" -->
-   A step of 4 units in input produces a settled output change of 12 units in a first-order-plus-dead-time fit. What is the gain $K$?
+3. <!-- q: exact id="6cf79e33" answer="900" -->
+   Springs of 250 N/m and 650 N/m are side by side on the same mass. What is their combined stiffness, in N/m?
 
    <details><summary>Answer</summary>
 
-   $K = 12/4 = \mathbf{3.0}$ (output units per input unit).
+   Parallel: $250 + 650 = \mathbf{900}$ N/m.
 
    </details>
 
-4. <!-- q: exact id="4b80cd4e" answer="0.1667" accept="1/6" sigfigs="3" -->
-   A plant is $\dfrac{9}{s^2 + s + 9}$. What is its damping ratio $\zeta$?
+4. <!-- q: gap id="8d490a63" answers="1/60|0.016667" -->
+   In the force–voltage analogy for a system with spring $K = 60$ N/m, the equivalent capacitance is $C = $ ___ F (the spring corresponds to $1/C$).
 
    <details><summary>Answer</summary>
 
-   $\omega_n^2 = 9$ so $\omega_n = 3$, and $2\zeta\omega_n = 1$ gives $\zeta = 1/(2 \times 3) = 1/6 \approx \mathbf{0.167}$.
+   $C = 1/K = 1/60 \approx \mathbf{0.0167}$ F, with inductance $= M$ and resistance $= B$.
 
    </details>
 
-5. <!-- q: mcq id="11a5bd68" -->
-   A model was fitted to step-test data from a rig whose actuator was saturated for the whole test. What is wrong with using it?
-
-   - [ ] Nothing: saturated data fits better because the signal is larger
-   - [x] The fit describes the actuator's limit, not the plant's response to the input
-   - [ ] Only the dead time is affected
-   - [ ] The gain is understated by exactly the saturation amount
+5. <!-- q: exact id="4d4c245d" answer="2.5" sigfigs="2" -->
+   A mass is held by a spring of 40 N/m. A steady force of 100 N is applied. What is the settled displacement, in metres?
 
    <details><summary>Answer</summary>
 
-   The output never responded to the input the model thinks it received — it was pinned by the limit. Refit from a smaller, unsaturated step (pitfall 3).
+   $x = F/K = 100/40 = \mathbf{2.5}$ m, the $s = 0$ value with the mass and damper terms gone.
 
    </details>
 
 ## Before moving on
-<!-- bite: 4cbb9f0a-bbed-46ac-b9ed-c6c329c7cf70 -->
+<!-- bite: dcff8a5c-1e3d-46f7-8323-4b29ea3acd1c -->
 
-You can linearise, identify and recognise standard forms. **Next:** [[control-theory/08-modelling-6|08 — Modelling 6: Thermal and Fluid Systems]], which applies the same first-order modelling and linearisation to tanks and heated blocks, before block diagrams join all these models into control loops.
+You can model translational mechanical systems with any number of masses. **Next:** [[control-theory/08-modelling-6|08 — Modelling 6: Rotational Systems, Gears and the DC Motor]].
 
 ## Related
-<!-- bite: 6ea85f4d-fd67-4505-9a57-b837e28bffc5 -->
+<!-- bite: be464b80-a61e-4ad4-8772-7231eceb5a29 -->
 
-- Previous: [[control-theory/06-modelling-4|06 — Modelling 4: Rotational Systems, Gears and the DC Motor]] — the last plant modelled from first principles before models are measured instead.
-- [[control-theory/53-phase-plane-3|53 — Phase Plane 3: Linearising Around an Equilibrium]]: linearisation again, for nonlinear systems with several equilibria.
+- Previous: [[control-theory/05-modelling-3|05 — Modelling 3: Transfer Functions of Electrical Circuits]] — mesh analysis there is node equations here.
+- [[control-theory/49-state-space-1|49 — State Space 1: States and the State Equation]]: the same equations as states.
+- [[continuum-mechanics/index|Continuum Mechanics]]
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
-<!-- bite: 1aec7157-a581-40f9-9653-c23cacde70a2 -->
+<!-- bite: 225f609b-e12e-4b1d-b3aa-6df562876564 -->
 
-**Level:** Intermediate. **Covers:** linearisation about an operating point, its limits, system identification and its traps, and the standard first- and second-order forms.
+**Level:** Intermediate. **Covers:** mass, spring and damper laws, springs in parallel and series, mechanical networks and node equations, a two-mass system by Cramer's rule, and the force-voltage analogy.
 
-**Where it sits:** lesson 7 of 66, part 5 of 6 on modelling.
+**Where it sits:** lesson 7 of 88, part 5 of 10 on modelling.
 
-**Source:** `[reference]`, assembled from standard control texts. Original diagrams and numbers from `scripts/diagrams/control_theory.py`; new worked-example pictures from `scripts/diagrams/control_sweep.py`, which asserts their numbers.
+**Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 6 (sections 2 to 4, examples 1 to 5 and 13). Numbers checked in `scripts/diagrams/control_theory.py`; new worked-example pictures and their numbers from `scripts/diagrams/control_sweep.py`.

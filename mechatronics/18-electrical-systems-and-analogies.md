@@ -377,7 +377,7 @@ Recap: series RLC ↔ force–voltage (L = M, R = f, C = 1/K, velocity ↔ curre
 
 - Previous: [[mechatronics/17-block-diagram-reduction|17 — Block Diagram Reduction]] — the algebra that also manipulates these circuits' transfer functions.
 - [[mechatronics/16-rotational-systems|Rotational Systems]]: the J–K–f system's torque equations.
-- [[control-theory/05-modelling-3|Control Theory: Modelling 3]]: electrical modelling from the control side.
+- [[control-theory/07-modelling-5|Control Theory: Modelling 3]]: electrical modelling from the control side.
 
 ## About this lesson
 <!-- bite: e59168d9-eb31-49f1-904e-def01281c6ec -->

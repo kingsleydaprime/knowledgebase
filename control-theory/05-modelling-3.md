@@ -1,323 +1,213 @@
 ---
-id: 8a21710f-0ded-4cd6-9d07-63fd98c81782
+id: 126ae950-2150-427e-be0f-b8415c8ae56d
 ---
 
-# Modelling 3: Translational Mechanical Systems
+# Modelling 3: Transfer Functions of Electrical Circuits
 
-A mechanical system moving in straight lines is built from masses, springs and dampers, and writing Newton's law at each moving point gives its transfer function.
+Electrical circuits get their transfer functions straight from impedances: each component becomes an expression in $s$, and circuit rules you already know do the rest.
 
 ## Before you start
-<!-- bite: 0c06ea5a-e55d-462b-8ba8-7ec852350ed7 -->
+<!-- bite: 82b492bf-20df-473a-84ed-01a7810da005 -->
 
-You should have read [[control-theory/04-modelling-2|04 — Modelling 2: Transfer Functions of Electrical Circuits]], including mesh analysis with Cramer's rule.
+You should have read [[control-theory/03-modelling-1|03 — Modelling 1: From Physics to Transfer Functions]], and know Ohm's law and Kirchhoff's voltage law (the voltages around a loop add to zero).
 
 After this lesson you will be able to:
 
-1. write the force law for a mass, a spring and a damper, and its $s$-domain "impedance";
-2. draw a mechanical network and write the equation at each displacement;
-3. find the transfer function of a two-mass system with Cramer's rule;
-4. combine springs in parallel and in series, and use the force-voltage analogy.
+1. write the impedance of a resistor, inductor and capacitor in $s$;
+2. find a circuit's transfer function with a voltage divider or mesh analysis and Cramer's rule;
+3. find the transfer function of inverting and non-inverting op-amp circuits;
+4. explain loading, and why two cascaded RC stages aren't two RC transfer functions multiplied.
 
 ## What this lesson covers
-<!-- bite: d6c5efcd-066b-44c9-95d1-7a7ceeb1399c -->
+<!-- bite: c9e10d86-c978-43af-abd1-932a81e5f416 -->
 
-Lesson 14 met the suspension as one mass on a spring and damper. Real machines have several masses joined by springs and dampers: a car body and its wheels, a train of carriages, a building's floors. This lesson gives the method that handles all of them: write Newton's law at every point that can move, transform, and solve, the same way mesh analysis handled loops.
+Lesson 03 built the car's transfer function from a differential equation. For circuits there's a quicker road: write each component as an **impedance** in $s$, and treat it like a resistor. Then voltage dividers, loop equations and op-amp formulas give the transfer function directly, with no differential equation in sight.
 
 ## Think of it like this
-<!-- bite: 13e06b46-2a2a-4fe4-9a0f-5d6d3baa749e -->
+<!-- bite: 1fc4b386-1400-4d6d-a77c-e24efc67e36d -->
 
-Picture two trolleys joined by a spring, the first also tied to a wall by another spring. Push the first: it moves, stretches the spring between them, and that spring tugs the second. Each trolley only "feels" the springs and dampers touching it. Write down what each one feels, and you've described the whole train.
+A water pipe resists flow the same whether the water is steady or sloshing. A narrow pipe with a heavy flywheel pump resists sloshing more than steady flow; a stretchy balloon in the line passes sloshing easily but blocks steady flow. Impedance is a component's resistance that depends on how fast the signal wiggles, and $s$ stands for that wiggle speed.
 
-**Where the analogy stops working.** Trolleys are easy to picture; a model of a building with twenty floors isn't. The method doesn't care: one equation per moving point, however many there are.
+**Where the analogy stops working.** Pipes don't shift the timing of the flow. Impedances do: an inductor or capacitor delays the current relative to the voltage, which is why impedances are complex numbers, not just bigger or smaller resistances.
 
-## The three elements
-<!-- bite: 88a66f03-a5c2-40f0-95b2-c1146b7829ce -->
+## Impedances
+<!-- bite: 3cc02f80-2f27-4415-b4bd-f26b581762eb -->
 
-| Element | Force law | In $s$ |
+Starting from rest, Laplace turns each component's law into "voltage = impedance × current":
+
+| Component | Law in time | Impedance $Z(s) = V(s)/I(s)$ |
 | --- | --- | --- |
-| Mass $M$ | $F = M\ddot{x}$ | $Ms^2$ |
-| Spring $K$ | $F = K(x_1 - x_2)$ | $K$ |
-| Damper $B$ | $F = B(\dot{x}_1 - \dot{x}_2)$ | $Bs$ |
+| Resistor $R$ | $v = Ri$ | $R$ |
+| Inductor $L$ | $v = L\,di/dt$ | $Ls$ |
+| Capacitor $C$ | $i = C\,dv/dt$ | $1/(Cs)$ |
 
-A spring pulls in proportion to how much it's stretched, the **difference** of its two ends' positions; a damper (a dashpot: a piston in oil) resists the **difference** of their speeds. If one end is fixed to the ground, that end's position is zero. $K$ is in N/m and $B$ in N·s/m.
+Impedances in **series add**; in **parallel**, their reciprocals add. From here, every rule for resistors works.
 
-## Springs together
-<!-- bite: fc168b20-216f-44f3-8be5-6ee8257a7bb2 -->
+## The RLC circuit
+<!-- bite: 7c8028eb-5863-4d0b-ba65-e08406a19f3a -->
 
-Two springs on the same mass, side by side (in **parallel**), both stretch by $x$: $F = k_1x + k_2x$, so they act like one spring of stiffness $k_1 + k_2$.
+A source $V$ drives $R$, $L$ and $C$ in series; the output is the capacitor voltage $V_C$. The current is $I = V/(Ls + R + 1/(Cs))$, and $V_C = I/(Cs)$. Divide:
 
-Two springs end to end (in **series**), with the join at position $y$ (the textbook's example 1): $F = k_2(x - y)$ and $0 = k_1y + k_2(y - x)$. Eliminate $y$ and $F = \dfrac{k_1k_2}{k_1 + k_2}x$: softer than either.
+$$\frac{V_C(s)}{V(s)} = \frac{1/(Cs)}{Ls + R + 1/(Cs)} = \frac{1}{LCs^2 + RCs + 1}$$
 
-So springs combine like conductances, the opposite of resistors. With $k_1 = 300$ and $k_2 = 600$ N/m: parallel 900, series 200.
+That's the voltage divider rule, $V_{out}/V_{in} = Z_{out}/Z_{total}$, and it matches lesson 03's differential equation.
 
-## The method: one equation per displacement
-<!-- bite: c40bdf93-eda2-4952-b9ae-b94417204f91 -->
+With $L = 1$ H, $C = 0.25$ F and $R = 1$ Ω: $\dfrac{1}{0.25s^2 + 0.25s + 1} = \dfrac{4}{s^2 + s + 4}$. So $\omega_n = 2$ rad/s and $\zeta = 1/(2 \times 2) = 0.25$: a wobbly circuit, 44% overshoot (lesson 20).
 
-1. Draw the **mechanical network**: a node for each mass's displacement, with each spring and damper as a link between nodes (or to the ground).
-2. At each node, write: **applied force = mass term + every spring and damper force pulling back**, each using the difference between its two ends.
-3. Take the Laplace transform, starting from rest.
-4. Solve the equations for the output, by substitution or Cramer's rule.
+## Seeing the RLC circuit ring
+<!-- bite: aaabe349-2693-4145-84d5-907f976e5606 -->
 
-In $s$, the equation at a node always has the same shape: **(sum of everything connected to this node) × this displacement − (what's connected to each neighbour) × that displacement = applied force.** Exactly like mesh analysis.
+![Left: the series RLC circuit with R = 1 ohm, L = 1 H and C = 0.25 F, output V_C across the capacitor, V_C/V = 4/(s² + s + 4). Right: after a 1 V step, V_C overshoots to 1.44 V at 1.62 s, 44 percent over, then rings down to 1 V.](images/sweep-rlc-step.svg)
 
-## A two-mass system
-<!-- bite: 18772c00-fd09-4c5f-ad5a-fecf1c00fe7b -->
+Left: the circuit, with the output taken across the capacitor. Right: what $V_C$ does when the source jumps to 1 V. With $\zeta = 0.25$ there is little damping, so the voltage shoots up to 1.44 V at 1.62 s, 44% past where it ends up, and rings a few times before settling at 1 V. The final value is 1 V because, once the current stops, there is no voltage across $R$ or $L$, so the capacitor holds all of it: the transfer function at $s = 0$ is $4/4 = 1$.
 
-The textbook's example 3: mass $m_1$ tied to the wall by $k_1$; mass $m_2$ tied to the other wall by $k_3$; between them a spring $k_2$ and a damper $b$. The force $f$ pushes $m_1$.
+## Mesh analysis: two loops
+<!-- bite: c4620982-786a-433b-8287-ad4aaf6e13d1 -->
 
-At $x_1$: $F = (m_1s^2 + bs + k_1 + k_2)X_1 - (bs + k_2)X_2$
+When the circuit has more than one loop, write Kirchhoff's voltage law for each **mesh current**, and solve the equations with **Cramer's rule**. Take the circuit from the textbook's example 2 (Nise's example 2.10): a source $V$, resistor $R_1$ and inductor $L$ in loop 1; the inductor shared with loop 2, which also has $R_2$ and $C$.
 
-At $x_2$: $0 = -(bs + k_2)X_1 + (m_2s^2 + bs + k_2 + k_3)X_2$
+1. Loop 1: $(R_1 + Ls)I_1 - LsI_2 = V$.
+2. Loop 2: $-LsI_1 + \left(Ls + R_2 + \dfrac{1}{Cs}\right)I_2 = 0$.
 
-By Cramer's rule:
+The shared inductor appears in both, with a minus sign off the diagonal. In matrix form, $\begin{bmatrix}R_1 + Ls & -Ls \\ -Ls & Ls + R_2 + 1/(Cs)\end{bmatrix}\begin{bmatrix}I_1 \\ I_2\end{bmatrix} = \begin{bmatrix}V \\ 0\end{bmatrix}$.
 
-$$\frac{X_1}{F} = \frac{m_2s^2 + bs + k_2 + k_3}{(m_1s^2 + bs + k_1 + k_2)(m_2s^2 + bs + k_2 + k_3) - (bs + k_2)^2}$$
+## Mesh analysis: Cramer's rule
+<!-- bite: 6132cf59-5944-47ba-82b7-ee9ddac4b54c -->
 
-## Seeing the two-mass system
-<!-- bite: d2ac1b2e-8ede-4372-b64c-f0ea1483f2c3 -->
+Cramer's rule: replace column 2 of the matrix by the right-hand side, take the determinant, and divide by the matrix's own determinant $\Delta$:
 
-![The two-mass system: m1 tied to the left wall by spring k1, m2 tied to the right wall by spring k3, and between them spring k2 beside damper b. Force f pushes m1; x1 and x2 are the two displacements. Below, the two node equations.](images/sweep-two-mass.svg)
+$$I_2 = \frac{\begin{vmatrix}R_1 + Ls & V \\ -Ls & 0\end{vmatrix}}{\Delta} = \frac{LsV}{\Delta}$$
 
-The picture is the textbook's example 3. Each mass has its own displacement, so there are two equations. Look at what touches each mass: $m_1$ touches $k_1$, $k_2$ and $b$, and its equation's diagonal term collects all of them ($m_1s^2 + bs + k_1 + k_2$). $k_2$ and $b$ touch both masses, so they are the only things that appear off the diagonal, as $-(bs + k_2)$.
+With every component equal to 1 ($R_1 = R_2 = 1$ Ω, $L = 1$ H, $C = 1$ F), $\Delta = (1 + s)(s + 1 + 1/s) - s^2 = (2s^2 + 2s + 1)/s$. Predict before reading on: what's $I_2/V$?
 
-## The two-mass system with numbers
-<!-- bite: 785cab20-9931-485b-b02c-afa15b78d1a2 -->
+$$\frac{I_2(s)}{V(s)} = \frac{s}{\Delta} = \frac{s^2}{2s^2 + 2s + 1}$$
 
-Set every value to 1. Then each diagonal term is $a = s^2 + s + 2$ and the shared term is $b = s + 1$, so the denominator is $a^2 - b^2 = (a - b)(a + b)$:
+Two zeros at the origin: the capacitor blocks steady current, so $I_2$ settles to zero after a step.
 
-$$\frac{X_1}{F} = \frac{s^2 + s + 2}{(s^2 + 1)(s^2 + 2s + 3)}$$
+## Seeing the two loops
+<!-- bite: 434b32fb-08c5-400b-8e34-93aaa9934451 -->
 
-Predict before reading on: why is there an undamped pair of poles at $\pm j$, when the system has a damper?
+![Left: the two-loop circuit with every part equal to 1: loop 1 holds the source V, R1 and the shared inductor L; loop 2 holds L, R2 and C; mesh currents I1 and I2 go clockwise. Right: after a 1 V step, I2 jumps to 0.5 A, swings to -0.104 A at 3.14 s, and settles to zero.](images/sweep-mesh-current.svg)
 
-The poles at $\pm j$ are the mode where **both masses move together**, the same distance in the same direction. The spring and damper between them are never stretched, so the damper does nothing, and the masses bounce on the wall springs for ever. The other pair, $s^2 + 2s + 3$, is the mode where they move in opposite directions, which does work the damper, so it decays. A damper only damps the motions that move its two ends relative to each other.
+Left: the circuit, with each loop's mesh current drawn as a clockwise arrow. The inductor sits in both loops, which is why $-Ls$ appears off the diagonal of the matrix.
 
-## Seeing the two motions
-<!-- bite: e8decc95-1feb-40e5-b85c-861f2f34ab59 -->
+Right: $I_2$ after the source steps to 1 V. At the first instant the inductor blocks any sudden change in its current and the capacitor acts like a plain wire, so the 1 V sees $R_1$ and $R_2$ in series: $I_2$ jumps to $1/(1 + 1) = 0.5$ A. Then the capacitor charges up, $I_2$ swings a little negative (to $-0.104$ A at 3.14 s) and settles to zero. That is the two zeros at the origin from the bite above, seen in time: a capacitor in the loop means no steady current.
 
-![With every value 1. Left: both masses start 0.1 m to the right and move together; the middle spring and damper never stretch, so they swing for ever at 1 rad/s, the poles at plus and minus j. Right: the masses start 0.1 m apart in opposite directions; that works the damper, and the motion dies away within about 5 s, the poles of s² + 2s + 3.](images/sweep-two-mass-modes.svg)
+## Op-amps
+<!-- bite: bd51adc9-ad0f-4a36-b0b5-4baf096d0fbb -->
 
-These are the two ways the masses can move on their own, simulated with every value set to 1.
+An **operational amplifier** has huge gain, draws almost no input current, and in negative feedback keeps its two inputs at the same voltage. Those facts give two formulas, with input impedance $Z_1$ and feedback impedance $Z_2$:
 
-Left: start both masses 0.1 m to the right. They move as one (the two curves lie on top of each other), the middle spring and damper never change length, and the swing at 1 rad/s never dies. That is $s^2 + 1$.
+1. **Inverting**: $\dfrac{V_o}{V_i} = -\dfrac{Z_2}{Z_1}$.
+2. **Non-inverting**: $\dfrac{V_o}{V_i} = 1 + \dfrac{Z_2}{Z_1}$.
 
-Right: start them 0.1 m apart, one each way. Now they move in opposite directions, the damper is worked hard, and the motion is gone within about 5 s. That is $s^2 + 2s + 3$, with poles at $-1 \pm 1.41j$.
+Op-amps are how analogue controllers are built. Put a resistor $R_2$ in series with a capacitor $C$ as the feedback impedance of an inverting amplifier with input resistor $R_1$: $Z_2 = R_2 + 1/(Cs)$, so
 
-## The force-voltage analogy
-<!-- bite: 5fc5e3d8-89dc-4e98-98c5-dc8c6f33297d -->
+$$\frac{V_o}{V_i} = -\frac{R_2 + 1/(Cs)}{R_1} = -\left(\frac{R_2}{R_1} + \frac{1}{R_1Cs}\right)$$
 
-Compare a node equation, $F = (Ms^2 + Bs + K)X$, with a series RLC loop, $V = (Ls + R + 1/(Cs))I$. Writing it with speed $sX$ instead of displacement, they match term by term:
+A **PI controller** (lesson 32), with $K_p = R_2/R_1$ and $K_i = 1/(R_1C)$, and a sign flip a second inverter removes.
 
-1. **Force** ↔ voltage.
-2. **Speed** ↔ current.
-3. **Mass** ↔ inductance, **damper** ↔ resistance, **spring** ↔ 1/capacitance.
+## Seeing the op-amp PI controller
+<!-- bite: 517fe0cf-4e0f-43b1-a7ab-6fa79f5c11ee -->
 
-That's why the textbook can show (its example 13) a mechanical system and an electrical circuit with identical transfer functions. Engineers once built analogue computers on exactly this: model the machine as a circuit and measure the circuit.
+![Left: an inverting op-amp with input resistor R1 = 10 kilohm and feedback R2 = 20 kilohm in series with C = 100 microfarad, so Kp = 2 and Ki = 1 per second. Right: for a 1 V step error, the output (sign flipped back) jumps to 2 V, then climbs by 1 V every second, reaching 6 V at 4 s.](images/sweep-opamp-pi.svg)
 
-## From the equations to state space
-<!-- bite: a04ab873-ca42-4cca-8322-c4bbf799e24a -->
+Take $R_1 = 10$ kΩ, $R_2 = 20$ kΩ and $C = 100$ μF. Then $K_p = R_2/R_1 = 2$ and $K_i = 1/(R_1C) = 1/(10\,000 \times 0.0001) = 1$ per second.
 
-The same node equations give a state-space model (lesson 33) with each mass's position and speed as states. The textbook's example 5 does this for two masses, with $x_2$ as the output, giving a 4-state model. That's the bridge from this lesson to the modern methods.
+Right: what the circuit puts out when its input jumps to 1 V and stays there (after a second inverter removes the minus sign). The resistor $R_2$ gives the jump: $K_p \times 1 = 2$ V at once. The capacitor keeps charging, which adds $K_i \times 1 = 1$ V every second: 6 V at 4 s. A jump plus a climb is exactly what a PI controller does, built from three parts.
 
-## Worked example 1: one mass, spring and damper, with numbers
-<!-- bite: 19fc3a1f-4421-4eb6-9360-4e65e8521a6e -->
+## Loading: why stages don't just multiply
+<!-- bite: 87395b41-25f8-41c1-a2f0-5ddd6800af85 -->
 
-**Formula.** $F = (Ms^2 + Bs + K)X$ at the mass, so $X/F = 1/(Ms^2 + Bs + K)$; settled displacement under a steady $F$ is $F/K$ (put $s = 0$).
+Two identical RC low-pass stages in a row, each $1/(RCs + 1)$. Is the whole thing $1/(RCs + 1)^2$? Predict, then check.
 
-**Knowns:** $M = 3$ kg, $B = 12$ N·s/m, $K = 60$ N/m, all beside the mass, and a steady push $F = 120$ N applied at $t = 0$.
+No. The second stage draws current from the first, changing the first stage's output: the stages **load** each other. Writing the two mesh equations properly, with $R = C = 1$:
 
-**Want:** the transfer function, its poles, and the settled displacement $= ?$
+$$\frac{V_o}{V_i} = \frac{1}{s^2 + 3s + 1}, \qquad \text{not} \quad \frac{1}{(s+1)^2} = \frac{1}{s^2 + 2s + 1}$$
 
-## Worked example 1 continued: one mass, spring and damper, with numbers
-<!-- bite: 193398af-4a77-46af-bfcb-dc633a5657bf -->
+The poles move from $-1, -1$ to $-0.38$ and $-2.62$. Remember this one: **block diagrams multiply blocks in series only when each block's output isn't affected by what it feeds.** Put a buffer (a non-inverting op-amp with gain 1) between the stages and the product becomes exact.
 
+## Seeing loading slow the circuit
+<!-- bite: a0acf433-9974-4401-9625-381aa5db68ad -->
 
-**Put in the values:** $X/F = \mathbf{1/(3s^2 + 12s + 60)}$. Dividing by 3: $s^2 + 4s + 20 = 0$, poles $\mathbf{-2 \pm 4j}$ — a damped wobble ($\omega_n = \sqrt{20} \approx 4.47$, $\zeta \approx 0.45$). Settled displacement $= 120/60 = \mathbf{2}$ m. The picture shows the cost of the light damping: a peak of 2.42 m at about 0.79 s before it rings down to 2 m.
+![Left: two RC stages in a row, with the second stage drawing current from the first. Right: the real response 1/(s² + 3s + 1) reaches half way at 2.22 s; the product of two separate stages, 1/(s + 1)², would reach it at 1.68 s.](images/sweep-loading.svg)
 
-![A mass of 3 kilograms on a spring of 60 newtons per metre with damping 12, pushed by a steady 120 newtons. The transfer function is 1 over (3 s squared plus 12 s plus 60), poles at minus 2 plus or minus 4j. The displacement peaks at 2.42 metres at about 0.79 seconds and settles at 2 metres.](images/sweep-w29-05-single.svg)
+Left: the two stages, $R = 1$ Ω and $C = 1$ F each. The purple arrow is the problem: the second stage pulls current through the first resistor, so the first capacitor charges more slowly than it would on its own.
 
-## Worked example 2: springs in parallel, then in series
-<!-- bite: ecf1d516-9ff5-43d3-8a43-c6cee5e94e86 -->
-
-**Formula.** Parallel stiffnesses add: $k_{par} = k_1 + k_2$. Series stiffnesses combine as $k_{ser} = k_a k_b/(k_a + k_b)$.
-
-**Knowns:** $k_1 = 200$ N/m and $k_2 = 500$ N/m side by side on one mass; that pair then joined end to end with $k_3 = 350$ N/m.
-
-**Want:** the parallel stiffness, then the series combination $= ?$
-
-## Worked example 2 continued: springs in parallel, then in series
-<!-- bite: fe93d467-dfec-4191-8d2c-1bc87cfd977b -->
-
-
-**Put in the values:** parallel $200 + 500 = \mathbf{700}$ N/m (both springs stretch by the same $x$, so their forces add). Series: $(700 \times 350)/(700 + 350) = 245000/1050 = \mathbf{233}$ N/m. The slip this guards against: adding series springs would claim $700 + 350 = 1050$ N/m, nearly five times too stiff. Series springs share one force, so the softest dominates — exactly the opposite of parallel.
-
-![Springs combined. Top: 200 and 500 newtons per metre in parallel on one mass act as one spring of 700 newtons per metre. Bottom: that 700 combination in series with a 350 spring acts as one spring of 233 newtons per metre, softer than either part.](images/sweep-w29-05-springs.svg)
-
-## Worked example 3: the two-mass system with real numbers
-<!-- bite: ea379955-918e-40da-bca4-29a1bd818df9 -->
-
-**Formula.** The node equations from "A two-mass system", with $X_1/F$ by Cramer's rule: numerator $=$ the far diagonal term $M_2s^2 + Bs + k_2 + k_3$, denominator $=$ (near diagonal)(far diagonal) $-$ (shared term)$^2$.
-
-**Knowns:** $m_1 = 1$ kg, $m_2 = 2$ kg, $k_1 = 10$ N/m to the left wall, $k_3 = 30$ N/m to the right wall, and between the masses $k_2 = 20$ N/m with damper $b = 4$ N·s/m. Force $F$ pushes $m_1$.
-
-**Want:** $X_1/F$, and the static deflections under a steady 100 N $= ?$
-
-## Worked example 3 continued: the two-mass system with real numbers
-<!-- bite: 5a86495d-79b0-4528-8ce5-265be9db72c7 -->
-
-
-**Put in the values:** the diagonals are $s^2 + 4s + 30$ and $2s^2 + 4s + 50$, the shared term is $4s + 20$, so
-
-$$\frac{X_1}{F} = \frac{2s^2 + 4s + 50}{2s^4 + 12s^3 + 110s^2 + 160s + 1100}$$
-
-At DC the damper terms vanish and only the springs remain: $X_1/F = 50/1100$, so a steady 100 N gives $x_1 = \mathbf{4.55}$ m and, from the second row, $x_2 = \mathbf{1.82}$ m. Cross-check on the algebra: put $F = 100$ into the static springs, $10x_1 + 20(x_1 - x_2) = 100$ and $20(x_2 - x_1) + 30x_2 = 0$ — the second gives $x_1 = 2.5x_2$, and the first then gives $55x_2 = 100$. Same numbers, no transform needed.
-
-![A two-mass system with m1 equals 1, m2 equals 2, wall springs k1 equals 10 and k3 equals 30, a middle spring k2 equals 20 and damper b equals 4. Force f pushes m1. The transfer function X1 over F has numerator 2 s squared plus 4 s plus 50 and denominator 2 s to the fourth plus 12 s cubed plus 110 s squared plus 160 s plus 1100. Under a steady 100 newtons the static deflections are x1 equals 4.55 metres and x2 equals 1.82 metres.](images/sweep-w29-05-two-mass-values.svg)
-
-## Common pitfalls
-<!-- bite: 03e19614-1d8b-4e74-b1be-44bf7bc9e076 -->
-
-1. **Writing a spring force with one end's position only.** Use the difference, unless that end is fixed.
-2. **Getting the off-diagonal sign wrong.** Coupling terms are always subtracted.
-3. **Adding series springs.** Series springs combine as $k_1k_2/(k_1 + k_2)$.
-4. **Expecting a damper to damp every mode.** It only damps motion that stretches it.
-5. **Adding series springs.** Worked example 2: 700 in series with 350 is 233 N/m, not 1050. Series combine by $k_ak_b/(k_a + k_b)$.
-6. **Forgetting the mass term vanishes at DC.** In worked example 3 the settled deflections come from the springs alone; $Ms^2$ and $Bs$ are zero at $s = 0$. A static calculation that keeps them has a spurious term.
+Right: both step responses. The dashed grey curve is the wrong answer, $1/(s+1)^2$, which gets half way at 1.68 s. The blue curve is the real circuit, $1/(s^2 + 3s + 1)$, which needs 2.22 s. The slow pole at $-0.38$ is the one that drags it out.
 
 ## Check your understanding
-<!-- bite: 5819140b-7d7f-4001-844b-4048fe7ea7ca -->
+<!-- bite: 758697f4-53f3-49f5-ac6b-e2d2bd9e4b0c -->
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="3c8e1d57" answer="240" -->
-   Springs of 400 N/m and 600 N/m are joined end to end. What is their combined stiffness, in N/m?
+1. <!-- q: mcq id="5f3b9c20" -->
+   A resistor $R$ and capacitor $C$ are in series, and the output is taken across the resistor. What is $V_R/V_i$?
+
+   - [ ] $1/(RCs + 1)$
+   - [x] $RCs/(RCs + 1)$
+   - [ ] $RCs$
+   - [ ] $1/(RCs)$
 
    <details><summary>Answer</summary>
 
-   $400 \times 600/(400 + 600) = 240$ N/m.
+   Voltage divider: $R/(R + 1/(Cs)) = RCs/(RCs + 1)$, a high-pass filter.
 
    </details>
 
-2. <!-- q: mcq id="9a4f2b60" -->
-   A mass $M$ is attached to a wall by a spring $K$ and a damper $B$ side by side, and pushed by force $f$. What is $X/F$?
-
-   - [x] $1/(Ms^2 + Bs + K)$
-   - [ ] $Ms^2 + Bs + K$
-   - [ ] $1/(Ms^2 + K)$
-   - [ ] $K/(Ms^2 + Bs)$
+2. <!-- q: exact id="a9d27e41" answer="0.5" accept="1/2" -->
+   A series RLC circuit has $L = 1$ H, $C = 1$ F and $R = 1$ Ω, with the output across $C$: $1/(s^2 + s + 1)$. What is its damping ratio?
 
    <details><summary>Answer</summary>
 
-   $F = (Ms^2 + Bs + K)X$, so $X/F = 1/(Ms^2 + Bs + K)$.
+   $\omega_n = 1$ and $2\zeta\omega_n = 1$, so $\zeta = 0.5$.
 
    </details>
 
-3. <!-- q: mcq id="e6b30c84" -->
-   In a two-mass system, the coupling spring $k_2$ and damper $b$ join $x_1$ and $x_2$. What is the coefficient of $X_2$ in the equation at $x_1$?
-
-   - [ ] $+(bs + k_2)$
-   - [x] $-(bs + k_2)$
-   - [ ] $-k_2$ only
-   - [ ] $m_2s^2$
+3. <!-- q: exact id="0c6e8b13" answer="-5" accept="−5" -->
+   An inverting op-amp has a 10 kΩ input resistor and a 50 kΩ feedback resistor. What is its gain?
 
    <details><summary>Answer</summary>
 
-   The coupling elements appear with a minus sign: $-(bs + k_2)X_2$.
+   $-Z_2/Z_1 = -50/10 = -5$.
 
    </details>
 
-4. <!-- q: gap id="1d7c5a38" answers="inductance;resistance" -->
-   In the force-voltage analogy, mass corresponds to ___ and a damper corresponds to ___.
+4. <!-- q: gap id="e1b47d96" answers="4;10" -->
+   A PI controller is built as an inverting op-amp with input resistor $R_1 = 25$ kΩ and feedback $R_2 = 100$ kΩ in series with $C = 4$ μF. Its gains are $K_p = $ ___ and $K_i = 1/(R_1C) = $ ___ per second.
 
    <details><summary>Answer</summary>
 
-   Inductance; resistance. (A spring corresponds to 1/capacitance.)
+   $K_p = 100/25 = 4$; $K_i = 1/(25000 \times 4 \times 10^{-6}) = 10$.
 
    </details>
 
-5. <!-- q: open id="b52d9e07" -->
-   Two equal masses are each tied to a wall by a spring, and joined to each other by a damper only. One mode of vibration never dies out. Which one, and why?
+5. <!-- q: open id="7d20c3a5" -->
+   Why isn't the transfer function of two cascaded RC stages equal to the product of the two single-stage transfer functions?
 
    <details><summary>Answer</summary>
 
-   The mode where the masses move together, in step. The damper sits between them and only resists their relative motion; when they move together it isn't stretched, so it removes no energy, and that mode oscillates on the wall springs for ever.
-
-   </details>
-
-## Limits: linear springs and dampers only
-<!-- bite: 72f902a1-2415-42c5-a2ba-60adffc07678 -->
-
-- **Springs stiffen or soften with stretch** in real machines, and dampers are often quadratic in speed (lesson 07). The node equations are exact only for the linear laws in the table.
-- **The ground is assumed fixed.** A moving base changes every spring and damper force from a position to a _difference_ — the picture in worked example 3 has both ends of $k_2$ moving, which is precisely why differences, not absolutes, go in the equations.
-- **Cramer's rule scales badly.** Fine for two masses; a twenty-floor building wants the state-space form of lesson 33, not a 20×20 determinant by hand.
-
-## Check your understanding: worked problems
-<!-- bite: 4b735d4c-7ac8-4654-975a-8b337693547e -->
-
-Work each one out on paper first, then type your answer.
-
-1. <!-- q: exact id="8d496d6e" answer="0.25" sigfigs="2" -->
-   A mass $M = 4$ kg has a damper $B = 2$ N·s/m and a spring $K = 16$ N/m beside it. What is the real part of the poles of $X/F$?
-
-   <details><summary>Answer</summary>
-
-   $X/F = 1/(4s^2 + 2s + 16)$; dividing by 4, $s^2 + 0.5s + 4 = 0$ gives $s = -0.25 \pm 1.98j$, so the real part is $\mathbf{-0.25}$.
-
-   </details>
-
-2. <!-- q: exact id="bafed9f3" answer="171.43" sigfigs="3" -->
-   Springs of 300 N/m and 400 N/m are joined end to end. What is their combined stiffness, in N/m?
-
-   <details><summary>Answer</summary>
-
-   Series: $(300 \times 400)/(300 + 400) = 120000/700 = \mathbf{171}$ N/m.
-
-   </details>
-
-3. <!-- q: exact id="6cf79e33" answer="900" -->
-   Springs of 250 N/m and 650 N/m are side by side on the same mass. What is their combined stiffness, in N/m?
-
-   <details><summary>Answer</summary>
-
-   Parallel: $250 + 650 = \mathbf{900}$ N/m.
-
-   </details>
-
-4. <!-- q: gap id="8d490a63" answers="1/60|0.016667" -->
-   In the force–voltage analogy for a system with spring $K = 60$ N/m, the equivalent capacitance is $C = $ ___ F (the spring corresponds to $1/C$).
-
-   <details><summary>Answer</summary>
-
-   $C = 1/K = 1/60 \approx \mathbf{0.0167}$ F, with inductance $= M$ and resistance $= B$.
-
-   </details>
-
-5. <!-- q: exact id="4d4c245d" answer="2.5" sigfigs="2" -->
-   A mass is held by a spring of 40 N/m. A steady force of 100 N is applied. What is the settled displacement, in metres?
-
-   <details><summary>Answer</summary>
-
-   $x = F/K = 100/40 = \mathbf{2.5}$ m, the $s = 0$ value with the mass and damper terms gone.
+   The second stage draws current from the first, so the first stage's output voltage is lower than it would be unloaded. Its single-stage transfer function assumed nothing was connected. Multiplying blocks is only valid when each output is unaffected by what it drives, for example with a buffer amplifier between them.
 
    </details>
 
 ## Before moving on
-<!-- bite: dcff8a5c-1e3d-46f7-8323-4b29ea3acd1c -->
+<!-- bite: 8b350e63-7c4e-4333-8b7f-af7d590a2cc0 -->
 
-You can model translational mechanical systems with any number of masses. **Next:** [[control-theory/06-modelling-4|06 — Modelling 4: Rotational Systems, Gears and the DC Motor]].
+You can write a circuit's transfer function from impedances, meshes or an op-amp, and you know why loading changes it. **Next:** [[control-theory/06-modelling-4|06 — Modelling 4: Electrical Circuits, Worked]], which works four fresh circuits from start to finish, so the methods stick before you meet mechanical systems.
 
 ## Related
-<!-- bite: be464b80-a61e-4ad4-8772-7231eceb5a29 -->
+<!-- bite: faebc59a-c3a9-4e8f-909b-f73f194b7e87 -->
 
-- Previous: [[control-theory/04-modelling-2|04 — Modelling 2: Transfer Functions of Electrical Circuits]] — mesh analysis there is node equations here.
-- [[control-theory/33-state-space-1|33 — State Space 1: States and the State Equation]]: the same equations as states.
-- [[continuum-mechanics/index|Continuum Mechanics]]
+- Previous: [[control-theory/04-modelling-2|04 — Modelling 2: Poles and Zeros]] — the same algebra from a differential equation; impedances here skip the equation.
+- [[hardware/01-electricity|Hardware: Electricity]]
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
-<!-- bite: 225f609b-e12e-4b1d-b3aa-6df562876564 -->
+<!-- bite: 027f0ba7-bea3-44aa-8fe0-749906c0569e -->
 
-**Level:** Intermediate. **Covers:** mass, spring and damper laws, springs in parallel and series, mechanical networks and node equations, a two-mass system by Cramer's rule, and the force-voltage analogy.
+**Level:** Intermediate. **Covers:** Transfer functions of circuits from impedances, mesh analysis and op-amps, and why loading stops stages simply multiplying.
 
-**Where it sits:** lesson 5 of 66, part 3 of the modelling lessons.
+**Where it sits:** lesson 5 of 88, part 3 of 10 on modelling.
 
-**Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 6 (sections 2 to 4, examples 1 to 5 and 13). Numbers checked in `scripts/diagrams/control_theory.py`; new worked-example pictures and their numbers from `scripts/diagrams/control_sweep.py`.
+**Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University: chapter 3 (sections 2 and 3, examples 1 to 4) and chapter 6 (section 6); worked circuits after N. S. Nise, *Control Systems Engineering*. Numbers checked in `scripts/diagrams/control_theory.py`; new worked-example pictures and their numbers from `scripts/diagrams/control_sweep.py`.

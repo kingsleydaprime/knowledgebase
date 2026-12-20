@@ -348,7 +348,7 @@ Recap: list the forces on each mass (free-body diagram) or draw the network (nod
 
 - Previous: [[mechatronics/13-mechanical-system-elements|13 — Mechanical System Elements]] — the element laws this lesson connects.
 - [[mechatronics/19-two-mass-coupled-systems|Two-Mass Coupled Systems and Analogies]]: the two-train-car system, done end to end.
-- [[control-theory/04-modelling-2|Control Theory: Modelling 2]]: more modelling practice from the control side.
+- [[control-theory/05-modelling-3|Control Theory: Modelling 2]]: more modelling practice from the control side.
 
 ## About this lesson
 <!-- bite: 7ec81a3d-004b-4c16-b33b-bae5b37f746f -->

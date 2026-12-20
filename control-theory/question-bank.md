@@ -49,7 +49,7 @@ Residual $= 400 - 320 = \mathbf{80\ \text{N}}$, which is $80/400 = \mathbf{0.2}$
 
 (a) $G(s) = 12/(3s+6)$: pole at $s = -6/3 = \mathbf{-2}$; steady gain $12/6 = \mathbf{2}$; time constant $3/6 = \mathbf{0.5\ s}$. (b) The tangent slope is $dF/dv = 0.02v$, which at $v=30$ is $\mathbf{0.6}$ per unit speed — the local linear model uses this slope, and it is only valid near $v=30$.
 
-**Revise:** [[control-theory/03-modelling-1|03 — Modelling 1: From Physics to Transfer Functions]] and [[control-theory/07-modelling-5|07 — Modelling 5: Linearisation and System Identification]].
+**Revise:** [[control-theory/03-modelling-1|03 — Modelling 1: From Physics to Transfer Functions]] and [[control-theory/10-modelling-8|10 — Modelling 8: Linearisation and System Identification]].
 
 </details>
 
@@ -61,7 +61,7 @@ Residual $= 400 - 320 = \mathbf{80\ \text{N}}$, which is $80/400 = \mathbf{0.2}$
 
 (a) Voltage divider: $3/(1+3) = \mathbf{0.75}$. (b) Parallel stiffnesses add: $200 + 600 = \mathbf{800\ \text{N/m}}$. (c) Reflected inertia scales with the square of the ratio: $0.05 \times 4^2 = \mathbf{0.8}$. (d) Steady rise $= qR = 15 \times 4 = \mathbf{60\ \text{K}}$; time constant $RC = 4 \times 25 = \mathbf{100\ s}$. One lag, four costumes: the same divider, sum and square rules appear in every domain.
 
-**Revise:** [[control-theory/04-modelling-2|04 — Modelling 2: Transfer Functions of Electrical Circuits]], [[control-theory/05-modelling-3|05 — Modelling 3: Translational Mechanical Systems]], [[control-theory/06-modelling-4|06 — Modelling 4: Rotational Systems, Gears and the DC Motor]] and [[control-theory/08-modelling-6|08 — Modelling 6: Thermal and Fluid Systems]].
+**Revise:** [[control-theory/06-modelling-4|06 — Modelling 4: Electrical Circuits, Worked]], [[control-theory/07-modelling-5|07 — Modelling 5: Translational Mechanical Systems]], [[control-theory/08-modelling-6|08 — Modelling 6: Rotational Systems, Gears and the DC Motor]] and [[control-theory/11-modelling-9|11 — Modelling 9: Thermal Systems]].
 
 </details>
 
@@ -77,7 +77,7 @@ Residual $= 400 - 320 = \mathbf{80\ \text{N}}$, which is $80/400 = \mathbf{0.2}$
 
 Series gains multiply: forward gain $= 2 \times 3 = 6$. Closed loop $= 6/(1 + 6 \times 0.5) = 6/4 = \mathbf{1.5}$.
 
-**Revise:** [[control-theory/09-block-diagrams-1|09 — Block Diagrams 1: Connections and the Feedback Rule]].
+**Revise:** [[control-theory/13-block-diagrams-1|13 — Block Diagrams 1: Connections and the Feedback Rule]].
 
 </details>
 
@@ -89,7 +89,7 @@ Series gains multiply: forward gain $= 2 \times 3 = 6$. Closed loop $= 6/(1 + 6 
 
 (a) Inner closed loop: $3/(1+3) = 0.75$. Outer: $(8 \times 0.75)/(1 + 8 \times 0.75 \times 0.25) = 6/2.5 = \mathbf{2.4}$. (b) Reference alone: $0.8 \times 10 = 8$; disturbance alone: $0.25 \times 20 = 5$; together $C = 8 + 5 = \mathbf{13}$. Superposition is why (a) can be reduced one loop at a time.
 
-**Revise:** [[control-theory/10-block-diagrams-2|10 — Block Diagrams 2: Reduction Rules]] and [[control-theory/11-block-diagrams-3|11 — Block Diagrams 3: Multiple Inputs and Disturbances]].
+**Revise:** [[control-theory/14-block-diagrams-2|14 — Block Diagrams 2: Reduction Rules]] and [[control-theory/15-block-diagrams-3|15 — Block Diagrams 3: Multiple Inputs and Disturbances]].
 
 </details>
 
@@ -105,7 +105,7 @@ Series gains multiply: forward gain $= 2 \times 3 = 6$. Closed loop $= 6/(1 + 6 
 
 Overshoot $= \exp(-\pi\zeta/\sqrt{1-\zeta^2}) = \exp(-2.356) \approx \mathbf{9.5\%}$. Peak time $= \pi/(\omega_n\sqrt{1-\zeta^2}) = \pi/4 \approx \mathbf{0.785\ s}$. Settling time (2%) $= 4/(\zeta\omega_n) = 4/3 \approx \mathbf{1.33\ s}$. The same two numbers, $\zeta$ and $\omega_n$, answer every standard question about the step.
 
-**Revise:** [[control-theory/14-time-response-1|14 — Time Response 1: First- and Second-Order Systems]].
+**Revise:** [[control-theory/20-time-response-2|20 — Time Response 2: Second-Order Systems and Step Specifications]].
 
 </details>
 
@@ -117,7 +117,7 @@ Overshoot $= \exp(-\pi\zeta/\sqrt{1-\zeta^2}) = \exp(-2.356) \approx \mathbf{9.5
 
 (a) The fast pole is ten times farther left, so its transient dies ten times sooner; $-1.5$ dominates the visible response. (b) Phase cost $= \omega\theta = 3 \times 0.2 = 0.6\ \text{rad} \approx \mathbf{34.4^\circ}$ — delay buys no phase back. (c) Routh's first column needs $5 \times 4 - K > 0$, so $\mathbf{0 < K < 20}$. At $K=20$ the auxiliary row $4s^2 + 20$ gives poles at $\pm j\sqrt{5} \approx \mathbf{\pm 2.24j}$: oscillatory, on the boundary.
 
-**Revise:** [[control-theory/15-time-response-2|15 — Time Response 2: Dominant Poles, Delay and Step Tests]], [[control-theory/16-stability-1|16 — Stability 1: What Stability Means and Routh–Hurwitz]] and [[control-theory/17-stability-2|17 — Stability 2: Routh's Special Cases and Stability Design]].
+**Revise:** [[control-theory/21-time-response-3|21 — Time Response 3: Dominant Poles and Time Delay]], [[control-theory/23-stability-1|23 — Stability 1: What Stability Means and the Routh Array]] and [[control-theory/25-stability-3|25 — Stability 3: Routh's Special Cases and Stability Design]].
 
 </details>
 
@@ -133,7 +133,7 @@ Overshoot $= \exp(-\pi\zeta/\sqrt{1-\zeta^2}) = \exp(-2.356) \approx \mathbf{9.5
 
 (a) $e_{ss} = 1/(1+K_p) = 1/21 \approx \mathbf{0.048}$. (b) $e_{ss} = A/K_v = 30/10 = \mathbf{3}$. Each integrator in the loop promotes the loop to track one more kind of input exactly.
 
-**Revise:** [[control-theory/18-steady-state-error-1|18 — Steady-State Error 1: Test Inputs and Error Constants]].
+**Revise:** [[control-theory/26-steady-state-error-1|26 — Steady-State Error 1: Test Inputs and Error Constants]].
 
 </details>
 
@@ -145,7 +145,7 @@ Overshoot $= \exp(-\pi\zeta/\sqrt{1-\zeta^2}) = \exp(-2.356) \approx \mathbf{9.5
 
 (a) $10/(1 + 10 \times 0.5) = 10/6 \approx \mathbf{1.67}$. (b) $S = 1/(1+5) = \mathbf{1/6 \approx 0.17}$: a fractional plant change shows up scaled by about one sixth. (c) New gain $= 13/(1+6.5) = 13/7.5 \approx \mathbf{1.73}$, a rise of $\mathbf{4.0\%}$ from $1.67$, far less than the plant's 30%.
 
-**Revise:** [[control-theory/19-steady-state-error-2|19 — Steady-State Error 2: Non-Unity Feedback and Disturbances]] and [[control-theory/20-sensitivity-to-parameter-changes|20 — Sensitivity to Parameter Changes]].
+**Revise:** [[control-theory/28-steady-state-error-3|28 — Steady-State Error 3: Non-Unity Feedback]] and [[control-theory/30-sensitivity-to-parameter-changes-1|30 — Sensitivity to Parameter Changes 1: How Feedback Shrinks Drift]].
 
 </details>
 
@@ -157,7 +157,7 @@ Overshoot $= \exp(-\pi\zeta/\sqrt{1-\zeta^2}) = \exp(-2.356) \approx \mathbf{9.5
 
 (a) $u = 2(3) + 0.4(10) + 0.5(-2) = 6 + 4 - 1 = \mathbf{9}$. (b) $K_p = 0.6K_u = \mathbf{9.6}$; $T_i = P_u/2 = \mathbf{1\ s}$; $K_i = K_p/T_i = \mathbf{9.6}$ (integral); $T_d = P_u/8 = 0.25\ \text{s}$ (derivative time).
 
-**Revise:** [[control-theory/21-pid-control-1|21 — PID Control 1: The Three Terms]] and [[control-theory/22-pid-control-2|22 — PID Control 2: Tuning and Implementation]].
+**Revise:** [[control-theory/32-pid-control-1|32 — PID Control 1: Proportional and Integral]] and [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]].
 
 </details>
 
@@ -173,7 +173,7 @@ Overshoot $= \exp(-\pi\zeta/\sqrt{1-\zeta^2}) = \exp(-2.356) \approx \mathbf{9.5
 
 There are $n - m = 5 - 2 = 3$ asymptotes, at angles $(2k+1)180^\circ/3$ for $k = 0, 1, 2$: $\mathbf{60^\circ, 180^\circ, 300^\circ}$. Centroid $= (\text{sum of poles} - \text{sum of zeros})/(n-m) = (-20 + 4)/3 = \mathbf{-5.33}$ on the real axis. All three asymptotes pass through that one point.
 
-**Revise:** [[control-theory/23-root-locus-1|23 — Root Locus 1: Sketching the Locus]].
+**Revise:** [[control-theory/36-root-locus-1|36 — Root Locus 1: Sketching the Locus]].
 
 </details>
 
@@ -185,7 +185,7 @@ There are $n - m = 5 - 2 = 3$ asymptotes, at angles $(2k+1)180^\circ/3$ for $k =
 
 (a) Distances from $s=-2$: to the poles $2, 1, 2$ and to the zero $1$. So $K = (2 \times 1 \times 2)/1 = \mathbf{4}$. (b) The low-frequency gain rises by about $z/p = \mathbf{10}$, so steady-state accuracy improves tenfold; the cost is a moved locus near the origin and slower settling if the zero is placed carelessly.
 
-**Revise:** [[control-theory/24-root-locus-2|24 — Root Locus 2: Test Points, Departure Angles and Positive Feedback]] and [[control-theory/25-root-locus-design|25 — Design by Root Locus: Lead and Lag Compensators]].
+**Revise:** [[control-theory/38-root-locus-3|38 — Root Locus 3: Test Points, Departure Angles and Positive Feedback]] and [[control-theory/40-root-locus-design-1|40 — Design by Root Locus 1: Lead and Lag Compensators]].
 
 </details>
 
@@ -201,7 +201,7 @@ There are $n - m = 5 - 2 = 3$ asymptotes, at angles $(2k+1)180^\circ/3$ for $k =
 
 Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At $\omega = 5$: $|G| = 20/(5\sqrt{2}) \approx \mathbf{2.83}$ (about $9.0\ \text{dB}$, exactly half the steady power — the $-3\ \text{dB}$ of the corner), and phase $\mathbf{-45^\circ}$.
 
-**Revise:** [[control-theory/26-frequency-response-1|26 — Frequency Response 1: Bode Plots]].
+**Revise:** [[control-theory/42-frequency-response-1|42 — Frequency Response 1: Bode Plots]].
 
 </details>
 
@@ -213,7 +213,7 @@ Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At 
 
 (a) PM $= 180^\circ - 135^\circ = \mathbf{45^\circ}$. (b) GM $= 1/0.25 = \mathbf{4}$, i.e. $20\log_{10}4 \approx \mathbf{12.0\ dB}$. (c) A flat start is a type 0 system; each slope change of $-20\ \text{dB/decade}$ is a pole, so poles sit at $\omega = \mathbf{2}$ and $\mathbf{20\ rad/s}$.
 
-**Revise:** [[control-theory/27-frequency-response-2|27 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]] and [[control-theory/28-frequency-response-3|28 — Frequency Response 3: Reading Bode Plots and Design by Gain Adjustment]].
+**Revise:** [[control-theory/43-frequency-response-2|43 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]] and [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Reading Bode Plots and Design by Gain Adjustment]].
 
 </details>
 
@@ -225,7 +225,7 @@ Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At 
 
 (a) Anticlockwise once is $N = -1$ (clockwise counts positive), so $Z = N + P = -1 + 2 = \mathbf{1}$: still unstable, it needed two anticlockwise wraps. (b) $G(2j) = 6/(2j(2+2j)) = 6/(-4+4j) = \mathbf{-0.75 - 0.75j}$. (c) $S + T = 1$ always, so $T = \mathbf{0.7}$: error rejected here means noise passed there.
 
-**Revise:** [[control-theory/29-nyquist-1|29 — Nyquist 1: The Nyquist Criterion]], [[control-theory/30-nyquist-2|30 — Nyquist 2: Sketching Polar and Nyquist Plots]] and [[control-theory/31-nyquist-3|31 — Nyquist 3: Uncertainty and Fundamental Limits]].
+**Revise:** [[control-theory/45-nyquist-1|45 — Nyquist 1: The Nyquist Criterion]], [[control-theory/46-nyquist-2|46 — Nyquist 2: Sketching Polar and Nyquist Plots]] and [[control-theory/47-nyquist-3|47 — Nyquist 3: Uncertainty and Fundamental Limits]].
 
 </details>
 
@@ -237,7 +237,7 @@ Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At 
 
 (a) $1/G = (2+2j)/8 = \mathbf{0.25 + 0.25j}$, magnitude $\mathbf{0.354}$ — the reciprocal size, the flipped angle. (b) A crossing at $-0.4$ means $L$ crossed at $-2.5$, so GM $= \mathbf{2.5}$.
 
-**Revise:** [[control-theory/32-inverse-nyquist-plots|32 — Inverse Nyquist Plots]].
+**Revise:** [[control-theory/48-inverse-nyquist-plots|48 — Inverse Nyquist Plots]].
 
 </details>
 
@@ -253,7 +253,7 @@ Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At 
 
 (a) $\dot{x}_1 = 3$; $\dot{x}_2 = -6(2) - 5(3) + 4 = \mathbf{-23}$. So $\dot{x} = [3, -23]$: the second state is falling fast. (b) The characteristic polynomial is $s^2 + 5s + 6 = 0$, roots $\mathbf{-2}$ and $\mathbf{-3}$ — the poles, as always.
 
-**Revise:** [[control-theory/33-state-space-1|33 — State Space 1: States and the State Equation]] and [[control-theory/34-state-space-2|34 — State Space 2: Solution, Eigenvalues and Conversions]].
+**Revise:** [[control-theory/49-state-space-1|49 — State Space 1: States and the State Equation]] and [[control-theory/50-state-space-2|50 — State Space 2: Solution, Eigenvalues and Conversions]].
 
 </details>
 
@@ -265,7 +265,7 @@ Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At 
 
 (a) Denominator coefficients $9$ and $6$ give $A = \begin{bmatrix}0 & 1 \\ -9 & -6\end{bmatrix}$, $B = [0, 1]^T$, $C = [1, 1]$ (the numerator's $1$ and $s$). (b) $X(s) = 8/(s+4)$, so $x(t) = 8e^{-4t}$ and $x(1) = 8e^{-4} \approx \mathbf{0.147}$.
 
-**Revise:** [[control-theory/35-state-space-3|35 — State Space 3: From Transfer Function to State Space]] and [[control-theory/36-state-space-4|36 — State Space 4: Solving the State Equation with Laplace]].
+**Revise:** [[control-theory/51-state-space-3|51 — State Space 3: From Transfer Function to State Space]] and [[control-theory/52-state-space-4|52 — State Space 4: Solving the State Equation with Laplace]].
 
 </details>
 
@@ -277,7 +277,7 @@ Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At 
 
 (a) Output rate $= -\text{input}/RC = 8/0.25 = \mathbf{32}$ units per second (the integrator inverts, so a negative input drives the output up). (b) $[B\ AB] = \begin{bmatrix}3 & -6 \\ 1 & -5\end{bmatrix}$, determinant $= 3(-5) - (-6)(1) = \mathbf{-9 \ne 0}$: full rank, so $\mathbf{controllable}$ — the input reaches both modes.
 
-**Revise:** [[control-theory/37-analogue-computer-simulation|37 — Analogue Computer Simulation]] and [[control-theory/38-controllability-and-observability|38 — Controllability and Observability]].
+**Revise:** [[control-theory/53-analogue-computer-simulation|53 — Analogue Computer Simulation]] and [[control-theory/54-controllability-and-observability|54 — Controllability and Observability]].
 
 </details>
 
@@ -289,7 +289,7 @@ Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At 
 
 (a) Desired polynomial $(s+3)(s+4) = s^2 + 7s + 12$, so $k_2 = \mathbf{7}$ and $k_1 = \mathbf{12}$. (b) Error pole $= a - L = 2 - 12 = \mathbf{-10}$: estimation error decays as $e^{-10t}$. (c) Gain $K = P/(P+R) = 9/12 = \mathbf{0.75}$; posterior variance $(1-K)P = \mathbf{2.25}$ — the measurement cut the uncertainty fourfold.
 
-**Revise:** [[control-theory/39-pole-placement|39 — Pole Placement]], [[control-theory/40-observers|40 — Observers]] and [[control-theory/41-kalman-filter|41 — The Kalman Filter]].
+**Revise:** [[control-theory/55-pole-placement|55 — Pole Placement]], [[control-theory/56-observers|56 — Observers]] and [[control-theory/57-kalman-filter|57 — The Kalman Filter]].
 
 </details>
 
@@ -305,7 +305,7 @@ Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At 
 
 (a) Stationarity gives $u_k = -\lambda_{k+1}/r = -6/2 = \mathbf{-3}$. (b) Spreading evenly is cheapest for a sum of squares: $u_0 = u_1 = \mathbf{3}$, cost $= \tfrac12(9+9) = \mathbf{9}$. Any uneven split reaching the same total costs more.
 
-**Revise:** [[control-theory/42-optimal-control-1|42 — Optimal Control 1: The Performance Index and the Discrete Recipe]] and [[control-theory/43-optimal-control-2|43 — Optimal Control 2: Minimum-Energy Control and Deadbeat]].
+**Revise:** [[control-theory/58-optimal-control-1|58 — Optimal Control 1: The Performance Index and the Discrete Recipe]] and [[control-theory/59-optimal-control-2|59 — Optimal Control 2: Minimum-Energy Control and Deadbeat]].
 
 </details>
 
@@ -317,7 +317,7 @@ Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At 
 
 (a) Gain $K = APB/(R + B^2P) = 1/2 = \mathbf{0.5}$; new $P = Q + A^2P - APBK = 1 + 1 - 0.5 = \mathbf{1.5}$. (b) $u = -8/4 = \mathbf{-2}$. (c) The algebraic equation is $-2P - P^2 + 9 = 0$, i.e. $P^2 + 2P - 9 = 0$, so $P = -1 + \sqrt{10} \approx \mathbf{2.16}$; gain $K = P \approx \mathbf{2.16}$ and closed-loop pole $-1 - K \approx \mathbf{-3.16}$.
 
-**Revise:** [[control-theory/44-optimal-control-3|44 — Optimal Control 3: The Discrete Riccati Equation]], [[control-theory/45-optimal-control-4|45 — Optimal Control 4: Continuous Time and the Euler–Lagrange Equations]] and [[control-theory/46-lqr|46 — LQR]].
+**Revise:** [[control-theory/60-optimal-control-3|60 — Optimal Control 3: The Discrete Riccati Equation]], [[control-theory/61-optimal-control-4|61 — Optimal Control 4: Continuous Time and the Euler–Lagrange Equations]] and [[control-theory/62-lqr|62 — LQR]].
 
 </details>
 
@@ -329,7 +329,7 @@ Steady gain $= 20/5 = 4$, which is $20\log_{10}4 \approx \mathbf{12.0\ dB}$. At 
 
 $x_1 = \mathbf{8}$, $x_2 = \mathbf{6.4}$, $x_3 = \mathbf{5.12}$ — each step multiplies by $0.8$. Re-planning every step means new measurements correct the plan through disturbances and model error, and input limits can be imposed on the very next move; the rest of the plan is a forecast, not a commitment.
 
-**Revise:** [[control-theory/47-lqg-and-mpc|47 — LQG and MPC]].
+**Revise:** [[control-theory/63-lqg-and-mpc|63 — LQG and MPC]].
 
 </details>
 
@@ -345,7 +345,7 @@ $x_1 = \mathbf{8}$, $x_2 = \mathbf{6.4}$, $x_3 = \mathbf{5.12}$ — each step mu
 
 (a) $z = e^{sT} = e^{-0.5} \approx \mathbf{0.607}$: inside the unit circle, as a stable pole should stay. (b) It folds about the $5\ \text{Hz}$ Nyquist frequency and appears at $12 - 10 = \mathbf{2\ Hz}$ — indistinguishable from a real $2\ \text{Hz}$ signal, which is why anti-alias filtering comes before sampling.
 
-**Revise:** [[control-theory/48-digital-control-1|48 — Digital Control 1: Sampling and the z-Transform]].
+**Revise:** [[control-theory/64-digital-control-1|64 — Digital Control 1: Sampling and the z-Transform]].
 
 </details>
 
@@ -357,7 +357,7 @@ $x_1 = \mathbf{8}$, $x_2 = \mathbf{6.4}$, $x_3 = \mathbf{5.12}$ — each step mu
 
 Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) = (1-0.3)/(1+0.3) = \mathbf{0.538}$. Both stay inside the unit circle here; they differ in where imaginary-axis poles land, which is why the choice of method is a design decision, not a detail.
 
-**Revise:** [[control-theory/49-digital-control-2|49 — Digital Control 2: Discretising and Implementing a Controller]].
+**Revise:** [[control-theory/65-digital-control-2|65 — Digital Control 2: Discretising and Implementing a Controller]].
 
 </details>
 
@@ -373,7 +373,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 (a) Equilibria at $x = 0, \pm 1$. The slope $1 - 3x^2$ is $+1$ at $0$ (unstable) and $-2$ at $\pm1$ (stable): perturbations near $\pm1$ are pushed back. (b) $\dot{x} = y = 0$ is the horizontal line $\mathbf{y = 0}$; on it the trajectory is vertical.
 
-**Revise:** [[control-theory/50-nonlinear-systems|50 — Nonlinear Systems]] and [[control-theory/51-phase-plane-1|51 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]].
+**Revise:** [[control-theory/66-nonlinear-systems|66 — Nonlinear Systems]] and [[control-theory/67-phase-plane-1|67 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]].
 
 </details>
 
@@ -385,7 +385,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 (a) Trace $-2$, determinant $5$: eigenvalues $-1 \pm 2j$, a $\mathbf{stable\ spiral}$. (b) Jacobian at $(1,1)$ is $\begin{bmatrix}0 & 1 \\ 2 & -2\end{bmatrix}$, trace $-2$, determinant $-2$: eigenvalues $-1 \pm \sqrt{3} \approx 0.73, -2.73$ — opposite signs, a $\mathbf{saddle}$. (c) $\dot{r} > 0$ inside $r=1$ and $\dot{r} < 0$ outside it, so both starts settle onto the $\mathbf{stable\ limit\ cycle}$ at $r = 1$.
 
-**Revise:** [[control-theory/52-phase-plane-2|52 — Phase Plane 2: The Equilibria of Linear Systems]], [[control-theory/53-phase-plane-3|53 — Phase Plane 3: Linearising Around an Equilibrium]] and [[control-theory/54-limit-cycles-1|54 — Limit Cycles 1: Stable, Unstable and Semi-Stable]].
+**Revise:** [[control-theory/68-phase-plane-2|68 — Phase Plane 2: The Equilibria of Linear Systems]], [[control-theory/69-phase-plane-3|69 — Phase Plane 3: Linearising Around an Equilibrium]] and [[control-theory/70-limit-cycles-1|70 — Limit Cycles 1: Stable, Unstable and Semi-Stable]].
 
 </details>
 
@@ -397,7 +397,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 (a) Divergence $= (1 - 3x^2) - 2 = -1 - 3x^2 < 0$ everywhere: areas only shrink, so $\mathbf{no\ closed\ orbit}$ exists in any region. (b) $\dot{V} = -4x^2 - 2y^2$, negative definite: the origin is $\mathbf{(globally)\ asymptotically\ stable}$. (c) $V_{k+1} - V_k = (0.36 - 1)x_k^2 = \mathbf{-0.64x_k^2} \le 0$: decreasing, so stable. (d) $P = -q/(2a) = 18/6 = \mathbf{3}$.
 
-**Revise:** [[control-theory/55-limit-cycles-2|55 — Limit Cycles 2: Proving They Exist or Don't]], [[control-theory/57-lyapunov-stability-1|57 — Lyapunov Stability 1: What Stable Means]], [[control-theory/58-lyapunov-stability-2|58 — Lyapunov Stability 2: The Direct Method]], [[control-theory/59-lyapunov-stability-3|59 — Lyapunov Stability 3: Global Stability, LaSalle and Discrete Time]] and [[control-theory/60-lyapunov-stability-4|60 — Lyapunov Stability 4: The Lyapunov Equation and the Indirect Method]].
+**Revise:** [[control-theory/71-limit-cycles-2|71 — Limit Cycles 2: Proving They Exist or Don't]], [[control-theory/73-lyapunov-stability-1|73 — Lyapunov Stability 1: What Stable Means]], [[control-theory/74-lyapunov-stability-2|74 — Lyapunov Stability 2: The Direct Method]], [[control-theory/75-lyapunov-stability-3|75 — Lyapunov Stability 3: Global Stability, LaSalle and Discrete Time]] and [[control-theory/76-lyapunov-stability-4|76 — Lyapunov Stability 4: The Lyapunov Equation and the Indirect Method]].
 
 </details>
 
@@ -409,7 +409,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 (a) The disc joining $-1/1$ and $-1/2$ has centre $\mathbf{-0.75}$ and radius $\mathbf{0.25}$. (b) Balance needs $N(A)|L| = 1$, so $N = 2$; with $N = 4M/(\pi A) = 12/(\pi A)$, $A = 12/(2\pi) = \mathbf{6/\pi \approx 1.91}$. (c) Linear interpolation: $2 + 4 \times (1.25/2) = \mathbf{4.5}$. (d) $s = 2 + 3 = \mathbf{5 \ne 0}$: the state is off the surface, so the control drives it back toward $s = 0$ and holds it there by switching.
 
-**Revise:** [[control-theory/61-absolute-stability-1|61 — Absolute Stability 1: The Circle Criterion]], [[control-theory/63-envelope-methods|63 — Envelope Methods]], [[control-theory/64-nonlinear-design-1|64 — Nonlinear Design 1: Describing Functions and Gain Scheduling]] and [[control-theory/65-nonlinear-design-2|65 — Nonlinear Design 2: Feedback Linearisation, Sliding Mode and Adaptive Control]].
+**Revise:** [[control-theory/77-absolute-stability-1|77 — Absolute Stability 1: The Circle Criterion]], [[control-theory/79-envelope-methods|79 — Envelope Methods]], [[control-theory/80-nonlinear-design-1|80 — Nonlinear Design 1: Describing Functions and Gain Scheduling]] and [[control-theory/81-nonlinear-design-2|81 — Nonlinear Design 2: Feedback Linearisation, Sliding Mode and Adaptive Control]].
 
 </details>
 
@@ -421,7 +421,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 Model predictive control (MPC) is spreading from process plants into vehicles and buildings because it handles limits directly, at the price of solving an optimisation at every step. Learning-based tuning and estimation (learned models inside the loop) promise better models from data, at the price of guarantees: a learned model needs the same stability and robustness checks as any other model, and data that never excited a mode cannot certify it. The classical limits in Part 7 do not retire; they become the acceptance tests for the new designs.
 
-**Revise:** [[control-theory/66-where-control-is-going|66 — Where Control Is Going]].
+**Revise:** [[control-theory/82-where-control-is-going|82 — Where Control Is Going]].
 
 </details>
 

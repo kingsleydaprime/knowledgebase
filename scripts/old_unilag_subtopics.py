@@ -753,34 +753,34 @@ CT = "control-theory/"
 EDB = "engineering-design-and-prototyping/ssg-532-question-bank#"
 EE = "engineering-economics/"
 _lin = [
-  S("Linearising around an equilibrium", CT + "53-phase-plane-3#What linearising around an equilibrium means", "Near an equilibrium a non-linear system behaves almost like a linear one, found from the Jacobian."),
-  S("The Jacobian", CT + "53-phase-plane-3#The Jacobian", "The Jacobian is the matrix of partial derivatives, evaluated at the equilibrium."),
-  S("The pendulum's two equilibria", CT + "53-phase-plane-3#The pendulum's two equilibria", "Hanging down is a stable centre or focus; standing up is a saddle."),
-  S("When linearisation fails", CT + "53-phase-plane-3#When linearisation fails: the centre", "If the linear part is a centre, the non-linear terms decide, so Lyapunov's first method gives no answer."),
+  S("Linearising around an equilibrium", CT + "69-phase-plane-3#What linearising around an equilibrium means", "Near an equilibrium a non-linear system behaves almost like a linear one, found from the Jacobian."),
+  S("The Jacobian", CT + "69-phase-plane-3#The Jacobian", "The Jacobian is the matrix of partial derivatives, evaluated at the equilibrium."),
+  S("The pendulum's two equilibria", CT + "69-phase-plane-3#The pendulum's two equilibria", "Hanging down is a stable centre or focus; standing up is a saddle."),
+  S("When linearisation fails", CT + "69-phase-plane-3#When linearisation fails: the centre", "If the linear part is a centre, the non-linear terms decide, so Lyapunov's first method gives no answer."),
 ]
 _513 = lambda t: SUBTOPICS["SSG 513"][t]["subs"]
 
 SUBTOPICS.update({
   "SSG 531": {
     "The phase plane portrait": dict(subs=[
-      S("Why use the phase plane", CT + "51-phase-plane-1#Why use the phase plane", "Plotting position against velocity shows every possible motion of a second-order system in one picture."),
-      S("The vector field", CT + "51-phase-plane-1#The vector field", "An arrow at each point shows which way the state moves from there."),
-      S("The isocline method", CT + "51-phase-plane-1#The isocline method", "Isoclines are curves where the trajectories all have the same slope, used to sketch the portrait by hand."),
-      S("The six linear portraits", CT + "52-phase-plane-2#The six portraits", "The eigenvalues decide whether an equilibrium is a node, saddle, focus or centre, stable or unstable."),
+      S("Why use the phase plane", CT + "67-phase-plane-1#Why use the phase plane", "Plotting position against velocity shows every possible motion of a second-order system in one picture."),
+      S("The vector field", CT + "67-phase-plane-1#The vector field", "An arrow at each point shows which way the state moves from there."),
+      S("The isocline method", CT + "67-phase-plane-1#The isocline method", "Isoclines are curves where the trajectories all have the same slope, used to sketch the portrait by hand."),
+      S("The six linear portraits", CT + "68-phase-plane-2#The six portraits", "The eigenvalues decide whether an equilibrium is a node, saddle, focus or centre, stable or unstable."),
     ] + _lin),
     "Linearisation of non-linear second-order systems (Lyapunov's first method)": dict(subs=_lin + [
-      S("The indirect method in full", CT + "60-lyapunov-stability-4#What the indirect method says, in full", "Lyapunov's first method: the linearised system's eigenvalues decide local stability, unless one has zero real part."),
+      S("The indirect method in full", CT + "76-lyapunov-stability-4#What the indirect method says, in full", "Lyapunov's first method: the linearised system's eigenvalues decide local stability, unless one has zero real part."),
     ]),
     "Limit cycles": dict(subs=[
-      S("What a limit cycle is", CT + "54-limit-cycles-1#What a limit cycle is", "A limit cycle is an isolated closed path that nearby trajectories spiral toward or away from."),
-      S("The three types", CT + "54-limit-cycles-1#Limit cycles and their three types", "Stable, unstable and semi-stable limit cycles."),
-      S("Bendixson's criterion", CT + "55-limit-cycles-2#Bendixson's criterion: no limit cycles", "If the divergence keeps one sign in a region, there is no limit cycle there."),
-      S("Poincaré–Bendixson", CT + "55-limit-cycles-2#Poincaré–Bendixson: a limit cycle exists", "A region that trajectories can't leave and that has no equilibrium must hold a limit cycle."),
-      S("The index theorem", CT + "55-limit-cycles-2#The index theorem", "Any limit cycle must circle equilibria whose indices add up to +1."),
+      S("What a limit cycle is", CT + "70-limit-cycles-1#What a limit cycle is", "A limit cycle is an isolated closed path that nearby trajectories spiral toward or away from."),
+      S("The three types", CT + "70-limit-cycles-1#Limit cycles and their three types", "Stable, unstable and semi-stable limit cycles."),
+      S("Bendixson's criterion", CT + "71-limit-cycles-2#Bendixson's criterion: no limit cycles", "If the divergence keeps one sign in a region, there is no limit cycle there."),
+      S("Poincaré–Bendixson", CT + "71-limit-cycles-2#Poincaré–Bendixson: a limit cycle exists", "A region that trajectories can't leave and that has no equilibrium must hold a limit cycle."),
+      S("The index theorem", CT + "71-limit-cycles-2#The index theorem", "Any limit cycle must circle equilibria whose indices add up to +1."),
     ]),
     "Gradient system decomposition": dict(subs=[
-      S("The Lyapunov equation", CT + "60-lyapunov-stability-4#What the Lyapunov equation is", "$A^T P + P A = -Q$ gives a Lyapunov function for a linear system."),
-      S("Gradient systems", CT + "60-lyapunov-stability-4#Gradient systems and gradient descent", "A gradient system always moves downhill on a function, which then serves as its Lyapunov function."),
+      S("The Lyapunov equation", CT + "76-lyapunov-stability-4#What the Lyapunov equation is", "$A^T P + P A = -Q$ gives a Lyapunov function for a linear system."),
+      S("Gradient systems", CT + "76-lyapunov-stability-4#Gradient systems and gradient descent", "A gradient system always moves downhill on a function, which then serves as its Lyapunov function."),
     ]),
   },
   "SSG 532": {
@@ -895,11 +895,11 @@ PAPERS.update({
 RB = "robotics/"
 IT_ = "information-theory/"
 _resp = [
-  S("First-order systems", CT + "14-time-response-1#First-order systems", "A first-order system rises toward its final value with one time constant."),
-  S("Forced and natural response", CT + "14-time-response-1#Forced and natural response", "The natural response comes from the system itself and dies away; the forced response follows the input."),
-  S("Second-order systems", CT + "14-time-response-1#Second-order systems: the two numbers", "Damping ratio and natural frequency decide whether the response is slow, smooth or oscillating."),
-  S("Step response specifications", CT + "14-time-response-1#Step response specifications", "Rise time, peak time, overshoot and settling time describe a step response."),
-  S("Dominant poles", CT + "15-time-response-2#Dominant poles", "The poles closest to the imaginary axis decide how the system mostly behaves."),
+  S("First-order systems", CT + "19-time-response-1#First-order systems", "A first-order system rises toward its final value with one time constant."),
+  S("Forced and natural response", CT + "19-time-response-1#Forced and natural response", "The natural response comes from the system itself and dies away; the forced response follows the input."),
+  S("Second-order systems", CT + "20-time-response-2#Second-order systems: the two numbers", "Damping ratio and natural frequency decide whether the response is slow, smooth or oscillating."),
+  S("Step response specifications", CT + "20-time-response-2#Step response specifications", "Rise time, peak time, overshoot and settling time describe a step response."),
+  S("Dominant poles", CT + "21-time-response-3#Dominant poles", "The poles closest to the imaginary axis decide how the system mostly behaves."),
 ]
 _robdyn = [
   S("The equation of motion", RB + "09-dynamics#The equation of motion", "Joint torques equal the mass matrix times acceleration plus Coriolis, gravity and friction terms."),
@@ -925,11 +925,11 @@ SUBTOPICS.update({
     "Dynamic system variables": dict(subs=[
       S("What a model is", CT + "03-modelling-1#What a model is", "A model is the set of equations that says how a system's variables change."),
       S("The transfer function", CT + "03-modelling-1#The transfer function of the car", "The transfer function is the output over the input in the Laplace domain."),
-      S("Poles and stability", CT + "03-modelling-1#Poles: the stability rule", "A system is stable when every pole is in the left half of the s-plane."),
-      S("Electrical models", CT + "04-modelling-2#The RLC circuit", "Resistors, inductors and capacitors give the equations of a circuit."),
-      S("Mechanical models", CT + "05-modelling-3#The three elements", "Masses, springs and dampers give the equations of a mechanical system."),
-      S("Rotational models and the DC motor", CT + "06-modelling-4#The DC motor's equations", "Inertias, torsional springs and gears, and the DC motor's electrical and mechanical equations."),
-      S("Linearisation", CT + "07-modelling-5#Linearisation", "A non-linear model is replaced by a straight-line approximation around its operating point."),
+      S("Poles and stability", CT + "04-modelling-2#Poles: the stability rule", "A system is stable when every pole is in the left half of the s-plane."),
+      S("Electrical models", CT + "05-modelling-3#The RLC circuit", "Resistors, inductors and capacitors give the equations of a circuit."),
+      S("Mechanical models", CT + "07-modelling-5#The three elements", "Masses, springs and dampers give the equations of a mechanical system."),
+      S("Rotational models and the DC motor", CT + "08-modelling-6#The DC motor's equations", "Inertias, torsional springs and gears, and the DC motor's electrical and mechanical equations."),
+      S("Linearisation", CT + "10-modelling-8#Linearisation", "A non-linear model is replaced by a straight-line approximation around its operating point."),
     ]),
     "Information": dict(subs=[
       S("Self-information", IT_ + "01-what-information-is#Self-information", "The information in one outcome is how surprising it is: rarer outcomes carry more bits."),
@@ -948,10 +948,10 @@ SUBTOPICS.update({
       S("Feedforward", CT + "02-what-control-theory-is-2#Feedforward: acting before the error", "Feedforward acts on a disturbance you can measure before it causes an error."),
     ]),
     "Representing a system model": dict(subs=[
-      S("Block diagram elements", CT + "09-block-diagrams-1#The elements of a block diagram", "Blocks, summing points and take-off points."),
-      S("Series, parallel and feedback", CT + "09-block-diagrams-1#The feedback rule", "Blocks in series multiply, in parallel add, and a feedback loop gives $\\dfrac{G}{1 + GH}$."),
-      S("Block diagram reduction", CT + "10-block-diagrams-2#The reduction procedure", "Move summing and take-off points until the diagram collapses to one block."),
-      S("Disturbances and superposition", CT + "11-block-diagrams-3#Superposition: the procedure", "Find the output for each input on its own, then add them."),
+      S("Block diagram elements", CT + "13-block-diagrams-1#The elements of a block diagram", "Blocks, summing points and take-off points."),
+      S("Series, parallel and feedback", CT + "13-block-diagrams-1#The feedback rule", "Blocks in series multiply, in parallel add, and a feedback loop gives $\\dfrac{G}{1 + GH}$."),
+      S("Block diagram reduction", CT + "14-block-diagrams-2#The reduction procedure", "Move summing and take-off points until the diagram collapses to one block."),
+      S("Disturbances and superposition", CT + "15-block-diagrams-3#Superposition: the procedure", "Find the output for each input on its own, then add them."),
     ]),
     "Relationships between a model's variables": dict(subs=[
       S("The mass", MX + "13-mechanical-system-elements#The mass, M", "A mass's force is mass times acceleration."),

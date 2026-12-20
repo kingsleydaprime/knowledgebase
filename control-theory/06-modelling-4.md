@@ -1,381 +1,165 @@
 ---
-id: 2eb5b75c-8a2a-4576-9fc5-98efe345b5b7
+id: 956260cb-e6c5-4db4-bee6-5ae711c93fc6
 ---
 
-# Modelling 4: Rotational Systems, Gears and the DC Motor
+# Modelling 4: Electrical Circuits, Worked
 
-Rotating systems follow the same laws as straight-line ones, with torque, angle and inertia, and gears and a DC motor complete the plant.
+Modelling 3 gave you impedances, meshes, op-amps and loading. Can you use them on circuits with fresh values, where nothing is equal to 1?
 
 ## Before you start
-<!-- bite: fa8d9adb-2b7e-45fb-86a3-4d68bcd8d650 -->
+<!-- bite: 52dcdca4-6342-49ba-8c0c-d8a47444b29f -->
 
-You should have read [[control-theory/05-modelling-3|05 — Modelling 3: Translational Mechanical Systems]].
+You should have read [[control-theory/05-modelling-3|05 — Modelling 3: Transfer Functions of Electrical Circuits]], which covered transfer functions of circuits from impedances, mesh analysis and op-amps, and why loading stops stages simply multiplying. This lesson carries straight on from it.
 
-After this lesson you will be able to:
+## Worked example 1: output across the resistor — a high-pass in disguise
+<!-- bite: 2081ee06-0249-4987-b309-b3387d3b02b1 -->
 
-1. write the torque laws for inertia, torsional springs and rotational dampers;
-2. find the transfer function of a two-inertia system;
-3. use the gear relations and reflect inertia and damping through a gear train;
-4. model a DC motor, find its constants from its torque-speed curve, and get its transfer function.
+**Formula.** Voltage divider with the output across $R$: $\dfrac{V_R}{V_i} = \dfrac{R}{R + 1/(Cs)} = \dfrac{RCs}{RCs + 1}$.
 
-## What this lesson covers
-<!-- bite: 2f4ec753-dc6c-40f7-8151-36e385b345fc -->
+**Knowns:** $R = 2$ kΩ and $C = 100$ μF in series, input a 5 V step. **Want:** the transfer function, the time constant, and the output at one time constant $= ?$
 
-The classic control plant is a motor turning a load through gears: an antenna, a robot joint, a printer head. The textbook's opening picture is an antenna azimuth position control system. Everything in this lesson builds up to that plant's transfer function: rotational elements, then gears, then the motor itself.
+## Worked example 1 continued: output across the resistor — a high-pass in disguise
+<!-- bite: 5dfd0664-9f9a-4009-b6fc-27d743742fb0 -->
 
-## Think of it like this
-<!-- bite: def4a847-4461-4d45-b7b6-901586d715b5 -->
 
-A spinning playground roundabout is hard to start and hard to stop: that's inertia. Fix it to the ground with a twisted rubber band and it springs back: a torsional spring. Drag your foot on the ground and it slows: a damper. A bicycle's gears let your legs turn slowly with big force while the wheel spins fast with small force.
+**Put in the values:** $RC = 2000 \times 100 \times 10^{-6} = \mathbf{0.2}$ s — note the slip this invites: kilohms times microfarads is milliseconds, so $2 \times 100 = 200$ ms $= 0.2$ s, not 200,000 of anything. So $V_R/V_i = \mathbf{0.2s/(0.2s + 1)}$, with a zero at the origin: DC gain is **0**, because the capacitor charges up and blocks the steady input. For a 5 V step the resistor initially takes the whole jump, then the capacitor takes over: $v_R = 5e^{-5t}$, which is $\mathbf{1.84}$ V at $t = RC = 0.2$ s and nearly zero by 1 s. Same two components as a low-pass, opposite output terminal, opposite character.
 
-**Where the analogy stops working.** On a bike you feel the gears change the effort. In a model, the gears also change how heavy the load *looks* from the motor: a big load behind a big gear reduction feels light, by the square of the ratio.
+![A series RC circuit with R equals 2 kilohm and C equals 100 microfarad, time constant 0.2 seconds, output taken across the resistor. A 5 volt step appears across the resistor at once, then decays, reaching 1.84 volts at 0.2 seconds and almost zero by 1 second. The capacitor blocks the steady signal, so the DC gain is zero.](images/sweep-w29-04-rc-highpass.svg)
 
-## The rotational elements
-<!-- bite: 8bcfeac0-8843-471a-877e-63c67b24b9b2 -->
+## Worked example 2: a non-inverting PI circuit, no sign flip to undo
+<!-- bite: 7f5ab2b4-69a5-45a3-92da-c1abb8f8199a -->
 
-| Element | Torque law | In $s$ |
-| --- | --- | --- |
-| Inertia $J$ | $T = J\ddot\theta$ | $Js^2$ |
-| Torsional spring $K$ | $T = K(\theta_1 - \theta_2)$ | $K$ |
-| Rotational damper $B$ | $T = B(\dot\theta_1 - \dot\theta_2)$ | $Bs$ |
+**Formula.** Non-inverting gain $\dfrac{V_o}{V_i} = 1 + \dfrac{Z_2}{Z_1}$ with $Z_2 = R_2 + 1/(Cs)$ and $Z_1 = R_1$: $\dfrac{V_o}{V_i} = \left(1 + \dfrac{R_2}{R_1}\right) + \dfrac{1}{R_1Cs}$.
 
-Newton's law for rotation: the sum of torques equals $J$ times the angular acceleration. $K$ is in N·m/rad and $B$ in N·m·s/rad. The method is the same as in Modelling 3: one equation per angle, each spring and damper using the difference of its ends.
+**Knowns:** $R_1 = 10$ kΩ, $R_2 = 10$ kΩ, $C = 100$ μF. **Want:** the gains $K_p$ and $K_i$, and the output 4 s after a 1 V step $= ?$
 
-## A two-inertia system
-<!-- bite: 913d59cb-7409-426f-aae1-7abcaea36ab6 -->
+## Worked example 2 continued: a non-inverting PI circuit, no sign flip to undo
+<!-- bite: 2dbe37fa-ecd8-4a50-808f-3b0ad75cef5c -->
 
-The textbook's example 6: torque $T$ drives inertia $J_1$ (damper $B_1$ to ground), joined by a shaft of stiffness $K$ to inertia $J_2$ (damper $B_2$ to ground).
 
-At $\theta_1$: $T = (J_1s^2 + B_1s + K)\theta_1 - K\theta_2$
+**Put in the values:** $K_p = 1 + 10/10 = \mathbf{2}$ and $K_i = 1/(R_1C) = 1/(10\,000 \times 0.0001) = \mathbf{1}$ per second, so $V_o/V_i = 2 + 1/s$. The 1 V step jumps the output to $2 \times 1 = \mathbf{2}$ V at once (the resistor $R_2$ path), then the capacitor path climbs at $1 \times 1 = 1$ V per second: $\mathbf{6}$ V at 4 s. Unlike the inverting PI above, there is no minus sign for a second amplifier to remove — the price is that the $+1$ from the non-inverting formula is baked into $K_p$, so $K_p$ can never fall below 1 with passive $R_2$.
 
-At $\theta_2$: $0 = -K\theta_1 + (J_2s^2 + B_2s + K)\theta_2$
+![A non-inverting op-amp PI circuit with R1 equals 10 kilohm, feedback of R2 equals 10 kilohm in series with C equals 100 microfarad. Its gain is 2 plus 1 over s. For a 1 volt step the output jumps to 2 volts at once and then climbs by 1 volt every second, reaching 6 volts at 4 seconds, with no sign flip.](images/sweep-w29-04-noninverting.svg)
 
-Cramer's rule, or substitution, gives
+## Worked example 3: loading, with fresh component values
+<!-- bite: e7cb1c7d-af13-4f58-b1aa-eefbf870d53b -->
 
-$$\frac{\theta_2(s)}{T(s)} = \frac{K}{(J_1s^2 + B_1s + K)(J_2s^2 + B_2s + K) - K^2}$$
+**Formula.** Two identical directly-coupled RC stages: write both node equations (as in "Loading" above) to get $V_o/V_i = 1/(R^2C^2s^2 + 3RCs + 1)$. The product of the single-stage functions would be $1/(RCs + 1)^2$.
 
-The same shape as the two-mass system: diagonal terms collect everything at a node, the shared shaft appears off the diagonal.
+**Knowns:** $R = 2$ Ω and $C = 1$ F in each stage. **Want:** both transfer functions, the real poles, and each one's half-way time $= ?$
 
-## Seeing the two inertias
-<!-- bite: af5cde7a-2b0e-4daa-aafd-0cf369ea8d9c -->
+## Worked example 3 continued: loading, with fresh component values
+<!-- bite: d6e09616-ed3a-451d-aa09-f8be4259babe -->
 
-![The two-inertia system: torque T turns inertia J1, which has a damper B1 to ground; a shaft of stiffness K joins it to inertia J2, which has a damper B2 to ground. The angles are theta1 and theta2, and the shaft twists by theta1 minus theta2.](images/sweep-two-inertia.svg)
 
-The same picture as the two masses in lesson 05, turned on its side. Each disk has its own angle, so there are two equations. The shaft is a torsional spring: it twists by $\theta_1 - \theta_2$, so $K$ touches both disks and is the one thing off the diagonal.
+**Put in the values:** $RC = 2$, so the real circuit is $\mathbf{1/(4s^2 + 6s + 1)}$ with poles $(-6 \pm \sqrt{20})/8 = \mathbf{-0.19}$ and $\mathbf{-1.31}$. The product of singles claims $1/(4s^2 + 4s + 1)$, double pole at $-0.5$. Step both: the product reaches half way at **3.36 s**, the real (loaded) circuit at **4.45 s**. Loading again dragged a pole toward the origin — here to $-0.19$ — and the response with it. Fresh numbers, same lesson: never multiply blocks whose output is being pulled by what they drive.
 
-## Gears
-<!-- bite: e57f0855-89c6-47fb-bb56-00c9bb79b154 -->
+![Two cascaded RC stages with R equals 2 ohm and C equals 1 farad each. The real circuit is 1 over (4 s squared plus 6 s plus 1), poles at minus 0.19 and minus 1.31, reaching half way at 4.45 seconds. The wrong product of two separate stages would reach half way at 3.36 seconds.](images/sweep-w29-04-loaded.svg)
 
-A gear with $N_1$ teeth drives one with $N_2$ teeth. The teeth that pass each other are equal in number, so $N_1\theta_1 = N_2\theta_2$. And an ideal gear stores no energy, so the work in equals the work out, $T_1\theta_1 = T_2\theta_2$. Together:
+## Worked example 4: mesh analysis with nothing equal to 1
+<!-- bite: d65addb4-1e11-4fbb-a738-1def9df5294c -->
 
-$$\frac{\theta_2}{\theta_1} = \frac{N_1}{N_2} = \frac{T_1}{T_2}$$
+**Formula.** Mesh equations $\begin{bmatrix}R_1 + Ls & -Ls \\ -Ls & Ls + R_2 + 1/(Cs)\end{bmatrix}\begin{bmatrix}I_1 \\ I_2\end{bmatrix} = \begin{bmatrix}V \\ 0\end{bmatrix}$, then Cramer's rule for $I_2$, multiplying top and bottom by $s$ to clear the $1/(Cs)$.
 
-A small gear driving a big one ($N_1 < N_2$) **slows the output and multiplies its torque**. Each meshing pair reverses the direction of rotation, so an even number of gears in a line reverses the output and an odd number doesn't.
+**Knowns:** $R_1 = 2$ Ω, $R_2 = 1$ Ω, $L = 1$ H (shared), $C = 0.5$ F. **Want:** $I_2/V = ?$ and its poles $= ?$
 
-## Seeing the gears turn
-<!-- bite: 5bd76b4a-dbec-4684-a643-818cc9dda881 -->
+## Worked example 4 continued: mesh analysis with nothing equal to 1
+<!-- bite: aab2bcff-8d1f-4d5d-9895-5471d442b1b3 -->
 
-![A small gear with N1 = 25 teeth drives a big one with N2 = 100. One full turn of the small gear, 360 degrees, turns the big one 90 degrees the other way, and a 1 N·m torque in becomes 4 N·m out. Work in equals work out: 1 × 360 = 4 × 90.](images/sweep-gears.svg)
 
-The small gear has 25 teeth, the big one 100. Turn the small gear once round (360°) and 25 teeth pass; on the big gear, 25 teeth is a quarter of the way round, so it turns 90°, and the other way. Put in 1 N·m and get out 4 N·m. Nothing is lost: $1 \times 360 = 4 \times 90$.
+**Put in the values:** $\Delta \cdot s = (2 + s)(s^2 + s + 2) - s^3 = \mathbf{3s^2 + 4s + 4}$, and Cramer's rule gives $I_2/V = Ls/\Delta = \mathbf{s^2/(3s^2 + 4s + 4)}$. The poles solve $3s^2 + 4s + 4 = 0$: $s = \mathbf{-0.67 \pm 0.94j}$, a damped ring. And the $s^2$ numerator still says what the all-ones example said: $I_2$ settles to zero for a step, because the capacitor in loop 2 blocks steady current.
 
-## Reflecting through gears
-<!-- bite: 4b81e5c8-e066-4223-a2df-df4e362108f8 -->
-
-A motor sees the load through the gears. Moving an inertia or damper from the load side to the motor side, it gets multiplied by the **square** of the gear ratio:
-
-$$J_{at\ motor} = J_{load}\left(\frac{N_1}{N_2}\right)^2, \qquad B_{at\ motor} = B_{load}\left(\frac{N_1}{N_2}\right)^2$$
-
-(The square appears because the gears scale both the angle and the torque.) Worked: a motor with $J_m = 0.5$ kg·m² drives an 8 kg·m² load with 4 N·m·s/rad of damping through gears with $N_1 = 25$, $N_2 = 100$. Then
-
-$$J_{eq} = 0.5 + 8 \times (1/4)^2 = 1, \qquad B_{eq} = 4 \times (1/4)^2 = 0.25$$
-
-The heavy load looks like half a unit of inertia to the motor. That's why motors drive loads through big gear reductions.
-
-## Seeing the load folded in
-<!-- bite: ef0428e3-b0dc-464c-ada4-b1d520013c3c -->
-
-![Top: a motor with Jm = 0.5 drives, through 25:100 gears, a load of J = 8 and B = 4. Bottom: what the motor feels with the gears taken away: the load shrinks by (25/100)² = 1/16, so J_eq = 0.5 + 8/16 = 1 and B_eq = 4/16 = 0.25.](images/sweep-gear-reflect.svg)
-
-Top: the real machine, motor, gears and load. Bottom: the same machine as the motor feels it, with the gears folded away. Every load number is divided by $4^2 = 16$ on the way through. So a load 16 times heavier than the motor ends up feeling the same as the motor's own $0.5$ kg·m², and the total is 1.
-
-## The DC motor's equations
-<!-- bite: 43f8bcfb-0509-4445-b705-efa2f9654fee -->
-
-A DC motor turns current into torque and, while spinning, generates a voltage that opposes the supply (the **back emf**). With armature resistance $R_a$, inductance $L_a$, constant field:
-
-1. **Torque**: $T_m = K_ti_a$, where $K_t$ is the **torque constant**.
-2. **Back emf**: $e_b = K_b\omega_m$, where $K_b$ is the **back-emf constant**.
-3. **Electrical**: $e_a = R_ai_a + L_a\,di_a/dt + e_b$.
-4. **Mechanical**: $T_m = J\ddot\theta_m + B\dot\theta_m$ (plus any load torque).
-
-In SI units, an ideal motor has $K_t = K_b$. Usually $L_a$ is small, and neglecting it, the transfer function from armature voltage to shaft angle is
-
-$$\frac{\theta_m(s)}{E_a(s)} = \frac{K_t/(R_aJ)}{s\left(s + \dfrac{1}{J}\left(B + \dfrac{K_tK_b}{R_a}\right)\right)}$$
-
-Notice $K_tK_b/R_a$ adds to $B$: **the back emf acts like extra damping.**
-
-## Seeing the motor's two halves
-<!-- bite: 2ac1ce9b-3474-4722-849e-6d27ca86b71b -->
-
-![Left, electrical: the armature voltage e_a drives current i_a through R_a and L_a against the back emf e_b = K_b omega. Right, mechanical: the current makes torque T_m = K_t i_a, which turns inertia J against damping B.](images/sweep-dc-motor.svg)
-
-The motor is a circuit on the left and a spinning shaft on the right, joined by two constants. Current makes torque ($K_t$, left to right). Spinning makes a voltage that opposes the supply ($K_b$, right to left). Follow the loop round: faster spin, bigger $e_b$, less voltage left for $R_a$, less current, less torque. The motor brakes itself, which is why $K_tK_b/R_a$ shows up as extra damping.
-
-## The motor's constants from its curve
-<!-- bite: ba6e9947-7b1f-415b-ba33-f85f2de02285 -->
-
-At steady state, the motor's torque-speed curve is a straight line, and its two ends give both constants (the textbook's method):
-
-1. **Stall** (speed 0, torque $T_{st}$): $e_a = R_aT_{st}/K_t$, so $K_t = R_aT_{st}/e_a$.
-2. **No load** (torque 0, speed $\omega_{nL}$): $e_a = K_b\omega_{nL}$, so $K_b = e_a/\omega_{nL}$.
-
-Worked: at $e_a = 100$ V a motor has no-load speed 50 rad/s and stall torque 100 N·m, with $R_a = 2$ Ω. Then $K_b = 100/50 = 2$ and $K_t = 2 \times 100/100 = 2$, equal, as they should be.
-
-## Seeing the torque-speed line
-<!-- bite: 8ff92427-e517-48c7-b0e1-e5946ceef7a7 -->
-
-![The torque-speed line at e_a = 100 V: stall torque 100 N·m at zero speed, no-load speed 50 rad/s at zero torque. The stall end gives K_t = 2 × 100/100 = 2, the no-load end K_b = 100/50 = 2. In between, T = 100 minus 2 omega.](images/sweep-torque-speed.svg)
-
-The worked motor's line. The red end (stalled, not turning) has no back emf, so all 100 V drive current through $R_a$: that gives $K_t$. The green end (no load) makes no torque, so no current flows and the back emf equals the supply: that gives $K_b$. Every point in between is a load the motor can hold: at 25 rad/s it gives 50 N·m.
-
-## Putting it together
-<!-- bite: 21bb2b60-58c0-44f2-b916-c746c7d5bc22 -->
-
-That motor drives the geared load from before, so $J = 1$ and $B = 0.25$ at the motor. Predict before reading on: what's $\theta_L/E_a$?
-
-$$\frac{1}{J}\left(B + \frac{K_tK_b}{R_a}\right) = 0.25 + 2 = 2.25, \qquad \frac{K_t}{R_aJ} = 1$$
-
-$$\frac{\theta_m}{E_a} = \frac{1}{s(s + 2.25)}, \qquad \frac{\theta_L}{E_a} = \frac{1}{4} \cdot \frac{1}{s(s + 2.25)} = \frac{0.25}{s(s + 2.25)}$$
-
-A pole at the origin (angle is the integral of speed: type 1, lesson 18) and one at $-2.25$. That's the standard position-control plant you'll meet in almost every later example.
-
-## The geared motor as a block diagram
-<!-- bite: bf250300-2991-42c8-a60f-e666924547e9 -->
-
-Here is the same plant drawn block by block, so you can see where each constant sits.
-
-![Block diagram of the geared DC motor: armature voltage minus back emf, divided by the armature resistance, gives current; times Kt gives torque; through 1 over (J s + B) gives speed; integrating gives the motor angle, which the gear ratio N1 over N2 turns into the load angle; speed times Kb feeds back as the back emf.](images/ct-dc-motor.svg)
-
-## Worked example 1: a two-inertia system whose angle never settles
-<!-- bite: 0c4bdbc1-ab4a-4a37-910b-f507de575d6e -->
-
-**Formula.** $\dfrac{\theta_2}{T} = \dfrac{K}{(J_1s^2 + B_1s + K)(J_2s^2 + B_2s + K) - K^2}$ from the node equations above.
-
-**Knowns:** $J_1 = 2$, $J_2 = 4$ kg·m², $B_1 = 1$, $B_2 = 2$ N·m·s/rad to ground, shaft $K = 20$ N·m/rad, and a steady torque $T = 10$ N·m on $J_1$.
-
-**Want:** $\theta_2/T$ and the behaviour of $\theta_2$ $= ?$
-
-## Worked example 1 continued: a two-inertia system whose angle never settles
-<!-- bite: 951cce2f-e1fc-4855-b2e2-5425abbeca02 -->
-
-
-**Put in the values:** diagonals $2s^2 + s + 20$ and $4s^2 + 2s + 20$, so
-
-$$\frac{\theta_2}{T} = \frac{20}{8s^4 + 8s^3 + 122s^2 + 60s}$$
-
-Look at the denominator: **there is no constant term**, so $s = 0$ is a pole. That is the slip case to spot before calculating anything: with no torsional spring anchoring either disk to ground, a steady torque does not give a steady angle — the pair eventually turns at a steady _speed_ (the dampers set it) and the angle ramps forever. Simulated, $\theta_2$ reaches about **26.6 rad at 10 s** and is still rising. A DC-gain question here has answer "infinite, because the angle integrates the speed", and saying so is the correct working, not a failure to finish.
-
-## Seeing the two-inertia ramp
-<!-- bite: 6c3ea749-a53e-48fd-b231-9a49e495f402 -->
-
-![A two-inertia system with J1 equals 2 and J2 equals 4 joined by a shaft of stiffness 20, dampers 1 and 2 to ground, driven by a steady torque of 10 newton metres at J1. Theta2 over T is 20 over (8 s to the fourth plus 8 s cubed plus 122 s squared plus 60 s). The denominator has no constant term, a pole at the origin, so theta2 does not settle: it ramps, reaching about 26.6 radians at 10 seconds and still rising.](images/sweep-w29-06-two-inertia.svg)
-
-## Worked example 2: reflecting a heavy load through 15:60 gears
-<!-- bite: e057884e-6d9f-40bf-aa4b-0d3de43a1df9 -->
-
-**Formula.** $J_{at\ motor} = J_{load}(N_1/N_2)^2$ and $B_{at\ motor} = B_{load}(N_1/N_2)^2$; add the motor's own $J_m$.
-
-**Knowns:** $N_1 = 15$, $N_2 = 60$, load $J_{load} = 32$ kg·m² with $B_{load} = 8$ N·m·s/rad, motor $J_m = 1$ kg·m².
-
-**Want:** the equivalent inertia and damping at the motor $= ?$
-
-## Worked example 2 continued: reflecting a heavy load through 15:60 gears
-<!-- bite: 05778bed-eb6e-4b91-b7a8-d2b3613d52ec -->
-
-
-**Put in the values:** ratio $= 15/60 = 1/4$, squared $= 1/16$. $J_{eq} = 1 + 32/16 = \mathbf{3}$ kg·m² and $B_{eq} = 8/16 = \mathbf{0.5}$ N·m·s/rad. The slip: reflecting by the ratio itself (not squared) would claim $1 + 8 = 9$, three times too heavy — the square appears because gears scale angle _and_ torque.
-
-![A load of J equals 32 and B equals 8 behind 15 to 60 gears, ratio one quarter, on a motor with Jm equals 1. Reflected through the gears by the square of the ratio, the load looks like J equals 2 and B equals 0.5 at the motor, so the motor feels Jeq equals 3 and Beq equals 0.5.](images/sweep-w29-06-reflect.svg)
-
-## Worked example 3: both motor constants from one torque–speed line
-<!-- bite: 98dce383-4faa-47a2-9248-9f1bb786114f -->
-
-**Formula.** Stall end: $K_t = R_aT_{st}/e_a$. No-load end: $K_b = e_a/\omega_{nL}$. The line between them is straight.
-
-**Knowns:** at $e_a = 60$ V the no-load speed is $\omega_{nL} = 40$ rad/s, the stall torque is $T_{st} = 45$ N·m, and $R_a = 2$ Ω.
-
-**Want:** $K_b$, $K_t$, and the torque available at 20 rad/s $= ?$
-
-## Worked example 3 continued: both motor constants from one torque–speed line
-<!-- bite: 439251c3-6898-4772-8fae-9226333fcd32 -->
-
-
-**Put in the values:** $K_b = 60/40 = \mathbf{1.5}$ V·s/rad. $K_t = 2 \times 45/60 = \mathbf{1.5}$ N·m/A — equal, as an ideal SI motor requires; if your two numbers disagree, suspect a units slip (revolutions per minute against radians per second is the usual one). The line runs from $(0, 45)$ to $(40, 0)$, so at $\omega = 20$ rad/s it gives $45 - 45 \times 20/40 = \mathbf{22.5}$ N·m.
-
-![The torque-speed line at 60 volts: stall torque 45 newton metres at zero speed, no-load speed 40 radians per second at zero torque. The stall end gives Kt equals 1.5 and the no-load end Kb equals 1.5. In between, at 20 radians per second, the motor holds 22.5 newton metres.](images/sweep-w29-06-torque-speed.svg)
-
-## Worked example 4: the geared motor's speed, end to end
-<!-- bite: 9374445e-6d70-4746-8686-f60a73e3facb -->
-
-**Formula.** $\dfrac{\theta_m}{E_a} = \dfrac{K_t/(R_aJ)}{s\,(s + (B + K_tK_b/R_a)/J)}$ with the reflected $J$ and $B$ from worked example 2; load angle is the motor angle times $N_1/N_2$.
-
-**Knowns:** $K_t = K_b = 1.5$, $R_a = 2$ Ω, $J_{eq} = 3$, $B_{eq} = 0.5$, gears 15:60, and $e_a = 60$ V.
-
-**Want:** $\theta_m/E_a$, $\theta_L/E_a$, and the two steady speeds $= ?$
-
-## Worked example 4 continued: the geared motor's speed, end to end
-<!-- bite: 7f10b5b2-9d81-4b51-8ca2-f84ee21e8df9 -->
-
-
-**Put in the values:** $(B + K_tK_b/R_a)/J = (0.5 + 2.25/2)/3 = 1.625/3 = \mathbf{0.542}$, and $K_t/(R_aJ) = 1.5/6 = \mathbf{0.25}$, so $\theta_m/E_a = 0.25/(s(s + 0.542))$ and $\theta_L/E_a = \mathbf{0.0625/(s(s + 0.542))}$. Speed is the derivative, so $\omega_m/E_a = 0.25/(s + 0.542)$: at 60 V the motor settles at $0.25 \times 60/0.542 = \mathbf{27.7}$ rad/s, and the load, a quarter of that, at $\mathbf{6.9}$ rad/s. The origin pole again says the _angles_ ramp; the speeds are what settle.
-
-![The geared motor of the worked examples at 60 volts: motor inertia 3, damping 0.5, Kt equals Kb equals 1.5, Ra equals 2, gears 15 to 60. The motor angle transfer function is 0.25 over (s (s plus 0.542)). The motor speed settles at 27.7 radians per second and the load speed, a quarter of it, at 6.9 radians per second.](images/sweep-w29-06-motor-speeds.svg)
+![Mesh analysis on a two-loop circuit with R1 equals 2 ohm, a shared inductor L equals 1 henry, R2 equals 1 ohm and C equals 0.5 farad. Mesh currents I1 and I2 both go clockwise. The determinant times s is 3 s squared plus 4 s plus 4, so I2 over V equals s squared over (3 s squared plus 4 s plus 4), poles at minus 0.67 plus or minus 0.94j.](images/sweep-w29-04-mesh.svg)
 
 ## Common pitfalls
-<!-- bite: 66ba7a85-b127-4502-8ab2-bcb795298781 -->
+<!-- bite: 80a6e726-7fe8-4789-ab71-eb298c94c25f -->
 
-1. **Reflecting by the ratio, not its square.** Inertia and damping scale by $(N_1/N_2)^2$.
-2. **Inverting the gear ratio.** $\theta_2/\theta_1 = N_1/N_2$: the output turns less when it has more teeth.
-3. **Forgetting the back emf.** It's the motor's built-in feedback and adds damping $K_tK_b/R_a$.
-4. **Treating $K_t$ and $K_b$ as unrelated.** In SI units they're equal for an ideal motor.
-5. **Expecting a steady angle from a steady torque.** With no spring to ground the angle integrates the speed (worked examples 1 and 4): ask for the steady _speed_ instead, or the answer really is a ramp.
-6. **Mixing revolutions per minute with radians per second in $K_b$.** $K_b$ in V·s/rad needs $\omega$ in rad/s; a no-load speed quoted in rpm must be converted ($\times 2\pi/60$) before dividing into $e_a$.
+1. **Forgetting impedance of a capacitor is $1/(Cs)$.** Not $Cs$.
+2. **Dropping the minus sign on shared components** in mesh equations.
+3. **Multiplying loaded stages.** Write the full circuit equations or add a buffer.
+4. **Forgetting the inverting amplifier's minus sign.**
+5. **Unit slips in $RC$ and $R_1C$.** kΩ × μF = ms, and $1/(RC)$ needs seconds: $R_1 = 10$ kΩ with $C = 100$ μF gives $K_i = 1$, not 1000 (worked example 2).
+6. **Believing an ideal op-amp's ramp forever.** Worked example 2's output climbs without limit on paper; a real amplifier saturates at its supply rails within seconds. The transfer function describes the circuit only while it is unsaturated.
 
-## Check your understanding
-<!-- bite: 4b8d5b35-23ad-4a15-984b-1c083f15959a -->
+## Limits: ideal components, real circuits
+<!-- bite: 19ee46c3-b946-42b5-8305-62a459cf54b8 -->
 
-Try each one before you open the answer.
-
-1. <!-- q: exact id="6b1d9e20" answer="0.33333" accept="1/3" sigfigs="3" -->
-   A 20-tooth gear drives a 60-tooth gear. What is $\theta_2/\theta_1$?
-
-   <details><summary>Answer</summary>
-
-   $N_1/N_2 = 20/60 = 1/3$. The output turns a third as far, with three times the torque.
-
-   </details>
-
-2. <!-- q: exact id="c4a8f371" answer="1" -->
-   A 9 kg·m² load sits behind that same 20:60 gear pair. What inertia does the motor see, in kg·m²?
-
-   <details><summary>Answer</summary>
-
-   $9 \times (20/60)^2 = 9/9 = 1$.
-
-   </details>
-
-3. <!-- q: exact id="2f9e5b06" answer="3" -->
-   At 120 V, a DC motor's no-load speed is 40 rad/s. What is $K_b$, in V·s/rad?
-
-   <details><summary>Answer</summary>
-
-   $K_b = e_a/\omega_{nL} = 120/40 = 3$.
-
-   </details>
-
-4. <!-- q: mcq id="8d3c1a47" -->
-   In $\theta_m/E_a = \dfrac{K_t/(R_aJ)}{s(s + (B + K_tK_b/R_a)/J)}$, what does the term $K_tK_b/R_a$ represent?
-
-   - [ ] The motor's inertia
-   - [x] Extra damping from the back emf
-   - [ ] The gear ratio
-   - [ ] The armature inductance
-
-   <details><summary>Answer</summary>
-
-   The back emf opposes the supply in proportion to speed, so the current, and therefore the torque, fall as speed rises: exactly what a damper does.
-
-   </details>
-
-5. <!-- q: open id="e0b6a83d" -->
-   Why do motors usually drive heavy loads through a large gear reduction, judging by how inertia is reflected?
-
-   <details><summary>Answer</summary>
-
-   A load's inertia appears at the motor multiplied by $(N_1/N_2)^2$. With a 1:10 reduction, the load looks 100 times lighter, so a small, fast motor can accelerate it, while the gears also multiply the motor's torque at the load.
-
-   </details>
-
-## Limits: ideal gears, an ideal motor
-<!-- bite: 205d01df-b27c-4f7b-b803-135181d8458c -->
-
-- **Ideal gears transmit all the power.** Real backlash, friction and tooth compliance add dead zones and extra poles the reflection formulas ignore.
-- **Armature inductance was neglected.** It matters for fast current changes (high electrical bandwidth); lesson 21's filtered derivative is one place it returns.
-- **$K_t = K_b$ is an ideal-motor identity.** Saturation, brush drops and heating move the real constants, and stall is a brief condition, not an operating point — a stalled motor at full voltage overheats.
+- **Ideal $L$ and $C$ have no losses.** Real inductors have winding resistance and capacitors leak; at low frequencies and long times those move the poles this lesson computes.
+- **Op-amps saturate and slew.** The gain formulas hold only inside the supply rails and below the slew-rate limit — check the output a worked example predicts against both.
+- **Loading cuts both ways.** A stage that must drive a heavy load is not described by its unloaded transfer function, whether the load is a second RC stage or the next system in the chain.
 
 ## Check your understanding: worked problems
-<!-- bite: 92460bbb-ea10-4eba-923d-77762087b088 -->
+<!-- bite: 877adadc-1108-418a-b20a-271998cd1248 -->
 
 Work each one out on paper first, then type your answer.
 
-1. <!-- q: exact id="76f92ad9" answer="0.2" sigfigs="2" -->
-   A 12-tooth gear drives a 60-tooth gear. What is $\theta_2/\theta_1$?
+1. <!-- q: exact id="1efc7e49" answer="0.5" sigfigs="2" -->
+   A series RC circuit has $R = 5$ kΩ and $C = 100$ μF, output across the capacitor. What is its time constant, in seconds?
 
    <details><summary>Answer</summary>
 
-   $N_1/N_2 = 12/60 = \mathbf{0.20}$. The output turns a fifth as far, with five times the torque.
+   $RC = 5000 \times 100 \times 10^{-6} = \mathbf{0.50}$ s.
 
    </details>
 
-2. <!-- q: exact id="e7862248" answer="2" -->
-   A 50 kg·m² load sits behind that same 12:60 gear pair. What inertia does the motor see from the load alone, in kg·m²?
+2. <!-- q: exact id="48694f5e" answer="0" -->
+   For that same circuit (output across the capacitor), what is the DC gain $V_o/V_i$ at $s = 0$?
 
    <details><summary>Answer</summary>
 
-   $50 \times (12/60)^2 = 50/25 = \mathbf{2}$ kg·m².
+   $V_o/V_i = 1/(RCs + 1)$ across the capacitor, so at $s = 0$ the gain is $\mathbf{1}$: once charging stops there is no current, hence no drop across $R$, and the capacitor holds the whole input. (Across the _resistor_ the same circuit's gain $RCs/(RCs + 1)$ would be 0 at DC — worked example 1.)
 
    </details>
 
-3. <!-- q: exact id="2af8a916" answer="2.5" sigfigs="2" -->
-   At 100 V, a DC motor's no-load speed is 40 rad/s. What is $K_b$, in V·s/rad?
+3. <!-- q: exact id="f4776b0c" answer="4" -->
+   A non-inverting op-amp has $R_1 = 20$ kΩ and a feedback resistor $R_2 = 60$ kΩ (no capacitor). What is its gain?
 
    <details><summary>Answer</summary>
 
-   $K_b = e_a/\omega_{nL} = 100/40 = \mathbf{2.5}$ V·s/rad.
+   $1 + Z_2/Z_1 = 1 + 60/20 = \mathbf{4}$.
 
    </details>
 
-4. <!-- q: exact id="07851c99" answer="50" sigfigs="2" -->
-   That motor ($K_b = 2.5$, and $K_t = K_b$ in SI) has $R_a = 5$ Ω. What is its stall torque at 100 V, in N·m?
+4. <!-- q: gap id="3a6df3b1" answers="4;2" -->
+   An inverting PI op-amp has $R_1 = 50$ kΩ, feedback $R_2 = 200$ kΩ in series with $C = 10$ μF. Its $K_p = $ ___ and $K_i = $ ___ per second.
 
    <details><summary>Answer</summary>
 
-   Rearrange $K_t = R_aT_{st}/e_a$: $T_{st} = K_te_a/R_a = 2.5 \times 100/5 = \mathbf{50}$ N·m. (Equivalently: stall current $100/5 = 20$ A times $K_t = 2.5$.)
+   $K_p = 200/50 = \mathbf{4}$; $K_i = 1/(50\,000 \times 10 \times 10^{-6}) = 1/0.5 = \mathbf{2}$ per second.
 
    </details>
 
-5. <!-- q: mcq id="b77dcf13" -->
-   A geared motor's angle transfer function is $\theta_L/E_a = 0.0625/(s(s + 0.542))$. What happens to $\theta_L$ under a steady voltage?
+5. <!-- q: mcq id="cc39a480" -->
+   Two identical RC low-pass stages ($R = C = 1$) are connected directly, output across the second capacitor. What is the true transfer function?
 
-   - [ ] It settles to a constant angle
-   - [x] It ramps without limit (the pole at the origin integrates the steady speed)
-   - [ ] It oscillates forever
-   - [ ] It decays to zero
+   - [ ] $1/(s + 1)^2$
+   - [x] $1/(s^2 + 3s + 1)$
+   - [ ] $1/(s^2 + s + 1)$
+   - [ ] $1/(2s + 1)$
 
    <details><summary>Answer</summary>
 
-   It ramps: the $s$ in the denominator is an integrator, so a settled speed means a forever-growing angle — worked example 4's load speed of 6.9 rad/s, written as an angle.
+   $1/(s^2 + 3s + 1)$: the second stage loads the first, so the product of single-stage functions is wrong (worked example 3 shows the same effect with $R = 2$).
 
    </details>
 
 ## Before moving on
-<!-- bite: 47abc184-19c7-4205-98a7-53037d87a551 -->
+<!-- bite: 81ddddc3-54a7-427a-a517-3ffe6dfe3c9b -->
 
-You can model rotational systems, gears and a DC motor. **Next:** [[control-theory/07-modelling-5|07 — Modelling 5: Linearisation and System Identification]], which deals with plants that aren't linear, and plants whose models you have to measure.
+You can find any linear circuit's transfer function from impedances. **Next:** [[control-theory/07-modelling-5|07 — Modelling 5: Translational Mechanical Systems]], the same idea for masses, springs and dampers.
 
 ## Related
-<!-- bite: 0cfcafd8-7f11-47b6-a3f2-c3f7b95b2e7c -->
+<!-- bite: 7372ebad-87c2-43ce-9f85-6b25a7728fa3 -->
 
-- Previous: [[control-theory/05-modelling-3|05 — Modelling 3: Translational Mechanical Systems]] — the same node equations, turned through ninety degrees.
-- [[robotics/03-actuators-and-motion|Robotics: Actuators and Motion]]
+- Previous: [[control-theory/05-modelling-3|05 — Modelling 3: Transfer Functions of Electrical Circuits]] — transfer functions of circuits from impedances, mesh analysis and op-amps, and why loading stops stages simply multiplying.
+- [[hardware/01-electricity|Hardware: Electricity]]
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
-<!-- bite: a90c2e8b-6203-4007-abca-fd46a2db5f76 -->
+<!-- bite: 1e08e511-29b8-413d-8f06-904bf0fa6586 -->
 
-**Level:** Intermediate. **Covers:** rotational elements, a two-inertia system, gear relations and reflected impedances, DC motor equations, motor constants from the torque-speed curve, and the geared motor's transfer function.
+**Level:** Intermediate. **Covers:** Four circuits worked from start to finish: a hidden high-pass, a non-inverting PI, loading and a two-loop network.
 
-**Where it sits:** lesson 6 of 66, part 4 of the modelling lessons.
+**Where it sits:** lesson 6 of 88, part 4 of 10 on modelling.
 
-**Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 6 (sections 5 and 7, examples 6, 10 and 13). Numbers and the original diagrams from `scripts/diagrams/control_theory.py`; new worked-example pictures and their numbers from `scripts/diagrams/control_sweep.py`.
+**Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University: chapter 3 (sections 2 and 3, examples 1 to 4) and chapter 6 (section 6); worked circuits after N. S. Nise, *Control Systems Engineering*. Numbers checked in `scripts/diagrams/control_theory.py`; new worked-example pictures and their numbers from `scripts/diagrams/control_sweep.py`.

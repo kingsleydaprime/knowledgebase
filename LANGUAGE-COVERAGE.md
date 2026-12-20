@@ -497,7 +497,7 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-2\|old-unilag-systems-engineering/500l/ssg-511-mock-exam-2]] | Python | — |
 | other | [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-3\|old-unilag-systems-engineering/500l/ssg-511-mock-exam-3]] | Python | — |
 | other | [[concepts/01-best-practices/08-data-migrations\|concepts/01-best-practices/08-data-migrations]] | TS/JS | — |
-| other | [[control-theory/22-pid-control-2\|control-theory/22-pid-control-2]] | Python | — |
+| other | [[control-theory/34-pid-control-3\|control-theory/34-pid-control-3]] | Python | — |
 | other | [[cybersecurity/01-fundamentals/04-security-principles\|cybersecurity/01-fundamentals/04-security-principles]] | Python | — |
 | other | [[cybersecurity/04-web-security/02-secure-authentication\|cybersecurity/04-web-security/02-secure-authentication]] | Python | — |
 | other | [[cybersecurity/05-cryptography/02-symmetric-encryption\|cybersecurity/05-cryptography/02-symmetric-encryption]] | Python | — |

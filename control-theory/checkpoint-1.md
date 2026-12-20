@@ -6,7 +6,7 @@ minutes: 60
 
 # Control Theory Checkpoint 1: Feedback, Modelling, Diagrams and Time Response
 
-A 1-hour test on lessons 01 to 16: the feedback loop, modelling physical systems, block diagrams and signal flow graphs, time response, and stability. Take it when you have finished lesson 16, before lesson 17.
+A 1-hour test on lessons 01 to 24: the feedback loop, modelling physical systems, block diagrams and signal flow graphs, time response, and stability. Take it when you have finished lesson 23, before lesson 25.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -63,7 +63,7 @@ An $RC$ circuit has $R = 2000\ \Omega$ and $C = 250\ \mu\text{F}$. What is its t
 
 $\tau = RC = 2000 \times 0.00025 = \mathbf{0.5\ s}$.
 
-**Revise:** [[control-theory/04-modelling-2|04 — Modelling 2: Transfer Functions of Electrical Circuits]].
+**Revise:** [[control-theory/05-modelling-3|05 — Modelling 3: Transfer Functions of Electrical Circuits]].
 
 </details>
 
@@ -76,7 +76,7 @@ Two springs of $600\ \text{N/m}$ and $300\ \text{N/m}$ carry a load in series (e
 
 Series stiffness: $1/k = 1/600 + 1/300$, so $k = (600 \times 300)/900 = \mathbf{200\ N/m}$ — softer than either spring alone.
 
-**Revise:** [[control-theory/05-modelling-3|05 — Modelling 3: Translational Mechanical Systems]].
+**Revise:** [[control-theory/07-modelling-5|07 — Modelling 5: Translational Mechanical Systems]].
 
 </details>
 
@@ -89,7 +89,7 @@ A gear ratio of $3$ (motor speed to load speed) reflects a load inertia of $0.04
 
 Reflected inertia scales with the square of the ratio: $0.04 \times 3^2 = \mathbf{0.36}$.
 
-**Revise:** [[control-theory/06-modelling-4|06 — Modelling 4: Rotational Systems, Gears and the DC Motor]].
+**Revise:** [[control-theory/09-modelling-7|09 — Modelling 7: Rotational Systems and the DC Motor, Worked]].
 
 </details>
 
@@ -102,7 +102,7 @@ A drag force is $F = 0.01v^2$. At the operating point $v = 30$, what is the tang
 
 $dF/dv = 0.02v$, so at $v = 30$ the slope is $\mathbf{0.6}$ force units per speed unit — the coefficient the linear model uses near that point.
 
-**Revise:** [[control-theory/07-modelling-5|07 — Modelling 5: Linearisation and System Identification]].
+**Revise:** [[control-theory/10-modelling-8|10 — Modelling 8: Linearisation and System Identification]].
 
 </details>
 
@@ -115,7 +115,7 @@ A heater puts $12\ \text{W}$ into a block through a thermal resistance of $3\ \t
 
 Steady rise $= qR = 12 \times 3 = \mathbf{36\ K}$.
 
-**Revise:** [[control-theory/08-modelling-6|08 — Modelling 6: Thermal and Fluid Systems]].
+**Revise:** [[control-theory/11-modelling-9|11 — Modelling 9: Thermal Systems]].
 
 </details>
 
@@ -128,7 +128,7 @@ A unity-feedback loop has forward-path gain $6$ and feedback-path gain $0.25$ in
 
 Closed loop $= G/(1 + GH) = 6/(1 + 6 \times 0.25) = 6/2.5 = \mathbf{2.4}$.
 
-**Revise:** [[control-theory/09-block-diagrams-1|09 — Block Diagrams 1: Connections and the Feedback Rule]].
+**Revise:** [[control-theory/13-block-diagrams-1|13 — Block Diagrams 1: Connections and the Feedback Rule]].
 
 </details>
 
@@ -146,7 +146,7 @@ When a take-off point is moved backwards across a block of gain $G_a$, the signa
 
 Moving a take-off point back across a block means the picked-up signal was smaller by $G_a$ upstream, so it must be scaled by $1/G_a$ to represent the same quantity. Moving a summing point forward carries the reciprocal factor, $G_a$.
 
-**Revise:** [[control-theory/10-block-diagrams-2|10 — Block Diagrams 2: Reduction Rules]].
+**Revise:** [[control-theory/14-block-diagrams-2|14 — Block Diagrams 2: Reduction Rules]].
 
 </details>
 
@@ -159,7 +159,7 @@ A system obeys $C = 0.5R + 0.2D$. Find $C$ when $R = 8$ and $D = 15$. (3 marks)
 
 Reference part: $0.5 \times 8 = 4$. Disturbance part: $0.2 \times 15 = 3$. Total $C = 4 + 3 = \mathbf{7}$ — superposition: handle each input alone with the others set to zero, then add.
 
-**Revise:** [[control-theory/11-block-diagrams-3|11 — Block Diagrams 3: Multiple Inputs and Disturbances]].
+**Revise:** [[control-theory/15-block-diagrams-3|15 — Block Diagrams 3: Multiple Inputs and Disturbances]].
 
 </details>
 
@@ -177,7 +177,7 @@ In a signal flow graph, a forward path is a path that:
 
 A forward path runs from the input node to the output node and repeats no node. Paths that return to their start are loops; a forward path may pass through nodes on loops, but never twice through any node.
 
-**Revise:** [[control-theory/12-signal-flow-graphs-1|12 — Signal Flow Graphs 1: Nodes, Branches and Loops]].
+**Revise:** [[control-theory/16-signal-flow-graphs-1|16 — Signal Flow Graphs 1: Nodes, Branches and Loops]].
 
 </details>
 
@@ -190,7 +190,7 @@ Mason's gain formula is applied to a graph whose forward-path gains sum to $3$ a
 
 $T = (\text{sum of path gains})/\Delta = 3/1.5 = \mathbf{2}$ (here every path touches the single loop, so each cofactor is $1$).
 
-**Revise:** [[control-theory/13-signal-flow-graphs-2|13 — Signal Flow Graphs 2: Mason's Gain Formula]].
+**Revise:** [[control-theory/17-signal-flow-graphs-2|17 — Signal Flow Graphs 2: Mason's Gain Formula]].
 
 </details>
 
@@ -203,7 +203,7 @@ A second-order system has damping ratio $\zeta = 0.5$. What is its percentage ov
 
 Overshoot $= \exp(-\pi\zeta/\sqrt{1-\zeta^2}) \times 100\% = \exp(-1.814) \times 100\% \approx \mathbf{16.3\%}$.
 
-**Revise:** [[control-theory/14-time-response-1|14 — Time Response 1: First- and Second-Order Systems]].
+**Revise:** [[control-theory/20-time-response-2|20 — Time Response 2: Second-Order Systems and Step Specifications]].
 
 </details>
 
@@ -216,7 +216,7 @@ A high-order plant is dominated by a pole pair with real part $-3$. Estimate its
 
 Settling is governed by the slowest pole: $T_s \approx 4/|\sigma| = 4/3 \approx \mathbf{1.33\ s}$.
 
-**Revise:** [[control-theory/15-time-response-2|15 — Time Response 2: Dominant Poles, Delay and Step Tests]].
+**Revise:** [[control-theory/21-time-response-3|21 — Time Response 3: Dominant Poles and Time Delay]].
 
 </details>
 
@@ -229,7 +229,7 @@ The characteristic equation is $s^3 + 6s^2 + 5s + K$. By Routh's test, what is t
 
 The $s^1$ row entry is proportional to $6 \times 5 - K$; stability needs it positive, so $K < \mathbf{30}$.
 
-**Revise:** [[control-theory/16-stability-1|16 — Stability 1: What Stability Means and Routh–Hurwitz]].
+**Revise:** [[control-theory/24-stability-2|24 — Stability 2: Routh with the Gain Left In]].
 
 </details>
 
@@ -247,7 +247,7 @@ What to check:
 - one peak only, marked at value 1.163 (16.3% overshoot) near $t = 1.81\ \text{s}$;
 - damped ringing below and above 1 afterwards, settling onto the dashed final-value line at 1.
 
-**Revise:** [[control-theory/14-time-response-1|14 — Time Response 1: First- and Second-Order Systems]].
+**Revise:** [[control-theory/20-time-response-2|20 — Time Response 2: Second-Order Systems and Step Specifications]].
 
 </details>
 
@@ -260,7 +260,7 @@ Reduce this loop by the block rules, showing each step. An inner loop has forwar
 
 Inner loop closed: $4/(1 + 4 \times 0.5) = 4/3 \approx 1.33$ (1 mark). Outer loop: forward path $6 \times 4/3 = 8$, closed gain $8/(1 + 8 \times 0.5) = 8/5 = \mathbf{1.6}$ (2 marks for the outer reduction). Reducing the innermost loop first keeps every denominator honest.
 
-**Revise:** [[control-theory/10-block-diagrams-2|10 — Block Diagrams 2: Reduction Rules]].
+**Revise:** [[control-theory/14-block-diagrams-2|14 — Block Diagrams 2: Reduction Rules]].
 
 </details>
 
@@ -273,7 +273,7 @@ A first-order plant with time constant $\tau = 2\ \text{s}$ receives a step. At 
 
 At $t = \tau$ a first-order response reaches $1 - e^{-1} \approx \mathbf{63.2\%}$ of its final value — the step-test definition of $\tau$.
 
-**Revise:** [[control-theory/15-time-response-2|15 — Time Response 2: Dominant Poles, Delay and Step Tests]].
+**Revise:** [[control-theory/21-time-response-3|21 — Time Response 3: Dominant Poles and Time Delay]].
 
 </details>
 
@@ -292,4 +292,4 @@ A requirements sheet demands step overshoot below $10\%$. A candidate second-ord
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–16, with at least one question on every lesson in that range (Q1–Q16 map one-to-one onto lessons 01–16; Q17–Q20 reinforce lessons 02, 10, 14 and 15). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the step-response picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.
+Where the questions came from: fresh examples written from lessons 01–24, with at least one question on every lesson in that range (Q1–Q16 map one-to-one onto lessons 01–24; Q17–Q20 reinforce lessons 02, 14, 19 and 21). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the step-response picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.

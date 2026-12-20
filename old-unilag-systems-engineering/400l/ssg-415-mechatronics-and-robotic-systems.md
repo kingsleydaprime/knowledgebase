@@ -114,15 +114,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/12-designing-a-sensor-system#The five budgets, in order|The five budgets, in order]]
    - [[mechatronics/12-designing-a-sensor-system#Worked example 1: the range budget (a fail case)|Worked examples]] (5): start at the first and work through all 5
    - [[mechatronics/12-designing-a-sensor-system#Runnable check|Runnable check]]
-14. **[[control-theory/04-modelling-2|Operational amplifiers and their applications]]**
-   - [[control-theory/04-modelling-2#What this lesson covers|What this lesson covers]]
-   - [[control-theory/04-modelling-2#Impedances|Impedances]]
-   - [[control-theory/04-modelling-2#The RLC circuit|The RLC circuit]]
-   - [[control-theory/04-modelling-2#Mesh analysis: two loops|Mesh analysis: two loops]]
-   - [[control-theory/04-modelling-2#Mesh analysis: Cramer's rule|Mesh analysis: Cramer's rule]]
-   - [[control-theory/04-modelling-2#Op-amps|Op-amps]]
-   - [[control-theory/04-modelling-2#Loading: why stages don't just multiply|Loading: why stages don't just multiply]]
-   - [[control-theory/04-modelling-2#Worked example 1: output across the resistor — a high-pass in disguise|Worked examples]] (8): start at the first and work through all 8
+14. **[[control-theory/05-modelling-3|Operational amplifiers and their applications]]**
+   - [[control-theory/05-modelling-3#What this lesson covers|What this lesson covers]]
+   - [[control-theory/05-modelling-3#Impedances|Impedances]]
+   - [[control-theory/05-modelling-3#The RLC circuit|The RLC circuit]]
+   - [[control-theory/05-modelling-3#Mesh analysis: two loops|Mesh analysis: two loops]]
+   - [[control-theory/05-modelling-3#Mesh analysis: Cramer's rule|Mesh analysis: Cramer's rule]]
+   - [[control-theory/05-modelling-3#Op-amps|Op-amps]]
+   - [[control-theory/05-modelling-3#Loading: why stages don't just multiply|Loading: why stages don't just multiply]]
 15. **[[mechatronics/21-analogue-signal-processing|Analogue signal processing with amplifiers]]**
    - [[mechatronics/21-analogue-signal-processing#What analogue signal processing is|What analogue signal processing is]]
    - [[mechatronics/21-analogue-signal-processing#Conditioning: amplify, filter, average|Conditioning: amplify, filter, average]]

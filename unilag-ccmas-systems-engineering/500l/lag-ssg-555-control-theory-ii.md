@@ -38,20 +38,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/03-modelling-1#Why Laplace|Why Laplace]]
    - [[control-theory/03-modelling-1#The transforms worth knowing|The transforms worth knowing]]
    - [[control-theory/03-modelling-1#The transfer function of the car|The transfer function of the car]]
-   - [[control-theory/03-modelling-1#What poles mean|What poles mean]]
-   - [[control-theory/03-modelling-1#The five kinds of pole|The five kinds of pole]]
-   - [[control-theory/03-modelling-1#Poles: the stability rule|Poles: the stability rule]]
-   - [[control-theory/03-modelling-1#What zeros mean|What zeros mean]]
-   - [[control-theory/03-modelling-1#Right-half-plane zeros in real life|Right-half-plane zeros in real life]]
-   - [[control-theory/03-modelling-1#Worked example 1: a tank, from balance to poles|Worked examples]] (4): start at the first and work through all 4
-5. **[[control-theory/12-signal-flow-graphs-1|Formulating equations for dynamic model networks]]**
-   - [[control-theory/12-signal-flow-graphs-1#What a signal flow graph is|What a signal flow graph is]]
-   - [[control-theory/12-signal-flow-graphs-1#From equations to a graph|From equations to a graph]]
-   - [[control-theory/12-signal-flow-graphs-1#Worked example 1: equations become a graph|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/12-signal-flow-graphs-1#From a block diagram to a graph|From a block diagram to a graph]]
-   - [[control-theory/12-signal-flow-graphs-1#Converting the overlapping-loop diagram|Converting the overlapping-loop diagram]]
-   - [[control-theory/12-signal-flow-graphs-1#Its paths and loops|Its paths and loops]]
-   - [[control-theory/12-signal-flow-graphs-1#Worked example 2: a block diagram becomes a graph|Worked examples]] (4): start at the first and work through all 4
+5. **[[control-theory/16-signal-flow-graphs-1|Formulating equations for dynamic model networks]]**
+   - [[control-theory/16-signal-flow-graphs-1#What a signal flow graph is|What a signal flow graph is]]
+   - [[control-theory/16-signal-flow-graphs-1#From equations to a graph|From equations to a graph]]
+   - [[control-theory/16-signal-flow-graphs-1#Worked example 1: equations become a graph|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/16-signal-flow-graphs-1#From a block diagram to a graph|From a block diagram to a graph]]
+   - [[control-theory/16-signal-flow-graphs-1#Converting the overlapping-loop diagram|Converting the overlapping-loop diagram]]
+   - [[control-theory/16-signal-flow-graphs-1#Its paths and loops|Its paths and loops]]
+   - [[control-theory/16-signal-flow-graphs-1#Worked example 2: a block diagram becomes a graph|Worked examples]] (4): start at the first and work through all 4
 6. **[[mathematics/06-calculus/05-ode/07-applications-of-higher-order-equations|Solving the free and forced response of linear systems]]**
 
 ## About this page

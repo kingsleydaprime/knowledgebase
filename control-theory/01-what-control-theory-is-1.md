@@ -83,7 +83,7 @@ Let's carry one example through the whole subject: a car's cruise control. The c
 
 **Open loop.** We want 20 m/s, so we set the engine force to $50 \times 20 = 1000$ N and leave it there. On flat road, the car settles at exactly 20 m/s.
 
-**Closed loop.** The controller measures the speed and pushes with 500 N for every m/s of error, on top of nothing else. At steady state the push must still balance drag: $500(20 - v) = 50v$, so $v = 10000/550 = 18.18$ m/s. It settles a little short of 20. Hold that thought: lesson 18 explains this gap and lesson 21 removes it.
+**Closed loop.** The controller measures the speed and pushes with 500 N for every m/s of error, on top of nothing else. At steady state the push must still balance drag: $500(20 - v) = 50v$, so $v = 10000/550 = 18.18$ m/s. It settles a little short of 20. Hold that thought: lesson 26 explains this gap and lesson 32 removes it.
 
 Now the car reaches a hill that pulls back with 300 N. Before reading on, predict: which car slows down more?
 
@@ -116,7 +116,7 @@ With $L = 100$ that ratio is 0.990; double the plant so $L = 200$ and it is 0.99
 
 **3. It can steady a plant that would fall over by itself.** A drone, a balancing robot and a modern fighter jet are all unstable without control: left alone, a tiny tilt grows until they crash. Feedback catches each tilt while it is still small.
 
-**4. It can change how a plant moves.** A sluggish system can be made quicker, and a wobbly one calmer, without changing the hardware. Our car on its own takes about 80 seconds to settle (lesson 14 shows why); with the 500 N per m/s loop it settles in about 7.
+**4. It can change how a plant moves.** A sluggish system can be made quicker, and a wobbly one calmer, without changing the hardware. Our car on its own takes about 80 seconds to settle (lesson 19 shows why); with the 500 N per m/s loop it settles in about 7.
 
 All of this sounds free. It isn't. Feedback can also make a perfectly calm system shake itself apart, and that is the next lesson.
 
@@ -239,7 +239,7 @@ Try each one before you open the answer.
 ## Limits: what these steady balances leave out
 <!-- bite: f7d7c20c-1d59-471f-bedd-3482b333025e -->
 
-- **Settled values only.** A balance says where a system ends up, not how it gets there, how long it takes, or whether it overshoots on the way. Lesson 14 reads those curves.
+- **Settled values only.** A balance says where a system ends up, not how it gets there, how long it takes, or whether it overshoots on the way. Lesson 19 reads those curves.
 - **The loop only sees the measurement.** Everything here assumes the sensor tells the truth. A biased sensor gives a confidently wrong steady speed, however large the gain.
 - **Large $L$ is not free.** Raising the gain shrinks model error and disturbance effects, but lesson 02 shows the bill: noise, saturation and instability. "Make $L$ huge" is the start of design, not the end of it.
 
@@ -310,6 +310,6 @@ You can name every part of a loop and show with numbers what feedback does to a 
 
 **Level:** Beginner. **Covers:** why commanding a system isn't enough, open and closed loops, the names of a loop's parts, and what feedback buys, worked through the cruise control on a hill.
 
-**Where it sits:** lesson 1 of 66, part 1 of 2 on what control theory is.
+**Where it sits:** lesson 1 of 88, part 1 of 2 on what control theory is.
 
 **Source:** `[reference]`, assembled from standard control texts, not from tuning real systems. The original diagrams come from `scripts/diagrams/control_theory.py`, which also checks the cruise-control numbers; the new worked-example pictures come from `scripts/diagrams/control_sweep.py`, which asserts their numbers.

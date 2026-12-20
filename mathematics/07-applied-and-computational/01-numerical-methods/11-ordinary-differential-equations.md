@@ -15,7 +15,7 @@ $$\frac{d\mathbf{y}}{dt} = \mathbf{f}(t, \mathbf{y}), \qquad \mathbf{y}(t_0) = \
 
 **This is what simulation *is*:**
 
-- **[[control-theory/33-state-space-1|Control systems]]** — $\dot{x} = Ax + Bu$
+- **[[control-theory/49-state-space-1|Control systems]]** — $\dot{x} = Ax + Bu$
 - **[[robotics/09-dynamics|Robot dynamics]]** — $M\ddot{q} + C\dot{q} + g = \tau$
 - **Orbital mechanics, molecular dynamics, chemical kinetics**
 - **Circuit simulation** — SPICE is an ODE solver
@@ -26,7 +26,7 @@ $$\frac{d\mathbf{y}}{dt} = \mathbf{f}(t, \mathbf{y}), \qquad \mathbf{y}(t_0) = \
 
 $$\ddot{x} + c\dot{x} + kx = 0 \quad\Longrightarrow\quad \begin{cases}\dot{y}_1 = y_2\\ \dot{y}_2 = -cy_2 - ky_1\end{cases}$$
 
-**Which is exactly the [[control-theory/33-state-space-1|state-space form]]** — same conversion, and every solver assumes it.
+**Which is exactly the [[control-theory/49-state-space-1|state-space form]]** — same conversion, and every solver assumes it.
 
 ## Seeing a second-order ODE as a state
 <!-- bite: 9ebe89f6-c705-48cf-97dc-3dad07b7ec94 -->
@@ -219,7 +219,7 @@ $y'' = 6x$ with $y(0) = 0$ and $y(1) = 2$. Guess $y'(0) = 0$, integrate, and you
 ## Related
 <!-- bite: aca0c144-4fea-4ed4-b891-c4913e9eb9fe -->
 - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|PDEs]] — the same, with space as well as time
-- [[control-theory/48-digital-control-1|Digital Control]] — discretisation from the control side
+- [[control-theory/64-digital-control-1|Digital Control]] — discretisation from the control side
 - [[robotics/09-dynamics|Robot Dynamics]] — what gets integrated
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

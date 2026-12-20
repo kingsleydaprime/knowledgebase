@@ -347,7 +347,7 @@ That closes section C.
 <!-- bite: fd0c0b59-bb91-476f-8e83-12e717ef7bce -->
 
 - Previous: [[mechatronics/16-rotational-systems|16 — Rotational Systems]] — the transfer functions that go inside these blocks.
-- [[control-theory/09-block-diagrams-1|Control Theory: Block Diagrams 1]]: block-diagram algebra in more depth.
+- [[control-theory/13-block-diagrams-1|Control Theory: Block Diagrams 1]]: block-diagram algebra in more depth.
 - [[mechatronics/15-transfer-functions|Transfer Functions]]: what goes inside each block.
 
 ## About this lesson

@@ -51,38 +51,34 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/03-modelling-1#Why Laplace|Why Laplace]]
    - [[control-theory/03-modelling-1#The transforms worth knowing|The transforms worth knowing]]
    - [[control-theory/03-modelling-1#The transfer function of the car|The transfer function]]
-   - [[control-theory/03-modelling-1#What poles mean|What poles mean]]
-   - [[control-theory/03-modelling-1#The five kinds of pole|The five kinds of pole]]
-   - [[control-theory/03-modelling-1#Poles: the stability rule|Poles and stability]]
-   - [[control-theory/03-modelling-1#What zeros mean|What zeros mean]]
-   - [[control-theory/03-modelling-1#Right-half-plane zeros in real life|Right-half-plane zeros in real life]]
-   - [[control-theory/03-modelling-1#Worked example 1: a tank, from balance to poles|Worked examples]] (4): start at the first and work through all 4
-   - [[control-theory/04-modelling-2#The RLC circuit|Electrical models]]
-   - [[control-theory/04-modelling-2#Mesh analysis: two loops|Mesh analysis: two loops]]
-   - [[control-theory/04-modelling-2#Mesh analysis: Cramer's rule|Mesh analysis: Cramer's rule]]
-   - [[control-theory/04-modelling-2#Op-amps|Op-amps]]
-   - [[control-theory/04-modelling-2#Loading: why stages don't just multiply|Loading: why stages don't just multiply]]
-   - [[control-theory/04-modelling-2#Worked example 1: output across the resistor — a high-pass in disguise|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/05-modelling-3#The three elements|Mechanical models]]
-   - [[control-theory/05-modelling-3#Springs together|Springs together]]
-   - [[control-theory/05-modelling-3#The method: one equation per displacement|The method: one equation per displacement]]
-   - [[control-theory/05-modelling-3#A two-mass system|A two-mass system]]
-   - [[control-theory/05-modelling-3#The two-mass system with numbers|The two-mass system with numbers]]
-   - [[control-theory/05-modelling-3#The force-voltage analogy|The force-voltage analogy]]
-   - [[control-theory/05-modelling-3#From the equations to state space|From the equations to state space]]
-   - [[control-theory/05-modelling-3#Worked example 1: one mass, spring and damper, with numbers|Worked examples]] (6): start at the first and work through all 6
-   - [[control-theory/06-modelling-4#The DC motor's equations|Rotational models and the DC motor]]
-   - [[control-theory/06-modelling-4#The motor's constants from its curve|The motor's constants from its curve]]
-   - [[control-theory/06-modelling-4#Putting it together|Putting it together]]
-   - [[control-theory/06-modelling-4#The geared motor as a block diagram|The geared motor as a block diagram]]
-   - [[control-theory/06-modelling-4#Worked example 1: a two-inertia system whose angle never settles|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/07-modelling-5#Linearisation|Linearisation]]
-   - [[control-theory/07-modelling-5#Linearisation in general|Linearisation in general]]
-   - [[control-theory/07-modelling-5#Linearisation: the pendulum and the limits|Linearisation: the pendulum and the limits]]
-   - [[control-theory/07-modelling-5#System identification|System identification]]
-   - [[control-theory/07-modelling-5#Identification: the traps|Identification: the traps]]
-   - [[control-theory/07-modelling-5#Standard forms|Standard forms]]
-   - [[control-theory/07-modelling-5#Worked example 1: linearising drag at a different operating point|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/04-modelling-2#Poles: the stability rule|Poles and stability]]
+   - [[control-theory/04-modelling-2#What zeros mean|What zeros mean]]
+   - [[control-theory/04-modelling-2#Right-half-plane zeros in real life|Right-half-plane zeros in real life]]
+   - [[control-theory/04-modelling-2#Worked example 1: a tank, from balance to poles|Worked examples]] (4): start at the first and work through all 4
+   - [[control-theory/05-modelling-3#The RLC circuit|Electrical models]]
+   - [[control-theory/05-modelling-3#Mesh analysis: two loops|Mesh analysis: two loops]]
+   - [[control-theory/05-modelling-3#Mesh analysis: Cramer's rule|Mesh analysis: Cramer's rule]]
+   - [[control-theory/05-modelling-3#Op-amps|Op-amps]]
+   - [[control-theory/05-modelling-3#Loading: why stages don't just multiply|Loading: why stages don't just multiply]]
+   - [[control-theory/07-modelling-5#The three elements|Mechanical models]]
+   - [[control-theory/07-modelling-5#Springs together|Springs together]]
+   - [[control-theory/07-modelling-5#The method: one equation per displacement|The method: one equation per displacement]]
+   - [[control-theory/07-modelling-5#A two-mass system|A two-mass system]]
+   - [[control-theory/07-modelling-5#The two-mass system with numbers|The two-mass system with numbers]]
+   - [[control-theory/07-modelling-5#The force-voltage analogy|The force-voltage analogy]]
+   - [[control-theory/07-modelling-5#From the equations to state space|From the equations to state space]]
+   - [[control-theory/07-modelling-5#Worked example 1: one mass, spring and damper, with numbers|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/08-modelling-6#The DC motor's equations|Rotational models and the DC motor]]
+   - [[control-theory/08-modelling-6#The motor's constants from its curve|The motor's constants from its curve]]
+   - [[control-theory/08-modelling-6#Putting it together|Putting it together]]
+   - [[control-theory/08-modelling-6#The geared motor as a block diagram|The geared motor as a block diagram]]
+   - [[control-theory/10-modelling-8#Linearisation|Linearisation]]
+   - [[control-theory/10-modelling-8#Linearisation in general|Linearisation in general]]
+   - [[control-theory/10-modelling-8#Linearisation: the pendulum and the limits|Linearisation: the pendulum and the limits]]
+   - [[control-theory/10-modelling-8#System identification|System identification]]
+   - [[control-theory/10-modelling-8#Identification: the traps|Identification: the traps]]
+   - [[control-theory/10-modelling-8#Standard forms|Standard forms]]
+   - [[control-theory/10-modelling-8#Worked example 1: linearising drag at a different operating point|Worked examples]] (6): start at the first and work through all 6
 6. **[[mechatronics/13-mechanical-system-elements|Relationships between a model's variables]]**
    - [[mechatronics/13-mechanical-system-elements#The mass, M|The mass]]
    - [[mechatronics/13-mechanical-system-elements#Worked example 1: from weight to mass to force|Worked example 1: from weight to mass to force]]
@@ -110,114 +106,95 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/14-translational-systems#Checking the equations|Checking the equations]]
    - [[mechatronics/14-translational-systems#Worked example 3: the massless node, fresh topology|Worked example 3: the massless node, fresh topology]]
    - [[mechatronics/14-translational-systems#Limits: what the network quietly assumes|Limits: what the network quietly assumes]]
-8. **[[control-theory/09-block-diagrams-1|Representing a system model]]**
-   - [[control-theory/09-block-diagrams-1#The elements of a block diagram|Block diagram elements]]
-   - [[control-theory/09-block-diagrams-1#Series and parallel|Series and parallel]]
-   - [[control-theory/09-block-diagrams-1#The feedback rule|Series, parallel and feedback]]
-   - [[control-theory/09-block-diagrams-1#The loop gain and the characteristic equation|The loop gain and the characteristic equation]]
-   - [[control-theory/09-block-diagrams-1#The cruise control as a loop|The cruise control as a loop]]
-   - [[control-theory/09-block-diagrams-1#Worked example 1: series multiplies, parallel adds — with a subtraction|Worked examples]] (6): start at the first and work through all 6
-   - [[control-theory/10-block-diagrams-2#The reduction procedure|Block diagram reduction]]
-   - [[control-theory/10-block-diagrams-2#Worked: nested loops|Worked: nested loops]]
-   - [[control-theory/10-block-diagrams-2#Nested loops: working from the inside out|Nested loops: working from the inside out]]
-   - [[control-theory/10-block-diagrams-2#Worked: overlapping loops|Worked: overlapping loops]]
-   - [[control-theory/10-block-diagrams-2#Overlapping loops: making the move|Overlapping loops: making the move]]
-   - [[control-theory/10-block-diagrams-2#Worked example 1: nested loops, fresh numbers|Worked examples]] (6): start at the first and work through all 6
-   - [[control-theory/11-block-diagrams-3#Superposition: the procedure|Disturbances and superposition]]
-   - [[control-theory/11-block-diagrams-3#The general disturbance loop|The general disturbance loop]]
-   - [[control-theory/11-block-diagrams-3#Worked: a disturbance on a motor|Worked: a disturbance on a motor]]
-   - [[control-theory/11-block-diagrams-3#How much the disturbance moves the output|How much the disturbance moves the output]]
-   - [[control-theory/11-block-diagrams-3#Many inputs, many outputs|Many inputs, many outputs]]
-   - [[control-theory/11-block-diagrams-3#Worked example 1: the general loop with numbers, and a negative disturbance|Worked examples]] (6): start at the first and work through all 6
-9. **[[control-theory/14-time-response-1|Solving system equations analytically]]**
-   - [[control-theory/14-time-response-1#First-order systems|First-order systems]]
-   - [[control-theory/14-time-response-1#The car's first-order response|The car's first-order response]]
-   - [[control-theory/14-time-response-1#Worked example 1: a first-order step, with fresh numbers|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Forced and natural response|Forced and natural response]]
-   - [[control-theory/14-time-response-1#Worked example 2: forced and natural parts, split by hand|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Reading a first-order step response|Reading a first-order step response]]
-   - [[control-theory/14-time-response-1#Worked example 3: reading a model off a first-order plot|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Second-order systems: the two numbers|Second-order systems]]
-   - [[control-theory/14-time-response-1#Second-order systems: the four shapes|Second-order systems: the four shapes]]
-   - [[control-theory/14-time-response-1#Reading the poles|Reading the poles]]
-   - [[control-theory/14-time-response-1#What each distance means|What each distance means]]
-   - [[control-theory/14-time-response-1#Step response specifications|Step response specifications]]
-   - [[control-theory/14-time-response-1#The suspension, worked|The suspension, worked]]
-   - [[control-theory/14-time-response-1#Two results that shape design|Two results that shape design]]
-   - [[control-theory/14-time-response-1#Worked example 4: second-order specifications, worked|Worked examples]] (4): start at the first and work through all 4
-   - [[control-theory/14-time-response-1#Limits: two formulas, honestly labelled|Limits: two formulas, honestly labelled]]
-   - [[control-theory/15-time-response-2#Dominant poles|Dominant poles]]
-   - [[control-theory/15-time-response-2#Dominant poles: an example|Dominant poles worked examples]] (3): start at the first and work through all 3
-   - [[control-theory/15-time-response-2#Time delay|Time delay]]
-   - [[control-theory/15-time-response-2#Worked example 2: the Padé zero of a delay|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/15-time-response-2#Where delay comes from|Where delay comes from]]
-   - [[control-theory/15-time-response-2#Reading a real step test|Reading a real step test]]
-   - [[control-theory/15-time-response-2#Reading the step test: the numbers|Reading the step test: the numbers]]
-   - [[control-theory/15-time-response-2#Worked example 3: a step test, read off with fresh numbers|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/15-time-response-2#Runnable check: simulate that step test|Runnable check: simulate that step test]]
-   - [[control-theory/15-time-response-2#Worked example 4: zeta and omega_n from an oscillating trace|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/15-time-response-2#Limits: approximations with addresses|Limits: approximations with addresses]]
-10. **[[control-theory/14-time-response-1|Free response of linear systems]]**
-   - [[control-theory/14-time-response-1#First-order systems|First-order systems]]
-   - [[control-theory/14-time-response-1#The car's first-order response|The car's first-order response]]
-   - [[control-theory/14-time-response-1#Worked example 1: a first-order step, with fresh numbers|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Forced and natural response|Forced and natural response]]
-   - [[control-theory/14-time-response-1#Worked example 2: forced and natural parts, split by hand|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Reading a first-order step response|Reading a first-order step response]]
-   - [[control-theory/14-time-response-1#Worked example 3: reading a model off a first-order plot|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Second-order systems: the two numbers|Second-order systems]]
-   - [[control-theory/14-time-response-1#Second-order systems: the four shapes|Second-order systems: the four shapes]]
-   - [[control-theory/14-time-response-1#Reading the poles|Reading the poles]]
-   - [[control-theory/14-time-response-1#What each distance means|What each distance means]]
-   - [[control-theory/14-time-response-1#Step response specifications|Step response specifications]]
-   - [[control-theory/14-time-response-1#The suspension, worked|The suspension, worked]]
-   - [[control-theory/14-time-response-1#Two results that shape design|Two results that shape design]]
-   - [[control-theory/14-time-response-1#Worked example 4: second-order specifications, worked|Worked examples]] (4): start at the first and work through all 4
-   - [[control-theory/14-time-response-1#Limits: two formulas, honestly labelled|Limits: two formulas, honestly labelled]]
-   - [[control-theory/15-time-response-2#Dominant poles|Dominant poles]]
-   - [[control-theory/15-time-response-2#Dominant poles: an example|Dominant poles worked examples]] (3): start at the first and work through all 3
-   - [[control-theory/15-time-response-2#Time delay|Time delay]]
-   - [[control-theory/15-time-response-2#Worked example 2: the Padé zero of a delay|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/15-time-response-2#Where delay comes from|Where delay comes from]]
-   - [[control-theory/15-time-response-2#Reading a real step test|Reading a real step test]]
-   - [[control-theory/15-time-response-2#Reading the step test: the numbers|Reading the step test: the numbers]]
-   - [[control-theory/15-time-response-2#Worked example 3: a step test, read off with fresh numbers|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/15-time-response-2#Runnable check: simulate that step test|Runnable check: simulate that step test]]
-   - [[control-theory/15-time-response-2#Worked example 4: zeta and omega_n from an oscillating trace|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/15-time-response-2#Limits: approximations with addresses|Limits: approximations with addresses]]
-11. **[[control-theory/14-time-response-1|Forced response of linear systems]]**
-   - [[control-theory/14-time-response-1#First-order systems|First-order systems]]
-   - [[control-theory/14-time-response-1#The car's first-order response|The car's first-order response]]
-   - [[control-theory/14-time-response-1#Worked example 1: a first-order step, with fresh numbers|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Forced and natural response|Forced and natural response]]
-   - [[control-theory/14-time-response-1#Worked example 2: forced and natural parts, split by hand|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Reading a first-order step response|Reading a first-order step response]]
-   - [[control-theory/14-time-response-1#Worked example 3: reading a model off a first-order plot|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Second-order systems: the two numbers|Second-order systems]]
-   - [[control-theory/14-time-response-1#Second-order systems: the four shapes|Second-order systems: the four shapes]]
-   - [[control-theory/14-time-response-1#Reading the poles|Reading the poles]]
-   - [[control-theory/14-time-response-1#What each distance means|What each distance means]]
-   - [[control-theory/14-time-response-1#Step response specifications|Step response specifications]]
-   - [[control-theory/14-time-response-1#The suspension, worked|The suspension, worked]]
-   - [[control-theory/14-time-response-1#Two results that shape design|Two results that shape design]]
-   - [[control-theory/14-time-response-1#Worked example 4: second-order specifications, worked|Worked examples]] (4): start at the first and work through all 4
-   - [[control-theory/14-time-response-1#Limits: two formulas, honestly labelled|Limits: two formulas, honestly labelled]]
-   - [[control-theory/15-time-response-2#Dominant poles|Dominant poles]]
-   - [[control-theory/15-time-response-2#Dominant poles: an example|Dominant poles worked examples]] (3): start at the first and work through all 3
-   - [[control-theory/15-time-response-2#Time delay|Time delay]]
-   - [[control-theory/15-time-response-2#Worked example 2: the Padé zero of a delay|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/15-time-response-2#Where delay comes from|Where delay comes from]]
-   - [[control-theory/15-time-response-2#Reading a real step test|Reading a real step test]]
-   - [[control-theory/15-time-response-2#Reading the step test: the numbers|Reading the step test: the numbers]]
-   - [[control-theory/15-time-response-2#Worked example 3: a step test, read off with fresh numbers|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/15-time-response-2#Runnable check: simulate that step test|Runnable check: simulate that step test]]
-   - [[control-theory/15-time-response-2#Worked example 4: zeta and omega_n from an oscillating trace|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/15-time-response-2#Limits: approximations with addresses|Limits: approximations with addresses]]
-12. **[[control-theory/20-sensitivity-to-parameter-changes|Parameter variation and system changes]]**
-   - [[control-theory/20-sensitivity-to-parameter-changes#What sensitivity to parameter changes is|What sensitivity to parameter changes is]]
-   - [[control-theory/20-sensitivity-to-parameter-changes#The two functions, derived|The two functions, derived]]
-   - [[control-theory/20-sensitivity-to-parameter-changes#Worked example 1: S and T at several frequencies|Worked examples]] (10): start at the first and work through all 10
-   - [[control-theory/20-sensitivity-to-parameter-changes#Runnable check: S and T from the formula|Runnable check: S and T from the formula]]
+8. **[[control-theory/13-block-diagrams-1|Representing a system model]]**
+   - [[control-theory/13-block-diagrams-1#The elements of a block diagram|Block diagram elements]]
+   - [[control-theory/13-block-diagrams-1#Series and parallel|Series and parallel]]
+   - [[control-theory/13-block-diagrams-1#The feedback rule|Series, parallel and feedback]]
+   - [[control-theory/13-block-diagrams-1#The loop gain and the characteristic equation|The loop gain and the characteristic equation]]
+   - [[control-theory/13-block-diagrams-1#The cruise control as a loop|The cruise control as a loop]]
+   - [[control-theory/13-block-diagrams-1#Worked example 1: series multiplies, parallel adds — with a subtraction|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/14-block-diagrams-2#The reduction procedure|Block diagram reduction]]
+   - [[control-theory/14-block-diagrams-2#Worked: nested loops|Worked: nested loops]]
+   - [[control-theory/14-block-diagrams-2#Nested loops: working from the inside out|Nested loops: working from the inside out]]
+   - [[control-theory/14-block-diagrams-2#Worked: overlapping loops|Worked: overlapping loops]]
+   - [[control-theory/14-block-diagrams-2#Overlapping loops: making the move|Overlapping loops: making the move]]
+   - [[control-theory/14-block-diagrams-2#Worked example 1: nested loops, fresh numbers|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/15-block-diagrams-3#Superposition: the procedure|Disturbances and superposition]]
+   - [[control-theory/15-block-diagrams-3#The general disturbance loop|The general disturbance loop]]
+   - [[control-theory/15-block-diagrams-3#Worked: a disturbance on a motor|Worked: a disturbance on a motor]]
+   - [[control-theory/15-block-diagrams-3#How much the disturbance moves the output|How much the disturbance moves the output]]
+   - [[control-theory/15-block-diagrams-3#Many inputs, many outputs|Many inputs, many outputs]]
+   - [[control-theory/15-block-diagrams-3#Worked example 1: the general loop with numbers, and a negative disturbance|Worked examples]] (6): start at the first and work through all 6
+9. **[[control-theory/19-time-response-1|Solving system equations analytically]]**
+   - [[control-theory/19-time-response-1#First-order systems|First-order systems]]
+   - [[control-theory/19-time-response-1#The car's first-order response|The car's first-order response]]
+   - [[control-theory/19-time-response-1#Worked example 1: a first-order step, with fresh numbers|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/19-time-response-1#Forced and natural response|Forced and natural response]]
+   - [[control-theory/19-time-response-1#Worked example 2: forced and natural parts, split by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/19-time-response-1#Reading a first-order step response|Reading a first-order step response]]
+   - [[control-theory/19-time-response-1#Worked example 3: reading a model off a first-order plot|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/20-time-response-2#Second-order systems: the two numbers|Second-order systems]]
+   - [[control-theory/20-time-response-2#Second-order systems: the four shapes|Second-order systems: the four shapes]]
+   - [[control-theory/20-time-response-2#Reading the poles|Reading the poles]]
+   - [[control-theory/20-time-response-2#What each distance means|What each distance means]]
+   - [[control-theory/20-time-response-2#Step response specifications|Step response specifications]]
+   - [[control-theory/20-time-response-2#The suspension, worked|The suspension, worked]]
+   - [[control-theory/20-time-response-2#Two results that shape design|Two results that shape design]]
+   - [[control-theory/20-time-response-2#Worked example 4: second-order specifications, worked|Worked examples]] (4): start at the first and work through all 4
+   - [[control-theory/20-time-response-2#Limits: two formulas, honestly labelled|Limits: two formulas, honestly labelled]]
+   - [[control-theory/21-time-response-3#Dominant poles|Dominant poles]]
+   - [[control-theory/21-time-response-3#Dominant poles: an example|Dominant poles worked examples]] (3): start at the first and work through all 3
+   - [[control-theory/21-time-response-3#Time delay|Time delay]]
+   - [[control-theory/21-time-response-3#Worked example 2: the Padé zero of a delay|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/21-time-response-3#Where delay comes from|Where delay comes from]]
+10. **[[control-theory/19-time-response-1|Free response of linear systems]]**
+   - [[control-theory/19-time-response-1#First-order systems|First-order systems]]
+   - [[control-theory/19-time-response-1#The car's first-order response|The car's first-order response]]
+   - [[control-theory/19-time-response-1#Worked example 1: a first-order step, with fresh numbers|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/19-time-response-1#Forced and natural response|Forced and natural response]]
+   - [[control-theory/19-time-response-1#Worked example 2: forced and natural parts, split by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/19-time-response-1#Reading a first-order step response|Reading a first-order step response]]
+   - [[control-theory/19-time-response-1#Worked example 3: reading a model off a first-order plot|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/20-time-response-2#Second-order systems: the two numbers|Second-order systems]]
+   - [[control-theory/20-time-response-2#Second-order systems: the four shapes|Second-order systems: the four shapes]]
+   - [[control-theory/20-time-response-2#Reading the poles|Reading the poles]]
+   - [[control-theory/20-time-response-2#What each distance means|What each distance means]]
+   - [[control-theory/20-time-response-2#Step response specifications|Step response specifications]]
+   - [[control-theory/20-time-response-2#The suspension, worked|The suspension, worked]]
+   - [[control-theory/20-time-response-2#Two results that shape design|Two results that shape design]]
+   - [[control-theory/20-time-response-2#Worked example 4: second-order specifications, worked|Worked examples]] (4): start at the first and work through all 4
+   - [[control-theory/20-time-response-2#Limits: two formulas, honestly labelled|Limits: two formulas, honestly labelled]]
+   - [[control-theory/21-time-response-3#Dominant poles|Dominant poles]]
+   - [[control-theory/21-time-response-3#Dominant poles: an example|Dominant poles worked examples]] (3): start at the first and work through all 3
+   - [[control-theory/21-time-response-3#Time delay|Time delay]]
+   - [[control-theory/21-time-response-3#Worked example 2: the Padé zero of a delay|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/21-time-response-3#Where delay comes from|Where delay comes from]]
+11. **[[control-theory/19-time-response-1|Forced response of linear systems]]**
+   - [[control-theory/19-time-response-1#First-order systems|First-order systems]]
+   - [[control-theory/19-time-response-1#The car's first-order response|The car's first-order response]]
+   - [[control-theory/19-time-response-1#Worked example 1: a first-order step, with fresh numbers|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/19-time-response-1#Forced and natural response|Forced and natural response]]
+   - [[control-theory/19-time-response-1#Worked example 2: forced and natural parts, split by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/19-time-response-1#Reading a first-order step response|Reading a first-order step response]]
+   - [[control-theory/19-time-response-1#Worked example 3: reading a model off a first-order plot|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/20-time-response-2#Second-order systems: the two numbers|Second-order systems]]
+   - [[control-theory/20-time-response-2#Second-order systems: the four shapes|Second-order systems: the four shapes]]
+   - [[control-theory/20-time-response-2#Reading the poles|Reading the poles]]
+   - [[control-theory/20-time-response-2#What each distance means|What each distance means]]
+   - [[control-theory/20-time-response-2#Step response specifications|Step response specifications]]
+   - [[control-theory/20-time-response-2#The suspension, worked|The suspension, worked]]
+   - [[control-theory/20-time-response-2#Two results that shape design|Two results that shape design]]
+   - [[control-theory/20-time-response-2#Worked example 4: second-order specifications, worked|Worked examples]] (4): start at the first and work through all 4
+   - [[control-theory/20-time-response-2#Limits: two formulas, honestly labelled|Limits: two formulas, honestly labelled]]
+   - [[control-theory/21-time-response-3#Dominant poles|Dominant poles]]
+   - [[control-theory/21-time-response-3#Dominant poles: an example|Dominant poles worked examples]] (3): start at the first and work through all 3
+   - [[control-theory/21-time-response-3#Time delay|Time delay]]
+   - [[control-theory/21-time-response-3#Worked example 2: the Padé zero of a delay|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/21-time-response-3#Where delay comes from|Where delay comes from]]
+12. **[[control-theory/30-sensitivity-to-parameter-changes-1|Parameter variation and system changes]]**
+   - [[control-theory/30-sensitivity-to-parameter-changes-1#What sensitivity to parameter changes is|What sensitivity to parameter changes is]]
+   - [[control-theory/30-sensitivity-to-parameter-changes-1#The two functions, derived|The two functions, derived]]
+   - [[control-theory/30-sensitivity-to-parameter-changes-1#Worked example 1: S and T at several frequencies|Worked examples]] (4): start at the first and work through all 4
 
 ## About this page
 

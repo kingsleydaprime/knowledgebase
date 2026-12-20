@@ -30,74 +30,51 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/03-modelling-1#Why Laplace|Why Laplace]]
    - [[control-theory/03-modelling-1#The transforms worth knowing|The transforms worth knowing]]
    - [[control-theory/03-modelling-1#The transfer function of the car|The transfer function of the car]]
-   - [[control-theory/03-modelling-1#What poles mean|What poles mean]]
-   - [[control-theory/03-modelling-1#The five kinds of pole|The five kinds of pole]]
-   - [[control-theory/03-modelling-1#Poles: the stability rule|Poles: the stability rule]]
-   - [[control-theory/03-modelling-1#What zeros mean|What zeros mean]]
-   - [[control-theory/03-modelling-1#Right-half-plane zeros in real life|Right-half-plane zeros in real life]]
-   - [[control-theory/03-modelling-1#Worked example 1: a tank, from balance to poles|Worked examples]] (4): start at the first and work through all 4
-3. **[[control-theory/33-state-space-1|State-space representation and the matrix exponential]]**
-   - [[control-theory/33-state-space-1#What state space is|What state space is]]
-   - [[control-theory/33-state-space-1#What "state" really means|What "state" really means]]
-   - [[control-theory/33-state-space-1#The suspension in state space|The suspension in state space]]
-   - [[control-theory/33-state-space-1#Watching the state move|Watching the state move]]
-   - [[control-theory/33-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
-   - [[control-theory/33-state-space-1#Why bother|Why bother]]
-   - [[control-theory/33-state-space-1#Many inputs and outputs|Many inputs and outputs]]
-   - [[control-theory/33-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6): start at the first and work through all 6
-   - [[control-theory/33-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
-4. **[[control-theory/14-time-response-1|Response analysis of second-order systems]]**
-   - [[control-theory/14-time-response-1#What time response is|What time response is]]
-   - [[control-theory/14-time-response-1#First-order systems|First-order systems]]
-   - [[control-theory/14-time-response-1#The car's first-order response|The car's first-order response]]
-   - [[control-theory/14-time-response-1#Worked example 1: a first-order step, with fresh numbers|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Forced and natural response|Forced and natural response]]
-   - [[control-theory/14-time-response-1#Worked example 2: forced and natural parts, split by hand|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Reading a first-order step response|Reading a first-order step response]]
-   - [[control-theory/14-time-response-1#Worked example 3: reading a model off a first-order plot|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/14-time-response-1#Second-order systems: the two numbers|Second-order systems: the two numbers]]
-   - [[control-theory/14-time-response-1#Second-order systems: the four shapes|Second-order systems: the four shapes]]
-   - [[control-theory/14-time-response-1#Reading the poles|Reading the poles]]
-   - [[control-theory/14-time-response-1#What each distance means|What each distance means]]
-   - [[control-theory/14-time-response-1#Step response specifications|Step response specifications]]
-   - [[control-theory/14-time-response-1#The suspension, worked|The suspension, worked]]
-   - [[control-theory/14-time-response-1#Two results that shape design|Two results that shape design]]
-   - [[control-theory/14-time-response-1#Worked example 4: second-order specifications, worked|Worked examples]] (4): start at the first and work through all 4
-5. **[[control-theory/16-stability-1|Routh's method for BIBO stability]]**
-   - [[control-theory/16-stability-1#What stability means|What stability means]]
-   - [[control-theory/16-stability-1#The three cases|The three cases]]
-   - [[control-theory/16-stability-1#Routh–Hurwitz: the free check first|Routh–Hurwitz: the free check first]]
-   - [[control-theory/16-stability-1#Worked example 1: the free check, and where it stops|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/16-stability-1#The Routh array|The Routh array]]
-   - [[control-theory/16-stability-1#Worked example 2: counting right-half-plane roots on a cubic|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/16-stability-1#Routh with the gain left in|Routh with the gain left in]]
-   - [[control-theory/16-stability-1#The stable range and the ultimate gain|The stable range and the ultimate gain]]
-   - [[control-theory/16-stability-1#Worked example 3: a stable gain range, with fresh numbers|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/16-stability-1#Stability isn't yes or no|Stability isn't yes or no]]
-   - [[control-theory/16-stability-1#Runnable check: the first column as K grows|Runnable check: the first column as K grows]]
-   - [[control-theory/16-stability-1#Worked example 4: reading a first column's signs (the counting slip)|Worked examples]] (2): start at the first and work through all 2
-6. **[[control-theory/18-steady-state-error-1|Steady-state error and feedback design]]**
-   - [[control-theory/18-steady-state-error-1#What steady-state error is|What steady-state error is]]
-   - [[control-theory/18-steady-state-error-1#Test inputs|Test inputs]]
-   - [[control-theory/18-steady-state-error-1#The car's missing 1.82 m/s|The car's missing 1.82 m/s]]
-   - [[control-theory/18-steady-state-error-1#Worked example 1: a position constant and a scaled step|Worked examples]] (2): start at the first and work through all 2
-   - [[control-theory/18-steady-state-error-1#The integrator table|The integrator table]]
-   - [[control-theory/18-steady-state-error-1#The three error constants|The three error constants]]
-   - [[control-theory/18-steady-state-error-1#Worked example 2: a velocity constant and ramp errors|Worked examples]] (5): start at the first and work through all 5
-   - [[control-theory/18-steady-state-error-1#Designing a gain for an error specification|Designing a gain for an error specification]]
-   - [[control-theory/18-steady-state-error-1#Worked example 4: designing a gain for a ramp specification|Worked examples]] (2): start at the first and work through all 2
-7. **[[control-theory/48-digital-control-1|Discrete-time analysis for digital control]]**
-   - [[control-theory/48-digital-control-1#What digital control is|What digital control is]]
-   - [[control-theory/48-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
-   - [[control-theory/48-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
-   - [[control-theory/48-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
-   - [[control-theory/48-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
-   - [[control-theory/48-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
-   - [[control-theory/48-digital-control-1#The z-transform|The z-transform]]
-   - [[control-theory/48-digital-control-1#Discrete stability|Discrete stability]]
-   - [[control-theory/48-digital-control-1#The discrete stability test|The discrete stability test]]
-   - [[control-theory/48-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
-   - [[control-theory/48-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
+3. **[[control-theory/49-state-space-1|State-space representation and the matrix exponential]]**
+   - [[control-theory/49-state-space-1#What state space is|What state space is]]
+   - [[control-theory/49-state-space-1#What "state" really means|What "state" really means]]
+   - [[control-theory/49-state-space-1#The suspension in state space|The suspension in state space]]
+   - [[control-theory/49-state-space-1#Watching the state move|Watching the state move]]
+   - [[control-theory/49-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
+   - [[control-theory/49-state-space-1#Why bother|Why bother]]
+   - [[control-theory/49-state-space-1#Many inputs and outputs|Many inputs and outputs]]
+   - [[control-theory/49-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/49-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
+4. **[[control-theory/20-time-response-2|Response analysis of second-order systems]]**
+   - [[control-theory/20-time-response-2#Second-order systems: the two numbers|Second-order systems: the two numbers]]
+   - [[control-theory/20-time-response-2#Second-order systems: the four shapes|Second-order systems: the four shapes]]
+   - [[control-theory/20-time-response-2#Reading the poles|Reading the poles]]
+   - [[control-theory/20-time-response-2#What each distance means|What each distance means]]
+   - [[control-theory/20-time-response-2#Step response specifications|Step response specifications]]
+   - [[control-theory/20-time-response-2#The suspension, worked|The suspension, worked]]
+   - [[control-theory/20-time-response-2#Two results that shape design|Two results that shape design]]
+   - [[control-theory/20-time-response-2#Worked example 4: second-order specifications, worked|Worked examples]] (4): start at the first and work through all 4
+5. **[[control-theory/23-stability-1|Routh's method for BIBO stability]]**
+   - [[control-theory/23-stability-1#What stability means|What stability means]]
+   - [[control-theory/23-stability-1#The three cases|The three cases]]
+   - [[control-theory/23-stability-1#Routh–Hurwitz: the free check first|Routh–Hurwitz: the free check first]]
+   - [[control-theory/23-stability-1#Worked example 1: the free check, and where it stops|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/23-stability-1#The Routh array|The Routh array]]
+   - [[control-theory/23-stability-1#Worked example 2: counting right-half-plane roots on a cubic|Worked examples]] (2): start at the first and work through all 2
+6. **[[control-theory/26-steady-state-error-1|Steady-state error and feedback design]]**
+   - [[control-theory/26-steady-state-error-1#What steady-state error is|What steady-state error is]]
+   - [[control-theory/26-steady-state-error-1#Test inputs|Test inputs]]
+   - [[control-theory/26-steady-state-error-1#The car's missing 1.82 m/s|The car's missing 1.82 m/s]]
+   - [[control-theory/26-steady-state-error-1#Worked example 1: a position constant and a scaled step|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/26-steady-state-error-1#The integrator table|The integrator table]]
+   - [[control-theory/26-steady-state-error-1#The three error constants|The three error constants]]
+7. **[[control-theory/64-digital-control-1|Discrete-time analysis for digital control]]**
+   - [[control-theory/64-digital-control-1#What digital control is|What digital control is]]
+   - [[control-theory/64-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
+   - [[control-theory/64-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
+   - [[control-theory/64-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
+   - [[control-theory/64-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
+   - [[control-theory/64-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
+   - [[control-theory/64-digital-control-1#The z-transform|The z-transform]]
+   - [[control-theory/64-digital-control-1#Discrete stability|Discrete stability]]
+   - [[control-theory/64-digital-control-1#The discrete stability test|The discrete stability test]]
+   - [[control-theory/64-digital-control-1#Worked example 1: where do the poles land?|Worked examples]] (8): start at the first and work through all 8
+   - [[control-theory/64-digital-control-1#Runnable check: pole maps and one alias|Runnable check: pole maps and one alias]]
 
 ## About this page
 

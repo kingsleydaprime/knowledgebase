@@ -6,7 +6,7 @@ minutes: 60
 
 # Control Theory Checkpoint 2: Stability Design, PID, Root Locus and Frequency Response
 
-A 1-hour test on lessons 01 to 33, leaning on the newest stretch: Routh's special cases, steady-state error, sensitivity, PID control, the root locus, frequency response, Nyquist, and the first state-space lesson. Take it when you have finished lesson 33, before lesson 34.
+A 1-hour test on lessons 01 to 49, leaning on the newest stretch: Routh's special cases, steady-state error, sensitivity, PID control, the root locus, frequency response, Nyquist, and the first state-space lesson. Take it when you have finished lesson 49, before lesson 50.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -19,7 +19,7 @@ A Routh auxiliary equation is $s^2 + 16 = 0$. What is the magnitude of the imagi
 
 $s^2 = -16$ gives $s = \pm 4j$: magnitude $\mathbf{4}$ — imaginary-axis poles, the signature of the auxiliary-equation case (marginally stable, oscillatory).
 
-**Revise:** [[control-theory/17-stability-2|17 — Stability 2: Routh's Special Cases and Stability Design]].
+**Revise:** [[control-theory/25-stability-3|25 — Stability 3: Routh's Special Cases and Stability Design]].
 
 </details>
 
@@ -32,7 +32,7 @@ A type 2 loop tracks a ramp input. What is its steady-state error for that ramp 
 
 Two integrators in the loop track a ramp with $\mathbf{0}$ steady-state error (the velocity constant is infinite; only a parabola leaves a residual).
 
-**Revise:** [[control-theory/18-steady-state-error-1|18 — Steady-State Error 1: Test Inputs and Error Constants]].
+**Revise:** [[control-theory/26-steady-state-error-1|26 — Steady-State Error 1: Test Inputs and Error Constants]].
 
 </details>
 
@@ -45,7 +45,7 @@ A unity-feedback type 0 loop has position constant $K_p = 9$. An output disturba
 
 Disturbance error $= D/(1+K_p) = 20/10 = \mathbf{2}$ units — the loop gain divides the disturbance just as in lesson 01.
 
-**Revise:** [[control-theory/19-steady-state-error-2|19 — Steady-State Error 2: Non-Unity Feedback and Disturbances]].
+**Revise:** [[control-theory/28-steady-state-error-3|28 — Steady-State Error 3: Non-Unity Feedback]].
 
 </details>
 
@@ -58,7 +58,7 @@ A loop has open-loop gain $L = 24$ at steady state. What is the sensitivity $S =
 
 $S = 1/(1+24) = \mathbf{0.04}$: plant changes at this frequency appear in the closed loop scaled to four hundredths.
 
-**Revise:** [[control-theory/20-sensitivity-to-parameter-changes|20 — Sensitivity to Parameter Changes]].
+**Revise:** [[control-theory/30-sensitivity-to-parameter-changes-1|30 — Sensitivity to Parameter Changes 1: How Feedback Shrinks Drift]].
 
 </details>
 
@@ -71,7 +71,7 @@ A PID controller with $K_p = 4$, $K_i = 0.5$, $K_d = 0.25$ sees error $1.5$, int
 
 $u = 4(1.5) + 0.5(4) + 0.25(3) = 6 + 2 + 0.75 = \mathbf{8.75}$.
 
-**Revise:** [[control-theory/21-pid-control-1|21 — PID Control 1: The Three Terms]].
+**Revise:** [[control-theory/32-pid-control-1|32 — PID Control 1: Proportional and Integral]].
 
 </details>
 
@@ -84,7 +84,7 @@ Ziegler–Nichols tuning gives an ultimate gain $K_u = 30$. What proportional ga
 
 $K_p = 0.6K_u = 0.6 \times 30 = \mathbf{18}$ (the other two gains follow from the ultimate period the same way).
 
-**Revise:** [[control-theory/22-pid-control-2|22 — PID Control 2: Tuning and Implementation]].
+**Revise:** [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]].
 
 </details>
 
@@ -97,7 +97,7 @@ A root locus has poles at $-1, -3, -5$ and one zero at $-2$. Where is its centro
 
 Centroid $= (\text{poles} - \text{zeros})/(n-m) = ((-1-3-5) - (-2))/2 = -7/2 = \mathbf{-3.5}$.
 
-**Revise:** [[control-theory/23-root-locus-1|23 — Root Locus 1: Sketching the Locus]].
+**Revise:** [[control-theory/36-root-locus-1|36 — Root Locus 1: Sketching the Locus]].
 
 </details>
 
@@ -110,7 +110,7 @@ For poles at $0, -2, -6$ and a zero at $-4$, find the gain $K$ at the test point
 
 Distances from $s=-3$: to poles $3, 1, 3$; to the zero $1$. So $K = (3 \times 1 \times 3)/1 = \mathbf{9}$.
 
-**Revise:** [[control-theory/24-root-locus-2|24 — Root Locus 2: Test Points, Departure Angles and Positive Feedback]].
+**Revise:** [[control-theory/38-root-locus-3|38 — Root Locus 3: Test Points, Departure Angles and Positive Feedback]].
 
 </details>
 
@@ -128,7 +128,7 @@ The main purpose of a lag compensator is to:
 
 A lag compensator's zero and pole sit close together near the origin: their phases nearly cancel at crossover, while the low-frequency gain (and so the error constants) rises. Adding phase at crossover is lead's job; cancelling an unstable pole hides it rather than fixing it.
 
-**Revise:** [[control-theory/25-root-locus-design|25 — Design by Root Locus: Lead and Lag Compensators]].
+**Revise:** [[control-theory/40-root-locus-design-1|40 — Design by Root Locus 1: Lead and Lag Compensators]].
 
 </details>
 
@@ -141,7 +141,7 @@ For $G(s) = 20/(s+5)$, what is $|G(j\omega)|$ at the corner frequency $\omega = 
 
 $|G| = 20/\sqrt{5^2 + 5^2} = 20/(5\sqrt2) \approx \mathbf{2.83}$ — the steady gain $4$ divided by $\sqrt2$, the corner's $-3\ \text{dB}$ point.
 
-**Revise:** [[control-theory/26-frequency-response-1|26 — Frequency Response 1: Bode Plots]].
+**Revise:** [[control-theory/42-frequency-response-1|42 — Frequency Response 1: Bode Plots]].
 
 </details>
 
@@ -154,7 +154,7 @@ At the gain crossover frequency a loop's phase is $-150^\circ$. What is its phas
 
 PM $= 180^\circ + (-150^\circ) = \mathbf{30^\circ}$.
 
-**Revise:** [[control-theory/27-frequency-response-2|27 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]].
+**Revise:** [[control-theory/43-frequency-response-2|43 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]].
 
 </details>
 
@@ -167,7 +167,7 @@ A Bode magnitude plot falls from the start at $-40\ \text{dB/decade}$. What type
 
 Each integrator contributes $-20\ \text{dB/decade}$ from the start, so $-40$ at low frequency means $\mathbf{2}$ integrators: a type 2 system.
 
-**Revise:** [[control-theory/28-frequency-response-3|28 — Frequency Response 3: Reading Bode Plots and Design by Gain Adjustment]].
+**Revise:** [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Reading Bode Plots and Design by Gain Adjustment]].
 
 </details>
 
@@ -180,7 +180,7 @@ A loop with no unstable open-loop poles ($P = 0$) has a Nyquist curve encircling
 
 $Z = N + P = 2 + 0 = \mathbf{2}$: unstable. (Clockwise counts positive in $N$; stability with $P=0$ needs $N=0$.)
 
-**Revise:** [[control-theory/29-nyquist-1|29 — Nyquist 1: The Nyquist Criterion]].
+**Revise:** [[control-theory/45-nyquist-1|45 — Nyquist 1: The Nyquist Criterion]].
 
 </details>
 
@@ -193,7 +193,7 @@ For $G(s) = 8/(s+4)$, find the imaginary part of $G(j\omega)$ at $\omega = 4$. (
 
 $G(4j) = 8/(4+4j) = 1 - j$, so the imaginary part is $\mathbf{-1}$.
 
-**Revise:** [[control-theory/30-nyquist-2|30 — Nyquist 2: Sketching Polar and Nyquist Plots]].
+**Revise:** [[control-theory/46-nyquist-2|46 — Nyquist 2: Sketching Polar and Nyquist Plots]].
 
 </details>
 
@@ -206,7 +206,7 @@ At a frequency where the (real) sensitivity is $S = 0.15$, what is the complemen
 
 $S + T = 1$ at every frequency, so $T = 1 - 0.15 = \mathbf{0.85}$: where disturbances are rejected, sensor noise is passed almost whole.
 
-**Revise:** [[control-theory/31-nyquist-3|31 — Nyquist 3: Uncertainty and Fundamental Limits]].
+**Revise:** [[control-theory/47-nyquist-3|47 — Nyquist 3: Uncertainty and Fundamental Limits]].
 
 </details>
 
@@ -219,7 +219,7 @@ At one frequency $|G(j\omega)| = 2.5$. What is $|1/G(j\omega)|$ there? (3 marks)
 
 The inverse plot draws the reciprocal: $|1/G| = 1/2.5 = \mathbf{0.4}$ (and the angle flips sign).
 
-**Revise:** [[control-theory/32-inverse-nyquist-plots|32 — Inverse Nyquist Plots]].
+**Revise:** [[control-theory/48-inverse-nyquist-plots|48 — Inverse Nyquist Plots]].
 
 </details>
 
@@ -232,7 +232,7 @@ A system has $A = \begin{bmatrix}0 & 1 \\ -6 & -5\end{bmatrix}$, $B = [0, 1]^T$,
 
 $\dot{x}_2 = -6x_1 - 5x_2 + u = -6(2) - 5(3) + 1 = -12 - 15 + 1 = \mathbf{-26}$.
 
-**Revise:** [[control-theory/33-state-space-1|33 — State Space 1: States and the State Equation]].
+**Revise:** [[control-theory/49-state-space-1|49 — State Space 1: States and the State Equation]].
 
 </details>
 
@@ -250,7 +250,7 @@ What to check:
 - centroid marked at $s = -1$ (poles sum $-4$, zero $-2$, two asymptotes) with vertical dashed asymptotes there;
 - red locus on the real axis over $[-3, -2]$ and $[-1, 0]$ only (odd count of poles and zeros to the right), with branches leaving the real axis elsewhere toward the asymptotes.
 
-**Revise:** [[control-theory/23-root-locus-1|23 — Root Locus 1: Sketching the Locus]].
+**Revise:** [[control-theory/36-root-locus-1|36 — Root Locus 1: Sketching the Locus]].
 
 </details>
 
@@ -263,7 +263,7 @@ A loop has phase margin $30^\circ$ at a gain crossover of $3\ \text{rad/s}$. A s
 
 Delay margin $= (30\pi/180)/3 = 0.524/3 \approx \mathbf{0.175\ s}$ (2 marks). The added $0.2\ \text{s}$ exceeds it, so the phase margin is spent and the loop is driven unstable (1 mark for the verdict). Delay is priced by the crossover you chose: at a slower crossover the same delay would cost far less phase.
 
-**Revise:** [[control-theory/27-frequency-response-2|27 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]].
+**Revise:** [[control-theory/43-frequency-response-2|43 — Frequency Response 2: Loop Shaping, Bandwidth and Margins]].
 
 </details>
 
@@ -276,10 +276,10 @@ A loop's forward gain at steady state is $15$ and its sensor gain is $H = 0.4$. 
 
 (a) Closed-loop gain $= 15/(1+6) = 15/7 \approx \mathbf{2.14}$; sensitivity $S = 1/7 \approx \mathbf{0.143}$ (1 mark for each). (b) New gain $= 18/(1+7.2) = 18/8.2 \approx \mathbf{2.20}$, a rise of about $\mathbf{2.4\%}$ from $2.14$ (1 mark) — feedback shrank a 20% plant change to roughly a fortieth, as $S$ promised.
 
-**Revise:** [[control-theory/19-steady-state-error-2|19 — Steady-State Error 2: Non-Unity Feedback and Disturbances]] and [[control-theory/20-sensitivity-to-parameter-changes|20 — Sensitivity to Parameter Changes]].
+**Revise:** [[control-theory/28-steady-state-error-3|28 — Steady-State Error 3: Non-Unity Feedback]] and [[control-theory/30-sensitivity-to-parameter-changes-1|30 — Sensitivity to Parameter Changes 1: How Feedback Shrinks Drift]].
 
 </details>
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–33, leaning on the newest stretch with at least one question on every lesson from 17 to 33 (Q1–Q17 map one-to-one onto lessons 17–33; Q18–Q20 reinforce lessons 19, 20, 23 and 27). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the root-locus picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.
+Where the questions came from: fresh examples written from lessons 01–49, leaning on the newest stretch with at least one question on every lesson from 17 to 33 (Q1–Q17 map one-to-one onto lessons 25–49; Q18–Q20 reinforce lessons 28, 30, 36 and 43). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the root-locus picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.

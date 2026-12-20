@@ -105,7 +105,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 2. [[hardware/01-electricity|Electricity]], [[hardware/02-digital-and-analog|digital and analogue]] and [[hardware/03-embedded-systems|embedded systems]].
 3. [[hardware/04-microcontrollers|Microcontrollers]], [[hardware/05-communication-protocols|communication protocols]] and [[hardware/08-iot-architecture|IoT architecture]].
 4. [[mechatronics/index|Mechatronics]]: [[mechatronics/05-sensors-and-transducers|sensors]], [[mechatronics/24-solenoids-and-relays|actuators]] and [[mechatronics/15-transfer-functions|system models]].
-5. [[control-theory/index|Control Theory]], at least to [[control-theory/21-pid-control-1|PID control]].
+5. [[control-theory/index|Control Theory]], at least to [[control-theory/32-pid-control-1|PID control]].
 6. [[engineering-design-and-prototyping/26-embedded-electronics-and-mechatronics|Embedded electronics in design]] and [[engineering-design-and-prototyping/28-rapid-prototyping|rapid prototyping]]: build a real device.
 
 ## 4. How people get in
