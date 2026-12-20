@@ -143,7 +143,7 @@ Run the loop many times and the swarm closes in. In this seeded run, six particl
 
 1. **Inertia $w$:** high (0.9) explores widely; low (0.4) settles down. Many runs start high and lower it each iteration.
 2. **Acceleration $c_1$, $c_2$:** a bigger $c_1$ trusts each particle's own memory; a bigger $c_2$ follows the crowd and converges faster but risks a local optimum.
-3. **Swarm size:** 20 to 50 particles is common; the class examples use 5.
+3. **Swarm size:** 20 to 50 particles is common; hand-worked examples use 3 to 5.
 4. **Stopping:** a fixed number of iterations, or when $P_g$ stops improving.
 
 ## Common pitfalls and limits

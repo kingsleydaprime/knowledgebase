@@ -4,7 +4,7 @@ id: 1733f02f-3926-4357-a966-ac8c636ac80d
 
 # What Bio-Inspired Computing Is
 
-How do ants find the shortest path, or a species adapt to a new climate, with no one in charge? Bio-inspired computing copies those tricks to solve hard problems. This lesson covers the biology the algorithms borrow: emergence, cooperation, self-organisation and adaptation.
+How do ants find the shortest path, or a species adapt to a new climate, with no one in charge? Bio-inspired computing copies those tricks (emergence, cooperation, self-organisation and adaptation) to solve hard problems.
 
 ## Before you start
 <!-- bite: 82768864-ee63-4c83-969b-b829141810ab -->
@@ -91,7 +91,7 @@ Helping a relative can still pass on your genes, because relatives share them. *
 2. **Complexity from noise** (Atlan): noise drives the system to more complex organisation.
 3. **Order through fluctuations** (Prigogine): far from equilibrium, a system can form **dissipative structures**, such as the hexagonal cells in a heated pan of oil.
 
-Swarm algorithms use the same four ingredients: positive feedback, negative feedback, randomness and many interactions.
+Self-organisation needs four ingredients, and swarm algorithms use all of them: positive feedback, negative feedback, randomness and many interactions.
 
 ## Adaptation and fitness
 <!-- bite: 6ee885e8-090b-48b8-849c-ea1e00e20fe7 -->

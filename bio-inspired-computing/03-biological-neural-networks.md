@@ -4,7 +4,7 @@ id: 92dc5e6f-71c1-4c18-8273-a513a82913fd
 
 # Biological Neural Networks
 
-How does a brain built from slow, noisy cells recognise a face in a blink? It wires billions of simple neurons together and lets the connections learn. Artificial neural networks copy that design; this lesson shows what they copy and how.
+How does a brain built from slow, noisy cells recognise a face in a blink? It wires billions of simple neurons together and lets the connections learn. Artificial neural networks copy that design.
 
 ## Before you start
 <!-- bite: de8996c0-dea6-4aa8-8b24-c9e267d88f25 -->
@@ -106,7 +106,7 @@ The **bias** shifts the point where the neuron switches on, like moving the firi
 2. **Unsupervised:** there are no targets; the network finds structure, as a Kohonen self-organising map does when it groups similar inputs.
 3. **Reinforcement:** the network gets only a reward or penalty, not the right answer.
 
-The oldest rule, **Hebb's rule** (1949), copies synapses directly: "cells that fire together wire together". $\Delta w = \eta\,x\,y$: a weight grows when its input and the neuron's output are both active.
+The oldest rule, **Hebb's rule** (1949), copies synapses directly. It was later summed up as "cells that fire together wire together". $\Delta w = \eta\,x\,y$: a weight grows when its input and the neuron's output are both active.
 
 ## Worked example 3: Hebb's rule
 <!-- bite: 406fa313-7d36-4cdf-b58f-fa6a3415a7ec -->
