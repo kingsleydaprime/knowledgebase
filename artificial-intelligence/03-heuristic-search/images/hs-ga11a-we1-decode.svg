@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" width="560" height="170" role="img">
+<title>Worked example 1: the 5-bit string 10011 is 19 out of a largest value of 31, so it sits 19/31 of the way from 1 to 7, at x = 4.677</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="90.0" x2="500.0" y2="90.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="50.0" y1="85.0" x2="50.0" y2="95.0" stroke="#1f2933" stroke-width="1"/>
+<text x="50.0" y="112.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="125.0" y1="85.0" x2="125.0" y2="95.0" stroke="#1f2933" stroke-width="1"/>
+<text x="125.0" y="112.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="200.0" y1="85.0" x2="200.0" y2="95.0" stroke="#1f2933" stroke-width="1"/>
+<text x="200.0" y="112.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="275.0" y1="85.0" x2="275.0" y2="95.0" stroke="#1f2933" stroke-width="1"/>
+<text x="275.0" y="112.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="350.0" y1="85.0" x2="350.0" y2="95.0" stroke="#1f2933" stroke-width="1"/>
+<text x="350.0" y="112.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="425.0" y1="85.0" x2="425.0" y2="95.0" stroke="#1f2933" stroke-width="1"/>
+<text x="425.0" y="112.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="500.0" y1="85.0" x2="500.0" y2="95.0" stroke="#1f2933" stroke-width="1"/>
+<text x="500.0" y="112.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<text x="50.0" y="135.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">00000 → 1</text>
+<text x="500.0" y="135.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">11111 → 7</text>
+<circle cx="325.8" cy="90.0" r="6" fill="#dc2626" stroke="#ffffff"/>
+<text x="325.8" y="70.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10011 = 19 → x = 1 + 6(19/31) = 4.677</text>
+</svg>

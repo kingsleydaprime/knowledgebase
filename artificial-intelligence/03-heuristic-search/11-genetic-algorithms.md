@@ -214,6 +214,8 @@ You're done when you can name the parts of a genetic algorithm, run one generati
 
 Recap: a genetic algorithm keeps a population, scores it with a fitness function, picks parents in proportion to fitness, makes children by crossover, and flips the occasional bit by mutation. In the $x^2$ example, one generation raised total fitness from 1,170 to 1,754 and the best from 576 to 729. Like the other local methods, it finds good solutions without guaranteeing the best.
 
+**Optional detour:** [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand|11a — Optional: Genetic Algorithms by Hand]] works decoding, fitness and one generation step by step.
+
 That's the end of section 03. **Next:** [[artificial-intelligence/04-adversarial-search/01-games-as-search|Games as Search]] starts section 04, adversarial search: what changes when there's an opponent trying to make you lose, and the minimax and alpha-beta algorithms.
 
 ## Related

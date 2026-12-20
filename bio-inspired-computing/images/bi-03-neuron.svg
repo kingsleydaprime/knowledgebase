@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260" role="img">
+<title>A biological neuron and the artificial neuron that copies it: dendrites bring in signals (inputs and weights), the cell body sums them (the sum and activation), the axon carries the output, and synapses set how strongly each signal counts (the weights)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="150.0" cy="120.0" r="38" fill="#fef3c7" stroke="#1f2933"/>
+<text x="150.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">soma</text>
+<line x1="117.1" y1="101.0" x2="67.7" y2="72.5" stroke="#7c3aed" stroke-width="2"/>
+<line x1="112.0" y1="120.0" x2="55.0" y2="120.0" stroke="#7c3aed" stroke-width="2"/>
+<line x1="117.1" y1="139.0" x2="67.7" y2="167.5" stroke="#7c3aed" stroke-width="2"/>
+<line x1="131.0" y1="152.9" x2="102.5" y2="202.3" stroke="#7c3aed" stroke-width="2"/>
+<text x="45.0" y="40.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">dendrites</text>
+<line x1="188.0" y1="120.0" x2="300.0" y2="120.0" stroke="#059669" stroke-width="4"/>
+<text x="245.0" y="108.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">axon</text>
+<circle cx="306.0" cy="108.0" r="5" fill="#f59e0b" stroke="none"/>
+<circle cx="306.0" cy="120.0" r="5" fill="#f59e0b" stroke="none"/>
+<circle cx="306.0" cy="132.0" r="5" fill="#f59e0b" stroke="none"/>
+<text x="306.0" y="150.0" font-size="12" fill="#b45309" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">synapses</text>
+<line x1="330.0" y1="30.0" x2="330.0" y2="210.0" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="370.0" cy="70.0" r="14" fill="#dbeafe" stroke="#1f2933"/>
+<text x="370.0" y="74.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x1</text>
+<line x1="384.0" y1="70.0" x2="466.0" y2="120.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="420.0" y="86.5" font-size="11" fill="#b45309" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">w1</text>
+<circle cx="370.0" cy="120.0" r="14" fill="#dbeafe" stroke="#1f2933"/>
+<text x="370.0" y="124.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x2</text>
+<line x1="384.0" y1="120.0" x2="466.0" y2="120.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="420.0" y="114.0" font-size="11" fill="#b45309" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">w2</text>
+<circle cx="370.0" cy="170.0" r="14" fill="#dbeafe" stroke="#1f2933"/>
+<text x="370.0" y="174.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x3</text>
+<line x1="384.0" y1="170.0" x2="466.0" y2="120.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="420.0" y="141.5" font-size="11" fill="#b45309" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">w3</text>
+<circle cx="490.0" cy="120.0" r="26" fill="#fef3c7" stroke="#1f2933"/>
+<text x="490.0" y="116.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Σ</text>
+<text x="490.0" y="132.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">f</text>
+<line x1="516.0" y1="120.0" x2="575.0" y2="120.0" stroke="#059669" stroke-width="3"/>
+<text x="560.0" y="108.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">out</text>
+<text x="470.0" y="235.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">net = Σ w x + b,  out = f(net)</text>
+</svg>

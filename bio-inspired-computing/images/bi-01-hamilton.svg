@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img">
+<title>Hamilton's rule: helping pays when r times B is bigger than C. For a full sibling, r B = 0.5 x 3 = 1.5, above the cost of 1; for a cousin, r B = 0.125 x 3 = 0.375, below it</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="230.0" x2="500.0" y2="230.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="234.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="177.5" x2="500.0" y2="177.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="181.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="80.0" y1="125.0" x2="500.0" y2="125.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="129.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="80.0" y1="72.5" x2="500.0" y2="72.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="76.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<line x1="80.0" y1="20.0" x2="500.0" y2="20.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="24.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="80.0" y1="230.0" x2="500.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="20.0" x2="80.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="290.0" y="266.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<text x="34.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 125.0)">benefit to the helper’s genes, r B</text>
+<rect x="136.0" y="72.5" width="98.0" height="157.5" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="185.0" y="64.1" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">r B = 1.5</text>
+<text x="185.0" y="248.9" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">full sibling, r = 0.5</text>
+<rect x="346.0" y="190.6" width="98.0" height="39.4" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="395.0" y="182.2" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">r B = 0.375</text>
+<text x="395.0" y="248.9" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cousin, r = 0.125</text>
+<path d="M 80.0 125.0 L 500.0 125.0" stroke="#1f2933" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<text x="497.2" y="118.7" font-size="11" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">cost C = 1</text>
+</svg>

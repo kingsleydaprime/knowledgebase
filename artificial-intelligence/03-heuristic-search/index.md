@@ -14,6 +14,11 @@ Giving search a sense of direction with an estimate of the distance to the goal,
 10. [[artificial-intelligence/03-heuristic-search/10-simulated-annealing|10 — Simulated Annealing]]: sometimes step downhill on purpose, less and less as things cool.
 11. [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms|11 — Genetic Algorithms]]: evolve a population of solutions, and how to choose among this section's methods.
 
+**Optional detour (11a)**, after 11:
+
+- [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand|11a — Optional: Genetic Algorithms by Hand]]: decoding chromosomes onto a range, fitness for minimising, the roulette wheel, crossover, mutation and elitism, all worked on paper.
+
+
 ## About this section
 
 Built from the SSG 518 class notes on informed search (23/11/25, 02/02/26) and on heuristic search in state space and generate-and-test (10/02/26), and the SSG 518 *Introduction to Search* slides (informed search, the A\* worked example, local search, choosing a method). Every heuristic value, trace, 8-puzzle count and genetic-algorithm number is computed and asserted by `scripts/diagrams/ai_heuristic.py`. Added 2026-11-25.

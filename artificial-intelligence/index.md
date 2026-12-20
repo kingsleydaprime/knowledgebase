@@ -69,6 +69,11 @@ Read the sections in order. Section 01 sets up the words every later lesson uses
 31. [[artificial-intelligence/03-heuristic-search/09-beam-search|09 — Beam Search]]: keep only the few most promising states at each level.
 32. [[artificial-intelligence/03-heuristic-search/10-simulated-annealing|10 — Simulated Annealing]]: sometimes step downhill on purpose, less and less as things cool.
 33. [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms|11 — Genetic Algorithms]]: evolve a population of solutions, and how to choose among this section's methods.
+
+**Optional detour (11a)**, after 33:
+
+- [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand|11a — Optional: Genetic Algorithms by Hand]]: decoding, fitness for minimising, the roulette wheel, crossover, mutation and elitism on paper.
+
 - [[artificial-intelligence/checkpoint-3|Checkpoint 3: Heuristic Search]]: a 1-hour test on everything in sections 01 to 03.
 
 ### 04. Adversarial search

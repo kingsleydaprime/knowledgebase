@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img">
+<title>Worked example 1: the particle at (3, -2) is pulled by its own best (2, -1) and the swarm best (1, 1); with its old velocity it moves to (1.25, 0.5)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="70.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="158.0" y1="20.0" x2="158.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="158.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="246.0" y1="20.0" x2="246.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="246.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="334.0" y1="20.0" x2="334.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="334.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="422.0" y1="20.0" x2="422.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="422.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="510.0" y1="20.0" x2="510.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="510.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="70.0" y1="340.0" x2="510.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="344.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-3</text>
+<line x1="70.0" y1="276.0" x2="510.0" y2="276.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="280.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="70.0" y1="212.0" x2="510.0" y2="212.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="216.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="70.0" y1="148.0" x2="510.0" y2="148.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="152.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="84.0" x2="510.0" y2="84.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="88.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="20.0" x2="510.0" y2="20.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="24.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="340.0" x2="510.0" y2="340.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="340.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="290.0" y="376.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x₁</text>
+<text x="24.0" y="180.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 180.0)">x₂</text>
+<line x1="422.0" y1="276.0" x2="268.0" y2="116.0" stroke="#3b82f6" stroke-width="2"/>
+<path d="M 278.5 119.7 L 268.0 116.0 L 271.3 126.7 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<circle cx="422.0" cy="276.0" r="5.5" fill="#1f2933" stroke="#ffffff"/>
+<circle cx="334.0" cy="212.0" r="5.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="246.0" cy="84.0" r="5.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="268.0" cy="116.0" r="5.5" fill="#3b82f6" stroke="#ffffff"/>
+<text x="429.0" y="292.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">now (3, −2)</text>
+<text x="342.8" y="212.0" font-size="11" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">own best (2, −1)</text>
+<text x="246.0" y="68.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">swarm best (1, 1)</text>
+<text x="254.8" y="125.6" font-size="11" fill="#3b82f6" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">new (1.25, 0.5)</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img">
+<title>Learner phase: learner 2 at (-1, 4) copies from its better partner (1, -1) and moves to (0.2, 1.5), score 2.29; learner 3 tries to move away from a worse partner, lands at (0.325, -3.24), scores 10.6 and is rejected</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="70.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="158.0" y1="20.0" x2="158.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="158.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="246.0" y1="20.0" x2="246.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="246.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="334.0" y1="20.0" x2="334.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="334.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="422.0" y1="20.0" x2="422.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="422.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="510.0" y1="20.0" x2="510.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="510.0" y="356.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="340.0" x2="510.0" y2="340.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="344.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-4</text>
+<line x1="70.0" y1="268.9" x2="510.0" y2="268.9" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="272.9" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="70.0" y1="197.8" x2="510.0" y2="197.8" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="201.8" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="126.7" x2="510.0" y2="126.7" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="130.7" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="55.6" x2="510.0" y2="55.6" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="59.6" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="70.0" y1="340.0" x2="510.0" y2="340.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="20.0" x2="70.0" y2="340.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="290.0" y="376.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x₁</text>
+<text x="24.0" y="180.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 180.0)">x₂</text>
+<line x1="158.0" y1="55.6" x2="263.6" y2="144.4" stroke="#3b82f6" stroke-width="2"/>
+<path d="M 252.7 141.8 L 263.6 144.4 L 259.2 134.2 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<line x1="334.0" y1="233.3" x2="274.6" y2="313.0" stroke="#9ca3af" stroke-width="2"/>
+<path d="M 276.6 302.0 L 274.6 313.0 L 284.6 308.0 Z" stroke="#9ca3af" stroke-width="1" fill="#9ca3af"/>
+<circle cx="158.0" cy="55.6" r="5.5" fill="#1f2933" stroke="#ffffff"/>
+<circle cx="334.0" cy="233.3" r="5.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="263.6" cy="144.4" r="5.5" fill="#3b82f6" stroke="#ffffff"/>
+<circle cx="400.0" cy="133.8" r="5.5" fill="#1f2933" stroke="#ffffff"/>
+<circle cx="274.6" cy="313.0" r="5.5" fill="#9ca3af" stroke="#ffffff"/>
+<text x="166.8" y="48.4" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">learner 2 (−1, 4)</text>
+<text x="342.8" y="226.2" font-size="11" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">learner 3 (1, −1)</text>
+<text x="276.8" y="144.4" font-size="11" fill="#3b82f6" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">accepted (0.2, 1.5)</text>
+<text x="408.8" y="130.2" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">partner (1.75, 1.8)</text>
+<text x="285.6" y="318.7" font-size="11" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">rejected (0.325, −3.24)</text>
+</svg>

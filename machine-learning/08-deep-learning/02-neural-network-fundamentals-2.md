@@ -176,6 +176,8 @@ Training is a forward pass, a loss, backpropagation and an update, repeated over
 
 **Next:** [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|The Training Loop in PyTorch]]. You know how a network learns on paper. Next: the same steps as real code.
 
+**Optional detour:** [[machine-learning/08-deep-learning/02a-backpropagation-by-hand|02a — Optional: Backpropagation by Hand]] does one full backpropagation step with numbers.
+
 ## Related
 <!-- bite: bd074feb-df4c-4e1f-b0b7-a2057f84d4db -->
 

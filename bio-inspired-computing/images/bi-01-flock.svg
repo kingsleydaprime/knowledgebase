@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 250" width="620" height="250" role="img">
+<title>Emergence: each bird follows three local rules (keep apart, match heading, stay close), and the flock shape appears at the level of the group, though no bird is following a flock plan</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 236.5 125.0 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 239.9 146.5 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 242.8 153.3 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 209.8 176.0 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 204.0 160.7 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 198.9 153.7 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 172.4 135.4 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 148.7 116.3 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 126.7 90.5 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 109.4 78.9 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 88.5 90.8 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 72.0 87.1 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 83.0 109.3 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 55.9 125.0 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 65.2 149.3 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 73.7 168.8 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 97.6 175.3 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 111.4 175.1 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 122.9 148.3 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 151.3 134.0 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 173.1 114.8 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 193.2 98.7 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 210.2 86.2 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 221.0 79.5 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 241.2 81.5 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<path d="M 253.2 100.2 l 12 -4 l -4 4 l 4 4 Z" stroke="#1f2933" stroke-width="1" fill="#3b82f6"/>
+<text x="160.0" y="225.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the flock: a shape no bird plans</text>
+<text x="305.0" y="90.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1. separation: don’t crowd your neighbours</text>
+<text x="305.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2. alignment: steer like your neighbours</text>
+<text x="305.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3. cohesion: move towards your neighbours</text>
+<text x="305.0" y="60.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">each bird, locally:</text>
+</svg>

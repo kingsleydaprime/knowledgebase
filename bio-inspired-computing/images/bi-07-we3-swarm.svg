@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img">
+<title>Worked example 3: on f = (x - 2) squared, particle 1 jumps from -4 to -0.25 and particle 3 from 4.5 to 0.3, both towards the swarm best at 1; particle 2 is the swarm best and stays</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="120.0" x2="510.0" y2="120.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="50.0" y1="115.0" x2="50.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="50.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-5</text>
+<line x1="96.0" y1="115.0" x2="96.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="96.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-4</text>
+<line x1="142.0" y1="115.0" x2="142.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="142.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-3</text>
+<line x1="188.0" y1="115.0" x2="188.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="188.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="234.0" y1="115.0" x2="234.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="234.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="280.0" y1="115.0" x2="280.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="280.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="326.0" y1="115.0" x2="326.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="326.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="372.0" y1="115.0" x2="372.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="372.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="418.0" y1="115.0" x2="418.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="418.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="464.0" y1="115.0" x2="464.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="464.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="510.0" y1="115.0" x2="510.0" y2="125.0" stroke="#1f2933" stroke-width="1"/>
+<text x="510.0" y="142.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="372.0" y1="100.0" x2="372.0" y2="135.0" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="372.0" y="92.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">minimum at 2</text>
+<line x1="96.0" y1="70.0" x2="268.5" y2="70.0" stroke="#3b82f6" stroke-width="2"/>
+<path d="M 258.5 65 L 268.5 70 L 258.5 75 Z" stroke="#3b82f6" stroke-width="2" fill="#3b82f6"/>
+<circle cx="96.0" cy="70.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="182.2" y="62.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">particle 1</text>
+<line x1="487.0" y1="55.0" x2="293.8" y2="55.0" stroke="#3b82f6" stroke-width="2"/>
+<path d="M 303.79999999999995 50 L 293.79999999999995 55 L 303.79999999999995 60 Z" stroke="#3b82f6" stroke-width="2" fill="#3b82f6"/>
+<circle cx="487.0" cy="55.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="390.4" y="47.0" font-size="11" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">particle 3</text>
+<circle cx="326.0" cy="120.0" r="6" fill="#dc2626" stroke="#ffffff"/>
+<text x="326.0" y="175.0" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">particle 2 = swarm best, x = 1, f = 1</text>
+<text x="280.0" y="205.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">after one step: f = 5.06, 1, 2.89 (down from 36, 1, 6.25)</text>
+</svg>

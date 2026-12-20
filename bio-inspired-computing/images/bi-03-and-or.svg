@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img">
+<title>A McCulloch-Pitts neuron with both weights 1: with threshold 2 it fires only for inputs (1, 1), which is AND; lowering the threshold to 1 makes it fire for any 1, which is OR</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="60.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x₁</text>
+<text x="120.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x₂</text>
+<text x="180.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">sum</text>
+<text x="300.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">threshold 2 (AND)</text>
+<text x="450.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">threshold 1 (OR)</text>
+<rect x="30.0" y="55.0" width="500.0" height="30.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="60.0" y="75.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="120.0" y="75.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="180.0" y="75.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="300.0" y="75.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="450.0" y="75.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<rect x="30.0" y="90.0" width="500.0" height="30.0" fill="#f3f4f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="60.0" y="110.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="120.0" y="110.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="180.0" y="110.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="300.0" y="110.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="450.0" y="110.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="30.0" y="125.0" width="500.0" height="30.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="60.0" y="145.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="120.0" y="145.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="180.0" y="145.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="300.0" y="145.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<text x="450.0" y="145.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="30.0" y="160.0" width="500.0" height="30.0" fill="#f3f4f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="60.0" y="180.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="120.0" y="180.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="180.0" y="180.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="300.0" y="180.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="450.0" y="180.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+</svg>
