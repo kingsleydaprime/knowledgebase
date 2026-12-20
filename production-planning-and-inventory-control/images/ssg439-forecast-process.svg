@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+<title>The forecasting process as a flow chart: purpose, collect data, plot and look for patterns, choose a model, compute forecasts for the past, check accuracy; if not acceptable go back and choose again, if acceptable forecast the planning horizon, adjust with judgement, and monitor</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="20.0" width="230.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.3" fill-opacity="0.13"/>
+<text x="155.0" y="43.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1. Identify the purpose</text>
+<line x1="155.0" y1="56.0" x2="155.0" y2="72.0" stroke="#1f2933" stroke-width="1.6"/>
+<rect x="40.0" y="72.0" width="230.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.3" fill-opacity="0.13"/>
+<text x="155.0" y="95.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2. Collect historical data</text>
+<line x1="155.0" y1="108.0" x2="155.0" y2="124.0" stroke="#1f2933" stroke-width="1.6"/>
+<rect x="40.0" y="124.0" width="230.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.3" fill-opacity="0.13"/>
+<text x="155.0" y="147.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3. Plot data, find patterns</text>
+<line x1="155.0" y1="160.0" x2="155.0" y2="176.0" stroke="#1f2933" stroke-width="1.6"/>
+<rect x="40.0" y="176.0" width="230.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.3" fill-opacity="0.13"/>
+<text x="155.0" y="199.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4. Select a model</text>
+<line x1="155.0" y1="212.0" x2="155.0" y2="228.0" stroke="#1f2933" stroke-width="1.6"/>
+<rect x="40.0" y="228.0" width="230.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.3" fill-opacity="0.13"/>
+<text x="155.0" y="251.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5. Forecast the past periods</text>
+<line x1="155.0" y1="264.0" x2="155.0" y2="280.0" stroke="#1f2933" stroke-width="1.6"/>
+<rect x="40.0" y="280.0" width="230.0" height="36.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.3" fill-opacity="0.13"/>
+<text x="155.0" y="303.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6. Measure accuracy</text>
+<path d="M 155 330 L 225 354 L 155 378 L 85 354 Z" stroke="#f59e0b" stroke-width="1.5" fill="#fef3c7"/>
+<line x1="155.0" y1="316.0" x2="155.0" y2="330.0" stroke="#1f2933" stroke-width="1.6"/>
+<text x="155.0" y="358.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Acceptable?</text>
+<path d="M 85 354 L 20 354 L 20 194 L 40 194" stroke="#dc2626" stroke-width="1.6" fill="none"/>
+<text x="30.0" y="346.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">No</text>
+<text x="310.0" y="34.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Yes:</text>
+<path d="M 225 354 L 300 354 L 300 38 L 400 38" stroke="#059669" stroke-width="1.6" fill="none"/>
+<rect x="400.0" y="20.0" width="290.0" height="36.0" fill="#059669" stroke="#059669" stroke-width="1.3" fill-opacity="0.13"/>
+<text x="545.0" y="43.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7. Forecast the planning horizon</text>
+<line x1="545.0" y1="56.0" x2="545.0" y2="80.0" stroke="#1f2933" stroke-width="1.6"/>
+<rect x="400.0" y="80.0" width="290.0" height="46.0" fill="#059669" stroke="#059669" stroke-width="1.3" fill-opacity="0.13"/>
+<text x="545.0" y="100.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8. Adjust with judgement and</text>
+<text x="545.0" y="117.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">market information</text>
+<line x1="545.0" y1="126.0" x2="545.0" y2="150.0" stroke="#1f2933" stroke-width="1.6"/>
+<rect x="400.0" y="150.0" width="290.0" height="36.0" fill="#059669" stroke="#059669" stroke-width="1.3" fill-opacity="0.13"/>
+<text x="545.0" y="173.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9. Monitor results, track errors</text>
+<text x="545.0" y="212.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">feedback: rising errors send you back to step 4</text>
+</svg>

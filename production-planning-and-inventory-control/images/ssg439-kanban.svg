@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" role="img">
+<title>A two-bin pull loop: the downstream station uses a container, sends its empty container and card back upstream, and the card authorises the upstream station to make exactly one more container; nothing is made without a card</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="70.0" width="150.0" height="80.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.15"/>
+<text x="135.0" y="98.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Upstream station</text>
+<text x="135.0" y="118.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">makes parts only when</text>
+<text x="135.0" y="134.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a card arrives</text>
+<rect x="290.0" y="70.0" width="150.0" height="80.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.15"/>
+<text x="365.0" y="98.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Kanban buffer</text>
+<text x="365.0" y="118.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">full containers,</text>
+<text x="365.0" y="134.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">each with a card</text>
+<rect x="520.0" y="70.0" width="150.0" height="80.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.15"/>
+<text x="595.0" y="98.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Downstream station</text>
+<text x="595.0" y="118.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">uses parts as the</text>
+<text x="595.0" y="134.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">customer pulls</text>
+<line x1="212.0" y1="100.0" x2="288.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 288 100 l -9 -5 l 0 10 z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<line x1="442.0" y1="100.0" x2="518.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 518 100 l -9 -5 l 0 10 z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="370.0" y="60.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">full containers move forward  →</text>
+<path d="M 595 152 L 595 205 L 135 205 L 135 152" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="7 4"/>
+<path d="M 135 152 l -5 9 l 10 0 z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="365.0" y="225.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">←  empty container + card go back: the signal to make one more</text>
+<text x="360.0" y="30.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Number of kanbans = (demand × lead time × (1 + safety)) ÷ container size</text>
+</svg>

@@ -1147,3 +1147,10 @@ ECB = "emerging-concepts-and-technologies/ssg-437-question-bank#"
 PAPERS.update({
   "SSG 437": [("2020/21 paper", ECB + "2020/21 paper"), ("2023/24 paper", ECB + "2023/24 paper")],
 })
+
+
+PPB = "production-planning-and-inventory-control/ssg-439-question-bank#"
+PAPERS.update({
+  "SSG 439": [("2025/26 paper", PPB + "2025/26 paper"), ("2024/25 paper", PPB + "2024/25 paper"),
+              ("2023/24 paper", PPB + "2023/24 paper"), ("Class test", PPB + "Class test")],
+})

@@ -17,7 +17,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[logistics-and-supply-chains/01-what-industrial-engineering-is|What industrial engineering is and its domain areas]]**
 2. **[[manufacturing-systems-automation/01-what-manufacturing-systems-automation-is|Production systems]]**
-3. **[[production-planning-and-inventory-control/01-inventory-in-manufacturing-and-distribution|Production planning and control]]**
+3. **[[production-planning-and-inventory-control/02-production-planning-and-control|Production planning and control]]**
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#What production planning and control is|What production planning and control is]]
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#Objectives|Objectives]]
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#Planning versus control|Planning versus control]]
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#The need for PPC|The need for PPC]]
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#Stages and functions of PPC|Stages and functions of PPC]]
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#Limitations of PPC|Limitations of PPC]]
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#Issues PPC must handle|Issues PPC must handle]]
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#What decides the control procedure|What decides the control procedure]]
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#Worked example: a memo on missed deadlines|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#Measuring how well PPC works|Measuring how well PPC works]]
 4. **[[statistical-quality-control/01-what-statistical-quality-control-is|Total quality management]]**
 5. **[[logistics-and-supply-chains/02-logistics-in-the-economy-and-the-organisation|Logistics and supply chain management]]**
 6. **[[human-factors-and-ergonomics/01-what-ergonomics-is|Human factors and ergonomics]]**

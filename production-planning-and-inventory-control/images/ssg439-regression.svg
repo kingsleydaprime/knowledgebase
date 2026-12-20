@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+<title>Apple sales against the economic index for ten periods, with the least-squares line Y = -7.79 + 0.0952x; the points lie close to the line (r = 0.993), and at x = 112 the line gives 2.86</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">85</text>
+<line x1="145.0" y1="30.0" x2="145.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="145.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">90</text>
+<line x1="210.0" y1="30.0" x2="210.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="210.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">95</text>
+<line x1="275.0" y1="30.0" x2="275.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="275.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="340.0" y1="30.0" x2="340.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="340.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">105</text>
+<line x1="405.0" y1="30.0" x2="405.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="405.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">110</text>
+<line x1="470.0" y1="30.0" x2="470.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="470.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">115</text>
+<line x1="535.0" y1="30.0" x2="535.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="535.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">120</text>
+<line x1="600.0" y1="30.0" x2="600.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="600.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">125</text>
+<line x1="80.0" y1="270.0" x2="600.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="274.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="210.0" x2="600.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="214.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="80.0" y1="150.0" x2="600.0" y2="150.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="154.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="80.0" y1="90.0" x2="600.0" y2="90.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="94.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="80.0" y1="30.0" x2="600.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="80.0" y1="270.0" x2="600.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340.0" y="306.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">economic index x</text>
+<text x="34.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 150.0)">sales Y (₦10,000)</text>
+<path d="M 93.0 246.6 L 587.0 29.6" stroke="#f59e0b" stroke-width="2.2" fill="none"/>
+<circle cx="327.0" cy="144.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="288.0" cy="156.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="353.0" cy="132.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="262.0" cy="180.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="210.0" cy="198.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="392.0" cy="108.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="535.0" cy="54.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="249.0" cy="186.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="145.0" cy="216.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="314.0" cy="150.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="431.0" cy="98.2" r="6" fill="#dc2626" stroke="#ffffff"/>
+<line x1="431.0" y1="98.2" x2="431.0" y2="270.0" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="441.0" y="116.2" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x = 112: Y = 2.86</text>
+<text x="110.0" y="56.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Y = −7.79 + 0.0952x,  r = 0.993</text>
+</svg>
