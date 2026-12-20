@@ -73,7 +73,9 @@ Both loops hold the population in check. Without them, nothing would stop it gro
 ## Worked example 2: stepping the stock by hand
 <!-- bite: 220ed30d-7d39-4fc7-babb-e4bb4a899c2d -->
 
-**Formula.** Euler's method: $S_{\text{next}} = S + \Delta t\,(\text{inflow} - \text{outflow})$. Here graduation $= S/4$ a year, because students stay four years on average.
+**Euler's method** steps a stock forward in small jumps of time $\Delta t$: work out the flows from the stock now, treat them as fixed for one step, and add the net flow times $\Delta t$.
+
+**Formula.** $S_{\text{next}} = S + \Delta t\,(\text{inflow} - \text{outflow})$. Here graduation $= S/4$ a year, because students stay four years on average.
 
 **What we know:** $S_0 = 8000$ students, admissions 2500 a year, $\Delta t = 1$ year. **What we want:** the stock after 1, 2 and 3 years, and where it is heading.
 
@@ -179,12 +181,12 @@ Try each one before you open the answer.
 
    </details>
 
-3. <!-- q: exact id="d8f31b28-5b8a-4777-a2d8-dc0e59c073b0" answer="1200" -->
-   For the same stock, where does it settle?
+3. <!-- q: exact id="d8f31b28-5b8a-4777-a2d8-dc0e59c073b0" answer="540" -->
+   A stock has an inflow of 90 a year and an outflow of $S/6$ a year. Where does it settle?
 
    <details><summary>Answer</summary>
 
-   Where $120 = S/10$, so $S = 1200$.
+   Where inflow equals outflow: $90 = S/6$, so $S = 540$.
 
    </details>
 

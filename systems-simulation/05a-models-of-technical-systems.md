@@ -217,7 +217,7 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: exact id="0b2602b8-0b77-4348-bdb0-265d27f5b417" answer="0.5" -->
-   The same circuit has $R = 5\ \Omega$. What is the damping ratio $\zeta = \dfrac{R}{2}\sqrt{C/L}$?
+   A current-source RLC circuit has $R = 5\ \Omega$, $L = 0.1$ H and $C = 0.004$ F. What is its damping ratio $\zeta = \dfrac{R}{2}\sqrt{C/L}$?
 
    <details><summary>Answer</summary>
 
