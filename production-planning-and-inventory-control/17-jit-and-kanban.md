@@ -133,7 +133,7 @@ A food plant has excess finished goods and raw materials, high holding costs and
 
 - Saying JIT means "zero inventory". It means no *unneeded* inventory; the kanban loop still holds stock.
 - Calling MRP a pull system. It pushes from a schedule.
-- Listing advantages only. Examiners expect the risks: supply disruption above all.
+- Listing advantages only. JIT has real risks too: supply disruption above all.
 
 ## Check your understanding
 <!-- bite: 4a2e0d15-fe67-4108-a00b-0c3206e8c1d0 -->

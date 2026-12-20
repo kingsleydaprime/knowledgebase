@@ -91,13 +91,13 @@ The net requirements of an item can be ordered in different lot sizes:
 ## Worked example 2: comparing lot sizes
 <!-- bite: b7effe2c-9443-48b6-8f3e-f07004a098e9 -->
 
-Net requirements for six weeks: 80, 100, 90, 60, 110, 90. Ordering cost Rs 50 an order; carrying cost Rs 0.10 a unit a week, charged on stock left at the end of each week.
+Net requirements for six weeks: 80, 100, 90, 60, 110, 90. Ordering cost ₦50 an order; carrying cost ₦0.10 a unit a week, charged on stock left at the end of each week.
 
-**Lot-for-lot:** 6 orders, no carrying: Rs 300.
+**Lot-for-lot:** 6 orders, no carrying: ₦300.
 
-**EOQ:** average demand $530/6 = 88.3$ a week, so $Q = \sqrt{2 \times 88.3 \times 50 / 0.10} = 297$. Order 297 in week 1 (lasts to week 3, leaving 27) and 297 in week 4. End stocks 217, 117, 27, 264, 154, 64 carry $0.10 \times 843 = 84.3$. Total $100 + 84.3 =$ Rs 184.3.
+**EOQ:** average demand $530/6 = 88.3$ a week, so $Q = \sqrt{2 \times 88.3 \times 50 / 0.10} = 297$. Order 297 in week 1 (lasts to week 3, leaving 27) and 297 in week 4. End stocks 217, 117, 27, 264, 154, 64 carry $0.10 \times 843 = 84.3$. Total $100 + 84.3 =$ ₦184.3.
 
-**Least total cost:** from week 1, covering 2 weeks carries $0.10 \times 100 = 10$; 3 weeks adds $0.10 \times 90 \times 2 = 18$ (28); 4 weeks adds $0.10 \times 60 \times 3 = 18$ (46); 5 weeks would add 44 (90), above the Rs 50 order cost. So order 330 for weeks 1–4, then 200 for weeks 5–6 (carrying 9). Total $100 + 46 + 9 =$ Rs 155. The cheapest here.
+**Least total cost:** from week 1, covering 2 weeks carries $0.10 \times 100 = 10$; 3 weeks adds $0.10 \times 90 \times 2 = 18$ (28); 4 weeks adds $0.10 \times 60 \times 3 = 18$ (46); 5 weeks would add 44 (90), above the ₦50 order cost. So order 330 for weeks 1–4, then 200 for weeks 5–6 (carrying 9). Total $100 + 46 + 9 =$ ₦155. The cheapest here.
 
 ## Conditions, benefits and limits
 <!-- bite: 90074dbc-e412-4d94-a86f-0c6ebfaf5fc3 -->

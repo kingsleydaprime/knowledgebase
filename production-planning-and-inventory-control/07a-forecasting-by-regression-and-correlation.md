@@ -80,7 +80,7 @@ Sales (₦10,000) and an economic index for ten periods:
 
 **(ii) Line of best fit.** $b = 581/6105 = 0.0952$; $a = 1.96 - 0.0952(102.5) = -7.79$. So $Y = -7.79 + 0.0952x$.
 
-**(iii) Forecast at $x = 112$.** $Y = -7.795 + 0.09517(112) = 2.86$, about ₦28,600. (With the rounded coefficients you get 2.87; either is accepted with working shown.)
+**(iii) Forecast at $x = 112$.** $Y = -7.795 + 0.09517(112) = 2.86$, about ₦28,600. (With the rounded coefficients you get 2.87; the small gap is rounding.)
 
 ## Seeing the fit
 <!-- bite: a5cd3589-0066-4c6c-9732-58708edc82c0 -->
@@ -152,11 +152,11 @@ $b = 598.4/53809 = 0.0111$; $a = 2.46 - 0.0111(131.1) = 1.002$; $Y = 1.002 + 0.0
    </details>
 
 3. <!-- q: open id="f383d7cc-313a-4a89-9bdc-be5de93b99c5" -->
-   Why should you not round the slope to two places before computing the intercept in the apple example?
+   A regression gives the slope $b = 0.0952$, with means $\bar{x} = 250$ and $\bar{Y} = 3.1$. Why should you not round $b$ to 0.10 before computing the intercept $a = \bar{Y} - b\bar{x}$?
 
    <details><summary>Answer</summary>
 
-   $a = \bar{Y} - b\bar{x}$ with $\bar{x} = 102.5$, so an error of 0.005 in $b$ moves $a$ by about 0.5, which is large compared with sales near 2.
+   The rounding error in $b$ is $0.10 - 0.0952 = 0.0048$, and it is multiplied by $\bar{x} = 250$: $a$ moves from $3.1 - 23.8 = -20.7$ to $3.1 - 25 = -21.9$, an error of 1.2, which is large compared with values near 3.
 
    </details>
 

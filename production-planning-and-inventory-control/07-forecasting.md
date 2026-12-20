@@ -129,8 +129,8 @@ Monthly service calls, January to December: 37, 40, 41, 37, 45, 50, 43, 47, 56, 
 
 - $F_{\text{Mar}} = 0.3(40) + 0.7(37) = 12 + 25.9 = 37.9$
 - $F_{\text{Apr}} = 0.3(41) + 0.7(37.9) = 38.83$
-- then 38.28, 40.29, 43.20, 43.14, 44.30, 47.81, 49.06, 50.84 for May to December
-- next January: $0.3(54) + 0.7(50.84) = 51.79$ calls.
+- then 38.28, 40.30, 43.21, 43.15, 44.30, 47.81, 49.07, 50.85 for May to December (carry the unrounded values forward)
+- next January: $0.3(54) + 0.7(50.848) = 51.79$ calls.
 
 ## Seeing the smoothing lag
 <!-- bite: bdcd9980-47d5-4f39-bb11-8ed04b076a4d -->
@@ -148,14 +148,14 @@ Weekly paint demand for weeks 1 to 15: 30, 35, 20, 15, 10, 10, 15, 20, 30, 35, 3
 
 $F_{16} = F_{15} + 0.2(A_{15} - F_{15}) = 20.86 + 0.2(30 - 20.86) = 20.86 + 1.83 = 22.69$.
 
-State the assumption: with a 3-week average, $F_{15} = (10 + 12 + 20)/3 = 14$ and $F_{16} = 14 + 0.2(16) = 17.2$. Both are accepted if the method is stated.
+State the assumption: with a 3-week average, $F_{15} = (10 + 12 + 20)/3 = 14$ and $F_{16} = 14 + 0.2(16) = 17.2$. Either is reasonable as long as you state which you used.
 
 ## Worked example 5: the nursing home (2025/26)
 <!-- bite: e7180335-e4ae-454b-a491-e9d3ee749c7c -->
 
 Monthly demand for a medicine, months 1 to 12: 90, 80, 65, 70, 100, 85, 60, 75, 90, 85, 60, 75. Use the 12-month moving average, then exponential smoothing for month 14.
 
-**Solution.** The 12-month average is $935/12 = 77.92$. That is the forecast for month 13 and the starting value for smoothing: $F_{14} = F_{13} + \alpha(A_{13} - F_{13})$. The scanned paper shows no month-13 demand, so with no new data $F_{14} = 77.92$. If month 13 turns out at, say, 80 and $\alpha = 0.2$: $F_{14} = 77.92 + 0.2(2.08) = 78.34$.
+**Solution.** The 12-month average is $935/12 = 77.92$. That is the forecast for month 13 and the starting value for smoothing: $F_{14} = F_{13} + \alpha(A_{13} - F_{13})$. No month-13 demand is given, so with no new data $F_{14} = 77.92$. If month 13 turns out at, say, 80 and $\alpha = 0.2$: $F_{14} = 77.92 + 0.2(2.08) = 78.34$.
 
 ## Measuring forecast error
 <!-- bite: 4e0fbff3-406b-4b4f-9933-e781ded5d4c3 -->

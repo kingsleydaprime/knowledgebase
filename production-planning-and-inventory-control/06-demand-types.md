@@ -67,7 +67,7 @@ Forecasting methods are chosen to fit the pattern: a moving average for a flat s
 
 A **sales forecast** is an estimate of the amount of sales expected for an item in a future period. The American Marketing Association: "an estimate of sales in money or physical units for a specified future period under a proposed marketing plan and an assumed set of economic and other forces."
 
-The class notes draw a line between two words:
+Two words that sound alike mean different things:
 
 - **Forecasting** estimates a future event by casting forward past data, combined systematically in a predetermined way.
 - **Prediction** estimates a future event from subjective considerations other than past data, not combined in a predetermined way.

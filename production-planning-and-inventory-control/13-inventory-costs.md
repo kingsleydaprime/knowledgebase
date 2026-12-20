@@ -22,7 +22,7 @@ After this lesson you will be able to:
 <!-- bite: d53a6b31-54b2-4cf7-b5a8-878d60fa4032 -->
 
 - **Ordering cost** $S$ (or set-up cost, if you make the item yourself): the fixed cost of each order, whatever its size: paperwork, phone calls, transport, receiving and inspection; for a set-up, idle time of men and machines and scrap during set-up.
-- **Holding (carrying) cost** $H$ per unit per year: the capital tied up, storage space, insurance, taxes, deterioration and obsolescence. In the class notes' words, money tied down while the value depreciates. Often stated as a percentage $i$ of the unit price: $H = iC$.
+- **Holding (carrying) cost** $H$ per unit per year: the capital tied up, storage space, insurance, taxes, deterioration and obsolescence. Put simply, it is money tied down while the stock loses value. Often stated as a percentage $i$ of the unit price: $H = iC$.
 - **Shortage (stock-out) cost**: lost sales, idle production, rush orders and lost goodwill.
 - **Purchase (acquisition) cost**: the price of the goods, $D \times C$ a year; it matters when the price depends on order size.
 
@@ -56,7 +56,7 @@ Then the number of orders is $N = D/Q^*$, the cycle time is $T = Q^*/D$ (in year
 ## The EOQ assumptions
 <!-- bite: 9f77777b-b7b9-4937-a881-0d8dbccb3d3f -->
 
-Asked in 2024/25. The model assumes:
+The EOQ formula is only as good as the picture behind it. The model assumes:
 
 1. annual demand is known and constant;
 2. lead time is known and constant (or zero);

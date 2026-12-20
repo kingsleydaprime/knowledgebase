@@ -4,7 +4,7 @@ id: 9c08f64c-5125-4293-ae85-2eb026f7cd0c
 
 # Inventory Policies by Hand
 
-**Beyond the basic EOQ, four models cover most exam and shop-floor cases: the production-lot model (EPQ) when stock arrives gradually, the reorder point with safety stock when demand or lead time is random, the newsvendor for a single chance to order, and the continuous- and periodic-review policies that combine them.**
+**Beyond the basic EOQ, four models cover most real stocking decisions: the production-lot model (EPQ) when stock arrives gradually, the reorder point with safety stock when demand or lead time is random, the newsvendor for a single chance to order, and the continuous- and periodic-review policies that combine them.**
 
 ## Before you start
 <!-- bite: fd34acb9-c30e-4c21-95d7-1fc6b8fc2663 -->

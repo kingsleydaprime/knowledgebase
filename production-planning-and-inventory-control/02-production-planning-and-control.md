@@ -96,7 +96,7 @@ The feedback arrow is the point: control is not only policing today's plan, it i
 ## Limitations of PPC
 <!-- bite: c4e02cf1-0e13-4133-ba28-60f00e6a829c -->
 
-Examined every year. Five to learn:
+Planning and control cannot do everything. Five limits matter most:
 
 1. **Based on assumptions** about plant capacity, orders, raw materials and power; if they fail, the plan fails.
 2. **Rigidity**: everything is decided in advance, which can kill workers' initiative.
