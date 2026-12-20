@@ -4,7 +4,7 @@ id: 9d10a5df-d97e-4fc1-abad-2fd4a55e079f
 
 # Convergent Technologies
 
-The biggest changes now come less from one new technology than from several meeting: AI with sensors, satellites with phones, nanomaterials with batteries. This lesson closes the subject by looking at that convergence: cyber-physical systems, digital twins, additive manufacturing (with the exam favourite, turning waste PET bottles into 3D-printer filament), the risks of poor integration, and the trends and opportunities ahead, especially for Nigeria.
+What happens when these technologies meet? The biggest changes now come less from one new technology than from several combining: AI with sensors, satellites with phones, nanomaterials with batteries.
 
 ## Before you start
 <!-- bite: 30ccad23-781b-48ce-bc5f-2dd99da17dd0 -->

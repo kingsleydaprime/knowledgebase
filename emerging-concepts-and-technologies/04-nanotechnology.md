@@ -4,7 +4,7 @@ id: 44475431-a19e-4bff-acf4-8f293b9ed17d
 
 # Nanotechnology
 
-Gold is yellow, but gold particles 20 nm across are red. Graphite is soft, but a single sheet of it, graphene, is stronger than steel. At the nanometre scale, size itself changes how materials behave. This lesson explains why, how nanomaterials are made and measured, what they are used for, and what they could do, and what holds them back, in Nigeria and other developing nations.
+What happens when you make a material very, very small? Gold is yellow, but gold particles 20 nm across are red, and a single sheet of graphite, graphene, is stronger than steel. At the nanometre scale, size itself changes how materials behave.
 
 ## Before you start
 <!-- bite: 539d23f8-b257-4140-9397-7839b8caf48f -->
@@ -43,7 +43,7 @@ What makes something nanotechnology is that **its size controls its function**, 
 
 **What we know:** a sugar cube 1 cm across, and a nanoparticle cube 10 nm across. **What we want:** each surface-to-volume ratio and how much bigger the nanoparticle's is.
 
-**Put in the values:** sugar cube: $6/0.01 = \mathbf{600}$ m⁻¹. Nanoparticle: $6/(10 \times 10^{-9}) = 6 \times 10^8$ m⁻¹. The ratio is $(6 \times 10^8)/600 = \mathbf{1{,}000{,}000}$: a million times more surface per unit volume. A gram of such particles has a surface area of hundreds of square metres.
+**Put in the values:** sugar cube: $6/0.01 = \mathbf{600}$ m⁻¹. Nanoparticle: $6/(10 \times 10^{-9}) = 6 \times 10^8$ m⁻¹. The ratio is $(6 \times 10^8)/600 = \mathbf{1{,}000{,}000}$: a million times more surface per unit volume. A gram of such particles of a light material such as silica has a surface area of about 270 square metres.
 
 ## Worked example 2: atoms on the surface
 <!-- bite: 49edf1e7-9c28-440e-8f58-53438b345b17 -->

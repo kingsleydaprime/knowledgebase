@@ -4,7 +4,7 @@ id: 98e2cf4c-077b-48a2-bdea-0938f403498d
 
 # Space Technology
 
-A satellite cannot be repaired after launch, every kilogram is costly to lift, and it must survive vacuum and radiation. This lesson covers orbits, rockets, satellites, space law, and the Nigerian and commercial case studies the exams ask about.
+What changes when the machine you build will be 700 km above the Earth? A satellite cannot be repaired after launch, every kilogram is costly to lift, and it must survive vacuum and radiation.
 
 ## Before you start
 <!-- bite: e3a20648-914f-4d9e-999b-b71314e30e7f -->

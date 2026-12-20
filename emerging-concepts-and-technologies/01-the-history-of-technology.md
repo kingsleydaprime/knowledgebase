@@ -4,7 +4,7 @@ id: db722f1f-f977-405a-add4-969f7e82463c
 
 # The History of Technology
 
-Every new technology stands on older ones. The steam engine needed iron, the computer needed electricity, and the smart factory needs all three plus data. This lesson walks through the big turns, from stone tools to Industry 4.0, and gives you the systems-thinking tool for reasoning about how technologies spread.
+Where did today's technology come from? Every new technology stands on older ones: the steam engine needed iron, the computer needed electricity, and the smart factory needs all three plus data.
 
 ## Before you start
 <!-- bite: c456935d-572c-444a-9701-b0c3c42c8f88 -->
@@ -171,11 +171,11 @@ Real systems also have **delays**, which make balancing loops overshoot and osci
 ## Your turn: a price war
 <!-- bite: b17a9237-6f6a-4c4c-818c-ca935b3e4cfe -->
 
-Two transport companies cut fares. Lower fares at company A take passengers from company B (+ link from "A's fare cuts" to "B's lost passengers"), and B's lost passengers push B to cut fares further, which then **reduces** A's passengers and so A's ability to keep cutting (−). Is this two-link loop reinforcing or balancing?
+Two transport companies are in a fare war. When company A cuts its fares, B loses passengers (+). The more passengers B loses, the more B cuts its own fares (+). B's cuts take passengers from A (+), and the more A loses, the more A cuts again (+). Is this loop reinforcing or balancing?
 
 <details><summary>Check</summary>
 
-The signs are +, −: one minus link, which is odd, so it is a **balancing** loop.
+The signs are +, +, +, +: **0** minus links, which is even, so it is a **reinforcing** loop. Each cut provokes a bigger one, which is why fare wars spiral until a company gives up or a balancing loop (running out of money) takes over.
 
 </details>
 

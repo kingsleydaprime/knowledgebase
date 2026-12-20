@@ -4,7 +4,7 @@ id: 8c3899ea-d8a2-41f8-93d7-61ce2bbc9e9a
 
 # Lean Manufacturing
 
-In a typical factory, a part spends a few minutes being worked on and days waiting in piles. Lean manufacturing is the discipline of finding that waiting and every other kind of waste, and removing it. This lesson covers the lean principles and wastes, push and pull, the main lean tools, and the four numbers lean engineers calculate: takt time, the bottleneck, lead time and kanban cards.
+How does a factory stop wasting time? In a typical factory, a part spends a few minutes being worked on and days waiting in piles. Lean manufacturing finds that waiting, and every other kind of waste, and removes it.
 
 ## Before you start
 <!-- bite: bf2265c4-6a23-4e92-a637-21986bcf07af -->
