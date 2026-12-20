@@ -777,9 +777,15 @@ COURSES = [
   ]),
   dict(level=400, sem=1, code="SSG 437", title="Emerging Concepts and Technologies", units="1", status="Compulsory", topics=[
     ("The history of technology", ["emerging-concepts-and-technologies/01-the-history-of-technology"]),
+    ("Industrial revolutions and systems thinking", ["emerging-concepts-and-technologies/01-the-history-of-technology"]),
     ("The founding concepts of lean manufacturing", ["emerging-concepts-and-technologies/02-lean-manufacturing"]),
+    ("Lean tools: value stream mapping, takt time and kanban", ["emerging-concepts-and-technologies/02-lean-manufacturing"]),
     ("Space technology fundamentals", ["emerging-concepts-and-technologies/03-space-technology"]),
+    ("Space case studies: NigeriaSat, NigComSat and SpaceX", ["emerging-concepts-and-technologies/03-space-technology"]),
     ("Nanotechnology fundamentals", ["emerging-concepts-and-technologies/04-nanotechnology"]),
+    ("Nanotechnology for developing nations", ["emerging-concepts-and-technologies/04-nanotechnology"]),
+    ("Integration, convergence and future trends", ["emerging-concepts-and-technologies/06-convergent-technologies"]),
+    ("Additive manufacturing and PET recycling", ["emerging-concepts-and-technologies/06-convergent-technologies"]),
   ]),
   dict(level=400, sem=1, code="SSG 438", title="Bio-Inspired Computing", units="2", status=f"Elective ({AIM})", topics=[
     ("What bio-inspired computing is", ["bio-inspired-computing/01-what-bio-inspired-computing-is"]),

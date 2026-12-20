@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="600" height="340" role="img">
+<title>Orbits to scale, from above the North Pole: a low Earth orbit at 700 km takes 98.6 minutes; a geostationary orbit at 35,786 km takes one sidereal day, 23.93 hours, so it stays above one spot</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="300.0" cy="170.0" r="22.66506972772982" fill="#bfdbfe" stroke="#1f2933"/>
+<text x="300.0" y="174.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Earth</text>
+<circle cx="300" cy="170" r="25.2" fill="none" stroke="#059669" stroke-width="2"/>
+<circle cx="300" cy="170" r="94.5" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="300" cy="170" r="150.0" fill="none" stroke="#7c3aed" stroke-width="2"/>
+<text x="300.0" y="138.8" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">LEO 700 km: 98.6 min</text>
+<text x="300.0" y="69.5" font-size="11" fill="#b45309" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">MEO (GPS) 20,200 km: 12 h</text>
+<text x="300.0" y="14.0" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">GEO 35,786 km: 23.93 h</text>
+<circle cx="450.0" cy="170.0" r="5" fill="#7c3aed" stroke="none"/>
+</svg>

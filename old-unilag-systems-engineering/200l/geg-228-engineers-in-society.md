@@ -17,6 +17,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[engineers-in-society/01-the-philosophy-of-science|The philosophy of science]]**
 2. **[[emerging-concepts-and-technologies/01-the-history-of-technology|The history of engineering and technology]]**
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#What technology is|What technology is]]
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#Three kinds of innovation|Three kinds of innovation]]
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#The eras of technology|The eras of technology]]
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#The five generations of computers|The five generations of computers]]
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#The four industrial revolutions|The four industrial revolutions]]
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#Roots and continuity|Roots and continuity]]
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#Industry 4.0 technologies|Industry 4.0 technologies]]
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#AI in Industry 4.0|AI in Industry 4.0]]
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#Systems thinking and causal loops|Systems thinking and causal loops]]
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#Worked example 1: the adoption loop|Worked examples]] (3): start at the first and work through all 3
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#Your turn: a price war|Your turn: a price war]]
 3. **[[engineers-in-society/02-engineers-in-nation-building|The role of engineers in nation building]]**
 4. **[[engineering-design-and-prototyping/32-safety-and-risk|Safety in engineering and an introduction to risk analysis]]**
    - [[engineering-design-and-prototyping/32-safety-and-risk#What safety and risk are|What safety and risk are]]

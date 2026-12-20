@@ -25,6 +25,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma#DFMA principles 1 and 2|DFMA principles 1 and 2]]
    - [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma#DFMA principles 3 and 4|DFMA principles 3 and 4]]
 4. **[[emerging-concepts-and-technologies/02-lean-manufacturing|Lean manufacturing cells]]**
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#What lean is|What lean is]]
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#The five lean principles|The five lean principles]]
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#The three Ms|The three Ms]]
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#The eight wastes|The eight wastes]]
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#Push and pull|Push and pull]]
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#Lean tools|Lean tools]]
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#Lean, Six Sigma and Lean Six Sigma|Lean, Six Sigma and Lean Six Sigma]]
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#Takt time and the bottleneck|Takt time and the bottleneck]]
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#Worked example 1: takt time and the bottleneck|Worked examples]] (4): start at the first and work through all 4
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#Your turn: a takt time|Your turn: a takt time]]
 5. **[[reliability-engineering/08-maintenance-management|Maintenance management]]**
 6. **[[engineering-economics/01-introduction-to-engineering-economics|Basic concepts of economic analysis]]**
    - [[engineering-economics/01-introduction-to-engineering-economics#What engineering economics is|What engineering economics is]]

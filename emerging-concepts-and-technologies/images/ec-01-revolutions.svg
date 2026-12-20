@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" role="img">
+<title>The four industrial revolutions as a timeline: steam and mechanisation from 1760, electricity and mass production from 1870, electronics and automation from the 1960s, and cyber-physical systems, IoT and AI from the 2000s</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="120.0" x2="610.0" y2="120.0" stroke="#1f2933" stroke-width="2"/>
+<circle cx="80.0" cy="120.0" r="8" fill="#f59e0b" stroke="#ffffff"/>
+<text x="80.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1760</text>
+<text x="80.0" y="75.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Industry 1.0</text>
+<text x="80.0" y="150.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">steam, mechanised</text>
+<text x="80.0" y="166.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">textiles, iron</text>
+<circle cx="230.0" cy="120.0" r="8" fill="#3b82f6" stroke="#ffffff"/>
+<text x="230.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1870</text>
+<text x="230.0" y="75.0" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Industry 2.0</text>
+<text x="230.0" y="150.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">electricity, mass</text>
+<text x="230.0" y="166.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">production</text>
+<circle cx="380.0" cy="120.0" r="8" fill="#059669" stroke="#ffffff"/>
+<text x="380.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1965</text>
+<text x="380.0" y="75.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Industry 3.0</text>
+<text x="380.0" y="150.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">computers, PLCs,</text>
+<text x="380.0" y="166.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">automation</text>
+<circle cx="530.0" cy="120.0" r="8" fill="#7c3aed" stroke="#ffffff"/>
+<text x="530.0" y="100.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2010</text>
+<text x="530.0" y="75.0" font-size="13" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Industry 4.0</text>
+<text x="530.0" y="150.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">IoT, AI, cyber-</text>
+<text x="530.0" y="166.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">physical systems</text>
+<text x="320.0" y="215.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">continuity: the goal of productivity; discontinuity: energy, scale, data and intelligence</text>
+</svg>

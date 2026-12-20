@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" role="img">
+<title>Worked example 3: a value stream map: four steps with 165 seconds of work in total, separated by stocks of 300, 200 and 150 parts that each wait 0.67, 0.44 and 0.33 days; lead time about 1.44 days, of which 0.42 percent adds value</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="60.0" width="90.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="65.0" y="82.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cutting</text>
+<text x="65.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">42 s</text>
+<rect x="190.0" y="60.0" width="90.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="235.0" y="82.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">drilling</text>
+<text x="235.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">55 s</text>
+<rect x="360.0" y="60.0" width="90.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="405.0" y="82.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">bending</text>
+<text x="405.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">38 s</text>
+<rect x="530.0" y="60.0" width="90.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="575.0" y="82.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">packing</text>
+<text x="575.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30 s</text>
+<path d="M 135 70 L 165 70 L 150 98 Z" stroke="#f59e0b" stroke-width="1.5" fill="#fde68a"/>
+<text x="150.0" y="88.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">I</text>
+<text x="150.0" y="130.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">300 parts</text>
+<line x1="110.0" y1="85.0" x2="133.0" y2="85.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 123.0 90.0 L 133.0 85.0 L 123.0 80.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<line x1="167.0" y1="85.0" x2="188.0" y2="85.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 178.0 90.0 L 188.0 85.0 L 178.0 80.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<path d="M 305 70 L 335 70 L 320 98 Z" stroke="#f59e0b" stroke-width="1.5" fill="#fde68a"/>
+<text x="320.0" y="88.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">I</text>
+<text x="320.0" y="130.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200 parts</text>
+<line x1="280.0" y1="85.0" x2="303.0" y2="85.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 293.0 90.0 L 303.0 85.0 L 293.0 80.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<line x1="337.0" y1="85.0" x2="358.0" y2="85.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 348.0 90.0 L 358.0 85.0 L 348.0 80.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<path d="M 475 70 L 505 70 L 490 98 Z" stroke="#f59e0b" stroke-width="1.5" fill="#fde68a"/>
+<text x="490.0" y="88.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">I</text>
+<text x="490.0" y="130.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">150 parts</text>
+<line x1="450.0" y1="85.0" x2="473.0" y2="85.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 463.0 90.0 L 473.0 85.0 L 463.0 80.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<line x1="507.0" y1="85.0" x2="528.0" y2="85.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 518.0 90.0 L 528.0 85.0 L 518.0 80.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<path d="M 30 170 L 160 170 L 160 200 L 320 200 L 320 170 L 480 170 L 480 200 L 610 200" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+<text x="320.0" y="160.0" font-size="11" fill="#b45309" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">waiting: 0.67 + 0.44 + 0.33 = 1.44 days</text>
+<text x="320.0" y="222.0" font-size="11" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">work: 42 + 55 + 38 + 30 = 165 s, so value-added share = 165 / 39,165 = 0.42%</text>
+</svg>

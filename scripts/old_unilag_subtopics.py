@@ -1141,3 +1141,9 @@ BIB = "bio-inspired-computing/ssg-438-question-bank#"
 PAPERS.update({
   "SSG 438": [("2020/21 paper", BIB + "2020/21 paper"), ("Class exercises", BIB + "Class exercises")],
 })
+
+
+ECB = "emerging-concepts-and-technologies/ssg-437-question-bank#"
+PAPERS.update({
+  "SSG 437": [("2020/21 paper", ECB + "2020/21 paper"), ("2023/24 paper", ECB + "2023/24 paper")],
+})

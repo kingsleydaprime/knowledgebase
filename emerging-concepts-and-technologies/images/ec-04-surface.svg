@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>Worked example 2: in a cube of 10 atoms a side, 488 of the 1000 atoms are on the surface (48.8 percent); at 100 atoms a side only 5.9 percent are. Small particles are mostly surface</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="90.0" y="50.0" width="150.0" height="150.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<rect x="105.0" y="65.0" width="120.0" height="120.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="165.0" y="235.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10 atoms a side</text>
+<text x="165.0" y="255.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">48.8% on the surface</text>
+<rect x="370.0" y="50.0" width="150.0" height="150.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<rect x="373.0" y="53.0" width="144.0" height="144.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="445.0" y="235.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">100 atoms a side</text>
+<text x="445.0" y="255.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5.9% on the surface</text>
+<text x="300.0" y="285.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">surface atoms = n³ − (n − 2)³</text>
+</svg>

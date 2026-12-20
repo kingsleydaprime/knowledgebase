@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 260" width="620" height="260" role="img">
+<title>Convergence: pairs of technologies combine into new capabilities: AI and IoT give intelligent monitoring, nanotechnology and energy give dense storage, space and IoT give global connectivity, and AI and robotics give autonomy</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="30.0" width="90.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="85.0" y="53.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">AI</text>
+<text x="150.0" y="53.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<rect x="170.0" y="30.0" width="90.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="215.0" y="53.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">IoT</text>
+<line x1="270.0" y1="48.0" x2="340.0" y2="48.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 330.0 53.0 L 340.0 48.0 L 330.0 43.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<rect x="350.0" y="30.0" width="220.0" height="36.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="460.0" y="53.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">intelligent monitoring</text>
+<rect x="40.0" y="85.0" width="90.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="85.0" y="108.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">nano</text>
+<text x="150.0" y="108.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<rect x="170.0" y="85.0" width="90.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="215.0" y="108.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">energy</text>
+<line x1="270.0" y1="103.0" x2="340.0" y2="103.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 330.0 108.0 L 340.0 103.0 L 330.0 98.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<rect x="350.0" y="85.0" width="220.0" height="36.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="460.0" y="108.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">dense storage</text>
+<rect x="40.0" y="140.0" width="90.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="85.0" y="163.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">space</text>
+<text x="150.0" y="163.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<rect x="170.0" y="140.0" width="90.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="215.0" y="163.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">IoT</text>
+<line x1="270.0" y1="158.0" x2="340.0" y2="158.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 330.0 163.0 L 340.0 158.0 L 330.0 153.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<rect x="350.0" y="140.0" width="220.0" height="36.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="460.0" y="163.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">global connectivity</text>
+<rect x="40.0" y="195.0" width="90.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="85.0" y="218.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">AI</text>
+<text x="150.0" y="218.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<rect x="170.0" y="195.0" width="90.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="215.0" y="218.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">robotics</text>
+<line x1="270.0" y1="213.0" x2="340.0" y2="213.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 330.0 218.0 L 340.0 213.0 L 330.0 208.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<rect x="350.0" y="195.0" width="220.0" height="36.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="460.0" y="218.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">autonomy</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" width="660" height="300" role="img">
+<title>Worked example 3: the steam-power loops. Reinforcing: more steam power raises factory output, which raises profits, which raises investment in engines, which raises steam power (four plus links). Balancing: more steam power raises pollution and coal costs, which lower profits (one minus link)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="250.0" y="22.0" width="160.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="330.0" y="45.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">steam power</text>
+<rect x="20.0" y="132.0" width="160.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="100.0" y="155.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">factory output</text>
+<rect x="250.0" y="242.0" width="160.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="330.0" y="265.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">profits</text>
+<rect x="250.0" y="132.0" width="160.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="330.0" y="155.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">investment in engines</text>
+<rect x="480.0" y="132.0" width="160.0" height="36.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="560.0" y="155.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pollution, coal cost</text>
+<line x1="288.2" y1="60.0" x2="146.0" y2="128.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 152.9 119.2 L 146.0 128.0 L 157.2 128.2 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="226.5" cy="89.5" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="226.5" y="94.5" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="141.8" y1="170.0" x2="284.0" y2="238.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 272.8 238.2 L 284.0 238.0 L 277.1 229.2 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="203.5" cy="199.5" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="203.5" y="204.5" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="330.0" y1="240.0" x2="330.0" y2="172.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 335.0 182.0 L 330.0 172.0 L 325.0 182.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="330.0" cy="210.5" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="330.0" y="215.5" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="330.0" y1="130.0" x2="330.0" y2="62.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 335.0 72.0 L 330.0 62.0 L 325.0 72.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="330.0" cy="100.5" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="330.0" y="105.5" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="371.8" y1="60.0" x2="514.0" y2="128.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 502.8 128.2 L 514.0 128.0 L 507.1 119.2 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="433.5" cy="89.5" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="433.5" y="94.5" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="518.2" y1="170.0" x2="376.0" y2="238.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 382.9 229.2 L 376.0 238.0 L 387.2 238.2 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<circle cx="456.5" cy="199.5" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="456.5" y="204.5" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−</text>
+<text x="212.0" y="158.0" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<text x="448.0" y="158.0" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+</svg>

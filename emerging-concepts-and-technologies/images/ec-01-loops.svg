@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 260" width="740" height="260" role="img">
+<title>Two causal loops. Reinforcing: better performance raises adoption, which raises R&amp;D spending, which raises performance (all links +). Balancing: more energy demand raises grid load, which raises outages and prices, which lowers demand (one minus link)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="130.0" y="34.0" width="120.0" height="32.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="190.0" y="55.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">performance</text>
+<rect x="240.0" y="174.0" width="120.0" height="32.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="300.0" y="195.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">adoption</text>
+<rect x="20.0" y="174.0" width="120.0" height="32.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="80.0" y="195.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R&amp;D spending</text>
+<line x1="217.8" y1="68.9" x2="272.2" y2="171.1" stroke="#1f2933" stroke-width="2"/>
+<path d="M 263.1 164.6 L 272.2 171.1 L 271.9 160.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="245.0" cy="120.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="245.0" y="125.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="255.0" y1="190.0" x2="125.0" y2="190.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 135.0 185.0 L 125.0 190.0 L 135.0 195.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="190.0" cy="190.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="190.0" y="195.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="107.8" y1="171.1" x2="162.2" y2="68.9" stroke="#1f2933" stroke-width="2"/>
+<path d="M 161.9 80.0 L 162.2 68.9 L 153.1 75.4 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="135.0" cy="120.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="135.0" y="125.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<text x="190.0" y="135.0" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<rect x="490.0" y="34.0" width="120.0" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="550.0" y="55.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">energy demand</text>
+<rect x="600.0" y="174.0" width="120.0" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="660.0" y="195.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">grid load</text>
+<rect x="380.0" y="174.0" width="120.0" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="440.0" y="195.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">outages, prices</text>
+<line x1="577.8" y1="68.9" x2="632.2" y2="171.1" stroke="#1f2933" stroke-width="2"/>
+<path d="M 623.1 164.6 L 632.2 171.1 L 631.9 160.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="605.0" cy="120.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="605.0" y="125.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="615.0" y1="190.0" x2="485.0" y2="190.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 495.0 185.0 L 485.0 190.0 L 495.0 195.0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="550.0" cy="190.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="550.0" y="195.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<line x1="467.8" y1="171.1" x2="522.2" y2="68.9" stroke="#1f2933" stroke-width="2"/>
+<path d="M 521.9 80.0 L 522.2 68.9 L 513.1 75.4 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<circle cx="495.0" cy="120.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<text x="495.0" y="125.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−</text>
+<text x="550.0" y="135.0" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+</svg>
