@@ -277,7 +277,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 4cbb9f0a-bbed-46ac-b9ed-c6c329c7cf70 -->
 
-You can linearise, identify and recognise standard forms. **Next:** [[control-theory/11-modelling-9|11 — Modelling 9: Thermal Systems]], which applies the same first-order modelling and linearisation to tanks and heated blocks, before block diagrams join all these models into control loops.
+You can linearise, identify and recognise standard forms. **Next:** [[control-theory/11-modelling-9|11 — Modelling 9: Thermal Systems]], which models a heated block with the same first-order lag, the first of two lessons on thermal and fluid systems before block diagrams join all these models into control loops.
 
 ## Related
 <!-- bite: 6ea85f4d-fd67-4505-9a57-b837e28bffc5 -->

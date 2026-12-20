@@ -158,7 +158,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 7361cdc8-fb09-4a5b-805e-672e2f072ff1 -->
 
-You can say what each term does, explain windup and its fixes, and say when to drop D. **Next:** [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]], which picks the three gains and turns the law into code that works on a real controller.
+You can say what each term does, explain windup and its fixes, and say when to drop D. **Next:** [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]], which picks the three gains, by hand and by recipe, so the law you now understand can be tuned on a real plant.
 
 ## Related
 <!-- bite: b1114a86-757c-47a3-bea7-0eb85fca9673 -->

@@ -189,7 +189,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 1cbd975a-0bea-4e40-9a20-f5a246976485 -->
 
-You can compute any of the three error constants and design a gain for an accuracy spec. **Next:** [[control-theory/28-steady-state-error-3|28 — Steady-State Error 3: Non-Unity Feedback]], which drops both the unity-feedback and the no-disturbance assumptions.
+You can compute any of the three error constants and design a gain for an accuracy spec. **Next:** [[control-theory/28-steady-state-error-3|28 — Steady-State Error 3: Non-Unity Feedback]], which drops the unity-feedback assumption, because real loops measure the output through a sensor with its own gain.
 
 ## Related
 <!-- bite: 21a482ea-5307-4038-a7d8-53eba6bc7878 -->
