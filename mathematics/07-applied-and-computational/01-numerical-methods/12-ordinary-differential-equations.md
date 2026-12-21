@@ -123,7 +123,7 @@ $y' = 50e^{-200(t-1)^2}$ is flat except for a sharp pulse at $t = 1$. An embedde
 
 **The classic example** — a chemical reaction where one species decays in microseconds and another in hours. **After the first microsecond the fast mode is gone**, but an explicit solver must keep taking microsecond steps or it goes unstable.
 
-**The test:** look at the eigenvalues of the Jacobian $\partial f/\partial y$. **The stiffness ratio is $|\lambda_{max}|/|\lambda_{min}|$.** Above ~$10^3$, treat it as stiff. → [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|Eigenvalues]]
+**The test:** look at the eigenvalues of the Jacobian $\partial f/\partial y$. **The stiffness ratio is $|\lambda_{max}|/|\lambda_{min}|$.** Above ~$10^3$, treat it as stiff. → [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1|Eigenvalues 1]]
 
 **Why explicit methods fail:**
 

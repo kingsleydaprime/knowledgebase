@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="660" height="260" role="img">
+<title>The best rank-1 copy of A = [3 0; 4 5]. Keeping only the biggest singular value, σ₁u₁v₁ᵀ = √45 × (1, 3)/√10 × (1, 1)/√2 = [1.5 1.5; 4.5 4.5]. What is left over, A − A₁ = [1.5 −1.5; −0.5 0.5], has size 2.236, exactly the dropped singular value σ₂ = √5. No other rank-1 matrix comes closer</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="92.0" y="62.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<rect x="40.0" y="80.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="66.0" y="110.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<rect x="92.0" y="80.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.06"/>
+<text x="118.0" y="110.3" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<rect x="40.0" y="132.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="66.0" y="162.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<rect x="92.0" y="132.0" width="52.0" height="52.0" fill="#2563eb" stroke="#2563eb" stroke-width="1" fill-opacity="0.16"/>
+<text x="118.0" y="162.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="302.0" y="62.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A₁ = σ₁u₁v₁ᵀ</text>
+<rect x="250.0" y="80.0" width="52.0" height="52.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="276.0" y="110.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<rect x="302.0" y="80.0" width="52.0" height="52.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="328.0" y="110.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<rect x="250.0" y="132.0" width="52.0" height="52.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="276.0" y="162.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4.5</text>
+<rect x="302.0" y="132.0" width="52.0" height="52.0" fill="#059669" stroke="#059669" stroke-width="1" fill-opacity="0.16"/>
+<text x="328.0" y="162.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4.5</text>
+<text x="512.0" y="62.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A − A₁</text>
+<rect x="460.0" y="80.0" width="52.0" height="52.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.16"/>
+<text x="486.0" y="110.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<rect x="512.0" y="80.0" width="52.0" height="52.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.16"/>
+<text x="538.0" y="110.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1.5</text>
+<rect x="460.0" y="132.0" width="52.0" height="52.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.16"/>
+<text x="486.0" y="162.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-0.5</text>
+<rect x="512.0" y="132.0" width="52.0" height="52.0" fill="#dc2626" stroke="#dc2626" stroke-width="1" fill-opacity="0.16"/>
+<text x="538.0" y="162.3" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<text x="200.0" y="135.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">≈</text>
+<text x="410.0" y="135.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">+</text>
+<text x="146.0" y="210.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">σ₁ = 6.71, σ₂ = 2.24</text>
+<text x="356.0" y="210.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">rank 1: both rows ∝ (1, 1)</text>
+<text x="566.0" y="210.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">size ‖A − A₁‖ = 2.236 = σ₂</text>
+<text x="330.0" y="30.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Keep σ₁, drop σ₂: the error is exactly σ₂</text>
+</svg>

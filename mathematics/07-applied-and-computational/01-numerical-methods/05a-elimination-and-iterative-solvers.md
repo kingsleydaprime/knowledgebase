@@ -223,7 +223,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 04b00ff3-0d78-4105-8709-5f0ff2e895fd -->
 
-You can solve a 3 × 3 system by elimination with pivoting, and iterate a dominant system with Jacobi or Gauss–Seidel. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|06 — Eigenvalues]].
+You can solve a 3 × 3 system by elimination with pivoting, and iterate a dominant system with Jacobi or Gauss–Seidel. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1|06 — Eigenvalues 1: the Power Method and the QR Algorithm]].
 
 ## Related
 <!-- bite: de313d92-6de8-4826-b459-f8871c3a6329 -->

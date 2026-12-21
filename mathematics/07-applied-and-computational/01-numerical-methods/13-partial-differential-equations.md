@@ -117,7 +117,7 @@ Ten cells with closed ends, $4$ and $6$ in cells 3 and 4. Each step, the flux ac
 
 **Full treatment in [[continuum-mechanics/13-computational-methods-and-fem|Computational Methods and FEM]]** — this lesson is the numerical-methods view of where it sits.
 
-**The numerical ingredients FEM needs**, all from earlier notes: **[[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|Gauss quadrature]]** for element integrals, **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|sparse linear solvers]]** for $Ku=f$, **[[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|eigenvalue solvers]]** for modal analysis, and **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|ODE integrators]]** for transient problems.
+**The numerical ingredients FEM needs**, all from earlier notes: **[[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|Gauss quadrature]]** for element integrals, **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|sparse linear solvers]]** for $Ku=f$, **[[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2|eigenvalue solvers]]** for modal analysis, and **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|ODE integrators]]** for transient problems.
 
 ## Choosing
 <!-- bite: d667dba7-5885-44ba-a55f-a802803b9d5f -->

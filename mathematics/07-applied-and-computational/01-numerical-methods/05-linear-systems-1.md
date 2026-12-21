@@ -424,7 +424,7 @@ You can factor a matrix into $L$ and $U$, solve with two triangular solves, reus
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|Elimination with Pivoting, Jacobi and Gauss–Seidel]]: the same ideas worked by hand on 3 × 3 systems
 - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Gaussian Elimination]]: the hand method LU records
-- [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|Eigenvalues]]: the other big linear-algebra computation
+- [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1|Eigenvalues 1]]: the other big linear-algebra computation
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

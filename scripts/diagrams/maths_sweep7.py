@@ -1341,6 +1341,214 @@ def eig_svd_stages():
     s.save('sweep-eig-svd-stages.svg', OUT)
 
 
+def eig_charpoly():
+    """Eigenvalues 1, worked example 1: the characteristic polynomial of [2 1; 1 3]."""
+    p = lambda t: t * t - 5 * t + 5                                     # noqa: E731
+    l1, l2 = (5 + math.sqrt(5)) / 2, (5 - math.sqrt(5)) / 2
+    assert close(l1, 3.618, 1e-3) and close(l2, 1.382, 1e-3)
+    assert abs(p(l1)) < 1e-12 and abs(p(l2)) < 1e-12
+    assert close(l1 + l2, 5, 1e-12) and close(l1 * l2, 5, 1e-12)      # trace and determinant
+    assert p(0) == 5 and p(2.5) == -1.25
+    s = Svg(600, 330, 'The characteristic polynomial of A = [2 1; 1 3] is p(λ) = λ² − 5λ + 5, a parabola that '
+                      'crosses zero at λ = 1.382 and λ = 3.618, the two eigenvalues. It starts at p(0) = 5 and its '
+                      'lowest point is p(2.5) = −1.25. The two eigenvalues add up to 5, the trace, and multiply to 5, '
+                      'the determinant')
+    pl = Plot(s, 70, 260, 460, 200, (0, 5), (-3, 6))
+    pl.axes([0, 1, 2, 3, 4, 5], [-2, 0, 2, 4, 6], 'λ', 'p(λ)')
+    s.line(pl.X(0), pl.Y(0), pl.X(5), pl.Y(0), GREY, 1)
+    pl.curve(p, BLUE, 0, 5, 100, 2.5)
+    for v in (l2, l1):
+        pl.dot(v, 0, RED, 6)
+        s.text(pl.X(v), pl.Y(0) + 22, f'λ = {v:.3f}', 12, RED, 'middle', 'bold')
+    pl.dot(2.5, -1.25, GREY, 4)
+    s.text(pl.X(2.5), pl.Y(-1.25) + 18, 'lowest: −1.25 at λ = 2.5', 11, GREY)
+    s.text(300, 26, 'p(λ) = det(A − λI) = λ² − 5λ + 5 for A = [2 1; 1 3]', 13, INK, 'middle', 'bold')
+    s.text(300, 318, 'sum 1.382 + 3.618 = 5 = trace;  product 1.382 × 3.618 = 5 = det A', 12, GREY)
+    s.save('sweep-eig-charpoly.svg', OUT)
+
+
+def eig_rate():
+    """Eigenvalues 1, worked example 3: steps the power method needs, by ratio λ₂/λ₁."""
+    l1, l2 = (5 + math.sqrt(5)) / 2, (5 - math.sqrt(5)) / 2
+    steps = {}
+    for r in (l2 / l1, 0.9, 0.99):
+        k = math.log(1e-6) / math.log(r)
+        steps[round(r, 3)] = math.ceil(k)
+        assert r ** math.ceil(k) <= 1e-6 < r ** (math.ceil(k) - 1)
+    assert steps == {0.382: 15, 0.9: 132, 0.99: 1375}
+    assert close(math.log(1e-6), -13.816, 1e-3) and close(math.log(l2 / l1), -0.9624, 1e-4)
+    s = Svg(640, 345, 'How fast the power method closes in, on a log scale. The error in the direction shrinks by '
+                      'the ratio λ₂/λ₁ each step. With ratio 0.382, the matrix [2 1; 1 3], it falls below 10⁻⁶ after '
+                      '15 steps. With ratio 0.9 it needs 132 steps, and with ratio 0.99 it needs 1,375 steps')
+    pl = Plot(s, 80, 270, 500, 220, (0, 150), (-7, 0))
+    pl.axes([0, 50, 100, 150], [], 'step k', 'error')
+    yticks(pl, [-6, -4, -2, 0], ['10⁻⁶', '10⁻⁴', '10⁻²', '1'])
+    s.line(pl.X(0), pl.Y(-6), pl.X(150), pl.Y(-6), GREY, 1, '4 4')
+    for r, col, lab in ((l2 / l1, GREEN, 'ratio 0.382: 15 steps'), (0.9, ORANGE, 'ratio 0.9: 132 steps'),
+                        (0.99, RED, 'ratio 0.99: 1,375 steps')):
+        kmax = min(150, -7 / math.log10(r))
+        poly(pl, [(k, k * math.log10(r)) for k in [kmax * i / 60 for i in range(61)]], col, 2.5)
+        k6 = steps[round(r, 3)]
+        if k6 <= 150:
+            pl.dot(k6, math.log10(r ** k6), col, 5)
+        s.text(600, {GREEN: 150, ORANGE: 170, RED: 190}[col], lab, 12, col, 'end', 'bold')
+    s.text(320, 26, 'Error after k steps = (λ₂/λ₁)ᵏ', 13, INK, 'middle', 'bold')
+    s.text(pl.X(150), pl.Y(-6) - 6, 'target 10⁻⁶', 11, GREY, 'end')
+    assert close(0.99 ** 150, 0.2215, 1e-4)
+    s.text(320, 330, 'ratio 0.99 has only reached 0.22 by step 150; it needs 1,375', 12, GREY)
+    s.save('sweep-eig-rate.svg', OUT)
+
+
+def qr_gs(A):
+    """QR by Gram–Schmidt, enough for the small matrices drawn here."""
+    n = len(A)
+    qs, R = [], [[0.0] * n for _ in range(n)]
+    for j in range(n):
+        col = [A[i][j] for i in range(n)]
+        v = col[:]
+        for k, q in enumerate(qs):
+            R[k][j] = sum(q[i] * col[i] for i in range(n))
+            v = [v[i] - R[k][j] * q[i] for i in range(n)]
+        R[j][j] = math.sqrt(sum(x * x for x in v))
+        qs.append([x / R[j][j] for x in v])
+    Q = [[qs[j][i] for j in range(n)] for i in range(n)]
+    return Q, R
+
+
+def qr_run(A, steps, shift):
+    A, out = [r[:] for r in A], []
+    n = len(A)
+    for _ in range(steps):
+        mu = A[n - 1][n - 1] if shift else 0.0
+        Q, R = qr_gs([[A[i][j] - (mu if i == j else 0) for j in range(n)] for i in range(n)])
+        A = matmul(R, Q)
+        for i in range(n):
+            A[i][i] += mu
+        out.append([r[:] for r in A])
+    return out
+
+
+def eig_qr_steps():
+    """Eigenvalues 1, worked example 4: QR steps on [2 1; 1 3], then shifts on a 3 × 3."""
+    two = qr_run([[2.0, 1.0], [1.0, 3.0]], 6, False)
+    assert all(close(two[0][i][j], [[3, 1], [1, 2]][i][j], 1e-12) for i in range(2) for j in range(2))
+    diag = [round(M[0][0], 4) for M in two]
+    off = [round(M[1][0], 4) for M in two]
+    assert diag == [3.0, 3.5, 3.6, 3.6154, 3.6176, 3.618]                # same as the power method's quotients
+    assert off == [1.0, 0.5, 0.2, 0.0769, 0.0294, 0.0112]
+    B = [[2.0, 1.0, 0.0], [1.0, 3.0, 1.0], [0.0, 1.0, 4.0]]              # eigenvalues 3 − √3, 3, 3 + √3
+    un = [abs(M[2][1]) for M in qr_run(B, 5, False)]
+    sh = qr_run(B, 5, True)
+    shv = [abs(M[2][1]) for M in sh]
+    assert [f'{x:.2g}' for x in un] == ['1.3', '0.97', '0.42', '0.16', '0.066']
+    assert [f'{x:.2g}' for x in shv] == ['0.75', '0.27', '0.0072', '1.2e-07', '6.3e-22']
+    assert close(sh[3][2][2], 3 + math.sqrt(3), 1e-12)
+    s = Svg(700, 330, 'Left: unshifted QR on A = [2 1; 1 3]. Step 1 gives [3 1; 1 2]; the top-left entry then goes '
+                      '3.5, 3.6, 3.6154, 3.6176, 3.618, the same numbers as the power method, while the off-diagonal '
+                      'goes 1, 0.5, 0.2, 0.077, 0.029, 0.011, shrinking by about 0.38 a step. Right: the bottom '
+                      'off-diagonal of the 3 × 3 matrix [2 1 0; 1 3 1; 0 1 4] on a log scale. Without a shift it '
+                      'reaches 0.066 after 5 steps; with the shift σ = bottom-right entry it goes 0.75, 0.27, 0.0072, '
+                      '1.2 × 10⁻⁷, 6.3 × 10⁻²², each roughly the cube of the one before')
+    pl = Plot(s, 60, 260, 260, 190, (0, 6), (0, 4))
+    pl.axes([0, 2, 4, 6], [0, 1, 2, 3, 4], 'QR step', '')
+    poly(pl, [(0, 2)] + [(k + 1, M[0][0]) for k, M in enumerate(two)], BLUE, 2.5)
+    poly(pl, [(0, 3)] + [(k + 1, M[1][1]) for k, M in enumerate(two)], GREEN, 2.5)
+    poly(pl, [(0, 1)] + [(k + 1, abs(M[1][0])) for k, M in enumerate(two)], RED, 2.5)
+    s.line(pl.X(0), pl.Y(3.618), pl.X(6), pl.Y(3.618), GREY, 1, '4 4')
+    s.line(pl.X(0), pl.Y(1.382), pl.X(6), pl.Y(1.382), GREY, 1, '4 4')
+    s.text(pl.X(6), pl.Y(3.618) - 8, 'top-left → 3.618', 11, BLUE, 'end', 'bold')
+    s.text(pl.X(6), pl.Y(1.382) - 8, 'bottom-right → 1.382', 11, GREEN, 'end', 'bold')
+    s.text(pl.X(2.2), pl.Y(0.5) - 6, 'off-diagonal → 0', 11, RED, 'start', 'bold')
+    s.text(190, 50, '2 × 2, no shift', 13, INK, 'middle', 'bold')
+    q = Plot(s, 420, 260, 240, 190, (0, 5), (-22, 0))
+    q.axes([0, 1, 2, 3, 4, 5], [], 'QR step', '')
+    yticks(q, [-20, -15, -10, -5, 0], ['10⁻²⁰', '10⁻¹⁵', '10⁻¹⁰', '10⁻⁵', '1'])
+    poly(q, [(0, 0)] + [(k + 1, math.log10(v)) for k, v in enumerate(un)], ORANGE, 2.5)
+    poly(q, [(0, 0)] + [(k + 1, math.log10(v)) for k, v in enumerate(shv)], PURPLE, 2.5)
+    for k, v in enumerate(shv):
+        q.dot(k + 1, math.log10(v), PURPLE, 4)
+    s.text(q.X(5), q.Y(-1.3) + 16, 'no shift: 0.066', 11, ORANGE, 'end', 'bold')
+    s.text(q.X(4.2), q.Y(-21), 'shifted: 6.3 × 10⁻²²', 11, PURPLE, 'end', 'bold')
+    s.text(540, 50, '3 × 3, bottom off-diagonal', 13, INK, 'middle', 'bold')
+    s.text(350, 312, 'the shift σ is the bottom-right entry, taken fresh each step', 12, GREY)
+    s.save('sweep-eig-qr-steps.svg', OUT)
+
+
+def eig_inverse_shift():
+    """Eigenvalues 2, worked example 1: inverse iteration with shift σ = 1 on [2 1; 1 3]."""
+    l1, l2 = (5 + math.sqrt(5)) / 2, (5 - math.sqrt(5)) / 2
+    sigma = 1.0
+    m1, m2 = 1 / (l1 - sigma), 1 / (l2 - sigma)
+    assert close(m2, 2.618, 1e-3) and close(m1, 0.382, 1e-3) and close(m1 / m2, 0.146, 1e-3)
+    w = [2.0, -1.0]                                                     # solves [1 1; 1 2] w = (1, 0)
+    assert [1 * w[0] + 1 * w[1], 1 * w[0] + 2 * w[1]] == [1.0, 0.0]
+    Aw = [2 * w[0] + 1 * w[1], 1 * w[0] + 3 * w[1]]
+    rq = (w[0] * Aw[0] + w[1] * Aw[1]) / (w[0] ** 2 + w[1] ** 2)
+    assert Aw == [3.0, -1.0] and rq == 1.4 and close(rq - l2, 0.018, 1e-3)
+    w2 = [5.0, -3.0]                                                    # solves [1 1; 1 2] w = (2, -1)
+    assert [w2[0] + w2[1], w2[0] + 2 * w2[1]] == w
+    Aw2 = [2 * w2[0] + w2[1], w2[0] + 3 * w2[1]]
+    assert Aw2 == [7.0, -4.0] and close((w2[0] * Aw2[0] + w2[1] * Aw2[1]) / 34, 47 / 34, 1e-15)
+    assert close(47 / 34, 1.3824, 1e-4) and close(l2, 1.3820, 1e-4)
+    assert close((l2 / l1), 0.382, 1e-3)
+    s = Svg(640, 300, 'Inverse iteration with shift σ = 1 on A = [2 1; 1 3]. A has eigenvalues 1.382 and 3.618. '
+                      'The matrix (A − σI)⁻¹ has eigenvalues 1/(λ − σ): 1/0.382 = 2.618 and 1/2.618 = 0.382. The '
+                      'eigenvalue nearest the shift becomes the biggest, so the power method on (A − σI)⁻¹ finds '
+                      '1.382, and the ratio that sets the speed drops from 0.382 to 0.146')
+    s.text(320, 26, 'Shift σ = 1, then invert: the nearest eigenvalue becomes the biggest', 13, INK, 'middle', 'bold')
+    rows = [(90, 'eigenvalues of A', [(l2, '1.382', GREEN), (l1, '3.618', BLUE)], True),
+            (210, 'eigenvalues of (A − I)⁻¹ = 1/(λ − 1)', [(m1, '0.382', BLUE), (m2, '2.618', GREEN)], False)]
+    X = lambda v: 60 + v / 4 * 520                                        # noqa: E731
+    for y, ttl, pts, mark in rows:
+        s.text(60, y - 22, ttl, 13, INK, 'start', 'bold')
+        s.line(X(0), y, X(4), y, INK, 1.5)
+        for v in range(5):
+            s.line(X(v), y, X(v), y + 5)
+            s.text(X(v), y + 20, str(v), 11, GREY)
+        for v, lab, col in pts:
+            s.circle(X(v), y, 6, col)
+            s.text(X(v), y - 10, lab, 12, col, 'middle', 'bold')
+        if mark:
+            s.line(X(sigma), y - 14, X(sigma), y + 8, RED, 2)
+            s.text(X(sigma), y + 36, 'shift σ = 1', 11, RED, 'middle', 'bold')
+    s.text(320, 260, 'green: the eigenvalue nearest σ, now the dominant one', 12, GREEN)
+    s.text(320, 282, 'speed ratio 1.382/3.618 = 0.382 becomes 0.382/2.618 = 0.146', 12, GREY)
+    s.save('sweep-eig-inverse-shift.svg', OUT)
+
+
+def eig_rank_one():
+    """Eigenvalues 2, worked example 4: the best rank-1 copy of [3 0; 4 5]."""
+    A = [[3.0, 0.0], [4.0, 5.0]]
+    s1, s2 = math.sqrt(45), math.sqrt(5)
+    v1 = [1 / math.sqrt(2)] * 2
+    u1 = [(A[0][0] * v1[0] + A[0][1] * v1[1]) / s1, (A[1][0] * v1[0] + A[1][1] * v1[1]) / s1]
+    assert close(u1[0], 1 / math.sqrt(10), 1e-12) and close(u1[1], 3 / math.sqrt(10), 1e-12)
+    A1 = [[s1 * u1[i] * v1[j] for j in range(2)] for i in range(2)]
+    assert all(close(A1[i][j], [[1.5, 1.5], [4.5, 4.5]][i][j], 1e-12) for i in range(2) for j in range(2))
+    E = [[A[i][j] - A1[i][j] for j in range(2)] for i in range(2)]
+    EtE = matmul([list(r) for r in zip(*E)], E)
+    nE = math.sqrt((EtE[0][0] + EtE[1][1] + math.sqrt((EtE[0][0] - EtE[1][1]) ** 2 + 4 * EtE[0][1] ** 2)) / 2)
+    assert close(nE, s2, 1e-12) and close(s2, 2.236, 1e-3)
+    fro = lambda M: math.sqrt(sum(x * x for r in M for x in r))           # noqa: E731
+    assert close(fro(A), 7.071, 1e-3) and close(fro(E), math.sqrt(5), 1e-12)
+    s = Svg(660, 260, 'The best rank-1 copy of A = [3 0; 4 5]. Keeping only the biggest singular value, σ₁u₁v₁ᵀ = '
+                      '√45 × (1, 3)/√10 × (1, 1)/√2 = [1.5 1.5; 4.5 4.5]. What is left over, A − A₁ = [1.5 −1.5; '
+                      '−0.5 0.5], has size 2.236, exactly the dropped singular value σ₂ = √5. No other rank-1 '
+                      'matrix comes closer')
+    fmt = lambda v: f'{v:g}'                                              # noqa: E731
+    cell = 52
+    for x, M, ttl, col in ((40, A, 'A', BLUE), (250, A1, 'A₁ = σ₁u₁v₁ᵀ', GREEN), (460, E, 'A − A₁', RED)):
+        s.text(x + cell, 62, ttl, 13, col, 'middle', 'bold')
+        grid(s, x, 80, [[round(v, 6) for v in r] for r in M], cell, col, fmt)
+    s.text(200, 135, '≈', 22, INK)
+    s.text(410, 135, '+', 22, INK)
+    s.text(146, 210, 'σ₁ = 6.71, σ₂ = 2.24', 12, GREY)
+    s.text(356, 210, 'rank 1: both rows ∝ (1, 1)', 12, GREEN)
+    s.text(566, 210, 'size ‖A − A₁‖ = 2.236 = σ₂', 12, RED, 'middle', 'bold')
+    s.text(330, 30, 'Keep σ₁, drop σ₂: the error is exactly σ₂', 14, INK, 'middle', 'bold')
+    s.save('sweep-eig-rank-one.svg', OUT)
+
+
 # ---------------- 08 Interpolation and approximation ----------------
 
 def interp_lagrange():
@@ -2187,6 +2395,11 @@ if __name__ == '__main__':
     eig_power()
     eig_sensitivity()
     eig_svd_stages()
+    eig_charpoly()
+    eig_rate()
+    eig_qr_steps()
+    eig_inverse_shift()
+    eig_rank_one()
     interp_lagrange()
     interp_runge()
     interp_least_squares()

@@ -55,15 +55,23 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Cholesky: LU for symmetric positive definite matrices|Cholesky: LU for symmetric positive definite matrices]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 5: a Cholesky factor by hand|Worked example 5: a Cholesky factor by hand]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#QR and SVD|QR and SVD]]
-6. **[[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|Finding eigenvalues numerically]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Why not the characteristic polynomial|Why not the characteristic polynomial]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Where eigenvalues matter|Where eigenvalues matter]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#The power method|The power method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#The QR algorithm|The QR algorithm]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Symmetric is much easier|Symmetric is much easier]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Large sparse problems|Large sparse problems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#The SVD|The SVD]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Practical notes|Practical notes]]
+6. **[[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1|Finding eigenvalues numerically]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#What finding eigenvalues numerically is|What finding eigenvalues numerically is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Why not the characteristic polynomial|Why not the characteristic polynomial]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 1: eigenvalues of a 2 × 2 by hand|Worked example 1: eigenvalues of a 2 × 2 by hand]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#The power method|The power method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 2: three power steps by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#The QR algorithm|The QR algorithm]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 4: one QR step by hand|Worked example 4: one QR step by hand]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Making QR practical|Making QR practical]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#What targeting and trusting eigenvalues is|What targeting and trusting eigenvalues is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Inverse iteration and shifts|Inverse iteration and shifts]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Worked example 1: inverse iteration with a shift|Worked example 1: inverse iteration with a shift]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Symmetric is much easier|Symmetric is much easier]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Worked example 2: the same nudge, two matrices|Worked example 2: the same nudge, two matrices]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Large sparse problems|Large sparse problems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#The SVD|The SVD]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Worked example 3: an SVD by hand|Worked examples]] (2): start at the first and work through all 2
 7. **[[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|Finite differences]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#What the operators work on|What the operators work on]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#The six operators|The six operators]]

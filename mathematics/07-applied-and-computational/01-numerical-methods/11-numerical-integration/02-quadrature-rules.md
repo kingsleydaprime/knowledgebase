@@ -51,7 +51,7 @@ $$\int_{-1}^{1}f(x)dx \approx \sum_{i=1}^{n} w_i f(x_i)$$
 
 > **An $n$-point Gaussian rule is exact for degree $2n-1$**, versus degree $n$ for Newton–Cotes with the same count. **Twice the accuracy for the same number of evaluations** — and function evaluations are usually the entire cost.
 
-**The nodes are the roots of the Legendre polynomial $P_n$.** Tabulated, or computed via the Golub–Welsch algorithm (an eigenvalue problem — [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|note 05]] again).
+**The nodes are the roots of the Legendre polynomial $P_n$.** Tabulated, or computed via the Golub–Welsch algorithm (an eigenvalue problem — [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2|Eigenvalues 2]] again).
 
 **Two points integrates cubics exactly. Three points integrates quintics exactly.**
 

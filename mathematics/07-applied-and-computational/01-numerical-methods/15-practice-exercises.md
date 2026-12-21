@@ -74,7 +74,7 @@ Integrate $y' = -1000(y - \cos t) - \sin t$ with explicit RK4 at fixed steps, an
 
 **12. Watch conditioning wreck an optimiser.**
 Minimise the Rosenbrock function from $(-1.2, 1)$ with plain gradient descent and with a quasi-Newton method (BFGS). Count iterations.
-**Done when:** you have both counts, and can explain the difference in terms of the Hessian's condition number rather than "BFGS is better" → [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|note 13]] · [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|note 05]].
+**Done when:** you have both counts, and can explain the difference in terms of the Hessian's condition number rather than "BFGS is better" → [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|note 13]] · [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1|Eigenvalues 1]].
 
 ## Seeing exercise 12's valley
 <!-- bite: 08b58d5a-f7f4-4b73-84f5-868c918665de -->
