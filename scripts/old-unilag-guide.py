@@ -291,7 +291,7 @@ COURSES = [
     ("Methods of matrix inversion", ["mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1"]),
     ("Finding eigenvalues numerically", ["mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1", "mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2"]),
     ("Finite differences", ["mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators"]),
-    ("Difference equations", ["mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations"]),
+    ("Difference equations", ["mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1", "mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2"]),
     ("Interpolation", ["mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1"]),
     ("Splines", ["mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2"]),
     ("Numerical integration of the error function and elliptic integrals", ["mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1"]),

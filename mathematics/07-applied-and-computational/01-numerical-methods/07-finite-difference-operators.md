@@ -237,7 +237,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: c759762b-9db6-40f0-8c32-62d90daa888d -->
 
-You can use the difference operators, build and check tables, and derive derivative formulas with their errors. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations|08 — Difference Equations]], or straight on to the interpolation formulas these tables feed: [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation|10 — Newton's Divided-Difference Interpolation]].
+You can use the difference operators, build and check tables, and derive derivative formulas with their errors. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1|08 — Difference Equations 1: First-Order and Second-Order Homogeneous]], or straight on to the interpolation formulas these tables feed: [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation|10 — Newton's Divided-Difference Interpolation]].
 
 ## Related
 <!-- bite: 6c5a70cb-2d27-4635-a910-889fdd31bab0 -->

@@ -34,7 +34,23 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]
-11. **[[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations|Finite difference equations]]**
+11. **[[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1|Finite difference equations]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1#What a difference equation is|What a difference equation is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1#Order and the shift operator|Order and the shift operator]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1#Worked example 1: from Δ form to a recurrence|Worked example 1: from Δ form to a recurrence]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1#First-order equations|First-order equations]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1#Worked example 2: paying off a loan|Worked example 2: paying off a loan]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1#Second-order homogeneous equations|Second-order homogeneous equations]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1#Worked example 3: two different roots|Worked examples]] (3)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2#What a non-homogeneous equation adds|What a non-homogeneous equation adds]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2#Choosing the trial|Choosing the trial]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2#Worked example 1: a constant forcing|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2#When the forcing matches a root|When the forcing matches a root]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2#Worked example 3: resonance|Worked example 3: resonance]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2#Stability|Stability]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2#Worked example 4: inside or outside the circle|Worked example 4: inside or outside the circle]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2#Step rules are difference equations|Step rules are difference equations]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2#Worked example 5: the parasitic root|Worked example 5: the parasitic root]]
 12. **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1|Runge-Kutta and other methods for ODEs]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#What solving an ODE numerically is|What solving an ODE numerically is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Higher-order ODEs as first-order systems|Higher-order ODEs as first-order systems]]
@@ -59,6 +75,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Finite volume|Finite volume]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Worked example 1: one finite-volume step|Worked example 1: one finite-volume step]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Finite elements|Finite elements]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Why finite elements dominate structures|Why finite elements dominate structures]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Worked example 2: finite elements by hand|Worked example 2: finite elements by hand]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Choosing a method|Choosing a method]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Boundary conditions|Boundary conditions]]

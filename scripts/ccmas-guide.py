@@ -592,7 +592,7 @@ COURSES = [
     ("Mellin, Hankel and Hilbert transforms", ['mathematics/06-calculus/10-fourier-and-transforms/09-the-mellin-hankel-and-hilbert-transforms']),
     ("Convolution integrals", ["mathematics/06-calculus/10-fourier-and-transforms/05-the-convolution-theorem"]),
     ("The calculus of finite differences and interpolation formulae", ["mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators"]),
-    ("Finite difference equations", ["mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations"]),
+    ("Finite difference equations", ["mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-1", "mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations-2"]),
     ("Runge-Kutta and other methods for ODEs", ["mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1"]),
     ("Numerical methods for PDEs", ["mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1", "mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2"]),
     ("Numerical integration and differentiation", ["mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1", "mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-2"]),

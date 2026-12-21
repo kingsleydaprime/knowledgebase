@@ -11,6 +11,7 @@ Output: mathematics/images/sweep-num-*, sweep-root-*, sweep-ls-*, sweep-eig-*, s
 Batch 7a (2026-12-09): why numerical methods, floating point, root finding, linear systems,
 eigenvalues, interpolation.
 Batch 7b (2026-12-09): Riemann sums, quadrature, ODEs, PDEs, optimisation, practice exercises.
+Batch 7c (2026-12-21): difference equations 1-2 (sweep-de-*).
 """
 import math
 import os
@@ -3258,6 +3259,307 @@ def opt_hand_checks():
     assert (0 - 0.5 * full, 0 - 0.5 * b1, 0 - 0.5 * b2) == (1.5, 0.75, 2.25)
 
 
+# ---------------- Batch 7c (2026-12-21): difference equations 1-2 ----------------
+
+def de_run(coefs, rhs, y0s, n):
+    """Run y_{k+m} = -(c_{m-1} y_{k+m-1} + ... + c_0 y_k) + rhs(k), coefs = [c_0, ..., c_{m-1}]."""
+    ys = list(y0s)
+    m = len(coefs)
+    for k in range(n - m + 1):
+        ys.append(-sum(c * ys[k + i] for i, c in enumerate(coefs)) + rhs(k))
+    return ys
+
+
+def de_operator():
+    """Difference equations 1, worked example 1: Δ²y − 3Δy + 2y = 0 in E form, stage by stage."""
+    # Δ = E − 1, so the operator polynomial is (E − 1)² − 3(E − 1) + 2; expand it with Fractions
+    p = [Fr(1), Fr(-2), Fr(1)]  # (E − 1)² as coefficients of E⁰, E¹, E²
+    q = [Fr(3), Fr(-3), Fr(0)]  # −3(E − 1)
+    r = [Fr(2), Fr(0), Fr(0)]
+    tot = [a + b + c for a, b, c in zip(p, q, r)]
+    assert tot == [6, -5, 1]
+    # and the E form gives the same numbers as the Δ form on any sequence: try y_k = k³ + 1
+    y = [k ** 3 + 1 for k in range(8)]
+    d1 = [y[k + 1] - y[k] for k in range(7)]
+    d2 = [d1[k + 1] - d1[k] for k in range(6)]
+    for k in range(5):
+        assert d2[k] - 3 * d1[k] + 2 * y[k] == y[k + 2] - 5 * y[k + 1] + 6 * y[k]
+    s = Svg(640, 300, 'Writing Δ²y_k − 3Δy_k + 2y_k = 0 in shift form. Step 1: put Δ = E − 1. Step 2: expand '
+                      '(E − 1)² − 3(E − 1) + 2 into E² − 2E + 1 − 3E + 3 + 2. Step 3: collect to E² − 5E + 6. '
+                      'Step 4: read E²y_k as y_(k+2) and Ey_k as y_(k+1): y_(k+2) − 5y_(k+1) + 6y_k = 0, order 2')
+    s.text(320, 30, 'From Δ form to a recurrence, one step at a time', 14, INK, 'middle', 'bold')
+    rows = [('Δ²y − 3Δy + 2y = 0', 'start', GREY),
+            ('[(E − 1)² − 3(E − 1) + 2] y = 0', 'put Δ = E − 1', BLUE),
+            ('[E² − 2E + 1 − 3E + 3 + 2] y = 0', 'expand', BLUE),
+            ('(E² − 5E + 6) y = 0', 'collect', PURPLE),
+            ('y_(k+2) − 5y_(k+1) + 6y_k = 0', 'Eⁿy_k = y_(k+n)', GREEN)]
+    for i, (t, why, col) in enumerate(rows):
+        y0 = 50 + i * 48
+        box(s, 40, y0, 380, 38, t, col, 14)
+        s.text(440, y0 + 24, why, 12, GREY, 'start')
+        if i:
+            arrow(s, 230, y0 - 9, 230, y0)
+    s.save('sweep-de-operator.svg', OUT)
+
+
+def de_loan():
+    """Difference equations 1, worked example 2: B_(k+1) = 1.02 B_k − 5000 from B_0 = 100 000."""
+    bs = de_run([-1.02], lambda k: -5000, [100000.0], 30)
+    star = 5000 / 0.02
+    assert star == 250000
+    closed = lambda k: star - 150000 * 1.02 ** k  # noqa: E731
+    for k in range(31):
+        assert close(bs[k], closed(k), 1e-6)
+    assert [round(v, 2) for v in bs[:4]] == [100000, 97000, 93940, 90818.8]
+    assert round(bs[12], 2) == 59763.73
+    kk = math.log(5 / 3) / math.log(1.02)
+    assert round(kk, 2) == 25.80 and round(bs[25], 2) == 3909.10 and bs[26] < 0
+    s = Svg(600, 320, 'A loan of 100 000 naira at 2% a month with 5 000 paid each month: B_(k+1) = 1.02B_k − 5000. '
+                      'The balance goes 100 000, 97 000, 93 940, and is 59 763.73 after 12 months. The closed form '
+                      'B_k = 250 000 − 150 000 × 1.02^k reaches zero at k = 25.80, so the 26th payment clears it')
+    pl = Plot(s, 80, 260, 450, 200, (0, 27), (-5000, 105000))
+    pl.axes([0, 5, 10, 15, 20, 25], [], 'month k')
+    yticks(pl, [0, 25000, 50000, 75000, 100000], ['0', '25 000', '50 000', '75 000', '100 000'])
+    s.line(pl.X(0), pl.Y(0), pl.X(27), pl.Y(0), LIGHT, 1)
+    pl.curve(closed, GREY, 0, 25.8, 200, 1.5)
+    for k in range(26):
+        pl.dot(k, bs[k], BLUE, 3.5)
+    pl.dot(12, bs[12], ORANGE, 6)
+    s.text(pl.X(12) + 8, pl.Y(bs[12]) - 8, 'k = 12: 59 763.73', 12, ORANGE, 'start', 'bold')
+    pl.dot(25.8, 0, RED, 6)
+    s.text(pl.X(25.8), pl.Y(0) - 14, '25.80', 12, RED, 'middle', 'bold')
+    s.text(300, 30, 'Each month: balance × 1.02, minus 5 000', 14, INK, 'middle', 'bold')
+    s.save('sweep-de-loan.svg', OUT)
+
+
+def de_first_order():
+    """Difference equations 1, seeing first order: a = 0.5, −0.5 and 1.1, each with fixed point 4."""
+    cases = [(0.5, 2, 0.0, 'a = 0.5: creeps up to 4', GREEN),
+             (-0.5, 6, 0.0, 'a = −0.5: zigzags in to 4', BLUE),
+             (1.1, -0.4, 3.0, 'a = 1.1: runs away from 4', RED)]
+    s = Svg(660, 280, 'Three first-order equations y_(k+1) = a y_k + b whose fixed point is y* = b/(1 − a) = 4. '
+                      'With a = 0.5 from 0 the values go 0, 2, 3, 3.5, 3.75 and creep up to 4. With a = −0.5 they go '
+                      '0, 6, 3, 4.5, 3.75 and zigzag in to 4. With a = 1.1 from 3 they go 3, 2.9, 2.79, 2.669 and '
+                      'run away from 4: the gap grows by 1.1 each step')
+    for i, (a, b, y0, lab, col) in enumerate(cases):
+        assert close(b / (1 - a), 4, 1e-12)
+        ys = de_run([-a], lambda k, b=b: b, [y0], 8)
+        for k in range(9):
+            assert close(ys[k], 4 + a ** k * (y0 - 4), 1e-12)
+        pl = Plot(s, 40 + i * 212, 230, 170, 160, (-0.5, 8.5), (0, 6.5))
+        pl.axes([0, 4, 8], [0, 2, 4, 6], 'k')
+        s.line(pl.X(-0.5), pl.Y(4), pl.X(8.5), pl.Y(4), GREY, 1, dash='4 3')
+        poly(pl, list(enumerate(ys)), col, 1.2)
+        for k, v in enumerate(ys):
+            pl.dot(k, v, col, 3.5)
+        s.text(pl.X(4), 50, lab, 12, col, 'middle', 'bold')
+    assert [round(v, 4) for v in de_run([-0.5], lambda k: 2, [0.0], 4)] == [0, 2, 3, 3.5, 3.75]
+    assert [round(v, 4) for v in de_run([0.5], lambda k: 6, [0.0], 4)] == [0, 6, 3, 4.5, 3.75]
+    assert [round(v, 4) for v in de_run([-1.1], lambda k: -0.4, [3.0], 3)] == [3, 2.9, 2.79, 2.669]
+    s.text(330, 24, 'Same fixed point, three fates: it is all in a', 14, INK, 'middle', 'bold')
+    s.save('sweep-de-first-order.svg', OUT)
+
+
+def de_roots():
+    """Difference equations 1, worked examples 3-5: distinct, repeated and complex roots."""
+    # 3: y_(k+2) − 5y_(k+1) + 6y_k = 0, y0 = 1, y1 = 4 → −2^k + 2·3^k
+    y3 = de_run([6, -5], lambda k: 0, [1, 4], 5)
+    assert y3 == [-2 ** k + 2 * 3 ** k for k in range(6)] == [1, 4, 14, 46, 146, 454]
+    # 4: y_(k+2) − 4y_(k+1) + 4y_k = 0, y0 = 1, y1 = 4 → (1 + k)2^k
+    y4 = de_run([4, -4], lambda k: 0, [1, 4], 5)
+    assert y4 == [(1 + k) * 2 ** k for k in range(6)] == [1, 4, 12, 32, 80, 192]
+    # 5: y_(k+2) − y_(k+1) + 0.5y_k = 0, y0 = y1 = 1 → (1/√2)^k (cos kπ/4 + sin kπ/4)
+    y5 = de_run([0.5, -1], lambda k: 0, [1.0, 1.0], 8)
+    rho, th = 0.5 ** 0.5, math.pi / 4
+    f5 = lambda k: rho ** k * (math.cos(k * th) + math.sin(k * th))  # noqa: E731
+    for k in range(9):
+        assert close(y5[k], f5(k), 1e-12)
+    assert [round(v, 4) for v in y5[:6]] == [1, 1, 0.5, 0, -0.25, -0.25]
+    s = Svg(680, 300, 'Three second-order equations and their solutions. Distinct roots 2 and 3: y_k = −2^k + 2·3^k '
+                      'gives 1, 4, 14, 46, 146. A repeated root 2: y_k = (1 + k)2^k gives 1, 4, 12, 32, 80. Complex '
+                      'roots (1 ± i)/2 with size 1/√2 and angle π/4: y_k = (1/√2)^k(cos kπ/4 + sin kπ/4) gives 1, 1, '
+                      '0.5, 0, −0.25, −0.25, then swings inside a shrinking envelope')
+    panels = [('roots 2, 3', y3[:5], (0, 160), [0, 50, 100, 150], BLUE, '−2ᵏ + 2·3ᵏ'),
+              ('root 2 twice', y4[:5], (0, 90), [0, 40, 80], PURPLE, '(1 + k)2ᵏ')]
+    for i, (lab, ys, yr, yt, col, form) in enumerate(panels):
+        pl = Plot(s, 50 + i * 220, 240, 170, 170, (-0.5, 4.5), yr)
+        pl.axes([0, 1, 2, 3, 4], yt, 'k')
+        for k, v in enumerate(ys):
+            s.line(pl.X(k), pl.Y(0), pl.X(k), pl.Y(v), col, 2)
+            pl.dot(k, v, col, 4)
+            s.text(pl.X(k), pl.Y(v) - 8, f'{v:g}', 11, col)
+        s.text(pl.X(2), 48, lab, 13, col, 'middle', 'bold')
+        s.text(pl.X(2), 64, form, 12, GREY)
+    pl = Plot(s, 490, 240, 170, 170, (-0.5, 8.5), (-0.8, 1.6))
+    pl.axes([0, 4, 8], [-0.5, 0, 0.5, 1, 1.5], 'k')
+    env = lambda k: 2 ** 0.5 * rho ** k  # noqa: E731  amplitude of cos + sin is √2
+    pl.curve(env, GREY, 0, 8.5, 80, 1)
+    pl.curve(lambda k: -env(k), GREY, 1.7, 8.5, 80, 1)  # starts where −env is back inside the axes
+    s.line(pl.X(-0.5), pl.Y(0), pl.X(8.5), pl.Y(0), LIGHT, 1)
+    for k, v in enumerate(y5):
+        s.line(pl.X(k), pl.Y(0), pl.X(k), pl.Y(v), GREEN, 2)
+        pl.dot(k, v, GREEN, 4)
+    s.text(pl.X(4), 48, 'roots (1 ± i)/2', 13, GREEN, 'middle', 'bold')
+    s.text(pl.X(4), 64, 'size 1/√2, angle π/4', 12, GREY)
+    s.text(340, 24, 'The roots decide the shape: grow, grow faster, or swing', 14, INK, 'middle', 'bold')
+    s.save('sweep-de-roots.svg', OUT)
+
+
+def de_particular():
+    """Difference equations 2, worked example 1: y_(k+2) − y_(k+1) + 0.24y_k = 0.48 settles at 2."""
+    ys = de_run([0.24, -1], lambda k: 0.48, [0.0, 1.0], 10)
+    for k in range(11):
+        assert close(ys[k], 2 - 0.6 ** k - 0.4 ** k, 1e-12)
+    assert [round(v, 4) for v in ys[:6]] == [0, 1, 1.48, 1.72, 1.8448, 1.912]
+    assert close(0.48 / (1 - 1 + 0.24), 2, 1e-12)
+    s = Svg(600, 300, 'y_(k+2) − y_(k+1) + 0.24y_k = 0.48 from y_0 = 0, y_1 = 1. The particular solution is the '
+                      'constant 2; the homogeneous part −0.6^k − 0.4^k starts at −2 and dies away. Their sum, '
+                      'y_k = 2 − 0.6^k − 0.4^k, goes 0, 1, 1.48, 1.72, 1.8448 and settles at 2')
+    pl = Plot(s, 70, 260, 460, 210, (-0.5, 10.5), (-2.2, 2.4))
+    pl.axes([0, 2, 4, 6, 8, 10], [-2, -1, 0, 1, 2], 'k')
+    s.line(pl.X(-0.5), pl.Y(0), pl.X(10.5), pl.Y(0), LIGHT, 1)
+    s.line(pl.X(0), pl.Y(2), pl.X(10.5), pl.Y(2), ORANGE, 2, dash='6 4')
+    hom = [-(0.6 ** k) - 0.4 ** k for k in range(11)]
+    poly(pl, list(enumerate(hom)), PURPLE, 1.2, dash='3 3')
+    poly(pl, list(enumerate(ys)), BLUE, 1.5)
+    for k in range(11):
+        pl.dot(k, hom[k], PURPLE, 3.5)
+        pl.dot(k, ys[k], BLUE, 4)
+    s.text(pl.X(10.4), pl.Y(2) - 8, 'particular: 2', 12, ORANGE, 'end', 'bold')
+    s.text(pl.X(1.3), pl.Y(-1.6), 'homogeneous: −0.6ᵏ − 0.4ᵏ', 12, PURPLE, 'start', 'bold')
+    s.text(pl.X(3.2), pl.Y(1.4), 'sum: y_k', 12, BLUE, 'start', 'bold')
+    s.text(300, 30, 'Solution = particular + homogeneous, and the homogeneous part dies', 14, INK, 'middle', 'bold')
+    s.save('sweep-de-particular.svg', OUT)
+
+
+def de_polynomial():
+    """Difference equations 2, worked example 2: y_(k+1) − 2y_k = k from 0 → 2^k − k − 1."""
+    ys = de_run([-2], lambda k: k, [0], 6)
+    assert ys == [2 ** k - k - 1 for k in range(7)] == [0, 0, 1, 4, 11, 26, 57]
+    s = Svg(560, 300, 'y_(k+1) − 2y_k = k from y_0 = 0. The particular solution −k − 1 is a straight line falling '
+                      'from −1; the homogeneous part 2^k doubles. Their sum y_k = 2^k − k − 1 goes 0, 0, 1, 4, 11, 26, 57')
+    pl = Plot(s, 70, 250, 420, 200, (-0.3, 6.3), (-8, 66))
+    pl.axes([0, 1, 2, 3, 4, 5, 6], [0, 20, 40, 60], 'k')
+    s.line(pl.X(-0.3), pl.Y(0), pl.X(6.3), pl.Y(0), LIGHT, 1)
+    poly(pl, [(k, -k - 1) for k in range(7)], ORANGE, 1.5, dash='6 4')
+    poly(pl, [(k, 2 ** k) for k in range(7)], PURPLE, 1.2, dash='3 3')
+    poly(pl, list(enumerate(ys)), BLUE, 1.5)
+    for k, v in enumerate(ys):
+        pl.dot(k, v, BLUE, 4)
+        s.text(pl.X(k) - 6, pl.Y(v) - 8, f'{v}', 11, BLUE, 'end')
+    s.text(pl.X(6.2), pl.Y(64), '2ᵏ', 12, PURPLE, 'end', 'bold')
+    s.text(pl.X(6.2), pl.Y(-7) + 12, '−k − 1', 12, ORANGE, 'end', 'bold')
+    s.text(280, 30, 'y_k = 2ᵏ − k − 1: a doubling part plus a line', 14, INK, 'middle', 'bold')
+    s.save('sweep-de-polynomial.svg', OUT)
+
+
+def de_resonance():
+    """Difference equations 2, worked example 3: forcing 2^k when 2 is already a root."""
+    # plain trial A·2^k: A(4 − 10 + 6)2^k = 0, so it can never equal 2^k
+    assert 4 - 10 + 6 == 0
+    # trial A·k·2^k: 2^k A[4(k + 2) − 10(k + 1) + 6k] = 2^k A(−2) → A = −1/2
+    for k in range(6):
+        assert 4 * (k + 2) - 10 * (k + 1) + 6 * k == -2
+    ys = de_run([6, -5], lambda k: 2 ** k, [0, 0], 6)
+    assert ys == [3 ** k - 2 ** k - k * 2 ** k // 2 for k in range(7)] == [0, 0, 1, 7, 33, 131, 473]
+    s = Svg(660, 280, 'y_(k+2) − 5y_(k+1) + 6y_k = 2^k, whose homogeneous roots are 2 and 3. The plain trial A·2^k '
+                      'gives A(4 − 10 + 6)2^k = 0, which can never equal 2^k. Multiplying by k, the trial A·k·2^k '
+                      'gives −2A·2^k = 2^k, so A = −1/2. From y_0 = y_1 = 0 the solution is 3^k − 2^k − k·2^(k−1): '
+                      '0, 0, 1, 7, 33, 131')
+    s.text(330, 28, 'When the forcing is already a root, multiply the trial by k', 14, INK, 'middle', 'bold')
+    box(s, 30, 60, 280, 56, 'try A·2ᵏ', RED, 15, sub='A(4 − 10 + 6)·2ᵏ = 0 · A · 2ᵏ')
+    box(s, 30, 140, 280, 56, '0 = 2ᵏ  ✗', RED, 15, sub='no A works: 2ᵏ already solves the left side')
+    arrow(s, 170, 116, 170, 140, RED)
+    box(s, 350, 60, 280, 56, 'try A·k·2ᵏ', GREEN, 15, sub='A·2ᵏ[4(k + 2) − 10(k + 1) + 6k] = −2A·2ᵏ')
+    box(s, 350, 140, 280, 56, 'A = −1/2  ✓', GREEN, 15, sub='particular: −k·2ᵏ⁻¹')
+    arrow(s, 490, 116, 490, 140, GREEN)
+    s.text(330, 236, 'from y₀ = y₁ = 0:  y_k = 3ᵏ − 2ᵏ − k·2ᵏ⁻¹  =  0, 0, 1, 7, 33, 131', 13, BLUE, 'middle', 'bold')
+    s.save('sweep-de-resonance.svg', OUT)
+
+
+def de_stability():
+    """Difference equations 2, worked example 4: roots against the unit circle."""
+    # A: r² − 1.2r + 0.5 = 0 → 0.6 ± 0.3742i, size √0.5
+    im = math.sqrt(0.5 - 0.36)
+    assert round(im, 4) == 0.3742 and round(math.hypot(0.6, im), 4) == 0.7071
+    # B: r² − 2.5r + 1 = 0 → 2 and 0.5
+    disc = math.sqrt(2.5 ** 2 - 4)
+    rb = ((2.5 + disc) / 2, (2.5 - disc) / 2)
+    assert close(rb[0], 2, 1e-12) and close(rb[1], 0.5, 1e-12)
+    ya = de_run([0.5, -1.2], lambda k: 0, [1.0, 1.0], 12)
+    yb = de_run([1, -2.5], lambda k: 0, [1.0, 1.0], 12)
+    assert round(ya[12], 4) == 0.021 and round(yb[12], 2) == 1365.33
+    assert [round(v, 4) for v in ya[:5]] == [1, 1, 0.7, 0.34, 0.058] and yb[:5] == [1, 1, 1.5, 2.75, 5.375]
+    s = Svg(640, 300, 'Two equations\' roots on the complex plane with the unit circle. A: r² − 1.2r + 0.5 = 0 has '
+                      'roots 0.6 ± 0.3742i, size 0.7071, inside the circle, so every solution dies away. B: r² − 2.5r '
+                      '+ 1 = 0 has roots 2 and 0.5; the root 2 is outside, so solutions grow like 2^k. From y_0 = y_1 = 1, A is 0.0210 at k = 12 and B is 1365.33')
+    cx, cy, R = 170, 160, 90
+    s.line(cx - 130, cy, cx + 210, cy, LIGHT, 1)
+    s.line(cx, cy - 120, cx, cy + 120, LIGHT, 1)
+    s.path(f'M {cx + R} {cy} A {R} {R} 0 1 0 {cx - R} {cy} A {R} {R} 0 1 0 {cx + R} {cy}', INK, 1.5)
+    s.text(cx - R - 4, cy + 16, '−1', 11, GREY, 'end')
+    s.text(cx + R + 4, cy + 16, '1', 11, GREY, 'start')
+    for y in (im, -im):
+        s.circle(cx + 0.6 * R, cy - y * R, 6, GREEN)
+    s.text(cx + 0.6 * R + 10, cy - im * R - 6, '0.6 ± 0.374i', 12, GREEN, 'start', 'bold')
+    for r in rb:
+        s.circle(cx + r * R, cy, 6, RED)
+    s.text(cx + 2 * R, cy - 12, '2', 12, RED, 'middle', 'bold')
+    s.text(cx + 0.5 * R, cy + 20, '0.5', 12, RED, 'middle', 'bold')
+    s.text(cx, 34, '|r| < 1 for every root: stable', 13, INK, 'middle', 'bold')
+    s.text(475, 60, 'A: inside → dies away', 13, GREEN, 'middle', 'bold')
+    s.text(475, 80, f'y₁₂ = {ya[12]:.4f}', 12, GREEN)
+    s.text(475, 130, 'B: root 2 outside → grows', 13, RED, 'middle', 'bold')
+    s.text(475, 150, f'y₁₂ = {yb[12]:.2f}', 12, RED)
+    s.text(475, 200, 'both started from y₀ = y₁ = 1', 12, GREY)
+    s.save('sweep-de-stability.svg', OUT)
+    return ya[12], yb[12]
+
+
+def de_leapfrog():
+    """Difference equations 2, worked example 5: the central-difference step on y' = −y has a parasitic root."""
+    h = 0.1
+    r1, r2 = -h + math.sqrt(h * h + 1), -h - math.sqrt(h * h + 1)
+    assert round(r1, 4) == 0.9050 and round(r2, 4) == -1.1050
+    assert close(r1 * r2, -1, 1e-12) and close(r1 + r2, -0.2, 1e-12)
+    assert round(math.exp(-h), 4) == 0.9048
+    ys = [1.0, math.exp(-h)]
+    for n in range(1, 80):
+        ys.append(ys[n - 1] - 2 * h * ys[n])
+    c2 = (ys[1] - r1) / (r2 - r1)
+    assert round(c2 * 1e5, 2) == 7.47
+    assert round(ys[30], 4) == 0.0515 and round(ys[60], 4) == 0.0323 and round(ys[80], 4) == 0.2201
+    assert round(math.exp(-8), 5) == 0.00034 and ys[79] < 0
+    s = Svg(620, 300, 'The central-difference step y_(n+1) = y_(n−1) − 0.2y_n for y′ = −y with h = 0.1, started '
+                      'exactly. Its roots are 0.9050, which copies e^(−0.1) = 0.9048, and −1.1050, a parasitic root '
+                      'outside the unit circle. Up to t = 3 it tracks e^(−t); after t ≈ 4 the parasite takes over and '
+                      'the values swing in sign and grow: 0.2201 at t = 8, where the true value is 0.00034')
+    pl = Plot(s, 70, 250, 480, 200, (0, 8.1), (-0.3, 1.05))
+    pl.axes([0, 2, 4, 6, 8], [-0.25, 0, 0.25, 0.5, 0.75, 1], 't')
+    s.line(pl.X(0), pl.Y(0), pl.X(8.1), pl.Y(0), LIGHT, 1)
+    pl.curve(lambda t: math.exp(-t), INK, 0, 8, 200, 2)
+    poly(pl, [(n * h, v) for n, v in enumerate(ys)], RED, 1)
+    for n, v in enumerate(ys):
+        pl.dot(n * h, v, RED, 2.2)
+    s.text(pl.X(1.2), pl.Y(0.75), 'true e⁻ᵗ', 12, INK, 'start', 'bold')
+    s.text(pl.X(7.9), pl.Y(0.22) - 10, 't = 8: 0.2201', 12, RED, 'end', 'bold')
+    s.text(310, 30, 'A hidden root of size 1.105 wakes up and swamps the answer', 14, INK, 'middle', 'bold')
+    s.save('sweep-de-leapfrog.svg', OUT)
+
+
+def de_all():
+    de_operator()
+    de_loan()
+    de_first_order()
+    de_roots()
+    de_particular()
+    de_polynomial()
+    de_resonance()
+    print('stability y12:', de_stability())
+    de_leapfrog()
+
+
+
 if __name__ == '__main__':
     num_derivative_u()
     num_conditioning_lines()
@@ -3349,3 +3651,4 @@ if __name__ == '__main__':
     opt_penalty()
     opt_kkt()
     opt_hand_checks()
+    de_all()

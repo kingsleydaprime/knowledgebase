@@ -59,7 +59,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 5: resizing the step|Worked example 5: resizing the step]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#What stiffness is|What stiffness is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Why explicit methods fail on stiff problems|Why explicit methods fail on stiff problems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Worked example 1: Euler above its limit|Worked examples]] (3)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Worked example 1: Euler above its limit|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Spotting stiffness|Spotting stiffness]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Worked example 3: spotting stiffness|Worked example 3: spotting stiffness]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#The stiff solvers|The stiff solvers]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Structure-preserving methods|Structure-preserving methods]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Worked example 4: one Verlet step, and the energy|Worked example 4: one Verlet step, and the energy]]

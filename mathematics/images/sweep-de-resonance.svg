@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 280" width="660" height="280" role="img">
+<title>y_(k+2) − 5y_(k+1) + 6y_k = 2^k, whose homogeneous roots are 2 and 3. The plain trial A·2^k gives A(4 − 10 + 6)2^k = 0, which can never equal 2^k. Multiplying by k, the trial A·k·2^k gives −2A·2^k = 2^k, so A = −1/2. From y_0 = y_1 = 0 the solution is 3^k − 2^k − k·2^(k−1): 0, 0, 1, 7, 33, 131</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="330.0" y="28.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">When the forcing is already a root, multiply the trial by k</text>
+<rect x="30.0" y="60.0" width="280.0" height="56.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="170.0" y="85.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">try A·2ᵏ</text>
+<text x="170.0" y="103.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A(4 − 10 + 6)·2ᵏ = 0 · A · 2ᵏ</text>
+<rect x="30.0" y="140.0" width="280.0" height="56.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="170.0" y="165.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0 = 2ᵏ  ✗</text>
+<text x="170.0" y="183.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">no A works: 2ᵏ already solves the left side</text>
+<line x1="170.0" y1="116.0" x2="170.0" y2="140.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="170.0" y1="140.0" x2="173.9" y2="131.9" stroke="#dc2626" stroke-width="2"/>
+<line x1="170.0" y1="140.0" x2="166.1" y2="131.9" stroke="#dc2626" stroke-width="2"/>
+<rect x="350.0" y="60.0" width="280.0" height="56.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="490.0" y="85.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">try A·k·2ᵏ</text>
+<text x="490.0" y="103.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A·2ᵏ[4(k + 2) − 10(k + 1) + 6k] = −2A·2ᵏ</text>
+<rect x="350.0" y="140.0" width="280.0" height="56.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="490.0" y="165.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A = −1/2  ✓</text>
+<text x="490.0" y="183.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">particular: −k·2ᵏ⁻¹</text>
+<line x1="490.0" y1="116.0" x2="490.0" y2="140.0" stroke="#059669" stroke-width="2"/>
+<line x1="490.0" y1="140.0" x2="493.9" y2="131.9" stroke="#059669" stroke-width="2"/>
+<line x1="490.0" y1="140.0" x2="486.1" y2="131.9" stroke="#059669" stroke-width="2"/>
+<text x="330.0" y="236.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">from y₀ = y₁ = 0:  y_k = 3ᵏ − 2ᵏ − k·2ᵏ⁻¹  =  0, 0, 1, 7, 33, 131</text>
+</svg>

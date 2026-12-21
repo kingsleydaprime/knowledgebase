@@ -33,12 +33,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/08-dynamic-programming#Worked example — the allocation recursion in Python|Worked example — the allocation recursion in Python]]
 3. **[[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1|Non-linear programming: the gradient method]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#What numerical optimisation is|What numerical optimisation is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Minimum, maximum or saddle|Minimum, maximum or saddle]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Worked example 1: finding and classifying stationary points|Worked example 1: finding and classifying stationary points]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Gradient descent|Gradient descent]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Momentum|Momentum]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Worked example 2: two gradient steps in a narrow valley|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Line search and trust regions|Line search and trust regions]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Worked example 4: backtracking by hand|Worked example 4: backtracking by hand]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Newton and quasi-Newton|Newton and quasi-Newton]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Quasi-Newton methods|Quasi-Newton methods]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Worked example 5: one Newton step for a minimum|Worked example 5: one Newton step for a minimum]]
 4. **[[operations-research/10-direct-search-and-the-complex-method|Non-linear programming: direct search]]**
 5. **[[operations-research/10-direct-search-and-the-complex-method|The complex optimisation method]]**
