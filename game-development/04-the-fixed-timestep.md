@@ -209,7 +209,7 @@ You can run frame times through an accumulator by hand and say how many steps ea
 <!-- bite: 048fb1e1-4135-465e-8604-26c6694b1334 -->
 
 - [[game-development/02-engines-and-the-game-loop|Engines and the Game Loop]]: the short version of this idea, and Glenn Fiedler's *Fix Your Timestep!*, the article every game programmer reads.
-- [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Ordinary differential equations]]: why stepping gives 232.5 instead of 225.
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|Ordinary differential equations]]: why stepping gives 232.5 instead of 225.
 - [[game-development/29-multiplayer-and-networking|Multiplayer and Networking]]: where determinism pays off.
 
 ## About this lesson

@@ -9,7 +9,7 @@ id: f3bd5ae4-458a-4a75-b997-003a7c384c21
 ## Before you start
 <!-- bite: 5782c05a-fbb2-4069-973c-42de498b9bb0 -->
 
-You should know Taylor series, $f(x + h) = f(x) + hf'(x) + \tfrac{h^2}{2}f''(x) + \dots$, and the binomial expansion. [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|02 — Floating Point and Error]] explains why tiny $h$ is not always better.
+You should know Taylor series, $f(x + h) = f(x) + hf'(x) + \tfrac{h^2}{2}f''(x) + \dots$, and the binomial expansion. [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|03 — Floating Point and Error]] explains why tiny $h$ is not always better.
 
 After this lesson you will be able to:
 
@@ -237,12 +237,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: c759762b-9db6-40f0-8c32-62d90daa888d -->
 
-You can use the difference operators, build and check tables, and derive derivative formulas with their errors. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/07-difference-equations|07 — Difference Equations]], or straight on to the interpolation formulas these tables feed: [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|09 — Newton's Divided-Difference Interpolation]].
+You can use the difference operators, build and check tables, and derive derivative formulas with their errors. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations|08 — Difference Equations]], or straight on to the interpolation formulas these tables feed: [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation|10 — Newton's Divided-Difference Interpolation]].
 
 ## Related
 <!-- bite: 6c5a70cb-2d27-4635-a910-889fdd31bab0 -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|Finite Differences for PDEs by Hand]]: these formulas in action
+- [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand|Finite Differences for PDEs by Hand]]: these formulas in action
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: deriving the difference formulas and $E = (1 - \nabla)^{-1}$
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

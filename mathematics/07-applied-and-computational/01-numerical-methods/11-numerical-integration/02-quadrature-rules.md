@@ -17,14 +17,14 @@ Quadrature is the name for methods that let a computer work out an integral, the
 
 - **[[continuum-mechanics/13-computational-methods-and-fem|FEM]]** — every element stiffness matrix is a quadrature. **This is the single biggest consumer**
 - **Probability** — expectations, normalising constants, Bayesian evidence → [[machine-learning/04-probability-and-statistics/index|Probability]]
-- **[[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODE solvers]]** — each step integrates the derivative
+- **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|ODE solvers]]** — each step integrates the derivative
 - Areas, volumes, centroids, moments of inertia
 - **[[computer-graphics/index|Rendering]]** — the rendering equation is an integral over incoming light
 
 ## Newton–Cotes rules
 <!-- bite: a8ce73a5-ce9e-49ca-aa89-4124003377b6 -->
 
-**Interpolate $f$ at equally-spaced points, integrate the interpolant exactly.** That's the whole derivation — it's [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|interpolation]] with an integral on top.
+**Interpolate $f$ at equally-spaced points, integrate the interpolant exactly.** That's the whole derivation — it's [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|interpolation]] with an integral on top.
 
 **Rectangle (midpoint):** $\int_a^b f \approx (b-a)f\!\left(\frac{a+b}{2}\right)$ — error $O(h^2)$
 
@@ -51,7 +51,7 @@ $$\int_{-1}^{1}f(x)dx \approx \sum_{i=1}^{n} w_i f(x_i)$$
 
 > **An $n$-point Gaussian rule is exact for degree $2n-1$**, versus degree $n$ for Newton–Cotes with the same count. **Twice the accuracy for the same number of evaluations** — and function evaluations are usually the entire cost.
 
-**The nodes are the roots of the Legendre polynomial $P_n$.** Tabulated, or computed via the Golub–Welsch algorithm (an eigenvalue problem — [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|note 05]] again).
+**The nodes are the roots of the Legendre polynomial $P_n$.** Tabulated, or computed via the Golub–Welsch algorithm (an eigenvalue problem — [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|note 05]] again).
 
 **Two points integrates cubics exactly. Three points integrates quintics exactly.**
 
@@ -142,7 +142,7 @@ $$f'(x) \approx \frac{f(x+h)-f(x-h)}{2h} \qquad O(h^2)\text{, central difference
 
 > **Integration is well-conditioned; differentiation is not.** Integration averages, which **smooths noise**. Differentiation amplifies it — noise of size $\eta$ produces derivative error $\eta/h$.
 >
-> **So there's an optimal $h$** balancing truncation against rounding — around $\sqrt[3]{\epsilon} \approx 10^{-5}$ for central differences — **and you cannot do better.** → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|The error U-curve]]
+> **So there's an optimal $h$** balancing truncation against rounding — around $\sqrt[3]{\epsilon} \approx 10^{-5}$ for central differences — **and you cannot do better.** → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|The error U-curve]]
 
 **The better options when you need derivatives:**
 
@@ -174,14 +174,14 @@ The slope of $\sin x$ at $x = 1$ again, measured. The central difference (green)
 
 **Test on something you know.** Integrate a polynomial your rule should handle exactly and confirm you get the exact answer to machine precision. **It catches implementation errors immediately.**
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|11 — Ordinary Differential Equations]]: integrating a differential equation instead of a function, one step at a time.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|12 — Ordinary Differential Equations]]: integrating a differential equation instead of a function, one step at a time.
 
 ---
 
 ## Related
 <!-- bite: 19287f9a-0735-470d-ada4-87c14d7c6973 -->
-- [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation]] — quadrature rules are integrated interpolants
-- [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]] — integration in time
+- [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Interpolation]] — quadrature rules are integrated interpolants
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|ODEs]] — integration in time
 - [[continuum-mechanics/13-computational-methods-and-fem|FEM]] — the biggest consumer of Gauss points
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

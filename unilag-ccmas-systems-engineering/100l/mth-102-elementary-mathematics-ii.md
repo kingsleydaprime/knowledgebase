@@ -64,15 +64,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/03-calculus-2/03-applications#5. Average value|5. Average value]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#6. Probability|6. Probability]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#7. Practice — problems|7. Practice — problems]]
-10. **[[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules|Approximate integration: the trapezium and Simpson's rules]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Why|Why]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Newton–Cotes rules|Newton–Cotes rules]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Gaussian quadrature|Gaussian quadrature]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Adaptive quadrature|Adaptive quadrature]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Special cases|Special cases]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Monte Carlo|Monte Carlo]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Numerical differentiation, briefly|Numerical differentiation, briefly]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Practical notes|Practical notes]]
+10. **[[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules|Approximate integration: the trapezium and Simpson's rules]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Why|Why]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Newton–Cotes rules|Newton–Cotes rules]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Gaussian quadrature|Gaussian quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Adaptive quadrature|Adaptive quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Special cases|Special cases]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Monte Carlo|Monte Carlo]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Numerical differentiation, briefly|Numerical differentiation, briefly]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Practical notes|Practical notes]]
 
 ## About this page
 

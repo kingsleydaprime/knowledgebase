@@ -47,15 +47,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
 4. **[[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|Variational principles: Gauss and Hamilton]]**
 5. **[[rigid-body-dynamics/18-multibody-dynamics-1-kinematic-constraints|Kinematic constraints, quasi-coordinates, holonomic and non-holonomic constraints]]**
 6. **[[rigid-body-dynamics/19-multibody-dynamics-2-coordinate-sets|Coordinate sets: minimal, redundant and unconstrained]]**
-7. **[[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Time integration of ODEs and differential-algebraic equations]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#The problem|The problem]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Euler's method|Euler's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Runge–Kutta|Runge–Kutta]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Adaptive step size|Adaptive step size]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Stiffness|Stiffness]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Structure-preserving methods|Structure-preserving methods]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Boundary value problems|Boundary value problems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Practical notes|Practical notes]]
+7. **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|Time integration of ODEs and differential-algebraic equations]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#The problem|The problem]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Euler's method|Euler's method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Runge–Kutta|Runge–Kutta]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Adaptive step size|Adaptive step size]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Stiffness|Stiffness]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Structure-preserving methods|Structure-preserving methods]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Boundary value problems|Boundary value problems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Practical notes|Practical notes]]
 8. **[[rigid-body-dynamics/20-multibody-dynamics-3-flexible-bodies|Flexible bodies: the floating frame of reference, beam models and ANCF]]**
 9. **[[rigid-body-dynamics/21-multibody-dynamics-4-solving-big-problems|Multi-field, smooth and non-smooth problems; software and parallelisation]]**
 10. **[[rigid-body-dynamics/22-multibody-dynamics-5-applications|Applications: helicopters, landing gear and aerodynamic control surfaces]]**

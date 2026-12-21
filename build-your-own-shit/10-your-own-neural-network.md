@@ -22,7 +22,7 @@ id: 5fe3ab1f-d4b8-48cc-a2e9-333b7944087b
 - **The chain rule.** Genuinely all the calculus required
 - **Matrix multiplication** — what shape times what shape gives what shape
 - **Cross-entropy**, and why it's the loss → [[information-theory/04-cross-entropy-and-kl-divergence|information theory 04]]
-- Helpful, not required: [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|numerical optimisation]] · [[machine-learning/index|Machine Learning]]
+- Helpful, not required: [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|numerical optimisation]] · [[machine-learning/index|Machine Learning]]
 
 **Python + NumPy is the natural choice** (NumPy for the matrix multiply, nothing else). Any language with arrays works — the pure-Python version is instructive and slow.
 
@@ -74,7 +74,7 @@ $$\frac{\partial L}{\partial w} \approx \frac{L(w + \varepsilon) - L(w - \vareps
 
 Compare against your backprop gradient; relative error should be < 10⁻⁷.
 
-**Use $\varepsilon \approx 10^{-5}$**, and know why: too large and truncation error dominates, too small and floating-point cancellation destroys it. **That's the U-curve from [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises|numerical methods exercise 1]]**, and this is the same problem in a different costume.
+**Use $\varepsilon \approx 10^{-5}$**, and know why: too large and truncation error dominates, too small and floating-point cancellation destroys it. **That's the U-curve from [[mathematics/07-applied-and-computational/01-numerical-methods/15-practice-exercises|numerical methods exercise 1]]**, and this is the same problem in a different costume.
 
 **Check a few parameters, not all of them** — it's O(n) forward passes per parameter.
 
@@ -85,7 +85,7 @@ Compare against your backprop gradient; relative error should be < 10⁻⁷.
 
 **Forgetting to zero gradients** between batches — they accumulate, and the network diverges.
 
-**Softmax overflow.** `exp(1000)` is `inf`. **Subtract the max before exponentiating** — mathematically identical, numerically essential. This is the single most common numerical bug in the project → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|floating point]].
+**Softmax overflow.** `exp(1000)` is `inf`. **Subtract the max before exponentiating** — mathematically identical, numerically essential. This is the single most common numerical bug in the project → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|floating point]].
 
 **Log of zero** in cross-entropy → `-inf`. Clip, or use a fused log-softmax.
 
@@ -118,7 +118,7 @@ Compare against your backprop gradient; relative error should be < 10⁻⁷.
 <!-- bite: 08e135f0-6abe-4106-840f-45953d1e0b12 -->
 - [[machine-learning/index|AI & ML]] — the 98 notes this makes concrete
 - [[information-theory/04-cross-entropy-and-kl-divergence|cross-entropy]] — why that loss
-- [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|numerical optimisation]] — gradient descent properly
+- [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|numerical optimisation]] — gradient descent properly
 - [[gpu-and-parallel-computing/index|GPU]] — why the real ones run elsewhere
 
 *Source: [reference] — build guide, Aug 2026.*

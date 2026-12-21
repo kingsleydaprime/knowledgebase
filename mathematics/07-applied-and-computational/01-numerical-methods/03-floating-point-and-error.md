@@ -172,7 +172,7 @@ $$\text{forward error} \lesssim \text{condition number} \times \text{backward er
 >
 > **The insight this buys you:** if your input data is measured to 3 digits anyway, an algorithm with backward error at machine precision is **already better than your data deserves.** Chasing more accuracy is wasted effort — the uncertainty is in the measurement, not the arithmetic.
 
-**Gaussian elimination with partial pivoting is backward stable in practice**; without pivoting it isn't. **That's the entire justification for pivoting.** → [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]]
+**Gaussian elimination with partial pivoting is backward stable in practice**; without pivoting it isn't. **That's the entire justification for pivoting.** → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]
 
 ## Seeing forward and backward error
 <!-- bite: ece4fdc1-d8b9-4b99-abb1-364df761e8cf -->
@@ -217,7 +217,7 @@ if x != x:  # x is NaN
 
 **Check convergence empirically.** Halve the step, confirm the error falls as the theory says. **It's the cheapest correctness test available in this whole domain.**
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|03 — Root Finding]]: the first problem these tools are aimed at, solving $f(x) = 0$.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|04 — Root Finding]]: the first problem these tools are aimed at, solving $f(x) = 0$.
 
 ---
 
@@ -225,8 +225,8 @@ if x != x:  # x is NaN
 <!-- bite: 4f9f1a6e-a968-426b-b8f5-a146d26a5a2e -->
 
 - [[computer-architecture/02-data-representation|Data Representation]] — the IEEE 754 format itself
-- [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — where conditioning bites hardest
-- [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|Why Numerical Methods]] — conditioning vs stability
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]] — where conditioning bites hardest
+- [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|Why Numerical Methods]] — conditioning vs stability
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

@@ -9,7 +9,7 @@ id: ea4a7b22-d31f-416b-a1b9-b12a4563faec
 ## Before you start
 <!-- bite: a601eca3-11ce-4734-b93d-fa6c84212450 -->
 
-You should have read [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|11 — Ordinary Differential Equations]].
+You should have read [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|12 — Ordinary Differential Equations]].
 
 After this lesson you will be able to:
 
@@ -24,7 +24,7 @@ Most examples use $y' = t - y$, $y(0) = 1$, whose exact solution is $y = t - 1 +
 ## What Euler's method is
 <!-- bite: dec0eb92-2f30-4c0f-b499-ee4182ad5d1d -->
 
-[[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Ordinary Differential Equations]] explained stiffness and adaptive steps. When a differential equation has no formula for its solution, how do you get numbers out of it? Walk along it one short step at a time. The simplest walk is Euler's.
+[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|Ordinary Differential Equations]] explained stiffness and adaptive steps. When a differential equation has no formula for its solution, how do you get numbers out of it? Walk along it one short step at a time. The simplest walk is Euler's.
 
 **Formula.** $y_{n+1} = y_n + h\,f(t_n, y_n)$, $t_{n+1} = t_n + h$: new value = old value + slope × step, with the slope taken at the **start** of the step.
 
@@ -260,12 +260,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: cff32ca2-e6ee-4318-95cd-45adea7a1715 -->
 
-You can march Euler, Heun and RK4 by hand and judge a method by how its error scales with $h$. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|12 — Partial Differential Equations]].
+You can march Euler, Heun and RK4 by hand and judge a method by how its error scales with $h$. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|13 — Partial Differential Equations]].
 
 ## Related
 <!-- bite: d6abae9d-2ecc-4dc7-b73f-10b4621fa940 -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Ordinary Differential Equations]]: stiffness, adaptive stepping and systems
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|Ordinary Differential Equations]]: stiffness, adaptive stepping and systems
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: the coffee, skydiver, improved-Euler and RK4 questions
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

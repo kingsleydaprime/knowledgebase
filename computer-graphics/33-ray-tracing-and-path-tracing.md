@@ -255,7 +255,7 @@ trace(ray, depth):
 
 $$\text{error} \propto \frac{1}{\sqrt{N}}$$
 
-**4× the samples for 2× less noise.** → [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|Monte Carlo]]
+**4× the samples for 2× less noise.** → [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|Monte Carlo]]
 
 **Which is why film renders take hours per frame at thousands of samples**, and why the noise-reduction techniques below are not optional extras.
 
@@ -362,14 +362,14 @@ Measured, not assumed: 400 runs at each sample count, each estimating how much o
 
 **Use Russian roulette** rather than a hard depth cap.
 
-**Watch for self-intersection.** A ray starting exactly on a surface re-hits it due to floating-point error — **shadow acne, again.** Offset the ray origin along the normal, or use a minimum $t$. **This is the first bug every ray tracer hits.** → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|Floating point]]
+**Watch for self-intersection.** A ray starting exactly on a surface re-hits it due to floating-point error — **shadow acne, again.** Offset the ray origin along the normal, or use a minimum $t$. **This is the first bug every ray tracer hits.** → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Floating point]]
 
 ## More practical notes on ray tracing
 <!-- bite: fc67c5e0-4d48-49cc-8878-72ed8b52ebf2 -->
 
 **Trace in linear colour space** and tone map at the end. → [[computer-graphics/30-shading-and-lighting|Colour]]
 
-**Validate with a furnace test:** a scene with a uniform environment light and a white diffuse object should render the object exactly the same brightness as the background. **Any deviation means your BRDF isn't energy-conserving or your sampling weights are wrong.** It's the manufactured-solution idea applied to rendering, and it catches a whole class of subtle bugs. → [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Verification]]
+**Validate with a furnace test:** a scene with a uniform environment light and a white diffuse object should render the object exactly the same brightness as the background. **Any deviation means your BRDF isn't energy-conserving or your sampling weights are wrong.** It's the manufactured-solution idea applied to rendering, and it catches a whole class of subtle bugs. → [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|Verification]]
 
 **Start with a CPU path tracer.** *Ray Tracing in One Weekend* is genuinely a weekend, produces a real image, and teaches the whole structure before any API complexity.
 
@@ -523,7 +523,7 @@ Every picture so far has been one still frame. **Next:** [[computer-graphics/34-
 ## Related
 <!-- bite: 61e3517d-bc6d-46ce-9ca0-15c845bbef80 -->
 - [[computer-graphics/25-how-rendering-works|How Rendering Works]] — the rendering equation
-- [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|Numerical Integration]] — Monte Carlo and variance reduction
+- [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|Numerical Integration]] — Monte Carlo and variance reduction
 - [[computer-graphics/30-shading-and-lighting|Shading and Lighting]] — the BRDFs being sampled
 - [[computer-graphics/index|Computer graphics map]]
 - [[build-your-own-shit/22-your-own-ray-tracer|Your Own Ray Tracer]] — **this note as running code**, in a weekend, ending with a BVH and the furnace test

@@ -73,7 +73,7 @@ Physics runs at a fixed rate; rendering runs as fast as it can and **interpolate
 
 **This is the canonical article every game programmer reads** — Glenn Fiedler's *Fix Your Timestep!* Genuinely worth reading in full.
 
-**Determinism matters more than it looks.** It's what makes replays, lockstep multiplayer, and reproducible bug reports possible → [[game-development/29-multiplayer-and-networking|networking]]. Note the tension with floating point: the same code on different CPUs can differ in the last bit, which is why deterministic lockstep games sometimes use fixed-point arithmetic → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|floating point]].
+**Determinism matters more than it looks.** It's what makes replays, lockstep multiplayer, and reproducible bug reports possible → [[game-development/29-multiplayer-and-networking|networking]]. Note the tension with floating point: the same code on different CPUs can differ in the last bit, which is why deterministic lockstep games sometimes use fixed-point arithmetic → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|floating point]].
 
 ## Entity Component System
 <!-- bite: ab3812ce-70c9-40cd-be7f-10c35a98e412 -->

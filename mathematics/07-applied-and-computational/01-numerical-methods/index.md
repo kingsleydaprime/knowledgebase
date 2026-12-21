@@ -24,55 +24,56 @@ These methods run underneath a lot of other work: finite element analysis in [[c
 
 ## Lessons
 
-Lesson 02 is the base for everything after it. The "by hand" lessons work each method through as a table on paper.
+Lesson 03 is the base for everything after it. The "by hand" lessons work each method through as a table on paper.
 
-1. [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|01 — Why Numerical Methods]]: truncation and rounding error, conditioning and stability, orders of convergence, and why smaller steps eventually make things worse.
-2. [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|02 — Floating Point and Error]]: machine epsilon, catastrophic cancellation, Kahan summation, and forward and backward error.
-3. [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|03 — Root Finding]]: bisection, Newton and secant methods, and why Brent's method is the one to call in practice.
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03a-root-finding-by-hand|03a — Root Finding by Hand]]: iteration tables and the four methods side by side.
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03b-fixed-point-aitken-and-systems|03b — Fixed-Point Iteration, Aitken and Newton for Systems]]
-4. [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|04 — Linear Systems]]: why you never invert the matrix, LU, Cholesky, QR, SVD, conditioning, and direct and iterative solvers.
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-elimination-and-iterative-solvers|04a — Elimination with Pivoting, Jacobi and Gauss–Seidel]]
-5. [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|05 — Eigenvalues]]: why not the characteristic polynomial, the power method, the QR algorithm, and why `eigh` beats `eig`.
-6. [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|06 — Finite Difference Operators]]: the shift, forward, backward and central difference operators, difference tables, and derivative formulas with their errors.
-7. [[mathematics/07-applied-and-computational/01-numerical-methods/07-difference-equations|07 — Difference Equations]]: coming soon — equations in steps instead of derivatives, and how to solve them.
-8. [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|08 — Interpolation and Approximation]]: the Runge phenomenon, splines, and least squares done properly.
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/08a-lagrange-interpolation-by-hand|08a — Lagrange Interpolation by Hand]]
-9. [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|09 — Newton's Divided-Difference Interpolation]]: divided-difference tables, Newton's forward and backward formulas, Aitken's algorithm and inverse interpolation.
-10. [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|10 — Numerical Integration]]: Riemann sums, Newton–Cotes and Simpson's rules, Gaussian quadrature, adaptive rules and Monte Carlo.
-11. [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|11 — Ordinary Differential Equations]]: Runge–Kutta 4, adaptive stepping, stiffness, and why orbital mechanics uses Verlet.
-    - [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|11a — Euler, Heun and Runge–Kutta 4 by Hand]]
-12. [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|12 — Partial Differential Equations]]: elliptic, parabolic and hyperbolic equations, the CFL condition, finite difference, volume and element methods, and manufactured solutions.
-    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|12a — Finite Differences for PDEs by Hand]]
-13. [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|13 — Numerical Optimisation]]: gradient descent and conditioning, line search, quasi-Newton methods, SGD and Adam, and convexity.
+1. [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|01 — Why Numerical Methods 1: Two Kinds of Error]]: truncation and rounding error, a forward-difference slope and its error, and the best step size.
+2. [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|02 — Why Numerical Methods 2: Conditioning, Stability and Order]]: conditioning and stability, Wilkinson's polynomial, and reading the order of convergence or accuracy from a method's errors.
+3. [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|03 — Floating Point and Error]]: machine epsilon, catastrophic cancellation, Kahan summation, and forward and backward error.
+4. [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|04 — Root Finding]]: bisection, Newton and secant methods, and why Brent's method is the one to call in practice.
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|04a — Root Finding by Hand]]: iteration tables and the four methods side by side.
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|04b — Fixed-Point Iteration, Aitken and Newton for Systems]]
+5. [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05 — Linear Systems]]: why you never invert the matrix, LU, Cholesky, QR, SVD, conditioning, and direct and iterative solvers.
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|05a — Elimination with Pivoting, Jacobi and Gauss–Seidel]]
+6. [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|06 — Eigenvalues]]: why not the characteristic polynomial, the power method, the QR algorithm, and why `eigh` beats `eig`.
+7. [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|07 — Finite Difference Operators]]: the shift, forward, backward and central difference operators, difference tables, and derivative formulas with their errors.
+8. [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations|08 — Difference Equations]]: coming soon — equations in steps instead of derivatives, and how to solve them.
+9. [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|09 — Interpolation and Approximation]]: the Runge phenomenon, splines, and least squares done properly.
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand|09a — Lagrange Interpolation by Hand]]
+10. [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation|10 — Newton's Divided-Difference Interpolation]]: divided-difference tables, Newton's forward and backward formulas, Aitken's algorithm and inverse interpolation.
+10. [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|11 — Numerical Integration]]: Riemann sums, Newton–Cotes and Simpson's rules, Gaussian quadrature, adaptive rules and Monte Carlo.
+11. [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|12 — Ordinary Differential Equations]]: Runge–Kutta 4, adaptive stepping, stiffness, and why orbital mechanics uses Verlet.
+    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand|12a — Euler, Heun and Runge–Kutta 4 by Hand]]
+12. [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|13 — Partial Differential Equations]]: elliptic, parabolic and hyperbolic equations, the CFL condition, finite difference, volume and element methods, and manufactured solutions.
+    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand|13a — Finite Differences for PDEs by Hand]]
+13. [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|14 — Numerical Optimisation]]: gradient descent and conditioning, line search, quasi-Newton methods, SGD and Adam, and convexity.
 
 ## Practice
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises|14 — Practice Exercises]]: twelve short scripts, including the finite-difference error curve, catastrophic cancellation, Hilbert-matrix conditioning, Runge's phenomenon and convergence studies.
-- [[mathematics/07-applied-and-computational/01-numerical-methods/15-practice-exercises-solutions|15 — Practice Exercises: Solutions]]: worked answers with measured results. Try the exercises first.
+- [[mathematics/07-applied-and-computational/01-numerical-methods/15-practice-exercises|15 — Practice Exercises]]: twelve short scripts, including the finite-difference error curve, catastrophic cancellation, Hilbert-matrix conditioning, Runge's phenomenon and convergence studies.
+- [[mathematics/07-applied-and-computational/01-numerical-methods/16-practice-exercises-solutions|16 — Practice Exercises — Solutions]]: worked answers with measured results. Try the exercises first.
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: hand calculations in the style of the GEG 412 papers, with worked answers.
 
 ## Ideas to carry away
 
-1. Conditioning belongs to the problem; stability belongs to the method. When an answer is bad, this tells you whether to change the code or restate the problem ([[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|01]]).
-2. Smaller steps eventually make things worse: truncation error falls, rounding error rises, and the best step is around $\sqrt{\epsilon}$ ([[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|01]]).
-3. Multiplying and dividing never lose relative precision, but subtracting two nearly equal numbers can lose all of it ([[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|02]]).
-4. Don't invert a matrix to solve $Ax = b$; solve it directly. That is about three times cheaper, more accurate, and keeps a sparse matrix sparse ([[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|04]]).
-5. Don't form the normal equations for least squares, because that squares the condition number. Use QR or SVD ([[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|04]]).
-6. A condition number of $\kappa = 10^k$ costs you about $k$ digits, and a small residual doesn't mean a small error ([[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|04]]).
-7. Don't fit a high-degree polynomial through equally spaced points: by Runge's phenomenon, more points make it worse ([[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|08]]).
-8. An $n$-point Gaussian rule is exact for polynomials up to degree $2n-1$, twice what equal spacing gives ([[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|10]]).
-9. In a stiff system the fastest-changing part sets your step size even after it has died away, so switch to an implicit method ([[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|11]]).
-10. The CFL condition says information must not travel more than one grid cell per time step, and for the heat equation $\Delta t \propto \Delta x^2$ makes explicit refinement expensive ([[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|12]]).
-11. Slow gradient descent is usually a conditioning problem, not a learning-rate problem, which is why feature scaling matters ([[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|13]]).
-12. The method of manufactured solutions checks a whole solver: pick the answer, work out the source term that produces it, and test the code against it ([[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|12]]).
+1. Conditioning belongs to the problem; stability belongs to the method. When an answer is bad, this tells you whether to change the code or restate the problem ([[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|02]]).
+2. Smaller steps eventually make things worse: truncation error falls, rounding error rises, and the best step is around $\sqrt{\epsilon}$ ([[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|01]]).
+3. Multiplying and dividing never lose relative precision, but subtracting two nearly equal numbers can lose all of it ([[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|03]]).
+4. Don't invert a matrix to solve $Ax = b$; solve it directly. That is about three times cheaper, more accurate, and keeps a sparse matrix sparse ([[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05]]).
+5. Don't form the normal equations for least squares, because that squares the condition number. Use QR or SVD ([[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05]]).
+6. A condition number of $\kappa = 10^k$ costs you about $k$ digits, and a small residual doesn't mean a small error ([[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05]]).
+7. Don't fit a high-degree polynomial through equally spaced points: by Runge's phenomenon, more points make it worse ([[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|09]]).
+8. An $n$-point Gaussian rule is exact for polynomials up to degree $2n-1$, twice what equal spacing gives ([[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|11]]).
+9. In a stiff system the fastest-changing part sets your step size even after it has died away, so switch to an implicit method ([[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|12]]).
+10. The CFL condition says information must not travel more than one grid cell per time step, and for the heat equation $\Delta t \propto \Delta x^2$ makes explicit refinement expensive ([[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|13]]).
+11. Slow gradient descent is usually a conditioning problem, not a learning-rate problem, which is why feature scaling matters ([[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|14]]).
+12. The method of manufactured solutions checks a whole solver: pick the answer, work out the source term that produces it, and test the code against it ([[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|13]]).
 
 ## About this subject
 
-- **Level:** intermediate to advanced. Lessons 05 and 12 are the hardest.
+- **Level:** intermediate to advanced. Lessons 06 and 13 are the hardest.
 - **Before you start:** calculus, especially Taylor series (nearly every method and error bound comes from cutting one short), [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|linear algebra]], and [[computer-architecture/02-data-representation|how computers store numbers]].
 - **University course:** GEG 412 (formerly GEG 402); the "by hand" lessons and the question bank follow its papers.
-- **Not written yet:** lesson 07, complex analysis and contour methods, FFT and spectral methods, interval and arbitrary-precision arithmetic, numerical linear algebra at very large scale, and uncertainty quantification.
+- **Not written yet:** lesson 08, complex analysis and contour methods, FFT and spectral methods, interval and arbitrary-precision arithmetic, numerical linear algebra at very large scale, and uncertainty quantification.
 - **Further reading:** Trefethen and Bau, *Numerical Linear Algebra*; Press et al., *Numerical Recipes*; LeVeque for finite differences and PDEs; Nocedal and Wright for optimisation.
 
 ## Related

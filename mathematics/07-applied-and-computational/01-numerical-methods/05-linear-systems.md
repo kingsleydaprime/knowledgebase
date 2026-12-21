@@ -13,9 +13,9 @@ A linear system is a set of equations that must all be true at once, and this le
 
 | Problem | Reduces to |
 |---|---|
-| [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding\|Newton's method]] | $J\Delta x = -F$ each iteration |
+| [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding\|Newton's method]] | $J\Delta x = -F$ each iteration |
 | [[continuum-mechanics/13-computational-methods-and-fem\|FEM]] | $Ku = f$ — often millions of unknowns |
-| [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations\|Implicit PDE solvers]] | a linear solve per time step |
+| [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations\|Implicit PDE solvers]] | a linear solve per time step |
 | Least squares / regression | the normal equations |
 | [[robotics/14-state-estimation-and-filtering\|Kalman filter]] | a solve in the gain computation |
 | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|Second-order optimisation]] | $H\Delta x = -\nabla f$ |
@@ -77,7 +77,7 @@ $$\begin{bmatrix}10^{-20} & 1\\ 1 & 1\end{bmatrix}$$
 
 **Eliminating with the tiny pivot multiplies the second row by $10^{20}$**, and the original entry is lost to rounding entirely. **The computed answer is wrong by 100%.** Swap the rows first and it's fine.
 
-> **Partial pivoting is why LAPACK's `dgesv` is backward stable in practice and your textbook implementation isn't.** It costs almost nothing — $O(n^2)$ comparisons against $O(n^3)$ arithmetic — and it's not optional. → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|Backward stability]]
+> **Partial pivoting is why LAPACK's `dgesv` is backward stable in practice and your textbook implementation isn't.** It costs almost nothing — $O(n^2)$ comparisons against $O(n^3)$ arithmetic — and it's not optional. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Backward stability]]
 
 **Complete pivoting** (rows and columns) is more stable and rarely worth the cost.
 
@@ -136,7 +136,7 @@ $$\frac{\|\delta x\|}{\|x\|} \leq \kappa(A)\frac{\|\delta b\|}{\|b\|}$$
 >
 > With a `double`'s 16 digits: $\kappa = 10^8$ leaves you 8 good digits. **$\kappa = 10^{16}$ leaves you none** — the computed answer is uncorrelated with the true one.
 
-**This is a property of the problem, not the algorithm.** A perfectly stable solver on an ill-conditioned system still gives you a bad answer, **and that's not a bug to fix.** → [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|Conditioning vs stability]]
+**This is a property of the problem, not the algorithm.** A perfectly stable solver on an ill-conditioned system still gives you a bad answer, **and that's not a bug to fix.** → [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|Conditioning vs stability]]
 
 **What causes ill-conditioning:**
 
@@ -246,16 +246,16 @@ Is A large and sparse?
 
 **Watch memory on sparse direct solvers.** Fill-in can exceed RAM without warning; that's the signal to switch to iterative.
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/04a-elimination-and-iterative-solvers|04a — Elimination with Pivoting, Jacobi and Gauss–Seidel]]: elimination and the two classic iterations, worked by hand.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|05a — Elimination with Pivoting, Jacobi and Gauss–Seidel]]: elimination and the two classic iterations, worked by hand.
 
 ---
 
 ## Related
 <!-- bite: a98e87ed-7129-48c4-9d7e-07b0330d311d -->
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|Eigenvalues]] — the other big linear-algebra computation
-- [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|PDEs]] — where the huge sparse systems come from
+- [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|Eigenvalues]] — the other big linear-algebra computation
+- [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|PDEs]] — where the huge sparse systems come from
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — the theory
-- [[mathematics/07-applied-and-computational/01-numerical-methods/04a-elimination-and-iterative-solvers|Elimination with Pivoting, Jacobi and Gauss–Seidel]] — the same ideas worked by hand on 3 × 3 systems
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|Elimination with Pivoting, Jacobi and Gauss–Seidel]] — the same ideas worked by hand on 3 × 3 systems
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

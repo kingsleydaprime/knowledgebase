@@ -31,16 +31,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/08-dynamic-programming#4. Decisions under uncertainty|4. Decisions under uncertainty]]
    - [[operations-research/08-dynamic-programming#5. When to use it, and when not|5. When to use it, and when not]]
    - [[operations-research/08-dynamic-programming#Worked example — the allocation recursion in Python|Worked example — the allocation recursion in Python]]
-3. **[[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|Non-linear programming: the gradient method]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation#The problem|The problem]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation#Gradient descent|Gradient descent]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation#Line search and trust regions|Line search and trust regions]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation#Newton and quasi-Newton|Newton and quasi-Newton]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation#Stochastic methods|Stochastic methods]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation#Constrained optimisation|Constrained optimisation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation#Convexity|Convexity]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation#Global optimisation|Global optimisation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation#Practical notes|Practical notes]]
+3. **[[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|Non-linear programming: the gradient method]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#The problem|The problem]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Gradient descent|Gradient descent]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Line search and trust regions|Line search and trust regions]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Newton and quasi-Newton|Newton and quasi-Newton]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Stochastic methods|Stochastic methods]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Constrained optimisation|Constrained optimisation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Convexity|Convexity]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Global optimisation|Global optimisation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Practical notes|Practical notes]]
 4. **[[operations-research/10-direct-search-and-the-complex-method|Non-linear programming: direct search]]**
 5. **[[operations-research/10-direct-search-and-the-complex-method|The complex optimisation method]]**
 6. **[[operations-research/11-separable-programming|Separable programming]]**

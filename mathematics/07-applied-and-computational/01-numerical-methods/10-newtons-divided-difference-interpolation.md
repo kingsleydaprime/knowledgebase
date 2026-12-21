@@ -9,7 +9,7 @@ id: 9f574092-142f-4d0d-bf64-9b86011dd2d1
 ## Before you start
 <!-- bite: ecdfd560-fc57-4e19-9c99-82f4f2024f57 -->
 
-You should have worked through [[mathematics/07-applied-and-computational/01-numerical-methods/08a-lagrange-interpolation-by-hand|08a — Lagrange Interpolation by Hand]] and [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|06 — Finite Difference Operators]] (for the forward-difference table).
+You should have worked through [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand|09a — Lagrange Interpolation by Hand]] and [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|07 — Finite Difference Operators]] (for the forward-difference table).
 
 After this lesson you will be able to:
 
@@ -242,12 +242,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 00c4cb5e-4b2e-4f07-82f7-c52bc7297967 -->
 
-You can build Newton's polynomial from a divided-difference table, use the forward and backward formulas, run Aitken's table, and interpolate inversely. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|10 — Numerical Integration]].
+You can build Newton's polynomial from a divided-difference table, use the forward and backward formulas, run Aitken's table, and interpolate inversely. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|11 — Numerical Integration]].
 
 ## Related
 <!-- bite: 45211d7f-a939-4a64-b566-de0162ecb20d -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation and Approximation]]: when not to fit a high-degree polynomial
+- [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Interpolation and Approximation]]: when not to fit a high-degree polynomial
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: the Omeprazole, Aitken and inverse-interpolation questions
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

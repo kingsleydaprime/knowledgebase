@@ -17,7 +17,7 @@ $$\text{Find } x \text{ such that } f(x) = 0$$
 
 - **[[robotics/08-inverse-kinematics|Inverse kinematics]]** — find joint angles where the pose error is zero
 - **[[control-theory/23-stability-1|Root locus]]** — roots of the characteristic equation
-- **Implicit ODE solvers** — each step solves a nonlinear equation → [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]]
+- **Implicit ODE solvers** — each step solves a nonlinear equation → [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|ODEs]]
 - **[[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimisation]]** — minimising $f$ means finding a root of $f'$
 - Internal rate of return, equilibrium points, break-even analysis
 
@@ -118,7 +118,7 @@ $$x_{n+1} = x_n - f(x_n)\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}$$
 
 **One function evaluation per step instead of two** (Newton needs $f$ and $f'$), so **in evaluations-per-digit it often beats Newton** when derivatives are expensive.
 
-**Watch for cancellation** in the denominator as the points converge — $f(x_n) - f(x_{n-1})$ is exactly the near-equal subtraction from [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|note 02]].
+**Watch for cancellation** in the denominator as the points converge — $f(x_n) - f(x_{n-1})$ is exactly the near-equal subtraction from [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|note 02]].
 
 ## Seeing the secant
 <!-- bite: b1b125bc-3c1a-4a77-9e21-1c093965a80d -->
@@ -145,7 +145,7 @@ $x^3 - 2x - 5$ from $2$ and $3$, where $f$ is $-1$ and $16$. The first line give
 
 $$J(\mathbf{x}_n)\,\Delta\mathbf{x} = -\mathbf{F}(\mathbf{x}_n), \qquad \mathbf{x}_{n+1} = \mathbf{x}_n + \Delta\mathbf{x}$$
 
-**with $J$ the Jacobian.** Note you **solve a linear system each iteration** — you don't invert $J$. → [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]]
+**with $J$ the Jacobian.** Note you **solve a linear system each iteration** — you don't invert $J$. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]
 
 **Everything gets harder:**
 
@@ -188,20 +188,20 @@ $x^2 + y^2 = 4$ and $xy = 1$ cross at $(1.932, 0.518)$ and $(0.518, 1.932)$. Fro
 
 **Scale your variables** so they're $O(1)$. A solver working on a variable of magnitude $10^9$ and one of $10^{-6}$ simultaneously will have tolerance problems.
 
-**Watch for multiple roots** — convergence degrades to linear and the achievable accuracy drops to about $\sqrt{\epsilon}$, because the function is flat near the root. **You cannot do better; the problem is ill-conditioned.** → [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|Conditioning]]
+**Watch for multiple roots** — convergence degrades to linear and the achievable accuracy drops to about $\sqrt{\epsilon}$, because the function is flat near the root. **You cannot do better; the problem is ill-conditioned.** → [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|Conditioning]]
 
 **Use the library.** `brentq` for bracketed 1-D, `newton` when you have a derivative and a good guess, `fsolve`/`root` for systems, `least_squares` for over-determined problems.
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/03a-root-finding-by-hand|03a — Root Finding by Hand]]: every method above run by hand as an iteration table.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|04a — Root Finding by Hand]]: every method above run by hand as an iteration table.
 
 ---
 
 ## Related
 <!-- bite: 2c51a2dd-62ae-492f-80a5-dfd3cf52610c -->
-- [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — solved inside every Newton step
-- [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|Numerical Optimisation]] — minimisation is root-finding on the gradient
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]] — solved inside every Newton step
+- [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|Numerical Optimisation]] — minimisation is root-finding on the gradient
 - [[robotics/08-inverse-kinematics|Inverse Kinematics]] — this, applied
-- [[mathematics/07-applied-and-computational/01-numerical-methods/03a-root-finding-by-hand|Root Finding by Hand]] and [[mathematics/07-applied-and-computational/01-numerical-methods/03b-fixed-point-aitken-and-systems|Fixed-Point Iteration, Aitken and Systems]] — every method worked as an iteration table
+- [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|Root Finding by Hand]] and [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|Fixed-Point Iteration, Aitken and Systems]] — every method worked as an iteration table
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

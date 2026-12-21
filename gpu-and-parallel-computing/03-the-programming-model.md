@@ -82,7 +82,7 @@ float left = shared_data[threadIdx.x - 1];
 
 **Cheap on modern hardware for shared memory, expensive when many threads hit the same global address** — they serialise. **The standard fix is a two-stage reduction:** reduce within each block using shared memory, then one atomic per block instead of one per thread.
 
-**`atomicAdd` on floats is non-deterministic** — the summation order varies between runs, and floating-point addition isn't associative. **So your results won't be bit-reproducible.** Usually fine; occasionally a real problem for debugging or regulatory reproducibility. → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|Non-associativity]]
+**`atomicAdd` on floats is non-deterministic** — the summation order varies between runs, and floating-point addition isn't associative. **So your results won't be bit-reproducible.** Usually fine; occasionally a real problem for debugging or regulatory reproducibility. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Non-associativity]]
 
 ## Streams and asynchrony
 <!-- bite: f529af66-ca73-447d-b917-3e61912c7a9a -->

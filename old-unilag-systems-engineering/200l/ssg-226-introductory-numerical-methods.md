@@ -15,65 +15,65 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Solving algebraic and transcendental equations by iteration]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding#The problem|The problem]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding#Bisection|Bisection]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding#Newton's method|Newton's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding#Secant method|Secant method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding#Hybrid methods — what to actually use|Hybrid methods — what to actually use]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding#Systems of equations|Systems of equations]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding#Practical notes|Practical notes]]
-2. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Solving systems of linear equations]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems#Sparse systems|Sparse systems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems#Choosing|Choosing]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems#Practical notes|Practical notes]]
-3. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Iterative methods]]**
-   - Taught together with Methods of matrix inversion: [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|read the same lesson]]
-4. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Ill-conditioning]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems#Conditioning|Conditioning]]
-5. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Methods of matrix inversion]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems#Why this note matters most|Why this note matters most]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems#Never invert the matrix|Never invert the matrix]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems#LU decomposition|LU decomposition]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems#Specialised factorisations|Specialised factorisations]]
-6. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|Finding eigenvalues numerically]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues#Why not the characteristic polynomial|Why not the characteristic polynomial]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues#Where eigenvalues matter|Where eigenvalues matter]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues#The power method|The power method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues#The QR algorithm|The QR algorithm]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues#Symmetric is much easier|Symmetric is much easier]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues#Large sparse problems|Large sparse problems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues#The SVD|The SVD]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues#Practical notes|Practical notes]]
-7. **[[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|Finite differences]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#What the operators work on|What the operators work on]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#The six operators|The six operators]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#How they relate|How they relate]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Difference tables|Difference tables]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2): start at the first and work through all 2
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]
-8. **[[mathematics/07-applied-and-computational/01-numerical-methods/07-difference-equations|Difference equations]]**
-9. **[[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Interpolation]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation#Two different jobs|Two different jobs]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation#Polynomial interpolation|Polynomial interpolation]]
-10. **[[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation|Splines]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation#Splines|Splines]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation#Least squares|Least squares]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation#Choosing a fit|Choosing a fit]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation#Multidimensional|Multidimensional]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/08-interpolation-and-approximation#Practical notes|Practical notes]]
-11. **[[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules|Numerical integration of the error function and elliptic integrals]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Why|Why]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Newton–Cotes rules|Newton–Cotes rules]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Gaussian quadrature|Gaussian quadrature]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Adaptive quadrature|Adaptive quadrature]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Special cases|Special cases]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Monte Carlo|Monte Carlo]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Numerical differentiation, briefly|Numerical differentiation, briefly]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Practical notes|Practical notes]]
+1. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Solving algebraic and transcendental equations by iteration]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#The problem|The problem]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Bisection|Bisection]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Newton's method|Newton's method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Secant method|Secant method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Hybrid methods — what to actually use|Hybrid methods — what to actually use]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Systems of equations|Systems of equations]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Practical notes|Practical notes]]
+2. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Solving systems of linear equations]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Sparse systems|Sparse systems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Choosing|Choosing]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Practical notes|Practical notes]]
+3. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Iterative methods]]**
+   - Taught together with Methods of matrix inversion: [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|read the same lesson]]
+4. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Ill-conditioning]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Conditioning|Conditioning]]
+5. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Methods of matrix inversion]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Why this note matters most|Why this note matters most]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Never invert the matrix|Never invert the matrix]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#LU decomposition|LU decomposition]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Specialised factorisations|Specialised factorisations]]
+6. **[[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|Finding eigenvalues numerically]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Why not the characteristic polynomial|Why not the characteristic polynomial]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Where eigenvalues matter|Where eigenvalues matter]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#The power method|The power method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#The QR algorithm|The QR algorithm]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Symmetric is much easier|Symmetric is much easier]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Large sparse problems|Large sparse problems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#The SVD|The SVD]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Practical notes|Practical notes]]
+7. **[[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|Finite differences]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#What the operators work on|What the operators work on]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#The six operators|The six operators]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#How they relate|How they relate]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Difference tables|Difference tables]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]
+8. **[[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations|Difference equations]]**
+9. **[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Interpolation]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Two different jobs|Two different jobs]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Polynomial interpolation|Polynomial interpolation]]
+10. **[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Splines]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Splines|Splines]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Least squares|Least squares]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Choosing a fit|Choosing a fit]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Multidimensional|Multidimensional]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Practical notes|Practical notes]]
+11. **[[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules|Numerical integration of the error function and elliptic integrals]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Why|Why]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Newton–Cotes rules|Newton–Cotes rules]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Gaussian quadrature|Gaussian quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Adaptive quadrature|Adaptive quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Special cases|Special cases]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Monte Carlo|Monte Carlo]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Numerical differentiation, briefly|Numerical differentiation, briefly]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Practical notes|Practical notes]]
 
 ## About this page
 

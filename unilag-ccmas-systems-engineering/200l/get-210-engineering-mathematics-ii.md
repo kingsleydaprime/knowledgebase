@@ -18,15 +18,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[mathematics/06-calculus/05-ode/01-what-differential-equations-are|Ordinary differential equations: theory and applications]]**
 2. **[[mathematics/06-calculus/05-ode/02-first-order-odes-1|Methods of solution for first-order ODEs]]**
 3. **[[mathematics/06-calculus/05-ode/04-higher-order-linear-equations|Second-order differential equations]]**
-4. **[[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Solving ODEs numerically]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#The problem|The problem]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Euler's method|Euler's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Runge–Kutta|Runge–Kutta]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Adaptive step size|Adaptive step size]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Stiffness|Stiffness]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Structure-preserving methods|Structure-preserving methods]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Boundary value problems|Boundary value problems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Practical notes|Practical notes]]
+4. **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|Solving ODEs numerically]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#The problem|The problem]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Euler's method|Euler's method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Runge–Kutta|Runge–Kutta]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Adaptive step size|Adaptive step size]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Stiffness|Stiffness]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Structure-preserving methods|Structure-preserving methods]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Boundary value problems|Boundary value problems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Practical notes|Practical notes]]
 5. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Vectors and vector-valued functions]]**
 6. **[[mathematics/06-calculus/07-vector-calculus/03-line-integrals|Line integrals]]**
 7. **[[mathematics/06-calculus/04-calculus-3/02-multiple-integrals|Multiple integrals and their applications]]**

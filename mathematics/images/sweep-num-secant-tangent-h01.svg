@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" width="620" height="340" role="img">
+<title>The curve y = sin x near x = 1. At x = 1 the tangent (green) has the true slope cos 1 = 0.540. The chord (orange) from (1, 0.841) to (1.1, 0.891), a step h = 0.1, has slope 0.497. The forward difference gives the chord slope, so it is short by 0.043: that gap is the truncation error</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="290.0" x2="570.0" y2="290.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="290.0" x2="70.0" y2="50.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="132.5" y1="290.0" x2="132.5" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="132.5" y="308.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.9</text>
+<line x1="257.5" y1="290.0" x2="257.5" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="257.5" y="308.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="382.5" y1="290.0" x2="382.5" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="382.5" y="308.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.1</text>
+<line x1="507.5" y1="290.0" x2="507.5" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="507.5" y="308.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.2</text>
+<line x1="65.0" y1="279.1" x2="70.0" y2="279.1" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="283.1" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="65.0" y1="224.5" x2="70.0" y2="224.5" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="228.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.8</text>
+<line x1="65.0" y1="170.0" x2="70.0" y2="170.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="174.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.85</text>
+<line x1="65.0" y1="115.5" x2="70.0" y2="115.5" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="119.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.9</text>
+<line x1="65.0" y1="60.9" x2="70.0" y2="60.9" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="64.9" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.95</text>
+<text x="320.0" y="326.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x</text>
+<text x="60.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">y</text>
+<path d="M 70.0 277.7 L 72.5 276.3 L 75.0 274.8 L 77.5 273.4 L 80.0 272.0 L 82.5 270.5 L 85.0 269.1 L 87.5 267.7 L 90.0 266.3 L 92.5 264.9 L 95.0 263.5 L 97.5 262.1 L 100.0 260.7 L 102.5 259.3 L 105.0 257.9 L 107.5 256.5 L 110.0 255.1 L 112.5 253.7 L 115.0 252.3 L 117.5 250.9 L 120.0 249.6 L 122.5 248.2 L 125.0 246.8 L 127.5 245.5 L 130.0 244.1 L 132.5 242.7 L 135.0 241.4 L 137.5 240.0 L 140.0 238.7 L 142.5 237.3 L 145.0 236.0 L 147.5 234.7 L 150.0 233.3 L 152.5 232.0 L 155.0 230.7 L 157.5 229.3 L 160.0 228.0 L 162.5 226.7 L 165.0 225.4 L 167.5 224.1 L 170.0 222.8 L 172.5 221.5 L 175.0 220.2 L 177.5 218.9 L 180.0 217.6 L 182.5 216.3 L 185.0 215.0 L 187.5 213.7 L 190.0 212.5 L 192.5 211.2 L 195.0 209.9 L 197.5 208.6 L 200.0 207.4 L 202.5 206.1 L 205.0 204.9 L 207.5 203.6 L 210.0 202.4 L 212.5 201.1 L 215.0 199.9 L 217.5 198.6 L 220.0 197.4 L 222.5 196.2 L 225.0 194.9 L 227.5 193.7 L 230.0 192.5 L 232.5 191.3 L 235.0 190.1 L 237.5 188.9 L 240.0 187.6 L 242.5 186.4 L 245.0 185.2 L 247.5 184.0 L 250.0 182.9 L 252.5 181.7 L 255.0 180.5 L 257.5 179.3 L 260.0 178.1 L 262.5 177.0 L 265.0 175.8 L 267.5 174.6 L 270.0 173.5 L 272.5 172.3 L 275.0 171.1 L 277.5 170.0 L 280.0 168.8 L 282.5 167.7 L 285.0 166.6 L 287.5 165.4 L 290.0 164.3 L 292.5 163.2 L 295.0 162.0 L 297.5 160.9 L 300.0 159.8 L 302.5 158.7 L 305.0 157.6 L 307.5 156.5 L 310.0 155.4 L 312.5 154.3 L 315.0 153.2 L 317.5 152.1 L 320.0 151.0 L 322.5 149.9 L 325.0 148.8 L 327.5 147.8 L 330.0 146.7 L 332.5 145.6 L 335.0 144.5 L 337.5 143.5 L 340.0 142.4 L 342.5 141.4 L 345.0 140.3 L 347.5 139.3 L 350.0 138.2 L 352.5 137.2 L 355.0 136.2 L 357.5 135.1 L 360.0 134.1 L 362.5 133.1 L 365.0 132.1 L 367.5 131.1 L 370.0 130.0 L 372.5 129.0 L 375.0 128.0 L 377.5 127.0 L 380.0 126.0 L 382.5 125.0 L 385.0 124.1 L 387.5 123.1 L 390.0 122.1 L 392.5 121.1 L 395.0 120.1 L 397.5 119.2 L 400.0 118.2 L 402.5 117.3 L 405.0 116.3 L 407.5 115.3 L 410.0 114.4 L 412.5 113.5 L 415.0 112.5 L 417.5 111.6 L 420.0 110.6 L 422.5 109.7 L 425.0 108.8 L 427.5 107.9 L 430.0 106.9 L 432.5 106.0 L 435.0 105.1 L 437.5 104.2 L 440.0 103.3 L 442.5 102.4 L 445.0 101.5 L 447.5 100.6 L 450.0 99.8 L 452.5 98.9 L 455.0 98.0 L 457.5 97.1 L 460.0 96.3 L 462.5 95.4 L 465.0 94.5 L 467.5 93.7 L 470.0 92.8 L 472.5 92.0 L 475.0 91.1 L 477.5 90.3 L 480.0 89.4 L 482.5 88.6 L 485.0 87.8 L 487.5 87.0 L 490.0 86.1 L 492.5 85.3 L 495.0 84.5 L 497.5 83.7 L 500.0 82.9 L 502.5 82.1 L 505.0 81.3 L 507.5 80.5 L 510.0 79.7 L 512.5 78.9 L 515.0 78.1 L 517.5 77.4 L 520.0 76.6 L 522.5 75.8 L 525.0 75.1 L 527.5 74.3 L 530.0 73.6 L 532.5 72.8 L 535.0 72.1 L 537.5 71.3 L 540.0 70.6 L 542.5 69.8 L 545.0 69.1 L 547.5 68.4 L 550.0 67.7 L 552.5 66.9 L 555.0 66.2 L 557.5 65.5 L 560.0 64.8 L 562.5 64.1 L 565.0 63.4 L 567.5 62.7 L 570.0 62.0" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<path d="M 85.0 260.6 L 320.0 149.8 L 555.0 39.0" stroke="#059669" stroke-width="2" fill="none"/>
+<path d="M 85.0 254.2 L 320.0 152.2 L 555.0 50.2" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<circle cx="257.5" cy="179.3" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="382.5" cy="125.0" r="5" fill="#f59e0b" stroke="none"/>
+<line x1="257.5" y1="282.8" x2="382.5" y2="282.8" stroke="#1f2933" stroke-width="1.2"/>
+<text x="320.0" y="276.8" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">h = 0.1</text>
+<text x="555.0" y="203.6" font-size="12" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">tangent: slope 0.540 (true)</text>
+<text x="555.0" y="222.8" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">chord: slope 0.497 (forward difference)</text>
+<text x="85.0" y="86.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">y = sin x</text>
+<text x="310.0" y="22.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">h = 0.1: the chord slope misses the tangent slope by 0.043</text>
+</svg>

@@ -9,7 +9,7 @@ id: e69882f8-0696-4689-9ff3-8679eaabcadf
 ## Before you start
 <!-- bite: 0721622f-39be-4cc9-b3b2-744aea76c4b9 -->
 
-You should have worked through [[mathematics/07-applied-and-computational/01-numerical-methods/03a-root-finding-by-hand|03a — Root Finding by Hand]], and be able to take partial derivatives and solve a 2 × 2 linear system.
+You should have worked through [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|04a — Root Finding by Hand]], and be able to take partial derivatives and solve a 2 × 2 linear system.
 
 After this lesson you will be able to:
 
@@ -229,12 +229,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: b7c86757-aa2a-425e-96c0-7da0eaede440 -->
 
-You can build a convergent fixed-point iteration, accelerate it, and solve two non-linear equations together. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|04 — Linear Systems]].
+You can build a convergent fixed-point iteration, accelerate it, and solve two non-linear equations together. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05 — Linear Systems]].
 
 ## Related
 <!-- bite: 0424f02f-d288-418d-b631-625681f6ed3e -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Root Finding]]: Newton for systems, and how libraries solve them
+- [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Root Finding]]: Newton for systems, and how libraries solve them
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: Aitken and multi-variable Newton questions
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

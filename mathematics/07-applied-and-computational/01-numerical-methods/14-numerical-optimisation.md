@@ -11,7 +11,7 @@ Numerical optimisation is getting a computer to find the lowest point of a funct
 
 $$\min_{\mathbf{x}} f(\mathbf{x}) \qquad\text{possibly subject to } g(\mathbf{x}) \leq 0,\ h(\mathbf{x}) = 0$$
 
-**At an unconstrained minimum, $\nabla f = 0$** — so **optimisation is [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|root-finding]] on the gradient**, with the extra requirement that you want a *minimum* rather than any stationary point.
+**At an unconstrained minimum, $\nabla f = 0$** — so **optimisation is [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|root-finding]] on the gradient**, with the extra requirement that you want a *minimum* rather than any stationary point.
 
 **The second-order condition distinguishes them:** the Hessian $H = \nabla^2 f$ is positive definite at a minimum, negative definite at a maximum, indefinite at a **saddle point.**
 
@@ -46,7 +46,7 @@ $$\text{rate} \propto \left(\frac{\kappa - 1}{\kappa + 1}\right)^2, \qquad \kapp
 >    ╰──────╯
 > ```
 >
-> **Slow convergence is usually a conditioning problem, not a learning-rate problem** — and no learning rate fixes it, because the same $\alpha$ is too large across the valley and too small along it. → [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|Conditioning]]
+> **Slow convergence is usually a conditioning problem, not a learning-rate problem** — and no learning rate fixes it, because the same $\alpha$ is too large across the valley and too small along it. → [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|Conditioning]]
 
 **Which is why feature scaling matters so much in ML.** Features on wildly different scales produce a badly-conditioned Hessian directly. **Normalising inputs is a conditioning fix**, and it's why it's the first preprocessing step everyone is told to do without always being told why. → [[machine-learning/03-working-with-data/index|Working with Data]]
 
@@ -186,9 +186,9 @@ Fitting a line to 1,000 points, counting gradients of single points. One full-ba
 ## Practical notes
 <!-- bite: c72e02f0-1ca9-4ad9-95b9-29c74fae7c02 -->
 
-**Scale your variables.** The highest-value single action, and it's the conditioning fix. → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|Scaling]]
+**Scale your variables.** The highest-value single action, and it's the conditioning fix. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Scaling]]
 
-**Provide analytic gradients** if you can, or use automatic differentiation. **Finite-difference gradients are $n+1$ function evaluations and inherit the [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|differentiation error floor]]** — accurate to about $\sqrt{\epsilon}$ at best.
+**Provide analytic gradients** if you can, or use automatic differentiation. **Finite-difference gradients are $n+1$ function evaluations and inherit the [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|differentiation error floor]]** — accurate to about $\sqrt{\epsilon}$ at best.
 
 **Check your gradient.** Compare against finite differences on a random point. **A gradient bug is the most common cause of an optimiser that mysteriously won't converge**, and this check takes two minutes.
 
@@ -200,15 +200,15 @@ Fitting a line to 1,000 points, counting gradients of single points. One full-ba
 
 **Watch for the optimiser exploiting a bug.** If the objective goes far below what's physically possible, **you have a bug in the objective, not a great result.** Optimisers are extremely good at finding them.
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises|14 — Practice Exercises]]: problems that mix the methods of the whole subject.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/15-practice-exercises|15 — Practice Exercises]]: problems that mix the methods of the whole subject.
 
 ---
 
 ## Related
 <!-- bite: b8fcddb0-9206-4de3-b507-9f2d2e4dd998 -->
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|ML Optimisation]] — the same subject from the ML side
-- [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Root Finding]] — minimisation is root-finding on the gradient
-- [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — solved inside every Newton step
+- [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Root Finding]] — minimisation is root-finding on the gradient
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]] — solved inside every Newton step
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

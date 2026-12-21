@@ -38,7 +38,7 @@ $$y_i = f(x_i)$$
 
 > **Associativity is what makes this legal.** $(a+b)+c = a+(b+c)$, so the tree can regroup freely.
 >
-> **Floating-point addition is not associative**, so **a parallel reduction gives a different answer than a serial one** — and a different answer depending on how many threads you use. **This is why ML training isn't bit-reproducible across GPU counts**, and it isn't a bug. → [[mathematics/07-applied-and-computational/01-numerical-methods/02-floating-point-and-error|Summation]]
+> **Floating-point addition is not associative**, so **a parallel reduction gives a different answer than a serial one** — and a different answer depending on how many threads you use. **This is why ML training isn't bit-reproducible across GPU counts**, and it isn't a bug. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Summation]]
 
 **The GPU implementation, and the standard escalation:**
 
@@ -98,7 +98,7 @@ $$y_i = x_0 \oplus x_1 \oplus \cdots \oplus x_i$$
 
 $$y_i = f(x_{i-1}, x_i, x_{i+1})$$
 
-**Convolutions, image filters, finite-difference PDE solvers, cellular automata, blur kernels.** → [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Finite Differences]]
+**Convolutions, image filters, finite-difference PDE solvers, cellular automata, blur kernels.** → [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|Finite Differences]]
 
 **The optimisation that matters: shared memory tiling.**
 

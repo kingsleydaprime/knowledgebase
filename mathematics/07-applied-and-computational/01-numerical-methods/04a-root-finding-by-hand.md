@@ -9,7 +9,7 @@ id: d57e2caf-77ae-411b-99a3-259d1e108ba8
 ## Before you start
 <!-- bite: 2fa7ef92-5661-4522-bf71-1bb14502f3fc -->
 
-You should have read [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|03 — Root Finding]] and be able to differentiate polynomials, $\ln x$ and $e^x$.
+You should have read [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|04 — Root Finding]] and be able to differentiate polynomials, $\ln x$ and $e^x$.
 
 After this lesson you will be able to:
 
@@ -23,7 +23,7 @@ All the worked examples use $f(x) = x^3 + x - 3$, whose root is $r = 1.213412$, 
 ## What the hand methods are
 <!-- bite: b1deb2af-1686-40da-89d2-746bcccc5ec9 -->
 
-[[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Root Finding]] explained the methods and when to use each. How do they behave when you run them yourself, step by step? They fall into two families.
+[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Root Finding]] explained the methods and when to use each. How do they behave when you run them yourself, step by step? They fall into two families.
 
 **Bracketing methods** rest on the **Intermediate Value Theorem**: if $f$ is continuous and $f(a)f(b) < 0$, there is at least one simple root in $[a, b]$. Bisection and regula falsi keep a sign change inside the bracket, so they **cannot fail**, but they are slow.
 
@@ -272,12 +272,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 6928c45d-e3c3-4706-87b9-b1fb71cf330c -->
 
-You can run all four one-variable methods as tables and chain them into a relay. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/03b-fixed-point-aitken-and-systems|03b — Fixed-Point Iteration, Aitken and Systems]].
+You can run all four one-variable methods as tables and chain them into a relay. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|04b — Fixed-Point Iteration, Aitken and Systems]].
 
 ## Related
 <!-- bite: 471fc804-b10b-4d79-be16-a78a17f9fa57 -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Root Finding]]: the methods explained, Brent's method, and practical advice
+- [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Root Finding]]: the methods explained, Brent's method, and practical advice
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: the $xe^x - 2$ relay and the 2025/26 hybrid question
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

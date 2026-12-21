@@ -21,7 +21,7 @@ The wording below is summarised from a photograph of the paper; two lines were h
 
 ### Question 1
 
-- **(A)** Discuss replacing analytical models with discrete computation, and the penalties it brings. → [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|01 — Why Numerical Methods]]
+- **(A)** Discuss replacing analytical models with discrete computation, and the penalties it brings. → [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|01 — Why Numerical Methods 1: Two Kinds of Error]]
 
   <details><summary>Check</summary>
 
@@ -29,7 +29,7 @@ The wording below is summarised from a photograph of the paper; two lines were h
 
   </details>
 
-- **(B)** Why are "hybrid" root-finding methods used? Use two hybrid algorithms, two iterations each, on $\sin x = e^{-x}$ over $I = [1.2, 1.4]$, then apply Aitken's acceleration. → [[mathematics/07-applied-and-computational/01-numerical-methods/03a-root-finding-by-hand|03a]], [[mathematics/07-applied-and-computational/01-numerical-methods/03b-fixed-point-aitken-and-systems|03b]]
+- **(B)** Why are "hybrid" root-finding methods used? Use two hybrid algorithms, two iterations each, on $\sin x = e^{-x}$ over $I = [1.2, 1.4]$, then apply Aitken's acceleration. → [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|04a]], [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|04b]]
 
   <details><summary>Check</summary>
 
@@ -37,7 +37,7 @@ The wording below is summarised from a photograph of the paper; two lines were h
 
   </details>
 
-- **(C)** Use Newton's interpolation to find $x$ if $f(3.4) = 0.9735$, $f(3.6) = 0.9514$ and $f(x) = 0.9604$. → [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|09]]
+- **(C)** Use Newton's interpolation to find $x$ if $f(3.4) = 0.9735$, $f(3.6) = 0.9514$ and $f(x) = 0.9604$. → [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation|10]]
 
   <details><summary>Check</summary>
 
@@ -47,7 +47,7 @@ The wording below is summarised from a photograph of the paper; two lines were h
 
 ### Question 2
 
-- **(A)** The forces in a truss satisfy $8F_1 - 3F_2 + 2F_3 = 20$, $4F_1 + 11F_2 - F_3 = 33$, $-2F_1 + 5F_2 + 10F_3 = -9$. Use Gauss–Seidel for two iterations from zero. → [[mathematics/07-applied-and-computational/01-numerical-methods/04a-elimination-and-iterative-solvers|04a]]
+- **(A)** The forces in a truss satisfy $8F_1 - 3F_2 + 2F_3 = 20$, $4F_1 + 11F_2 - F_3 = 33$, $-2F_1 + 5F_2 + 10F_3 = -9$. Use Gauss–Seidel for two iterations from zero. → [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|05a]]
 
   <details><summary>Check</summary>
 
@@ -55,7 +55,7 @@ The wording below is summarised from a photograph of the paper; two lines were h
 
   </details>
 
-- **(B)** Coffee cools as $dT/dt = -0.07(T - 25)$, $T(0) = 90$ °C. Use Euler with $h = 1$ min to find $T(5)$. → [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|11a]]
+- **(B)** Coffee cools as $dT/dt = -0.07(T - 25)$, $T(0) = 90$ °C. Use Euler with $h = 1$ min to find $T(5)$. → [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand|12a]]
 
   <details><summary>Check</summary>
 
@@ -63,7 +63,7 @@ The wording below is summarised from a photograph of the paper; two lines were h
 
   </details>
 
-- **(C)** A skydiver obeys $dv/dt = g - (c/m)v$ with $m = 75$ kg, $c = 15$ kg/s, $g = 9.81$ m/s², $v(0) = 0$. Use RK4 with $h = 1$ s to find $v(5)$. → [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|11a]]
+- **(C)** A skydiver obeys $dv/dt = g - (c/m)v$ with $m = 75$ kg, $c = 15$ kg/s, $g = 9.81$ m/s², $v(0) = 0$. Use RK4 with $h = 1$ s to find $v(5)$. → [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand|12a]]
 
   <details><summary>Check</summary>
 
@@ -73,7 +73,7 @@ The wording below is summarised from a photograph of the paper; two lines were h
 
 ### Question 3
 
-- **(A)** For $u_t + 2u_x - 0.5u_{xx} = 0$ (coefficients as read from the photograph), $u(0, t) = u(1, t) = 0$, $u(x, 0) = x(1 - x)$, set up an explicit scheme and discuss "tracking and containment" with $\Delta x = 0.2$, $\Delta t = 0.001$. → [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|12a]]
+- **(A)** For $u_t + 2u_x - 0.5u_{xx} = 0$ (coefficients as read from the photograph), $u(0, t) = u(1, t) = 0$, $u(x, 0) = x(1 - x)$, set up an explicit scheme and discuss "tracking and containment" with $\Delta x = 0.2$, $\Delta t = 0.001$. → [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand|13a]]
 
   <details><summary>Check</summary>
 
@@ -81,7 +81,7 @@ The wording below is summarised from a photograph of the paper; two lines were h
 
   </details>
 
-- **(B)** Use Crank–Nicolson for $T_t = 0.04T_{xx}$ with $T(x, 0) = 100x$ for $0 \le x \le 1$, $100(2 - x)$ for $1 \le x \le 2$, and $T(0, t) = T(2, t) = 0$. (The step sizes were not legible.) → [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|12a]]
+- **(B)** Use Crank–Nicolson for $T_t = 0.04T_{xx}$ with $T(x, 0) = 100x$ for $0 \le x \le 1$, $100(2 - x)$ for $1 \le x \le 2$, and $T(0, t) = T(2, t) = 0$. (The step sizes were not legible.) → [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand|13a]]
 
   <details><summary>Check</summary>
 
@@ -98,7 +98,7 @@ The wording below is summarised from a photograph of the paper; two lines were h
 In a competition like the 4 × 400 m relay race, four numerical algorithms are selected and organised to obtain the fastest and best estimate of the root of $f(x) = xe^x - 2$ on $I = [0, 1.5]$ in four approximations.
 
 - **(i)** As a team technical adviser, with very brief explanation, select and strategically position four numerical methods for the ultimate prize. Each algorithm will compute an estimate.
-- **(ii)** Compute your final approximation and quantify the error. → [[mathematics/07-applied-and-computational/01-numerical-methods/03a-root-finding-by-hand|03a]]
+- **(ii)** Compute your final approximation and quantify the error. → [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|04a]]
 
   <details><summary>Check</summary>
 
@@ -106,7 +106,7 @@ In a competition like the 4 × 400 m relay race, four numerical algorithms are s
 
   </details>
 
-- **(iii)** Use Aitken's interpolation algorithm to approximate $f(2.37)$, given $f(2.1) = 0.9735$, $f(2.3) = 0.9604$ and $f(2.4) = 0.9514$. → [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|09]]
+- **(iii)** Use Aitken's interpolation algorithm to approximate $f(2.37)$, given $f(2.1) = 0.9735$, $f(2.3) = 0.9604$ and $f(2.4) = 0.9514$. → [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation|10]]
 
   <details><summary>Check</summary>
 
@@ -116,7 +116,7 @@ In a competition like the 4 × 400 m relay race, four numerical algorithms are s
 
 ### Question 2 (20 marks)
 
-- **(i)** Use the augmented matrix approach with adequate pivoting strategy to solve $x + 5y + 4z = 25$; $2x + 0.5y + z = 6$; $5x + 2y - 3z = 0$. → [[mathematics/07-applied-and-computational/01-numerical-methods/04a-elimination-and-iterative-solvers|04a]]
+- **(i)** Use the augmented matrix approach with adequate pivoting strategy to solve $x + 5y + 4z = 25$; $2x + 0.5y + z = 6$; $5x + 2y - 3z = 0$. → [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|05a]]
 
   <details><summary>Check</summary>
 
@@ -124,7 +124,7 @@ In a competition like the 4 × 400 m relay race, four numerical algorithms are s
 
   </details>
 
-- **(ii)** Show that if the fourth-order Runge–Kutta method is used to integrate $y' = x + y$, $y(0) = 1$, with $\Delta x = 0.1$, then $y(0.2) = 1.242805$. → [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|11a]]
+- **(ii)** Show that if the fourth-order Runge–Kutta method is used to integrate $y' = x + y$, $y(0) = 1$, with $\Delta x = 0.1$, then $y(0.2) = 1.242805$. → [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand|12a]]
 
   <details><summary>Check</summary>
 
@@ -132,7 +132,7 @@ In a competition like the 4 × 400 m relay race, four numerical algorithms are s
 
   </details>
 
-- **(iii)** Use the improved Euler method to solve $y' = 1 + x^2$, $y(1) = -2$, and find $y(1.01)$, $y(1.02)$ and $y(1.03)$. → [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|11a]]
+- **(iii)** Use the improved Euler method to solve $y' = 1 + x^2$, $y(1) = -2$, and find $y(1.01)$, $y(1.02)$ and $y(1.03)$. → [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand|12a]]
 
   <details><summary>Check</summary>
 
@@ -144,7 +144,7 @@ In a competition like the 4 × 400 m relay race, four numerical algorithms are s
 
 The normalised space–time evolution of two competing species in a closed habitat is governed by $\dfrac{\partial u_1}{\partial t} = 2\dfrac{\partial u_1}{\partial x} - \dfrac{\partial u_2}{\partial x}$ (1) and $\dfrac{\partial u_2}{\partial t} = -3\dfrac{\partial u_1}{\partial x} + 2\dfrac{\partial u_2}{\partial x}$ (2). By alternating forward and backward differencing between (1) and (2) on the time axis, while enforcing strict forward differencing on the space axis, show that the explicit solutions take the form $u^1_{i,j+1} = \omega_1 u^1_{i,j} + \dots$ and $u^2_{i,j+1} = \omega_5 \dots + \omega_8 \dots$, where some $\omega$ depend on the Courant numbers $\nu_{k,l}$ (species $k$, equation $l$). $0 \le x \le 1$, $t \ge 0$, $u_1(0, t) = u_2(0, t) = 1$, $u_1(x, 0) = 1 - x$, $u_2(x, 0) = 1 - 2x$, $\Delta x = 0.1$, $\Delta t = 0.01$.
 
-(i) Find the four Courant numbers and explain how to ensure computational equity between the species. (ii) Compute the eight $\omega$ and examine conservation of life in the habitat. (iii) If there is no life before the origin of time, obtain $u^1_{i,1}$ and $u^2_{i,1}$; why is (ii) contradicted? (iv) Hence obtain the values at the first nodes. → [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|12a]]
+(i) Find the four Courant numbers and explain how to ensure computational equity between the species. (ii) Compute the eight $\omega$ and examine conservation of life in the habitat. (iii) If there is no life before the origin of time, obtain $u^1_{i,1}$ and $u^2_{i,1}$; why is (ii) contradicted? (iv) Hence obtain the values at the first nodes. → [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand|13a]]
 
 <details><summary>Check (one consistent reading; the printed subscripts are hard to read)</summary>
 
@@ -160,7 +160,7 @@ Equation (1), forward in time and space: $u^1_{i,j+1} = 0.8u^1_{i,j} + 0.2u^1_{i
 
 From GEG 402 papers 2013/14 to 2018/19 (finals and mid-semester tests) and SSG 401 papers 2009/10 to 2015/16. Only the questions that differ from those above are listed.
 
-### Roots of equations → [[mathematics/07-applied-and-computational/01-numerical-methods/03a-root-finding-by-hand|03a]], [[mathematics/07-applied-and-computational/01-numerical-methods/03b-fixed-point-aitken-and-systems|03b]]
+### Roots of equations → [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|04a]], [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|04b]]
 
 1. Bisection on $x^2 - 5x + 2$ in $[0, 1]$, four steps; state three stopping criteria. (2015/16 mid-semester)
 2. Newton on $e^{-x} - x$ from $x_0 = 0.1$; compare with fixed-point iteration $x = e^{-x}$ from 0.5. (2014/15, 2016/17)
@@ -178,7 +178,7 @@ From GEG 402 papers 2013/14 to 2018/19 (finals and mid-semester tests) and SSG 4
 
 </details>
 
-### Linear systems → [[mathematics/07-applied-and-computational/01-numerical-methods/04a-elimination-and-iterative-solvers|04a]]
+### Linear systems → [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|05a]]
 
 1. Gaussian elimination with partial pivoting: $2x_1 + x_2 - x_3 = 1$; $x_1 - 2x_2 + 3x_3 = 9$; $3x_1 - x_2 + 5x_3 = 14$. (2014/15)
 2. Gauss–Seidel, three iterations: $5x_1 - 2x_2 + 3x_3 = -1$; $-3x_1 + 9x_2 + x_3 = 2$; $2x_1 - x_2 - 7x_3 = 3$. (2018/19)
@@ -190,24 +190,24 @@ From GEG 402 papers 2013/14 to 2018/19 (finals and mid-semester tests) and SSG 4
 
 </details>
 
-### Interpolation → [[mathematics/07-applied-and-computational/01-numerical-methods/08a-lagrange-interpolation-by-hand|08a]], [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|09]]
+### Interpolation → [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand|09a]], [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation|10]]
 
 1. Lagrange: $f(3.4)$ from $f(1) = 2.7182$, $f(3) = 2.4979$, $f(5) = 2.0674$. (2014/15, 2018/19 mid-semester)
 2. Lagrange: $\ln 2.75$ from $\ln 2 = 0.69315$, $\ln 2.5 = 0.91629$, $\ln 3 = 1.09861$. (2013/14)
 3. Newton forward: $f(6.8)$ from $f(6.0) = 1.7918$, $f(6.5) = 1.8718$, $f(7.0) = 1.9218$, $f(7.5) = 1.9718$. (2018/19 mid-semester)
 4. Divided differences: $P(21.4)$ from $P(20) = 17.535$, $P(21) = 18.650$, $P(22) = 19.827$, $P(23) = 21.068$. (2015/16 mid-semester)
 5. Omeprazole dose against body weight: 12, 18, 24, 30 kg → 20, 25, 30, 40 mg. Find the dose at 25 kg by divided differences, then by Aitken, and explain the difference. (2017/18, 2018/19)
-6. Derive the Newton–Gregory forward formula and show $E = 1 + \Delta = (1 - \nabla)^{-1}$. (SSG 401) → [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|06]]
+6. Derive the Newton–Gregory forward formula and show $E = 1 + \Delta = (1 - \nabla)^{-1}$. (SSG 401) → [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|07]]
 
 <details><summary>Check</summary>
 
 1. **2.4286**. 2. **1.012553** (true 1.011601). 3. $s = 1.6$: **1.9035**. 4. **19.1132**.
 5. Coefficients 20, 0.833333, 0, 0.003858; dose **31.18 mg**. Aitken gives the same cubic, so the same value: any difference is rounding. That is the point of the question.
-6. See [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|06]], worked example 1, and the forward formula in [[mathematics/07-applied-and-computational/01-numerical-methods/09-newtons-divided-difference-interpolation|09]].
+6. See [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|07]], worked example 1, and the forward formula in [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation|10]].
 
 </details>
 
-### Ordinary differential equations → [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|11a]]
+### Ordinary differential equations → [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand|12a]]
 
 1. A motor obeys $20 = 0.02\,d\omega/dt + 0.06\omega$, $\omega(0) = 0$. Euler with $h = 0.4$ s to $t = 0.8$ s. (2018/19)
 2. $y' + 2y = 2 - e^{-4t}$, $y(0) = 1$: Euler with $h = 0.1$, two steps. (2017/18)
@@ -227,7 +227,7 @@ From GEG 402 papers 2013/14 to 2018/19 (finals and mid-semester tests) and SSG 4
 
 </details>
 
-### Partial differential equations → [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|12a]]
+### Partial differential equations → [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand|13a]]
 
 1. Classify parabolic, elliptic and hyperbolic equations with an example of each, and define Dirichlet, Neumann and Robin conditions. (2018/19)
 2. $U_t = U_{xx}$, $U = 2x$ for $x \le \tfrac12$ and $2(1 - x)$ after, ends at 0: explicit method with $\delta x = 0.1$, $r = 0.1$, first time step. (SSG 401, GEG 402)

@@ -192,6 +192,78 @@ def num_convergence_race():
     s.save('sweep-num-convergence-race.svg', OUT)
 
 
+def num_secant_tangent(h=0.5, name='sweep-num-secant-tangent.svg'):
+    # 01 part 1, worked examples 1-3: the forward difference is the slope of a chord, not the tangent
+    x = 1.0
+    r7 = lambda v: round(v, 7)                               # noqa: E731  the lesson works to 7 decimals
+    fd = (r7(math.sin(x + h)) - r7(math.sin(x))) / h
+    true = r7(math.cos(x))
+    err = true - fd
+    pred = h / 2 * r7(math.sin(x))                           # (h/2)|f''(x)|, f'' = -sin x
+    assert r7(math.sin(1)) == 0.841471 and true == 0.5403023
+    if h == 0.5:
+        assert r7(math.sin(1.5)) == 0.997495 and close(fd, 0.312048, 1e-7)
+        assert close(err, 0.2282543, 1e-7) and close(pred, 0.2103678, 1e-7)
+        xr, yr, xt, yt = (0.4, 1.8), (0.3, 1.2), (0.5, 1, 1.5), (0.4, 0.6, 0.8, 1.0, 1.2)
+    else:
+        assert h == 0.1 and r7(math.sin(1.1)) == 0.8912074 and close(fd, 0.497364, 1e-7)
+        assert close(err, 0.0429383, 1e-7) and close(pred, 0.0420736, 1e-7)
+        xr, yr, xt, yt = (0.85, 1.25), (0.74, 0.96), (0.9, 1, 1.1, 1.2), (0.75, 0.8, 0.85, 0.9, 0.95)
+    s = Svg(620, 340, f'The curve y = sin x near x = 1. At x = 1 the tangent (green) has the true slope '
+                      f'cos 1 = 0.540. The chord (orange) from (1, 0.841) to ({1 + h:g}, {math.sin(1 + h):.3f}), a step '
+                      f'h = {h:g}, has slope {fd:.3f}. The forward difference gives the chord slope, so it is short by '
+                      f'{err:.3f}: that gap is the truncation error')
+    pl = Plot(s, 70, 290, 500, 240, xr, yr)
+    pl.axes(xt=xt, yt=yt, xl='x', yl='y')
+    pl.curve(math.sin, BLUE, xr[0], xr[1], 200, 2.5)
+    lo, hi = xr[0] + 0.03 * (xr[1] - xr[0]), xr[1] - 0.03 * (xr[1] - xr[0])
+    pl.curve(lambda t: math.sin(1) + true * (t - 1), GREEN, lo, hi, 2, 2)
+    pl.curve(lambda t: math.sin(1) + fd * (t - 1), ORANGE, lo, hi, 2, 2)
+    pl.dot(1, math.sin(1), INK, 5)
+    pl.dot(1 + h, math.sin(1 + h), ORANGE, 5)
+    yb = yr[0] + 0.03 * (yr[1] - yr[0])
+    s.line(pl.X(1), pl.Y(yb), pl.X(1 + h), pl.Y(yb), INK, 1.2)
+    s.text(pl.X(1 + h / 2), pl.Y(yb) - 6, f'h = {h:g}', 12, INK)
+    s.text(pl.X(hi), pl.Y(yr[0] + 0.36 * (yr[1] - yr[0])), f'tangent: slope {true:.3f} (true)', 12, GREEN, 'end', 'bold')
+    s.text(pl.X(hi), pl.Y(yr[0] + 0.28 * (yr[1] - yr[0])), f'chord: slope {fd:.3f} (forward difference)', 12, ORANGE, 'end', 'bold')
+    s.text(pl.X(lo), pl.Y(yr[0] + 0.85 * (yr[1] - yr[0])), 'y = sin x', 12, BLUE, 'start', 'bold')
+    s.text(310, 22, f'h = {h:g}: the chord slope misses the tangent slope by {err:.3f}', 13, INK, 'middle', 'bold')
+    s.save(name, OUT)
+
+
+def num_error_bound():
+    # 01 worked example 2: total error bound E(h) = (M/2)h + eps|f|/h, minimised at h* = sqrt(2 eps |f| / M)
+    M = f = math.sin(1)
+    hs = math.sqrt(2 * EPS * f / M)
+    E = lambda h: M / 2 * h + EPS * f / h                    # noqa: E731
+    assert close(hs, 2.107e-8, 1e-11) and close(math.sqrt(2 * EPS), hs, 1e-15)
+    assert close(E(hs), 1.773e-8, 1e-11) and close(E(hs), M * hs, 1e-20)
+    assert E(hs) < E(hs * 1.5) and E(hs) < E(hs / 1.5)
+    t1, t2 = 0.8414710 / 2 * 2.107e-8, 2.22e-16 * 0.8414710 / 2.107e-8   # the lesson's rounded working
+    assert close(t1, 8.865e-9, 1e-12) and close(t2, 8.866e-9, 1e-12) and close(t1 + t2, 1.773e-8, 1e-11)
+    assert close(math.sqrt(4.44e-16), 2.107e-8, 1e-11)
+    s = Svg(620, 340, 'The error bound for the forward-difference slope of sin x at x = 1, on log scales, with h '
+                      'shrinking to the right. The truncation part (M/2)h falls as h shrinks; the rounding part ε|f|/h '
+                      'rises. Their sum is a V with its lowest point at h* = 2.1 × 10⁻⁸, where the bound is '
+                      '1.8 × 10⁻⁸')
+    pl = Plot(s, 80, 280, 500, 230, (0.5, 14.5), (-17, 0.5))
+    pl.axes(xl='h  (smaller to the right)', yl='error bound')
+    xticks(pl, [1, 4, 8, 12], ['10⁻¹', '10⁻⁴', '10⁻⁸', '10⁻¹²'])
+    yticks(pl, [0, -4, -8, -12, -16], ['1', '10⁻⁴', '10⁻⁸', '10⁻¹²', '10⁻¹⁶'])
+    ks = [1 + 13 * i / 260 for i in range(261)]
+    poly(pl, [(k, math.log10(M / 2 * 10 ** -k)) for k in ks], ORANGE, 2, '6 4')
+    poly(pl, [(k, math.log10(EPS * f / 10 ** -k)) for k in ks], PURPLE, 2, '6 4')
+    poly(pl, [(k, math.log10(E(10 ** -k))) for k in ks], BLUE, 2.5)
+    kx = -math.log10(hs)
+    pl.dot(kx, math.log10(E(hs)), RED, 6)
+    s.text(pl.X(kx), pl.Y(-3.5), 'lowest: h* = 2.1 × 10⁻⁸, bound 1.8 × 10⁻⁸', 12, RED, 'middle', 'bold')
+    s.text(pl.X(13.8), pl.Y(-8.5), 'truncation (M/2)·h', 12, ORANGE, 'end', 'bold')
+    s.text(pl.X(1.2), pl.Y(-10.5), 'rounding ε|f|/h', 12, PURPLE, 'start', 'bold')
+    s.text(pl.X(1.4), pl.Y(-1.0), 'sum', 12, BLUE, 'start', 'bold')
+    s.text(310, 22, 'The error bound E(h) = (M/2)h + ε|f|/h for the slope of sin x at x = 1', 13, INK, 'middle', 'bold')
+    s.save('sweep-num-error-bound.svg', OUT)
+
+
 # ---------------- 02 Floating point and error ----------------
 
 def num_float_spacing():
@@ -1716,6 +1788,9 @@ def practice_rosenbrock():
 if __name__ == '__main__':
     num_derivative_u()
     num_conditioning_lines()
+    num_secant_tangent()
+    num_secant_tangent(0.1, 'sweep-num-secant-tangent-h01.svg')
+    num_error_bound()
     num_convergence_race()
     num_float_spacing()
     num_cancellation()

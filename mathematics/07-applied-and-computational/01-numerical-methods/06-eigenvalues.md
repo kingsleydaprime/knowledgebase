@@ -15,7 +15,7 @@ This lesson is about how computers find eigenvalues, the special stretch factors
 
 **Computing the determinant symbolically is $O(n!)$** by cofactor expansion.
 
-**Polynomial roots are catastrophically ill-conditioned in the coefficients.** [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods|Wilkinson's polynomial]] is the demonstration — perturb a coefficient by one part in $10^7$ and roots move by 3.
+**Polynomial roots are catastrophically ill-conditioned in the coefficients.** [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|Wilkinson's polynomial]] is the demonstration — perturb a coefficient by one part in $10^7$ and roots move by 3.
 
 > **So the direction is reversed in practice.** MATLAB's `roots()` and NumPy's `np.roots()` **build a companion matrix and compute its eigenvalues** — because eigenvalue algorithms are stable and polynomial root-finding from coefficients isn't. **The "hard" problem is used to solve the "easy" one.**
 
@@ -32,7 +32,7 @@ This lesson is about how computers find eigenvalues, the special stretch factors
 | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index\|PCA]] | eigenvectors of the covariance matrix |
 | [[mathematics/02-discrete-math/07-graph-theory\|Graphs]] | PageRank is a dominant eigenvector; spectral clustering |
 | Quantum mechanics | energy levels |
-| [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems\|Iterative solvers]] | convergence rates depend on the spectrum |
+| [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems\|Iterative solvers]] | convergence rates depend on the spectrum |
 
 ## The power method
 <!-- bite: 670aebbb-8c7a-451a-9b26-d5a0f66fe6eb -->
@@ -184,13 +184,13 @@ $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$: $A^TA$ has eigenvalues $45$,
 
 **Beware the matrix exponential.** $e^{At}$ via eigendecomposition fails for defective matrices. **Use `scipy.linalg.expm`** (scaling and squaring with Padé) — the classic paper is titled *"Nineteen Dubious Ways to Compute the Exponential of a Matrix"*, which tells you how delicate it is. → [[control-theory/55-state-space-1|State Space]]
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|06 — Finite Difference Operators]]: how derivatives turn into differences on a table of values.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|07 — Finite Difference Operators]]: how derivatives turn into differences on a table of values.
 
 ---
 
 ## Related
 <!-- bite: c98acd74-7cd5-4306-bb58-48cb3f72384b -->
-- [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — used inside shift-and-invert
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]] — used inside shift-and-invert
 - [[control-theory/55-state-space-1|State Space]] — where eigenvalues are the poles
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — the theory
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]

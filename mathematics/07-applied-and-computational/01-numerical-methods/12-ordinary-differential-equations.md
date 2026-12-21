@@ -52,7 +52,7 @@ $$y_{n+1} = y_n + h\,f(t_n, y_n)$$
 
 $$y_{n+1} = y_n + h\,f(t_{n+1}, y_{n+1})$$
 
-**$y_{n+1}$ appears on both sides** — you must solve an equation each step, usually with [[mathematics/07-applied-and-computational/01-numerical-methods/03-root-finding|Newton's method]]. **Much more expensive per step, and unconditionally stable**, which turns out to matter enormously.
+**$y_{n+1}$ appears on both sides** — you must solve an equation each step, usually with [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Newton's method]]. **Much more expensive per step, and unconditionally stable**, which turns out to matter enormously.
 
 ## Seeing Euler's two directions
 <!-- bite: 7183bc05-952c-4ca9-979d-186ffe04a748 -->
@@ -80,7 +80,7 @@ y_{n+1} &= y_n + \tfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)
 
 > **Halving the step reduces error by 16×, at 2× the cost.** That's the trade that makes high-order methods win, and it's why RK4 has been the workhorse since 1901. **Four function evaluations per step for four orders of accuracy** — the sweet spot; above order 4 you need more evaluations than orders.
 
-**The weights $(1,2,2,1)/6$ are Simpson's rule.** RK4 is [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|Simpson's quadrature]] applied to the integral form of the ODE — the connection is exact, not an analogy.
+**The weights $(1,2,2,1)/6$ are Simpson's rule.** RK4 is [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|Simpson's quadrature]] applied to the integral form of the ODE — the connection is exact, not an analogy.
 
 ## Seeing RK4's four slopes
 <!-- bite: 57c37f66-f57e-4e9e-ac88-9e55bd057311 -->
@@ -123,7 +123,7 @@ $y' = 50e^{-200(t-1)^2}$ is flat except for a sharp pulse at $t = 1$. An embedde
 
 **The classic example** — a chemical reaction where one species decays in microseconds and another in hours. **After the first microsecond the fast mode is gone**, but an explicit solver must keep taking microsecond steps or it goes unstable.
 
-**The test:** look at the eigenvalues of the Jacobian $\partial f/\partial y$. **The stiffness ratio is $|\lambda_{max}|/|\lambda_{min}|$.** Above ~$10^3$, treat it as stiff. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|Eigenvalues]]
+**The test:** look at the eigenvalues of the Jacobian $\partial f/\partial y$. **The stiffness ratio is $|\lambda_{max}|/|\lambda_{min}|$.** Above ~$10^3$, treat it as stiff. → [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|Eigenvalues]]
 
 **Why explicit methods fail:**
 
@@ -186,7 +186,7 @@ $$y'' = f(x,y,y'), \qquad y(a)=\alpha,\ y(b)=\beta$$
 
 **Shooting method** — guess $y'(a)$, integrate as an IVP, and root-find on the mismatch at $b$. **Simple, reuses your IVP solver**, and it can be unstable for sensitive problems.
 
-**Finite differences / collocation** — discretise the whole domain and solve the resulting system simultaneously. **More robust**, and it's what `scipy.integrate.solve_bvp` does. → [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|PDEs]]
+**Finite differences / collocation** — discretise the whole domain and solve the resulting system simultaneously. **More robust**, and it's what `scipy.integrate.solve_bvp` does. → [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|PDEs]]
 
 ## Seeing the shooting method
 <!-- bite: f2801792-e7bd-481a-a710-b2659cc89eec -->
@@ -214,16 +214,16 @@ $y'' = 6x$ with $y(0) = 0$ and $y(1) = 2$. Guess $y'(0) = 0$, integrate, and you
 
 **Beware discontinuities.** A force that switches abruptly (contact, friction reversal, a control saturating) breaks the smoothness every high-order method assumes. **Detect the event, stop, restart** — don't integrate through it. This is a common source of mysterious inaccuracy in [[robotics/11-robot-control|robot simulation]].
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|11a — Euler, Heun and Runge–Kutta 4 by Hand]]: the three one-step methods worked by hand on one problem.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand|12a — Euler, Heun and Runge–Kutta 4 by Hand]]: the three one-step methods worked by hand on one problem.
 
 ---
 
 ## Related
 <!-- bite: aca0c144-4fea-4ed4-b891-c4913e9eb9fe -->
-- [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|PDEs]] — the same, with space as well as time
+- [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|PDEs]] — the same, with space as well as time
 - [[control-theory/81-digital-control-1|Digital Control]] — discretisation from the control side
 - [[robotics/09-dynamics|Robot Dynamics]] — what gets integrated
-- [[mathematics/07-applied-and-computational/01-numerical-methods/11a-euler-heun-and-rk4-by-hand|Euler, Heun and RK4 by Hand]] — step tables and error orders worked by hand
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand|Euler, Heun and RK4 by Hand]] — step tables and error orders worked by hand
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

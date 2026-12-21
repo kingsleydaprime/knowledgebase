@@ -19,7 +19,7 @@ A partial differential equation describes how something changes over both space 
 
 **What follows practically:**
 
-**Elliptic** — no marching in time. **Solve one big linear system** for the whole domain at once. → [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]]
+**Elliptic** — no marching in time. **Solve one big linear system** for the whole domain at once. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]
 
 **Parabolic** — march in time, and **diffusion smooths everything**, so solutions are nice. Implicit methods pay off because of stiffness.
 
@@ -54,7 +54,7 @@ $$C = \frac{c\,\Delta t}{\Delta x} \leq 1$$
 
 > **The physical reading of CFL: information must not travel more than one grid cell per time step.** If it does, the numerical scheme cannot see where the information came from, and the solution blows up — not gradually, but exponentially.
 >
-> **The heat equation's $\Delta x^2$ is brutal.** Halving the grid spacing requires **quartering** the time step, so refining the mesh by 10× costs 10× the cells and **100× the steps — 1000× the work.** This is exactly the [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|stiffness]] problem, and it's why implicit methods dominate diffusion problems.
+> **The heat equation's $\Delta x^2$ is brutal.** Halving the grid spacing requires **quartering** the time step, so refining the mesh by 10× costs 10× the cells and **100× the steps — 1000× the work.** This is exactly the [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|stiffness]] problem, and it's why implicit methods dominate diffusion problems.
 
 **Implicit schemes remove the constraint.** Backward Euler in time is unconditionally stable — you solve a linear system each step and can take $\Delta t$ as large as accuracy permits.
 
@@ -117,7 +117,7 @@ Ten cells with closed ends, $4$ and $6$ in cells 3 and 4. Each step, the flux ac
 
 **Full treatment in [[continuum-mechanics/13-computational-methods-and-fem|Computational Methods and FEM]]** — this lesson is the numerical-methods view of where it sits.
 
-**The numerical ingredients FEM needs**, all from earlier notes: **[[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|Gauss quadrature]]** for element integrals, **[[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|sparse linear solvers]]** for $Ku=f$, **[[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|eigenvalue solvers]]** for modal analysis, and **[[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODE integrators]]** for transient problems.
+**The numerical ingredients FEM needs**, all from earlier notes: **[[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|Gauss quadrature]]** for element integrals, **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|sparse linear solvers]]** for $Ku=f$, **[[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|eigenvalue solvers]]** for modal analysis, and **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|ODE integrators]]** for transient problems.
 
 ## Choosing
 <!-- bite: d667dba7-5885-44ba-a55f-a802803b9d5f -->
@@ -186,16 +186,16 @@ Ten cells with closed ends, $4$ and $6$ in cells 3 and 4. Each step, the flux ac
 
 **Non-dimensionalise.** Reynolds number, Péclet number, Courant number — **the dimensionless groups tell you which regime you're in and which terms dominate**, and the discretisation should follow.
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|12a — Finite Differences for PDEs by Hand]]: classifying a PDE and marching the heat equation by hand.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand|13a — Finite Differences for PDEs by Hand]]: classifying a PDE and marching the heat equation by hand.
 
 ---
 
 ## Related
 <!-- bite: 43096497-a288-4f5a-9e5d-1ad5a92fb77c -->
 - [[continuum-mechanics/13-computational-methods-and-fem|FEM]] — the applied treatment, and the domain that asked for this
-- [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODEs]] — time stepping, which PDEs reuse
-- [[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|Linear Systems]] — the huge sparse solves these produce
-- [[mathematics/07-applied-and-computational/01-numerical-methods/12a-finite-differences-for-pdes-by-hand|Finite Differences for PDEs by Hand]] — explicit and Crank–Nicolson steps worked by hand
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|ODEs]] — time stepping, which PDEs reuse
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]] — the huge sparse solves these produce
+- [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand|Finite Differences for PDEs by Hand]] — explicit and Crank–Nicolson steps worked by hand
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

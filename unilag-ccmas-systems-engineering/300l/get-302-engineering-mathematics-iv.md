@@ -24,44 +24,44 @@ Read the topics in order. Under each topic is every part you read, in the order 
 7. **[[mathematics/06-calculus/10-fourier-and-transforms/06-inverse-transforms-and-the-bromwich-integral|Inverse transforms]]**
 8. **[[mathematics/06-calculus/10-fourier-and-transforms/09-the-mellin-hankel-and-hilbert-transforms|Mellin, Hankel and Hilbert transforms]]**
 9. **[[mathematics/06-calculus/10-fourier-and-transforms/05-the-convolution-theorem|Convolution integrals]]**
-10. **[[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|The calculus of finite differences and interpolation formulae]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#What the operators work on|What the operators work on]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#The six operators|The six operators]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#How they relate|How they relate]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Difference tables|Difference tables]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2): start at the first and work through all 2
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]
-11. **[[mathematics/07-applied-and-computational/01-numerical-methods/07-difference-equations|Finite difference equations]]**
-12. **[[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|Runge-Kutta and other methods for ODEs]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#The problem|The problem]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Euler's method|Euler's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Runge–Kutta|Runge–Kutta]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Adaptive step size|Adaptive step size]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Stiffness|Stiffness]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Structure-preserving methods|Structure-preserving methods]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Boundary value problems|Boundary value problems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations#Practical notes|Practical notes]]
-13. **[[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Numerical methods for PDEs]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations#Classification decides everything|Classification decides everything]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations#Finite differences|Finite differences]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations#Finite volume|Finite volume]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations#Finite elements|Finite elements]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations#Choosing|Choosing]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations#Boundary conditions|Boundary conditions]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations#Verifying a PDE solution|Verifying a PDE solution]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations#Practical notes|Practical notes]]
-14. **[[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules|Numerical integration and differentiation]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Why|Why]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Newton–Cotes rules|Newton–Cotes rules]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Gaussian quadrature|Gaussian quadrature]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Adaptive quadrature|Adaptive quadrature]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Special cases|Special cases]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Monte Carlo|Monte Carlo]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Numerical differentiation, briefly|Numerical differentiation, briefly]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/02-quadrature-rules#Practical notes|Practical notes]]
+10. **[[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|The calculus of finite differences and interpolation formulae]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#What the operators work on|What the operators work on]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#The six operators|The six operators]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#How they relate|How they relate]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Difference tables|Difference tables]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]
+11. **[[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations|Finite difference equations]]**
+12. **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|Runge-Kutta and other methods for ODEs]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#The problem|The problem]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Euler's method|Euler's method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Runge–Kutta|Runge–Kutta]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Adaptive step size|Adaptive step size]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Stiffness|Stiffness]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Structure-preserving methods|Structure-preserving methods]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Boundary value problems|Boundary value problems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Practical notes|Practical notes]]
+13. **[[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|Numerical methods for PDEs]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Classification decides everything|Classification decides everything]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Finite differences|Finite differences]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Finite volume|Finite volume]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Finite elements|Finite elements]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Choosing|Choosing]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Boundary conditions|Boundary conditions]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Verifying a PDE solution|Verifying a PDE solution]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Practical notes|Practical notes]]
+14. **[[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules|Numerical integration and differentiation]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Why|Why]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Newton–Cotes rules|Newton–Cotes rules]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Gaussian quadrature|Gaussian quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Adaptive quadrature|Adaptive quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Special cases|Special cases]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Monte Carlo|Monte Carlo]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Numerical differentiation, briefly|Numerical differentiation, briefly]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Practical notes|Practical notes]]
 
 ## About this page
 

@@ -9,7 +9,7 @@ id: ad15deda-316b-404b-aba3-83b93b2319ef
 ## Before you start
 <!-- bite: cdd1a2f2-955d-453a-a847-5dc4fc53c8b8 -->
 
-You should have worked through [[mathematics/07-applied-and-computational/01-numerical-methods/06-finite-difference-operators|06 — Finite Difference Operators]] (the forward and central formulas and their errors) and [[mathematics/07-applied-and-computational/01-numerical-methods/04a-elimination-and-iterative-solvers|04a]] (for solving the small systems Crank–Nicolson gives).
+You should have worked through [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|07 — Finite Difference Operators]] (the forward and central formulas and their errors) and [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|05a]] (for solving the small systems Crank–Nicolson gives).
 
 After this lesson you will be able to:
 
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a PDE's type tells you
 <!-- bite: 07a48821-bb14-4680-818e-071a0913ddc9 -->
 
-[[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Partial Differential Equations]] surveyed the field. Before you choose a grid scheme, what sort of equation is it? A second-order PDE is one of three types, and the type decides how it behaves.
+[[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|Partial Differential Equations]] surveyed the field. Before you choose a grid scheme, what sort of equation is it? A second-order PDE is one of three types, and the type decides how it behaves.
 
 For $a u_{xx} + b u_{xy} + c u_{yy} + (\text{lower-order terms}) = 0$:
 
@@ -254,12 +254,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 89bbd536-e5c3-4714-b06c-e6cb46b2aaf4 -->
 
-You can classify a PDE, march the explicit scheme within its limit, judge a grid by $C$, $r$ and $Pe$, and take a Crank–Nicolson step. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/13-numerical-optimisation|13 — Numerical Optimisation]].
+You can classify a PDE, march the explicit scheme within its limit, judge a grid by $C$, $r$ and $Pe$, and take a Crank–Nicolson step. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|14 — Numerical Optimisation]].
 
 ## Related
 <!-- bite: 5e7787b3-c13c-4797-b3ed-9ad85f42fbff -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/12-partial-differential-equations|Partial Differential Equations]]: finite volumes, finite elements and the CFL condition
+- [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|Partial Differential Equations]]: finite volumes, finite elements and the CFL condition
 - [[finite-element-method/00-introduction|The finite element method]]: the other way to discretise a PDE
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: the explicit, coupled-species and Crank–Nicolson questions
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]

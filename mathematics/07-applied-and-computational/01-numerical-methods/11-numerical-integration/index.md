@@ -22,6 +22,6 @@ Lesson 1 covers the first three rows and explains why the choice of sample point
 
 ## Related
 
-- [[index|numerical-methods/]] — the parent course
-- [[03-calculus-2/01-integration-by-parts|Integration]] — where the limit definition comes from
-- [[08-ordinary-differential-equations|ODE solvers]] — each step of which is an integration
+- [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods]]: the whole subject
+- [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|Integration]]: where the limit definition comes from
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|ODE solvers]]: each step of which is an integration
