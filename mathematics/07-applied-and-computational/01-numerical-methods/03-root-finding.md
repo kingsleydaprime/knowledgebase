@@ -13,7 +13,7 @@ $$\text{Find } x \text{ such that } f(x) = 0$$
 
 **Enormously more general than it looks**, because *any* equation rearranges into this form. $x = \cos x$ becomes $x - \cos x = 0$.
 
-**Where it shows up in this vault:**
+**Where it shows up:**
 
 - **[[robotics/08-inverse-kinematics|Inverse kinematics]]** — find joint angles where the pose error is zero
 - **[[control-theory/23-stability-1|Root locus]]** — roots of the characteristic equation
@@ -136,7 +136,7 @@ $x^3 - 2x - 5$ from $2$ and $3$, where $f$ is $-1$ and $16$. The first line give
 
 **Ridders' method** is a simpler alternative with similar behaviour and is easier to implement if you must.
 
-**The general principle worth carrying beyond this note:** a fast method that can fail, wrapped in a slow method that can't, gives you both. **The same pattern appears in [[control-theory/48-nyquist-1|robust control]] and in optimisation line searches.**
+**The general principle:** a fast method that can fail, wrapped in a slow method that can't, gives you both. **The same pattern appears in [[control-theory/48-nyquist-1|robust control]] and in optimisation line searches.**
 
 ## Systems of equations
 <!-- bite: d83f072d-4391-4ea0-8046-c193aa1325e6 -->

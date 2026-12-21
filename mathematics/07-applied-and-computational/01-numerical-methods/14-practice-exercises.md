@@ -4,7 +4,7 @@ id: 341c25f8-d2ba-4852-ae38-7afa9e032052
 
 # Practice Exercises
 
-This course's own honest note lists six of these; the rest fill the gaps. **Every one is a few dozen lines.** Python with `numpy`/`matplotlib` is easiest, but pure Python works for most, and the arithmetic is the same in any language.
+Each exercise is a short script, a few dozen lines long. Python with `numpy`/`matplotlib` is easiest, but pure Python works for most, and the arithmetic is the same in any language.
 
 Solutions with measured results in [[mathematics/07-applied-and-computational/01-numerical-methods/15-practice-exercises-solutions|note 15]].
 
@@ -88,7 +88,7 @@ The Rosenbrock function $f = (1 - x)^2 + 100(y - x^2)^2$ for exercise 12. Its mi
 ## The habit worth keeping
 <!-- bite: 2a01e99b-8a8a-4edb-b1d7-44d7d94c0d4a -->
 
-**Every result in this domain deserves the question: how would I know if this were wrong?**
+**Every numerical result deserves the question: how would I know if this were wrong?**
 
 The three cheap answers, and you should reach for one of them by reflex: **a convergence study** (does the error fall at the promised rate?), **a known case** (does it get the analytic answer right?), and **a residual check** (does $\|Ax - b\|$ actually shrink?).
 
@@ -101,6 +101,6 @@ The three cheap answers, and you should reach for one of them by reflex: **a con
 ## About this lesson
 <!-- bite: fcb46c96-6319-49ef-bbe5-d786dea74284 -->
 
-**Level:** Intermediate. **Covers:** Twelve short scripts. **This domain's failure mode is producing a plausible number that is wrong — and reading about that doesn't build the instinct.**
+**Level:** Intermediate. **Covers:** Twelve short scripts. The common failure in numerical work is a plausible number that is wrong, and only practice builds the instinct to catch it.
 
-*Source: [reference] — built from this course's own "what would close the gap" list. Results in note 15 measured Aug 2026.*
+*Results in the solutions lesson were measured in August 2026.*

@@ -42,7 +42,7 @@ $$u_i^{n+1} = u_i^n + \frac{\alpha\Delta t}{\Delta x^2}\left(u_{i+1}^n - 2u_i^n 
 
 ### The CFL condition
 
-**The stability constraint that governs explicit time-stepping**, and the single most important practical fact in this note.
+**The stability constraint that governs explicit time-stepping**, and the single most important practical fact about solving PDEs.
 
 **For the explicit heat equation:**
 
@@ -115,7 +115,7 @@ Ten cells with closed ends, $4$ and $6$ in cells 3 and 4. Each step, the flux ac
 
 **Higher-order elements** are straightforward — just richer basis functions on the same mesh (*p*-refinement).
 
-**Full treatment in [[continuum-mechanics/13-computational-methods-and-fem|Computational Methods and FEM]]** — this note is the numerical-methods view of where it sits.
+**Full treatment in [[continuum-mechanics/13-computational-methods-and-fem|Computational Methods and FEM]]** — this lesson is the numerical-methods view of where it sits.
 
 **The numerical ingredients FEM needs**, all from earlier notes: **[[mathematics/07-applied-and-computational/01-numerical-methods/10-numerical-integration/index|Gauss quadrature]]** for element integrals, **[[mathematics/07-applied-and-computational/01-numerical-methods/04-linear-systems|sparse linear solvers]]** for $Ku=f$, **[[mathematics/07-applied-and-computational/01-numerical-methods/05-eigenvalues|eigenvalue solvers]]** for modal analysis, and **[[mathematics/07-applied-and-computational/01-numerical-methods/11-ordinary-differential-equations|ODE integrators]]** for transient problems.
 
@@ -155,7 +155,7 @@ Ten cells with closed ends, $4$ and $6$ in cells 3 and 4. Each step, the flux ac
 ## Verifying a PDE solution
 <!-- bite: 5a0015aa-4b7c-403c-9e0d-eea2225ced2f -->
 
-**A plausible picture is not a correct answer**, and this domain makes it easy to produce beautiful wrong results.
+**A plausible picture is not a correct answer**, and numerical PDE solvers make it easy to produce beautiful wrong results.
 
 **Check conservation.** Total mass/energy should be conserved to the precision your method promises. **The single best sanity check.**
 

@@ -148,7 +148,7 @@ $$\delta y \approx f'(x)\,\delta x \qquad\Longrightarrow\qquad \frac{\delta y}{y
 | $e^x$                          | $\lvert x\rvert$        | bad for large $x$           |
 | $\log x$                       | $1/\lvert\log x\rvert$  | bad near $x=1$              |
 
-> **Multiplication and division never lose relative precision. Subtraction can lose all of it.** That single asymmetry explains most of the reformulations in this note — **the goal is almost always to rewrite a subtraction away.**
+> **Multiplication and division never lose relative precision. Subtraction can lose all of it.** That single asymmetry explains most of the reformulations in this lesson — **the goal is almost always to rewrite a subtraction away.**
 
 ## Seeing a condition number
 <!-- bite: f151ef42-bfe8-422f-89f8-306781179ad6 -->

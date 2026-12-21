@@ -4,8 +4,8 @@
 
 ## Reading order
 
-1. [[01-riemann-sums|Riemann Sums]] — **[Beginner]** — how a continuous integral becomes a finite sum you can actually loop over: step width, sample points, and the left, right, midpoint and trapezoidal rules
-2. [[02-quadrature-rules|Quadrature Rules]] — **[Intermediate]** — Newton–Cotes and Simpson's rules, Gaussian quadrature, adaptive methods and Monte Carlo
+1. [[01-riemann-sums|Riemann Sums]]: how a continuous integral becomes a finite sum you can actually loop over: step width, sample points, and the left, right, midpoint and trapezoidal rules
+2. [[02-quadrature-rules|Quadrature Rules]]: Newton–Cotes and Simpson's rules, Gaussian quadrature, adaptive methods and Monte Carlo
 
 ## The methods, at a glance
 

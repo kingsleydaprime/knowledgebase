@@ -6,7 +6,7 @@ id: 96b5802d-aa25-40f5-985a-718d308e715c
 
 A linear system is a set of equations that must all be true at once, and this lesson is about how computers solve very large ones quickly and accurately. Weather forecasts, engineering software and many other programs spend most of their time solving systems like these.
 
-## Why this note matters most
+## Why linear systems matter most
 <!-- bite: 8cdeb630-183d-4c80-9f01-1acee05d43a2 -->
 
 **Almost everything reduces to a linear solve:**
@@ -25,7 +25,7 @@ A linear system is a set of equations that must all be true at once, and this le
 ## Never invert the matrix
 <!-- bite: fcf8005a-11ee-432a-b70f-d1bf50c60a08 -->
 
-> **The single most important practical rule in this domain:**
+> **The single most important practical rule in numerical computing:**
 >
 > $$x = A^{-1}b \quad\text{is how you *write* it}$$
 > $$\text{solve}(A, b) \quad\text{is how you *compute* it}$$

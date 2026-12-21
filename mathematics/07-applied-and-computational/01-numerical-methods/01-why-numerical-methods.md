@@ -4,8 +4,6 @@ id: 228ea4c4-5a73-4a67-8143-80148969a5c5
 
 # Why Numerical Methods
 
-**Source:** `[reference]` — see [[mathematics/07-applied-and-computational/01-numerical-methods/index|the domain note]].
-
 ## The premise
 <!-- bite: aca4782d-999e-4e68-9829-d95070455360 -->
 
@@ -28,18 +26,15 @@ It gets worse quickly:
 ## Where this already matters to you
 <!-- bite: 1f7de6d2-4a0c-4be2-adbd-83b5eb041f1d -->
 
-**The vault has been leaning on this domain without having it:**
+Numerical methods sit underneath work you'll meet in other subjects. Each of these needs a number that no formula gives exactly:
 
-| Already written | Depends on |
+| Where | What it needs from this subject |
 |---|---|
-| [[continuum-mechanics/13-computational-methods-and-fem\|FEM]] | quadrature, linear solvers, stability |
-| [[control-theory/81-digital-control-1\|digital control]] | discretisation, ODE integration |
-| [[robotics/08-inverse-kinematics\|inverse kinematics]] | Newton's method, damped least squares |
+| [[continuum-mechanics/13-computational-methods-and-fem\|Finite element analysis]] | quadrature, linear solvers, stability |
+| [[control-theory/81-digital-control-1\|Digital control]] | discretisation, ODE integration |
+| [[robotics/08-inverse-kinematics\|Inverse kinematics]] | Newton's method, damped least squares |
 | [[robotics/14-state-estimation-and-filtering\|Kalman filters]] | matrix conditioning, numerical stability |
-| [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|ML optimisation]] | gradient descent, conditioning, line search |
-| [[continuum-mechanics/index\|continuum mechanics]] | **says so explicitly in its gaps section** |
-
-**`engineering/index` names it outright: *"not yet written; FEM and CFD both need it."*** This track is that.
+| [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|Optimisation in machine learning]] | gradient descent, conditioning, line search |
 
 ## The two failure modes
 <!-- bite: ad43ab7a-e2a9-46cb-9202-fd7a20531c7b -->
@@ -174,20 +169,14 @@ Finding $\sqrt 2$, measured. Bisection ($p = 1$) is a straight line on a log sca
 
 **5. Prefer library implementations.** LAPACK is forty years of accumulated numerical care. **Your Gaussian elimination will be slower and less stable**, and the gap is not small.
 
-**6. Understand the method you're calling.** Not to reimplement it — to know its failure modes, its cost, and what its parameters mean. **That's what this track is for.**
+**6. Understand the method you're calling.** Not to reimplement it — to know its failure modes, its cost, and what its parameters mean. That is what the rest of this subject teaches.
 
-## Reading this track
+## What comes after this lesson
 <!-- bite: e15896b1-dbc1-4959-93d1-81a0bd76f719 -->
 
-**02 is the foundation** — floating point and error analysis. Everything else assumes it.
+Lesson 02 covers floating point and error, which every later lesson builds on. Lessons 03 to 05 are the core: root finding, linear systems and eigenvalues. Lesson 04 matters most, because almost every larger problem ends up as solving $Ax=b$.
 
-**03–05 are the linear algebra core** — root finding, linear systems, eigenvalues. **04 is the single most used note here**, because almost everything reduces to solving $Ax=b$.
-
-**06–07 are approximation** — interpolation and quadrature.
-
-**08–09 are differential equations** — ODEs then PDEs. **This is what continuum mechanics and control theory need.**
-
-**10 is optimisation**, which is where ML meets this domain.
+Lessons 06 to 10 turn tables of values into derivatives, curves and areas: difference operators, interpolation and numerical integration. Lessons 11 and 12 step differential equations forward in time and space, and lesson 13 is optimisation, where machine learning uses these ideas.
 
 **Prerequisites:** calculus (Taylor series especially), [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|linear algebra]], and [[computer-architecture/02-data-representation|floating point]]. **Taylor series is the tool the whole subject runs on** — nearly every method and every error bound comes from truncating one.
 

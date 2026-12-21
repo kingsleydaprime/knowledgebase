@@ -1,6 +1,6 @@
 # Practice Exercises — Solutions
 
-> **[Intermediate]** · Worked answers to [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises|note 14]]. **Measured, not estimated**, Python 3.14, August 2026.
+**Worked answers to the [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises|practice exercises]], with results measured in Python 3.14.**
 
 ---
 
@@ -175,4 +175,4 @@ BFGS builds an approximation to the inverse Hessian, which **rescales the space*
 - [[mathematics/07-applied-and-computational/01-numerical-methods/14-practice-exercises|the exercises]]
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|the course]]
 
-*Source: [reference] — measured August 2026.*
+*Measured August 2026.*
