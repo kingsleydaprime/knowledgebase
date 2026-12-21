@@ -188,6 +188,11 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[backend/13-cloud-and-infrastructure/02-containers-2/index\|backend/13-cloud-and-infrastructure/02-containers-2/index]] | TS/JS | — |
 | other | [[backend/13-cloud-and-infrastructure/04-kubernetes-2/index\|backend/13-cloud-and-infrastructure/04-kubernetes-2/index]] | TS/JS | — |
 | other | [[backend/13-cloud-and-infrastructure/07-ci-cd-2/index\|backend/13-cloud-and-infrastructure/07-ci-cd-2/index]] | TS/JS | — |
+| other | [[backend/13-cloud-and-infrastructure/09-service-mesh-1/index\|backend/13-cloud-and-infrastructure/09-service-mesh-1/index]] | TS/JS | — |
+| other | [[backend/13-cloud-and-infrastructure/10-service-mesh-2/index\|backend/13-cloud-and-infrastructure/10-service-mesh-2/index]] | TS/JS | — |
+| other | [[devops/05-ci-cd/10-deployment-strategies-1/index\|devops/05-ci-cd/10-deployment-strategies-1/index]] | TS/JS | — |
+| other | [[devops/05-ci-cd/11-deployment-strategies-2/index\|devops/05-ci-cd/11-deployment-strategies-2/index]] | TS/JS | — |
+| other | [[devops/05-ci-cd/12-deployment-strategies-3/index\|devops/05-ci-cd/12-deployment-strategies-3/index]] | TS/JS | — |
 | other | [[backend/14-production-engineering/01-observability-1/index\|backend/14-production-engineering/01-observability-1/index]] | TS/JS | — |
 | other | [[backend/14-production-engineering/02-observability-2/index\|backend/14-production-engineering/02-observability-2/index]] | TS/JS | — |
 | other | [[backend/14-production-engineering/03-distributed-tracing/index\|backend/14-production-engineering/03-distributed-tracing/index]] | TS/JS | — |

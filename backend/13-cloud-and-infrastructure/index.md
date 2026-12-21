@@ -31,9 +31,15 @@ The [[devops/index|DevOps subject]] teaches each tool in depth. This section use
 
 8. [[backend/13-cloud-and-infrastructure/08-a-cloud-provider/index|08 — A Cloud Provider: Mama Put on AWS]]: every part of Mama Put mapped to an AWS managed service, the network with one public door, two availability zones, and a rough monthly bill with its surprises.
 
+### Service mesh
+
+9. [[backend/13-cloud-and-infrastructure/09-service-mesh-1/index|09 — Service Mesh 1: What a Sidecar Takes Off Your Code]]: a sidecar built by hand in front of a menu that fails every 5th request: 20 of 100 calls failing straight, none through a sidecar retrying once (124 requests reach the menu), `POST`s never retried, and a 3-second call cut to about 1 second.
+10. [[backend/13-cloud-and-infrastructure/10-service-mesh-2/index|10 — Service Mesh 2: Linkerd on the Cluster]]: Linkerd on kind, pods meshed by one annotation, calls checked as mTLS, about 20% failing cut to under 2% by a Service annotation, and a 90/10 canary split with an HTTPRoute.
+
 ## Go deeper elsewhere
 
 - [[devops/03-docker/index|Docker]], [[devops/10-orchestration/index|Orchestration]], [[devops/09-infrastructure-as-code/index|Infrastructure as Code]], [[devops/05-ci-cd/index|CI/CD]] and [[devops/08-cloud/index|Cloud]] in the DevOps subject.
+- [[devops/11-delivery-and-advanced/03-service-mesh|Service Mesh]] in the DevOps subject: Linkerd and Istio compared.
 
 ## Related
 - [[backend/index|Backend course]]

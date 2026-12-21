@@ -1,0 +1,6 @@
+{
+  "lesson": "devops/05-ci-cd/10-deployment-strategies-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "strategies.test.ts"]],
+  "embedded": ["proxy.ts", "strategies.ts"]
+}

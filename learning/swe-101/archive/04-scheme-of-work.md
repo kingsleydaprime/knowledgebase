@@ -717,8 +717,8 @@ By Sunday: what must be true before the week closes
 - **25.2** CI/CD concepts → [[devops/05-ci-cd/01-ci-cd-concepts|concepts]]
 - **25.3** CI pipelines — what runs on every push → [[devops/05-ci-cd/08-ci-pipelines|CI pipelines]]
 - **25.4** CD, deployment strategies, releases → [[devops/05-ci-cd/09-cd-and-deployment|CD & deployment]]
-- **25.5** Pipeline security and secrets → [[devops/05-ci-cd/10-pipeline-security|pipeline security]] · [[devops/06-secret-management/01-secret-management|secrets]]
-- **25.6** Troubleshooting workflows → [[devops/05-ci-cd/12-troubleshooting-workflows|troubleshooting]]
+- **25.5** Pipeline security and secrets → [[devops/05-ci-cd/13-pipeline-security|pipeline security]] · [[devops/06-secret-management/01-secret-management|secrets]]
+- **25.6** Troubleshooting workflows → [[devops/05-ci-cd/15-troubleshooting-workflows|troubleshooting]]
 
 **DSA:** mixed review, 5 problems
 

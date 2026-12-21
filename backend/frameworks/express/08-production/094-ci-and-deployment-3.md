@@ -119,7 +119,7 @@ A dependency kept up to date a little every week is easy. One left for two years
 ## Step 4: keeping the pipeline itself safe
 <!-- bite: 6dee6d24-3b1b-483c-9a29-107546ccb78c -->
 
-The pipeline can deploy to production, so it's worth protecting like production ([[devops/05-ci-cd/10-pipeline-security|Pipeline Security]] goes deeper):
+The pipeline can deploy to production, so it's worth protecting like production ([[devops/05-ci-cd/13-pipeline-security|Pipeline Security]] goes deeper):
 
 1. **Least permissions per job**, as above: read-only by default, `packages: write` only where images are pushed.
 2. **Secrets only where needed**: the SSH key in the `production` environment, not in the whole repository.
@@ -251,7 +251,7 @@ One limit is left, and 29-2 named it: everything runs on one server. Three copie
 <!-- bite: 5520fdc9-ac7e-4b11-a3a3-a4f7f68d262b -->
 
 - [[backend/frameworks/express/index|Express]]: all the lessons of this subject
-- [[devops/05-ci-cd/10-pipeline-security|Pipeline Security]]: keeping a pipeline safe, in more depth
+- [[devops/05-ci-cd/13-pipeline-security|Pipeline Security]]: keeping a pipeline safe, in more depth
 - [[backend/frameworks/express/08-production/093-ci-and-deployment-2|Previous: CI and Deployment 2]]
 
 ## About this lesson

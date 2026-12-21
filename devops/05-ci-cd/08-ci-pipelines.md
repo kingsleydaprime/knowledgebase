@@ -310,7 +310,7 @@ jobs:
 - [[devops/05-ci-cd/01-ci-cd-concepts|CI/CD Concepts]] — the stages and gates these pipelines implement
 - [[devops/05-ci-cd/09-cd-and-deployment|CD and Deployment]] — what happens after the build goes green
 - [[languages/01-java/03-tooling/04-testing|Testing (Java)]] — the gate at the centre of the Spring Boot pipeline
-- [[devops/05-ci-cd/11-real-world-pipelines|Real-World Pipelines]] — the same stacks taken all the way to a VPS
+- [[devops/05-ci-cd/14-real-world-pipelines|Real-World Pipelines]] — the same stacks taken all the way to a VPS
 - [[devops/05-ci-cd/index|CI/CD module map]]
 
 ## About this lesson

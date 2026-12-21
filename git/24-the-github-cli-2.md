@@ -74,7 +74,7 @@ gh run rerun <run-id> --failed  # rerun only the failed jobs
 gh run cancel <run-id>
 ```
 
-`gh run view --log-failed` beats the web UI decisively. A failed run in the browser means expanding jobs and scrolling collapsed step output; this prints just the part that broke. See [[devops/05-ci-cd/12-troubleshooting-workflows|Troubleshooting Workflows]] for what to do with the output.
+`gh run view --log-failed` beats the web UI decisively. A failed run in the browser means expanding jobs and scrolling collapsed step output; this prints just the part that broke. See [[devops/05-ci-cd/15-troubleshooting-workflows|Troubleshooting Workflows]] for what to do with the output.
 
 ## Releases
 <!-- bite: 58958e80-c976-46ca-acf2-7e9be9c94d2a -->
@@ -282,7 +282,7 @@ Try each one before you open the answer.
 
 - [[git/23-the-github-cli-1|The GitHub CLI 1]] — set-up and pull requests
 - [[git/16-tags-and-versioning-2|Tags and Versioning 2]] — what `gh release create` is publishing
-- [[devops/05-ci-cd/12-troubleshooting-workflows|Troubleshooting Workflows]] — where `gh run view --log-failed` leads
+- [[devops/05-ci-cd/15-troubleshooting-workflows|Troubleshooting Workflows]] — where `gh run view --log-failed` leads
 - [[devops/01-linux/03-file-operations|File Operations (Linux)]] — the pipes and filters `--jq` output feeds into
 - [[git/index|Git course map]]
 

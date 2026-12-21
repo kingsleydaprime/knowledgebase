@@ -200,6 +200,8 @@ Monitoring is taught in [[architecture/02-building-blocks/index|Architecture: bu
 - [[backend/13-cloud-and-infrastructure/06-ci-cd-1/index|06 — CI/CD 1: A Pipeline That Checks Every Change]]: A pipeline that checks every change and builds the image.
 - [[backend/13-cloud-and-infrastructure/07-ci-cd-2/index|07 — CI/CD 2: Changing the Database Without Downtime]]: Changing the schema while two releases run at once.
 - [[backend/13-cloud-and-infrastructure/08-a-cloud-provider/index|08 — A Cloud Provider: Mama Put on AWS]]: Mama Put on AWS's managed services, and what they cost.
+- [[backend/13-cloud-and-infrastructure/09-service-mesh-1/index|09 — Service Mesh 1: What a Sidecar Takes Off Your Code]]: A sidecar built by hand that retries, times out and labels calls, with the app's code unchanged.
+- [[backend/13-cloud-and-infrastructure/10-service-mesh-2/index|10 — Service Mesh 2: Linkerd on the Cluster]]: Linkerd on kind: mTLS, retries by annotation and a 90/10 canary split.
 
 ### 14. Production Engineering
 

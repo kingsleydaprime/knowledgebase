@@ -60,7 +60,7 @@ How the deploy stage rolls out a new version without breaking users:
 - **Blue-green** — stand up the new version (green) alongside the old (blue), switch all traffic at once, keep blue as instant rollback. Costs double capacity briefly.
 - **Canary** — send a small % of traffic to the new version, watch metrics, then ramp up (or roll back). The safest for risky changes; needs good [[devops/07-observability/index|observability]] to judge the canary.
 
-All three (plus *recreate*, the crude one) are covered properly — with the tradeoffs that pick between them — in [[devops/05-ci-cd/09-cd-and-deployment|CD, Deployment Strategies and Releases]].
+All three (plus *recreate*, the crude one) are covered properly — with the tradeoffs that pick between them — in [[devops/05-ci-cd/10-deployment-strategies-1/index|Deployment Strategies 1]], [[devops/05-ci-cd/11-deployment-strategies-2/index|2]] and [[devops/05-ci-cd/12-deployment-strategies-3/index|3]].
 
 ## Related
 <!-- bite: f20066d6-52fe-41ad-b7b8-f23dfe981be0 -->

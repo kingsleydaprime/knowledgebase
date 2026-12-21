@@ -174,7 +174,9 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: a13ef39f-a5e8-450c-8a4e-5b0020a196f2 -->
 
-That completes the section: an image, run cleanly, kept running by Kubernetes, on infrastructure written as code, shipped by a pipeline without downtime, and mapped onto a cloud. Once it's running, the question becomes "is it working, and how would we know?" Section 14, [[backend/14-production-engineering/index|Production Engineering]], is about observability, tracing, SLOs, chaos and profiling.
+Mama Put is now an image, run cleanly, kept running by Kubernetes, on infrastructure written as code, shipped by a pipeline without downtime, and mapped onto a cloud. Its services still each do their own retries, timeouts and encryption between each other, in code. The last two lessons of the section move that out of the code, into a service mesh.
+
+**Next:** [[backend/13-cloud-and-infrastructure/09-service-mesh-1/index|Service Mesh 1: What a Sidecar Takes Off Your Code]]: a sidecar built by hand, measured.
 
 ## Related
 <!-- bite: 4ff158ee-1219-4484-89e1-a700ba2e0cb0 -->

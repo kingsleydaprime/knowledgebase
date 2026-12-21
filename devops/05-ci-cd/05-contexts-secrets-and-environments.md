@@ -208,7 +208,7 @@ If the same secret name exists at multiple levels, the most specific level wins.
 ## Related
 <!-- bite: 50d0a988-4c5f-46cc-b02c-23df7f89def1 -->
 - [[devops/06-secret-management/index|Secret Management]] — the broader problem this is one instance of
-- [[devops/05-ci-cd/10-pipeline-security|Securing the Pipeline]] — why least privilege on these tokens matters
+- [[devops/05-ci-cd/13-pipeline-security|Securing the Pipeline]] — why least privilege on these tokens matters
 - [[devops/05-ci-cd/04-triggers-jobs-and-runners|Triggers, Jobs and Runners]] — where these contexts get evaluated
 - [[devops/05-ci-cd/index|CI/CD module map]]
 

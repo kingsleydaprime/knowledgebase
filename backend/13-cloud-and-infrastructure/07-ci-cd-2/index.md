@@ -251,7 +251,8 @@ Mama Put can now be built, tested, packed and deployed without anyone noticing. 
 
 - [[backend/05-database-internals/13-migrations-on-a-live-table/index|Migrations on a Live Table]]: writing and running migrations.
 - [[backend/11-system-design/09-event-driven-architecture-2/index|Event-Driven Architecture 2]]: the same idea for events whose shape changes.
-- [[devops/05-ci-cd/09-cd-and-deployment|CD and Deployment]]: rolling, blue-green and canary deploys.
+- [[devops/05-ci-cd/09-cd-and-deployment|CD and Deployment]]: the deploy pipeline and releases.
+- [[devops/05-ci-cd/11-deployment-strategies-2/index|Deployment Strategies 2: Blue-Green]]: where expand and contract is what keeps the switch back working.
 
 ## About this lesson
 <!-- bite: 09675567-8fc5-4ad0-b588-2afbc86055b3 -->

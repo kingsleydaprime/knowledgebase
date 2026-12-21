@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/13-cloud-and-infrastructure/09-service-mesh-1/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "mesh.test.ts"]],
+  "embedded": ["sidecar.ts"]
+}

@@ -1,0 +1,35 @@
+# Mama Put v1, meshed: the annotation tells Linkerd to add its proxy to every pod this Deployment makes.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mama-put-v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: mama-put, version: v1 }
+  template:
+    metadata:
+      labels: { app: mama-put, version: v1 }
+      annotations:
+        linkerd.io/inject: enabled          # the only change to the pods: Linkerd adds the sidecar
+    spec:
+      containers:
+        - name: api
+          image: localhost/mama-put:lab
+          imagePullPolicy: Never
+          ports: [{ containerPort: 3000 }]
+          env:
+            - { name: GREETING, value: "v1" }
+            - { name: FAIL_EVERY, value: "5" }   # every 5th request each pod answers is a 503
+          readinessProbe:
+            httpGet: { path: /health, port: 3000 }
+            periodSeconds: 2
+---
+# The name callers use, http://mama-put, for the v1 pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: mama-put
+spec:
+  selector: { app: mama-put, version: v1 }
+  ports: [{ port: 80, targetPort: 3000 }]

@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/13-cloud-and-infrastructure/10-service-mesh-2/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["sh", "../shared/with-kind.sh", "node", "--test", "--test-concurrency=1", "mesh.test.ts"]],
+  "embedded": ["app/server.ts", "deployment.yaml", "v2.yaml", "route.yaml"]
+}

@@ -1,0 +1,63 @@
+<svg role="img" width="753pt" height="194pt"
+ viewBox="0.00 0.00 753.00 194.00" xmlns="http://www.w3.org/2000/svg">
+<title>A sidecar beside each service: the app calls localhost, the sidecar does the rest</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176.29)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-176.29 734.65,-176.29 734.65,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M47.5,-58.29C47.5,-58.29 383.45,-58.29 383.45,-58.29 389.45,-58.29 395.45,-64.29 395.45,-70.29 395.45,-70.29 395.45,-138.29 395.45,-138.29 395.45,-144.29 389.45,-150.29 383.45,-150.29 383.45,-150.29 47.5,-150.29 47.5,-150.29 41.5,-150.29 35.5,-144.29 35.5,-138.29 35.5,-138.29 35.5,-70.29 35.5,-70.29 35.5,-64.29 41.5,-58.29 47.5,-58.29"/>
+<text xml:space="preserve" text-anchor="middle" x="215.48" y="-132.99" font-family="Helvetica,sans-Serif" font-size="14.00">orders pod</text>
+</g>
+<g id="clust2" class="cluster">
+<path fill="white" stroke="black" stroke-dasharray="5,2" d="M477.7,-24.29C477.7,-24.29 696.65,-24.29 696.65,-24.29 702.65,-24.29 708.65,-30.29 708.65,-36.29 708.65,-36.29 708.65,-90.29 708.65,-90.29 708.65,-96.29 702.65,-102.29 696.65,-102.29 696.65,-102.29 477.7,-102.29 477.7,-102.29 471.7,-102.29 465.7,-96.29 465.7,-90.29 465.7,-90.29 465.7,-36.29 465.7,-36.29 465.7,-30.29 471.7,-24.29 477.7,-24.29"/>
+<text xml:space="preserve" text-anchor="middle" x="587.17" y="-84.99" font-family="Helvetica,sans-Serif" font-size="14.00">menu pod</text>
+</g>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M122.85,-116.83C122.85,-116.83 55.5,-116.83 55.5,-116.83 49.5,-116.83 43.5,-110.83 43.5,-104.83 43.5,-104.83 43.5,-91.75 43.5,-91.75 43.5,-85.75 49.5,-79.75 55.5,-79.75 55.5,-79.75 122.85,-79.75 122.85,-79.75 128.85,-79.75 134.85,-85.75 134.85,-91.75 134.85,-91.75 134.85,-104.83 134.85,-104.83 134.85,-110.83 128.85,-116.83 122.85,-116.83"/>
+<text xml:space="preserve" text-anchor="middle" x="89.17" y="-99.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders app</text>
+<text xml:space="preserve" text-anchor="middle" x="89.17" y="-85.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">plain fetch()</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M375.45,-116.58C375.45,-116.58 271.35,-116.58 271.35,-116.58 265.35,-116.58 259.35,-110.58 259.35,-104.58 259.35,-104.58 259.35,-78 259.35,-78 259.35,-72 265.35,-66 271.35,-66 271.35,-66 375.45,-66 375.45,-66 381.45,-66 387.45,-72 387.45,-78 387.45,-78 387.45,-104.58 387.45,-104.58 387.45,-110.58 381.45,-116.58 375.45,-116.58"/>
+<text xml:space="preserve" text-anchor="middle" x="323.4" y="-99.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sidecar</text>
+<text xml:space="preserve" text-anchor="middle" x="323.4" y="-85.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">retries, timeouts,</text>
+<text xml:space="preserve" text-anchor="middle" x="323.4" y="-72.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">request ids, mTLS</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M135.23,-96.93C167.69,-95.95 212.2,-94.61 249.67,-93.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="249.61,-96.29 257.52,-93.25 249.44,-90.69 249.61,-96.29"/>
+<text xml:space="preserve" text-anchor="middle" x="218.85" y="-95.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> localhost</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M526.8,-69.29C526.8,-69.29 485.7,-69.29 485.7,-69.29 479.7,-69.29 473.7,-63.29 473.7,-57.29 473.7,-57.29 473.7,-45.29 473.7,-45.29 473.7,-39.29 479.7,-33.29 485.7,-33.29 485.7,-33.29 526.8,-33.29 526.8,-33.29 532.8,-33.29 538.8,-39.29 538.8,-45.29 538.8,-45.29 538.8,-57.29 538.8,-57.29 538.8,-63.29 532.8,-69.29 526.8,-69.29"/>
+<text xml:space="preserve" text-anchor="middle" x="506.25" y="-45.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sidecar</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M387.91,-77.24C413.11,-71.67 441.38,-65.42 463.86,-60.44"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="464.43,-63.19 471.63,-58.73 463.22,-57.72 464.43,-63.19"/>
+<text xml:space="preserve" text-anchor="middle" x="430.57" y="-73.29" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> encrypted</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M688.65,-69.29C688.65,-69.29 631.8,-69.29 631.8,-69.29 625.8,-69.29 619.8,-63.29 619.8,-57.29 619.8,-57.29 619.8,-45.29 619.8,-45.29 619.8,-39.29 625.8,-33.29 631.8,-33.29 631.8,-33.29 688.65,-33.29 688.65,-33.29 694.65,-33.29 700.65,-39.29 700.65,-45.29 700.65,-45.29 700.65,-57.29 700.65,-57.29 700.65,-63.29 694.65,-69.29 688.65,-69.29"/>
+<text xml:space="preserve" text-anchor="middle" x="660.23" y="-45.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu app</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M539.11,-51.29C559.61,-51.29 586.67,-51.29 609.92,-51.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="609.77,-54.09 617.77,-51.29 609.77,-48.49 609.77,-54.09"/>
+<text xml:space="preserve" text-anchor="middle" x="579.3" y="-52.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> localhost</text>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M166.35,-50.58C166.35,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 166.35,0 166.35,0 172.35,0 178.35,-6 178.35,-12 178.35,-12 178.35,-38.58 178.35,-38.58 178.35,-44.58 172.35,-50.58 166.35,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="89.17" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">control plane</text>
+<text xml:space="preserve" text-anchor="middle" x="89.17" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sends every sidecar</text>
+<text xml:space="preserve" text-anchor="middle" x="89.17" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">its settings and certificates</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M178.96,-50.52C202.37,-57.18 227.35,-64.28 249.79,-70.65"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="249,-73.34 257.46,-72.83 250.53,-67.95 249,-73.34"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M178.96,-30.85C267.04,-36.37 398.1,-44.58 464.11,-48.71"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="463.69,-51.49 471.85,-49.2 464.05,-45.9 463.69,-51.49"/>
+</g>
+</g>
+</svg>

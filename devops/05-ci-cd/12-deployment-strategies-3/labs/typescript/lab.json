@@ -1,0 +1,6 @@
+{
+  "lesson": "devops/05-ci-cd/12-deployment-strategies-3/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "canary.test.ts"]],
+  "embedded": ["canary.ts", "flags.ts"]
+}

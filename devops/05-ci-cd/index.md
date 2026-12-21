@@ -24,10 +24,13 @@ Continuous Integration and Continuous Delivery/Deployment: automatically buildin
 **Building real pipelines**
 
 8. [[devops/05-ci-cd/08-ci-pipelines|CI Pipelines]] — **[Intermediate]** — a complete build, worked through in Node/NestJS and Java/Spring Boot
-9. [[devops/05-ci-cd/09-cd-and-deployment|CD, Deployment Strategies and Releases]] — **[Intermediate → Advanced]** — deploy structure and rollback, recreate/rolling/blue-green/canary in depth, and automated releases
-10. [[devops/05-ci-cd/10-pipeline-security|Securing the Pipeline]] — **[Intermediate → Advanced]** — your CI system holds production credentials and runs third-party code. Least privilege, OIDC, dependency scanning, supply-chain hardening
-11. [[devops/05-ci-cd/11-real-world-pipelines|Real-World Pipelines, End to End]] — **[Advanced]** — two complete production pipelines, top to bottom
-12. [[devops/05-ci-cd/12-troubleshooting-workflows|Troubleshooting Workflows]] — **[Reference]** — debug logging, tmate SSH into a runner, the errors you'll actually hit
+9. [[devops/05-ci-cd/09-cd-and-deployment|CD, Deployment Strategies and Releases]] — **[Intermediate → Advanced]** — deploy structure and rollback, rollback, and automated releases
+10. [[devops/05-ci-cd/10-deployment-strategies-1/index|Deployment Strategies 1: Recreate and Rolling]]: a gap of about 50 failed requests while v2 boots, against none but v1 and v2 mixed for about 2 seconds
+11. [[devops/05-ci-cd/11-deployment-strategies-2/index|Deployment Strategies 2: Blue-Green]]: no failures and no mixing, back to v1 in under 100 ms, a broken green stopped before any customer, the database catch, and nginx on a VPS
+12. [[devops/05-ci-cd/12-deployment-strategies-3/index|Deployment Strategies 3: Canary and Feature Flags]]: exactly 100 of 1,000 requests to a 10% canary, a broken one costing 20 failures against 200, and a per-user flag at 10% and 50%
+13. [[devops/05-ci-cd/13-pipeline-security|Securing the Pipeline]] — **[Intermediate → Advanced]** — your CI system holds production credentials and runs third-party code. Least privilege, OIDC, dependency scanning, supply-chain hardening
+14. [[devops/05-ci-cd/14-real-world-pipelines|Real-World Pipelines, End to End]] — **[Advanced]** — two complete production pipelines, top to bottom
+15. [[devops/05-ci-cd/15-troubleshooting-workflows|Troubleshooting Workflows]] — **[Reference]** — debug logging, tmate SSH into a runner, the errors you'll actually hit
 
 ## Where this borders other domains
 

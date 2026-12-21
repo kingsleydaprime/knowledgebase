@@ -182,8 +182,93 @@ def aws():
       ea -> cache; eb -> cache; ea -> nat [style=dashed]; eb -> nat [style=dashed];''', rankdir='TB')
 
 
+# ---------------------------------------------------------------- Service Mesh 1 (lab 09)
+
+MESH_N, FAIL_EVERY = 100, 5          # 100 calls; the menu service fails every 5th request it receives
+TIMEOUT_MS, SLOW_MS = 500, 3000
+
+
+def mesh_run(n, retries, fail_every=FAIL_EVERY):
+    """Calls the app makes, through a sidecar retrying `retries` times: (failed, tries the menu saw)."""
+    seen = failed = 0
+    for _ in range(n):
+        for _ in range(retries + 1):
+            seen += 1
+            if seen % fail_every:
+                break
+        else:
+            failed += 1
+    return failed, seen
+
+
+NO_SIDECAR = mesh_run(MESH_N, 0)
+ONE_RETRY = mesh_run(MESH_N, 1)
+assert NO_SIDECAR == (20, 100)
+assert ONE_RETRY == (0, 124), ONE_RETRY      # every failure is retried once and the retry works
+RETRIED = ONE_RETRY[1] - MESH_N
+assert RETRIED == 24 and RETRIED / MESH_N == 0.24   # 24% more load on the menu service
+POST_FAILED = mesh_run(MESH_N, 0)[0]           # a POST is never retried, so the sidecar changes nothing
+assert POST_FAILED == 20
+SLOW_WITH_SIDECAR = TIMEOUT_MS * 2              # 1 try + 1 retry, each cut off at 500 ms
+assert SLOW_WITH_SIDECAR == 1000 < SLOW_MS
+
+
+def sidecar_pic():
+    graph('sidecar', 'A sidecar beside each service: the app calls localhost, the sidecar does the rest', f"""
+      subgraph cluster_o {{ label="orders pod"; fontname="Helvetica"; style="rounded,dashed";
+        oa [label="orders app\\nplain fetch()"]; os [label="sidecar\\nretries, timeouts,\\nrequest ids, mTLS", fillcolor="{FILL['cache']}"]; }}
+      subgraph cluster_m {{ label="menu pod"; fontname="Helvetica"; style="rounded,dashed";
+        ms [label="sidecar", fillcolor="{FILL['cache']}"]; ma [label="menu app"]; }}
+      cp [label="control plane\\nsends every sidecar\\nits settings and certificates", fillcolor="{FILL['lb']}"];
+      oa -> os [label=" localhost"]; os -> ms [label=" encrypted"]; ms -> ma [label=" localhost"];
+      cp -> os [style=dashed]; cp -> ms [style=dashed];""", rankdir='LR')
+
+
+def mesh_retries():
+    bars('mesh-retries', f'{MESH_N} GET calls to a menu service that fails every {FAIL_EVERY}th request',
+         ['failed, no sidecar', 'failed, sidecar retrying once', 'requests the menu saw, retrying'],
+         [NO_SIDECAR[0], max(ONE_RETRY[0], 0.001), ONE_RETRY[1]], '', colors=[RED, GREEN, ORANGE],
+         fmt='{:,.0f}')
+
+
+# ---------------------------------------------------------------- Service Mesh 2 (lab 10)
+
+SPLIT_V1, SPLIT_V2 = 90, 10
+LOAD_S, EVERY_S = 30, 0.05            # the load pod's run and its pause between calls
+MAX_CALLS = int(LOAD_S / EVERY_S)
+assert MAX_CALLS == 600               # at most; each wget adds its own time, so the test asks for > 300
+assert SPLIT_V2 / (SPLIT_V1 + SPLIT_V2) == 0.10
+FAIL_SHARE = 1 / FAIL_EVERY
+assert FAIL_SHARE == 0.20             # with no retries, every 5th answer from each pod is a 503
+# with 2 retries, a call fails only if all 3 tries land on a failing turn: at most 0.2^3 if turns were random
+assert FAIL_SHARE ** 3 < 0.02
+
+
+def linkerd():
+    graph('linkerd', 'Linkerd on the kind cluster: the control plane and a proxy in every Mama Put pod', f"""
+      subgraph cluster_l {{ label="namespace linkerd (control plane)"; fontname="Helvetica"; style="rounded,dashed";
+        id [label="identity\\nissues certificates", fillcolor="{FILL['lb']}"];
+        dst [label="destination\\nendpoints, retries, routes", fillcolor="{FILL['lb']}"]; }}
+      subgraph cluster_a {{ label="load pod"; fontname="Helvetica"; style="rounded,dashed";
+        la [label="wget loop"]; lp [label="linkerd-proxy", fillcolor="{FILL['cache']}"]; }}
+      subgraph cluster_b {{ label="mama-put-v1 pod (×2)"; fontname="Helvetica"; style="rounded,dashed";
+        bp [label="linkerd-proxy", fillcolor="{FILL['cache']}"]; ba [label="api"]; }}
+      la -> lp [label=" http://mama-put"]; lp -> bp [label=" mTLS"]; bp -> ba;
+      id -> lp [style=dashed]; id -> bp [style=dashed]; dst -> lp [style=dashed];""", rankdir='LR')
+
+
+def split():
+    graph('split', f'An HTTPRoute splits calls to mama-put {SPLIT_V1}/{SPLIT_V2} between v1 and v2', f"""
+      c [label="caller's sidecar", fillcolor="{FILL['cache']}"];
+      r [label="HTTPRoute mama-put-split\\nparent: Service mama-put", fillcolor="{FILL['lb']}"];
+      v1 [label="mama-put-v1\\n2 pods"]; v2 [label="mama-put-v2\\n1 pod", fillcolor="{FILL['ok']}"];
+      c -> r; r -> v1 [label=" weight {SPLIT_V1}"]; r -> v2 [label=" weight {SPLIT_V2}"];""", rankdir='LR')
+
+
 if __name__ == '__main__':
     size(); cache(); stop()
     k8s_objects(); rolling()
     plan(); replace()
     pipeline(); rename(); expand_contract(); aws()
+    sidecar_pic(); mesh_retries()
+    linkerd(); split()

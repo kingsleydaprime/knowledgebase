@@ -193,7 +193,7 @@ What makes a good CI/CD pipeline?
 
 **Detail worth adding:** Rolling replaces instances a few at a time (the default). Blue-green runs a full second copy and switches traffic at once, so rollback is instant but you pay double. Canary sends a small slice of traffic to the new version first and needs good metrics to judge it. Feature flags separate *deploying* code from *releasing* it, so you can ship it switched off and turn it on later, which is the most useful idea of the four.
 
-**Revise:** [[devops/05-ci-cd/index|CI/CD]], [[devops/11-delivery-and-advanced/index|Delivery and Advanced]].
+**Revise:** [[devops/05-ci-cd/index|CI/CD]], [[devops/05-ci-cd/10-deployment-strategies-1/index|Deployment Strategies 1–3]], [[devops/11-delivery-and-advanced/index|Delivery and Advanced]].
 
 </details>
 

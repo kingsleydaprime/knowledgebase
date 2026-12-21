@@ -133,7 +133,7 @@ A dependency kept up to date a little every week is easy. One left for two years
 ## Step 4: keeping the pipeline itself safe
 <!-- bite: 60ad3006-31ef-4cc8-9bdf-a47f5f1e083e -->
 
-The pipeline can deploy to production, so it's worth protecting like production ([[devops/05-ci-cd/10-pipeline-security|Pipeline Security]] goes deeper):
+The pipeline can deploy to production, so it's worth protecting like production ([[devops/05-ci-cd/13-pipeline-security|Pipeline Security]] goes deeper):
 
 1. **Least permissions per job**, as above: read-only by default, `packages: write` only where images are pushed.
 2. **Secrets only where needed**: the SSH key in the `production` environment, not in the whole repository.
@@ -255,7 +255,7 @@ Next, the servers themselves become files: Terraform for the network and nodes, 
 
 - [[backend/frameworks/fastapi/08-production/093-ci-and-deployment-2|Previous: CI and Deployment 2]]
 - [[backend/frameworks/fastapi/03-designing-the-api-properly/020-versioning-1|Versioning 1]] — add, don't change, at the schema level too
-- [[devops/05-ci-cd/10-pipeline-security|Pipeline Security]] — protecting the thing that can deploy
+- [[devops/05-ci-cd/13-pipeline-security|Pipeline Security]] — protecting the thing that can deploy
 
 ## About this lesson
 <!-- bite: 66ffdde3-b0e0-4ff9-bbf1-2295be0861c8 -->

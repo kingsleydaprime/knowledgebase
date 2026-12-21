@@ -1,0 +1,40 @@
+<svg role="img" width="549pt" height="135pt"
+ viewBox="0.00 0.00 549.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>An HTTPRoute splits calls to mama-put 90/10 between v1 and v2</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 530.8,-117.08 530.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M98.1,-67.54C98.1,-67.54 12,-67.54 12,-67.54 6,-67.54 0,-61.54 0,-55.54 0,-55.54 0,-43.54 0,-43.54 0,-37.54 6,-31.54 12,-31.54 12,-31.54 98.1,-31.54 98.1,-31.54 104.1,-31.54 110.1,-37.54 110.1,-43.54 110.1,-43.54 110.1,-55.54 110.1,-55.54 110.1,-61.54 104.1,-67.54 98.1,-67.54"/>
+<text xml:space="preserve" text-anchor="middle" x="55.05" y="-43.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">caller&#39;s sidecar</text>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M316.45,-68.08C316.45,-68.08 159.1,-68.08 159.1,-68.08 153.1,-68.08 147.1,-62.08 147.1,-56.08 147.1,-56.08 147.1,-43 147.1,-43 147.1,-37 153.1,-31 159.1,-31 159.1,-31 316.45,-31 316.45,-31 322.45,-31 328.45,-37 328.45,-43 328.45,-43 328.45,-56.08 328.45,-56.08 328.45,-62.08 322.45,-68.08 316.45,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="237.77" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">HTTPRoute mama&#45;put&#45;split</text>
+<text xml:space="preserve" text-anchor="middle" x="237.77" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">parent: Service mama&#45;put</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M110.27,-49.54C118.93,-49.54 128.11,-49.54 137.43,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="137.26,-52.34 145.26,-49.54 137.26,-46.74 137.26,-52.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M500.8,-99.08C500.8,-99.08 425.2,-99.08 425.2,-99.08 419.2,-99.08 413.2,-93.08 413.2,-87.08 413.2,-87.08 413.2,-74 413.2,-74 413.2,-68 419.2,-62 425.2,-62 425.2,-62 500.8,-62 500.8,-62 506.8,-62 512.8,-68 512.8,-74 512.8,-74 512.8,-87.08 512.8,-87.08 512.8,-93.08 506.8,-99.08 500.8,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="463" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama&#45;put&#45;v1</text>
+<text xml:space="preserve" text-anchor="middle" x="463" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 pods</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M328.93,-62.06C354.02,-65.55 380.63,-69.24 403.4,-72.4"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="402.77,-75.14 411.08,-73.47 403.54,-69.59 402.77,-75.14"/>
+<text xml:space="preserve" text-anchor="middle" x="370.82" y="-71.31" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> weight 90</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M500.8,-37.08C500.8,-37.08 425.2,-37.08 425.2,-37.08 419.2,-37.08 413.2,-31.08 413.2,-25.08 413.2,-25.08 413.2,-12 413.2,-12 413.2,-6 419.2,0 425.2,0 425.2,0 500.8,0 500.8,0 506.8,0 512.8,-6 512.8,-12 512.8,-12 512.8,-25.08 512.8,-25.08 512.8,-31.08 506.8,-37.08 500.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="463" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama&#45;put&#45;v2</text>
+<text xml:space="preserve" text-anchor="middle" x="463" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 pod</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M328.93,-37.02C354.02,-33.53 380.63,-29.84 403.4,-26.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="403.54,-29.49 411.08,-25.61 402.77,-23.94 403.54,-29.49"/>
+<text xml:space="preserve" text-anchor="middle" x="370.82" y="-34.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> weight 10</text>
+</g>
+</g>
+</svg>

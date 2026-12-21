@@ -55,7 +55,7 @@ Think of renting a kitchen that already contains the stove, the knives, the frid
 
 In Node you reach for a package. In Go you reach for the standard library first, and usually stop there. `net/http` is a production-grade HTTP server — not a toy you replace with Express. `encoding/json` is the JSON library. `database/sql` is the database layer.
 
-The consequence is a dependency graph you can read. A typical Go service carries a short list of direct dependencies where the Node equivalent carries hundreds, which changes the [[devops/05-ci-cd/10-pipeline-security|supply-chain]] and upgrade story completely.
+The consequence is a dependency graph you can read. A typical Go service carries a short list of direct dependencies where the Node equivalent carries hundreds, which changes the [[devops/05-ci-cd/13-pipeline-security|supply-chain]] and upgrade story completely.
 
 The trade is that the stdlib is *deliberately* minimal, so some things you'd expect are missing and you write them yourself.
 

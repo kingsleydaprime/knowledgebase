@@ -1914,7 +1914,7 @@ Update your deploy step in `.github/workflows/deploy.yml`:
 
 ### 22.4 True Blue-Green Deployment
 
-For larger applications, blue-green deployment maintains two complete environments (blue = live, green = staging) and flips traffic between them with zero interruption.
+For larger applications, blue-green deployment maintains two complete environments (blue = live, green = staging) and flips traffic between them with zero interruption. [[devops/05-ci-cd/11-deployment-strategies-2/index|Deployment Strategies 2: Blue-Green]] teaches it step by step, with a lab and the nginx switch script.
 
 ```bash
 # blue and green are separate compose profiles or stacks

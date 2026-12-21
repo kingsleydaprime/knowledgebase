@@ -87,7 +87,7 @@ go mod graph                         # the full dependency graph
 
 `go mod tidy` before every commit. It's the `npm prune` you never remember to run, and it's fast enough to be a pre-commit hook.
 
-**`go.sum` is a checksum file, not a lockfile.** Versions are pinned in `go.mod`; `go.sum` records cryptographic hashes so a dependency can't be swapped underneath you. Commit both. Verification runs against the public checksum database by default, which is a meaningfully stronger [[devops/05-ci-cd/10-pipeline-security|supply-chain]] story than npm's.
+**`go.sum` is a checksum file, not a lockfile.** Versions are pinned in `go.mod`; `go.sum` records cryptographic hashes so a dependency can't be swapped underneath you. Commit both. Verification runs against the public checksum database by default, which is a meaningfully stronger [[devops/05-ci-cd/13-pipeline-security|supply-chain]] story than npm's.
 
 ## Modules: the menu module, inspected
 <!-- bite: 6e6c69c9-84dc-4002-9d38-8d581c8c0450 -->
@@ -704,7 +704,7 @@ The menu programme now has an identity a stranger can build against: a declared 
 
 - [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index|Organising by Layer vs by Feature]] — the argument, in general
 - [[git/16-tags-and-versioning-2|Tags and Versioning 2]] — SemVer, which Go enforces structurally
-- [[devops/05-ci-cd/10-pipeline-security|Securing the Pipeline]] — the checksum database in context
+- [[devops/05-ci-cd/13-pipeline-security|Securing the Pipeline]] — the checksum database in context
 - [[languages/01-java/03-tooling/01-build-tools|Java: Build Tools]] — Maven/Gradle, for contrast
 - [[languages/02-go/index|Go course map]]
 

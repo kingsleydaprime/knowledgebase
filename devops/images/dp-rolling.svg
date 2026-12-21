@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img">
+<title>Rolling: one instance at a time, no failures, but v1 and v2 answer side by side for 2 s</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="140.0" y="44.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">new one booting</text>
+<rect x="150.0" y="28.0" width="165.7" height="26.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="232.9" y="46.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">#1 boots</text>
+<rect x="315.7" y="28.0" width="165.7" height="26.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="398.6" y="46.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">#2 boots</text>
+<rect x="481.4" y="28.0" width="165.7" height="26.0" fill="#fef3c7" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="564.3" y="46.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">#3 boots</text>
+<text x="140.0" y="90.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">instance 1</text>
+<rect x="150.0" y="74.0" width="165.7" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="232.9" y="92.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v1</text>
+<rect x="315.7" y="74.0" width="414.3" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="522.9" y="92.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v2</text>
+<text x="140.0" y="136.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">instance 2</text>
+<rect x="150.0" y="120.0" width="331.4" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="315.7" y="138.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v1</text>
+<rect x="481.4" y="120.0" width="248.6" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="605.7" y="138.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v2</text>
+<text x="140.0" y="182.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">instance 3</text>
+<rect x="150.0" y="166.0" width="497.1" height="26.0" fill="#dbeafe" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="398.6" y="184.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v1</text>
+<rect x="647.1" y="166.0" width="82.9" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="688.6" y="184.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v2</text>
+<text x="140.0" y="228.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">customers</text>
+<rect x="150.0" y="212.0" width="165.7" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="232.9" y="230.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">all v1</text>
+<rect x="315.7" y="212.0" width="331.4" height="26.0" fill="#fde68a" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="481.4" y="230.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v1 and v2 mixed</text>
+<rect x="647.1" y="212.0" width="82.9" height="26.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.6" fill-opacity="1"/>
+<text x="688.6" y="230.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">v2</text>
+<line x1="150.0" y1="254.0" x2="150.0" y2="260.0" stroke="#4b5563" stroke-width="1.5"/>
+<text x="150.0" y="274.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 s</text>
+<line x1="315.7" y1="254.0" x2="315.7" y2="260.0" stroke="#4b5563" stroke-width="1.5"/>
+<text x="315.7" y="274.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 s</text>
+<line x1="481.4" y1="254.0" x2="481.4" y2="260.0" stroke="#4b5563" stroke-width="1.5"/>
+<text x="481.4" y="274.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 s</text>
+<line x1="647.1" y1="254.0" x2="647.1" y2="260.0" stroke="#4b5563" stroke-width="1.5"/>
+<text x="647.1" y="274.0" font-size="11" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3 s</text>
+</svg>

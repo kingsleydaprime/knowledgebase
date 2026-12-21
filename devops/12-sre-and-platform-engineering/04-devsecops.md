@@ -104,7 +104,7 @@ Which is the same structural move as [[devops/12-sre-and-platform-engineering/03
 ## Related
 <!-- bite: 5cb8bd0b-20d2-4f2e-8a12-410136ab05f7 -->
 - [[cybersecurity/index|cybersecurity]] — the domain this borrows from, in depth
-- [[devops/05-ci-cd/10-pipeline-security|pipeline security]] — securing the pipeline itself
+- [[devops/05-ci-cd/13-pipeline-security|pipeline security]] — securing the pipeline itself
 - [[devops/06-secret-management/index|secret management]] — the tooling for the secrets section
 - [[cybersecurity/09-cloud-security/01-the-shared-responsibility-model|cloud security]] — posture and misconfiguration
 - [[cybersecurity/07-security-operations/04-incident-response|incident response]] — what happens when it gets through anyway

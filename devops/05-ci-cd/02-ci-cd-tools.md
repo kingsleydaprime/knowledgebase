@@ -4,7 +4,7 @@ id: ca0f1eff-fc32-4325-8b57-2b44c713563e
 
 # CI/CD Tools
 
-**Partly grounded** — the GitHub Actions walkthrough dissects this vault's *actual* deploy pipeline (`.github/workflows/deploy.yml`). The other tools are `[reference]`. Notes [[devops/05-ci-cd/03-github-actions-fundamentals|03]]–[[devops/05-ci-cd/12-troubleshooting-workflows|12]] take Actions apart properly; this one is the orientation.
+**Partly grounded** — the GitHub Actions walkthrough dissects this vault's *actual* deploy pipeline (`.github/workflows/deploy.yml`). The other tools are `[reference]`. Notes [[devops/05-ci-cd/03-github-actions-fundamentals|03]]–[[devops/05-ci-cd/15-troubleshooting-workflows|12]] take Actions apart properly; this one is the orientation.
 
 ## GitHub Actions — dissected from a real pipeline
 <!-- bite: 33d4db8e-adf8-4731-b45d-47db1742da28 -->

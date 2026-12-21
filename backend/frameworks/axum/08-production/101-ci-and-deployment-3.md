@@ -119,7 +119,7 @@ A dependency kept up to date a little every week is easy. One left for two years
 ## Step 4: keeping the pipeline itself safe
 <!-- bite: c6ec8da4-bda8-4762-9c02-86dd41a28c63 -->
 
-The pipeline can deploy to production, so it's worth protecting like production ([[devops/05-ci-cd/10-pipeline-security|Pipeline Security]] goes deeper):
+The pipeline can deploy to production, so it's worth protecting like production ([[devops/05-ci-cd/13-pipeline-security|Pipeline Security]] goes deeper):
 
 1. **Least permissions per job**, as in CI and Deployment 1: read-only by default, `packages: write` only where images are pushed.
 2. **Secrets only where needed**: the SSH key in the `production` environment, not in the whole repository.
@@ -245,7 +245,7 @@ One limit is left, and CI and Deployment 2 named it: everything runs on one serv
 <!-- bite: d9661c35-53bb-4efe-acee-2ff74897924f -->
 
 - [[backend/frameworks/axum/index|Axum]]: all the lessons of this subject
-- [[devops/05-ci-cd/10-pipeline-security|Pipeline Security]]: keeping a pipeline safe, in more depth
+- [[devops/05-ci-cd/13-pipeline-security|Pipeline Security]]: keeping a pipeline safe, in more depth
 - [[backend/frameworks/axum/08-production/100-ci-and-deployment-2|Previous: CI and Deployment 2]]
 
 ## About this lesson

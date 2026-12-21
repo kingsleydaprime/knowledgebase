@@ -4,7 +4,7 @@ id: f1311fa3-df8a-42c1-9a5f-1482307e0672
 
 # CD, Deployment Strategies and Releases
 
-Deployment is putting a new version of an app live so real users get it. CD is doing that automatically once the code has passed its checks. This lesson covers how a deploy pipeline is set up, how to roll back a bad release, and the main ways to switch users over to the new version safely.
+Deployment is putting a new version of an app live so real users get it. CD is doing that automatically once the code has passed its checks. This lesson covers how a deploy pipeline is set up, how to roll back a bad release, and how to cut a release; the ways to switch users over to the new version safely each have their own lesson after it.
 
 ## CD Pipeline — Deployment
 <!-- bite: 833d0941-8bfe-42d8-a06a-161d5cd521d6 -->
@@ -157,169 +157,11 @@ jobs:
 ## Deployment Strategies
 <!-- bite: 79b05f63-afa8-45a9-bcef-c58895d937ae -->
 
-### Recreate (Simple)
+A deployment strategy is the order in which you stop the old version and start the new one. Each one has its own lessons, with a lab that measures it under traffic:
 
-Stop the old version, start the new one. Causes downtime. Only acceptable for non-production or low-traffic services.
-
-```yaml
-script: |
-  cd ~/app
-  docker compose down
-  docker compose pull
-  docker compose up -d
-```
-
-**Use when:** Development/staging environments, internal tools, services where brief downtime is acceptable.
-
-### Rolling Deployment
-
-Replace instances one at a time. The load balancer routes traffic only to healthy instances. No downtime as long as you have multiple instances.
-
-```bash
-#!/bin/bash
-# rolling-deploy.sh
-
-set -e
-SERVICE=$1
-IMAGE=$2
-
-echo "Starting rolling deployment of $SERVICE → $IMAGE"
-
-# Scale up with new version alongside old
-docker compose pull $SERVICE
-docker compose up -d --no-deps --scale $SERVICE=2 --no-recreate $SERVICE
-
-# Wait for new container to be healthy
-sleep 15
-
-# Scale back to desired replicas (removes old container)
-docker compose up -d --no-deps --scale $SERVICE=1 --no-recreate $SERVICE
-
-echo "Rolling deployment complete"
-```
-
-```yaml
-# In GitHub Actions
-- name: Rolling deploy
-  uses: appleboy/ssh-action@v1
-  with:
-    host: ${{ secrets.VPS_HOST }}
-    username: ${{ secrets.VPS_USER }}
-    key: ${{ secrets.VPS_SSH_KEY }}
-    script: |
-      cd ~/app
-      docker compose pull app
-      # Start second instance alongside first
-      docker compose up -d --no-deps --scale app=2 --no-recreate app
-      # Wait for health check
-      sleep 20
-      # Remove the old one
-      docker compose up -d --no-deps --scale app=1 --no-recreate app
-      docker image prune -f
-```
-
-**Use when:** Single server with Traefik/Nginx, services that can run two versions simultaneously.
-
-### Blue-Green Deployment
-
-Maintain two complete environments (blue = current, green = new). Switch traffic between them instantly. Instant rollback by switching back.
-
-```yaml
-# .github/workflows/blue-green.yml
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Blue-green deploy
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            set -e
-            cd ~/app
-
-            # Determine current and next color
-            CURRENT=$(cat .active_color 2>/dev/null || echo "blue")
-            NEXT=$([ "$CURRENT" = "blue" ] && echo "green" || echo "blue")
-
-            echo "Current: $CURRENT → Deploying to: $NEXT"
-
-            # Deploy to inactive environment
-            IMAGE_TAG=${{ github.sha }} docker compose -f compose.$NEXT.yml up -d
-
-            # Health check the new environment
-            sleep 20
-            STATUS=$(curl -sf http://localhost:808$([ "$NEXT" = "green" ] && echo 1 || echo 0)/health || echo "fail")
-            if [ "$STATUS" != "ok" ]; then
-              echo "Health check failed — aborting"
-              docker compose -f compose.$NEXT.yml down
-              exit 1
-            fi
-
-            # Switch traffic (update Traefik label or nginx upstream)
-            echo "$NEXT" > .active_color
-
-            # Shut down old environment after grace period
-            sleep 10
-            docker compose -f compose.$CURRENT.yml down
-
-            echo "Switched traffic to $NEXT"
-```
-
-**Use when:** You need instant rollback, or running both versions simultaneously for testing is valuable.
-
-### Canary Deployment
-
-Route a small percentage of traffic to the new version, monitor metrics, gradually increase.
-
-```yaml
-# Canary using Kubernetes + Argo Rollouts (see DevOps reference)
-# For a VPS setup, approximate with weighted Traefik or Nginx upstream:
-
-- name: Canary deploy (10% traffic)
-  uses: appleboy/ssh-action@v1
-  with:
-    script: |
-      cd ~/app
-      # Start canary alongside stable
-      docker compose up -d --no-deps --scale app-canary=1 app-canary
-      # Update Traefik to weight: 90% stable, 10% canary
-      # Monitor for 10 minutes, then promote or rollback
-      sleep 600
-      # Check error rate (example with simple log counting)
-      ERRORS=$(docker logs app-canary --since 10m 2>&1 | grep ERROR | wc -l)
-      TOTAL=$(docker logs app-canary --since 10m 2>&1 | wc -l)
-      if [ $ERRORS -gt 10 ]; then
-        echo "Too many errors in canary — rolling back"
-        docker compose stop app-canary
-        exit 1
-      fi
-      # Promote: make canary the new stable
-      docker compose up -d --no-deps app
-      docker compose stop app-canary
-```
-
-**Use when:** High-traffic production systems where you want to validate before full rollout.
-
-### Choosing a Strategy
-
-```text
-Low traffic, internal tool, brief downtime OK?
-  → Recreate
-
-Single server, Docker + Traefik, need zero downtime?
-  → Rolling
-
-Multi-server with load balancer, need instant rollback?
-  → Blue-Green
-
-High traffic, want gradual confidence before full rollout?
-  → Canary
-```
+1. [[devops/05-ci-cd/10-deployment-strategies-1/index|Deployment Strategies 1: Recreate and Rolling]]: stop then start (a gap while it boots), or one instance at a time (no gap, but versions mixed).
+2. [[devops/05-ci-cd/11-deployment-strategies-2/index|Deployment Strategies 2: Blue-Green]]: two full copies and one flip, back in one step; and the database catch.
+3. [[devops/05-ci-cd/12-deployment-strategies-3/index|Deployment Strategies 3: Canary and Feature Flags]]: a small share first, taken out by its error rate; and features turned on per user.
 
 ---
 

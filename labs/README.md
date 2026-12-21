@@ -113,6 +113,11 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[backend/13-cloud-and-infrastructure/05-infrastructure-as-code/index\|Infrastructure as Code]] | `python3 labs/run.py infrastructure-as-code/typescript` | Terraform (not installed); podman socket (`systemctl --user start podman.socket`) |
 | [[backend/13-cloud-and-infrastructure/06-ci-cd-1/index\|CI/CD 1]] | `python3 labs/run.py ci-cd-1/typescript` | a local PostgreSQL |
 | [[backend/13-cloud-and-infrastructure/07-ci-cd-2/index\|CI/CD 2]] | `python3 labs/run.py ci-cd-2/typescript` | a local PostgreSQL |
+| [[backend/13-cloud-and-infrastructure/09-service-mesh-1/index\|Service Mesh 1]] | `python3 labs/run.py service-mesh-1/typescript` | nothing |
+| [[backend/13-cloud-and-infrastructure/10-service-mesh-2/index\|Service Mesh 2]] | `python3 labs/run.py service-mesh-2/typescript` | kind, kubectl and the linkerd command (not installed); network for the Gateway API CRDs and Linkerd's images |
+| [[devops/05-ci-cd/10-deployment-strategies-1/index\|Deployment Strategies 1]] | `python3 labs/run.py deployment-strategies-1/typescript` | nothing |
+| [[devops/05-ci-cd/11-deployment-strategies-2/index\|Deployment Strategies 2]] | `python3 labs/run.py deployment-strategies-2/typescript` | nothing |
+| [[devops/05-ci-cd/12-deployment-strategies-3/index\|Deployment Strategies 3]] | `python3 labs/run.py deployment-strategies-3/typescript` | nothing |
 | [[backend/14-production-engineering/01-observability-1/index\|Observability 1]] | `python3 labs/run.py observability-1/typescript` | nothing |
 | [[backend/14-production-engineering/02-observability-2/index\|Observability 2]] | `python3 labs/run.py observability-2/typescript` | nothing |
 | [[backend/14-production-engineering/03-distributed-tracing/index\|Distributed Tracing]] | `python3 labs/run.py distributed-tracing/typescript` | nothing |

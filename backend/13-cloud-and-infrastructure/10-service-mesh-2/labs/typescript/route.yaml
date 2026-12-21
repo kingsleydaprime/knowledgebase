@@ -1,0 +1,12 @@
+# Calls to http://mama-put, split by weight: 10% to v2. The callers' sidecars do the splitting.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: mama-put-split
+spec:
+  parentRefs:
+    - { name: mama-put, kind: Service, group: core, port: 80 }
+  rules:
+    - backendRefs:
+        - { name: mama-put-v1, port: 80, weight: 90 }
+        - { name: mama-put-v2, port: 80, weight: 10 }
