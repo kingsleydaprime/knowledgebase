@@ -27,7 +27,7 @@ By the end of this lesson you can:
 ## What PostgreSQL is
 <!-- bite: 36483c2c-e656-423d-8caf-a7f794798abb -->
 
-This subject is the PostgreSQL side of the databases subject: what this engine does with tables, queries, indexes, safe writing and running something in production.
+The databases subject showed how any database works underneath. But if an application can keep its core records in only one engine, which should it be?
 
 PostgreSQL exists to be the dependable relational home for an application's core records. In this vault every engine subject builds the same project, the data layer for Mama Put, a food-ordering business with a menu, customers, orders, payments and evening reports, so PostgreSQL's job here is to hold those connected records and answer questions across them.
 

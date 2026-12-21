@@ -27,7 +27,7 @@ By the end of this lesson you can:
 ## What MongoDB is
 <!-- bite: a89e2384-eb8e-44ba-a9d4-2dbfab1c0bee -->
 
-This subject is the MongoDB side of the databases subject: what this engine does with documents, queries, indexes, safe writing and running something in production.
+The databases subject showed how any database works underneath. But what if your records don't fit neatly into rows and columns?
 
 MongoDB exists for records that sit naturally as one self-contained document, read and written as a unit. In this vault every engine subject builds the same project, the data layer for Mama Put, a food-ordering business with a menu, customers, orders, payments and evening reports, so MongoDB's job here is to hold that business as documents whose names, prices and totals match the relational subject's seed throughout.
 

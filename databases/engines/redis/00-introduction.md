@@ -27,7 +27,7 @@ By the end of this lesson you can:
 ## What Redis is
 <!-- bite: efa97c52-43c5-43b6-8c4f-0ce50ecc828c -->
 
-This subject is the Redis side of the databases subject: what this fast helper does beside a main database, and how it is modelled, queried, kept safe and run.
+The databases subject showed how any database works underneath. But what if the main database is too slow for the few questions asked thousands of times a second?
 
 Redis exists to answer a small number of questions extremely fast, from memory, beside the database that keeps the lasting records. In this vault every engine subject builds the same project, the data layer for Mama Put, a food-ordering business with a menu, customers, orders, payments and evening reports, so Redis's job here is the fast lane only: the menu cache, sessions, rate-limit counters, the dish leaderboard and the order-events stream, with the order book staying in PostgreSQL throughout.
 

@@ -4,19 +4,17 @@ id: e9440ad6-4e61-4741-bb83-650ecf2d9f83
 
 # Durability and Recovery 3: Backups and Point-in-Time Recovery
 
-Durability and Recovery 2 made commits durable on one machine. What saves you when the data is lost by mistake, or the whole machine goes?
+**Point-in-time recovery (PITR) is restoring a database to any chosen moment by replaying archived write-ahead log on top of a base backup.**
 
 ## Before you start
 <!-- bite: 90d01288-db16-42c4-af97-2034f5caa79c -->
 
 You should have read [[databases/30-durability-and-recovery-2|30 — Durability and Recovery 2: fsync and Synchronous Commit]], which covered how `fsync` can lie, group commit, and what turning synchronous commit off really trades. This lesson carries straight on from it.
 
-## Backups and PITR
+## What point-in-time recovery is
 <!-- bite: f9e43a55-4cb8-4c9c-941e-e3f9515933e6 -->
 
-**The WAL enables more than crash recovery.**
-
-**Physical backup + WAL archiving = point-in-time recovery.** Take a base backup, archive every WAL segment, and you can restore to **any moment** — including "one second before someone ran `DELETE` without a `WHERE`".
+Durability and Recovery 2 made commits durable on one machine. But what saves you when the data is lost by mistake, or the whole machine goes? The WAL does more than crash recovery: take a base backup, archive every WAL segment, and you can restore to **any moment** — including "one second before someone ran `DELETE` without a `WHERE`".
 
 **Postgres:** `pg_basebackup` plus `archive_command`, or **pgBackRest / WAL-G**, which handle compression, parallelism, retention and verification. **Use one of those rather than hand-rolling.**
 

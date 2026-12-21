@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What the relational model is
 <!-- bite: f6ef3e8c-09c6-42ab-8b09-915a5c1c533f -->
 
-The relational model came from Edgar Codd in 1970 and almost every database you use today is built on it. Your bank, your school's records and most apps on your phone keep their data in tables like this.
+Lessons 03 to 05 wrote SQL against tables without asking where the tables came from. So why tables at all? The relational model came from Edgar Codd in 1970 and almost every database you use today is built on it. Your bank, your school's records and most apps on your phone keep their data in tables like this.
 
 ![The customers table as a relation: six rows (tuples) named Ada, Bola, Chidi, Dara, Efe and Femi across three columns (attributes) id, name and city, with the three Lagos rows highlighted.](images/db-02-relation-table.svg)
 

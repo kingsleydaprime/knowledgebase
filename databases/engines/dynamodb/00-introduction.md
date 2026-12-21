@@ -27,7 +27,7 @@ By the end of this lesson you can:
 ## What DynamoDB is
 <!-- bite: f936257d-f574-44b0-a369-135005da6341 -->
 
-This subject is the DynamoDB side of the databases subject.
+The databases subject showed how any database works underneath. But what if you never want to run a database server at all, only call one over an API?
 
 DynamoDB exists as a managed key-value and document database, reached over an API rather than a SQL connection. In this vault every engine subject builds the same project, the data layer for Mama Put, so DynamoDB's job here is that business held as items in one designed table, rehearsed against its laptop stand-in.
 

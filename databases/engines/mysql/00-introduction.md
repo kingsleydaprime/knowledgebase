@@ -27,7 +27,7 @@ By the end of this lesson you can:
 ## What MySQL is
 <!-- bite: f843a9fa-1461-414e-8e65-8f5f0e2903cc -->
 
-This subject is the MySQL side of the databases subject: what this engine does with tables, queries, indexes, safe writing and running something in production.
+The databases subject showed how any database works underneath. But which relational engine sits behind so much of the web, and what does it do its own way?
 
 MySQL exists to be a widely used relational home for application records, the kind of database behind a great deal of the web. In this vault every engine subject builds the same project, the data layer for Mama Put, a food-ordering business with a menu, customers, orders, payments and evening reports, so MySQL's job here is to hold those connected records in its own form.
 

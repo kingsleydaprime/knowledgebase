@@ -26,7 +26,7 @@ By the end of this lesson you can:
 ## What Elasticsearch is
 <!-- bite: c58df166-1776-42a7-a3e9-8120f5b2c47c -->
 
-This subject is the Elasticsearch side of the databases subject: what this search engine does beside a main database, and how its copies are modelled, queried, kept in step and run.
+The databases subject showed how any database works underneath. But what if the question is "which dishes match *spicy rice*", ranked by how well they match?
 
 Elasticsearch exists to answer text questions by relevance ranking rather than by scanning rows one by one. In this vault every engine subject builds the same project, the data layer for Mama Put, a food-ordering business with a menu, customers, orders, payments and evening reports, so Elasticsearch's job here is the searchable copy: a dish index first, then customer search, with everything held here a rebuildable copy of a PostgreSQL row.
 

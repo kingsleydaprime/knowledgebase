@@ -27,7 +27,7 @@ By the end of this lesson you can:
 ## What Neo4j is
 <!-- bite: aab3a3d1-9bef-4906-967b-6a774cda7051 -->
 
-This subject is the Neo4j side of the databases subject: what this engine does when the connections between things are the main event.
+The databases subject showed how any database works underneath. But what if the connections between things matter more than the things themselves?
 
 Neo4j exists for questions that are really about paths and connections: who is linked to whom, through what, and how far apart two things are. In this vault every engine subject builds the same project, the data layer for Mama Put, a food-ordering business with a menu, customers, orders, payments and evening reports, so Neo4j's job here is that business as a graph of nodes joined by relationships.
 

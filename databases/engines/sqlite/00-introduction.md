@@ -27,7 +27,7 @@ By the end of this lesson you can:
 ## What SQLite is
 <!-- bite: 24c2e35a-8376-405b-9bfe-10937d72ec67 -->
 
-This subject is the SQLite side of the databases subject: what this engine does with tables, queries, indexes, safe writing and running something in production.
+The databases subject showed how any database works underneath. But what if the whole database had to live inside the app itself?
 
 SQLite exists for the many places where an application needs a real database but cannot justify a separate server. In this vault every engine subject builds the same project, the data layer for Mama Put, a food-ordering business with a menu, customers, orders, payments and evening reports, so SQLite's job here is to hold those connected records in a single file inside the app's own world.
 

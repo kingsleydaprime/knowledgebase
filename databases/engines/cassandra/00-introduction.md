@@ -27,7 +27,7 @@ By the end of this lesson you can:
 ## What Cassandra is
 <!-- bite: 67cdec94-f4db-4a5d-9ec4-21ccae0cb4ee -->
 
-This subject is the Cassandra side of the databases subject: what this engine does with tables designed around queries, safe writing across machines, and running something in production.
+The databases subject showed how any database works underneath. But what if writes pour in faster than any single leader machine can take them?
 
 Cassandra exists for workloads where writes arrive in huge volume and must be spread across many machines, with no single leader to become a bottleneck. In this vault every engine subject builds the same project, the data layer for Mama Put, a food-ordering business with a menu, customers, orders, payments and evening reports, so Cassandra's job here is to hold that business in tables designed backwards from the questions they must answer.
 

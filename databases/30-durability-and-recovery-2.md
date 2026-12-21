@@ -4,17 +4,17 @@ id: 363d0980-615f-4e6a-bcb8-cec9d514e349
 
 # Durability and Recovery 2: fsync and Synchronous Commit
 
-Durability and Recovery 1 made a database recover from its log. But the log is only safe once it reaches the disk, so what happens when the disk lies?
+**fsync() is the system call that tells the operating system to push a file's written data all the way to durable storage before it returns.**
 
 ## Before you start
 <!-- bite: a813286e-8b52-4487-9d7b-9e26649b1b0a -->
 
 You should have read [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]], which covered the problem of a crash mid-write, write-ahead logging, ARIES recovery and checkpoints. This lesson carries straight on from it.
 
-## fsync, and the ways it lies
+## What fsync is
 <!-- bite: 1d389e02-f43f-4b4b-b8e3-5641ae1412b8 -->
 
-**`fsync()` is the system call that makes durability real** — and there are more layers of caching between your write and the platter than people expect.
+Durability and Recovery 1 made a database recover from its log. But the log is only safe once it reaches the disk, so what happens when the disk lies? Then `fsync()` returning means nothing, and there are more layers of caching between your write and the platter than people expect.
 
 ![A vertical stack of four layers a write passes through: the application write call, the OS page cache which loses data on power failure, the disk write cache which also loses data unless flushed, and persistent media which is actually durable.](images/db-10-fsync-layers.svg)
 
