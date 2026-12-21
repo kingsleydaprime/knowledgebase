@@ -10,8 +10,8 @@ Question bank from [[languages/14-typescript/index|the TypeScript course]], weig
 Format: the question, what a **strong answer covers**, and the **detail worth adding** that separates memorised from understood. Every code block in both files was compiled with tsc 5.9.3 under Node v26.13.1 while this bank was built, mostly `--strict --target es2022 --module esnext --moduleResolution bundler --noEmit`; error codes quoted are that run's, trimmed. Run the same blocks where you work and expect your compiler to keep the verdicts while possibly rewording the messages.
 
 ## Files
-1. [[languages/14-typescript/interview/01-types-and-narrowing|Types and Narrowing]] — the screening round: structural against nominal live, width against the fresh-literal excess check, the `any`/`unknown`/`never` decision procedure, narrowing that lies (`typeof null`, `in` on optionals, predicates and assertion functions believed absolutely), discriminated unions against enums decided aloud, `satisfies` against `as` against annotation, and the tuple push-through
-2. [[languages/14-typescript/interview/02-generics-and-advanced|Generics and Advanced]] — the deep round: inference traced per call site including the empty call, constraint failures, conditional and `infer` mechanics, mapped and utility types on a real shape with their shallowness, variance and bivariance honesty, a declaration file typed from behaviour, the two beyond-strict flags run on and off, and emit erasure
+1. [[languages/14-typescript/interview/01-types-and-narrowing|01 — Types and Narrowing]] — the screening round: structural against nominal live, width against the fresh-literal excess check, the `any`/`unknown`/`never` decision procedure, narrowing that lies (`typeof null`, `in` on optionals, predicates and assertion functions believed absolutely), discriminated unions against enums decided aloud, `satisfies` against `as` against annotation, and the tuple push-through
+2. [[languages/14-typescript/interview/02-generics-and-advanced|02 — Generics and Advanced]] — the deep round: inference traced per call site including the empty call, constraint failures, conditional and `infer` mechanics, mapped and utility types on a real shape with their shallowness, variance and bivariance honesty, a declaration file typed from behaviour, the two beyond-strict flags run on and off, and emit erasure
 
 ## The three answers that matter most
 
@@ -29,10 +29,10 @@ If you prepare nothing else:
 | Frontend surface (React, browser JavaScript) | [[frontend/interview/index|Frontend interview prep]] |
 | Node backend runtime and production debugging | [[backend/interview/index|Backend interview prep]] |
 | Algorithms and the coding round | [[dsa/interview/index|DSA interview prep]] |
-| Every bank in the vault | [[INTERVIEW]] |
+| Every interview bank | [[INTERVIEW]] |
 
 ## Related
 - [[languages/14-typescript/index|TypeScript course]]
-- [[languages/14-typescript/18-capstone-1-spec-parser-and-aggregator|Capstone 1: Spec, Parser and Aggregator]] — build the typed programme this bank asks about
-- [[languages/14-typescript/13-the-caveats-collected|The Caveats Collected]] — one runnable repro per trap
+- [[languages/14-typescript/18-capstone-1-spec-parser-and-aggregator|18 — Capstone 1: Spec, Parser and Aggregator]] — build the typed programme this bank asks about
+- [[languages/14-typescript/13-the-caveats-collected|13 — The Caveats Collected]] — one runnable repro per trap
 - [[languages/06-python/interview/index|Python interview prep]] — the contrast: hints that never refuse a program

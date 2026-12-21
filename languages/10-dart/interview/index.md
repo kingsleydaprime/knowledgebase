@@ -5,12 +5,12 @@ kind: reference
 
 # Dart — Interview Prep
 
-Question bank from [[languages/10-dart/index|the Dart course]]. **Dart interviews test the guarantee and the schedule, not syntax** — sound null safety traced as type states, awaits traced as modelled units, and code generation counted honestly — because no Dart toolchain exists on the authoring machine, every spelling below is a labelled fragment and every count a labelled model. `[reference]` stands unupgraded: this bank rehearses explanations from sources, not run evidence.
+Question bank from [[languages/10-dart/index|the Dart course]]. **Dart interviews test the guarantee and the schedule, not syntax** — sound null safety traced as type states, awaits traced as modelled units, and code generation counted.
 
 ## Files
-1. [[languages/10-dart/interview/01-types-and-null-safety|Types and Null Safety]] — soundness, `?.` chains short-circuiting, `??`, the bang, local promotion against field non-promotion, `late` lazy-once, `dynamic` against `Object?`, records, sealed exhaustiveness, division
-2. [[languages/10-dart/interview/02-async-errors-and-collections|Async, Errors and Collections]] — sequential against `Future.wait` modelled units, fail-fast siblings, single-subscription streams raising on a second listen, broadcast and cancel, the isolate copy boundary, spawn costs as labelled reference, `Error` against `Exception` routing, lazy pipelines with `fold` and `groupBy`
-3. [[languages/10-dart/interview/03-testing-tooling-and-codegen|Testing, Tooling and Codegen]] — `group` and `setUp` freshness, the cache count, `fakeAsync` virtual time, matchers, coverage honesty with no percentage claimed, `freezed`'s $5$ members over $3$ fields, `json_serializable` round trips, analyzer lints, pub caret semantics, widget-test pumps, mocks against fakes
+1. [[languages/10-dart/interview/01-types-and-null-safety|01 — Types and Null Safety]] — soundness, `?.` chains short-circuiting, `??`, the bang, local promotion against field non-promotion, `late` lazy-once, `dynamic` against `Object?`, records, sealed exhaustiveness, division
+2. [[languages/10-dart/interview/02-async-errors-and-collections|02 — Async, Errors and Collections]] — sequential against `Future.wait` modelled units, fail-fast siblings, single-subscription streams raising on a second listen, broadcast and cancel, the isolate copy boundary, spawn costs as labelled reference, `Error` against `Exception` routing, lazy pipelines with `fold` and `groupBy`
+3. [[languages/10-dart/interview/03-testing-tooling-and-codegen|03 — Testing, Tooling and Codegen]] — `group` and `setUp` freshness, the cache count, `fakeAsync` virtual time, matchers, what coverage does and doesn't prove, `freezed`'s $5$ members over $3$ fields, `json_serializable` round trips, analyzer lints, pub caret semantics, widget-test pumps, mocks against fakes
 
 ## The three answers that matter most
 
@@ -31,7 +31,11 @@ If you prepare nothing else:
 | TypeScript round | [[languages/14-typescript/interview/index|TypeScript interview prep]] |
 | Python round | [[languages/06-python/interview/index|Python interview prep]] |
 | The capstone build | [[languages/10-dart/07-capstone-1-logwatch-dart-parse-and-aggregate|07 — Capstone 1: Logwatch-Dart — Parsing and Aggregating]], [[languages/10-dart/08-capstone-2-logwatch-dart-fetch-and-report|08 — Capstone 2: Logwatch-Dart — Fetching and Reporting]], [[languages/10-dart/09-capstone-3-logwatch-dart-testing-and-pricing|09 — Capstone 3: Logwatch-Dart — Testing and Pricing]] — the spoken counts above, assembled |
-| Whole vault | [[INTERVIEW|Interview Prep]] |
+| Every interview bank | [[INTERVIEW|Interview Prep]] |
+
+## About this bank
+
+- **Checked:** no Dart toolchain was available, so every spelling is a labelled fragment and every count a labelled model. The answers are explanations from sources, not results from runs.
 
 ## Related
 - [[languages/10-dart/index|Dart course]]

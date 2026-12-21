@@ -5,12 +5,12 @@ kind: reference
 
 # Rust — Interview Prep
 
-From [[languages/03-rust/index|the Rust course]]. **Rust interviews test the ownership model and its consequences, not syntax** — the borrow rule, the thread boundary it creates, and the honesty to separate a mechanism from a measurement.
+From [[languages/03-rust/index|the Rust course]]. **Rust interviews test the ownership model and its consequences, not syntax** — the borrow rule, the thread boundary it creates, and telling a mechanism apart from a measurement.
 
 ## Files
-1. [[languages/03-rust/interview/01-ownership-and-borrowing|Ownership and Borrowing]] — the three rules from first principles, move vs `Copy` vs clone, partial moves, the one borrow rule and last-use endings, lifetimes as relationships and why they elide, the four unstuck patterns, `RefCell`'s runtime panic, and `Rc` cycles with `Weak`
-2. [[languages/03-rust/interview/02-traits-errors-and-generics|Traits, Errors and Generics]] — the orphan rule, static vs dynamic dispatch, object safety, associated types vs generics, error enums and the `thiserror`/`anyhow`/`Box<dyn Error>` split, `?` propagation design, monomorphisation counts, const generics, and choosing a bound's shape
-3. [[languages/03-rust/interview/03-concurrency-async-and-unsafe|Concurrency, Async and Unsafe]] — **the round where ownership pays off**: `Send`/`Sync` from first principles, the scoped-threads guarantee, mpsc closing rules, `Arc<Mutex<T>>` vs channels, the poll model and colouring, runtime choice honesty, `unsafe`'s five permissions and soundness, FFI ownership, and performance claims stated at measured strength
+1. [[languages/03-rust/interview/01-ownership-and-borrowing|01 — Ownership and Borrowing]] — the three rules from first principles, move vs `Copy` vs clone, partial moves, the one borrow rule and last-use endings, lifetimes as relationships and why they elide, the four unstuck patterns, `RefCell`'s runtime panic, and `Rc` cycles with `Weak`
+2. [[languages/03-rust/interview/02-traits-errors-and-generics|02 — Traits, Errors and Generics]] — the orphan rule, static vs dynamic dispatch, object safety, associated types vs generics, error enums and the `thiserror`/`anyhow`/`Box<dyn Error>` split, `?` propagation design, monomorphisation counts, const generics, and choosing a bound's shape
+3. [[languages/03-rust/interview/03-concurrency-async-and-unsafe|03 — Concurrency, Async and Unsafe]] — **the round where ownership pays off**: `Send`/`Sync` from first principles, the scoped-threads guarantee, mpsc closing rules, `Arc<Mutex<T>>` vs channels, the poll model and colouring, runtime choice honesty, `unsafe`'s five permissions and soundness, FFI ownership, and performance claims stated at measured strength
 
 ## The three answers that matter most
 
@@ -40,6 +40,6 @@ The strongest material you have is the finished programme. Have a crisp story re
 | System design | [[architecture/interview/index\|Architecture interview prep]] |
 
 ## Related
-- [[languages/03-rust/19-capstone-1-the-orders-file|Capstone 1: The Orders File Parser]] — build the programme these answers describe
+- [[languages/03-rust/19-capstone-1-the-orders-file|19 — Capstone 1: The Orders File Parser]] — build the programme these answers describe
 - [[languages/03-rust/index|Rust course map]]
 - [[languages/projects|the languages projects list]] — what to build next in Rust

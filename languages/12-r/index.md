@@ -4,9 +4,15 @@
 
 **R is a programming language made for statistics: you load data, summarise and plot it, and draw samples from any distribution in a few lines.**
 
-**Conversion status:** **the whole subject written to the teaching standard Dec 2026, beast phase complete** (lessons 01–07, 29,386 words by `wc -w` over the lesson files 01–07; What-first openings, numbered terms, asserted pictures, tagged quizzes, practice with a Done-when; no R exists on the recording machine, so programmes are labelled written-not-run and every numeric claim is computed in pure-Python models with fixed seeds — sampling traces labelled modelled-not-R, since R's `set.seed` stream differs — the MATLAB modelled discipline). The beast phase adds the logwatch capstone (lessons 05–07) and the [[languages/12-r/interview/index|R interview bank]] in `interview/` (three files, 32 questions).
+## By the end you'll be able to
 
-## Where to start
+- work with vectors and data frames, and summarise and plot data;
+- draw samples from common distributions and compute probabilities exactly;
+- tell what a simulation shows from what needs a proof;
+- fit a line by least squares, check its residuals, and flag extrapolation;
+- build a logwatch programme that counts, samples, fits and reports.
+
+## Lessons
 
 1. [[languages/12-r/01-introduction-to-r|01 — Introduction to R]]: installing R, the console, vectors, data frames and scripts.
 2. [[languages/12-r/01a-control-structures-functions-and-the-apply-family|01a — Control Structures, Functions and the Apply Family]]: if, loops, writing functions, and apply, lapply and sapply. *Coming soon.*
@@ -17,8 +23,10 @@
 6. [[languages/12-r/06-capstone-2-simulating-the-success-rate|06 — Capstone 2: Simulating the Success Rate]]: one seeded simulation of the fixture success rate, read checkpoint by checkpoint.
 7. [[languages/12-r/07-capstone-3-fitting-and-reporting-logwatch|07 — Capstone 3: Fitting and Reporting Logwatch]]: one exact least-squares fit on generated daily counts, residuals checked, extrapolation flagged, and the full programme reported.
 
-Interview prep: [[languages/12-r/interview/index|R Interview Prep]] — 32 questions on vectors and data frames, sampling and probability, and modelling honesty.
+Interview prep: [[languages/12-r/interview/index|R Interview Prep]] — 32 questions on vectors and data frames, sampling and probability, and modelling and simulation.
 
-## About this course
+## About this subject
 
-- **Status:** planned on 2026-12-05 from the GEG 222 (Introduction to Engineering Statistics (laboratory)) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Lessons 01–04 written Dec 2026; beast phase (logwatch capstone lessons 05–07 and interview bank) completed Dec 2026, still modelled-not-run — extraction here means lesson fences' modelled traces re-verified by re-running the script models, with a LIVE-style queue for the first real R run.
+- **Level:** beginner.
+- **Source:** planned from the GEG 222 (Introduction to Engineering Statistics, laboratory) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
+- **Checked:** no R was available, so the programmes were written but not run, and each is labelled that way. Every numeric claim was computed in Python with fixed seeds; sampling traces are labelled as Python models, because R's `set.seed` stream differs.

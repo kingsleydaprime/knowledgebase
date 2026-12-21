@@ -6,11 +6,7 @@
 
 A language that added abstraction to C without giving up a single cycle, then kept every feature it ever shipped for forty-five years. The result is the most powerful and the most difficult mainstream language in use.
 
-**~24,000 words across 15 notes.** Built August 2026, cross-referenced against [roadmap.sh C++](https://roadmap.sh/cpp).
-
-**Source: `[reference]`.** No C++ project in this vault. See [[project-ideas|Project Ideas]] — and [[PRIMETECHIE|reading is not a rank]].
-
-> **Read [[languages/04-c/index|the C course]] first.** C++ only makes sense as a reaction to C: RAII is the answer to `goto cleanup`, `std::vector` is the answer to array decay, references are the answer to pointers that can't be null, and smart pointers are the answer to `malloc`/`free`. Every one of these notes assumes you know what it's fixing.
+> **Read [[languages/04-c/index|the C course]] first.** C++ only makes sense as a reaction to C: RAII is the answer to `goto cleanup`, `std::vector` is the answer to array decay, references are the answer to pointers that can't be null, and smart pointers are the answer to `malloc`/`free`. Every one of these lessons assumes you know what it's fixing.
 
 ## The one idea worth taking away
 
@@ -20,41 +16,50 @@ It's stronger than every alternative — `goto cleanup`, `try/finally`, `defer`,
 
 If you take one idea from C++ into other languages, take that one. [[languages/03-rust/03-ownership|Rust took it and made it a rule]] rather than a convention.
 
-## Reading order
+## By the end you'll be able to
+
+- manage every resource with RAII, smart pointers and the Rule of Zero or Five;
+- use references, `const`, copy and move correctly;
+- write classes, virtual dispatch, operator overloads, and templates with concepts;
+- pick STL containers and algorithms instead of raw arrays and hand-written loops;
+- handle errors, compute at compile time with `constexpr`, and write safe threaded code;
+- build a project with modern tooling and keep it to the safe modern subset with `clang-tidy`.
+
+## Lessons
 
 **Getting oriented**
 
-0. [[languages/05-cpp/00-introduction|Introduction to C++]] — **[Beginner → Intermediate]** — what C++ is, what it is for, and the route through this subject
-1. [[languages/05-cpp/01-why-cpp-and-what-it-added|Why C++, and What It Added]] — **[Beginner → Intermediate]** — the zero-overhead principle, what it added to C, what it kept, and the "several languages in one" problem
-2. [[languages/05-cpp/02-references-and-const|References and `const`]] — **[Beginner]** — references vs pointers, `const` correctness, `auto`, and the argument-passing rules
+0. [[languages/05-cpp/00-introduction|00 — Introduction to C++]] — what C++ is, what it is for, and the route through this subject
+1. [[languages/05-cpp/01-why-cpp-and-what-it-added|01 — Why C++, and What It Added]] — the zero-overhead principle, what it added to C, what it kept, and the "several languages in one" problem
+2. [[languages/05-cpp/02-references-and-const|02 — References and `const`]] — references vs pointers, `const` correctness, `auto`, and the argument-passing rules
 
 **The core**
 
-3. [[languages/05-cpp/03-classes-and-raii|Classes and RAII]] — **[Beginner → Intermediate]** — **the central note.** Constructors, destructors, and why RAII beats every other cleanup mechanism
-4. [[languages/05-cpp/04-copy-move-and-the-rule-of-five|Copy, Move and the Rule of Five]] — **[Intermediate]** — what happens when your class owns something; move semantics; the Rule of Zero you should actually follow
-5. [[languages/05-cpp/05-smart-pointers-and-ownership|Smart Pointers and Ownership]] — **[Intermediate]** — `unique_ptr`, `shared_ptr`, `weak_ptr`, and expressing ownership in a signature
+3. [[languages/05-cpp/03-classes-and-raii|03 — Classes and RAII]] — **the central note.** Constructors, destructors, and why RAII beats every other cleanup mechanism
+4. [[languages/05-cpp/04-copy-move-and-the-rule-of-five|04 — Copy, Move and the Rule of Five]] — what happens when your class owns something; move semantics; the Rule of Zero you should actually follow
+5. [[languages/05-cpp/05-smart-pointers-and-ownership|05 — Smart Pointers and Ownership]] — `unique_ptr`, `shared_ptr`, `weak_ptr`, and expressing ownership in a signature
 
 **Polymorphism**
 
-6. [[languages/05-cpp/06-inheritance-and-virtual-dispatch|Inheritance and Virtual Dispatch]] — **[Intermediate]** — vtables, slicing, the diamond, and why modern C++ uses far less inheritance
-7. [[languages/05-cpp/07-operator-overloading|Operator Overloading]] — **[Intermediate]** — making your types behave like built-ins, and the rules that stop it becoming a problem
-8. [[languages/05-cpp/08-templates-and-concepts|Templates and Concepts]] — **[Intermediate → Advanced]** — monomorphisation, the notorious error messages, and the C++20 feature that fixed them
+6. [[languages/05-cpp/06-inheritance-and-virtual-dispatch|06 — Inheritance and Virtual Dispatch]] — vtables, slicing, the diamond, and why modern C++ uses far less inheritance
+7. [[languages/05-cpp/07-operator-overloading|07 — Operator Overloading]] — making your types behave like built-ins, and the rules that stop it becoming a problem
+8. [[languages/05-cpp/08-templates-and-concepts|08 — Templates and Concepts]] — monomorphisation, the notorious error messages, and the C++20 feature that fixed them
 
 **The standard library**
 
-9. [[languages/05-cpp/09-the-stl-containers|The STL Containers]] — **[Intermediate]** — what to reach for, what each costs, and the invalidation rules
-10. [[languages/05-cpp/10-iterators-and-algorithms|Iterators and Algorithms]] — **[Intermediate]** — the design that made the STL famous, plus C++20 ranges
+9. [[languages/05-cpp/09-the-stl-containers|09 — The STL Containers]] — what to reach for, what each costs, and the invalidation rules
+10. [[languages/05-cpp/10-iterators-and-algorithms|10 — Iterators and Algorithms]] — the design that made the STL famous, plus C++20 ranges
 
 **The hard parts**
 
-11. [[languages/05-cpp/11-exceptions-and-error-handling|Exceptions and Error Handling]] — **[Intermediate → Advanced]** — safety guarantees, `noexcept`, and why a large slice of the industry disables exceptions
-12. [[languages/05-cpp/12-constexpr-and-compile-time|`constexpr` and Compile-Time Computation]] — **[Advanced]** — running your code during compilation
-13. [[languages/05-cpp/13-concurrency|Concurrency]] — **[Advanced]** — threads, the memory model, and the fact that none of it is checked
+11. [[languages/05-cpp/11-exceptions-and-error-handling|11 — Exceptions and Error Handling]] — safety guarantees, `noexcept`, and why a large slice of the industry disables exceptions
+12. [[languages/05-cpp/12-constexpr-and-compile-time|12 — `constexpr` and Compile-Time Computation]] — running your code during compilation
+13. [[languages/05-cpp/13-concurrency|13 — Concurrency]] — threads, the memory model, and the fact that none of it is checked
 
 **Practice**
 
-14. [[languages/05-cpp/14-modern-cpp-and-modules|Modern C++ and Modules]] — **[Intermediate]** — what each standard changed, **the subset to write**, and why headers persist despite modules
-15. [[languages/05-cpp/15-build-tooling-and-ecosystem|Build Tooling and Ecosystem]] — **[Intermediate]** — CMake, the package-manager situation, and the tools that catch what the compiler won't
+14. [[languages/05-cpp/14-modern-cpp-and-modules|14 — Modern C++ and Modules]] — what each standard changed, **the subset to write**, and why headers persist despite modules
+15. [[languages/05-cpp/15-build-tooling-and-ecosystem|15 — Build Tooling and Ecosystem]] — CMake, the package-manager situation, and the tools that catch what the compiler won't
 
 ## The subset to write
 
@@ -64,9 +69,9 @@ C++ will happily let you write 1998 C++, and a real codebase usually contains th
 
 **Don't:** `new`/`delete` · raw owning pointers · C arrays and `char*` · `using namespace std;` · `#define` constants · deep inheritance hierarchies · C-style casts
 
-`clang-tidy` with `modernize-*` and `cppcoreguidelines-*` enforces most of that automatically — which is the practical answer to a language too large to hold in your head. → note 15.
+`clang-tidy` with `modernize-*` and `cppcoreguidelines-*` enforces most of that automatically — which is the practical answer to a language too large to hold in your head. → lesson 15.
 
-## The honest safety position
+## How safe C++ is
 
 C++ is **safer than C if you use it well, and it is not safe.** Use-after-free, dangling references, iterator invalidation, object slicing and data races are all reachable in ordinary-looking modern code, and nothing checks you.
 
@@ -86,23 +91,18 @@ C++'s remaining unassailable ground: existing codebases (which are vast), game e
 
 ## Where the frameworks are
 
-Per [[languages/index|the vault rule]]:
+`languages/` teaches the language; `backend/frameworks/` teaches the frameworks:
 
 ### → **[[backend/frameworks/drogon/index|backend/frameworks/drogon/]]** — Drogon, Crow, Pistache, oat++, Boost.Beast
 
-## Known gaps
+## About this subject
 
-- **No project.** The largest gap
-- **Coroutines** get a section, not the note they deserve — they're a major C++20 feature and genuinely hard
-- **Boost** is listed, not explored
-- **Embedded C++** — `-fno-exceptions`, `-fno-rtti`, freestanding. Adjacent to [[hardware/index|hardware/]]
-- **The ABI and linkage details** — `inline`, ODR violations, vague linkage
-- **Performance work specifically** — the C notes' `perf` material applies, but C++-specific costs (virtual calls, allocation, template bloat) deserve their own note
-
----
+- **Level:** intermediate to advanced. Read the [[languages/04-c/index|C course]] first.
+- **Sources:** cross-referenced against [roadmap.sh C++](https://roadmap.sh/cpp). No real C++ project sits behind these lessons yet; the first one belongs in [[project-ideas|Project Ideas]].
+- **Not covered yet:** coroutines in depth (only a section so far); Boost beyond a mention; embedded C++ (`-fno-exceptions`, `-fno-rtti`, freestanding; next to [[hardware/index|hardware/]]); the ABI and linkage details (`inline`, ODR violations, vague linkage); C++-specific performance costs (virtual calls, allocation, template bloat).
 
 ## Related
 - [[languages/04-c/index|C]] — read this first
 - [[languages/03-rust/index|Rust]] — the same niche, with the guarantees checked
 - [[languages/index|Languages]] — the language/framework split rule
-- [[BUILD-PLAN|Build Plan]] — `backend/frameworks/` is next
+- [[backend/frameworks/drogon/index|C++ Backends]] — Drogon and the other C++ web frameworks

@@ -8,9 +8,9 @@ kind: reference
 From [[languages/06-python/index|the Python course]]. **Python interviews test the data model and the gotchas, not syntax** — and the questions cluster tightly, because the same handful of behaviours account for most real Python bugs.
 
 ## Files
-1. [[languages/06-python/interview/01-the-python-round|The Python Round]] — mutable defaults, `is` vs `==`, the GIL, generators, decorators, EAFP, type hints, why it's slow, dataclasses, chaining, circular imports, regex and atomic writes
-2. [[languages/06-python/interview/02-concurrency-and-runtime|Concurrency and the Runtime]] — **the measurement round**: choosing threads/processes/asyncio, sequential awaits, TaskGroup failure, bounded fan-out, the blocking call, free-threading honesty, profiling and `__slots__`
-3. [[languages/06-python/interview/03-typing-files-and-tooling|Typing, Files and Tooling]] — annotations ignored at runtime, Protocol vs ABC, narrowing, `Any`, pytest naming, coverage honesty, encoding defaults, `secrets`, `src/` layout and packaging
+1. [[languages/06-python/interview/01-the-python-round|01 — The Python Round]] — mutable defaults, `is` vs `==`, the GIL, generators, decorators, EAFP, type hints, why it's slow, dataclasses, chaining, circular imports, regex and atomic writes
+2. [[languages/06-python/interview/02-concurrency-and-runtime|02 — Concurrency and the Runtime]] — **the measurement round**: choosing threads/processes/asyncio, sequential awaits, TaskGroup failure, bounded fan-out, the blocking call, free-threading honesty, profiling and `__slots__`
+3. [[languages/06-python/interview/03-typing-files-and-tooling|03 — Typing, Files and Tooling]] — annotations ignored at runtime, Protocol vs ABC, narrowing, `Any`, pytest naming, coverage honesty, encoding defaults, `secrets`, `src/` layout and packaging
 
 ## The three answers that matter most
 
@@ -36,5 +36,5 @@ If you prepare nothing else:
 | API/auth/testing, stack-agnostic | [[concepts/interview/index\|Concepts]] |
 
 ## Related
-- [[languages/06-python/18-practice-exercises|Practice exercises]] — **do these before the interview**; every question above is reproducible in a REPL
+- [[languages/06-python/18-practice-exercises|18 — Practice exercises]] — **do these before the interview**; every question above is reproducible in a REPL
 - [[INTERVIEW|Interview Prep Index]]

@@ -5,15 +5,15 @@ kind: reference
 
 # Java — Interview Prep
 
-Question bank from the [[languages/01-java/index|Java course]], weighted toward what a **low-latency / systems** role screens for — that's the stated target in [[PRIMETECHIE|the Primetechie path]], and file 02 is where those interviews are actually won or lost.
+Question bank from the [[languages/01-java/index|Java course]], weighted toward what a **low-latency / systems** role screens for; file 02 is where those interviews are won or lost.
 
 Format: the question, what a **strong answer covers**, and the **detail worth adding** that separates memorised from understood. 🔥 = comes up constantly.
 
 ## Files
-1. [[languages/01-java/interview/01-language-and-collections|Language & Collections]] — the screening round: equals/hashCode, HashMap internals, generics, streams, records
-2. [[languages/01-java/interview/02-jvm-and-concurrency|JVM & Concurrency]] — **the important one**: GC, the memory model, `volatile`, thread pools, virtual threads, false sharing, lock-free structures
-3. [[languages/01-java/interview/03-spring-persistence-and-systems|Spring, Persistence & Systems]] — DI, N+1, `@Transactional`'s silent failures, concurrency control, idempotency, containers, testing
-4. [[languages/01-java/interview/04-applied-systems-and-capstone|Applied Systems & Capstone]] — idempotency keys end to end, Snowflake clock refusal, ack/DLQ semantics, batch and rebuild shapes, JDBC lifecycle and the injection pair, Docker staging, the record-id pipeline walkthrough
+1. [[languages/01-java/interview/01-language-and-collections|01 — Language & Collections]] — the screening round: equals/hashCode, HashMap internals, generics, streams, records
+2. [[languages/01-java/interview/02-jvm-and-concurrency|02 — JVM & Concurrency]] — **the important one**: GC, the memory model, `volatile`, thread pools, virtual threads, false sharing, lock-free structures
+3. [[languages/01-java/interview/03-spring-persistence-and-systems|03 — Spring, Persistence & Systems]] — DI, N+1, `@Transactional`'s silent failures, concurrency control, idempotency, containers, testing
+4. [[languages/01-java/interview/04-applied-systems-and-capstone|04 — Applied Systems & Capstone]] — idempotency keys end to end, Snowflake clock refusal, ack/DLQ semantics, batch and rebuild shapes, JDBC lifecycle and the injection pair, Docker staging, the record-id pipeline walkthrough
 
 ## The three answers that matter most
 

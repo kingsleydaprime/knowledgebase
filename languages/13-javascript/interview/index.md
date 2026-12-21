@@ -10,8 +10,8 @@ Question bank from [[languages/13-javascript/index|the JavaScript course]], weig
 Format: the question, what a **strong answer covers**, and the **detail worth adding** that separates memorised from understood. Every code block in both files was run on Node `v26.13.1` while this bank was built (recorded with `node --version`); run the same blocks where you work against your own record, and expect version-shaped rows — lesson 16's `process.nextTick` ordering at ES-module top level, for instance — to be checked there, not assumed.
 
 ## Files
-1. [[languages/13-javascript/interview/01-the-language-round|The Language Round]] — the screening round: `==`/`===` derivation, truthiness, NaN and $0.1 + 0.2$, hoisting and the TDZ, the closure-in-a-loop, `this` and extraction loss, prototype lookup traces, `instanceof` failures, classes-as-sugar honesty, destructuring aliasing, and holes with the string-default sort
-2. [[languages/13-javascript/interview/02-async-runtime-and-modules|Async, Runtime and Modules]] — the ordering round: fresh event-loop puzzles traced then run, starvation, combinator choice, sequential awaits, the unhandled-rejection exit, async error propagation, ESM vs CJS live bindings, top-level `await`, engine honesty, and single-threaded scaling
+1. [[languages/13-javascript/interview/01-the-language-round|01 — The Language Round]] — the screening round: `==`/`===` derivation, truthiness, NaN and $0.1 + 0.2$, hoisting and the TDZ, the closure-in-a-loop, `this` and extraction loss, prototype lookup traces, `instanceof` failures, classes-as-sugar honesty, destructuring aliasing, and holes with the string-default sort
+2. [[languages/13-javascript/interview/02-async-runtime-and-modules|02 — Async, Runtime and Modules]] — the ordering round: fresh event-loop puzzles traced then run, starvation, combinator choice, sequential awaits, the unhandled-rejection exit, async error propagation, ESM vs CJS live bindings, top-level `await`, engine honesty, and single-threaded scaling
 
 ## The three answers that matter most
 
@@ -32,6 +32,6 @@ If you prepare nothing else:
 
 ## Related
 - [[languages/13-javascript/index|JavaScript course]]
-- [[languages/13-javascript/24-capstone-1-spec-parser-and-aggregator|Capstone 1: Spec, Parser and Aggregator]] — build the programme this bank asks about
-- [[languages/13-javascript/21-the-caveats-collected|The Caveats Collected]] — one runnable repro per trap
+- [[languages/13-javascript/24-capstone-1-spec-parser-and-aggregator|24 — Capstone 1: Spec, Parser and Aggregator]] — build the programme this bank asks about
+- [[languages/13-javascript/21-the-caveats-collected|21 — The Caveats Collected]] — one runnable repro per trap
 - [[languages/06-python/interview/index|Python interview prep]] — the contrast: one data model, different gotchas

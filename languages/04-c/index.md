@@ -6,54 +6,59 @@
 
 A language from 1972 that is still underneath everything you use. Small enough to hold entirely in your head, close enough to the machine that reading it teaches you what the machine does, and unsafe enough that it has generated most of the security industry.
 
-**~98,300 words across 17 notes** (`wc -w` over lesson files 00–16, recomputed Dec 2026; previously ~82,500 across the 13 numbered lessons plus the 00 introduction). Built August 2026, cross-referenced against [roadmap.sh C++](https://roadmap.sh/cpp) and the C standard. **The whole subject revised to the teaching standard Dec 2026** (batches 1–3: What-first openings, numbered terms, asserted pictures, tagged quizzes, practice with a Done-when, every complete programme compiled and run under gcc 16.2.1 `-std=c17 -Wall -Wextra` — Make/CMake/gdb builds actually executed, incremental rebuilds verified by command sets; sanitizers and valgrind unavailable on the recording machine, labelled fragments with the real linker failure quoted). **Beast-tier phase completed Dec 2026:** the three-lesson `logwatch-c` capstone (14–16, built for real in scratch, extracted back from the lesson texts and re-run — verdict in lesson 16) and the [[languages/04-c/interview/index|C interview bank]] (32 questions) now exist.
-
-**Source: `[reference]`.** No C project in this vault yet. The first one belongs in [[project-ideas|Project Ideas]] — and C is the language where the gap between reading and building is widest, because the failure modes are silent. [[PRIMETECHIE|Reading is not a rank.]]
-
-> **The honest framing, having just done [[languages/03-rust/index|Rust]]:** C gives you no safety at all. No bounds checks, no ownership, no lifetimes, no null protection, no destructors, no strings, no collections. There is you, and there is what the machine does. That's why **~70% of serious vulnerabilities in large C/C++ codebases are memory-safety bugs** — not because C programmers are careless, but because the language provides no mechanism to be careful *with*.
+> **C beside [[languages/03-rust/index|Rust]]:** C gives you no safety at all. No bounds checks, no ownership, no lifetimes, no null protection, no destructors, no strings, no collections. There is you, and there is what the machine does. That's why **~70% of serious vulnerabilities in large C/C++ codebases are memory-safety bugs** — not because C programmers are careless, but because the language provides no mechanism to be careful *with*.
 >
 > Learn C to understand the machine and to read the world's infrastructure. Reach for it on new projects only when you genuinely need it.
 
-## Reading order
+## By the end you'll be able to
+
+- explain how a C programme is compiled, preprocessed and linked, one translation unit at a time;
+- use pointers, arrays, strings and structs, and manage memory with `malloc` and `free` without leaks;
+- spot undefined behaviour and explain why the optimiser can delete your checks;
+- split a project into modules and build it with Make or CMake;
+- debug with gdb and compiler warnings;
+- build `logwatch-c`, a log pipeline with its own hash table, report, tests and benchmark.
+
+## Lessons
 
 **The model**
 
-0. [[languages/04-c/00-introduction|Introduction to C]] — **[Beginner]** — what C is, what it is for, and the route through this subject
-1. [[languages/04-c/01-why-c-and-the-compilation-model|Why C, and the Compilation Model]] — **[Beginner]** — why it's still everywhere, the four-stage pipeline, and reading compiler vs linker errors
-2. [[languages/04-c/02-headers-and-the-translation-unit|Headers and the Translation Unit]] — **[Beginner → Intermediate]** — **the note that makes C make sense.** Why `.h`/`.c` exists at all, declaration vs definition, include guards, `static`, and opaque types
-3. [[languages/04-c/03-the-preprocessor|The Preprocessor]] — **[Beginner → Intermediate]** — text substitution that knows no C, the four macro traps, and conditional compilation
+0. [[languages/04-c/00-introduction|00 — Introduction to C]] — what C is, what it is for, and the route through this subject
+1. [[languages/04-c/01-why-c-and-the-compilation-model|01 — Why C, and the Compilation Model]] — why it's still everywhere, the four-stage pipeline, and reading compiler vs linker errors
+2. [[languages/04-c/02-headers-and-the-translation-unit|02 — Headers and the Translation Unit]] — **the lesson that makes C make sense.** Why `.h`/`.c` exists at all, declaration vs definition, include guards, `static`, and opaque types
+3. [[languages/04-c/03-the-preprocessor|03 — The Preprocessor]] — text substitution that knows no C, the four macro traps, and conditional compilation
 
 **The type system, such as it is**
 
-4. [[languages/04-c/04-types-and-integers|Types and Integers]] — **[Beginner → Intermediate]** — sizes that aren't fixed, integer promotion, and the signed/unsigned comparison that has caused real CVEs
-5. [[languages/04-c/05-pointers|Pointers]] — **[Beginner → Intermediate]** — addresses, arithmetic, `void *`, function pointers, and every way they go wrong
-6. [[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]] — **[Beginner → Intermediate]** — the decay rule, why a function can't know an array's size, and strings as a convention rather than a type
+4. [[languages/04-c/04-types-and-integers|04 — Types and Integers]] — sizes that aren't fixed, integer promotion, and the signed/unsigned comparison that has caused real CVEs
+5. [[languages/04-c/05-pointers|05 — Pointers]] — addresses, arithmetic, `void *`, function pointers, and every way they go wrong
+6. [[languages/04-c/06-arrays-strings-and-decay|06 — Arrays, Strings and Decay]] — the decay rule, why a function can't know an array's size, and strings as a convention rather than a type
 
 **Managing memory yourself**
 
-7. [[languages/04-c/07-memory-management|Memory Management]] — **[Intermediate]** — stack/heap/static, `malloc`/`free`, the full catalogue of failures, ownership discipline, and `goto cleanup`
-8. [[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]] — **[Intermediate]** — padding and alignment, flexible array members, tagged unions built by hand, bitfields
+7. [[languages/04-c/07-memory-management|07 — Memory Management]] — stack/heap/static, `malloc`/`free`, the full catalogue of failures, ownership discipline, and `goto cleanup`
+8. [[languages/04-c/08-structs-unions-and-layout|08 — Structs, Unions and Layout]] — padding and alignment, flexible array members, tagged unions built by hand, bitfields
 
 **Using it**
 
-9. [[languages/04-c/09-the-standard-library|The Standard Library]] — **[Intermediate]** — how little there is, and which parts are traps
-10. [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]] — **[Intermediate → Advanced]** — not "unpredictable output" but a licence for the compiler to assume your code can't do what it does. **Read this one properly**
-11. [[languages/04-c/11-modular-c-and-project-structure|Modular C and Project Structure]] — **[Intermediate]** — the conventions that substitute for language features
+9. [[languages/04-c/09-the-standard-library|09 — The Standard Library]] — how little there is, and which parts are traps
+10. [[languages/04-c/10-undefined-behaviour|10 — Undefined Behaviour]] — not "unpredictable output" but a licence for the compiler to assume your code can't do what it does. **Read this one properly**
+11. [[languages/04-c/11-modular-c-and-project-structure|11 — Modular C and Project Structure]] — the conventions that substitute for language features
 
 **Tooling**
 
-12. [[languages/04-c/12-build-systems|Build Systems]] — **[Intermediate]** — `make` from first principles, CMake, and the honest state of C dependency management
-13. [[languages/04-c/13-debugging-and-tooling|Debugging and Tooling]] — **[Intermediate → Advanced]** — sanitizers, Valgrind, `gdb`, perf, fuzzing. **In a language with no safety net, the tooling is the safety net**
+12. [[languages/04-c/12-build-systems|12 — Build Systems]] — `make` from first principles, CMake, and the real state of C dependency management
+13. [[languages/04-c/13-debugging-and-tooling|13 — Debugging and Tooling]] — sanitizers, Valgrind, `gdb`, perf, fuzzing. **In a language with no safety net, the tooling is the safety net**
 
 **Capstone — `logwatch-c`, assembled independently beside `menu/`**
 
-14. [[languages/04-c/14-capstone-1-the-logwatch-c-pipeline|Capstone 1: The logwatch-c Pipeline]] — **[Intermediate → Advanced]** — counting allocator, the one accepted log-line shape, an owned-copy parser, and sequential stub-file fetch (concurrency deferred to the named pthreads gap)
-15. [[languages/04-c/15-capstone-2-the-hash-table|Capstone 2: The Hash Table]] — **[Intermediate → Advanced]** — hash table implemented from scratch: stated collision policy, doubling at load 3/4, growth and collisions measured on stated workloads
-16. [[languages/04-c/16-capstone-3-the-report-tests-and-benchmark|Capstone 3: The Report, Tests and Benchmark]] — **[Intermediate → Advanced]** — atomic temp-plus-rename report, assert test programme, Make and CMake both actually used, one measured optimisation pass with its workload attached
+14. [[languages/04-c/14-capstone-1-the-logwatch-c-pipeline|14 — Capstone 1: The logwatch-c Pipeline]] — counting allocator, the one accepted log-line shape, an owned-copy parser, and sequential stub-file fetch (concurrency deferred to the named pthreads gap)
+15. [[languages/04-c/15-capstone-2-the-hash-table|15 — Capstone 2: The Hash Table]] — hash table implemented from scratch: stated collision policy, doubling at load 3/4, growth and collisions measured on stated workloads
+16. [[languages/04-c/16-capstone-3-the-report-tests-and-benchmark|16 — Capstone 3: The Report, Tests and Benchmark]] — atomic temp-plus-rename report, assert test programme, Make and CMake both actually used, one measured optimisation pass with its workload attached
 
-**Interview bank:** [[languages/04-c/interview/index|C Interview Bank]] — 32 questions in three rounds (the language and pointers; memory layout and undefined behaviour; stdlib, build and debugging), every code block run under gcc on the recording machine, sanitizer/Valgrind absence stated rather than papered over.
+**Interview bank:** [[languages/04-c/interview/index|C Interview Bank]] — 32 questions in three rounds (the language and pointers; memory layout and undefined behaviour; stdlib, build and debugging).
 
-## The two notes that matter most
+## The two lessons that matter most
 
 If you read nothing else:
 
@@ -62,15 +67,15 @@ If you read nothing else:
 
 ## Where the frameworks are
 
-Per [[languages/index|the vault rule]]:
+`languages/` teaches the language; `backend/frameworks/` teaches the frameworks:
 
 ### → **[[backend/frameworks/c-sockets/index|backend/frameworks/c-sockets/]]** — libmicrohttpd, Kore, Ulfius, civetweb
 
-Including the honest question of when a C web server is a real answer and when it's a bad idea.
+Including when a C web server is a real answer and when it's a bad idea.
 
 ## C, Rust and Go side by side
 
-All three are now in the vault, and the comparison is the fastest way to see what each is for:
+The comparison is the fastest way to see what each is for:
 
 | | C | [[languages/02-go/index\|Go]] | [[languages/03-rust/index\|Rust]] |
 |---|---|---|---|
@@ -84,19 +89,16 @@ All three are now in the vault, and the comparison is the fastest way to see wha
 
 C's remaining unassailable niches: **the ABI everything speaks**, targets with no other toolchain, and the tens of millions of existing lines.
 
-## Known gaps
+## About this subject
 
-- **No project.** The largest gap
-- **Concurrency** — pthreads, C11 `<threads.h>`, atomics and the memory model get a mention and no note. It's a real omission; the material lives partly in [[os/fundamentals|OS Fundamentals]]
-- **Signals** — `signal`/`sigaction` and async-signal-safety
-- **Embedded C specifically** — freestanding implementations, linker scripts, `volatile` for registers. Adjacent to [[hardware/index|hardware/]]
-- **C23** — mentioned, not covered in depth
-
----
+- **Level:** beginner to advanced.
+- **Sources:** cross-referenced against [roadmap.sh C++](https://roadmap.sh/cpp) and the C standard. No real C project sits behind these lessons yet; the first one belongs in [[project-ideas|Project Ideas]]. C is where building matters most, because its failures are silent.
+- **Checked:** every complete programme was compiled and run under gcc 16.2.1 with `-std=c17 -Wall -Wextra`; the Make, CMake and gdb builds were run, and incremental rebuilds were checked command by command. Sanitizers and Valgrind were not available, so those examples are marked as fragments, with the real linker failure quoted. The capstone was built and then extracted back from the lesson text to check it matches.
+- **Not covered yet:** concurrency (pthreads, C11 `<threads.h>`, atomics and the memory model; partly in [[os/fundamentals|OS Fundamentals]]); signals and async-signal-safety; embedded C (freestanding builds, linker scripts, `volatile` registers; next to [[hardware/index|hardware/]]); C23 in depth.
 
 ## Related
 - [[languages/03-rust/index|Rust]] — the language built to replace this one
 - [[languages/index|Languages]] — the language/framework split rule
 - [[os/index|Operating Systems]] — written in C, all of them
-- [[cybersecurity/06-attacks-and-threats/04-password-malware-and-exploits|Exploits]] — where C's failure modes lead
-- [[BUILD-PLAN|Build Plan]] — C++ is next
+- [[cybersecurity/06-attacks-and-threats/04-password-malware-and-exploits|04 — Exploits]] — where C's failure modes lead
+- [[languages/05-cpp/index|C++]] — C with classes, templates and RAII
