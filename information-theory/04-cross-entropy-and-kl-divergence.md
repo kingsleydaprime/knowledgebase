@@ -150,7 +150,7 @@ loss = F.cross_entropy(logits, y)       # ✓ fused, numerically stable
 
 $$\log\sum e^{x_i} = m + \log\sum e^{x_i - m}, \qquad m = \max_i x_i$$
 
-**PyTorch's `cross_entropy` takes raw logits** and does this internally. **Passing it post-softmax probabilities is a common and silent bug** — you apply softmax twice, gradients shrink, and training just underperforms without erroring. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Numerical stability]]
+**PyTorch's `cross_entropy` takes raw logits** and does this internally. **Passing it post-softmax probabilities is a common and silent bug** — you apply softmax twice, gradients shrink, and training just underperforms without erroring. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Numerical stability]]
 
 **Zero probabilities give infinite loss.** $\log 0 = -\infty$. Clamp, or use label smoothing.
 

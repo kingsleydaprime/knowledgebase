@@ -77,7 +77,7 @@ $$\begin{bmatrix}10^{-20} & 1\\ 1 & 1\end{bmatrix}$$
 
 **Eliminating with the tiny pivot multiplies the second row by $10^{20}$**, and the original entry is lost to rounding entirely. **The computed answer is wrong by 100%.** Swap the rows first and it's fine.
 
-> **Partial pivoting is why LAPACK's `dgesv` is backward stable in practice and your textbook implementation isn't.** It costs almost nothing — $O(n^2)$ comparisons against $O(n^3)$ arithmetic — and it's not optional. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Backward stability]]
+> **Partial pivoting is why LAPACK's `dgesv` is backward stable in practice and your textbook implementation isn't.** It costs almost nothing — $O(n^2)$ comparisons against $O(n^3)$ arithmetic — and it's not optional. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2|Backward stability]]
 
 **Complete pivoting** (rows and columns) is more stable and rarely worth the cost.
 

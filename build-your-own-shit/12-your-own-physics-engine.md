@@ -88,7 +88,7 @@ Bodies below a velocity threshold for N frames stop being simulated until touche
 
 **The 2D cross product.** In 2D, `cross(a,b)` is the scalar `a.x*b.y - a.y*b.x`, and `cross(scalar, vec)` is a different operation. Mixing them silently produces wrong torque.
 
-**Floating-point drift** in long-running stacks — small errors accumulate → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|floating point]].
+**Floating-point drift** in long-running stacks — small errors accumulate → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|floating point]].
 
 ## How to know it works
 <!-- bite: e1b5faea-e5ea-4eef-8f30-cdafedc46fbf -->

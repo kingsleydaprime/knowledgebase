@@ -85,7 +85,7 @@ Compare against your backprop gradient; relative error should be < 10⁻⁷.
 
 **Forgetting to zero gradients** between batches — they accumulate, and the network diverges.
 
-**Softmax overflow.** `exp(1000)` is `inf`. **Subtract the max before exponentiating** — mathematically identical, numerically essential. This is the single most common numerical bug in the project → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|floating point]].
+**Softmax overflow.** `exp(1000)` is `inf`. **Subtract the max before exponentiating** — mathematically identical, numerically essential. This is the single most common numerical bug in the project → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|floating point]].
 
 **Log of zero** in cross-entropy → `-inf`. Clip, or use a fused log-softmax.
 

@@ -339,7 +339,7 @@ repeat:
 
 **Choose the representation for the operation.** Meshes for rendering, half-edge for editing, SDFs for booleans and blending, NURBS for CAD, point clouds for capture.
 
-**Check for degenerate triangles** — zero area, duplicate vertices. **They produce NaN normals** that propagate silently. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|NaN]]
+**Check for degenerate triangles** — zero area, duplicate vertices. **They produce NaN normals** that propagate silently. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2|NaN]]
 
 **Validate manifoldness** before running anything topological.
 

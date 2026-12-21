@@ -362,7 +362,7 @@ Measured, not assumed: 400 runs at each sample count, each estimating how much o
 
 **Use Russian roulette** rather than a hard depth cap.
 
-**Watch for self-intersection.** A ray starting exactly on a surface re-hits it due to floating-point error — **shadow acne, again.** Offset the ray origin along the normal, or use a minimum $t$. **This is the first bug every ray tracer hits.** → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Floating point]]
+**Watch for self-intersection.** A ray starting exactly on a surface re-hits it due to floating-point error — **shadow acne, again.** Offset the ray origin along the normal, or use a minimum $t$. **This is the first bug every ray tracer hits.** → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Floating point]]
 
 ## More practical notes on ray tracing
 <!-- bite: fc67c5e0-4d48-49cc-8878-72ed8b52ebf2 -->

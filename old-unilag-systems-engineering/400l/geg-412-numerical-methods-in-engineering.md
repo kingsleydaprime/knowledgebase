@@ -15,21 +15,38 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|Errors, accuracy and stability]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#The premise|The premise]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Where this already matters to you|Where this already matters to you]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#The two failure modes|The two failure modes]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Conditioning and stability|Conditioning and stability]]
+1. **[[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|Errors, accuracy and stability]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#What conditioning, stability and order are|What conditioning, stability and order are]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Conditioning|Conditioning]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Worked example 1: two lines crossing steeply|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Stability|Stability]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#A problem no method can save|A problem no method can save]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Orders of convergence|Orders of convergence]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#The practical mindset|The practical mindset]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Reading this track|Reading this track]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Machine epsilon|Machine epsilon]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Catastrophic cancellation|Catastrophic cancellation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Summation|Summation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Error propagation|Error propagation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Forward and backward error|Forward and backward error]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Special values in practice|Special values in practice]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Practical notes|Practical notes]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Finding p from three errors|Finding p from three errors]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Worked example 3: the order of Newton's method|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Order of accuracy|Order of accuracy]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Finding p from two step sizes|Finding p from two step sizes]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Worked example 5: the order of the central difference|Worked example 5: the order of the central difference]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Habits for trusting a number|Habits for trusting a number]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#What floating point is|What floating point is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Machine epsilon|Machine epsilon]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 1: the gap near a million|Worked example 1: the gap near a million]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Comparing two floats|Comparing two floats]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Catastrophic cancellation|Catastrophic cancellation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 2: the small root on a 4-figure calculator|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Other cancellations and their fixes|Other cancellations and their fixes]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Summation|Summation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 4: ten small numbers swallowed|Worked example 4: ten small numbers swallowed]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Kahan and pairwise summation|Kahan and pairwise summation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#What error propagation is|What error propagation is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#The condition number|The condition number]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 1: the exponential at x = 10|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Condition numbers worth knowing|Condition numbers worth knowing]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 3: the logarithm near 1 and near 20|Worked example 3: the logarithm near 1 and near 20]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Forward and backward error|Forward and backward error]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 4: how far off is ln 1.01|Worked example 4: how far off is ln 1.01]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Special values|Special values]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Habits for floating-point code|Habits for floating-point code]]
 2. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Applications to non-linear equations]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#The problem|The problem]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Bisection|Bisection]]
@@ -58,12 +75,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Worked example 5: two curves|Worked example 5: two curves]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Your turn: a curve and a circle|Your turn: a curve and a circle]]
 6. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear systems]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Why this note matters most|Why this note matters most]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Why linear systems matter most|Why linear systems matter most]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Never invert the matrix|Never invert the matrix]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#LU decomposition|LU decomposition]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Specialised factorisations|Specialised factorisations]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Conditioning|Conditioning]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Sparse systems|Sparse systems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Direct sparse solvers|Direct sparse solvers]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Iterative solvers|Iterative solvers]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Preconditioning|Preconditioning]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Choosing|Choosing]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Practical notes|Practical notes]]
 7. **[[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|Gaussian elimination with partial pivoting]]**

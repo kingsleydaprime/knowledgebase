@@ -19,7 +19,7 @@ Difficulty: 🟢 starter (hours–days) · 🟡 intermediate (a week or two) · 
 ## Numerical methods & information theory
 
 - 🟢 ⭐ **Plot the finite-difference error U-curve** — compute $f'(x)$ at $h$ from $10^{-1}$ to $10^{-16}$, plot the error. **The V shape is the whole of [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|note 01]] in one picture**, and it takes five minutes.
-- 🟢 **Break the quadratic formula** — solve $x^2 + 10^8x + 1 = 0$ naively and with the stable form. **Watch half your digits vanish** → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|03]].
+- 🟢 **Break the quadratic formula** — solve $x^2 + 10^8x + 1 = 0$ naively and with the stable form. **Watch half your digits vanish** → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|03]].
 - 🟢 **Measure the entropy of a real file**, then compare against what `gzip` and `zstd` achieve. **The gap is the redundancy your model isn't capturing** → [[information-theory/01-what-information-is|01]].
 - 🟡 **Reproduce Runge's phenomenon** — interpolate $1/(1+25x^2)$ at 5, 10, 20 equally-spaced points. **More points makes it worse.** Then use Chebyshev nodes and watch it converge → [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|09]].
 - 🟡 **Hit a stiffness wall** — integrate a stiff ODE with `RK45` and with `BDF`. **Compare step counts; it's usually orders of magnitude** → [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|12]].

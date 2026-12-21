@@ -112,7 +112,7 @@ print(f"£{total_pence / 100:.2f}")     # £10.00 — convert only to DISPLAY
 
 Or `decimal.Decimal("0.10")`, which is slower but exact for decimal fractions.
 
-**Why rounding at the end is not the fix:** it hides this instance and leaves the class of bug in place. With enough operations the error exceeds your rounding precision, and you get a discrepancy nobody can reproduce. Financial systems use integers or decimals for exactly this reason → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|floating point]].
+**Why rounding at the end is not the fix:** it hides this instance and leaves the class of bug in place. With enough operations the error exceeds your rounding precision, and you get a discrepancy nobody can reproduce. Financial systems use integers or decimals for exactly this reason → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|floating point]].
 
 ### 7. FizzBuzz, then FizzBuzz differently
 

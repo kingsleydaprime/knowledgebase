@@ -337,7 +337,7 @@ After $1$ second the explicit ball sits where the semi-implicit ball was at $0.5
 
 **Enable CCD only for fast small objects.** It's expensive and unnecessary for most bodies.
 
-**Normalise quaternions every step.** Numerical drift accumulates. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Error accumulation]]
+**Normalise quaternions every step.** Numerical drift accumulates. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Error accumulation]]
 
 **Check the sign before SLERP.**
 

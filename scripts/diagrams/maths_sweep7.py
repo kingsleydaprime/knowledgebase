@@ -386,13 +386,13 @@ def num_forward_backward():
     k = 1 / math.log(1.01)
     back = EPS / 2
     fwd = k * back
-    data = 5e-4                                              # a value measured to 3 significant figures
+    data = 0.0005 / 1.01                                     # read as 1.010, good to ±0.0005
     assert close(fwd, 1.12e-14, 1e-16) and close(k * data, 0.050, 0.001)
     s = Svg(660, 300, 'Forward and backward error for ln x at x = 1.01. The computed answer is exactly ln of a '
                       'slightly different input: the backward error is about 1.1 × 10⁻¹⁶, relative. The condition '
                       'number 100.5 multiplies it, so the forward error, how far the answer is from the true ln '
-                      '1.01, is at most about 1.1 × 10⁻¹⁴. If 1.01 was measured to 3 figures, the data is already '
-                      'uncertain by 5 × 10⁻⁴, which becomes 5% in the answer: the arithmetic is not the problem')
+                      '1.01, is at most about 1.1 × 10⁻¹⁴. If 1.01 was measured as 1.010, good to ±0.0005, the data is '
+                      'already uncertain by 5 × 10⁻⁴, which becomes 5% in the answer: the arithmetic is not the problem')
     box(s, 30, 50, 230, 110, '', BLUE)
     box(s, 400, 50, 230, 110, '', PURPLE)
     s.text(145, 72, 'inputs', 13, BLUE, 'middle', 'bold')
@@ -412,10 +412,117 @@ def num_forward_backward():
     arrow(s, 200, 112, 548, 112, ORANGE, 1.5)
     s.text(375, 104, 'ŷ = ln x̂ exactly', 11, ORANGE)
     s.text(330, 192, f'forward  ≲  κ × backward  =  100.5 × 1.1 × 10⁻¹⁶  ≈  1.1 × 10⁻¹⁴', 14, INK, 'middle', 'bold')
-    s.text(330, 232, 'But if 1.01 was measured to 3 figures, the data is already off by up to 5 × 10⁻⁴:', 12, GREY)
+    s.text(330, 232, 'But if x was measured as 1.010 ± 0.0005, the data is already off by up to 5 × 10⁻⁴:', 12, GREY)
     s.text(330, 256, f'100.5 × 5 × 10⁻⁴ ≈ {k * data:.0%} in the answer, from the measurement, not the arithmetic',
            12, RED, 'middle', 'bold')
     s.save('sweep-num-forward-backward.svg', OUT)
+
+
+def r4(x):
+    """Round to 4 significant figures: the toy calculator of Floating Point and Error 1."""
+    from decimal import Context, Decimal
+    return float(Context(prec=4).plus(Decimal(repr(x))))
+
+
+def num_four_digit_cancellation():
+    # worked example 2: x^2 - 1000x + 1 = 0 on a 4-figure calculator
+    disc = r4(r4(1000 ** 2) - 4)
+    root = r4(math.sqrt(disc))
+    naive = r4(r4(1000 - root) / 2)
+    big = r4(r4(1000 + root) / 2)
+    small = r4(1 / big)
+    true_small = 500 - math.sqrt(249999)
+    assert disc == 1e6 and root == 1000.0 and naive == 0.0 and big == 1000.0 and small == 0.001
+    assert close(true_small, 0.001000001, 1e-12)
+    # worked example 3: sqrt(10001) - sqrt(10000) on the same calculator
+    a, b = r4(math.sqrt(10001)), r4(math.sqrt(10000))
+    assert close(math.sqrt(10001), 100.005, 1e-5) and a == 100.0 and b == 100.0 and r4(a - b) == 0.0
+    better = r4(1 / r4(a + b))
+    true_diff = math.sqrt(10001) - 100
+    assert better == 0.005 and close(true_diff, 0.0049999, 1e-7)
+    assert close((better - true_diff) / true_diff, 2.5e-5, 1e-7)
+    s = Svg(680, 360, 'Cancellation on a calculator that keeps 4 significant figures. Top, the small root of x² − '
+                      '1000x + 1 = 0: b² − 4ac = 999,996 rounds to 1,000,000, its square root is 1000, and the '
+                      'textbook (1000 − 1000)/2 gives 0, 100% wrong; the stable way adds instead, big root (1000 + '
+                      '1000)/2 = 1000, small root 1/1000 = 0.001000, against the true 0.001000001. Bottom, √10001 − '
+                      '√10000: both roots round to 100.0 and the difference is 0; rewritten as 1/(100.0 + 100.0) it '
+                      'is 0.005000, against the true 0.0049999')
+    s.text(340, 26, 'A calculator that keeps 4 significant figures', 14, INK, 'middle', 'bold')
+    rows = [(60, 'Small root of x² − 1000x + 1 = 0',
+             ['b² − 4ac = 999,996 → 1,000,000', '√ = 1000', '(1000 − 1000) / 2 = 0'],
+             ['big root (1000 + 1000) / 2 = 1000', 'small root 1 / 1000 = 0.001000'],
+             'true 0.001000001'),
+            (215, '√10001 − √10000',
+             ['√10001 = 100.005 → 100.0', '√10000 = 100.0', '100.0 − 100.0 = 0'],
+             ['1 / (100.0 + 100.0)', '= 1 / 200.0 = 0.005000'],
+             'true 0.0049999')]
+    for y, ttl, bad, good, truth in rows:
+        s.text(30, y, ttl, 13, INK, 'start', 'bold')
+        s.text(30, y + 22, 'Subtract (textbook)', 12, RED, 'start', 'bold')
+        s.text(360, y + 22, 'Rewrite so nothing is subtracted', 12, GREEN, 'start', 'bold')
+        for i, t in enumerate(bad):
+            s.text(30, y + 44 + i * 20, t, 12, INK, 'start')
+        for i, t in enumerate(good):
+            s.text(360, y + 44 + i * 20, t, 12, INK, 'start')
+        box(s, 30, y + 100, 250, 34, 'answer 0: every digit lost', RED, 12)
+        box(s, 360, y + 100, 290, 34, f'good to 4 figures ({truth})', GREEN, 12)
+    s.save('sweep-num-four-digit-cancellation.svg', OUT)
+
+
+def num_swallowed_sum():
+    naive, small = [1000.0], [0.0]
+    for _ in range(10):
+        naive.append(r4(naive[-1] + 0.4))
+        small.append(r4(small[-1] + 0.4))
+    last = r4(1000 + small[-1])
+    assert naive == [1000.0] * 11 and close(small[-1], 4.0, 1e-12) and last == 1004.0
+    assert r4(1000.4) == 1000.0
+    s = Svg(640, 330, 'Adding 0.4 to 1000 ten times on a 4-figure calculator. Added one at a time to the 1000, '
+                      'each 1000.4 rounds back to 1000, so the total stays 1000 after all ten additions: 4 is lost. '
+                      'Added to each other first, the ten 0.4s make 4.0, and 1000 + 4.0 = 1004, the true total')
+    pl = Plot(s, 80, 260, 380, 190, (0, 10), (995, 1006))
+    pl.axes(xt=range(0, 11, 2), yt=(1000, 1004), xl='number of 0.4s added', yl='running total')
+    poly(pl, [(i, 1000 + 0.4 * i) for i in range(11)], GREEN, 2, dash='6 4')
+    poly(pl, [(i, v) for i, v in enumerate(naive)], RED, 3)
+    for i, v in enumerate(naive):
+        pl.dot(i, v, RED, 4)
+    pl.dot(10, 1004, GREEN, 6)
+    s.text(pl.X(10) - 6, pl.Y(1004) - 12, 'true 1004', 12, GREEN, 'end', 'bold')
+    s.text(pl.X(5), pl.Y(1000) + 22, 'one at a time: 1000.4 → 1000, every time', 12, RED, 'middle', 'bold')
+    box(s, 485, 70, 135, 60, '1000 + 0.4', RED, 13, sub='= 1000.4 → 1000')
+    box(s, 485, 150, 135, 60, 'ten 0.4s first', GREEN, 13, sub='= 4.0')
+    box(s, 485, 220, 135, 50, '1000 + 4.0 = 1004', GREEN, 13)
+    s.text(320, 312, 'Small numbers added to a big one are swallowed; added to each other first, they survive', 12,
+           GREY)
+    s.save('sweep-num-swallowed-sum.svg', OUT)
+
+
+def num_amplification():
+    # worked examples 1 and 2 of Floating Point and Error 2: the same 10^-6 input error, two condition numbers
+    rel_in = 1e-6
+    out_exp = math.exp(10 * (1 + rel_in)) / math.exp(10) - 1
+    x, xt = 1.001, 1.001 * (1 + rel_in)
+    out_sub = ((xt - 1) - (x - 1)) / (x - 1)
+    assert close(out_exp, 1.0e-5, 1e-9) and close(out_sub, 1.001e-3, 1e-7)
+    assert close(10 * rel_in, out_exp, 1e-9) and close(x / (x - 1), 1001, 1e-6)
+    s = Svg(640, 320, 'The same relative input error of 10⁻⁶ through two calculations, on a log scale. Through '
+                      'e to the x at x = 10 the condition number is 10, so the output error is 10⁻⁵, ten times '
+                      'bigger. Through x − 1 at x = 1.001 the condition number is 1001, so the output error is about '
+                      '10⁻³, a thousand times bigger')
+    s.text(320, 26, 'Output error = κ × input error', 14, INK, 'middle', 'bold')
+    pl = Plot(s, 90, 270, 500, 200, (0, 3), (-7, -2))
+    pl.axes()
+    yticks(pl, range(-7, -1), [f'10{sup(e)}' for e in range(-7, -1)])
+    bars = [(0.5, rel_in, BLUE, 'input', 'error 10⁻⁶'),
+            (1.5, out_exp, ORANGE, 'eˣ at x = 10', 'κ = 10 → 10⁻⁵'),
+            (2.5, out_sub, RED, 'x − 1 at x = 1.001', 'κ = 1001 → 10⁻³')]
+    for cx, v, col, lab, note in bars:
+        top = pl.Y(math.log10(v))
+        s.rect(pl.X(cx) - 45, top, 90, pl.y0 - top, col, opacity=0.75)
+        s.text(pl.X(cx), pl.y0 + 20, lab, 12, INK)
+        s.text(pl.X(cx), top - 8, note, 12, col, 'middle', 'bold')
+    s.text(30, 60, 'relative error', 12, INK, 'start')
+    s.save('sweep-num-amplification.svg', OUT)
 
 
 # ---------------- 03 Root finding ----------------
@@ -1796,6 +1903,9 @@ if __name__ == '__main__':
     num_cancellation()
     num_log_condition()
     num_forward_backward()
+    num_four_digit_cancellation()
+    num_swallowed_sum()
+    num_amplification()
     root_problem()
     root_bisection()
     root_newton()

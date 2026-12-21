@@ -169,7 +169,7 @@ Distributed and multi-GPU computing is using many graphics cards together, often
 
 **Straggler detection.** One slow GPU (thermal throttling, a bad link) **slows every collective**, because all-reduce waits for the slowest participant. **Monitor per-rank step times.**
 
-**Determinism is hard.** Different device counts change reduction order, and floating-point addition isn't associative. **Bit-exact reproducibility across cluster sizes is generally not achievable** — and this is the same non-associativity from [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|note 02]], at scale.
+**Determinism is hard.** Different device counts change reduction order, and floating-point addition isn't associative. **Bit-exact reproducibility across cluster sizes is generally not achievable** — and this is the same non-associativity from [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Floating Point and Error 1]], at scale.
 
 > **Large training runs are distributed systems**, with all that implies: partial failure, stragglers, coordination overhead, and the need for observability. → [[architecture/04-distributed-systems/index|Distributed Systems]]
 

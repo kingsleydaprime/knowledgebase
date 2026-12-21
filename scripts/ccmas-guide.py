@@ -410,7 +410,7 @@ COURSES = [
   ]),
   C(200, 2, "LAG-SSG 252", "Introduction to Numerical Methods", "2", "C", topics=[
     ("Why numerical methods; basic concepts", ["mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1"]),
-    ("Errors, their propagation and round-off", ["mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error"]),
+    ("Errors, their propagation and round-off", ["mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1", "mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2"]),
     ("Solving non-linear equations: bisection, Newton-Raphson and secant methods", ["mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding"]),
     ("Interpolation and polynomial approximation: Lagrange and least squares", ["mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation"]),
     ("Newton's divided difference interpolation", ["mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation"]),

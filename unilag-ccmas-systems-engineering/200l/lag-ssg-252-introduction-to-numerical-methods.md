@@ -16,21 +16,32 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|Why numerical methods; basic concepts]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#The premise|The premise]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Where this already matters to you|Where this already matters to you]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#The two failure modes|The two failure modes]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Conditioning and stability|Conditioning and stability]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Orders of convergence|Orders of convergence]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#The practical mindset|The practical mindset]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Reading this track|Reading this track]]
-2. **[[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Errors, their propagation and round-off]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Machine epsilon|Machine epsilon]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Catastrophic cancellation|Catastrophic cancellation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Summation|Summation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Error propagation|Error propagation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Forward and backward error|Forward and backward error]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Special values in practice|Special values in practice]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error#Practical notes|Practical notes]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#What numerical methods are|What numerical methods are]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Where numerical methods are used|Where numerical methods are used]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Truncation error|Truncation error]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Worked example 1: the slope with a step of 0.5|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Rounding error|Rounding error]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Worked example 4: a step too small to see|Worked examples]] (2): start at the first and work through all 2
+2. **[[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Errors, their propagation and round-off]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#What floating point is|What floating point is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Machine epsilon|Machine epsilon]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 1: the gap near a million|Worked example 1: the gap near a million]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Comparing two floats|Comparing two floats]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Catastrophic cancellation|Catastrophic cancellation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 2: the small root on a 4-figure calculator|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Other cancellations and their fixes|Other cancellations and their fixes]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Summation|Summation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 4: ten small numbers swallowed|Worked example 4: ten small numbers swallowed]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Kahan and pairwise summation|Kahan and pairwise summation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#What error propagation is|What error propagation is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#The condition number|The condition number]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 1: the exponential at x = 10|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Condition numbers worth knowing|Condition numbers worth knowing]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 3: the logarithm near 1 and near 20|Worked example 3: the logarithm near 1 and near 20]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Forward and backward error|Forward and backward error]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 4: how far off is ln 1.01|Worked example 4: how far off is ln 1.01]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Special values|Special values]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Habits for floating-point code|Habits for floating-point code]]
 3. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Solving non-linear equations: bisection, Newton-Raphson and secant methods]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#The problem|The problem]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Bisection|Bisection]]

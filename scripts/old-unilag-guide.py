@@ -610,7 +610,7 @@ COURSES = [
     ("Feasibility studies", ["engineering-economics/36-capital-budgeting-2"]),
   ]),
   dict(level=400, sem=1, code="GEG 412", title="Numerical Methods in Engineering", units="3", status="Compulsory", topics=[
-    ("Errors, accuracy and stability", ["mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2", "mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error"]),
+    ("Errors, accuracy and stability", ["mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2", "mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1", "mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2"]),
     ("Applications to non-linear equations", ["mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding"]),
     ("Bisection, regula falsi, Newton and secant by hand", ["mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand"]),
     ("Fixed-point iteration and Aitken's acceleration", ["mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems"]),

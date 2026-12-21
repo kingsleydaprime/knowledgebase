@@ -377,13 +377,13 @@ You can tell a badly conditioned problem from an unstable method, and read a met
 
 Lessons 04 to 06 are root finding, linear systems and eigenvalues. Lessons 07 to 11 turn tables of values into derivatives, curves and areas. Lessons 12 and 13 step differential equations forward in time and space, and lesson 14 is optimisation.
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|03 — Floating Point and Error]]: where rounding error comes from, and how to keep it small.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|03 — Floating Point and Error 1: Storing Numbers and Cancellation]]: where rounding error comes from, and how to keep it small.
 
 ## Related
 <!-- bite: 21cb0f29-96e7-41fe-becb-3ec8eec177b3 -->
 
 - Previous: [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|01 — Why Numerical Methods 1: Two Kinds of Error]] — truncation and rounding error, a forward-difference slope and its error, and the best step size.
-- [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Floating Point and Error]]: the rounding error in detail
+- [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Floating Point and Error]]: the rounding error in detail
 - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]: the condition number of a matrix
 - [[continuum-mechanics/13-computational-methods-and-fem|Computational Methods and FEM]]: these ideas at work in engineering
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]

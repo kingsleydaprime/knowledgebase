@@ -142,7 +142,7 @@ $$f'(x) \approx \frac{f(x+h)-f(x-h)}{2h} \qquad O(h^2)\text{, central difference
 
 > **Integration is well-conditioned; differentiation is not.** Integration averages, which **smooths noise**. Differentiation amplifies it — noise of size $\eta$ produces derivative error $\eta/h$.
 >
-> **So there's an optimal $h$** balancing truncation against rounding — around $\sqrt[3]{\epsilon} \approx 10^{-5}$ for central differences — **and you cannot do better.** → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|The error U-curve]]
+> **So there's an optimal $h$** balancing truncation against rounding — around $\sqrt[3]{\epsilon} \approx 10^{-5}$ for central differences — **and you cannot do better.** → [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|The error U-curve]]
 
 **The better options when you need derivatives:**
 

@@ -28,7 +28,8 @@ Lesson 03 is the base for everything after it. The "by hand" lessons work each m
 
 1. [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|01 — Why Numerical Methods 1: Two Kinds of Error]]: truncation and rounding error, a forward-difference slope and its error, and the best step size.
 2. [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|02 — Why Numerical Methods 2: Conditioning, Stability and Order]]: conditioning and stability, Wilkinson's polynomial, and reading the order of convergence or accuracy from a method's errors.
-3. [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|03 — Floating Point and Error]]: machine epsilon, catastrophic cancellation, Kahan summation, and forward and backward error.
+3. [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|03 — Floating Point and Error 1: Storing Numbers and Cancellation]]: machine epsilon, the gaps between stored numbers, catastrophic cancellation and accurate summation.
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2|03 — Floating Point and Error 2: How Error Travels]]: the condition number, forward and backward error, NaN and habits for floating-point code.
 4. [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|04 — Root Finding]]: bisection, Newton and secant methods, and why Brent's method is the one to call in practice.
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|04a — Root Finding by Hand]]: iteration tables and the four methods side by side.
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|04b — Fixed-Point Iteration, Aitken and Newton for Systems]]
@@ -57,7 +58,7 @@ Lesson 03 is the base for everything after it. The "by hand" lessons work each m
 
 1. Conditioning belongs to the problem; stability belongs to the method. When an answer is bad, this tells you whether to change the code or restate the problem ([[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|02]]).
 2. Smaller steps eventually make things worse: truncation error falls, rounding error rises, and the best step is around $\sqrt{\epsilon}$ ([[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|01]]).
-3. Multiplying and dividing never lose relative precision, but subtracting two nearly equal numbers can lose all of it ([[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|03]]).
+3. Multiplying and dividing never lose relative precision, but subtracting two nearly equal numbers can lose all of it ([[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|03]]).
 4. Don't invert a matrix to solve $Ax = b$; solve it directly. That is about three times cheaper, more accurate, and keeps a sparse matrix sparse ([[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05]]).
 5. Don't form the normal equations for least squares, because that squares the condition number. Use QR or SVD ([[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05]]).
 6. A condition number of $\kappa = 10^k$ costs you about $k$ digits, and a small residual doesn't mean a small error ([[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05]]).

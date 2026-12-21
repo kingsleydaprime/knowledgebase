@@ -38,7 +38,7 @@ Notes that save real time later:
 
 **Integers have limits.** A 32-bit signed integer stops at 2,147,483,647. Exceed it and it either errors or silently *wraps* to a large negative number. Python grows integers automatically; most languages don't. → [[computer-architecture/02-data-representation|data representation]].
 
-**Floats are approximations.** `0.1 + 0.2` does not equal `0.3` — it's `0.30000000000000004`. This isn't a bug in your language; it's a consequence of representing decimals in binary, and it's the same in every language. **Never compare floats with `==`, and never use them for money** — use integer minor units (pence, cents) or a decimal type. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|floating point]].
+**Floats are approximations.** `0.1 + 0.2` does not equal `0.3` — it's `0.30000000000000004`. This isn't a bug in your language; it's a consequence of representing decimals in binary, and it's the same in every language. **Never compare floats with `==`, and never use them for money** — use integer minor units (pence, cents) or a decimal type. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|floating point]].
 
 **A character is not a one-character string.** `'A'` and `"A"` are different types in languages that distinguish them. Python doesn't; Java and C do.
 
@@ -233,7 +233,7 @@ Try each one before you open the answer.
 - [[programming-fundamentals/15-how-types-actually-work|how types actually work]] — **the deeper version of this note**: the bit-level story, and value/reference, mutable/immutable, static/dynamic and strong/weak as four separate questions
 - [[programming-fundamentals/06-control-flow|control flow]] — making decisions with these values
 - [[programming-fundamentals/07-collections|collections]] — many values under one name
-- [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|floating point]] — why `0.1 + 0.2` isn't `0.3`
+- [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|floating point]] — why `0.1 + 0.2` isn't `0.3`
 - [[computer-architecture/02-data-representation|data representation]] — how these are actually stored
 - [[concepts/01-best-practices/01-clean-code/index|clean code]] — naming, at length
 

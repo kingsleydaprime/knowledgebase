@@ -118,7 +118,7 @@ $$x_{n+1} = x_n - f(x_n)\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}$$
 
 **One function evaluation per step instead of two** (Newton needs $f$ and $f'$), so **in evaluations-per-digit it often beats Newton** when derivatives are expensive.
 
-**Watch for cancellation** in the denominator as the points converge — $f(x_n) - f(x_{n-1})$ is exactly the near-equal subtraction from [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|note 02]].
+**Watch for cancellation** in the denominator as the points converge — $f(x_n) - f(x_{n-1})$ is exactly the near-equal subtraction from [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Floating Point and Error 1]].
 
 ## Seeing the secant
 <!-- bite: b1b125bc-3c1a-4a77-9e21-1c093965a80d -->

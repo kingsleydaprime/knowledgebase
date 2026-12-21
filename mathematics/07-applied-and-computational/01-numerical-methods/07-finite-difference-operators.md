@@ -9,7 +9,7 @@ id: f3bd5ae4-458a-4a75-b997-003a7c384c21
 ## Before you start
 <!-- bite: 5782c05a-fbb2-4069-973c-42de498b9bb0 -->
 
-You should know Taylor series, $f(x + h) = f(x) + hf'(x) + \tfrac{h^2}{2}f''(x) + \dots$, and the binomial expansion. [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|03 — Floating Point and Error]] explains why tiny $h$ is not always better.
+You should know Taylor series, $f(x + h) = f(x) + hf'(x) + \tfrac{h^2}{2}f''(x) + \dots$, and the binomial expansion. [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|03 — Floating Point and Error]] explains why tiny $h$ is not always better.
 
 After this lesson you will be able to:
 

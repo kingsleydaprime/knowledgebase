@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" width="680" height="360" role="img">
+<title>Cancellation on a calculator that keeps 4 significant figures. Top, the small root of x² − 1000x + 1 = 0: b² − 4ac = 999,996 rounds to 1,000,000, its square root is 1000, and the textbook (1000 − 1000)/2 gives 0, 100% wrong; the stable way adds instead, big root (1000 + 1000)/2 = 1000, small root 1/1000 = 0.001000, against the true 0.001000001. Bottom, √10001 − √10000: both roots round to 100.0 and the difference is 0; rewritten as 1/(100.0 + 100.0) it is 0.005000, against the true 0.0049999</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="340.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A calculator that keeps 4 significant figures</text>
+<text x="30.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Small root of x² − 1000x + 1 = 0</text>
+<text x="30.0" y="82.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Subtract (textbook)</text>
+<text x="360.0" y="82.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Rewrite so nothing is subtracted</text>
+<text x="30.0" y="104.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">b² − 4ac = 999,996 → 1,000,000</text>
+<text x="30.0" y="124.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">√ = 1000</text>
+<text x="30.0" y="144.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">(1000 − 1000) / 2 = 0</text>
+<text x="360.0" y="104.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">big root (1000 + 1000) / 2 = 1000</text>
+<text x="360.0" y="124.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">small root 1 / 1000 = 0.001000</text>
+<rect x="30.0" y="160.0" width="250.0" height="34.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="155.0" y="182.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">answer 0: every digit lost</text>
+<rect x="360.0" y="160.0" width="290.0" height="34.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="505.0" y="182.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">good to 4 figures (true 0.001000001)</text>
+<text x="30.0" y="215.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">√10001 − √10000</text>
+<text x="30.0" y="237.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Subtract (textbook)</text>
+<text x="360.0" y="237.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Rewrite so nothing is subtracted</text>
+<text x="30.0" y="259.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">√10001 = 100.005 → 100.0</text>
+<text x="30.0" y="279.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">√10000 = 100.0</text>
+<text x="30.0" y="299.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">100.0 − 100.0 = 0</text>
+<text x="360.0" y="259.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1 / (100.0 + 100.0)</text>
+<text x="360.0" y="279.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">= 1 / 200.0 = 0.005000</text>
+<rect x="30.0" y="315.0" width="250.0" height="34.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="155.0" y="337.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">answer 0: every digit lost</text>
+<rect x="360.0" y="315.0" width="290.0" height="34.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="505.0" y="337.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">good to 4 figures (true 0.0049999)</text>
+</svg>

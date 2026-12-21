@@ -24,15 +24,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Systems of equations|Systems of equations]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Practical notes|Practical notes]]
 2. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Solving systems of linear equations]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Sparse systems|Sparse systems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Why linear systems matter most|Why linear systems matter most]]
+3. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Iterative methods]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Iterative solvers|Iterative solvers]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Preconditioning|Preconditioning]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Choosing|Choosing]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Practical notes|Practical notes]]
-3. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Iterative methods]]**
-   - Taught together with Methods of matrix inversion: [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|read the same lesson]]
 4. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Ill-conditioning]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Conditioning|Conditioning]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Sparse systems|Sparse systems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Direct sparse solvers|Direct sparse solvers]]
 5. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Methods of matrix inversion]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Why this note matters most|Why this note matters most]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Never invert the matrix|Never invert the matrix]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#LU decomposition|LU decomposition]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Specialised factorisations|Specialised factorisations]]

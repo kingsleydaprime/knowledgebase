@@ -15,11 +15,11 @@ Solutions with measured results in [[mathematics/07-applied-and-computational/01
 
 **1. Plot the U-curve.**
 Approximate $f'(1)$ for $f(x)=\sin x$ with the forward difference $(f(x+h)-f(x))/h$, for $h = 10^{-1}$ down to $10^{-16}$. Plot absolute error against $h$ on log axes.
-**Done when:** you have a clear **V shape**, you can name which error dominates on each arm, and you can predict where the minimum sits from machine epsilon alone — *before* looking at your plot → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|note 02]].
+**Done when:** you have a clear **V shape**, you can name which error dominates on each arm, and you can predict where the minimum sits from machine epsilon alone — *before* looking at your plot → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Floating Point and Error 1]].
 
 **2. Break the quadratic formula.**
 Solve $x^2 + 10^8 x + 1 = 0$ with the textbook formula. Compare the small root against the algebraically equivalent stable form $x = -2c/(b + \sqrt{b^2-4ac})$.
-**Done when:** the naive small root is visibly wrong, you can quantify the relative error, and you can name the mechanism that destroyed it → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|note 02]].
+**Done when:** the naive small root is visibly wrong, you can quantify the relative error, and you can name the mechanism that destroyed it → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Floating Point and Error 1]].
 
 **3. Lose digits to conditioning.**
 Build the $n \times n$ Hilbert matrix $H_{ij} = 1/(i+j+1)$. Set $x = (1,1,\dots,1)$, compute $b = Hx$, then solve $Hx' = b$ and measure $\|x' - x\|_\infty$, for $n = 5, 8, 10, 12$.
@@ -27,7 +27,7 @@ Build the $n \times n$ Hilbert matrix $H_{ij} = 1/(i+j+1)$. Set $x = (1,1,\dots,
 
 **4. Make addition non-associative.**
 Sum $10^7$ copies of `0.1` left-to-right, then in reverse, then sorted ascending, then with Kahan summation. Compare all four against the exact answer.
-**Done when:** you have four different results, and can order them by accuracy *and explain the ordering* → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|note 02]].
+**Done when:** you have four different results, and can order them by accuracy *and explain the ordering* → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Floating Point and Error 1]].
 
 ---
 

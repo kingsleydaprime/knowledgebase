@@ -186,7 +186,7 @@ Fitting a line to 1,000 points, counting gradients of single points. One full-ba
 ## Practical notes
 <!-- bite: c72e02f0-1ca9-4ad9-95b9-29c74fae7c02 -->
 
-**Scale your variables.** The highest-value single action, and it's the conditioning fix. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error|Scaling]]
+**Scale your variables.** The highest-value single action, and it's the conditioning fix. → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2|Scaling]]
 
 **Provide analytic gradients** if you can, or use automatic differentiation. **Finite-difference gradients are $n+1$ function evaluations and inherit the [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|differentiation error floor]]** — accurate to about $\sqrt{\epsilon}$ at best.
 
