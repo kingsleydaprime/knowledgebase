@@ -4,7 +4,7 @@ id: f46baa65-947b-4fa1-9e4c-74546ea4019d
 
 # Random Numbers 1: What Makes a Number Random
 
-What makes a number random enough to trust? Every simulation starts from numbers on [0, 1] that must be uniform and independent.
+**A random number in simulation is a value between 0 and 1, uniform and independent of the others, from which every random event in the model is built.**
 
 ## Before you start
 <!-- bite: 66e468ea-5339-4c2a-8254-283863ff8f5c -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a random number is
 <!-- bite: 8ecd8381-96e0-4cb1-959f-dde70d9be313 -->
 
-In a simulation, every random event, such as the gap between arrivals, a service time or a breakdown, starts as a **random number**: a value between 0 and 1. That number is then turned into whatever distribution you need (lesson 21).
+Lessons 14 and 15 used exponential gaps and service times. But where does each random gap come from, and what makes a number random enough to trust? Every random event, such as the gap between arrivals, a service time or a breakdown, starts as a random number. That number is then turned into whatever distribution you need (lesson 21).
 
 So the whole simulation rests on these numbers. If they are biased or patterned, every queue and every Monte Carlo result inherits the problem. This lesson says what "random" means precisely. Lessons 17 and 18 then make the numbers, and lessons 19 and 20 test them.
 

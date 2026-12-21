@@ -4,7 +4,7 @@ id: fe672927-b46b-4dc8-8d59-f548c4cc104e
 
 # Systems and Their Components
 
-How do we describe a system before modelling it? Every system sorts into types and fits five components: entities, attributes, state, activities and events.
+**Describing a system means naming its type, which tells you what kind of model it needs, and filling in its five components: entities, attributes, state, activities and events.**
 
 ## Before you start
 <!-- bite: 32fa1ffb-9e6a-4731-a95e-1875d0ee10ba -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What describing a system involves
 <!-- bite: f2fe8329-8d70-4a57-9433-e393cf541b75 -->
 
-Before you can model a system, you need a way to describe it. This lesson gives you two tools. The first is a set of labels for the *type* of system, which tells you what kind of model it needs. The second is a checklist of five *components*, which you fill in for any system, whether it is a railway, a factory or a hospital. The same checklist comes back in every case question in the exam.
+Lesson 02 said when to simulate. But how do we describe a system before modelling it? The type labels come first. Then the five components work as a checklist you fill in for any system, whether it is a railway, a factory or a hospital. The same checklist comes back in every case question in the exam.
 
 ## Think of it like this
 <!-- bite: 36fbcbf3-6b83-4efb-a8a9-6c1cfd9cb002 -->

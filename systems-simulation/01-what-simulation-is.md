@@ -4,7 +4,7 @@ id: fa0bbf80-8a8c-461e-9b04-9c67a31110e8
 
 # What Simulation Is
 
-Would a third teller cut the bank queue? Simulation is running a model of a system over time, so you can watch how the system behaves without touching the real thing.
+**Simulation is running a model of a system over time, so you can watch how the system behaves without touching the real thing.**
 
 ## Before you start
 <!-- bite: 0c788b9d-3ea9-4dca-ad8c-cfe33f55f520 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What simulation is
 <!-- bite: 3d0f4882-f3fb-4a3c-9c60-d359ed5817e9 -->
 
-Imagine a bank manager who wants to know whether a third teller would cut the queue. She could hire one and see, but that costs money and upsets customers if it goes wrong. Or she could build a model of the bank on a computer, add the teller there, and run a week of customers through it in a few seconds.
+The introduction gave the big picture. But would a third teller actually cut the bank queue? Imagine a bank manager who wants to know. She could hire one and see, but that costs money and upsets customers if it goes wrong. Or she could build a model of the bank on a computer, add the teller there, and run a week of customers through it in a few seconds.
 
 That second option is simulation. You build a model of a real or planned system, run experiments on the model, and use what you see to decide what to do with the real system.
 

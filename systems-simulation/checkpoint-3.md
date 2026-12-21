@@ -47,7 +47,7 @@ $12$ replications give a mean wait of $15$ minutes with standard deviation $3.6$
 
 <details><summary>Solution</summary>
 
-Formula: half-width $= t \\cdot s/\\sqrt{n} = 2.201 \\times 3.6/\\sqrt{12} \\approx \\mathbf{2.29}$ minutes, giving roughly $12.71$ to $17.29$ minutes.
+Formula: half-width $= t \cdot s/\sqrt{n} = 2.201 \times 3.6/\sqrt{12} \approx \mathbf{2.29}$ minutes, giving roughly $12.71$ to $17.29$ minutes.
 
 **Revise:** [[systems-simulation/34-output-analysis|34 — Output Analysis]].
 
@@ -77,7 +77,7 @@ A calibrated model's route time is $54$ minutes against a real $60$ minutes. By 
 
 <details><summary>Solution</summary>
 
-Formula: error $= (\\text{real} - \\text{model})/\\text{real} = (60 - 54)/60 = \\mathbf{10\\%}$ fast.
+Formula: error $= (\text{real} - \text{model})/\text{real} = (60 - 54)/60 = \mathbf{10\\%}$ fast.
 
 **Revise:** [[systems-simulation/32-verification-and-validation-2|32 — Verification and Validation 2]].
 
@@ -85,11 +85,11 @@ Formula: error $= (\\text{real} - \\text{model})/\\text{real} = (60 - 54)/60 = \
 
 ## Question 6
 <!-- q: exact id="0dff4322" marks="3" answer="0.2" accept="1/5|20%" -->
-An M/M/2 queue has $\\lambda = 4$ per minute and $\\mu = 3$ per minute. What is $P_0$? (3 marks)
+An M/M/2 queue has $\lambda = 4$ per minute and $\mu = 3$ per minute. What is $P_0$? (3 marks)
 
 <details><summary>Solution</summary>
 
-$a = 4/3 \\approx 1.333$, $\\rho = a/2 \\approx 0.667$. Sum: $1 + 1.333 = 2.333$. Last term: $(1.333^2/2)/(1 - 0.667) \\approx 0.889/0.333 \\approx 2.667$. So $P_0 = 1/(2.333 + 2.667) = \\mathbf{0.2}$.
+$a = 4/3 \approx 1.333$, $\rho = a/2 \approx 0.667$. Sum: $1 + 1.333 = 2.333$. Last term: $(1.333^2/2)/(1 - 0.667) \approx 0.889/0.333 \approx 2.667$. So $P_0 = 1/(2.333 + 2.667) = \mathbf{0.2}$.
 
 **Revise:** [[systems-simulation/15-the-mmc-queue|15 — The M/M/c Queue]].
 
@@ -97,11 +97,11 @@ $a = 4/3 \\approx 1.333$, $\\rho = a/2 \\approx 0.667$. Sum: $1 + 1.333 = 2.333$
 
 ## Question 7
 <!-- q: exact id="f4b1a72d" marks="3" answer="0.266667" sigfigs="2" -->
-Same M/M/2 queue: $\\lambda = 4$ per minute, $\\rho \\approx 0.667$, $P(\\text{wait}) \\approx 0.533$. What is $W_q$, the average wait in minutes? (3 marks)
+Same M/M/2 queue: $\lambda = 4$ per minute, $\rho \approx 0.667$, $P(\text{wait}) \approx 0.533$. What is $W_q$, the average wait in minutes? (3 marks)
 
 <details><summary>Solution</summary>
 
-Formula: $L_q = P(\\text{wait}) \\times \\rho/(1-\\rho) \\approx 0.533 \\times 2 \\approx 1.067$ customers, then $W_q = L_q/\\lambda \\approx 1.067/4 \\approx \\mathbf{0.27}$ minutes.
+Formula: $L_q = P(\text{wait}) \times \rho/(1-\rho) \approx 0.533 \times 2 \approx 1.067$ customers, then $W_q = L_q/\lambda \approx 1.067/4 \approx \mathbf{0.27}$ minutes.
 
 **Revise:** [[systems-simulation/15-the-mmc-queue|15 — The M/M/c Queue]].
 
@@ -143,7 +143,7 @@ A service time is TRIA$(2, 7, 11)$ minutes. What is its mean, in minutes? (3 mar
 
 <details><summary>Solution</summary>
 
-Formula: triangular mean $= (2 + 7 + 11)/3 = 20/3 \\approx \\mathbf{6.7}$ minutes.
+Formula: triangular mean $= (2 + 7 + 11)/3 = 20/3 \approx \mathbf{6.7}$ minutes.
 
 **Revise:** [[systems-simulation/35-arena-1|35 — Arena 1]].
 
@@ -185,7 +185,7 @@ A confidence interval from $30$ replications is too wide. About how many replica
 
 <details><summary>Solution</summary>
 
-Formula: half-width shrinks like $1/\\sqrt{n}$, so halving needs $2^2 = 4$ times the runs: $30 \\times 4 = \\mathbf{120}$ replications.
+Formula: half-width shrinks like $1/\sqrt{n}$, so halving needs $2^2 = 4$ times the runs: $30 \times 4 = \mathbf{120}$ replications.
 
 **Revise:** [[systems-simulation/34-output-analysis|34 — Output Analysis]].
 
@@ -241,7 +241,7 @@ One server, FIFO: arrivals at $0$ and $6$ minutes with service times $5$ and $3$
 
 <details><summary>Solution</summary>
 
-Departures at $5$ and $9$, so $T = 9$. Busy time $B = 5 + 3 = 8$, and $\\rho = B/T = 8/9 \\approx \\mathbf{0.89}$.
+Departures at $5$ and $9$, so $T = 9$. Busy time $B = 5 + 3 = 8$, and $\rho = B/T = 8/9 \approx \mathbf{0.89}$.
 
 **Revise:** [[systems-simulation/12-measuring-a-queue-1|12 — Measuring a Queue 1]].
 
@@ -267,11 +267,11 @@ SNF means "storage not full": a free line passes the gate; both lines busy sends
 
 ## Question 19
 <!-- q: exact id="b9a81a9d" marks="3" answer="0.5" accept="1/2" -->
-A system holds $L = 15$ customers on average with arrivals at $\\lambda = 30$ per hour. By Little's law, what is the average time in the system $W$, in hours? (3 marks)
+A system holds $L = 15$ customers on average with arrivals at $\lambda = 30$ per hour. By Little's law, what is the average time in the system $W$, in hours? (3 marks)
 
 <details><summary>Solution</summary>
 
-Formula: $L = \\lambda W$ rearranged gives $W = L/\\lambda = 15/30 = \\mathbf{0.5}$ hours.
+Formula: $L = \lambda W$ rearranged gives $W = L/\lambda = 15/30 = \mathbf{0.5}$ hours.
 
 **Revise:** [[systems-simulation/14-littles-law-and-the-mm1-queue|14 — Little's Law and the M/M/1 Queue]].
 

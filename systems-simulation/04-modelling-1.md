@@ -4,7 +4,7 @@ id: 7821b634-632a-47a4-9979-11073dd7003c
 
 # Modelling 1: Why We Model and How Purpose Shapes the Model
 
-Can we measure it, or must we model it? Modelling is abstracting a system into a form you can study, shaped by the question.
+**Modelling is the process of abstracting a real system: organising what you know about it into a form useful for science and engineering.**
 
 ## Before you start
 <!-- bite: 2a9deb0d-e222-4b2a-8699-1befc67657fe -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What modelling is
 <!-- bite: 104c4899-8889-4508-9985-722c61d97dc6 -->
 
-**Modelling** is the process of abstracting a real system: organising what you know about it into a form useful for science and engineering. The word comes from the Latin for a mould or pattern.
+Lesson 03 described a system in words. But can we measure it directly, or must we model it? The word *modelling* comes from the Latin for a mould or pattern.
 
 This lesson is about the thinking behind a model, before any equations. Why build one at all, what pulls a model in two directions at once, and how to pick the right kind of model for your question. Lesson 05 then builds mathematical models from physical laws.
 

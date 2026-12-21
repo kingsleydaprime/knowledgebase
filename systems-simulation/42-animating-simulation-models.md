@@ -4,7 +4,7 @@ id: 83b58b52-1e12-41ca-ac00-1bd78580ee5a
 
 # Animating Simulation Models
 
-Why animate a model at all? Animation pictures entities moving through their states, so verification and communication stop being abstract.
+**Animating a simulation model means attaching pictures to entities and locations so that each picture moves through the states the events dictate.**
 
 ## Before you start
 <!-- bite: 60604356-1c17-4463-b4c9-f7531cb011e3 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What animating a simulation model is
 <!-- bite: de9d9b78-4ce4-467a-a560-045e52c2592c -->
 
-**Animating a simulation model** means attaching pictures to entities and locations so that, as the event calendar fires, each entity's picture moves through the states the events dictate: arriving, waiting, in service, leaving. Nothing in the animation computes anything new — the same events drive the statistics and the pictures — which is exactly its two uses: **verification** (lesson 31: watch the logic walk and catch a picture or a rule that disagrees with the design) and **communication** (lesson 08's ticked challenge: show a manager the queue forming instead of arguing over a mean). This lesson teaches that paradigm on this subject's own bank numbers. No animation software is installed in this vault and none is run here; every picture below is a schematic trace generated from the asserted event numbers, labelled as such, and the underlying logic is checked with a runnable Python hand‑simulation whose output is reproduced verbatim.
+Lessons 39 to 41 built models in three tools. But why animate a model at all, when the numbers are already there? As the event calendar fires, each picture walks through arriving, waiting, in service and leaving. Nothing in the animation computes anything new — the same events drive the statistics and the pictures — which is exactly its two uses: **verification** (lesson 31: watch the logic walk and catch a picture or a rule that disagrees with the design) and **communication** (lesson 08's ticked challenge: show a manager the queue forming instead of arguing over a mean). This lesson teaches that paradigm on this subject's own bank numbers. No animation software is installed in this vault and none is run here; every picture below is a schematic trace generated from the asserted event numbers, labelled as such, and the underlying logic is checked with a runnable Python hand‑simulation whose output is reproduced verbatim.
 
 ## Think of it like this
 <!-- bite: 654c7859-866a-4789-a3c9-529d7575b152 -->
@@ -35,7 +35,7 @@ Animation is the replay for a simulation run: events are the notebook, pictures 
 1. **Animation:** This is the pictorial run of a model, entity pictures moving through states as events fire.
 2. **Entity picture:** This is the marker drawn for an entity, shown in a waiting position, at a server, or leaving, by state.
 3. **Frame:** This is the picture at one simulation instant, tied to the event just fired — frames below are schematic traces, not screenshots.
-4. **Animation speed:** This is playback wall‑clock time per simulation time, such as $5\\times$ when $15$ simulation minutes pass in $3$ wall seconds.
+4. **Animation speed:** This is playback wall‑clock time per simulation time, such as $5\times$ when $15$ simulation minutes pass in $3$ wall seconds.
 
 ## Terms used in animating simulation models: uses
 <!-- bite: 5750cda6-d296-4180-85c6-b2e55cd0f8ac -->
@@ -125,7 +125,7 @@ Customer 2 is waiting at $t = 4$ and gone by $t = 10$, exactly as the frames sho
 ## Worked example 2 continued: five times too fast to feel
 <!-- bite: 70fa049d-141e-4ebf-9b12-2a7b9a2e43b5 -->
 
-**Put in the values:** speed $= 15/3 = \\mathbf{5\\times}$ simulation speed. Each simulation minute occupies $3/15 = 0.2$ wall seconds, so customer 2's $2$‑minute wait flashes past in $0.4$ wall seconds — invisible to a viewer judging patience by feel. Slow‑motion replay of just that segment stretched over $2$ wall seconds runs at $2.5\\times$ and makes the wait visible. Always state the speed beside any animated claim, or the replay lies by pacing.
+**Put in the values:** speed $= 15/3 = \mathbf{5\times}$ simulation speed. Each simulation minute occupies $3/15 = 0.2$ wall seconds, so customer 2's $2$‑minute wait flashes past in $0.4$ wall seconds — invisible to a viewer judging patience by feel. Slow‑motion replay of just that segment stretched over $2$ wall seconds runs at $2.5\times$ and makes the wait visible. Always state the speed beside any animated claim, or the replay lies by pacing.
 
 ## Seeing worked example 2
 <!-- bite: a934b04b-df6e-4ff7-89b0-ca69dd3b7b87 -->
@@ -150,7 +150,7 @@ Customer 2 is waiting at $t = 4$ and gone by $t = 10$, exactly as the frames sho
 <!-- bite: 38e76e77-9fca-4631-a9f7-eb52e2cd9f93 -->
 
 1. **Claiming a rendered animation that never happened.** No animation software is installed here; every picture in this lesson is a labelled schematic trace from the asserted event numbers.
-2. **Reading wall‑clock feelings as simulation facts.** At $5\\times$ speed (worked example 2) waits vanish; always state the playback factor.
+2. **Reading wall‑clock feelings as simulation facts.** At $5\times$ speed (worked example 2) waits vanish; always state the playback factor.
 3. **Trusting a smooth run as validation.** Plausible motion can carry wrong distributions; lessons 32–34's checks decide correctness, not the replay.
 4. **Interpolating states between events.** Frames change at events (worked example 1); an entity gliding slowly to the teller invents a state the calendar never scheduled.
 5. **Animating before verifying the logic.** Worked example 3's wrong frame came from picture logic written before it was checked against the trace.
@@ -187,7 +187,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Formula: speed $= 15/3 = \\mathbf{5\\times}$ simulation speed — each simulation minute takes $0.2$ wall seconds (worked example 2).
+   Formula: speed $= 15/3 = \mathbf{5\times}$ simulation speed — each simulation minute takes $0.2$ wall seconds (worked example 2).
 
    </details>
 
@@ -214,7 +214,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   First, speed: at $5\\times$ playback a $2$‑minute wait lasts $0.4$ wall seconds, so felt patience is the playback factor talking, not the system (worked example 2). Second, one run is one random sample: the run shown may be a lucky day, and lesson 34 requires replications with intervals before any staffing conclusion. The animation also says nothing by itself about whether its distributions match reality.
+   First, speed: at $5\times$ playback a $2$‑minute wait lasts $0.4$ wall seconds, so felt patience is the playback factor talking, not the system (worked example 2). Second, one run is one random sample: the run shown may be a lucky day, and lesson 34 requires replications with intervals before any staffing conclusion. The animation also says nothing by itself about whether its distributions match reality.
 
    </details>
 
@@ -228,7 +228,7 @@ Trace first, then type the answer, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   Formula: speed $= 60/20 = \\mathbf{3\\times}$ — each simulation minute gets one third of a wall second.
+   Formula: speed $= 60/20 = \mathbf{3\times}$ — each simulation minute gets one third of a wall second.
 
    </details>
 
@@ -293,4 +293,4 @@ You can read animation frames against the event trace, state the playback distor
 
 Planned from the SSG 529 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
 
-Brought to standard on 2026-12-14: written in full from the stub — animation's verification and communication jobs taught on lesson 09's bank trace (frames at $t = 0, 3, 5, 10$), playback‑speed distortion computed ($15$ simulation minutes in $3$ wall seconds $= 5\\times$), and a wrong‑frame verification catch, each pictured from `scripts/diagrams/systems_simulation.py` as labelled schematic traces. No animation software is installed or run anywhere in the lesson; the runnable Python check of customer 2's states was executed and its output reproduced verbatim. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set including a sketch; pitfalls $6$; Practice with a Done‑when trace.
+Brought to standard on 2026-12-14: written in full from the stub — animation's verification and communication jobs taught on lesson 09's bank trace (frames at $t = 0, 3, 5, 10$), playback‑speed distortion computed ($15$ simulation minutes in $3$ wall seconds $= 5\times$), and a wrong‑frame verification catch, each pictured from `scripts/diagrams/systems_simulation.py` as labelled schematic traces. No animation software is installed or run anywhere in the lesson; the runnable Python check of customer 2's states was executed and its output reproduced verbatim. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set including a sketch; pitfalls $6$; Practice with a Done‑when trace.

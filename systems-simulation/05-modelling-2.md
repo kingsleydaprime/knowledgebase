@@ -4,7 +4,7 @@ id: 9c9446b0-595b-40ba-ad06-422d8007489e
 
 # Modelling 2: Mathematical Models From First Principles
 
-Can physics write the model for us? A mathematical model is built from physical laws, as balances plus linking relations.
+**A mathematical model describes the properties of a system's parts and how they interact, using mathematical language.**
 
 ## Before you start
 <!-- bite: 6da6ffd2-90d2-4aff-8fe5-fdab290bf97e -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a mathematical model is
 <!-- bite: a149cfad-4bdc-46d4-9de9-6f8dbdcd4467 -->
 
-Lesson 04 chose a model to fit a purpose. This lesson writes one down as equations. A **mathematical model** describes the properties of a system's parts and how they interact, using mathematical language. Most of this lesson comes from a process control chapter, so treat it as supporting material: learn the ideas, and don't expect heavy equations in a simulation exam.
+Lesson 04 chose a model to fit a purpose. But can physics write the model for us? Mostly, yes: this lesson writes one down as equations, built from physical laws as balances plus linking relations. Most of this lesson comes from a process control chapter, so treat it as supporting material: learn the ideas, and don't expect heavy equations in a simulation exam.
 
 ## The fundamental axiom
 <!-- bite: 4d67cc9a-2696-4d34-9d77-8c9fee131028 -->

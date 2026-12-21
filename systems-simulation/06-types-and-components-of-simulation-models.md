@@ -4,7 +4,7 @@ id: 96e4c1a0-0c5b-4c4b-8745-72e0c8b518c8
 
 # Types and Components of Simulation Models
 
-Discrete, continuous, or a crowd of agents? There are five types of simulation model, built from the same components.
+**A simulation model is a model of a system that you run over time on a computer, so you can watch its state change.**
 
 ## Before you start
 <!-- bite: 2d964f8e-647f-41b8-a1f2-c8a49fdd55dc -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a simulation model is
 <!-- bite: 37f9cfe2-bb27-441a-9e58-590177f3f65c -->
 
-Lessons 03 to 05 were about systems and models in general. From here on the focus is simulation models specifically, the ones you run over time on a computer. This lesson is the map of what kinds exist and what they are made of. Part 2 of the course (SSG 517) mostly uses one type, discrete-event simulation, so that one gets the most space later.
+Lessons 03 to 05 were about systems and models in general. But is every simulation model built the same way: discrete, continuous, or a crowd of agents? This lesson is the map of the five types and the components they are all made of. Part 2 of the course (SSG 517) mostly uses one type, discrete-event simulation, so that one gets the most space later.
 
 ## Think of it like this
 <!-- bite: ed7cadda-5321-4bac-8dfe-68e7fb226588 -->

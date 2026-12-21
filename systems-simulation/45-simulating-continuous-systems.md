@@ -4,7 +4,7 @@ id: 7da6bce3-bf66-4343-b31a-f7cc61c9feec
 
 # Simulating Continuous Systems
 
-What happens between events when nothing jumps? Continuous simulation steps a state equation forward in small integration steps.
+**Simulating a continuous system means integrating its state equation forward in small steps from an initial condition, because its state changes at every instant.**
 
 ## Before you start
 <!-- bite: 4a764ff6-01fc-4489-b9ff-1963bcd02769 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What simulating a continuous system is
 <!-- bite: e6a396fa-7262-4254-b137-dd4d33794edc -->
 
-A **continuous system** (lesson 03) changes smoothly: a tank level, an RC voltage, a temperature. Its model is a **state equation** $dy/dt = f(y, t)$ with an initial condition $y(0)$, and simulating it means **integrating** that equation forward from step to step — there is no event list to jump along, because the state moves at every instant. Two hand methods dominate the exam‑able arithmetic: **Euler's method**, slope at the step's start times the step, and **RK4**, averaging four slopes sampled across the step. This lesson hand‑steps lesson 05's RC filter both ways with every number asserted by the diagram script, runs the identical stepping in Python and reproduces its output verbatim, and shows the step‑size failure mode that makes continuous languages (lesson 46) earn their fixed‑step care. No continuous‑simulation software is installed or run in this vault; the Python check below is the runnable evidence, labelled as such.
+Lessons 09 to 44 jumped from event to event. But what happens when nothing jumps? A **continuous system** (lesson 03) changes smoothly: a tank level, an RC voltage, a temperature. Its model is a **state equation** $dy/dt = f(y, t)$ with an initial condition $y(0)$, and there is no event list to jump along. Two hand methods dominate the exam‑able arithmetic: **Euler's method**, slope at the step's start times the step, and **RK4**, averaging four slopes sampled across the step. This lesson hand‑steps lesson 05's RC filter both ways with every number asserted by the diagram script, runs the identical stepping in Python and reproduces its output verbatim, and shows the step‑size failure mode that makes continuous languages (lesson 46) earn their fixed‑step care. No continuous‑simulation software is installed or run in this vault; the Python check below is the runnable evidence, labelled as such.
 
 ## Think of it like this
 <!-- bite: 77babd28-cc5a-49d4-bd58-e70d5f2fa236 -->
@@ -49,7 +49,7 @@ Integration is that walk along the state curve $y(t)$. **Where the analogy stops
 
 Lesson 05 built $RC\\,dy/dt + y = u_{in}$ for the RC filter. Rearranged as a state equation with the step input held at $u_{in} = 10$ volts and $RC = 2$ seconds:
 
-$$\\frac{dy}{dt} = \\frac{u_{in} - y}{RC} = \\frac{10 - y}{2}, \\qquad y(0) = 0$$
+$$\frac{dy}{dt} = \frac{u_{in} - y}{RC} = \frac{10 - y}{2}, \qquad y(0) = 0$$
 
 Its exact solution is $y(t) = 10(1 - e^{-t/2})$: at $t = 1$, $3.93$ volts; at $t = 2$, $6.32$ volts. Euler and RK4 below are judged against those two numbers.
 
@@ -61,7 +61,7 @@ Its exact solution is $y(t) = 10(1 - e^{-t/2})$: at $t = 1$, $3.93$ volts; at $t
 ## Worked example 1: three Euler steps at h = 1
 <!-- bite: d53b81f8-db3a-4706-b625-8bc1c4421022 -->
 
-**Formula.** Euler: $y_{next} = y + h \\cdot f(y)$ with $f(y) = (10 - y)/2$, $h = 1$ second.
+**Formula.** Euler: $y_{next} = y + h \cdot f(y)$ with $f(y) = (10 - y)/2$, $h = 1$ second.
 
 **Knowns:** $y(0) = 0$. **Want:** $y(1)$, $y(2)$, $y(3)$ and their errors against exact $3.9347$, $6.3212$, $7.7687$ $=?$
 
@@ -70,11 +70,44 @@ Its exact solution is $y(t) = 10(1 - e^{-t/2})$: at $t = 1$, $3.93$ volts; at $t
 
 **Put in the values:**
 
-1. Slope at $0$: $(10 - 0)/2 = 5$; $y(1) = 0 + 1 \\times 5 = \\mathbf{5.0000}$ (exact $3.9347$: high by $1.0653$).
-2. Slope at $5$: $(10 - 5)/2 = 2.5$; $y(2) = 5 + 2.5 = \\mathbf{7.5000}$ (exact $6.3212$).
-3. Slope at $7.5$: $1.25$; $y(3) = 7.5 + 1.25 = \\mathbf{8.7500}$ (exact $7.7687$).
+1. Slope at $0$: $(10 - 0)/2 = 5$; $y(1) = 0 + 1 \times 5 = \mathbf{5.0000}$ (exact $3.9347$: high by $1.0653$).
+2. Slope at $5$: $(10 - 5)/2 = 2.5$; $y(2) = 5 + 2.5 = \mathbf{7.5000}$ (exact $6.3212$).
+3. Slope at $7.5$: $1.25$; $y(3) = 7.5 + 1.25 = \mathbf{8.7500}$ (exact $7.7687$).
 
 Euler spends each whole second travelling along the stale starting slope, so on this concave‑down curve it overshoots at every step — accurate in shape, wrong in level.
+
+## Check your understanding: Euler steps
+<!-- bite: 1f9ca6b1-f653-4588-b9a3-671c89bc7748 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="1f9b7287" answer="5" -->
+   Take $dy/dt = (20 - y)/4$ with $y(0) = 0$ and $h = 1$. What is $y(1)$ by one Euler step?
+
+   <details><summary>Answer</summary>
+
+   Formula: $y_{n+1} = y_n + h f(y_n) = 0 + 1 \times 20/4 = \mathbf{5}$.
+
+   </details>
+
+2. <!-- q: exact id="2c467bbe" answer="8.75" -->
+   Take $dy/dt = (20 - y)/4$ with $y(1) = 5$ and $h = 1$. What is $y(2)$ by one Euler step?
+
+   <details><summary>Answer</summary>
+
+   $f(5) = 15/4 = 3.75$, so $y(2) = 5 + 3.75 = \mathbf{8.75}$.
+
+   </details>
+
+3. <!-- q: exact id="c64c73f2" answer="6" -->
+   Take $dy/dt = -0.5y$ with $y(0) = 8$ and $h = 0.5$. What is $y(0.5)$ by one Euler step?
+
+   <details><summary>Answer</summary>
+
+   $f(8) = -4$, so $y = 8 + 0.5 \times (-4) = \mathbf{6}$.
+
+   </details>
+
 
 ## Worked example 2: three RK4 steps at the same h = 1
 <!-- bite: 9c9806d6-4e46-43fc-8c42-a759f8426c60 -->
@@ -88,9 +121,9 @@ Euler spends each whole second travelling along the stale starting slope, so on 
 
 **Put in the values:**
 
-1. **Step 1:** $k_1 = 5$, $k_2 = f(2.5) = 3.75$, $k_3 = f(1.875) = 4.0625$, $k_4 = f(4.0625) = 2.9688$; increment $= (5 + 7.5 + 8.125 + 2.9688)/6 = 3.9323$, so $y(1) = \\mathbf{3.9323}$ (exact $3.9347$).
-2. **Step 2:** the same four‑slope dance from $3.9323$ lands at $\\mathbf{6.3183}$ (exact $6.3212$).
-3. **Step 3:** $\\mathbf{7.7660}$ (exact $7.7687$).
+1. **Step 1:** $k_1 = 5$, $k_2 = f(2.5) = 3.75$, $k_3 = f(1.875) = 4.0625$, $k_4 = f(4.0625) = 2.9688$; increment $= (5 + 7.5 + 8.125 + 2.9688)/6 = 3.9323$, so $y(1) = \mathbf{3.9323}$ (exact $3.9347$).
+2. **Step 2:** the same four‑slope dance from $3.9323$ lands at $\mathbf{6.3183}$ (exact $6.3212$).
+3. **Step 3:** $\mathbf{7.7660}$ (exact $7.7687$).
 
 Same step size, errors around $0.003$ instead of Euler's $1.07$: RK4 buys its accuracy with four slope evaluations per step, which is why continuous languages default to it (lesson 46).
 
@@ -98,6 +131,39 @@ Same step size, errors around $0.003$ instead of Euler's $1.07$: RK4 buys its ac
 <!-- bite: fdfa5b27-8728-4752-b787-088f603f6d8c -->
 
 ![RC output trajectories from a 10 volt step over 6 seconds with time constant 2: Euler steps of 1 second jump to 5.0 and 7.5 volts above the exact curve, while RK4 steps hug the exact exponential 10 times (1 minus e to the minus t over 2).](images/ss-45-rc-trajectories.svg)
+
+## Check your understanding: an RK4 step
+<!-- bite: 2b6388e8-c468-43f4-9478-6be9277e29b1 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="ca01d3ce" answer="5" -->
+   Take $dy/dt = (20 - y)/4$ with $y(0) = 0$. What is $k_1$?
+
+   <details><summary>Answer</summary>
+
+   $k_1 = f(0) = 20/4 = \mathbf{5}$.
+
+   </details>
+
+2. <!-- q: exact id="6bd89849" answer="3.75" -->
+   Take $dy/dt = (20 - y)/4$, $y(0) = 0$, $h = 2$ and $k_1 = 5$. What is $k_2 = f(y + h k_1/2)$?
+
+   <details><summary>Answer</summary>
+
+   $y + h k_1/2 = 0 + 2 \times 5/2 = 5$, so $k_2 = f(5) = 15/4 = \mathbf{3.75}$.
+
+   </details>
+
+3. <!-- q: exact id="9eafdfe8" answer="0.904838" sigfigs="4" -->
+   Take $dy/dt = -y$, $y(0) = 1$, $h = 0.1$. What is $y(0.1)$ after one RK4 step?
+
+   <details><summary>Answer</summary>
+
+   $k_1 = -1$, $k_2 = -0.95$, $k_3 = -0.9525$, $k_4 = -0.90475$. Step $= 0.1(-1 - 1.9 - 1.905 - 0.90475)/6 = -0.09516$, so $y \approx \mathbf{0.9048}$ (exact $e^{-0.1} = 0.904837$).
+
+   </details>
+
 
 ## Runnable check: Euler and RK4 in Python
 <!-- bite: 6652c355-7dd7-4b7d-86ae-a08ad5555bfa -->
@@ -150,8 +216,8 @@ Every hand value above — Euler $5.0000$, $7.5000$, $8.7500$ and RK4 $3.9323$, 
 
 **Put in the values:**
 
-1. $y(5) = 10 + 5 \\times (-5) = \\mathbf{-15}$: the level went negative, physically absurd on step one.
-2. $y(10) = -15 + 5 \\times 7.5 = \\mathbf{22.5}$; then $y(15) = 22.5 - 56.25 = \\mathbf{-33.75}$.
+1. $y(5) = 10 + 5 \times (-5) = \mathbf{-15}$: the level went negative, physically absurd on step one.
+2. $y(10) = -15 + 5 \times 7.5 = \mathbf{22.5}$; then $y(15) = 22.5 - 56.25 = \mathbf{-33.75}$.
 
 Each step multiplies the error by $1 - h/2 = -1.5$: magnitude grows by half each step while the sign flips. RK4 at the same reckless $h = 5$ stays bounded ($6.4844$, $4.2047$, $2.7265$) though still inaccurate against exact decay — stability is about the method and the step together, and lesson 46's languages exist to manage exactly this choice.
 
@@ -187,7 +253,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Slope at $0$ is $5$, so $y(1) = 0 + 1 \\times 5 = \\mathbf{5}$ volts (worked example 1; exact is $3.9347$).
+   Slope at $0$ is $5$, so $y(1) = 0 + 1 \times 5 = \mathbf{5}$ volts (worked example 1; exact is $3.9347$).
 
    </details>
 
@@ -196,12 +262,12 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Step 1 lands at $3.9323$; step 2's four slopes average to reach $\\mathbf{6.3183}$ volts, against exact $6.3212$ (worked example 2).
+   Step 1 lands at $3.9323$; step 2's four slopes average to reach $\mathbf{6.3183}$ volts, against exact $6.3212$ (worked example 2).
 
    </details>
 
 3. <!-- q: mcq id="62972ca0" -->
-   Euler on $dy/dt = -y/2$ from $y(0) = 10$ uses $h = 5$ and produces $10, -15, 22.5, \\ldots$ What is happening?
+   Euler on $dy/dt = -y/2$ from $y(0) = 10$ uses $h = 5$ and produces $10, -15, 22.5, \ldots$ What is happening?
 
    - [ ] The exact solution oscillates
    - [x] The step is unstable: each step multiplies the error by $1 - h/2 = -1.5$, flipping sign and growing
@@ -242,7 +308,7 @@ Step by step, with slopes shown, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   $y(1) = 5$ (slope $5$), then slope at $5$ is $2.5$, so $y(2) = 5 + 2.5 = \\mathbf{7.5}$ volts (exact $6.3212$).
+   $y(1) = 5$ (slope $5$), then slope at $5$ is $2.5$, so $y(2) = 5 + 2.5 = \mathbf{7.5}$ volts (exact $6.3212$).
 
    </details>
 
@@ -251,7 +317,7 @@ Step by step, with slopes shown, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   Formula: $y(5) = 10 + 5 \\times (-10/2) = 10 - 25 = \\mathbf{-15}$ — already unstable and physically absurd for a draining tank (worked example 3).
+   Formula: $y(5) = 10 + 5 \times (-10/2) = 10 - 25 = \mathbf{-15}$ — already unstable and physically absurd for a draining tank (worked example 3).
 
    </details>
 

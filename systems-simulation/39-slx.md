@@ -4,7 +4,7 @@ id: bf2e4ab9-b3ad-4daa-8dd0-e840e2cf8815
 
 # SLX
 
-What does the same queue look like in another simulation language? SLX builds discrete-event models from entities moving through blocks, with an event calendar underneath.
+**SLX is a discrete-event simulation language in which entities flow through blocks that queue them, seize resources, delay them and release them, with an event calendar underneath.**
 
 ## Before you start
 <!-- bite: c3019e14-b77c-4f46-8fe1-46179243dc57 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What SLX is
 <!-- bite: 9311a85d-dfc5-43b6-94ae-1b136acab443 -->
 
-**SLX** is a discrete-event simulation language. In its Simulink‑integrated form a model is drawn as a block diagram: entities are created, flow through blocks that queue them, seize resources, delay them, release the resources and dispose of them, while an event calendar underneath jumps from event to event exactly as in lesson 09. This lesson teaches that paradigm honestly and traces it on this subject's own bank numbers. SLX itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
+Lessons 35 to 38 built the bank in Arena. But what does the same queue look like in another simulation language? In SLX's Simulink‑integrated form the model is drawn as a block diagram, and its event calendar jumps from event to event exactly as in lesson 09. This lesson teaches that paradigm honestly and traces it on this subject's own bank numbers. SLX itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
 
 ## Think of it like this
 <!-- bite: a202f917-6cc0-4464-9fbe-80ce904eb71c -->
@@ -128,7 +128,7 @@ Departures $5$, $10$, $15$ and waits $0$, $2$, $6$ — the worked example's numb
 ## Worked example 2 continued: what an SLX run would have to reproduce
 <!-- bite: b4ef9f52-13cf-46a2-9b6e-a30d54b49a6e -->
 
-**Put in the values:** $\rho = (1/6)/(1/3) = \mathbf{0.5}$; $W_q = 0.5/(1/3 - 1/6) = 0.5/(1/6) = \mathbf{3}$ minutes; $L_q = (1/6) \\times 3 = \mathbf{0.5}$ customers.
+**Put in the values:** $\rho = (1/6)/(1/3) = \mathbf{0.5}$; $W_q = 0.5/(1/3 - 1/6) = 0.5/(1/6) = \mathbf{3}$ minutes; $L_q = (1/6) \times 3 = \mathbf{0.5}$ customers.
 
 An SLX model of this pharmacy, however its blocks are drawn, is verified the same way Arena's was in lesson 37: run it on this case and require utilisation near $0.5$, average wait near $3$ minutes and average queue near $0.5$, within sampling error. The paradigm changes the drawing, never the arithmetic a correct model must reproduce.
 

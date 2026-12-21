@@ -4,7 +4,7 @@ id: a7b58d90-1930-4fa9-a753-bf39ba637d3b
 
 # Verification and Validation 2: Validation Methods and Calibration
 
-How do you know the design matches the world? Six validation methods, then calibration until it does.
+**Validation checks a model's design against the real system, and calibration is the loop of adjusting the model until it passes.**
 
 ## Before you start
 <!-- bite: 5ab4a9d9-5a2b-41d6-ba3f-8ddafab83b25 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What validation and calibration are
 <!-- bite: c5926af8-3602-4d2b-8e68-0ed4cef876ab -->
 
-Lesson 31 checked that the model matches its design. This lesson checks the design against the world. First the toolbox of **validation methods**, then the **three-step approach** that puts them in order, then **calibration**, the loop that fixes what validation finds.
+Lesson 31 checked that the model matches its design. But how do you know the design matches the world? First the toolbox of **validation methods**, then the **three-step approach** that puts them in order, then **calibration**, the loop that fixes what validation finds.
 
 ## Think of it like this
 <!-- bite: fd56096e-206c-42e0-9fbf-955465d97ed0 -->

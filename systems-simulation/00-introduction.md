@@ -20,7 +20,7 @@ By the end of this lesson you can:
 ## What systems simulation is
 <!-- bite: b533d3d1-f662-45f3-ba60-a6e82ce36829 -->
 
-A system is a collection of elements that together produce results the elements cannot produce alone — tellers, customers and rules in a bank, for example. A model is a copy of something, real or imagined, used instead of the real thing. A simulation is running that model over time, experimenting on the copy instead of on the real system.
+How do you find out whether a third teller would cut a bank queue without hiring one? You build a copy and try it there. A system is a collection of elements that together produce results the elements cannot produce alone — tellers, customers and rules in a bank, for example. A model is a copy of something, real or imagined, used instead of the real thing.
 
 The subject exists for questions that are expensive, slow or dangerous to try directly: would a third teller cut the queue, how many beds are needed on a busy night, will new traffic lights clear a junction faster? Hiring, rebuilding or closing things to find out would take time and money and could harm people. A model lets you try several answers in seconds, provided the model keeps the right features and its random inputs resemble reality. Simulation is not always the right tool — a formula or common sense may answer a simple question better — and knowing when not to simulate is part of the subject.
 

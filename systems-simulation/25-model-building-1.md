@@ -4,7 +4,7 @@ id: 8cff0a2f-6000-4581-abd5-b2e54a220a59
 
 # Model Building 1: The Eight Steps and the Questions to Ask
 
-How do you turn a messy problem into a model? Eight steps, starting with the right questions.
+**Model building is the sequence of steps that turns a real problem into a model you can run and trust.**
 
 ## Before you start
 <!-- bite: acc1351c-1ca5-4c01-9538-0b2ea26d17cb -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What model building is
 <!-- bite: bc9ad457-7345-490f-b12a-46bc70d9ffd7 -->
 
-**Model building** is the sequence of steps that turns a real problem into a model you can run and trust. Lessons 07 and 08 gave the twelve-step and ten-step versions of the whole study. This lesson uses an eight-step version, which is the same journey seen from the modeller's desk. Each step feeds the next, and you often go back a step when something doesn't fit.
+Lesson 24 ended with two finished models. But how do you turn a messy problem into one? Lessons 07 and 08 gave the twelve-step and ten-step versions of the whole study. This lesson uses an eight-step version, which is the same journey seen from the modeller's desk. Each step feeds the next, and you often go back a step when something doesn't fit.
 
 This lesson covers the eight steps and goes deep on the first one, because exam case questions mostly test it.
 

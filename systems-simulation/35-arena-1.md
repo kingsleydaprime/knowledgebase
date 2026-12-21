@@ -4,7 +4,7 @@ id: e381094c-6340-459c-be2f-7acb642f156c
 
 # Arena 1: The Environment, Modules and Functions
 
-What does an Arena model look like on screen? A flowchart of modules, with data modules behind it.
+**Arena is commercial simulation software from Rockwell Automation in which you build a model by dragging modules into a flowchart, with the SIMAN language running underneath.**
 
 ## Before you start
 <!-- bite: 977165e6-a08b-4a4f-b45c-f32c215f72da -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What Arena is
 <!-- bite: ba8a5074-06e2-42e8-bc68-02efc3a4d9d8 -->
 
-**Arena** is commercial simulation software from Rockwell Automation. You build a model by dragging modules into a flowchart, and underneath it runs the **SIMAN** simulation language. You describe the life of an entity as it moves through the system, and Arena handles the clock, the event calendar and the statistics, the same jobs GPSS/H did in lessons 23 and 24.
+Lessons 23 and 24 wrote models as GPSS/H blocks. But what does a model look like in a package you click together on screen? The language underneath Arena is called **SIMAN**. You describe the life of an entity as it moves through the system, and Arena handles the clock, the event calendar and the statistics, the same jobs GPSS/H did in lessons 23 and 24.
 
 Arena is in the 2025/26 exam (the bank queue question) and the textbook, so these four lessons cover it fully. This one is the vocabulary: the screen, the modules and the functions.
 

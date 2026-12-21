@@ -4,7 +4,7 @@ id: 8e4428c2-3ecb-4aa5-95df-44a0146895bb
 
 # The Simulation Study 2: The Ten Steps, the Challenges and the Tools
 
-Twelve steps or ten — same study? The SSG 517 class uses a ten-step version of the simulation study.
+**The ten-step version is a shorter list of the same simulation study, made by merging some of the textbook's twelve steps; the SSG 517 class uses it.**
 
 ## Before you start
 <!-- bite: d8e496fc-64e5-4b18-b9ce-32c0a02e5e4d -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the ten-step version is
 <!-- bite: 67566106-c569-4bb4-938f-0e7df57b36be -->
 
-The twelve steps came from the textbook. Some texts use ten, and an exam may ask for either. This lesson gives the ten, shows exactly where they merge the twelve, then covers two things every study meets whatever list you use: the challenges, and the choice of software.
+Lesson 07's twelve steps came from the textbook. But some texts use ten: is that the same study? It is, and an exam may ask for either. This lesson gives the ten, shows exactly where they merge the twelve, then covers two things every study meets whatever list you use: the challenges, and the choice of software.
 
 ## Think of it like this
 <!-- bite: 69a3b157-a3c3-4251-abd6-e17a258528a2 -->

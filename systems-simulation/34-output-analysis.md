@@ -4,7 +4,7 @@ id: cafa38db-1d7f-4164-8cfd-177ede563bf9
 
 # Output Analysis
 
-One run gave a queue — was that luck? Replications and confidence intervals separate signal from luck.
+**Output analysis is the statistical reading of a simulation's results, which separates what the system does from the luck of one run.**
 
 ## Before you start
 <!-- bite: b8fe9498-a916-4195-a0cc-5b30c815bdd2 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What output analysis is
 <!-- bite: 5ed31239-d78d-4e39-8a45-9eabf5f76dd7 -->
 
-**Output analysis** is the statistical reading of a simulation's results. Lesson 02 named the problem: random inputs give random outputs, so a long queue in one run might be the system or just bad luck. Output analysis separates the two.
+Lesson 33 said a model is only valid over a range. But once you trust it and run it, one run gave a long queue: was that luck? Lesson 02 named the problem: random inputs give random outputs, so a long queue in one run might be the system or just bad luck.
 
 This lesson covers four techniques (descriptive statistics, confidence intervals, hypothesis tests and optimisation), plus how long and how many runs to do.
 
@@ -71,6 +71,39 @@ Summarise the sample with measures of **central tendency** (mean, median, mode) 
 
 ![Descriptive statistics for five replication waits 5, 7, 6, 8 and 6 minutes: mean 6.4 minutes, median 6 minutes, range 5 to 8 minutes, sample standard deviation 1.14 minutes from a sample variance of 1.3.](images/ss-34-descriptive.svg)
 
+## Check your understanding: descriptive statistics
+<!-- bite: b9cca66d-1d06-408e-bbb2-bd9377d0ddc7 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="426432be" answer="6" -->
+   Four replications give average waits of 4, 6, 5 and 9 minutes. What is the mean, in minutes?
+
+   <details><summary>Answer</summary>
+
+   $\bar x = (4 + 6 + 5 + 9)/4 = \mathbf{6}$ minutes.
+
+   </details>
+
+2. <!-- q: exact id="921b0b96" answer="4.66667" sigfigs="3" -->
+   Four replications give waits of 4, 6, 5 and 9 minutes (mean 6). What is the sample variance $s^2$?
+
+   <details><summary>Answer</summary>
+
+   Deviations $-2, 0, -1, 3$; squares sum to $14$; $s^2 = 14/(4-1) \approx \mathbf{4.67}$.
+
+   </details>
+
+3. <!-- q: exact id="ca50d1ef" answer="6" -->
+   Five replications give 3, 8, 5, 6 and 10 minutes. What is the median, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Sorted: $3, 5, 6, 8, 10$. The middle value is $\mathbf{6}$ minutes.
+
+   </details>
+
+
 ## Worked example 2: a confidence interval from ten replications
 <!-- bite: feb56c21-bb4a-4df3-ad3c-4f93319ca5ab -->
 
@@ -110,6 +143,39 @@ The part after ± is the **half-width**, which is what Arena reports beside each
 <!-- bite: b2f1f215-d913-4624-897e-6119fa390c43 -->
 
 ![A fresh 95 percent confidence interval: 25 replications average 8.0 minutes with standard deviation 2.5 and t value 2.064, half-width 1.032 minutes, so the true mean lies between 6.97 and 9.03 minutes.](images/ss-34-ci-fresh.svg)
+
+## Check your understanding: confidence intervals
+<!-- bite: e47254f8-caa2-481d-9bca-b9aebc65db15 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="e214d864" answer="2.131" sigfigs="3" -->
+   Sixteen replications give $s = 4$ minutes, and $t_{15} = 2.131$. What is the half-width of the 95% interval, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Formula: half-width $= t\,s/\sqrt{n} = 2.131 \times 4/4 = \mathbf{2.131}$ minutes.
+
+   </details>
+
+2. <!-- q: exact id="a1f765f2" answer="14.306" sigfigs="3" -->
+   Nine replications give $\bar x = 12$ minutes and $s = 3$, with $t_8 = 2.306$. What is the upper end of the 95% interval, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Half-width $= 2.306 \times 3/3 = 2.306$. Upper end $= 12 + 2.306 \approx \mathbf{14.3}$ minutes.
+
+   </details>
+
+3. <!-- q: exact id="86ea0b94" answer="2.03" sigfigs="3" -->
+   Thirty-six replications give $s = 6$ minutes, with $t_{35} = 2.030$. What is the half-width, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Half-width $= 2.030 \times 6/6 = \mathbf{2.03}$ minutes. More runs, narrower interval.
+
+   </details>
+
 
 ## Hypothesis testing and optimisation
 <!-- bite: 2ab0064d-d8d3-44ff-8d53-795f466ad809 -->

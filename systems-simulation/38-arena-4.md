@@ -4,7 +4,7 @@ id: 6838d22e-47e1-45c3-93fb-bb7c7f621737
 
 # Arena 4: Branching, Balking and Arena's Other Tools
 
-One path is not enough: DECIDE sends entities different ways, and analysers fit, compare and search.
+**Branching is sending entities down different paths with Arena's DECIDE module, by probability or by condition.**
 
 ## Before you start
 <!-- bite: 92dd5913-52c9-420c-bcbf-4ed79c3e7b22 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What branching is
 <!-- bite: 46dd3d3a-4416-4fc8-af08-4949a628b538 -->
 
-Lesson 37's bank had one path. Here entities split: some passengers fail a check, some customers see a long line and leave. Both use **DECIDE**, by probability or by condition. Then a short tour of Arena's other tools, which tie it back to input analysis and output analysis.
+Lesson 37's bank had one path. But what if one path is not enough? Here entities split: some passengers fail a check, some customers see a long line and leave. Both use **DECIDE**, by probability or by condition. Then a short tour of Arena's other tools, which tie it back to input analysis and output analysis.
 
 ## Think of it like this
 <!-- bite: 69e12d02-72f3-49e9-9d72-318b04a23118 -->

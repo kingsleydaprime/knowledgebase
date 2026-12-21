@@ -4,7 +4,7 @@ id: ac4a5329-8d87-406b-af98-8457c6a7b2e4
 
 # Verification and Validation 1: Built Right, and the Right Model
 
-Built right, or the right model? Verification checks the building, validation checks it against the world.
+**Verification checks that a model is built right, matching its design, and validation checks that it is the right model, matching the real system.**
 
 ## Before you start
 <!-- bite: 852f6381-c9a9-4efe-8a47-f774a2a6cd54 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What verification and validation are
 <!-- bite: ee3736da-c183-4054-bded-0482f34eea73 -->
 
-A model is only useful if the people who use its results believe them, and engineers and managers rightly look at models with some suspicion. **Verification and validation (V&V)** are how you earn that trust. The goal is twofold: a model close enough to the real system to stand in for it, and a model its users find credible.
+Lesson 30 made the inputs honest. But is the model built right, and is it the right model? A model is only useful if the people who use its results believe them, and engineers and managers rightly look at models with some suspicion. **Verification and validation (V&V)** are how you earn that trust. The goal is twofold: a model close enough to the real system to stand in for it, and a model its users find credible.
 
 One of the six 2025/26 exam questions is entirely V&V. This lesson defines the terms and covers verification. Lesson 32 covers validation and calibration, and lesson 33 the errors and limits.
 

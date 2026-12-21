@@ -4,7 +4,7 @@ id: cbe51eb7-d2a6-46ad-89cb-8c2c1198b7bf
 
 # Measuring a Queue 1: The Performance Measures
 
-How long does each customer actually spend here? A queue is judged by numbers worked out from arrival, start, service and departure times.
+**The performance measures of a queue are the numbers you judge it by: how long customers wait, how long they spend in total, and how busy the server is.**
 
 ## Before you start
 <!-- bite: fb35497c-37da-4925-9ece-4d229926ae6f -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the performance measures are
 <!-- bite: 3808b7c6-51ab-4b22-bbb0-f6fc4874617e -->
 
-The **performance measures** of a queue are the numbers you judge it by: how long customers wait, how long they spend in total, and how busy the server is. Managers care about them because waiting costs customers and idle servers cost money.
+Lesson 11 gave the shorthand for a queue. But how long does each customer actually spend in it? We work that out from each customer's arrival, start, service and departure times. Managers care about them because waiting costs customers and idle servers cost money.
 
 This lesson gives the formulas for one customer, then for the whole run. Lesson 13 applies them to a full table by hand, which is a likely exam question.
 
@@ -98,6 +98,39 @@ Two customers. Customer 1 arrives at 1 and needs 3 minutes. Customer 2 arrives a
 
 ![A timeline of the two-customer example from minute 0 to 8: customer 1 is served 1 to 4 with no wait, customer 2 waits 2 to 4 and is served 4 to 8, giving a mean delay of 1 minute, a mean time in system of 4.5 minutes, and a utilisation of 7 busy minutes out of 8.](images/ss-12-two-customers.svg)
 
+## Check your understanding: one customer
+<!-- bite: 4c05be39-fce3-485a-a984-9ada7a20947d -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="5591a92b" answer="5" -->
+   A customer arrives at minute 4 and starts service at minute 9. What is their delay, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Formula: delay $=$ start $-$ arrival $= 9 - 4 = \mathbf{5}$ minutes.
+
+   </details>
+
+2. <!-- q: exact id="d3e8be2f" answer="15" -->
+   A customer starts service at minute 9 and needs 6 minutes. At what minute do they depart?
+
+   <details><summary>Answer</summary>
+
+   Formula: departure $=$ start $+$ service $= 9 + 6 = \mathbf{15}$.
+
+   </details>
+
+3. <!-- q: exact id="0f92d68f" answer="9" -->
+   A customer arrives at minute 3, starts service at minute 8 and needs 4 minutes. What is their time in the system, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Formula: time in system $=$ delay $+$ service $= (8 - 3) + 4 = \mathbf{9}$ minutes.
+
+   </details>
+
+
 ## Worked example 2: nobody arrives until minute 3
 <!-- bite: 3c7a7ae8-1e81-4286-b76c-6bc9c2d3ec8d -->
 
@@ -141,6 +174,39 @@ Two customers. Customer 1 arrives at 1 and needs 3 minutes. Customer 2 arrives a
 <!-- bite: a7db6f21-de78-433b-b298-fa8cdd617315 -->
 
 ![A timeline of three customers arriving at 0, 2 and 9 with service times 4, 1 and 3: customer 1 is served 0 to 4, customer 2 waits 2 to 4 and is served 4 to 5, the server is idle until customer 3 arrives at 9 and is served 9 to 12, giving a mean delay of two thirds of a minute.](images/ss-12-three-customers.svg)
+
+## Check your understanding: the whole run
+<!-- bite: 08dbe758-a704-4b6e-a29f-b7ad623f7a2f -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="786fcb08" answer="2" -->
+   Four customers have delays of 0, 3, 5 and 0 minutes. What is the average delay, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Formula: average delay $= \sum w_i / N = (0 + 3 + 5 + 0)/4 = \mathbf{2}$ minutes.
+
+   </details>
+
+2. <!-- q: exact id="448dd3ee" answer="0.75" -->
+   A server is busy for 18 minutes of a 24-minute run. What is its utilisation?
+
+   <details><summary>Answer</summary>
+
+   Formula: utilisation $=$ busy time $/ T = 18/24 = \mathbf{0.75}$.
+
+   </details>
+
+3. <!-- q: exact id="191e8eca" answer="7" -->
+   Three customers spend 4, 7 and 10 minutes in the system. What is the average time in the system, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Formula: average $= (4 + 7 + 10)/3 = \mathbf{7}$ minutes.
+
+   </details>
+
 
 ## Common pitfalls
 <!-- bite: ec6354ba-fbca-4a47-ac33-872dd1077c2c -->

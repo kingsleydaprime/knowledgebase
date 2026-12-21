@@ -4,7 +4,7 @@ id: 1cc47624-e826-40bf-ab9a-3a1cd6366887
 
 # The M/M/c Queue
 
-What changes with two tellers instead of one? The M/M/c queue shares one line among c identical servers.
+**The M/M/c queue is the multi-server version of M/M/1: exponential gaps between arrivals, exponential service, and c identical servers fed by one shared line.**
 
 ## Before you start
 <!-- bite: 6c1b326f-07fd-48be-b196-817f9aa2cb87 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the M/M/c queue is
 <!-- bite: 695c7031-1996-4913-b9d1-6e60195672dc -->
 
-The **M/M/c queue** is the multi-server version of M/M/1: exponential gaps between arrivals, exponential service, and **c identical servers** fed by one shared line. A bank with three tellers and one snake line is M/M/3.
+Lesson 14 handled one server. But what changes with two tellers instead of one? A bank with three tellers and one snake line is M/M/3.
 
 The formulas here are the standard textbook results, often called Erlang C after the probability of waiting. **The author's notebook photos for this part were unreadable, so these were added from standard queueing theory: compare them with your own notes.**
 
@@ -114,6 +114,39 @@ $$P(\text{wait}) = \frac{a^c}{c!\,(1-\rho)}\,P_0$$
 
 ![A fresh three-server case per minute with lambda 6 and mu 3: offered load 2, utilisation per server two thirds, empty probability one ninth, waiting probability four ninths, average queue eight ninths, and an average wait of 0.148 minutes.](images/ss-15-three-servers.svg)
 
+## Check your understanding: P0 and the chance of waiting
+<!-- bite: c4f403ab-ad1f-4b27-8fb1-775ec1b7bcd1 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="5d7433b7" answer="0.75" -->
+   An M/M/2 queue has $\lambda = 6$ and $\mu = 4$ per hour. What is the utilisation $\rho$ of each server?
+
+   <details><summary>Answer</summary>
+
+   Formula: $\rho = \lambda/(c\mu) = 6/(2 \times 4) = \mathbf{0.75}$.
+
+   </details>
+
+2. <!-- q: exact id="ffb04781" answer="0.14286" sigfigs="3" -->
+   An M/M/2 queue has $\lambda = 3$ and $\mu = 2$ per hour. What is $P_0$, the chance the system is empty?
+
+   <details><summary>Answer</summary>
+
+   Formula: $a = \lambda/\mu = 1.5$, $\rho = a/c = 0.75$. $P_0 = [1 + 1.5 + \frac{1.5^2}{2!} \cdot \frac{1}{0.25}]^{-1} = [2.5 + 4.5]^{-1} = 1/7 \approx \mathbf{0.143}$.
+
+   </details>
+
+3. <!-- q: exact id="c8838438" answer="0.64286" sigfigs="3" -->
+   An M/M/2 queue has $\lambda = 3$ and $\mu = 2$ per hour, so $a = 1.5$, $\rho = 0.75$ and $P_0 = 1/7$. What is $P(\text{wait})$, the chance an arrival has to wait?
+
+   <details><summary>Answer</summary>
+
+   Formula: $P(\text{wait}) = \frac{a^c}{c!\,(1-\rho)} P_0 = \frac{2.25}{2 \times 0.25} \times \frac{1}{7} = 4.5/7 \approx \mathbf{0.643}$.
+
+   </details>
+
+
 ## Worked example 3: how many servers does stability need?
 <!-- bite: b992a1d4-9362-4b59-9b2d-009351486acd -->
 
@@ -130,6 +163,39 @@ $$P(\text{wait}) = \frac{a^c}{c!\,(1-\rho)}\,P_0$$
 <!-- bite: 6918636e-732a-4bfe-b732-b8372a443a04 -->
 
 ![Stability for lambda 7 and mu 3 per minute, an offered load of 2.33 servers worth of work: two servers give utilisation 1.17 and an unstable growing queue, while three servers give 0.78 and a stable queue with empty probability 0.064 and average queue 2.14.](images/ss-15-stability.svg)
+
+## Check your understanding: how many servers
+<!-- bite: 74e67702-6f70-494e-8397-70bf22f64b7c -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="77bbbf9b" answer="3" -->
+   Customers arrive at $\lambda = 10$ per hour, and each server handles $\mu = 4$ per hour. What is the smallest number of servers $c$ that keeps the queue stable?
+
+   <details><summary>Answer</summary>
+
+   Formula: stable when $\lambda < c\mu$, so $c > 10/4 = 2.5$. The smallest whole $c$ is $\mathbf{3}$.
+
+   </details>
+
+2. <!-- q: exact id="5d344327" answer="4" -->
+   Customers arrive at $\lambda = 12$ per hour, and each server handles $\mu = 4$ per hour. What is the smallest stable $c$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $c > 12/4 = 3$. At $c = 3$, $\rho = 1$ exactly and the queue still grows, so $c = \mathbf{4}$.
+
+   </details>
+
+3. <!-- q: exact id="07427253" answer="0.778" sigfigs="3" -->
+   An M/M/3 queue has $\lambda = 7$ and $\mu = 3$ per hour. What is $\rho$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $\rho = \lambda/(c\mu) = 7/9 \approx \mathbf{0.778}$, below 1, so it is stable.
+
+   </details>
+
 
 ## Worked example 4: the sanity check: c = 1
 <!-- bite: 8766e3cc-673a-41e9-9475-06f69547f30b -->

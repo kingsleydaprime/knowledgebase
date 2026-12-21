@@ -4,7 +4,7 @@ id: 89d2fc15-1b93-46dc-b103-71b0a5172a47
 
 # Arena 2: How Time Works and the Activity Diagram
 
-How does Arena move time without a clock ticking? The event calendar jumps, one entity at a time.
+**Arena's event calendar is the list of future events that Arena works through in time order, jumping the clock from one event to the next.**
 
 ## Before you start
 <!-- bite: 4d290a24-85ed-4af0-89e5-066d29665d82 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What Arena's event calendar is
 <!-- bite: 14e7f1d0-48d5-4ceb-af96-2352939ca721 -->
 
-Arena hides the clock, but knowing how it works explains its behaviour and its debugger. This lesson opens the hood, then shows the **activity diagram**, the sketch you draw before building, which is the conceptual model of lesson 31 in picture form.
+Lesson 35 gave Arena's screen and modules. But how does Arena move time without a clock ticking? Arena hides the clock, but knowing how it works explains its behaviour and its debugger. This lesson opens the hood, then shows the **activity diagram**, the sketch you draw before building, which is the conceptual model of lesson 31 in picture form.
 
 ## Think of it like this
 <!-- bite: 782a90a9-7e1d-4fd1-98ed-ab82ef229acf -->

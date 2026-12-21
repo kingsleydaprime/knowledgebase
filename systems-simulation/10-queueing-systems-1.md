@@ -4,7 +4,7 @@ id: bdb76f96-b5e8-4bdb-ada5-92b41b1f2b23
 
 # Queueing Systems 1: Configurations and Characteristics
 
-Why do queues form at all? A queueing system is where customers ask for service from a resource with limited capacity.
+**A queueing system, also called a system of flow, is any system where a customer asks for service from a resource of limited capacity.**
 
 ## Before you start
 <!-- bite: 3d0a7558-084e-49aa-a51c-d2d08ac4be5c -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a queueing system is
 <!-- bite: 277f66f6-dfb3-4b10-8acc-222532c4d175 -->
 
-A **queueing system**, also called a system of flow, is any system where a customer asks for service from a resource of limited capacity. The customer might be a person at a bank, a car at a fuel station, a packet in a router or a part at a machine.
+Lesson 09 ran a tiny bank by hand, and a line formed in it. But why do queues form at all? Start with who the customers are. The customer might be a person at a bank, a car at a fuel station, a packet in a router or a part at a machine.
 
 A waiting line forms for two reasons: arrivals are unpredictable, and service often takes longer than the gap between arrivals. If everyone arrived exactly when the server became free, nobody would ever wait.
 

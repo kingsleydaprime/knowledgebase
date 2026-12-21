@@ -4,7 +4,7 @@ id: 6e2c7a38-636a-4d54-bbd2-1d0bc8985dc0
 
 # Arena 3: Building and Running a Single-Server Queue
 
-Can three modules run a whole bank queue? CREATE, PROCESS and DISPOSE, checked against theory.
+**The bank model is a one-teller bank built in Arena from three modules, CREATE, PROCESS and DISPOSE, and checked against queueing theory.**
 
 ## Before you start
 <!-- bite: d4a7d0d9-7501-4cc1-96a5-cee2c9b61fe2 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the bank model is
 <!-- bite: f324629e-3cf5-4070-a8f1-c159237e2a82 -->
 
-This is the exam's Arena question (Q6, 2025/26) worked through: a bank with one teller. It builds the model from the pseudo-code of lesson 36, sets up the run, then does what lesson 32 called comparison with known results: checking the output against a formula.
+Lesson 36 wrote the bank as pseudo-code. But can three modules really run a whole bank queue? This is the exam's Arena question (Q6, 2025/26) worked through: a bank with one teller. It builds the model from the pseudo-code of lesson 36, sets up the run, then does what lesson 32 called comparison with known results: checking the output against a formula.
 
 ## Think of it like this
 <!-- bite: 50496254-5f05-4b00-9309-64ce45d8a7b8 -->

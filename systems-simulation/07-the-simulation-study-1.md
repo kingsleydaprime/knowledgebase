@@ -4,7 +4,7 @@ id: 6758d8b0-1121-48aa-bb2c-8bc4d5e52966
 
 # The Simulation Study 1: The Twelve Steps
 
-Is a simulation study just writing the code? A simulation study is the whole project around a model, in twelve steps.
+**A simulation study is the whole project around a model: understanding the problem, building the model, running it and getting the answer used.**
 
 ## Before you start
 <!-- bite: 143d2fc6-e734-4b35-830e-b08796e14ba0 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a simulation study is
 <!-- bite: ef9ce292-4087-453c-970f-70ded2ade8b3 -->
 
-A **simulation study** is the whole project around a model: understanding the problem, building the model, running it and getting the answer used. Writing the code is one step out of twelve. The list here comes from Banks, Carson, Nelson and Nicol, the standard textbook. Exams ask for it directly ("list the steps") and inside case questions ("describe how you would carry out this study").
+Lesson 06 showed what a simulation model is made of. But is a simulation study just writing the code? No: writing the code is one step out of twelve. The list here comes from Banks, Carson, Nelson and Nicol, the standard textbook. Exams ask for it directly ("list the steps") and inside case questions ("describe how you would carry out this study").
 
 ## Think of it like this
 <!-- bite: 59d890bc-ab14-4379-8587-fd2e0cabd4cf -->

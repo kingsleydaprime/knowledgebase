@@ -65,7 +65,7 @@ Customers arrive at an average rate of $30$ per hour. What is the average inter-
 
 <details><summary>Solution</summary>
 
-Formula: mean gap $= 60/\\lambda = 60/30 = \\mathbf{2}$ minutes.
+Formula: mean gap $= 60/\lambda = 60/30 = \mathbf{2}$ minutes.
 
 **Revise:** [[systems-simulation/10-queueing-systems-1|10 — Queueing Systems 1]].
 
@@ -95,7 +95,7 @@ A clinic system starts with $5$ patients in it. In order: a patient arrives, a p
 
 <details><summary>Solution</summary>
 
-$5 + 1 + 1 - 1 = \\mathbf{6}$. The count is the state variable, changing only at those events.
+$5 + 1 + 1 - 1 = \mathbf{6}$. The count is the state variable, changing only at those events.
 
 **Revise:** [[systems-simulation/03-systems-and-their-components|03 — Systems and Their Components]].
 
@@ -151,7 +151,7 @@ A tank gains $14$ litres per minute from a pipe, loses $9$ litres per minute thr
 
 <details><summary>Solution</summary>
 
-Formula: accumulation $=$ inflow $-$ outflow $+$ production $= 14 - 9 + 0 = \\mathbf{5}$ litres per minute. The tank is filling.
+Formula: accumulation $=$ inflow $-$ outflow $+$ production $= 14 - 9 + 0 = \mathbf{5}$ litres per minute. The tank is filling.
 
 **Revise:** [[systems-simulation/05-modelling-2|05 — Modelling 2]].
 
@@ -159,11 +159,11 @@ Formula: accumulation $=$ inflow $-$ outflow $+$ production $= 14 - 9 + 0 = \\ma
 
 ## Question 11
 <!-- q: exact id="b7946b89" marks="3" answer="3" -->
-In an RC filter, $R = 1200\\ \\Omega$ and $C = 2500\\ \\mu\\text{F}$ ($0.0025\\ \\text{F}$). What is the time constant $RC$, in seconds? (3 marks)
+In an RC filter, $R = 1200\\ \Omega$ and $C = 2500\\ \mu\text{F}$ ($0.0025\\ \text{F}$). What is the time constant $RC$, in seconds? (3 marks)
 
 <details><summary>Solution</summary>
 
-Formula: $RC = 1200 \\times 0.0025 = \\mathbf{3}$ seconds.
+Formula: $RC = 1200 \times 0.0025 = \mathbf{3}$ seconds.
 
 **Revise:** [[systems-simulation/05-modelling-2|05 — Modelling 2]].
 
@@ -193,7 +193,7 @@ An event list holds events at minutes $14$, $6$ and $20$, and the clock is at $2
 
 <details><summary>Solution</summary>
 
-The earliest event: $\\min(14, 6, 20) = \\mathbf{6}$ minutes. The clock jumps straight there; nothing happens in between.
+The earliest event: $\min(14, 6, 20) = \mathbf{6}$ minutes. The clock jumps straight there; nothing happens in between.
 
 **Revise:** [[systems-simulation/09-discrete-event-simulation|09 — Discrete-Event Simulation]].
 
@@ -205,7 +205,7 @@ One server, FIFO: customers arrive at minutes $1$ and $5$ with service times $6$
 
 <details><summary>Solution</summary>
 
-Customer 1: $1$ to $7$. Customer 2 arrives at $5$, starts at $\\max(5, 7) = 7$, leaves $7 + 2 = \\mathbf{9}$ minutes.
+Customer 1: $1$ to $7$. Customer 2 arrives at $5$, starts at $\max(5, 7) = 7$, leaves $7 + 2 = \mathbf{9}$ minutes.
 
 **Revise:** [[systems-simulation/09-discrete-event-simulation|09 — Discrete-Event Simulation]].
 
@@ -217,7 +217,7 @@ A customer arrives at minute $4$ and starts service at minute $9$ with one serve
 
 <details><summary>Solution</summary>
 
-Formula: delay $=$ start $-$ arrival $= 9 - 4 = \\mathbf{5}$ minutes.
+Formula: delay $=$ start $-$ arrival $= 9 - 4 = \mathbf{5}$ minutes.
 
 **Revise:** [[systems-simulation/12-measuring-a-queue-1|12 — Measuring a Queue 1]].
 
@@ -229,7 +229,7 @@ Over a $24$‑minute run a server's service times add up to $18$ minutes. What i
 
 <details><summary>Solution</summary>
 
-Formula: $\\rho = B/T = 18/24 = \\mathbf{0.75}$. Idle time is $24 - 18 = 6$ minutes.
+Formula: $\rho = B/T = 18/24 = \mathbf{0.75}$. Idle time is $24 - 18 = 6$ minutes.
 
 **Revise:** [[systems-simulation/12-measuring-a-queue-1|12 — Measuring a Queue 1]].
 
@@ -259,7 +259,7 @@ One server, FIFO: arrivals at $0$, $2$, $9$ minutes with service times $5$, $3$,
 
 <details><summary>Solution</summary>
 
-Delays: customer 1 starts $0$, delay $0$; customer 2 starts $\\max(2, 5) = 5$, delay $3$; customer 3 starts $9$, delay $0$. Mean delay $= (0 + 3 + 0)/3 = \\mathbf{1}$ minute.
+Delays: customer 1 starts $0$, delay $0$; customer 2 starts $\max(2, 5) = 5$, delay $3$; customer 3 starts $9$, delay $0$. Mean delay $= (0 + 3 + 0)/3 = \mathbf{1}$ minute.
 
 **Revise:** [[systems-simulation/12-measuring-a-queue-1|12 — Measuring a Queue 1]].
 

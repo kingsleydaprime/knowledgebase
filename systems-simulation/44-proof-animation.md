@@ -4,7 +4,7 @@ id: 901300db-16b3-440a-83e5-07bdefd2db1d
 
 # Proof Animation
 
-What does animating in Proof Animation amount to, honestly? Shapes driven by simulation events, moving only when events fire.
+**Proof Animation is an animation approach in which each entity is drawn as a shape whose position is driven by the simulation's states and events, so it moves only when events fire.**
 
 ## Before you start
 <!-- bite: 1b0c4a20-e958-43bd-b423-630d12f2ef96 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What Proof Animation is
 <!-- bite: 0ebef41c-fef8-4e61-9d2b-90c37403c49e -->
 
-**Proof Animation** is treated in this course scheme as an animation approach for simulation models: each entity is drawn as a **shape**, its **position** is driven by the simulation's states and events, and playback shows those shapes moving between positions as frames advance. The teaching of this lesson is at that paradigm level and is traced on this subject's own bank numbers. Proof Animation itself is not installed in this vault and is not run here — no screen, menu, syntax or version claim is made anywhere in the lesson. Every picture below is a schematic trace generated from the asserted event numbers and labelled as such, and the underlying position logic is checked with a runnable Python hand‑simulation whose output is reproduced verbatim.
+Lesson 43 compared the ways animation is coupled to a model. But what does animating in Proof Animation amount to, honestly? Playback shows each **shape** moving between **positions** as frames advance. The teaching of this lesson is at that paradigm level and is traced on this subject's own bank numbers. Proof Animation itself is not installed in this vault and is not run here — no screen, menu, syntax or version claim is made anywhere in the lesson. Every picture below is a schematic trace generated from the asserted event numbers and labelled as such, and the underlying position logic is checked with a runnable Python hand‑simulation whose output is reproduced verbatim.
 
 ## Think of it like this
 <!-- bite: 78c33c8d-3f07-4fbe-9916-475e04e370cb -->
@@ -124,7 +124,7 @@ Outside, queue, service, exit — customer 2's position jumps at exactly $3$, $5
 ## Worked example 2 continued: frozen between jumps
 <!-- bite: 299de21a-10b9-4034-be9f-44f6b011aad0 -->
 
-**Put in the values:** index $0$ on $[0, 3)$, $1$ on $[3, 5)$, $2$ on $[5, 10)$, $3$ from $10$ on. The trace is flat between events — proof, in one picture, that playback speed cannot create movement the calendar did not schedule: at $5\\times$ playback the flat stretches simply pass faster.
+**Put in the values:** index $0$ on $[0, 3)$, $1$ on $[3, 5)$, $2$ on $[5, 10)$, $3$ from $10$ on. The trace is flat between events — proof, in one picture, that playback speed cannot create movement the calendar did not schedule: at $5\times$ playback the flat stretches simply pass faster.
 
 ## Seeing worked example 2
 <!-- bite: cfc1e574-433d-4d7d-b4ea-8afd2d602b92 -->
@@ -141,7 +141,7 @@ Outside, queue, service, exit — customer 2's position jumps at exactly $3$, $5
 ## Worked example 3 continued: faster viewing, same jumps
 <!-- bite: 9add9445-ade7-4f5e-99eb-35dece81b2fd -->
 
-**Put in the values:** speed $= 45/15 = \\mathbf{3\\times}$. Every shape still jumps at its own event time ($3$, $5$, $10$ in the bank trace, scaled by the same factor); only the wall‑clock spacing between jumps shrinks. Changing playback is changing the viewer's clock, never the model's.
+**Put in the values:** speed $= 45/15 = \mathbf{3\times}$. Every shape still jumps at its own event time ($3$, $5$, $10$ in the bank trace, scaled by the same factor); only the wall‑clock spacing between jumps shrinks. Changing playback is changing the viewer's clock, never the model's.
 
 ## Seeing worked example 3
 <!-- bite: db3a2676-4ff1-4a9f-b4c5-3aef714026f1 -->
@@ -153,7 +153,7 @@ Outside, queue, service, exit — customer 2's position jumps at exactly $3$, $5
 
 1. **Claiming a Proof Animation run that never happened.** Proof Animation is not installed in this vault; frames here are labelled schematic traces, and the check is Python.
 2. **Gliding shapes between events.** A shape sliding Queue → Service over minutes invents positions; updates jump at seizure events (worked example 2).
-3. **Confusing playback speed with model speed.** Worked example 3's $3\\times$ changes viewing only; waits in simulation minutes are untouched.
+3. **Confusing playback speed with model speed.** Worked example 3's $3\times$ changes viewing only; waits in simulation minutes are untouched.
 4. **Presenting schematics as screenshots.** Every picture in this lesson says schematic trace, not screenshot — keep that label attached when reusing them.
 5. **Animating before the events are verified.** A shape logic written before the trace is checked can picture the wrong move beautifully (lesson 42's catch).
 6. **Inventing Proof Animation details.** No menu, syntax, file format or version claim is made anywhere in this lesson; only the paradigm is taught.
@@ -230,7 +230,7 @@ Trace and sketch first, then type the answer, on each one.
 
    <details><summary>Answer</summary>
 
-   Formula: speed $= 45/15 = \\mathbf{3\\times}$ (worked example 3), changing only the viewing clock.
+   Formula: speed $= 45/15 = \mathbf{3\times}$ (worked example 3), changing only the viewing clock.
 
    </details>
 
@@ -259,11 +259,11 @@ Trace and sketch first, then type the answer, on each one.
    </details>
 
 4. <!-- q: open id="067f457b" -->
-   A presenter slows a Proof‑style replay to $0.5\\times$ so a $2$‑minute wait "looks long and important". What has actually changed, and what must still be quoted beside the slowed picture?
+   A presenter slows a Proof‑style replay to $0.5\times$ so a $2$‑minute wait "looks long and important". What has actually changed, and what must still be quoted beside the slowed picture?
 
    <details><summary>Answer</summary>
 
-   Only the viewing clock changed: at $0.5\\times$ each simulation minute takes $2$ wall seconds, so the wait occupies $4$ wall seconds of screen time while remaining a $2$‑minute wait in the model. The slowed playback factor must be stated beside the picture, or the audience judges patience by the player rather than the system (worked example 3).
+   Only the viewing clock changed: at $0.5\times$ each simulation minute takes $2$ wall seconds, so the wait occupies $4$ wall seconds of screen time while remaining a $2$‑minute wait in the model. The slowed playback factor must be stated beside the picture, or the audience judges patience by the player rather than the system (worked example 3).
 
    </details>
 

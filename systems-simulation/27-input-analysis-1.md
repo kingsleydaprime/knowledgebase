@@ -4,7 +4,7 @@ id: 135297c6-b8bb-4d69-81f3-1913b24c9658
 
 # Input Analysis 1: Garbage In, Garbage Out, and the Four Steps
 
-What happens when the inputs are wrong? Garbage in, garbage out — however well the model is built.
+**Input analysis is choosing the right distribution for each random input of a model, such as inter-arrival times, service times and breakdown times.**
 
 ## Before you start
 <!-- bite: 11546713-63ed-4a53-b9fa-730ba68c5e28 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What input analysis is
 <!-- bite: 08a42c26-9ab4-48a0-bd7a-da27e6ba6c14 -->
 
-**Input analysis** answers one question: what distribution should I use for each random input, such as inter-arrival times, service times and breakdown times? Your flow chart can be perfect and your model can run without errors, but if the inputs are wrong, the outputs are wrong. This is **garbage in, garbage out (GIGO)**.
+Lesson 26 listed a case's assumptions. But what happens when the random inputs are wrong? Your flow chart can be perfect and your model can run without errors, but if the inputs are wrong, the outputs are wrong. This is **garbage in, garbage out (GIGO)**.
 
 Two of the six questions on the 2025/26 paper come straight from input analysis, so this lesson and the next three are worth care. This one gives the method. Lesson 28 chooses the distribution, lesson 29 handles awkward data, and lesson 30 covers collecting and cleaning it.
 

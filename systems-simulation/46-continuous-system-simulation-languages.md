@@ -4,7 +4,7 @@ id: 517eceee-85df-41ee-bb48-b9c4a574db66
 
 # Continuous System Simulation Languages
 
-What language-level machinery steps a continuous model for you? CSMP-style integrator blocks, with the step size as a first-class choice.
+**Continuous system simulation languages step state equations for you with integrator blocks, so the modeller doesn't write Euler or RK4 loops by hand.**
 
 ## Before you start
 <!-- bite: f5b46e14-97aa-4804-8a5e-906d5b8e7f02 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What continuous system simulation languages are
 <!-- bite: 00b2d1cb-fcb5-4a51-b29e-33a6114a6c3d -->
 
-**Continuous system simulation languages** — CSMP (Continuous System Modeling Program) is the classic name, with Simulink‑style block‑diagram environments its modern relatives in this subject's tool list (lesson 06) — exist to step state equations (lesson 45) without the modeller writing Euler or RK4 loops by hand. At paradigm level their pattern is uniform: you state each derivative $dy/dt = f(y, t)$, an **integrator block** advances the state by **fixed steps** of a chosen size $h$, outputs feed back into the derivatives, and the language manages the stepping, stability watch and plotting. This lesson teaches that pattern honestly on numbers already asserted in lesson 45. No such language is installed in this vault and none is run here — no syntax, menu or version claim is made anywhere below; the runnable evidence is a small Python Euler stepper, framed and labelled as a hand‑simulation of the same stepping the language paradigm performs.
+Lesson 45 stepped Euler and RK4 by hand. But what language-level machinery steps a continuous model for you? CSMP (Continuous System Modeling Program) is the classic name, with Simulink‑style block‑diagram environments its modern relatives in this subject's tool list (lesson 06). At paradigm level their pattern is uniform: you state each derivative $dy/dt = f(y, t)$, an **integrator block** advances the state by **fixed steps** of a chosen size $h$, outputs feed back into the derivatives, and the language manages the stepping, stability watch and plotting. This lesson teaches that pattern honestly on numbers already asserted in lesson 45. No such language is installed in this vault and none is run here — no syntax, menu or version claim is made anywhere below; the runnable evidence is a small Python Euler stepper, framed and labelled as a hand‑simulation of the same stepping the language paradigm performs.
 
 ## Think of it like this
 <!-- bite: 1c496e25-dcc8-49ed-8920-e9bdb3be5400 -->
@@ -33,7 +33,7 @@ A continuous language is that piano: derivative statements are the roll, integra
 <!-- bite: 406c65a7-e38c-46da-8c79-57a4cbb28d6a -->
 
 1. **CSMP:** This is the classic Continuous System Modeling Program named in this lesson's brief, the ancestor paradigm for integrator‑block continuous languages.
-2. **Integrator block:** This is the language element advancing a state by fixed steps, $y_{next} = y + h \\cdot f(y)$ in Euler's form.
+2. **Integrator block:** This is the language element advancing a state by fixed steps, $y_{next} = y + h \cdot f(y)$ in Euler's form.
 3. **Derivative computation:** This is the statement or sub‑diagram evaluating $f(y, t)$ from current states and inputs at each step.
 4. **Fixed step $h$:** This is the integrator's constant stride, chosen against the state's time scales (lesson 45).
 
@@ -63,9 +63,9 @@ A continuous language is that piano: derivative statements are the roll, integra
 
 **Put in the values:**
 
-1. Slope at $10$: $-5$; $y(0.5) = 10 + 0.5 \\times (-5) = \\mathbf{7.5}$.
-2. Slope at $7.5$: $-3.75$; $y(1.0) = 7.5 - 1.875 = \\mathbf{5.625}$.
-3. Slope at $5.625$: $-2.8125$; $y(1.5) = 5.625 - 1.40625 = \\mathbf{4.21875}$, against exact $10e^{-0.75} \\approx \\mathbf{4.7237}$.
+1. Slope at $10$: $-5$; $y(0.5) = 10 + 0.5 \times (-5) = \mathbf{7.5}$.
+2. Slope at $7.5$: $-3.75$; $y(1.0) = 7.5 - 1.875 = \mathbf{5.625}$.
+3. Slope at $5.625$: $-2.8125$; $y(1.5) = 5.625 - 1.40625 = \mathbf{4.21875}$, against exact $10e^{-0.75} \approx \mathbf{4.7237}$.
 
 Four tenths low after three steps: the starting slope in each step is steeper than the average slope over it, lesson 45's Euler overshoot in mirror image.
 
@@ -119,19 +119,19 @@ $10$, $7.5$, $5.625$, $4.21875$ — worked example 1's hand steps, produced by r
 ## Worked example 2 continued: collapsed to zero
 <!-- bite: 3483e144-10bb-4276-a6ca-50d53aae333c -->
 
-**Put in the values:** slope at $10$ is $-5$, so $y(2) = 10 + 2 \\times (-5) = \\mathbf{0}$; slope at $0$ is $0$, so $y(4) = \\mathbf{0}$ and stays there.
+**Put in the values:** slope at $10$ is $-5$, so $y(2) = 10 + 2 \times (-5) = \mathbf{0}$; slope at $0$ is $0$, so $y(4) = \mathbf{0}$ and stays there.
 
-The tank empties instantly at the first step and nothing ever returns, while the exact level at $t = 2$ is $10e^{-1} \\approx 3.68$. A language cannot rescue a step chosen equal to the time constant: $h$ must be small against the fastest dynamics it integrates (lesson 45's stability rule, here at the boundary).
+The tank empties instantly at the first step and nothing ever returns, while the exact level at $t = 2$ is $10e^{-1} \approx 3.68$. A language cannot rescue a step chosen equal to the time constant: $h$ must be small against the fastest dynamics it integrates (lesson 45's stability rule, here at the boundary).
 
 ## Worked example 3: a pump switches the equation
 <!-- bite: 36411211-9272-4192-9ddd-b78b51b50399 -->
 
-**Formula.** Hybrid coupling: the continuous tank drains by $dy/dt = -0.5y$ until its level crosses the pump threshold $y = 5$, where a discrete event switches the pump on and changes the equation thereafter. Crossing time by interpolation between the worked‑example‑1 steps bracketing $5$: $t \\approx 1.0 + 0.5 \\times (5.625 - 5)/(5.625 - 4.21875) = 1 + 0.5 \\times 0.4444 \\approx \\mathbf{1.22}$.
+**Formula.** Hybrid coupling: the continuous tank drains by $dy/dt = -0.5y$ until its level crosses the pump threshold $y = 5$, where a discrete event switches the pump on and changes the equation thereafter. Crossing time by interpolation between the worked‑example‑1 steps bracketing $5$: $t \approx 1.0 + 0.5 \times (5.625 - 5)/(5.625 - 4.21875) = 1 + 0.5 \times 0.4444 \approx \mathbf{1.22}$.
 
 ## Worked example 3 continued: the event changes the derivative
 <!-- bite: 937f7474-db81-4e85-97c4-9ec8994da698 -->
 
-**Put in the values:** stepped levels $5.625$ at $t = 1.0$ and $4.21875$ at $t = 1.5$ bracket the threshold $5$; interpolated crossing sits at about $t = \\mathbf{1.22}$, where the discrete pump‑on event fires. From there the derivative is no longer $-0.5y$ alone — inflow joins it — so the stepped trajectory bends upward from the crossing. Continuous stepping found the level; a discrete event, detected between steps, changed the law. That two‑way hand‑off is hybrid modelling, and the crossing estimate is only as sharp as the step $h$ that bracketed it.
+**Put in the values:** stepped levels $5.625$ at $t = 1.0$ and $4.21875$ at $t = 1.5$ bracket the threshold $5$; interpolated crossing sits at about $t = \mathbf{1.22}$, where the discrete pump‑on event fires. From there the derivative is no longer $-0.5y$ alone — inflow joins it — so the stepped trajectory bends upward from the crossing. Continuous stepping found the level; a discrete event, detected between steps, changed the law. That two‑way hand‑off is hybrid modelling, and the crossing estimate is only as sharp as the step $h$ that bracketed it.
 
 ## Seeing worked example 3
 <!-- bite: a36426dd-ccf7-444e-a4f8-f9c063a46cac -->
@@ -152,7 +152,7 @@ The tank empties instantly at the first step and nothing ever returns, while the
 <!-- bite: 37f0a930-e9f4-45d1-a1ca-4fe5d21048c9 -->
 
 - **No continuous language is run in this lesson.** CSMP‑paradigm stepping is hand‑traced and Python‑checked; any real package's blocks, solver settings and syntax are outside what was executed here.
-- **Fixed steps cap the honesty of crossings.** Worked example 3's pump time, $t \\approx 1.22$, is interpolated between steps; a smaller $h$ brackets it tighter at linear cost.
+- **Fixed steps cap the honesty of crossings.** Worked example 3's pump time, $t \approx 1.22$, is interpolated between steps; a smaller $h$ brackets it tighter at linear cost.
 - **Stability is the modeller's choice.** Worked example 2 collapses at $h$ equal to the time constant; the language faithfully integrates whatever step it is given.
 
 ## Check your understanding
@@ -170,7 +170,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   It steps: $y_{next} = y + h \\cdot f(y)$ in Euler's form (worked example 1), with the new $y$ fed back into the derivative at the next step.
+   It steps: $y_{next} = y + h \cdot f(y)$ in Euler's form (worked example 1), with the new $y$ fed back into the derivative at the next step.
 
    </details>
 
@@ -179,7 +179,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Slope at $10$ is $-5$, so $y(0.5) = 10 + 0.5 \\times (-5) = \\mathbf{7.5}$ (worked example 1).
+   Slope at $10$ is $-5$, so $y(0.5) = 10 + 0.5 \times (-5) = \mathbf{7.5}$ (worked example 1).
 
    </details>
 
@@ -188,7 +188,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Steps: $10 \\to 7.5 \\to 5.625 \\to 5.625 - 0.5 \\times 2.8125 = \\mathbf{4.21875}$, against exact $10e^{-0.75} \\approx 4.7237$ (worked example 1; the runnable check prints the same value).
+   Steps: $10 \to 7.5 \to 5.625 \to 5.625 - 0.5 \times 2.8125 = \mathbf{4.21875}$, against exact $10e^{-0.75} \approx 4.7237$ (worked example 1; the runnable check prints the same value).
 
    </details>
 
@@ -220,7 +220,7 @@ Step first, then type the answer, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   Formula: $y(2) = 10 + 2 \\times (-5) = \\mathbf{0}$ — collapsed in one step, against exact $10e^{-1} \\approx 3.6788$ (worked example 2).
+   Formula: $y(2) = 10 + 2 \times (-5) = \mathbf{0}$ — collapsed in one step, against exact $10e^{-1} \approx 3.6788$ (worked example 2).
 
    </details>
 
@@ -229,7 +229,7 @@ Step first, then type the answer, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   Formula: fraction $= (5.625 - 5)/(5.625 - 4.21875) = 0.4444$ of the $0.5$ step, so $t \\approx 1.0 + 0.2222 = \\mathbf{1.22}$ (worked example 3).
+   Formula: fraction $= (5.625 - 5)/(5.625 - 4.21875) = 0.4444$ of the $0.5$ step, so $t \approx 1.0 + 0.2222 = \mathbf{1.22}$ (worked example 3).
 
    </details>
 
@@ -252,7 +252,7 @@ Step first, then type the answer, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   No CSMP (or other continuous language) was run here: the tank was Euler‑stepped by hand and in a labelled Python check ($10$, $7.5$, $5.625$, $4.21875$), and the $t \\approx 1.22$ crossing was interpolated between those steps, so it is an estimate bracketed by the $0.5$ step, not a language's event detection.
+   No CSMP (or other continuous language) was run here: the tank was Euler‑stepped by hand and in a labelled Python check ($10$, $7.5$, $5.625$, $4.21875$), and the $t \approx 1.22$ crossing was interpolated between those steps, so it is an estimate bracketed by the $0.5$ step, not a language's event detection.
 
    </details>
 
@@ -285,4 +285,4 @@ You can state a continuous model as derivatives feeding an integrator, step it a
 
 Planned from the SSG 418 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
 
-Brought to standard on 2026-12-14: written in full from the stub — continuous‑system languages taught at integrator‑block paradigm level (CSMP named in the brief, no syntax or version claims), stepping the tank $dy/dt = -0.5y$ at $h = 0.5$ ($10$, $7.5$, $5.625$, $4.21875$) and at the collapsing $h = 2$, with a hybrid threshold crossing interpolated to $t \\approx 1.22$, each pictured from `scripts/diagrams/systems_simulation.py` and the stepping run in a labelled Python check whose output is reproduced verbatim. No continuous language is installed or run anywhere in the lesson. The lesson closes the subject terminally — no invented Next past lesson 46; the stated next step is the question bank and testing. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set; pitfalls $6$; Practice with a Done‑when trace.
+Brought to standard on 2026-12-14: written in full from the stub — continuous‑system languages taught at integrator‑block paradigm level (CSMP named in the brief, no syntax or version claims), stepping the tank $dy/dt = -0.5y$ at $h = 0.5$ ($10$, $7.5$, $5.625$, $4.21875$) and at the collapsing $h = 2$, with a hybrid threshold crossing interpolated to $t \approx 1.22$, each pictured from `scripts/diagrams/systems_simulation.py` and the stepping run in a labelled Python check whose output is reproduced verbatim. No continuous language is installed or run anywhere in the lesson. The lesson closes the subject terminally — no invented Next past lesson 46; the stated next step is the question bank and testing. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set; pitfalls $6$; Practice with a Done‑when trace.

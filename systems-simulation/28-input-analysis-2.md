@@ -4,7 +4,7 @@ id: 026023f6-920c-47b0-9614-caba6bc6bd43
 
 # Input Analysis 2: Choosing a Distribution
 
-Counts or times, lots of data or none? Five questions narrow dozens of distributions to a shortlist.
+**Choosing a distribution is step 2 of input analysis: picking the distribution that describes the data from a short list that covers nearly every simulation input.**
 
 ## Before you start
 <!-- bite: 6444fa9d-ce7c-4f2c-a81d-f25cf46b86e9 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What choosing a distribution means
 <!-- bite: f968e3e4-ac6c-4b43-b855-e4b16fc224f7 -->
 
-Step 2 of input analysis is choosing the distribution that describes the data. There are dozens of distributions, but a short list covers nearly every simulation input. This lesson gives that list, the questions that narrow it down, and one link between two distributions that the whole of queueing rests on.
+Lesson 27 gave the four steps of input analysis. But counts or times, lots of data or none: which distribution fits? There are dozens, and five questions narrow them to a shortlist. This lesson gives that list, the questions that narrow it down, and one link between two distributions that the whole of queueing rests on.
 
 ## Think of it like this
 <!-- bite: 975662d2-b70b-4af3-a28c-bd648be2c00b -->

@@ -4,7 +4,7 @@ id: a0e26100-0fac-47d6-bb91-5c3d87fd4808
 
 # Extend
 
-What if a whole queue were one tile you could open up? Extend builds models from a library of blocks, hierarchical where needed, connected in diagrams.
+**Extend (ExtendSim) is a discrete-event simulation environment where you build a model by dragging blocks from a library into a diagram and connecting them.**
 
 ## Before you start
 <!-- bite: 43f3b8ef-7b20-4487-a31a-45286ad37472 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What Extend is
 <!-- bite: 15a8115f-6dbf-4e39-a898-a996c647d539 -->
 
-**Extend** (ExtendSim) is a discrete-event simulation environment built from a **library of blocks**. You drag blocks from the library into a diagram, connect them so entities flow from block to block, set each block's parameters, and the event engine underneath jumps from event to event exactly as in lesson 09. A block that recurs in a model — queue plus server is this subject's favourite — can be wrapped as one **hierarchical block** and opened later to reveal its sub‑blocks. This lesson teaches that paradigm and traces it on this subject's own bank numbers. Extend itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
+ProModel (lesson 40) used places and paths. But what if a whole queue were one tile you could open up? Extend goes back to blocks: entities flow from block to block, you set each block's parameters, and the event engine underneath jumps from event to event exactly as in lesson 09. A block that recurs in a model — queue plus server is this subject's favourite — can be wrapped as one **hierarchical block** and opened later to reveal its sub‑blocks. This lesson teaches that paradigm and traces it on this subject's own bank numbers. Extend itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
 
 ## Think of it like this
 <!-- bite: 0cfe45c4-5b6d-429c-b00a-fdfa4e35fdcf -->
@@ -180,7 +180,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Formula: utilisation $\\approx$ mean service $/$ mean gap $= 3/6 = \\mathbf{0.5}$.
+   Formula: utilisation $\approx$ mean service $/$ mean gap $= 3/6 = \mathbf{0.5}$.
 
    </details>
 
@@ -189,7 +189,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Entity 1: $2$ to $6$. Entity 2: starts $\max(3, 6) = 6$, leaves $10$. Entity 3: starts $\max(10, 10) = 10$, leaves $10 + 2 = \\mathbf{12}$.
+   Entity 1: $2$ to $6$. Entity 2: starts $\max(3, 6) = 6$, leaves $10$. Entity 3: starts $\max(10, 10) = 10$, leaves $10 + 2 = \mathbf{12}$.
 
    </details>
 
@@ -221,7 +221,7 @@ Trace the blocks first, then compute, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   Formula: mean gap $= 60/25 = \\mathbf{2.4}$ minutes — the parameter every paradigm's source must carry, whatever tile draws it.
+   Formula: mean gap $= 60/25 = \mathbf{2.4}$ minutes — the parameter every paradigm's source must carry, whatever tile draws it.
 
    </details>
 
@@ -230,7 +230,7 @@ Trace the blocks first, then compute, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   Entity 1: $0$ to $5$, wait $0$. Entity 2: starts $\max(4, 5) = 5$, wait $1$. Entity 3: starts $\max(9, 7) = 9$, wait $0$. Mean wait $= (0 + 1 + 0)/3 = \\mathbf{1}$ minute.
+   Entity 1: $0$ to $5$, wait $0$. Entity 2: starts $\max(4, 5) = 5$, wait $1$. Entity 3: starts $\max(9, 7) = 9$, wait $0$. Mean wait $= (0 + 1 + 0)/3 = \mathbf{1}$ minute.
 
    </details>
 

@@ -4,7 +4,7 @@ id: c39dd4b2-0788-4621-88f9-57d57af1906b
 
 # Measuring a Queue 2: A Hand Simulation
 
-Can you run a simulation with paper and a pen? A hand simulation fills a table one customer at a time.
+**A hand simulation is a discrete-event simulation done on paper, where you are the clock and the event list.**
 
 ## Before you start
 <!-- bite: b638b377-fb32-4fa3-a97c-77d771347f06 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a hand simulation is
 <!-- bite: 38ea46a5-f379-4621-9908-dab0c2b6b81e -->
 
-A **hand simulation** is a discrete-event simulation done on paper. You are the clock and the event list. It is slow, but it shows exactly what a simulation program does, and it is a favourite exam question: "here are arrival and service times, find the mean delay and the utilisation".
+Lesson 12 gave the formulas for each customer and for the whole run. But can you run a simulation with paper and a pen? You can. It is slow, but it shows exactly what a simulation program does, and it is a favourite exam question: "here are arrival and service times, find the mean delay and the utilisation".
 
 The method uses only the rules from lesson 12. Work down the table one customer at a time, because each customer's start depends on the one before.
 
@@ -65,6 +65,39 @@ For each customer: start = max(arrival, previous departure), departure = start +
 
 Customer 1 finds the server free and starts at once. Customer 2 arrives at 5 but must wait until 6, when customer 1 leaves. Customer 3 arrives at 6, but customer 2 now has the server until 9. Customer 4 arrives at 10 and waits until 14.
 
+## Check your understanding: filling in the table
+<!-- bite: 0155433b-0f93-4e28-b5e6-18771dfe3595 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="9e6cf24e" answer="3" -->
+   One server. Customers arrive at minutes 0, 1 and 5 and need 3, 2 and 4 minutes. At what minute does customer 2 start service?
+
+   <details><summary>Answer</summary>
+
+   Customer 1 runs 0 to 3. Customer 2 starts at $\max(1, 3) = \mathbf{3}$.
+
+   </details>
+
+2. <!-- q: exact id="f7205dda" answer="9" -->
+   One server. Customers arrive at minutes 0, 1 and 5 and need 3, 2 and 4 minutes. At what minute does customer 3 depart?
+
+   <details><summary>Answer</summary>
+
+   Customer 1 runs 0 to 3, customer 2 runs 3 to 5. Customer 3 starts at $\max(5, 5) = 5$ and departs at $5 + 4 = \mathbf{9}$.
+
+   </details>
+
+3. <!-- q: exact id="2e63ca4c" answer="3" -->
+   One server. Customers arrive at minutes 1, 2 and 3 and need 4, 1 and 2 minutes. What is customer 3's delay, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Customer 1 runs 1 to 5, customer 2 runs 5 to 6, customer 3 starts at 6. Delay $= 6 - 3 = \mathbf{3}$ minutes.
+
+   </details>
+
+
 ## Worked example 1 continued: reading off the measures
 <!-- bite: 1ff71a57-2bef-4469-b3f5-22faf7c72827 -->
 
@@ -83,6 +116,39 @@ The same run, drawn against time. Each row is a customer: the grey bar is waitin
 ![A timeline of the four-customer hand simulation from minute 0 to 16: customer 1 is served from 2 to 6 with no wait; customer 2 waits from 5 to 6 and is served 6 to 9; customer 3 waits 6 to 9 and is served 9 to 14; customer 4 waits 10 to 14 and is served 14 to 16.](images/ss-hand-simulation.svg)
 
 Notice the blue bars sit end to end from minute 2 to 16: once the server starts, it never rests. The grey bars grow down the page, because each customer inherits the backlog of the one before.
+
+## Check your understanding: reading off the measures
+<!-- bite: 05772f58-c8d3-4aff-88a1-4864503a8b17 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="9cb812da" answer="0.667" sigfigs="3" -->
+   A hand simulation gives delays of 0, 2 and 0 minutes for three customers. What is the mean delay, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Formula: mean delay $= (0 + 2 + 0)/3 \approx \mathbf{0.667}$ minutes.
+
+   </details>
+
+2. <!-- q: exact id="554e46ed" answer="0.75" -->
+   The server is busy for 9 minutes, and the last departure is at minute 12. Taking $T = 12$, what is the utilisation?
+
+   <details><summary>Answer</summary>
+
+   Formula: $\rho = B/T = 9/12 = \mathbf{0.75}$.
+
+   </details>
+
+3. <!-- q: exact id="d1f0f71b" answer="4" -->
+   Three customers spend 3, 4 and 5 minutes in the system. What is the mean time in the system, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Formula: mean $= (3 + 4 + 5)/3 = \mathbf{4}$ minutes.
+
+   </details>
+
 
 ## Worked example 2: an idle minute in the middle
 <!-- bite: e9853269-1366-41a4-a7e9-12dfb25febb8 -->

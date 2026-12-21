@@ -4,7 +4,7 @@ id: 5014f6db-38f7-445e-9a65-5aa3f840ea60
 
 # Little's Law and the M/M/1 Queue
 
-Can one law link crowd size to waiting time? Little's law does, and the M/M/1 formulas predict a single server's averages.
+**Little's law links the average number in a queue to the arrival rate and the average time spent there, and the M/M/1 formulas give the exact long-run averages of a single-server queue with exponential gaps and service.**
 
 ## Before you start
 <!-- bite: 20d71f32-3b04-42c4-876d-ace969871573 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What Little's law and the M/M/1 formulas are
 <!-- bite: 2ca687af-1ebd-4954-a896-436440f1784a -->
 
-A hand simulation measures one particular run. For some queues there are exact formulas for the averages over a very long run. **Little's law** works for almost any queue. The **M/M/1 formulas** work for the classic single-server queue with exponential gaps and exponential service.
+A hand simulation (lesson 13) measures one particular run. But can one law link crowd size to waiting time for every run? For some queues there are exact formulas for the averages over a very long run. **Little's law** works for almost any queue. The **M/M/1 formulas** work only for the classic single-server one.
 
 They matter for simulation in a specific way: when a formula exists, you can run your simulation on that case and check it gives the formula's answer. That is a validation test (lesson 32).
 
@@ -75,6 +75,39 @@ It holds whatever the arrival and service distributions are, so it needs no spec
 **Put in the values:** $L = 20 \times 0.3 = \mathbf{6}$ customers.
 
 Meaning: over a long period the shop holds six shoppers at a typical moment — sometimes four, sometimes nine, six on average. The same law applied to the queue alone is $L_q = \lambda W_q$.
+
+## Check your understanding: Little's law
+<!-- bite: d93edaab-6aad-42ee-a0e4-c0f34e3bc414 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="24848d87" answer="3" -->
+   Customers arrive at $\lambda = 12$ per hour and each spends $W = 0.25$ hours in the system. What is $L$, the average number in the system?
+
+   <details><summary>Answer</summary>
+
+   Formula: $L = \lambda W = 12 \times 0.25 = \mathbf{3}$ customers.
+
+   </details>
+
+2. <!-- q: exact id="ec65f54f" answer="5" -->
+   A system holds $L = 10$ customers on average, and each spends $W = 2$ hours in it. What is the arrival rate $\lambda$, per hour?
+
+   <details><summary>Answer</summary>
+
+   Formula: $L = \lambda W$, rearranged $\lambda = L/W = 10/2 = \mathbf{5}$ per hour.
+
+   </details>
+
+3. <!-- q: exact id="1a0be349" answer="1" -->
+   Arrivals come at $\lambda = 6$ per hour, and each waits $W_q = 10$ minutes in the queue. What is $L_q$, the average number waiting?
+
+   <details><summary>Answer</summary>
+
+   Formula: $L_q = \lambda W_q$. Match units: $10$ minutes $= 1/6$ hour, so $L_q = 6 \times 1/6 = \mathbf{1}$.
+
+   </details>
+
 
 ## The M/M/1 formulas
 <!-- bite: 84289ea6-3b6e-424b-84e8-3c5917fff2d6 -->
@@ -135,6 +168,39 @@ Check: $L_q = \lambda W_q = 3 \times 0.3 = 0.9$. ✓
 <!-- bite: 8dd3f3a8-313c-478f-8954-95d10538626f -->
 
 ![A fresh M/M/1 case per hour with lambda 3 and mu 5: utilisation 0.6, average in system 1.5, average queue 0.9, average time in system 30 minutes, and an empty probability of 0.4.](images/ss-14-mm1-case.svg)
+
+## Check your understanding: the M/M/1 formulas
+<!-- bite: b043af3e-771a-4823-9071-f3d50c7c4735 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="af2d53b1" answer="0.8" -->
+   An M/M/1 queue has $\lambda = 4$ and $\mu = 5$ per hour. What is the utilisation $\rho$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $\rho = \lambda/\mu = 4/5 = \mathbf{0.8}$.
+
+   </details>
+
+2. <!-- q: exact id="2b61984e" answer="3" -->
+   An M/M/1 queue has $\lambda = 3$ and $\mu = 4$ per hour. What is $L$, the average number in the system?
+
+   <details><summary>Answer</summary>
+
+   Formula: $\rho = 3/4 = 0.75$, then $L = \rho/(1 - \rho) = 0.75/0.25 = \mathbf{3}$.
+
+   </details>
+
+3. <!-- q: exact id="694c5ae2" answer="20" -->
+   An M/M/1 queue has $\lambda = 9$ and $\mu = 12$ per hour. What is $W$, the average time in the system, in minutes?
+
+   <details><summary>Answer</summary>
+
+   Formula: $W = 1/(\mu - \lambda) = 1/3$ hour $= \mathbf{20}$ minutes.
+
+   </details>
+
 
 ## Why the queue explodes near ρ = 1
 <!-- bite: 6876b5ef-8cdc-459b-82ee-2ffa29233235 -->

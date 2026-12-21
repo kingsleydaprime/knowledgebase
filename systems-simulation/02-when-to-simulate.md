@@ -4,7 +4,7 @@ id: 1ce3803a-0891-465c-80e6-2ada5a4a5815
 
 # When to Simulate
 
-Why not just try it on the real thing? Simulation is worth it when real experiments fail, and not when something simpler answers.
+**The case for simulation is the argument for using it: some questions can't be answered by experimenting on the real system, and simulation answers them at a cost, so you use it only when nothing simpler would do.**
 
 ## Before you start
 <!-- bite: 317854be-0165-4727-b105-bf20e6ca443d -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the case for simulation is
 <!-- bite: b30c01b5-50eb-4959-94e2-525653ce9764 -->
 
-Lesson 01 said simulation is what you use when you can't easily study the real system. This lesson makes that precise. First, the reasons real experiments fail. Then what simulation gives you in return, what it costs, and the cases where you should not use it at all. Exams like to ask all three as lists, so each one is grouped to make it easy to remember.
+Lesson 01 said simulation is what you use when you can't easily study the real system. But why not just try it on the real thing? This lesson makes that precise. First, the reasons real experiments fail. Then what simulation gives you in return, what it costs, and the cases where you should not use it at all. Exams like to ask all three as lists, so each one is grouped to make it easy to remember.
 
 ## Think of it like this
 <!-- bite: adac75e9-93b6-44f6-8ccb-a7fed5e817b7 -->

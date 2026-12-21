@@ -4,7 +4,7 @@ id: 0bb2f54a-9661-40fc-a526-296afe991a96
 
 # Input Analysis 3: Four Common Data Challenges
 
-Thin data, two humps, a lunchtime peak, inputs that move together: four data problems and their fixes.
+**The four challenges of input data are little or no data, mixtures, nonstationary data and correlated data, each with its own fix before a distribution is fitted.**
 
 ## Before you start
 <!-- bite: a192deb3-3ce9-4186-85de-be8a3f082cdf -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the four challenges are
 <!-- bite: 6c3ee994-b884-4647-aa40-ea51ffbc5d85 -->
 
-Lesson 28 assumed plenty of clean, steady, independent data. Real data rarely is. The four challenges here are the heart of the exam's input-modelling and data-challenges questions: (1) little or no data, (2) mixtures, (3) nonstationary data and (4) correlated data. For each one: what it looks like, and what to do.
+Lesson 28 assumed plenty of clean, steady, independent data. But what if the data is thin, has two humps, peaks at lunchtime, or moves together with another input? These four are the heart of the exam's input-modelling and data-challenges questions. For each one: what it looks like, and what to do.
 
 ## Think of it like this
 <!-- bite: 708de42a-876b-42b6-9ad8-9796a7619cc1 -->

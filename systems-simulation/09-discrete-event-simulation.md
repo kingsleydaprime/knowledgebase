@@ -4,7 +4,7 @@ id: 6e708829-7d8c-485e-b160-a6ae24376e58
 
 # Discrete-Event Simulation
 
-Why tick every second when nothing changes? Discrete-event simulation jumps from one event to the next.
+**Discrete-event simulation (DES) models a system as a sequence of events in time order, each one changing the state at an instant.**
 
 ## Before you start
 <!-- bite: ade937bf-a4b2-4acc-8527-8ed69eff7b6e -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What discrete-event simulation is
 <!-- bite: e4e059b8-c456-4a25-a158-b5637f829d67 -->
 
-**Discrete-event simulation (DES)** models a system as a sequence of events in time order, each one changing the state at an instant. Between events nothing changes, so the simulation skips straight to the next event instead of ticking through every second.
+Lessons 07 and 08 laid out the whole study. But inside the model, why tick every second when nothing changes? Between events the state stays put, so the simulation skips straight to the next event.
 
 That skipping is why a model can cover weeks of a real bank in a few seconds: if the next customer arrives in 7 minutes, the computer jumps 7 minutes in one step. This lesson gives the four building blocks, then runs a tiny example by hand.
 
@@ -83,6 +83,39 @@ Notice the clock went 0, 3, 4, 5, 10, 15. It never visited minutes 1, 2, 6 to 9 
 
 ![A timeline of the one-teller bank from minute 0 to 15: customer 1 is served 0 to 5 with no wait, customer 2 waits 3 to 5 and is served 5 to 10, and customer 3 waits 4 to 10 and is served 10 to 15, so the clock visits only the event minutes.](images/ss-09-bank-timeline.svg)
 
+## Check your understanding: the event list
+<!-- bite: df3f2fb0-4a16-4468-9ca8-14c20e636134 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="b0b7b0f5" answer="9" -->
+   The clock reads 7. The event list holds an arrival at 12, a departure at 9 and an arrival at 15. What does the clock read after it jumps to the next event?
+
+   <details><summary>Answer</summary>
+
+   The clock always jumps to the earliest time on the event list: $\min(12, 9, 15) = \mathbf{9}$.
+
+   </details>
+
+2. <!-- q: exact id="e6089407" answer="2" -->
+   One teller is serving one customer, and nobody is waiting. At clock 11 a new customer arrives. How many customers are in the system just after that arrival?
+
+   <details><summary>Answer</summary>
+
+   The one in service stays, and the new arrival waits: $1 + 1 = \mathbf{2}$.
+
+   </details>
+
+3. <!-- q: exact id="ec1677a5" answer="8" -->
+   One teller. Customers arrive at minutes 0, 2 and 6, and each needs 4 minutes of service. At what minute does customer 2 depart?
+
+   <details><summary>Answer</summary>
+
+   Customer 1 is served 0 to 4. Customer 2 starts at $\max(2, 4) = 4$ and departs at $4 + 4 = \mathbf{8}$.
+
+   </details>
+
+
 ## Worked example 2: a traffic light, traced by its switches
 <!-- bite: cee79075-5cc4-477e-a944-49c18f7bcb19 -->
 
@@ -142,6 +175,39 @@ Nothing changes at minutes $1$ to $5$ or $10$ to $14$: the machine just runs, an
 <!-- bite: d6a2aaf8-f05a-4e5d-9ec5-182ed00cc847 -->
 
 ![A machine state trace from minute 0 to 24: running 0 to 6, down for repair 6 to 9, running 9 to 15, down again 15 to 18, then running to 24, with each repair taking 3 minutes.](images/ss-09-breakdown.svg)
+
+## Check your understanding: clock jumps and breakdowns
+<!-- bite: e61d37ef-12bb-49af-9836-005f9964360b -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="6b3e9613" answer="7" -->
+   A teller finishes a customer at minute 10, and the next arrival is at minute 17. How many minutes is the teller idle?
+
+   <details><summary>Answer</summary>
+
+   Nothing happens between the two events, so the clock jumps: idle time $= 17 - 10 = \mathbf{7}$ minutes.
+
+   </details>
+
+2. <!-- q: exact id="aeec8756" answer="18" -->
+   A machine breaks down at minute 12 and the repair takes 4 minutes. A job arrives at minute 13 and needs 2 minutes on the machine. At what minute does the job leave?
+
+   <details><summary>Answer</summary>
+
+   The machine is back at $12 + 4 = 16$, so the job runs 16 to $16 + 2 = \mathbf{18}$.
+
+   </details>
+
+3. <!-- q: exact id="9ec54901" answer="36" -->
+   The last customer left at minute 22. The next one arrives at minute 30 to an idle teller and needs 6 minutes of service. At what minute does this customer depart?
+
+   <details><summary>Answer</summary>
+
+   The clock jumps from 22 to 30. Service starts at once, so departure is $30 + 6 = \mathbf{36}$.
+
+   </details>
+
 
 ## Common pitfalls
 <!-- bite: 42eddd4a-a088-4a86-b899-996bb7e8584f -->

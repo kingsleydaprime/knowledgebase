@@ -4,7 +4,7 @@ id: aa12fb41-e9dd-4de1-87b7-3a75ba2a9073
 
 # Verification and Validation 3: Errors, Bounds of Validity and Credibility
 
-How can trusting a model go wrong? Three decision errors, and validity only ever over a range.
+**The limits of validation are that the decision to use a model can be wrong in three ways, and that a model is only ever valid over a range of conditions.**
 
 ## Before you start
 <!-- bite: 9b41fd6f-64a6-4a2a-9dc9-4d84d3eae5f0 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the limits of validation are
 <!-- bite: 5492168a-f8d9-4485-9097-4382f3309f1c -->
 
-Validation can't make a model perfect, so the decision to use it can be wrong. This lesson names the three ways that happens. It then replaces the idea of "a valid model" with something more honest: a model is valid *over a range*. Finally, it looks at credibility as something you pay for, with a point where more isn't worth it.
+Lesson 32 validated and calibrated a model. But how can trusting it still go wrong? Validation can't make a model perfect. This lesson names the three decision errors. It then replaces the idea of "a valid model" with something more honest: a model is valid *over a range*. Finally, it looks at credibility as something you pay for, with a point where more isn't worth it.
 
 ## Think of it like this
 <!-- bite: 9248ec63-4b51-4fb6-99ce-a6bd578330ca -->

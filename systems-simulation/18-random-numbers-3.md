@@ -4,7 +4,7 @@ id: 4dfadb52-100f-480a-bdf5-e089dcbc3201
 
 # Random Numbers 3: Period, Combined Generators and Streams
 
-How long before the numbers repeat? A generator's period decides how far one stream can run.
+**The period of a random number generator is the number of values it produces before its sequence starts repeating.**
 
 ## Before you start
 <!-- bite: 2d3e114e-f500-4b1b-bf6e-27428fb317d2 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the period is
 <!-- bite: bbe69967-6227-4fa9-969c-3141efa79725 -->
 
-A linear congruential generator only has m possible values, 0 to m − 1. As soon as it produces a value it has produced before, the whole sequence from there repeats, because each X depends only on the one before. The number of values before the repeat is the **period**, P.
+Lesson 17 made numbers with a linear congruential generator. But how long before they repeat? The generator only has m possible values, 0 to m − 1. As soon as it produces a value it has produced before, the whole sequence from there repeats, because each X depends only on the one before. We write the period as P.
 
 A long period matters: once the sequence repeats, the simulation is reusing the same randomness and its results stop being independent. A large modulus also helps in a second way: it gives a fine spacing between possible values (maximum density), so the numbers cover [0, 1] smoothly instead of in coarse steps.
 
@@ -95,6 +95,44 @@ Running it from seed $1$ gives $11$, $29$, $23$, $25$, $3$, \ldots — every val
 <!-- bite: fe3db562-da89-425d-bda5-356401572156 -->
 
 ![A mixed generator with modulus 32, multiplier 5 and increment 6 checked against the longest-period rules: the multiplier passes but increment 6 shares a factor with 32, so from seed 1 the period is only 16 instead of the maximum 32.](images/ss-18-conditions.svg)
+
+## Check your understanding: the period rules
+<!-- bite: 136412f9-96f0-45e2-b479-7b65db71e7bd -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="2bc3175e" answer="64" -->
+   A mixed generator has $m = 64$, $c = 7$ and $a = 13$. What is its period?
+
+   <details><summary>Answer</summary>
+
+   $c = 7$ shares no factor with $64$, and $a = 13 = 1 + 4 \times 3$. Both conditions hold, so $P = m = \mathbf{64}$.
+
+   </details>
+
+2. <!-- q: exact id="ed64a021" answer="16" -->
+   A multiplicative generator has $m = 64$, $a = 11$ and an odd seed. What is its period?
+
+   <details><summary>Answer</summary>
+
+   $a = 11 = 3 + 8 \times 1$ and the seed is odd, so $P = m/4 = 64/4 = \mathbf{16}$.
+
+   </details>
+
+3. <!-- q: mcq id="65668774" -->
+   A mixed generator has $m = 32$, $c = 6$ and $a = 5$. Does it reach the full period of 32?
+
+   - [ ] Yes, because $a = 1 + 4k$
+   - [x] No, because $c$ and $m$ share the factor 2
+   - [ ] Yes, because $m$ is a power of 2
+   - [ ] No, because $a$ is odd
+
+   <details><summary>Answer</summary>
+
+   $a = 5 = 1 + 4 \times 1$ is fine, but $c = 6$ is even, so it shares the factor 2 with $32$. One condition fails, so the period is shorter than 32.
+
+   </details>
+
 
 ## Worked example 4: streams that keep a comparison fair
 <!-- bite: 0227a422-dd0c-47b2-b149-e269702bf97d -->

@@ -4,7 +4,7 @@ id: bb0e9e6b-829c-4fc0-a158-16da53f37ed4
 
 # GPSS/H 2: Two Complete Models
 
-Can a few blocks run a whole drill shop? A drill and a two-line telephone system make complete GPSS/H models.
+**The two GPSS/H models are complete programs built from lesson 23's blocks: a single-server drill queue, and a two-line telephone system where callers who find the lines busy try again.**
 
 ## Before you start
 <!-- bite: 45409bc5-701b-4f17-aad8-e9b6ae58ca93 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the two models are
 <!-- bite: ab1345c4-44a6-4d9f-ad53-55e87bca6107 -->
 
-Lesson 23 gave the blocks one at a time. Here they come together in two worked models from the SSG 418 handout. The first is the standard single-server queue. The second adds a storage, a condition and a loop for callers who try again.
+Lesson 23 gave the blocks one at a time. But can a few blocks run a whole drill shop? Here they come together in two worked models from the SSG 418 handout. The second adds a storage, a condition and a loop.
 
 ## Think of it like this
 <!-- bite: 18a0d94a-b9be-41db-9bbb-6edda9fd4803 -->

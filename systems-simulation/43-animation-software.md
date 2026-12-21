@@ -4,7 +4,7 @@ id: 1c61a89f-b363-43aa-aef4-83a3f652fab0
 
 # Animation Software
 
-What software animates a system model, and how does it stay tied to the events? The coupling matters more than the pictures.
+**Animation software draws a simulation's entities moving, and what matters most is how tightly it is coupled to the model's events.**
 
 ## Before you start
 <!-- bite: e91d0ee5-ce7d-4a8b-b765-217625813314 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What animation software is
 <!-- bite: aa81909a-a256-4afd-911f-0a067f584b32 -->
 
-**Animation software** in simulation comes in three couplings to the model logic. **Integrated animation** lives inside the simulator package (Arena's animated flowchart from lesson 37 is the subject's example): the same engine that fires events also moves entity pictures, so frames cannot drift from the calendar. **Standalone animation** replays a logged list of events produced by a run elsewhere; it is faithful exactly when that log is complete. **Reports only** — charts of queue lengths and utilisations with no entity pictures at all — is statistics, not animation, however pretty the graphs. This lesson teaches those couplings honestly at paradigm level. No animation software — integrated, standalone or otherwise — is installed in this vault and none is run here; where a run is needed, a small Python check of the underlying state logic is written, run, and matched against the lesson's traces, and the lesson says so plainly each time.
+Lesson 42 said why to animate. But what software does it, and how does it stay tied to the events? It comes in three couplings to the model logic. **Integrated animation** lives inside the simulator package (Arena's animated flowchart from lesson 37 is the subject's example): the same engine that fires events also moves entity pictures, so frames cannot drift from the calendar. **Standalone animation** replays a logged list of events produced by a run elsewhere; it is faithful exactly when that log is complete. **Reports only** — charts of queue lengths and utilisations with no entity pictures at all — is statistics, not animation, however pretty the graphs. This lesson teaches those couplings honestly at paradigm level. No animation software — integrated, standalone or otherwise — is installed in this vault and none is run here; where a run is needed, a small Python check of the underlying state logic is written, run, and matched against the lesson's traces, and the lesson says so plainly each time.
 
 ## Think of it like this
 <!-- bite: f3e27b1d-ad31-4ad4-945e-3c4c08a1e511 -->
@@ -35,7 +35,7 @@ Animation software choices are those three relationships to the run. **Where the
 1. **Integrated animation:** This is animation driven by the same engine and event calendar as the model, so frames cannot drift from events.
 2. **Standalone animation:** This is a separate replay driven by a logged event list, faithful only when that log is complete.
 3. **Entity picture:** This is the marker drawn for an entity, positioned by state: waiting, in service, leaving.
-4. **Playback speed:** This is wall‑clock seconds taken per simulation time shown, stated as a factor such as $3\\times$.
+4. **Playback speed:** This is wall‑clock seconds taken per simulation time shown, stated as a factor such as $3\times$.
 
 ## Terms used in animation software: control
 <!-- bite: d6aaf79f-8c23-4318-80ad-ee5d270c8e6c -->
@@ -112,12 +112,12 @@ Those four picture states are exactly worked example 1's frames for customer 2. 
 
 **Formula.** Wall‑clock time $=$ simulation time $/$ playback factor.
 
-**Knowns:** a $60$‑simulation‑minute run. **Want:** wall time at $0.5\\times$, $1\\times$, $3\\times$, $5\\times \; = ?$
+**Knowns:** a $60$‑simulation‑minute run. **Want:** wall time at $0.5\times$, $1\times$, $3\times$, $5\times \; = ?$
 
 ## Worked example 2 continued: twenty seconds of lunchtime
 <!-- bite: 048d2ce5-ed80-4737-a5f3-7a9bb8d0e366 -->
 
-**Put in the values:** $60/0.5 = \\mathbf{120}$ wall seconds in slow motion; $60/1 = \\mathbf{60}$ at real speed; $60/3 = \\mathbf{20}$ at $3\\times$; $60/5 = \\mathbf{12}$ at $5\\times$. A manager shown the lunchtime peak at $5\\times$ watches $12$ seconds of a queue that held customers for real minutes — state the factor, or the playback has edited the evidence.
+**Put in the values:** $60/0.5 = \mathbf{120}$ wall seconds in slow motion; $60/1 = \mathbf{60}$ at real speed; $60/3 = \mathbf{20}$ at $3\times$; $60/5 = \mathbf{12}$ at $5\times$. A manager shown the lunchtime peak at $5\times$ watches $12$ seconds of a queue that held customers for real minutes — state the factor, or the playback has edited the evidence.
 
 ## Seeing worked example 2
 <!-- bite: e3452b15-552a-405d-ab0f-982c4d16c302 -->
@@ -142,7 +142,7 @@ Those four picture states are exactly worked example 1's frames for customer 2. 
 <!-- bite: cb578556-c5cb-4ba8-9e31-c3d81b484ab0 -->
 
 1. **Claiming a package run that never happened.** No animation software is installed in this vault; the honest checks are the labelled Python state logic and the formula comparisons.
-2. **Confusing playback speed with simulation speed.** Worked example 2's $5\\times$ changes no event time; forgetting the factor misreads every wait.
+2. **Confusing playback speed with simulation speed.** Worked example 2's $5\times$ changes no event time; forgetting the factor misreads every wait.
 3. **Trusting standalone replay with a partial log.** A lost arrival in the log is a customer who never appears on screen, however smooth the replay.
 4. **Calling charts animation.** Reports‑only output (worked example 3) has no entity pictures and cannot show a frame‑by‑frame verification catch.
 5. **Letting pictures drift from states.** Integrated coupling prevents drift by construction; any manual picture move must be re‑checked against the calendar (lesson 42).
@@ -166,7 +166,7 @@ Try each one before you open the answer.
    - [ ] Standalone replay; the pictures are independent films
    - [x] Integrated animation; frames cannot drift from the events that fired them
    - [ ] Reports only; no pictures exist
-   - [ ] Playback at $1\\times$ speed always
+   - [ ] Playback at $1\times$ speed always
 
    <details><summary>Answer</summary>
 
@@ -175,11 +175,11 @@ Try each one before you open the answer.
    </details>
 
 2. <!-- q: exact id="bacf9a46" answer="20" -->
-   A $60$‑simulation‑minute run is played at $3\\times$ speed. How many wall‑clock seconds does it take?
+   A $60$‑simulation‑minute run is played at $3\times$ speed. How many wall‑clock seconds does it take?
 
    <details><summary>Answer</summary>
 
-   Formula: wall time $= 60/3 = \\mathbf{20}$ seconds (worked example 2's $3\\times$ bar).
+   Formula: wall time $= 60/3 = \mathbf{20}$ seconds (worked example 2's $3\times$ bar).
 
    </details>
 
@@ -216,20 +216,20 @@ Try each one before you open the answer.
 Speeds and states first, on each calculable one.
 
 1. <!-- q: exact id="7fde1639" answer="12" -->
-   A $60$‑simulation‑minute run is played at $5\\times$ speed. How many wall‑clock seconds does it take?
+   A $60$‑simulation‑minute run is played at $5\times$ speed. How many wall‑clock seconds does it take?
 
    <details><summary>Answer</summary>
 
-   Formula: wall time $= 60/5 = \\mathbf{12}$ seconds (worked example 2's fastest bar).
+   Formula: wall time $= 60/5 = \mathbf{12}$ seconds (worked example 2's fastest bar).
 
    </details>
 
 2. <!-- q: exact id="14e24eed" answer="120" -->
-   The same $60$‑minute run is replayed in slow motion at $0.5\\times$ speed. How many wall‑clock seconds does it take?
+   The same $60$‑minute run is replayed in slow motion at $0.5\times$ speed. How many wall‑clock seconds does it take?
 
    <details><summary>Answer</summary>
 
-   Formula: wall time $= 60/0.5 = \\mathbf{120}$ seconds — slow motion doubles the showing time, as the first bar of worked example 2 shows.
+   Formula: wall time $= 60/0.5 = \mathbf{120}$ seconds — slow motion doubles the showing time, as the first bar of worked example 2 shows.
 
    </details>
 
@@ -239,7 +239,7 @@ Speeds and states first, on each calculable one.
    - [ ] Playback was too fast
    - [x] The logged event list fed to the replay is incomplete, so $20$ arrivals never appear on screen
    - [ ] The sink block was missing
-   - [ ] The speed factor was $5\\times$
+   - [ ] The speed factor was $5\times$
 
    <details><summary>Answer</summary>
 

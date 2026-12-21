@@ -4,7 +4,7 @@ id: 30cb4298-87d1-4642-95d3-9c129c070e28
 
 # Generating Random Variates
 
-How does a number between 0 and 1 become a service time? A random variate is that transformation, usually inverse transform.
+**A random variate is a value from the distribution you actually want, made by transforming a uniform random number R between 0 and 1.**
 
 ## Before you start
 <!-- bite: b01fce26-b645-437d-b229-aa1e11507b52 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a random variate is
 <!-- bite: e28b8339-7c45-4cda-b31b-3b1ac18733af -->
 
-A simulation needs exponential gaps between arrivals, normal service times, demand from a table. The generator only gives uniform numbers between 0 and 1. A **random variate** is a value from the distribution you actually want, and **random-variate generation** is turning R into it.
+Lessons 16 to 20 made and tested uniform numbers between 0 and 1. But a simulation needs exponential gaps between arrivals, normal service times, demand from a table. How does a number between 0 and 1 become a service time? That step is **random-variate generation**.
 
 This lesson shows the main method, **inverse transform**, for a continuous distribution and for a discrete table. Packages like Arena do it for you, but knowing how it works lets you check them and answer the hand-calculation questions.
 
@@ -93,6 +93,39 @@ That is far past the mean of $5$: $80\%$ of exponential gaps are shorter, and th
 
 ![The exponential cdf with mean 5 rising from 0 towards 1; a horizontal line from R equal to 0.8 meets the curve and drops to X equal to 8.05 minutes, far into the tail because four fifths of the probability sits below it.](images/ss-21-expo-mean5.svg)
 
+## Check your understanding: the exponential by inverse transform
+<!-- bite: 53e7caae-2bf5-43e2-9c7a-9040e2fe3b8b -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="ad803123" answer="2.07944" sigfigs="3" -->
+   Inter-arrival gaps are exponential with a mean of 3 minutes. Using $X = -(1/\lambda)\ln(1-R)$, what gap does $R = 0.5$ give, in minutes?
+
+   <details><summary>Answer</summary>
+
+   $1/\lambda = 3$, so $X = -3\ln(0.5) = 3 \times 0.693 \approx \mathbf{2.08}$ minutes.
+
+   </details>
+
+2. <!-- q: exact id="4d424843" answer="9.21034" sigfigs="3" -->
+   Service times are exponential with rate $\lambda = 0.25$ per minute. What time does $R = 0.9$ give, in minutes?
+
+   <details><summary>Answer</summary>
+
+   $1/\lambda = 4$, so $X = -4\ln(0.1) = 4 \times 2.303 \approx \mathbf{9.21}$ minutes.
+
+   </details>
+
+3. <!-- q: exact id="f637a1ad" answer="1.05361" sigfigs="3" -->
+   Breakdown gaps are exponential with a mean of 10 hours. What gap does $R = 0.1$ give, in hours?
+
+   <details><summary>Answer</summary>
+
+   $X = -10\ln(0.9) = 10 \times 0.1054 \approx \mathbf{1.05}$ hours. A small $R$ gives a short gap.
+
+   </details>
+
+
 ## Worked example 3: a discrete table
 <!-- bite: c834e602-c76f-48e0-b4e2-0f3be74a7453 -->
 
@@ -129,6 +162,39 @@ $R = 0.05$ falls in the first range: demand $\mathbf{10}$. $R = 0.65$ falls in t
 <!-- bite: 52817466-4e24-41f3-b1c1-42e3f9b0b74f -->
 
 ![A second demand table as bands on 0 to 1: values 10, 20, 30 and 40 take widths 0.1, 0.3, 0.4 and 0.2; R 0.05 lands in the 10 band and R 0.65 lands in the 30 band.](images/ss-21-discrete-bands-2.svg)
+
+## Check your understanding: discrete tables
+<!-- bite: 6e5e808e-a060-449e-a517-c7d27a74112e -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="4b459caf" answer="20" -->
+   Demand is 10 (probability 0.3), 20 (0.45) or 30 (0.25). Using ranges $0 \le R < 0.30$, then up to $0.75$, then up to $1$, what demand does $R = 0.62$ give?
+
+   <details><summary>Answer</summary>
+
+   Cumulative: $0.30, 0.75, 1.00$. $0.30 \le 0.62 < 0.75$, so demand is $\mathbf{20}$.
+
+   </details>
+
+2. <!-- q: exact id="74ea321e" answer="30" -->
+   Demand is 10 (probability 0.3), 20 (0.45) or 30 (0.25). What demand does $R = 0.80$ give?
+
+   <details><summary>Answer</summary>
+
+   Cumulative: $0.30, 0.75, 1.00$. $0.75 \le 0.80 < 1.00$, so demand is $\mathbf{30}$.
+
+   </details>
+
+3. <!-- q: exact id="b81e957b" answer="2" -->
+   A die-like table: 1 (probability 0.1), 2 (0.6), 3 (0.3), with ranges $0 \le R < 0.10$, $0.10 \le R < 0.70$, $0.70 \le R < 1$. What value does $R = 0.10$ give?
+
+   <details><summary>Answer</summary>
+
+   $0.10$ sits at the start of the second range, $0.10 \le R < 0.70$, so the value is $\mathbf{2}$.
+
+   </details>
+
 
 ## In Arena
 <!-- bite: 8e27ea1c-d26f-459c-a95c-5d08839c4912 -->

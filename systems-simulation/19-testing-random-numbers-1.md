@@ -4,7 +4,7 @@ id: 9d88d5ee-dc5b-4af2-9a32-fb06be767d8c
 
 # Testing Random Numbers 1: Hypothesis Tests and the Kolmogorov-Smirnov Test
 
-How do you know the numbers are not lying? Hypothesis tests check them, starting with Kolmogorov-Smirnov.
+**Testing random numbers means assuming a generator's numbers are good, then checking whether the data gives strong evidence against that.**
 
 ## Before you start
 <!-- bite: 15479677-3f07-4a7e-bf63-cc70a9bcdfc4 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What testing random numbers means
 <!-- bite: 88262fd2-d0af-4b52-9ae0-44ba85aa8a42 -->
 
-A generator can look fine and still be biased. So its numbers are **tested**: you assume they are good, then check whether the data gives strong evidence against that.
+Lesson 18 chose constants for a long period. But how do you know the numbers are not lying? A generator can look fine and still be biased.
 
 The tests fall into two groups, one for each property from lesson 16: **uniformity** tests and **independence** tests. This lesson sets up the method and does the first uniformity test, Kolmogorov-Smirnov. Lesson 20 does chi-square for uniformity and autocorrelation for independence.
 
@@ -108,6 +108,39 @@ The test statistic is the biggest vertical gap between the staircase and the lin
 
 The biggest gap is at 0.14: two of the five numbers (40%) are at or below 0.14, while a uniform sample would have only 14% there. A gap of 0.26 sounds big, but with only five numbers, gaps that size happen by chance, which is why the critical value is as large as 0.565.
 
+## Check your understanding: D+ and D−
+<!-- bite: f49e9f87-e8e7-4062-89e4-d2c0b278cf8f -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="b8fbb548" answer="0.2" -->
+   Four random numbers: $0.30$, $0.10$, $0.70$, $0.95$. In the Kolmogorov-Smirnov test, what is $D^+$?
+
+   <details><summary>Answer</summary>
+
+   Sorted: $0.10, 0.30, 0.70, 0.95$. The gaps $i/N - R_{(i)}$ are $0.15, 0.20, 0.05, 0.05$, so $D^+ = \mathbf{0.20}$.
+
+   </details>
+
+2. <!-- q: exact id="4403c7cc" answer="0.15" -->
+   Four random numbers: $0.05$, $0.40$, $0.55$, $0.90$. What is $D^-$?
+
+   <details><summary>Answer</summary>
+
+   The gaps $R_{(i)} - (i-1)/N$ are $0.05 - 0 = 0.05$, $0.40 - 0.25 = 0.15$, $0.55 - 0.50 = 0.05$, $0.90 - 0.75 = 0.15$, so $D^- = \mathbf{0.15}$.
+
+   </details>
+
+3. <!-- q: exact id="c7d1c4ce" answer="0.19" -->
+   Five random numbers: $0.12$, $0.33$, $0.48$, $0.61$, $0.97$. What is $D = \max(D^+, D^-)$?
+
+   <details><summary>Answer</summary>
+
+   $i/N - R_{(i)}$: $0.08, 0.07, 0.12, 0.19, 0.03$, so $D^+ = 0.19$. $R_{(i)} - (i-1)/N$: $0.12, 0.13, 0.08, 0.01, 0.17$, so $D^- = 0.17$. $D = \mathbf{0.19}$.
+
+   </details>
+
+
 ## Worked example 2: five numbers clustered high, rejected
 <!-- bite: c91b7daa-85d0-4860-ba58-1f002448f2f0 -->
 
@@ -145,6 +178,49 @@ The gaps $R_{(i)} - (i-1)/N$ are $0.62$, $0.51$, $0.38$, $0.25$, $0.11$, so $D^-
 <!-- bite: f6e490ec-5997-485d-87c0-f3a7687fdabf -->
 
 ![The empirical cdf of the four evenly spread numbers 0.15, 0.35, 0.55 and 0.75 against the straight uniform cdf; the largest gap D plus of 0.25 at 0.75 is well under the critical value 0.624 for four numbers, so uniformity is not rejected.](images/ss-19-ks-pass.svg)
+
+## Check your understanding: the decision
+<!-- bite: fa41a923-37fd-48e7-91da-216092806d86 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: mcq id="6bf6466f" -->
+   Five numbers give $D = 0.70$. The critical value for $N = 5$ at $\alpha = 0.05$ is $0.565$. What do you conclude?
+
+   - [x] Reject H0: the numbers are not uniform
+   - [ ] Do not reject H0
+   - [ ] The numbers are proven uniform
+   - [ ] Use a bigger critical value
+
+   <details><summary>Answer</summary>
+
+   $0.70 > 0.565$, so the gap is too big for chance: **reject H0**.
+
+   </details>
+
+2. <!-- q: mcq id="92d7a948" -->
+   Four numbers give $D = 0.40$. The critical value for $N = 4$ at $\alpha = 0.05$ is $0.624$. What do you conclude?
+
+   - [ ] Reject H0
+   - [x] Do not reject H0: no evidence they aren't uniform
+   - [ ] The numbers are proven uniform
+   - [ ] The test needs more classes
+
+   <details><summary>Answer</summary>
+
+   $0.40 < 0.624$: **do not reject H0**. That is not proof of uniformity, only no evidence against it.
+
+   </details>
+
+3. <!-- q: exact id="9e7ee767" answer="0.8" -->
+   Four numbers: $0.80$, $0.85$, $0.90$, $0.95$. What is $D$? (Then compare it with the $N = 4$ critical value $0.624$.)
+
+   <details><summary>Answer</summary>
+
+   $D^-$ gaps $R_{(i)} - (i-1)/N$: $0.80, 0.60, 0.40, 0.20$, and every $D^+$ gap is negative, so $D = \mathbf{0.80} > 0.624$: reject. The numbers hug the top.
+
+   </details>
+
 
 ## Common pitfalls
 <!-- bite: 439816d1-c448-4b0b-8de5-70b1bbee89f3 -->

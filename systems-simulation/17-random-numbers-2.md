@@ -4,7 +4,7 @@ id: 7a7a3803-f19e-4e68-b53e-606eeda7346b
 
 # Random Numbers 2: The Linear Congruential Method
 
-Can one multiply make random numbers? The linear congruential method builds each from the last.
+**The linear congruential method (LCM) makes pseudo-random numbers by working out each whole number from the one before, then dividing by a fixed number to scale it into [0, 1].**
 
 ## Before you start
 <!-- bite: 67a72d40-02b3-491d-aac7-a76061a3e6be -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the linear congruential method is
 <!-- bite: 440387c4-0206-49ea-90ee-ea1b98cf4019 -->
 
-The **linear congruential method (LCM)** is the most widely used way to make pseudo-random numbers. It produces a sequence of whole numbers, each worked out from the one before, and then divides each by a fixed number to scale it into [0, 1].
+Lesson 16 said what the numbers must be. But can one multiply really make them? The linear congruential method is the most widely used way to do it.
 
 It needs only a multiply, an add and a "mod" (the remainder after division), so it is very fast. This lesson gives the formula and works it by hand twice. Lesson 18 then shows how to choose the constants so the sequence runs as long as possible before repeating.
 
@@ -101,6 +101,39 @@ With X0 = 27, a = 17, c = 43, m = 100:
 
 ![The textbook sequence with seed 27, multiplier 17, increment 43 and modulus 100: the whole numbers 2, 77 and 52 scale to random numbers 0.02, 0.77 and 0.52.](images/ss-17-textbook-sequence.svg)
 
+## Check your understanding: the mixed generator
+<!-- bite: e71b1542-5e38-4608-9957-548a47dc6e01 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="8ecb751b" answer="6" -->
+   A mixed generator has $a = 5$, $c = 3$, $m = 16$ and seed $X_0 = 7$. What is $X_1$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $X_1 = (aX_0 + c) \bmod m = (35 + 3) \bmod 16 = 38 \bmod 16 = \mathbf{6}$.
+
+   </details>
+
+2. <!-- q: exact id="5ea106ed" answer="1" -->
+   A mixed generator has $a = 5$, $c = 3$, $m = 16$, and $X_1 = 6$. What is $X_2$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $X_2 = (5 \times 6 + 3) \bmod 16 = 33 \bmod 16 = \mathbf{1}$.
+
+   </details>
+
+3. <!-- q: exact id="91d2e603" answer="0.375" -->
+   A generator with $m = 16$ produces $X_1 = 6$. What is the random number $R_1$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $R_1 = X_1/m = 6/16 = \mathbf{0.375}$.
+
+   </details>
+
+
 ## Worked example 3: multiplicative, with c = 0
 <!-- bite: df983dde-0d9f-408b-9fd1-8192be0d5213 -->
 
@@ -123,6 +156,39 @@ Dropping the $+c$ changed nothing else about the working — the multiplicative 
 <!-- bite: 20c57b43-74f3-4f8e-85e1-2f3fd340fa35 -->
 
 ![A multiplicative sequence with seed 7, multiplier 5, increment 0 and modulus 16: the whole numbers 3, 15 and 11 scale to random numbers 0.1875, 0.9375 and 0.6875, with no increment added at any step.](images/ss-17-multiplicative.svg)
+
+## Check your understanding: the multiplicative generator
+<!-- bite: 78596a68-ba50-424f-9d44-709b65d5f787 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="3494ad67" answer="39" -->
+   A multiplicative generator has $a = 13$, $m = 64$ and seed $X_0 = 3$. What is $X_1$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $c = 0$, so $X_1 = 13 \times 3 \bmod 64 = \mathbf{39}$.
+
+   </details>
+
+2. <!-- q: exact id="1de1325f" answer="59" -->
+   A multiplicative generator has $a = 13$, $m = 64$, and $X_1 = 39$. What is $X_2$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $X_2 = 13 \times 39 \bmod 64 = 507 \bmod 64 = 507 - 448 = \mathbf{59}$.
+
+   </details>
+
+3. <!-- q: exact id="ad6db56e" answer="0.922" sigfigs="3" -->
+   A generator with $m = 64$ produces $X_2 = 59$. What is $R_2$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $R_2 = 59/64 \approx \mathbf{0.922}$.
+
+   </details>
+
 
 ## Common pitfalls
 <!-- bite: 6369eabd-19f3-4c4f-86c6-e1809f80652d -->

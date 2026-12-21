@@ -4,7 +4,7 @@ id: e374d20d-5572-4e3c-823f-80c634264533
 
 # Monte Carlo Simulation
 
-Can throwing random darts measure a curve? Monte Carlo samples many times and averages what comes back.
+**Monte Carlo simulation uses random numbers to estimate a quantity that is hard to compute directly, by sampling many times and averaging what comes back.**
 
 ## Before you start
 <!-- bite: 135fbb27-5a41-4c95-8fbe-a8b2f1cd9c8e -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What Monte Carlo simulation is
 <!-- bite: 70c62973-a80e-4fca-930d-cd77c3454a59 -->
 
-**Monte Carlo simulation** uses random numbers to estimate a quantity that is hard to compute directly. The pattern is always the same:
+Lesson 21 turned random numbers into variates. But can throwing random darts measure a curve? It can. The pattern is always the same:
 
 1. Generate random inputs.
 2. Compute the result for those inputs.
@@ -92,6 +92,39 @@ Estimate $= 3 \times 1.7 = \mathbf{5.1}$, against the true $4.5$. Two of the thr
 
 ![The line f of x equals x from 0 to 3 with its true area 4.5 shaded; three sample points at x 0.6, 1.8 and 2.7 have heights averaging 1.7, times the width 3 giving an estimate of 5.1.](images/ss-22-area-line.svg)
 
+## Check your understanding: area by Monte Carlo
+<!-- bite: 5dbf5b25-b442-460f-a972-4d4b87bfc7fe -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="80f4ae0f" answer="0.5" -->
+   A Monte Carlo area estimate on $[0, 2]$ draws $R = 0.25$. Using $x = a + (b-a)R$, what is $x$?
+
+   <details><summary>Answer</summary>
+
+   $x = 0 + 2 \times 0.25 = \mathbf{0.5}$.
+
+   </details>
+
+2. <!-- q: exact id="5d87708b" answer="9.9" -->
+   Estimate the area under $f(x) = x^2$ on $[0, 3]$ from $R = 0.2, 0.5, 0.9$.
+
+   <details><summary>Answer</summary>
+
+   $x = 0.6, 1.5, 2.7$; $f = 0.36, 2.25, 7.29$; average $3.3$. Area $\approx 3 \times 3.3 = \mathbf{9.9}$ (true value 9).
+
+   </details>
+
+3. <!-- q: exact id="44871ffe" answer="8" -->
+   Estimate the area under $f(x) = 2x$ on $[1, 3]$ from the two points $x = 1.5$ and $x = 2.5$.
+
+   <details><summary>Answer</summary>
+
+   $f = 3$ and $5$, average $4$. Area $\approx (3 - 1) \times 4 = \mathbf{8}$, exact here because $f$ is a straight line and the points sit symmetrically.
+
+   </details>
+
+
 ## Worked example 3: the news vendor
 <!-- bite: 6f57c40a-e11c-48a5-a5ec-aee542b5eae9 -->
 
@@ -131,6 +164,39 @@ Profit $= 2250 + 175 - 2400 = \mathbf{25}$ naira. Ordering $10$ more than worked
 <!-- bite: 3a0f6182-6477-4e0b-9d0b-d112bcbbe8ff -->
 
 ![One overstocked news vendor day with order 80 and demand 45 at prices 50 selling, 5 scrap and 30 cost: sales revenue 2250 plus salvage 175 minus ordering cost 2400 leaves a profit of only 25 naira.](images/ss-22-news-vendor-over.svg)
+
+## Check your understanding: the news vendor
+<!-- bite: 1d7e2a56-f982-438e-b2f5-6eedd44288d7 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="a2ee0af5" answer="1400" -->
+   Papers cost ₦30, sell for ₦50 and scrap for ₦5. The vendor orders 70 and demand is 80. What is the day's profit, in naira?
+
+   <details><summary>Answer</summary>
+
+   Only 70 can be sold: revenue $70 \times 50 = 3500$, salvage $0$, cost $70 \times 30 = 2100$. Profit $= \mathbf{1400}$.
+
+   </details>
+
+2. <!-- q: exact id="00fa8f65" answer="500" -->
+   Papers cost ₦30, sell for ₦50 and scrap for ₦5. The vendor orders 70 and demand is 50. What is the profit, in naira?
+
+   <details><summary>Answer</summary>
+
+   Revenue $50 \times 50 = 2500$, salvage $20 \times 5 = 100$, cost $2100$. Profit $= \mathbf{500}$.
+
+   </details>
+
+3. <!-- q: exact id="29d89061" answer="1640" -->
+   Papers cost ₦20, sell for ₦40 and scrap for ₦4. The vendor orders 100 and demand is 90. What is the profit, in naira?
+
+   <details><summary>Answer</summary>
+
+   Revenue $90 \times 40 = 3600$, salvage $10 \times 4 = 40$, cost $100 \times 20 = 2000$. Profit $= \mathbf{1640}$.
+
+   </details>
+
 
 ## More replications, less error
 <!-- bite: 8d2fba5b-0018-4922-b977-dd2391f56cd5 -->

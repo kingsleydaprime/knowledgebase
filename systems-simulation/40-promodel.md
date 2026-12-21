@@ -4,7 +4,7 @@ id: dec4d5c0-1bec-41f8-9b06-7e74dde51fa2
 
 # ProModel
 
-What if the model were a map of places instead of a flowchart? ProModel builds it from locations, entities following paths, and resources seized along the way.
+**ProModel is a discrete-event simulation package built around places and paths: entities move between locations along paths and seize resources while they are processed.**
 
 ## Before you start
 <!-- bite: 9c95d435-dd0e-4380-bd65-098c2677af7b -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What ProModel is
 <!-- bite: 13ce818b-578a-458e-9963-b425230b5701 -->
 
-**ProModel** is a discrete-event simulation package built around a places‑and‑paths paradigm. You define **locations** (places in the system), **entities** (things that move), **resources** (capacities entities seize while being processed), and the **paths** entities follow between locations; processing at a location then seizes resources for drawn times while the event calendar underneath jumps exactly as in lesson 09. This lesson teaches that paradigm and traces it on this subject's own bank numbers. ProModel itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
+SLX (lesson 39) drew the model as a block diagram. But what if the model were a map of places instead? In ProModel you define **locations** (places in the system), **entities** (things that move), **resources** (capacities entities seize while being processed), and the **paths** entities follow between locations; processing at a location then seizes resources for drawn times while the event calendar underneath jumps exactly as in lesson 09. This lesson teaches that paradigm and traces it on this subject's own bank numbers. ProModel itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
 
 ## Think of it like this
 <!-- bite: 9b769a72-014b-496d-a552-e6abe29af875 -->
@@ -183,7 +183,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Formula: utilisation $\\approx$ mean service $/$ mean gap $= 4/5 = \\mathbf{0.8}$ — worked example 2's check against lesson 37.
+   Formula: utilisation $\approx$ mean service $/$ mean gap $= 4/5 = \mathbf{0.8}$ — worked example 2's check against lesson 37.
 
    </details>
 
@@ -233,7 +233,7 @@ Trace the path first, then compute, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   Formula: utilisation $\\approx 3/6 = \\mathbf{0.5}$.
+   Formula: utilisation $\approx 3/6 = \mathbf{0.5}$.
 
    </details>
 

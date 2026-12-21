@@ -4,7 +4,7 @@ id: f3c0091d-ad7d-4be3-85f8-068857bb013b
 
 # Collecting and Preparing Data
 
-The model is only as honest as its data: collect it right, clean it, then fit.
+**Good input data is data collected the right way and then cleaned, so the distribution fitted to it describes the real system.**
 
 ## Before you start
 <!-- bite: 46cc982c-f5cd-4bdf-b8e1-8180705827d3 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What good input data is
 <!-- bite: 2a2844f3-506e-44bc-b2a5-eceefc349fc8 -->
 
-Lessons 27 to 29 assumed you already had data. This lesson is about getting it and preparing it. It follows the 2024/25 paper's hospital and kiosk questions, using the author's own handwritten answers, so it doubles as exam practice.
+Lessons 27 to 29 assumed you already had data. But the model is only as honest as its data, so how do you collect it right and clean it before you fit? This lesson is about getting it and preparing it. It follows the 2024/25 paper's hospital and kiosk questions, using the author's own handwritten answers, so it doubles as exam practice.
 
 ## Think of it like this
 <!-- bite: c9a41dbe-57d1-46c9-9e9d-e98820ac9987 -->

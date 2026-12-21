@@ -4,7 +4,7 @@ id: 0840aca6-111f-4627-a6d0-32a2cd433436
 
 # Model Building 2: The Production Control Case
 
-How do you list a system's assumptions before building it? A packaging line feeding a warehouse shows the way.
+**The production control case is a packaging line feeding a warehouse, taken through model-building steps 1 and 2: the assumptions, the logic and the performance questions.**
 
 ## Before you start
 <!-- bite: adc482c5-e8af-481d-ad3b-e4f5b78666a3 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the production control case is
 <!-- bite: bd7ee586-4c70-4286-926b-46ff22586489 -->
 
-This is model-building steps 1 and 2 on a real case. It's a classic case, very close in style to the exam's manufacturing question, so learn its shape: the assumptions table, the logic, and the performance questions. First, a short set of rules for collecting the data.
+Lesson 25 named the eight steps. But how do you list a system's assumptions before building it? Watch steps 1 and 2 on a real case. It's a classic case, very close in style to the exam's manufacturing question, so learn its shape: the assumptions table, the logic, and the performance questions. First, a short set of rules for collecting the data.
 
 ## Think of it like this
 <!-- bite: 51d05754-919b-4b94-a438-b6dd04d6edb8 -->

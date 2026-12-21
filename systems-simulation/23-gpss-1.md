@@ -4,7 +4,7 @@ id: 36321a70-9da7-4d43-94d5-4d6c38b8c655
 
 # GPSS/H 1: Transactions, Resources and Blocks
 
-What if a model were a conveyor belt of blocks? GPSS/H moves transactions through blocks, competing for resources.
+**GPSS/H is a language for discrete-event simulation in which you build a model by describing the path a moving thing follows through a series of blocks.**
 
 ## Before you start
 <!-- bite: 55ba7ec1-eb93-49e3-b9ca-18020d5d70fe -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What GPSS/H is
 <!-- bite: 48290022-ddb9-4bb6-98fb-81d450716f37 -->
 
-**GPSS** (General Purpose Simulation System) is a language for discrete-event simulation, and GPSS/H is a widely taught version of it. You build a model by describing the **path** a moving thing follows through a series of blocks: it is created, it joins a queue, it grabs a server, it is delayed, it lets go, it leaves.
+Lesson 22 had no clock at all. But what if a discrete-event model were a conveyor belt of blocks? **GPSS** (General Purpose Simulation System) works that way, and GPSS/H is a widely taught version of it. The moving thing's **path** reads like a story: it is created, it joins a queue, it grabs a server, it is delayed, it lets go, it leaves.
 
 You don't write the clock or the event list; GPSS handles them, as lesson 09 described. This lesson gives the vocabulary. Lesson 24 puts it together into two complete models.
 

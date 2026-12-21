@@ -4,7 +4,7 @@ id: d5c158a6-a0a4-4b5f-99b0-2f4db50d4b3b
 
 # Testing Random Numbers 2: Chi-Square and Autocorrelation
 
-Uniformity passed — but do the numbers predict each other? Chi-square and autocorrelation finish the toolkit.
+**The chi-square test checks uniformity when you have many numbers, and the autocorrelation test checks independence: whether numbers a fixed distance apart move together.**
 
 ## Before you start
 <!-- bite: f6b69e31-4b8c-43f9-b501-5b2315afcb5d -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the chi-square and autocorrelation tests are
 <!-- bite: 661d489a-df38-4c69-bee5-e89c064d96f2 -->
 
-Lesson 19 tested uniformity with Kolmogorov-Smirnov, which suits small samples. This lesson finishes the toolkit. **Chi-square** tests uniformity when you have many numbers. **Autocorrelation** tests the other property, independence: whether numbers a fixed distance apart move together. The same hypothesis set-up from lesson 19 applies to both.
+Lesson 19 tested uniformity with Kolmogorov-Smirnov, which suits small samples. But what if you have many numbers, and do they predict each other? This lesson finishes the toolkit with **chi-square** and **autocorrelation**. The same hypothesis set-up from lesson 19 applies to both.
 
 ## Think of it like this
 <!-- bite: 8cc0a497-d6b7-489b-965c-91aa8c58fc13 -->
@@ -100,6 +100,44 @@ $\chi_0^2$ = 2.6. With 4 degrees of freedom the critical value at α = 0.05 is 9
 
 ![Observed counts 20, 14, 10, 8, 5 and 3 in six classes against an expected 10 per class drawn dashed: the squared deviations sum to a chi-square statistic of 19.4, over the critical value 11.07, so uniformity is rejected.](images/ss-20-chi-reject.svg)
 
+## Check your understanding: chi-square
+<!-- bite: df4b94c4-81ec-4ae5-aff0-61662583a909 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="8be65e14" answer="10" -->
+   A chi-square test uses $N = 50$ numbers in $n = 5$ equal classes. What is the expected count $E_i$ in each class?
+
+   <details><summary>Answer</summary>
+
+   Formula: $E_i = N/n = 50/5 = \mathbf{10}$.
+
+   </details>
+
+2. <!-- q: exact id="3442ea3a" answer="4" -->
+   Five classes, each expecting $E = 10$, observe $8, 12, 10, 14, 6$. What is $\chi_0^2$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $\sum (O - E)^2/E = (4 + 4 + 0 + 16 + 16)/10 = \mathbf{4.0}$.
+
+   </details>
+
+3. <!-- q: mcq id="b26ffac8" -->
+   A chi-square test with 5 classes gives $\chi_0^2 = 4.0$. The critical value at $\alpha = 0.05$ with 4 degrees of freedom is $9.49$. What do you conclude?
+
+   - [ ] Reject H0
+   - [x] Do not reject H0: no evidence against uniformity
+   - [ ] Reject H0, because 4 classes are wrong
+   - [ ] The numbers are independent
+
+   <details><summary>Answer</summary>
+
+   $4.0 < 9.49$: **do not reject H0**. Chi-square says nothing about independence.
+
+   </details>
+
+
 ## Worked example 3: the autocorrelation test
 <!-- bite: 1084a8f3-3621-4faf-a760-75a51662efa7 -->
 
@@ -140,6 +178,39 @@ $\sigma = \sqrt{13 \times 8 + 7}/(12 \times 9) = \sqrt{111}/108 \approx \mathbf{
 <!-- bite: b2112ca4-17bb-4417-85c5-b7f01043c07c -->
 
 ![The autocorrelation decision line at alpha 0.05: do not reject between Z minus 1.96 and plus 1.96; the worked example at minus 1.516 sits inside and passes, while a fresh case at plus 2.56 sits outside and is rejected.](images/ss-20-autocorr-z.svg)
+
+## Check your understanding: autocorrelation
+<!-- bite: ebe779ce-870d-4784-ae58-742c505554b9 -->
+
+Try each one before you open the answer.
+
+1. <!-- q: exact id="16ba376b" answer="8" -->
+   An autocorrelation test has $N = 50$, start $i = 2$ and lag $m = 5$. What is $M$, the largest whole number with $i + (M+1)m \le N$?
+
+   <details><summary>Answer</summary>
+
+   $2 + 5(M+1) \le 50$ gives $M + 1 \le 9.6$, so $M + 1 = 9$ and $M = \mathbf{8}$.
+
+   </details>
+
+2. <!-- q: exact id="4a900ee1" answer="0.12802" sigfigs="3" -->
+   An autocorrelation test has $M = 4$. What is $\sigma = \sqrt{13M+7}/(12(M+1))$?
+
+   <details><summary>Answer</summary>
+
+   $\sigma = \sqrt{59}/60 \approx 7.681/60 \approx \mathbf{0.128}$.
+
+   </details>
+
+3. <!-- q: exact id="085ce962" answer="-2.5" -->
+   An autocorrelation test gives $\hat\rho = -0.30$ and $\sigma = 0.12$. What is $Z_0$?
+
+   <details><summary>Answer</summary>
+
+   Formula: $Z_0 = \hat\rho/\sigma = -0.30/0.12 = \mathbf{-2.5}$, outside $\pm 1.96$, so reject independence.
+
+   </details>
+
 
 ## Runs tests
 <!-- bite: 24e5242e-e406-4e3b-a2ae-a6123c5475ae -->

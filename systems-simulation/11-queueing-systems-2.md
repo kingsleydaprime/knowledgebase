@@ -4,7 +4,7 @@ id: 456e0417-3f69-4481-b894-09bbdfa9b206
 
 # Queueing Systems 2: Behaviour, Discipline and Kendall's Notation
 
-Who goes next, and how do we write it down? How customers behave in a line, the rule for who goes next, and Kendall's code.
+**Queue behaviour is what customers do while they wait, queue discipline is the rule for who is served next, and Kendall's notation is a few letters that describe a whole queueing system.**
 
 ## Before you start
 <!-- bite: d01a15ab-5c3d-4500-afd8-820b8fe73295 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What queue behaviour and discipline are
 <!-- bite: fe56a3b8-6785-4131-94d5-6122788ff3b7 -->
 
-Lesson 10 described a queue from the outside. This lesson looks inside the line. First, three things impatient customers do. Then the rules that decide who is served next. Then **Kendall's notation**, a few letters that describe a whole queueing system, so "M/M/1" tells another analyst exactly what you mean.
+Lesson 10 described a queue from the outside. But who goes next, and how do we write it all down? This lesson looks inside the line: first three things impatient customers do, then the rules for who is served next, then **Kendall's notation**, so "M/M/1" tells another analyst exactly what you mean.
 
 ## Think of it like this
 <!-- bite: 9361be66-fee1-4c9b-9e2b-8e9ffbc73ed3 -->
