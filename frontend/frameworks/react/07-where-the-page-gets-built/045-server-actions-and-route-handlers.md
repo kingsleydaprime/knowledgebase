@@ -10,4 +10,4 @@ status: stub
 ## About this lesson
 <!-- bite: fc4ed7be-79e2-4ada-99f0-bc140fbd6d6e -->
 
-Planned on 2026-12-10 from the shared React and Next.js lesson list, so both build Mama Put Web in the same order (the Next.js subject has the same lesson). The idea behind it is taught once in [[frontend/06-rendering/index|Rendering]].
+Planned on 2026-12-10 from the shared React and Next.js lesson list, so both build Mama Put Web in the same order (the Next.js subject has the same lesson). The idea behind it is taught once in [[frontend/06-rendering/index|Rendering]]. The small server it builds is a backend for frontend for the website: [[backend/12-microservices/09-backends-for-frontends/index|Backends for Frontends]].

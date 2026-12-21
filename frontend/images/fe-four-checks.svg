@@ -1,0 +1,82 @@
+<svg role="img" width="556pt" height="250pt"
+ viewBox="0.00 0.00 556.00 250.00" xmlns="http://www.w3.org/2000/svg">
+<title>The four UI checks and what each one catches</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 232.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-232.08 538.3,-232.08 538.3,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M68.85,-124.54C68.85,-124.54 12,-124.54 12,-124.54 6,-124.54 0,-118.54 0,-112.54 0,-112.54 0,-100.54 0,-100.54 0,-94.54 6,-88.54 12,-88.54 12,-88.54 68.85,-88.54 68.85,-88.54 74.85,-88.54 80.85,-94.54 80.85,-100.54 80.85,-100.54 80.85,-112.54 80.85,-112.54 80.85,-118.54 74.85,-124.54 68.85,-124.54"/>
+<text xml:space="preserve" text-anchor="middle" x="40.42" y="-100.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">your page</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M238.7,-214.08C238.7,-214.08 142.85,-214.08 142.85,-214.08 136.85,-214.08 130.85,-208.08 130.85,-202.08 130.85,-202.08 130.85,-189 130.85,-189 130.85,-183 136.85,-177 142.85,-177 142.85,-177 238.7,-177 238.7,-177 244.7,-177 250.7,-183 250.7,-189 250.7,-189 250.7,-202.08 250.7,-202.08 250.7,-208.08 244.7,-214.08 238.7,-214.08"/>
+<text xml:space="preserve" text-anchor="middle" x="190.77" y="-196.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. a small phone</text>
+<text xml:space="preserve" text-anchor="middle" x="190.77" y="-183.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">320 px wide</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M59.79,-125C73.48,-137.97 93.14,-155 112.85,-166.54 116.41,-168.62 120.15,-170.61 123.98,-172.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="122.66,-174.96 131.1,-175.79 125.02,-169.88 122.66,-174.96"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M238.32,-155.08C238.32,-155.08 143.22,-155.08 143.22,-155.08 137.22,-155.08 131.22,-149.08 131.22,-143.08 131.22,-143.08 131.22,-130 131.22,-130 131.22,-124 137.22,-118 143.22,-118 143.22,-118 238.32,-118 238.32,-118 244.32,-118 250.32,-124 250.32,-130 250.32,-130 250.32,-143.08 250.32,-143.08 250.32,-149.08 244.32,-155.08 238.32,-155.08"/>
+<text xml:space="preserve" text-anchor="middle" x="190.77" y="-137.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. keyboard only</text>
+<text xml:space="preserve" text-anchor="middle" x="190.77" y="-124.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no mouse</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M81.18,-114.58C93.64,-117.1 107.77,-119.96 121.61,-122.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="120.77,-125.44 129.17,-124.28 121.88,-119.95 120.77,-125.44"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M248.82,-95.54C248.82,-95.54 132.72,-95.54 132.72,-95.54 126.72,-95.54 120.72,-89.54 120.72,-83.54 120.72,-83.54 120.72,-71.54 120.72,-71.54 120.72,-65.54 126.72,-59.54 132.72,-59.54 132.72,-59.54 248.82,-59.54 248.82,-59.54 254.82,-59.54 260.82,-65.54 260.82,-71.54 260.82,-71.54 260.82,-83.54 260.82,-83.54 260.82,-89.54 254.82,-95.54 248.82,-95.54"/>
+<text xml:space="preserve" text-anchor="middle" x="190.77" y="-71.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. images turned off</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M81.18,-98.77C90.47,-96.95 100.69,-94.95 111.03,-92.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="111.33,-95.73 118.64,-91.45 110.25,-90.23 111.33,-95.73"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M256.7,-37.08C256.7,-37.08 124.85,-37.08 124.85,-37.08 118.85,-37.08 112.85,-31.08 112.85,-25.08 112.85,-25.08 112.85,-12 112.85,-12 112.85,-6 118.85,0 124.85,0 124.85,0 256.7,0 256.7,0 262.7,0 268.7,-6 268.7,-12 268.7,-12 268.7,-25.08 268.7,-25.08 268.7,-31.08 262.7,-37.08 256.7,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="190.77" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. other browsers</text>
+<text xml:space="preserve" text-anchor="middle" x="190.77" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Chrome, Firefox, Safari</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M60.82,-88C74.53,-75.61 93.8,-59.63 112.85,-48.54 117.11,-46.06 121.61,-43.71 126.21,-41.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="127.1,-44.16 133.2,-38.28 124.77,-39.08 127.1,-44.16"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M508.3,-214.08C508.3,-214.08 312.7,-214.08 312.7,-214.08 306.7,-214.08 300.7,-208.08 300.7,-202.08 300.7,-202.08 300.7,-189 300.7,-189 300.7,-183 306.7,-177 312.7,-177 312.7,-177 508.3,-177 508.3,-177 514.3,-177 520.3,-183 520.3,-189 520.3,-189 520.3,-202.08 520.3,-202.08 520.3,-208.08 514.3,-214.08 508.3,-214.08"/>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-196.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">things too wide:</text>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-183.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sideways scrolling, cut&#45;off buttons</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M251.27,-195.54C263.65,-195.54 277.11,-195.54 290.77,-195.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="290.75,-198.34 298.75,-195.54 290.75,-192.74 290.75,-198.34"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M474.17,-155.08C474.17,-155.08 346.82,-155.08 346.82,-155.08 340.82,-155.08 334.82,-149.08 334.82,-143.08 334.82,-143.08 334.82,-130 334.82,-130 334.82,-124 340.82,-118 346.82,-118 346.82,-118 474.17,-118 474.17,-118 480.17,-118 486.17,-124 486.17,-130 486.17,-130 486.17,-143.08 486.17,-143.08 486.17,-149.08 480.17,-155.08 474.17,-155.08"/>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-137.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">things you can&#39;t reach</text>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-124.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">or can&#39;t see you&#39;re on</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M250.69,-136.54C273.59,-136.54 300.24,-136.54 325.1,-136.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="325.02,-139.34 333.02,-136.54 325.02,-133.74 325.02,-139.34"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M490.3,-96.08C490.3,-96.08 330.7,-96.08 330.7,-96.08 324.7,-96.08 318.7,-90.08 318.7,-84.08 318.7,-84.08 318.7,-71 318.7,-71 318.7,-65 324.7,-59 330.7,-59 330.7,-59 490.3,-59 490.3,-59 496.3,-59 502.3,-65 502.3,-71 502.3,-71 502.3,-84.08 502.3,-84.08 502.3,-90.08 496.3,-96.08 490.3,-96.08"/>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-78.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">missing alt text,</text>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-65.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unreadable text on pictures</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M261.26,-77.54C276.45,-77.54 292.82,-77.54 308.95,-77.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="308.89,-80.34 316.89,-77.54 308.89,-74.74 308.89,-80.34"/>
+</g>
+<g id="node9" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M506.05,-37.08C506.05,-37.08 314.95,-37.08 314.95,-37.08 308.95,-37.08 302.95,-31.08 302.95,-25.08 302.95,-25.08 302.95,-12 302.95,-12 302.95,-6 308.95,0 314.95,0 314.95,0 506.05,0 506.05,0 512.05,0 518.05,-6 518.05,-12 518.05,-12 518.05,-25.08 518.05,-25.08 518.05,-31.08 512.05,-37.08 506.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">features one browser</text>
+<text xml:space="preserve" text-anchor="middle" x="410.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">doesn&#39;t have, or draws differently</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" d="M269.15,-18.54C277.05,-18.54 285.2,-18.54 293.4,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="293.16,-21.34 301.16,-18.54 293.16,-15.74 293.16,-21.34"/>
+</g>
+</g>
+</svg>

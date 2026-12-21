@@ -270,7 +270,9 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 645b02a6-3aba-4836-b3c2-0e8ed43a9844 -->
 
-That completes the section: services that own their data, calls kept few and shallow, events published reliably through an outbox, changes across services done as sagas instead of distributed transactions, and one front door. All of these services now need building, shipping and running somewhere. Section 13, Cloud and Infrastructure, puts Mama Put in containers, on Kubernetes, with its infrastructure written as code.
+Clients now reach every service through one front door that checks the login once, limits rates and can answer a whole screen in one call. But the phone app and the website want different screens, and one aggregated answer has to carry everything either might show. Step 7's sketch, a BFF per client, is the next lesson.
+
+**Next:** [[backend/12-microservices/09-backends-for-frontends/index|Backends for Frontends]]: an app BFF and a web BFF behind this gateway, measured.
 
 ## Related
 <!-- bite: ed8ad9a0-5747-4957-8852-ca214aee397c -->

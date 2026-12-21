@@ -232,6 +232,68 @@ def aggregate():
          ['4 calls from the app (2 deep)', '1 aggregated call'], [DIRECT_MS, AGG_MS], ' ms', colors=[ORANGE, GREEN])
 
 
+# ---------------------------------------------------------------- Backends for Frontends (lab 09)
+
+import json  # noqa: E402
+
+BFF_DISHES = {
+    1: dict(name='jollof', price=1500, description='Party jollof rice cooked over firewood, with fried plantain',
+            photo='/img/jollof.webp'),
+    2: dict(name='egusi', price=2000, description='Egusi soup with assorted meat and pounded yam',
+            photo='/img/egusi.webp'),
+    3: dict(name='suya', price=1200, description='Spicy grilled beef skewers with onions and yaji',
+            photo='/img/suya.webp'),
+    4: dict(name='moi moi', price=900, description='Steamed bean pudding with egg and fish', photo='/img/moi-moi.webp'),
+}
+BFF_ORDER = dict(id=512, customer=7, dishes=[1, 2, 3, 4], total=5100, discount=500)
+
+
+def js_bytes(obj):
+    """Bytes in JSON.stringify(obj): no spaces, keys in the order written."""
+    return len(json.dumps(obj, separators=(',', ':'), ensure_ascii=False).encode())
+
+
+DISHES_SUM = sum(d['price'] for d in BFF_DISHES.values())
+assert DISHES_SUM == 5600 and DISHES_SUM - BFF_ORDER['discount'] == BFF_ORDER['total'] == 5100
+
+APP_SCREEN = dict(order=512, status='paid', total=5100,
+                  dishes=[dict(name=d['name'], photo=d['photo']) for d in BFF_DISHES.values()])
+WEB_SCREEN = dict(order=512, customer='Ada', status='paid', total=5100, discount=500,
+                  dishes=[dict(name=d['name'], description=d['description'], price=d['price'])
+                          for d in BFF_DISHES.values()])
+ONE_SIZE = dict(order=512, customer='Ada', status='paid', total=5100, discount=500,
+                dishes=[dict(name=d['name'], description=d['description'], price=d['price'], photo=d['photo'])
+                        for d in BFF_DISHES.values()])
+APP_BYTES, WEB_BYTES, ONE_BYTES = js_bytes(APP_SCREEN), js_bytes(WEB_SCREEN), js_bytes(ONE_SIZE)
+APP_CALLS, WEB_CALLS = 3, 4          # app: orders, menu, payments; web: those and customers
+assert (APP_BYTES, WEB_BYTES, ONE_BYTES) == (229, 463, 569), (APP_BYTES, WEB_BYTES, ONE_BYTES)
+assert APP_BYTES < ONE_BYTES / 2     # the phone gets less than half of the one-size answer
+
+
+def bff():
+    graph('bff', 'One backend for each frontend, behind the shared gateway', f"""
+      app [label="phone app", fillcolor="{FILL['client']}"]; web [label="website", fillcolor="{FILL['client']}"];
+      g [label="API gateway\\nlogin, rate limit, routing", fillcolor="{FILL['lb']}"];
+      ab [label="app-bff\\nGET /my-order/512\\n{APP_CALLS} calls, {APP_BYTES} bytes", fillcolor="{FILL['cache']}"];
+      wb [label="web-bff\\nGET /my-order/512\\n{WEB_CALLS} calls, {WEB_BYTES} bytes", fillcolor="{FILL['cache']}"];
+      subgraph cluster_p {{ label="services own the data and the rules"; fontname="Helvetica"; style="rounded,dashed";
+        o [label="orders\\ntotal {BFF_ORDER['total']}"]; m [label="menu"]; p [label="payments"]; c [label="customers"]; }}
+      app -> g [label=" /app/..."]; web -> g [label=" /web/..."]; g -> ab; g -> wb;
+      ab -> o; ab -> m; ab -> p; wb -> o; wb -> m; wb -> p; wb -> c;""", rankdir='LR')
+
+
+def bff_bytes():
+    bars('bff-bytes', '"My order" for order 512: bytes sent to each client',
+         ['one endpoint for every client', 'web-bff (website)', 'app-bff (phone)'],
+         [ONE_BYTES, WEB_BYTES, APP_BYTES], ' bytes', colors=[ORANGE, PIX, GREEN])
+
+
+def bff_total():
+    bars('bff-total', 'The total for order 512: from the orders service, or added up in a BFF',
+         ['orders service (₦500 off applied)', 'a BFF adding up menu prices'],
+         [BFF_ORDER['total'], DISHES_SUM], '', colors=[GREEN, RED], fmt='₦{:,}')
+
+
 if __name__ == '__main__':
     split(); ask_vs_copy()
     call_depth(); availability()
@@ -239,3 +301,4 @@ if __name__ == '__main__':
     tpc(); in_doubt()
     saga_declined(); saga_sold_out(); saga_resume(); orchestration()
     gateway(); aggregate()
+    bff(); bff_bytes(); bff_total()

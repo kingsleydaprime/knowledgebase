@@ -105,6 +105,7 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[backend/12-microservices/06-sagas-1/index\|Sagas 1]] | `python3 labs/run.py sagas-1/typescript` | a local PostgreSQL |
 | [[backend/12-microservices/07-sagas-2/index\|Sagas 2]] | `python3 labs/run.py sagas-2/typescript` | a local PostgreSQL |
 | [[backend/12-microservices/08-api-gateways/index\|API Gateways]] | `python3 labs/run.py api-gateways/typescript` | nothing |
+| [[backend/12-microservices/09-backends-for-frontends/index\|Backends for Frontends]] | `python3 labs/run.py backends-for-frontends/typescript` | nothing |
 | [[backend/13-cloud-and-infrastructure/01-containers-1/index\|Containers 1]] | `python3 labs/run.py containers-1/typescript` | podman; pulls node:24 (about 1.1 GB) and node:24-alpine: ask first |
 | [[backend/13-cloud-and-infrastructure/02-containers-2/index\|Containers 2]] | `python3 labs/run.py containers-2/typescript` | podman; node:24-alpine |
 | [[backend/13-cloud-and-infrastructure/03-kubernetes-1/index\|Kubernetes 1]] | `python3 labs/run.py kubernetes-1/typescript` | kind and kubectl (not installed); kindest/node image, about 1 GB; about 1.5 GB of free memory |
@@ -259,6 +260,8 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[game-development/libraries/raylib/31-shipping-market-maze\|raylib: Shipping Market Maze (31)]] | shipping Makefile; `make release`, run `dist/market-maze` from inside `dist/`; `make web` (lesson 19 toolchain), serve `web-build/`, play the pre-release check, zip contents to itch.io (1280 × 720, draft first) | same project; network and disk for emsdk + raylib clone; an itch.io account |
 | [[game-development/libraries/pygame/19-shipping-rooftop-runner\|Pygame: Shipping Rooftop Runner (19)]] | async main + resource_path, compare against the whole main.py listing; `pip install pygbag pyinstaller`, `pygbag --build --width 640 --height 352 .`, serve build/web and play the pre-release check, `pygbag --archive` → web.zip to itch.io (960×528, draft first); PyInstaller one-folder desktop build with --add-data levels + ada-sheet.svg | same project; builds re-run 2026-12-12, still to do: play the web build and upload (itch.io account) |
 | [[game-development/libraries/pygame/27-shipping-market-maze\|Pygame: Shipping Market Maze (27)]] | assembled async `main.py` + resource_path; `pygbag --build --width 640 --height 480 .`, serve and win/lose a round in the build, `--archive` → web.zip to itch.io (draft first); PyInstaller one-folder with `--add-data "market.txt:."` | same project; builds re-run 2026-12-12, still to do: play the web build and upload (itch.io account) |
+| [[frontend/07-practices/05-the-four-ui-checks-1\|The Four UI Checks 1]] | do checks 1–2 by hand on the menu page from lesson 00 (break it, see it, fix it), then remove its Not run yet line | a browser with DevTools |
+| [[frontend/07-practices/06-the-four-ui-checks-2\|The Four UI Checks 2]] | do checks 3–4 by hand, then `npx playwright test` with the lesson's `ui-checks.spec.ts` and config: 9 runs pass, and the 320 px test fails with the 600 px picture put back | the menu page served on port 5500, Node, network for npm (`@playwright/test`) and `npx playwright install` |
 
 ## Live runs still to do
 

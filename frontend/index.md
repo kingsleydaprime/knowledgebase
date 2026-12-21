@@ -69,6 +69,8 @@ Read in the order below; the section numbers follow it.
 12. [[frontend/07-practices/02-performance|Performance]]: measuring how fast a page feels to real users, and keeping it fast.
 13. [[frontend/07-practices/03-testing-a-frontend|Testing a Frontend]]: checking your components work, automatically.
 14. [[frontend/07-practices/04-end-to-end-with-playwright|End-to-End with Playwright]]: testing whole user journeys in a real browser, like signing up and checking out.
+15. [[frontend/07-practices/05-the-four-ui-checks-1|The Four UI Checks 1]]: opening a page on a small phone and using it with the keyboard only.
+16. [[frontend/07-practices/06-the-four-ui-checks-2|The Four UI Checks 2]]: the page with images turned off and in other browsers, then all four checks as tests.
 
 ## Frameworks: the same ideas with real tools
 

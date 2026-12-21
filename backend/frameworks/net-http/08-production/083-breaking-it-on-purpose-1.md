@@ -28,7 +28,7 @@ After this lesson you will be able to:
 
 Ada signs up twice on a slow bus, once as `Ada@gmail.com` and once as `ada@gmail.com`. Bayo forgets his password, asks for three reset links, and clicks the first one tomorrow. Kemi logs out on the shop tablet, and the next person presses Back. Mama Put has been tested the way its builders use it. What happens when customers use it the way customers do? **Each one either finds a defence that holds, which the test then keeps holding, or a gap, which gets fixed before a customer finds it.**
 
-At the start of this subject you listed 25 things to test, in your own words. Four of them need a real browser (a small phone, keyboard only, images off, other browsers); those are taught in the frontend subject. The other 21 are the server's job, and these two lessons make each one a test.
+At the start of this subject you listed 25 things to test, in your own words. Four of them need a real browser (a small phone, keyboard only, images off, other browsers); those are taught in the frontend subject's [[frontend/07-practices/05-the-four-ui-checks-1|The Four UI Checks 1]]. The other 21 are the server's job, and these two lessons make each one a test.
 
 ## Where we stopped
 <!-- bite: 69cdc6e6-ac7a-4243-b408-f255ccd7e95a -->

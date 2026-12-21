@@ -24,9 +24,10 @@ Before you start, read [[backend/04-structuring-a-backend/11-modular-monolith-to
 6. [[backend/12-microservices/06-sagas-1/index|06 — Sagas 1: Steps and Compensations]]: an orchestrated order, payment and kitchen saga through a declined payment and a sold-out dish, compensations newest first, and the pending state everyone can see.
 7. [[backend/12-microservices/07-sagas-2/index|07 — Sagas 2: Surviving a Crash Halfway]]: a saga log that survives a crash after a step commits, idempotent steps that charge once where the old ones charged twice, recovery, and orchestration against choreography.
 
-### API gateways
+### API gateways and backends for frontends
 
 8. [[backend/12-microservices/08-api-gateways/index|08 — API Gateways: One Front Door]]: routing by path, a forged token stopped at the door, a spoofed identity header replaced, 10 of 20 requests through a rate limit, and one aggregated call from a phone.
+9. [[backend/12-microservices/09-backends-for-frontends/index|09 — Backends for Frontends: One Backend per Client]]: an app BFF and a web BFF behind the gateway, 3 calls and 229 bytes against 4 calls and 463 (569 for one size), the total left to the orders service (₦5,100, not the ₦5,600 the prices add up to), and when one gateway is enough.
 
 ## Go deeper elsewhere
 

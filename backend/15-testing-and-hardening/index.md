@@ -29,7 +29,7 @@ Each lesson from 02 tests the Mama Put server built across the course, with a Ty
 10. [[backend/15-testing-and-hardening/10-breaking-it-money-and-flaky-networks/index|10 — Breaking It: Money and Flaky Networks]]: a double tap charging twice until an idempotency key, a refresh mid-payment, a dropped connection that must not abandon a charge, and slow headers cut off.
 11. [[backend/15-testing-and-hardening/11-breaking-it-operations/index|11 — Breaking It: Operations, Emails, Errors, Private Data and Backups]]: receipts surviving a mail outage, errors answered with only an id, an allowlist keeping the password hash out, and a backup restored and checked.
 
-The four checks that belong to the browser (a small phone, keyboard only, images off, other browsers) are taught in the frontend subject.
+The four checks that belong to the browser (a small phone, keyboard only, images off, other browsers) are taught in the frontend subject's [[frontend/07-practices/05-the-four-ui-checks-1|The Four UI Checks 1]].
 
 ## Related
 - [[concepts/01-best-practices/index|Best Practices]] — the domain-neutral versions: clean code, PR structure, testing, documentation

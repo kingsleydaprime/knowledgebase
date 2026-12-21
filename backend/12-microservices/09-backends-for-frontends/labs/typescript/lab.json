@@ -1,0 +1,6 @@
+{
+  "lesson": "backend/12-microservices/09-backends-for-frontends/index.md",
+  "setup": [["npm", "ci", "--silent"]],
+  "run": [["node", "--test", "--test-concurrency=1", "bff.test.ts"]],
+  "embedded": ["app-screens.ts", "web-screens.ts", "bff.ts"]
+}

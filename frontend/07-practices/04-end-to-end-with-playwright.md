@@ -149,6 +149,13 @@ npx playwright show-trace trace.zip
 - **API testing** — `request.post(...)` for seeding, or for testing the API directly
 - **Network interception** — `page.route()` to stub or fail a specific request, which is how you test error states deterministically
 
+## Before moving on
+<!-- bite: 19651a9f-3f03-4553-b18e-caffcce09a9d -->
+
+You can now test a whole journey in a real browser, in all three engines. Some problems no test you've written yet will catch: a page too wide for a small phone, a button the keyboard can't reach, a page that falls apart when pictures fail to load.
+
+**Next:** [[frontend/07-practices/05-the-four-ui-checks-1|The Four UI Checks 1]]: four quick checks by hand that catch those, and how to turn them into tests.
+
 ## Related
 <!-- bite: fcd62816-e4a8-44e9-9f0c-6286d374a004 -->
 - [[frontend/07-practices/03-testing-a-frontend|testing a frontend]] — the component layer

@@ -1,0 +1,61 @@
+<svg role="img" width="827pt" height="144pt"
+ viewBox="0.00 0.00 827.00 144.00" xmlns="http://www.w3.org/2000/svg">
+<title>Pressing Tab: the browser visits the three Add buttons, then skips the Remove made from a span</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 126.29)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-126.29 809,-126.29 809,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M84.6,-68C84.6,-68 12,-68 12,-68 6,-68 0,-62 0,-56 0,-56 0,-44 0,-44 0,-38 6,-32 12,-32 12,-32 84.6,-32 84.6,-32 90.6,-32 96.6,-38 96.6,-44 96.6,-44 96.6,-56 96.6,-56 96.6,-62 90.6,-68 84.6,-68"/>
+<text xml:space="preserve" text-anchor="middle" x="48.3" y="-44.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">start of page</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M246.95,-68.54C246.95,-68.54 161.6,-68.54 161.6,-68.54 155.6,-68.54 149.6,-62.54 149.6,-56.54 149.6,-56.54 149.6,-43.46 149.6,-43.46 149.6,-37.46 155.6,-31.46 161.6,-31.46 161.6,-31.46 246.95,-31.46 246.95,-31.46 252.95,-31.46 258.95,-37.46 258.95,-43.46 258.95,-43.46 258.95,-56.54 258.95,-56.54 258.95,-62.54 252.95,-68.54 246.95,-68.54"/>
+<text xml:space="preserve" text-anchor="middle" x="204.27" y="-51.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Add: Jollof rice</text>
+<text xml:space="preserve" text-anchor="middle" x="204.27" y="-37.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&lt;button&gt;</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M97.17,-50C110.64,-50 125.51,-50 139.74,-50"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="139.47,-52.8 147.47,-50 139.47,-47.2 139.47,-52.8"/>
+<text xml:space="preserve" text-anchor="middle" x="123.1" y="-50.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> Tab</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M433.3,-68.54C433.3,-68.54 323.95,-68.54 323.95,-68.54 317.95,-68.54 311.95,-62.54 311.95,-56.54 311.95,-56.54 311.95,-43.46 311.95,-43.46 311.95,-37.46 317.95,-31.46 323.95,-31.46 323.95,-31.46 433.3,-31.46 433.3,-31.46 439.3,-31.46 445.3,-37.46 445.3,-43.46 445.3,-43.46 445.3,-56.54 445.3,-56.54 445.3,-62.54 439.3,-68.54 433.3,-68.54"/>
+<text xml:space="preserve" text-anchor="middle" x="378.62" y="-51.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Add: Fried plantain</text>
+<text xml:space="preserve" text-anchor="middle" x="378.62" y="-37.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&lt;button&gt;</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M259.33,-50C272.86,-50 287.61,-50 301.97,-50"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="301.82,-52.8 309.82,-50 301.82,-47.2 301.82,-52.8"/>
+<text xml:space="preserve" text-anchor="middle" x="285.45" y="-50.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> Tab</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M596.4,-68.54C596.4,-68.54 510.3,-68.54 510.3,-68.54 504.3,-68.54 498.3,-62.54 498.3,-56.54 498.3,-56.54 498.3,-43.46 498.3,-43.46 498.3,-37.46 504.3,-31.46 510.3,-31.46 510.3,-31.46 596.4,-31.46 596.4,-31.46 602.4,-31.46 608.4,-37.46 608.4,-43.46 608.4,-43.46 608.4,-56.54 608.4,-56.54 608.4,-62.54 602.4,-68.54 596.4,-68.54"/>
+<text xml:space="preserve" text-anchor="middle" x="553.35" y="-51.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Add: Chapman</text>
+<text xml:space="preserve" text-anchor="middle" x="553.35" y="-37.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&lt;button&gt;</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M445.91,-50C459.82,-50 474.47,-50 488.3,-50"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="488.21,-52.8 496.21,-50 488.21,-47.2 488.21,-52.8"/>
+<text xml:space="preserve" text-anchor="middle" x="471.8" y="-50.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> Tab</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M779,-108.29C779,-108.29 692.15,-108.29 692.15,-108.29 686.15,-108.29 680.15,-102.29 680.15,-96.29 680.15,-96.29 680.15,-69.71 680.15,-69.71 680.15,-63.71 686.15,-57.71 692.15,-57.71 692.15,-57.71 779,-57.71 779,-57.71 785,-57.71 791,-63.71 791,-69.71 791,-69.71 791,-96.29 791,-96.29 791,-102.29 785,-108.29 779,-108.29"/>
+<text xml:space="preserve" text-anchor="middle" x="735.57" y="-90.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Remove</text>
+<text xml:space="preserve" text-anchor="middle" x="735.57" y="-77.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">&lt;span onclick&gt;</text>
+<text xml:space="preserve" text-anchor="middle" x="735.57" y="-63.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">never reached</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M608.91,-59.99C628.32,-63.54 650.34,-67.58 670.48,-71.26"/>
+<polygon fill="#dc2626" stroke="#dc2626" points="669.71,-73.97 678.09,-72.66 670.72,-68.46 669.71,-73.97"/>
+<text xml:space="preserve" text-anchor="middle" x="644.27" y="-70.26" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#dc2626"> skipped</text>
+</g>
+<g id="node6" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M770,-36C770,-36 701.15,-36 701.15,-36 695.15,-36 689.15,-30 689.15,-24 689.15,-24 689.15,-12 689.15,-12 689.15,-6 695.15,0 701.15,0 701.15,0 770,0 770,0 776,0 782,-6 782,-12 782,-12 782,-24 782,-24 782,-30 776,-36 770,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="735.57" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">end of page</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M608.91,-40.31C631.21,-36.35 656.97,-31.78 679.34,-27.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="679.82,-30.57 687.21,-26.41 678.84,-25.05 679.82,-30.57"/>
+<text xml:space="preserve" text-anchor="middle" x="644.27" y="-37.67" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> Tab</text>
+</g>
+</g>
+</svg>

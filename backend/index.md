@@ -188,6 +188,7 @@ Monitoring is taught in [[architecture/02-building-blocks/index|Architecture: bu
 - [[backend/12-microservices/06-sagas-1/index|06 — Sagas 1: Steps and Compensations]]: A change across services as steps, each with a compensation.
 - [[backend/12-microservices/07-sagas-2/index|07 — Sagas 2: Surviving a Crash Halfway]]: Saving a saga's progress, resuming it, and steps safe to run twice.
 - [[backend/12-microservices/08-api-gateways/index|08 — API Gateways: One Front Door]]: One front door for login, rate limits, routing and whole-screen calls.
+- [[backend/12-microservices/09-backends-for-frontends/index|09 — Backends for Frontends: One Backend per Client]]: A small server per client that builds its screens from the services and sends only what they show.
 
 ### 13. Cloud and Infrastructure
 

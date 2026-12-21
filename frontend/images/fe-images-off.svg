@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 225" width="760" height="225" role="img">
+<title>Images turned off: the picture with alt text still says what it was; the banner with white text and no background colour goes blank</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="40.0" width="330.0" height="170.0" fill="white" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="195.0" y="30.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">&lt;img alt="Jollof rice with fried plantain"&gt;</text>
+<rect x="50.0" y="60.0" width="290.0" height="110.0" fill="#f8fafc" stroke="#4b5563" stroke-width="1" fill-opacity="1"/>
+<text x="195.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Jollof rice with fried plantain</text>
+<text x="195.0" y="195.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the alt text shows in its place</text>
+<rect x="400.0" y="40.0" width="330.0" height="170.0" fill="white" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="565.0" y="30.0" font-size="12" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">banner: white text on background-image</text>
+<rect x="420.0" y="60.0" width="290.0" height="110.0" fill="white" stroke="#4b5563" stroke-width="1" fill-opacity="1"/>
+<text x="565.0" y="120.0" font-size="14" fill="#f8fafc" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Free delivery in Yaba today</text>
+<text x="565.0" y="195.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">white on white: nothing to read</text>
+</svg>
