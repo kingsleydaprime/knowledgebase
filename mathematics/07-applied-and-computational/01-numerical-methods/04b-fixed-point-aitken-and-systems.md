@@ -229,7 +229,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: b7c86757-aa2a-425e-96c0-7da0eaede440 -->
 
-You can build a convergent fixed-point iteration, accelerate it, and solve two non-linear equations together. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05 — Linear Systems]].
+You can build a convergent fixed-point iteration, accelerate it, and solve two non-linear equations together. **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|05 — Linear Systems 1: LU, Pivoting and Cholesky]].
 
 ## Related
 <!-- bite: 0424f02f-d288-418d-b631-625681f6ed3e -->

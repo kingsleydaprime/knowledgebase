@@ -362,7 +362,7 @@ You can tell truncation error from rounding error, work out a forward-difference
 <!-- bite: 6ceb0987-b005-4a67-ae8d-3f4733497512 -->
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Floating Point and Error]]: the rounding error in detail
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]: the condition number of a matrix
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems]]: the condition number of a matrix
 - [[continuum-mechanics/13-computational-methods-and-fem|Computational Methods and FEM]]: these ideas at work in engineering
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

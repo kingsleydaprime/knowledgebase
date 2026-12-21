@@ -1086,6 +1086,137 @@ def ls_cg_rate():
     s.save('sweep-ls-cg-rate.svg', OUT)
 
 
+def ls_factor_once():
+    """Linear Systems 1, worked example 3: 100 right-hand sides, n = 1000."""
+    n, k = 1000, 100
+    factor, solve = Fr(2, 3) * n ** 3, 2 * n ** 2
+    once = factor + k * solve
+    each = k * (factor + solve)
+    assert solve == 2_000_000 and close(float(factor), 6.667e8, 1e5)
+    assert close(float(once), 8.667e8, 1e5) and close(float(each), 6.687e10, 1e7)
+    assert close(float(each / once), 77.15, 0.01)
+    s = Svg(640, 300, 'Factor once, solve many, for n = 1000 unknowns and 100 right-hand sides. Solving each one '
+                      'from scratch costs 100 × (⅔n³ + 2n²) = 6.69 × 10¹⁰ operations. Factoring once and doing two '
+                      'triangular solves per right-hand side costs ⅔n³ + 100 × 2n² = 8.67 × 10⁸, about 77 times less. '
+                      'The bar lengths are drawn to scale')
+    s.text(320, 26, 'n = 1000, 100 right-hand sides: operation count', 13, INK, 'middle', 'bold')
+    w = 480 / float(each)
+    rows = [(70, 'solve each from scratch', RED, float(each), '6.69 × 10¹⁰'),
+            (170, 'factor once, then 100 × 2 solves', GREEN, float(once), '8.67 × 10⁸')]
+    for y, lab, col, v, txt in rows:
+        s.text(60, y, lab, 12, col, 'start', 'bold')
+        s.rect(60, y + 10, max(v * w, 2), 34, col, opacity=0.5)
+        s.text(60 + max(v * w, 2) + 8, y + 32, txt, 12, INK, 'start')
+    s.text(320, 262, f'{float(each / once):.0f} times fewer operations: the factorisation is the expensive part,',
+           12, INK, 'middle')
+    s.text(320, 282, 'and it depends only on A, not on b', 12, INK, 'middle')
+    s.save('sweep-ls-factor-once.svg', OUT)
+
+
+def householder_ls(A, b):
+    """Least squares by Householder QR, plain floats."""
+    m, n = len(A), len(A[0])
+    R, c = [r[:] for r in A], b[:]
+    for j in range(n):
+        x = [R[i][j] for i in range(j, m)]
+        nx = math.sqrt(sum(v * v for v in x))
+        v = x[:]
+        v[0] -= -nx if x[0] >= 0 else nx
+        nv = sum(t * t for t in v)
+        for col in range(j, n):
+            d = sum(v[i - j] * R[i][col] for i in range(j, m))
+            for i in range(j, m):
+                R[i][col] -= 2 * d / nv * v[i - j]
+        d = sum(v[i - j] * c[i] for i in range(j, m))
+        for i in range(j, m):
+            c[i] -= 2 * d / nv * v[i - j]
+    x = [0.0] * n
+    for i in reversed(range(n)):
+        x[i] = (c[i] - sum(R[i][q] * x[q] for q in range(i + 1, n))) / R[i][i]
+    return x
+
+
+def normal_eq_2(A, b):
+    """Form AᵀA and Aᵀb in floats and solve the 2 × 2 by Cramer; None if AᵀA is singular."""
+    M = [[sum(r[i] * r[j] for r in A) for j in range(2)] for i in range(2)]
+    v = [sum(r[i] * bb for r, bb in zip(A, b)) for i in range(2)]
+    det = M[0][0] * M[1][1] - M[0][1] * M[1][0]
+    if det == 0:
+        return None, M
+    return [(v[0] * M[1][1] - M[0][1] * v[1]) / det, (M[0][0] * v[1] - M[1][0] * v[0]) / det], M
+
+
+def ls_normal_equations():
+    """Linear Systems 2, worked example 3: the normal equations lose what QR keeps."""
+    res = {}
+    for e in (1e-7, 1e-8):
+        A, b = [[1.0, 1.0], [e, 0.0], [0.0, e]], [3.0, e, 2 * e]       # exact answer x = (1, 2)
+        xq = householder_ls(A, b)
+        xn, M = normal_eq_2(A, b)
+        res[e] = (xq, xn, M)
+        assert max(abs(xq[0] - 1), abs(xq[1] - 2)) < 1e-14
+    xq7, xn7, _ = res[1e-7]
+    assert close(xn7[0], 1.0222, 1e-4) and xn7[1] == 2.0                # 2.2% wrong
+    xq8, xn8, M8 = res[1e-8]
+    assert xn8 is None and M8 == [[1.0, 1.0], [1.0, 1.0]]               # 1 + 10⁻¹⁶ rounded to 1
+    assert 1.0 + 1e-16 == 1.0 and 1.0 + 1e-14 != 1.0
+    assert close(math.sqrt(2) / 1e-8, 1.414e8, 1e5)                       # κ(A) = √(2 + ε²)/ε
+    s = Svg(660, 320, 'Least squares on A = [1 1; ε 0; 0 ε] with b chosen so the answer is x = (1, 2), solved in '
+                      'double precision two ways. At ε = 10⁻⁷ QR gives (1, 2) to 15 digits while the normal '
+                      'equations give x₁ = 1.0222, 2.2% wrong. At ε = 10⁻⁸ the diagonal of AᵀA is 1 + 10⁻¹⁶, which '
+                      'rounds to 1, so AᵀA becomes [1 1; 1 1], a singular matrix, and the normal equations have no '
+                      'answer at all; QR still gives (1, 2)')
+    s.text(330, 26, 'A = [1 1; ε 0; 0 ε], true answer x = (1, 2), run in double', 13, INK, 'middle', 'bold')
+    s.text(200, 62, 'QR', 14, GREEN, 'middle', 'bold')
+    s.text(480, 62, 'normal equations AᵀA x = Aᵀb', 14, RED, 'middle', 'bold')
+    for y, e, q, nrm in [(90, '10⁻⁷', 'x = (1, 2), error < 10⁻¹⁴', f'x = ({xn7[0]:.4f}, 2): 2.2% wrong'),
+                         (190, '10⁻⁸', 'x = (1, 2), error < 10⁻¹⁴', 'AᵀA = [1 1; 1 1]: singular, no answer')]:
+        s.text(20, y + 30, f'ε = {e}', 14, INK, 'start', 'bold')
+        box(s, 90, y, 220, 50, q, GREEN, 12)
+        box(s, 340, y, 300, 50, nrm, RED, 12)
+    s.text(330, 280, 'κ(A) = 1.4 × 10⁸ at ε = 10⁻⁸; forming AᵀA squares it to 2 × 10¹⁶, past what double holds',
+           12, INK, 'middle')
+    s.text(330, 302, 'the diagonal 1 + ε² = 1 + 10⁻¹⁶ rounds to 1', 12, GREY, 'middle')
+    s.save('sweep-ls-normal-equations.svg', OUT)
+
+
+def ls_residual_error():
+    """Linear Systems 2, worked example 4: a tiny residual and a 100% error."""
+    A, b, xt, xg = [[1, 1], [1, Fr('1.0001')]], [2, Fr('2.0001')], [1, 1], [2, 0]
+    assert [A[i][0] * xt[0] + A[i][1] * xt[1] for i in range(2)] == b
+    r = [A[i][0] * xg[0] + A[i][1] * xg[1] - b[i] for i in range(2)]
+    assert r == [0, Fr('-0.0001')]
+    rel_r = 1e-4 / math.hypot(2, 2.0001)
+    assert close(rel_r, 3.535e-5, 1e-8)
+    rel_e = math.hypot(1, 1) / math.hypot(1, 1)
+    assert rel_e == 1.0
+    tr, det = 2.0001, 0.0001
+    l1 = (tr + math.sqrt(tr * tr - 4 * det)) / 2
+    l2 = (tr - math.sqrt(tr * tr - 4 * det)) / 2
+    kappa = l1 / l2
+    assert close(kappa, 40002, 1) and close(kappa * rel_r, 1.414, 1e-3)
+    gap = lambda x: abs((2.0001 - x) / 1.0001 - (2 - x))                 # noqa: E731
+    assert max(gap(x / 100) for x in range(-50, 301)) < 0.0002 + 1e-12
+    s = Svg(640, 330, 'The system x₁ + x₂ = 2 and x₁ + 1.0001x₂ = 2.0001 is two lines that are almost the same '
+                      'line. They cross at the true answer (1, 1). The wrong guess (2, 0) sits on the first line and '
+                      'misses the second by only 0.0001, so its residual is (0, −0.0001), tiny, while its error is '
+                      '100%. The condition number is about 40,000, so a small residual promises nothing')
+    pl = Plot(s, 70, 260, 500, 200, (-0.5, 3), (-1, 2.5))
+    pl.axes([0, 1, 2, 3], [-1, 0, 1, 2], 'x₁', 'x₂')
+    pl.curve(lambda x: 2 - x, BLUE, -0.5, 3, 50, 3)
+    pl.curve(lambda x: (2.0001 - x) / 1.0001, ORANGE, -0.5, 3, 50, 1.5)
+    pl.dot(1, 1, GREEN, 6)
+    pl.dot(2, 0, RED, 6)
+    s.text(pl.X(1) + 10, pl.Y(1) - 10, 'true answer (1, 1)', 12, GREEN, 'start', 'bold')
+    s.text(pl.X(2) + 10, pl.Y(0) - 26, 'guess (2, 0)', 12, RED, 'start', 'bold')
+    s.text(pl.X(2) + 10, pl.Y(0) - 10, 'residual (0, −0.0001), error 100%', 12, RED, 'start', 'bold')
+    s.text(pl.X(-0.4), pl.Y(-0.45), 'blue: x₁ + x₂ = 2', 12, BLUE, 'start', 'bold')
+    s.text(pl.X(-0.4), pl.Y(-0.75), 'orange: x₁ + 1.0001x₂ = 2.0001', 12, ORANGE, 'start', 'bold')
+    s.text(320, 24, 'Two almost-identical lines: κ ≈ 40,000', 13, INK, 'middle', 'bold')
+    s.text(320, 312, 'the lines differ by at most 0.0002 here, too little to see', 12, GREY, 'middle')
+    s.save('sweep-ls-residual-error.svg', OUT)
+
+
 # ---------------- 05 Eigenvalues ----------------
 
 def eig_power():
@@ -2050,6 +2181,9 @@ if __name__ == '__main__':
     ls_cholesky()
     ls_condition_ellipse()
     ls_cg_rate()
+    ls_factor_once()
+    ls_normal_equations()
+    ls_residual_error()
     eig_power()
     eig_sensitivity()
     eig_svd_stages()

@@ -44,7 +44,7 @@ In words: $\kappa$ is how many times the problem magnifies a small error in its 
 
 Conditioning numbers you'll meet later in this subject:
 
-- **A matrix**: $\kappa(A) = \|A\|\,\|A^{-1}\|$, in [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05 — Linear Systems]].
+- **A matrix**: $\kappa(A) = \|A\|\,\|A^{-1}\|$, in [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|05 — Linear Systems]].
 - **A root**: ill-conditioned near a repeated root, where the curve is flat.
 - **A subtraction**: ill-conditioned when the two numbers are nearly equal, which is catastrophic cancellation again.
 
@@ -384,7 +384,7 @@ Lessons 04 to 06 are root finding, linear systems and eigenvalues. Lessons 07 to
 
 - Previous: [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1|01 — Why Numerical Methods 1: Two Kinds of Error]] — truncation and rounding error, a forward-difference slope and its error, and the best step size.
 - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Floating Point and Error]]: the rounding error in detail
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]: the condition number of a matrix
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems]]: the condition number of a matrix
 - [[continuum-mechanics/13-computational-methods-and-fem|Computational Methods and FEM]]: these ideas at work in engineering
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

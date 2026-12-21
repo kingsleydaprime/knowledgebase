@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 320" width="660" height="320" role="img">
+<title>Least squares on A = [1 1; ε 0; 0 ε] with b chosen so the answer is x = (1, 2), solved in double precision two ways. At ε = 10⁻⁷ QR gives (1, 2) to 15 digits while the normal equations give x₁ = 1.0222, 2.2% wrong. At ε = 10⁻⁸ the diagonal of AᵀA is 1 + 10⁻¹⁶, which rounds to 1, so AᵀA becomes [1 1; 1 1], a singular matrix, and the normal equations have no answer at all; QR still gives (1, 2)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="330.0" y="26.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A = [1 1; ε 0; 0 ε], true answer x = (1, 2), run in double</text>
+<text x="200.0" y="62.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">QR</text>
+<text x="480.0" y="62.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">normal equations AᵀA x = Aᵀb</text>
+<text x="20.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">ε = 10⁻⁷</text>
+<rect x="90.0" y="90.0" width="220.0" height="50.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="200.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x = (1, 2), error &lt; 10⁻¹⁴</text>
+<rect x="340.0" y="90.0" width="300.0" height="50.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="490.0" y="120.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x = (1.0222, 2): 2.2% wrong</text>
+<text x="20.0" y="220.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">ε = 10⁻⁸</text>
+<rect x="90.0" y="190.0" width="220.0" height="50.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="200.0" y="220.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x = (1, 2), error &lt; 10⁻¹⁴</text>
+<rect x="340.0" y="190.0" width="300.0" height="50.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.14"/>
+<text x="490.0" y="220.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">AᵀA = [1 1; 1 1]: singular, no answer</text>
+<text x="330.0" y="280.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">κ(A) = 1.4 × 10⁸ at ε = 10⁻⁸; forming AᵀA squares it to 2 × 10¹⁶, past what double holds</text>
+<text x="330.0" y="302.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the diagonal 1 + ε² = 1 + 10⁻¹⁶ rounds to 1</text>
+</svg>

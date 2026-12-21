@@ -177,7 +177,7 @@ $$\text{forward error} \lesssim \kappa \times \text{backward error}$$
 
 An algorithm is backward stable when its backward error is always about $\epsilon$: it gives the exact answer to a problem a rounding away from yours. That is the best any algorithm can promise, and it is what good libraries such as LAPACK promise.
 
-This splits the blame. The backward error belongs to the algorithm; $\kappa$ belongs to the problem. If the answer is bad but the algorithm is backward stable, the problem is ill-conditioned, and no better algorithm will help. Gaussian elimination with row swaps (partial pivoting) is backward stable in practice; without the swaps it isn't, and that is the reason for pivoting. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]
+This splits the blame. The backward error belongs to the algorithm; $\kappa$ belongs to the problem. If the answer is bad but the algorithm is backward stable, the problem is ill-conditioned, and no better algorithm will help. Gaussian elimination with row swaps (partial pivoting) is backward stable in practice; without the swaps it isn't, and that is the reason for pivoting. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems]]
 
 ## Worked example 4: how far off is ln 1.01
 <!-- bite: 68ca2030-beb2-451c-9518-b7f4e177a07c -->
@@ -350,7 +350,7 @@ You can work out a condition number and use it to predict the error in an answer
 <!-- bite: 19fda7e1-9c14-40e4-bb87-d3bf6c804dc6 -->
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|Why Numerical Methods 2]]: conditioning and stability for whole problems
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]: the condition number of a matrix, where conditioning matters most
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems]]: the condition number of a matrix, where conditioning matters most
 - [[computer-architecture/02-data-representation|Data Representation]]: how infinity, NaN and denormals are stored
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

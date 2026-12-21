@@ -151,7 +151,7 @@ Put them in the form $\mathbf F(\mathbf x) = \mathbf 0$. Newton replaces each fu
 
 $$J(\mathbf x_n)\,\Delta\mathbf x = -\mathbf F(\mathbf x_n), \qquad \mathbf x_{n+1} = \mathbf x_n + \Delta\mathbf x$$
 
-where $J$ is the Jacobian. Each step solves this linear system; it never inverts $J$. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]
+where $J$ is the Jacobian. Each step solves this linear system; it never inverts $J$. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems]]
 
 Several dimensions are harder than one:
 
@@ -371,7 +371,7 @@ You can take secant steps, compare methods by evaluations rather than steps, tak
 <!-- bite: 68972a53-7d0a-4293-9efc-feb4d1d09d97 -->
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|Fixed-Point Iteration, Aitken and Systems]]: Newton for two equations by hand
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]: solved inside every Newton step for a system
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems]]: solved inside every Newton step for a system
 - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|Numerical Optimisation]]: line searches and trust regions again
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

@@ -208,7 +208,7 @@ Fitting a line to 1,000 points, counting gradients of single points. One full-ba
 <!-- bite: b8fcddb0-9206-4de3-b507-9f2d2e4dd998 -->
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|ML Optimisation]] — the same subject from the ML side
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Root Finding 1]] — minimisation is root-finding on the gradient
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]] — solved inside every Newton step
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems]] — solved inside every Newton step
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

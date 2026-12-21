@@ -9,7 +9,7 @@ id: 43b5138b-d7c5-4c2b-a2cc-bf3a29d013fd
 ## Before you start
 <!-- bite: 36f80877-3e05-4548-97af-663d0cc13336 -->
 
-You should have read [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|05 — Linear Systems]] and be comfortable with row operations on a matrix.
+You should have read [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems 1]] and [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|2]] and be comfortable with row operations on a matrix.
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What elimination with pivoting is
 <!-- bite: c7728541-d129-4cfa-8a4f-e8992b5fd3ec -->
 
-[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]] explained why libraries factorise instead of inverting. How do you solve a 3 × 3 system yourself, without a matrix inverse? Clear the unknowns out one column at a time.
+[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems]] explained why libraries factorise instead of inverting. How do you solve a 3 × 3 system yourself, without a matrix inverse? Clear the unknowns out one column at a time.
 
 Write the system as the **augmented matrix** $[A \mid b]$. For each column $k$ in turn:
 
@@ -228,7 +228,8 @@ You can solve a 3 × 3 system by elimination with pivoting, and iterate a domina
 ## Related
 <!-- bite: de313d92-6de8-4826-b459-f8871c3a6329 -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]: LU, conditioning and sparse solvers
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems 1]]: LU, pivoting and Cholesky
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems 2]]: conditioning, sparse and iterative solvers
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: the truss Gauss–Seidel question and the pivoting question
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

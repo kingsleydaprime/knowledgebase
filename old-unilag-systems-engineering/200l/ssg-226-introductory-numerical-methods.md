@@ -33,21 +33,28 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Making Newton safe in several dimensions|Making Newton safe in several dimensions]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#When to stop|When to stop]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Worked example 4: a residual test fooled by scaling|Worked example 4: a residual test fooled by scaling]]
-2. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Solving systems of linear equations]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Why linear systems matter most|Why linear systems matter most]]
-3. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Iterative methods]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Iterative solvers|Iterative solvers]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Preconditioning|Preconditioning]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Choosing|Choosing]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Practical notes|Practical notes]]
-4. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Ill-conditioning]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Conditioning|Conditioning]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Sparse systems|Sparse systems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Direct sparse solvers|Direct sparse solvers]]
-5. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Methods of matrix inversion]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Never invert the matrix|Never invert the matrix]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#LU decomposition|LU decomposition]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Specialised factorisations|Specialised factorisations]]
+2. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Solving systems of linear equations]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#What solving a linear system is|What solving a linear system is]]
+3. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Iterative methods]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Iterative solvers|Iterative solvers]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Preconditioning|Preconditioning]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 5: counting CG steps|Worked example 5: counting CG steps]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Choosing a solver|Choosing a solver]]
+4. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Ill-conditioning]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#What the condition number is|What the condition number is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 1: a condition number by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#What makes a system ill-conditioned|What makes a system ill-conditioned]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 3: the normal equations break|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Sparse systems and direct sparse solvers|Sparse systems and direct sparse solvers]]
+5. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Methods of matrix inversion]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Never invert the matrix|Never invert the matrix]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#LU decomposition|LU decomposition]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 1: factoring a 3 × 3 matrix|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Pivoting|Pivoting]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 4: a tiny pivot in double precision|Worked example 4: a tiny pivot in double precision]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Cholesky: LU for symmetric positive definite matrices|Cholesky: LU for symmetric positive definite matrices]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 5: a Cholesky factor by hand|Worked example 5: a Cholesky factor by hand]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#QR and SVD|QR and SVD]]
 6. **[[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues|Finding eigenvalues numerically]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Why not the characteristic polynomial|Why not the characteristic polynomial]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues#Where eigenvalues matter|Where eigenvalues matter]]

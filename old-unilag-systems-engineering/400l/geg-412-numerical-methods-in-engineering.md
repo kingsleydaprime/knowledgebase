@@ -84,18 +84,25 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Newton–Raphson for two equations|Newton–Raphson for two equations]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Worked example 5: two curves|Worked example 5: two curves]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Your turn: a curve and a circle|Your turn: a curve and a circle]]
-6. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear systems]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Why linear systems matter most|Why linear systems matter most]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Never invert the matrix|Never invert the matrix]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#LU decomposition|LU decomposition]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Specialised factorisations|Specialised factorisations]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Conditioning|Conditioning]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Sparse systems|Sparse systems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Direct sparse solvers|Direct sparse solvers]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Iterative solvers|Iterative solvers]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Preconditioning|Preconditioning]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Choosing|Choosing]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems#Practical notes|Practical notes]]
+6. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear systems]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#What solving a linear system is|What solving a linear system is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Never invert the matrix|Never invert the matrix]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#LU decomposition|LU decomposition]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 1: factoring a 3 × 3 matrix|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Pivoting|Pivoting]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 4: a tiny pivot in double precision|Worked example 4: a tiny pivot in double precision]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Cholesky: LU for symmetric positive definite matrices|Cholesky: LU for symmetric positive definite matrices]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 5: a Cholesky factor by hand|Worked example 5: a Cholesky factor by hand]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#QR and SVD|QR and SVD]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#What the condition number is|What the condition number is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 1: a condition number by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#What makes a system ill-conditioned|What makes a system ill-conditioned]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 3: the normal equations break|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Sparse systems and direct sparse solvers|Sparse systems and direct sparse solvers]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Iterative solvers|Iterative solvers]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Preconditioning|Preconditioning]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 5: counting CG steps|Worked example 5: counting CG steps]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Choosing a solver|Choosing a solver]]
 7. **[[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|Gaussian elimination with partial pivoting]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers#What elimination with pivoting is|What elimination with pivoting is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers#Worked example 1: a 3 × 3 system with pivoting|Worked example 1: a 3 × 3 system with pivoting]]

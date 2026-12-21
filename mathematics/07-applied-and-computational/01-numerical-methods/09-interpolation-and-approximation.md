@@ -86,7 +86,7 @@ Degree 10 through 11 points. Equally spaced: worst error $1.92$, and $0.43$, $1.
 
 **Why cubic specifically:** it's the lowest degree giving $C^2$ continuity, and **$C^2$ is what the eye perceives as smooth** — a curvature discontinuity is visible. It's also the minimum-curvature interpolant, which is where the name comes from (a draughtsman's flexible spline).
 
-**Solving for a cubic spline is a tridiagonal system** — $O(n)$, trivially fast. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]
+**Solving for a cubic spline is a tridiagonal system** — $O(n)$, trivially fast. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems]]
 
 **Variants worth knowing:**
 
@@ -105,7 +105,7 @@ Degree 10 through 11 points. Equally spaced: worst error $1.92$, and $0.43$, $1.
 
 $$\min_\beta \|A\beta - y\|^2$$
 
-**Solve with QR or SVD.** → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]]
+**Solve with QR or SVD.** → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems]]
 
 > **Never form the normal equations $A^TA\beta = A^Ty$.** It squares the condition number and halves your accuracy. **This is the single most common numerical error in statistics and ML code**, and the fix is one function call — `numpy.linalg.lstsq`, not `inv(A.T@A)@A.T@y`.
 
@@ -174,7 +174,7 @@ Each orange square's side is a residual; least squares makes the total area smal
 ## Related
 <!-- bite: f39ddd29-2de4-4564-a378-a881afe11a77 -->
 - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|Numerical Integration]] — built on interpolation
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]] — least squares solved properly
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems]] — least squares solved properly
 - [[machine-learning/06-classical-ml/index|Classical ML]] — regression as statistical fitting
 - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand|Lagrange Interpolation by Hand]] and [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation|Newton's Divided-Difference Interpolation]] — the formulas worked by hand
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]

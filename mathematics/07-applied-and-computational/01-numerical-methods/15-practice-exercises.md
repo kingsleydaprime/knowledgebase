@@ -23,7 +23,7 @@ Solve $x^2 + 10^8 x + 1 = 0$ with the textbook formula. Compare the small root a
 
 **3. Lose digits to conditioning.**
 Build the $n \times n$ Hilbert matrix $H_{ij} = 1/(i+j+1)$. Set $x = (1,1,\dots,1)$, compute $b = Hx$, then solve $Hx' = b$ and measure $\|x' - x\|_\infty$, for $n = 5, 8, 10, 12$.
-**Done when:** you can state roughly how many correct digits survive at each $n$, and relate that number to $\log_{10}\kappa(H)$ → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|note 04]].
+**Done when:** you can state roughly how many correct digits survive at each $n$, and relate that number to $\log_{10}\kappa(H)$ → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems 2]].
 
 **4. Make addition non-associative.**
 Sum $10^7$ copies of `0.1` left-to-right, then in reverse, then sorted ascending, then with Kahan summation. Compare all four against the exact answer.
@@ -44,7 +44,7 @@ Make Newton fail: (a) start where $f'(x_0) \approx 0$, (b) find a cycle, (c) use
 
 **7. Pivot, or don't.**
 Implement Gaussian elimination **without** pivoting. Solve a system whose first pivot is tiny but nonzero (e.g. $10^{-20}x + y = 1$, $x + y = 2$). Then add partial pivoting.
-**Done when:** the unpivoted version returns a badly wrong answer on a *well-conditioned* system, which is the point — **this is an algorithm failure, not a conditioning failure** → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|note 04]].
+**Done when:** the unpivoted version returns a badly wrong answer on a *well-conditioned* system, which is the point — **this is an algorithm failure, not a conditioning failure** → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems 1]].
 
 ---
 

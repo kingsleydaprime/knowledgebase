@@ -32,7 +32,7 @@ This lesson is about how computers find eigenvalues, the special stretch factors
 | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index\|PCA]] | eigenvectors of the covariance matrix |
 | [[mathematics/02-discrete-math/07-graph-theory\|Graphs]] | PageRank is a dominant eigenvector; spectral clustering |
 | Quantum mechanics | energy levels |
-| [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems\|Iterative solvers]] | convergence rates depend on the spectrum |
+| [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2\|Iterative solvers]] | convergence rates depend on the spectrum |
 
 ## The power method
 <!-- bite: 670aebbb-8c7a-451a-9b26-d5a0f66fe6eb -->
@@ -190,7 +190,7 @@ $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$: $A^TA$ has eigenvalues $45$,
 
 ## Related
 <!-- bite: c98acd74-7cd5-4306-bb58-48cb3f72384b -->
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]] — used inside shift-and-invert
+- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems]] — used inside shift-and-invert
 - [[control-theory/55-state-space-1|State Space]] — where eigenvalues are the poles
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — the theory
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]

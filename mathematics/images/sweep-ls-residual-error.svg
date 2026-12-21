@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" role="img">
+<title>The system x₁ + x₂ = 2 and x₁ + 1.0001x₂ = 2.0001 is two lines that are almost the same line. They cross at the true answer (1, 1). The wrong guess (2, 0) sits on the first line and misses the second by only 0.0001, so its residual is (0, −0.0001), tiny, while its error is 100%. The condition number is about 40,000, so a small residual promises nothing</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="260.0" x2="570.0" y2="260.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="260.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="141.4" y1="260.0" x2="141.4" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="141.4" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="284.3" y1="260.0" x2="284.3" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="284.3" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="427.1" y1="260.0" x2="427.1" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="427.1" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="570.0" y1="260.0" x2="570.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="570.0" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="65.0" y1="260.0" x2="70.0" y2="260.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="264.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="65.0" y1="202.9" x2="70.0" y2="202.9" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="206.9" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="65.0" y1="145.7" x2="70.0" y2="145.7" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="149.7" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="65.0" y1="88.6" x2="70.0" y2="88.6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="92.6" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="320.0" y="296.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x₁</text>
+<text x="60.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">x₂</text>
+<path d="M 70.0 60.0 L 80.0 64.0 L 90.0 68.0 L 100.0 72.0 L 110.0 76.0 L 120.0 80.0 L 130.0 84.0 L 140.0 88.0 L 150.0 92.0 L 160.0 96.0 L 170.0 100.0 L 180.0 104.0 L 190.0 108.0 L 200.0 112.0 L 210.0 116.0 L 220.0 120.0 L 230.0 124.0 L 240.0 128.0 L 250.0 132.0 L 260.0 136.0 L 270.0 140.0 L 280.0 144.0 L 290.0 148.0 L 300.0 152.0 L 310.0 156.0 L 320.0 160.0 L 330.0 164.0 L 340.0 168.0 L 350.0 172.0 L 360.0 176.0 L 370.0 180.0 L 380.0 184.0 L 390.0 188.0 L 400.0 192.0 L 410.0 196.0 L 420.0 200.0 L 430.0 204.0 L 440.0 208.0 L 450.0 212.0 L 460.0 216.0 L 470.0 220.0 L 480.0 224.0 L 490.0 228.0 L 500.0 232.0 L 510.0 236.0 L 520.0 240.0 L 530.0 244.0 L 540.0 248.0 L 550.0 252.0 L 560.0 256.0 L 570.0 260.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 70.0 60.0 L 80.0 64.0 L 90.0 68.0 L 100.0 72.0 L 110.0 76.0 L 120.0 80.0 L 130.0 84.0 L 140.0 88.0 L 150.0 92.0 L 160.0 96.0 L 170.0 100.0 L 180.0 104.0 L 190.0 108.0 L 200.0 112.0 L 210.0 116.0 L 220.0 120.0 L 230.0 124.0 L 240.0 128.0 L 250.0 132.0 L 260.0 136.0 L 270.0 140.0 L 280.0 144.0 L 290.0 148.0 L 300.0 152.0 L 310.0 156.0 L 320.0 160.0 L 330.0 164.0 L 340.0 168.0 L 350.0 172.0 L 360.0 176.0 L 370.0 180.0 L 380.0 184.0 L 390.0 188.0 L 400.0 192.0 L 410.0 196.0 L 420.0 200.0 L 430.0 204.0 L 440.0 208.0 L 450.0 212.0 L 460.0 216.0 L 470.0 220.0 L 480.0 224.0 L 490.0 228.0 L 500.0 232.0 L 510.0 236.0 L 520.0 240.0 L 530.0 244.0 L 540.0 248.0 L 550.0 252.0 L 560.0 256.0 L 570.0 260.0" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+<circle cx="284.3" cy="145.7" r="6" fill="#059669" stroke="none"/>
+<circle cx="427.1" cy="202.9" r="6" fill="#dc2626" stroke="none"/>
+<text x="294.3" y="135.7" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">true answer (1, 1)</text>
+<text x="437.1" y="176.9" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">guess (2, 0)</text>
+<text x="437.1" y="192.9" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">residual (0, −0.0001), error 100%</text>
+<text x="84.3" y="228.6" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">blue: x₁ + x₂ = 2</text>
+<text x="84.3" y="245.7" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">orange: x₁ + 1.0001x₂ = 2.0001</text>
+<text x="320.0" y="24.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Two almost-identical lines: κ ≈ 40,000</text>
+<text x="320.0" y="312.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the lines differ by at most 0.0002 here, too little to see</text>
+</svg>
