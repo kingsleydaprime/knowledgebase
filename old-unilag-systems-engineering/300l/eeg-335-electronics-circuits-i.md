@@ -75,7 +75,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/21-analogue-signal-processing#Conditioning: amplify, filter, average|Conditioning: amplify, filter, average]]
    - [[mechatronics/21-analogue-signal-processing#The workhorse: the op-amp|The workhorse: the op-amp]]
    - [[mechatronics/21-analogue-signal-processing#The op-amp idea: feedback makes it honest|The op-amp idea: feedback makes it honest]]
-   - [[mechatronics/21-analogue-signal-processing#Worked example 1: non-inverting gain|Worked examples]] (5): start at the first and work through all 5
+   - [[mechatronics/21-analogue-signal-processing#Worked example 1: non-inverting gain|Worked examples]] (5)
    - [[mechatronics/21-analogue-signal-processing#Runnable check|Runnable check]]
 
 ## About this page

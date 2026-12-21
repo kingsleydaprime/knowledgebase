@@ -26,14 +26,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/06-work-breakdown-structure#Core rules for a sound work breakdown structure|Core rules for a sound work breakdown structure]]
    - [[planning-and-scheduling/06-work-breakdown-structure#How to build a WBS, step by step|How to build a WBS, step by step]]
    - [[planning-and-scheduling/06-work-breakdown-structure#Why estimating at the bottom works|Why estimating at the bottom works]]
-   - [[planning-and-scheduling/06-work-breakdown-structure#Worked example 1: counting the fence tree level by level|Worked examples]] (4): start at the first and work through all 4
+   - [[planning-and-scheduling/06-work-breakdown-structure#Worked example 1: counting the fence tree level by level|Worked examples]] (4)
 2. **[[planning-and-scheduling/08-network-diagrams-1|Network planning: AOA and AON]]**
    - [[planning-and-scheduling/08-network-diagrams-1#What a network diagram is|What a network diagram is]]
    - [[planning-and-scheduling/08-network-diagrams-1#The fence's activities and what they wait for|The fence's activities and what they wait for]]
    - [[planning-and-scheduling/08-network-diagrams-1#Drawing it as activity on node|Drawing it as activity on node]]
    - [[planning-and-scheduling/08-network-diagrams-1#The full box on an activity-on-node diagram|The full box on an activity-on-node diagram]]
    - [[planning-and-scheduling/08-network-diagrams-1#The fence drawn in full boxes|The fence drawn in full boxes]]
-   - [[planning-and-scheduling/08-network-diagrams-1#Worked example 1: the fence paths in boxes (AON)|Worked examples]] (4): start at the first and work through all 4
+   - [[planning-and-scheduling/08-network-diagrams-1#Worked example 1: the fence paths in boxes (AON)|Worked examples]] (4)
    - [[planning-and-scheduling/08-network-diagrams-1#Lesson exercise: draw seven activities in boxes|Lesson exercise: draw seven activities in boxes]]
 3. **[[planning-and-scheduling/12-precedence-relationships-1|The precedence diagramming method]]**
    - [[planning-and-scheduling/12-precedence-relationships-1#What a precedence relationship is|What a precedence relationship is]]
@@ -41,7 +41,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/12-precedence-relationships-1#The rule for each relationship|The rule for each relationship]]
    - [[planning-and-scheduling/12-precedence-relationships-1#Lead and lag|Lead and lag]]
    - [[planning-and-scheduling/12-precedence-relationships-1#Why bother with them?|Why bother with them?]]
-   - [[planning-and-scheduling/12-precedence-relationships-1#Worked example 1: concrete curing, FS with a lag|Worked examples]] (6): start at the first and work through all 6
+   - [[planning-and-scheduling/12-precedence-relationships-1#Worked example 1: concrete curing, FS with a lag|Worked examples]] (6)
 4. **[[planning-and-scheduling/14-critical-path-method-1|The critical path method]]**
    - [[planning-and-scheduling/14-critical-path-method-1#What the critical path method is|What the critical path method is]]
    - [[planning-and-scheduling/14-critical-path-method-1#The two earliest times|The two earliest times]]
@@ -50,7 +50,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/14-critical-path-method-1#The fence: the merge at F|The fence: the merge at F]]
    - [[planning-and-scheduling/14-critical-path-method-1#Worked example 1 continued: the full forward table|Worked example 1 continued: the full forward table]]
    - [[planning-and-scheduling/14-critical-path-method-1#The forward pass on the diagram|The forward pass on the diagram]]
-   - [[planning-and-scheduling/14-critical-path-method-1#Worked example 2: a fresh five-activity project|Worked examples]] (3): start at the first and work through all 3
+   - [[planning-and-scheduling/14-critical-path-method-1#Worked example 2: a fresh five-activity project|Worked examples]] (3)
    - [[planning-and-scheduling/14-critical-path-method-1#Lesson exercise: an eight-activity project|Lesson exercise: an eight-activity project]]
 5. **[[planning-and-scheduling/19-pert-1|PERT]]**
    - [[planning-and-scheduling/19-pert-1#What PERT is|What PERT is]]
@@ -59,14 +59,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/19-pert-1#The expected time|The expected time]]
    - [[planning-and-scheduling/19-pert-1#The spread: standard deviation and variance|The spread: standard deviation and variance]]
    - [[planning-and-scheduling/19-pert-1#Reading the columns: a warning|Reading the columns: a warning]]
-   - [[planning-and-scheduling/19-pert-1#Worked example 1: erecting the fence, formula first|Worked examples]] (5): start at the first and work through all 5
+   - [[planning-and-scheduling/19-pert-1#Worked example 1: erecting the fence, formula first|Worked examples]] (5)
 6. **[[planning-and-scheduling/24-crashing-1|Time-cost trade-off and crashing]]**
    - [[planning-and-scheduling/24-crashing-1#What crashing is|What crashing is]]
    - [[planning-and-scheduling/24-crashing-1#The cost slope|The cost slope]]
    - [[planning-and-scheduling/24-crashing-1#Why total cost is U-shaped|Why total cost is U-shaped]]
    - [[planning-and-scheduling/24-crashing-1#The time-cost curve|The time-cost curve]]
    - [[planning-and-scheduling/24-crashing-1#The rule that follows|The rule that follows]]
-   - [[planning-and-scheduling/24-crashing-1#Worked example 1: the digging slope, formula first|Worked examples]] (3): start at the first and work through all 3
+   - [[planning-and-scheduling/24-crashing-1#Worked example 1: the digging slope, formula first|Worked examples]] (3)
 7. **[[planning-and-scheduling/27-resources-1|Resource-constrained scheduling and allocation]]**
    - [[planning-and-scheduling/27-resources-1#What changes when resources come in|What changes when resources come in]]
    - [[planning-and-scheduling/27-resources-1#Four short notes|Four short notes]]
@@ -74,7 +74,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/27-resources-1#The fence's resource loading|The fence's resource loading]]
    - [[planning-and-scheduling/27-resources-1#The loading histogram|The loading histogram]]
    - [[planning-and-scheduling/27-resources-1#Resource loading on one page|Resource loading on one page]]
-   - [[planning-and-scheduling/27-resources-1#Worked example 2: the 2024/25 workload table|Worked examples]] (4): start at the first and work through all 4
+   - [[planning-and-scheduling/27-resources-1#Worked example 2: the 2024/25 workload table|Worked examples]] (4)
 8. **[[planning-and-scheduling/29-smoothing-and-levelling|Resource levelling]]**
    - [[planning-and-scheduling/29-smoothing-and-levelling#What smoothing and levelling are|What smoothing and levelling are]]
    - [[planning-and-scheduling/29-smoothing-and-levelling#Smoothing or levelling: which word means what|Smoothing or levelling: which word means what]]
@@ -84,7 +84,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/29-smoothing-and-levelling#Worked example 2: the botanical garden backhoes|Worked example 2: the botanical garden backhoes]]
    - [[planning-and-scheduling/29-smoothing-and-levelling#The botanical garden|The botanical garden]]
    - [[planning-and-scheduling/29-smoothing-and-levelling#Levelling when there isn't enough|Levelling when there isn't enough]]
-   - [[planning-and-scheduling/29-smoothing-and-levelling#Worked example 3: levelling when float runs out|Worked examples]] (2): start at the first and work through all 2
+   - [[planning-and-scheduling/29-smoothing-and-levelling#Worked example 3: levelling when float runs out|Worked examples]] (2)
    - [[planning-and-scheduling/29-smoothing-and-levelling#Sharing resources across projects|Sharing resources across projects]]
 9. **[[planning-and-scheduling/44-critical-resource-diagramming|Critical resource diagramming]]**
 10. **[[planning-and-scheduling/35-bar-charts-line-of-balance-and-time-location-charts|Bar charts and line balancing]]**
@@ -105,11 +105,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/39-earned-value#The two variances|The two variances]]
    - [[planning-and-scheduling/39-earned-value#The two indices|The two indices]]
    - [[planning-and-scheduling/39-earned-value#Reading all four together|Reading all four together]]
-   - [[planning-and-scheduling/39-earned-value#Worked example 2: ahead of schedule, over budget|Worked examples]] (2): start at the first and work through all 2
+   - [[planning-and-scheduling/39-earned-value#Worked example 2: ahead of schedule, over budget|Worked examples]] (2)
 12. **[[planning-and-scheduling/37-ms-project|Computer applications]]**
    - [[planning-and-scheduling/37-ms-project#What MS Project is|What MS Project is]]
    - [[planning-and-scheduling/37-ms-project#Step 1 and 2: enter tasks, then link them|Step 1 and 2: enter tasks, then link them]]
-   - [[planning-and-scheduling/37-ms-project#Worked example 1: the fence entered and scheduled|Worked examples]] (5): start at the first and work through all 5
+   - [[planning-and-scheduling/37-ms-project#Worked example 1: the fence entered and scheduled|Worked examples]] (5)
 
 ## About this page
 

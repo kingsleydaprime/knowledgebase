@@ -105,7 +105,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/01-the-matlab-environment#Step 3: Command Window now, saved file later|Step 3: Command Window now, saved file later]]
    - [[languages/11-matlab/01-the-matlab-environment#Step 4: the semicolon, and the automatic ans|Step 4: the semicolon, and the automatic ans]]
    - [[languages/11-matlab/01-the-matlab-environment#Step 5: ask for help from inside the room|Step 5: ask for help from inside the room]]
-   - [[languages/11-matlab/01-the-matlab-environment#Worked example 1: the tour trace|Worked examples]] (3): start at the first and work through all 3
+   - [[languages/11-matlab/01-the-matlab-environment#Worked example 1: the tour trace|Worked examples]] (3)
    - [[languages/11-matlab/01-the-matlab-environment#The MATLAB in this lesson|The MATLAB in this lesson]]
 12. **[[hardware/08-iot-architecture|ICT fundamentals and the Internet of Things]]**
    - [[hardware/08-iot-architecture#The Three Layers|The Three Layers]]

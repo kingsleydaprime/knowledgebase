@@ -76,7 +76,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/12-r/01-introduction-to-r#Step 4: recycling — the short vector repeats, and warns when it must|Step 4: recycling — the short vector repeats, and warns when it must]]
    - [[languages/12-r/01-introduction-to-r#Step 5: data frames — columns by name, rows by position|Step 5: data frames — columns by name, rows by position]]
    - [[languages/12-r/01-introduction-to-r#Step 6: scripts — the same lines, saved|Step 6: scripts — the same lines, saved]]
-   - [[languages/12-r/01-introduction-to-r#Worked example 1: recycling, paired step by step|Worked examples]] (4): start at the first and work through all 4
+   - [[languages/12-r/01-introduction-to-r#Worked example 1: recycling, paired step by step|Worked examples]] (4)
    - [[languages/12-r/01-introduction-to-r#The R in this lesson|The R in this lesson]]
 9. **[[languages/12-r/01a-control-structures-functions-and-the-apply-family|R control structures, functions and the apply family]]**
 10. **[[languages/12-r/04-modelling-real-data|Statistical modelling and inference in R]]**
@@ -88,7 +88,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/12-r/04-modelling-real-data#Step 4: residuals — the fit's own report card|Step 4: residuals — the fit's own report card]]
    - [[languages/12-r/04-modelling-real-data#Step 5: the `lm()` spellings — fragments over the same arithmetic|Step 5: the `lm()` spellings — fragments over the same arithmetic]]
    - [[languages/12-r/04-modelling-real-data#Step 5: reading a fitted line out loud|Step 5: reading a fitted line out loud]]
-   - [[languages/12-r/04-modelling-real-data#Worked example 1: five points by hand, the whole method|Worked examples]] (5): start at the first and work through all 5
+   - [[languages/12-r/04-modelling-real-data#Worked example 1: five points by hand, the whole method|Worked examples]] (5)
    - [[languages/12-r/04-modelling-real-data#The R in this lesson|The R in this lesson]]
 
 ## About this page

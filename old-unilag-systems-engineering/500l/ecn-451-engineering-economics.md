@@ -23,7 +23,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/01-introduction-to-engineering-economics#Engineering economics vs traditional economics|Engineering economics vs traditional economics]]
    - [[engineering-economics/01-introduction-to-engineering-economics#Role of engineers in decision making|Role of engineers in decision making]]
    - [[engineering-economics/01-introduction-to-engineering-economics#Steps in engineering economic decision making|Steps in engineering economic decision making]]
-   - [[engineering-economics/01-introduction-to-engineering-economics#Worked example 1: the seven steps on a generator choice|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/01-introduction-to-engineering-economics#Worked example 1: the seven steps on a generator choice|Worked examples]] (2)
    - [[engineering-economics/01-introduction-to-engineering-economics#Applications|Applications]]
 2. **[[engineering-economics/04-time-value-of-money-1|Simple and compound interest and the time value of money]]**
    - [[engineering-economics/04-time-value-of-money-1#What the time value of money is|What the time value of money is]]
@@ -32,7 +32,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/04-time-value-of-money-1#The cash flow diagram|The cash flow diagram]]
    - [[engineering-economics/04-time-value-of-money-1#Example: a two-year loan|Example: a two-year loan]]
    - [[engineering-economics/04-time-value-of-money-1#Drawing the loan|Drawing the loan]]
-   - [[engineering-economics/04-time-value-of-money-1#Worked example 2: a fresh loan, same rule|Worked examples]] (4): start at the first and work through all 4
+   - [[engineering-economics/04-time-value-of-money-1#Worked example 2: a fresh loan, same rule|Worked examples]] (4)
 3. **[[engineering-economics/19-cost-estimation-1|Cost estimation: time series, subjective and cost engineering techniques]]**
    - [[engineering-economics/19-cost-estimation-1#What cost estimation is|What cost estimation is]]
    - [[engineering-economics/19-cost-estimation-1#What it is used for, and what goes wrong|What it is used for, and what goes wrong]]
@@ -40,29 +40,29 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/19-cost-estimation-1#A1. Expert judgement|A1. Expert judgement]]
    - [[engineering-economics/19-cost-estimation-1#Worked example 1: expert judgement as a range, not a number|Worked example 1: expert judgement as a range, not a number]]
    - [[engineering-economics/19-cost-estimation-1#A2. Analogy (comparative) estimation|A2. Analogy (comparative) estimation]]
-   - [[engineering-economics/19-cost-estimation-1#Worked example 2: analogy scaling, fresh figures|Worked examples]] (3): start at the first and work through all 3
+   - [[engineering-economics/19-cost-estimation-1#Worked example 2: analogy scaling, fresh figures|Worked examples]] (3)
 4. **[[engineering-economics/06-interest-factors-1|Cash-flow analysis: the interest factors]]**
    - [[engineering-economics/06-interest-factors-1#What interest factors are|What interest factors are]]
    - [[engineering-economics/06-interest-factors-1#The six main factors|The six main factors]]
    - [[engineering-economics/06-interest-factors-1#The three pairs|The three pairs]]
-   - [[engineering-economics/06-interest-factors-1#Worked example 1: P/F, one future sum brought back today|Worked examples]] (8): start at the first and work through all 8
+   - [[engineering-economics/06-interest-factors-1#Worked example 1: P/F, one future sum brought back today|Worked examples]] (8)
    - [[engineering-economics/06-interest-factors-1#When to use each one|When to use each one]]
 5. **[[engineering-economics/07-interest-factors-2|Arithmetic and geometric gradient series]]**
    - [[engineering-economics/07-interest-factors-2#What a gradient series is|What a gradient series is]]
    - [[engineering-economics/07-interest-factors-2#The gradient factors|The gradient factors]]
-   - [[engineering-economics/07-interest-factors-2#Worked example 1: spotting the base and the gradient|Worked examples]] (9): start at the first and work through all 9
+   - [[engineering-economics/07-interest-factors-2#Worked example 1: spotting the base and the gradient|Worked examples]] (9)
    - [[engineering-economics/07-interest-factors-2#Using the factors|Using the factors]]
    - [[engineering-economics/07-interest-factors-2#Payments at the start or end of a period|Payments at the start or end of a period]]
 6. **[[engineering-economics/08-nominal-and-effective-interest|Capitalised cost and nominal and effective interest]]**
    - [[engineering-economics/08-nominal-and-effective-interest#What nominal and effective interest are|What nominal and effective interest are]]
    - [[engineering-economics/08-nominal-and-effective-interest#The effective rate formula|The effective rate formula]]
-   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 1: nominal to effective, compounded monthly|Worked examples]] (5): start at the first and work through all 5
+   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 1: nominal to effective, compounded monthly|Worked examples]] (5)
    - [[engineering-economics/08-nominal-and-effective-interest#Continuous compounding|Continuous compounding]]
    - [[engineering-economics/08-nominal-and-effective-interest#Worked example 4: growing a sum continuously|Worked example 4: growing a sum continuously]]
    - [[engineering-economics/08-nominal-and-effective-interest#Capitalized cost: a project with no end|Capitalized cost: a project with no end]]
    - [[engineering-economics/08-nominal-and-effective-interest#Worked example 5: a fund that pays a yearly bill forever|Worked example 5: a fund that pays a yearly bill forever]]
    - [[engineering-economics/08-nominal-and-effective-interest#Capitalized cost with replacement|Capitalized cost with replacement]]
-   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 6: capitalized cost when the machine is replaced forever|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 6: capitalized cost when the machine is replaced forever|Worked examples]] (2)
 7. **[[engineering-economics/11-comparing-alternatives-1|Comparing alternatives: present worth]]**
    - [[engineering-economics/11-comparing-alternatives-1#What comparing alternatives is|What comparing alternatives is]]
    - [[engineering-economics/11-comparing-alternatives-1#Types of alternatives|Types of alternatives]]
@@ -70,42 +70,42 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/11-comparing-alternatives-1#MARR (minimum attractive rate of return)|MARR (minimum attractive rate of return)]]
    - [[engineering-economics/11-comparing-alternatives-1#The present worth (PW) method|The present worth (PW) method]]
    - [[engineering-economics/11-comparing-alternatives-1#The PW decision rules|The PW decision rules]]
-   - [[engineering-economics/11-comparing-alternatives-1#Worked example 1: one project, accept or reject|Worked examples]] (8): start at the first and work through all 8
+   - [[engineering-economics/11-comparing-alternatives-1#Worked example 1: one project, accept or reject|Worked examples]] (8)
 8. **[[engineering-economics/12-comparing-alternatives-2|Comparing alternatives: annual worth]]**
    - [[engineering-economics/12-comparing-alternatives-2#What annual worth is|What annual worth is]]
    - [[engineering-economics/12-comparing-alternatives-2#The annual worth formula|The annual worth formula]]
-   - [[engineering-economics/12-comparing-alternatives-2#Worked example 1: Machine A or Machine B again, by annual worth|Worked examples]] (10): start at the first and work through all 10
+   - [[engineering-economics/12-comparing-alternatives-2#Worked example 1: Machine A or Machine B again, by annual worth|Worked examples]] (10)
    - [[engineering-economics/12-comparing-alternatives-2#Future worth (FW)|Future worth (FW)]]
    - [[engineering-economics/12-comparing-alternatives-2#Worked example 6: future worth of Machine B|Worked example 6: future worth of Machine B]]
 9. **[[engineering-economics/13-comparing-alternatives-3|Comparing alternatives: internal and external rate of return]]**
    - [[engineering-economics/13-comparing-alternatives-3#What the rate of return is|What the rate of return is]]
    - [[engineering-economics/13-comparing-alternatives-3#Why PW = 0 gives the project's own rate|Why PW = 0 gives the project's own rate]]
-   - [[engineering-economics/13-comparing-alternatives-3#Worked example 1: finding IRR by trial and error|Worked examples]] (5): start at the first and work through all 5
+   - [[engineering-economics/13-comparing-alternatives-3#Worked example 1: finding IRR by trial and error|Worked examples]] (5)
    - [[engineering-economics/13-comparing-alternatives-3#Caution 1: IRR can rank projects wrongly|Caution 1: IRR can rank projects wrongly]]
-   - [[engineering-economics/13-comparing-alternatives-3#Worked example 4: incremental IRR|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/13-comparing-alternatives-3#Worked example 4: incremental IRR|Worked examples]] (2)
    - [[engineering-economics/13-comparing-alternatives-3#Caution 2: more than one sign change|Caution 2: more than one sign change]]
 10. **[[engineering-economics/14-comparing-alternatives-4|Comparing alternatives: benefit/cost ratio]]**
    - [[engineering-economics/14-comparing-alternatives-4#What the benefit-cost ratio is|What the benefit-cost ratio is]]
-   - [[engineering-economics/14-comparing-alternatives-4#Worked example 1: the road project's ratio|Worked examples]] (4): start at the first and work through all 4
+   - [[engineering-economics/14-comparing-alternatives-4#Worked example 1: the road project's ratio|Worked examples]] (4)
    - [[engineering-economics/14-comparing-alternatives-4#Payback period|Payback period]]
-   - [[engineering-economics/14-comparing-alternatives-4#Worked example 4: payback, simple and discounted, on uneven inflows|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/14-comparing-alternatives-4#Worked example 4: payback, simple and discounted, on uneven inflows|Worked examples]] (2)
    - [[engineering-economics/14-comparing-alternatives-4#More profitability measures|More profitability measures]]
-   - [[engineering-economics/14-comparing-alternatives-4#Worked example 5: ROI and payout time|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/14-comparing-alternatives-4#Worked example 5: ROI and payout time|Worked examples]] (2)
    - [[engineering-economics/14-comparing-alternatives-4#Quick guide: which method?|Quick guide: which method?]]
 11. **[[engineering-economics/39-replacement-and-retention-analysis|Replacement and retention analysis: economic service life]]**
 12. **[[engineering-economics/15-depreciation-1|Depreciation and depletion]]**
    - [[engineering-economics/15-depreciation-1#What depreciation is|What depreciation is]]
    - [[engineering-economics/15-depreciation-1#Why spread the cost?|Why spread the cost?]]
-   - [[engineering-economics/15-depreciation-1#Worked example 1: the bus, all at once against spread|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/15-depreciation-1#Worked example 1: the bus, all at once against spread|Worked examples]] (2)
    - [[engineering-economics/15-depreciation-1#Causes of depreciation|Causes of depreciation]]
    - [[engineering-economics/15-depreciation-1#Worked example 2: depreciable amount and book value|Worked example 2: depreciable amount and book value]]
    - [[engineering-economics/15-depreciation-1#Why we depreciate|Why we depreciate]]
    - [[engineering-economics/15-depreciation-1#Replacement analysis: defender and challenger|Replacement analysis: defender and challenger]]
-   - [[engineering-economics/15-depreciation-1#Worked example 3: defender against challenger, in future money only|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/15-depreciation-1#Worked example 3: defender against challenger, in future money only|Worked examples]] (2)
 13. **[[engineering-economics/09-inflation-1|Inflation]]**
    - [[engineering-economics/09-inflation-1#What inflation is|What inflation is]]
    - [[engineering-economics/09-inflation-1#Measuring inflation|Measuring inflation]]
-   - [[engineering-economics/09-inflation-1#Worked example 1: the inflation rate from an index — and falling prices|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/09-inflation-1#Worked example 1: the inflation rate from an index — and falling prices|Worked examples]] (2)
    - [[engineering-economics/09-inflation-1#Types of inflation|Types of inflation]]
    - [[engineering-economics/09-inflation-1#Nominal and real values|Nominal and real values]]
    - [[engineering-economics/09-inflation-1#Worked example 2: stripping inflation out of a wage|Worked example 2: stripping inflation out of a wage]]
@@ -114,25 +114,25 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/09-inflation-1#The quick approximation|The quick approximation]]
    - [[engineering-economics/09-inflation-1#Worked example 4: building the nominal rate from real plus inflation|Worked example 4: building the nominal rate from real plus inflation]]
    - [[engineering-economics/09-inflation-1#Going the other way: the combined rate|Going the other way: the combined rate]]
-   - [[engineering-economics/09-inflation-1#Worked example 5: discounting with the combined rate|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/09-inflation-1#Worked example 5: discounting with the combined rate|Worked examples]] (2)
 14. **[[engineering-economics/40-after-tax-economic-analysis|After-tax economic analysis]]**
 15. **[[engineering-economics/22-risk-and-uncertainty-1|Decisions under risk and uncertainty]]**
    - [[engineering-economics/22-risk-and-uncertainty-1#What risk and uncertainty are|What risk and uncertainty are]]
    - [[engineering-economics/22-risk-and-uncertainty-1#Risk vs uncertainty|Risk vs uncertainty]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 1: classifying two futures, traced|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 1: classifying two futures, traced|Worked examples]] (2)
    - [[engineering-economics/22-risk-and-uncertainty-1#Certainty, risk and uncertainty|Certainty, risk and uncertainty]]
    - [[engineering-economics/22-risk-and-uncertainty-1#The five categories of risk: what they are|The five categories of risk: what they are]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#The five categories: engineering examples|The five categories worked examples]] (3): start at the first and work through all 3
+   - [[engineering-economics/22-risk-and-uncertainty-1#The five categories: engineering examples|The five categories worked examples]] (3)
    - [[engineering-economics/22-risk-and-uncertainty-1#How each category affects economic decisions|How each category affects economic decisions]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: a market-risk shock priced into present worth|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: a market-risk shock priced into present worth|Worked examples]] (2)
 16. **[[engineering-economics/25-sensitivity-analysis|Sensitivity analysis]]**
    - [[engineering-economics/25-sensitivity-analysis#What sensitivity analysis is|What sensitivity analysis is]]
    - [[engineering-economics/25-sensitivity-analysis#How to do it|How to do it]]
-   - [[engineering-economics/25-sensitivity-analysis#Worked example 1: varying the annual benefit|Worked examples]] (3): start at the first and work through all 3
+   - [[engineering-economics/25-sensitivity-analysis#Worked example 1: varying the annual benefit|Worked examples]] (3)
    - [[engineering-economics/25-sensitivity-analysis#The spider diagram|The spider diagram]]
    - [[engineering-economics/25-sensitivity-analysis#Reading the spider diagram|Reading the spider diagram]]
    - [[engineering-economics/25-sensitivity-analysis#Scenario analysis|Scenario analysis]]
-   - [[engineering-economics/25-sensitivity-analysis#Worked example 4: the worst case, all at once|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/25-sensitivity-analysis#Worked example 4: the worst case, all at once|Worked examples]] (2)
    - [[engineering-economics/25-sensitivity-analysis#Advantages and limits|Advantages and limits]]
 17. **[[engineering-economics/41-software-for-engineering-economics|Software for engineering economic analysis]]**
 

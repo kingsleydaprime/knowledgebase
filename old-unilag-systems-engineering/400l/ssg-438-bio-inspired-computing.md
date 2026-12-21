@@ -49,9 +49,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
 7. **[[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand|Genetic algorithms by hand]]**
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#The parameters you fix first|The parameters you fix first]]
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Decoding a binary string onto a range|Decoding a binary string onto a range]]
-   - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Worked example 1: decoding one variable|Worked examples]] (2): start at the first and work through all 2
+   - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Worked example 1: decoding one variable|Worked examples]] (2)
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Fitness for maximising and minimising|Fitness for maximising and minimising]]
-   - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Worked example 3: the roulette wheel|Worked examples]] (2): start at the first and work through all 2
+   - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Worked example 3: the roulette wheel|Worked examples]] (2)
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Crossover, mutation and elitism|Crossover, mutation and elitism]]
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Worked example 5: one crossover and one mutation|Worked example 5: one crossover and one mutation]]
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Your turn: decode a gene|Your turn: decode a gene]]
@@ -59,7 +59,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[bio-inspired-computing/03-biological-neural-networks#The biological neuron|The biological neuron]]
    - [[bio-inspired-computing/03-biological-neural-networks#The artificial neuron|The artificial neuron]]
    - [[bio-inspired-computing/03-biological-neural-networks#Activation functions|Activation functions]]
-   - [[bio-inspired-computing/03-biological-neural-networks#Worked example 1: a neuron that computes AND|Worked examples]] (2): start at the first and work through all 2
+   - [[bio-inspired-computing/03-biological-neural-networks#Worked example 1: a neuron that computes AND|Worked examples]] (2)
    - [[bio-inspired-computing/03-biological-neural-networks#Why the bias matters|Why the bias matters]]
    - [[bio-inspired-computing/03-biological-neural-networks#Networks: feedforward and feedback|Networks: feedforward and feedback]]
    - [[bio-inspired-computing/03-biological-neural-networks#How networks learn|How networks learn]]
@@ -75,20 +75,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
 10. **[[machine-learning/08-deep-learning/02a-backpropagation-by-hand|Backpropagation by hand]]**
    - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#The recipe|The recipe]]
    - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#The network|The network]]
-   - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#Worked example 1: the forward pass|Worked examples]] (5): start at the first and work through all 5
+   - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#Worked example 1: the forward pass|Worked examples]] (5)
    - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#Your turn: a different target|Your turn: a different target]]
    - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#The learning rate, and its limits|The learning rate, and its limits]]
 11. **[[machine-learning/11-other-architectures/01-autoencoders-and-gans|Neural networks for dimensionality reduction]]**
    - [[machine-learning/11-other-architectures/01-autoencoders-and-gans#What autoencoders and GANs are|What autoencoders and GANs are]]
    - [[machine-learning/11-other-architectures/01-autoencoders-and-gans#Autoencoders — learning compressed representations|Autoencoders — learning compressed representations]]
-   - [[machine-learning/11-other-architectures/01-autoencoders-and-gans#Worked example 1: how much the bottleneck squeezes|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/11-other-architectures/01-autoencoders-and-gans#Worked example 1: how much the bottleneck squeezes|Worked examples]] (2)
    - [[machine-learning/11-other-architectures/01-autoencoders-and-gans#GANs — generation by competition|GANs — generation by competition]]
    - [[machine-learning/11-other-architectures/01-autoencoders-and-gans#Worked example 3: the two losses in a GAN|Worked example 3: the two losses in a GAN]]
    - [[machine-learning/11-other-architectures/01-autoencoders-and-gans#Where these sit now|Where these sit now]]
 12. **[[machine-learning/11-other-architectures/05-self-organising-systems-2|Neural networks for clustering]]**
    - [[machine-learning/11-other-architectures/05-self-organising-systems-2#What a self-organising map is|What a self-organising map is]]
    - [[machine-learning/11-other-architectures/05-self-organising-systems-2#The self-organising map, in words|The self-organising map, in words]]
-   - [[machine-learning/11-other-architectures/05-self-organising-systems-2#Worked example 1: a SOM step, finding the winner|Worked examples]] (4): start at the first and work through all 4
+   - [[machine-learning/11-other-architectures/05-self-organising-systems-2#Worked example 1: a SOM step, finding the winner|Worked examples]] (4)
 13. **[[machine-learning/11-other-architectures/06-self-organising-systems-3|Swarm intelligence algorithms]]**
    - [[machine-learning/11-other-architectures/06-self-organising-systems-3#What swarm intelligence is|What swarm intelligence is]]
    - [[machine-learning/11-other-architectures/06-self-organising-systems-3#Swarm intelligence|Swarm intelligence]]
@@ -100,14 +100,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[bio-inspired-computing/07-particle-swarm-optimisation#What swarm intelligence is|What swarm intelligence is]]
    - [[bio-inspired-computing/07-particle-swarm-optimisation#The two update equations|The two update equations]]
    - [[bio-inspired-computing/07-particle-swarm-optimisation#The algorithm|The algorithm]]
-   - [[bio-inspired-computing/07-particle-swarm-optimisation#Worked example 1: one particle moves|Worked examples]] (4): start at the first and work through all 4
+   - [[bio-inspired-computing/07-particle-swarm-optimisation#Worked example 1: one particle moves|Worked examples]] (4)
    - [[bio-inspired-computing/07-particle-swarm-optimisation#Your turn: one velocity update|Your turn: one velocity update]]
    - [[bio-inspired-computing/07-particle-swarm-optimisation#Choosing the parameters|Choosing the parameters]]
 15. **[[bio-inspired-computing/08-teaching-learning-based-optimisation|Teaching-learning-based optimisation]]**
    - [[bio-inspired-computing/08-teaching-learning-based-optimisation#What TLBO is|What TLBO is]]
    - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The key terms|The key terms]]
    - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The two update rules|The two update rules]]
-   - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The running example|Worked examples]] (5): start at the first and work through all 5
+   - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The running example|Worked examples]] (5)
    - [[bio-inspired-computing/08-teaching-learning-based-optimisation#Your turn: a teacher-phase step|Your turn: a teacher-phase step]]
 16. **[[bio-inspired-computing/04-models-in-computational-neuroscience|Models in computational neuroscience]]**
 17. **[[bio-inspired-computing/05-models-in-cognitive-neuroscience|Models in cognitive neuroscience]]**

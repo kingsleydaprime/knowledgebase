@@ -49,7 +49,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/04-adversarial-search/02-minimax-1#What minimax is|What minimax is]]
    - [[artificial-intelligence/04-adversarial-search/02-minimax-1#The four steps|The four steps]]
    - [[artificial-intelligence/04-adversarial-search/02-minimax-1#A correction, and the minimax value|A correction, and the minimax value]]
-   - [[artificial-intelligence/04-adversarial-search/02-minimax-1#Backing up the example tree, bottom level|Worked examples]] (2): start at the first and work through all 2
+   - [[artificial-intelligence/04-adversarial-search/02-minimax-1#Backing up the example tree, bottom level|Worked examples]] (2)
    - [[artificial-intelligence/04-adversarial-search/02-minimax-1#Reading the answer|Reading the answer]]
 5. **[[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-beta pruning]]**
    - [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1#What alpha-beta pruning is|What alpha-beta pruning is]]
@@ -90,7 +90,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/11-other-architectures/07-rational-decision-making-1#The net benefit rule|The net benefit rule]]
    - [[machine-learning/11-other-architectures/07-rational-decision-making-1#Worked example 2, "how many": marginal analysis|Worked example 2, "how many": marginal analysis]]
    - [[machine-learning/11-other-architectures/07-rational-decision-making-1#The marginal rule|The marginal rule]]
-   - [[machine-learning/11-other-architectures/07-rational-decision-making-1#Worked example 3: when every option loses|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/11-other-architectures/07-rational-decision-making-1#Worked example 3: when every option loses|Worked examples]] (2)
    - [[machine-learning/11-other-architectures/07-rational-decision-making-1#Five lessons for rational decision making|Five lessons for rational decision making]]
 10. **[[information-theory/01-what-information-is|Information theory]]**
    - [[information-theory/01-what-information-is#The question|The question]]

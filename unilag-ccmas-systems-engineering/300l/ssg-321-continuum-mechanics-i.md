@@ -57,7 +57,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/07-symbolic-maths#Step 2: expand — four products, then collect like terms|Step 2: expand — four products, then collect like terms]]
    - [[languages/11-matlab/07-symbolic-maths#Step 3: differentiate and integrate — term by term, and back again|Step 3: differentiate and integrate — term by term, and back again]]
    - [[languages/11-matlab/07-symbolic-maths#Step 4: solve by the factors, then substitute — the honesty line|Step 4: solve by the factors, then substitute — the honesty line]]
-   - [[languages/11-matlab/07-symbolic-maths#Worked example 1: expand, differentiate, integrate, solve — one polynomial, every move|Worked examples]] (5): start at the first and work through all 5
+   - [[languages/11-matlab/07-symbolic-maths#Worked example 1: expand, differentiate, integrate, solve — one polynomial, every move|Worked examples]] (5)
    - [[languages/11-matlab/07-symbolic-maths#The MATLAB in this lesson|The MATLAB in this lesson]]
 
 ## About this page

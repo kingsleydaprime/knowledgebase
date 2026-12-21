@@ -37,7 +37,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/92-limit-cycles-1#What a limit cycle is|What a limit cycle is]]
    - [[control-theory/92-limit-cycles-1#The trouble with linear oscillators|The trouble with linear oscillators]]
    - [[control-theory/92-limit-cycles-1#Limit cycles and their three types|Limit cycles and their three types]]
-   - [[control-theory/92-limit-cycles-1#Example 1a: a stable limit cycle|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/92-limit-cycles-1#Example 1a: a stable limit cycle|Worked examples]] (2)
    - [[control-theory/92-limit-cycles-1#The recipe for polar systems|The recipe for polar systems]]
 4. **[[nonlinear-dynamics-and-chaos/03-bifurcations-1|Bifurcations]]**
 5. **[[nonlinear-dynamics-and-chaos/08-strange-attractors|Strange attractors, Poincaré maps and Lorenz maps]]**

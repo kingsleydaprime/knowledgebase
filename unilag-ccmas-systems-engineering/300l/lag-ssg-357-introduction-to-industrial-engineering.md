@@ -26,7 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/02-production-planning-and-control#Limitations of PPC|Limitations of PPC]]
    - [[production-planning-and-inventory-control/02-production-planning-and-control#Issues PPC must handle|Issues PPC must handle]]
    - [[production-planning-and-inventory-control/02-production-planning-and-control#What decides the control procedure|What decides the control procedure]]
-   - [[production-planning-and-inventory-control/02-production-planning-and-control#Worked example: a memo on missed deadlines|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#Worked example: a memo on missed deadlines|Worked examples]] (2)
    - [[production-planning-and-inventory-control/02-production-planning-and-control#Measuring how well PPC works|Measuring how well PPC works]]
 4. **[[statistical-quality-control/01-what-statistical-quality-control-is|Total quality management]]**
    - [[statistical-quality-control/01-what-statistical-quality-control-is#What quality means|What quality means]]
@@ -43,7 +43,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/01-what-a-project-is#How the standards bodies say it|How the standards bodies say it]]
    - [[planning-and-scheduling/01-what-a-project-is#Five bodies, one idea|Five bodies, one idea]]
    - [[planning-and-scheduling/01-what-a-project-is#Project or operation?|Project or operation?]]
-   - [[planning-and-scheduling/01-what-a-project-is#Worked example 1: the fence against the bakery|Worked examples]] (4): start at the first and work through all 4
+   - [[planning-and-scheduling/01-what-a-project-is#Worked example 1: the fence against the bakery|Worked examples]] (4)
    - [[planning-and-scheduling/01-what-a-project-is#The nine characteristics of a project|The nine characteristics of a project]]
    - [[planning-and-scheduling/01-what-a-project-is#The nine characteristics: the other four|The nine characteristics: the other four]]
    - [[planning-and-scheduling/01-what-a-project-is#One word from a term paper to a Mars mission|One word from a term paper to a Mars mission]]

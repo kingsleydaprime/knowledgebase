@@ -43,17 +43,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-simulation/28-input-analysis-2#Continuous distributions|Continuous distributions]]
    - [[systems-simulation/28-input-analysis-2#Worked example 1: fifteen arrivals an hour, counted two ways|Worked example 1: fifteen arrivals an hour, counted two ways]]
    - [[systems-simulation/28-input-analysis-2#Worked example 1 continued: the Poisson-exponential link|The Poisson–exponential link]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5): start at the first and work through all 5
+   - [[systems-simulation/28-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5)
 8. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|The normal distribution]]**
    - [[systems-simulation/28-input-analysis-2#Continuous distributions|Continuous distributions]]
    - [[systems-simulation/28-input-analysis-2#Worked example 1: fifteen arrivals an hour, counted two ways|Worked example 1: fifteen arrivals an hour, counted two ways]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5): start at the first and work through all 5
+   - [[systems-simulation/28-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5)
 9. **[[reliability-engineering/05-life-distribution-measurements|The lognormal distribution]]**
 10. **[[reliability-engineering/05-life-distribution-measurements|The Weibull distribution]]**
 11. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-the-gamma-distribution|The gamma distribution]]**
    - [[systems-simulation/28-input-analysis-2#Continuous distributions|Continuous distributions]]
    - [[systems-simulation/28-input-analysis-2#Worked example 1: fifteen arrivals an hour, counted two ways|Worked example 1: fifteen arrivals an hour, counted two ways]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5): start at the first and work through all 5
+   - [[systems-simulation/28-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5)
 12. **[[reliability-engineering/05-life-distribution-measurements|Life distribution measurements]]**
 13. **[[engineering-design-and-prototyping/31-reliability|Reliability models]]**
    - [[engineering-design-and-prototyping/31-reliability#Parts in series|Parts in series]]

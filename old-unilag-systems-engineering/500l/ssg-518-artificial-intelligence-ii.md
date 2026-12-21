@@ -85,7 +85,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search#What greedy best-first search is|Greedy best-first search]] *(asked in past papers)*
    - [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search#Greedy search on the map|Greedy search on the map]]
    - [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search#The route greedy search returns|The route greedy search returns]]
-   - [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search#Greedy search on the example graph|Worked examples]] (2): start at the first and work through all 2
+   - [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search#Greedy search on the example graph|Worked examples]] (2)
    - [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search#Loops and dead ends|Loops and dead ends]]
    - [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search#How good is greedy best-first search?|How good is greedy best-first search?]]
    - [[artificial-intelligence/03-heuristic-search/04-a-star-search-1#What A* is|A* search]]
@@ -119,7 +119,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/04-adversarial-search/01-games-as-search#How big game trees get|How big game trees get]]
    - [[artificial-intelligence/04-adversarial-search/02-minimax-1#The four steps|The four steps of minimax]] *(asked in past papers)*
    - [[artificial-intelligence/04-adversarial-search/02-minimax-1#A correction, and the minimax value|A correction, and the minimax value]]
-   - [[artificial-intelligence/04-adversarial-search/02-minimax-1#Backing up the example tree, bottom level|Worked examples]] (2): start at the first and work through all 2
+   - [[artificial-intelligence/04-adversarial-search/02-minimax-1#Backing up the example tree, bottom level|Worked examples]] (2)
    - [[artificial-intelligence/04-adversarial-search/02-minimax-1#Reading the answer|Reading the answer]]
    - [[artificial-intelligence/04-adversarial-search/03-nim#The game tree|Nim]] *(asked in past papers)*
    - [[artificial-intelligence/04-adversarial-search/03-nim#Giving the terminal states their utilities|Giving the terminal states their utilities]]
@@ -152,7 +152,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/32-pattern-recognition-1#Why the order matters|Why the order matters]]
    - [[machine-learning/06-classical-ml/33-pattern-recognition-2#Worked example 1: a nearest-mean model|Statistical models and the nearest mean]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/33-pattern-recognition-2#Classifying a new mango|Classifying a new mango]]
-   - [[machine-learning/06-classical-ml/33-pattern-recognition-2#Worked example 2: three classes|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/06-classical-ml/33-pattern-recognition-2#Worked example 2: three classes|Worked examples]] (2)
    - [[machine-learning/06-classical-ml/34-pattern-recognition-3#Model 2: structural models|Structural and neural models]]
    - [[machine-learning/06-classical-ml/34-pattern-recognition-3#Structural models: advantages and disadvantages|Structural models: advantages and disadvantages]]
    - [[machine-learning/06-classical-ml/34-pattern-recognition-3#Model 3: neural network models|Model 3: neural network models]]
@@ -164,13 +164,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/36-parametric-and-non-parametric-classifiers-2#The Gaussian's verdict|The Gaussian's verdict]]
    - [[machine-learning/06-classical-ml/36-parametric-and-non-parametric-classifiers-2#Non-parametric in action: a Parzen window|Non-parametric in action: a Parzen window]]
    - [[machine-learning/06-classical-ml/36-parametric-and-non-parametric-classifiers-2#Why they disagree|Why they disagree]]
-   - [[machine-learning/06-classical-ml/36-parametric-and-non-parametric-classifiers-2#Worked example 2: the densities, step by step|Worked examples]] (3): start at the first and work through all 3
+   - [[machine-learning/06-classical-ml/36-parametric-and-non-parametric-classifiers-2#Worked example 2: the densities, step by step|Worked examples]] (3)
    - [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-3#The four test options|The four test options]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-3#Measure 1: Cohen's kappa|Cohen's kappa]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-3#Computing kappa|Computing kappa]]
-   - [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-3#Kappa worked example 2: the lazy classifier|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-3#Kappa worked example 2: the lazy classifier|Worked examples]] (2)
    - [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4#Measures 2 and 3: MAE and RMSE|MAE, RMSE and ROC area]] *(asked in past papers)*
-   - [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4#MAE and RMSE worked example 2: one big error|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4#MAE and RMSE worked example 2: one big error|Worked examples]] (2)
    - [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4#Measure 4: ROC area|Measure 4: ROC area]]
    - [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4#The paper's experiment|The paper's experiment]]
    - [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4#The paper's results|The paper's results]]
@@ -184,7 +184,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/11-other-architectures/04-self-organising-systems-1#Types of self-organising system in AI, part 1|Types of self-organising system in AI, part 1]]
    - [[machine-learning/11-other-architectures/04-self-organising-systems-1#Types of self-organising system in AI, part 2|Types of self-organising system in AI, part 2]]
    - [[machine-learning/11-other-architectures/05-self-organising-systems-2#The self-organising map, in words|The self-organising map]]
-   - [[machine-learning/11-other-architectures/05-self-organising-systems-2#Worked example 1: a SOM step, finding the winner|Worked examples]] (4): start at the first and work through all 4
+   - [[machine-learning/11-other-architectures/05-self-organising-systems-2#Worked example 1: a SOM step, finding the winner|Worked examples]] (4)
    - [[machine-learning/11-other-architectures/06-self-organising-systems-3#Swarm intelligence|Swarm intelligence]]
    - [[machine-learning/11-other-architectures/06-self-organising-systems-3#Applications in AI|Applications in AI]]
    - [[machine-learning/11-other-architectures/06-self-organising-systems-3#Case studies|Case studies]]
@@ -199,7 +199,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/11-other-architectures/07-rational-decision-making-1#The net benefit rule|The net benefit rule]] *(asked in past papers)*
    - [[machine-learning/11-other-architectures/07-rational-decision-making-1#Worked example 2, "how many": marginal analysis|Worked example 2, "how many": marginal analysis]]
    - [[machine-learning/11-other-architectures/07-rational-decision-making-1#The marginal rule|The marginal rule]] *(asked in past papers)*
-   - [[machine-learning/11-other-architectures/07-rational-decision-making-1#Worked example 3: when every option loses|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/11-other-architectures/07-rational-decision-making-1#Worked example 3: when every option loses|Worked examples]] (2)
    - [[machine-learning/11-other-architectures/07-rational-decision-making-1#Five lessons for rational decision making|Five lessons for rational decision making]]
    - [[machine-learning/11-other-architectures/08-rational-decision-making-2#Step 5: evaluate the alternatives|The six-step model and weighted ranks]] *(asked in past papers)*
    - [[machine-learning/11-other-architectures/08-rational-decision-making-2#Step 6: select the best alternative|Step 6: select the best alternative]]

@@ -49,7 +49,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/32-redundancy-and-singularities#Strategy 1: optimisation|Strategy 1: optimisation]]
    - [[mechatronics/32-redundancy-and-singularities#Strategy 2: null-space projection|Null-space projection]]
    - [[mechatronics/32-redundancy-and-singularities#What goes in the null space|What goes in the null space]]
-   - [[mechatronics/32-redundancy-and-singularities#Worked example 3: projecting a joint motion into the null space|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/32-redundancy-and-singularities#Worked example 3: projecting a joint motion into the null space|Worked examples]] (2)
 3. **[[mechatronics/32-redundancy-and-singularities|Handling singularities]]**
    - [[mechatronics/32-redundancy-and-singularities#The singularity condition|The singularity condition]]
    - [[mechatronics/32-redundancy-and-singularities#The four types of singularity|The four types of singularity]]
@@ -59,7 +59,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/32-redundancy-and-singularities#Worked example 2: manipulability near the stretched pose|Worked example 2: manipulability near the stretched pose]]
    - [[mechatronics/32-redundancy-and-singularities#Strategy 1: optimisation|Strategy 1: optimisation]]
    - [[mechatronics/32-redundancy-and-singularities#What goes in the null space|What goes in the null space]]
-   - [[mechatronics/32-redundancy-and-singularities#Worked example 3: projecting a joint motion into the null space|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/32-redundancy-and-singularities#Worked example 3: projecting a joint motion into the null space|Worked examples]] (2)
    - [[mechatronics/32-redundancy-and-singularities#Strategy 3: singularity avoidance|Singularity avoidance]]
    - [[mechatronics/32-redundancy-and-singularities#The tutorial questions|The tutorial questions]]
    - [[mechatronics/32-redundancy-and-singularities#Limits: index numbers, honest scope|Limits: index numbers, honest scope]]
@@ -100,7 +100,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/35-robot-dynamics#The Newton–Euler method|The Newton–Euler method]]
    - [[mechatronics/35-robot-dynamics#The Lagrangian method|The Lagrangian method]]
    - [[mechatronics/35-robot-dynamics#The one-link arm|The one-link arm]]
-   - [[mechatronics/35-robot-dynamics#Worked example: the one-link arm's equation|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/35-robot-dynamics#Worked example: the one-link arm's equation|Worked examples]] (2)
    - [[mechatronics/35-robot-dynamics#Making it first order: the state variables|Making it first order: the state variables]]
    - [[mechatronics/35-robot-dynamics#Linearising about the hanging position|Linearising about the hanging position]]
    - [[mechatronics/35-robot-dynamics#The state-space form|The state-space form]]
@@ -125,13 +125,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/36-multi-fingered-grasping#Tutorials Q2 and Q3: total grasp force|Tutorials Q2 and Q3: total grasp force]]
 9. **[[mechatronics/36-multi-fingered-grasping|Multi-fingered manipulation]]**
    - [[mechatronics/36-multi-fingered-grasping#Tutorials Q4 and Q5: grasp quality|Grasp quality]]
-   - [[mechatronics/36-multi-fingered-grasping#Worked example 3: grasp quality from contact points (fresh)|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/36-multi-fingered-grasping#Worked example 3: grasp quality from contact points (fresh)|Worked examples]] (2)
    - [[mechatronics/36-multi-fingered-grasping#Dexterity: finger placement and force distribution|Dexterity]]
    - [[mechatronics/36-multi-fingered-grasping#Limits: tutorial indices, stated plainly|Limits: tutorial indices, stated plainly]]
 10. **[[mechatronics/37-compliant-motion-and-obstacle-avoidance|Obstacle avoidance]]**
    - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Step 2: potential fields|Potential fields]]
    - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Step 3: the potential at a point|Step 3: the potential at a point]]
-   - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Worked example 2: repulsive potential, fresh numbers (and the cut-off)|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Worked example 2: repulsive potential, fresh numbers (and the cut-off)|Worked examples]] (2)
    - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#The local-minimum trap|The local-minimum trap]]
    - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#T_6 Q3: a robot inside the obstacle zone|T_6 Q3: a robot inside the obstacle zone]]
 11. **[[mechatronics/37-compliant-motion-and-obstacle-avoidance|Robot constrained motion]]**

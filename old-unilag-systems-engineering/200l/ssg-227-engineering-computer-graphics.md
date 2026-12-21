@@ -54,16 +54,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
 8. **[[computer-graphics/26-geometry-and-meshes|Modelling techniques]]**
    - [[computer-graphics/26-geometry-and-meshes#What a mesh is|What a mesh is]]
    - [[computer-graphics/26-geometry-and-meshes#Meshes|Meshes]]
-   - [[computer-graphics/26-geometry-and-meshes#Worked example 1: counting a square|Worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/26-geometry-and-meshes#Worked example 1: counting a square|Worked examples]] (4)
    - [[computer-graphics/26-geometry-and-meshes#A vertex is a bundle of attributes|A vertex is a bundle of attributes]]
-   - [[computer-graphics/26-geometry-and-meshes#Worked example 3: the 24-vertex cube|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/26-geometry-and-meshes#Worked example 3: the 24-vertex cube|Worked examples]] (2)
    - [[computer-graphics/26-geometry-and-meshes#Querying topology: half-edge structures|Querying topology: half-edge structures]]
-   - [[computer-graphics/26-geometry-and-meshes#Worked example 4: Euler's formula counts a mesh shut|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/26-geometry-and-meshes#Worked example 4: Euler's formula counts a mesh shut|Worked examples]] (2)
    - [[computer-graphics/26-geometry-and-meshes#Curves and surfaces|Curves and surfaces]]
    - [[computer-graphics/26-geometry-and-meshes#De Casteljau, and B-splines|De Casteljau, and B-splines]]
    - [[computer-graphics/26-geometry-and-meshes#NURBS and subdivision surfaces|NURBS and subdivision surfaces]]
    - [[computer-graphics/26-geometry-and-meshes#Implicit surfaces|Implicit surfaces]]
-   - [[computer-graphics/26-geometry-and-meshes#Worked example 5: reading a signed distance field|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/26-geometry-and-meshes#Worked example 5: reading a signed distance field|Worked examples]] (2)
    - [[computer-graphics/26-geometry-and-meshes#Rendering implicit surfaces: sphere tracing|Rendering implicit surfaces: sphere tracing]]
    - [[computer-graphics/26-geometry-and-meshes#Where SDFs are used|Where SDFs are used]]
    - [[computer-graphics/26-geometry-and-meshes#Point clouds and volumes|Point clouds and volumes]]
@@ -74,11 +74,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
 9. **[[computer-graphics/40-maya|Maya]]**
    - [[computer-graphics/40-maya#What Maya is|What Maya is]]
    - [[computer-graphics/40-maya#Modelling: primitives, counts, and what export does|Modelling: primitives, counts, and what export does]]
-   - [[computer-graphics/40-maya#Worked example 1: counting a plane and a cube|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/40-maya#Worked example 1: counting a plane and a cube|Worked examples]] (2)
    - [[computer-graphics/40-maya#Animation: keys on a timeline|Animation: keys on a timeline]]
-   - [[computer-graphics/40-maya#Worked example 2: reading a value off the graph editor|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/40-maya#Worked example 2: reading a value off the graph editor|Worked examples]] (2)
    - [[computer-graphics/40-maya#Files: .ma, .mb, and the export out|Files: .ma, .mb, and the export out]]
-   - [[computer-graphics/40-maya#Worked example 3: text numbers against binary numbers|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/40-maya#Worked example 3: text numbers against binary numbers|Worked examples]] (2)
    - [[computer-graphics/40-maya#First-session workflow, end to end|First-session workflow, end to end]]
 
 ## About this page

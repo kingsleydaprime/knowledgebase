@@ -113,7 +113,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[embedded/13-timers-and-counters#What a timer is|What a timer is]]
    - [[embedded/13-timers-and-counters#Timer0 on the PIC18|Timer0 on the PIC18]]
    - [[embedded/13-timers-and-counters#The overflow-time formula|The overflow-time formula]]
-   - [[embedded/13-timers-and-counters#Worked example 1: the longest 8-bit interval at 8 MHz|Worked examples]] (4): start at the first and work through all 4
+   - [[embedded/13-timers-and-counters#Worked example 1: the longest 8-bit interval at 8 MHz|Worked examples]] (4)
    - [[embedded/13-timers-and-counters#Using the timer in code|Using the timer in code]]
    - [[embedded/13-timers-and-counters#Timer1 and Timer2|Timer1 and Timer2]]
    - [[embedded/13-timers-and-counters#Software delays: benefits and challenges|Software delays: benefits and challenges]]
@@ -131,7 +131,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 13. **[[embedded/17-adc-and-dac|ADC and DAC]]**
    - [[embedded/17-adc-and-dac#What an ADC and a DAC are|What an ADC and a DAC are]]
    - [[embedded/17-adc-and-dac#Resolution and step size|Resolution and step size]]
-   - [[embedded/17-adc-and-dac#Worked example 1: reading to voltage|Worked examples]] (2): start at the first and work through all 2
+   - [[embedded/17-adc-and-dac#Worked example 1: reading to voltage|Worked examples]] (2)
    - [[embedded/17-adc-and-dac#The PIC18's 10-bit ADC|The PIC18's 10-bit ADC]]
    - [[embedded/17-adc-and-dac#Worked example 3: choosing the A/D clock|Worked example 3: choosing the A/D clock]]
    - [[embedded/17-adc-and-dac#Reading a channel in C|Reading a channel in C]]
@@ -160,7 +160,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[embedded/22-rtos-tasks-scheduling-and-queues#Task states|Task states]]
    - [[embedded/22-rtos-tasks-scheduling-and-queues#Scheduling and the context switch|Scheduling and the context switch]]
    - [[embedded/22-rtos-tasks-scheduling-and-queues#The utilisation test|The utilisation test]]
-   - [[embedded/22-rtos-tasks-scheduling-and-queues#Worked example 1: rate-monotonic|Worked examples]] (2): start at the first and work through all 2
+   - [[embedded/22-rtos-tasks-scheduling-and-queues#Worked example 1: rate-monotonic|Worked examples]] (2)
    - [[embedded/22-rtos-tasks-scheduling-and-queues#Semaphores|Semaphores]]
    - [[embedded/22-rtos-tasks-scheduling-and-queues#Mutexes and priority inversion|Mutexes and priority inversion]]
    - [[embedded/22-rtos-tasks-scheduling-and-queues#Deadlock|Deadlock]]

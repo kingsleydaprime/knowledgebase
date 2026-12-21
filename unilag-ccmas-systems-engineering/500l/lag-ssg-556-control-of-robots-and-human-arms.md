@@ -22,7 +22,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/29-serial-and-parallel-manipulators#Serial manipulators: strengths|Serial manipulators: strengths]]
    - [[mechatronics/29-serial-and-parallel-manipulators#Serial manipulators: challenges|Serial manipulators: challenges]]
    - [[mechatronics/29-serial-and-parallel-manipulators#Why serial errors add up|Why serial errors add up]]
-   - [[mechatronics/29-serial-and-parallel-manipulators#Worked example 1: worst-case tip error, three links (fresh numbers)|Worked examples]] (3): start at the first and work through all 3
+   - [[mechatronics/29-serial-and-parallel-manipulators#Worked example 1: worst-case tip error, three links (fresh numbers)|Worked examples]] (3)
    - [[mechatronics/29-serial-and-parallel-manipulators#Parallel manipulators: strengths|Parallel manipulators: strengths]]
    - [[mechatronics/29-serial-and-parallel-manipulators#Parallel manipulators: challenges|Parallel manipulators: challenges]]
    - [[mechatronics/29-serial-and-parallel-manipulators#Choosing between them|Choosing between them]]

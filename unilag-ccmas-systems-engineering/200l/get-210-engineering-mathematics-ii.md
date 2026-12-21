@@ -77,7 +77,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Proof sketch|Proof sketch]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Deforming a contour|Deforming a contour]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#The extended theorem|The extended theorem]]
-   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 1: round a square|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 1: round a square|Worked examples]] (3)
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Antiderivatives and path independence|Antiderivatives and path independence]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 4: along a circle (2025/26 Q4c)|Worked example 4: along a circle (2025/26 Q4c)]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Your turn: a rational function|Your turn: a rational function]]

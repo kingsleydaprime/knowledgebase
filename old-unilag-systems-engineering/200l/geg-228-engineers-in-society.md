@@ -26,7 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#Industry 4.0 technologies|Industry 4.0 technologies]]
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#AI in Industry 4.0|AI in Industry 4.0]]
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#Systems thinking and causal loops|Systems thinking and causal loops]]
-   - [[emerging-concepts-and-technologies/01-the-history-of-technology#Worked example 1: the adoption loop|Worked examples]] (3): start at the first and work through all 3
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#Worked example 1: the adoption loop|Worked examples]] (3)
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#Your turn: a price war|Your turn: a price war]]
 3. **[[engineers-in-society/02-engineers-in-nation-building|The role of engineers in nation building]]**
 4. **[[engineering-design-and-prototyping/32-safety-and-risk|Safety in engineering and an introduction to risk analysis]]**

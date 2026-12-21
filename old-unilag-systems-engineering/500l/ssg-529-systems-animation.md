@@ -18,24 +18,24 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[computer-graphics/27-procedural-modelling|Procedural modelling]]**
    - [[computer-graphics/27-procedural-modelling#What procedural modelling is|What procedural modelling is]]
    - [[computer-graphics/27-procedural-modelling#Value noise: random values, interpolated|Value noise: random values, interpolated]]
-   - [[computer-graphics/27-procedural-modelling#Worked example 1: value noise at one point|Worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/27-procedural-modelling#Worked example 1: value noise at one point|Worked examples]] (4)
    - [[computer-graphics/27-procedural-modelling#Midpoint displacement: terrain from averages and offsets|Midpoint displacement: terrain from averages and offsets]]
-   - [[computer-graphics/27-procedural-modelling#Worked example 3: two generations of a ridge line|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/27-procedural-modelling#Worked example 3: two generations of a ridge line|Worked examples]] (2)
    - [[computer-graphics/27-procedural-modelling#L-systems: shapes from rewriting strings|L-systems: shapes from rewriting strings]]
-   - [[computer-graphics/27-procedural-modelling#Worked example 4: three generations by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/27-procedural-modelling#Worked example 4: three generations by hand|Worked examples]] (2)
    - [[computer-graphics/27-procedural-modelling#Fractal Brownian motion: octaves of noise|Fractal Brownian motion: octaves of noise]]
-   - [[computer-graphics/27-procedural-modelling#Worked example 5: three octaves at one point|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/27-procedural-modelling#Worked example 5: three octaves at one point|Worked examples]] (2)
    - [[computer-graphics/27-procedural-modelling#Runnable check|Runnable check]]
 2. **[[computer-graphics/34-animation-and-simulation|Animation]]**
    - [[computer-graphics/34-animation-and-simulation#Keyframe animation|Keyframe animation]]
-   - [[computer-graphics/34-animation-and-simulation#Worked example 1: easing a move with smoothstep|Worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/34-animation-and-simulation#Worked example 1: easing a move with smoothstep|Worked examples]] (4)
    - [[computer-graphics/34-animation-and-simulation#Skeletal animation|Skeletal animation]]
-   - [[computer-graphics/34-animation-and-simulation#Worked example 3: blending a vertex with uneven weights|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/34-animation-and-simulation#Worked example 3: blending a vertex with uneven weights|Worked examples]] (2)
    - [[computer-graphics/34-animation-and-simulation#Dual quaternion skinning|Dual quaternion skinning]]
    - [[computer-graphics/34-animation-and-simulation#Blend trees, state machines and IK|Blend trees, state machines and IK]]
    - [[computer-graphics/34-animation-and-simulation#Rigid body physics|Rigid body physics]]
    - [[computer-graphics/34-animation-and-simulation#Integrators: which to use|Integrators: which to use]]
-   - [[computer-graphics/34-animation-and-simulation#Worked example 4: the accumulator, frame by frame|Worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/34-animation-and-simulation#Worked example 4: the accumulator, frame by frame|Worked examples]] (4)
    - [[computer-graphics/34-animation-and-simulation#Collision detection|Collision detection]]
    - [[computer-graphics/34-animation-and-simulation#Constraint solving|Constraint solving]]
    - [[computer-graphics/34-animation-and-simulation#Deformable simulation|Deformable simulation]]
@@ -47,11 +47,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[systems-simulation/42-animating-simulation-models|Animating systems models]]**
    - [[systems-simulation/42-animating-simulation-models#What animating a simulation model is|What animating a simulation model is]]
    - [[systems-simulation/42-animating-simulation-models#Why animate: two jobs, one set of events|Why animate: two jobs, one set of events]]
-   - [[systems-simulation/42-animating-simulation-models#Worked example 1: four frames of the bank|Worked examples]] (2): start at the first and work through all 2
+   - [[systems-simulation/42-animating-simulation-models#Worked example 1: four frames of the bank|Worked examples]] (2)
    - [[systems-simulation/42-animating-simulation-models#Runnable check: customer 2's states in Python|Runnable check: customer 2's states in Python]]
    - [[systems-simulation/42-animating-simulation-models#Runnable check continued: the code|Runnable check continued: the code]]
    - [[systems-simulation/42-animating-simulation-models#Runnable check continued: what it prints|Runnable check continued: what it prints]]
-   - [[systems-simulation/42-animating-simulation-models#Worked example 2: how fast is the replay?|Worked examples]] (3): start at the first and work through all 3
+   - [[systems-simulation/42-animating-simulation-models#Worked example 2: how fast is the replay?|Worked examples]] (3)
 4. **[[systems-simulation/43-animation-software|Using animation software]]**
    - [[systems-simulation/43-animation-software#What animation software is|What animation software is]]
    - [[systems-simulation/43-animation-software#The software map: logic, pictures, playback|The software map: logic, pictures, playback]]
@@ -59,15 +59,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-simulation/43-animation-software#Runnable check: picture states in Python|Runnable check: picture states in Python]]
    - [[systems-simulation/43-animation-software#Runnable check continued: the code|Runnable check continued: the code]]
    - [[systems-simulation/43-animation-software#Runnable check continued: what it prints|Runnable check continued: what it prints]]
-   - [[systems-simulation/43-animation-software#Worked example 2: the same hour at four playback speeds|Worked examples]] (3): start at the first and work through all 3
+   - [[systems-simulation/43-animation-software#Worked example 2: the same hour at four playback speeds|Worked examples]] (3)
 5. **[[systems-simulation/44-proof-animation|Proof Animation]]**
    - [[systems-simulation/44-proof-animation#What Proof Animation is|What Proof Animation is]]
    - [[systems-simulation/44-proof-animation#The paradigm: events drive shapes|The paradigm: events drive shapes]]
-   - [[systems-simulation/44-proof-animation#Worked example 1: four schematic frames of the bank|Worked examples]] (2): start at the first and work through all 2
+   - [[systems-simulation/44-proof-animation#Worked example 1: four schematic frames of the bank|Worked examples]] (2)
    - [[systems-simulation/44-proof-animation#Runnable check: customer 2's positions in Python|Runnable check: customer 2's positions in Python]]
    - [[systems-simulation/44-proof-animation#Runnable check continued: the code|Runnable check continued: the code]]
    - [[systems-simulation/44-proof-animation#Runnable check continued: what it prints|Runnable check continued: what it prints]]
-   - [[systems-simulation/44-proof-animation#Worked example 2: customer 2's position as a step trace|Worked examples]] (4): start at the first and work through all 4
+   - [[systems-simulation/44-proof-animation#Worked example 2: customer 2's position as a step trace|Worked examples]] (4)
 
 ## About this page
 

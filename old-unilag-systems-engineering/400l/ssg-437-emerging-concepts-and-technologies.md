@@ -26,7 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#Industry 4.0 technologies|Industry 4.0 technologies]]
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#AI in Industry 4.0|AI in Industry 4.0]]
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#Systems thinking and causal loops|Systems thinking and causal loops]]
-   - [[emerging-concepts-and-technologies/01-the-history-of-technology#Worked example 1: the adoption loop|Worked examples]] (3): start at the first and work through all 3
+   - [[emerging-concepts-and-technologies/01-the-history-of-technology#Worked example 1: the adoption loop|Worked examples]] (3)
    - [[emerging-concepts-and-technologies/01-the-history-of-technology#Your turn: a price war|Your turn: a price war]]
 3. **[[emerging-concepts-and-technologies/02-lean-manufacturing|The founding concepts of lean manufacturing]]**
    - [[emerging-concepts-and-technologies/02-lean-manufacturing#What lean is|What lean is]]
@@ -39,14 +39,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[emerging-concepts-and-technologies/02-lean-manufacturing#Takt time and the bottleneck|Takt time and the bottleneck]]
    - [[emerging-concepts-and-technologies/02-lean-manufacturing#Worked example 1: takt time and the bottleneck|Worked example 1: takt time and the bottleneck]]
 4. **[[emerging-concepts-and-technologies/02-lean-manufacturing|Lean tools: value stream mapping, takt time and kanban]]**
-   - [[emerging-concepts-and-technologies/02-lean-manufacturing#Worked example 2: lead time from a value stream map|Worked examples]] (3): start at the first and work through all 3
+   - [[emerging-concepts-and-technologies/02-lean-manufacturing#Worked example 2: lead time from a value stream map|Worked examples]] (3)
    - [[emerging-concepts-and-technologies/02-lean-manufacturing#Your turn: a takt time|Your turn: a takt time]]
 5. **[[emerging-concepts-and-technologies/03-space-technology|Space technology fundamentals]]**
    - [[emerging-concepts-and-technologies/03-space-technology#What space technology is|What space technology is]]
    - [[emerging-concepts-and-technologies/03-space-technology#Mission segments and satellite subsystems|Mission segments and satellite subsystems]]
    - [[emerging-concepts-and-technologies/03-space-technology#Orbits|Orbits]]
    - [[emerging-concepts-and-technologies/03-space-technology#The period of an orbit|The period of an orbit]]
-   - [[emerging-concepts-and-technologies/03-space-technology#Worked example 1: a LEO period|Worked examples]] (3): start at the first and work through all 3
+   - [[emerging-concepts-and-technologies/03-space-technology#Worked example 1: a LEO period|Worked examples]] (3)
    - [[emerging-concepts-and-technologies/03-space-technology#Rockets and the rocket equation|Rockets and the rocket equation]]
    - [[emerging-concepts-and-technologies/03-space-technology#Worked example 4: why rockets have stages|Worked example 4: why rockets have stages]]
    - [[emerging-concepts-and-technologies/03-space-technology#Applications and space law|Applications and space law]]
@@ -57,7 +57,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 7. **[[emerging-concepts-and-technologies/04-nanotechnology|Nanotechnology fundamentals]]**
    - [[emerging-concepts-and-technologies/04-nanotechnology#What nanotechnology is|What nanotechnology is]]
    - [[emerging-concepts-and-technologies/04-nanotechnology#Why size matters|Why size matters]]
-   - [[emerging-concepts-and-technologies/04-nanotechnology#Worked example 1: surface-to-volume ratio|Worked examples]] (3): start at the first and work through all 3
+   - [[emerging-concepts-and-technologies/04-nanotechnology#Worked example 1: surface-to-volume ratio|Worked examples]] (3)
    - [[emerging-concepts-and-technologies/04-nanotechnology#Kinds of nanomaterial|Kinds of nanomaterial]]
    - [[emerging-concepts-and-technologies/04-nanotechnology#Making and measuring nanomaterials|Making and measuring nanomaterials]]
    - [[emerging-concepts-and-technologies/04-nanotechnology#Applications and risks|Applications and risks]]

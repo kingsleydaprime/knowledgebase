@@ -30,7 +30,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#How they relate|How they relate]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Difference tables|Difference tables]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]

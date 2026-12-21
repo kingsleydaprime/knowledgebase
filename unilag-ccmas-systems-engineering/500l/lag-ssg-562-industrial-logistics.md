@@ -23,9 +23,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/07-forecasting#Economic indicators|Economic indicators]]
    - [[production-planning-and-inventory-control/07-forecasting#The forecasting process|The forecasting process]]
    - [[production-planning-and-inventory-control/07-forecasting#Moving averages|Moving averages]]
-   - [[production-planning-and-inventory-control/07-forecasting#Worked example 1: moving averages|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/07-forecasting#Worked example 1: moving averages|Worked examples]] (2)
    - [[production-planning-and-inventory-control/07-forecasting#Exponential smoothing|Exponential smoothing]]
-   - [[production-planning-and-inventory-control/07-forecasting#Worked example 3: service calls|Worked examples]] (3): start at the first and work through all 3
+   - [[production-planning-and-inventory-control/07-forecasting#Worked example 3: service calls|Worked examples]] (3)
    - [[production-planning-and-inventory-control/07-forecasting#Measuring forecast error|Measuring forecast error]]
 3. **[[logistics-and-supply-chains/06-logistics-information-systems|Logistics information systems and electronic information flow]]**
 4. **[[production-planning-and-inventory-control/11-inventory-in-manufacturing-and-distribution|Inventory management and materials flow]]**
@@ -38,7 +38,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 5. **[[production-planning-and-inventory-control/18-distribution-requirements-planning|Distribution channels and transportation]]**
    - [[production-planning-and-inventory-control/18-distribution-requirements-planning#What DRP is|What DRP is]]
    - [[production-planning-and-inventory-control/18-distribution-requirements-planning#The DRP record|The DRP record]]
-   - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Worked example: two depots|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Worked example: two depots|Worked examples]] (2)
    - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Echelon inventory|Echelon inventory]]
    - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Choosing a supply chain design|Choosing a supply chain design]]
 6. **[[production-planning-and-inventory-control/19-warehouse-control|Warehousing and packaging]]**
@@ -55,7 +55,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/15-purchasing#Choosing suppliers|Choosing suppliers]]
    - [[production-planning-and-inventory-control/15-purchasing#Lead time|Lead time]]
    - [[production-planning-and-inventory-control/15-purchasing#Quantity discounts|Quantity discounts]]
-   - [[production-planning-and-inventory-control/15-purchasing#Worked example: the tyre order|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/15-purchasing#Worked example: the tyre order|Worked examples]] (2)
 8. **[[logistics-and-supply-chains/08-global-logistics|Global logistics; organising and controlling logistics]]**
 9. **[[logistics-and-supply-chains/09-supply-chain-management|Supply chain management and supply chain finance]]**
 10. **[[logistics-and-supply-chains/11-measuring-performance-and-the-scor-model|Performance measurement and the SCOR reference model]]**

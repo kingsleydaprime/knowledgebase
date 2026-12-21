@@ -32,11 +32,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[mechatronics/12-designing-a-sensor-system|Analysing and designing a sensor system]]**
    - [[mechatronics/12-designing-a-sensor-system#What a sensor system is|What a sensor system is]]
    - [[mechatronics/12-designing-a-sensor-system#The five budgets, in order|The five budgets, in order]]
-   - [[mechatronics/12-designing-a-sensor-system#Worked example 1: the range budget (a fail case)|Worked examples]] (5): start at the first and work through all 5
+   - [[mechatronics/12-designing-a-sensor-system#Worked example 1: the range budget (a fail case)|Worked examples]] (5)
    - [[mechatronics/12-designing-a-sensor-system#Runnable check|Runnable check]]
 4. **[[mechatronics/24-solenoids-and-relays|Solenoids and relays]]**
    - [[mechatronics/24-solenoids-and-relays#What solenoids and relays are|What solenoids and relays are]]
-   - [[mechatronics/24-solenoids-and-relays#Worked example 1: solenoid pull from NI, area and gap|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/24-solenoids-and-relays#Worked example 1: solenoid pull from NI, area and gap|Worked examples]] (4)
    - [[mechatronics/24-solenoids-and-relays#Runnable check|Runnable check]]
 5. **[[robotics/03-actuators-and-motion|Motors]]**
    - [[robotics/03-actuators-and-motion#The choice|The choice]]
@@ -52,19 +52,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/25-hydraulic-and-pneumatic-actuators#What fluid actuators are|What fluid actuators are]]
    - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Speed from flow|Speed from flow]]
    - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Oil for muscle, air for pace|Oil for muscle, air for pace]]
-   - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Worked example 1: push force = pressure × area|Worked examples]] (5): start at the first and work through all 5
+   - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Worked example 1: push force = pressure × area|Worked examples]] (5)
    - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Runnable check|Runnable check]]
 7. **[[mechatronics/26-smart-actuators|Smart actuators]]**
    - [[mechatronics/26-smart-actuators#What makes an actuator “smart”|What makes an actuator “smart”]]
    - [[mechatronics/26-smart-actuators#“Smart” means the loop is built in|“Smart” means the loop is built in]]
    - [[mechatronics/26-smart-actuators#Smart materials: movement without motors|Smart materials: movement without motors]]
-   - [[mechatronics/26-smart-actuators#Worked example 1: encoder resolution in degrees per count|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/26-smart-actuators#Worked example 1: encoder resolution in degrees per count|Worked examples]] (4)
    - [[mechatronics/26-smart-actuators#Runnable check|Runnable check]]
 8. **[[mechatronics/27-designing-an-actuator-system|Analysing and designing an actuator system]]**
    - [[mechatronics/27-designing-an-actuator-system#What actuator system design is|What actuator system design is]]
    - [[mechatronics/27-designing-an-actuator-system#Torque first|Torque first]]
    - [[mechatronics/27-designing-an-actuator-system#The four questions, continued|The four questions, continued]]
-   - [[mechatronics/27-designing-an-actuator-system#Worked example 1: the torque budget|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/27-designing-an-actuator-system#Worked example 1: the torque budget|Worked examples]] (4)
    - [[mechatronics/27-designing-an-actuator-system#Runnable check|Runnable check]]
 9. **[[mechatronics/34-parallel-manipulators|Kinematics of parallel manipulators: the Stewart-Gough platform]]**
    - [[mechatronics/34-parallel-manipulators#What changes from serial to parallel|What changes from serial to parallel]]
@@ -96,7 +96,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/35-robot-dynamics#The Newton–Euler method|The Newton–Euler method]]
    - [[mechatronics/35-robot-dynamics#The Lagrangian method|The Lagrangian method]]
    - [[mechatronics/35-robot-dynamics#The one-link arm|The one-link arm]]
-   - [[mechatronics/35-robot-dynamics#Worked example: the one-link arm's equation|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/35-robot-dynamics#Worked example: the one-link arm's equation|Worked examples]] (2)
    - [[mechatronics/35-robot-dynamics#Making it first order: the state variables|Making it first order: the state variables]]
    - [[mechatronics/35-robot-dynamics#Linearising about the hanging position|Linearising about the hanging position]]
    - [[mechatronics/35-robot-dynamics#The state-space form|The state-space form]]

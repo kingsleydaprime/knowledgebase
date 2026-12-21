@@ -36,7 +36,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/02a-index-notation-by-hand#Products in index notation|Products in index notation]]
    - [[continuum-mechanics/02a-index-notation-by-hand#Worked example 1: a triple product|Worked example 1: a triple product]]
    - [[continuum-mechanics/02a-index-notation-by-hand#Contracting two alternating symbols|Contracting two alternating symbols]]
-   - [[continuum-mechanics/02a-index-notation-by-hand#Worked example 2: proving BAC–CAB|Worked examples]] (2): start at the first and work through all 2
+   - [[continuum-mechanics/02a-index-notation-by-hand#Worked example 2: proving BAC–CAB|Worked examples]] (2)
    - [[continuum-mechanics/02a-index-notation-by-hand#Your turn: evaluate and prove|Your turn: evaluate and prove]]
 2. **[[continuum-mechanics/02b-dyads-components-and-decompositions|Tensors, dyads and their decompositions]]**
    - [[continuum-mechanics/02b-dyads-components-and-decompositions#What a tensor and a dyad are|What a tensor and a dyad are]]
@@ -62,13 +62,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
 4. **[[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors|Orthogonal tensors and the Cayley–Hamilton theorem]]**
    - [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors#Cayley–Hamilton|Cayley–Hamilton]]
    - [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors#Orthogonal tensors|Orthogonal tensors]]
-   - [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors#Worked example 3: an orthogonal tensor (2025/26 Q1a)|Worked examples]] (2): start at the first and work through all 2
+   - [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors#Worked example 3: an orthogonal tensor (2025/26 Q1a)|Worked examples]] (2)
    - [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors#Your turn: invariants of a diagonal tensor|Your turn: invariants of a diagonal tensor]]
 5. **[[continuum-mechanics/02d-differentiating-tensor-functions|Differentiating tensor functions (Gateaux and Fréchet)]]**
    - [[continuum-mechanics/02d-differentiating-tensor-functions#What differentiating a tensor function is|What differentiating a tensor function is]]
    - [[continuum-mechanics/02d-differentiating-tensor-functions#The Gateaux differential|The Gateaux differential]]
    - [[continuum-mechanics/02d-differentiating-tensor-functions#The Fréchet derivative|The Fréchet derivative]]
-   - [[continuum-mechanics/02d-differentiating-tensor-functions#Worked example 1: a scalar of a vector|Worked examples]] (4): start at the first and work through all 4
+   - [[continuum-mechanics/02d-differentiating-tensor-functions#Worked example 1: a scalar of a vector|Worked examples]] (4)
    - [[continuum-mechanics/02d-differentiating-tensor-functions#Traces of products|Traces of products]]
    - [[continuum-mechanics/02d-differentiating-tensor-functions#Checking in components|Checking in components]]
    - [[continuum-mechanics/02d-differentiating-tensor-functions#Your turn: a trace of a cube|Your turn: a trace of a cube]]
@@ -76,7 +76,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/02e-field-identities-in-index-notation#What field identities are|What field identities are]]
    - [[continuum-mechanics/02e-field-identities-in-index-notation#The operations|The operations]]
    - [[continuum-mechanics/02e-field-identities-in-index-notation#Two facts that do most of the work|Two facts that do most of the work]]
-   - [[continuum-mechanics/02e-field-identities-in-index-notation#Worked example 1: div(φv) and grad(u · v)|Worked examples]] (4): start at the first and work through all 4
+   - [[continuum-mechanics/02e-field-identities-in-index-notation#Worked example 1: div(φv) and grad(u · v)|Worked examples]] (4)
    - [[continuum-mechanics/02e-field-identities-in-index-notation#More identities|More identities]]
    - [[continuum-mechanics/02e-field-identities-in-index-notation#Your turn: div(u × v)|Your turn: div(u × v)]]
 7. **[[continuum-mechanics/03-kinematics-of-deformation|Kinematics: motion and the deformation gradient]]**
@@ -91,7 +91,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/04a-kinematics-and-strain-by-hand#What kinematics by hand is|What kinematics by hand is]]
    - [[continuum-mechanics/04a-kinematics-and-strain-by-hand#Worked example 1: inverting a motion (2025/26 Q6a)|Worked example 1: inverting a motion (2025/26 Q6a)]]
    - [[continuum-mechanics/04a-kinematics-and-strain-by-hand#The deformation gradient of Q6a|The deformation gradient of Q6a]]
-   - [[continuum-mechanics/04a-kinematics-and-strain-by-hand#Worked example 2: a sheared block (2025/26 Q6c)|Worked examples]] (5): start at the first and work through all 5
+   - [[continuum-mechanics/04a-kinematics-and-strain-by-hand#Worked example 2: a sheared block (2025/26 Q6c)|Worked examples]] (5)
    - [[continuum-mechanics/04a-kinematics-and-strain-by-hand#Your turn: a uniform stretch|Your turn: a uniform stretch]]
 8. **[[continuum-mechanics/04-strain-measures|Strain measures]]**
    - [[continuum-mechanics/04-strain-measures#The requirement|The requirement]]

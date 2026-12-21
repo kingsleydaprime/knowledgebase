@@ -60,7 +60,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 8. **[[mechatronics/05-sensors-and-transducers|Transducers]]**
    - [[mechatronics/05-sensors-and-transducers#What a sensor is|What a sensor is]]
    - [[mechatronics/05-sensors-and-transducers#A spring is a transducer|A spring is a transducer]]
-   - [[mechatronics/05-sensors-and-transducers#Worked example 1: force from a stretch, the plain case|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/05-sensors-and-transducers#Worked example 1: force from a stretch, the plain case|Worked examples]] (4)
    - [[mechatronics/05-sensors-and-transducers#Sensor or transducer?|Sensor or transducer?]]
    - [[mechatronics/05-sensors-and-transducers#The mechatronic measurement loop|The mechatronic measurement loop]]
    - [[mechatronics/05-sensors-and-transducers#The instrumentation chain|The instrumentation chain]]

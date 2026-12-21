@@ -20,7 +20,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/01-what-a-project-is#How the standards bodies say it|How the standards bodies say it]]
    - [[planning-and-scheduling/01-what-a-project-is#Five bodies, one idea|Five bodies, one idea]]
    - [[planning-and-scheduling/01-what-a-project-is#Project or operation?|Project or operation?]]
-   - [[planning-and-scheduling/01-what-a-project-is#Worked example 1: the fence against the bakery|Worked examples]] (4): start at the first and work through all 4
+   - [[planning-and-scheduling/01-what-a-project-is#Worked example 1: the fence against the bakery|Worked examples]] (4)
    - [[planning-and-scheduling/01-what-a-project-is#The nine characteristics of a project|The nine characteristics of a project]]
    - [[planning-and-scheduling/01-what-a-project-is#The nine characteristics: the other four|The nine characteristics: the other four]]
    - [[planning-and-scheduling/01-what-a-project-is#One word from a term paper to a Mars mission|One word from a term paper to a Mars mission]]
@@ -33,7 +33,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/04-pmbok-1#The five process groups|The five process groups]]
    - [[planning-and-scheduling/04-pmbok-1#The level of activity across the groups|The level of activity across the groups]]
    - [[planning-and-scheduling/04-pmbok-1#Reading the level-of-activity diagram|Reading the level-of-activity diagram]]
-   - [[planning-and-scheduling/04-pmbok-1#Worked example 1: the fence through all five groups|Worked examples]] (4): start at the first and work through all 4
+   - [[planning-and-scheduling/04-pmbok-1#Worked example 1: the fence through all five groups|Worked examples]] (4)
 3. **[[engineering-design-and-prototyping/05-stakeholder-analysis|Stakeholders, beneficiaries and impacted persons]]**
    - [[engineering-design-and-prototyping/05-stakeholder-analysis#What a stakeholder is|What a stakeholder is]]
    - [[engineering-design-and-prototyping/05-stakeholder-analysis#Kinds of stakeholder|Kinds of stakeholder]]
@@ -53,7 +53,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/06-work-breakdown-structure#Core rules for a sound work breakdown structure|Core rules for a sound work breakdown structure]]
    - [[planning-and-scheduling/06-work-breakdown-structure#How to build a WBS, step by step|How to build a WBS, step by step]]
    - [[planning-and-scheduling/06-work-breakdown-structure#Why estimating at the bottom works|Why estimating at the bottom works]]
-   - [[planning-and-scheduling/06-work-breakdown-structure#Worked example 1: counting the fence tree level by level|Worked examples]] (4): start at the first and work through all 4
+   - [[planning-and-scheduling/06-work-breakdown-structure#Worked example 1: counting the fence tree level by level|Worked examples]] (4)
 6. **[[planning-and-scheduling/35-bar-charts-line-of-balance-and-time-location-charts|Gantt charts]]**
    - [[planning-and-scheduling/35-bar-charts-line-of-balance-and-time-location-charts#What these charts are for|What these charts are for]]
    - [[planning-and-scheduling/35-bar-charts-line-of-balance-and-time-location-charts#Worked example 1: the fence as a bar chart|Worked example 1: the fence as a bar chart]]
@@ -73,7 +73,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/14-critical-path-method-1#The fence: the merge at F|The fence: the merge at F]]
    - [[planning-and-scheduling/14-critical-path-method-1#Worked example 1 continued: the full forward table|Worked example 1 continued: the full forward table]]
    - [[planning-and-scheduling/14-critical-path-method-1#The forward pass on the diagram|The forward pass on the diagram]]
-   - [[planning-and-scheduling/14-critical-path-method-1#Worked example 2: a fresh five-activity project|Worked examples]] (3): start at the first and work through all 3
+   - [[planning-and-scheduling/14-critical-path-method-1#Worked example 2: a fresh five-activity project|Worked examples]] (3)
    - [[planning-and-scheduling/14-critical-path-method-1#Lesson exercise: an eight-activity project|Lesson exercise: an eight-activity project]]
 8. **[[planning-and-scheduling/19-pert-1|PERT]]**
    - [[planning-and-scheduling/19-pert-1#What PERT is|What PERT is]]
@@ -82,16 +82,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/19-pert-1#The expected time|The expected time]]
    - [[planning-and-scheduling/19-pert-1#The spread: standard deviation and variance|The spread: standard deviation and variance]]
    - [[planning-and-scheduling/19-pert-1#Reading the columns: a warning|Reading the columns: a warning]]
-   - [[planning-and-scheduling/19-pert-1#Worked example 1: erecting the fence, formula first|Worked examples]] (5): start at the first and work through all 5
+   - [[planning-and-scheduling/19-pert-1#Worked example 1: erecting the fence, formula first|Worked examples]] (5)
 9. **[[engineering-economics/22-risk-and-uncertainty-1|Risk analysis and forecasting]]**
    - [[engineering-economics/22-risk-and-uncertainty-1#What risk and uncertainty are|What risk and uncertainty are]]
    - [[engineering-economics/22-risk-and-uncertainty-1#Risk vs uncertainty|Risk vs uncertainty]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 1: classifying two futures, traced|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 1: classifying two futures, traced|Worked examples]] (2)
    - [[engineering-economics/22-risk-and-uncertainty-1#Certainty, risk and uncertainty|Certainty, risk and uncertainty]]
    - [[engineering-economics/22-risk-and-uncertainty-1#The five categories of risk: what they are|The five categories of risk: what they are]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#The five categories: engineering examples|The five categories worked examples]] (3): start at the first and work through all 3
+   - [[engineering-economics/22-risk-and-uncertainty-1#The five categories: engineering examples|The five categories worked examples]] (3)
    - [[engineering-economics/22-risk-and-uncertainty-1#How each category affects economic decisions|How each category affects economic decisions]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: a market-risk shock priced into present worth|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: a market-risk shock priced into present worth|Worked examples]] (2)
 10. **[[operations-research/02-formulating-linear-programs|Linear programming as an aid to decisions; transport and materials handling]]**
    - [[operations-research/02-formulating-linear-programs#1. Why this exists|1. Why this exists]]
    - [[operations-research/02-formulating-linear-programs#2. The four assumptions hiding in "linear"|2. The four assumptions hiding in "linear"]]
@@ -106,7 +106,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/39-earned-value#The two variances|The two variances]]
    - [[planning-and-scheduling/39-earned-value#The two indices|The two indices]]
    - [[planning-and-scheduling/39-earned-value#Reading all four together|Reading all four together]]
-   - [[planning-and-scheduling/39-earned-value#Worked example 2: ahead of schedule, over budget|Worked examples]] (2): start at the first and work through all 2
+   - [[planning-and-scheduling/39-earned-value#Worked example 2: ahead of schedule, over budget|Worked examples]] (2)
 12. **[[human-factors-and-ergonomics/01-what-ergonomics-is|Human factors and environmental impact in project design]]**
 13. **[[engineering-economics/37-projects-1|The project business case: financial, technical and social feasibility]]**
    - [[engineering-economics/37-projects-1#What a project is|What a project is]]
@@ -123,7 +123,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/40-leadership-and-project-management#What a project manager does as a leader|What a project manager does as a leader]]
    - [[planning-and-scheduling/40-leadership-and-project-management#Who commissions the work and who leads it|Who commissions the work and who leads it]]
    - [[planning-and-scheduling/40-leadership-and-project-management#Responsible, accountable, consulted, informed (RACI)|Responsible, accountable, consulted, informed (RACI)]]
-   - [[planning-and-scheduling/40-leadership-and-project-management#Worked example 1: directing the first morning|Worked examples]] (4): start at the first and work through all 4
+   - [[planning-and-scheduling/40-leadership-and-project-management#Worked example 1: directing the first morning|Worked examples]] (4)
    - [[planning-and-scheduling/40-leadership-and-project-management#Five skills a project manager uses|Five skills a project manager uses]]
 
 ## About this page

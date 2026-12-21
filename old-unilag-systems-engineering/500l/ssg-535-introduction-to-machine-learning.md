@@ -23,23 +23,23 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/05-model-evaluation/01-evaluation-metrics-1#2. Precision|2. Precision]]
    - [[machine-learning/05-model-evaluation/01-evaluation-metrics-1#3. Recall|3. Recall]]
    - [[machine-learning/05-model-evaluation/01-evaluation-metrics-1#4. F1-Score|4. F1-Score]]
-   - [[machine-learning/05-model-evaluation/01-evaluation-metrics-1#Worked example 1: all four metrics from one matrix|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/05-model-evaluation/01-evaluation-metrics-1#Worked example 1: all four metrics from one matrix|Worked examples]] (2)
    - [[machine-learning/05-model-evaluation/04-evaluation-metrics-4#The ROC curve and AUC values|ROC curve and AUC]] *(asked in past papers)*
-   - [[machine-learning/05-model-evaluation/04-evaluation-metrics-4#Worked example 2: an ROC curve and its AUC, by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/05-model-evaluation/04-evaluation-metrics-4#Worked example 2: an ROC curve and its AUC, by hand|Worked examples]] (2)
    - [[machine-learning/05-model-evaluation/04-evaluation-metrics-4#Why AUC and log loss don't depend on one threshold|Why AUC and log loss don't depend on one threshold]]
    - [[machine-learning/05-model-evaluation/03-evaluation-metrics-3#Logarithmic Loss (Log Loss)|Log loss]]
-   - [[machine-learning/05-model-evaluation/03-evaluation-metrics-3#Worked example 1: log loss for three predictions|Worked examples]] (3): start at the first and work through all 3
+   - [[machine-learning/05-model-evaluation/03-evaluation-metrics-3#Worked example 1: log loss for three predictions|Worked examples]] (3)
    - [[machine-learning/05-model-evaluation/05-evaluation-metrics-5#1. Mean Absolute Error (MAE)|MAE]] *(asked in past papers)*
    - [[machine-learning/05-model-evaluation/05-evaluation-metrics-5#2. Mean Squared Error (MSE)|2. Mean Squared Error (MSE)]]
    - [[machine-learning/05-model-evaluation/05-evaluation-metrics-5#3. Root Mean Squared Error (RMSE)|MSE and RMSE]] *(asked in past papers)*
    - [[machine-learning/05-model-evaluation/05-evaluation-metrics-5#4. R² (R-squared)|R²]] *(asked in past papers)*
    - [[machine-learning/05-model-evaluation/05-evaluation-metrics-5#5. Mean Absolute Percentage Error (MAPE)|MAPE]] *(asked in past papers)*
-   - [[machine-learning/05-model-evaluation/05-evaluation-metrics-5#Worked example 1: all five on one table|Worked examples]] (4): start at the first and work through all 4
+   - [[machine-learning/05-model-evaluation/05-evaluation-metrics-5#Worked example 1: all five on one table|Worked examples]] (4)
    - [[machine-learning/05-model-evaluation/05-evaluation-metrics-5#Regression metrics in scikit-learn|Regression metrics in scikit-learn]]
    - [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1#Under-fitting vs over-fitting|Overfitting and underfitting]] *(asked in past papers)*
    - [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1#Recognizing it|Recognizing it]]
    - [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1#The opposite failure — underfitting|The opposite failure — underfitting]]
-   - [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1#Worked example 1: diagnosing three models|Worked examples]] (3): start at the first and work through all 3
+   - [[machine-learning/05-model-evaluation/06-overfitting-and-regularization-1#Worked example 1: diagnosing three models|Worked examples]] (3)
    - [[machine-learning/05-model-evaluation/08-validation-and-tuning-1#K-fold cross-validation step by step|Cross-validation]]
    - [[machine-learning/05-model-evaluation/08-validation-and-tuning-1#Benefits of Cross-Validation|Benefits of Cross-Validation]]
    - [[machine-learning/05-model-evaluation/08-validation-and-tuning-1#More benefits of cross-validation|More benefits of cross-validation]]
@@ -58,24 +58,24 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1#How KNN Works (step by step)|K-nearest neighbours]]
    - [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1#K-Neighbors Classification|K-Neighbors Classification]]
    - [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1#Measuring "closest"|Measuring "closest"]]
-   - [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1#Worked example 1: K = 1|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1#Worked example 1: K = 1|Worked examples]] (2)
    - [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1#A shortcut: squared distances|A shortcut: squared distances]]
-   - [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1#Worked example 3: three features|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/06-classical-ml/02-k-nearest-neighbours-1#Worked example 3: three features|Worked examples]] (2)
    - [[machine-learning/06-classical-ml/06-distance-measures#The four distance measures|Distance measures]]
    - [[machine-learning/06-classical-ml/06-distance-measures#Two more distance measures|Two more distance measures]]
-   - [[machine-learning/06-classical-ml/06-distance-measures#Worked example 1: two features|Worked examples]] (6): start at the first and work through all 6
+   - [[machine-learning/06-classical-ml/06-distance-measures#Worked example 1: two features|Worked examples]] (6)
 3. **[[machine-learning/06-classical-ml/09-decision-trees-1|Decision trees]]**
    - [[machine-learning/06-classical-ml/09-decision-trees-1#Parts of a decision tree|What a decision tree is]]
    - [[machine-learning/06-classical-ml/09-decision-trees-1#Types of Decision Trees|Types of Decision Trees]]
    - [[machine-learning/06-classical-ml/09-decision-trees-1#How to Choose the Best Attribute at Each Node|How to Choose the Best Attribute at Each Node]]
    - [[machine-learning/06-classical-ml/09-decision-trees-1#Entropy|Entropy]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/09-decision-trees-1#What entropy values mean|What entropy values mean]]
-   - [[machine-learning/06-classical-ml/09-decision-trees-1#Worked example 1: a pure set|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/06-classical-ml/09-decision-trees-1#Worked example 1: a pure set|Worked examples]] (2)
    - [[machine-learning/06-classical-ml/09-decision-trees-1#Logs in base 2 on a calculator|Logs in base 2 on a calculator]]
-   - [[machine-learning/06-classical-ml/09-decision-trees-1#Worked example 3: an uneven set|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/06-classical-ml/09-decision-trees-1#Worked example 3: an uneven set|Worked examples]] (2)
    - [[machine-learning/06-classical-ml/10-decision-trees-2#Information gain|Information gain]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/10-decision-trees-2#The information gain formula|The information gain formula]]
-   - [[machine-learning/06-classical-ml/10-decision-trees-2#Worked example 1: the gain of Windy|Worked examples]] (17): start at the first and work through all 17
+   - [[machine-learning/06-classical-ml/10-decision-trees-2#Worked example 1: the gain of Windy|Worked examples]] (17)
    - [[machine-learning/06-classical-ml/11-decision-trees-3#Step 1: Choose the root node|Choosing the root node by hand (Play Tennis)]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/11-decision-trees-3#Root node: Outlook|Root node: Outlook]]
    - [[machine-learning/06-classical-ml/11-decision-trees-3#Root node: Outlook's information gain|Root node: Outlook's information gain]]
@@ -97,7 +97,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/12-decision-trees-4#Rain branch: the winner|Rain branch: the winner]]
    - [[machine-learning/06-classical-ml/12-decision-trees-4#The final decision tree|The final decision tree]]
    - [[machine-learning/06-classical-ml/13-decision-trees-5#The Gini formula|Gini impurity]] *(asked in past papers)*
-   - [[machine-learning/06-classical-ml/13-decision-trees-5#Gini worked example 1: a pure node and an even node|Worked examples]] (4): start at the first and work through all 4
+   - [[machine-learning/06-classical-ml/13-decision-trees-5#Gini worked example 1: a pure node and an even node|Worked examples]] (4)
    - [[machine-learning/06-classical-ml/13-decision-trees-5#Step 1: Gini Index of the whole dataset|Step 1: Gini Index of the whole dataset]]
    - [[machine-learning/06-classical-ml/13-decision-trees-5#Step 2: Choose the root node|Step 2: Choose the root node]]
    - [[machine-learning/06-classical-ml/13-decision-trees-5#Root node: Weather|Root node: Weather]]
@@ -106,15 +106,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/13-decision-trees-5#Root node: Money|Root node: Money]]
    - [[machine-learning/06-classical-ml/13-decision-trees-5#Root node: picking the winner|Root node: picking the winner]]
    - [[machine-learning/06-classical-ml/15-decision-trees-7#Seeing entropy and Gini side by side|Entropy against Gini]] *(asked in past papers)*
-   - [[machine-learning/06-classical-ml/15-decision-trees-7#Worked example 2: a three-way split|Worked examples]] (4): start at the first and work through all 4
+   - [[machine-learning/06-classical-ml/15-decision-trees-7#Worked example 2: a three-way split|Worked examples]] (4)
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Pruning: Preventing Over-fitting in Decision Trees|Pruning and overfitting]]
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Advantages and Disadvantages of Decision Trees|Advantages and disadvantages]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Applications|Applications]]
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Decision trees in scikit-learn|Decision trees in scikit-learn]]
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Random forests — many trees, averaged|Random forests]]
-   - [[machine-learning/06-classical-ml/16-decision-trees-8#Worked example 1: a forest votes|Worked examples]] (3): start at the first and work through all 3
+   - [[machine-learning/06-classical-ml/16-decision-trees-8#Worked example 1: a forest votes|Worked examples]] (3)
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Gradient boosting — the tabular-data champion|Gradient boosting — the tabular-data champion]]
-   - [[machine-learning/06-classical-ml/16-decision-trees-8#Worked example 4: two rounds of boosting|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/06-classical-ml/16-decision-trees-8#Worked example 4: two rounds of boosting|Worked examples]] (2)
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Bagging vs boosting — the distinction|Bagging vs boosting — the distinction]]
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Why this family matters so much|Why this family matters so much]]
 4. **[[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian networks]]**
@@ -128,27 +128,27 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/21-bayesian-networks-1#The WetGrass table|The WetGrass table]]
    - [[machine-learning/06-classical-ml/21-bayesian-networks-1#Bayes Theorem|Bayes' theorem]]
    - [[machine-learning/06-classical-ml/21-bayesian-networks-1#Where Bayes theorem comes from|Where Bayes theorem comes from]]
-   - [[machine-learning/06-classical-ml/21-bayesian-networks-1#Worked example 1: two nodes on one arrow|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/06-classical-ml/21-bayesian-networks-1#Worked example 1: two nodes on one arrow|Worked examples]] (2)
    - [[machine-learning/06-classical-ml/21-bayesian-networks-1#Why we multiply each node given its parents, step 1|Why we multiply each node given its parents, step 1]]
    - [[machine-learning/06-classical-ml/21-bayesian-networks-1#Why we multiply each node given its parents, step 2|Why we multiply each node given its parents, step 2]]
    - [[machine-learning/06-classical-ml/21-bayesian-networks-1#Why we multiply each node given its parents, step 3|Why we multiply each node given its parents, step 3]]
    - [[machine-learning/06-classical-ml/21-bayesian-networks-1#Above, beside and below|Above, beside and below]]
-   - [[machine-learning/06-classical-ml/21-bayesian-networks-1#Worked example 2: a whole chain of four nodes|Worked examples]] (6): start at the first and work through all 6
-   - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Worked example 1: a false alarm, and both call|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/06-classical-ml/21-bayesian-networks-1#Worked example 2: a whole chain of four nodes|Worked examples]] (6)
+   - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Worked example 1: a false alarm, and both call|Worked examples]] (2)
    - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Does the order matter?|Does the order matter?]]
-   - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Worked example 2: will John call?|Worked examples]] (6): start at the first and work through all 6
+   - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Worked example 2: will John call?|Worked examples]] (6)
    - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Conditional Independence|Conditional Independence]]
    - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Joint Probability Distribution|Joint Probability Distribution]]
    - [[machine-learning/06-classical-ml/22-bayesian-networks-2#The sprinkler network's joint distribution|The sprinkler network's joint distribution]]
    - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Inference in Bayesian Networks|Inference in Bayesian Networks]]
    - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Summing Out Variables (Marginalization)|Summing Out Variables (Marginalization)]]
-   - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Worked example 4: P(WetGrass) by summing out|Worked examples]] (3): start at the first and work through all 3
+   - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Worked example 4: P(WetGrass) by summing out|Worked examples]] (3)
    - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Learning Bayesian Networks|Learning Bayesian Networks]]
    - [[machine-learning/06-classical-ml/22-bayesian-networks-2#Applications of Bayesian Networks (Forecasting)|Applications of Bayesian Networks (Forecasting)]]
 5. **[[machine-learning/06-classical-ml/25-kernel-machines-1|Kernel machines]]**
    - [[machine-learning/06-classical-ml/25-kernel-machines-1#What a kernel function computes|What a kernel computes]]
    - [[machine-learning/06-classical-ml/25-kernel-machines-1#Kernel Trick|The kernel trick]] *(asked in past papers)*
-   - [[machine-learning/06-classical-ml/25-kernel-machines-1#Worked example 1: lifting points so a line can split them|Worked examples]] (3): start at the first and work through all 3
+   - [[machine-learning/06-classical-ml/25-kernel-machines-1#Worked example 1: lifting points so a line can split them|Worked examples]] (3)
    - [[machine-learning/06-classical-ml/26-kernel-machines-2#Kernel Methods in Support Vector Machine (SVM)|Support vector machines]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/26-kernel-machines-2#A kernelized SVM in action|A kernelized SVM in action]]
    - [[machine-learning/06-classical-ml/26-kernel-machines-2#Kernel Ridge Regression: A Regularized Approach|Kernel Ridge Regression: A Regularized Approach]]
@@ -162,7 +162,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/27-clustering-1#Clustering type 1: centroid-based (partitioning methods)|Clustering type 1: centroid-based (partitioning methods)]]
    - [[machine-learning/06-classical-ml/27-clustering-1#Centroid-based algorithms: K-means and K-medoid|Centroid-based algorithms: K-means and K-medoid]]
    - [[machine-learning/06-classical-ml/27-clustering-1#K-means step by step|K-means step by step]]
-   - [[machine-learning/06-classical-ml/27-clustering-1#Worked example 1: the first round|Worked examples]] (5): start at the first and work through all 5
+   - [[machine-learning/06-classical-ml/27-clustering-1#Worked example 1: the first round|Worked examples]] (5)
    - [[machine-learning/06-classical-ml/28-clustering-2#Clustering type 2: density-based (model-based methods)|Other kinds of clustering]]
    - [[machine-learning/06-classical-ml/28-clustering-2#Clustering type 3: connectivity-based (hierarchical)|Hierarchical clustering]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/28-clustering-2#Clustering type 4: distribution-based|Clustering type 4: distribution-based]]

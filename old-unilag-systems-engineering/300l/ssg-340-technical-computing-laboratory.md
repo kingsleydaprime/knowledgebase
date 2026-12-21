@@ -54,7 +54,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/01-the-matlab-environment#Step 3: Command Window now, saved file later|Step 3: Command Window now, saved file later]]
    - [[languages/11-matlab/01-the-matlab-environment#Step 4: the semicolon, and the automatic ans|Step 4: the semicolon, and the automatic ans]]
    - [[languages/11-matlab/01-the-matlab-environment#Step 5: ask for help from inside the room|Step 5: ask for help from inside the room]]
-   - [[languages/11-matlab/01-the-matlab-environment#Worked example 1: the tour trace|Worked examples]] (3): start at the first and work through all 3
+   - [[languages/11-matlab/01-the-matlab-environment#Worked example 1: the tour trace|Worked examples]] (3)
    - [[languages/11-matlab/01-the-matlab-environment#The MATLAB in this lesson|The MATLAB in this lesson]]
 6. **[[languages/11-matlab/02-m-files|M-files]]**
    - [[languages/11-matlab/02-m-files#What an M-file is|What an M-file is]]
@@ -64,7 +64,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/02-m-files#Step 3: the four input and output shapes|Step 3: the four input and output shapes]]
    - [[languages/11-matlab/02-m-files#Step 4: comments that explain, in two sizes|Step 4: comments that explain, in two sizes]]
    - [[languages/11-matlab/02-m-files#Step 5: organise files so the names find each other|Step 5: organise files so the names find each other]]
-   - [[languages/11-matlab/02-m-files#Worked example 1: script builds, function doubles|Worked examples]] (3): start at the first and work through all 3
+   - [[languages/11-matlab/02-m-files#Worked example 1: script builds, function doubles|Worked examples]] (3)
    - [[languages/11-matlab/02-m-files#The MATLAB in this lesson|The MATLAB in this lesson]]
 7. **[[languages/11-matlab/03-programming-in-matlab|Programming in MATLAB]]**
    - [[languages/11-matlab/03-programming-in-matlab#What programming in MATLAB is|What programming in MATLAB is]]
@@ -77,7 +77,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/03-programming-in-matlab#Step 5: logical indexing selects by test, in place|Step 5: logical indexing selects by test, in place]]
    - [[languages/11-matlab/03-programming-in-matlab#Step 6: control flow steers the whole-table work|Step 6: control flow steers the whole-table work]]
    - [[languages/11-matlab/03-programming-in-matlab#Step 6: control flow: conditions pick one branch|Step 6: control flow: conditions pick one branch]]
-   - [[languages/11-matlab/03-programming-in-matlab#Worked example 1: indexing and end on the thread table|Worked examples]] (5): start at the first and work through all 5
+   - [[languages/11-matlab/03-programming-in-matlab#Worked example 1: indexing and end on the thread table|Worked examples]] (5)
    - [[languages/11-matlab/03-programming-in-matlab#The MATLAB in this lesson|The MATLAB in this lesson]]
 8. **[[languages/11-matlab/04-visualisation|Visualisation in MATLAB]]**
    - [[languages/11-matlab/04-visualisation#What visualisation is|What visualisation is]]
@@ -88,7 +88,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/04-visualisation#Step 4: subplot splits the sheet into panels|Step 4: subplot splits the sheet into panels]]
    - [[languages/11-matlab/04-visualisation#Step 5: surf and contour — the same grid, drawn two ways|Step 5: surf and contour — the same grid, drawn two ways]]
    - [[languages/11-matlab/04-visualisation#Step 5: contour flattens the same grid|Step 5: contour flattens the same grid]]
-   - [[languages/11-matlab/04-visualisation#Worked example 1: the curve_data script, traced|Worked examples]] (3): start at the first and work through all 3
+   - [[languages/11-matlab/04-visualisation#Worked example 1: the curve_data script, traced|Worked examples]] (3)
    - [[languages/11-matlab/04-visualisation#The MATLAB in this lesson|The MATLAB in this lesson]]
 9. **[[languages/11-matlab/05-toolboxes|MATLAB toolboxes]]**
    - [[languages/11-matlab/05-toolboxes#What toolboxes are|What toolboxes are]]
@@ -97,7 +97,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/05-toolboxes#Step 2: signals — convolution slides a kernel and adds products|Step 2: signals — convolution slides a kernel and adds products]]
    - [[languages/11-matlab/05-toolboxes#Step 3: control — a transfer shape evaluated at a chosen input|Step 3: control — a transfer shape evaluated at a chosen input]]
    - [[languages/11-matlab/05-toolboxes#Step 4: images — a fragment over a computed threshold grid|Step 4: images — a fragment over a computed threshold grid]]
-   - [[languages/11-matlab/05-toolboxes#Worked example 1: the convolution trace, product by product|Worked examples]] (5): start at the first and work through all 5
+   - [[languages/11-matlab/05-toolboxes#Worked example 1: the convolution trace, product by product|Worked examples]] (5)
    - [[languages/11-matlab/05-toolboxes#The MATLAB in this lesson|The MATLAB in this lesson]]
 10. **[[languages/11-matlab/06-connecting-to-external-applications|Connecting MATLAB to external applications]]**
    - [[languages/11-matlab/06-connecting-to-external-applications#What connecting to external applications is|What connecting to external applications is]]
@@ -106,7 +106,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/06-connecting-to-external-applications#Step 2: exact in text, lossy at a rounding|Step 2: exact in text, lossy at a rounding]]
    - [[languages/11-matlab/06-connecting-to-external-applications#Step 3: calling out — a process, a Python engine, a COM application|Step 3: calling out — a process, a Python engine, a COM application]]
    - [[languages/11-matlab/06-connecting-to-external-applications#Step 4: choosing the shape — hatch, parcel, or knock|Step 4: choosing the shape — hatch, parcel, or knock]]
-   - [[languages/11-matlab/06-connecting-to-external-applications#Worked example 1: the thread table, out and back, entry by entry|Worked examples]] (3): start at the first and work through all 3
+   - [[languages/11-matlab/06-connecting-to-external-applications#Worked example 1: the thread table, out and back, entry by entry|Worked examples]] (3)
    - [[languages/11-matlab/06-connecting-to-external-applications#The MATLAB in this lesson|The MATLAB in this lesson]]
 11. **[[languages/11-matlab/07-symbolic-maths|Symbolic mathematics]]**
    - [[languages/11-matlab/07-symbolic-maths#What symbolic maths is|What symbolic maths is]]
@@ -115,7 +115,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/07-symbolic-maths#Step 2: expand — four products, then collect like terms|Step 2: expand — four products, then collect like terms]]
    - [[languages/11-matlab/07-symbolic-maths#Step 3: differentiate and integrate — term by term, and back again|Step 3: differentiate and integrate — term by term, and back again]]
    - [[languages/11-matlab/07-symbolic-maths#Step 4: solve by the factors, then substitute — the honesty line|Step 4: solve by the factors, then substitute — the honesty line]]
-   - [[languages/11-matlab/07-symbolic-maths#Worked example 1: expand, differentiate, integrate, solve — one polynomial, every move|Worked examples]] (5): start at the first and work through all 5
+   - [[languages/11-matlab/07-symbolic-maths#Worked example 1: expand, differentiate, integrate, solve — one polynomial, every move|Worked examples]] (5)
    - [[languages/11-matlab/07-symbolic-maths#The MATLAB in this lesson|The MATLAB in this lesson]]
 12. **[[frontend/01-foundations/00-your-first-web-page|HTML]]**
    - [[frontend/01-foundations/00-your-first-web-page#1. Why this exists|1. Why this exists]]

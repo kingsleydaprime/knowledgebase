@@ -46,12 +46,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA: the increments|DDA: the increments]]
    - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA: the table for (1, 1) to (8, 5)|DDA: the table for (1, 1) to (8, 5)]]
    - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA: the three slope types again|DDA: the three slope types again]]
-   - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA: a second example, (0, 1) to (5, 5)|DDA worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA: a second example, (0, 1) to (5, 5)|DDA worked examples]] (4)
    - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA program|DDA program]]
    - [[computer-graphics/04-line-drawing-and-antialiasing-2#Disadvantage 1: cumulative rounding error|DDA's disadvantages]] *(asked in past papers)*
    - [[computer-graphics/04-line-drawing-and-antialiasing-2#How fast the error grows|How fast the error grows]]
    - [[computer-graphics/04-line-drawing-and-antialiasing-2#Working out the drift: four steps|Working out the drift: four steps]]
-   - [[computer-graphics/04-line-drawing-and-antialiasing-2#Drift example 2: rounded up, (0, 0) to (600, 400)|Drift worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/04-line-drawing-and-antialiasing-2#Drift example 2: rounded up, (0, 0) to (600, 400)|Drift worked examples]] (4)
    - [[computer-graphics/04-line-drawing-and-antialiasing-2#How much real computers drift|How much real computers drift]]
    - [[computer-graphics/04-line-drawing-and-antialiasing-2#Disadvantage 2: computationally expensive|Disadvantage 2: computationally expensive]]
    - [[computer-graphics/05-line-drawing-and-antialiasing-3#Deriving Bresenham for 0 < m < 1: step by step|Bresenham for 0 < m < 1]] *(asked in past papers)*
@@ -64,7 +64,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/05-line-drawing-and-antialiasing-3#Step 13: the start value|Step 13: the start value]]
    - [[computer-graphics/05-line-drawing-and-antialiasing-3#Step 13 continued: $b$ cancels|Step 13 continued: $b$ cancels]]
    - [[computer-graphics/05-line-drawing-and-antialiasing-3#Check it with numbers|Check it with numbers]]
-   - [[computer-graphics/05-line-drawing-and-antialiasing-3#Bresenham worked: the table for (1, 1) to (8, 5)|Bresenham worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/05-line-drawing-and-antialiasing-3#Bresenham worked: the table for (1, 1) to (8, 5)|Bresenham worked examples]] (2)
    - [[computer-graphics/05-line-drawing-and-antialiasing-3#Complexity of the line algorithms|Complexity of the line algorithms]]
    - [[computer-graphics/06-line-drawing-and-antialiasing-4#Deriving Bresenham for m > 1: step by step|Bresenham for m > 1]] *(asked in past papers)*
    - [[computer-graphics/06-line-drawing-and-antialiasing-4#Steps 1 to 5: the true line position and the two candidates|Steps 1 to 5: the true line position and the two candidates]]
@@ -91,7 +91,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/09-circle-drawing#3. The midpoint circle algorithm|Circle drawing]] *(asked in past papers)*
    - [[computer-graphics/09-circle-drawing#Midpoint circle: the start value and updates|Midpoint circle: the start value and updates]]
    - [[computer-graphics/09-circle-drawing#Midpoint circle: the steps|Midpoint circle: the steps]]
-   - [[computer-graphics/09-circle-drawing#Midpoint circle worked: r = 10, centre at the origin|Midpoint circle worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/09-circle-drawing#Midpoint circle worked: r = 10, centre at the origin|Midpoint circle worked examples]] (2)
    - [[computer-graphics/09-circle-drawing#Midpoint circle: runnable check|Midpoint circle: runnable check]]
    - [[computer-graphics/10-polygon-filling#2. The scan-line algorithm|Polygon filling]] *(asked in past papers)*
    - [[computer-graphics/10-polygon-filling#Scan-line algorithm: details that matter|Scan-line algorithm: details that matter]]
@@ -101,11 +101,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/15-clipping-1#Worked example 1: coding points, including past a corner|Worked example: region codes]]
    - [[computer-graphics/15-clipping-1#Cohen–Sutherland step 2: the loop|Cohen–Sutherland step 2: the loop]]
    - [[computer-graphics/15-clipping-1#Cohen–Sutherland: intersection formulas|Cohen–Sutherland: intersection formulas]]
-   - [[computer-graphics/15-clipping-1#Worked example 2: accept and reject without cutting|Cohen–Sutherland worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/15-clipping-1#Worked example 2: accept and reject without cutting|Cohen–Sutherland worked examples]] (4)
    - [[computer-graphics/16-clipping-2#2. Liang–Barsky|Clipping: Liang–Barsky]] *(asked in past papers)*
    - [[computer-graphics/16-clipping-2#Liang–Barsky: what $p_k$ tells you|Liang–Barsky: what $p_k$ tells you]]
    - [[computer-graphics/16-clipping-2#Liang–Barsky: the steps|Liang–Barsky: the steps]]
-   - [[computer-graphics/16-clipping-2#Worked example 3: Liang–Barsky on the line from Clipping 1|Liang–Barsky worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/16-clipping-2#Worked example 3: Liang–Barsky on the line from Clipping 1|Liang–Barsky worked examples]] (4)
    - [[computer-graphics/16-clipping-2#Why Liang–Barsky is faster, and how it relates to Cyrus–Beck|Why Liang–Barsky is faster, and how it relates to Cyrus–Beck]]
 3. **[[computer-graphics/14-2d-and-3d-transformations-1|Homogeneous coordinates]]**
    - [[computer-graphics/14-2d-and-3d-transformations-1#1. Why homogeneous coordinates|Why homogeneous coordinates]] *(asked in past papers)*
@@ -121,7 +121,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/14-2d-and-3d-transformations-1#Shear, reflection and the row-vector form|Row-vector and column-vector forms]] *(asked in past papers)*
    - [[computer-graphics/14-2d-and-3d-transformations-1#3. Recognising a matrix by its pattern|Recognising a matrix by its pattern]] *(asked in past papers)*
    - [[computer-graphics/14-2d-and-3d-transformations-1#4. Composing transformations|Composing transformations]] *(asked in past papers)*
-   - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 5: rotate, then scale, then translate (row vectors)|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 5: rotate, then scale, then translate (row vectors)|Worked examples]] (2)
    - [[computer-graphics/14-2d-and-3d-transformations-1#Keep the question's labels|Keep the question's labels]]
    - [[computer-graphics/17-2d-and-3d-transformations-2#1. Translation and scaling in 3D (4 × 4)|3D transformations]] *(asked in past papers)*
    - [[computer-graphics/17-2d-and-3d-transformations-2#4. Rotation about an axis that misses the origin|Rotation about an arbitrary axis]]
@@ -178,7 +178,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/21-curves-3#The cubic Bézier in detail|The cubic Bézier and its velocity]] *(asked in past papers)*
    - [[computer-graphics/21-curves-3#The cubic's velocity|The cubic's velocity]]
    - [[computer-graphics/21-curves-3#Bézier derivatives and end conditions|Bézier derivatives and end conditions]]
-   - [[computer-graphics/21-curves-3#5. Worked examples|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/21-curves-3#5. Worked examples|Worked examples]] (2)
    - [[computer-graphics/21-curves-3#Properties of Bézier curves|Properties of Bézier curves]]
    - [[computer-graphics/22-curves-4#Splitting a Bézier curve with de Casteljau|de Casteljau and splitting a curve]] *(asked in past papers)*
    - [[computer-graphics/22-curves-4#Worked (b): de Casteljau at t = 1/2|Worked (b): de Casteljau at t = 1/2]]

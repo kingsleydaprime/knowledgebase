@@ -18,7 +18,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[mechatronics/05-sensors-and-transducers|Why measurement matters; the measurement system block diagram]]**
    - [[mechatronics/05-sensors-and-transducers#What a sensor is|What a sensor is]]
    - [[mechatronics/05-sensors-and-transducers#A spring is a transducer|A spring is a transducer]]
-   - [[mechatronics/05-sensors-and-transducers#Worked example 1: force from a stretch, the plain case|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/05-sensors-and-transducers#Worked example 1: force from a stretch, the plain case|Worked examples]] (4)
    - [[mechatronics/05-sensors-and-transducers#Sensor or transducer?|Sensor or transducer?]]
    - [[mechatronics/05-sensors-and-transducers#The mechatronic measurement loop|The mechatronic measurement loop]]
    - [[mechatronics/05-sensors-and-transducers#The instrumentation chain|The instrumentation chain]]
@@ -27,7 +27,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/06-sensor-performance-characteristics#What the characteristics are for|What the characteristics are for]]
    - [[mechatronics/06-sensor-performance-characteristics#Sensitivity|Sensitivity]]
    - [[mechatronics/06-sensor-performance-characteristics#Sensitivity and linearity on one graph|Sensitivity and linearity on one graph]]
-   - [[mechatronics/06-sensor-performance-characteristics#Worked example 1: sensitivity, the plain case|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/06-sensor-performance-characteristics#Worked example 1: sensitivity, the plain case|Worked examples]] (4)
    - [[mechatronics/06-sensor-performance-characteristics#Resolution|Resolution]]
    - [[mechatronics/06-sensor-performance-characteristics#Accuracy|Accuracy]]
    - [[mechatronics/06-sensor-performance-characteristics#Worked example 5: error as a percentage, with its sign|Worked example 5: error as a percentage, with its sign]]
@@ -38,10 +38,10 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/08-measurement-uncertainty#What error propagation is|What error propagation is]]
    - [[mechatronics/08-measurement-uncertainty#The rule, in words and in symbols|The rule, in words and in symbols]]
    - [[mechatronics/08-measurement-uncertainty#The power rule shortcut|The power rule shortcut]]
-   - [[mechatronics/08-measurement-uncertainty#Worked example 1: the robot's speed — the values|Worked examples]] (5): start at the first and work through all 5
+   - [[mechatronics/08-measurement-uncertainty#Worked example 1: the robot's speed — the values|Worked examples]] (5)
    - [[mechatronics/08-measurement-uncertainty#When the formula is not a product of powers|When the formula is not a product of powers]]
    - [[mechatronics/08-measurement-uncertainty#The impedance by partial derivatives|The impedance by partial derivatives]]
-   - [[mechatronics/08-measurement-uncertainty#Worked example 3: electrical power, where a square wins|Worked examples]] (3): start at the first and work through all 3
+   - [[mechatronics/08-measurement-uncertainty#Worked example 3: electrical power, where a square wins|Worked examples]] (3)
 4. **[[electrical-measurement-and-instrumentation/02-the-pmmc-meter|Meters: PMMC, DC voltmeters and ammeters, range extension and RMS voltmeters]]**
 5. **[[electrical-measurement-and-instrumentation/06-electronic-voltmeters-and-digital-multimeters|Electronic voltmeters and digital multimeters]]**
 6. **[[electrical-measurement-and-instrumentation/07-potentiometers|Potentiometers and the Q-meter]]**
@@ -63,7 +63,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/07-choosing-and-classifying-sensors#How each classification affects performance|How each classification affects performance]]
    - [[mechatronics/07-choosing-and-classifying-sensors#The six selection criteria|The six selection criteria]]
    - [[mechatronics/07-choosing-and-classifying-sensors#The role of the datasheet|The role of the datasheet]]
-   - [[mechatronics/07-choosing-and-classifying-sensors#Worked example 1: the range coverage check|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/07-choosing-and-classifying-sensors#Worked example 1: the range coverage check|Worked examples]] (4)
 11. **[[continuum-mechanics/04-strain-measures|Resistive transducers: potentiometers and strain gauges]]**
    - [[continuum-mechanics/04-strain-measures#The requirement|The requirement]]
    - [[continuum-mechanics/04-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
@@ -79,20 +79,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/09-measuring-temperature#Why temperature is measured by proxy|Why temperature is measured by proxy]]
    - [[mechatronics/09-measuring-temperature#The three families side by side|The three families side by side]]
    - [[mechatronics/09-measuring-temperature#Thermocouples: a voltage from a difference|Thermocouples: a voltage from a difference]]
-   - [[mechatronics/09-measuring-temperature#Worked example 1: thermocouple voltage from a difference|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/09-measuring-temperature#Worked example 1: thermocouple voltage from a difference|Worked examples]] (2)
    - [[mechatronics/09-measuring-temperature#Resistance thermometers: resistance that rises steadily|Resistance thermometers: resistance that rises steadily]]
-   - [[mechatronics/09-measuring-temperature#Worked example 3: Pt100 resistance at a temperature|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/09-measuring-temperature#Worked example 3: Pt100 resistance at a temperature|Worked examples]] (2)
    - [[mechatronics/09-measuring-temperature#Thermistors: resistance that falls, then a divider|Thermistors: resistance that falls, then a divider]]
-   - [[mechatronics/09-measuring-temperature#Worked example 5: divider voltage at 50 degrees|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/09-measuring-temperature#Worked example 5: divider voltage at 50 degrees|Worked examples]] (2)
    - [[mechatronics/09-measuring-temperature#Runnable check|Runnable check]]
 14. **[[mechatronics/10-measuring-vibration-and-acceleration|Piezoelectric transducers]]**
    - [[mechatronics/10-measuring-vibration-and-acceleration#What measuring vibration is|What measuring vibration is]]
    - [[mechatronics/10-measuring-vibration-and-acceleration#Two kinds of accelerometer|Two kinds of accelerometer]]
    - [[mechatronics/10-measuring-vibration-and-acceleration#How a piezoelectric accelerometer works|How a piezoelectric accelerometer works]]
    - [[mechatronics/10-measuring-vibration-and-acceleration#Mounting is part of the measurement|Mounting is part of the measurement]]
-   - [[mechatronics/10-measuring-vibration-and-acceleration#Worked example 1: charge from acceleration|Worked examples]] (3): start at the first and work through all 3
+   - [[mechatronics/10-measuring-vibration-and-acceleration#Worked example 1: charge from acceleration|Worked examples]] (3)
    - [[mechatronics/10-measuring-vibration-and-acceleration#Resonance: the trap that sizes lie about|Resonance: the trap that sizes lie about]]
-   - [[mechatronics/10-measuring-vibration-and-acceleration#Worked example 4: is 1 kHz safely below a 20 kHz resonance?|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/10-measuring-vibration-and-acceleration#Worked example 4: is 1 kHz safely below a 20 kHz resonance?|Worked examples]] (2)
    - [[mechatronics/10-measuring-vibration-and-acceleration#Runnable check|Runnable check]]
 15. **[[electrical-measurement-and-instrumentation/16-light-transducers|Light transducers: photovoltaic cells and LDRs]]**
 

@@ -18,12 +18,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|Errors, accuracy and stability]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#What conditioning, stability and order are|What conditioning, stability and order are]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Conditioning|Conditioning]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Worked example 1: two lines crossing steeply|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Worked example 1: two lines crossing steeply|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Stability|Stability]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#A problem no method can save|A problem no method can save]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Orders of convergence|Orders of convergence]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Finding p from three errors|Finding p from three errors]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Worked example 3: the order of Newton's method|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Worked example 3: the order of Newton's method|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Order of accuracy|Order of accuracy]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Finding p from two step sizes|Finding p from two step sizes]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2#Worked example 5: the order of the central difference|Worked example 5: the order of the central difference]]
@@ -33,14 +33,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 1: the gap near a million|Worked example 1: the gap near a million]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Comparing two floats|Comparing two floats]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Catastrophic cancellation|Catastrophic cancellation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 2: the small root on a 4-figure calculator|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 2: the small root on a 4-figure calculator|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Other cancellations and their fixes|Other cancellations and their fixes]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Summation|Summation]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 4: ten small numbers swallowed|Worked example 4: ten small numbers swallowed]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Kahan and pairwise summation|Kahan and pairwise summation]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#What error propagation is|What error propagation is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#The condition number|The condition number]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 1: the exponential at x = 10|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 1: the exponential at x = 10|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Condition numbers worth knowing|Condition numbers worth knowing]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 3: the logarithm near 1 and near 20|Worked example 3: the logarithm near 1 and near 20]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Forward and backward error|Forward and backward error]]
@@ -50,9 +50,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
 2. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Applications to non-linear equations]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#What root finding is|What root finding is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Bisection|Bisection]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 1: how many bisection steps|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 1: how many bisection steps|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Newton's method|Newton's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 3: two Newton steps|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 3: two Newton steps|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#When Newton fails|When Newton fails]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 5: a double root slows Newton down|Worked example 5: a double root slows Newton down]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#What the secant method is|What the secant method is]]
@@ -70,16 +70,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand#Bisection|Bisection]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand#Worked example 1: bisection|Worked example 1: bisection]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand#Regula falsi (false position)|Regula falsi (false position)]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand#Worked example 2: regula falsi|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand#Worked example 2: regula falsi|Worked examples]] (3)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand#When to stop|When to stop]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand#Hybrid methods: the relay|Hybrid methods: the relay]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand#Worked example 5: a four-method relay|Worked example 5: a four-method relay]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand#Your turn: bisection from a tighter bracket|Your turn: bisection from a tighter bracket]]
 4. **[[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|Fixed-point iteration and Aitken's acceleration]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#What fixed-point iteration is|What fixed-point iteration is]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Worked example 1: choosing the rearrangement|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Worked example 1: choosing the rearrangement|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Aitken's Δ² acceleration|Aitken's Δ² acceleration]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Worked example 3: accelerating the cube-root iteration|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Worked example 3: accelerating the cube-root iteration|Worked examples]] (2)
 5. **[[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|Multi-variable Newton–Raphson for simultaneous non-linear equations]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Newton–Raphson for two equations|Newton–Raphson for two equations]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems#Worked example 5: two curves|Worked example 5: two curves]]
@@ -88,16 +88,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#What solving a linear system is|What solving a linear system is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Never invert the matrix|Never invert the matrix]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#LU decomposition|LU decomposition]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 1: factoring a 3 × 3 matrix|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 1: factoring a 3 × 3 matrix|Worked examples]] (3)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Pivoting|Pivoting]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 4: a tiny pivot in double precision|Worked example 4: a tiny pivot in double precision]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Cholesky: LU for symmetric positive definite matrices|Cholesky: LU for symmetric positive definite matrices]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 5: a Cholesky factor by hand|Worked example 5: a Cholesky factor by hand]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#QR and SVD|QR and SVD]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#What the condition number is|What the condition number is]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 1: a condition number by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 1: a condition number by hand|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#What makes a system ill-conditioned|What makes a system ill-conditioned]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 3: the normal equations break|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 3: the normal equations break|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Sparse systems and direct sparse solvers|Sparse systems and direct sparse solvers]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Iterative solvers|Iterative solvers]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Preconditioning|Preconditioning]]
@@ -109,14 +109,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
 8. **[[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers|Iterative methods: Jacobi and Gauss–Seidel]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers#Iterative methods: Jacobi and Gauss–Seidel|Iterative methods: Jacobi and Gauss–Seidel]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers#Diagonal dominance|Diagonal dominance]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers#Worked example 2: Jacobi|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers#Worked example 2: Jacobi|Worked examples]] (3)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05a-elimination-and-iterative-solvers#Your turn: one Jacobi sweep|Your turn: one Jacobi sweep]]
 9. **[[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1|Eigenvalues]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#What finding eigenvalues numerically is|What finding eigenvalues numerically is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Why not the characteristic polynomial|Why not the characteristic polynomial]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 1: eigenvalues of a 2 × 2 by hand|Worked example 1: eigenvalues of a 2 × 2 by hand]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#The power method|The power method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 2: three power steps by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 2: three power steps by hand|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#The QR algorithm|The QR algorithm]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 4: one QR step by hand|Worked example 4: one QR step by hand]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Making QR practical|Making QR practical]]
@@ -127,14 +127,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Worked example 2: the same nudge, two matrices|Worked example 2: the same nudge, two matrices]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Large sparse problems|Large sparse problems]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#The SVD|The SVD]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Worked example 3: an SVD by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Worked example 3: an SVD by hand|Worked examples]] (2)
 10. **[[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|Finite difference operators]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#What the operators work on|What the operators work on]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#The six operators|The six operators]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#How they relate|How they relate]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Difference tables|Difference tables]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]
@@ -148,7 +148,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Practical notes|Practical notes]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand#What Lagrange interpolation is|What Lagrange interpolation is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand#The Lagrange formula|The Lagrange formula]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand#Worked example 1: linear and quadratic|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand#Worked example 1: linear and quadratic|Worked examples]] (3)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand#The error term|The error term]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand#Worked example 4: bounding the error|Worked example 4: bounding the error]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand#The weaknesses of Lagrange's form|The weaknesses of Lagrange's form]]
@@ -161,7 +161,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Equal steps: Newton's forward and backward formulas|Equal steps: Newton's forward and backward formulas]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Worked examples 2 and 3: forward and backward|Worked examples 2 and 3: forward and backward]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Aitken's algorithm|Aitken's algorithm]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Worked example 4: an Aitken table|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Worked example 4: an Aitken table|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Your turn: one more forward estimate|Your turn: one more forward estimate]]
 13. **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|Numerical solution of ordinary differential equations]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#The problem|The problem]]
@@ -173,11 +173,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Boundary value problems|Boundary value problems]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Practical notes|Practical notes]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#What Euler's method is|What Euler's method is]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Worked example 1: Euler steps|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Worked example 1: Euler steps|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Heun's method (improved Euler)|Heun's method (improved Euler)]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Worked example 3: Heun steps|Worked example 3: Heun steps]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Classical Runge–Kutta (RK4)|Classical Runge–Kutta (RK4)]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Worked example 4: RK4 on y′ = t − y|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Worked example 4: RK4 on y′ = t − y|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Comparing the three|Comparing the three]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Your turn: one Heun step|Your turn: one Heun step]]
 14. **[[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|Numerical solution of partial differential equations]]**
@@ -188,7 +188,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#What a PDE's type tells you|What a PDE's type tells you]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#Boundary and initial conditions|Boundary and initial conditions]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#The explicit scheme (FTCS)|The explicit scheme (FTCS)]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#Worked example 2: marching the heat equation|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#Worked example 2: marching the heat equation|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#Advection–diffusion and the dimensionless numbers|Advection–diffusion and the dimensionless numbers]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#Worked example 4: judging three grids|Worked example 4: judging three grids]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#Crank–Nicolson|Crank–Nicolson]]

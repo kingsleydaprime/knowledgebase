@@ -82,12 +82,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[programming-fundamentals/13-objects-and-classes#What to actually take from this|What to actually take from this]]
 10. **[[languages/07-csharp/index|Programming practice in C++, C# or VB.NET]]**
    - [[languages/07-csharp/index#What C# is|What C# is]]
-   - [[languages/07-csharp/index#Why this exists|Why this exists]]
-   - [[languages/07-csharp/index#Reading order|Reading order]]
+   - [[languages/07-csharp/index#By the end you'll be able to|By the end you'll be able to]]
+   - [[languages/07-csharp/index#Lessons|Lessons]]
    - [[languages/07-csharp/index#The things worth carrying|The things worth carrying]]
    - [[languages/07-csharp/index#Interview prep|Interview prep]]
    - [[languages/07-csharp/index#Where this connects|Where this connects]]
-   - [[languages/07-csharp/index#The honest note|The honest note]]
+   - [[languages/07-csharp/index#Try it yourself|Try it yourself]]
+   - [[languages/07-csharp/index#About this subject|About this subject]]
 11. **[[languages/07-csharp/01-why-csharp-and-the-toolchain|Namespaces]]**
    - [[languages/07-csharp/01-why-csharp-and-the-toolchain#What C# is|What C# is]]
    - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Where we stopped|Where we stopped]]
@@ -101,7 +102,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/07-csharp/01-why-csharp-and-the-toolchain#The Unity footnote — read this if that's why you're here|The Unity footnote — read this if that's why you're here]]
    - [[languages/07-csharp/01-why-csharp-and-the-toolchain#The version cadence|The version cadence]]
    - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Hello, modern C#|Hello, modern C#]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Worked example 1: which ".NET" is this job?|Worked examples]] (3): start at the first and work through all 3
+   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Worked example 1: which ".NET" is this job?|Worked examples]] (3)
    - [[languages/07-csharp/01-why-csharp-and-the-toolchain#The C# in this lesson|The C# in this lesson]]
 12. **[[languages/07-csharp/02-the-type-system|Enumerations]]**
    - [[languages/07-csharp/02-the-type-system#What the type system is|What the type system is]]
@@ -116,7 +117,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/07-csharp/02-the-type-system#`var`, and what it isn't|`var`, and what it isn't]]
    - [[languages/07-csharp/02-the-type-system#Step 3: watch `var` refuse the wrong type|Step 3: watch `var` refuse the wrong type]]
    - [[languages/07-csharp/02-the-type-system#Generics — and why they're better than Java's|Generics — and why they're better than Java's]]
-   - [[languages/07-csharp/02-the-type-system#Worked example 1: the copy/shared trace, line by line|Worked examples]] (3): start at the first and work through all 3
+   - [[languages/07-csharp/02-the-type-system#Worked example 1: the copy/shared trace, line by line|Worked examples]] (3)
    - [[languages/07-csharp/02-the-type-system#The C# in this lesson|The C# in this lesson]]
 13. **[[languages/07-csharp/11-the-standard-library-and-ecosystem|Software libraries: Windows DLLs and the .NET Framework]]**
    - [[languages/07-csharp/11-the-standard-library-and-ecosystem#What the standard library and ecosystem are|What the standard library and ecosystem are]]
@@ -140,7 +141,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/07-csharp/11-the-standard-library-and-ecosystem#Reflection, honestly|Reflection, honestly]]
    - [[languages/07-csharp/11-the-standard-library-and-ecosystem#Source generators and interop: the named gaps|Source generators and interop: the named gaps]]
    - [[languages/07-csharp/11-the-standard-library-and-ecosystem#What .NET does badly|What .NET does badly]]
-   - [[languages/07-csharp/11-the-standard-library-and-ecosystem#Worked example 1: the bytes in the receipt line|Worked examples]] (3): start at the first and work through all 3
+   - [[languages/07-csharp/11-the-standard-library-and-ecosystem#Worked example 1: the bytes in the receipt line|Worked examples]] (3)
    - [[languages/07-csharp/11-the-standard-library-and-ecosystem#The C# in this lesson|The C# in this lesson]]
    - [[languages/07-csharp/11-the-standard-library-and-ecosystem#The C# in this lesson: data, reflection and the gaps|The C# in this lesson: data, reflection and the gaps]]
 

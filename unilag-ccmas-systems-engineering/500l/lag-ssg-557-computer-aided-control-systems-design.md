@@ -24,7 +24,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/01-what-control-theory-is-1#The cruise control on a hill: what happens|The cruise control on a hill: what happens]]
    - [[control-theory/01-what-control-theory-is-1#What feedback buys you: disturbances and a wrong model|What feedback buys you: disturbances and a wrong model]]
    - [[control-theory/01-what-control-theory-is-1#What feedback buys you: unstable plants and faster ones|What feedback buys you: unstable plants and faster ones]]
-   - [[control-theory/01-what-control-theory-is-1#Worked example 1: a boat, open loop against closed loop on a current|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/01-what-control-theory-is-1#Worked example 1: a boat, open loop against closed loop on a current|Worked examples]] (6)
 2. **[[control-theory/81-digital-control-1|Digital control with MATLAB and Simulink]]**
    - [[control-theory/81-digital-control-1#What digital control is|What digital control is]]
    - [[control-theory/81-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
@@ -55,7 +55,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 6. **[[control-theory/30-sensitivity-to-parameter-changes-1|Sensitivity and robust stability]]**
    - [[control-theory/30-sensitivity-to-parameter-changes-1#What sensitivity to parameter changes is|What sensitivity to parameter changes is]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#The two functions, derived|The two functions, derived]]
-   - [[control-theory/30-sensitivity-to-parameter-changes-1#Worked example 1: S and T at several frequencies|Worked examples]] (4): start at the first and work through all 4
+   - [[control-theory/30-sensitivity-to-parameter-changes-1#Worked example 1: S and T at several frequencies|Worked examples]] (4)
 7. **[[control-theory/55-state-space-1|MIMO systems]]**
    - [[control-theory/55-state-space-1#What state space is|What state space is]]
    - [[control-theory/55-state-space-1#What "state" really means|What "state" really means]]
@@ -64,7 +64,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/55-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
    - [[control-theory/55-state-space-1#Why bother|Why bother]]
    - [[control-theory/55-state-space-1#Many inputs and outputs|Many inputs and outputs]]
-   - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6)
    - [[control-theory/55-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
 8. **[[control-theory/48-nyquist-1|Asymptotic stability and the Nyquist criterion]]**
    - [[control-theory/48-nyquist-1#What the Nyquist plot is|What the Nyquist plot is]]

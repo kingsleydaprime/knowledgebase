@@ -22,7 +22,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-simulation/04-modelling-1#The purpose decides the model|The purpose decides the model]]
    - [[systems-simulation/04-modelling-1#Classifying models|Classifying models]]
    - [[systems-simulation/04-modelling-1#How kinds of model compare|How kinds of model compare]]
-   - [[systems-simulation/04-modelling-1#Worked example 1: fuel use, the aircraft as a particle|Worked examples]] (4): start at the first and work through all 4
+   - [[systems-simulation/04-modelling-1#Worked example 1: fuel use, the aircraft as a particle|Worked examples]] (4)
 2. **[[mathematics/02-discrete-math/07-graph-theory|Graph theory]]**
    - [[mathematics/02-discrete-math/07-graph-theory#Definitions|Definitions]]
    - [[mathematics/02-discrete-math/07-graph-theory#The special shapes|The special shapes]]
@@ -45,7 +45,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#What an expert system is|What an expert system is]]
    - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#The three parts|The three parts]]
    - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#Eliciting knowledge into rules|Eliciting knowledge into rules]]
-   - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#Worked example 1: the knowledge base|Worked examples]] (4): start at the first and work through all 4
+   - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#Worked example 1: the knowledge base|Worked examples]] (4)
    - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#The plant doctor in Python|The plant doctor in Python]]
    - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#The plant doctor in Python: what it prints|The plant doctor in Python: what it prints]]
 5. **[[artificial-intelligence/02-uninformed-search/01-what-search-is|Conventional search techniques]]**
@@ -98,18 +98,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/08-reasoning-under-uncertainty/01-reasoning-under-uncertainty#Joint, marginal and conditional probability|Joint, marginal and conditional probability]]
    - [[artificial-intelligence/08-reasoning-under-uncertainty/01-reasoning-under-uncertainty#Bayes' rule|Bayes' rule]]
    - [[artificial-intelligence/08-reasoning-under-uncertainty/01-reasoning-under-uncertainty#Independence|Independence]]
-   - [[artificial-intelligence/08-reasoning-under-uncertainty/01-reasoning-under-uncertainty#Worked example 1: conditioning is not symmetric|Worked examples]] (4): start at the first and work through all 4
+   - [[artificial-intelligence/08-reasoning-under-uncertainty/01-reasoning-under-uncertainty#Worked example 1: conditioning is not symmetric|Worked examples]] (4)
 11. **[[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors|Certainty factors]]**
    - [[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors#What certainty factors are|What certainty factors are]]
    - [[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors#Combining premises: AND, OR, NOT|Combining premises: AND, OR, NOT]]
    - [[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors#Combining conclusions from several rules|Combining conclusions from several rules]]
-   - [[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors#Worked example 1: one rule fires|Worked examples]] (4): start at the first and work through all 4
+   - [[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors#Worked example 1: one rule fires|Worked examples]] (4)
    - [[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors#Certainty factors in Python|Certainty factors in Python]]
    - [[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors#Certainty factors in Python: what it prints|Certainty factors in Python: what it prints]]
 12. **[[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets|Fuzzy sets]]**
    - [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets#What fuzzy sets are|What fuzzy sets are]]
    - [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets#Membership functions|Membership functions]]
-   - [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets#Worked example 1: a triangular set|Worked examples]] (2): start at the first and work through all 2
+   - [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets#Worked example 1: a triangular set|Worked examples]] (2)
    - [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets#Fuzzy operators|Fuzzy operators]]
    - [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets#Worked example 3: combining hot and cold|Worked example 3: combining hot and cold]]
    - [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets#Fuzzy rule inference|Fuzzy rule inference]]

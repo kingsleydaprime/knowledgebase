@@ -31,7 +31,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/02-production-planning-and-control#Limitations of PPC|Limitations of PPC]]
    - [[production-planning-and-inventory-control/02-production-planning-and-control#Issues PPC must handle|Issues PPC must handle]]
    - [[production-planning-and-inventory-control/02-production-planning-and-control#What decides the control procedure|What decides the control procedure]]
-   - [[production-planning-and-inventory-control/02-production-planning-and-control#Worked example: a memo on missed deadlines|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/02-production-planning-and-control#Worked example: a memo on missed deadlines|Worked examples]] (2)
    - [[production-planning-and-inventory-control/02-production-planning-and-control#Measuring how well PPC works|Measuring how well PPC works]]
 3. **[[production-planning-and-inventory-control/03-routing-loading-and-scheduling|Routing, loading and scheduling; the master production schedule]]**
    - [[production-planning-and-inventory-control/03-routing-loading-and-scheduling#What routing, loading and scheduling are|What routing, loading and scheduling are]]
@@ -55,9 +55,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
 5. **[[production-planning-and-inventory-control/05-sequencing-and-gantt-charts|Sequencing rules and Gantt charts]]**
    - [[production-planning-and-inventory-control/05-sequencing-and-gantt-charts#What sequencing is|What sequencing is]]
    - [[production-planning-and-inventory-control/05-sequencing-and-gantt-charts#The priority rules|The priority rules]]
-   - [[production-planning-and-inventory-control/05-sequencing-and-gantt-charts#Worked example 1: one machine, three rules|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/05-sequencing-and-gantt-charts#Worked example 1: one machine, three rules|Worked examples]] (2)
    - [[production-planning-and-inventory-control/05-sequencing-and-gantt-charts#Johnson's rule for two machines|Johnson's rule for two machines]]
-   - [[production-planning-and-inventory-control/05-sequencing-and-gantt-charts#Worked example 2: Johnson's rule|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/05-sequencing-and-gantt-charts#Worked example 2: Johnson's rule|Worked examples]] (2)
    - [[production-planning-and-inventory-control/05-sequencing-and-gantt-charts#Limitations of the Gantt chart|Limitations of the Gantt chart]]
 6. **[[production-planning-and-inventory-control/06-demand-types|Demand types]]**
    - [[production-planning-and-inventory-control/06-demand-types#What demand types are|What demand types are]]
@@ -74,19 +74,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/07-forecasting#Economic indicators|Economic indicators]]
    - [[production-planning-and-inventory-control/07-forecasting#The forecasting process|The forecasting process]]
    - [[production-planning-and-inventory-control/07-forecasting#Moving averages|Moving averages]]
-   - [[production-planning-and-inventory-control/07-forecasting#Worked example 1: moving averages|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/07-forecasting#Worked example 1: moving averages|Worked examples]] (2)
    - [[production-planning-and-inventory-control/07-forecasting#Exponential smoothing|Exponential smoothing]]
-   - [[production-planning-and-inventory-control/07-forecasting#Worked example 3: service calls|Worked examples]] (3): start at the first and work through all 3
+   - [[production-planning-and-inventory-control/07-forecasting#Worked example 3: service calls|Worked examples]] (3)
    - [[production-planning-and-inventory-control/07-forecasting#Measuring forecast error|Measuring forecast error]]
    - [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation#What least-squares regression is|What least-squares regression is]]
    - [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation#The formulas|The formulas]]
-   - [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation#Worked example 1: a trend projection (2024/25 Q4)|Worked examples]] (4): start at the first and work through all 4
+   - [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation#Worked example 1: a trend projection (2024/25 Q4)|Worked examples]] (4)
    - [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation#Your turn: the producer and the index|Your turn: the producer and the index]]
 8. **[[production-planning-and-inventory-control/08-aggregate-planning|Aggregate planning]]**
    - [[production-planning-and-inventory-control/08-aggregate-planning#What aggregate planning is|What aggregate planning is]]
    - [[production-planning-and-inventory-control/08-aggregate-planning#The options|The options]]
    - [[production-planning-and-inventory-control/08-aggregate-planning#Level, chase and mixed strategies|Level, chase and mixed strategies]]
-   - [[production-planning-and-inventory-control/08-aggregate-planning#Worked example 1: the level rate|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/08-aggregate-planning#Worked example 1: the level rate|Worked examples]] (2)
    - [[production-planning-and-inventory-control/08-aggregate-planning#Limitations of aggregate planning|Limitations of aggregate planning]]
 9. **[[production-planning-and-inventory-control/09-capacity-planning|Capacity planning]]**
    - [[production-planning-and-inventory-control/09-capacity-planning#What capacity is|What capacity is]]
@@ -100,7 +100,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/10-assembly-line-balancing#What line balancing is|What line balancing is]]
    - [[production-planning-and-inventory-control/10-assembly-line-balancing#The formulas|The formulas]]
    - [[production-planning-and-inventory-control/10-assembly-line-balancing#The largest-candidate rule|The largest-candidate rule]]
-   - [[production-planning-and-inventory-control/10-assembly-line-balancing#Worked example: seven tasks|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/10-assembly-line-balancing#Worked example: seven tasks|Worked examples]] (2)
    - [[production-planning-and-inventory-control/10-assembly-line-balancing#Your turn|Your turn]]
 11. **[[production-planning-and-inventory-control/11-inventory-in-manufacturing-and-distribution|Inventory in manufacturing and distribution]]**
    - [[production-planning-and-inventory-control/11-inventory-in-manufacturing-and-distribution#What inventory is|What inventory is]]
@@ -138,11 +138,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/13-inventory-costs#The annual cost of an order size|The annual cost of an order size]]
    - [[production-planning-and-inventory-control/13-inventory-costs#The EOQ model and its assumptions|The EOQ model and its assumptions]]
    - [[production-planning-and-inventory-control/13-inventory-costs#The EOQ assumptions|The EOQ assumptions]]
-   - [[production-planning-and-inventory-control/13-inventory-costs#Worked example 1: 2024/25 Q1c|Worked examples]] (3): start at the first and work through all 3
+   - [[production-planning-and-inventory-control/13-inventory-costs#Worked example 1: 2024/25 Q1c|Worked examples]] (3)
 17. **[[production-planning-and-inventory-control/14-abc-analysis|ABC analysis]]**
    - [[production-planning-and-inventory-control/14-abc-analysis#What ABC analysis is|What ABC analysis is]]
    - [[production-planning-and-inventory-control/14-abc-analysis#The steps|The steps]]
-   - [[production-planning-and-inventory-control/14-abc-analysis#Worked example: ten items|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/14-abc-analysis#Worked example: ten items|Worked examples]] (2)
    - [[production-planning-and-inventory-control/14-abc-analysis#Reading the classes|Reading the classes]]
    - [[production-planning-and-inventory-control/14-abc-analysis#Other selective controls|Other selective controls]]
 18. **[[production-planning-and-inventory-control/15-purchasing|Purchasing]]**
@@ -151,7 +151,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/15-purchasing#Choosing suppliers|Choosing suppliers]]
    - [[production-planning-and-inventory-control/15-purchasing#Lead time|Lead time]]
    - [[production-planning-and-inventory-control/15-purchasing#Quantity discounts|Quantity discounts]]
-   - [[production-planning-and-inventory-control/15-purchasing#Worked example: the tyre order|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/15-purchasing#Worked example: the tyre order|Worked examples]] (2)
 19. **[[production-planning-and-inventory-control/16-material-requirements-planning|Material requirements planning (MRP)]]**
    - [[production-planning-and-inventory-control/16-material-requirements-planning#What MRP is|What MRP is]]
    - [[production-planning-and-inventory-control/16-material-requirements-planning#The MRP logic|The MRP logic]]
@@ -168,11 +168,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/17-jit-and-kanban#Advantages of JIT|Advantages of JIT]]
    - [[production-planning-and-inventory-control/17-jit-and-kanban#Disadvantages of JIT|Disadvantages of JIT]]
    - [[production-planning-and-inventory-control/17-jit-and-kanban#Kanban|Kanban]]
-   - [[production-planning-and-inventory-control/17-jit-and-kanban#Worked example 1: the number of kanbans|Worked examples]] (3): start at the first and work through all 3
+   - [[production-planning-and-inventory-control/17-jit-and-kanban#Worked example 1: the number of kanbans|Worked examples]] (3)
 21. **[[production-planning-and-inventory-control/18-distribution-requirements-planning|Distribution requirements planning (DRP)]]**
    - [[production-planning-and-inventory-control/18-distribution-requirements-planning#What DRP is|What DRP is]]
    - [[production-planning-and-inventory-control/18-distribution-requirements-planning#The DRP record|The DRP record]]
-   - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Worked example: two depots|Worked examples]] (2): start at the first and work through all 2
+   - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Worked example: two depots|Worked examples]] (2)
    - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Echelon inventory|Echelon inventory]]
    - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Choosing a supply chain design|Choosing a supply chain design]]
 22. **[[production-planning-and-inventory-control/19-warehouse-control|Warehouse control]]**

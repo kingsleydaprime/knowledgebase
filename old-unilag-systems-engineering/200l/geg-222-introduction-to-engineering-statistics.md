@@ -56,9 +56,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - Taught together with Random variables and expectations above: the same parts
 14. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and correlation]]**
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#What a joint distribution is|What a joint distribution is]]
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 1: sum and difference of two dice|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 1: sum and difference of two dice|Worked examples]] (3)
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Covariance and correlation|Covariance and correlation]]
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 4: red die and total|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 4: red die and total|Worked examples]] (2)
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Your turn: the half-normal|Your turn: the half-normal]]
 15. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/05-the-theory-of-errors|The theory of errors]]**
 16. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|The De Moivre–Laplace limit theorem]]**
@@ -89,7 +89,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/12-r/01-introduction-to-r#Step 4: recycling — the short vector repeats, and warns when it must|Step 4: recycling — the short vector repeats, and warns when it must]]
    - [[languages/12-r/01-introduction-to-r#Step 5: data frames — columns by name, rows by position|Step 5: data frames — columns by name, rows by position]]
    - [[languages/12-r/01-introduction-to-r#Step 6: scripts — the same lines, saved|Step 6: scripts — the same lines, saved]]
-   - [[languages/12-r/01-introduction-to-r#Worked example 1: recycling, paired step by step|Worked examples]] (4): start at the first and work through all 4
+   - [[languages/12-r/01-introduction-to-r#Worked example 1: recycling, paired step by step|Worked examples]] (4)
    - [[languages/12-r/01-introduction-to-r#The R in this lesson|The R in this lesson]]
 20. **[[data-science/04-exploratory-data-analysis|Lab: exploratory data analysis, visualisation and summary statistics]]**
    - [[data-science/04-exploratory-data-analysis#What EDA is and why it's non-negotiable|What EDA is and why it's non-negotiable]]
@@ -105,7 +105,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/12-r/02-sampling-from-distributions#Step 3: Poisson — counts in a fixed window|Step 3: Poisson — counts in a fixed window]]
    - [[languages/12-r/02-sampling-from-distributions#Step 4: Gaussian — measurements around a mean|Step 4: Gaussian — measurements around a mean]]
    - [[languages/12-r/02-sampling-from-distributions#Step 5: gamma — positive, waiting-time shapes|Step 5: gamma — positive, waiting-time shapes]]
-   - [[languages/12-r/02-sampling-from-distributions#Worked example 1: Bernoulli table, then a binomial probability|Worked examples]] (6): start at the first and work through all 6
+   - [[languages/12-r/02-sampling-from-distributions#Worked example 1: Bernoulli table, then a binomial probability|Worked examples]] (6)
    - [[languages/12-r/02-sampling-from-distributions#The R in this lesson|The R in this lesson]]
 22. **[[languages/12-r/03-probability-ideas-in-r|Lab: conditioning, convolutions and the law of large numbers in R]]**
    - [[languages/12-r/03-probability-ideas-in-r#What probability ideas in R is|What probability ideas in R is]]
@@ -117,7 +117,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/12-r/03-probability-ideas-in-r#Step 4: the law of large numbers by simulation: the checkpoint table|Step 4: the law of large numbers by simulation: the checkpoint table]]
    - [[languages/12-r/03-probability-ideas-in-r#Step 4: the law of large numbers by simulation: reading the table|Step 4: the law of large numbers by simulation: reading the table]]
    - [[languages/12-r/03-probability-ideas-in-r#Step 5: reading a settle-down — what the trace does and does not prove|Step 5: reading a settle-down — what the trace does and does not prove]]
-   - [[languages/12-r/03-probability-ideas-in-r#Worked example 1: rain given cloud, by the definition|Worked examples]] (6): start at the first and work through all 6
+   - [[languages/12-r/03-probability-ideas-in-r#Worked example 1: rain given cloud, by the definition|Worked examples]] (6)
    - [[languages/12-r/03-probability-ideas-in-r#The R in this lesson|The R in this lesson]]
 23. **[[languages/12-r/04-modelling-real-data|Lab: modelling real data and checking the fit with plots]]**
    - [[languages/12-r/04-modelling-real-data#What modelling real data is|What modelling real data is]]
@@ -128,12 +128,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/12-r/04-modelling-real-data#Step 4: residuals — the fit's own report card|Step 4: residuals — the fit's own report card]]
    - [[languages/12-r/04-modelling-real-data#Step 5: the `lm()` spellings — fragments over the same arithmetic|Step 5: the `lm()` spellings — fragments over the same arithmetic]]
    - [[languages/12-r/04-modelling-real-data#Step 5: reading a fitted line out loud|Step 5: reading a fitted line out loud]]
-   - [[languages/12-r/04-modelling-real-data#Worked example 1: five points by hand, the whole method|Worked examples]] (5): start at the first and work through all 5
+   - [[languages/12-r/04-modelling-real-data#Worked example 1: five points by hand, the whole method|Worked examples]] (5)
    - [[languages/12-r/04-modelling-real-data#The R in this lesson|The R in this lesson]]
 24. **[[systems-simulation/21-generating-random-variates|Lab: generic methods for sampling from univariate distributions]]**
    - [[systems-simulation/21-generating-random-variates#What a random variate is|What a random variate is]]
    - [[systems-simulation/21-generating-random-variates#The inverse-transform idea|The inverse-transform idea]]
-   - [[systems-simulation/21-generating-random-variates#Worked example 1: an exponential gap from R = 0.6|Worked examples]] (7): start at the first and work through all 7
+   - [[systems-simulation/21-generating-random-variates#Worked example 1: an exponential gap from R = 0.6|Worked examples]] (7)
    - [[systems-simulation/21-generating-random-variates#In Arena|In Arena]]
 
 ## About this page

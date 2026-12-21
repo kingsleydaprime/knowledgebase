@@ -31,7 +31,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/19-curves-1#Why it bends: three walkers|Why it bends: three walkers]]
    - [[computer-graphics/19-curves-1#Why it bends: the rounded corner|Why it bends: the rounded corner]]
    - [[computer-graphics/19-curves-1#So what does C(t) signify?|So what does C(t) signify?]]
-   - [[computer-graphics/19-curves-1#Worked example 1: a plain case at $t = \frac{1}{4}$|Worked examples]] (5): start at the first and work through all 5
+   - [[computer-graphics/19-curves-1#Worked example 1: a plain case at $t = \frac{1}{4}$|Worked examples]] (5)
 2. **[[mathematics/06-calculus/11-differential-geometry/01-calculus-on-curves-and-surfaces|Calculus of Euclidean space and of manifolds]]**
 3. **[[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|Elements of the calculus of variations]]**
 4. **[[mathematics/06-calculus/11-differential-geometry/02-shape-and-curvature|Shape and curvature; osculating circles and spheres, evolutes and involutes]]**

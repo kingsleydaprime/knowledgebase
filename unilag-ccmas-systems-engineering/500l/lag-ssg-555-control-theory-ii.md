@@ -41,11 +41,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
 5. **[[control-theory/16-signal-flow-graphs-1|Formulating equations for dynamic model networks]]**
    - [[control-theory/16-signal-flow-graphs-1#What a signal flow graph is|What a signal flow graph is]]
    - [[control-theory/16-signal-flow-graphs-1#From equations to a graph|From equations to a graph]]
-   - [[control-theory/16-signal-flow-graphs-1#Worked example 1: equations become a graph|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/16-signal-flow-graphs-1#Worked example 1: equations become a graph|Worked examples]] (2)
    - [[control-theory/16-signal-flow-graphs-1#From a block diagram to a graph|From a block diagram to a graph]]
    - [[control-theory/16-signal-flow-graphs-1#Converting the overlapping-loop diagram|Converting the overlapping-loop diagram]]
    - [[control-theory/16-signal-flow-graphs-1#Its paths and loops|Its paths and loops]]
-   - [[control-theory/16-signal-flow-graphs-1#Worked example 2: a block diagram becomes a graph|Worked examples]] (4): start at the first and work through all 4
+   - [[control-theory/16-signal-flow-graphs-1#Worked example 2: a block diagram becomes a graph|Worked examples]] (4)
 6. **[[mathematics/06-calculus/05-ode/07-applications-of-higher-order-equations|Solving the free and forced response of linear systems]]**
 
 ## About this page

@@ -21,7 +21,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/11-other-architectures/03-reinforcement-learning#The paradigm: learning from reward|The paradigm: learning from reward]]
    - [[machine-learning/11-other-architectures/03-reinforcement-learning#Worked example 1: discounted return|Worked example 1: discounted return]]
    - [[machine-learning/11-other-architectures/03-reinforcement-learning#The main approaches|The main approaches]]
-   - [[machine-learning/11-other-architectures/03-reinforcement-learning#Worked example 2: one Q-learning update|Worked examples]] (2): start at the first and work through all 2
+   - [[machine-learning/11-other-architectures/03-reinforcement-learning#Worked example 2: one Q-learning update|Worked examples]] (2)
    - [[machine-learning/11-other-architectures/03-reinforcement-learning#Where RL is used — and its catch|Where RL is used — and its catch]]
    - [[machine-learning/11-other-architectures/03-reinforcement-learning#RLHF — why an AI/ML engineer cares|RLHF — why an AI/ML engineer cares]]
 2. **[[reinforcement-learning/04-markov-decision-processes|Markov decision processes, policies, value functions and the Bellman equation]]**

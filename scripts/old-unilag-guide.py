@@ -1305,7 +1305,7 @@ def grouped(items, labels):
         if len(run) >= 2:
             pre = h.split(":")[0].strip() if ":" in h else ""
             lab = (pre + " worked examples") if pre and not EXAMPLE.search(pre) else "Worked examples"
-            out.append(f"   - {anchor(tgt, lab)} ({len(run)}): start at the first and work through all {len(run)}")
+            out.append(f"   - {anchor(tgt, lab)} ({len(run)})")
         else:
             name, asked = labels.get(tgt, (h, False))
             out.append(f"   - {anchor(tgt, name)}" + (" *(asked in past papers)*" if asked else ""))

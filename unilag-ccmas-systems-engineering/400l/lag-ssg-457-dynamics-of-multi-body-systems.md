@@ -31,7 +31,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/35-robot-dynamics#The Newton–Euler method|The Newton–Euler method]]
    - [[mechatronics/35-robot-dynamics#The Lagrangian method|The Lagrangian method]]
    - [[mechatronics/35-robot-dynamics#The one-link arm|The one-link arm]]
-   - [[mechatronics/35-robot-dynamics#Worked example: the one-link arm's equation|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/35-robot-dynamics#Worked example: the one-link arm's equation|Worked examples]] (2)
    - [[mechatronics/35-robot-dynamics#Making it first order: the state variables|Making it first order: the state variables]]
    - [[mechatronics/35-robot-dynamics#Linearising about the hanging position|Linearising about the hanging position]]
    - [[mechatronics/35-robot-dynamics#The state-space form|The state-space form]]

@@ -91,7 +91,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 15. **[[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Singularities and zeros]]**
    - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#What Taylor and Laurent series are|What Taylor and Laurent series are]]
    - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Standard series|Standard series]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 1: a Maclaurin series (2025/26 Q5b)|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 1: a Maclaurin series (2025/26 Q5b)|Worked examples]] (2)
    - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Convergence tests|Convergence tests]]
    - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 3: absolute convergence (2025/26 Q5d)|Worked example 3: absolute convergence (2025/26 Q5d)]]
    - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Laurent series|Laurent series]]
@@ -102,7 +102,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Proof sketch|Proof sketch]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Deforming a contour|Deforming a contour]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#The extended theorem|The extended theorem]]
-   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 1: round a square|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 1: round a square|Worked examples]] (3)
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Antiderivatives and path independence|Antiderivatives and path independence]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 4: along a circle (2025/26 Q4c)|Worked example 4: along a circle (2025/26 Q4c)]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Your turn: a rational function|Your turn: a rational function]]

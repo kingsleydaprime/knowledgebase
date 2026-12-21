@@ -19,23 +19,23 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#What numerical methods are|What numerical methods are]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Where numerical methods are used|Where numerical methods are used]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Truncation error|Truncation error]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Worked example 1: the slope with a step of 0.5|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Worked example 1: the slope with a step of 0.5|Worked examples]] (3)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Rounding error|Rounding error]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Worked example 4: a step too small to see|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1#Worked example 4: a step too small to see|Worked examples]] (2)
 2. **[[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Errors, their propagation and round-off]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#What floating point is|What floating point is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Machine epsilon|Machine epsilon]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 1: the gap near a million|Worked example 1: the gap near a million]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Comparing two floats|Comparing two floats]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Catastrophic cancellation|Catastrophic cancellation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 2: the small root on a 4-figure calculator|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 2: the small root on a 4-figure calculator|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Other cancellations and their fixes|Other cancellations and their fixes]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Summation|Summation]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Worked example 4: ten small numbers swallowed|Worked example 4: ten small numbers swallowed]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1#Kahan and pairwise summation|Kahan and pairwise summation]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#What error propagation is|What error propagation is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#The condition number|The condition number]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 1: the exponential at x = 10|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 1: the exponential at x = 10|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Condition numbers worth knowing|Condition numbers worth knowing]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 3: the logarithm near 1 and near 20|Worked example 3: the logarithm near 1 and near 20]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Forward and backward error|Forward and backward error]]
@@ -45,9 +45,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Solving non-linear equations: bisection, Newton-Raphson and secant methods]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#What root finding is|What root finding is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Bisection|Bisection]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 1: how many bisection steps|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 1: how many bisection steps|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Newton's method|Newton's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 3: two Newton steps|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 3: two Newton steps|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#When Newton fails|When Newton fails]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 5: a double root slows Newton down|Worked example 5: a double root slows Newton down]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#What the secant method is|What the secant method is]]
@@ -76,7 +76,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Equal steps: Newton's forward and backward formulas|Equal steps: Newton's forward and backward formulas]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Worked examples 2 and 3: forward and backward|Worked examples 2 and 3: forward and backward]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Aitken's algorithm|Aitken's algorithm]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Worked example 4: an Aitken table|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Worked example 4: an Aitken table|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Your turn: one more forward estimate|Your turn: one more forward estimate]]
 6. **[[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|Finite difference approximations and numerical differentiation]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#What the operators work on|What the operators work on]]
@@ -84,7 +84,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#How they relate|How they relate]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Difference tables|Difference tables]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]
@@ -141,7 +141,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/03-programming-in-matlab#Step 5: logical indexing selects by test, in place|Step 5: logical indexing selects by test, in place]]
    - [[languages/11-matlab/03-programming-in-matlab#Step 6: control flow steers the whole-table work|Step 6: control flow steers the whole-table work]]
    - [[languages/11-matlab/03-programming-in-matlab#Step 6: control flow: conditions pick one branch|Step 6: control flow: conditions pick one branch]]
-   - [[languages/11-matlab/03-programming-in-matlab#Worked example 1: indexing and end on the thread table|Worked examples]] (5): start at the first and work through all 5
+   - [[languages/11-matlab/03-programming-in-matlab#Worked example 1: indexing and end on the thread table|Worked examples]] (5)
    - [[languages/11-matlab/03-programming-in-matlab#The MATLAB in this lesson|The MATLAB in this lesson]]
 
 ## About this page

@@ -28,7 +28,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/29-demand-1#Why it happens: three causes|Why it happens: three causes]]
    - [[engineering-economics/29-demand-1#Assumptions and exceptions|Assumptions and exceptions]]
    - [[engineering-economics/29-demand-1#Movement along the curve, or a shift|Movement along the curve, or a shift]]
-   - [[engineering-economics/29-demand-1#Worked example 3: movement against shift, three traced cases|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/29-demand-1#Worked example 3: movement against shift, three traced cases|Worked examples]] (2)
 2. **[[engineering-economics/30-demand-2|Consumer theory]]**
    - [[engineering-economics/30-demand-2#What elasticity is|What elasticity is]]
    - [[engineering-economics/30-demand-2#Price elasticity of demand|Price elasticity of demand]]
@@ -38,7 +38,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/30-demand-2#Worked example 2: revenue verdicts from worked example 1|Worked example 2: revenue verdicts from worked example 1]]
    - [[engineering-economics/30-demand-2#Factors that decide elasticity|Factors that decide elasticity]]
    - [[engineering-economics/30-demand-2#Other elasticities|Other elasticities]]
-   - [[engineering-economics/30-demand-2#Worked example 3: income elasticity, normal and inferior|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/30-demand-2#Worked example 3: income elasticity, normal and inferior|Worked examples]] (2)
    - [[engineering-economics/30-demand-2#Two more elasticities|Two more elasticities]]
 3. **[[engineering-economics/31-production-1|Producer theory]]**
    - [[engineering-economics/31-production-1#What production is|What production is]]
@@ -55,9 +55,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/33-supply-and-market-equilibrium#The law of supply|The law of supply]]
    - [[engineering-economics/33-supply-and-market-equilibrium#What shifts supply|What shifts supply]]
    - [[engineering-economics/33-supply-and-market-equilibrium#Equilibrium price|Equilibrium price]]
-   - [[engineering-economics/33-supply-and-market-equilibrium#Worked example 1: finding the equilibrium|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/33-supply-and-market-equilibrium#Worked example 1: finding the equilibrium|Worked examples]] (2)
    - [[engineering-economics/33-supply-and-market-equilibrium#When the curves shift|When the curves shift]]
-   - [[engineering-economics/33-supply-and-market-equilibrium#Worked example 3: predicting shifts on the lesson market|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/33-supply-and-market-equilibrium#Worked example 3: predicting shifts on the lesson market|Worked examples]] (2)
    - [[engineering-economics/33-supply-and-market-equilibrium#Consumer and producer surplus|Consumer and producer surplus]]
    - [[engineering-economics/33-supply-and-market-equilibrium#Worked example 4: surplus traced to naira|Worked example 4: surplus traced to naira]]
 5. **[[engineering-economics/42-input-markets-and-general-equilibrium|Input markets and general equilibrium analysis]]**

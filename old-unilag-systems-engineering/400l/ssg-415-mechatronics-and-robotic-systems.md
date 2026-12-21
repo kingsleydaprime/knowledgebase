@@ -37,7 +37,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/01-what-control-theory-is-1#The cruise control on a hill: what happens|The cruise control on a hill: what happens]]
    - [[control-theory/01-what-control-theory-is-1#What feedback buys you: disturbances and a wrong model|What feedback buys you: disturbances and a wrong model]]
    - [[control-theory/01-what-control-theory-is-1#What feedback buys you: unstable plants and faster ones|What feedback buys you: unstable plants and faster ones]]
-   - [[control-theory/01-what-control-theory-is-1#Worked example 1: a boat, open loop against closed loop on a current|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/01-what-control-theory-is-1#Worked example 1: a boat, open loop against closed loop on a current|Worked examples]] (6)
 4. **[[mechatronics/03-the-mechatronic-design-process|Designing and developing a simple mechatronic system]]**
    - [[mechatronics/03-the-mechatronic-design-process#What the design process is|What the design process is]]
    - [[mechatronics/03-the-mechatronic-design-process#1. The modelling and simulation phase|1. The modelling and simulation phase]]
@@ -46,7 +46,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/03-the-mechatronic-design-process#2. Prototyping: hardware-in-the-loop|2. Prototyping: hardware-in-the-loop]]
    - [[mechatronics/03-the-mechatronic-design-process#3. Deployment and life cycle|3. Deployment and life cycle]]
 5. **[[mechatronics/04-examples-of-mechatronic-systems|Case studies of measurement and control systems]]**
-   - [[mechatronics/04-examples-of-mechatronic-systems#What counts as an example|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/04-examples-of-mechatronic-systems#What counts as an example|Worked examples]] (2)
    - [[mechatronics/04-examples-of-mechatronic-systems#The car as four mechatronic systems|The car as four mechatronic systems]]
    - [[mechatronics/04-examples-of-mechatronic-systems#The car, 1: anti-lock braking (ABS)|The car, 1: anti-lock braking (ABS)]]
    - [[mechatronics/04-examples-of-mechatronic-systems#The car, 2: electronic engine management|The car, 2: electronic engine management]]
@@ -57,7 +57,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 7. **[[mechatronics/05-sensors-and-transducers|Measurement systems]]**
    - [[mechatronics/05-sensors-and-transducers#What a sensor is|What a sensor is]]
    - [[mechatronics/05-sensors-and-transducers#A spring is a transducer|A spring is a transducer]]
-   - [[mechatronics/05-sensors-and-transducers#Worked example 1: force from a stretch, the plain case|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/05-sensors-and-transducers#Worked example 1: force from a stretch, the plain case|Worked examples]] (4)
    - [[mechatronics/05-sensors-and-transducers#Sensor or transducer?|Sensor or transducer?]]
    - [[mechatronics/05-sensors-and-transducers#The mechatronic measurement loop|The mechatronic measurement loop]]
    - [[mechatronics/05-sensors-and-transducers#The instrumentation chain|The instrumentation chain]]
@@ -71,35 +71,35 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/07-choosing-and-classifying-sensors#How each classification affects performance|How each classification affects performance]]
    - [[mechatronics/07-choosing-and-classifying-sensors#The six selection criteria|The six selection criteria]]
    - [[mechatronics/07-choosing-and-classifying-sensors#The role of the datasheet|The role of the datasheet]]
-   - [[mechatronics/07-choosing-and-classifying-sensors#Worked example 1: the range coverage check|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/07-choosing-and-classifying-sensors#Worked example 1: the range coverage check|Worked examples]] (4)
 9. **[[mechatronics/09-measuring-temperature|Temperature measurement]]**
    - [[mechatronics/09-measuring-temperature#What measuring temperature is|What measuring temperature is]]
    - [[mechatronics/09-measuring-temperature#Three families, three translations|Three families, three translations]]
    - [[mechatronics/09-measuring-temperature#Why temperature is measured by proxy|Why temperature is measured by proxy]]
    - [[mechatronics/09-measuring-temperature#The three families side by side|The three families side by side]]
    - [[mechatronics/09-measuring-temperature#Thermocouples: a voltage from a difference|Thermocouples: a voltage from a difference]]
-   - [[mechatronics/09-measuring-temperature#Worked example 1: thermocouple voltage from a difference|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/09-measuring-temperature#Worked example 1: thermocouple voltage from a difference|Worked examples]] (2)
    - [[mechatronics/09-measuring-temperature#Resistance thermometers: resistance that rises steadily|Resistance thermometers: resistance that rises steadily]]
-   - [[mechatronics/09-measuring-temperature#Worked example 3: Pt100 resistance at a temperature|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/09-measuring-temperature#Worked example 3: Pt100 resistance at a temperature|Worked examples]] (2)
    - [[mechatronics/09-measuring-temperature#Thermistors: resistance that falls, then a divider|Thermistors: resistance that falls, then a divider]]
-   - [[mechatronics/09-measuring-temperature#Worked example 5: divider voltage at 50 degrees|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/09-measuring-temperature#Worked example 5: divider voltage at 50 degrees|Worked examples]] (2)
    - [[mechatronics/09-measuring-temperature#Runnable check|Runnable check]]
 10. **[[mechatronics/10-measuring-vibration-and-acceleration|Vibration and acceleration measurement]]**
    - [[mechatronics/10-measuring-vibration-and-acceleration#What measuring vibration is|What measuring vibration is]]
    - [[mechatronics/10-measuring-vibration-and-acceleration#Two kinds of accelerometer|Two kinds of accelerometer]]
    - [[mechatronics/10-measuring-vibration-and-acceleration#How a piezoelectric accelerometer works|How a piezoelectric accelerometer works]]
    - [[mechatronics/10-measuring-vibration-and-acceleration#Mounting is part of the measurement|Mounting is part of the measurement]]
-   - [[mechatronics/10-measuring-vibration-and-acceleration#Worked example 1: charge from acceleration|Worked examples]] (3): start at the first and work through all 3
+   - [[mechatronics/10-measuring-vibration-and-acceleration#Worked example 1: charge from acceleration|Worked examples]] (3)
    - [[mechatronics/10-measuring-vibration-and-acceleration#Resonance: the trap that sizes lie about|Resonance: the trap that sizes lie about]]
-   - [[mechatronics/10-measuring-vibration-and-acceleration#Worked example 4: is 1 kHz safely below a 20 kHz resonance?|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/10-measuring-vibration-and-acceleration#Worked example 4: is 1 kHz safely below a 20 kHz resonance?|Worked examples]] (2)
    - [[mechatronics/10-measuring-vibration-and-acceleration#Runnable check|Runnable check]]
 11. **[[mechatronics/11-measuring-pressure-and-flow|Pressure and flow measurement]]**
    - [[mechatronics/11-measuring-pressure-and-flow#What measuring pressure is|What measuring pressure is]]
    - [[mechatronics/11-measuring-pressure-and-flow#The odd unit, $\text{mV/V}$|The odd unit, $\text{mV/V}$]]
    - [[mechatronics/11-measuring-pressure-and-flow#The bridge: reading strain as millivolts per volt|The bridge: reading strain as millivolts per volt]]
-   - [[mechatronics/11-measuring-pressure-and-flow#Worked example 1: full-scale output in millivolts|Worked examples]] (3): start at the first and work through all 3
+   - [[mechatronics/11-measuring-pressure-and-flow#Worked example 1: full-scale output in millivolts|Worked examples]] (3)
    - [[mechatronics/11-measuring-pressure-and-flow#Flow: a pressure drop that reports a hurry|Flow: a pressure drop that reports a hurry]]
-   - [[mechatronics/11-measuring-pressure-and-flow#Worked example 4: flow from a pressure drop|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/11-measuring-pressure-and-flow#Worked example 4: flow from a pressure drop|Worked examples]] (2)
    - [[mechatronics/11-measuring-pressure-and-flow#Runnable check|Runnable check]]
 12. **[[continuum-mechanics/04-strain-measures|Stress and strain measurement]]**
    - [[continuum-mechanics/04-strain-measures#The requirement|The requirement]]
@@ -112,16 +112,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
 13. **[[mechatronics/12-designing-a-sensor-system|Analysis and design of a typical sensor system]]**
    - [[mechatronics/12-designing-a-sensor-system#What a sensor system is|What a sensor system is]]
    - [[mechatronics/12-designing-a-sensor-system#The five budgets, in order|The five budgets, in order]]
-   - [[mechatronics/12-designing-a-sensor-system#Worked example 1: the range budget (a fail case)|Worked examples]] (5): start at the first and work through all 5
+   - [[mechatronics/12-designing-a-sensor-system#Worked example 1: the range budget (a fail case)|Worked examples]] (5)
    - [[mechatronics/12-designing-a-sensor-system#Runnable check|Runnable check]]
 14. **[[mechatronics/08-measurement-uncertainty|Measurement uncertainty and sensitivity analysis]]**
    - [[mechatronics/08-measurement-uncertainty#What error propagation is|What error propagation is]]
    - [[mechatronics/08-measurement-uncertainty#The rule, in words and in symbols|The rule, in words and in symbols]]
    - [[mechatronics/08-measurement-uncertainty#The power rule shortcut|The power rule shortcut]]
-   - [[mechatronics/08-measurement-uncertainty#Worked example 1: the robot's speed — the values|Worked examples]] (5): start at the first and work through all 5
+   - [[mechatronics/08-measurement-uncertainty#Worked example 1: the robot's speed — the values|Worked examples]] (5)
    - [[mechatronics/08-measurement-uncertainty#When the formula is not a product of powers|When the formula is not a product of powers]]
    - [[mechatronics/08-measurement-uncertainty#The impedance by partial derivatives|The impedance by partial derivatives]]
-   - [[mechatronics/08-measurement-uncertainty#Worked example 3: electrical power, where a square wins|Worked examples]] (3): start at the first and work through all 3
+   - [[mechatronics/08-measurement-uncertainty#Worked example 3: electrical power, where a square wins|Worked examples]] (3)
 15. **[[mechatronics/13-mechanical-system-elements|Mechanical system elements]]**
    - [[mechatronics/13-mechanical-system-elements#What a system element is|What a system element is]]
    - [[mechatronics/13-mechanical-system-elements#Here are the three translational elements|Here are the three translational elements]]
@@ -156,7 +156,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/15-transfer-functions#What a transfer function is|What a transfer function is]]
    - [[mechatronics/15-transfer-functions#The definition|The definition]]
    - [[mechatronics/15-transfer-functions#The few Laplace rules you need|The few Laplace rules you need]]
-   - [[mechatronics/15-transfer-functions#The running example: X(s)/F(s)|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/15-transfer-functions#The running example: X(s)/F(s)|Worked examples]] (2)
    - [[mechatronics/15-transfer-functions#The impulse response|The impulse response]]
    - [[mechatronics/15-transfer-functions#Worked example: tapping a mass on a spring|Worked example: tapping a mass on a spring]]
    - [[mechatronics/15-transfer-functions#The general nth-order system|The general nth-order system]]
@@ -165,7 +165,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/15-transfer-functions#Systems with several inputs and outputs|Systems with several inputs and outputs]]
    - [[mechatronics/15-transfer-functions#The procedure for deriving a transfer function|The procedure for deriving a transfer function]]
    - [[mechatronics/15-transfer-functions#The procedure, steps 6 to 9|The procedure, steps 6 to 9]]
-   - [[mechatronics/15-transfer-functions#Worked example: the cart|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/15-transfer-functions#Worked example: the cart|Worked examples]] (2)
    - [[mechatronics/15-transfer-functions#The two-mass system|The two-mass system]]
    - [[mechatronics/15-transfer-functions#Worked example: two masses, eliminating a variable|Worked example: two masses, eliminating a variable]]
    - [[mechatronics/15-transfer-functions#Using the transfer function|Using the transfer function]]
@@ -183,7 +183,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/16-rotational-systems#Worked example 2: the steady turning speed, with numbers|Worked example 2: the steady turning speed, with numbers]]
    - [[mechatronics/16-rotational-systems#Two inertias on one shaft|Two inertias on one shaft]]
    - [[mechatronics/16-rotational-systems#Two inertias: the equations|Two inertias: the equations]]
-   - [[mechatronics/16-rotational-systems#Worked example 3: the twisting-mode frequency, with numbers|Worked examples]] (2): start at the first and work through all 2
+   - [[mechatronics/16-rotational-systems#Worked example 3: the twisting-mode frequency, with numbers|Worked examples]] (2)
    - [[mechatronics/16-rotational-systems#Three-inertia: the equations|Three-inertia: the equations]]
    - [[mechatronics/16-rotational-systems#Three-inertia: into the s-domain|Three-inertia: into the s-domain]]
    - [[mechatronics/16-rotational-systems#Three-inertia: substituting and simplifying|Three-inertia: substituting and simplifying]]
@@ -244,7 +244,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/20-karnaugh-maps#Step 4: read off each group|Step 4: read off each group]]
    - [[mechatronics/20-karnaugh-maps#Alternative minimal expressions|Alternative minimal expressions]]
    - [[mechatronics/20-karnaugh-maps#How much the don't-cares saved|How much the don't-cares saved]]
-   - [[mechatronics/20-karnaugh-maps#Worked example 1: all the odd minterms|Worked examples]] (3): start at the first and work through all 3
+   - [[mechatronics/20-karnaugh-maps#Worked example 1: all the odd minterms|Worked examples]] (3)
    - [[mechatronics/20-karnaugh-maps#The robotic-arm function: a surprise|The robotic-arm function: a surprise]]
    - [[mechatronics/20-karnaugh-maps#What F = 1 means for the controller|What F = 1 means for the controller]]
    - [[mechatronics/20-karnaugh-maps#Is it safe to use the don't-cares?|Is it safe to use the don't-cares?]]
@@ -263,7 +263,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/21-analogue-signal-processing#Conditioning: amplify, filter, average|Conditioning: amplify, filter, average]]
    - [[mechatronics/21-analogue-signal-processing#The workhorse: the op-amp|The workhorse: the op-amp]]
    - [[mechatronics/21-analogue-signal-processing#The op-amp idea: feedback makes it honest|The op-amp idea: feedback makes it honest]]
-   - [[mechatronics/21-analogue-signal-processing#Worked example 1: non-inverting gain|Worked examples]] (5): start at the first and work through all 5
+   - [[mechatronics/21-analogue-signal-processing#Worked example 1: non-inverting gain|Worked examples]] (5)
    - [[mechatronics/21-analogue-signal-processing#Runnable check|Runnable check]]
 25. **[[digital-signal-processing/02-sampling-and-aliasing|Sampling rate]]**
    - [[digital-signal-processing/02-sampling-and-aliasing#Sampling|Sampling]]
@@ -287,7 +287,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/22-counters-and-timers#What counters and timers are for|What counters and timers are for]]
    - [[mechatronics/22-counters-and-timers#Counters answer how many|Counters answer how many]]
    - [[mechatronics/22-counters-and-timers#Two teaching devices|Two teaching devices]]
-   - [[mechatronics/22-counters-and-timers#Worked example 1: modulus and frequency division|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/22-counters-and-timers#Worked example 1: modulus and frequency division|Worked examples]] (4)
    - [[mechatronics/22-counters-and-timers#Runnable check|Runnable check]]
 31. **[[hardware/04-microcontrollers|Microprocessors and microcontrollers in system control]]**
    - [[hardware/04-microcontrollers#The Big Players|The Big Players]]
@@ -297,11 +297,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/23-labview-for-prototyping#What a virtual instrument is|What a virtual instrument is]]
    - [[mechatronics/23-labview-for-prototyping#Two faces, one instrument|Two faces, one instrument]]
    - [[mechatronics/23-labview-for-prototyping#Dataflow: nodes wait for data|Dataflow: nodes wait for data]]
-   - [[mechatronics/23-labview-for-prototyping#Worked example 1: reading the wiring (dataflow, traced)|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/23-labview-for-prototyping#Worked example 1: reading the wiring (dataflow, traced)|Worked examples]] (4)
    - [[mechatronics/23-labview-for-prototyping#Runnable check|Runnable check]]
 33. **[[mechatronics/24-solenoids-and-relays|Solenoids]]**
    - [[mechatronics/24-solenoids-and-relays#What solenoids and relays are|What solenoids and relays are]]
-   - [[mechatronics/24-solenoids-and-relays#Worked example 1: solenoid pull from NI, area and gap|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/24-solenoids-and-relays#Worked example 1: solenoid pull from NI, area and gap|Worked examples]] (4)
    - [[mechatronics/24-solenoids-and-relays#Runnable check|Runnable check]]
 34. **[[mechatronics/24-solenoids-and-relays|Relays]]**
    - Taught together with Solenoids above: the same parts
@@ -311,7 +311,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/25-hydraulic-and-pneumatic-actuators#What fluid actuators are|What fluid actuators are]]
    - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Speed from flow|Speed from flow]]
    - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Oil for muscle, air for pace|Oil for muscle, air for pace]]
-   - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Worked example 1: push force = pressure × area|Worked examples]] (5): start at the first and work through all 5
+   - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Worked example 1: push force = pressure × area|Worked examples]] (5)
    - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Runnable check|Runnable check]]
 37. **[[robotics/03-actuators-and-motion|Motors]]**
    - [[robotics/03-actuators-and-motion#The choice|The choice]]
@@ -327,19 +327,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/26-smart-actuators#What makes an actuator “smart”|What makes an actuator “smart”]]
    - [[mechatronics/26-smart-actuators#“Smart” means the loop is built in|“Smart” means the loop is built in]]
    - [[mechatronics/26-smart-actuators#Smart materials: movement without motors|Smart materials: movement without motors]]
-   - [[mechatronics/26-smart-actuators#Worked example 1: encoder resolution in degrees per count|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/26-smart-actuators#Worked example 1: encoder resolution in degrees per count|Worked examples]] (4)
    - [[mechatronics/26-smart-actuators#Runnable check|Runnable check]]
 39. **[[mechatronics/27-designing-an-actuator-system|Analysis and design of a typical actuator system]]**
    - [[mechatronics/27-designing-an-actuator-system#What actuator system design is|What actuator system design is]]
    - [[mechatronics/27-designing-an-actuator-system#Torque first|Torque first]]
    - [[mechatronics/27-designing-an-actuator-system#The four questions, continued|The four questions, continued]]
-   - [[mechatronics/27-designing-an-actuator-system#Worked example 1: the torque budget|Worked examples]] (4): start at the first and work through all 4
+   - [[mechatronics/27-designing-an-actuator-system#Worked example 1: the torque budget|Worked examples]] (4)
    - [[mechatronics/27-designing-an-actuator-system#Runnable check|Runnable check]]
 40. **[[mechatronics/28-supervisory-and-sequential-control|Supervisory control]]**
    - [[mechatronics/28-supervisory-and-sequential-control#What sequential and supervisory control are|What sequential and supervisory control are]]
    - [[mechatronics/28-supervisory-and-sequential-control#Outputs per state|Outputs per state]]
    - [[mechatronics/28-supervisory-and-sequential-control#The supervisor and the PLC|The supervisor and the PLC]]
-   - [[mechatronics/28-supervisory-and-sequential-control#Worked example 1: the state table for a batch tank|Worked examples]] (5): start at the first and work through all 5
+   - [[mechatronics/28-supervisory-and-sequential-control#Worked example 1: the state table for a batch tank|Worked examples]] (5)
    - [[mechatronics/28-supervisory-and-sequential-control#Runnable check|Runnable check]]
 41. **[[mechatronics/28-supervisory-and-sequential-control|Sequential control]]**
    - Taught together with Supervisory control above: the same parts

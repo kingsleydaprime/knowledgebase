@@ -22,7 +22,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process#Five more words|Five more words]]
 2. **[[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|The Bernoulli process]]**
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process#The Bernoulli process|The Bernoulli process]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process#Worked example 1: a label-cutting machine (2025/26)|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process#Worked example 1: a label-cutting machine (2025/26)|Worked examples]] (2)
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process#Your turn: a test rig|Your turn: a test rig]]
 3. **[[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains|Markov chains]]**
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains#1. Why this exists|1. Why this exists]]
@@ -38,7 +38,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand#Stepping forward: $S_k = S_0P^k$|Stepping forward: $S_k = S_0P^k$]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand#Worked example 1: low-risk drivers (2021/22 and 2023/24)|Worked example 1: low-risk drivers (2021/22 and 2023/24)]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand#A shortcut for two states|A shortcut for two states]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand#Worked example 2: Dell or Gateway after 5 years (2023/24)|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand#Worked example 2: Dell or Gateway after 5 years (2023/24)|Worked examples]] (3)
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand#Your turn: a new grocery store|Your turn: a new grocery store]]
 5. **[[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|Regular chains and the steady state]]**
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains#What a steady state is|What a steady state is]]
@@ -49,22 +49,22 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains#Two states: a formula|Two states: a formula]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains#Worked example 1: Dell and Gateway in the long run (2023/24)|Worked example 1: Dell and Gateway in the long run (2023/24)]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains#Three states: the method|Three states: the method]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains#Worked example 2: Island of Joy weather (2021/22 and 2023/24)|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains#Worked example 2: Island of Joy weather (2021/22 and 2023/24)|Worked examples]] (3)
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains#Your turn: three car makers (2024/25)|Your turn: three car makers (2024/25)]]
 7. **[[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains|Absorbing Markov chains]]**
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains#What absorbing chains are|What absorbing chains are]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains#Properties and examples|Properties and examples]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains#A chain with absorbing states that is not an absorbing chain|A chain with absorbing states that is not an absorbing chain]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains#Standard form and the fundamental matrix|Standard form and the fundamental matrix]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains#Worked example 1: farms bought by two companies (2023/24)|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains#Worked example 1: farms bought by two companies (2023/24)|Worked examples]] (3)
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains#Your turn: a customer journey|Your turn: a customer journey]]
 8. **[[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson process]]**
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#What a Poisson process counts|What a Poisson process counts]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#The Poisson process|The Poisson process]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Three equivalent descriptions|Three equivalent descriptions]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Worked example 1: injuries in a week (2021/22 and 2023/24)|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Worked example 1: injuries in a week (2021/22 and 2023/24)|Worked examples]] (3)
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#When the events happen: the gamma waiting time|When the events happen: the gamma waiting time]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Worked example 4: waiting for the 10th event|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Worked example 4: waiting for the 10th event|Worked examples]] (2)
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Two variations|Two variations]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Your turn: calls to a help line|Your turn: calls to a help line]]
 9. **[[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|Continuous-time stochastic processes]]**
@@ -73,16 +73,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning#What the memoryless property is|What the memoryless property is]]
 11. **[[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning|Superposition and thinning]]**
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning#Superposition and thinning|Superposition and thinning]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning#Worked example 1: men and women at a store (2023/24)|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning#Worked example 1: men and women at a store (2023/24)|Worked examples]] (2)
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning#Competing exponential clocks|Competing exponential clocks]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning#Worked example 3: which friend calls first?|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning#Worked example 3: which friend calls first?|Worked examples]] (2)
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning#Uniformity of event times|Uniformity of event times]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning#Worked example 5: the Lagos ferry (2021/22, 2023/24, 2025/26)|Worked example 5: the Lagos ferry (2021/22, 2023/24, 2025/26)]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning#Your turn: parking fines (2024/25)|Your turn: parking fines (2024/25)]]
 12. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01e-chebyshevs-inequality|Chebyshev's inequality]]**
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01e-chebyshevs-inequality#What Chebyshev's inequality is|What Chebyshev's inequality is]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01e-chebyshevs-inequality#Why it is true|Why it is true]]
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01e-chebyshevs-inequality#Worked example 1: machine output|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01e-chebyshevs-inequality#Worked example 1: machine output|Worked examples]] (3)
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01e-chebyshevs-inequality#Your turn: a component's resistance|Your turn: a component's resistance]]
 13. **[[mathematics/05-probability-statistics/06-stochastic-processes/03-renewal-processes|Renewal processes]]**
 14. **[[mathematics/05-probability-statistics/06-stochastic-processes/04-replacement-models|Replacement models]]**

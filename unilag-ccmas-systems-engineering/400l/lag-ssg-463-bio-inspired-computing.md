@@ -48,7 +48,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[bio-inspired-computing/07-particle-swarm-optimisation#What swarm intelligence is|What swarm intelligence is]]
    - [[bio-inspired-computing/07-particle-swarm-optimisation#The two update equations|The two update equations]]
    - [[bio-inspired-computing/07-particle-swarm-optimisation#The algorithm|The algorithm]]
-   - [[bio-inspired-computing/07-particle-swarm-optimisation#Worked example 1: one particle moves|Worked examples]] (4): start at the first and work through all 4
+   - [[bio-inspired-computing/07-particle-swarm-optimisation#Worked example 1: one particle moves|Worked examples]] (4)
    - [[bio-inspired-computing/07-particle-swarm-optimisation#Your turn: one velocity update|Your turn: one velocity update]]
    - [[bio-inspired-computing/07-particle-swarm-optimisation#Choosing the parameters|Choosing the parameters]]
 6. **[[machine-learning/11-other-architectures/06-self-organising-systems-3|Ant colony optimisation]]**
@@ -62,13 +62,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[bio-inspired-computing/08-teaching-learning-based-optimisation#What TLBO is|What TLBO is]]
    - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The key terms|The key terms]]
    - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The two update rules|The two update rules]]
-   - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The running example|Worked examples]] (5): start at the first and work through all 5
+   - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The running example|Worked examples]] (5)
    - [[bio-inspired-computing/08-teaching-learning-based-optimisation#Your turn: a teacher-phase step|Your turn: a teacher-phase step]]
 8. **[[bio-inspired-computing/03-biological-neural-networks|Biological neural networks]]**
    - [[bio-inspired-computing/03-biological-neural-networks#The biological neuron|The biological neuron]]
    - [[bio-inspired-computing/03-biological-neural-networks#The artificial neuron|The artificial neuron]]
    - [[bio-inspired-computing/03-biological-neural-networks#Activation functions|Activation functions]]
-   - [[bio-inspired-computing/03-biological-neural-networks#Worked example 1: a neuron that computes AND|Worked examples]] (2): start at the first and work through all 2
+   - [[bio-inspired-computing/03-biological-neural-networks#Worked example 1: a neuron that computes AND|Worked examples]] (2)
    - [[bio-inspired-computing/03-biological-neural-networks#Why the bias matters|Why the bias matters]]
    - [[bio-inspired-computing/03-biological-neural-networks#Networks: feedforward and feedback|Networks: feedforward and feedback]]
    - [[bio-inspired-computing/03-biological-neural-networks#How networks learn|How networks learn]]
@@ -86,7 +86,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#PCA — dimensionality reduction|PCA — dimensionality reduction]]
    - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#PCA by hand, in four steps|PCA by hand, in four steps]]
    - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#Eigenvectors and eigenvalues|Eigenvectors and eigenvalues]]
-   - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#Worked example 1: centre and covariance|Worked examples]] (4): start at the first and work through all 4
+   - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#Worked example 1: centre and covariance|Worked examples]] (4)
    - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#Why reduce dimensions|Why reduce dimensions]]
    - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#Where these fit|Where these fit]]
 11. **[[bio-inspired-computing/09-programming-bio-inspired-algorithms|Programming bio-inspired algorithms in Python, Go or Java]]**

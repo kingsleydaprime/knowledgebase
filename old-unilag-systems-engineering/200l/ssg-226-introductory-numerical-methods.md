@@ -18,9 +18,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Solving algebraic and transcendental equations by iteration]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#What root finding is|What root finding is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Bisection|Bisection]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 1: how many bisection steps|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 1: how many bisection steps|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Newton's method|Newton's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 3: two Newton steps|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 3: two Newton steps|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#When Newton fails|When Newton fails]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 5: a double root slows Newton down|Worked example 5: a double root slows Newton down]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#What the secant method is|What the secant method is]]
@@ -42,14 +42,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Choosing a solver|Choosing a solver]]
 4. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Ill-conditioning]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#What the condition number is|What the condition number is]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 1: a condition number by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 1: a condition number by hand|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#What makes a system ill-conditioned|What makes a system ill-conditioned]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 3: the normal equations break|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Worked example 3: the normal equations break|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2#Sparse systems and direct sparse solvers|Sparse systems and direct sparse solvers]]
 5. **[[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Methods of matrix inversion]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Never invert the matrix|Never invert the matrix]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#LU decomposition|LU decomposition]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 1: factoring a 3 × 3 matrix|Worked examples]] (3): start at the first and work through all 3
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 1: factoring a 3 × 3 matrix|Worked examples]] (3)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Pivoting|Pivoting]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Worked example 4: a tiny pivot in double precision|Worked example 4: a tiny pivot in double precision]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1#Cholesky: LU for symmetric positive definite matrices|Cholesky: LU for symmetric positive definite matrices]]
@@ -60,7 +60,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Why not the characteristic polynomial|Why not the characteristic polynomial]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 1: eigenvalues of a 2 × 2 by hand|Worked example 1: eigenvalues of a 2 × 2 by hand]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#The power method|The power method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 2: three power steps by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 2: three power steps by hand|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#The QR algorithm|The QR algorithm]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Worked example 4: one QR step by hand|Worked example 4: one QR step by hand]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1#Making QR practical|Making QR practical]]
@@ -71,14 +71,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Worked example 2: the same nudge, two matrices|Worked example 2: the same nudge, two matrices]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Large sparse problems|Large sparse problems]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#The SVD|The SVD]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Worked example 3: an SVD by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2#Worked example 3: an SVD by hand|Worked examples]] (2)
 7. **[[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|Finite differences]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#What the operators work on|What the operators work on]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#The six operators|The six operators]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#How they relate|How they relate]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 1: proving operator relations|Worked example 1: proving operator relations]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Difference tables|Difference tables]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 2: a difference table|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]

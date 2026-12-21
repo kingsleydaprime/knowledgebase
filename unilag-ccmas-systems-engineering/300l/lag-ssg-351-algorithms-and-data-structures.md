@@ -98,7 +98,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[dsa/02-data-structures/09-graphs/01-what-a-graph-is#The graph ADT: asking questions about it|The graph ADT: asking questions about it]]
    - [[dsa/02-data-structures/09-graphs/01-what-a-graph-is#The graph ADT: listing and counting|The graph ADT: listing and counting]]
    - [[dsa/02-data-structures/09-graphs/01-what-a-graph-is#The graph ADT: weighted graphs, and why the operations matter|The graph ADT: weighted graphs, and why the operations matter]]
-   - [[dsa/02-data-structures/09-graphs/01-what-a-graph-is#Worked example — runnable|Worked examples]] (2): start at the first and work through all 2
+   - [[dsa/02-data-structures/09-graphs/01-what-a-graph-is#Worked example — runnable|Worked examples]] (2)
 7. **[[dsa/03-algorithms/05-sorting/02-elementary-sorts|Sorting]]**
    - [[dsa/03-algorithms/05-sorting/02-elementary-sorts#What elementary sorts are|What elementary sorts are]]
    - [[dsa/03-algorithms/05-sorting/02-elementary-sorts#1. Why this exists|1. Why this exists]]
@@ -106,7 +106,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[dsa/03-algorithms/05-sorting/02-elementary-sorts#2. Bubble sort and its invariant|2. Bubble sort and its invariant]]
    - [[dsa/03-algorithms/05-sorting/02-elementary-sorts#2. Insertion sort and its invariant|2. Insertion sort and its invariant]]
    - [[dsa/03-algorithms/05-sorting/02-elementary-sorts#3. Why insertion sort wins for small $n$|3. Why insertion sort wins for small $n$]]
-   - [[dsa/03-algorithms/05-sorting/02-elementary-sorts#Worked example — runnable|Worked examples]] (2): start at the first and work through all 2
+   - [[dsa/03-algorithms/05-sorting/02-elementary-sorts#Worked example — runnable|Worked examples]] (2)
 8. **[[programming-fundamentals/13-objects-and-classes|Implementing data structures with objects]]**
    - [[programming-fundamentals/13-objects-and-classes#The idea|The idea]]
    - [[programming-fundamentals/13-objects-and-classes#Encapsulation|Encapsulation]]
@@ -173,7 +173,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/06-python/15-files-and-io#Structured formats: the two csv rules|Structured formats: the two csv rules]]
    - [[languages/06-python/15-files-and-io#Temporary files and directories|Temporary files and directories]]
    - [[languages/06-python/15-files-and-io#Paths from users are dangerous|Paths from users are dangerous]]
-   - [[languages/06-python/15-files-and-io#Worked example 1: the modes, inspected on a real file|Worked examples]] (5): start at the first and work through all 5
+   - [[languages/06-python/15-files-and-io#Worked example 1: the modes, inspected on a real file|Worked examples]] (5)
    - [[languages/06-python/15-files-and-io#The Python in this lesson|The Python in this lesson]]
    - [[languages/06-python/15-files-and-io#The Python in this lesson: paths, temp files, atomic writes|The Python in this lesson: paths, temp files, atomic writes]]
 14. **[[os/09-record-formats-and-blocking|Record formats, blocking and deblocking]]**

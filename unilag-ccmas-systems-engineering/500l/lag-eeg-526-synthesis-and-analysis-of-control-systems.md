@@ -18,12 +18,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[control-theory/32-pid-control-1|PID control and three-term controllers]]**
    - [[control-theory/32-pid-control-1#What PID control is|What PID control is]]
-   - [[control-theory/32-pid-control-1#Worked example 1: the three terms at one instant|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/32-pid-control-1#Worked example 1: the three terms at one instant|Worked examples]] (2)
    - [[control-theory/32-pid-control-1#Proportional|Proportional]]
-   - [[control-theory/32-pid-control-1#Worked example 2: proportional offset: smaller, never zero|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/32-pid-control-1#Worked example 2: proportional offset: smaller, never zero|Worked examples]] (2)
    - [[control-theory/32-pid-control-1#Integral|Integral]]
    - [[control-theory/32-pid-control-1#Integral windup: the classic bug|Integral windup: the classic bug]]
-   - [[control-theory/32-pid-control-1#Worked example 3: windup counted in units, before it is seen|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/32-pid-control-1#Worked example 3: windup counted in units, before it is seen|Worked examples]] (2)
    - [[control-theory/32-pid-control-1#Windup in the car|Windup in the car]]
    - [[control-theory/32-pid-control-1#Three fixes for windup|Three fixes for windup]]
 2. **[[control-theory/114-compensator-design|Lead, lag, lead-lag and lag-lead compensators]]**
@@ -55,7 +55,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/55-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
    - [[control-theory/55-state-space-1#Why bother|Why bother]]
    - [[control-theory/55-state-space-1#Many inputs and outputs|Many inputs and outputs]]
-   - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6)
    - [[control-theory/55-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
 6. **[[control-theory/61-controllability-and-observability-1|Controllability and observability]]**
    - [[control-theory/61-controllability-and-observability-1#What controllability and observability are|What controllability and observability are]]
@@ -119,7 +119,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/85-nonlinear-systems#Equilibrium points|Equilibrium points]]
    - [[control-theory/85-nonlinear-systems#Behaviours with no linear equivalent|Behaviours with no linear equivalent]]
    - [[control-theory/85-nonlinear-systems#Stability becomes local|Stability becomes local]]
-   - [[control-theory/85-nonlinear-systems#Worked example 1: three equilibria, classified|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/85-nonlinear-systems#Worked example 1: three equilibria, classified|Worked examples]] (6)
    - [[control-theory/85-nonlinear-systems#Runnable check: classify the three equilibria|Runnable check: classify the three equilibria]]
 
 ## About this page

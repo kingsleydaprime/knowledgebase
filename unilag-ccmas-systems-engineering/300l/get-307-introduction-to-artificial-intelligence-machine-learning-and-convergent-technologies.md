@@ -50,19 +50,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/06-logic-and-knowledge/02-the-case-for-logic#What propositions cannot say|What propositions cannot say]]
    - [[artificial-intelligence/06-logic-and-knowledge/02-the-case-for-logic#Translating English into logic|Translating English into logic]]
    - [[artificial-intelligence/06-logic-and-knowledge/02-the-case-for-logic#Models with objects in them|Models with objects in them]]
-   - [[artificial-intelligence/06-logic-and-knowledge/02-the-case-for-logic#Worked example 1: translating three sentences|Worked examples]] (4): start at the first and work through all 4
+   - [[artificial-intelligence/06-logic-and-knowledge/02-the-case-for-logic#Worked example 1: translating three sentences|Worked examples]] (4)
 5. **[[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge|Knowledge representation and elicitation]]**
    - [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge#What representing knowledge is|What representing knowledge is]]
    - [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge#Four ways to write knowledge down|Four ways to write knowledge down]]
    - [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge#Propositional sentences|Propositional sentences]]
    - [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge#The five connectives|The five connectives]]
    - [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge#Assignments, models and truth tables|Assignments, models and truth tables]]
-   - [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge#Worked example 1: evaluating one assignment|Worked examples]] (4): start at the first and work through all 4
+   - [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge#Worked example 1: evaluating one assignment|Worked examples]] (4)
 6. **[[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems|Expert systems and automated reasoning]]**
    - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#What an expert system is|What an expert system is]]
    - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#The three parts|The three parts]]
    - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#Eliciting knowledge into rules|Eliciting knowledge into rules]]
-   - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#Worked example 1: the knowledge base|Worked examples]] (4): start at the first and work through all 4
+   - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#Worked example 1: the knowledge base|Worked examples]] (4)
    - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#The plant doctor in Python|The plant doctor in Python]]
    - [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems#The plant doctor in Python: what it prints|The plant doctor in Python: what it prints]]
 7. **[[machine-learning/01-foundations-of-ml/02-what-is-a-model|Machine learning]]**
@@ -151,7 +151,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[cybersecurity/01-fundamentals/01-what-is-cybersecurity#2. Two sides of the same work|2. Two sides of the same work]]
    - [[cybersecurity/01-fundamentals/01-what-is-cybersecurity#3. The map of the field|3. The map of the field]]
    - [[cybersecurity/01-fundamentals/01-what-is-cybersecurity#4. Nothing is fully secure — so rank by risk|4. Nothing is fully secure — so rank by risk]]
-   - [[cybersecurity/01-fundamentals/01-what-is-cybersecurity#Worked example — rank Mama Put's risks|Worked examples]] (2): start at the first and work through all 2
+   - [[cybersecurity/01-fundamentals/01-what-is-cybersecurity#Worked example — rank Mama Put's risks|Worked examples]] (2)
 15. **[[emerging-concepts-and-technologies/05-intelligent-web-technologies|Intelligent web technologies]]**
 16. **[[emerging-concepts-and-technologies/06-convergent-technologies|Convergent technologies and their engineering applications]]**
    - [[emerging-concepts-and-technologies/06-convergent-technologies#Integration and convergence|Integration and convergence]]

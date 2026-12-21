@@ -40,7 +40,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/07-modelling-5#The two-mass system with numbers|The two-mass system with numbers]]
    - [[control-theory/07-modelling-5#The force-voltage analogy|The force-voltage analogy]]
    - [[control-theory/07-modelling-5#From the equations to state space|From the equations to state space]]
-   - [[control-theory/07-modelling-5#Worked example 1: one mass, spring and damper, with numbers|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/07-modelling-5#Worked example 1: one mass, spring and damper, with numbers|Worked examples]] (6)
 5. **[[control-theory/08-modelling-6|Transfer functions of mechanical, electrical and electromechanical components]]**
    - [[control-theory/08-modelling-6#What this lesson covers|What this lesson covers]]
    - [[control-theory/08-modelling-6#The rotational elements|The rotational elements]]
@@ -56,7 +56,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/11-modelling-9#One lag, three domains|One lag, three domains]]
    - [[control-theory/11-modelling-9#One lag, three domains: the mapping|One lag, three domains: the mapping]]
    - [[control-theory/11-modelling-9#Thermal systems: the energy balance|Thermal systems: the energy balance]]
-   - [[control-theory/11-modelling-9#Worked example 1: a heated block warming up|Worked examples]] (4): start at the first and work through all 4
+   - [[control-theory/11-modelling-9#Worked example 1: a heated block warming up|Worked examples]] (4)
 7. **[[control-theory/11-modelling-9|Fluid flow systems]]**
    - Taught together with Thermal systems above: the same parts
 8. **[[control-theory/13-block-diagrams-1|Block diagrams]]**
@@ -67,36 +67,36 @@ Read the topics in order. Under each topic is every part you read, in the order 
 9. **[[control-theory/13-block-diagrams-1|Characteristic equations]]**
    - [[control-theory/13-block-diagrams-1#The loop gain and the characteristic equation|The loop gain and the characteristic equation]]
    - [[control-theory/13-block-diagrams-1#The cruise control as a loop|The cruise control as a loop]]
-   - [[control-theory/13-block-diagrams-1#Worked example 1: series multiplies, parallel adds — with a subtraction|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/13-block-diagrams-1#Worked example 1: series multiplies, parallel adds — with a subtraction|Worked examples]] (6)
 10. **[[control-theory/16-signal-flow-graphs-1|Signal flow graphs]]**
    - [[control-theory/16-signal-flow-graphs-1#What a signal flow graph is|What a signal flow graph is]]
    - [[control-theory/16-signal-flow-graphs-1#From equations to a graph|From equations to a graph]]
-   - [[control-theory/16-signal-flow-graphs-1#Worked example 1: equations become a graph|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/16-signal-flow-graphs-1#Worked example 1: equations become a graph|Worked examples]] (2)
    - [[control-theory/16-signal-flow-graphs-1#From a block diagram to a graph|From a block diagram to a graph]]
    - [[control-theory/16-signal-flow-graphs-1#Converting the overlapping-loop diagram|Converting the overlapping-loop diagram]]
    - [[control-theory/16-signal-flow-graphs-1#Its paths and loops|Its paths and loops]]
-   - [[control-theory/16-signal-flow-graphs-1#Worked example 2: a block diagram becomes a graph|Worked examples]] (4): start at the first and work through all 4
+   - [[control-theory/16-signal-flow-graphs-1#Worked example 2: a block diagram becomes a graph|Worked examples]] (4)
 11. **[[control-theory/19-time-response-1|Performance criteria]]**
    - [[control-theory/19-time-response-1#What time response is|What time response is]]
    - [[control-theory/19-time-response-1#First-order systems|First-order systems]]
    - [[control-theory/19-time-response-1#The car's first-order response|The car's first-order response]]
-   - [[control-theory/19-time-response-1#Worked example 1: a first-order step, with fresh numbers|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/19-time-response-1#Worked example 1: a first-order step, with fresh numbers|Worked examples]] (2)
    - [[control-theory/19-time-response-1#Forced and natural response|Forced and natural response]]
-   - [[control-theory/19-time-response-1#Worked example 2: forced and natural parts, split by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/19-time-response-1#Worked example 2: forced and natural parts, split by hand|Worked examples]] (2)
    - [[control-theory/19-time-response-1#Reading a first-order step response|Reading a first-order step response]]
-   - [[control-theory/19-time-response-1#Worked example 3: reading a model off a first-order plot|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/19-time-response-1#Worked example 3: reading a model off a first-order plot|Worked examples]] (2)
 12. **[[control-theory/23-stability-1|Stability]]**
    - [[control-theory/23-stability-1#What stability means|What stability means]]
    - [[control-theory/23-stability-1#The three cases|The three cases]]
    - [[control-theory/23-stability-1#Routh–Hurwitz: the free check first|Routh–Hurwitz: the free check first]]
-   - [[control-theory/23-stability-1#Worked example 1: the free check, and where it stops|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/23-stability-1#Worked example 1: the free check, and where it stops|Worked examples]] (2)
    - [[control-theory/23-stability-1#The Routh array|The Routh array]]
-   - [[control-theory/23-stability-1#Worked example 2: counting right-half-plane roots on a cubic|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/23-stability-1#Worked example 2: counting right-half-plane roots on a cubic|Worked examples]] (2)
 13. **[[control-theory/26-steady-state-error-1|Steady-state error]]**
    - [[control-theory/26-steady-state-error-1#What steady-state error is|What steady-state error is]]
    - [[control-theory/26-steady-state-error-1#Test inputs|Test inputs]]
    - [[control-theory/26-steady-state-error-1#The car's missing 1.82 m/s|The car's missing 1.82 m/s]]
-   - [[control-theory/26-steady-state-error-1#Worked example 1: a position constant and a scaled step|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/26-steady-state-error-1#Worked example 1: a position constant and a scaled step|Worked examples]] (2)
    - [[control-theory/26-steady-state-error-1#The integrator table|The integrator table]]
    - [[control-theory/26-steady-state-error-1#The three error constants|The three error constants]]
 14. **[[control-theory/36-root-locus-1|Root locus]]**
@@ -120,14 +120,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/40-root-locus-design-1#The bisector method|The bisector method]]
    - [[control-theory/40-root-locus-design-1#The lag compensator|The lag compensator]]
    - [[control-theory/40-root-locus-design-1#Lag design worked|Lag design worked]]
-   - [[control-theory/41-root-locus-design-2#Worked example 1: a lead design from an angle deficiency|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/41-root-locus-design-2#Worked example 1: a lead design from an angle deficiency|Worked examples]] (6)
    - [[control-theory/41-root-locus-design-2#Runnable check: deficiency and lag ratio|Runnable check: deficiency and lag ratio]]
 16. **[[control-theory/41a-robust-design-with-the-root-locus|Robust design with the root locus]]**
    - [[control-theory/41a-robust-design-with-the-root-locus#What robust design with the root locus is|What robust design with the root locus is]]
    - [[control-theory/41a-robust-design-with-the-root-locus#Robust design on one page|Robust design on one page]]
-   - [[control-theory/41a-robust-design-with-the-root-locus#Worked example 1: a gain margin read off the locus|Worked examples]] (4): start at the first and work through all 4
+   - [[control-theory/41a-robust-design-with-the-root-locus#Worked example 1: a gain margin read off the locus|Worked examples]] (4)
    - [[control-theory/41a-robust-design-with-the-root-locus#Your turn: a root contour|Your turn: a root contour]]
-   - [[control-theory/41a-robust-design-with-the-root-locus#Worked example 3: the root sensitivity of a pole|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/41a-robust-design-with-the-root-locus#Worked example 3: the root sensitivity of a pole|Worked examples]] (6)
    - [[control-theory/41a-robust-design-with-the-root-locus#Your turn: a robust nominal gain|Your turn: a robust nominal gain]]
 17. **[[control-theory/42-frequency-response-1|Bode plots]]**
    - [[control-theory/42-frequency-response-1#What frequency response is|What frequency response is]]
@@ -156,7 +156,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/50-nyquist-3#Worked: a type-0 third-order loop|Worked: a type-0 third-order loop]]
    - [[control-theory/50-nyquist-3#The type-0 loop's plot and verdict|The type-0 loop's plot and verdict]]
    - [[control-theory/50-nyquist-3#Poles at the origin: closing the contour|Poles at the origin: closing the contour]]
-   - [[control-theory/50-nyquist-3#Worked: our type-1 loop sketched|Worked examples]] (7): start at the first and work through all 7
+   - [[control-theory/50-nyquist-3#Worked: our type-1 loop sketched|Worked examples]] (7)
    - [[control-theory/50-nyquist-3#Runnable check: the sketch points themselves|Runnable check: the sketch points themselves]]
 20. **[[control-theory/53-inverse-nyquist-plots-1|Inverse Nyquist plots]]**
    - [[control-theory/53-inverse-nyquist-plots-1#What the inverse Nyquist plot is|What the inverse Nyquist plot is]]
@@ -172,12 +172,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/55-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
    - [[control-theory/55-state-space-1#Why bother|Why bother]]
    - [[control-theory/55-state-space-1#Many inputs and outputs|Many inputs and outputs]]
-   - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6): start at the first and work through all 6
+   - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6)
    - [[control-theory/55-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
 22. **[[control-theory/60-analogue-computer-simulation|Analogue computer simulation of control systems]]**
    - [[control-theory/60-analogue-computer-simulation#What analogue computer simulation is|What analogue computer simulation is]]
    - [[control-theory/60-analogue-computer-simulation#The three building blocks|The three building blocks]]
-   - [[control-theory/60-analogue-computer-simulation#Worked example 1: patching a first-order equation|Worked examples]] (8): start at the first and work through all 8
+   - [[control-theory/60-analogue-computer-simulation#Worked example 1: patching a first-order equation|Worked examples]] (8)
    - [[control-theory/60-analogue-computer-simulation#Runnable check: simulating the patch in Python|Runnable check: simulating the patch in Python]]
 23. **[[control-theory/75-optimal-control-7|Optimal control and LQR]]**
    - [[control-theory/75-optimal-control-7#What continuous-time optimal control is|What continuous-time optimal control is]]
@@ -197,9 +197,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#What adaptive control is|What adaptive control is]]
    - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#The MRAC loop|The MRAC loop]]
    - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#The MIT rule on one page|The MIT rule on one page]]
-   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Worked example 1: the ideal gain for three plants|Worked examples]] (2): start at the first and work through all 2
+   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Worked example 1: the ideal gain for three plants|Worked examples]] (2)
    - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Your turn: an MIT-rule step|Your turn: an MIT-rule step]]
-   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Worked example 3: watching the gain converge|Worked examples]] (4): start at the first and work through all 4
+   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Worked example 3: watching the gain converge|Worked examples]] (4)
    - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Your turn: estimate and retune|Your turn: estimate and retune]]
    - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Choosing: scheduling, MRAC or self-tuning|Choosing: scheduling, MRAC or self-tuning]]
 

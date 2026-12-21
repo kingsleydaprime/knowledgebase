@@ -230,17 +230,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[english-writing/29a-crisis-and-public-communication#The crisis press release|The crisis press release]]
    - [[english-writing/29a-crisis-and-public-communication#Worked example 2: a press release for an outage (2023/24 Q2)|Worked example 2: a press release for an outage (2023/24 Q2)]]
    - [[english-writing/29a-crisis-and-public-communication#Recalls and ethics (2023/24 Q3)|Recalls and ethics (2023/24 Q3)]]
-   - [[english-writing/29a-crisis-and-public-communication#Worked example 3: improving a weak post (2023/24 Q4)|Worked examples]] (2): start at the first and work through all 2
+   - [[english-writing/29a-crisis-and-public-communication#Worked example 3: improving a weak post (2023/24 Q4)|Worked examples]] (2)
    - [[english-writing/29a-crisis-and-public-communication#Your turn: a holding statement|Your turn: a holding statement]]
 22. **[[computer-graphics/39-adobe-graphics-packages|Adobe Acrobat]]**
    - [[computer-graphics/39-adobe-graphics-packages#What Adobe graphics packages are|What Adobe graphics packages are]]
    - [[computer-graphics/39-adobe-graphics-packages#Raster editors: Photoshop's job|Raster editors: Photoshop's job]]
-   - [[computer-graphics/39-adobe-graphics-packages#Worked example 1: costing a raster image|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/39-adobe-graphics-packages#Worked example 1: costing a raster image|Worked examples]] (2)
    - [[computer-graphics/39-adobe-graphics-packages#Vector editors: Illustrator's job|Vector editors: Illustrator's job]]
-   - [[computer-graphics/39-adobe-graphics-packages#Worked example 2: the logo at ten times the size|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/39-adobe-graphics-packages#Worked example 2: the logo at ten times the size|Worked examples]] (2)
    - [[computer-graphics/39-adobe-graphics-packages#Page layout and PDF: InDesign and Acrobat's job|Page layout and PDF: InDesign and Acrobat's job]]
    - [[computer-graphics/39-adobe-graphics-packages#The format shelf|The format shelf]]
-   - [[computer-graphics/39-adobe-graphics-packages#Worked example 3: three files, three bills|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/39-adobe-graphics-packages#Worked example 3: three files, three bills|Worked examples]] (2)
    - [[computer-graphics/39-adobe-graphics-packages#Choosing for engineering jobs|Choosing for engineering jobs]]
 23. **[[computer-graphics/39-adobe-graphics-packages|Adobe Illustrator]]**
    - Taught together with Adobe Acrobat above: the same parts
@@ -250,7 +250,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/36-capital-budgeting-2#What project analysis is|What project analysis is]]
    - [[engineering-economics/36-capital-budgeting-2#The five facets of project analysis|The five facets of project analysis]]
    - [[engineering-economics/36-capital-budgeting-2#What each facet looks at|What each facet looks at]]
-   - [[engineering-economics/36-capital-budgeting-2#Worked example 1: five facets traced on a mini-hydro dam|Worked examples]] (2): start at the first and work through all 2
+   - [[engineering-economics/36-capital-budgeting-2#Worked example 1: five facets traced on a mini-hydro dam|Worked examples]] (2)
    - [[engineering-economics/36-capital-budgeting-2#The feasibility study|The feasibility study]]
    - [[engineering-economics/36-capital-budgeting-2#Objective of capital budgeting|Objective of capital budgeting]]
    - [[engineering-economics/36-capital-budgeting-2#Worked example 3: same total profit, different timing, different wealth|Worked example 3: same total profit, different timing, different wealth]]

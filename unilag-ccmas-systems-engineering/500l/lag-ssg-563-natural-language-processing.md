@@ -40,12 +40,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/17-naive-bayes-1#The naive assumption, and when to use it|The naive assumption, and when to use it]]
    - [[machine-learning/06-classical-ml/17-naive-bayes-1#Scoring a class by hand|Scoring a class by hand]]
    - [[machine-learning/06-classical-ml/17-naive-bayes-1#The training counts|The training counts]]
-   - [[machine-learning/06-classical-ml/17-naive-bayes-1#Worked example 1: both clues present|Worked examples]] (4): start at the first and work through all 4
+   - [[machine-learning/06-classical-ml/17-naive-bayes-1#Worked example 1: both clues present|Worked examples]] (4)
 9. **[[machine-learning/06-classical-ml/25-kernel-machines-1|Maximum entropy classifiers and support vector machines]]**
    - [[machine-learning/06-classical-ml/25-kernel-machines-1#What kernel machines are|What kernel machines are]]
    - [[machine-learning/06-classical-ml/25-kernel-machines-1#What a kernel function computes|What a kernel function computes]]
    - [[machine-learning/06-classical-ml/25-kernel-machines-1#Kernel Trick|Kernel Trick]]
-   - [[machine-learning/06-classical-ml/25-kernel-machines-1#Worked example 1: lifting points so a line can split them|Worked examples]] (3): start at the first and work through all 3
+   - [[machine-learning/06-classical-ml/25-kernel-machines-1#Worked example 1: lifting points so a line can split them|Worked examples]] (3)
 10. **[[machine-learning/10-sequence-models-and-nlp/02-rnns-lstms-grus|Neural networks for NLP: RNNs and LSTMs]]**
    - [[machine-learning/10-sequence-models-and-nlp/02-rnns-lstms-grus#What RNNs, LSTMs and GRUs are|What RNNs, LSTMs and GRUs are]]
    - [[machine-learning/10-sequence-models-and-nlp/02-rnns-lstms-grus#Why sequences need special architectures|Why sequences need special architectures]]

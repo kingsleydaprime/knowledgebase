@@ -21,15 +21,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/25-how-rendering-works#Rasterisation — loop over geometry|Rasterisation — loop over geometry]]
    - [[computer-graphics/25-how-rendering-works#Ray tracing — loop over pixels|Ray tracing — loop over pixels]]
    - [[computer-graphics/25-how-rendering-works#What ray tracing is bad at|What ray tracing is bad at]]
-   - [[computer-graphics/25-how-rendering-works#Worked example 1: one pixel, two ways|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/25-how-rendering-works#Worked example 1: one pixel, two ways|Worked examples]] (2)
    - [[computer-graphics/25-how-rendering-works#The rendering equation|The rendering equation]]
-   - [[computer-graphics/25-how-rendering-works#Worked example 2: the equation at one point|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/25-how-rendering-works#Worked example 2: the equation at one point|Worked examples]] (2)
    - [[computer-graphics/25-how-rendering-works#Why the rendering equation is hard|Why the rendering equation is hard]]
    - [[computer-graphics/25-how-rendering-works#The real-time pipeline|The real-time pipeline]]
    - [[computer-graphics/25-how-rendering-works#Rendering as sampling|Rendering as sampling]]
-   - [[computer-graphics/25-how-rendering-works#Worked example 3: one pixel is an area, not a point|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/25-how-rendering-works#Worked example 3: one pixel is an area, not a point|Worked examples]] (2)
    - [[computer-graphics/25-how-rendering-works#Rendering as sampling: noise and other artefacts|Rendering as sampling: noise and other artefacts]]
-   - [[computer-graphics/25-how-rendering-works#Worked example 4: halving the noise costs four times the samples|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/25-how-rendering-works#Worked example 4: halving the noise costs four times the samples|Worked examples]] (2)
    - [[computer-graphics/25-how-rendering-works#Where graphics connects|Where graphics connects]]
    - [[computer-graphics/25-how-rendering-works#Reading order|Reading order]]
 2. **[[computer-graphics/03-line-drawing-and-antialiasing-1|Line drawing]]**
@@ -45,7 +45,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA: the increments|DDA: the increments]]
    - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA: the table for (1, 1) to (8, 5)|DDA: the table for (1, 1) to (8, 5)]]
    - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA: the three slope types again|DDA: the three slope types again]]
-   - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA: a second example, (0, 1) to (5, 5)|DDA worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA: a second example, (0, 1) to (5, 5)|DDA worked examples]] (4)
    - [[computer-graphics/03-line-drawing-and-antialiasing-1#DDA program|DDA program]]
 3. **[[computer-graphics/14-2d-and-3d-transformations-1|Homogeneous coordinates and projective transformations]]**
    - [[computer-graphics/14-2d-and-3d-transformations-1#What a transformation is|What a transformation is]]
@@ -53,15 +53,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/14-2d-and-3d-transformations-1#1. Why homogeneous coordinates|1. Why homogeneous coordinates]]
    - [[computer-graphics/14-2d-and-3d-transformations-1#1. Why homogeneous coordinates: points move, directions turn|1. Why homogeneous coordinates: points move, directions turn]]
    - [[computer-graphics/14-2d-and-3d-transformations-1#2. The 2D matrices (column-vector convention)|2. The 2D matrices (column-vector convention)]]
-   - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 1: one square, translated then scaled|Worked examples]] (3): start at the first and work through all 3
+   - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 1: one square, translated then scaled|Worked examples]] (3)
    - [[computer-graphics/14-2d-and-3d-transformations-1#The 2D rotation matrix|The 2D rotation matrix]]
    - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 2: rotating one point by 30°|Worked example 2: rotating one point by 30°]]
    - [[computer-graphics/14-2d-and-3d-transformations-1#Shear, reflection and the row-vector form|Shear, reflection and the row-vector form]]
-   - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 3: a shear|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 3: a shear|Worked examples]] (2)
    - [[computer-graphics/14-2d-and-3d-transformations-1#3. Recognising a matrix by its pattern|3. Recognising a matrix by its pattern]]
-   - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 4: recognising a shear with a scaling (row vectors)|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 4: recognising a shear with a scaling (row vectors)|Worked examples]] (2)
    - [[computer-graphics/14-2d-and-3d-transformations-1#4. Composing transformations|4. Composing transformations]]
-   - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 5: rotate, then scale, then translate (row vectors)|Worked examples]] (5): start at the first and work through all 5
+   - [[computer-graphics/14-2d-and-3d-transformations-1#Worked example 5: rotate, then scale, then translate (row vectors)|Worked examples]] (5)
    - [[computer-graphics/14-2d-and-3d-transformations-1#Keep the question's labels|Keep the question's labels]]
 4. **[[computer-graphics/19-curves-1|Curves]]**
    - [[computer-graphics/19-curves-1#What Bézier curves are|What Bézier curves are]]
@@ -78,20 +78,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/19-curves-1#Why it bends: three walkers|Why it bends: three walkers]]
    - [[computer-graphics/19-curves-1#Why it bends: the rounded corner|Why it bends: the rounded corner]]
    - [[computer-graphics/19-curves-1#So what does C(t) signify?|So what does C(t) signify?]]
-   - [[computer-graphics/19-curves-1#Worked example 1: a plain case at $t = \frac{1}{4}$|Worked examples]] (5): start at the first and work through all 5
+   - [[computer-graphics/19-curves-1#Worked example 1: a plain case at $t = \frac{1}{4}$|Worked examples]] (5)
 5. **[[computer-graphics/26-geometry-and-meshes|Faces, meshes and polyhedral representations]]**
    - [[computer-graphics/26-geometry-and-meshes#What a mesh is|What a mesh is]]
    - [[computer-graphics/26-geometry-and-meshes#Meshes|Meshes]]
-   - [[computer-graphics/26-geometry-and-meshes#Worked example 1: counting a square|Worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/26-geometry-and-meshes#Worked example 1: counting a square|Worked examples]] (4)
    - [[computer-graphics/26-geometry-and-meshes#A vertex is a bundle of attributes|A vertex is a bundle of attributes]]
-   - [[computer-graphics/26-geometry-and-meshes#Worked example 3: the 24-vertex cube|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/26-geometry-and-meshes#Worked example 3: the 24-vertex cube|Worked examples]] (2)
    - [[computer-graphics/26-geometry-and-meshes#Querying topology: half-edge structures|Querying topology: half-edge structures]]
-   - [[computer-graphics/26-geometry-and-meshes#Worked example 4: Euler's formula counts a mesh shut|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/26-geometry-and-meshes#Worked example 4: Euler's formula counts a mesh shut|Worked examples]] (2)
    - [[computer-graphics/26-geometry-and-meshes#Curves and surfaces|Curves and surfaces]]
    - [[computer-graphics/26-geometry-and-meshes#De Casteljau, and B-splines|De Casteljau, and B-splines]]
    - [[computer-graphics/26-geometry-and-meshes#NURBS and subdivision surfaces|NURBS and subdivision surfaces]]
    - [[computer-graphics/26-geometry-and-meshes#Implicit surfaces|Implicit surfaces]]
-   - [[computer-graphics/26-geometry-and-meshes#Worked example 5: reading a signed distance field|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/26-geometry-and-meshes#Worked example 5: reading a signed distance field|Worked examples]] (2)
    - [[computer-graphics/26-geometry-and-meshes#Rendering implicit surfaces: sphere tracing|Rendering implicit surfaces: sphere tracing]]
    - [[computer-graphics/26-geometry-and-meshes#Where SDFs are used|Where SDFs are used]]
    - [[computer-graphics/26-geometry-and-meshes#Point clouds and volumes|Point clouds and volumes]]
@@ -102,47 +102,47 @@ Read the topics in order. Under each topic is every part you read, in the order 
 6. **[[computer-graphics/27-procedural-modelling|Procedural modelling]]**
    - [[computer-graphics/27-procedural-modelling#What procedural modelling is|What procedural modelling is]]
    - [[computer-graphics/27-procedural-modelling#Value noise: random values, interpolated|Value noise: random values, interpolated]]
-   - [[computer-graphics/27-procedural-modelling#Worked example 1: value noise at one point|Worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/27-procedural-modelling#Worked example 1: value noise at one point|Worked examples]] (4)
    - [[computer-graphics/27-procedural-modelling#Midpoint displacement: terrain from averages and offsets|Midpoint displacement: terrain from averages and offsets]]
-   - [[computer-graphics/27-procedural-modelling#Worked example 3: two generations of a ridge line|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/27-procedural-modelling#Worked example 3: two generations of a ridge line|Worked examples]] (2)
    - [[computer-graphics/27-procedural-modelling#L-systems: shapes from rewriting strings|L-systems: shapes from rewriting strings]]
-   - [[computer-graphics/27-procedural-modelling#Worked example 4: three generations by hand|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/27-procedural-modelling#Worked example 4: three generations by hand|Worked examples]] (2)
    - [[computer-graphics/27-procedural-modelling#Fractal Brownian motion: octaves of noise|Fractal Brownian motion: octaves of noise]]
-   - [[computer-graphics/27-procedural-modelling#Worked example 5: three octaves at one point|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/27-procedural-modelling#Worked example 5: three octaves at one point|Worked examples]] (2)
    - [[computer-graphics/27-procedural-modelling#Runnable check|Runnable check]]
 7. **[[computer-graphics/30-shading-and-lighting|Reflectance models and rendering]]**
    - [[computer-graphics/30-shading-and-lighting#What shading is|What shading is]]
    - [[computer-graphics/30-shading-and-lighting#The question|The question]]
    - [[computer-graphics/30-shading-and-lighting#The classical models|The classical models]]
-   - [[computer-graphics/30-shading-and-lighting#Worked example 1: Lambertian colour, channel by channel|Worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/30-shading-and-lighting#Worked example 1: Lambertian colour, channel by channel|Worked examples]] (4)
    - [[computer-graphics/30-shading-and-lighting#Blinn–Phong|Blinn–Phong]]
-   - [[computer-graphics/30-shading-and-lighting#Worked example 3: one highlight, computed both ways|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/30-shading-and-lighting#Worked example 3: one highlight, computed both ways|Worked examples]] (2)
    - [[computer-graphics/30-shading-and-lighting#Physically based rendering|Physically based rendering]]
    - [[computer-graphics/30-shading-and-lighting#Metals and dielectrics|Metals and dielectrics]]
    - [[computer-graphics/30-shading-and-lighting#The Cook–Torrance BRDF|The Cook–Torrance BRDF]]
    - [[computer-graphics/30-shading-and-lighting#Cook–Torrance: the Fresnel and geometry terms|Cook–Torrance: the Fresnel and geometry terms]]
-   - [[computer-graphics/30-shading-and-lighting#Worked example 4: Schlick's Fresnel at three angles|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/30-shading-and-lighting#Worked example 4: Schlick's Fresnel at three angles|Worked examples]] (2)
    - [[computer-graphics/30-shading-and-lighting#Image-based lighting|Image-based lighting]]
    - [[computer-graphics/30-shading-and-lighting#Shadows|Shadows]]
    - [[computer-graphics/30-shading-and-lighting#Shadow problems: acne and peter-panning|Shadow problems: acne and peter-panning]]
    - [[computer-graphics/30-shading-and-lighting#Shadows from point lights, and softer shadows|Shadows from point lights, and softer shadows]]
    - [[computer-graphics/30-shading-and-lighting#Tone mapping and colour|Tone mapping and colour]]
-   - [[computer-graphics/30-shading-and-lighting#Worked example 5: mid-grey, converted and not|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/30-shading-and-lighting#Worked example 5: mid-grey, converted and not|Worked examples]] (2)
    - [[computer-graphics/30-shading-and-lighting#Normal and other maps|Normal and other maps]]
    - [[computer-graphics/30-shading-and-lighting#Practical notes|Practical notes]]
 8. **[[computer-graphics/31-textures-and-sampling|Texture mapping]]**
    - [[computer-graphics/31-textures-and-sampling#What textures and sampling are|What textures and sampling are]]
    - [[computer-graphics/31-textures-and-sampling#Texture mapping|Texture mapping]]
-   - [[computer-graphics/31-textures-and-sampling#Worked example 1: wrap modes on out-of-range coordinates|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/31-textures-and-sampling#Worked example 1: wrap modes on out-of-range coordinates|Worked examples]] (2)
    - [[computer-graphics/31-textures-and-sampling#Sampling and aliasing|Sampling and aliasing]]
    - [[computer-graphics/31-textures-and-sampling#Texture filtering options|Texture filtering options]]
-   - [[computer-graphics/31-textures-and-sampling#Worked example 2: bilinear interpolation of four texels|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/31-textures-and-sampling#Worked example 2: bilinear interpolation of four texels|Worked examples]] (2)
    - [[computer-graphics/31-textures-and-sampling#Mipmaps|Mipmaps]]
-   - [[computer-graphics/31-textures-and-sampling#Worked example 3: choosing the level from the footprint|Worked examples]] (4): start at the first and work through all 4
+   - [[computer-graphics/31-textures-and-sampling#Worked example 3: choosing the level from the footprint|Worked examples]] (4)
    - [[computer-graphics/31-textures-and-sampling#Making and using mipmaps|Making and using mipmaps]]
    - [[computer-graphics/31-textures-and-sampling#Anisotropic filtering|Anisotropic filtering]]
    - [[computer-graphics/31-textures-and-sampling#Compression|Compression]]
-   - [[computer-graphics/31-textures-and-sampling#Worked example 5: costing compression, level 0|Worked examples]] (2): start at the first and work through all 2
+   - [[computer-graphics/31-textures-and-sampling#Worked example 5: costing compression, level 0|Worked examples]] (2)
    - [[computer-graphics/31-textures-and-sampling#Which compression format to use|Which compression format to use]]
    - [[computer-graphics/31-textures-and-sampling#Texture memory and streaming|Texture memory and streaming]]
    - [[computer-graphics/31-textures-and-sampling#Procedural texturing|Procedural texturing]]

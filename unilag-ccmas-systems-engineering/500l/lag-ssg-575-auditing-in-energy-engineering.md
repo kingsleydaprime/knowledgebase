@@ -27,7 +27,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/11-comparing-alternatives-1#MARR (minimum attractive rate of return)|MARR (minimum attractive rate of return)]]
    - [[engineering-economics/11-comparing-alternatives-1#The present worth (PW) method|The present worth (PW) method]]
    - [[engineering-economics/11-comparing-alternatives-1#The PW decision rules|The PW decision rules]]
-   - [[engineering-economics/11-comparing-alternatives-1#Worked example 1: one project, accept or reject|Worked examples]] (8): start at the first and work through all 8
+   - [[engineering-economics/11-comparing-alternatives-1#Worked example 1: one project, accept or reject|Worked examples]] (8)
 6. **[[energy-engineering/29-benchmarking|Benchmarking and measuring energy performance]]**
 7. **[[energy-engineering/30-monitoring-and-targeting|Energy monitoring and targeting; the CUSUM technique]]**
 
