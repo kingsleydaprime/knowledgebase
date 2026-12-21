@@ -233,9 +233,9 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 
 ---
 
-## About this course
+## About this subject
 
-- **Size:** 88 lessons, plus an optimal-control problem bank, a question bank, checkpoint and mock exams, and projects.
-- **Where it came from:** first written in August 2026 from reference sources (13 lessons). Rebuilt in November 2026 to the course standard and extended from the author's course materials: A. M. Hussein's *Control Engineering* chapters (Benha University) for modelling, block diagrams, signal flow graphs, state variables, time response, steady-state error, stability, the root locus, Bode and Nyquist; F. Abdollahi's *Nonlinear Control* lecture on phase-plane analysis; the MIT OpenCourseWare 6.241J chapter on Lyapunov stability; and problem sheets from F. L. Lewis's *Optimal Control*.
-- **Checked:** every worked number, quiz answer and diagram is computed in `scripts/diagrams/control_theory.py`, `control_sweep.py` and `control_wave30.py`–`control_wave34.py` and `control_testing.py` (the question bank and papers), which assert the lessons' values before drawing.
-- **What's still `[reference]`:** nothing here has been validated on real hardware by the author; the hardware warnings come from other people's experience.
+- **Level:** intermediate to advanced. Parts 1–7 follow a first university control course; parts 8–11 go beyond it.
+- **Sources:** A. M. Hussein's *Control Engineering* chapters (Benha University) for modelling, block diagrams, signal flow graphs, state variables, time response, steady-state error, stability, the root locus, Bode and Nyquist; F. Abdollahi's *Nonlinear Control* lecture on phase-plane analysis; the MIT OpenCourseWare 6.241J chapter on Lyapunov stability; and problem sheets from F. L. Lewis's *Optimal Control*.
+- **Checked:** every worked number, quiz answer and diagram is computed in `scripts/diagrams/control_theory.py`, `control_sweep.py`, `control_wave30.py`–`control_wave34.py` and `control_testing.py`, which assert the values before drawing.
+- **Hardware:** the hardware warnings come from other engineers' experience; none of the code has been run on a real plant yet.

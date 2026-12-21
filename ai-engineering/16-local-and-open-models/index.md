@@ -340,6 +340,6 @@ You can choose a local model that fits a machine, explain its speed from Ollama'
 ## About this lesson
 <!-- bite: 6330de0d-9104-4572-9f4b-c59a1758a58c -->
 
-**Level:** Intermediate. **Covers:** Running a model on your own machine: when it's worth it, which runtime to use, whether a model will fit, what decides its speed, and how much context an agent framework eats before you type. The worked example is real — a study partner set up on a 16 GB laptop on 2026-10-02, with every number measured.
-
-*Source: §4–6 and the worked example are grounded — measured on the author's own laptop on 2026-10-02, with the study partner in [[tools/openclaw-study-partner/index|tools/openclaw-study-partner]]. §2–3 are [reference].*
+- **Level:** intermediate.
+- **Covers:** running a model on your own machine: when it's worth it, which runtime to use, whether a model will fit, what decides its speed, and how much context an agent framework eats before you type.
+- **Sources:** §4–6 and the worked example are measured on a 16 GB laptop running the [[tools/openclaw-study-partner/index|OpenClaw study partner]]; §2–3 come from published sources rather than measurement.
