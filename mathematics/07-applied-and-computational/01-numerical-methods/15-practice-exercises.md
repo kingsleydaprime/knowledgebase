@@ -36,11 +36,11 @@ Sum $10^7$ copies of `0.1` left-to-right, then in reverse, then sorted ascending
 
 **5. Race the root-finders.**
 Find a root of $x^3 - 2x - 5$ with bisection, Newton, and secant from the same bracket. Count iterations to $10^{-12}$.
-**Done when:** you can state the convergence order of each from your own iteration counts — the error should roughly *square* each step for Newton → [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|note 03]].
+**Done when:** you can state the convergence order of each from your own iteration counts — the error should roughly *square* each step for Newton → [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Root Finding 1]].
 
 **6. Break Newton three ways.**
 Make Newton fail: (a) start where $f'(x_0) \approx 0$, (b) find a cycle, (c) use a root of multiplicity 2 and watch convergence degrade.
-**Done when:** you have all three failures reproduced, and for (c) you can say what the convergence order dropped to and why → [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|note 03]].
+**Done when:** you have all three failures reproduced, and for (c) you can say what the convergence order dropped to and why → [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Root Finding 1]].
 
 **7. Pivot, or don't.**
 Implement Gaussian elimination **without** pivoting. Solve a system whose first pivot is tiny but nonzero (e.g. $10^{-20}x + y = 1$, $x + y = 2$). Then add partial pivoting.

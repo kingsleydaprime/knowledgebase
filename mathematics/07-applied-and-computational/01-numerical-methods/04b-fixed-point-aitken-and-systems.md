@@ -234,7 +234,7 @@ You can build a convergent fixed-point iteration, accelerate it, and solve two n
 ## Related
 <!-- bite: 0424f02f-d288-418d-b631-625681f6ed3e -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Root Finding]]: Newton for systems, and how libraries solve them
+- [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2|Root Finding 2]]: Newton for systems, and how libraries solve them
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: Aitken and multi-variable Newton questions
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

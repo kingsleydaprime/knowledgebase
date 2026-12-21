@@ -726,6 +726,136 @@ def root_newton_2d():
 
 # ---------------- 04 Linear systems ----------------
 
+def root_double_root():
+    f = lambda x: x ** 3 - 3 * x + 2                         # noqa: E731  (x − 1)²(x + 2)
+    df = lambda x: 3 * x * x - 3                             # noqa: E731
+    assert f(2) == 4 and df(2) == 9 and f(1) == 0 and df(1) == 0
+    runs = {}
+    for m in (1, 2):
+        x, errs = 2.0, [1.0]
+        for _ in range(6):
+            x = x - m * f(x) / df(x)
+            errs.append(abs(x - 1))
+        runs[m] = errs
+    plain, fixed = runs[1], runs[2]
+    assert close(plain[1], 0.5556, 1e-4) and close(plain[2], 0.2979, 1e-4) and close(plain[3], 0.1554, 1e-4)
+    assert close(plain[6], 0.0203, 1e-4)
+    assert all(0.49 < plain[k + 1] / plain[k] < 0.56 for k in range(6))   # error about halves: linear
+    assert close(fixed[1], 0.1111, 1e-4) and close(fixed[2], 0.00195, 1e-5) and close(fixed[3], 6.3e-7, 1e-8)
+    assert close(fixed[4], 1.6e-10, 1e-11) and close(fixed[5], 4.8e-7, 1e-8)  # stalls near √ε, then jumps back
+    assert close(fixed[6], 6.6e-12, 1e-13)
+    s = Svg(620, 340, 'Newton on the double root of f(x) = x³ − 3x + 2 = (x − 1)²(x + 2), from x₀ = 2, measured. '
+                      'Plain Newton: errors 1, 0.56, 0.30, 0.16, 0.080, 0.040, 0.020, halving every step, a straight '
+                      'line on a log scale like bisection. Newton with the step doubled (m = 2): errors 1, 0.11, '
+                      '0.0019, 6.3 × 10⁻⁷, 1.6 × 10⁻¹⁰, then back up to 4.8 × 10⁻⁷ and down to 6.6 × 10⁻¹²: near a double root rounding '
+                      'makes the error jump about instead of settling, around √ε = 1.5 × 10⁻⁸')
+    pl = Plot(s, 80, 285, 480, 235, (-0.3, 6.3), (-12, 0.3))
+    pl.axes(xl='step', yl='error')
+    xticks(pl, range(0, 7), [str(k) for k in range(0, 7)])
+    yticks(pl, [0, -2, -4, -6, -8, -10], ['1', '10⁻²', '10⁻⁴', '10⁻⁶', '10⁻⁸', '10⁻¹⁰'])
+    for data, col, name, k, dy in [(plain, ORANGE, 'plain Newton: error halves', 4, -14),
+                                   (fixed, GREEN, 'step × 2: digits double, then rounding', 2, 4)]:
+        pts = [(k2, math.log10(e)) for k2, e in enumerate(data)]
+        poly(pl, pts, col, 2.5)
+        for px, py in pts:
+            pl.dot(px, py, col, 5)
+        s.text(pl.X(pts[k][0]) + 10, pl.Y(pts[k][1]) + dy, name, 12, col, 'start', 'bold')
+    sq = math.log10(math.sqrt(EPS))
+    s.line(pl.X(-0.3), pl.Y(sq), pl.X(6.3), pl.Y(sq), GREY, 1, '4 4')
+    s.text(pl.X(6.3), pl.Y(sq) - 6, '√ε ≈ 1.5 × 10⁻⁸', 11, GREY, 'end')
+    s.text(310, 22, 'Measured: Newton on (x − 1)²(x + 2) from 2', 13, INK, 'middle', 'bold')
+    s.save('sweep-root-double-root.svg', OUT)
+
+
+def root_cost_race():
+    f = lambda x: x ** 3 - 2 * x - 5                         # noqa: E731
+    df = lambda x: 3 * x * x - 2                             # noqa: E731
+    r = bisect(f, 2.0, 3.0, 1e-15)
+    tol = 1e-12
+    x, ev, newt = 3.0, 0, []                                 # each Newton step: f and f′, 2 evaluations
+    while True:
+        x = x - f(x) / df(x)
+        ev += 2
+        newt.append((ev, abs(x - r)))
+        if abs(x - r) < tol:
+            break
+    a, b, ev = 2.0, 3.0, 2                                   # secant: f(2), f(3), then 1 per step
+    fa, fb, sec = f(a), f(b), []
+    while True:
+        c = b - fb * (b - a) / (fb - fa)
+        a, fa, b, fb = b, fb, c, f(c)
+        ev += 1
+        sec.append((ev, abs(b - r)))
+        if abs(b - r) < tol:
+            break
+    a, b, ev, bis = 2.0, 3.0, 2, []                          # bisection: f(2), f(3), then 1 per midpoint
+    fa = f(a)
+    while True:
+        c = a + (b - a) / 2
+        fc = f(c)
+        ev += 1
+        if (fc > 0) == (fa > 0):
+            a, fa = c, fc
+        else:
+            b = c
+        bis.append((ev, abs(c - r)))
+        if b - a < tol:
+            break
+    assert newt[-1][0] == 10 and sec[-1][0] == 8 and bis[-1][0] == 42, (newt[-1], sec[-1], bis[-1])
+    assert close(newt[3][1], 1.92e-7, 1e-9) and close(sec[4][1], 3.15e-10, 1e-12)
+    s = Svg(620, 340, 'Cost to find the root of x³ − 2x − 5 to an error below 10⁻¹², counted in evaluations of f '
+                      'or f′, measured. Newton from 3 costs two per step (f and f′) and gets there after 10. The '
+                      'secant method from 2 and 3 costs one per step plus the two starting values and gets there '
+                      'after 8. Bisection on [2, 3] needs 42, its error falling by about half per evaluation')
+    pl = Plot(s, 80, 285, 480, 235, (0, 44), (-16, 0.3))
+    pl.axes(xl='evaluations of f or f′', yl='error')
+    xticks(pl, [0, 10, 20, 30, 40], ['0', '10', '20', '30', '40'])
+    yticks(pl, [0, -4, -8, -12, -16], ['1', '10⁻⁴', '10⁻⁸', '10⁻¹²', '10⁻¹⁶'])
+    s.line(pl.X(0), pl.Y(-12), pl.X(44), pl.Y(-12), GREY, 1, '4 4')
+    lg = lambda e: math.log10(max(e, 1e-16))                 # noqa: E731
+    for data, col, name in [(bis, GREEN, 'bisection: 42'), (sec, ORANGE, 'secant: 8'), (newt, RED, 'Newton: 10')]:
+        pts = [(e, lg(v)) for e, v in data]
+        poly(pl, pts, col, 2.5)
+        for px, py in pts:
+            pl.dot(px, py, col, 4 if col == GREEN else 5)
+        ex, ey = pts[-1]
+        dx = {GREEN: -10, ORANGE: 10, RED: 10}[col]
+        s.text(pl.X(ex) + dx, pl.Y(ey) + (18 if col == GREEN else 4), name, 12, col, 'end' if dx < 0 else 'start',
+               'bold')
+    s.text(310, 22, 'Measured: evaluations to reach an error below 10⁻¹²', 13, INK, 'middle', 'bold')
+    s.save('sweep-root-cost-race.svg', OUT)
+
+
+def root_scaled_residual():
+    f = lambda x: 1e-9 * (x - 3)                             # noqa: E731
+    tol = 1e-6
+    lo, hi = 3 - tol / 1e-9, 3 + tol / 1e-9
+    assert close(lo, -997, 1e-6) and close(hi, 1003, 1e-6)
+    assert close(f(100), 9.7e-8, 1e-15) and abs(f(100)) < tol
+    s = Svg(620, 300, 'A badly scaled function fools the test |f(x)| < 10⁻⁶. f(x) = 10⁻⁹(x − 3) has its root at '
+                      '3, but it is so flat that every x from −997 to 1003 passes the test (shaded band). A solver '
+                      'that stops at x = 100, where f = 9.7 × 10⁻⁸, reports success while 97 away from the root. '
+                      'Multiplying f by 10⁹ gives x − 3, and the same test then pins x to within 10⁻⁶ of 3')
+    pl = Plot(s, 70, 220, 500, 160, (-1300, 1300), (-1.6, 1.6))      # y in units of 10⁻⁶
+    s.rect(pl.X(lo), pl.Y(1), pl.X(hi) - pl.X(lo), pl.Y(-1) - pl.Y(1), GREEN, opacity=0.15)
+    s.line(pl.X(-1300), pl.Y(0), pl.X(1300), pl.Y(0), INK, 1.5)
+    for v in (1, -1):
+        s.line(pl.X(-1300), pl.Y(v), pl.X(1300), pl.Y(v), GREY, 1, '4 4')
+    s.text(pl.X(-1300) - 6, pl.Y(1) + 4, '10⁻⁶', 11, GREY, 'end')
+    s.text(pl.X(-1300) - 6, pl.Y(-1) + 4, '−10⁻⁶', 11, GREY, 'end')
+    pl.curve(lambda x: f(x) * 1e6, BLUE, -1300, 1300)
+    for t in (-997, 3, 1003):
+        s.line(pl.X(t), pl.Y(0), pl.X(t), pl.Y(0) + 5)
+        s.text(pl.X(t), pl.Y(0) + 32 if t == 3 else pl.Y(0) + 18, f'{t:g}', 11, GREY)
+    pl.dot(3, 0, RED, 5)
+    pl.dot(100, f(100) * 1e6, ORANGE, 6)
+    s.text(pl.X(100) - 12, pl.Y(f(100) * 1e6) - 12, 'x = 100 passes: f = 9.7 × 10⁻⁸', 12, ORANGE, 'end', 'bold')
+    s.text(pl.X(0), pl.Y(-1) + 40, 'every x in the band passes |f(x)| < 10⁻⁶', 12, GREEN, 'middle', 'bold')
+    s.text(310, 22, 'f(x) = 10⁻⁹(x − 3): the residual test accepts x = 100', 13, INK, 'middle', 'bold')
+    s.text(310, 285, 'rescaled to x − 3, the same test accepts only |x − 3| < 10⁻⁶', 12, INK, 'middle')
+    s.save('sweep-root-scaled-residual.svg', OUT)
+
+
 def inverse(M):
     n = len(M)
     A = [[Fr(v) for v in r] + [Fr(int(i == j)) for j in range(n)] for i, r in enumerate(M)]
@@ -1911,6 +2041,9 @@ if __name__ == '__main__':
     root_newton()
     root_secant()
     root_newton_2d()
+    root_double_root()
+    root_cost_race()
+    root_scaled_residual()
     ls_inverse_fill()
     ls_lu()
     ls_pivot()

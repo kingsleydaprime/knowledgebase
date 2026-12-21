@@ -11,7 +11,7 @@ Numerical optimisation is getting a computer to find the lowest point of a funct
 
 $$\min_{\mathbf{x}} f(\mathbf{x}) \qquad\text{possibly subject to } g(\mathbf{x}) \leq 0,\ h(\mathbf{x}) = 0$$
 
-**At an unconstrained minimum, $\nabla f = 0$** — so **optimisation is [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|root-finding]] on the gradient**, with the extra requirement that you want a *minimum* rather than any stationary point.
+**At an unconstrained minimum, $\nabla f = 0$** — so **optimisation is [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|root-finding]] on the gradient**, with the extra requirement that you want a *minimum* rather than any stationary point.
 
 **The second-order condition distinguishes them:** the Hessian $H = \nabla^2 f$ is positive definite at a minimum, negative definite at a maximum, indefinite at a **saddle point.**
 
@@ -207,7 +207,7 @@ Fitting a line to 1,000 points, counting gradients of single points. One full-ba
 ## Related
 <!-- bite: b8fcddb0-9206-4de3-b507-9f2d2e4dd998 -->
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|ML Optimisation]] — the same subject from the ML side
-- [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Root Finding]] — minimisation is root-finding on the gradient
+- [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Root Finding 1]] — minimisation is root-finding on the gradient
 - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems|Linear Systems]] — solved inside every Newton step
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

@@ -411,7 +411,7 @@ COURSES = [
   C(200, 2, "LAG-SSG 252", "Introduction to Numerical Methods", "2", "C", topics=[
     ("Why numerical methods; basic concepts", ["mathematics/07-applied-and-computational/01-numerical-methods/01-why-numerical-methods-1"]),
     ("Errors, their propagation and round-off", ["mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1", "mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2"]),
-    ("Solving non-linear equations: bisection, Newton-Raphson and secant methods", ["mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding"]),
+    ("Solving non-linear equations: bisection, Newton-Raphson and secant methods", ["mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1", "mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2"]),
     ("Interpolation and polynomial approximation: Lagrange and least squares", ["mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation"]),
     ("Newton's divided difference interpolation", ["mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation"]),
     ("Finite difference approximations and numerical differentiation", ["mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators"]),
@@ -419,7 +419,7 @@ COURSES = [
     ("Numerical solution of ODEs: Euler, Runge-Kutta and predictor-corrector methods", ["mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations"]),
     ("Numerical solution of PDEs: finite difference methods", ["mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations"]),
     ("Finite element methods", ["finite-element-method/index"]),
-    ("Stopping criteria, stability and convergence", ["mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding"]),
+    ("Stopping criteria, stability and convergence", ["mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2"]),
     ("Programming numerical methods in MATLAB", ["languages/11-matlab/03-programming-in-matlab"]),
   ]),
   # ---------------- 300 Level, first semester ----------------

@@ -52,7 +52,7 @@ $$y_{n+1} = y_n + h\,f(t_n, y_n)$$
 
 $$y_{n+1} = y_n + h\,f(t_{n+1}, y_{n+1})$$
 
-**$y_{n+1}$ appears on both sides** — you must solve an equation each step, usually with [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Newton's method]]. **Much more expensive per step, and unconditionally stable**, which turns out to matter enormously.
+**$y_{n+1}$ appears on both sides** — you must solve an equation each step, usually with [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Newton's method]]. **Much more expensive per step, and unconditionally stable**, which turns out to matter enormously.
 
 ## Seeing Euler's two directions
 <!-- bite: 7183bc05-952c-4ca9-979d-186ffe04a748 -->

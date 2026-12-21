@@ -42,14 +42,24 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Worked example 4: how far off is ln 1.01|Worked example 4: how far off is ln 1.01]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Special values|Special values]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2#Habits for floating-point code|Habits for floating-point code]]
-3. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Solving non-linear equations: bisection, Newton-Raphson and secant methods]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#The problem|The problem]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Bisection|Bisection]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Newton's method|Newton's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Secant method|Secant method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Hybrid methods — what to actually use|Hybrid methods — what to actually use]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Systems of equations|Systems of equations]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding#Practical notes|Practical notes]]
+3. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Solving non-linear equations: bisection, Newton-Raphson and secant methods]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#What root finding is|What root finding is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Bisection|Bisection]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 1: how many bisection steps|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Newton's method|Newton's method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 3: two Newton steps|Worked examples]] (2): start at the first and work through all 2
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#When Newton fails|When Newton fails]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1#Worked example 5: a double root slows Newton down|Worked example 5: a double root slows Newton down]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#What the secant method is|What the secant method is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Worked example 1: two secant steps|Worked example 1: two secant steps]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Counting the cost|Counting the cost]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Worked example 2: Newton against secant, per evaluation|Worked example 2: Newton against secant, per evaluation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Hybrid methods: what to use in practice|Hybrid methods: what to use in practice]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Newton for systems of equations|Newton for systems of equations]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Worked example 3: Newton on a circle and a hyperbola|Worked example 3: Newton on a circle and a hyperbola]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Making Newton safe in several dimensions|Making Newton safe in several dimensions]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#When to stop|When to stop]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Worked example 4: a residual test fooled by scaling|Worked example 4: a residual test fooled by scaling]]
 4. **[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Interpolation and polynomial approximation: Lagrange and least squares]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Two different jobs|Two different jobs]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Polynomial interpolation|Polynomial interpolation]]
@@ -109,8 +119,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[finite-element-method/index#What the finite element method is|What the finite element method is]]
    - [[finite-element-method/index#Where to start|Where to start]]
    - [[finite-element-method/index#About this course|About this course]]
-11. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|Stopping criteria, stability and convergence]]**
-   - Taught together with Solving non-linear equations: bisection, Newton-Raphson and secant methods: [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|read the same lesson]]
+11. **[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2|Stopping criteria, stability and convergence]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#What the secant method is|What the secant method is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Worked example 1: two secant steps|Worked example 1: two secant steps]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Counting the cost|Counting the cost]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Worked example 2: Newton against secant, per evaluation|Worked example 2: Newton against secant, per evaluation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Hybrid methods: what to use in practice|Hybrid methods: what to use in practice]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Newton for systems of equations|Newton for systems of equations]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Worked example 3: Newton on a circle and a hyperbola|Worked example 3: Newton on a circle and a hyperbola]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Making Newton safe in several dimensions|Making Newton safe in several dimensions]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#When to stop|When to stop]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2#Worked example 4: a residual test fooled by scaling|Worked example 4: a residual test fooled by scaling]]
 12. **[[languages/11-matlab/03-programming-in-matlab|Programming numerical methods in MATLAB]]**
    - [[languages/11-matlab/03-programming-in-matlab#What programming in MATLAB is|What programming in MATLAB is]]
    - [[languages/11-matlab/03-programming-in-matlab#Where we stopped|Where we stopped]]

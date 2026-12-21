@@ -97,7 +97,7 @@ Bisection needs 40 steps because it gains exactly $\log_{10}2 \approx 0.3$ digit
 
 **(c) Multiple roots:** on $f(x)=(x-1)^2$, convergence **drops from quadratic to linear** — error halves per step instead of squaring. Because $f'$ vanishes at the root too, the correction is systematically half of what's needed. (The fix is the modified Newton $x - m f/f'$ for known multiplicity $m$.)
 
-**The unifying point: Newton is fast and unsafe.** Production root-finders (Brent's method) hybridise — take the fast step when it stays in the bracket, fall back to bisection when it doesn't. **Guaranteed convergence with fast convergence in the common case** → [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|note 03]].
+**The unifying point: Newton is fast and unsafe.** Production root-finders (Brent's method) hybridise — take the fast step when it stays in the bracket, fall back to bisection when it doesn't. **Guaranteed convergence with fast convergence in the common case** → [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2|Root Finding 2]].
 
 ### 7. Pivot, or don't
 

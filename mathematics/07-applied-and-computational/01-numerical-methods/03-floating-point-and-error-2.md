@@ -342,7 +342,7 @@ Try each one before you open the answer.
 
 You can work out a condition number and use it to predict the error in an answer, split the blame between the algorithm (backward error) and the problem ($\kappa$), and trace a NaN to where it started. These are the tools for judging any method in this subject, starting with the first problem they are aimed at.
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding|04 — Root Finding]]: solving $f(x) = 0$ when no formula gives the answer.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|04 — Root Finding 1: Bisection and Newton's Method]]: solving $f(x) = 0$ when no formula gives the answer.
 
 ---
 

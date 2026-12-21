@@ -284,7 +284,7 @@ COURSES = [
     ("Optimality", ["operations-research/01-what-operations-research-is"]),
   ]),
   dict(level=200, sem=2, code="SSG 226", title="Introductory Numerical Methods", units="2", status="Compulsory", topics=[
-    ("Solving algebraic and transcendental equations by iteration", ["mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding"]),
+    ("Solving algebraic and transcendental equations by iteration", ["mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1", "mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2"]),
     ("Solving systems of linear equations", ["mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems"]),
     ("Iterative methods", ["mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems"]),
     ("Ill-conditioning", ["mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems"]),
@@ -611,7 +611,7 @@ COURSES = [
   ]),
   dict(level=400, sem=1, code="GEG 412", title="Numerical Methods in Engineering", units="3", status="Compulsory", topics=[
     ("Errors, accuracy and stability", ["mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2", "mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1", "mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-2"]),
-    ("Applications to non-linear equations", ["mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding"]),
+    ("Applications to non-linear equations", ["mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1", "mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2"]),
     ("Bisection, regula falsi, Newton and secant by hand", ["mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand"]),
     ("Fixed-point iteration and Aitken's acceleration", ["mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems"]),
     ("Multi-variable Newton–Raphson for simultaneous non-linear equations", ["mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems"]),

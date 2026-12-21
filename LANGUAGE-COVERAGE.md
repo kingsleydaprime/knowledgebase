@@ -782,7 +782,7 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference\|mathematics/05-probability-statistics/05-inference-and-estimation/01-inference]] | Python | — |
 | other | [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains\|mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains]] | Python | — |
 | other | [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1\|mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1]] | Python | — |
-| other | [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding\|mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding]] | Python | — |
+| other | [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1\|mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1]] | Python | — |
 | other | [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/01-riemann-sums\|mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/01-riemann-sums]] | Python | — |
 | other | [[mobile/04-declarative-ui\|mobile/04-declarative-ui]] | Kotlin | — |
 | other | [[mobile/05-state-and-architecture\|mobile/05-state-and-architecture]] | Kotlin | — |
