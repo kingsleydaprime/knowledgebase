@@ -30,6 +30,16 @@ Each lesson grows `scale/`, beside `jobs/` and `cache/` from earlier sections. I
 8. [[backend/11-system-design/08-event-driven-architecture-1/index|08 — Event-Driven Architecture 1: Announcing Instead of Calling]]: an order calling three services in about 125 ms and failing when one is down, against one event and subscribers that catch up.
 9. [[backend/11-system-design/09-event-driven-architecture-2/index|09 — Event-Driven Architecture 2: Duplicates, Order and Changing Events]]: idempotent subscribers, sequence numbers against late events, and upcasting old event shapes.
 
+## By the end you'll be able to
+
+By the end of this section you will be able to:
+
+- run several copies of a backend and remove the state that stops you scaling;
+- balance load with round robin or least connections, health checks and draining;
+- let servers find each other through a registry;
+- build read models with CQRS, from the same transaction or later from events;
+- announce events instead of calling services, and handle duplicates, order and changing events.
+
 ## Go deeper elsewhere
 
 - [[architecture/02-building-blocks/01-load-balancing-and-proxies/index|Load Balancing and Proxies]] in the Architecture subject: layer 4 and layer 7 balancers, proxies and their algorithms in more depth.
@@ -38,3 +48,8 @@ Each lesson grows `scale/`, beside `jobs/` and `cache/` from earlier sections. I
 
 ## Related
 - [[backend/index|Backend course]]
+
+## About this section
+
+- **Level:** intermediate.
+- **Checked:** not run yet; each lesson says so at the end until its lab has been run.

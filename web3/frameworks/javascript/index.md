@@ -1,8 +1,17 @@
 # JavaScript / TypeScript for Web3
 
-**The client layer** — frontends, indexers, bots, scripts. Almost everything that isn't a contract.
+**JavaScript and TypeScript are the client layer of web3: frontends, indexers, bots and scripts, almost everything that isn't a contract.**
 
 **Use TypeScript.** viem's type inference from ABIs is a genuine safety feature in a domain where a wrong argument type costs money.
+
+## What you'll be able to do
+
+By the end of this page you will be able to:
+
+- read, simulate and write contracts with viem, and batch reads with multicall;
+- build wallet-connected React screens with wagmi;
+- handle amounts as bigint, check the chain, model every transaction state and fall back between RPCs;
+- index events with Ponder or The Graph.
 
 ## viem — the default
 
@@ -134,4 +143,9 @@ ponder.on('ERC20:Transfer', async ({ event, context }) => {
 ## Related
 - [[web3/06-building-dapps/index|building dapps]] — the architecture this implements
 - [[frontend/index|frontend]] — the other 90% of a dapp
-- [[web3/frameworks/index|web3 frameworks]]
+- [[web3/frameworks/index|Web3 Frameworks]]
+
+## About this page
+
+- **Level:** intermediate.
+- **Sources:** the tools' official documentation.

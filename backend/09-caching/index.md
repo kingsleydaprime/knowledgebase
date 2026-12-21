@@ -29,6 +29,16 @@ Each lesson grows `cache/`, beside `store/` from sections 05 and 06. Its lab run
 7. [[backend/09-caching/07-distributed-caching-1/index|07 — Distributed Caching 1: Three Servers, Three Memories]]: local caches serving 200 stale reads of 300, a shared Redis serving none, two levels at 3 Redis trips per 3,000 requests, and pub/sub keeping them in step.
 8. [[backend/09-caching/08-distributed-caching-2/index|08 — Distributed Caching 2: Keys Spread Over Several Cache Nodes]]: `hash % n` against a hash ring over real cache nodes: 6,672 against 3,400 misses when a node goes, 7,546 against 2,487 when one is added, and a hot key.
 
+## By the end you'll be able to
+
+By the end of this section you will be able to:
+
+- use Redis strings, counters, hashes and expiry;
+- cache with cache-aside, and stop stampedes, missing-key floods and mass expiry;
+- choose delete-on-write, write-through or write-behind;
+- fix the race that leaves a stale copy, and clear many cached pages at once;
+- share a cache across servers and spread keys over cache nodes with a hash ring.
+
 ## Go deeper elsewhere
 
 - [[architecture/02-building-blocks/02-caching/index|Caching]] in the Architecture subject: the ideas behind every lesson here, with a cache built from scratch.
@@ -36,3 +46,8 @@ Each lesson grows `cache/`, beside `store/` from sections 05 and 06. Its lab run
 
 ## Related
 - [[backend/index|Backend course]]
+
+## About this section
+
+- **Level:** intermediate.
+- **Checked:** the labs have been run; the numbers in the lessons are measured.

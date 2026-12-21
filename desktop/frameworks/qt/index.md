@@ -1,6 +1,6 @@
 # Qt (C++ Desktop)
 
-**[Intermediate → Advanced]** · Mature C++ cross-platform toolkit with real native widgets. Also excellent from Python.
+**Qt is a mature C++ toolkit for cross-platform desktop apps with real native widgets; it is also excellent from Python.**
 
 ## The shape
 
@@ -86,6 +86,10 @@ app.exec()
 - [[desktop/frameworks/qt/29-ci-builds-for-every-platform|29 — CI Builds for Every Platform]]: one pipeline that builds, signs and releases the till for all three systems. *Coming soon.*
 
 ## Related
-- [[desktop/frameworks/index|frameworks/]] · [[languages/05-cpp/index|C++]] · [[languages/06-python/index|Python]]
+- [[desktop/frameworks/index|Desktop frameworks]] · [[languages/05-cpp/index|C++]] · [[languages/06-python/index|Python]]
 
-*Source: [reference] — scaffold, from the Qt documentation.*
+## About this subject
+
+- **Level:** intermediate to advanced.
+- **Sources:** the Qt documentation.
+- **Not covered yet:** lessons 01–29 are still Coming soon.

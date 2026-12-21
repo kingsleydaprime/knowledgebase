@@ -49,4 +49,5 @@ Read any request at the byte level, explain where its time goes (handshakes, rou
 
 ## About this section
 
-Added 2026-11-29 as stage 2 of the backend roadmap (see the backend thread in `BUILD-PLAN.md`). Every lesson has a lab in `labs/typescript/` beside it (except TLS 1 and DNS, which use command-line tools), and its pictures come from `scripts/diagrams/backend_networking.py`, which asserts every number before drawing.
+- **Level:** beginner to advanced.
+- **Checked:** the labs have been run (TLS 1 and DNS use command-line tools instead); the pictures come from a script that checks every number before drawing.

@@ -10,6 +10,15 @@ Assumes [[languages/05-cpp/index|the C++ course]].
 
 > **The thing that most changes C++ web work: coroutines.** The callback-based API — two callbacks per async operation, nesting one level per chained call — is why C++ web development felt archaic. `co_await` turns it into linear code with one `try/catch`, and it removes an entire class of dangling-capture bugs because locals live in the coroutine frame. If you're writing C++ on the server today, use the coroutine API.
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in Drogon, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 This subject builds **one production backend** from the first lesson to the last, the Drogon way: a food-ordering API with a well-designed REST interface, GraphQL, an MCP server for AI assistants, payments and webhooks, background jobs, a live kitchen screen and a second, separate service for notifications reached over gRPC and events, then tested, observed and deployed. Every lesson ends with the project's folder structure so far, and explains the language features it used. Each stop below is one lesson. A link means a lesson already covers it, at least in part; the rest are still to write.
@@ -170,3 +179,7 @@ This subject builds **one production backend** from the first lesson to the last
 - [[backend/frameworks/c-sockets/index|Sockets and epoll]] — the layer below
 - [[backend/frameworks/axum/index|Axum]] — the same niche, with guarantees
 - [[networking/09-sockets-and-the-network-api|Sockets and the Network API]]
+
+## About this subject
+
+- **Not covered yet:** 85 lessons are still Coming soon.

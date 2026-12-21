@@ -4,6 +4,15 @@
 
 **Kore is a full web framework for C, built around security.** Routing, TLS, WebSockets and PostgreSQL support are built in. Its worker processes run with the least power possible, so if an attacker breaks one, the damage stays small.
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in Kore, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 This subject builds **one production backend** from the first lesson to the last, the Kore way: a food-ordering API with a well-designed REST interface, GraphQL, an MCP server for AI assistants, payments and webhooks, background jobs, a live kitchen screen and a second, separate service for notifications reached over gRPC and events, then tested, observed and deployed. Every lesson ends with the project's folder structure so far, and explains the language features it used. Each stop below is one lesson. A link means a lesson already covers it, at least in part; the rest are still to write.
@@ -128,4 +137,6 @@ This subject builds **one production backend** from the first lesson to the last
 
 ## About this subject
 
-`[reference]`. Until November 2026 this was one section inside the C subject, which is now [[backend/frameworks/c-sockets/index|Sockets and epoll]]. Read that subject's [[backend/frameworks/c-sockets/02-the-core-backend/006-parsing-http-safely|Parsing HTTP Safely]] lesson before shipping any C server.
+- **Sources:** the framework's official documentation; no project here has been built with it yet, so the judgements are read rather than earned.
+
+Read [[backend/frameworks/c-sockets/02-the-core-backend/006-parsing-http-safely|Parsing HTTP Safely]] in [[backend/frameworks/c-sockets/index|Sockets and epoll]] before shipping any C server.

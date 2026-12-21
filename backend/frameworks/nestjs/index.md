@@ -4,6 +4,15 @@
 
 **NestJS is a TypeScript framework for building backends on Node.js, and it decides a lot for you.** It comes with modules, decorators and a container that wires your classes together. The controller, service and repository layers that Express leaves to you are built in as convention.
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in NestJS, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 This subject builds **one production backend** from the first lesson to the last, the NestJS way: a food-ordering API with a well-designed REST interface, GraphQL, an MCP server for AI assistants, payments and webhooks, background jobs, a live kitchen screen and a second, separate service for notifications reached over gRPC and events, then tested, observed and deployed. Every lesson ends with the project's folder structure so far, and explains the language features it used. Each stop below is one lesson. A link means a lesson already covers it, at least in part; the rest are still to write.

@@ -36,6 +36,16 @@ The [[devops/index|DevOps subject]] teaches each tool in depth. This section use
 9. [[backend/13-cloud-and-infrastructure/09-service-mesh-1/index|09 — Service Mesh 1: What a Sidecar Takes Off Your Code]]: a sidecar built by hand in front of a menu that fails every 5th request: 20 of 100 calls failing straight, none through a sidecar retrying once (124 requests reach the menu), `POST`s never retried, and a 3-second call cut to about 1 second.
 10. [[backend/13-cloud-and-infrastructure/10-service-mesh-2/index|10 — Service Mesh 2: Linkerd on the Cluster]]: Linkerd on kind, pods meshed by one annotation, calls checked as mTLS, about 20% failing cut to under 2% by a Service annotation, and a 90/10 canary split with an HTTPRoute.
 
+## By the end you'll be able to
+
+By the end of this section you will be able to:
+
+- build a small, secret-free container image and run it like production;
+- run the backend on Kubernetes with probes, rolling updates and limits;
+- describe servers in Terraform;
+- check every change in a CI pipeline and change the database without downtime;
+- map the backend onto AWS managed services, and add a service mesh.
+
 ## Go deeper elsewhere
 
 - [[devops/03-docker/index|Docker]], [[devops/10-orchestration/index|Orchestration]], [[devops/09-infrastructure-as-code/index|Infrastructure as Code]], [[devops/05-ci-cd/index|CI/CD]] and [[devops/08-cloud/index|Cloud]] in the DevOps subject.
@@ -43,3 +53,8 @@ The [[devops/index|DevOps subject]] teaches each tool in depth. This section use
 
 ## Related
 - [[backend/index|Backend course]]
+
+## About this section
+
+- **Level:** intermediate.
+- **Checked:** 9 of the 10 lessons' labs have not been run yet; each says so at the end.

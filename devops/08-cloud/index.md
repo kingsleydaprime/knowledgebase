@@ -1,20 +1,36 @@
-# 03 — Cloud
+# Cloud
 
-Cloud provider fundamentals: the landscape of providers, the core service categories every one of them offers, the serverless model, and how the whole thing is billed and secured. Part of the [[devops/index|DevOps curriculum]].
+**A cloud provider rents out computing, storage, networking and databases over the internet, so you pay for servers by the hour instead of buying them.**
 
-The AWS-specific deep reference predates this pass; the fundamentals and serverless notes were added to give the section provider-agnostic grounding before the AWS specifics.
+The section starts provider-neutral, then goes into AWS.
+
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- compare AWS, Azure and Google Cloud and their core service categories: compute, storage, network, database;
+- explain the shared-responsibility model and how cloud billing works;
+- decide when serverless functions or managed containers are the right call;
+- upload files straight from a browser to S3-compatible storage with presigned URLs, and say why egress cost drives the provider choice;
+- find your way around the main AWS services: EC2, S3, IAM and VPC.
 
 ## Reading order
 
-1. [[devops/08-cloud/01-cloud-fundamentals|Cloud Fundamentals]] — **[Beginner → Intermediate]** — what "the cloud" is, the AWS/Azure/GCP landscape, the core service categories (compute, storage, network, database), the shared-responsibility model, and how billing works
-2. [[devops/08-cloud/02-serverless|Serverless]] — **[Intermediate]** — FaaS (Lambda, Azure/GCP Functions), managed containers, and when serverless is and isn't the right call
-3. [[devops/08-cloud/03-object-storage-and-direct-uploads|Object Storage & Direct Uploads]] — **[Intermediate]** — S3-compatible storage, presigned browser uploads, CORS vs public access, and why egress drives the provider choice
-4. [[devops/08-cloud/04-cloud-databases|Cloud Databases]]: managed databases in the cloud and choosing one. *Coming soon.*
-5. [[devops/08-cloud/05-cloud-migration-management-and-cost|Cloud Migration, Management and Cost]]: moving to the cloud, the management tools, and keeping the bill down. *Coming soon.*
-6. [[devops/08-cloud/06-edge-computing-and-multi-cloud|Edge Computing and Multi-Cloud]]: computing near the user, and using more than one cloud. *Coming soon.*
-4. [[devops/08-cloud/aws-cloud-reference|AWS Reference]] — **[Intermediate]** — the existing AWS-specific deep reference (EC2, S3, IAM, VPC, and friends)
+1. [[devops/08-cloud/01-cloud-fundamentals|01 — Cloud Fundamentals]] — what "the cloud" is, the AWS/Azure/GCP landscape, the core service categories (compute, storage, network, database), the shared-responsibility model, and how billing works
+2. [[devops/08-cloud/02-serverless|02 — Serverless]] — FaaS (Lambda, Azure/GCP Functions), managed containers, and when serverless is and isn't the right call
+3. [[devops/08-cloud/03-object-storage-and-direct-uploads|03 — Object Storage & Direct Uploads]] — S3-compatible storage, presigned browser uploads, CORS vs public access, and why egress drives the provider choice
+4. [[devops/08-cloud/04-cloud-databases|04 — Cloud Databases]]: managed databases in the cloud and choosing one. *Coming soon.*
+5. [[devops/08-cloud/05-cloud-migration-management-and-cost|05 — Cloud Migration, Management and Cost]]: moving to the cloud, the management tools, and keeping the bill down. *Coming soon.*
+6. [[devops/08-cloud/06-edge-computing-and-multi-cloud|06 — Edge Computing and Multi-Cloud]]: computing near the user, and using more than one cloud. *Coming soon.*
+7. [[devops/08-cloud/aws-cloud-reference|AWS Reference]] — the AWS-specific deep reference (EC2, S3, IAM, VPC, and friends)
 
 ## Related
 - [[devops/10-orchestration/index|Orchestration]] — managed Kubernetes runs on these providers
 - [[devops/11-delivery-and-advanced/04-cloud-design-patterns|Cloud Design Patterns]] — architecting *on* the cloud for resilience and scale
-- [[devops/index|DevOps curriculum map]]
+- [[devops/index|DevOps]] — the whole subject
+
+## About this section
+
+- **Level:** beginner to intermediate.
+- **Sources:** written from the [roadmap.sh DevOps roadmap](https://roadmap.sh/devops) and the tools' official documentation, not from running them in production.
+- **Not covered yet:** Cloud Databases; Cloud Migration, Management and Cost; Edge Computing and Multi-Cloud.

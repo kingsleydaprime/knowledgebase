@@ -6,6 +6,15 @@
 
 **Concurrency model: [[backend/01-foundations/07-runtime-and-concurrency-models-2/index|event loop]].** One thread runs your JavaScript. Waiting on the network or disk is handed to libuv, and the results come back as callbacks. Almost everything particular to backend JavaScript follows from that one fact: async APIs everywhere, "never block the event loop", `cluster` for more cores, and `worker_threads` for heavy CPU work.
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in Node.js, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 This subject builds **one production backend** from the first lesson to the last, the Node.js way: a food-ordering API with a well-designed REST interface, GraphQL, an MCP server for AI assistants, payments and webhooks, background jobs, a live kitchen screen and a second, separate service for notifications reached over gRPC and events, then tested, observed and deployed. Every lesson ends with the project's folder structure so far, and explains the language features it used. Each stop below is one lesson. A link means a lesson already covers it, at least in part; the rest are still to write.

@@ -4,7 +4,7 @@
 
 ## Lessons
 
-Each lesson from 02 tests the Mama Put server built across the course, with a TypeScript lab against a throwaway PostgreSQL where a lesson needs one, so every duplicate account, lost payment and slow page in a lesson is measured. The lessons are written first and run later: each says so at the end until its lab has been run. Lessons 02 and 03 were rewritten in place on 2026-11-30, keeping their links and ids.
+Each lesson from 02 tests the Mama Put server built across the course, with a TypeScript lab against a throwaway PostgreSQL where a lesson needs one, so every duplicate account, lost payment and slow page in a lesson is measured. The lessons are written first and run later: each says so at the end until its lab has been run.
 
 ### Habits
 
@@ -31,7 +31,21 @@ Each lesson from 02 tests the Mama Put server built across the course, with a Ty
 
 The four checks that belong to the browser (a small phone, keyboard only, images off, other browsers) are taught in the frontend subject's [[frontend/07-practices/05-the-four-ui-checks-1|The Four UI Checks 1]].
 
+## By the end you'll be able to
+
+By the end of this section you will be able to:
+
+- apply the backend best practices for errors, validation, logging, rate limits and idempotency;
+- test against a real database, and control time, auth and flaky tests;
+- run smoke, load, stress, spike and soak tests and find the breakpoint;
+- break the backend on purpose through accounts, sessions, input, money, flaky networks and operations.
+
 ## Related
 - [[concepts/01-best-practices/index|Best Practices]] — the domain-neutral versions: clean code, PR structure, testing, documentation
 - [[concepts/01-best-practices/03-testing-fundamentals/index|Testing Fundamentals]] — the pyramid and TDD, which note 02 above assumes rather than repeats
 - [[backend/interview/index|Backend interview prep]]
+
+## About this section
+
+- **Level:** intermediate.
+- **Checked:** 10 of the 11 lessons' labs have not been run yet; each says so at the end.

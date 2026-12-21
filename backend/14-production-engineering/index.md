@@ -27,6 +27,16 @@ Each lesson grows `ops/`, beside `services/` from section 12. The labs run Mama 
 
 6. [[backend/14-production-engineering/06-profiling/index|06 — Profiling: Where the Time and Memory Go]]: a CPU profile naming the planted loop, event loop delay that every request pays, an index that removes it, and a leak shown by live heap climbing per request.
 
+## By the end you'll be able to
+
+By the end of this section you will be able to:
+
+- write structured logs with request ids, and expose metrics and percentiles;
+- trace one request across every service;
+- set SLOs and SLIs and spend an error budget;
+- break things on purpose with a chaos proxy to test timeouts and retries;
+- profile CPU, event-loop delay and memory to find where time goes.
+
 ## Go deeper elsewhere
 
 - [[devops/07-observability/index|Observability]] in the DevOps subject: the observability stack (Prometheus, Grafana, Loki, OpenTelemetry) in depth.
@@ -35,3 +45,8 @@ Each lesson grows `ops/`, beside `services/` from section 12. The labs run Mama 
 
 ## Related
 - [[backend/index|Backend course]]
+
+## About this section
+
+- **Level:** intermediate.
+- **Checked:** not run yet; each lesson says so at the end until its lab has been run.

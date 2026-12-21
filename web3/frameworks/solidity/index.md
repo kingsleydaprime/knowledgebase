@@ -1,6 +1,16 @@
 # Solidity Toolchain
 
-**The language is covered in [[web3/03-smart-contracts-with-solidity/index|section 03]].** This is the tooling around it.
+**The Solidity toolchain is the set of tools around the language: Foundry, Hardhat, OpenZeppelin and the security scanners.**
+
+The language itself is taught in [[web3/03-smart-contracts-with-solidity/index|Smart Contracts with Solidity]].
+
+## What you'll be able to do
+
+By the end of this page you will be able to:
+
+- build, test, fork and deploy with Foundry's forge, cast, anvil and chisel;
+- choose between Foundry and Hardhat, or use both;
+- build on OpenZeppelin, and run Slither and Aderyn in CI.
 
 ## Foundry — the default
 
@@ -119,4 +129,9 @@ Etherscan verification              on every deployment, always
 ## Related
 - [[web3/03-smart-contracts-with-solidity/index|smart contracts with Solidity]] — the language
 - [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing and tooling]] — the techniques
-- [[web3/frameworks/index|web3 frameworks]]
+- [[web3/frameworks/index|Web3 Frameworks]]
+
+## About this page
+
+- **Level:** intermediate.
+- **Sources:** the tools' official documentation.

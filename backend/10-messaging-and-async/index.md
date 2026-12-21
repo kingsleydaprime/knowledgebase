@@ -30,6 +30,16 @@ Each lesson grows `jobs/`, beside `store/` and `cache/` from earlier sections. I
 8. [[backend/10-messaging-and-async/08-dead-letter-queues-1/index|08 — Dead-Letter Queues 1: Poison Messages in RabbitMQ]]: one bad text blocking a queue for ever, RabbitMQ 4 silently deleting it after 21 tries, and a delivery limit of 3 with a dead-letter exchange keeping it in `sms.dead` with its reason.
 9. [[backend/10-messaging-and-async/09-dead-letter-queues-2/index|09 — Dead-Letter Queues 2: Dead-Letter Topics, Inspecting and Redriving]]: a Kafka partition stuck at offset 5, a dead-letter topic letting 17 of 20 orders through, a count by error, and a redrive of the 2 the fix covers.
 
+## By the end you'll be able to
+
+By the end of this section you will be able to:
+
+- move slow work into a job table with workers, leases and retries;
+- use RabbitMQ exchanges, queues, acknowledgements, confirms and topics;
+- use Kafka partitions, consumer groups, commits and replay;
+- use Azure Service Bus sessions and schedules;
+- catch poison messages in dead-letter queues and redrive them.
+
 ## Go deeper elsewhere
 
 - [[architecture/02-building-blocks/04-messaging-and-async/index|Messaging & Async]] in the Architecture subject: queues, topics, logs, at-least-once delivery and back-pressure, with a broker built from scratch.
@@ -37,3 +47,8 @@ Each lesson grows `jobs/`, beside `store/` and `cache/` from earlier sections. I
 
 ## Related
 - [[backend/index|Backend course]]
+
+## About this section
+
+- **Level:** intermediate.
+- **Checked:** 7 of the 9 lessons' labs have not been run yet; each says so at the end.

@@ -1,6 +1,15 @@
 # Web3 Frameworks
 
-**"How this stack does it."** Sections [[web3/01-foundations/index|01]]–[[web3/08-the-honest-assessment/index|08]] hold true regardless of language; this folder is the per-language implementation layer, copying the [[backend/frameworks/index|backend/frameworks]] convention.
+**Web3 frameworks are the languages and tools you build with on each chain: the same ideas, done one stack at a time.**
+
+Sections [[web3/01-foundations/index|01]]–[[web3/08-the-honest-assessment/index|08]] hold true whatever the language; these pages show how each language does it.
+
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- pick a web3 language from the chain and the job you want;
+- say what Solidity, Rust, JavaScript/TypeScript, Python and Go are each actually used for.
 
 ## The languages, and what each is actually for
 
@@ -18,10 +27,10 @@
 **Solidity + Foundry**, then TypeScript for the client side. That combination covers most of the field.
 
 **If you want to write contracts on Solana:**
-**Rust + Anchor.** Genuinely different mental model, not just a different syntax → [[web3/05-beyond-ethereum/04-solana-and-the-alternative-model|Solana]].
+**Rust + Anchor.** A genuinely different mental model, not just a different syntax → [[web3/05-beyond-ethereum/04-solana-and-the-alternative-model|Solana]].
 
 **If you're a frontend developer entering the field:**
-**TypeScript + viem + wagmi.** You already have 90% of the skills; the chain is one unusual data source → [[web3/06-building-dapps/index|building dapps]].
+**TypeScript + viem + wagmi.** You already have 90% of the skills; the chain is one unusual data source → [[web3/06-building-dapps/index|Building Dapps]].
 
 **If you want to do security work:**
 Solidity deeply, plus Python for tooling, plus enough Rust to read Solana programs.
@@ -33,6 +42,11 @@ Solidity deeply, plus Python for tooling, plus enough Rust to read Solana progra
 Learn the one your target chain uses. **The transferable knowledge is in sections 01–08, not in the syntax** — someone who understands reentrancy, storage layout and oracle manipulation picks up a new contract language in a week.
 
 ## Related
-- [[web3/index|web3 curriculum map]]
-- [[backend/frameworks/index|backend/frameworks]] — the convention this copies
-- [[languages/index|languages]] — the languages themselves, properly
+- [[web3/index|Web3]] — the whole subject
+- [[backend/frameworks/index|Backend frameworks]] — the same one-page-per-stack layout
+- [[languages/index|Languages]] — the languages themselves, properly
+
+## About this section
+
+- **Level:** intermediate.
+- **Sources:** the tools' official documentation.

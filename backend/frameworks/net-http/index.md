@@ -18,6 +18,15 @@ It starts as a server that answers "Mama Put is open!". By the last lesson it's 
 
 Every lesson ends with **your project so far** (the folder tree and what each file holds) and explains **the Go it used**, so you don't need to know the language well before you start.
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in net/http, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 ### Getting set up

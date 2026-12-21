@@ -37,6 +37,15 @@ From here on, Mama Put's orders live in PostgreSQL. Each lesson grows one folder
 12. [[backend/05-database-internals/12-the-connection-pool/index|12 — The Connection Pool: Sizing It, Waiting for It, Leaking It]]: requests waiting for a connection, a leak that empties the pool, and choosing its size.
 13. [[backend/05-database-internals/13-migrations-on-a-live-table/index|13 — Migrations on a Live Table: Changing the Schema While Orders Keep Coming]]: the lock queue, lock timeouts, building indexes concurrently, and expand, migrate, contract.
 
+## By the end you'll be able to
+
+By the end of this section you will be able to:
+
+- read when an index helps, choose composite indexes, and explain B-trees and LSM trees;
+- read EXPLAIN and EXPLAIN ANALYZE, and spot a plan ruined by stale statistics;
+- keep writes together in transactions, stop two buyers getting the last plate, and pick an isolation level;
+- catch N+1 queries, size and watch a connection pool, and migrate a live table without locking it.
+
 ## Go deeper elsewhere
 
 The [[databases/index|Databases]] subject has the depth behind each lesson here; every lesson links the part it builds on. Also:
@@ -46,3 +55,8 @@ The [[databases/index|Databases]] subject has the depth behind each lesson here;
 
 ## Related
 - [[backend/index|Backend course]]
+
+## About this section
+
+- **Level:** intermediate.
+- **Checked:** the labs have been run; the numbers in the lessons are measured.

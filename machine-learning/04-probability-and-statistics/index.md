@@ -4,10 +4,19 @@
 
 Probability and statistics give machine learning the vocabulary for **uncertainty** — which matters because almost nothing a model outputs is a certainty. An LLM doesn't pick "the" next word, it picks from a probability distribution over possible next words; a classifier doesn't say "this is a cat," it says "97% cat."
 
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- describe a distribution and tell discrete from continuous ones;
+- work out a mean and a variance, and say why both matter when judging a model;
+- use conditional probability and Bayes' theorem to turn evidence into a belief;
+- explain why cross-entropy loss and LLM sampling are probability in action.
+
 ## Reading order
-1. [[01-distributions|01 — Probability Distributions]] — **[Beginner]** — the normal distribution, discrete vs continuous, how LLM token sampling works
-2. [[02-expectation-and-variance|02 — Expectation and Variance]] — **[Beginner]** — mean and spread, why both matter for evaluating a model honestly
-3. [[03-bayes-theorem|03 — Conditional Probability & Bayes' Theorem]] — **[Intermediate]** — conditional probability, and flipping "evidence given hypothesis" into "hypothesis given evidence"
+1. [[01-distributions|01 — Probability Distributions]] — the normal distribution, discrete vs continuous, how LLM token sampling works
+2. [[02-expectation-and-variance|02 — Expectation and Variance]] — mean and spread, why both matter for evaluating a model honestly
+3. [[03-bayes-theorem|03 — Conditional Probability & Bayes' Theorem]] — conditional probability, and flipping "evidence given hypothesis" into "hypothesis given evidence"
 
 ## Why loss functions are built on probability
 
@@ -25,8 +34,14 @@ Every token an LLM generates comes from a probability distribution over its enti
 ## Related
 [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimization]] — loss functions are built on these ideas
 
-- [[ai-engineering/02-how-llms-work/index|llms]] — token sampling is exactly a probability distribution in action
+- [[ai-engineering/02-how-llms-work/index|How LLMs Work]] — token sampling is exactly a probability distribution in action
 
 [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]]
 
 [[mathematics/05-probability-statistics/index|Mathematics: Probability and Statistics]] — the same topics in much more depth
+
+## About this section
+
+- **Level:** beginner to intermediate; Bayes' theorem is intermediate.
+- **Sources:** the roadmap.sh machine-learning roadmap; the fuller treatment is in Mathematics: Probability and Statistics.
+- **Not covered yet:** inferential statistics (hypothesis testing, confidence intervals).

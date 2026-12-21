@@ -31,6 +31,16 @@ Each lesson grows `store/model/` beside the database from section 05, and its la
 9. [[backend/06-data-modelling/09-sharding-1/index|09 — Sharding 1: Customers Split Across Four Databases]]: 500 customers on each of 4 shards by a hash of the phone, one-shard queries against fan-out, the newest orders overall, and a hot key putting 42% of orders on one shard.
 10. [[backend/06-data-modelling/10-sharding-2/index|10 — Sharding 2: Adding a Shard Without Moving Everyone]]: `hash % 5` moving 1,602 of 2,000 customers against 378 with 64 buckets, moving buckets for real, and ids that don't clash across shards.
 
+## By the end you'll be able to
+
+By the end of this section you will be able to:
+
+- put each fact in one place with the first three normal forms;
+- copy a fact on purpose, and keep materialized views fresh;
+- partition a table by month and drop old months cheaply;
+- route reads to replicas without showing users stale data;
+- shard by a hash and add a shard without moving everyone.
+
 ## Go deeper elsewhere
 
 The [[databases/index|Databases]] subject has the depth behind each lesson here; every lesson links the part it builds on. Also:
@@ -40,3 +50,8 @@ The [[databases/index|Databases]] subject has the depth behind each lesson here;
 
 ## Related
 - [[backend/index|Backend course]]
+
+## About this section
+
+- **Level:** intermediate.
+- **Checked:** the labs have been run; the numbers in the lessons are measured.

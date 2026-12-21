@@ -1,6 +1,8 @@
 # Electron (JavaScript Desktop)
 
-**[Intermediate]** · Chromium + Node, bundled. The incumbent: VS Code, Slack, Discord, Obsidian, Postman, Figma desktop.
+**Electron builds desktop apps from web code by bundling Chromium and Node into every app.**
+
+It is the incumbent: VS Code, Slack, Discord, Obsidian, Postman and Figma desktop all use it.
 
 ## The shape
 
@@ -83,6 +85,10 @@ contextBridge.exposeInMainWorld("api", {
 
 ## Related
 - [[desktop/frameworks/tauri/index|Tauri]] — the lighter alternative
-- [[desktop/frameworks/index|frameworks/]] · [[backend/frameworks/node/index|Node runtime]]
+- [[desktop/frameworks/index|Desktop frameworks]] · [[backend/frameworks/node/index|Node runtime]]
 
-*Source: [reference] — scaffold, from the Electron documentation.*
+## About this subject
+
+- **Level:** intermediate.
+- **Sources:** the Electron documentation.
+- **Not covered yet:** lessons 01–29 are still Coming soon.

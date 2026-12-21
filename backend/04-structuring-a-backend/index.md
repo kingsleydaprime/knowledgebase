@@ -6,7 +6,7 @@ Every backend, in every language, faces the same questions about shape, and fram
 
 ## Lessons
 
-Each lesson adds a file to `api/` with only Node's built-in modules, and a TypeScript lab that checks it; the lessons on folders run real ESLint, Django and Flask projects as well. The lessons are written first and run later: each new lab says so at the end until it has been run. They were rewritten to the course standard on 2026-12-01 from the five August 2026 notes, which kept their ids in lessons 01, 03, 07, 09 and 11. The labs those notes had already run (ESLint, Django, Flask, the scope bug, the checkout, the event bus) moved with their code and still match it word for word.
+Each lesson adds a file to `api/` with only Node's built-in modules, and a TypeScript lab that checks it; the lessons on folders run real ESLint, Django and Flask projects as well. The lessons are written first and run later: each new lab says so at the end until it has been run. The labs those notes had already run (ESLint, Django, Flask, the scope bug, the checkout, the event bus) moved with their code and still match it word for word.
 
 ### Layers
 
@@ -55,3 +55,8 @@ Put each rule, query and status code in the right layer; lay a backend out by fe
 - [[backend/frameworks/index|The framework subjects]]: how Express, NestJS, Django, Spring and others do all of this.
 - [[architecture/index|Architecture]]: the same questions at the scale of a whole system.
 - [[concepts/02-design-patterns/index|Design Patterns]]: repository, adapter, facade.
+
+## About this section
+
+- **Level:** beginner to intermediate.
+- **Checked:** 7 of the 12 lessons' labs have not been run yet; each says so at the end.

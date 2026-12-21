@@ -1,6 +1,8 @@
 # Tauri (Rust Desktop)
 
-**[Intermediate]** · Rust backend, OS webview frontend. The current recommendation for new desktop work by a web developer.
+**Tauri builds desktop apps with a Rust backend and a web frontend drawn by the operating system's own webview.**
+
+It is the current recommendation for new desktop work by a web developer.
 
 ## The shape
 
@@ -90,6 +92,10 @@ const cfg = await invoke("read_config", { path: "app.toml" });
 
 ## Related
 - [[desktop/frameworks/electron/index|Electron]] — the incumbent it targets
-- [[desktop/frameworks/index|frameworks/]] · [[languages/03-rust/index|Rust]]
+- [[desktop/frameworks/index|Desktop frameworks]] · [[languages/03-rust/index|Rust]]
 
-*Source: [reference] — scaffold, from the Tauri documentation.*
+## About this subject
+
+- **Level:** intermediate.
+- **Sources:** the Tauri documentation.
+- **Not covered yet:** lessons 01–29 are still Coming soon.

@@ -4,6 +4,15 @@
 
 **Boost.Beast is a C++ library that reads and writes HTTP and WebSocket messages on top of asio. It is a toolkit, not a framework.** It has no routing, middleware or JSON, so you build those yourself. What you get is a correct, well-tested parser and asio's async model, which is why other frameworks and proxies are built on it.
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in Boost.Beast, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 This subject builds **one production backend** from the first lesson to the last, the Boost.Beast way: a food-ordering API with a well-designed REST interface, GraphQL, an MCP server for AI assistants, payments and webhooks, background jobs, a live kitchen screen and a second, separate service for notifications reached over gRPC and events, then tested, observed and deployed. Every lesson ends with the project's folder structure so far, and explains the language features it used. Each stop below is one lesson. A link means a lesson already covers it, at least in part; the rest are still to write.
@@ -130,4 +139,6 @@ This subject builds **one production backend** from the first lesson to the last
 
 ## About this subject
 
-`[reference]`. Until November 2026 this was one section inside the C++ subject, which is now [[backend/frameworks/drogon/index|Drogon]]. The asio lesson used to be lesson 02 of that subject.
+- **Sources:** the framework's official documentation; no project here has been built with it yet, so the judgements are read rather than earned.
+
+C++'s JSON lesson lives in [[backend/frameworks/drogon/index|Drogon]].

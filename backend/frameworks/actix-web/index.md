@@ -4,6 +4,15 @@
 
 **Actix Web is a fast, mature framework for building web servers in Rust.** It is the main alternative to Axum. It has its own middleware system and gives each CPU core its own worker with its own state.
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in Actix Web, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 This subject builds **one production backend** from the first lesson to the last, the Actix Web way: a food-ordering API with a well-designed REST interface, GraphQL, an MCP server for AI assistants, payments and webhooks, background jobs, a live kitchen screen and a second, separate service for notifications reached over gRPC and events, then tested, observed and deployed. Every lesson ends with the project's folder structure so far, and explains the language features it used. Each stop below is one lesson. A link means a lesson already covers it, at least in part; the rest are still to write.
@@ -139,4 +148,6 @@ This subject builds **one production backend** from the first lesson to the last
 
 ## About this subject
 
-`[reference]`. Until November 2026 Actix Web was one section inside the Rust subject, which is now [[backend/frameworks/axum/index|Axum]].
+- **Sources:** the framework's official documentation; no project here has been built with it yet, so the judgements are read rather than earned.
+
+Rust's async pitfalls are taught in [[backend/frameworks/axum/index|Axum]].

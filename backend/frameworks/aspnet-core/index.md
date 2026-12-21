@@ -10,6 +10,15 @@ Minimal APIs and MVC are two styles *within* ASP.NET Core, not competing framewo
 
 > **The one idea:** ASP.NET Core is **batteries-included but unopinionated about structure.** DI, configuration, logging, health checks, rate limiting and OpenAPI are in the box; **layering, boundaries and where your business logic lives are entirely yours** → [[backend/04-structuring-a-backend/index|structuring a backend]].
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in ASP.NET Core, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 This subject builds **one production backend** from the first lesson to the last, the ASP.NET Core way: a food-ordering API with a well-designed REST interface, GraphQL, an MCP server for AI assistants, payments and webhooks, background jobs, a live kitchen screen and a second, separate service for notifications reached over gRPC and events, then tested, observed and deployed. Every lesson ends with the project's folder structure so far, and explains the language features it used. Each stop below is one lesson. A link means a lesson already covers it, at least in part; the rest are still to write.
@@ -158,19 +167,18 @@ This subject builds **one production backend** from the first lesson to the last
 
 **The comparison worth internalising is the OpenAPI row.** FastAPI derives the schema from the *same* Pydantic model that validates, so documentation and behaviour cannot diverge. ASP.NET Core generates the schema from types and attributes while validation may live in a separate FluentValidation class — **so drift is possible**, and it's a genuine structural difference rather than a maturity gap.
 
-## The honest note
+## Try it yourself
 
-**`[reference]`** — no ASP.NET Core in this vault's projects/; the backend work here is Node/Nest and Java/Spring.
-
-**What would close the gap:**
-
-1. **`dotnet new webapi`, one endpoint, EF Core against Postgres in Testcontainers.** An afternoon, and it makes all four notes concrete
+1. **`dotnet new webapi`, one endpoint, EF Core against Postgres in Testcontainers.** An afternoon, and it makes all four lessons concrete
 2. **Cause the N+1 deliberately**, see it in the SQL log, fix it with `Include`, record the query counts
-3. **Reverse `UseAuthentication` and `UseAuthorization`** and watch every request become anonymous with no error. **Note 01's central claim, verified in a minute**
+3. **Reverse `UseAuthentication` and `UseAuthorization`** and watch every request become anonymous with no error. Lesson 01's central claim, checked in a minute
 4. **Write one `WebApplicationFactory` test** — it's the feature most worth stealing conceptually even if you work in another stack
 
-**What's missing:** authentication and authorization in depth (JWT, cookies, policies, Identity), SignalR and WebSockets, background services and hosted workers, Blazor, gRPC, output caching, and YARP.
-
 ## Related
-- [[languages/07-csharp/index|the C# course]] — the language, per [[languages/index|the rule]]
-- [[backend/frameworks/index|frameworks/]] · [[backend/index|the backend course]]
+- [[languages/07-csharp/index|C#]] — the language
+- [[backend/frameworks/index|Backend Frameworks]] · [[backend/index|Backend]]
+
+## About this subject
+
+- **Sources:** the framework's official documentation; no ASP.NET Core project has been built with it yet, so the judgements are read rather than earned.
+- **Not covered yet:** authentication and authorization in depth (JWT, cookies, policies, Identity), SignalR and WebSockets, background services and hosted workers, Blazor, gRPC, output caching, and YARP.

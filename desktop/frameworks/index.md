@@ -2,23 +2,30 @@
 subject_group: true
 ---
 
-# desktop/frameworks/ — Ways of Building a Desktop App
+# Desktop Frameworks
 
-**Same convention as [[backend/frameworks/index|backend/frameworks/]]:** the concepts live in [[desktop/01-what-desktop-development-is|the course note]]; this is "how *this* stack does it."
+**A desktop framework is the set of tools and libraries you build a desktop app with; each one draws windows, reaches the operating system and packages the app in its own way.**
 
-**Not numbered** — there's no reading order. Pick the one you're using.
+The concepts are taught in [[desktop/01-what-desktop-development-is|What Desktop Development Is]]; each framework page is how *that* stack does it. There is no reading order: pick the one you're using.
+
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- compare Tauri, Electron, Qt, .NET and native toolkits by language, rendering approach and binary size;
+- choose a framework for a given app and team.
 
 ## The map
 
-| Framework | Language | Approach | Binary size | Status |
-|---|---|---|---|---|
-| **[[desktop/frameworks/tauri/index\|Tauri]]** | **Rust** + any web frontend | OS webview | **~5–15 MB** | 29 lessons planned |
-| **[[desktop/frameworks/electron/index\|Electron]]** | **JS/TS** + Node | Bundled Chromium | ~120–200 MB | 29 lessons planned |
-| **[[desktop/frameworks/qt/index\|Qt]]** | **C++** or Python (PySide/PyQt) | Native widgets | ~15–40 MB | 29 lessons planned |
-| **[[desktop/frameworks/dotnet/index\|.NET]]** | **C#** | Native (WinUI/MAUI/Avalonia) | ~20–80 MB | 29 lessons planned |
-| **[[desktop/frameworks/native/index\|Native]]** | Swift / C# / C++ | Platform SDKs | Smallest | 29 lessons planned |
+| Framework | Language | Approach | Binary size |
+|---|---|---|---|
+| **[[desktop/frameworks/tauri/index\|Tauri]]** | **Rust** + any web frontend | OS webview | **~5–15 MB** |
+| **[[desktop/frameworks/electron/index\|Electron]]** | **JS/TS** + Node | Bundled Chromium | ~120–200 MB |
+| **[[desktop/frameworks/qt/index\|Qt]]** | **C++** or Python (PySide/PyQt) | Native widgets | ~15–40 MB |
+| **[[desktop/frameworks/dotnet/index\|.NET]]** | **C#** | Native (WinUI/MAUI/Avalonia) | ~20–80 MB |
+| **[[desktop/frameworks/native/index\|Native]]** | Swift / C# / C++ | Platform SDKs | Smallest |
 
-**Planned means planned:** each framework is now a subject with 29 lessons set up as Coming soon (2026-12-10), and its index keeps the shape and the things worth knowing. The vault's convention is to say so rather than imply depth that isn't there.
+Each framework is a subject with 29 lessons, all still Coming soon.
 
 ## The axis they differ on
 
@@ -44,16 +51,12 @@ Exactly one thing, and everything else follows from it: **where the UI is render
 
 **That's also the security model.** In Electron, `nodeIntegration: false` and `contextIsolation: true` are non-negotiable — the renderer displays untrusted content and must not have filesystem access. Tauri enforces the equivalent by construction: the frontend can only call commands you explicitly expose → [[cybersecurity/04-web-security/index|web security]].
 
-## How to add a framework here
-
-Same rule as backend:
-- Which rendering approach, and what it implies
-- How it names the concepts above
-- Its idioms and gotchas
-- What it does badly, honestly
-
-**Don't restate [[frontend/index|frontend]] or [[backend/index|backend]].**
-
 ## Related
-- [[desktop/index|desktop/]] — the domain index
-- [[backend/frameworks/index|backend/frameworks/]] — the convention this copies
+- [[desktop/index|Desktop]] — the whole subject
+- [[backend/frameworks/index|Backend frameworks]] — the same one-page-per-stack layout
+
+## About this section
+
+- **Level:** intermediate.
+- **Sources:** each framework's official documentation.
+- **Not covered yet:** every framework's 29 lessons are still Coming soon.

@@ -1,6 +1,14 @@
 # Go for Web3
 
-**Infrastructure, not contracts.** Go is where the clients and the backend services are.
+**Go in web3 is for infrastructure, not contracts: it is the language of Ethereum's main client (geth), the Cosmos SDK and many backend services.**
+
+## What you'll be able to do
+
+By the end of this page you will be able to:
+
+- use go-ethereum as a library to read and write chain state;
+- say what the Cosmos SDK is for;
+- decide when Go is the right web3 language.
 
 ## go-ethereum (geth)
 
@@ -70,4 +78,9 @@ amount.SetString("1500000000000000000", 10)     // 1.5 tokens at 18 decimals
 - [[languages/02-go/index|Go]] — the language
 - [[web3/01-foundations/06-networking-and-nodes|nodes and clients]]
 - [[web3/05-beyond-ethereum/07-other-chains|other chains]] — Cosmos
-- [[web3/frameworks/index|web3 frameworks]]
+- [[web3/frameworks/index|Web3 Frameworks]]
+
+## About this page
+
+- **Level:** intermediate.
+- **Sources:** the tools' official documentation.

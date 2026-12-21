@@ -78,7 +78,9 @@ Read in the order below; the section numbers follow it. Networking and web serve
 
 ---
 
-## About this course
+## About this subject
 
-- **Where it came from:** Linux, Docker and the server deploy come from real use (Linux certification study and real deployments). The physical layer and SRE sections were added in August 2026 from an IT fundamentals course. Kubernetes, Terraform, Ansible, Prometheus and the other advanced tools were written from the [roadmap.sh DevOps roadmap](https://roadmap.sh/devops) and official documentation, not from running them in production. The CI/CD section uses this vault's own deploy workflow as its example.
-- **Renumbered in November 2026** so the sections follow the reading order. They used to be numbered in the order they were added.
+- **Level:** beginner to advanced. Linux, Docker and the physical layer start at beginner; Kubernetes, Terraform, secret management and the delivery topics are advanced.
+- **Sources:** Linux, Docker and the server deploy come from real use (Linux certification study and real deployments). The physical layer and SRE sections come from an IT fundamentals course and the books listed in SRE and Platform Engineering. Kubernetes, Terraform, Ansible, Prometheus and the other advanced tools were written from the [roadmap.sh DevOps roadmap](https://roadmap.sh/devops) and official documentation, not from running them in production. The CI/CD section uses this site's own deploy workflow as its example.
+- **Checked:** the Deployment Strategies labs have not been run yet.
+- **Not covered yet:** Cloud Databases; Cloud Migration, Management and Cost; Edge Computing and Multi-Cloud.

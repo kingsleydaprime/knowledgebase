@@ -1,6 +1,6 @@
 # Native (Each Platform's Own Tools)
 
-**[Intermediate → Advanced]** · Write it once per OS, using that OS's own SDK. Best result, most work.
+**Native desktop development is writing the app once per operating system, with that system's own SDK: the best result, and the most work.**
 
 ## The stacks
 
@@ -83,6 +83,10 @@
 - [[desktop/frameworks/native/29-ci-builds-for-every-platform|29 — CI Builds for Every Platform]]: one pipeline that builds, signs and releases the till for all three systems. *Coming soon.*
 
 ## Related
-- [[desktop/frameworks/index|frameworks/]] · [[desktop/01-what-desktop-development-is|what desktop development is]]
+- [[desktop/frameworks/index|Desktop frameworks]] · [[desktop/01-what-desktop-development-is|What Desktop Development Is]]
 
-*Source: [reference] — scaffold, from Apple, Microsoft and GNOME documentation.*
+## About this subject
+
+- **Level:** intermediate to advanced.
+- **Sources:** Apple, Microsoft and GNOME documentation.
+- **Not covered yet:** lessons 01–29 are still Coming soon.

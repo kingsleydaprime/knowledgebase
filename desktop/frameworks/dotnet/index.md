@@ -1,6 +1,6 @@
 # .NET (C# Desktop)
 
-**[Intermediate]** · C# and XAML. The default in Windows-heavy and enterprise environments.
+**.NET desktop development builds apps in C# and XAML; it is the default in Windows-heavy and enterprise environments.**
 
 ## The options, and they are confusingly many
 
@@ -79,6 +79,10 @@
 - [[desktop/frameworks/dotnet/29-ci-builds-for-every-platform|29 — CI Builds for Every Platform]]: one pipeline that builds, signs and releases the till for all three systems. *Coming soon.*
 
 ## Related
-- [[desktop/frameworks/index|frameworks/]] · [[languages/01-java/index|Java]] (nearest neighbour here)
+- [[desktop/frameworks/index|Desktop frameworks]] · [[languages/01-java/index|Java]] (nearest neighbour here)
 
-*Source: [reference] — scaffold, from Microsoft and Avalonia documentation.*
+## About this subject
+
+- **Level:** intermediate.
+- **Sources:** Microsoft and Avalonia documentation.
+- **Not covered yet:** lessons 01–29 are still Coming soon.

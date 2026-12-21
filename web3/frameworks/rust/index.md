@@ -1,8 +1,16 @@
 # Rust for Web3
 
-**Rust is the field's second contract language and its dominant infrastructure language.** Four distinct uses, and they're genuinely different jobs.
+**Rust is web3's second contract language and its main infrastructure language.** Four distinct uses, and they're genuinely different jobs.
 
 **Assumes [[languages/03-rust/index|the Rust course]].** Ownership, traits and `Result` are prerequisites here, not topics.
+
+## What you'll be able to do
+
+By the end of this page you will be able to:
+
+- write a Solana program with Anchor and validate every account it receives;
+- explain PDAs, CosmWasm's message model and ink! contracts;
+- find your way around Rust infrastructure: Reth, Lighthouse, Alloy.
 
 ## 1. Solana programs — Anchor
 
@@ -117,5 +125,10 @@ let block = provider.get_block_number().await?;
 ## Related
 - [[languages/03-rust/index|Rust]] — the language
 - [[web3/05-beyond-ethereum/04-solana-and-the-alternative-model|Solana]] — the model these programs run in
-- [[web3/frameworks/index|web3 frameworks]]
+- [[web3/frameworks/index|Web3 Frameworks]]
 - [[web3/05-beyond-ethereum/07-other-chains|other chains]] — Cosmos, Polkadot
+
+## About this page
+
+- **Level:** intermediate to advanced.
+- **Sources:** the tools' official documentation.

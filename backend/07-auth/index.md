@@ -6,7 +6,7 @@ Authentication comes first: passwords stored so a leak doesn't hurt, sessions an
 
 ## Lessons
 
-Each lesson adds a file to `api/`, the Mama Put orders API from [[backend/03-api-engineering/index|03. API Engineering]], with only Node's built-in modules, and a TypeScript lab that checks it. The lessons are written first and run later: each says so at the end until its lab has been run. They were rewritten to the course standard on 2026-12-01 from the three August 2026 notes, which kept their ids in lessons 01, 05 and 07.
+Each lesson adds a file to `api/`, the Mama Put orders API from [[backend/03-api-engineering/index|03. API Engineering]], with only Node's built-in modules, and a TypeScript lab that checks it. The lessons are written first and run later: each says so at the end until its lab has been run.
 
 ### Authentication
 
@@ -49,3 +49,8 @@ Store passwords so a leaked table is years of guessing, keep people logged in wi
 - [[concepts/interview/01-apis-auth-and-practices|Interview: auth questions]]: sessions vs JWT, OAuth and PKCE, password storage.
 - [[backend/frameworks/cross-language-recipes|Cross-language recipes]]: token checks with the algorithm pinned, in six stacks.
 - [[backend/index|Backend course]]
+
+## About this section
+
+- **Level:** intermediate to advanced.
+- **Checked:** not run yet; each lesson says so at the end until its lab has been run.

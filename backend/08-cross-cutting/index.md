@@ -6,7 +6,7 @@ Each of these is needed by every route, so each is solved once, in one place, an
 
 ## Lessons
 
-Each lesson adds a file to `api/`, the Mama Put orders API from [[backend/03-api-engineering/index|03. API Engineering]], with only Node's built-in modules, and a TypeScript lab that checks it. The lessons are written first and run later: each says so at the end until its lab has been run. They were rewritten to the course standard on 2026-12-01 from the five August 2026 notes, which kept their ids in parts 1.
+Each lesson adds a file to `api/`, the Mama Put orders API from [[backend/03-api-engineering/index|03. API Engineering]], with only Node's built-in modules, and a TypeScript lab that checks it. The lessons are written first and run later: each says so at the end until its lab has been run.
 
 ### Validation and DTOs
 
@@ -49,3 +49,8 @@ Some cross-cutting things have a better home, and this section links to them ins
 - [[backend/frameworks/cross-language-recipes|Cross-language recipes]]: these ideas side by side in six stacks.
 - [[cybersecurity/04-web-security/index|Web security]]: the attacks behind each defence.
 - [[backend/index|Backend course]]
+
+## About this section
+
+- **Level:** intermediate.
+- **Checked:** not run yet; each lesson says so at the end until its lab has been run.

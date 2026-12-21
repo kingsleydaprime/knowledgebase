@@ -91,8 +91,8 @@ The core lessons explain each idea on its own. Each [[desktop/frameworks/index|f
 
 ---
 
-## About this section
+## About this subject
 
-- **Size:** 1 written lesson and 28 planned ones (Coming soon), set up on 2026-12-10; the first note, the frameworks overview and the 5 framework outlines were written in August 2026. It's deliberately small, because most of a desktop app is covered by the frontend and backend courses.
-- **Where it came from:** reference sources. The author hasn't shipped a desktop app, so the material on signing, installers and updates is the part to trust least.
-- **Not written yet:** everything after lesson 01, including packaging, signing and notarisation, updates, app stores, menus, tray icons and shortcuts, offline syncing and accessibility, which all have planned lessons now.
+- **Level:** intermediate; it assumes the Frontend and Backend subjects, which cover most of a desktop app.
+- **Sources:** written from reference sources, not from shipping a desktop app, so the material on signing, installers and updates is the part to trust least.
+- **Not covered yet:** everything after lesson 01, including packaging, signing and notarisation, updates, app stores, menus, tray icons and shortcuts, offline syncing and accessibility; each has a planned lesson.

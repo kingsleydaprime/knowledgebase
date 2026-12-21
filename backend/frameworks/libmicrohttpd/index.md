@@ -4,6 +4,15 @@
 
 **libmicrohttpd is a small GNU library that adds an HTTP server to a C program.** You give it one callback, and it calls that for every request. It is the usual choice when a program that already exists needs a web interface, because it can run inside the event loop you already have.
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in libmicrohttpd, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 This subject builds **one production backend** from the first lesson to the last, the libmicrohttpd way: a food-ordering API with a well-designed REST interface, GraphQL, an MCP server for AI assistants, payments and webhooks, background jobs, a live kitchen screen and a second, separate service for notifications reached over gRPC and events, then tested, observed and deployed. Every lesson ends with the project's folder structure so far, and explains the language features it used. Each stop below is one lesson. A link means a lesson already covers it, at least in part; the rest are still to write.
@@ -129,4 +138,6 @@ This subject builds **one production backend** from the first lesson to the last
 
 ## About this subject
 
-`[reference]`. Until November 2026 this was one section inside the C subject, which is now [[backend/frameworks/c-sockets/index|Sockets and epoll]]. Read that subject's [[backend/frameworks/c-sockets/02-the-core-backend/006-parsing-http-safely|Parsing HTTP Safely]] lesson before shipping any C server.
+- **Sources:** the framework's official documentation; no project here has been built with it yet, so the judgements are read rather than earned.
+
+Read [[backend/frameworks/c-sockets/02-the-core-backend/006-parsing-http-safely|Parsing HTTP Safely]] in [[backend/frameworks/c-sockets/index|Sockets and epoll]] before shipping any C server.

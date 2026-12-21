@@ -4,7 +4,7 @@
 
 **Machine learning is getting a computer to learn a task from examples instead of following rules a programmer wrote by hand.** To spot spam the old way, you write rules like "if it says 'you've won', it's spam", and spammers learn to dodge them. With machine learning, you show the computer thousands of emails already labelled spam or not spam, and it works out the patterns itself. What it learns is called a **model**.
 
-This subject teaches you to **build, train and ship models as production software**, which is the ML engineer's job. roadmap.sh splits this role's body of knowledge across two roadmaps, and this track covers both — they're genuinely different disciplines under one role:
+This subject teaches you to **build, train and ship models as production software**, which is the ML engineer's job. The role has two halves, and this subject covers both. They are genuinely different disciplines under one role:
 
 - **ML / modeling** ([`machine-learning`](https://roadmap.sh/machine-learning)) — the models themselves: the algorithm zoo, deep learning, evaluation. Sections 01–12.
 - **MLOps / operations** ([`mlops`](https://roadmap.sh/mlops)) — running models in production: deployment, monitoring, pipelines, retraining. Essentially "DevOps for ML." Section 13.
@@ -19,7 +19,7 @@ It starts in section 01 with two years of her daily sales and a first model that
 
 Every project lesson opens with **where we stopped**, walks through numbered **steps** you carry out on your own computer, and ends with **your project so far** and a **"Done when"** check. You write the code yourself; only the data comes ready-made, and you can [[machine-learning/data/README|download it]].
 
-Section 01 is built this way now. The later sections are being converted to the same shape, section by section.
+Sections 01 and 02 are built this way; the later sections do not have project steps yet.
 
 ## Three subjects, three jobs
 
@@ -37,34 +37,29 @@ Start at section 01 and go in order. Each section uses only what came before it,
 
 **Modeling half:**
 
-0. [[machine-learning/00-introduction|00 — Introduction to Machine Learning]] — **[Beginner]** — what this subject is about, its modelling and operations halves, the Mama Put build thread, and what to have ready before lesson 01
-1. [[machine-learning/01-foundations-of-ml/index|01 — Foundations of ML]] — **[Beginner]** — what AI and a model are, how a model differs from an algorithm, the five types of learning, setting up your computer, and your first models with scikit-learn (the Mama Put project starts here)
-2. [[machine-learning/02-python-and-data-tools/index|02 — Python and Data Tools]] — **[Beginner → Intermediate]** — NumPy arrays, pandas tables and charts, typed out and run
-3. [[machine-learning/03-working-with-data/index|03 — Working with Data]] — **[Intermediate]** — cleaning, feature engineering and scaling, train/validation/test splits (data is where most ML work actually happens)
-4. [[machine-learning/04-probability-and-statistics/index|04 — Probability and Statistics]] — **[Beginner → Intermediate]** — distributions, mean and variance, and Bayes' theorem, the maths the classic models need
-5. [[machine-learning/05-model-evaluation/index|05 — Model Evaluation]] — **[Intermediate]** — the confusion matrix and classification metrics, regression metrics, overfitting, cross-validation and tuning
-6. [[machine-learning/06-classical-ml/index|06 — Classical ML]] — **[Intermediate]** — the classic models, one topic at a time: KNN (four parts), distance measures, LVQ (two parts), decision trees (in eight parts), naive Bayes (four parts, with a spam filter built by hand), Bayesian networks, linear models, kernel machines, clustering (three parts), PCA, inductive logic programming and pattern recognition
-7. [[machine-learning/07-linear-algebra-calculus-and-optimisation/index|07 — Linear Algebra, Calculus and Optimisation]] — **[Beginner → Intermediate]** — vectors and matrices, derivatives and the chain rule, and gradient descent, the maths deep learning needs
-8. [[machine-learning/08-deep-learning/index|08 — Deep Learning]] — **[Intermediate → Advanced]** — neural network fundamentals (perceptron/MLP, backprop, activations, losses) and a real PyTorch training loop
-9. [[machine-learning/09-computer-vision/index|09 — Computer Vision]] — **[Intermediate]** — CNNs, image data and augmentation, transfer learning
-10. [[machine-learning/10-sequence-models-and-nlp/index|10 — Sequence Models & NLP]] — **[Advanced]** — NLP and embeddings (text as numbers), RNN/LSTM/GRU, transformers and attention
-11. [[machine-learning/11-other-architectures/index|11 — Other Architectures]] — **[Advanced]** — autoencoders and GANs, recommendation systems, reinforcement learning, self-organising systems (SSG 518), and rational decision making (SSG 518)
-12. [[machine-learning/12-building-and-fine-tuning/index|12 — Building & Fine-Tuning]] — **[Advanced]** — designing an architecture, training from scratch vs fine-tuning, and explainability (SHAP/LIME)
+0. [[machine-learning/00-introduction|00 — Introduction to Machine Learning]] — what this subject is about, its modelling and operations halves, the Mama Put build thread, and what to have ready before lesson 01
+1. [[machine-learning/01-foundations-of-ml/index|01 — Foundations of ML]] — what AI and a model are, how a model differs from an algorithm, the five types of learning, setting up your computer, and your first models with scikit-learn (the Mama Put project starts here)
+2. [[machine-learning/02-python-and-data-tools/index|02 — Python and Data Tools]] — NumPy arrays, pandas tables and charts, typed out and run
+3. [[machine-learning/03-working-with-data/index|03 — Working with Data]] — cleaning, feature engineering and scaling, train/validation/test splits (data is where most ML work actually happens)
+4. [[machine-learning/04-probability-and-statistics/index|04 — Probability and Statistics]] — distributions, mean and variance, and Bayes' theorem, the maths the classic models need
+5. [[machine-learning/05-model-evaluation/index|05 — Model Evaluation]] — the confusion matrix and classification metrics, regression metrics, overfitting, cross-validation and tuning
+6. [[machine-learning/06-classical-ml/index|06 — Classical ML]] — the classic models, one topic at a time: KNN (four parts), distance measures, LVQ (two parts), decision trees (in eight parts), naive Bayes (four parts, with a spam filter built by hand), Bayesian networks, linear models, kernel machines, clustering (three parts), PCA, inductive logic programming and pattern recognition
+7. [[machine-learning/07-linear-algebra-calculus-and-optimisation/index|07 — Linear Algebra, Calculus and Optimisation]] — vectors and matrices, derivatives and the chain rule, and gradient descent, the maths deep learning needs
+8. [[machine-learning/08-deep-learning/index|08 — Deep Learning]] — neural network fundamentals (perceptron/MLP, backprop, activations, losses) and a real PyTorch training loop
+9. [[machine-learning/09-computer-vision/index|09 — Computer Vision]] — CNNs, image data and augmentation, transfer learning
+10. [[machine-learning/10-sequence-models-and-nlp/index|10 — Sequence Models & NLP]] — NLP and embeddings (text as numbers), RNN/LSTM/GRU, transformers and attention
+11. [[machine-learning/11-other-architectures/index|11 — Other Architectures]] — autoencoders and GANs, recommendation systems, reinforcement learning, self-organising systems (SSG 518), and rational decision making (SSG 518)
+12. [[machine-learning/12-building-and-fine-tuning/index|12 — Building & Fine-Tuning]] — designing an architecture, training from scratch vs fine-tuning, and explainability (SHAP/LIME)
 
 **Operations half:**
 
-13. [[machine-learning/13-mlops/index|13 — MLOps]] — **[Advanced]** — the ML lifecycle in production: experiment tracking, data pipelines, serving, drift monitoring, edge AI — cross-linking the [[devops/index|DevOps domain]] for the shared infrastructure
+13. [[machine-learning/13-mlops/index|13 — MLOps]] — the ML lifecycle in production: experiment tracking, data pipelines, serving, drift monitoring, edge AI — linking to [[devops/index|DevOps]] for the shared infrastructure
 
 ## Test yourself
 
 - [[machine-learning/question-bank|Machine Learning Question Bank]]: extra practice for every section, including every SSG 535 practice and exam question, with worked solutions. No timer, no points.
-- Checkpoints after sections 04, 05 and 08 (the ones ending nearest 25%, 50% and 75% of the lessons) come as those sections are rebuilt.
 
 The 4 mock exams in the real exam's format are on the course page, [[old-unilag-systems-engineering/500l/ssg-535-introduction-to-machine-learning|SSG 535 Introduction to Machine Learning]], because they follow that course's paper.
-
-## Where the content comes from
-
-The original flat `ml-engineering`/`computer-vision`/`building-your-own-models` content was re-homed into this reading order (nothing dropped), and the roadmap.sh gaps filled in this pass. It's mostly `[reference]` — solid conceptual coverage with real scikit-learn/PyTorch code, but the reps are *doing*: train the models, run the experiments, ship one. Where MLOps meets infrastructure, it cross-links [[devops/index|DevOps]] rather than re-explaining Docker/k8s/CI/CD/Terraform/Prometheus.
 
 ## Related
 
@@ -76,3 +71,10 @@ The original flat `ml-engineering`/`computer-vision`/`building-your-own-models` 
 [[machine-learning/projects|Projects]] · [[machine-learning/interview/index|Interview prep]]
 
 [[machine-learning/question-bank|Question bank]] — practice for every section, with hidden solutions
+
+## About this subject
+
+- **Level:** beginner to advanced. Sections 00–02 and the maths sections start at beginner; deep learning onwards is advanced.
+- **Sources:** the roadmap.sh [machine-learning](https://roadmap.sh/machine-learning) and [MLOps](https://roadmap.sh/mlops) roadmaps; the SSG 535 (Introduction to Machine Learning) class notes for model evaluation and classical ML; the SSG 518 (Artificial Intelligence II) notes for pattern recognition, self-organising systems and rational decision making. Where MLOps meets infrastructure, it links to DevOps instead of re-explaining Docker, Kubernetes, CI/CD, Terraform or Prometheus.
+- **Checked:** many lessons in sections 01–06 carry a "Not run yet" line; their outputs are what the code should print.
+- **Not covered yet:** project steps for sections 03 onwards, and checkpoints after sections 04, 05 and 08.

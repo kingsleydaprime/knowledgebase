@@ -34,9 +34,17 @@ Each lesson grows one folder, `api/`, into a small Mama Put orders API, with onl
 
 Authentication and authorization have their own section, [[backend/07-auth/index|07. Auth]].
 
-## Still to write
+## By the end you'll be able to
 
-These are planned in the backend roadmap thread in `BUILD-PLAN.md`, and the lessons above will be brought to the course standard:
+By the end of this section you will be able to:
+
+- design resources, URLs, methods and status codes, and return errors a client can act on;
+- change an API without breaking its clients;
+- paginate with page numbers or cursors, and know how each goes wrong;
+- rate-limit with a token bucket that holds across servers;
+- make retried requests safe with idempotency keys and jittered retries.
+
+## Still to write
 
 - **Contracts and documentation**: OpenAPI generated from code rather than maintained beside it.
 
@@ -47,3 +55,9 @@ Meanwhile, the material exists in interview form: [[concepts/interview/01-apis-a
 - [[cybersecurity/14-api-security/index|API security]]: the attacking-and-defending side of what you're building here.
 - [[backend/index|Backend course]] · [[networking/11-http-evolution/index|HTTP evolution]]: what your API rides on.
 - [[backend/frameworks/spring-boot/03-designing-the-api-properly/025-api-design-and-documentation|API design and docs (Java)]]
+
+## About this section
+
+- **Level:** beginner to intermediate.
+- **Checked:** the labs have been run; the numbers in the lessons are measured.
+- **Not covered yet:** contracts and documentation (OpenAPI generated from code).

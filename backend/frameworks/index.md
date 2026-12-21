@@ -2,15 +2,22 @@
 subject_group: true
 ---
 
-# frameworks/ — Ways of Building a Backend
+# Backend Frameworks
 
-## What this folder is
-
-**A framework is the code you build a backend on top of, and this folder gives each framework its own subject.** Each subject teaches the whole [[backend/index|backend course]] (a first server, routing, middleware, structure, validation, errors, data, auth, security, testing and production) the way that framework does it. So you can learn the backend in Express, or in Django, or in Axum, from start to finish.
+**A framework is the code you build a backend on top of; each framework here is its own subject.** Each subject teaches the whole [[backend/index|Backend subject]] (a first server, routing, middleware, structure, validation, errors, data, auth, security, testing and production) the way that framework does it. So you can learn the backend in Express, or in Django, or in Axum, from start to finish.
 
 **Each subject builds one real production system as it goes.** From the first lesson to the last you build a food-ordering backend, the same idea in every framework: a main API with a database, accounts and roles, a properly designed REST API plus GraphQL and an MCP server for AI assistants, payments and webhooks, background jobs, caching, a live kitchen screen, and a **second, separate service** for notifications, reached over gRPC and events, so you also learn how microservices talk to each other. Then you test it, watch it with logs and metrics, put it in Docker and deploy it. By the end you haven't just read about the framework; you've shipped something with it.
 
-The course itself (sections 01–07) teaches the ideas that are true everywhere. Read it alongside whichever framework you pick.
+The Backend sections teach the ideas that are true everywhere. Read them alongside whichever framework you pick.
+
+## What you'll be able to do
+
+By the end of a framework subject you will be able to:
+
+- build a food-ordering backend in that framework, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
 
 ## The map
 
@@ -25,7 +32,7 @@ The course itself (sections 01–07) teaches the ideas that are true everywhere.
 | **C++** | [[backend/frameworks/drogon/index\|Drogon]] · [[backend/frameworks/crow/index\|Crow]] · [[backend/frameworks/boost-beast/index\|Boost.Beast]] | async event loop (asio) |
 | **C** | [[backend/frameworks/c-sockets/index\|Sockets and epoll]] · [[backend/frameworks/libmicrohttpd/index\|libmicrohttpd]] · [[backend/frameworks/kore/index\|Kore]] · [[backend/frameworks/civetweb/index\|civetweb]] · [[backend/frameworks/ulfius/index\|Ulfius]] | whatever you build, usually `epoll` |
 
-Every subject has a **lesson plan** in its index: twenty-nine stops, named in that framework's own terms. They cover the backend course, then API design (REST, path and query parameters, structured responses, pagination, filtering, searching, sorting, field selection, versioning, docs), who can do what (authentication, authorization, security, rate limiting, idempotency), webhooks, GraphQL, gRPC and MCP servers for AI assistants, a second service, and production. Every lesson ends with the project's folder structure so far and explains the language features it used, so you don't need to know the language well first. [[backend/frameworks/express/index|Express]] is being written first.
+Every subject has a **lesson plan** in its index: twenty-nine stops, named in that framework's own terms. They cover the backend course, then API design (REST, path and query parameters, structured responses, pagination, filtering, searching, sorting, field selection, versioning, docs), who can do what (authentication, authorization, security, rate limiting, idempotency), webhooks, GraphQL, gRPC and MCP servers for AI assistants, a second service, and production. Every lesson ends with the project's folder structure so far and explains the language features it used, so you don't need to know the language well first.
 
 The lessons that are true of a whole language, not one framework, live with the language's base framework. Go's database and testing lessons are in net/http, Rust's async pitfalls are in Axum, C++'s JSON lesson is in Drogon, and C's safe-parsing lesson is in Sockets and epoll. The other frameworks of that language link to them.
 
@@ -78,15 +85,6 @@ FastAPI for a new JSON API, especially I/O-heavy or ML-serving. Django for a ful
 
 **C++ and C.** Drogon for a real application, Crow or civetweb for embedding something small, Beast or libmicrohttpd when you want control → [[backend/frameworks/drogon/02-the-core-backend/002-drogon|Drogon and the C++ Landscape]] · [[backend/frameworks/c-sockets/02-the-core-backend/003-choosing-a-c-framework|Choosing a C Framework]].
 
-## How to add a framework here
-
-1. Make a folder named after the framework, with an `index.md` titled "Tool (Language Backend)".
-2. Open the index with what the framework is, in plain words, then its concurrency model.
-3. Copy the twenty-nine-stop lesson plan and rename each stop in the framework's own terms.
-4. Build the same food-ordering system through the lessons, one running example from lesson 1 to deployment.
-
-**Don't restate the course.** If you find yourself explaining what a repository is, that belongs in [[backend/04-structuring-a-backend/index|03-structuring-a-backend]]. A framework lesson shows how *this* framework does it, what it names it, and where it bites.
-
 ## Across all of them
 
 **[[backend/frameworks/cross-language-recipes|Cross-Language Recipes]]** — the same production concerns implemented side by side in Node, Go, Rust, Python, C# and Java: middleware, rate limiting, JWT verification, CORS and headers, **graceful shutdown**, structured logging, and what each stack gives you free.
@@ -94,5 +92,10 @@ FastAPI for a new JSON API, especially I/O-heavy or ML-serving. Django for a ful
 **The concept table above translates vocabulary; that page translates code.**
 
 ## Related
-- [[backend/index|Backend course]] · [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime & Concurrency Models]]
-- [[backend/interview/index|Backend interview prep]] — built from a real Node interview
+- [[backend/index|Backend]] · [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|Runtime & Concurrency Models]]
+- [[backend/interview/index|Backend interview prep]] — questions from a real Node interview
+
+## About this section
+
+- **Level:** beginner to advanced; each subject starts from a first server.
+- **Not covered yet:** most framework subjects are still being written; Express is the furthest along.

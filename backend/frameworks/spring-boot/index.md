@@ -4,9 +4,18 @@
 
 **Spring Boot is the framework most Java companies use to build web servers and APIs.** It gives you a lot ready-made: routing, database access, security and configuration.
 
-**Doing backend work in Java? Start here.** This is the Spring Boot material, and it's the deepest framework section in the vault — ~3,000 words distilled from a real Spring Boot payment sandbox, not from documentation.
+**Doing backend work in Java? Start here.** This material is distilled from a real Spring Boot payment sandbox, not from documentation.
 
 **Concurrency model: thread-per-request.** Spring MVC on a servlet container gives every request its own OS thread — simple to reason about, expensive at scale. From Java 21, **virtual threads** turn it into green threads *without a code change*, which is the biggest thing to happen to Java backends in a decade. Spring **WebFlux** is the event-loop/reactive alternative, and Loom has largely removed the reason to reach for it: you can now get the scalability without the reactive programming model. → [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|runtime & concurrency models]]
+
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in Spring Boot, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
 
 ## Lessons
 
@@ -133,17 +142,9 @@ This subject builds **one production backend** from the first lesson to the last
 - [[backend/frameworks/spring-boot/08-production/097-kubernetes-and-terraform-1|097 — Kubernetes and Terraform 1: Servers from Files]]: Terraform for servers, network, firewalls, load balancer and DNS, with a three-node k3s cluster. *Coming soon.*
 - [[backend/frameworks/spring-boot/08-production/098-kubernetes-and-terraform-2|098 — Kubernetes and Terraform 2: Mama Put on Kubernetes]]: Deployments spread across nodes, a headless Service, cert-manager, rolling updates and CI deploys with kubectl. *Coming soon.*
 
-## Where this moved from, and why
+## Java the language, Spring the framework
 
-These three notes **used to live in `languages/01-java/05-web-and-api/`**. They were **moved here, not copied** — there is exactly one copy of this material and it is this one.
-
-The reason is a rule that now applies across the vault:
-
-> **`languages/` teaches the language. `backend/frameworks/` teaches the frameworks built on it.**
-
-So `languages/01-java/` keeps the JVM, concurrency, generics, collections, tooling and persistence — the things true of Java whether or not you ever serve an HTTP request. Spring Boot is a *web framework*, and it belongs next to Express, Nest, Axum and Gin, where you can compare them.
-
-That comparison is the point. Spring's `@RestController` / `@Service` / `@Repository` and Nest's `@Controller` / `@Injectable` are the same idea with different spelling — which is obvious when they sit in one folder and invisible when they're filed under different languages. See the translation table in [[backend/frameworks/index|frameworks/]].
+[[languages/01-java/index|Java]] keeps the JVM, concurrency, generics, collections, tooling and persistence: the things true of Java whether or not you ever serve an HTTP request. Spring Boot is a *web framework*, so it sits next to Express, Nest, Axum and Gin, where you can compare them. Spring's `@RestController` / `@Service` / `@Repository` and Nest's `@Controller` / `@Injectable` are the same idea with different spelling; see the translation table in [[backend/frameworks/index|Backend Frameworks]].
 
 ## What you still need from `languages/01-java/`
 
@@ -161,3 +162,7 @@ Spring Boot sits on top of Java, so the language material is a genuine prerequis
 - [[languages/01-java/index|Java course]] — the language underneath
 - [[languages/01-java/interview/03-spring-persistence-and-systems|Spring interview prep]]
 - direct-debit-sandbox — the project this material came from
+
+## About this subject
+
+- **Sources:** a real Spring Boot payment sandbox.

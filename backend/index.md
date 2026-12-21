@@ -270,7 +270,8 @@ Every framework is its own subject, and each one teaches this whole course its o
 
 ---
 
-## About this course
+## About this subject
 
-- **How it's organised:** the sections follow the backend roadmap (networking, API engineering, database internals, data modelling, caching, messaging, system design, microservices, cloud, production engineering, testing, real systems), and every one is true in any language. How one framework does something goes in `frameworks/<language>/`. Ideas that apply beyond backends go in [[concepts/index|Concepts]], and notes from real projects go in Projects.
-- **History:** restructured in August 2026. Before that, the ideas lived in a separate `concepts/01-backend/` folder and this one held only framework notes.
+- **Level:** beginner to advanced. Foundations, networking, API engineering and structuring start at beginner; networking and auth reach advanced; the rest is intermediate.
+- **How it's organised:** the sections follow the backend roadmap (networking, API engineering, database internals, data modelling, caching, messaging, system design, microservices, cloud, production engineering, testing, real systems), and every one is true in any language. How one framework does something is in the framework subjects; ideas that apply beyond backends are in [[concepts/index|Concepts]].
+- **Checked:** the labs in networking, API engineering, database internals, data modelling and caching have been run; most others are written first and run later, and each lesson says so until its lab has been run.

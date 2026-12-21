@@ -25,11 +25,11 @@ By the end you will be able to:
 
 0. [[web3/00-introduction|Introduction to Web3]]: what a blockchain is for, the honest test for using one, and the core section route, before Foundations.
 1. [[web3/01-foundations/index|Foundations]], **start here:** how blockchains reach agreement, the cryptography they use, blocks, and what a token really is (a row in a table).
-2. [[web3/08-the-honest-assessment/01-what-blockchains-are-actually-good-for|What Blockchains Are Actually Good For]], **read this next,** before going further. Its four-question test rules out most blockchain ideas in seconds, and keeps the rest of the course in proportion.
+2. [[web3/08-the-honest-assessment/01-what-blockchains-are-actually-good-for|What Blockchains Are Actually Good For]], **read this next,** before going further. Its four-question test rules out most blockchain ideas in seconds, and keeps the rest of the subject in proportion.
 3. **Then the rest, in order:**
    - [[web3/02-ethereum-and-the-evm/index|Ethereum and the EVM]]: how Ethereum runs programs, fees, and how a contract's data is stored.
    - [[web3/03-smart-contracts-with-solidity/index|Smart Contracts with Solidity]]: writing contracts: the language, tokens, upgrading contracts, saving fees, and testing.
-   - [[web3/04-smart-contract-security/index|Smart Contract Security]]: **read this alongside Solidity, not after it.** Contracts can't be patched once released and attackers are well funded. Ends with real case studies, the best note here.
+   - [[web3/04-smart-contract-security/index|Smart Contract Security]]: **read this alongside Solidity, not after it.** Contracts can't be patched once released and attackers are well funded. Ends with real case studies, the best lesson here.
    - [[web3/05-beyond-ethereum/index|Beyond Ethereum]]: why blockchains struggle to be fast, cheap and secure at once, the networks built on top of Ethereum, zero-knowledge proofs, Solana, Bitcoin, and bridges between chains (the worst security record in the field).
    - [[web3/06-building-dapps/index|Building Dapps]]: building an app around a blockchain: what goes on the chain and what goes in a normal database, wallets, and why you can't simply search a blockchain.
    - [[web3/07-the-application-layer/index|The Application Layer]]: finance on the blockchain (DeFi), NFTs, DAOs (groups run by token votes), and other uses, with a test for new proposals.
@@ -63,7 +63,8 @@ By the end you will be able to:
 
 ---
 
-## About this course
+## About this subject
 
-- **Size:** 8 sections plus framework guides and interview prep, written in August 2026.
-- **Where it came from:** reference sources. The interview questions come from the course, not from real interviews.
+- **Level:** beginner to advanced. Foundations starts at beginner; the EVM, security, rollups and DeFi lessons are advanced.
+- **Sources:** written from published reference material (specifications, EIPs, documentation and post-mortems). The interview questions come from the lessons, not from real interviews.
+- **Checked:** the Solidity contracts are written but not compiled or run.

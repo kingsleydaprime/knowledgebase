@@ -2,6 +2,15 @@
 
 **This section teaches the tools section 01 used without stopping to explain: plain Python for data, NumPy for arrays of numbers, pandas for tables, and matplotlib and seaborn for charts.** Every lesson moves the Mama Put project forward, on the same two years of sales, so by the end you can load, question, reshape, join and chart a table yourself, without copying lines you don't understand. [[data-science/index|Data Science]] links here too.
 
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- use lists, comprehensions, dictionaries and f-strings on real data;
+- do maths on whole arrays at once with NumPy, using masks, axes and broadcasting;
+- load, select, group, join and sort tables with pandas;
+- draw bar, line, scatter and box charts with matplotlib and seaborn, and keep the axes honest.
+
 ## Python and NumPy
 
 1. [[machine-learning/02-python-and-data-tools/01-python-for-data/index|01 — Python for Data]]: lists, slices, comprehensions, dictionaries, unpacking and f-strings, on Mama Put's first week.
@@ -30,3 +39,8 @@
 [[data-science/05-data-visualization|Data Visualization]]: choosing charts and keeping them honest
 
 [[machine-learning/index|Machine Learning]]
+
+## About this section
+
+- **Level:** beginner to intermediate.
+- **Checked:** not run yet; the outputs in these lessons are what the code should print.

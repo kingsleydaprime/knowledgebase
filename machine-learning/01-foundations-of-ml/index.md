@@ -2,6 +2,15 @@
 
 **This section is where machine learning starts: what AI and a model are, how a model differs from the algorithm that makes it, the five types of learning, and your first models, trained on your own computer.** It also starts the Mama Put project that runs through the whole [[machine-learning/index|Machine Learning]] subject.
 
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- explain what AI, machine learning and a model are, and how a model differs from the algorithm that trains it;
+- tell the five types of learning apart, with an example of each;
+- set up Python, a virtual environment and a notebook on your own computer;
+- train, compare and score your first scikit-learn models on Mama Put's sales.
+
 ## What a model is
 
 1. [[machine-learning/01-foundations-of-ml/01-what-is-ai|01 — What Is AI, Actually]]: AI, machine learning and deep learning, one inside the other, and narrow versus general AI.
@@ -27,3 +36,8 @@
 ## Related
 
 The data used in the lessons can be downloaded from [[machine-learning/data/README|Machine learning datasets]]. Next comes [[machine-learning/02-python-and-data-tools/index|02 — Python and Data Tools]], going deeper into the tools these lessons used.
+
+## About this section
+
+- **Level:** beginner.
+- **Sources:** the roadmap.sh machine-learning roadmap, and the SSG 535 class notes for the types of learning.

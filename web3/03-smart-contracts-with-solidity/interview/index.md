@@ -3,13 +3,15 @@ id: 5d3c4177-31f2-4161-8dad-a3f711dcc75a
 kind: reference
 ---
 
-# Solidity (§03) — Interview Prep
+# Solidity — Interview Prep
 
-From [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|Testing and Tooling]] and the lessons before it. **Solidity interviews test whether you understand the machine underneath the language** — storage slots, dispatch, delegatecall — because deployed code holding money cannot be patched, so the language details that look like trivia are where the money is lost.
+**Solidity interviews test whether you understand the machine underneath the language** — storage slots, dispatch, delegatecall — because deployed code holding money cannot be patched, so the language details that look like trivia are where the money is lost.
+
+The questions draw on lessons 01–10, up to [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|Testing and Tooling]].
 
 ## Files
-1. [[web3/03-smart-contracts-with-solidity/interview/01-language-and-storage|Language and Storage]] — contract anatomy, value vs reference types, storage packing and collisions, calldata/memory/storage, visibility, modifiers, events and topics, `view`/`pure`, address derivation, selectors and dispatch
-2. [[web3/03-smart-contracts-with-solidity/interview/02-tokens-proxies-and-gas|Tokens, Proxies and Gas]] — ERC-20 spec breaks and measured crediting, ERC-4626 rounding, SafeERC20, delegatecall context, the ERC-1967 slot, transparent vs UUPS, upgradeability as key-risk, gas order-of-attack, invariant and fuzz testing, when not to use a proxy
+1. [[web3/03-smart-contracts-with-solidity/interview/01-language-and-storage|01 — Language and Storage]] — contract anatomy, value vs reference types, storage packing and collisions, calldata/memory/storage, visibility, modifiers, events and topics, `view`/`pure`, address derivation, selectors and dispatch
+2. [[web3/03-smart-contracts-with-solidity/interview/02-tokens-proxies-and-gas|02 — Tokens, Proxies and Gas]] — ERC-20 spec breaks and measured crediting, ERC-4626 rounding, SafeERC20, delegatecall context, the ERC-1967 slot, transparent vs UUPS, upgradeability as key-risk, gas order-of-attack, invariant and fuzz testing, when not to use a proxy
 
 ## The three answers that matter most
 
@@ -38,3 +40,9 @@ If you prepare nothing else:
 - [[web3/03-smart-contracts-with-solidity/11-capstone-1-tillshare-token|Capstone 1: TillShare Token]] — assemble the token these answers describe
 - [[web3/03-smart-contracts-with-solidity/13-capstone-3-test-suite-specification|Capstone 3: Test Suite Specification]] — the suite behind the testing answers
 - [[INTERVIEW|Interview Prep]]
+
+## About this bank
+
+- **Level:** intermediate to advanced.
+- **Format:** two files of questions, each with what a strong answer covers.
+- **Sources:** written from the Solidity lessons; the contracts behind the answers are written but not run.

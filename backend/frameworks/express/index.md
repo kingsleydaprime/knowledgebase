@@ -19,6 +19,15 @@ Your First Express App installs everything. From Routing the app starts as a ser
 
 Every lesson ends with **your project so far** (the folder tree and what each file holds) and explains **the TypeScript it used**, so you don't need to know the language well before you start.
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in Express, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 ### Getting set up
@@ -158,4 +167,6 @@ Every lesson ends with **your project so far** (the folder tree and what each fi
 
 ## About this subject
 
-Written for Express 5 and Node.js 23.6 or later (24 LTS recommended), which runs TypeScript directly with no build step. The first 29 lessons were written in November 2026. **Brought to the vault standard 2026-12-09 to 2026-12-10:** a set-up lesson first, pictures from `scripts/diagrams/backend_express.py`, tagged quizzes and a Next hand-off in every lesson, long lessons split into parts, and the missing Mama Put steps added (transactions, indexes, refunds and reconciliation, a trustworthy scheduler, short links, WebSockets, a notification platform, brokers, a gateway, sagas, CQRS, profiling, load testing, SLOs and chaos, your scenarios as tests, scaling out, read replicas, partitioning, DNS and TLS, Kubernetes and Terraform), so the project touches every concept in [[backend/index|Backend]]. Renumbered once, 01–96, on 2026-12-10. Until November 2026 Express shared a subject with Node.js and NestJS, and it had only one note.
+- **Level:** beginner to advanced; it starts with a set-up lesson.
+- **Written for:** Express 5 and Node.js 23.6 or later (24 LTS recommended), which runs TypeScript directly with no build step.
+- **What the project covers:** every concept in the Backend subject, including transactions, indexes, refunds and reconciliation, a trustworthy scheduler, short links, WebSockets, a notification platform, brokers, a gateway, sagas, CQRS, profiling, load testing, SLOs and chaos, scaling out, read replicas, partitioning, DNS and TLS, Kubernetes and Terraform.

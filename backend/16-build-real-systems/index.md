@@ -12,6 +12,14 @@ Every lesson follows the same shape: what the system must do, how much it must h
 4. [[backend/16-build-real-systems/04-a-distributed-job-scheduler/index|04 — A Distributed Job Scheduler: Once per Slot, However Many Copies]]: timed jobs that run once per slot across three copies, through a row lock and a unique index; one catch-up run after an outage; and leases that stop a slow or dead run overlapping the next.
 5. [[backend/16-build-real-systems/05-a-real-time-messaging-system/index|05 — A Real-Time Messaging System: Live Order Chat Across Servers]]: live order chat across two servers with PostgreSQL's `LISTEN`/`NOTIFY` between them, one order for every phone from per-chat sequence numbers, resends stored once, and a reconnecting phone getting what it missed.
 
+## By the end you'll be able to
+
+By the end of this section you will be able to:
+
+- design a system from its requirements, load, API and data model;
+- build and measure the core of a URL shortener, a payment ledger, a notification platform, a job scheduler and a real-time chat;
+- say which earlier section each part of a design comes from.
+
 ## Go deeper elsewhere
 
 - [[architecture/05-case-studies/01-designing-real-systems|Designing Real Systems]] in the Architecture subject: more case studies, and how to run a design discussion.
@@ -19,3 +27,8 @@ Every lesson follows the same shape: what the system must do, how much it must h
 
 ## Related
 - [[backend/index|Backend course]]
+
+## About this section
+
+- **Level:** intermediate.
+- **Checked:** not run yet; each lesson says so at the end until its lab has been run.

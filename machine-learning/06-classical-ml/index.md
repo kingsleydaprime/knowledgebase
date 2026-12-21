@@ -1,8 +1,21 @@
 # 06 — Classical ML
 
-Classical machine learning is the set of models that came before deep learning: models that predict from the closest examples, ask questions in a tree, use probability, or draw a line through the data. They are still the right tool for most spreadsheet-style data, they train in seconds, and you can usually explain why they made a prediction.
+**Classical machine learning is the set of models that came before deep learning.**
+
+They are models that predict from the closest examples, ask questions in a tree, use probability, or draw a line through the data. They are still the right tool for most spreadsheet-style data, they train in seconds, and you can usually explain why they made a prediction.
 
 Start at lesson 2 and go in order. Big topics are split into numbered parts (Decision Trees 1 to 8), and each part builds on the one before.
+
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- predict from the closest examples with KNN and LVQ, using the right distance measure;
+- grow a decision tree by hand with entropy and with Gini, and stop it from memorising;
+- build a naive Bayes spam filter by hand and in scikit-learn, and work out probabilities in a Bayesian network;
+- fit linear and logistic regression, and separate curved data with kernels and SVMs;
+- cluster with K-means, choose the number of groups, and shrink columns with PCA;
+- compare parametric and non-parametric classifiers and test them with kappa, MAE and RMSE.
 
 ## Predicting from the closest examples
 
@@ -73,6 +86,8 @@ When you finish, try the past paper in the [[machine-learning/question-bank|ques
 
 [[machine-learning/04-probability-and-statistics/index|Probability and Statistics]] — the maths underneath
 
-## About this course
+## About this section
 
-Lessons 2–17, 21–29 and 31 follow the SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester, in the order they were taught. Lessons 18–20 follow the class slides on multinomial naive Bayes (added 2026-11-25). Lessons 32–38 follow the SSG 518 (Artificial Intelligence II) class notes on pattern recognition and the course paper on parametric and non-parametric classifiers (Kumar and Sahoo, 2012), added 2026-11-25. Lesson 30 and the ensembles, regularization and scikit-learn SVM parts come from the roadmap.sh machine-learning roadmap. Rebuilt from the class notes on 2026-11-22. Long lessons were split into numbered parts on 2026-12-04, taking the section from 24 to 37 lessons.
+- **Level:** intermediate.
+- **Sources:** lessons 2–17, 21–29 and 31 follow the SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester, in the order they were taught. Lessons 18–20 follow the class slides on multinomial naive Bayes. Lessons 32–38 follow the SSG 518 (Artificial Intelligence II) class notes on pattern recognition and the course paper on parametric and non-parametric classifiers (Kumar and Sahoo, 2012). Lesson 30 and the ensembles, regularization and scikit-learn SVM parts come from the roadmap.sh machine-learning roadmap.
+- **Checked:** not run yet; the outputs in these lessons are what the code should print.

@@ -6,7 +6,7 @@ Everything else in the subject assumes these lessons. The first two say what a b
 
 ## Lessons
 
-Each lesson adds a file to `server/`, the start of Mama Put's backend, with only Node's built-in modules, and a TypeScript lab that checks it. The lessons are written first and run later: each says so at the end until its lab has been run. They were rewritten to the course standard on 2026-12-01 from the four August 2026 notes, which kept their ids in lessons 01, 02, 03 and 06.
+Each lesson adds a file to `server/`, the start of Mama Put's backend, with only Node's built-in modules, and a TypeScript lab that checks it. The lessons are written first and run later: each says so at the end until its lab has been run.
 
 ### What a backend is
 
@@ -42,3 +42,8 @@ Say what a backend is responsible for and refuse to trust the client; write a se
 - [[backend/04-structuring-a-backend/index|04. Structuring a Backend]]: what stage 6 looks like inside.
 - [[networking/index|Networking]]: TCP, HTTP and TLS in depth.
 - [[backend/interview/02-node-runtime-and-api|Node runtime interview]] · [[backend/interview/01-production-debugging|production debugging interview]].
+
+## About this section
+
+- **Level:** beginner to intermediate.
+- **Checked:** not run yet; each lesson says so at the end until its lab has been run.

@@ -10,6 +10,15 @@ Assumes [[languages/04-c/index|the C course]].
 
 > **The interesting thing about C here: it's the layer the *other* models are implemented in.** Node's event loop, Go's netpoller and tokio's reactor are all `epoll` loops. Writing one makes every runtime you use afterwards unmysterious — and explains exactly why blocking inside an async handler is catastrophic.
 
+## What you'll be able to do
+
+By the end of this subject you will be able to:
+
+- build Mama Put's food-ordering backend in C, from a first server to deployment;
+- design its REST API, and add GraphQL, an MCP server, payments, webhooks, background jobs and caching;
+- run a second notification service reached over gRPC and events;
+- test it, watch it with logs and metrics, put it in Docker and deploy it.
+
 ## Lessons
 
 This subject builds **one production backend** from the first lesson to the last, the plain-C way: a food-ordering API with a well-designed REST interface, GraphQL, an MCP server for AI assistants, payments and webhooks, background jobs, a live kitchen screen and a second, separate service for notifications reached over gRPC and events, then tested, observed and deployed. Every lesson ends with the project's folder structure so far, and explains the language features it used. Each stop below is one lesson. A link means a lesson already covers it, at least in part; the rest are still to write.
@@ -139,7 +148,7 @@ Microsoft and Google both report **~70% of their CVEs are memory-safety bugs**, 
 The cases where it's a real answer:
 - **Embedding HTTP in an existing C codebase** — firmware, a device's config UI, a game engine's debug server. The strongest case, and it's about avoiding a second runtime rather than about HTTP
 - **Extremely constrained targets** where no other toolchain exists
-- **Learning** — writing one from `socket()` up teaches you more than any framework will → [[BUILD-PLAN|build-your-own-shit]]
+- **Learning** — writing one from `socket()` up teaches you more than any framework will → [[build-your-own-shit/index|Build Your Own]]
 
 If the reason is an existing native codebase, look at [[backend/frameworks/drogon/index|C++]] first — RAII, `std::string` and a real JSON layer remove most of note 02's difficulty.
 
@@ -175,3 +184,7 @@ If the reason is an existing native codebase, look at [[backend/frameworks/drogo
 - [[networking/09-sockets-and-the-network-api|Sockets and the Network API]]
 - [[backend/frameworks/axum/index|Axum]] — the direct replacement
 - [[cybersecurity/04-web-security/index|Web Security]]
+
+## About this subject
+
+- **Not covered yet:** 95 lessons are still Coming soon.

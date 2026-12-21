@@ -1,8 +1,20 @@
 # 05 — Model Evaluation
 
-Model evaluation is checking how good a model really is, on data it has never seen. A model can look perfect on the data it learned from and still fail on new data, so this is how you tell a real result from a number that only looks nice.
+**Model evaluation is checking how good a model really is, on data it has never seen.**
+
+A model can look perfect on the data it learned from and still fail on new data, so this is how you tell a real result from a number that only looks nice.
 
 Start at lesson 1. Each lesson builds on the one before.
+
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- build a confusion matrix and work out accuracy, precision, recall and F1 by hand;
+- score probabilities with log loss and draw a ROC curve with its AUC;
+- score number predictions with MAE, MSE, RMSE, R² and MAPE;
+- spot overfitting and fight it with regularization, dropout and early stopping;
+- cross-validate, tune with grid search and choose a model fairly.
 
 1. [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|01 — Evaluation Metrics 1]] — the confusion matrix, and accuracy, precision, recall and F1-score
 2. [[machine-learning/05-model-evaluation/02-evaluation-metrics-2|02 — Evaluation Metrics 2]] — the precision/recall trade-off, scikit-learn, and more than two classes
@@ -22,6 +34,8 @@ When you finish, try the past paper in the [[machine-learning/question-bank|ques
 
 [[machine-learning/06-classical-ml/index|Classical ML]] — the models being evaluated
 
-## About this course
+## About this section
 
-The metrics lessons (1–5), over- and under-fitting (6) and cross-validation (8) follow the SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. Regularization, tuning and model selection come from the roadmap.sh machine-learning roadmap.
+- **Level:** intermediate.
+- **Sources:** the metrics lessons (1–5), over- and under-fitting (6) and cross-validation (8) follow the SSG 535 (Introduction to Machine Learning) class notes, 2025/2026 first semester. Regularization, tuning and model selection come from the roadmap.sh machine-learning roadmap.
+- **Checked:** not run yet; the outputs in these lessons are what the code should print.

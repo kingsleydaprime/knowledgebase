@@ -488,4 +488,4 @@ You can name both dual-write failures, implement an outbox and relay, and explai
 
 **Level:** Intermediate→Advanced. **Covers:** How to save something to your database **and** tell other systems about it, without ever doing one and not the other. The fix for the "dual write" problem, with a lab that crashes at the worst moment on purpose.
 
-*Source: [reference] — the lab's behaviour was executed; production details (CDC tooling, relay locking) are from documentation, not from operating one.*
+*Source: the lab's behaviour was executed; production details (CDC tooling, relay locking) are from documentation, not from operating one.*

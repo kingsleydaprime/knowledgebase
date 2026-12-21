@@ -98,6 +98,7 @@ This is harder and more theoretical. It's what you need for building your own da
 
 ---
 
-## About this course
+## About this subject
 
-- **Where it came from:** sections 01–03 were checked against the [roadmap.sh system design roadmap](https://roadmap.sh/system-design). There's no roadmap for distributed systems, so section 04 comes from the standard sources: *Designing Data-Intensive Applications* (Kleppmann) and MIT's 6.824 distributed systems course.
+- **Level:** beginner to advanced. How to Approach System Design is beginner; distributed systems is advanced throughout.
+- **Sources:** sections 01–03 were checked against the [roadmap.sh system design roadmap](https://roadmap.sh/system-design). There is no roadmap for distributed systems, so section 04 comes from the standard sources: *Designing Data-Intensive Applications* (Kleppmann), MIT's 6.824 distributed systems course and the primary papers.

@@ -1,8 +1,17 @@
 # Python for Web3
 
-**Scripting, analysis, security tooling and research** — not the frontend, and rarely production contracts.
+**Python in web3 is for scripting, analysis, security tooling and research; not the frontend, and rarely production contracts.**
 
 **Python's real strength here is the security and analysis ecosystem**, which is the best of any language.
+
+## What you'll be able to do
+
+By the end of this page you will be able to:
+
+- read and send transactions with web3.py, managing nonces yourself;
+- run Slither and the other Trail of Bits tools on a contract;
+- read and write simple Vyper;
+- pull chain data into pandas for analysis.
 
 ## web3.py
 
@@ -105,5 +114,10 @@ df = pd.DataFrame([dict(l['args'], block=l['blockNumber']) for l in logs])
 ## Related
 - [[languages/06-python/index|Python]] — the language
 - [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing and tooling]] — where Slither fits
-- [[web3/frameworks/index|web3 frameworks]]
+- [[web3/frameworks/index|Web3 Frameworks]]
 - [[cybersecurity/02-ethical-hacking/index|ethical hacking]] — the adjacent tooling mindset
+
+## About this page
+
+- **Level:** intermediate.
+- **Sources:** the tools' official documentation.
