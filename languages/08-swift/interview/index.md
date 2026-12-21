@@ -41,5 +41,5 @@ The bank stops where its neighbours begin, and each boundary is worth naming in 
 ## Related
 - [[languages/08-swift/index|Swift course]]
 - [[languages/01-java/interview/index|Java interview prep]] — the memory-model contrast
-- [[languages/06-python/interview/01-the-python-round|01 — Python interview prep]] — the data-model round
+- [[languages/06-python/interview/01-the-python-round|Python interview prep]] — the data-model round
 - [[dsa/interview/index|DSA interview prep]] — the coding round

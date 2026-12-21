@@ -83,4 +83,4 @@ A browser-surface stub lives in the frontend course ([[frontend/01-foundations/0
 - [[languages/06-python/index|Python]] — another deep language subject, with the same exercise shape
 - [[languages/13-javascript/interview/index|JavaScript interview prep]] — the question bank for this course
 - [[backend/frameworks/express/index|Express]] — this language running a real backend, lesson by lesson
-- [[frontend/01-foundations/03-javascript-basics|03 — JavaScript Basics]] — the browser surface, planned in Frontend
+- [[frontend/01-foundations/03-javascript-basics|JavaScript Basics]] — the browser surface, planned in Frontend

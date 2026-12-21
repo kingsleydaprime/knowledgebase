@@ -36,5 +36,5 @@ If you prepare nothing else:
 | API/auth/testing, stack-agnostic | [[concepts/interview/index\|Concepts]] |
 
 ## Related
-- [[languages/06-python/18-practice-exercises|18 — Practice exercises]] — **do these before the interview**; every question above is reproducible in a REPL
+- [[languages/06-python/18-practice-exercises|Practice exercises]] — **do these before the interview**; every question above is reproducible in a REPL
 - [[INTERVIEW|Interview Prep Index]]

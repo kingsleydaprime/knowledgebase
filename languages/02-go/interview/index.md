@@ -35,8 +35,8 @@ If you prepare nothing else:
 | Go backends (net/http, Chi, Gin) | [[backend/frameworks/net-http/index|Go frameworks]] |
 
 ## Where the rest of this course lives
-- [[languages/02-go/14-capstone-1-the-spec-and-the-parser|14 — Capstone 1]] — build logwatch-go: the programme files 02–03 quote
-- [[languages/02-go/13-performance-and-runtime|13 — Performance and the Runtime]] — G-M-P, escape lines, the measured optimisation pass
+- [[languages/02-go/14-capstone-1-the-spec-and-the-parser|Capstone 1]] — build logwatch-go: the programme files 02–03 quote
+- [[languages/02-go/13-performance-and-runtime|Performance and the Runtime]] — G-M-P, escape lines, the measured optimisation pass
 - [[languages/02-go/index|Go course]] — the lesson list and what is not covered yet (cgo, reflection, assembly)
 
 ## About this bank

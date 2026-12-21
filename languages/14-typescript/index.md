@@ -85,7 +85,7 @@ The capstone lessons 18–20 then assemble those mechanisms independently into a
 - [[languages/13-javascript/15-modules-esm-and-cjs|15 — Modules, ESM and CJS]] — the module runtime declaration files describe.
 - [[languages/13-javascript/16-the-event-loop|16 — The Event Loop]] — the runtime driving emitted output and tests.
 - [[languages/13-javascript/17-promises-and-async-await|17 — Promises and Async/Await]] — async code the test suites await.
-- [[languages/06-python/08-typing-and-type-hints|08 — Typing and Type Hints]] — gradual typing from the Python side, where hints never refuse a program.
+- [[languages/06-python/08-typing-and-type-hints|Typing and Type Hints]] — gradual typing from the Python side, where hints never refuse a program.
 
 ## About this subject
 
@@ -105,4 +105,4 @@ The capstone lessons 18–20 then assemble those mechanisms independently into a
 
 - [[languages/index|languages/]] — every language course, and which language suits which work.
 - [[languages/13-javascript/index|JavaScript]] — the runtime underneath every lesson here.
-- [[languages/06-python/08-typing-and-type-hints|08 — Typing and Type Hints]] — the same annotations where no compiler refuses.
+- [[languages/06-python/08-typing-and-type-hints|Typing and Type Hints]] — the same annotations where no compiler refuses.

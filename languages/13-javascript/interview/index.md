@@ -32,6 +32,6 @@ If you prepare nothing else:
 
 ## Related
 - [[languages/13-javascript/index|JavaScript course]]
-- [[languages/13-javascript/24-capstone-1-spec-parser-and-aggregator|24 — Capstone 1: Spec, Parser and Aggregator]] — build the programme this bank asks about
-- [[languages/13-javascript/21-the-caveats-collected|21 — The Caveats Collected]] — one runnable repro per trap
+- [[languages/13-javascript/24-capstone-1-spec-parser-and-aggregator|Capstone 1: Spec, Parser and Aggregator]] — build the programme this bank asks about
+- [[languages/13-javascript/21-the-caveats-collected|The Caveats Collected]] — one runnable repro per trap
 - [[languages/06-python/interview/index|Python interview prep]] — the contrast: one data model, different gotchas

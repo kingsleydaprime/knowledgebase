@@ -40,6 +40,6 @@ The strongest material you have is the finished programme. Have a crisp story re
 | System design | [[architecture/interview/index\|Architecture interview prep]] |
 
 ## Related
-- [[languages/03-rust/19-capstone-1-the-orders-file|19 — Capstone 1: The Orders File Parser]] — build the programme these answers describe
+- [[languages/03-rust/19-capstone-1-the-orders-file|Capstone 1: The Orders File Parser]] — build the programme these answers describe
 - [[languages/03-rust/index|Rust course map]]
 - [[languages/projects|the languages projects list]] — what to build next in Rust

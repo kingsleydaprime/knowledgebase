@@ -100,5 +100,5 @@ C's remaining unassailable niches: **the ABI everything speaks**, targets with n
 - [[languages/03-rust/index|Rust]] — the language built to replace this one
 - [[languages/index|Languages]] — the language/framework split rule
 - [[os/index|Operating Systems]] — written in C, all of them
-- [[cybersecurity/06-attacks-and-threats/04-password-malware-and-exploits|04 — Exploits]] — where C's failure modes lead
+- [[cybersecurity/06-attacks-and-threats/04-password-malware-and-exploits|Exploits]] — where C's failure modes lead
 - [[languages/05-cpp/index|C++]] — C with classes, templates and RAII

@@ -38,5 +38,5 @@ The bank stops where the subjects begin, and each boundary is a real neighbour w
 ## Related
 - [[languages/07-csharp/index|C# course]]
 - [[languages/01-java/interview/index|Java interview prep]] — the erasure and memory-model contrast
-- [[languages/06-python/interview/01-the-python-round|01 — Python interview prep]] — the data-model round
+- [[languages/06-python/interview/01-the-python-round|Python interview prep]] — the data-model round
 - [[dsa/interview/index|DSA interview prep]] — the coding round

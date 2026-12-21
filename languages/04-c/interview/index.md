@@ -38,5 +38,5 @@ If you prepare nothing else:
 
 ## Related
 - [[languages/04-c/index|C course map]]
-- [[languages/04-c/14-capstone-1-the-logwatch-c-pipeline|14 — Capstone 14 — Logwatch-c pipeline]] — the build these questions rehearse
+- [[languages/04-c/14-capstone-1-the-logwatch-c-pipeline|Capstone 14 — Logwatch-c pipeline]] — the build these questions rehearse
 - [[languages/01-java/interview/index|Java interview prep]] — the contrast: a hosted runtime versus inspecting the machine yourself

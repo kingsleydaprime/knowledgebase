@@ -33,6 +33,6 @@ If you prepare nothing else:
 
 ## Related
 - [[languages/14-typescript/index|TypeScript course]]
-- [[languages/14-typescript/18-capstone-1-spec-parser-and-aggregator|18 — Capstone 1: Spec, Parser and Aggregator]] — build the typed programme this bank asks about
-- [[languages/14-typescript/13-the-caveats-collected|13 — The Caveats Collected]] — one runnable repro per trap
+- [[languages/14-typescript/18-capstone-1-spec-parser-and-aggregator|Capstone 1: Spec, Parser and Aggregator]] — build the typed programme this bank asks about
+- [[languages/14-typescript/13-the-caveats-collected|The Caveats Collected]] — one runnable repro per trap
 - [[languages/06-python/interview/index|Python interview prep]] — the contrast: hints that never refuse a program
