@@ -4,11 +4,11 @@
 
 **Unity is a game engine you program in C#, used for most indie, mobile and VR games.**
 
-> **[Intermediate]** · C#, the largest job market, the biggest asset ecosystem — and a fragmentation problem you should understand before committing.
+> C#, the largest job market, the biggest asset ecosystem, and a fragmentation problem you should understand before committing.
 
-## The lessons
+## Lessons
 
-This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Unity way, in C#. All 19 lessons are written (written, not run — every lesson carries a "Not run yet" line and a row in `labs/README.md` until it has been built and pressed Play in the editor; his call 2026-12-12: write everything first, run everything after): Rooftop Runner (01–12) and Market Maze (13–19), both shipped to itch.io in the lessons. The ideas behind each step are taught once in [[game-development/index|Game Development]].
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Unity way, in C#. It has 19 lessons: Rooftop Runner (01–12) and Market Maze (13–19), both shipped to itch.io in the lessons. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
 ### Rooftop Runner (2D)
 
@@ -101,7 +101,7 @@ Unity is free below a revenue threshold, then per-seat subscriptions.
 
 **The lesson isn't "Unity is bad" — it's that licence terms on a proprietary engine are a dependency you don't control**, and that belongs in the trade study before you build on it → [[systems-engineering/08-trade-studies|trade studies]]. Godot's MIT licence is the direct answer to exactly this risk.
 
-## What it does badly, honestly
+## What it does badly
 
 **The fragmentation above** is the main one.
 
@@ -115,9 +115,13 @@ Unity is free below a revenue threshold, then per-seat subscriptions.
 
 **The job market is the deepest of the three by a wide margin**, especially in mobile, VR/AR and mid-size studios. C# is a genuinely pleasant, well-designed language with excellent tooling → [[languages/07-csharp/index|C#]]. And the asset ecosystem means a prototype that would take a month takes a week.
 
+## About this subject
+
+- **Level:** intermediate.
+- **Source:** the Unity documentation; the licensing history from public reporting.
+- **Not run yet:** none of the lessons has been built and run in the editor yet; each one says so in its About section, and `labs/README.md` lists them.
+
 ## Related
 - [[game-development/engines/index|engines/]] · [[game-development/engines/godot/index|Godot]] · [[game-development/engines/unreal/index|Unreal]]
 - [[languages/07-csharp/index|C#]] — the language
 - [[game-development/interview/index|game dev interview prep]]
-
-*Source: [reference] — from the Unity documentation; licensing history from public reporting, Aug 2026.*

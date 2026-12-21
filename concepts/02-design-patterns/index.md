@@ -1,15 +1,30 @@
 # Design Patterns
 
-The classic Gang-of-Four object-oriented design patterns — reusable, named solutions to recurring problems in how objects are created, composed, and made to communicate. The value of this vocabulary is mostly about recognition and communication: naming a shape lets you say "just use a Strategy here" instead of re-deriving the same structure from scratch, and lets you recognize a pattern already implicitly present in unfamiliar code.
+## What design patterns are
 
-## Reading order
-1. [[concepts/02-design-patterns/01-creational-patterns/index|creational-patterns]] — **[Beginner]** — Factory, Builder, Singleton, Prototype — how objects get created
-2. [[concepts/02-design-patterns/02-structural-patterns/index|structural-patterns]] — **[Intermediate]** — Adapter, Decorator, Proxy, Facade — how objects get composed
-3. [[concepts/02-design-patterns/03-behavioral-patterns/index|behavioral-patterns]] — **[Advanced]** — Observer, Strategy, Command, Iterator — how objects communicate and share responsibility
+**Design patterns are named, reusable solutions to problems that keep coming up in how objects are created, combined and made to talk to each other.**
 
-## A note on architectural patterns
+The classic set comes from the "Gang of Four" book on object-oriented design. Most of their value is the shared vocabulary: once a shape has a name, you can say "use a Strategy here" and the whole team knows what you mean.
 
-MVC, CQRS, Event-Driven Architecture, Microservices vs. Monolith — the larger, system-level patterns rather than object-level ones — are **not** duplicated here. They're already covered in real depth, with worked examples, in `architecture/system-design-reference.md` (see its sections on Microservices vs Monolith and Key Design Patterns specifically) — start there for that layer.
+## By the end you'll be able to
+
+- choose a creational pattern (Factory, Builder, Singleton, Prototype) for how an object gets made;
+- wrap or combine objects with Adapter, Decorator, Proxy and Facade;
+- split behaviour between objects with Observer, Strategy, Command and Iterator;
+- spot each pattern in code you read, and tell when one is overkill.
+
+## Lessons
+1. [[concepts/02-design-patterns/01-creational-patterns/index|01 — Creational Patterns]] — Factory, Builder, Singleton, Prototype — how objects get created
+2. [[concepts/02-design-patterns/02-structural-patterns/index|02 — Structural Patterns]] — Adapter, Decorator, Proxy, Facade — how objects get composed
+3. [[concepts/02-design-patterns/03-behavioral-patterns/index|03 — Behavioral Patterns]] — Observer, Strategy, Command, Iterator — how objects communicate and share responsibility
+
+## System-level patterns
+
+MVC, CQRS, Event-Driven Architecture, Microservices vs. Monolith — the larger, system-level patterns rather than object-level ones — are taught in [[architecture/system-design-reference|the system design reference]], in its sections on Microservices vs Monolith and Key Design Patterns.
+
+## About this subject
+
+- **Level:** beginner to advanced: creational patterns are the easiest, behavioral the hardest.
 
 ## Related
 - [[backend/index|backend concepts]]

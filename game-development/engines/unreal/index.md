@@ -4,11 +4,11 @@
 
 **Unreal Engine is a game engine you program in C++ and Blueprints (code drawn as boxes and wires), known for the best-looking 3D.**
 
-> **[Advanced]** · C++ and Blueprints, AAA-grade rendering out of the box, and an engine with strong opinions you should not fight.
+> C++ and Blueprints, AAA-grade rendering out of the box, and an engine with strong opinions you should not fight.
 
-## The lessons
+## Lessons
 
-This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Unreal way, in Blueprints and C++. All 21 lessons are written (written, not run — every lesson carries a "Not run yet" line and a row in `labs/README.md` until it has been built and pressed Play in the editor; his call 2026-12-12: write everything first, run everything after): Rooftop Runner (01–13) and Market Maze (14–21), both shipped to itch.io in the lessons. The ideas behind each step are taught once in [[game-development/index|Game Development]].
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Unreal way, in Blueprints and C++. It has 21 lessons: Rooftop Runner (01–13) and Market Maze (14–21), both shipped to itch.io in the lessons. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
 ### Rooftop Runner (2D)
 
@@ -96,7 +96,7 @@ A visual scripting graph, and **not a toy** — shipped AAA games use them heavi
 
 If the goal is photorealism, you would spend years reproducing that.
 
-## What it does badly, honestly
+## What it does badly
 
 **It is enormous.** The engine download is tens of GB; a project's derived data is more. Compile times are long, and a full shader compile can take hours.
 
@@ -108,9 +108,13 @@ If the goal is photorealism, you would spend years reproducing that.
 
 **The royalty:** 5% of gross revenue above a threshold (currently $1M per title), after which it's a real cost — and worth modelling in the trade study rather than discovering later → [[systems-engineering/08-trade-studies|trade studies]].
 
+## About this subject
+
+- **Level:** advanced.
+- **Source:** the Unreal Engine documentation.
+- **Not run yet:** none of the lessons has been built and run in the editor yet; each one says so in its About section, and `labs/README.md` lists them.
+
 ## Related
 - [[game-development/engines/index|engines/]] · [[game-development/engines/unity/index|Unity]]
 - [[languages/05-cpp/index|C++]] — the language it deviates from
 - [[game-development/23-graphics-for-games-1-the-3d-frame-budget|graphics for games]] — what Lumen and Nanite are solving
-
-*Source: [reference] — from the Unreal Engine documentation, Aug 2026.*

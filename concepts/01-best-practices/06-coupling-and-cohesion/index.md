@@ -359,6 +359,6 @@ You can name the kinds of coupling and cohesion in real code, compute fan-in, fa
 ## About this lesson
 <!-- bite: 23b0749a-f777-444f-8d6d-1464764fcf1e -->
 
-**Level:** Beginner→Intermediate. **Covers:** The two measures under nearly every design principle: how much one module depends on another's insides, and how well the insides of one module belong together. With a tool that measures the first on your own code.
-
-*Source: [reference] — the coupling and cohesion kinds are from Yourdon and Constantine's structured design; instability and the stable dependencies principle are Robert C. Martin's.*
+- **Level:** beginner to intermediate.
+- **Covers:** the two measures under nearly every design principle: how much one module depends on another's insides, and how well the insides of one module belong together, with a tool that measures the first on your own code.
+- **Sources:** the kinds of coupling and cohesion are from Yourdon and Constantine's structured design; instability and the stable dependencies principle are Robert C. Martin's.

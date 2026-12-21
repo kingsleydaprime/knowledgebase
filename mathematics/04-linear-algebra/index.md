@@ -1,26 +1,28 @@
 # Linear Algebra
 
-**The mathematics of things that add and scale.** Written to [[COURSE-STANDARD|the course standard]]: prerequisites, observable outcomes, worked derivations, a runnable lab whose output was generated from an actual run, practice with hidden answers, and a demonstrable finish line.
+## What linear algebra is
 
-This umbrella merges both curricula — SS3 matrices, determinants and vectors from the [[ss1-ss3-course-outline|NERDC outline]], and the Year 1–2 [[uni-math-course-outline|university track]] — so each subject appears once, secondary treatment first.
+**Linear algebra is the mathematics of things that add and scale: vectors, and the matrices that transform them.**
+
+Each topic appears once: the [[ss1-ss3-course-outline|SS3]] treatment of matrices, determinants and vectors first, then the [[uni-math-course-outline|university]] Year 1–2 treatment.
 
 > **The one idea:** a matrix is not a table of numbers, it is a **function**. Everything else follows. The multiplication rule is function composition; the determinant is the area it scales by; the column space is what it can output; the null space is what it destroys; and eigenvectors are the directions it does not turn. Learning the table without the function is why linear algebra feels arbitrary.
 
-## Reading order
+## Lessons
 
 Dependencies are strict. Matrices before systems, systems before vector spaces, vector spaces before eigenvalues.
 
-1. [[01-matrices-and-determinants/01-matrices-and-determinants|Matrices and Determinants]] — **[Intermediate]** — the operations, and what a determinant actually **measures**: the factor by which area is scaled
+1. [[01-matrices-and-determinants/01-matrices-and-determinants|01 — Matrices and Determinants]] — the operations, and what a determinant actually **measures**: the factor by which area is scaled
 2. Vectors, in four parts. Computer graphics, machine learning and physics link here rather than teaching vectors again.
-   - [[02-vectors/01-vectors-1|Vectors 1: Points, Vectors and the Journey from A to B]] — **[Beginner]** — a point versus a vector, $B - A$, length, unit vectors, adding and scaling
-   - [[02-vectors/02-vectors-2|Vectors 2: The Line Between Two Points]] — **[Beginner]** — $P(t) = A + t(B - A)$, lerp, affine and barycentric combinations, $O + tD$
+   - [[02-vectors/01-vectors-1|Vectors 1: Points, Vectors and the Journey from A to B]] — a point versus a vector, $B - A$, length, unit vectors, adding and scaling
+   - [[02-vectors/02-vectors-2|Vectors 2: The Line Between Two Points]] — $P(t) = A + t(B - A)$, lerp, affine and barycentric combinations, $O + tD$
    - [[02-vectors/03-vectors-3|Vectors 3: The Dot and Cross Products]] — **[Beginner → Intermediate]** — how aligned two vectors are, the angle between them, and a vector at right angles to two others
-   - [[02-vectors/04-vectors-4|Vectors 4: Vectors with Any Number of Parts]] — **[Intermediate]** — the same algebra in 2 or 50,000 dimensions, projection, Cauchy–Schwarz derived, and why cosine similarity compares documents
+   - [[02-vectors/04-vectors-4|Vectors 4: Vectors with Any Number of Parts]] — the same algebra in 2 or 50,000 dimensions, projection, Cauchy–Schwarz derived, and why cosine similarity compares documents
    - [[02-vectors/05-direction-cosines|Direction Cosines]] — coming soon — the cosines of the angles a vector makes with the axes
-3. [[03-systems-of-linear-equations/01-gaussian-elimination|Systems of Linear Equations]] — **[Intermediate]** — how software really solves $A\mathbf{x}=\mathbf{b}$, and the one-line change without which it returns wrong answers silently
-4. [[04-vector-spaces/01-vector-spaces|Vector Spaces]] — **[Advanced]** — the abstraction that makes polynomials vectors, and the rank–nullity theorem
-5. [[05-linear-transformations/01-linear-transformations|Linear Transformations]] — **[Advanced]** — why the multiplication rule is what it is, derived rather than asserted
-6. [[06-eigenvalues/01-eigenvalues-and-eigenvectors|Eigenvalues and Eigenvectors]] — **[Advanced]** — the directions a map leaves alone, diagonalisation, and PageRank in miniature
+3. [[03-systems-of-linear-equations/01-gaussian-elimination|03 — Systems of Linear Equations]] — how software really solves $A\mathbf{x}=\mathbf{b}$, and the one-line change without which it returns wrong answers silently
+4. [[04-vector-spaces/01-vector-spaces|04 — Vector Spaces]] — the abstraction that makes polynomials vectors, and the rank–nullity theorem
+5. [[05-linear-transformations/01-linear-transformations|05 — Linear Transformations]] — why the multiplication rule is what it is, derived rather than asserted
+6. [[06-eigenvalues/01-eigenvalues-and-eigenvectors|06 — Eigenvalues and Eigenvectors]] — the directions a map leaves alone, diagonalisation, and PageRank in miniature
 
 ## The thread through the course
 
@@ -45,9 +47,8 @@ And two more run the length of the course: **rank** appears as a pivot count in 
 | Linear transformations | — | Y2S1 — kernel and image |
 | Eigenvalues | — | Y2S1 — eigenvalues and eigenvectors |
 
-## What is verified
+## What the labs show
 
-Every lab was executed and its "Expected output" block generated from that run. Several check a claim the prose makes rather than illustrating it:
 
 - **The determinant is an area factor** — six transformations applied to the unit square, and the image area equals $\lvert\det\rvert$ every time, including a shear (area unchanged) and a singular matrix (area zero).
 - **Pivoting is not optional** — the same $2\times2$ system solved both ways: without pivoting $x = 0$, with pivoting $x = 1$. No error, no warning, 100% wrong.
@@ -63,6 +64,12 @@ Every lab was executed and its "Expected output" block generated from that run. 
 3. **Do the labs and break them.** Each is standard library only, self-contained, and writes no files. The pivoting lab in particular is worth running with your own matrices.
 4. **Watch for exact versus floating-point arithmetic.** Lessons 4 and 5 use `Fraction` deliberately, because "is this pivot zero?" cannot be answered honestly in floats — a point lesson 3 demonstrates the hard way.
 
+## About this subject
+
+- **Level:** beginner to advanced. Vectors 1–2 are for beginners; vector spaces, transformations and eigenvalues are university Year 2.
+- **Sources:** the SS1–SS3 NERDC outline and the university maths course outline.
+- **Checked:** every lab was run, and its "Expected output" block was copied from that run.
+
 ## Related
 
 - [[mathematics/index|mathematics/]] — the parent course and the full topic map
@@ -70,4 +77,3 @@ Every lab was executed and its "Expected output" block generated from that run. 
 - [[02-quadric-surfaces|Quadric Surfaces]] — a classification that is really about eigenvalue signs
 - [[machine-learning/index|machine-learning/]] — where PCA, embeddings and gradient methods use all of this
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|numerical-methods/]] — conditioning, stability and iterative solvers
-- [[COURSE-STANDARD|Course standard]] — the teaching shape these lessons follow

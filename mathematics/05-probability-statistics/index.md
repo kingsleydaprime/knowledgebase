@@ -1,38 +1,40 @@
 # Probability and Statistics
 
-**Describing data you have, and reasoning about data you do not.** Written to [[COURSE-STANDARD|the course standard]]: prerequisites, observable outcomes, worked derivations, a runnable lab whose output was generated from an actual run, practice with hidden answers, and a demonstrable finish line.
+## What probability and statistics are
 
-This umbrella merges both curricula — SS1–SS3 statistics and probability from the [[ss1-ss3-course-outline|NERDC outline]], and the university probability and mathematical statistics course from the [[uni-math-course-outline|university track]] — so each subject appears once, secondary treatment first.
+**Probability and statistics are the mathematics of describing data you have and reasoning about data you do not.**
+
+Each topic appears once: [[ss1-ss3-course-outline|SS1–SS3]] statistics and probability first, then [[uni-math-course-outline|university]] probability and mathematical statistics.
 
 > **The one idea:** every summary is a compression, and compression loses information. A mean hides a bimodal split; a $p$-value hides an effect size; a $95\%$ confidence interval hides that the $95\%$ describes the *procedure* rather than the interval. This course teaches the tools and, in the same breath, exactly what each one throws away.
 
-## Reading order
+## Lessons
 
 Strictly sequential. Inference needs distributions, which need probability, which needs the descriptive vocabulary.
 
-1. [[01-descriptive-statistics/01-descriptive-statistics|Descriptive Statistics]] — **[Beginner]** — mean, median, mode, grouped data, and **Anscombe's quartet**: four datasets agreeing on every statistic and looking nothing alike
-2. [[02-dispersion-and-cumulative-frequency/01-dispersion|Dispersion and Cumulative Frequency]] — **[Beginner]** — range, IQR, variance, ogives, outliers, and **why the variance formula divides by $n-1$**, demonstrated rather than asserted
+1. [[01-descriptive-statistics/01-descriptive-statistics|01 — Descriptive Statistics]] — mean, median, mode, grouped data, and **Anscombe's quartet**: four datasets agreeing on every statistic and looking nothing alike
+2. [[02-dispersion-and-cumulative-frequency/01-dispersion|02 — Dispersion and Cumulative Frequency]] — range, IQR, variance, ogives, outliers, and **why the variance formula divides by $n-1$**, demonstrated rather than asserted
    - By hand (GEG 413): [[02-dispersion-and-cumulative-frequency/01a-frequency-tables-by-hand|Frequency Tables by Hand]] — grouped data, interpolated median and quartiles, skewness and kurtosis
-3. [[03-probability/01-probability|Probability]] — **[Beginner → Intermediate]** — sample spaces, the rules, conditional probability, Bayes, and why a **99%-accurate test is wrong 91% of the time it fires**
+3. [[03-probability/01-probability|03 — Probability]] — **[Beginner → Intermediate]** — sample spaces, the rules, conditional probability, Bayes, and why a **99%-accurate test is wrong 91% of the time it fires**
    - By hand (GEG 413): [[03-probability/01a-probability-by-hand|Probability by Hand]] — counting, events as subsets, Bayes, switching networks
-4. [[04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]] — **[Intermediate]** — expectation, variance, and the five distributions worth knowing, each tied to the mechanism that produces it
+4. [[04-random-variables-and-distributions/01-distributions|04 — Random Variables and Distributions]] — expectation, variance, and the five distributions worth knowing, each tied to the mechanism that produces it
    - By hand (GEG 413): [[04-random-variables-and-distributions/01a-random-variables-by-hand|Random Variables by Hand]] (pdf, cdf, moments, percentiles), [[04-random-variables-and-distributions/01b-moment-generating-functions|Moment-Generating Functions]], [[04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[04-random-variables-and-distributions/01d-continuous-distributions-by-hand|Continuous Distributions by Hand]]
-   - [[04-random-variables-and-distributions/01e-chebyshevs-inequality|Chebyshev's Inequality]] — **[Intermediate]** — how much probability lies near the mean, for any distribution (SSG 411)
-5. [[04-random-variables-and-distributions/02-the-multinomial-distribution|The Multinomial Distribution]] — **[Intermediate]** — counts across more than two outcomes
-6. [[04-random-variables-and-distributions/03-the-gamma-distribution|The Gamma Distribution]] — **[Intermediate]** — waiting times for several events, and the gamma function
-7. [[04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and Correlation]] — **[Intermediate]** — joint, marginal and conditional distributions, and how two random variables move together
-   - [[04-random-variables-and-distributions/04a-functions-of-random-variables|Functions of Random Variables]] — **[Advanced]** — the cdf method, Jacobians, products and polar coordinates
-8. [[04-random-variables-and-distributions/05-the-theory-of-errors|The Theory of Errors]] — coming soon — random and systematic errors in measurement, the normal law of errors, and how errors combine
-9. [[05-inference-and-estimation/01-inference|Inference and Estimation]] — **[Advanced]** — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
+   - [[04-random-variables-and-distributions/01e-chebyshevs-inequality|Chebyshev's Inequality]] — how much probability lies near the mean, for any distribution (SSG 411)
+5. [[04-random-variables-and-distributions/02-the-multinomial-distribution|05 — The Multinomial Distribution]] — counts across more than two outcomes
+6. [[04-random-variables-and-distributions/03-the-gamma-distribution|06 — The Gamma Distribution]] — waiting times for several events, and the gamma function
+7. [[04-random-variables-and-distributions/04-covariance-and-correlation|07 — Covariance and Correlation]] — joint, marginal and conditional distributions, and how two random variables move together
+   - [[04-random-variables-and-distributions/04a-functions-of-random-variables|Functions of Random Variables]] — the cdf method, Jacobians, products and polar coordinates
+8. [[04-random-variables-and-distributions/05-the-theory-of-errors|08 — The Theory of Errors]] — coming soon — random and systematic errors in measurement, the normal law of errors, and how errors combine
+9. [[05-inference-and-estimation/01-inference|09 — Inference and Estimation]] — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
    - By hand (GEG 413): [[05-inference-and-estimation/01a-sampling-distributions-by-hand|Sampling Distributions by Hand]] (CLT, chi-square, t, F), [[05-inference-and-estimation/01b-estimation-mle-and-bayes|Estimation: Maximum Likelihood and Bayes]], [[05-inference-and-estimation/01c-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
-10. [[05-inference-and-estimation/02-regression-analysis|Regression Analysis]] — **[Intermediate]** — fitting a line by least squares and testing it
-11. [[05-inference-and-estimation/03-analysis-of-variance|Analysis of Variance]] — **[Intermediate]** — testing whether several group means differ, with the F-test (ANOVA)
-12. [[06-stochastic-processes/01-markov-chains|Stochastic Processes]] — **[Advanced]** — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
+10. [[05-inference-and-estimation/02-regression-analysis|10 — Regression Analysis]] — fitting a line by least squares and testing it
+11. [[05-inference-and-estimation/03-analysis-of-variance|11 — Analysis of Variance]] — testing whether several group means differ, with the F-test (ANOVA)
+12. [[06-stochastic-processes/01-markov-chains|12 — Stochastic Processes]] — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
    - By hand (SSG 411): [[06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]], [[06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]], [[06-stochastic-processes/01d-absorbing-chains|Absorbing Markov Chains]]
-13. [[06-stochastic-processes/02-continuous-time-stochastic-processes|Continuous-Time Stochastic Processes]] — **[Intermediate]** — the Poisson process: counts in intervals, exponential gaps, gamma waiting times and Poisson moments
-   - [[06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]] — **[Advanced]** — splitting and merging streams, racing clocks, and the ferry waiting-time problem
-14. [[06-stochastic-processes/03-renewal-processes|Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
-15. [[06-stochastic-processes/04-replacement-models|Replacement Models]] — coming soon — when to replace equipment that wears out or fails
+13. [[06-stochastic-processes/02-continuous-time-stochastic-processes|13 — Continuous-Time Stochastic Processes]] — the Poisson process: counts in intervals, exponential gaps, gamma waiting times and Poisson moments
+   - [[06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]] — splitting and merging streams, racing clocks, and the ferry waiting-time problem
+14. [[06-stochastic-processes/03-renewal-processes|14 — Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
+15. [[06-stochastic-processes/04-replacement-models|15 — Replacement Models]] — coming soon — when to replace equipment that wears out or fails
 
 **Practice:** [[geg-413-question-bank|GEG 413 question bank]] — four past papers with worked answers, each linked to its lesson.
 **Practice:** [[06-stochastic-processes/ssg-411-question-bank|SSG 411 question bank]] — four past papers on Markov chains and the Poisson process, with worked answers, each linked to its lesson.
@@ -48,9 +50,8 @@ Strictly sequential. Inference needs distributions, which need probability, whic
 | Inference | — | Y3S2 — central limit theorem, parameter estimation |
 | Stochastic processes | — | Y4S2 — Markov chains, Poisson processes |
 
-## What is verified
+## What the labs show
 
-Every lab was executed and its expected output generated from that run. Several exist to test a claim rather than illustrate one:
 
 - **Anscombe's quartet** — seven statistics agreeing across four datasets to within $0.006$, and text scatter plots showing a line, a parabola, an outlier and a vertical stack.
 - **The $n-1$ correction** — 200,000 samples of size 5: dividing by $n$ lands at exactly $80\%$ of the true variance, which is $\frac{n-1}{n}$.
@@ -68,10 +69,15 @@ Every lab was executed and its expected output generated from that run. Several 
 3. **Simulate to check, derive to claim.** Every simulation here carries $1/\sqrt{N}$ error; it confirms arithmetic, it does not establish results.
 4. **Watch what each tool discards.** That is the thread through all six lessons, and the reason the labs are built the way they are.
 
+## About this subject
+
+- **Level:** beginner to advanced. Lessons 1–2 are for beginners; functions of random variables, inference and Markov chains are the hardest.
+- **Sources:** the SS1–SS3 NERDC outline, the university maths course outline, and the GEG 413 and SSG 411 past papers in the question banks.
+- **Checked:** every lab was run, and its expected output was copied from that run.
+
 ## Related
 
 - [[mathematics/index|mathematics/]] — the parent course and the full topic map
 - [[02-discrete-math/06-combinatorics-and-counting|Combinatorics]] — the counting probability is built on
 - [[04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors|Eigenvalues]] — the steady state of lesson 6, algebraically
 - [[machine-learning/index|machine-learning/]] — where distributions, inference and the CLT are used daily
-- [[COURSE-STANDARD|Course standard]] — the teaching shape these lessons follow

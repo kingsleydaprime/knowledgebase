@@ -1,6 +1,8 @@
 # Build Your Own CPU — PRIME-1
 
-**[Advanced]** — Design an instruction set, build the processor that executes it four different ways, then write the assembler, emulator and compiler that target it. **The only guide here that starts below software.**
+**Build Your Own CPU is a guide where you design an instruction set, build the processor that runs it four different ways, then write the assembler, emulator and compiler that target it.**
+
+It is the only Build Your Own guide that starts below software.
 
 Every other guide in this folder builds something *on top of* a computer. This one builds the computer.
 
@@ -38,7 +40,7 @@ By the end you will have:
 
 **Helpful:** any programming language for the emulator and assembler tracks. Python is used in the examples.
 
-**Honest note on what's missing:** the vault has no HDL course. Track 2 teaches enough Verilog inline to build PRIME-1, but it is not a Verilog tutorial — it is a CPU guide that happens to use Verilog.
+**Verilog:** Track 2 teaches enough Verilog to build PRIME-1 as it goes, but it is not a Verilog course. It is a CPU guide that happens to use Verilog, and there is no separate hardware-description course to lean on yet.
 
 ## The four tracks
 
@@ -198,6 +200,10 @@ Whichever track you take, build in this sequence. **Each milestone runs.**
 **Worth continuing to:** the assembler (it makes writing test programs bearable), then a compiler for a tiny language — that is where the two halves of [[how-computers-work/index|How Computers Work]] finally meet.
 
 **Not worth it here:** pipelining, caches or superscalar execution. They are the subject of [[computer-architecture/index|computer-architecture/]], and bolting them onto a first CPU teaches less than reading about them and building a second one later.
+
+## About this guide
+
+- **Level:** advanced.
 
 ## Related
 

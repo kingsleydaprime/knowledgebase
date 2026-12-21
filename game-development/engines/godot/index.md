@@ -4,11 +4,11 @@
 
 **Godot is a free, open-source game engine you program in GDScript, a language close to Python.**
 
-> **[Beginner → Intermediate]** · MIT-licensed, small enough to understand, and the engine this vault recommends starting in.
+> MIT-licensed, small enough to understand, and the engine to start in if you have no other reason to pick one.
 
-## The lessons
+## Lessons
 
-This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Godot way, in GDScript. All 19 lessons are written (written, not run — every lesson carries a "Not run yet" line and a row in `labs/README.md` until it has been built and pressed F6 in the editor; his call 2026-12-12: write everything first, run everything after): Rooftop Runner (01–12) and Market Maze (13–19), both shipped to itch.io in the lessons. The ideas behind each step are taught once in [[game-development/index|Game Development]].
+This subject builds the same two games as [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]], the Godot way, in GDScript. It has 19 lessons: Rooftop Runner (01–12) and Market Maze (13–19), both shipped to itch.io in the lessons. The ideas behind each step are taught once in [[game-development/index|Game Development]].
 
 ### Rooftop Runner (2D)
 
@@ -93,7 +93,7 @@ func take_damage(amount: int) -> void:
 
 **Start with GDScript.** Use C# where you have a genuine CPU-bound hotspot, or you already know it.
 
-## What it does badly, honestly
+## What it does badly
 
 **3D is behind Unity and Unreal.** Godot 4 improved it enormously, but the tooling, rendering features and third-party asset support are not comparable. **For 2D it's arguably the best option available; for 3D it's a real trade.**
 
@@ -103,9 +103,13 @@ func take_damage(amount: int) -> void:
 
 **Fewer jobs.** Growing, and still far behind Unity → [[game-development/01-what-game-development-actually-is|the industry, honestly]].
 
+## About this subject
+
+- **Level:** beginner to intermediate.
+- **Source:** the Godot documentation.
+- **Not run yet:** none of the lessons has been built and run in the editor yet; each one says so in its About section, and `labs/README.md` lists them.
+
 ## Related
 - [[game-development/engines/index|engines/]] · [[game-development/engines/unity/index|Unity]]
 - [[game-development/31-getting-started|getting started]] — the project ladder
 - [[languages/06-python/index|Python]] — the closest neighbour to GDScript
-
-*Source: [reference] — from the Godot documentation, Aug 2026.*
