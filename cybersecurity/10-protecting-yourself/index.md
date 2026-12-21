@@ -28,18 +28,18 @@ By the end of this section you will be able to:
 
 **And the single most important framing:** your primary email is the master key — password resets for everything else land there. Protect it more carefully than your bank.
 
-## Reading order
+## Lessons
 
 Read **01** first — it tells you which of the rest matter for you. After that **02, 03 and 04 are load-bearing**; the rest can be read in any order.
 
-1. [[cybersecurity/10-protecting-yourself/01-your-actual-threat-model|01 — Your Actual Threat Model]] — **[Beginner]** — who's realistically after you (almost never you specifically), who genuinely is targeted, the six things ranked, and what isn't worth your time.
-2. [[cybersecurity/10-protecting-yourself/02-passwords-and-the-manager|02 — Passwords, and the Manager]] — **[Beginner, load-bearing]** — reuse, not strength, is the whole problem; which manager, the master passphrase, the "one basket" objection, and lying on security questions.
-3. [[cybersecurity/10-protecting-yourself/03-two-factor-and-passkeys|03 — Two-Factor and Passkeys]] — **[Beginner]** — why SMS is weakest, SIM swap, why passkeys are categorically better, and the backup codes everyone skips.
-4. [[cybersecurity/10-protecting-yourself/04-phishing-and-scams|04 — Phishing and Scams]] — **[Beginner, load-bearing]** — the tells (and the two AI killed), BEC, romance and investment fraud, and the two habits that stop nearly all of it.
-5. [[cybersecurity/10-protecting-yourself/05-your-devices-and-networks|05 — Your Devices and Networks]] — **[Beginner]** — updates and encryption, app permissions, home Wi-Fi, and an honest answer about VPNs.
-6. [[cybersecurity/10-protecting-yourself/06-backups-and-your-data|06 — Backups and Your Data]] — **[Beginner]** — 3-2-1, why sync is not backup, and the ten-minute restore test nobody does.
-7. [[cybersecurity/10-protecting-yourself/07-your-privacy-footprint|07 — Your Privacy Footprint]] — **[Beginner]** — why privacy is a security problem, email aliases, and what's worth doing versus what's sold to you.
-8. [[cybersecurity/10-protecting-yourself/08-when-it-goes-wrong|08 — When It Goes Wrong]] — **[Beginner]** — the checklist, in order. Read it before you need it.
+1. [[cybersecurity/10-protecting-yourself/01-your-actual-threat-model|01 — Your Actual Threat Model]] — who's realistically after you (almost never you specifically), who genuinely is targeted, the six things ranked, and what isn't worth your time.
+2. [[cybersecurity/10-protecting-yourself/02-passwords-and-the-manager|02 — Passwords, and the Manager]] — reuse, not strength, is the whole problem; which manager, the master passphrase, the "one basket" objection, and lying on security questions.
+3. [[cybersecurity/10-protecting-yourself/03-two-factor-and-passkeys|03 — Two-Factor and Passkeys]] — why SMS is weakest, SIM swap, why passkeys are categorically better, and the backup codes everyone skips.
+4. [[cybersecurity/10-protecting-yourself/04-phishing-and-scams|04 — Phishing and Scams]] — the tells (and the two AI killed), BEC, romance and investment fraud, and the two habits that stop nearly all of it.
+5. [[cybersecurity/10-protecting-yourself/05-your-devices-and-networks|05 — Your Devices and Networks]] — updates and encryption, app permissions, home Wi-Fi, and an honest answer about VPNs.
+6. [[cybersecurity/10-protecting-yourself/06-backups-and-your-data|06 — Backups and Your Data]] — 3-2-1, why sync is not backup, and the ten-minute restore test nobody does.
+7. [[cybersecurity/10-protecting-yourself/07-your-privacy-footprint|07 — Your Privacy Footprint]] — why privacy is a security problem, email aliases, and what's worth doing versus what's sold to you.
+8. [[cybersecurity/10-protecting-yourself/08-when-it-goes-wrong|08 — When It Goes Wrong]] — the checklist, in order. Read it before you need it.
 
 ## If you only take three things
 
@@ -61,9 +61,9 @@ Most technical people end up as family IT support. Two things that work better t
 ## Related
 
 - [[cybersecurity/index|The cybersecurity course]] — sections 01–09, written for defending organisations.
-- [[using-ai/index|Using AI]] — the vault's other course for non-technical readers.
+- [[using-ai/index|Using AI]] — another course for non-technical readers.
 - [[cybersecurity/06-attacks-and-threats/01-social-engineering|Social engineering]] — the professional treatment of lesson 04.
 
 ## About this section
 
-**How it's built:** eight no-code lessons for the non-technical reader, each brought to the [[COURSE-STANDARD|course standard]] with a plain definition, an everyday picture, numbered terms, a tagged quiz, and a *personal* practice task (set up a manager, turn on 2FA, test a restore) in place of a code lab. Four flows (credential stuffing, SIM swap, sync-is-not-backup, privacy-to-breach) are drawn as `ps-*.svg` diagrams. Written in the shape of [[using-ai/index|using-ai]]: honest about which advice is oversold.
+**How it's built:** eight no-code lessons for the non-technical reader, each with a plain definition, an everyday picture, numbered terms, a tagged quiz, and a *personal* practice task (set up a manager, turn on 2FA, test a restore) in place of a code lab. Like [[using-ai/index|Using AI]], it says plainly which advice is oversold.

@@ -13,12 +13,12 @@ By the end of this section you will be able to:
 - put HTTPS on your VPS with a free, self-renewing certificate, harden it, and check it the way a pentester would;
 - switch on the browser's own protections with security headers and cookie flags, and avoid the CORS mistake that turns them off.
 
-## Reading order
+## Lessons
 
-1. [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|01 — Input Validation and Output Encoding]] — **[Beginner]** — allowlists, parameterised queries, encoding for each context, SSRF, with a lab of attack tests.
-2. [[cybersecurity/04-web-security/02-secure-authentication|02 — Secure Authentication]] — **[Intermediate]** — slow salted hashing, breached-password checks, credential stuffing, MFA and sessions, with a hashcat lab on dummy accounts.
-3. [[cybersecurity/04-web-security/03-https-and-tls|03 — HTTPS and TLS]] — **[Intermediate]** — certificates, Let's Encrypt, old versions, HSTS, and checking TLS on your own VPS.
-4. [[cybersecurity/04-web-security/04-security-headers-and-same-origin-policy/index|04 — Security Headers and the Same-Origin Policy]] — **[Intermediate]** — the same-origin policy, CORS, CSP, cookie flags and CSRF, with a lab that tests every header.
+1. [[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|01 — Input Validation and Output Encoding]] — allowlists, parameterised queries, encoding for each context, SSRF, with a lab of attack tests.
+2. [[cybersecurity/04-web-security/02-secure-authentication|02 — Secure Authentication]] — slow salted hashing, breached-password checks, credential stuffing, MFA and sessions, with a hashcat lab on dummy accounts.
+3. [[cybersecurity/04-web-security/03-https-and-tls|03 — HTTPS and TLS]] — certificates, Let's Encrypt, old versions, HSTS, and checking TLS on your own VPS.
+4. [[cybersecurity/04-web-security/04-security-headers-and-same-origin-policy/index|04 — Security Headers and the Same-Origin Policy]] — the same-origin policy, CORS, CSP, cookie flags and CSRF, with a lab that tests every header.
 
 Lessons 01 and 04 are also the two core lessons of week 7 of [[learning/swe-101/index|SWE 101]].
 
@@ -31,4 +31,4 @@ Lessons 01 and 04 are also the two core lessons of week 7 of [[learning/swe-101/
 
 ## About this section
 
-**How it's built:** each lesson is the code-level defence for attacks the learner already ran from the other side: SQL injection and XSS (01), offline password cracking (02), the plain-HTTP network path (03), and cross-site attacks the browser can block (04). 01 and 04 carry runnable labs checked by `labs/run.py`; 02 and 03 run against the learner's own dummy database and VPS. Rebuilt to the [[COURSE-STANDARD|course standard]]: all four lessons converted. Live runs of the commands are tracked in `cybersecurity/LIVE-RUNS-TODO.md`.
+**How it's built:** each lesson is the code-level defence for attacks the learner already ran from the other side: SQL injection and XSS (01), offline password cracking (02), the plain-HTTP network path (03), and cross-site attacks the browser can block (04). 01 and 04 carry runnable labs checked by `labs/run.py`; 02 and 03 run against the learner's own dummy database and VPS. Not every command has been run yet.

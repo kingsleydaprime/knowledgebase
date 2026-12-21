@@ -8,7 +8,7 @@ kind: reference
 From the [[cybersecurity/index|Cybersecurity course]]. Covers both halves — offensive (how it's attacked) and defensive (how it's detected and stopped) — because interviews for either side probe the other.
 
 ## Files
-1. [[cybersecurity/interview/01-appsec-crypto-and-defence|AppSec, Crypto & Defence]] — OWASP-style vulnerabilities, crypto fundamentals, secure design, incident response
+1. [[cybersecurity/interview/01-appsec-crypto-and-defence|01 — AppSec, Crypto & Defence]] — OWASP-style vulnerabilities, crypto fundamentals, secure design, incident response
 
 ## Note on framing
 

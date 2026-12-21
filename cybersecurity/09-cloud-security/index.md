@@ -13,13 +13,13 @@ By the end of this section you will be able to:
 - trace the metadata-service attack that caused Capital One, and audit for its links;
 - harden and scan a container, and catch a cloud misconfiguration in Terraform before it deploys.
 
-## Reading order
+## Lessons
 
-1. [[cybersecurity/09-cloud-security/01-the-shared-responsibility-model|01 — The Shared Responsibility Model]] — **[Intermediate]** — who secures what, how the line moves with IaaS/PaaS/SaaS, why misconfiguration dominates, and a responsibility audit.
-2. [[cybersecurity/09-cloud-security/02-identity-is-the-perimeter|02 — Identity Is the New Perimeter]] — **[Advanced]** — IAM as the primary control, least privilege, role credentials over static keys, privilege escalation, and a policy-rewrite lab.
-3. [[cybersecurity/09-cloud-security/03-the-cloud-attack-surface|03 — The Cloud Attack Surface]] — **[Advanced]** — the ranked catalogue of misconfigurations and the metadata-via-SSRF path (Capital One), with an open-door audit.
-4. [[cybersecurity/09-cloud-security/04-container-and-kubernetes-security|04 — Container and Kubernetes Security]] — **[Advanced]** — the three added layers (image, runtime, cluster) and their insecure defaults, with a Docker and Trivy hardening lab.
-5. [[cybersecurity/09-cloud-security/05-cloud-native-defence|05 — Cloud-Native Defence]] — **[Advanced]** — shift-left (IaC scanning, policy-as-code), continuous posture (CSPM/CIEM/CNAPP), and detect-and-respond, with a Checkov lab.
+1. [[cybersecurity/09-cloud-security/01-the-shared-responsibility-model|01 — The Shared Responsibility Model]] — who secures what, how the line moves with IaaS/PaaS/SaaS, why misconfiguration dominates, and a responsibility audit.
+2. [[cybersecurity/09-cloud-security/02-identity-is-the-perimeter|02 — Identity Is the New Perimeter]] — IAM as the primary control, least privilege, role credentials over static keys, privilege escalation, and a policy-rewrite lab.
+3. [[cybersecurity/09-cloud-security/03-the-cloud-attack-surface|03 — The Cloud Attack Surface]] — the ranked catalogue of misconfigurations and the metadata-via-SSRF path (Capital One), with an open-door audit.
+4. [[cybersecurity/09-cloud-security/04-container-and-kubernetes-security|04 — Container and Kubernetes Security]] — the three added layers (image, runtime, cluster) and their insecure defaults, with a Docker and Trivy hardening lab.
+5. [[cybersecurity/09-cloud-security/05-cloud-native-defence|05 — Cloud-Native Defence]] — shift-left (IaC scanning, policy-as-code), continuous posture (CSPM/CIEM/CNAPP), and detect-and-respond, with a Checkov lab.
 
 ## If you only take three things
 
@@ -36,4 +36,4 @@ By the end of this section you will be able to:
 
 ## About this section
 
-**How it's built:** five lessons on securing cloud workloads, each with a hands-on element against owned or local targets — a responsibility audit, a least-privilege policy rewrite, an open-door audit with `gitleaks`, a Docker/Trivy hardening lab, and a Checkov shift-left scan. All reproducible without a paid cloud account. Rebuilt to the [[COURSE-STANDARD|course standard]]: all five lessons converted. Live runs are tracked in `cybersecurity/LIVE-RUNS-TODO.md`.
+**How it's built:** five lessons on securing cloud workloads, each with a hands-on element against owned or local targets — a responsibility audit, a least-privilege policy rewrite, an open-door audit with `gitleaks`, a Docker/Trivy hardening lab, and a Checkov shift-left scan. All reproducible without a paid cloud account. Not every command has been run yet.

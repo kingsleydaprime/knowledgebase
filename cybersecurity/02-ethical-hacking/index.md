@@ -33,24 +33,24 @@ Every pentest lesson is one stage of the same loop. You'll run it over and over,
 
 Scope it in writing, learn it from the outside, map what's reachable, prove one weakness really works, turn a small win into a bigger one, then report, fix and detect — and go round again for the next area. Hold this loop in your head and every lesson below has an obvious place.
 
-## Reading order
+## Lessons
 
 Read 01 first — always. After that the lessons follow the loop.
 
-1. [[cybersecurity/02-ethical-hacking/01-rules-of-engagement-and-legal|01 — Rules of Engagement and the Law]] — **[Beginner]** — the one thing that makes this legal instead of a crime. Read it before anything else, not after.
-2. [[cybersecurity/02-ethical-hacking/02-penetration-testing-methodology|02 — Penetration Testing Methodology]] — **[Beginner]** — the engagement loop above, in full: the phases every test moves through.
-3. [[cybersecurity/02-ethical-hacking/03-reconnaissance|03 — Reconnaissance]] — **[Beginner]** — learning your target from the outside, passively and then actively (OSINT).
-4. [[cybersecurity/02-ethical-hacking/04-lab-setup-and-os-choice|04 — Lab Setup and OS Choice]] — **[Beginner]** — Kali versus a plain Linux box, VM versus the VPS, and the Wi-Fi-adapter gotcha.
-5. [[cybersecurity/02-ethical-hacking/05-home-lab-setup|05 — Home Lab Setup]] — **[Beginner]** — the concrete build: your VPS, the app you'll attack, and the snapshot habit, ready to attack tonight.
-6. [[cybersecurity/02-ethical-hacking/06-scanning-and-enumeration|06 — Scanning and Enumeration]] — **[Intermediate]** — mapping exactly what's reachable and running on your target, and what it reveals about itself.
-7. [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|07 — Exploitation Concepts]] — **[Intermediate]** — the major weakness classes and why each one works, proven on your owned target.
-8. [[cybersecurity/02-ethical-hacking/08-common-tools|08 — Common Tools]] — **[Intermediate]** — the standard toolkit (Nmap, Burp Suite, Metasploit) and where to practise legally beyond your own box.
-9. [[cybersecurity/02-ethical-hacking/09-post-exploitation-and-reporting|09 — Post-Exploitation and Reporting]] — **[Intermediate]** — proving real impact, and the findings report that actually gets things fixed. **The deliverable.**
-10. [[cybersecurity/02-ethical-hacking/10-pdf-and-document-security|10 — PDF and Document Security]] — **[Intermediate]** — lock a PDF yourself, then crack it: offline password cracking on a file you own.
-11. [[cybersecurity/02-ethical-hacking/11-wifi-security-testing|11 — Wi-Fi Security Testing]] — **[Advanced]** — cracking WPA2/WPA3, against your own access point and no one else's.
-12. [[cybersecurity/02-ethical-hacking/12-practice-exercises|12 — Practice Exercises]] — **[Intermediate]** — goal-only drills against your lab. This is the one that tests whether the rest became a skill.
-13. [[cybersecurity/02-ethical-hacking/13-practice-exercises-solutions|13 — Practice Exercise Solutions]] — **[Intermediate]** — worked solutions. Attempt each drill first, then check here.
-14. [[cybersecurity/02-ethical-hacking/14-career-path-and-best-practices|14 — Career Path and Best Practices]] — **[Intermediate]** — the climb to senior, certifications, and what actually separates senior from junior.
+1. [[cybersecurity/02-ethical-hacking/01-rules-of-engagement-and-legal|01 — Rules of Engagement and the Law]] — the one thing that makes this legal instead of a crime. Read it before anything else, not after.
+2. [[cybersecurity/02-ethical-hacking/02-penetration-testing-methodology|02 — Penetration Testing Methodology]] — the engagement loop above, in full: the phases every test moves through.
+3. [[cybersecurity/02-ethical-hacking/03-reconnaissance|03 — Reconnaissance]] — learning your target from the outside, passively and then actively (OSINT).
+4. [[cybersecurity/02-ethical-hacking/04-lab-setup-and-os-choice|04 — Lab Setup and OS Choice]] — Kali versus a plain Linux box, VM versus the VPS, and the Wi-Fi-adapter gotcha.
+5. [[cybersecurity/02-ethical-hacking/05-home-lab-setup|05 — Home Lab Setup]] — the concrete build: your VPS, the app you'll attack, and the snapshot habit, ready to attack tonight.
+6. [[cybersecurity/02-ethical-hacking/06-scanning-and-enumeration|06 — Scanning and Enumeration]] — mapping exactly what's reachable and running on your target, and what it reveals about itself.
+7. [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|07 — Exploitation Concepts]] — the major weakness classes and why each one works, proven on your owned target.
+8. [[cybersecurity/02-ethical-hacking/08-common-tools|08 — Common Tools]] — the standard toolkit (Nmap, Burp Suite, Metasploit) and where to practise legally beyond your own box.
+9. [[cybersecurity/02-ethical-hacking/09-post-exploitation-and-reporting|09 — Post-Exploitation and Reporting]] — proving real impact, and the findings report that actually gets things fixed. **The deliverable.**
+10. [[cybersecurity/02-ethical-hacking/10-pdf-and-document-security|10 — PDF and Document Security]] — lock a PDF yourself, then crack it: offline password cracking on a file you own.
+11. [[cybersecurity/02-ethical-hacking/11-wifi-security-testing|11 — Wi-Fi Security Testing]] — cracking WPA2/WPA3, against your own access point and no one else's.
+12. [[cybersecurity/02-ethical-hacking/12-practice-exercises|12 — Practice Exercises]] — goal-only drills against your lab. This is the one that tests whether the rest became a skill.
+13. [[cybersecurity/02-ethical-hacking/13-practice-exercises-solutions|13 — Practice Exercise Solutions]] — worked solutions. Attempt each drill first, then check here.
+14. [[cybersecurity/02-ethical-hacking/14-career-path-and-best-practices|14 — Career Path and Best Practices]] — the climb to senior, certifications, and what actually separates senior from junior.
 
 ## Related
 
@@ -60,4 +60,4 @@ Read 01 first — always. After that the lessons follow the loop.
 
 ## About this section
 
-**How it's built:** one engagement against targets the learner owns (a VPS, a cloned production app, a locked PDF, a seeded database), run through the seven-stage loop above. Lessons 01–02 set the rules and the shape; 03–08 run recon through exploitation; 09 is the report; 10–11 are owned-target offline and wireless labs; 12–14 are practice and career. Rebuilt to the [[COURSE-STANDARD|course standard]]: all lessons 01–14 converted — the full engagement loop (01–09) plus the owned-target labs (10 PDF, 11 Wi-Fi), the drill bank (12–13) and the career path (14). Live runs of the commands are tracked in `cybersecurity/LIVE-RUNS-TODO.md`.
+**How it's built:** one engagement against targets the learner owns (a VPS, a cloned production app, a locked PDF, a seeded database), run through the seven-stage loop above. Lessons 01–02 set the rules and the shape; 03–08 run recon through exploitation; 09 is the report; 10–11 are owned-target offline and wireless labs; 12–14 are practice and career. Not every command has been run yet.

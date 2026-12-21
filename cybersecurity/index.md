@@ -27,12 +27,12 @@ By the end you will be able to:
 
 ### Fundamentals (start here)
 
-0. [[cybersecurity/00-introduction|Introduction to Cybersecurity]]: what cybersecurity is for and the route through this subject, before lesson 01.
-1. [[cybersecurity/01-fundamentals/01-what-is-cybersecurity|What Is Cybersecurity]]: defenders and attackers, the main areas of the field, and why nothing is ever "fully secure".
-2. [[cybersecurity/01-fundamentals/02-cia-triad|The CIA Triad]]: the three things security protects: keeping data secret, keeping it correct, and keeping it available.
-3. [[cybersecurity/01-fundamentals/03-attacker-and-hacker-types|Attacker and Hacker Types]]: who attacks and why, from beginners using ready-made tools to government-backed groups and insiders.
-4. [[cybersecurity/01-fundamentals/04-security-principles|Security Principles]]: lasting design rules, such as giving every person and program only the access it needs.
-5. [[cybersecurity/01-fundamentals/05-threat-modeling|Threat Modelling]]: a simple method for listing what could go wrong in a system and deciding what to fix first.
+0. [[cybersecurity/00-introduction|00 — Introduction to Cybersecurity]]: what cybersecurity is for and the route through this subject, before lesson 01.
+1. [[cybersecurity/01-fundamentals/01-what-is-cybersecurity|01 — What Is Cybersecurity]]: defenders and attackers, the main areas of the field, and why nothing is ever "fully secure".
+2. [[cybersecurity/01-fundamentals/02-cia-triad|02 — The CIA Triad]]: the three things security protects: keeping data secret, keeping it correct, and keeping it available.
+3. [[cybersecurity/01-fundamentals/03-attacker-and-hacker-types|03 — Attacker and Hacker Types]]: who attacks and why, from beginners using ready-made tools to government-backed groups and insiders.
+4. [[cybersecurity/01-fundamentals/04-security-principles|04 — Security Principles]]: lasting design rules, such as giving every person and program only the access it needs.
+5. [[cybersecurity/01-fundamentals/05-threat-modeling|05 — Threat Modelling]]: a simple method for listing what could go wrong in a system and deciding what to fix first.
 
 ### Protecting yourself
 
@@ -82,8 +82,8 @@ By the end you will be able to:
 - [[backend/index|Backend]]: where most security checks in an app live.
 - [[devops/index|DevOps]]: the infrastructure behind cloud security.
 
----
+## About this subject
 
-## About this course
-
-- **How it grew:** sections 01–05 are the original course. Sections 06–09 were added by checking the vault against the [roadmap.sh cybersecurity roadmap](https://roadmap.sh/cyber-security); security operations (the defenders' daily work) was the biggest gap. Sections 10–14 were added later. That's why the section numbers don't follow the reading order above.
+- **Level:** beginner to advanced. Section 10, Protecting Yourself, needs no technical background.
+- **Sources:** sections 06–09 follow the [roadmap.sh cybersecurity roadmap](https://roadmap.sh/cyber-security).
+- **Reading order:** the section numbers don't follow the order above. Read in the order of Where to start.

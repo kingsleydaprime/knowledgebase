@@ -14,13 +14,13 @@ By the end of this section you will be able to:
 - review a design against the core security principles;
 - threat-model a system: draw its data flows and trust boundaries, list threats with STRIDE, and decide what to do about each.
 
-## Reading order
+## Lessons
 
-1. [[cybersecurity/01-fundamentals/01-what-is-cybersecurity|01 — What Is Cybersecurity]] — **[Beginner]** — the four words, the two sides, the map of the field, and ranking risks.
-2. [[cybersecurity/01-fundamentals/02-cia-triad|02 — The CIA Triad]] — **[Beginner]** — confidentiality, integrity and availability, how they trade off, and classifying incidents.
-3. [[cybersecurity/01-fundamentals/03-attacker-and-hacker-types|03 — Attacker and Hacker Types]] — **[Beginner]** — the hats, attackers by motive and resources, and defending against your realistic ones.
-4. [[cybersecurity/01-fundamentals/04-security-principles|04 — Security Design Principles]] — **[Beginner→Intermediate]** — defence in depth, least privilege, fail securely, zero trust and the rest, as review questions.
-5. [[cybersecurity/01-fundamentals/05-threat-modeling|05 — Threat Modelling]] — **[Intermediate]** — the four questions, trust boundaries, STRIDE, and ranking what to fix.
+1. [[cybersecurity/01-fundamentals/01-what-is-cybersecurity|01 — What Is Cybersecurity]] — the four words, the two sides, the map of the field, and ranking risks.
+2. [[cybersecurity/01-fundamentals/02-cia-triad|02 — The CIA Triad]] — confidentiality, integrity and availability, how they trade off, and classifying incidents.
+3. [[cybersecurity/01-fundamentals/03-attacker-and-hacker-types|03 — Attacker and Hacker Types]] — the hats, attackers by motive and resources, and defending against your realistic ones.
+4. [[cybersecurity/01-fundamentals/04-security-principles|04 — Security Design Principles]] — defence in depth, least privilege, fail securely, zero trust and the rest, as review questions.
+5. [[cybersecurity/01-fundamentals/05-threat-modeling|05 — Threat Modelling]] — the four questions, trust boundaries, STRIDE, and ranking what to fix.
 
 ## How the five fit together
 
@@ -35,4 +35,4 @@ Lessons 01 to 03 give you the words: what's at risk, what kind of harm, and from
 
 ## About this section
 
-**How it's built:** five short lessons with no lab, all worked on one running example, Mama Put (the same app the backend framework subjects build). Each lesson's practice task builds toward a threat model of the learner's own app in lesson 05. Rebuilt to the [[COURSE-STANDARD|course standard]]: all five lessons converted.
+**How it's built:** five short lessons with no lab, all worked on one running example, Mama Put (the same app the backend framework subjects build). Each lesson's practice task builds toward a threat model of the learner's own app in lesson 05.

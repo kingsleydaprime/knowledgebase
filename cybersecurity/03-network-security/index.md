@@ -24,12 +24,12 @@ Each lesson adds one layer to the same VPS:
 
 No single layer is enough on its own. That's the point: each catches what the others miss.
 
-## Reading order
+## Lessons
 
-1. [[cybersecurity/03-network-security/01-firewalls|01 — Firewalls]] — **[Beginner]** — default deny, stateful filtering, a UFW lockdown of your VPS proven with nmap, and the Docker gotcha.
-2. [[cybersecurity/03-network-security/02-network-segmentation|02 — Network Segmentation]] — **[Intermediate]** — flat networks, the common zones, Zero Trust, and a Docker lab where the database has no route in or out.
-3. [[cybersecurity/03-network-security/03-vpns-and-encryption-in-transit|03 — VPNs and Encryption in Transit]] — **[Intermediate]** — who can read your traffic, VPN versus TLS, and SSH moved behind your own WireGuard tunnel.
-4. [[cybersecurity/03-network-security/04-intrusion-detection-and-prevention|04 — Intrusion Detection and Prevention]] — **[Advanced]** — IDS versus IPS, signatures and anomalies, and Suricata rules that catch your own attacks.
+1. [[cybersecurity/03-network-security/01-firewalls|01 — Firewalls]] — default deny, stateful filtering, a UFW lockdown of your VPS proven with nmap, and the Docker gotcha.
+2. [[cybersecurity/03-network-security/02-network-segmentation|02 — Network Segmentation]] — flat networks, the common zones, Zero Trust, and a Docker lab where the database has no route in or out.
+3. [[cybersecurity/03-network-security/03-vpns-and-encryption-in-transit|03 — VPNs and Encryption in Transit]] — who can read your traffic, VPN versus TLS, and SSH moved behind your own WireGuard tunnel.
+4. [[cybersecurity/03-network-security/04-intrusion-detection-and-prevention|04 — Intrusion Detection and Prevention]] — IDS versus IPS, signatures and anomalies, and Suricata rules that catch your own attacks.
 
 ## Related
 
@@ -40,4 +40,4 @@ No single layer is enough on its own. That's the point: each catches what the ot
 
 ## About this section
 
-**How it's built:** the defender's side of the lab VPS from the ethical-hacking section, one layer per lesson, each lesson ending with a proof (a rescan, a wall test, a public scan, a caught attack) and a detection. Lessons 02 and 04 run on the laptop alone; 01 and 03 need the VPS. Rebuilt to the [[COURSE-STANDARD|course standard]]: all four lessons converted. Live runs of the commands are tracked in `cybersecurity/LIVE-RUNS-TODO.md`.
+**How it's built:** the defender's side of the lab VPS from the ethical-hacking section, one layer per lesson, each lesson ending with a proof (a rescan, a wall test, a public scan, a caught attack) and a detection. Lessons 02 and 04 run on the laptop alone; 01 and 03 need the VPS. Not every command has been run yet.
