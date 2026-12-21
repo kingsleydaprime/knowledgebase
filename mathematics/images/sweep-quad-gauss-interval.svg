@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>The integral of 1/x from 1 to 3, true value ln 3 = 1.0986. Two-point Gauss samples at x = 2 ∓ 0.577, that is 1.423 and 2.577, with weight 1 each: 0.7029 + 0.3880 = 1.0909, off by 0.0077. The trapezoid with its two points at the ends 1 and 3 gives 1.3333, off by 0.235</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="250.0" x2="540.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="250.0" x2="60.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100.0" y1="250.0" x2="100.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="100.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="200.0" y1="250.0" x2="200.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="200.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<line x1="300.0" y1="250.0" x2="300.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="300.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="400.0" y1="250.0" x2="400.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="400.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2.5</text>
+<line x1="500.0" y1="250.0" x2="500.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="500.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="55.0" y1="250.0" x2="60.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="55.0" y1="163.6" x2="60.0" y2="163.6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="167.6" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="55.0" y1="77.3" x2="60.0" y2="77.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="81.3" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="300.0" y="286.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x</text>
+<path d="M 100.0 77.3 L 500.0 192.4" stroke="#f59e0b" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<path d="M 80.0 58.1 L 84.4 62.7 L 88.8 67.0 L 93.2 71.2 L 97.6 75.2 L 102.0 79.0 L 106.4 82.6 L 110.8 86.1 L 115.2 89.5 L 119.6 92.7 L 124.0 95.8 L 128.4 98.8 L 132.8 101.6 L 137.2 104.4 L 141.6 107.0 L 146.0 109.6 L 150.4 112.0 L 154.8 114.4 L 159.2 116.7 L 163.6 118.9 L 168.0 121.1 L 172.4 123.2 L 176.8 125.2 L 181.2 127.1 L 185.6 129.0 L 190.0 130.9 L 194.4 132.7 L 198.8 134.4 L 203.2 136.1 L 207.6 137.7 L 212.0 139.3 L 216.4 140.8 L 220.8 142.3 L 225.2 143.8 L 229.6 145.2 L 234.0 146.6 L 238.4 147.9 L 242.8 149.2 L 247.2 150.5 L 251.6 151.7 L 256.0 153.0 L 260.4 154.1 L 264.8 155.3 L 269.2 156.4 L 273.6 157.5 L 278.0 158.6 L 282.4 159.7 L 286.8 160.7 L 291.2 161.7 L 295.6 162.7 L 300.0 163.6 L 304.4 164.6 L 308.8 165.5 L 313.2 166.4 L 317.6 167.3 L 322.0 168.1 L 326.4 169.0 L 330.8 169.8 L 335.2 170.6 L 339.6 171.4 L 344.0 172.2 L 348.4 173.0 L 352.8 173.7 L 357.2 174.4 L 361.6 175.2 L 366.0 175.9 L 370.4 176.6 L 374.8 177.2 L 379.2 177.9 L 383.6 178.6 L 388.0 179.2 L 392.4 179.8 L 396.8 180.5 L 401.2 181.1 L 405.6 181.7 L 410.0 182.3 L 414.4 182.8 L 418.8 183.4 L 423.2 184.0 L 427.6 184.5 L 432.0 185.1 L 436.4 185.6 L 440.8 186.1 L 445.2 186.6 L 449.6 187.1 L 454.0 187.6 L 458.4 188.1 L 462.8 188.6 L 467.2 189.1 L 471.6 189.6 L 476.0 190.0 L 480.4 190.5 L 484.8 190.9 L 489.2 191.4 L 493.6 191.8 L 498.0 192.2 L 502.4 192.7 L 506.8 193.1 L 511.2 193.5 L 515.6 193.9 L 520.0 194.3" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="184.5" y1="250.0" x2="184.5" y2="128.6" stroke="#059669" stroke-width="2"/>
+<circle cx="184.5" cy="128.6" r="6" fill="#059669" stroke="none"/>
+<text x="192.5" y="152.6" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x = 1.423: 0.7029</text>
+<line x1="415.5" y1="250.0" x2="415.5" y2="183.0" stroke="#059669" stroke-width="2"/>
+<circle cx="415.5" cy="183.0" r="6" fill="#059669" stroke="none"/>
+<text x="423.5" y="207.0" font-size="12" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x = 2.577: 0.3880</text>
+<circle cx="100.0" cy="77.3" r="5" fill="#f59e0b" stroke="none"/>
+<circle cx="500.0" cy="192.4" r="5" fill="#f59e0b" stroke="none"/>
+<text x="530.0" y="60.0" font-size="12" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Gauss: 1.0909 (−0.0077)</text>
+<text x="530.0" y="80.0" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">trapezoid: 1.3333 (+0.235)</text>
+<text x="300.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Two evaluations each; Gauss chooses where</text>
+</svg>

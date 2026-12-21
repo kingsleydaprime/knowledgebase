@@ -49,16 +49,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/13-heuristics-and-metaheuristics#6. Measuring a heuristic honestly|6. Measuring a heuristic honestly]]
    - [[operations-research/13-heuristics-and-metaheuristics#Worked example — nearest neighbour, 2-opt and brute force|Worked example — nearest neighbour, 2-opt and brute force]]
 6. **[[operations-research/10-direct-search-and-the-complex-method|Non-linear programming: direct search]]**
-7. **[[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|Non-linear programming: gradient methods]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#The problem|The problem]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Gradient descent|Gradient descent]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Line search and trust regions|Line search and trust regions]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Newton and quasi-Newton|Newton and quasi-Newton]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Stochastic methods|Stochastic methods]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Constrained optimisation|Constrained optimisation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Convexity|Convexity]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Global optimisation|Global optimisation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation#Practical notes|Practical notes]]
+7. **[[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1|Non-linear programming: gradient methods]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#What numerical optimisation is|What numerical optimisation is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Worked example 1: finding and classifying stationary points|Worked example 1: finding and classifying stationary points]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Gradient descent|Gradient descent]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Worked example 2: two gradient steps in a narrow valley|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Line search and trust regions|Line search and trust regions]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Worked example 4: backtracking by hand|Worked example 4: backtracking by hand]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Newton and quasi-Newton|Newton and quasi-Newton]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1#Worked example 5: one Newton step for a minimum|Worked example 5: one Newton step for a minimum]]
 8. **[[mathematics/06-calculus/04-calculus-3/09-principal-minors-and-the-hessian|Principal minors and the Hessian method]]**
 9. **[[mathematics/06-calculus/04-calculus-3/10-lagrange-multipliers-and-the-kkt-conditions|The Lagrange and Karush-Kuhn-Tucker methods]]**
 10. **[[mathematics/06-calculus/04-calculus-3/11-quadratic-and-geometric-programming|Quadratic and geometric programming]]**

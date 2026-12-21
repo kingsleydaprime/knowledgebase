@@ -2361,6 +2361,903 @@ def practice_rosenbrock():
     s.save('sweep-practice-rosenbrock.svg', OUT)
 
 
+# ---------------- 09 Interpolation and approximation (conversion, 2026-12-21) ----------------
+
+def interp_linear_temp():
+    """Interpolation 1, worked example 1: 24 °C at 1 pm, 30 °C at 3 pm, so 2:30 pm reads 28.5 °C."""
+    x0, y0, x1, y1, x = 1, 24, 3, 30, 2.5
+    slope = (y1 - y0) / (x1 - x0)
+    y = y0 + slope * (x - x0)
+    assert slope == 3 and y == 28.5
+    s = Svg(560, 300, 'Linear interpolation of temperature. 24 °C at 1 pm and 30 °C at 3 pm are joined by a '
+                      'straight line that rises 3 °C an hour. At 2:30 pm, 1.5 hours after 1 pm, the line reads '
+                      '24 + 3 × 1.5 = 28.5 °C')
+    pl = Plot(s, 70, 250, 440, 190, (0.5, 3.5), (22, 32))
+    pl.axes([1, 2, 3], [22, 24, 26, 28, 30, 32], 'time (pm)', '°C')
+    pl.curve(lambda t: y0 + slope * (t - x0), BLUE, x0, x1)
+    pl.dot(x0, y0, INK, 6)
+    pl.dot(x1, y1, INK, 6)
+    pl.dot(x, y, RED, 6)
+    s.line(pl.X(x), pl.y0, pl.X(x), pl.Y(y), RED, 1.2, '4 4')
+    s.line(pl.x0, pl.Y(y), pl.X(x), pl.Y(y), RED, 1.2, '4 4')
+    s.text(pl.X(x0) + 8, pl.Y(y0) + 18, '1 pm: 24 °C', 12, INK, 'start')
+    s.text(pl.X(x1) - 8, pl.Y(y1) - 10, '3 pm: 30 °C', 12, INK, 'end')
+    s.text(pl.X(x) - 10, pl.Y(y) - 10, '2:30 pm: 28.5 °C', 12, RED, 'end', 'bold')
+    s.text(280, 30, 'Read the in-between value off the straight line', 13, INK, 'middle', 'bold')
+    s.save('sweep-interp-linear-temp.svg', OUT)
+
+
+def interp_runge_three():
+    """Interpolation 1, worked example 3: 1/(1 + 25x²) through x = −1, 0, 1 misses badly at x = 0.5."""
+    f = lambda x: 1 / (1 + 25 * x * x)  # noqa: E731
+    c = 1 - f(1)                       # p(x) = 1 − c x²
+    p = lambda x: 1 - c * x * x        # noqa: E731
+    assert close(f(1), 1 / 26, 1e-15) and close(c, 0.9615, 1e-4)
+    assert [round(p(x), 12) for x in (-1, 0, 1)] == [round(f(x), 12) for x in (-1, 0, 1)]
+    assert close(p(0.5), 0.7596, 1e-4) and close(f(0.5), 0.1379, 1e-4) and close(p(0.5) - f(0.5), 0.6217, 1e-4)
+    s = Svg(560, 310, 'The function 1/(1 + 25x²), a narrow bump, and the parabola p(x) = 1 − 0.9615x² through its '
+                      'values at x = −1, 0 and 1. Both pass through the three points, but at x = 0.5 the function is '
+                      '0.138 and the parabola is 0.760, an error of 0.62')
+    pl = Plot(s, 60, 260, 450, 200, (-1.1, 1.1), (0, 1.1))
+    pl.axes([-1, -0.5, 0, 0.5, 1], [0, 0.5, 1], 'x')
+    pl.curve(f, BLUE, -1.1, 1.1)
+    pl.curve(p, ORANGE, -1.05, 1.05)
+    for x in (-1, 0, 1):
+        pl.dot(x, f(x), INK, 6)
+    pl.dot(0.5, f(0.5), BLUE, 5)
+    pl.dot(0.5, p(0.5), ORANGE, 5)
+    s.line(pl.X(0.5), pl.Y(f(0.5)), pl.X(0.5), pl.Y(p(0.5)), RED, 2)
+    s.text(pl.X(0.5) + 8, pl.Y((p(0.5) + f(0.5)) / 2), 'error 0.62', 12, RED, 'start', 'bold')
+    s.text(pl.X(0.5) + 8, pl.Y(p(0.5)) - 6, 'p(0.5) = 0.760', 12, ORANGE, 'start', 'bold')
+    s.text(pl.X(0.5) + 8, pl.Y(f(0.5)) + 14, 'f(0.5) = 0.138', 12, BLUE, 'start', 'bold')
+    s.text(280, 30, 'Right at the three points, wrong in between', 13, INK, 'middle', 'bold')
+    s.save('sweep-interp-runge-three.svg', OUT)
+
+
+def interp_cheb_nodes():
+    """Interpolation 1, worked example 4: five Chebyshev points are equal steps round a half circle."""
+    n = 4
+    cheb = [math.cos(k * math.pi / n) for k in range(n + 1)]
+    equal = [1 - 2 * k / n for k in range(n + 1)]
+    assert [round(v, 4) for v in cheb] == [1, 0.7071, 0, -0.7071, -1]
+    assert equal == [1, 0.5, 0, -0.5, -1]
+    gaps = [round(cheb[k] - cheb[k + 1], 4) for k in range(n)]
+    assert gaps == [0.2929, 0.7071, 0.7071, 0.2929]
+    s = Svg(600, 350, 'Five Chebyshev points on [−1, 1]. Put five points at equal angles 0°, 45°, 90°, 135° and '
+                      '180° round a half circle and drop each straight down: they land at 1, 0.7071, 0, −0.7071 '
+                      'and −1. The gaps are 0.29 at the ends and 0.71 in the middle. Equally spaced points, '
+                      'below, sit at 1, 0.5, 0, −0.5 and −1, every gap 0.5')
+    cx, cy, r = 300, 230, 190
+    s.path(f'M {cx + r} {cy} A {r} {r} 0 0 0 {cx - r} {cy}', GREY, 1.5)
+    s.line(cx - r - 20, cy, cx + r + 20, cy, INK, 1.5)
+    for k, v in enumerate(cheb):
+        a = k * math.pi / n
+        px, py = cx + r * math.cos(a), cy - r * math.sin(a)
+        s.line(cx, cy, px, py, GREY, 1, '3 3')
+        s.line(px, py, px, cy, BLUE, 1.5, '4 4')
+        s.circle(px, py, 4, GREY)
+        s.circle(px, cy, 6, BLUE)
+        s.text(px, cy + 20, f'{v:.4g}' if abs(v) > 1e-12 else '0', 11, BLUE)
+        s.text(cx + (r + 18) * math.cos(a), cy - (r + 12) * math.sin(a) - (14 if k in (0, n) else -4),
+               f'{45 * k}°', 11, GREY)
+    s.text(cx, cy + 38, 'Chebyshev: crowded at the ends', 12, BLUE, 'middle', 'bold')
+    y2 = 315
+    s.line(cx - r - 20, y2, cx + r + 20, y2, INK, 1.5)
+    for v in equal:
+        s.circle(cx + r * v, y2, 6, ORANGE)
+        s.text(cx + r * v, y2 + 20, f'{v:g}', 11, ORANGE)
+    s.text(cx + r + 24, y2 + 4, 'equal', 12, ORANGE, 'start', 'bold')
+    s.save('sweep-interp-cheb-nodes.svg', OUT)
+
+
+def natural_spline(xs, ys):
+    """Second derivatives M of the natural cubic spline (small dense solve, fine for a picture)."""
+    n = len(xs) - 1
+    h = [xs[i + 1] - xs[i] for i in range(n)]
+    A = [[0.0] * (n + 1) for _ in range(n + 1)]
+    b = [0.0] * (n + 1)
+    A[0][0] = A[n][n] = 1
+    for i in range(1, n):
+        A[i][i - 1], A[i][i], A[i][i + 1] = h[i - 1], 2 * (h[i - 1] + h[i]), h[i]
+        b[i] = 6 * ((ys[i + 1] - ys[i]) / h[i] - (ys[i] - ys[i - 1]) / h[i - 1])
+    for i in range(n + 1):                      # Gaussian elimination, no pivoting (diagonally dominant)
+        for k in range(i + 1, n + 1):
+            m = A[k][i] / A[i][i]
+            for j in range(i, n + 1):
+                A[k][j] -= m * A[i][j]
+            b[k] -= m * b[i]
+    M = [0.0] * (n + 1)
+    for i in range(n, -1, -1):
+        M[i] = (b[i] - sum(A[i][j] * M[j] for j in range(i + 1, n + 1))) / A[i][i]
+    return M
+
+
+def spline_eval(xs, ys, M, x):
+    for i in range(len(xs) - 1):
+        if xs[i] <= x <= xs[i + 1]:
+            h = xs[i + 1] - xs[i]
+            a, bb = xs[i + 1] - x, x - xs[i]
+            return (M[i] * a ** 3 + M[i + 1] * bb ** 3) / (6 * h) + (ys[i] - M[i] * h * h / 6) * a / h \
+                + (ys[i + 1] - M[i + 1] * h * h / 6) * bb / h
+    raise ValueError(x)
+
+
+def interp_spline():
+    """Interpolation 2, worked example 1: natural spline through (0, 0), (1, 1), (2, 0); S(0.5) = 0.6875."""
+    xs, ys = [0, 1, 2], [0, 1, 0]
+    M = natural_spline(xs, ys)
+    assert [round(m, 12) for m in M] == [0, -3, 0]
+    S = lambda x: spline_eval(xs, ys, M, x)  # noqa: E731
+    q = lambda x: 2 * x - x * x              # noqa: E731
+    assert close(S(0.5), 0.6875, 1e-12) and close(S(1.5), 0.6875, 1e-12) and q(0.5) == 0.75
+    s = Svg(560, 300, 'A natural cubic spline and a parabola through (0, 0), (1, 1) and (2, 0). The spline is made '
+                      'of two cubics joined at x = 1, with second derivative −3 there and 0 at both ends. At '
+                      'x = 0.5 the spline gives 0.6875 and the parabola 2x − x² gives 0.75')
+    pl = Plot(s, 60, 250, 450, 190, (-0.1, 2.1), (0, 1.15))
+    pl.axes([0, 0.5, 1, 1.5, 2], [0, 0.5, 1], 'x')
+    pl.curve(q, ORANGE, 0, 2)
+    pl.curve(lambda x: S(min(2, max(0, x))), BLUE, 0, 2)
+    for x, y in zip(xs, ys):
+        pl.dot(x, y, INK, 6)
+    pl.dot(0.5, S(0.5), BLUE, 5)
+    pl.dot(0.5, q(0.5), ORANGE, 5)
+    s.text(pl.X(0.5) - 8, pl.Y(q(0.5)) - 8, 'parabola 0.75', 12, ORANGE, 'end', 'bold')
+    s.text(pl.X(0.5) + 8, pl.Y(S(0.5)) + 16, 'spline 0.6875', 12, BLUE, 'start', 'bold')
+    s.text(pl.X(1), pl.Y(1) - 12, 'join: M₁ = −3', 12, INK)
+    s.text(280, 30, 'Natural cubic spline (blue) and the parabola (orange)', 13, INK, 'middle', 'bold')
+    s.save('sweep-interp-spline.svg', OUT)
+
+
+def ls_line(xs, ys):
+    n = len(xs)
+    sx, sy = sum(xs), sum(ys)
+    sxx, sxy = sum(x * x for x in xs), sum(x * y for x, y in zip(xs, ys))
+    m = Fr(n * sxy - sx * sy, n * sxx - sx * sx)
+    c = (Fr(sy) - m * sx) / n
+    return m, c
+
+
+def interp_ls_hand():
+    """Interpolation 2, worked examples 2 and 3: a line by hand, then one bad reading drags it."""
+    xs = [0, 1, 2, 3]
+    good = [1, 3, 4, 6]
+    bad = [1, 3, 4, 12]
+    m1, c1 = ls_line(xs, good)
+    m2, c2 = ls_line(xs, bad)
+    assert (m1, c1) == (Fr(8, 5), Fr(11, 10)) and (m2, c2) == (Fr(17, 5), Fr(-1, 10))
+    r1 = [y - (c1 + m1 * x) for x, y in zip(xs, good)]
+    r2 = [y - (c2 + m2 * x) for x, y in zip(xs, bad)]
+    assert r1 == [Fr(-1, 10), Fr(3, 10), Fr(-3, 10), Fr(1, 10)] and sum(r * r for r in r1) == Fr(1, 5)
+    assert r2 == [Fr(11, 10), Fr(-3, 10), Fr(-27, 10), Fr(19, 10)] and sum(r * r for r in r2) == Fr(61, 5)
+    s = Svg(680, 300, 'Least squares by hand. Left: the readings (0, 1), (1, 3), (2, 4), (3, 6) and the line '
+                      'y = 1.1 + 1.6x; residuals −0.1, 0.3, −0.3, 0.1, squares adding to 0.2. Right: the last '
+                      'reading misread as 12. The line tilts to y = −0.1 + 3.4x and the squares add to 12.2')
+    for k, (ys, m, c, rs, title, x0) in enumerate(((good, m1, c1, r1, 'y = 1.1 + 1.6x, total 0.2', 50),
+                                                  (bad, m2, c2, r2, 'y = −0.1 + 3.4x, total 12.2', 380))):
+        pl = Plot(s, x0, 250, 260, 190, (-0.3, 3.3), (-1, 13))
+        pl.axes([0, 1, 2, 3], [0, 4, 8, 12], 'x')
+        pl.curve(lambda x, m=m, c=c: float(c + m * x), BLUE, -0.2, 3.2)
+        for x, y, r in zip(xs, ys, rs):
+            yl = float(c + m * x)
+            s.line(pl.X(x), pl.Y(y), pl.X(x), pl.Y(yl), RED, 2)
+            pl.dot(x, y, INK, 5)
+        s.text(x0 + 130, 40, title, 12, BLUE if k == 0 else RED, 'middle', 'bold')
+    s.text(pl.X(3) - 8, pl.Y(12) + 4, 'misread', 11, RED, 'end')
+    s.save('sweep-interp-ls-hand.svg', OUT)
+
+
+def interp_extrapolate():
+    """Interpolation 2, worked example 5: a line and a parabola agree inside the data, not at x = 5."""
+    xs, ys = [0, 1, 2], [1, 3, 4]
+    q = lambda x: 1 + Fr(5, 2) * x - Fr(1, 2) * x * x  # noqa: E731
+    assert [q(x) for x in xs] == ys
+    m, c = ls_line(xs, ys)
+    assert (m, c) == (Fr(3, 2), Fr(7, 6))
+    assert q(5) == 1 and c + 5 * m == Fr(26, 3)
+    s = Svg(600, 310, 'Extrapolation. A parabola through (0, 1), (1, 3), (2, 4) and the least-squares line '
+                      'y = 7/6 + 1.5x both follow the data between x = 0 and 2. Carried on to x = 5 the parabola '
+                      'says 1 and the line says 8.67')
+    pl = Plot(s, 60, 260, 480, 200, (-0.2, 5.4), (-1, 10))
+    pl.axes([0, 1, 2, 3, 4, 5], [0, 2, 4, 6, 8, 10], 'x')
+    s.rect(pl.X(2), pl.Y(10), pl.X(5.4) - pl.X(2), pl.Y(-1) - pl.Y(10), GREY, opacity=0.08)
+    s.text(pl.X(3.7), pl.Y(9.6), 'no data here', 12, GREY)
+    pl.curve(lambda x: float(q(x)), ORANGE, -0.1, 5.3)
+    pl.curve(lambda x: float(c + m * x), BLUE, -0.1, 5.3)
+    for x, y in zip(xs, ys):
+        pl.dot(x, y, INK, 6)
+    pl.dot(5, 1, ORANGE, 5)
+    pl.dot(5, float(c + 5 * m), BLUE, 5)
+    s.text(pl.X(5) - 8, pl.Y(1) + 18, 'parabola: 1', 12, ORANGE, 'end', 'bold')
+    s.text(pl.X(5) - 8, pl.Y(26 / 3) - 8, 'line: 8.67', 12, BLUE, 'end', 'bold')
+    s.text(300, 30, 'Same data, two answers at x = 5', 13, INK, 'middle', 'bold')
+    s.save('sweep-interp-extrapolate.svg', OUT)
+
+
+def interp_ridge():
+    """Interpolation 2, worked example 4: ridge pulls the slope of y = βx towards 0 as λ grows."""
+    xs, ys = [1, 2, 3], [2, 4, 7]
+    sxy, sxx = sum(x * y for x, y in zip(xs, ys)), sum(x * x for x in xs)
+    assert (sxy, sxx) == (31, 14)
+    betas = {lam: Fr(sxy, sxx + lam) for lam in (0, 1, 10)}
+    assert [round(float(b), 4) for b in betas.values()] == [2.2143, 2.0667, 1.2917]
+    s = Svg(640, 300, 'Ridge regression on y = βx with the readings (1, 2), (2, 4), (3, 7). With λ = 0 the slope '
+                      'is 31/14 = 2.214, with λ = 1 it is 31/15 = 2.067, and with λ = 10 it is 31/24 = 1.292: the '
+                      'bigger λ, the more the slope is pulled towards 0')
+    pl = Plot(s, 60, 250, 440, 190, (0, 3.4), (0, 8))
+    pl.axes([0, 1, 2, 3], [0, 2, 4, 6, 8], 'x')
+    for (lam, b), col in zip(betas.items(), (BLUE, ORANGE, RED)):
+        pl.curve(lambda x, b=b: float(b) * x, col, 0, 3.3)
+        s.text(pl.X(3.3) + 4, pl.Y(float(b) * 3.3) + 4, f'λ = {lam}: β = {float(b):.3f}', 11, col, 'start', 'bold')
+    for x, y in zip(xs, ys):
+        pl.dot(x, y, INK, 6)
+    s.text(280, 30, 'A bigger λ pulls the slope towards 0', 13, INK, 'middle', 'bold')
+    s.save('sweep-interp-ridge.svg', OUT)
+
+
+# ---------------- 11/01 Riemann sums (conversion, 2026-12-21) ----------------
+
+def strip(s, pl, x0, x1, y0, y1, col):
+    d = (f'M {pl.X(x0):.1f} {pl.Y(0):.1f} L {pl.X(x0):.1f} {pl.Y(y0):.1f} '
+         f'L {pl.X(x1):.1f} {pl.Y(y1):.1f} L {pl.X(x1):.1f} {pl.Y(0):.1f} Z')
+    s.add(f'<path d="{d}" fill="{col}" fill-opacity="0.22" stroke="{col}" stroke-width="1"/>')
+
+
+def rule_sum(f, a, b, n, rule):
+    h = Fr(b - a, n)
+    if rule == 'left':
+        return h * sum(f(a + i * h) for i in range(n))
+    if rule == 'mid':
+        return h * sum(f(a + (i + Fr(1, 2)) * h) for i in range(n))
+    return h * (Fr(f(a)) / 2 + sum(f(a + i * h) for i in range(1, n)) + Fr(f(b)) / 2)
+
+
+def riemann_mid_trap():
+    """Riemann sums, worked example 3: x² on [0, 2] with two strips; midpoint 2.5, trapezoid 3, true 8/3."""
+    f = lambda x: x * x  # noqa: E731
+    mid, trap = rule_sum(f, 0, 2, 2, 'mid'), rule_sum(f, 0, 2, 2, 'trap')
+    exact = Fr(8, 3)
+    assert (mid, trap) == (Fr(5, 2), 3)
+    assert mid - exact == Fr(-1, 6) and trap - exact == Fr(1, 3)
+    s = Svg(640, 300, 'Midpoint and trapezoid on x² from 0 to 2 with two strips of width 1. Midpoint rectangles take '
+                      'the height at x = 0.5 and 1.5, 0.25 and 2.25, total 2.5, under the true 8/3 = 2.667 by 0.167. '
+                      'Trapezoids join the ends, total 3, over by 0.333: twice the midpoint error, and the other way')
+    for k, (ttl, col, val) in enumerate((('midpoint: 2.5 (−0.167)', BLUE, mid), ('trapezoid: 3 (+0.333)', ORANGE, trap))):
+        pl = Plot(s, 50 + k * 310, 250, 260, 190, (-0.1, 2.1), (0, 4.3))
+        pl.axes([0, 0.5, 1, 1.5, 2], [0, 1, 2, 3, 4], 'x')
+        for i in range(2):
+            if k == 0:
+                y = f(i + 0.5)
+                strip(s, pl, i, i + 1, y, y, col)
+                pl.dot(i + 0.5, y, col, 4)
+            else:
+                strip(s, pl, i, i + 1, f(i), f(i + 1), col)
+        pl.curve(f, INK, 0, 2, 100, 2)
+        s.text(pl.x0 + 130, 40, ttl, 13, col, 'middle', 'bold')
+    s.text(320, 292, 'true area 8/3 = 2.667', 12, GREY)
+    s.save('sweep-riemann-mid-trap.svg', OUT)
+
+
+def riemann_halving():
+    """Riemann sums, worked example 4: halving h halves the left error and quarters the trapezoid error."""
+    f = lambda x: x * x  # noqa: E731
+    exact = Fr(8, 3)
+    errs = {n: (rule_sum(f, 0, 2, n, 'left') - exact, rule_sum(f, 0, 2, n, 'trap') - exact) for n in (2, 4, 8)}
+    assert errs[2] == (Fr(-5, 3), Fr(1, 3)) and errs[4] == (Fr(-11, 12), Fr(1, 12))
+    assert errs[8] == (Fr(-23, 48), Fr(1, 48))
+    assert [round(float(errs[n][0] / errs[2 * n][0]), 2) for n in (2, 4)] == [1.82, 1.91]
+    assert [errs[n][1] / errs[2 * n][1] for n in (2, 4)] == [4, 4]
+    s = Svg(600, 310, 'Size of the error on the integral of x² from 0 to 2 as the number of strips doubles. Left rule: '
+                      '1.667, 0.917, 0.479 at n = 2, 4, 8, about halving each time. Trapezoid: 0.333, 0.083, 0.021, '
+                      'exactly a quarter each time')
+    pl = Plot(s, 70, 250, 470, 190, (0, 3), (0, 1.8))
+    pl.axes([], [0, 0.5, 1, 1.5], '', 'error size')
+    for j, n in enumerate((2, 4, 8)):
+        for k, col in enumerate((BLUE, ORANGE)):
+            v = abs(float(errs[n][k]))
+            x = j + 0.2 + k * 0.32
+            s.rect(pl.X(x), pl.Y(v), pl.X(x + 0.28) - pl.X(x), pl.Y(0) - pl.Y(v), col, opacity=0.8)
+            s.text(pl.X(x + 0.14), pl.Y(v) - 6, f'{v:.3f}', 11, col)
+        s.text(pl.X(j + 0.5), pl.y0 + 18, f'n = {n}', 12, INK)
+    s.text(540, 60, 'left: about ÷2', 12, BLUE, 'end', 'bold')
+    s.text(540, 80, 'trapezoid: exactly ÷4', 12, ORANGE, 'end', 'bold')
+    s.text(300, 30, 'Halve the step, and watch each error', 13, INK, 'middle', 'bold')
+    s.save('sweep-riemann-halving.svg', OUT)
+
+
+def riemann_bump():
+    """Riemann sums, worked example 5: midpoint rule with 4 strips on e^(−x²) from 0 to 1."""
+    f = lambda x: math.exp(-x * x)  # noqa: E731
+    mids = [0.125, 0.375, 0.625, 0.875]
+    hs = [f(m) for m in mids]
+    assert [round(v, 5) for v in hs] == [0.98450, 0.86882, 0.67663, 0.46504]
+    est = 0.25 * sum(hs)
+    true = math.sqrt(math.pi) / 2 * math.erf(1)
+    assert close(est, 0.74875, 1e-5) and close(true, 0.746824, 1e-6) and close(est - true, 0.00192, 1e-5)
+    s = Svg(560, 300, 'The midpoint rule with four strips on e^(−x²) from 0 to 1, a function with no formula for its '
+                      'area. Heights at x = 0.125, 0.375, 0.625, 0.875 are 0.9845, 0.8688, 0.6766, 0.4650; times the '
+                      'width 0.25 they add to 0.74875. The true value is 0.746824, so the error is 0.0019')
+    pl = Plot(s, 60, 250, 440, 190, (-0.05, 1.05), (0, 1.1))
+    pl.axes([0, 0.25, 0.5, 0.75, 1], [0, 0.5, 1], 'x')
+    for m, v in zip(mids, hs):
+        strip(s, pl, m - 0.125, m + 0.125, v, v, BLUE)
+        pl.dot(m, v, BLUE, 4)
+        s.text(pl.X(m), pl.Y(v) - 8, f'{v:.4f}', 11, BLUE)
+    pl.curve(f, INK, 0, 1, 100, 2)
+    s.text(280, 30, 'Four midpoint strips: 0.74875 (true 0.746824)', 13, INK, 'middle', 'bold')
+    s.save('sweep-riemann-bump.svg', OUT)
+
+
+# ---------------- 11/02 Quadrature rules (conversion, 2026-12-21) ----------------
+
+def simpson(f, a, b, n):
+    h = (b - a) / n
+    return h / 3 * (f(a) + f(b) + sum((4 if i % 2 else 2) * f(a + i * h) for i in range(1, n)))
+
+
+def trapezoid(f, a, b, n):
+    h = (b - a) / n
+    return h * ((f(a) + f(b)) / 2 + sum(f(a + i * h) for i in range(1, n)))
+
+
+def quad_simpson():
+    """Quadrature 1, worked examples 1-2: Simpson against the trapezoid on sin x from 0 to π."""
+    f, pi = math.sin, math.pi
+    s2, s4, s8 = (simpson(f, 0, pi, n) for n in (2, 4, 8))
+    t4 = trapezoid(f, 0, pi, 4)
+    assert close(s2, 2.0944, 1e-4) and close(s4, 2.00456, 1e-5) and close(s8, 2.000269, 1e-6)
+    assert close(t4, 1.8961, 1e-4)
+    assert round((s2 - 2) / (s4 - 2), 1) == 20.7 and round((s4 - 2) / (s8 - 2), 1) == 16.9
+    s = Svg(640, 300, 'sin x from 0 to π, true area 2, with the same five points x = 0, π/4, π/2, 3π/4, π. Left: '
+                      'the trapezoid joins them with straight lines, total 1.8961, under by 0.104. Right: Simpson '
+                      'fits a parabola through each group of three, total 2.0046, over by only 0.0046')
+    h = pi / 4
+    xs = [i * h for i in range(5)]
+    for k, (ttl, col) in enumerate((('trapezoid: 1.8961 (−0.104)', ORANGE), ('Simpson: 2.0046 (+0.0046)', GREEN))):
+        pl = Plot(s, 40 + k * 310, 250, 270, 190, (-0.1, pi + 0.1), (0, 1.15))
+        pl.axes([], [0, 0.5, 1], 'x')
+        xticks(pl, [0, pi / 2, pi], ['0', 'π/2', 'π'])
+        if k == 0:
+            for i in range(4):
+                strip(s, pl, xs[i], xs[i + 1], f(xs[i]), f(xs[i + 1]), col)
+        else:
+            for j in (0, 2):
+                x0, x1, x2 = xs[j], xs[j + 1], xs[j + 2]
+                q = lambda x, x0=x0, x1=x1, x2=x2: (f(x0) * (x - x1) * (x - x2) / ((x0 - x1) * (x0 - x2))
+                                                    + f(x1) * (x - x0) * (x - x2) / ((x1 - x0) * (x1 - x2))
+                                                    + f(x2) * (x - x0) * (x - x1) / ((x2 - x0) * (x2 - x1)))
+                pts = [x0 + (x2 - x0) * i / 40 for i in range(41)]
+                d = (f'M {pl.X(x0):.1f} {pl.Y(0):.1f} ' + ' '.join(f'L {pl.X(x):.1f} {pl.Y(q(x)):.1f}' for x in pts)
+                     + f' L {pl.X(x2):.1f} {pl.Y(0):.1f} Z')
+                s.add(f'<path d="{d}" fill="{col}" fill-opacity="0.22" stroke="{col}" stroke-width="1"/>')
+        pl.curve(f, INK, 0, pi, 100, 2)
+        for x in xs:
+            pl.dot(x, f(x), col, 4)
+        s.text(pl.x0 + 135, 40, ttl, 13, col, 'middle', 'bold')
+    s.text(320, 292, 'true area 2; both use the same five values of sin x', 12, GREY)
+    s.save('sweep-quad-simpson.svg', OUT)
+
+
+def quad_gauss_interval():
+    """Quadrature 1, worked example 4: two-point Gauss on 1/x from 1 to 3, after moving to [−1, 1]."""
+    f = lambda x: 1 / x  # noqa: E731
+    g = 1 / math.sqrt(3)
+    xa, xb = 2 - g, 2 + g
+    gauss = f(xa) + f(xb)
+    trap = (3 - 1) / 2 * (f(1) + f(3))
+    assert close(xa, 1.42265, 1e-5) and close(xb, 2.57735, 1e-5)
+    assert close(f(xa), 0.70291, 1e-5) and close(f(xb), 0.38800, 1e-5)
+    assert close(gauss, 1.09091, 1e-5) and close(gauss - math.log(3), -0.00770, 1e-5)
+    assert close(trap, 1.33333, 1e-5) and close(trap - math.log(3), 0.23472, 1e-5)
+    s = Svg(600, 300, 'The integral of 1/x from 1 to 3, true value ln 3 = 1.0986. Two-point Gauss samples at '
+                      'x = 2 ∓ 0.577, that is 1.423 and 2.577, with weight 1 each: 0.7029 + 0.3880 = 1.0909, off '
+                      'by 0.0077. The trapezoid with its two points at the ends 1 and 3 gives 1.3333, off by 0.235')
+    pl = Plot(s, 60, 250, 480, 190, (0.8, 3.2), (0, 1.1))
+    pl.axes([1, 1.5, 2, 2.5, 3], [0, 0.5, 1], 'x')
+    s.path(f'M {pl.X(1):.1f} {pl.Y(1):.1f} L {pl.X(3):.1f} {pl.Y(1 / 3):.1f}', ORANGE, 2, dash='6 4')
+    pl.curve(f, INK, 0.9, 3.1, 100, 2)
+    for x in (xa, xb):
+        s.line(pl.X(x), pl.Y(0), pl.X(x), pl.Y(f(x)), GREEN, 2)
+        pl.dot(x, f(x), GREEN, 6)
+        s.text(pl.X(x) + 8, pl.Y(f(x)) + 24, f'x = {x:.3f}: {f(x):.4f}', 12, GREEN, 'start', 'bold')
+    pl.dot(1, 1, ORANGE, 5)
+    pl.dot(3, 1 / 3, ORANGE, 5)
+    s.text(530, 60, 'Gauss: 1.0909 (−0.0077)', 12, GREEN, 'end', 'bold')
+    s.text(530, 80, 'trapezoid: 1.3333 (+0.235)', 12, ORANGE, 'end', 'bold')
+    s.text(300, 30, 'Two evaluations each; Gauss chooses where', 13, INK, 'middle', 'bold')
+    s.save('sweep-quad-gauss-interval.svg', OUT)
+
+
+def adaptive_simpson(f, a, b, tol, depth, out):
+    m = (a + b) / 2
+    coarse = (b - a) / 6 * (f(a) + 4 * f(m) + f(b))
+    fine = (m - a) / 6 * (f(a) + 4 * f((a + m) / 2) + f(m)) + (b - m) / 6 * (f(m) + 4 * f((m + b) / 2) + f(b))
+    if abs(fine - coarse) < tol or depth == 0:
+        out.append((a, b))
+        return fine
+    return adaptive_simpson(f, a, m, tol / 2, depth - 1, out) + adaptive_simpson(f, m, b, tol / 2, depth - 1, out)
+
+
+def quad_adaptive():
+    """Quadrature 2, worked example 1: one level of adaptive Simpson on √x, then the full run."""
+    f = math.sqrt
+    coarse = 1 / 6 * (0 + 4 * f(0.5) + 1)
+    left = 0.5 / 6 * (0 + 4 * f(0.25) + f(0.5))
+    right = 0.5 / 6 * (f(0.5) + 4 * f(0.75) + 1)
+    assert close(coarse, 0.63807, 1e-5) and close(left, 0.22559, 1e-5) and close(right, 0.43093, 1e-5)
+    assert close(left + right, 0.65652, 1e-5) and close(left + right - coarse, 0.01845, 1e-5)
+    ivs = []
+    val = adaptive_simpson(f, 0, 1, 1e-4, 30, ivs)
+    ivs.sort()
+    assert close(val, 2 / 3, 1e-5) and len(ivs) == 17
+    assert ivs[0] == (0, 2 ** -16) and ivs[-1] == (0.5, 1) and ivs[-2] == (0.25, 0.5)
+    s = Svg(600, 300, f'Adaptive Simpson on the square root of x from 0 to 1 with tolerance 0.0001. It splits the '
+                      f'range into {len(ivs)} pieces: the piece next to 0, where the curve is steepest, is 1/65,536 '
+                      f'wide, while the right half 0.5 to 1 stays one piece. The answer is within 0.0001 of 2/3')
+    pl = Plot(s, 60, 250, 480, 190, (-0.02, 1.02), (0, 1.1))
+    pl.axes([0, 0.25, 0.5, 0.75, 1], [0, 0.5, 1], 'x')
+    for a, b in ivs:
+        s.line(pl.X(a), pl.Y(0), pl.X(a), pl.Y(f(a)), BLUE, 1)
+        s.circle(pl.X(a), pl.y0 + 28, 3, BLUE)
+    s.line(pl.X(1), pl.Y(0), pl.X(1), pl.Y(1), BLUE, 1)
+    pl.curve(f, INK, 0, 1, 200, 2)
+    s.text(pl.X(0.5), pl.y0 + 46, f'{len(ivs)} pieces: crowded near 0, one piece from 0.5 to 1', 12, BLUE)
+    s.text(300, 30, 'Adaptive Simpson spends its effort where √x is steep', 13, INK, 'middle', 'bold')
+    s.save('sweep-quad-adaptive.svg', OUT)
+    return ivs
+
+
+def quad_substitution():
+    """Quadrature 2, worked example 2: x = t² turns 1/√x on [0, 1] into the constant 2."""
+    f = lambda x: 1 / math.sqrt(x)  # noqa: E731
+    g = lambda t: 2.0               # noqa: E731
+    for t in (0.1, 0.5, 0.9):
+        assert close(f(t * t) * 2 * t, g(t), 1e-12)
+    assert trapezoid(g, 0, 1, 1) == 2
+    s = Svg(640, 300, 'Removing a singularity by substitution. Left: 1/√x on 0 to 1 shoots up to infinity at x = 0, '
+                      'though its area is 2. Right: put x = t², so dx = 2t dt, and the integrand becomes 2t/t = 2, a '
+                      'flat line whose area, 2, any rule gets exactly')
+    pl = Plot(s, 50, 250, 250, 190, (0, 1.05), (0, 6))
+    pl.axes([0, 0.5, 1], [0, 2, 4, 6], 'x')
+    pl.curve(f, RED, 1 / 36, 1, 200, 2.5)
+    s.text(pl.x0 + 125, 40, '1/√x: infinite at x = 0', 13, RED, 'middle', 'bold')
+    arrow(s, 315, 150, 350, 150, GREY, 1.5)
+    s.text(332, 140, 'x = t²', 12, GREY)
+    pr = Plot(s, 370, 250, 250, 190, (0, 1.05), (0, 6))
+    pr.axes([0, 0.5, 1], [0, 2, 4, 6], 't')
+    strip(s, pr, 0, 1, 2, 2, GREEN)
+    pr.curve(g, GREEN, 0, 1, 2, 2.5)
+    s.text(pr.x0 + 125, 40, '2t · 1/t = 2: area 2', 13, GREEN, 'middle', 'bold')
+    s.save('sweep-quad-substitution.svg', OUT)
+
+
+def quad_mc_hand():
+    """Quadrature 2, worked example 3: Monte Carlo on x² from 0 to 1 with four given points."""
+    pts = [0.1, 0.4, 0.7, 0.9]
+    vals = [x * x for x in pts]
+    est = sum(vals) / 4
+    assert close(sum(vals), 1.47, 1e-12) and close(est, 0.3675, 1e-12) and close(est - 1 / 3, 0.0342, 1e-4)
+    s = Svg(560, 300, 'Monte Carlo by hand on x² from 0 to 1, true area 1/3. Four points x = 0.1, 0.4, 0.7, 0.9 give '
+                      'heights 0.01, 0.16, 0.49, 0.81. Their average, 0.3675, times the width 1 is the estimate, off '
+                      'by 0.034. The dashed line is that average height; the true average height is 1/3')
+    pl = Plot(s, 60, 250, 440, 190, (-0.02, 1.02), (0, 1.05))
+    pl.axes([0, 0.25, 0.5, 0.75, 1], [0, 0.5, 1], 'x')
+    pl.curve(lambda x: x * x, INK, 0, 1, 100, 2)
+    for x, v in zip(pts, vals):
+        s.line(pl.X(x), pl.Y(0), pl.X(x), pl.Y(v), BLUE, 2)
+        pl.dot(x, v, BLUE, 5)
+        s.text(pl.X(x), pl.Y(v) - 8, f'{v:.2f}', 11, BLUE)
+    s.line(pl.X(0), pl.Y(est), pl.X(1), pl.Y(est), ORANGE, 1.5, '6 4')
+    s.line(pl.X(0), pl.Y(1 / 3), pl.X(1), pl.Y(1 / 3), GREEN, 1.5, '2 3')
+    s.text(pl.X(0.02), pl.Y(est) - 6, 'average 0.3675', 12, ORANGE, 'start', 'bold')
+    s.text(pl.X(0.02), pl.Y(1 / 3) + 14, 'true 0.3333', 12, GREEN, 'start', 'bold')
+    s.text(280, 30, 'Average height × width = area', 13, INK, 'middle', 'bold')
+    s.save('sweep-quad-mc-hand.svg', OUT)
+
+
+def quad_diff_hand():
+    """Quadrature 2, worked examples 4-5 (numbers only; the picture is sweep-quad-central-diff)."""
+    c = (math.sin(1.1) - math.sin(0.9)) / 0.2
+    fw = (math.sin(1.1) - math.sin(1)) / 0.1
+    assert close(c, 0.539402, 1e-6) and close(c - math.cos(1), -0.000900, 1e-6)
+    assert close(fw, 0.497364, 1e-6) and close(fw - math.cos(1), -0.042938, 1e-6)
+    eta = 0.001
+    assert close(2 * eta / (2 * 0.01), 0.1, 1e-15) and close(2 * eta / (2 * 0.1), 0.01, 1e-15)
+
+
+# ---------------- 12 ODEs (conversion, 2026-12-21) ----------------
+
+def ode_euler_decay():
+    """ODEs 1, worked examples 2-3: Euler on y' = −2y to t = 0.3 with h = 0.1 and h = 0.05."""
+    y1 = [1.0]
+    for _ in range(3):
+        y1.append(y1[-1] * (1 - 2 * 0.1))
+    y2 = [1.0]
+    for _ in range(6):
+        y2.append(y2[-1] * (1 - 2 * 0.05))
+    true = math.exp(-0.6)
+    assert [round(v, 4) for v in y1] == [1, 0.8, 0.64, 0.512]
+    assert close(y2[-1], 0.531441, 1e-6) and close(true, 0.548812, 1e-6)
+    e1, e2 = y1[-1] - true, y2[-1] - true
+    assert close(e1, -0.036812, 1e-6) and close(e2, -0.017371, 1e-6) and round(e1 / e2, 2) == 2.12
+    s = Svg(580, 310, 'Euler on y′ = −2y from y = 1. With h = 0.1 the values go 1, 0.8, 0.64, 0.512 and end 0.037 '
+                      'under the true e^(−0.6) = 0.5488 at t = 0.3. With h = 0.05, six steps, it ends at 0.5314, '
+                      '0.017 under: halving the step about halves the error')
+    pl = Plot(s, 70, 260, 440, 200, (-0.01, 0.32), (0.45, 1.02))
+    pl.axes([0, 0.1, 0.2, 0.3], [0.5, 0.6, 0.7, 0.8, 0.9, 1], 't')
+    pl.curve(lambda t: math.exp(-2 * t), INK, 0, 0.3, 100, 2)
+    for ys, h, col in ((y1, 0.1, ORANGE), (y2, 0.05, BLUE)):
+        poly(pl, [(i * h, v) for i, v in enumerate(ys)], col, 2)
+        for i, v in enumerate(ys):
+            pl.dot(i * h, v, col, 4)
+    s.text(pl.X(0.3) + 6, pl.Y(y1[-1]) + 4, 'h = 0.1: 0.512', 12, ORANGE, 'start', 'bold')
+    s.text(pl.X(0.3) + 6, pl.Y(y2[-1]) + 4, 'h = 0.05: 0.5314', 12, BLUE, 'start', 'bold')
+    s.text(pl.X(0.3) + 6, pl.Y(true) - 4, 'true: 0.5488', 12, INK, 'start', 'bold')
+    s.text(290, 30, 'Euler cuts the corner; halving h halves the miss', 13, INK, 'middle', 'bold')
+    s.save('sweep-ode-euler-decay.svg', OUT)
+
+
+def ode_step_control():
+    """ODEs 1, worked example 5: h_new = h (tol/err)^(1/2) for a first/second-order pair."""
+    h, tol = 0.1, 0.001
+    hn = lambda err: h * (tol / err) ** 0.5  # noqa: E731
+    assert close(hn(0.004), 0.05, 1e-12) and close(hn(0.001), 0.1, 1e-12) and close(hn(0.00025), 0.2, 1e-12)
+    s = Svg(560, 300, 'The step-size rule h_new = h × (tol/err)^(1/2) with h = 0.1 and tol = 0.001. An error of '
+                      '0.004, four times too big, gives h_new = 0.05: the step is rejected and halved. An error equal '
+                      'to tol keeps h = 0.1. An error of 0.00025, four times smaller, lets the step grow to 0.2')
+    pl = Plot(s, 70, 250, 430, 190, (-4, -2.4), (0, 0.24))
+    pl.axes([], [0, 0.05, 0.1, 0.15, 0.2], 'error estimate (log scale)', 'new h')
+    xticks(pl, [math.log10(v) for v in (0.0001, 0.00025, 0.001, 0.004)], ['0.0001', '0.00025', '0.001', '0.004'])
+    pl.curve(lambda u: hn(10 ** u), BLUE, -4, -2.4, 100)
+    s.rect(pl.X(-3), pl.Y(0.24), pl.X(-2.4) - pl.X(-3), pl.Y(0) - pl.Y(0.24), RED, opacity=0.07)
+    s.text(pl.X(-2.7), pl.Y(0.22), 'err > tol: reject', 12, RED)
+    for e, lab in ((0.004, 'h = 0.05'), (0.001, 'h = 0.1'), (0.00025, 'h = 0.2')):
+        pl.dot(math.log10(e), hn(e), INK, 5)
+        s.text(pl.X(math.log10(e)) + 8, pl.Y(hn(e)) - 8, lab, 12, INK, 'start', 'bold')
+    s.text(280, 30, 'Too much error shrinks the step; spare accuracy grows it', 13, INK, 'middle', 'bold')
+    s.save('sweep-ode-step-control.svg', OUT)
+
+
+def ode_stability():
+    """ODEs 2, worked examples 1-2: y' = −1000y with h = 0.0025, forward and backward Euler."""
+    lam, h = -1000, 0.0025
+    fw, bw = [1.0], [1.0]
+    for _ in range(4):
+        fw.append(fw[-1] * (1 + h * lam))
+        bw.append(bw[-1] / (1 - h * lam))
+    assert fw == [1, -1.5, 2.25, -3.375, 5.0625]
+    assert [round(v, 4) for v in bw] == [1, 0.2857, 0.0816, 0.0233, 0.0067]
+    assert 2 / abs(lam) == 0.002
+    s = Svg(620, 300, 'y′ = −1000y from y = 1 with step h = 0.0025, above the explicit limit 2/1000 = 0.002. '
+                      'Forward Euler multiplies by 1 − 2.5 = −1.5 each step: 1, −1.5, 2.25, −3.375, 5.06, swinging '
+                      'and growing. Backward Euler divides by 3.5: 1, 0.286, 0.082, 0.023, 0.007, decaying like the '
+                      'true solution')
+    for k, (ys, col, ttl) in enumerate(((fw, RED, 'forward Euler: × (−1.5)'), (bw, GREEN, 'backward Euler: ÷ 3.5'))):
+        pl = Plot(s, 50 + k * 300, 250, 250, 190, (-0.3, 4.3), (-4, 5.5))
+        pl.axes([0, 1, 2, 3, 4], [-4, 0, 4], 'step n')
+        s.line(pl.X(-0.3), pl.Y(0), pl.X(4.3), pl.Y(0), GREY, 1)
+        for i, v in enumerate(ys):
+            s.line(pl.X(i), pl.Y(0), pl.X(i), pl.Y(v), col, 3)
+            pl.dot(i, v, col, 4)
+            s.text(pl.X(i), pl.Y(v) + (-8 if v >= 0 else 16), f'{v:.3g}', 10, col)
+        s.text(pl.x0 + 125, 40, ttl, 13, col, 'middle', 'bold')
+    s.save('sweep-ode-stability.svg', OUT)
+
+
+def ode_energy():
+    """ODEs 2, worked example 4: energy of x'' = −x over 500 steps of h = 0.1: Euler, RK4, Verlet."""
+    h, n = 0.1, 500
+    E = lambda x, v: (x * x + v * v) / 2  # noqa: E731
+    # one hand step each
+    vh = 0 + h / 2 * -1
+    x1 = 1 + h * vh
+    v1 = vh + h / 2 * -x1
+    assert close(vh, -0.05, 1e-15) and close(x1, 0.995, 1e-15) and close(v1, -0.09975, 1e-15)
+    assert close(E(x1, v1), 0.4999875, 1e-7) and close(E(1, -0.1), 0.505, 1e-15)
+    eu, rk, ve = [(1.0, 0.0)], [(1.0, 0.0)], [(1.0, 0.0)]
+    for _ in range(n):
+        x, v = eu[-1]
+        eu.append((x + h * v, v - h * x))
+        x, v = rk[-1]
+        k1x, k1v = v, -x
+        k2x, k2v = v + h / 2 * k1v, -(x + h / 2 * k1x)
+        k3x, k3v = v + h / 2 * k2v, -(x + h / 2 * k2x)
+        k4x, k4v = v + h * k3v, -(x + h * k3x)
+        rk.append((x + h / 6 * (k1x + 2 * k2x + 2 * k3x + k4x), v + h / 6 * (k1v + 2 * k2v + 2 * k3v + k4v)))
+        x, v = ve[-1]
+        vh = v - h / 2 * x
+        xn = x + h * vh
+        ve.append((xn, vh - h / 2 * xn))
+    Eu, Er, Ev = ([E(*p) for p in ps] for ps in (eu, rk, ve))
+    assert close(Eu[-1], 0.5 * 1.01 ** n, 1e-6 * Eu[-1]) and round(Eu[-1], 1) == 72.4
+    assert 0.49998 < Er[-1] < 0.5 and close(Er[-1], 0.4999965, 1e-6)
+    assert max(abs(e - 0.5) for e in Ev) < 0.0013
+    s = Svg(680, 310, 'Energy of the oscillator x″ = −x, true value 0.5, over 500 steps of h = 0.1 (t = 0 to 50). '
+                      'Left: forward Euler gains 1% a step and reaches 72.4. Right, zoomed in: RK4 loses '
+                      'a tiny amount each step, ending at 0.4999965, and velocity Verlet wobbles within 0.0013 of 0.5 '
+                      'and never drifts')
+    pl = Plot(s, 60, 250, 230, 190, (0, n), (0, 80))
+    pl.axes([0, 250, 500], [0, 20, 40, 60, 80], 'step', 'energy')
+    poly(pl, [(i, e) for i, e in enumerate(Eu)], RED, 2.5)
+    pl.dot(n, Eu[-1], RED, 5)
+    s.text(pl.X(n) - 6, pl.Y(Eu[-1]) - 10, '72.4', 12, RED, 'end', 'bold')
+    s.text(pl.x0 + 115, 40, 'forward Euler: +1% a step', 13, RED, 'middle', 'bold')
+    pr = Plot(s, 400, 250, 250, 190, (0, n), (0.4985, 0.5015))
+    pr.axes([0, 250, 500], [], 'step')
+    yticks(pr, [0.4985, 0.5, 0.5015], ['0.4985', '0.5000', '0.5015'])
+    poly(pr, [(i, e) for i, e in enumerate(Ev)], GREEN, 1)
+    poly(pr, [(i, e) for i, e in enumerate(Er)], BLUE, 2.5)
+    s.text(pr.x0 + 125, 40, 'RK4 and Verlet, zoomed in', 13, INK, 'middle', 'bold')
+    s.text(pr.x0 + 125, 60, 'RK4: 0.4999965 at step 500', 12, BLUE, 'middle', 'bold')
+    s.text(pr.x0 + 125, 296, 'Verlet: wobbles within 0.0013, never drifts', 12, GREEN, 'middle', 'bold')
+    s.save('sweep-ode-energy.svg', OUT)
+
+
+# ---------------- 13 PDEs (conversion, 2026-12-21) ----------------
+
+def profile(s, pl, xs, us, col, w=2.5, dash=None):
+    poly(pl, list(zip(xs, us)), col, w, dash)
+    for x, u in zip(xs, us):
+        pl.dot(x, u, col, 4)
+
+
+def pde_heat_step():
+    """PDEs 1, worked example 3: one explicit heat step, r = 0.25, on 0, 0.5, 1, 0.5, 0."""
+    r, old = 0.25, [0, 0.5, 1, 0.5, 0]
+    new = [0] + [old[i] + r * (old[i + 1] - 2 * old[i] + old[i - 1]) for i in range(1, 4)] + [0]
+    assert new == [0, 0.5, 0.75, 0.5, 0]
+    assert sum(new) - sum(old) == -0.25
+    s = Svg(560, 300, 'One explicit step of the heat equation with r = 0.25 on a rod with five points, ends held at 0. '
+                      'Old temperatures 0, 0.5, 1, 0.5, 0; new ones 0, 0.5, 0.75, 0.5, 0. The peak drops from 1 to '
+                      '0.75 and the points beside it stay at 0.5')
+    pl = Plot(s, 60, 250, 440, 190, (-0.05, 1.05), (0, 1.1))
+    pl.axes([0, 0.25, 0.5, 0.75, 1], [0, 0.5, 1], 'x')
+    xs = [0, 0.25, 0.5, 0.75, 1]
+    profile(s, pl, xs, old, GREY, 2, '6 4')
+    profile(s, pl, xs, new, RED)
+    s.text(pl.X(0.5) + 8, pl.Y(1) - 2, 'before: 1', 12, GREY, 'start', 'bold')
+    s.text(pl.X(0.5) + 8, pl.Y(0.75) + 16, 'after: 0.75', 12, RED, 'start', 'bold')
+    s.text(280, 30, 'One heat step: the peak sinks, the heat spreads', 13, INK, 'middle', 'bold')
+    s.save('sweep-pde-heat-step.svg', OUT)
+
+
+def pde_implicit():
+    """PDEs 1, worked example 5: r = 1, explicit vs backward Euler, one step from 0, 0.5, 1, 0.5, 0."""
+    r, old = 1, [0, 0.5, 1, 0.5, 0]
+    exp = [0] + [old[i] + r * (old[i + 1] - 2 * old[i] + old[i - 1]) for i in range(1, 4)] + [0]
+    assert exp == [0, 0.5, 0, 0.5, 0]
+    # backward Euler: (1 + 2r) u_i − r u_(i−1) − r u_(i+1) = old_i, ends 0
+    u1 = Fr(5, 14)
+    u2 = 3 * u1 - Fr(1, 2)
+    assert 3 * u1 - u2 == Fr(1, 2) and -u1 + 3 * u2 - u1 == 1
+    assert (round(float(u1), 6), round(float(u2), 6)) == (0.357143, 0.571429)
+    imp = [0, float(u1), float(u2), float(u1), 0]
+    s = Svg(640, 300, 'One step of the heat equation with r = 1, twice the explicit limit, from 0, 0.5, 1, 0.5, 0. '
+                      'Explicit: 0, 0.5, 0, 0.5, 0, the peak turned into a dip, the start of a saw-tooth. Backward '
+                      'Euler: 0, 0.357, 0.571, 0.357, 0, a smooth lower hump, as heat really behaves')
+    xs = [0, 0.25, 0.5, 0.75, 1]
+    for k, (us, col, ttl) in enumerate(((exp, RED, 'explicit, r = 1: peak → 0'),
+                                        (imp, GREEN, 'backward Euler, r = 1: smooth'))):
+        pl = Plot(s, 50 + k * 310, 250, 260, 190, (-0.05, 1.05), (0, 1.1))
+        pl.axes([0, 0.5, 1], [0, 0.5, 1], 'x')
+        profile(s, pl, xs, old, GREY, 2, '6 4')
+        profile(s, pl, xs, us, col)
+        for x, u in zip(xs[1:4], us[1:4]):
+            s.text(pl.X(x) + 14, pl.Y(u) - 8, f'{u:.3g}', 11, col, 'start')
+        s.text(pl.x0 + 130, 40, ttl, 13, col, 'middle', 'bold')
+    s.text(320, 292, 'dashed: before the step', 12, GREY)
+    s.save('sweep-pde-implicit.svg', OUT)
+
+
+def pde_fv_hand():
+    """PDEs 2, worked example 1: one finite-volume step on 6, 2, 1 with flux 0.25 × difference."""
+    old = [6, 2, 1]
+    f12, f23 = 0.25 * (old[0] - old[1]), 0.25 * (old[1] - old[2])
+    new = [old[0] - f12, old[1] + f12 - f23, old[2] + f23]
+    assert (f12, f23) == (1, 0.25) and new == [5, 2.75, 1.25] and sum(new) == sum(old) == 9
+    s = Svg(560, 290, 'One finite-volume step on three cells holding 6, 2 and 1, closed ends. The flux across each '
+                      'face is 0.25 times the difference: 1 from cell 1 to cell 2, and 0.25 from cell 2 to cell 3. '
+                      'New amounts 5, 2.75, 1.25; the total is 9 before and after')
+    pl = Plot(s, 60, 240, 440, 180, (0, 3), (0, 7))
+    pl.axes([], [0, 2, 4, 6])
+    for i, (a, b) in enumerate(zip(old, new)):
+        s.rect(pl.X(i + 0.15), pl.Y(a), pl.X(i + 0.45) - pl.X(i + 0.15), pl.Y(0) - pl.Y(a), GREY, opacity=0.35)
+        s.rect(pl.X(i + 0.55), pl.Y(b), pl.X(i + 0.85) - pl.X(i + 0.55), pl.Y(0) - pl.Y(b), BLUE, opacity=0.8)
+        s.text(pl.X(i + 0.3), pl.Y(a) - 6, f'{a:g}', 12, GREY)
+        s.text(pl.X(i + 0.7), pl.Y(b) - 6, f'{b:g}', 12, BLUE, 'middle', 'bold')
+        s.text(pl.X(i + 0.5), pl.y0 + 18, f'cell {i + 1}', 12, INK)
+    for i, fl in ((1, f12), (2, f23)):
+        arrow(s, pl.X(i) - 22, pl.Y(4.6), pl.X(i) + 22, pl.Y(4.6), ORANGE, 2)
+        s.text(pl.X(i), pl.Y(4.6) - 10, f'flux {fl:g}', 12, ORANGE, 'middle', 'bold')
+    s.text(280, 284, 'grey: before (total 9)   blue: after (total 9)', 12, GREY)
+    s.text(280, 30, 'What leaves one cell enters the next', 13, INK, 'middle', 'bold')
+    s.save('sweep-pde-fv-hand.svg', OUT)
+
+
+def pde_fem_1d():
+    """PDEs 2, worked example 3: −u″ = 1 on [0, 1], two linear elements; u at the middle node = 0.125."""
+    h = Fr(1, 2)
+    K, F = 2 / h, h * 1
+    u1 = F / K
+    assert (K, F, u1) == (4, Fr(1, 2), Fr(1, 8))
+    exact = lambda x: x * (1 - x) / 2  # noqa: E731
+    assert exact(0.5) == 0.125 and close(exact(0.25), 0.09375, 1e-15)
+    s = Svg(560, 300, 'Finite elements for −u″ = 1 on 0 to 1 with u = 0 at both ends, using two straight-line '
+                      'elements. The one unknown, at x = 0.5, comes out 0.125, exactly the true value there. Between '
+                      'the nodes the straight lines sit under the true parabola x(1 − x)/2: at x = 0.25 the elements '
+                      'give 0.0625 and the parabola 0.09375')
+    pl = Plot(s, 70, 250, 430, 190, (-0.03, 1.03), (0, 0.15))
+    pl.axes([0, 0.25, 0.5, 0.75, 1], [0, 0.05, 0.1, 0.15], 'x', 'u')
+    pl.curve(exact, INK, 0, 1, 100, 2)
+    profile(s, pl, [0, 0.5, 1], [0, 0.125, 0], BLUE)
+    s.text(pl.X(0.5), pl.Y(0.125) - 10, 'node: 0.125 (exact)', 12, BLUE, 'middle', 'bold')
+    pl.dot(0.25, 0.0625, BLUE, 4)
+    pl.dot(0.25, 0.09375, INK, 4)
+    s.text(pl.X(0.25) + 8, pl.Y(0.0625) + 14, '0.0625', 11, BLUE, 'start')
+    s.text(pl.X(0.25) - 8, pl.Y(0.09375) - 6, '0.09375', 11, INK, 'end')
+    s.text(280, 30, 'Two linear elements against the true parabola', 13, INK, 'middle', 'bold')
+    s.save('sweep-pde-fem-1d.svg', OUT)
+
+
+def pde_mms():
+    """PDEs 2, worked example 5: manufactured solution u = sin(πx)e^(−t) for u_t = u_xx + f."""
+    pi = math.pi
+    f = lambda x, t: (pi * pi - 1) * math.sin(pi * x) * math.exp(-t)  # noqa: E731
+    u = lambda x, t: math.sin(pi * x) * math.exp(-t)                   # noqa: E731
+    x, t, d = 0.3, 0.2, 1e-4
+    ut = (u(x, t + d) - u(x, t - d)) / (2 * d)
+    uxx = (u(x + d, t) - 2 * u(x, t) + u(x - d, t)) / d ** 2
+    assert close(ut - uxx, f(x, t), 1e-5)
+    assert close(pi * pi - 1, 8.8696, 1e-4) and close(f(0.5, 0), 8.8696, 1e-4)
+    s = Svg(560, 300, 'A manufactured solution for the heat equation u_t = u_xx + f. Choose u = sin(πx)e^(−t), a hump '
+                      'of height 1 at t = 0. Putting it into the equation gives the source f = (π² − 1) sin(πx) '
+                      'e^(−t), a hump of height 8.87. Run the solver with that f and it must reproduce the chosen u')
+    pl = Plot(s, 70, 250, 430, 190, (-0.03, 1.03), (0, 9.5))
+    pl.axes([0, 0.5, 1], [0, 2, 4, 6, 8], 'x')
+    pl.curve(lambda x: f(x, 0), ORANGE, 0, 1)
+    pl.curve(lambda x: u(x, 0), BLUE, 0, 1)
+    s.text(pl.X(0.5), pl.Y(8.87) - 8, 'source f, peak 8.87', 12, ORANGE, 'middle', 'bold')
+    s.text(pl.X(0.5), pl.Y(1) - 8, 'chosen u, peak 1', 12, BLUE, 'middle', 'bold')
+    s.text(280, 30, 'Choose the answer first, then work out the source', 13, INK, 'middle', 'bold')
+    s.save('sweep-pde-mms.svg', OUT)
+
+
+# ---------------- 14 Optimisation (conversion, 2026-12-21) ----------------
+
+def opt_gd_steps():
+    """Optimisation 1, worked example 2: two gradient steps on ½(x² + 10y²) from (10, 1), α = 0.15."""
+    a = 0.15
+    pts = [(10.0, 1.0)]
+    for _ in range(2):
+        x, y = pts[-1]
+        pts.append((x - a * x, y - a * 10 * y))
+    assert [(round(x, 4), round(y, 4)) for x, y in pts] == [(10, 1), (8.5, -0.5), (7.225, 0.25)]
+    f = lambda x, y: 0.5 * (x * x + 10 * y * y)  # noqa: E731
+    assert [round(f(*p), 4) for p in pts] == [55, 37.375, 26.4128]
+    s = Svg(600, 300, 'Two gradient-descent steps with α = 0.15 on f = ½(x² + 10y²) from (10, 1). Each step multiplies '
+                      'x by 0.85 and y by −0.5: (10, 1) → (8.5, −0.5) → (7.225, 0.25). The steep y direction '
+                      'overshoots and flips sign while x creeps towards 0; f falls 55 → 37.4 → 26.4')
+    pl = Plot(s, 60, 250, 480, 190, (-1, 11), (-1.3, 1.3))
+    pl.axes([0, 2, 4, 6, 8, 10], [-1, 0, 1], 'x', 'y')
+    from maths_sweep import contour
+    for lev in (5, 15, 26.4128, 37.375, 55):
+        contour(pl, f, lev, GREY, 1, 140, 80)
+    poly(pl, pts, RED, 2.5)
+    for (x, y), lab in zip(pts, ('(10, 1)', '(8.5, −0.5)', '(7.225, 0.25)')):
+        pl.dot(x, y, RED, 5)
+        s.text(pl.X(x), pl.Y(y) + (-10 if y > 0 else 18), lab, 12, RED, 'middle', 'bold')
+    pl.dot(0, 0, GREEN, 6)
+    s.text(pl.X(0) + 8, pl.Y(0) - 8, 'minimum', 12, GREEN, 'start', 'bold')
+    s.text(300, 30, 'Bouncing across the valley, creeping along it', 13, INK, 'middle', 'bold')
+    s.save('sweep-opt-gd-steps.svg', OUT)
+
+
+def opt_rate():
+    """Optimisation 1, worked example 3: steps to cut f a millionfold, from the rate ((κ − 1)/(κ + 1))²."""
+    steps = {}
+    for k in (10, 100, 1000):
+        q = ((k - 1) / (k + 1)) ** 2
+        steps[k] = math.ceil(math.log(1e-6) / math.log(q))
+    assert close(((10 - 1) / 11) ** 2, 0.6694, 1e-4) and close(((999) / 1001) ** 2, 0.99601, 1e-5)
+    assert steps == {10: 35, 100: 346, 1000: 3454}
+    s = Svg(580, 300, 'Gradient-descent steps needed to cut f a millionfold, from the rate ((κ − 1)/(κ + 1))² per step. '
+                      'κ = 10 needs 35 steps, κ = 100 needs 346, κ = 1000 needs 3,454: the steps grow in proportion '
+                      'to κ')
+    pl = Plot(s, 80, 250, 440, 190, (0.8, 3.2), (0, 3.8))
+    pl.axes([], [], 'condition number κ (log scale)', 'steps')
+    xticks(pl, [1, 2, 3], ['10', '100', '1,000'])
+    yticks(pl, [1, 2, 3], ['10', '100', '1,000'])
+    pl.curve(lambda u: math.log10(math.log(1e-6) / math.log(((10 ** u - 1) / (10 ** u + 1)) ** 2)), BLUE, 0.9, 3.1)
+    for k, n in steps.items():
+        pl.dot(math.log10(k), math.log10(n), BLUE, 5)
+        s.text(pl.X(math.log10(k)) - 8, pl.Y(math.log10(n)) - 8, f'{n:,} steps', 12, BLUE, 'end', 'bold')
+    s.text(290, 30, '10 times the κ, about 10 times the steps', 13, INK, 'middle', 'bold')
+    s.save('sweep-opt-rate.svg', OUT)
+
+
+def opt_backtrack():
+    """Optimisation 1, worked example 4: backtracking on f = x² from x = 1; α = 1 fails, α = 0.5 lands on 0."""
+    f = lambda x: x * x  # noqa: E731
+    x0, g, c = 1.0, 2.0, 1e-4
+    trial = {a: (x0 - a * g, f(x0 - a * g), f(x0) - c * a * g * g) for a in (1, 0.5)}
+    assert trial[1] == (-1, 1, 1 - 0.0004) and trial[1][1] > trial[1][2]
+    assert trial[0.5] == (0, 0, 1 - 0.0002) and trial[0.5][1] <= trial[0.5][2]
+    s = Svg(560, 300, 'Backtracking line search on f = x² from x = 1, where the slope is 2. Try α = 1: the step lands '
+                      'at x = −1, where f = 1, not below the Armijo line 0.9996, so reject and halve. Try α = 0.5: the '
+                      'step lands at x = 0, where f = 0, accepted')
+    pl = Plot(s, 60, 250, 440, 190, (-1.4, 1.4), (-0.1, 1.5))
+    pl.axes([-1, -0.5, 0, 0.5, 1], [0, 0.5, 1], 'x')
+    pl.curve(f, INK, -1.2, 1.2, 100, 2)
+    pl.dot(1, 1, INK, 6)
+    s.text(pl.X(1) + 8, pl.Y(1) + 4, 'start x = 1', 12, INK, 'start', 'bold')
+    pl.dot(-1, 1, RED, 6)
+    s.text(pl.X(-1) - 8, pl.Y(1) - 10, 'α = 1: f = 1, reject', 12, RED, 'end', 'bold')
+    pl.dot(0, 0, GREEN, 6)
+    s.text(pl.X(0) + 8, pl.Y(0) - 10, 'α = 0.5: f = 0, accept', 12, GREEN, 'start', 'bold')
+    s.text(280, 30, 'Halve the step until it really goes downhill', 13, INK, 'middle', 'bold')
+    s.save('sweep-opt-backtrack.svg', OUT)
+
+
+def opt_penalty():
+    """Optimisation 2, worked example 2: min x² with x = 1 by penalty; x* = μ/(1 + μ), curvature 2(1 + μ)."""
+    xs = {m: Fr(m, 1 + m) for m in (1, 10, 100)}
+    assert [round(float(v), 3) for v in xs.values()] == [0.5, 0.909, 0.99]
+    assert [2 * (1 + m) for m in (1, 10, 100)] == [4, 22, 202]
+    s = Svg(640, 300, 'The penalty method for minimising x² subject to x = 1. Minimise x² + μ(x − 1)² instead. With '
+                      'μ = 1 the minimum is at x = 0.5, with μ = 10 at 0.909, with μ = 100 at 0.990: closer to 1, but '
+                      'the bowl gets steeper, its curvature 2(1 + μ) rising from 4 to 202')
+    pl = Plot(s, 60, 250, 500, 190, (-0.2, 1.4), (0, 3))
+    pl.axes([0, 0.5, 1], [0, 1, 2, 3], 'x')
+    s.line(pl.X(1), pl.Y(0), pl.X(1), pl.Y(3), GREY, 1, '4 4')
+    s.text(pl.X(1) + 4, pl.Y(2.9), 'x = 1 (the constraint)', 11, GREY, 'start')
+    for (m, xm), col in zip(xs.items(), (BLUE, ORANGE, RED)):
+        g = lambda x, m=m: x * x + m * (x - 1) ** 2  # noqa: E731
+        lo = max(-0.2, 1 - math.sqrt(3 / m) - 0.05) if m > 1 else -0.2
+        hi = min(1.4, 1 + math.sqrt(3 / m) + 0.05) if m > 1 else 1.4
+        pl.curve(lambda x, g=g: min(g(x), 3.2), col, lo, hi, 200, 2)
+        pl.dot(float(xm), float(g(xm)), col, 5)
+        s.text(pl.X(-0.15), {BLUE: 80, ORANGE: 100, RED: 120}[col], f'μ = {m}: x* = {float(xm):.3f}', 12, col, 'start',
+               'bold')
+    s.text(320, 30, 'A bigger penalty: closer to x = 1, but a steeper bowl', 13, INK, 'middle', 'bold')
+    s.save('sweep-opt-penalty.svg', OUT)
+
+
+def opt_kkt():
+    """Optimisation 2, worked example 3: min x² + y² on x + y = 2; at (1, 1) the gradient (2, 2) = 2 × (1, 1)."""
+    x, y, lam = 1, 1, 2
+    assert (2 * x, 2 * y) == (lam * 1, lam * 1) and x + y == 2 and x * x + y * y == 2
+    s = Svg(560, 320, 'Minimise x² + y² on the line x + y = 2. The circles are contours of x² + y². The smallest circle '
+                      'that touches the line touches it at (1, 1), where f = 2. There the gradient of f, (2, 2), points '
+                      'the same way as the gradient of the constraint, (1, 1): (2, 2) = 2 × (1, 1), so λ = 2')
+    pl = Plot(s, 140, 280, 260, 230, (-0.5, 2.5), (-0.5, 2.5))
+    pl.axes([0, 1, 2], [0, 1, 2], 'x', 'y')
+    for r in (0.5, 1, math.sqrt(2)):
+        s.add(f'<circle cx="{pl.X(0):.1f}" cy="{pl.Y(0):.1f}" r="{(pl.X(r) - pl.X(0)):.1f}" fill="none" '
+              f'stroke="{BLUE if r == math.sqrt(2) else GREY}" stroke-width="{2 if r == math.sqrt(2) else 1}"/>')
+    s.line(pl.X(-0.4), pl.Y(2.4), pl.X(2.4), pl.Y(-0.4), RED, 2)
+    pl.dot(1, 1, INK, 6)
+    arrow(s, pl.X(1), pl.Y(1), pl.X(1.6), pl.Y(1.6), GREEN, 2)
+    s.text(pl.X(1.6) + 6, pl.Y(1.6), '∇f = (2, 2)', 12, GREEN, 'start', 'bold')
+    s.text(pl.X(1) - 10, pl.Y(1) + 20, '(1, 1), f = 2', 12, INK, 'end', 'bold')
+    s.text(pl.X(2.4) + 4, pl.Y(-0.4), 'x + y = 2', 12, RED, 'start', 'bold')
+    s.text(280, 30, 'At the best point the circle just touches the line', 13, INK, 'middle', 'bold')
+    s.save('sweep-opt-kkt.svg', OUT)
+
+
+def opt_hand_checks():
+    """Optimisation 1 worked example 5 and Optimisation 2 worked example 1 (numbers only)."""
+    fp = lambda x: 4 * x ** 3 - 8 * x + 1   # noqa: E731
+    fpp = lambda x: 12 * x * x - 8          # noqa: E731
+    x1 = -1.5 - fp(-1.5) / fpp(-1.5)
+    assert fp(-1.5) == -0.5 and fpp(-1.5) == 19 and close(x1, -1.473684, 1e-6)
+    root = bisect(fp, -2, -1)
+    assert close(root, -1.47299, 1e-5) and abs(x1 - root) < 0.0007
+    a = [1, 2, 3, 6]
+    full = sum(0 - ai for ai in a) / 4
+    b1, b2 = sum(0 - ai for ai in a[:2]) / 2, sum(0 - ai for ai in a[2:]) / 2
+    assert (full, b1, b2) == (-3, -1.5, -4.5)
+    assert (0 - 0.5 * full, 0 - 0.5 * b1, 0 - 0.5 * b2) == (1.5, 0.75, 2.25)
+
+
 if __name__ == '__main__':
     num_derivative_u()
     num_conditioning_lines()
@@ -2421,3 +3318,34 @@ if __name__ == '__main__':
     opt_newton()
     opt_sgd()
     practice_rosenbrock()
+    interp_linear_temp()
+    interp_runge_three()
+    interp_cheb_nodes()
+    interp_spline()
+    interp_ls_hand()
+    interp_extrapolate()
+    interp_ridge()
+    riemann_mid_trap()
+    riemann_halving()
+    riemann_bump()
+    quad_simpson()
+    quad_gauss_interval()
+    quad_adaptive()
+    quad_substitution()
+    quad_mc_hand()
+    quad_diff_hand()
+    ode_euler_decay()
+    ode_step_control()
+    ode_stability()
+    ode_energy()
+    pde_heat_step()
+    pde_implicit()
+    pde_fv_hand()
+    pde_fem_1d()
+    pde_mms()
+    opt_gd_steps()
+    opt_rate()
+    opt_backtrack()
+    opt_penalty()
+    opt_kkt()
+    opt_hand_checks()

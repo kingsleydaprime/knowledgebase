@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310" width="600" height="310" role="img">
+<title>Size of the error on the integral of x² from 0 to 2 as the number of strips doubles. Left rule: 1.667, 0.917, 0.479 at n = 2, 4, 8, about halving each time. Trapezoid: 0.333, 0.083, 0.021, exactly a quarter each time</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="250.0" x2="540.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="65.0" y1="250.0" x2="70.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="65.0" y1="197.2" x2="70.0" y2="197.2" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="201.2" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="65.0" y1="144.4" x2="70.0" y2="144.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="148.4" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="65.0" y1="91.7" x2="70.0" y2="91.7" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="95.7" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<text x="60.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">error size</text>
+<rect x="101.3" y="74.1" width="43.9" height="175.9" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="123.3" y="68.1" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.667</text>
+<rect x="151.5" y="214.8" width="43.9" height="35.2" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="173.4" y="208.8" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.333</text>
+<text x="148.3" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">n = 2</text>
+<rect x="258.0" y="153.2" width="43.9" height="96.8" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="279.9" y="147.2" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.917</text>
+<rect x="308.1" y="241.2" width="43.9" height="8.8" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="330.1" y="235.2" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.083</text>
+<text x="305.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">n = 4</text>
+<rect x="414.7" y="199.4" width="43.9" height="50.6" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="436.6" y="193.4" font-size="11" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.479</text>
+<rect x="464.8" y="247.8" width="43.9" height="2.2" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="486.7" y="241.8" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.021</text>
+<text x="461.7" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">n = 8</text>
+<text x="540.0" y="60.0" font-size="12" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">left: about ÷2</text>
+<text x="540.0" y="80.0" font-size="12" fill="#f59e0b" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">trapezoid: exactly ÷4</text>
+<text x="300.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Halve the step, and watch each error</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img">
+<title>One explicit step of the heat equation with r = 0.25 on a rod with five points, ends held at 0. Old temperatures 0, 0.5, 1, 0.5, 0; new ones 0, 0.5, 0.75, 0.5, 0. The peak drops from 1 to 0.75 and the points beside it stay at 0.5</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="250.0" x2="500.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="250.0" x2="60.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="250.0" x2="80.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="80.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="180.0" y1="250.0" x2="180.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="180.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<line x1="280.0" y1="250.0" x2="280.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="380.0" y1="250.0" x2="380.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="380.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="480.0" y1="250.0" x2="480.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="480.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="55.0" y1="250.0" x2="60.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="55.0" y1="163.6" x2="60.0" y2="163.6" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="167.6" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="55.0" y1="77.3" x2="60.0" y2="77.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="81.3" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="280.0" y="286.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x</text>
+<path d="M 80.0 250.0 L 180.0 163.6 L 280.0 77.3 L 380.0 163.6 L 480.0 250.0" stroke="#6b7280" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<circle cx="80.0" cy="250.0" r="4" fill="#6b7280" stroke="none"/>
+<circle cx="180.0" cy="163.6" r="4" fill="#6b7280" stroke="none"/>
+<circle cx="280.0" cy="77.3" r="4" fill="#6b7280" stroke="none"/>
+<circle cx="380.0" cy="163.6" r="4" fill="#6b7280" stroke="none"/>
+<circle cx="480.0" cy="250.0" r="4" fill="#6b7280" stroke="none"/>
+<path d="M 80.0 250.0 L 180.0 163.6 L 280.0 120.5 L 380.0 163.6 L 480.0 250.0" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<circle cx="80.0" cy="250.0" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="180.0" cy="163.6" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="280.0" cy="120.5" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="380.0" cy="163.6" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="480.0" cy="250.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="288.0" y="75.3" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">before: 1</text>
+<text x="288.0" y="136.5" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">after: 0.75</text>
+<text x="280.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">One heat step: the peak sinks, the heat spreads</text>
+</svg>

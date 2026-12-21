@@ -30,7 +30,7 @@ You will meet it everywhere:
 
 - **[[robotics/08-inverse-kinematics|Inverse kinematics]]**: find the joint angles that make the pose error zero.
 - **[[control-theory/23-stability-1|Root locus]]**: the roots of the characteristic equation.
-- **Implicit ODE solvers**: each step solves a nonlinear equation → [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|ODEs]].
+- **Implicit ODE solvers**: each step solves a nonlinear equation → [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1|ODEs]].
 - **[[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimisation]]**: the lowest point of $f$ is a root of $f'$.
 - Break-even points, equilibrium prices and internal rates of return.
 
@@ -377,7 +377,7 @@ You can trap a root with bisection and count its steps, take Newton steps and pr
 <!-- bite: 2c51a2dd-62ae-492f-80a5-dfd3cf52610c -->
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|Root Finding by Hand]]: bisection, regula falsi, Newton and secant as iteration tables
-- [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|Numerical Optimisation]]: minimising is root finding on the gradient
+- [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1|Numerical Optimisation]]: minimising is root finding on the gradient
 - [[robotics/08-inverse-kinematics|Inverse Kinematics]]: root finding applied to robot arms
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

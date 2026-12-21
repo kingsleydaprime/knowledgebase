@@ -138,14 +138,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Derivatives from differences|Derivatives from differences]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]
-11. **[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Lagrange interpolation]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Two different jobs|Two different jobs]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Polynomial interpolation|Polynomial interpolation]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Splines|Splines]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Least squares|Least squares]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Choosing a fit|Choosing a fit]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Multidimensional|Multidimensional]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Practical notes|Practical notes]]
+11. **[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|Lagrange interpolation]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#What interpolation is|What interpolation is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#Two different jobs|Two different jobs]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#Worked example 1: linear interpolation|Worked example 1: linear interpolation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#Polynomial interpolation|Polynomial interpolation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#Worked example 2: a Lagrange polynomial by hand|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#The Runge phenomenon|The Runge phenomenon]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#Worked example 4: three points that miss the bump|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand#What Lagrange interpolation is|What Lagrange interpolation is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand#The Lagrange formula|The Lagrange formula]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand#Worked example 1: linear and quadratic|Worked examples]] (3)
@@ -163,15 +163,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Aitken's algorithm|Aitken's algorithm]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Worked example 4: an Aitken table|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation#Your turn: one more forward estimate|Your turn: one more forward estimate]]
-13. **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|Numerical solution of ordinary differential equations]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#The problem|The problem]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Euler's method|Euler's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Runge–Kutta|Runge–Kutta]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Adaptive step size|Adaptive step size]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Stiffness|Stiffness]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Structure-preserving methods|Structure-preserving methods]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Boundary value problems|Boundary value problems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations#Practical notes|Practical notes]]
+13. **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1|Numerical solution of ordinary differential equations]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#What solving an ODE numerically is|What solving an ODE numerically is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Higher-order ODEs as first-order systems|Higher-order ODEs as first-order systems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 1: a second-order ODE as a system|Worked example 1: a second-order ODE as a system]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Euler's method|Euler's method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 2: three Euler steps|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Runge–Kutta|Runge–Kutta]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 4: one RK4 step|Worked example 4: one RK4 step]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Adaptive step size|Adaptive step size]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 5: resizing the step|Worked example 5: resizing the step]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#What Euler's method is|What Euler's method is]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Worked example 1: Euler steps|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Heun's method (improved Euler)|Heun's method (improved Euler)]]
@@ -180,10 +181,26 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Worked example 4: RK4 on y′ = t − y|Worked examples]] (2)
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Comparing the three|Comparing the three]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand#Your turn: one Heun step|Your turn: one Heun step]]
-14. **[[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|Numerical solution of partial differential equations]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Classification decides everything|Classification decides everything]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Finite differences|Finite differences]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Finite volume|Finite volume]]
+14. **[[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1|Numerical solution of partial differential equations]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#What solving a PDE numerically is|What solving a PDE numerically is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Classification decides everything|Classification decides everything]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Worked example 1: classifying three PDEs|Worked example 1: classifying three PDEs]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Finite differences|Finite differences]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Worked example 2: the three-point second derivative|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#The CFL condition|The CFL condition]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Worked example 4: what refining the grid costs|Worked example 4: what refining the grid costs]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Implicit schemes and Crank–Nicolson|Implicit schemes and Crank–Nicolson]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Worked example 5: one backward Euler step at r = 1|Worked example 5: one backward Euler step at r = 1]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#What finite volumes and finite elements are|What finite volumes and finite elements are]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Finite volume|Finite volume]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Worked example 1: one finite-volume step|Worked example 1: one finite-volume step]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Finite elements|Finite elements]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Worked example 2: finite elements by hand|Worked example 2: finite elements by hand]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Choosing a method|Choosing a method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Boundary conditions|Boundary conditions]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Worked example 3: a pure-Neumann matrix|Worked example 3: a pure-Neumann matrix]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Verifying a PDE solution|Verifying a PDE solution]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Worked example 4: manufacturing a solution|Worked example 4: manufacturing a solution]]
 15. **[[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand|The finite difference method]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#What a PDE's type tells you|What a PDE's type tells you]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#Boundary and initial conditions|Boundary and initial conditions]]
@@ -194,12 +211,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#Crank–Nicolson|Crank–Nicolson]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#Worked example 5: one Crank–Nicolson step|Worked example 5: one Crank–Nicolson step]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand#Your turn: the largest stable step|Your turn: the largest stable step]]
-16. **[[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|The finite element method]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Finite elements|Finite elements]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Choosing|Choosing]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Boundary conditions|Boundary conditions]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Verifying a PDE solution|Verifying a PDE solution]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations#Practical notes|Practical notes]]
+16. **[[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2|The finite element method]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#What finite volumes and finite elements are|What finite volumes and finite elements are]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Finite volume|Finite volume]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Worked example 1: one finite-volume step|Worked example 1: one finite-volume step]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Finite elements|Finite elements]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Worked example 2: finite elements by hand|Worked example 2: finite elements by hand]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Choosing a method|Choosing a method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Boundary conditions|Boundary conditions]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Worked example 3: a pure-Neumann matrix|Worked example 3: a pure-Neumann matrix]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Verifying a PDE solution|Verifying a PDE solution]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2#Worked example 4: manufacturing a solution|Worked example 4: manufacturing a solution]]
 
 ## Whole papers and mock exams
 

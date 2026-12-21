@@ -247,7 +247,7 @@ You can build Newton's polynomial from a divided-difference table, use the forwa
 ## Related
 <!-- bite: 45211d7f-a939-4a64-b566-de0162ecb20d -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Interpolation and Approximation]]: when not to fit a high-degree polynomial
+- [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|Interpolation and Approximation]]: when not to fit a high-degree polynomial
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: the Omeprazole, Aitken and inverse-interpolation questions
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

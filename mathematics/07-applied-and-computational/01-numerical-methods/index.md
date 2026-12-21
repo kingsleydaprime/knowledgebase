@@ -41,15 +41,19 @@ Lesson 03 is the base for everything after it. The "by hand" lessons work each m
    - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-2|06 — Eigenvalues 2: Shifts, Sensitivity, Sparse Problems and the SVD]]: inverse iteration, why `eigh` beats `eig`, Lanczos and Arnoldi, and the SVD.
 7. [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators|07 — Finite Difference Operators]]: the shift, forward, backward and central difference operators, difference tables, and derivative formulas with their errors.
 8. [[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations|08 — Difference Equations]]: coming soon — equations in steps instead of derivatives, and how to solve them.
-9. [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|09 — Interpolation and Approximation]]: the Runge phenomenon, splines, and least squares done properly.
+9. [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|09 — Interpolation and Approximation 1: Polynomials Through Points]]: interpolating or fitting, Lagrange and barycentric forms, the Runge phenomenon and Chebyshev points.
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2|09 — Interpolation and Approximation 2: Splines, Least Squares and Choosing a Fit]]: cubic splines, least squares by hand, outliers and ridge, and why extrapolation is risky.
    - [[mathematics/07-applied-and-computational/01-numerical-methods/09a-lagrange-interpolation-by-hand|09a — Lagrange Interpolation by Hand]]
 10. [[mathematics/07-applied-and-computational/01-numerical-methods/10-newtons-divided-difference-interpolation|10 — Newton's Divided-Difference Interpolation]]: divided-difference tables, Newton's forward and backward formulas, Aitken's algorithm and inverse interpolation.
 10. [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|11 — Numerical Integration]]: Riemann sums, Newton–Cotes and Simpson's rules, Gaussian quadrature, adaptive rules and Monte Carlo.
-11. [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|12 — Ordinary Differential Equations]]: Runge–Kutta 4, adaptive stepping, stiffness, and why orbital mechanics uses Verlet.
+11. [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1|12 — Ordinary Differential Equations 1: Euler, Runge–Kutta and Adaptive Steps]]: first-order systems, Euler, RK4 and adaptive step-size control.
+    - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2|12 — Ordinary Differential Equations 2: Stiffness, Energy and Boundary Values]]: stability limits and stiff solvers, why orbital mechanics uses Verlet, and shooting.
     - [[mathematics/07-applied-and-computational/01-numerical-methods/12a-euler-heun-and-rk4-by-hand|12a — Euler, Heun and Runge–Kutta 4 by Hand]]
-12. [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|13 — Partial Differential Equations]]: elliptic, parabolic and hyperbolic equations, the CFL condition, finite difference, volume and element methods, and manufactured solutions.
+12. [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1|13 — Partial Differential Equations 1: Classifying and Finite Differences]]: elliptic, parabolic and hyperbolic equations, the explicit heat scheme, the CFL condition and implicit steps.
+    - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2|13 — Partial Differential Equations 2: Finite Volumes, Finite Elements and Checking]]: conservation, the weak form, boundary conditions and manufactured solutions.
     - [[mathematics/07-applied-and-computational/01-numerical-methods/13a-finite-differences-for-pdes-by-hand|13a — Finite Differences for PDEs by Hand]]
-13. [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|14 — Numerical Optimisation]]: gradient descent and conditioning, line search, quasi-Newton methods, SGD and Adam, and convexity.
+13. [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1|14 — Numerical Optimisation 1: Gradient Descent and Newton's Method]]: gradient descent and conditioning, line search, Newton and quasi-Newton methods.
+    - [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-2|14 — Numerical Optimisation 2: Stochastic, Constrained and Global]]: SGD and Adam, penalties and KKT conditions, convexity and global search.
 
 ## Practice
 
@@ -65,12 +69,12 @@ Lesson 03 is the base for everything after it. The "by hand" lessons work each m
 4. Don't invert a matrix to solve $Ax = b$; solve it directly. That is about three times cheaper, more accurate, and keeps a sparse matrix sparse ([[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|05]]).
 5. Don't form the normal equations for least squares, because that squares the condition number. Use QR or SVD ([[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|05]]).
 6. A condition number of $\kappa = 10^k$ costs you about $k$ digits, and a small residual doesn't mean a small error ([[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|05]]).
-7. Don't fit a high-degree polynomial through equally spaced points: by Runge's phenomenon, more points make it worse ([[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|09]]).
+7. Don't fit a high-degree polynomial through equally spaced points: by Runge's phenomenon, more points make it worse ([[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|09]]).
 8. An $n$-point Gaussian rule is exact for polynomials up to degree $2n-1$, twice what equal spacing gives ([[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|11]]).
-9. In a stiff system the fastest-changing part sets your step size even after it has died away, so switch to an implicit method ([[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|12]]).
-10. The CFL condition says information must not travel more than one grid cell per time step, and for the heat equation $\Delta t \propto \Delta x^2$ makes explicit refinement expensive ([[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|13]]).
-11. Slow gradient descent is usually a conditioning problem, not a learning-rate problem, which is why feature scaling matters ([[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|14]]).
-12. The method of manufactured solutions checks a whole solver: pick the answer, work out the source term that produces it, and test the code against it ([[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|13]]).
+9. In a stiff system the fastest-changing part sets your step size even after it has died away, so switch to an implicit method ([[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2|12]]).
+10. The CFL condition says information must not travel more than one grid cell per time step, and for the heat equation $\Delta t \propto \Delta x^2$ makes explicit refinement expensive ([[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1|13]]).
+11. Slow gradient descent is usually a conditioning problem, not a learning-rate problem, which is why feature scaling matters ([[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1|14]]).
+12. The method of manufactured solutions checks a whole solver: pick the answer, work out the source term that produces it, and test the code against it ([[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-2|13]]).
 
 ## About this subject
 

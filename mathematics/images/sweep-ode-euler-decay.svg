@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 310" width="580" height="310" role="img">
+<title>Euler on y′ = −2y from y = 1. With h = 0.1 the values go 1, 0.8, 0.64, 0.512 and end 0.037 under the true e^(−0.6) = 0.5488 at t = 0.3. With h = 0.05, six steps, it ends at 0.5314, 0.017 under: halving the step about halves the error</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="260.0" x2="510.0" y2="260.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="260.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="83.3" y1="260.0" x2="83.3" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="83.3" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="216.7" y1="260.0" x2="216.7" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="216.7" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="350.0" y1="260.0" x2="350.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="350.0" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<line x1="483.3" y1="260.0" x2="483.3" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="483.3" y="278.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.3</text>
+<line x1="65.0" y1="242.5" x2="70.0" y2="242.5" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="246.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="65.0" y1="207.4" x2="70.0" y2="207.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="211.4" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.6</text>
+<line x1="65.0" y1="172.3" x2="70.0" y2="172.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="176.3" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.7</text>
+<line x1="65.0" y1="137.2" x2="70.0" y2="137.2" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="141.2" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.8</text>
+<line x1="65.0" y1="102.1" x2="70.0" y2="102.1" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="106.1" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.9</text>
+<line x1="65.0" y1="67.0" x2="70.0" y2="67.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="71.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="290.0" y="296.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">t</text>
+<path d="M 83.3 67.0 L 87.3 69.1 L 91.3 71.2 L 95.3 73.3 L 99.3 75.3 L 103.3 77.4 L 107.3 79.4 L 111.3 81.4 L 115.3 83.5 L 119.3 85.5 L 123.3 87.5 L 127.3 89.4 L 131.3 91.4 L 135.3 93.3 L 139.3 95.3 L 143.3 97.2 L 147.3 99.1 L 151.3 101.0 L 155.3 102.9 L 159.3 104.8 L 163.3 106.7 L 167.3 108.6 L 171.3 110.4 L 175.3 112.2 L 179.3 114.1 L 183.3 115.9 L 187.3 117.7 L 191.3 119.5 L 195.3 121.3 L 199.3 123.1 L 203.3 124.8 L 207.3 126.6 L 211.3 128.3 L 215.3 130.0 L 219.3 131.8 L 223.3 133.5 L 227.3 135.2 L 231.3 136.9 L 235.3 138.6 L 239.3 140.2 L 243.3 141.9 L 247.3 143.5 L 251.3 145.2 L 255.3 146.8 L 259.3 148.4 L 263.3 150.0 L 267.3 151.6 L 271.3 153.2 L 275.3 154.8 L 279.3 156.4 L 283.3 158.0 L 287.3 159.5 L 291.3 161.1 L 295.3 162.6 L 299.3 164.1 L 303.3 165.6 L 307.3 167.1 L 311.3 168.6 L 315.3 170.1 L 319.3 171.6 L 323.3 173.1 L 327.3 174.6 L 331.3 176.0 L 335.3 177.5 L 339.3 178.9 L 343.3 180.3 L 347.3 181.8 L 351.3 183.2 L 355.3 184.6 L 359.3 186.0 L 363.3 187.4 L 367.3 188.7 L 371.3 190.1 L 375.3 191.5 L 379.3 192.8 L 383.3 194.2 L 387.3 195.5 L 391.3 196.8 L 395.3 198.2 L 399.3 199.5 L 403.3 200.8 L 407.3 202.1 L 411.3 203.4 L 415.3 204.7 L 419.3 205.9 L 423.3 207.2 L 427.3 208.5 L 431.3 209.7 L 435.3 211.0 L 439.3 212.2 L 443.3 213.4 L 447.3 214.6 L 451.3 215.9 L 455.3 217.1 L 459.3 218.3 L 463.3 219.5 L 467.3 220.7 L 471.3 221.8 L 475.3 223.0 L 479.3 224.2 L 483.3 225.3" stroke="#1f2933" stroke-width="2" fill="none"/>
+<path d="M 83.3 67.0 L 216.7 137.2 L 350.0 193.3 L 483.3 238.2" stroke="#f59e0b" stroke-width="2" fill="none"/>
+<circle cx="83.3" cy="67.0" r="4" fill="#f59e0b" stroke="none"/>
+<circle cx="216.7" cy="137.2" r="4" fill="#f59e0b" stroke="none"/>
+<circle cx="350.0" cy="193.3" r="4" fill="#f59e0b" stroke="none"/>
+<circle cx="483.3" cy="238.2" r="4" fill="#f59e0b" stroke="none"/>
+<path d="M 83.3 67.0 L 150.0 102.1 L 216.7 133.7 L 283.3 162.1 L 350.0 187.7 L 416.7 210.7 L 483.3 231.4" stroke="#2563eb" stroke-width="2" fill="none"/>
+<circle cx="83.3" cy="67.0" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="150.0" cy="102.1" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="216.7" cy="133.7" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="283.3" cy="162.1" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="350.0" cy="187.7" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="416.7" cy="210.7" r="4" fill="#2563eb" stroke="none"/>
+<circle cx="483.3" cy="231.4" r="4" fill="#2563eb" stroke="none"/>
+<text x="489.3" y="242.2" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h = 0.1: 0.512</text>
+<text x="489.3" y="235.4" font-size="12" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h = 0.05: 0.5314</text>
+<text x="489.3" y="221.3" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">true: 0.5488</text>
+<text x="290.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Euler cuts the corner; halving h halves the miss</text>
+</svg>

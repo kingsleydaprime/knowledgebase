@@ -9,7 +9,7 @@ id: 6685064f-ca0d-412a-ad55-f2acfd1bae47
 ## Before you start
 <!-- bite: efbf2c02-d13b-4e73-8607-f6c99f15cc70 -->
 
-You should have read [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|09 — Interpolation and Approximation]].
+You should have read [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|Interpolation and Approximation 1]] and [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2|2]].
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What Lagrange interpolation is
 <!-- bite: e1c82924-144e-4d51-b277-fd20b00b18d6 -->
 
-[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Interpolation and Approximation]] explained the ideas, Runge's phenomenon and splines. A table gives $\ln 2$ and $\ln 3$; what is $\ln 2.4$? Fit a curve through the points you have and read the value off it.
+[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|Interpolation and Approximation 1]] and [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2|2]] explained the ideas, Runge's phenomenon and splines. A table gives $\ln 2$ and $\ln 3$; what is $\ln 2.4$? Fit a curve through the points you have and read the value off it.
 
 Given $n + 1$ points $(x_0, f_0), \dots, (x_n, f_n)$ with distinct $x_k$, there is exactly one polynomial $P_n$ of degree at most $n$ that passes through all of them: $P_n(x_k) = f_k$. That is the **exact-fit** criterion (a least-squares fit, by contrast, only passes near the points).
 
@@ -152,7 +152,7 @@ $L_0 = \dfrac{(5 - 4)(5 - 9)}{(1 - 4)(1 - 9)} = -\tfrac{4}{24} = -0.1667$, $L_1 
 2. **Sign slips** in the denominators: $(x_k - x_j)$, node minus node.
 3. **Skipping the sum-to-1 check.** It catches most arithmetic errors.
 4. **Extrapolating** far outside the nodes and trusting the result.
-5. **Using many equally spaced points** on a wiggly function: Runge's phenomenon (see [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|09]]).
+5. **Using many equally spaced points** on a wiggly function: Runge's phenomenon (see [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|09]]).
 
 ## Check your understanding
 <!-- bite: febd5d19-e781-45c4-b054-0d6ff387aec1 -->
@@ -222,7 +222,8 @@ You can build Lagrange weights, evaluate the polynomial, and bound its error. **
 ## Related
 <!-- bite: ed8c61a4-7532-4765-ad9a-80578f838a43 -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Interpolation and Approximation]]: Runge, Chebyshev nodes, splines and least squares
+- [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|Interpolation and Approximation 1]]: Runge and Chebyshev nodes
+- [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2|Interpolation and Approximation 2]]: splines and least squares
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank|GEG 412 question bank]]: Lagrange questions from the past papers
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

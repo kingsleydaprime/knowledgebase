@@ -391,8 +391,8 @@ You can compute $\kappa$ for a small matrix and turn it into lost digits, explai
 <!-- bite: 64bdcc22-e567-4c3b-96a8-c4894bad7493 -->
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1|Eigenvalues 1]]: the other big linear-algebra computation
-- [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations|PDEs]]: where the huge sparse systems come from
-- [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|Numerical Optimisation]]: a linear solve inside every Newton step
+- [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1|PDEs]]: where the huge sparse systems come from
+- [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1|Numerical Optimisation]]: a linear solve inside every Newton step
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

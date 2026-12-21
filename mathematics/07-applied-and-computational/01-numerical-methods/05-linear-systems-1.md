@@ -33,7 +33,7 @@ where $A$ is a known square matrix, $\mathbf b$ a known vector, and $\mathbf x$ 
 |---|---|
 | [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-2\|Newton's method for systems]] | $J\Delta \mathbf x = -F$ every step |
 | [[continuum-mechanics/13-computational-methods-and-fem\|FEM]] | $K\mathbf u = \mathbf f$, often millions of unknowns |
-| [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations\|Implicit PDE solvers]] | one solve per time step |
+| [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1\|Implicit PDE solvers]] | one solve per time step |
 | Least squares and regression | a solve for the best-fit coefficients |
 | [[robotics/14-state-estimation-and-filtering\|Kalman filter]] | a solve in the gain |
 

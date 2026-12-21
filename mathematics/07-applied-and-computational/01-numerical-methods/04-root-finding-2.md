@@ -372,7 +372,7 @@ You can take secant steps, compare methods by evaluations rather than steps, tak
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|Fixed-Point Iteration, Aitken and Systems]]: Newton for two equations by hand
 - [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems]]: solved inside every Newton step for a system
-- [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|Numerical Optimisation]]: line searches and trust regions again
+- [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1|Numerical Optimisation]]: line searches and trust regions again
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

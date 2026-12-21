@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" role="img">
+<title>y′ = −1000y from y = 1 with step h = 0.0025, above the explicit limit 2/1000 = 0.002. Forward Euler multiplies by 1 − 2.5 = −1.5 each step: 1, −1.5, 2.25, −3.375, 5.06, swinging and growing. Backward Euler divides by 3.5: 1, 0.286, 0.082, 0.023, 0.007, decaying like the true solution</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="250.0" x2="300.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="50.0" y1="250.0" x2="50.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="66.3" y1="250.0" x2="66.3" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="66.3" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="120.7" y1="250.0" x2="120.7" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="120.7" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="175.0" y1="250.0" x2="175.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="175.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="229.3" y1="250.0" x2="229.3" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="229.3" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="283.7" y1="250.0" x2="283.7" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="283.7" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="45.0" y1="250.0" x2="50.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="42.0" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-4</text>
+<line x1="45.0" y1="170.0" x2="50.0" y2="170.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="42.0" y="174.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="45.0" y1="90.0" x2="50.0" y2="90.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="42.0" y="94.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="175.0" y="286.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step n</text>
+<line x1="50.0" y1="170.0" x2="300.0" y2="170.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="66.3" y1="170.0" x2="66.3" y2="150.0" stroke="#dc2626" stroke-width="3"/>
+<circle cx="66.3" cy="150.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="66.3" y="142.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="120.7" y1="170.0" x2="120.7" y2="200.0" stroke="#dc2626" stroke-width="3"/>
+<circle cx="120.7" cy="200.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="120.7" y="216.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-1.5</text>
+<line x1="175.0" y1="170.0" x2="175.0" y2="125.0" stroke="#dc2626" stroke-width="3"/>
+<circle cx="175.0" cy="125.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="175.0" y="117.0" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2.25</text>
+<line x1="229.3" y1="170.0" x2="229.3" y2="237.5" stroke="#dc2626" stroke-width="3"/>
+<circle cx="229.3" cy="237.5" r="4" fill="#dc2626" stroke="none"/>
+<text x="229.3" y="253.5" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">-3.38</text>
+<line x1="283.7" y1="170.0" x2="283.7" y2="68.8" stroke="#dc2626" stroke-width="3"/>
+<circle cx="283.7" cy="68.8" r="4" fill="#dc2626" stroke="none"/>
+<text x="283.7" y="60.8" font-size="10" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5.06</text>
+<text x="175.0" y="40.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">forward Euler: × (−1.5)</text>
+<line x1="350.0" y1="250.0" x2="600.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="350.0" y1="250.0" x2="350.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="366.3" y1="250.0" x2="366.3" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="366.3" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="420.7" y1="250.0" x2="420.7" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="420.7" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="475.0" y1="250.0" x2="475.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="475.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="529.3" y1="250.0" x2="529.3" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="529.3" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="583.7" y1="250.0" x2="583.7" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="583.7" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="345.0" y1="250.0" x2="350.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="342.0" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-4</text>
+<line x1="345.0" y1="170.0" x2="350.0" y2="170.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="342.0" y="174.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="345.0" y1="90.0" x2="350.0" y2="90.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="342.0" y="94.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="475.0" y="286.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">step n</text>
+<line x1="350.0" y1="170.0" x2="600.0" y2="170.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="366.3" y1="170.0" x2="366.3" y2="150.0" stroke="#059669" stroke-width="3"/>
+<circle cx="366.3" cy="150.0" r="4" fill="#059669" stroke="none"/>
+<text x="366.3" y="142.0" font-size="10" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="420.7" y1="170.0" x2="420.7" y2="164.3" stroke="#059669" stroke-width="3"/>
+<circle cx="420.7" cy="164.3" r="4" fill="#059669" stroke="none"/>
+<text x="420.7" y="156.3" font-size="10" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.286</text>
+<line x1="475.0" y1="170.0" x2="475.0" y2="168.4" stroke="#059669" stroke-width="3"/>
+<circle cx="475.0" cy="168.4" r="4" fill="#059669" stroke="none"/>
+<text x="475.0" y="160.4" font-size="10" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.0816</text>
+<line x1="529.3" y1="170.0" x2="529.3" y2="169.5" stroke="#059669" stroke-width="3"/>
+<circle cx="529.3" cy="169.5" r="4" fill="#059669" stroke="none"/>
+<text x="529.3" y="161.5" font-size="10" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.0233</text>
+<line x1="583.7" y1="170.0" x2="583.7" y2="169.9" stroke="#059669" stroke-width="3"/>
+<circle cx="583.7" cy="169.9" r="4" fill="#059669" stroke="none"/>
+<text x="583.7" y="161.9" font-size="10" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.00666</text>
+<text x="475.0" y="40.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">backward Euler: ÷ 3.5</text>
+</svg>

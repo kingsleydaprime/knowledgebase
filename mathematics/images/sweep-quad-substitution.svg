@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img">
+<title>Removing a singularity by substitution. Left: 1/√x on 0 to 1 shoots up to infinity at x = 0, though its area is 2. Right: put x = t², so dx = 2t dt, and the integrand becomes 2t/t = 2, a flat line whose area, 2, any rule gets exactly</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="250.0" x2="300.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="50.0" y1="250.0" x2="50.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="50.0" y1="250.0" x2="50.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="50.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="169.0" y1="250.0" x2="169.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="169.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="288.1" y1="250.0" x2="288.1" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="288.1" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="45.0" y1="250.0" x2="50.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="42.0" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="45.0" y1="186.7" x2="50.0" y2="186.7" stroke="#1f2933" stroke-width="1.5"/>
+<text x="42.0" y="190.7" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="45.0" y1="123.3" x2="50.0" y2="123.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="42.0" y="127.3" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="45.0" y1="60.0" x2="50.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="42.0" y="64.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<text x="175.0" y="286.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x</text>
+<path d="M 56.6 60.0 L 57.8 74.7 L 58.9 86.5 L 60.1 96.1 L 61.2 104.3 L 62.4 111.2 L 63.6 117.3 L 64.7 122.6 L 65.9 127.4 L 67.0 131.6 L 68.2 135.4 L 69.3 138.9 L 70.5 142.1 L 71.7 145.0 L 72.8 147.7 L 74.0 150.2 L 75.1 152.5 L 76.3 154.7 L 77.4 156.7 L 78.6 158.6 L 79.8 160.4 L 80.9 162.1 L 82.1 163.7 L 83.2 165.2 L 84.4 166.7 L 85.5 168.0 L 86.7 169.3 L 87.9 170.6 L 89.0 171.8 L 90.2 172.9 L 91.3 174.0 L 92.5 175.0 L 93.7 176.0 L 94.8 177.0 L 96.0 177.9 L 97.1 178.8 L 98.3 179.7 L 99.4 180.5 L 100.6 181.3 L 101.8 182.1 L 102.9 182.8 L 104.1 183.5 L 105.2 184.2 L 106.4 184.9 L 107.5 185.6 L 108.7 186.2 L 109.9 186.8 L 111.0 187.4 L 112.2 188.0 L 113.3 188.6 L 114.5 189.2 L 115.6 189.7 L 116.8 190.2 L 118.0 190.7 L 119.1 191.2 L 120.3 191.7 L 121.4 192.2 L 122.6 192.6 L 123.7 193.1 L 124.9 193.5 L 126.1 194.0 L 127.2 194.4 L 128.4 194.8 L 129.5 195.2 L 130.7 195.6 L 131.8 196.0 L 133.0 196.4 L 134.2 196.7 L 135.3 197.1 L 136.5 197.5 L 137.6 197.8 L 138.8 198.1 L 139.9 198.5 L 141.1 198.8 L 142.3 199.1 L 143.4 199.4 L 144.6 199.8 L 145.7 200.1 L 146.9 200.4 L 148.0 200.7 L 149.2 200.9 L 150.4 201.2 L 151.5 201.5 L 152.7 201.8 L 153.8 202.0 L 155.0 202.3 L 156.2 202.6 L 157.3 202.8 L 158.5 203.1 L 159.6 203.3 L 160.8 203.6 L 161.9 203.8 L 163.1 204.1 L 164.3 204.3 L 165.4 204.5 L 166.6 204.7 L 167.7 205.0 L 168.9 205.2 L 170.0 205.4 L 171.2 205.6 L 172.4 205.8 L 173.5 206.0 L 174.7 206.2 L 175.8 206.4 L 177.0 206.6 L 178.1 206.8 L 179.3 207.0 L 180.5 207.2 L 181.6 207.4 L 182.8 207.6 L 183.9 207.8 L 185.1 208.0 L 186.2 208.1 L 187.4 208.3 L 188.6 208.5 L 189.7 208.7 L 190.9 208.8 L 192.0 209.0 L 193.2 209.2 L 194.3 209.3 L 195.5 209.5 L 196.7 209.7 L 197.8 209.8 L 199.0 210.0 L 200.1 210.1 L 201.3 210.3 L 202.4 210.4 L 203.6 210.6 L 204.8 210.7 L 205.9 210.9 L 207.1 211.0 L 208.2 211.2 L 209.4 211.3 L 210.5 211.4 L 211.7 211.6 L 212.9 211.7 L 214.0 211.8 L 215.2 212.0 L 216.3 212.1 L 217.5 212.2 L 218.7 212.4 L 219.8 212.5 L 221.0 212.6 L 222.1 212.8 L 223.3 212.9 L 224.4 213.0 L 225.6 213.1 L 226.8 213.2 L 227.9 213.4 L 229.1 213.5 L 230.2 213.6 L 231.4 213.7 L 232.5 213.8 L 233.7 213.9 L 234.9 214.1 L 236.0 214.2 L 237.2 214.3 L 238.3 214.4 L 239.5 214.5 L 240.6 214.6 L 241.8 214.7 L 243.0 214.8 L 244.1 214.9 L 245.3 215.0 L 246.4 215.1 L 247.6 215.2 L 248.7 215.3 L 249.9 215.4 L 251.1 215.5 L 252.2 215.6 L 253.4 215.7 L 254.5 215.8 L 255.7 215.9 L 256.8 216.0 L 258.0 216.1 L 259.2 216.2 L 260.3 216.3 L 261.5 216.4 L 262.6 216.5 L 263.8 216.6 L 264.9 216.7 L 266.1 216.8 L 267.3 216.8 L 268.4 216.9 L 269.6 217.0 L 270.7 217.1 L 271.9 217.2 L 273.0 217.3 L 274.2 217.4 L 275.4 217.5 L 276.5 217.5 L 277.7 217.6 L 278.8 217.7 L 280.0 217.8 L 281.2 217.9 L 282.3 217.9 L 283.5 218.0 L 284.6 218.1 L 285.8 218.2 L 286.9 218.3 L 288.1 218.3" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<text x="175.0" y="40.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1/√x: infinite at x = 0</text>
+<line x1="315.0" y1="150.0" x2="350.0" y2="150.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="350.0" y1="150.0" x2="341.9" y2="146.1" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="350.0" y1="150.0" x2="341.9" y2="153.9" stroke="#6b7280" stroke-width="1.5"/>
+<text x="332.0" y="140.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x = t²</text>
+<line x1="370.0" y1="250.0" x2="620.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="370.0" y1="250.0" x2="370.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="370.0" y1="250.0" x2="370.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="370.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="489.0" y1="250.0" x2="489.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="489.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="608.1" y1="250.0" x2="608.1" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="608.1" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="365.0" y1="250.0" x2="370.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="362.0" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="365.0" y1="186.7" x2="370.0" y2="186.7" stroke="#1f2933" stroke-width="1.5"/>
+<text x="362.0" y="190.7" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="365.0" y1="123.3" x2="370.0" y2="123.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="362.0" y="127.3" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="365.0" y1="60.0" x2="370.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="362.0" y="64.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<text x="495.0" y="286.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">t</text>
+<path d="M 370.0 250.0 L 370.0 186.7 L 608.1 186.7 L 608.1 250.0 Z" fill="#059669" fill-opacity="0.22" stroke="#059669" stroke-width="1"/>
+<path d="M 370.0 186.7 L 489.0 186.7 L 608.1 186.7" stroke="#059669" stroke-width="2.5" fill="none"/>
+<text x="495.0" y="40.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2t · 1/t = 2: area 2</text>
+</svg>

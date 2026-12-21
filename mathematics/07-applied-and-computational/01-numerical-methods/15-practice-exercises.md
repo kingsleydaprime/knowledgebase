@@ -53,7 +53,7 @@ Implement Gaussian elimination **without** pivoting. Solve a system whose first 
 
 **8. Reproduce Runge's phenomenon.**
 Interpolate $f(x) = 1/(1+25x^2)$ on $[-1,1]$ with polynomials through 5, 10, and 20 **equally spaced** points. Plot. Then repeat at **Chebyshev** nodes.
-**Done when:** the equally-spaced error *grows* with more points while the Chebyshev error shrinks. **More data made it worse — that's the lesson** → [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|note 08]].
+**Done when:** the equally-spaced error *grows* with more points while the Chebyshev error shrinks. **More data made it worse — that's the lesson** → [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|note 08]].
 
 **9. Do a convergence study.**
 Integrate $\int_0^1 e^x dx$ with the trapezoid rule and with Simpson's, halving $h$ five times. Compute the ratio of successive errors.
@@ -70,11 +70,11 @@ Integrate something with a singularity ($1/\sqrt{x}$ on $[0,1]$) and something o
 
 **11. Hit the stiffness wall.**
 Integrate $y' = -1000(y - \cos t) - \sin t$ with explicit RK4 at fixed steps, and with an implicit/adaptive stiff solver. Count steps and compare stability.
-**Done when:** the explicit method either explodes or needs orders of magnitude more steps, and you can state the stability condition that forced it → [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|note 11]].
+**Done when:** the explicit method either explodes or needs orders of magnitude more steps, and you can state the stability condition that forced it → [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2|note 11]].
 
 **12. Watch conditioning wreck an optimiser.**
 Minimise the Rosenbrock function from $(-1.2, 1)$ with plain gradient descent and with a quasi-Newton method (BFGS). Count iterations.
-**Done when:** you have both counts, and can explain the difference in terms of the Hessian's condition number rather than "BFGS is better" → [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|note 13]] · [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1|Eigenvalues 1]].
+**Done when:** you have both counts, and can explain the difference in terms of the Hessian's condition number rather than "BFGS is better" → [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1|note 13]] · [[mathematics/07-applied-and-computational/01-numerical-methods/06-eigenvalues-1|Eigenvalues 1]].
 
 ## Seeing exercise 12's valley
 <!-- bite: 08b58d5a-f7f4-4b73-84f5-868c918665de -->

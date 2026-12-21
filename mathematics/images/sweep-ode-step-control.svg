@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img">
+<title>The step-size rule h_new = h × (tol/err)^(1/2) with h = 0.1 and tol = 0.001. An error of 0.004, four times too big, gives h_new = 0.05: the step is rejected and halved. An error equal to tol keeps h = 0.1. An error of 0.00025, four times smaller, lets the step grow to 0.2</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="250.0" x2="500.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="65.0" y1="250.0" x2="70.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="254.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="65.0" y1="210.4" x2="70.0" y2="210.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="214.4" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.05</text>
+<line x1="65.0" y1="170.8" x2="70.0" y2="170.8" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="174.8" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="65.0" y1="131.2" x2="70.0" y2="131.2" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="135.2" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.15</text>
+<line x1="65.0" y1="91.7" x2="70.0" y2="91.7" stroke="#1f2933" stroke-width="1.5"/>
+<text x="62.0" y="95.7" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<text x="285.0" y="286.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">error estimate (log scale)</text>
+<text x="60.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">new h</text>
+<line x1="70.0" y1="250.0" x2="70.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="70.0" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.0001</text>
+<line x1="176.9" y1="250.0" x2="176.9" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="176.9" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.00025</text>
+<line x1="338.8" y1="250.0" x2="338.8" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="338.8" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.001</text>
+<line x1="500.6" y1="250.0" x2="500.6" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="500.6" y="268.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.004</text>
+<path d="M 70.0 -0.3 L 74.3 4.2 L 78.6 8.7 L 82.9 13.1 L 87.2 17.4 L 91.5 21.7 L 95.8 25.8 L 100.1 29.9 L 104.4 34.0 L 108.7 37.9 L 113.0 41.8 L 117.3 45.6 L 121.6 49.3 L 125.9 53.0 L 130.2 56.6 L 134.5 60.1 L 138.8 63.6 L 143.1 67.0 L 147.4 70.3 L 151.7 73.6 L 156.0 76.8 L 160.3 80.0 L 164.6 83.1 L 168.9 86.1 L 173.2 89.1 L 177.5 92.0 L 181.8 94.9 L 186.1 97.8 L 190.4 100.5 L 194.7 103.3 L 199.0 105.9 L 203.3 108.6 L 207.6 111.2 L 211.9 113.7 L 216.2 116.2 L 220.5 118.6 L 224.8 121.0 L 229.1 123.4 L 233.4 125.7 L 237.7 127.9 L 242.0 130.2 L 246.3 132.4 L 250.6 134.5 L 254.9 136.6 L 259.2 138.7 L 263.5 140.7 L 267.8 142.7 L 272.1 144.7 L 276.4 146.6 L 280.7 148.5 L 285.0 150.3 L 289.3 152.2 L 293.6 153.9 L 297.9 155.7 L 302.2 157.4 L 306.5 159.1 L 310.8 160.8 L 315.1 162.4 L 319.4 164.0 L 323.7 165.6 L 328.0 167.1 L 332.3 168.6 L 336.6 170.1 L 340.9 171.6 L 345.2 173.0 L 349.5 174.4 L 353.8 175.8 L 358.1 177.1 L 362.4 178.5 L 366.7 179.8 L 371.0 181.0 L 375.3 182.3 L 379.6 183.5 L 383.9 184.8 L 388.2 185.9 L 392.5 187.1 L 396.8 188.3 L 401.1 189.4 L 405.4 190.5 L 409.7 191.6 L 414.0 192.6 L 418.3 193.7 L 422.6 194.7 L 426.9 195.7 L 431.2 196.7 L 435.5 197.7 L 439.8 198.6 L 444.1 199.6 L 448.4 200.5 L 452.7 201.4 L 457.0 202.3 L 461.3 203.2 L 465.6 204.0 L 469.9 204.9 L 474.2 205.7 L 478.5 206.5 L 482.8 207.3 L 487.1 208.1 L 491.4 208.8 L 495.7 209.6 L 500.0 210.3" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<rect x="338.8" y="60.0" width="161.2" height="190.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.07"/>
+<text x="419.4" y="75.8" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">err &gt; tol: reject</text>
+<circle cx="500.6" cy="210.4" r="5" fill="#1f2933" stroke="none"/>
+<text x="508.6" y="202.4" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h = 0.05</text>
+<circle cx="338.8" cy="170.8" r="5" fill="#1f2933" stroke="none"/>
+<text x="346.8" y="162.8" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h = 0.1</text>
+<circle cx="176.9" cy="91.7" r="5" fill="#1f2933" stroke="none"/>
+<text x="184.9" y="83.7" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">h = 0.2</text>
+<text x="280.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Too much error shrinks the step; spare accuracy grows it</text>
+</svg>

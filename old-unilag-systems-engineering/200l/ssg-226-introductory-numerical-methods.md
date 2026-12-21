@@ -83,24 +83,34 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Worked example 4: the formulas on the exponential|Worked example 4: the formulas on the exponential]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/07-finite-difference-operators#Your turn: derivatives from a table|Your turn: derivatives from a table]]
 8. **[[mathematics/07-applied-and-computational/01-numerical-methods/08-difference-equations|Difference equations]]**
-9. **[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Interpolation]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Two different jobs|Two different jobs]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Polynomial interpolation|Polynomial interpolation]]
-10. **[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|Splines]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Splines|Splines]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Least squares|Least squares]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Choosing a fit|Choosing a fit]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Multidimensional|Multidimensional]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation#Practical notes|Practical notes]]
-11. **[[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules|Numerical integration of the error function and elliptic integrals]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Why|Why]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Newton–Cotes rules|Newton–Cotes rules]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Gaussian quadrature|Gaussian quadrature]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Adaptive quadrature|Adaptive quadrature]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Special cases|Special cases]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Monte Carlo|Monte Carlo]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Numerical differentiation, briefly|Numerical differentiation, briefly]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules#Practical notes|Practical notes]]
+9. **[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|Interpolation]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#What interpolation is|What interpolation is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#Two different jobs|Two different jobs]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#Worked example 1: linear interpolation|Worked example 1: linear interpolation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#Polynomial interpolation|Polynomial interpolation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#Worked example 2: a Lagrange polynomial by hand|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#The Runge phenomenon|The Runge phenomenon]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1#Worked example 4: three points that miss the bump|Worked examples]] (2)
+10. **[[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2|Splines]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#What splines and least squares are|What splines and least squares are]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#Splines|Splines]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#Spline variants worth knowing|Spline variants worth knowing]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#Worked example 1: a natural spline through three points|Worked example 1: a natural spline through three points]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#Least squares|Least squares]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#Worked example 2: a least-squares line by hand|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#Robust fits and regularisation|Robust fits and regularisation]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#Worked example 4: ridge by hand|Worked example 4: ridge by hand]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#Choosing a fit|Choosing a fit]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#Worked example 5: two models, one data set|Worked example 5: two models, one data set]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2#More than one input|More than one input]]
+11. **[[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1|Numerical integration of the error function and elliptic integrals]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#What quadrature is|What quadrature is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Newton–Cotes rules|Newton–Cotes rules]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Why Simpson's rule is free accuracy|Why Simpson's rule is free accuracy]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Worked example 1: Simpson against the trapezoid|Worked examples]] (3)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Gaussian quadrature|Gaussian quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Gauss on any interval|Gauss on any interval]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Worked example 4: two-point Gauss on [1, 3]|Worked example 4: two-point Gauss on [1, 3]]]
 
 ## About this page
 

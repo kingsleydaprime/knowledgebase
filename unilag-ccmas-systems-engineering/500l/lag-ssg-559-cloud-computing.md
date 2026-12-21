@@ -32,6 +32,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[devops/00-the-physical-layer/02-virtualisation-and-hypervisors#What virtualisation actually bought|What virtualisation actually bought]]
    - [[devops/00-the-physical-layer/02-virtualisation-and-hypervisors#The honest cost|The honest cost]]
 3. **[[devops/03-docker/index|Containerisation]]**
+   - [[devops/03-docker/index#What you'll be able to do|What you'll be able to do]]
    - [[devops/03-docker/index#Reading order|Reading order]]
 4. **[[devops/08-cloud/03-object-storage-and-direct-uploads|Cloud infrastructure: storage, networking and compute]]**
    - [[devops/08-cloud/03-object-storage-and-direct-uploads#1. The S3 API Is a Standard, Not a Product|1. The S3 API Is a Standard, Not a Product]]
@@ -41,6 +42,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[devops/08-cloud/03-object-storage-and-direct-uploads#5. Big Files: Multipart and Async Processing|5. Big Files: Multipart and Async Processing]]
    - [[devops/08-cloud/03-object-storage-and-direct-uploads#6. Checklist for a New Bucket|6. Checklist for a New Bucket]]
 5. **[[devops/06-secret-management/index|Cloud security]]**
+   - [[devops/06-secret-management/index#What you'll be able to do|What you'll be able to do]]
    - [[devops/06-secret-management/index#Reading order|Reading order]]
 6. **[[devops/11-delivery-and-advanced/04-cloud-design-patterns|Developing, deploying and scaling cloud applications]]**
    - [[devops/11-delivery-and-advanced/04-cloud-design-patterns#The premise: the cloud fails, by design|The premise: the cloud fails, by design]]
@@ -51,8 +53,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
 7. **[[devops/08-cloud/04-cloud-databases|Cloud databases]]**
 8. **[[devops/08-cloud/05-cloud-migration-management-and-cost|Cloud migration, management tools and cost management]]**
 9. **[[devops/05-ci-cd/index|Cloud DevOps]]**
+   - [[devops/05-ci-cd/index#What you'll be able to do|What you'll be able to do]]
    - [[devops/05-ci-cd/index#Reading order|Reading order]]
-   - [[devops/05-ci-cd/index#Where this borders other domains|Where this borders other domains]]
+   - [[devops/05-ci-cd/index#Where neighbouring topics live|Where neighbouring topics live]]
 10. **[[devops/09-infrastructure-as-code/01-provisioning-and-terraform|Infrastructure as code]]**
    - [[devops/09-infrastructure-as-code/01-provisioning-and-terraform#Infrastructure as Code — the idea|Infrastructure as Code — the idea]]
    - [[devops/09-infrastructure-as-code/01-provisioning-and-terraform#Two disciplines: provisioning vs configuration|Two disciplines: provisioning vs configuration]]

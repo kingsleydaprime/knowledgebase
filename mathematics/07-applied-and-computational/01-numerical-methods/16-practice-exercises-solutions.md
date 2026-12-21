@@ -123,7 +123,7 @@ At Chebyshev nodes (clustered toward the endpoints) the error **falls** with $n$
 
 **Why:** the interpolation error carries a factor $\prod(x - x_i)$, which for equally-spaced nodes grows enormously near the interval ends. Chebyshev nodes are exactly the placement that minimises that product's maximum.
 
-**The practical consequence: never fit a high-degree polynomial through equally-spaced data.** Use low-degree piecewise fits (splines) or Chebyshev nodes. This is also why high-degree polynomial regression on evenly-sampled data behaves badly at the edges → [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation|note 08]].
+**The practical consequence: never fit a high-degree polynomial through equally-spaced data.** Use low-degree piecewise fits (splines) or Chebyshev nodes. This is also why high-degree polynomial regression on evenly-sampled data behaves badly at the edges → [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|note 08]].
 
 ### 9. Convergence study
 
@@ -156,7 +156,7 @@ An implicit/BDF solver takes steps sized by the *accuracy* you asked for, not by
 
 **Stiffness is when stability, not accuracy, dictates the step size.** It arises when the system has widely separated timescales — here a fast decay of rate 1000 alongside slow $O(1)$ dynamics. The fast mode is uninteresting (it dies immediately) but it *governs the step size* for any explicit method.
 
-**Recognising it matters practically:** chemical kinetics, circuits, control systems and stiff PDE discretisations all show it, and "my ODE solver is mysteriously slow" is almost always this → [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations|note 11]].
+**Recognising it matters practically:** chemical kinetics, circuits, control systems and stiff PDE discretisations all show it, and "my ODE solver is mysteriously slow" is almost always this → [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1|note 11]].
 
 ### 12. Conditioning and optimisers
 
@@ -169,7 +169,7 @@ Rosenbrock from $(-1.2, 1)$:
 
 BFGS builds an approximation to the inverse Hessian, which **rescales the space** so the valley looks round. In the rescaled coordinates, steepest descent is a good direction.
 
-**This is the same $\kappa$ from exercise 3, in a different costume**, and it's why preconditioning matters, why input normalisation helps neural network training, and why Adam's per-parameter scaling works → [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation|note 13]] · [[machine-learning/index|AI & ML]].
+**This is the same $\kappa$ from exercise 3, in a different costume**, and it's why preconditioning matters, why input normalisation helps neural network training, and why Adam's per-parameter scaling works → [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1|note 13]] · [[machine-learning/index|AI & ML]].
 
 ## Related
 - [[mathematics/07-applied-and-computational/01-numerical-methods/15-practice-exercises|the exercises]]
