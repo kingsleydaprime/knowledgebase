@@ -4,9 +4,14 @@ id: f1b77b08-412f-4e1e-8e34-bf0eb6659b15
 
 # What Systems Engineering Is
 
-Software engineering asks *how do we build this thing well?* Systems engineering asks a question one level up: **given a need, what should be built at all, how do we decompose it so specialists can build the pieces, and how do we know the assembled whole does what was needed?**
+**Systems engineering is deciding, for a given need, what should be built at all, how to split it so specialists can build the pieces, and how to know the assembled whole does what was needed.**
 
-INCOSE's definition, compressed: *a transdisciplinary approach to realising successful systems* — where "successful" means it satisfies the need across its entire life, not that it passes its tests.
+## What systems engineering is
+<!-- bite: 61af27b7-336b-495a-87cd-dac5e3ac7286 -->
+
+How is it different from software engineering? Software engineering asks *how do we build this thing well?* Systems engineering asks the question one level up.
+
+INCOSE's definition, compressed: *a transdisciplinary approach to realising successful systems*, where "successful" means it meets the need across its whole life, not that it passes its tests.
 
 ## The problem it exists to solve
 <!-- bite: f0a5b711-7a19-443b-9e91-4241efb37611 -->

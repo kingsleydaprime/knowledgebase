@@ -4,11 +4,14 @@ id: b9011353-d8c4-496c-9eee-d0e2b074dcf1
 
 # Practice Exercises
 
-**Paper for Part A. A language with algebraic data types for B–D** — Haskell, OCaml, Rust or Scala are natural; Python works with more typing.
+**These exercises practise lambda calculus, semantics, types and Curry–Howard, by hand and in code.**
 
-Solutions in [[programming-language-theory/09-practice-exercises-solutions|note 09]].
+## What these exercises need
+<!-- bite: f99ea794-d5b9-418e-80a8-1f0be93032f4 -->
 
----
+What do you need? **Paper for Part A. A language with algebraic data types for Parts B–D**: Haskell, OCaml, Rust or Scala are natural; Python works with more typing.
+
+Solutions are in [[programming-language-theory/09-practice-exercises-solutions|note 09]].
 
 ## Part A — Lambda calculus (note 02)
 <!-- bite: 1500d1a8-1f65-4f71-9856-58946ff4e78a -->

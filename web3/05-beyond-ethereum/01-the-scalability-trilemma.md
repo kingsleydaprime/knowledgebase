@@ -4,7 +4,12 @@ id: 96d49579-0fcf-49dd-a1a0-c24532154273
 
 # The Scalability Trilemma
 
-The scalability trilemma is the claim that a blockchain can't easily be open to everyone, safe from attack, and fast all at once, so it usually has to pick two. It explains why Bitcoin and Ethereum are slow and costly to use while some newer chains are fast but run by fewer computers. This lesson looks at how true that claim is.
+**The scalability trilemma is the claim that a blockchain can't easily be open to everyone, safe from attack, and fast all at once, so it usually has to pick two.**
+
+## What the scalability trilemma is
+<!-- bite: 1d947719-675a-4910-8e06-586cfe020a40 -->
+
+Can a blockchain be open, safe and fast at once? It explains why Bitcoin and Ethereum are slow and costly to use while some newer chains are fast but run by fewer computers.
 
 ## The claim
 <!-- bite: a0aa8f72-a219-471e-8536-aa9bbfd11321 -->

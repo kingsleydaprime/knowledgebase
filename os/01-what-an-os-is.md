@@ -4,10 +4,12 @@ id: 2cc9eab4-3987-4e68-8877-d91eba66efc2
 
 # What an OS Is
 
-**Source:** `[reference]` — built out August 2026 from the plan in [[os/index|the OS README]]. The overview note [[os/fundamentals|fundamentals]] covers the same ground more briefly.
+**An operating system is the program that shares a computer's hardware between programs, safely, behind a few simple interfaces.**
 
-## The three jobs
+## What an OS is
 <!-- bite: 4081167b-8a5d-4a51-89af-5fe0570a266a -->
+
+What does an operating system actually do?
 
 Strip away everything else and an OS does three things:
 

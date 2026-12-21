@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - pause the world with `get_tree().paused` while menus stay alive, using process modes;
 - save a versioned best score with `ConfigFile` to `user://`, and ignore saves from other versions.
 
-## The game as a state machine
+## What a game state machine is
 <!-- bite: b9771df8-802e-4f15-b2a0-d4313f0b6f9e -->
+
+What decides whether the world moves or the pause menu shows?
 
 ![The game's screens as states: title to playing, playing to paused and back, playing to game over, and restart from pause or game over](../../images/gd-modes.svg)
 

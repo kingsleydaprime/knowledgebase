@@ -4,7 +4,7 @@ id: c1164099-1b56-4552-bc92-2f7febe9302e
 
 # Into 3D: Camera3D
 
-**In Rooftop Runner you told raylib exactly what to draw, pixel by pixel. In 3D the camera sees the world for you — so what is left for the game to decide?**
+**A 3D game describes a world of models in space and a camera looking at it, and the graphics card works out what the camera sees.**
 
 ## Before you start
 <!-- bite: a263f792-e197-4e13-8d01-6820967b64ad -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - set up a `Camera3D` and draw inside `BeginMode3D`/`EndMode3D`;
 - turn a box on the same fixed-timestep loop Rooftop Runner used;
 - say why a point twice as far looks half as big.
+
+## What changes in 3D
+<!-- bite: 6cf05e88-07ea-4deb-943b-5787f3a4ec0b -->
+
+In Rooftop Runner you told raylib exactly what to draw, pixel by pixel. In 3D the camera sees the world for you — so what is left for the game to decide?
 
 ## Terms used in this lesson
 <!-- bite: e93b481f-8bec-4543-81c9-2f0de28af0cd -->

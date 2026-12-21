@@ -4,12 +4,17 @@ id: e1c4e7be-6138-498c-a63f-6097d4845b19
 
 # The Relational Model 2: Relational Algebra and Its Equivalences
 
-The Relational Model 1 treated a table as a set of rows. What operations can you do on such sets, and when do two different queries give the same answer?
+**Relational algebra is the small set of operations on tables, such as select, project and join, that every SQL query can be rewritten into.**
 
 ## Before you start
 <!-- bite: 0045543d-d3fb-4043-a26c-1f2d1520a6e2 -->
 
 You should have read [[databases/06-the-relational-model-1|06 — The Relational Model 1: Codd's Idea and Tables as Relations]], which covered Codd's idea, data independence, and what it means for a table to be a relation. This lesson carries straight on from it.
+
+## What relational algebra is
+<!-- bite: ebaf868f-e225-462b-b9d5-56f965a99a1d -->
+
+The Relational Model 1 treated a table as a set of rows. What operations can you do on such sets, and when do two different queries give the same answer?
 
 ## Relational algebra
 <!-- bite: 13de300f-3b22-4d0c-aafa-a759a39005a1 -->

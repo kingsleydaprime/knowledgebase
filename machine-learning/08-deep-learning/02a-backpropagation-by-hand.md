@@ -17,7 +17,7 @@ After this lesson you will be able to:
 2. compute the output and hidden deltas and update every weight with a learning rate;
 3. explain the learning rate and momentum, and check that the step lowered the error.
 
-## The recipe
+## What backpropagation by hand is
 <!-- bite: 38b5a85b-132d-493e-a125-9f945bea7982 -->
 
 How does a network know which weight to blame for an error? It works backwards from the output, one layer at a time.

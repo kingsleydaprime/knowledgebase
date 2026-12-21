@@ -4,6 +4,13 @@ id: 8d555585-dc8b-4372-a7cf-35f69ceafb3a
 
 # React Three Fiber (R3F)
 
+**React Three Fiber is a React renderer for three.js: you write the 3D scene as React components.**
+
+## What React Three Fiber is
+<!-- bite: 211c18cd-30ab-45c8-a921-44ca0345bce0 -->
+
+Can you write a 3D scene the React way?
+
 React Three Fiber is a React renderer for three.js — not a wrapper that calls three.js imperatively from `useEffect`, but a genuine **custom React reconciler** (the same mechanism react-dom uses to turn JSX into DOM nodes) that turns JSX into three.js scene graph objects directly. This is a meaningfully deeper integration than how [[frontend/frameworks/gsap/07-react-integration|GSAP integrates with React]], which stays fully imperative underneath a `useGSAP` convenience hook.
 
 ## Installing

@@ -4,6 +4,13 @@ id: 356e2642-01ba-4366-961d-15a69cd0cf12
 
 # Variants: Named States and Orchestration
 
+**A variant is a named animation state, like "open" or "closed", that you define once and reuse across elements.**
+
+## What variants are
+<!-- bite: e8b47506-03e0-4764-999c-05ea080c2435 -->
+
+What happens when many elements need to animate together?
+
 Passing animation objects inline (`animate={{ opacity: 1 }}`) works for a single element, but breaks down once multiple related elements need to animate together, or the same animation state needs reusing across renders. **Variants** solve this by naming states instead of describing them inline.
 
 ## Basic variants

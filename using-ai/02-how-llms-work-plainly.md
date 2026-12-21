@@ -4,7 +4,12 @@ id: 1e32ac98-499e-48ea-8e6a-cf3cf75d66f0
 
 # How LLMs Work, Plainly
 
-An LLM, or large language model, works by guessing the next word over and over, using everything written so far, until its answer is done. That one simple game explains most of what you see when you chat with ChatGPT or Claude. Once you know it, the way these tools behave stops feeling random.
+**An LLM, or large language model, works by guessing the next word over and over, using everything written so far, until its answer is done.**
+
+## What an LLM does when it answers
+<!-- bite: 8a7891ac-8963-4d45-9701-2576bb5d232c -->
+
+Why do AI chats behave the way they do? That one simple game explains most of what you see when you chat with ChatGPT or Claude. Once you know it, the way these tools behave stops feeling random.
 
 ## Think of it like this
 <!-- bite: b5f9fb14-38cc-4e4d-9448-b90d58ff263f -->

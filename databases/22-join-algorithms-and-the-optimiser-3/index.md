@@ -4,12 +4,17 @@ id: 8e188194-516c-4f16-98b9-677bea5787f1
 
 # Join Algorithms and the Optimiser 3: Fixing Bad Plans, Pagination and the Lab
 
-Join Algorithms and the Optimiser 2 showed how the planner's estimates fail. What do you do when it picks a bad plan, and what does pagination quietly cost?
+**Fixing a bad plan means giving the planner better information, such as fresh statistics or a better index, or rewriting the query, until it picks a faster plan.**
 
 ## Before you start
 <!-- bite: feecfe1d-9ea3-4885-8bff-933f241d5f6c -->
 
 You should have read [[databases/21-join-algorithms-and-the-optimiser-2/index|21 — Join Algorithms and the Optimiser 2: Join Order and Cost Estimation]], which covered what PostgreSQL chooses, how it searches join orders, and how its cost estimates are made and where they fail. This lesson carries straight on from it.
+
+## What fixing a bad plan is
+<!-- bite: 6e6688b7-a49e-4d14-b2ce-03c65086729e -->
+
+Join Algorithms and the Optimiser 2 showed how the planner's estimates fail. What do you do when it picks a bad plan, and what does pagination quietly cost?
 
 ## 1. When the planner is wrong
 <!-- bite: d6c6baa6-c7ee-4251-90f4-b4a0a4d8837c -->

@@ -4,7 +4,14 @@ id: 7696431b-61fa-4057-af83-7f3efd8a7251
 
 # Computational Methods and FEM
 
-The finite element method, or FEM, is a way of solving hard engineering equations on a computer by splitting an object into many small simple pieces and solving for each piece. Engineers use it to check car crashes, bridges and phone cases before anything is built, and this lesson also shows how its results can look right and still be wrong.
+**The finite element method, or FEM, is a way of solving hard engineering equations on a computer by splitting an object into many small simple pieces and solving for each piece.**
+
+## What the finite element method is
+<!-- bite: 7263861b-e3e4-4a1a-a3c2-3326fe981820 -->
+
+How do engineers test a car crash before building the car?
+
+Engineers use it to check car crashes, bridges and phone cases before anything is built. Its results can look right and still be wrong, so checking them is part of the method.
 
 ## Why numerical methods
 <!-- bite: 526eb15e-f3da-42bd-943d-b9bc6fb47300 -->

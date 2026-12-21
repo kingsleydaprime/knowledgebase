@@ -4,7 +4,12 @@ id: 5dfbad0b-d68e-4c19-bd0e-9bf6f763a683
 
 # Templates and Concepts
 
-A template is a recipe for a function or class that works with many types, and a concept is a rule saying which types the recipe accepts. The containers you use every day, like `std::vector`, are templates. Concepts were added in C++20 to make templates safer and their error messages easier to read.
+**A template is a recipe for a function or class that works with many types, and a concept is a rule saying which types the recipe accepts.**
+
+## What templates and concepts are
+<!-- bite: ae59edca-f178-491c-8915-b115ce9efe3c -->
+
+How does one `std::vector` hold ints, strings and your own types? The containers you use every day, like `std::vector`, are templates. Concepts were added in C++20 to make templates safer and their error messages easier to read.
 
 ## Function templates
 <!-- bite: a8b65d5c-bd9e-4d31-9f09-4ad206f69352 -->

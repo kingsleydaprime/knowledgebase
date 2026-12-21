@@ -4,12 +4,17 @@ id: 3e64f9fd-4dad-4953-8480-bf4a41a21e06
 
 # Pole Placement 2: Placing Poles, Worked
 
-Pole Placement 1 showed state feedback moving every pole. Can you find the gains yourself, by matching coefficients and by Ackermann's formula?
+**Pole placement is choosing the state-feedback gains so the closed-loop poles land where you want them.**
 
 ## Before you start
 <!-- bite: ebed7bf0-4bd2-4251-b55b-ba9cd7d33970 -->
 
 You should have read [[control-theory/63-pole-placement-1|63 — Pole Placement 1: State Feedback and Choosing Poles]], which covered feeding back every state to put the poles exactly where you choose, where to choose, and integral action. This lesson carries straight on from it.
+
+## What pole placement is
+<!-- bite: f137a9f3-4b08-443e-9356-d3e905774d59 -->
+
+Pole Placement 1 showed state feedback moving every pole. Can you find the gains yourself, by matching coefficients and by Ackermann's formula?
 
 ## Worked example 1: placing a scalar pole
 <!-- bite: 51bba2db-e353-4eb8-95c8-edda42951182 -->

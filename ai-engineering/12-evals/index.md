@@ -4,7 +4,7 @@ id: c2cc6ebe-f1fd-4ea1-8f13-a8eb3156135e
 
 # Evals
 
-An eval is a test for an AI feature: a set of example inputs with the answers you expect, used to score how well the feature does. Ordinary tests check for one exact answer, but AI replies vary, so evals measure how often the feature gets it right. They tell you whether a change to a prompt or model made things better or worse.
+**An eval is a test for an AI feature: a set of example inputs with the answers you expect, used to score how well the feature does.**
 
 ## Before you start
 <!-- bite: dacd1dda-3794-432a-a82b-e8cccb219124 -->
@@ -24,6 +24,11 @@ After this lesson you will be able to:
 5. Gate changes in CI: a floor, no regressions, and must-pass cases.
 
 **Study route.** Read §1–7. Then, before running anything, do week 3's Build step: write your flagship's golden set. Run the lab after that, and compare your set with this one.
+
+## What an eval is
+<!-- bite: e98eea97-9647-45b0-85d7-6bfd9ea4ae4d -->
+
+How do you know a change made your AI feature better? Ordinary tests check for one exact answer, but AI replies vary, so evals measure how often the feature gets it right. They tell you whether a change to a prompt or model made things better or worse.
 
 ## Think of it like this
 <!-- bite: 08f7193a-8b0b-4b40-9c38-dfdecbed426f -->

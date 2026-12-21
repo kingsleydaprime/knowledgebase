@@ -4,7 +4,7 @@ id: 866285d5-a5bf-46dd-a31d-4e04941d595c
 
 # Module 11: What a Transistor Is (The Third Terminal)
 
-A transistor is a tiny switch with three connections, where a small signal on one connection controls the current between the other two. It is the part that lets one signal control another. The chip in your phone has billions of them.
+**A transistor is a tiny switch with three connections, where a small signal on one connection controls the current between the other two.**
 
 ## Before you start
 <!-- bite: 66a3df3b-10f9-412a-87d5-dda3c8c0f99a -->
@@ -24,6 +24,11 @@ A transistor is a tiny switch with three connections, where a small signal on on
 **Study route:** section 3 is the conceptual core. Section 6 is the calculation that decided the industry — do not skip it.
 
 ---
+
+## What a transistor is
+<!-- bite: ec020a12-9be1-4b38-a84a-9e478e779c35 -->
+
+What does a computer need to switch, billions of times a second? It is the part that lets one signal control another. The chip in your phone has billions of them.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 77ef75d0-289c-4432-9ef9-2c71cf8d7ce6 -->

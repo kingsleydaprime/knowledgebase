@@ -4,7 +4,12 @@ id: d22ae415-6042-4f0f-8d67-f77838f14082
 
 # Dashboards and BI
 
-A dashboard is a screen of charts and numbers that shows how something is doing at a glance, and BI (business intelligence) is the set of tools companies use to build them. A car's dashboard, showing speed and fuel, is the same idea. Most dashboards are badly designed, so this lesson also covers how to make good ones.
+**A dashboard is a screen of charts and numbers that shows how something is doing at a glance, and BI (business intelligence) is the set of tools companies use to build them.**
+
+## What a dashboard is
+<!-- bite: cd2365fe-55b6-47b2-9b35-a31706aae9c9 -->
+
+Seen one before? A car's dashboard, showing speed and fuel, is the same idea. Most dashboards are badly designed, so knowing what makes a good one matters as much as building one.
 
 ## Think of it like this
 <!-- bite: e6573632-8a10-4e6b-8c78-0faeea62c522 -->

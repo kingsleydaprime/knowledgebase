@@ -4,7 +4,7 @@ id: a3227cc9-ef47-49de-a718-573c4674e598
 
 # Calculus — A Preview
 
-Calculus is the maths of things that change, and it answers two questions: how fast is something changing right now, and how much has built up over time. A car's speedometer shows the first one, and the distance it has driven shows the second.
+**Calculus is the maths of things that change, and it answers two questions: how fast is something changing right now, and how much has built up over time.**
 
 ## Before you start
 <!-- bite: 55767f91-5735-407f-90c6-36b96dea4881 -->
@@ -21,6 +21,11 @@ Calculus is the maths of things that change, and it answers two questions: how f
 4. Say what the Fundamental Theorem of Calculus claims, before being able to prove it.
 
 ---
+
+## What calculus is
+<!-- bite: 0f7c1164-1e42-4b7b-b416-e47322422607 -->
+
+What does a speedometer measure? A car's speedometer shows the first one, and the distance it has driven shows the second.
 
 ## 1. Two questions that look unrelated
 <!-- bite: 6a93c513-0cc0-4a84-ae56-0980373eeba8 -->

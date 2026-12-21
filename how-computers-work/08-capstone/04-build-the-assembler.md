@@ -4,7 +4,7 @@ id: b2addb9a-d9fe-417f-980d-e5a60538d9c4
 
 # Module 31: Build the Assembler (Text Becomes Machine Code)
 
-An assembler is a program that turns instructions written as short words, like ADD or LOAD, into the 0s and 1s a CPU actually reads. In this lesson you will build one for PRIME-1. After it, you never have to write machine code by hand again.
+**An assembler is a program that turns instructions written as short words, like ADD or LOAD, into the 0s and 1s a CPU actually reads.**
 
 ## Before you start
 <!-- bite: af9ca041-329d-4f1e-9675-66addb8ed377 -->
@@ -23,6 +23,11 @@ An assembler is a program that turns instructions written as short words, like A
 **Study route:** section 3 is the two-pass argument. Section 5 is what separates a usable tool from a script.
 
 ---
+
+## What an assembler is
+<!-- bite: 8a19efa5-547a-4a92-a4d5-de33f3c516fb -->
+
+Who turns ADD into 0s and 1s? Once you have an assembler, you never have to write machine code by hand again.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: ffdc4e55-d857-4122-909f-d36fdea35ced -->

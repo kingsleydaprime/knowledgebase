@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - steer a body along a path with `NavigationAgent3D.get_next_path_position()`;
 - implement the goat's three-choice behaviour (home / chase / wander) from the Canvas build's round rules.
 
-## Baking the walkable surface
+## What a navigation mesh is
 <!-- bite: c2d43a83-4dd5-4590-9bca-f327e52f6e19 -->
+
+How does the goat know where it can walk?
 
 ![A path through the market aisles from the goat to Ada, routed around the stalls](../../images/gd3-market-path.svg)
 

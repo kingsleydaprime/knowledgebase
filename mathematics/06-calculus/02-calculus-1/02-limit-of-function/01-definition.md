@@ -4,7 +4,7 @@ id: 4cc6e07c-9c78-4b7a-9626-1ae5a91aca41
 
 # The Limit of a Function
 
-A limit is the value a function gets closer and closer to as its input gets closer to some number. What matters is what happens near the number, not at it, and this one idea is what the rest of calculus is built on.
+**A limit is the value a function gets closer and closer to as its input gets closer to some number.**
 
 ## Before you start
 <!-- bite: a3893703-98e4-4fcc-a705-68985066d138 -->
@@ -20,6 +20,11 @@ A limit is the value a function gets closer and closer to as its input gets clos
 4. Identify one-sided limits and say when a two-sided limit fails to exist.
 
 ---
+
+## What a limit is
+<!-- bite: 861685ed-e900-4367-bceb-ea19dff6bfe4 -->
+
+What value is a function heading for? What matters is what happens near the number, not at it, and this one idea is what the rest of calculus is built on.
 
 ## 1. The definition, informally
 <!-- bite: 6f0d8bdc-65fd-4b13-a878-137c2759f043 -->

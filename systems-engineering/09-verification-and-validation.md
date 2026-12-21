@@ -4,10 +4,12 @@ id: eb1d2450-2f53-4ee8-be77-c1edeccc57fd
 
 # Verification and Validation
 
-**Verification:** did we build the thing right? *(against the specification)*
-**Validation:** did we build the right thing? *(against the actual need)*
+**Verification asks "did we build the thing right?" against the specification; validation asks "did we build the right thing?" against the actual need.**
 
-A system can pass every verification activity and fail validation completely. That's Mars Climate Orbiter, and it's every product that meets its requirements and nobody wants.
+## What verification and validation are
+<!-- bite: 483102e1-9ea5-4b19-abdc-9271c3521ea9 -->
+
+Can a system pass every test and still fail? Yes. It can pass every verification activity and fail validation completely. That's Mars Climate Orbiter, and it's every product that meets its requirements and nobody wants.
 
 ## The four methods
 <!-- bite: 91e71d5e-9b9b-4fee-b745-eebb535c87f7 -->

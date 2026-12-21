@@ -4,7 +4,12 @@ id: 7b8a895d-bd69-47ff-9da5-7647829e10a8
 
 # Causal Inference & Econometrics
 
-Causal inference is working out whether one thing actually causes another, not just whether the two tend to happen together. It matters when you want to change something and know what will happen as a result. For example, people who carry umbrellas get wet more often, but the umbrella is not the cause. Rain causes both.
+**Causal inference is working out whether one thing actually causes another, not just whether the two tend to happen together.**
+
+## What causal inference is
+<!-- bite: 2d304379-3655-461f-bff7-fb53090f24db -->
+
+Do umbrellas make people wet? People who carry umbrellas get wet more often, but the umbrella isn't the cause: rain causes both. Causal inference is how you tell those apart, and it matters whenever you want to change something and know what will happen as a result.
 
 ## Prediction vs causation — a fundamental split
 <!-- bite: 44eaad75-049b-44ac-a0ae-e752fef947f5 -->

@@ -4,6 +4,13 @@ id: a46e630b-300f-41d8-9b15-9ee81d16b85e
 
 # Objects and Classes
 
+**An object bundles data with the functions that operate on it.**
+
+## What goes wrong without objects
+<!-- bite: 4a673b61-715f-40c3-b638-ef397f6c1204 -->
+
+What happens when data and functions live apart?
+
 Everything so far has kept two things apart: **data** (variables, collections) and **behaviour** (functions). You pass data into functions and get data back.
 
 That works, and it stops scaling at a specific point. Consider a bank account:
@@ -21,6 +28,9 @@ def withdraw(balance, amount):
         raise ValueError("insufficient funds")
     return balance - amount
 ```
+
+## Three problems with loose data
+<!-- bite: 032f5c6f-c151-4c7a-9dd1-5faedfdfa008 -->
 
 Three problems, and they get worse with every account you add:
 

@@ -4,7 +4,7 @@ id: f7520388-7efc-4f66-b9a6-d13fbafc2f6f
 
 # Circle Theorems
 
-Circle theorems are rules about the angles you get when you draw straight lines inside a circle. Almost all of them come from one rule about the angle at the centre, so once you understand that one, the rest follow.
+**Circle theorems are rules about the angles you get when you draw straight lines inside a circle.**
 
 ## Before you start
 <!-- bite: 4879aca6-0683-49db-b20f-3dbd6505eed2 -->
@@ -22,6 +22,11 @@ Circle theorems are rules about the angles you get when you draw straight lines 
 **Study route:** read 1–4, attempt the prediction in section 4, then run the lab and do the practice task.
 
 ---
+
+## What the circle theorems are
+<!-- bite: a695b410-9c1d-4692-9ec8-d1c3247b1915 -->
+
+What angles appear inside a circle? Almost all of them come from one rule about the angle at the centre, so once you understand that one, the rest follow.
 
 ## 1. Why this exists
 <!-- bite: 4b7bceeb-044f-43b3-9edd-36e00043b2d9 -->

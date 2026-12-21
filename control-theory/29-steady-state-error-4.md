@@ -4,12 +4,17 @@ id: 26ddd62c-e6d7-42d0-8e4a-c9f579729fdb
 
 # Steady-State Error 4: Disturbances
 
-Steady-State Error 3 dealt with errors that come from the reference. What about a load or a gust that pushes the output from inside the loop?
+**A disturbance is an input, such as a load or a gust, that pushes the output from inside the loop rather than through the reference.**
 
 ## Before you start
 <!-- bite: e59c012d-47a3-4a46-9d40-7d6c07b3a3d2 -->
 
 You should have read [[control-theory/28-steady-state-error-3|28 — Steady-State Error 3: Non-Unity Feedback]], which covered error with a sensor in the feedback path, and why it can come out negative. This lesson carries straight on from it.
+
+## What a disturbance is
+<!-- bite: 8911d4b1-2486-4224-8528-9039dd9b3326 -->
+
+Steady-State Error 3 dealt with errors that come from the reference. What about a load or a gust that pushes the output from inside the loop?
 
 ## Errors caused by disturbances
 <!-- bite: 28dc6bf4-014b-4399-ac48-44c83b8f132f -->

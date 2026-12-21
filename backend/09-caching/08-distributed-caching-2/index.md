@@ -6,6 +6,11 @@ id: f1af3b48-c297-4955-a313-17372e10be1d
 
 **When one cache server isn't enough, keys are spread over several, and the way each key's node is chosen decides how many keys miss when a node dies or a new one is added.**
 
+## What spreading keys over cache nodes involves
+<!-- bite: 5881ae04-b35f-4cb3-bb93-fcb2f7acee0f -->
+
+What happens when one Redis isn't enough? The keys are spread over several. The rule that picks each key's node decides what happens when a node dies or a new one joins: a few keys miss, or almost all of them do.
+
 ## Why spread a cache
 <!-- bite: 9f9c767b-9208-4155-b111-c4583a548d7d -->
 

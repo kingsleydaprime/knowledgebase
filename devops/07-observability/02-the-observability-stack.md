@@ -4,7 +4,14 @@ id: c376f738-4c82-4c77-bdd6-eb8ed172b268
 
 # The Observability Stack
 
-The observability stack is the set of tools teams use to see what their running systems are doing: numbers over time, logs and traces of single requests. This lesson goes through the common tools for each, such as Prometheus and Grafana for the numbers. It is the practical follow-up to the observability fundamentals lesson.
+**The observability stack is the set of tools teams use to see what their running systems are doing: numbers over time, logs and traces of single requests.**
+
+## What the observability stack is
+<!-- bite: 232023b5-4902-42d3-9a19-b68127a07688 -->
+
+Which tools show you what a system is doing?
+
+Each kind of data has common tools, such as Prometheus and Grafana for the numbers. It puts [[devops/07-observability/01-observability-fundamentals/index|observability fundamentals]] into practice.
 
 ## Metrics: Prometheus + Grafana
 <!-- bite: 93975e3b-c9b9-44f1-9355-f893c1b4e4a9 -->

@@ -4,7 +4,7 @@ id: 44057a03-be54-44cf-99ff-d92594020d4c
 
 # Module 32: Build the Emulator (Your Oracle)
 
-An emulator is a program that pretends to be a piece of hardware, so you can run that hardware's programs on your own computer. In this lesson you will build a software version of PRIME-1. It becomes the trusted answer that every other version of your CPU is checked against.
+**An emulator is a program that pretends to be a piece of hardware, so you can run that hardware's programs on your own computer.**
 
 ## Before you start
 <!-- bite: 78ca4d79-19b7-48e4-a2e4-fce6d4f6c665 -->
@@ -22,6 +22,11 @@ An emulator is a program that pretends to be a piece of hardware, so you can run
 **Study route:** section 4 is the technique that will actually find your hardware bugs.
 
 ---
+
+## What an emulator is
+<!-- bite: 75fea8d7-7bd7-473e-a0af-84592b3c0d07 -->
+
+Can software pretend to be hardware? Yes, and yours becomes the trusted answer that every other version of your CPU is checked against.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 27cb7ef9-6812-443f-9612-5a29eeb7904d -->

@@ -4,7 +4,7 @@ id: 628739f1-4871-4a6c-8a44-5ffba2884529
 
 # Module 21: Adders (Arithmetic from Pure Logic)
 
-An adder is a circuit made only of logic gates that adds two binary numbers. Every sum your calculator app shows, and every count in a game, is worked out by circuits like this. How fast the carry passes from one digit to the next limits how fast a processor can run.
+**An adder is a circuit made only of logic gates that adds two binary numbers.**
 
 ## Before you start
 <!-- bite: e9b6e76b-e1bb-4677-8b69-f8874fa5217e -->
@@ -23,6 +23,11 @@ An adder is a circuit made only of logic gates that adds two binary numbers. Eve
 **Study route:** section 5 is the point of the module. Section 6 is the fix, and section 7 explains why subtraction is free.
 
 ---
+
+## What an adder is
+<!-- bite: 11a23800-3535-40f1-b184-f5d1cc581516 -->
+
+How do gates add numbers? Every sum your calculator app shows, and every count in a game, is worked out by circuits like this. How fast the carry passes from one digit to the next limits how fast a processor can run.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 0c70e405-cab9-47c5-9045-15d3cb356343 -->

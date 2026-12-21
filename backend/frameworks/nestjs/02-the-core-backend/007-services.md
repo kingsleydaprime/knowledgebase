@@ -4,8 +4,12 @@ id: c768f065-f102-4f4c-b0b9-a11da003c9bb
 
 # Services
 
-## Services
+**A service is the NestJS class that holds the business logic: it talks to the database, calls other services and throws exceptions.**
+
+## What a service is
 <!-- bite: 6cdebca5-6efb-421e-ba56-e191ea04ccf2 -->
+
+Where does the real work happen?
 
 Services contain all business logic. They talk to the database, call other services, throw exceptions, and return data.
 

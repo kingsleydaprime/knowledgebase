@@ -4,7 +4,7 @@ id: 58bca2b9-312e-45dd-8ea8-6306bd514e76
 
 # Your First Web Page
 
-A web page is a file a browser reads and turns into what you see on screen. In this lesson you will build a small one from scratch using HTML for the content, CSS for the look and JavaScript for what happens when you click. Every website you visit is made from these same three things.
+**A web page is a file a browser reads and turns into what you see on screen.**
 
 ## Before you start
 <!-- bite: dd4c9e16-5ea4-49d8-9840-058c988a0ff0 -->
@@ -22,6 +22,13 @@ You don't need to install anything else or know any programming. [[programming-f
 4. open your browser's developer tools to see what's going on.
 
 **How to study it:** build the page yourself, one step at a time, and reload the browser after each change to see what it did.
+
+## What a web page is
+<!-- bite: ffdfc585-a777-44c5-a22f-e6613e637877 -->
+
+What happens when you open a page? Every website you visit is made from these same three things.
+
+You'll build a small one from scratch: HTML for the content, CSS for the look and JavaScript for what happens when someone clicks.
 
 ## Think of it like this
 <!-- bite: a42027d0-ced5-47c0-b274-14aaf4fdbca7 -->

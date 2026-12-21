@@ -4,7 +4,12 @@ id: dd421dd7-b165-4a6c-9d0a-94cd1e05fd9a
 
 # Hydration and the Server Boundary
 
-[[frontend/06-rendering/01-rendering-strategies|Note 01]] covers CSR, SSR, SSG and ISR — *where* HTML is produced. **This is what happens next**, and it's where the real complexity lives.
+**Hydration is the browser attaching JavaScript to HTML the server already sent, so the page becomes interactive.**
+
+## What hydration is
+<!-- bite: d4005793-2f76-461a-8e23-456e600bfd46 -->
+
+What happens after the server sends the HTML? [[frontend/06-rendering/01-rendering-strategies|Rendering strategies]] covered *where* HTML is produced. **This is what happens next**, and it's where the real complexity lives.
 
 ## The hydration problem
 <!-- bite: c1685e0e-f284-4cb7-b8a3-0b8e5ef9829c -->

@@ -4,7 +4,7 @@ id: 85fd2af5-7000-42ca-96ef-22abf5dc7078
 
 # Local & Open Models
 
-A local model is an AI model you download and run on your own computer or server, instead of sending requests to a company over the internet. Open models are the ones whose files are free to download. Running one keeps your data on your machine and costs no fees per message, but it needs enough memory and usually gives weaker answers than the big hosted models.
+**A local model is an AI model you download and run on your own computer or server, instead of sending requests to a company over the internet.**
 
 ## Before you start
 <!-- bite: f2f0aea0-c6b2-460c-97e4-5e7a4e98458e -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Budget a context window for an agent framework, and scope a local agent's permissions.
 
 **Study route.** *Think of it like this* and §1–3 are the background. §4–6 are the hands-on part, built on measurements. Run the worked example; the practice task is measuring your own machine.
+
+## What a local model is
+<!-- bite: 26bcbbd6-e347-4648-810b-ce3d6907419c -->
+
+Can you run an AI model on your own laptop? Open models are the ones whose files are free to download. Running one keeps your data on your machine and costs no fees per message, but it needs enough memory and usually gives weaker answers than the big hosted models.
 
 ## Think of it like this
 <!-- bite: 566fd786-c286-4ccb-99a3-4fbca48361d8 -->

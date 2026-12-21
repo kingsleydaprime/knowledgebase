@@ -4,12 +4,17 @@ id: 673b7a26-e345-4ae6-a38d-b43b670d9fdb
 
 # Your First SQL 3: Joins and Changing Data
 
-Your First SQL 2 asked questions of one table at a time. How do you answer a question that needs two tables, and change data without wrecking it?
+**A join answers a question from two tables at once by matching their rows; INSERT, UPDATE and DELETE change what is stored.**
 
 ## Before you start
 <!-- bite: 7938da36-8a38-4d3d-a150-022f13fa965a -->
 
 You should have read [[databases/04-your-first-sql-2|04 — Your First SQL 2: Asking Questions, Counting and Grouping]], which covered asking questions with `SELECT`, `WHERE`, `ORDER BY` and `LIMIT`, then counting, adding up and grouping. This lesson carries straight on from it.
+
+## What joins and data changes are
+<!-- bite: 065391c3-454d-4dc5-af0b-76a58c4081be -->
+
+Your First SQL 2 asked questions of one table at a time. How do you answer a question that needs two tables, and change data without wrecking it?
 
 ## 1. Combining two tables: `JOIN`
 <!-- bite: 87da2036-d0d8-43f5-8625-aab2597b7402 -->

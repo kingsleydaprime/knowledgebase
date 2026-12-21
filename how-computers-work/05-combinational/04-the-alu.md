@@ -4,7 +4,7 @@ id: 6979d55f-be7c-4b84-8454-92588a5ae64b
 
 # Module 23: The ALU (One Circuit, Many Operations)
 
-The ALU, short for arithmetic logic unit, is the part of a processor that does the actual sums and comparisons. It is one circuit that can add, subtract, compare and more, and a control number picks which job it does each time. Every app on your phone ends up as a long list of jobs for an ALU.
+**The ALU, short for arithmetic logic unit, is the part of a processor that does the actual sums and comparisons.**
 
 ## Before you start
 <!-- bite: d77e0be0-9822-4cab-8146-549b7e272a93 -->
@@ -23,6 +23,11 @@ The ALU, short for arithmetic logic unit, is the part of a processor that does t
 **Study route:** section 3 is the design principle that surprises people. Section 6 is the connection to Part IX.
 
 ---
+
+## What the ALU is
+<!-- bite: 0f62c149-7506-45dd-a1b1-7013b0f53c71 -->
+
+Where does a processor actually do its sums? It is one circuit that can add, subtract, compare and more, and a control number picks which job it does each time. Every app on your phone ends up as a long list of jobs for an ALU.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 69c3a9b4-3883-4400-8e16-4d7160304b96 -->

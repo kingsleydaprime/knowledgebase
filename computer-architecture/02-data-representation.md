@@ -4,7 +4,12 @@ id: 18cdeb97-cb93-48ea-b536-70d3a84ae13d
 
 # Data Representation
 
-Data representation is the way numbers, text and other data are stored as 0s and 1s inside a computer's memory. Every price in a shopping app and every score in a game is saved this way. This lesson covers how whole numbers, negative numbers and decimals are stored, and the order their bytes go in.
+**Data representation is the way numbers, text and other data are stored as 0s and 1s inside a computer's memory.**
+
+## What data representation is
+<!-- bite: 5d03d355-0436-4abb-99df-da1d7dadb7d4 -->
+
+How does a computer store −5 or 3.14 using only 0s and 1s? Every price in a shopping app and every score in a game is saved this way.
 
 ## Integers
 <!-- bite: 06a1553b-0f7d-4e25-97b2-fe78012527d7 -->

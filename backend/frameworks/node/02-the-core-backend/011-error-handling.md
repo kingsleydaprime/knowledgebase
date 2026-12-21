@@ -4,7 +4,12 @@ id: b93f2dff-1e09-4b58-b06c-cc0a9ddb627e
 
 # Ways to handle errors in Node.js
 
-Error handling in Node.js is how your program catches and deals with things going wrong, so one bad request does not bring the whole server down. Node.js has a few special events that fire when an error is not caught anywhere. This lesson shows how to handle them so you get a useful log instead of a silent crash.
+**Error handling in Node.js is how your program catches and deals with things going wrong, so one bad request does not bring the whole server down.**
+
+## What error handling in Node.js is
+<!-- bite: 0a0a1e3b-9989-4340-84d5-4cbc0535ec70 -->
+
+What happens when one request throws? Node.js has a few special events that fire when an error is not caught anywhere.
 
 ## Process-level error events
 <!-- bite: 40b37d98-b0fb-4709-a085-207ab06876f1 -->

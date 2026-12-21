@@ -4,7 +4,7 @@ id: e00d7fb5-9fbc-439c-8a60-89da3ea76100
 
 # Backend Best Practices — Errors, Validation, Logging, Rate Limits, Idempotency
 
-Backend best practices are the habits that turn a backend that works on your laptop into one that real users can rely on. They cover handling errors, checking input, keeping logs, limiting floods of requests and not charging anyone twice. These are the things that keep apps like a bank or delivery app working on a busy day.
+**Backend best practices are the habits that turn a backend that works on your laptop into one that real users can rely on.**
 
 ## Before you start
 <!-- bite: be67dc5f-f615-4fe4-950a-55fad9da837b -->
@@ -22,6 +22,11 @@ After this lesson you will be able to:
 4. Rate-limit an endpoint with a token bucket, and make a payment endpoint safe to retry with an idempotency key.
 
 **Study route.** *Think of it like this* and §1–6, then the worked example — make the predictions first. The practice task is SWE 101's week 6 milestone.
+
+## What backend best practices are
+<!-- bite: 9e7d55a7-5786-4a29-bac2-b8f6b19b9db8 -->
+
+What separates a backend that works on your laptop from one people can rely on? They cover handling errors, checking input, keeping logs, limiting floods of requests and not charging anyone twice. These are the things that keep apps like a bank or delivery app working on a busy day.
 
 ## Think of it like this
 <!-- bite: 49c692be-5f36-41f7-9c52-dda725d1e462 -->

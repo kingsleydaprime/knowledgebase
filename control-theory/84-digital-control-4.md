@@ -4,12 +4,17 @@ id: c39580fe-1ca3-4075-a819-639a5236269b
 
 # Digital Control 4: Discretising a Controller, Worked
 
-Digital Control 3 gave you the discretising methods and the difference equation. What do they give when you step a real controller through them by hand?
+**Discretising a controller is turning a continuous controller into a difference equation a computer can run every sample.**
 
 ## Before you start
 <!-- bite: 7df9bede-195d-404e-84db-1ba91716062a -->
 
 You should have read [[control-theory/83-digital-control-3|83 — Digital Control 3: Discretising and Implementing a Controller]], which covered turning a controller into safe code, and what goes wrong on real hardware. This lesson carries straight on from it.
+
+## What discretising a controller is
+<!-- bite: 3e46f01d-802b-4bf0-abe1-ac69ceb0f846 -->
+
+Digital Control 3 gave you the discretising methods and the difference equation. What do they give when you step a real controller through them by hand?
 
 ## Worked example 1: ZOH-exact plant, by hand
 <!-- bite: 5d6498ed-769c-4f45-a84e-4b3f1bad376a -->

@@ -4,11 +4,12 @@ id: 48fa8905-f817-4327-a552-39ce5a2f179e
 
 # Scheduling User and System Tasks
 
-> RHCSA V10 — added after reviewing the official RH134 course book (Red Hat System Administration II, RHEL 10.0), which covers this as its own two-chapter topic not previously in this folder.
+**Scheduling tasks on RHEL means running jobs later or on a timer, with `at`, systemd timers and systemd-tmpfiles.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. Recurring jobs (`cron`) already have a general note at [[devops/01-linux/11-cron-jobs|cron-jobs]] — this note covers what that one doesn't: **one-time** deferred jobs (`at`), and the RHEL-10-specific shift toward **systemd timers** for system-level scheduling, plus **systemd-tmpfiles** for managing temporary files.
+## What scheduling tasks involves
+<!-- bite: 468621b0-26f5-4350-b3e0-477526490a64 -->
 
----
+What if a job should run once, tonight, and never again? Recurring jobs (`cron`) are in [[devops/01-linux/11-cron-jobs|cron jobs]]; this covers **one-time** deferred jobs (`at`), the RHEL-10 shift toward **systemd timers** for system-level scheduling, and **systemd-tmpfiles** for managing temporary files. It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]].
 
 ## `at` — run something once, in the future
 <!-- bite: c9eb6bc7-2968-4659-874a-6b4ed032cb65 -->

@@ -4,7 +4,12 @@ id: 45382b24-086a-45bb-b102-0a9b9295d7b8
 
 # Build Tooling and Ecosystem
 
-Build tooling is the set of programs that turn a C++ project into a working program, and the ecosystem is the libraries and tools that surround the language. A real C++ project needs a way to build, fetch libraries, test and check code. This lesson covers CMake, package managers, testing and a CI setup worth copying.
+**Build tooling is the set of programs that turn a C++ project into a working program, and the ecosystem is the libraries and tools that surround the language.**
+
+## What build tooling is
+<!-- bite: 0006f5e3-f4e9-41e6-bcd1-8ac2848176d4 -->
+
+What turns a C++ project into a program? A real C++ project needs a way to build, fetch libraries, test and check code.
 
 ## CMake
 <!-- bite: bed7eec2-2f5f-487e-838e-6e9d33b7edc6 -->

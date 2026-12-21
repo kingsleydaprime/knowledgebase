@@ -6,6 +6,11 @@ id: 6cae8c46-8991-42b5-9468-3623caf45963
 
 **A frontend is a program that runs on hardware you don't own, on a network you don't control, for a user who will not read your error message.**
 
+## What a frontend is
+<!-- bite: 7d08db01-eea0-40e5-87fa-da1527ec1a5f -->
+
+Why is frontend work hard?
+
 Every difficulty in this domain follows from that sentence.
 
 ## The four responsibilities

@@ -4,7 +4,7 @@ id: 912e085e-5061-4e16-8f6c-c98d9a51222c
 
 # Hyperbolic Functions
 
-Hyperbolic functions are a family of functions, called cosh, sinh and tanh, built from the number e in a way that mirrors sine and cosine. The curve of a cable or chain hanging between two poles is a cosh curve.
+**Hyperbolic functions are a family of functions, called cosh, sinh and tanh, built from the number e in a way that mirrors sine and cosine.**
 
 ## Before you start
 <!-- bite: 619c1b8e-88f2-4afa-b428-ef0a049a0018 -->
@@ -23,6 +23,11 @@ Hyperbolic functions are a family of functions, called cosh, sinh and tanh, buil
 **Study route:** read 1–5, attempt the prediction in section 5, then run the lab. Block 4 answers a question that was open for 50 years.
 
 ---
+
+## What hyperbolic functions are
+<!-- bite: 22d99397-4fca-4164-97ef-5811e4e730c1 -->
+
+What shape does a hanging chain make? The curve of a cable or chain hanging between two poles is a cosh curve.
 
 ## 1. Why this exists
 <!-- bite: 3435dd91-a453-4495-9fbe-83ebdd3d9f03 -->

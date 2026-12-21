@@ -4,6 +4,13 @@ id: 70f59e4a-6b7c-44f7-96f6-e2d30114f059
 
 # Security and CORS
 
+**CORS is the browser rule that decides which other websites may call your API; security here means the settings that keep a NestJS API safe.**
+
+## What CORS and API security are
+<!-- bite: 4dd0e289-4051-47de-9bc8-e7e036561357 -->
+
+Why does the browser block your own frontend? Because it runs on a different origin, and the API hasn't said that origin is allowed. CORS settings say it; a few more settings protect the rest of the API.
+
 ## Security & CORS
 <!-- bite: 3b5afa63-8d06-484e-bb5d-7c443f255f61 -->
 

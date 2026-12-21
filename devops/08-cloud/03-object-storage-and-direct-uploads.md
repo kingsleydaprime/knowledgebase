@@ -4,17 +4,12 @@ id: 81b35147-e1d6-4af6-a174-e9a6f55ccb96
 
 # Object Storage & Direct Browser Uploads
 
-S3-compatible object storage, presigned URLs, and the CORS/public-access rules that decide
-whether a file upload actually works. Part of the [[devops/index|DevOps curriculum]].
+**Object storage is S3-style storage for files reached over HTTP; a direct upload sends a file from the browser straight to it with a presigned URL.**
 
-Complements [[devops/minio-guide|the MinIO guide]] (self-hosting the same API) and
-[[devops/08-cloud/aws-cloud-reference|the AWS reference]] (S3 within AWS). This file is the
-provider-neutral cut: the upload architecture and the two configuration surfaces everyone
-gets wrong the first time.
+## What direct uploads are
+<!-- bite: 8fbb2ce8-df86-44c4-b191-15e3bb7e0c19 -->
 
-Written 2026-08-12 while building a media pipeline on Cloudflare R2.
-
----
+Why does an upload fail when the code looks right? Usually CORS or public-access rules. This is the provider-neutral cut: the upload architecture and the two configuration surfaces everyone gets wrong the first time. [[devops/minio-guide|The MinIO guide]] self-hosts the same API, and [[devops/08-cloud/aws-cloud-reference|the AWS reference]] covers S3 within AWS.
 
 ## 1. The S3 API Is a Standard, Not a Product
 <!-- bite: 5253466e-b816-428d-afd0-e829b97b0ac8 -->

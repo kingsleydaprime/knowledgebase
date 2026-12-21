@@ -4,12 +4,17 @@ id: 941ecfb6-218e-486b-97a8-848d9263cba8
 
 # From a Backend 2: Clients, Cache-Aside and Pools, Worked
 
-From a Backend 1 gave you the client, cache-aside and pools. What do they cost when the backend runs them?
+**A Redis client library pools connections, cache-aside reads the cache first and the database only on a miss, and each has a cost when the backend runs it.**
 
 ## Before you start
 <!-- bite: 60ddc629-973e-468a-87cf-8cc5b2b40f1c -->
 
 You should have read [[databases/engines/redis/18-from-a-backend-1|18 — From a Backend 1: Clients, Cache-Aside and Pools]], which covered the client library, cache-aside, pools and subscribers, and why there is no schema to migrate. This lesson carries straight on from it.
+
+## What the backend pieces cost
+<!-- bite: c5fde63a-4743-4910-9af4-f2685fc993d4 -->
+
+From a Backend 1 gave you the client, cache-aside and pools. What do they cost when the backend runs them?
 
 ## Worked example 1: the backend's connection claim
 <!-- bite: fed48aa9-6d33-4840-b755-a05d63d60e72 -->

@@ -4,7 +4,7 @@ id: 646342fd-fe6e-4db4-8570-f3e594580c12
 
 # Multivariable Optimisation
 
-Multivariable optimisation is finding the highest or lowest point of something that depends on more than one input, like a hilly landscape. It covers peaks, valleys and saddle points, and how to find the best point when you also have a limit to stay within, like a fixed budget.
+**Multivariable optimisation is finding the highest or lowest point of something that depends on more than one input, like a hilly landscape.**
 
 ## Before you start
 <!-- bite: 614e4c8c-4e0a-41d2-8a57-9121b5cc779c -->
@@ -20,6 +20,11 @@ Multivariable optimisation is finding the highest or lowest point of something t
 4. Explain why saddle points matter more than local minima in high dimensions.
 
 ---
+
+## What multivariable optimisation is
+<!-- bite: 74998109-1559-45c6-8247-748655e9dc58 -->
+
+Where is the top of the hill? It covers peaks, valleys and saddle points, and how to find the best point when you also have a limit to stay within, like a fixed budget.
 
 ## 1. Critical points
 <!-- bite: e2ad1dfc-8f27-4828-8c67-fbafe5e61d6a -->

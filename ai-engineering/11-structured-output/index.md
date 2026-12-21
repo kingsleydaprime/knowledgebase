@@ -4,7 +4,7 @@ id: a2cc4147-ba95-45e9-affe-ea6183e4b4eb
 
 # Structured Output
 
-Structured output is getting an AI model to reply in a fixed format that code can read, such as JSON with named fields, instead of free text. Your app can then store the answer or act on it without guessing. Pulling the amount, date and shop name out of a receipt into a form is a typical use.
+**Structured output is getting an AI model to reply in a fixed format that code can read, such as JSON with named fields, instead of free text.**
 
 ## Before you start
 <!-- bite: 06b3ba25-3000-4ca1-b0db-0807fed89a50 -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Write a retry loop that feeds the specific errors back, stops on refusals and treats truncation as a retry.
 
 **Study route.** Read §1–6. Before running `live.ts`, predict which mode will produce more failures, and what kind.
+
+## What structured output is
+<!-- bite: 401bf111-4cbe-4850-8e83-bc6e5bfcac8c -->
+
+How does code read a model's answer? Your app can then store the answer or act on it without guessing. Pulling the amount, date and shop name out of a receipt into a form is a typical use.
 
 ## Think of it like this
 <!-- bite: 2912025d-e9fe-47b3-b363-6c7ceff0b9ba -->

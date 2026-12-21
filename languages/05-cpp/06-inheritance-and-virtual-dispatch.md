@@ -4,7 +4,12 @@ id: 9320f58f-0968-488b-9b10-a17385d4db22
 
 # Inheritance and Virtual Dispatch
 
-Inheritance is building a new class on top of an existing one, and virtual dispatch is how C++ picks the right version of a function at run time. In a game, a dog and a cat might both be animals, and calling "make sound" on any animal should give the right noise. This lesson shows how that works and the mistakes to avoid.
+**Inheritance is building a new class on top of an existing one, and virtual dispatch is how C++ picks the right version of a function at run time.**
+
+## What inheritance and virtual dispatch are
+<!-- bite: ff937b0a-2236-4193-9d3c-19c65026b837 -->
+
+How does "make sound" know which animal it's talking to? In a game, a dog and a cat might both be animals, and calling "make sound" on any animal should give the right noise.
 
 ## Inheritance
 <!-- bite: ea2637ee-0d9b-4826-98c8-45641d8645a9 -->

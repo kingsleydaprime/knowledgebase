@@ -4,12 +4,17 @@ id: a33bab7b-38d1-466d-83d6-41d02373cec4
 
 # Limit Cycles 2: Limit Cycles, Worked
 
-Limit Cycles 1 named the three kinds of limit cycle in polar form. Can you find each kind from a fresh equation?
+**A limit cycle is an isolated closed path in the phase plane that nearby trajectories approach or leave.**
 
 ## Before you start
 <!-- bite: cbcdd8fa-406c-4821-a7cd-4bea4a11a9f5 -->
 
 You should have read [[control-theory/92-limit-cycles-1|92 — Limit Cycles 1: Stable, Unstable and Semi-Stable]], which covered self-sustaining oscillations, and their three kinds. This lesson carries straight on from it.
+
+## What a limit cycle is
+<!-- bite: af31b6b2-c28f-4896-975e-c911258ed651 -->
+
+Limit Cycles 1 named the three kinds of limit cycle in polar form. Can you find each kind from a fresh equation?
 
 ## Worked example 1: a stable cycle of radius 2
 <!-- bite: e66f740a-08b2-4829-b370-f6eef53a1489 -->

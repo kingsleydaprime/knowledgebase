@@ -4,7 +4,7 @@ id: 45fe0cab-bf61-4167-aaa5-2c5625d76674
 
 # Multiple Integrals
 
-A multiple integral adds up a quantity over a whole area or space, instead of along a single line. You could use one to find the total rainfall over a farm when the rain was heavier in some parts than others.
+**A multiple integral adds up a quantity over a whole area or space, instead of along a single line.**
 
 ## Before you start
 <!-- bite: fca3f8b5-b833-4093-8149-dd9d80fa0894 -->
@@ -20,6 +20,11 @@ A multiple integral adds up a quantity over a whole area or space, instead of al
 4. Convert to polar coordinates and explain the Jacobian factor.
 
 ---
+
+## What a multiple integral is
+<!-- bite: 79ab822f-e267-4b37-a9e3-5f87e94a1b7d -->
+
+How much rain fell on the whole farm? You could use one to find the total rainfall over a farm when the rain was heavier in some parts than others.
 
 ## 1. From intervals to regions
 <!-- bite: e350b554-0e07-4ebd-b063-2a62e5fea213 -->

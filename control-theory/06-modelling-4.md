@@ -4,12 +4,17 @@ id: 956260cb-e6c5-4db4-bee6-5ae711c93fc6
 
 # Modelling 4: Electrical Circuits, Worked
 
-Modelling 3 gave you impedances, meshes, op-amps and loading. Can you use them on circuits with fresh values, where nothing is equal to 1?
+**An electrical circuit model is the transfer function you get by writing a circuit's impedances, meshes and op-amp stages as equations.**
 
 ## Before you start
 <!-- bite: 52dcdca4-6342-49ba-8c0c-d8a47444b29f -->
 
 You should have read [[control-theory/05-modelling-3|05 — Modelling 3: Transfer Functions of Electrical Circuits]], which covered transfer functions of circuits from impedances, mesh analysis and op-amps, and why loading stops stages simply multiplying. This lesson carries straight on from it.
+
+## What an electrical circuit model is
+<!-- bite: 7aa14bca-2d36-496b-925d-5b71918b84d0 -->
+
+Modelling 3 gave you impedances, meshes, op-amps and loading. Can you use them on circuits with fresh values, where nothing is equal to 1?
 
 ## Worked example 1: output across the resistor — a high-pass in disguise
 <!-- bite: 2081ee06-0249-4987-b309-b3387d3b02b1 -->

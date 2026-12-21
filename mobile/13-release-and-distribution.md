@@ -4,7 +4,14 @@ id: 9a7019c9-c6d1-4881-a091-3e52adbc6a11
 
 # Release and Distribution
 
-Release and distribution is the process of getting a new version of your app to users through the App Store and Google Play. You submit the build, the store reviews it, and then users choose whether to update. Old versions stay on phones for years, so this lesson shows how to plan releases around that.
+**Release and distribution is the process of getting a new version of your app to users through the App Store and Google Play.**
+
+## What release and distribution are
+<!-- bite: acfda625-55bd-4ee1-8119-4f270a7b6c05 -->
+
+Why can't you just deploy a fix? You submit the build, the store reviews it, and then users choose whether to update.
+
+Old versions stay on phones for years, so every release has to plan for them.
 
 ## Think of it like this
 <!-- bite: c529881a-86e9-4dda-abb1-c263b3c54351 -->

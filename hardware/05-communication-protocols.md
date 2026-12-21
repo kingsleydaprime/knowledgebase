@@ -4,7 +4,12 @@ id: 28e1cfd7-5b82-414e-b25d-ee7b72ddd2e7
 
 # Communication Protocols
 
-Microcontrollers need to talk to sensors, displays, other MCUs, and the cloud. These are the protocols that make that happen.
+**A communication protocol is an agreed set of rules for how two chips send bits to each other: how fast, in what order, and who talks when.**
+
+## What a communication protocol is
+<!-- bite: c7619581-baad-48bb-a4c2-d00f522e912e -->
+
+How does a microcontroller talk to a sensor, a display, another microcontroller or the cloud? Through a protocol. Each one trades wires, speed and distance differently, from two-wire UART to the CAN bus in every car.
 
 ## UART — The Simplest
 <!-- bite: 5b7fbdc0-fcfe-4bdc-9387-992b41cc36cf -->

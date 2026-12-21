@@ -4,12 +4,17 @@ id: e29a0669-97ca-4339-9912-264c939f8bef
 
 # The Query Pipeline 3: Reading a Plan
 
-The Query Pipeline 2 followed rows through a running plan. How do you read the plan the database actually chose, and find where the time goes?
+**A query plan is the tree of steps the database chose for your query; EXPLAIN shows it, and EXPLAIN ANALYZE adds the time and rows of each step.**
 
 ## Before you start
 <!-- bite: 890dd9de-b019-40a6-8b84-9954296bf07e -->
 
 You should have read [[databases/18-the-query-pipeline-2|18 — The Query Pipeline 2: Planning and Executing]], which covered choosing a plan, caching it, and running it: pull, batch and compiled execution, and when sorts spill. This lesson carries straight on from it.
+
+## What a query plan is
+<!-- bite: c1b65651-febe-4bb4-9a56-585b3775426d -->
+
+The Query Pipeline 2 followed rows through a running plan. How do you read the plan the database actually chose, and find where the time goes?
 
 ## Reading a plan
 <!-- bite: 16e2220f-2e90-4704-ae2c-2684636cbec4 -->

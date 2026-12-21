@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - run the game as a state machine (`TITLE`, `PLAYING`, `PAUSED`, `OVER`) in a Blueprint GameMode;
 - save a versioned best score with a `SaveGame` object, and ignore saves from other versions.
 
-## The game as a state machine
+## What a game state machine is
 <!-- bite: 5280f7b4-9d59-4ac7-a6bb-5676d9f8239a -->
+
+What decides whether the world moves or the pause menu shows?
 
 ![The game's screens as states: title to playing, playing to paused and back, playing to game over, and restart from pause or game over](../../images/gd-modes.svg)
 

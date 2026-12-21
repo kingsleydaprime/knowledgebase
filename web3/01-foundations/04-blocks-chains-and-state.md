@@ -4,7 +4,12 @@ id: b7be113e-881a-461f-b81f-198fae64adcc
 
 # Blocks, Chains and State
 
-A blockchain is a record book where you can only add new pages, and each page carries a stamp worked out from the page before it. The pages record what happened, like "Alice paid Bob 5", and the current balances are worked out by reading every page in order. It is a bit like a bank statement, where your balance comes from adding up every line.
+**A blockchain is a record book where you can only add new pages, and each page carries a stamp worked out from the page before it.**
+
+## What a blockchain is
+<!-- bite: 75825a23-811a-40ef-a4f0-dad2725da110 -->
+
+How do you build a record nobody can quietly change? The pages record what happened, like "Alice paid Bob 5", and the current balances are worked out by reading every page in order. It is a bit like a bank statement, where your balance comes from adding up every line.
 
 ## Think of it like this
 <!-- bite: 3226e1cb-0ace-48f4-8c61-985bf3c0f250 -->

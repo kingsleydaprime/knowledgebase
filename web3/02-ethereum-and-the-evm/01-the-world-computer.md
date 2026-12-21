@@ -4,7 +4,12 @@ id: b934d25a-1190-427b-b2de-6a08ea279b05
 
 # Ethereum as a State Machine
 
-Ethereum is a blockchain that stores programs as well as balances, and runs those programs whenever someone calls them. Bitcoin only tracks who has what. Ethereum works like one shared computer that thousands of machines copy, where every step you ask it to run comes with a bill.
+**Ethereum is a blockchain that stores programs as well as balances, and runs those programs whenever someone calls them.**
+
+## What Ethereum is
+<!-- bite: e618c208-4e6f-4cec-9d1b-64f99ffe6ff4 -->
+
+Can a blockchain run programs? Bitcoin only tracks who has what. Ethereum works like one shared computer that thousands of machines copy, where every step you ask it to run comes with a bill.
 
 ## Think of it like this
 <!-- bite: ca18f8ef-0cd0-4aaf-a04c-e3a7ce089e3c -->

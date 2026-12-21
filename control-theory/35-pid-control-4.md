@@ -4,12 +4,17 @@ id: 0029b1a1-d040-4066-ac06-45630d93eb0f
 
 # PID Control 4: Setpoint Weighting, Implementation and Cascade
 
-PID Control 3 gave you the three gains. How do those gains become a controller that runs safely in real code?
+**Implementing a PID controller is turning its three gains into code that runs safely on a real machine, including setpoint weighting and cascade loops.**
 
 ## Before you start
 <!-- bite: 58f2c56d-58a1-4acd-a53a-4390b117ea31 -->
 
 You should have read [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]], which covered choosing the three gains by hand, by the Ziegler–Nichols recipes and by lambda tuning. This lesson carries straight on from it.
+
+## What implementing a PID controller involves
+<!-- bite: a53ed3c8-5f76-47ce-a885-1b88c5972ba2 -->
+
+PID Control 3 gave you the three gains. How do those gains become a controller that runs safely in real code?
 
 ## Setpoint weighting
 <!-- bite: c7119227-976e-4aa4-9bde-2d3cf4d932f3 -->

@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - replace per-object meshes with two `MultiMeshInstance3D` draws, keeping collision bodies;
 - export Market Maze to the web without overwriting Rooftop Runner's build.
 
-## Draw calls: the market's one real cost
+## What a draw call is
 <!-- bite: 83fac4e9-c24c-4ba9-8788-a6a9e8165079 -->
+
+Why do 126 little meshes cost so much?
 
 ![Instancing: many copies of one mesh drawn in a single call, one per instance instead of one call per object](../../images/gd3-instancing.svg)
 

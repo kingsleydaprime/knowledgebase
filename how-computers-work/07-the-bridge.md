@@ -4,7 +4,7 @@ id: 224b8cf5-08e4-401b-8780-aa5afe4d6cc5
 
 # Module 27: The Bridge (Parts VIII to XVIII)
 
-This lesson is a map that joins the hardware you have built so far to the rest of the computer, up to the operating system and the programs you use every day. Other courses in the vault already teach those upper layers. Here you see which earlier lesson each of them depends on, so you know why you can now read them.
+**The bridge is the route from the hardware you have built up to the operating system and the programs you use every day, through the subjects that already teach those layers.**
 
 ## Before you start
 <!-- bite: 59d7c0f4-9dd8-4713-beff-c47519c3eab6 -->
@@ -20,6 +20,11 @@ You should have completed **modules 1–26**. Specifically, you should be able t
 **If any of those are shaky, go back.** The whole point of a bottom-up course is that you never have to take the layer below on faith — and everything from here assumes you don't.
 
 ---
+
+## What the bridge is
+<!-- bite: dba5e529-8ee5-41c2-8071-159a13ee524a -->
+
+How do you get from a processor to an app? Through many layers, and other subjects already teach them. This is a reading route: which layer comes next, which earlier module it builds on, and where to read it.
 
 ## 1. What this module is, and what it is not
 <!-- bite: 4125d3fa-6154-4580-a840-bf8fbef954bc -->

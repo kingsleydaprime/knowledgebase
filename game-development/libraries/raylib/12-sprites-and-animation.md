@@ -4,7 +4,7 @@ id: e00f2965-94d9-4f1d-bdf7-c45bcee53864
 
 # Sprites and Animation
 
-**A sprite sheet is one image holding many 32 × 32 pictures; animation is choosing which picture to draw, and copying that square out of the sheet with a source rectangle.** Ada's sheet has a row per animation — idle, run, jump, fall — and `anim.c` picks the row from what Ada is doing and the column from how long she has been doing it. Facing left is a negative source width in raylib: no flipped copies to make at all.
+**A sprite sheet is one image holding many 32 × 32 pictures; animation is choosing which picture to draw, and copying that square out of the sheet with a source rectangle.**
 
 ## Before you start
 <!-- bite: ee8a2d4c-69c8-4384-a98c-f93092b9a131 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - turn Ada's SVG sheet into the PNG raylib loads, and draw frames from it with `DrawTextureRec`;
 - pick the animation and frame with `anim.c`;
 - face Ada left by negating the source width.
+
+## What a sprite sheet is
+<!-- bite: 4e75059a-c2e0-4275-8b44-5b26e0b20766 -->
+
+How does Ada look like she's running? Ada's sheet has a row per animation — idle, run, jump, fall — and `anim.c` picks the row from what Ada is doing and the column from how long she has been doing it. Facing left is a negative source width in raylib: no flipped copies to make at all.
 
 ## Terms used in this lesson
 <!-- bite: a553f673-e766-48a6-bb9a-1c1bc3edf761 -->

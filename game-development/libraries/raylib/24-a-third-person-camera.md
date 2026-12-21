@@ -4,7 +4,7 @@ id: ee1b4ebe-d1ed-48dd-8e02-0ea17f275238
 
 # A Third-Person Camera
 
-**The market is lit — but you're still watching it from a rooftop crane. When Ada walks, what does the camera do, and how does it turn?**
+**A third-person camera follows behind and above the character, and orbits round it when the player turns it.**
 
 ## Before you start
 <!-- bite: b1b16dae-84e0-4da3-bba5-7931c1ef9546 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - place a camera 6 m behind Ada, 30 degrees up, from a yaw;
 - ease the camera towards its target with a frame-rate-independent damp;
 - turn the camera with Q/E while Ada stands still.
+
+## What a third-person camera is
+<!-- bite: f57d69bb-2778-490c-b52a-27facfe5f282 -->
+
+The market is lit — but you're still watching it from a rooftop crane. When Ada walks, what does the camera do, and how does it turn?
 
 ## Terms used in this lesson
 <!-- bite: 16fd3471-5308-4491-a379-8e02181ca896 -->

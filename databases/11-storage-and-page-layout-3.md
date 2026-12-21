@@ -4,12 +4,17 @@ id: c982b815-8982-4f49-a99b-5c5ee44f1844
 
 # Storage and Page Layout 3: The Buffer Pool and Column Storage
 
-Storage and Page Layout 2 built one page. A database has millions of them, so which pages stay in memory, and should a page hold rows or columns?
+**The buffer pool is the part of memory where a database keeps the pages it is using; column storage keeps each column's values together instead of each row's.**
 
 ## Before you start
 <!-- bite: c937be04-923c-40e2-8745-e8ec3c3d5324 -->
 
 You should have read [[databases/10-storage-and-page-layout-2|10 — Storage and Page Layout 2: Lab: Building a Page]], which covered building a teaching page in Python, watching fragmentation happen, and writing `compact()` yourself. This lesson carries straight on from it.
+
+## What the buffer pool and column storage are
+<!-- bite: b1ccd416-5004-46ba-a0b5-0286ce7f74fd -->
+
+Storage and Page Layout 2 built one page. A database has millions of them, so which pages stay in memory, and should a page hold rows or columns?
 
 ## The buffer pool
 <!-- bite: 67db0ba9-613a-43c1-bcec-3bd286616fc6 -->

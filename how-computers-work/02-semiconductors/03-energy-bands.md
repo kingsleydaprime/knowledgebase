@@ -4,7 +4,7 @@ id: ededf567-7dc8-4de4-97d0-4adef36f5f71
 
 # Module 8: Energy Bands and Conduction (One Number Sorts All Matter)
 
-Energy bands are a way of describing which energies the electrons in a material are allowed to have. The size of one gap between those bands tells you whether a material conducts like a wire, blocks like glass, or sits in between like silicon. That one number sorts every material in your phone.
+**Energy bands are a way of describing which energies the electrons in a material are allowed to have.**
 
 ## Before you start
 <!-- bite: a8914fbb-05ab-4344-8bc4-be31841f146f -->
@@ -23,6 +23,11 @@ Energy bands are a way of describing which energies the electrons in a material 
 **Study route:** sections 3–5 are the model. Section 6 (holes) is the conceptually hardest idea in Part III — read it twice. Section 7 sets up module 13.
 
 ---
+
+## What energy bands are
+<!-- bite: 97b20163-8dab-43a4-bf9c-84b2707ed312 -->
+
+What sorts all matter into conductors and insulators? The size of one gap between those bands tells you whether a material conducts like a wire, blocks like glass, or sits in between like silicon. That one number sorts every material in your phone.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 139f9035-341e-4e6e-ba49-578d703233a5 -->

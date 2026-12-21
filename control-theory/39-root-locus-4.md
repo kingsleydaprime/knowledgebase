@@ -4,12 +4,17 @@ id: 2b8a80bf-5034-4539-9433-f2cb8487bb19
 
 # Root Locus 4: Test Points and Angles, Worked
 
-Root Locus 3 gave you the angle test, the gain at a point and departure angles. Do they hold up on fresh loops?
+**The angle test says a point is on the root locus when the loop's angles there add up to an odd multiple of 180°.**
 
 ## Before you start
 <!-- bite: f5d74f72-1896-4fae-ad8a-12bae2408a5c -->
 
 You should have read [[control-theory/38-root-locus-3|38 — Root Locus 3: Test Points, Departure Angles and Positive Feedback]], which covered testing whether a point is on the locus, finding the gain there, departure angles, and the positive-feedback locus. This lesson carries straight on from it.
+
+## What the angle test is
+<!-- bite: f90ae3da-2927-44bb-a572-af94a98e569a -->
+
+Root Locus 3 gave you the angle test, the gain at a point and departure angles. Do they hold up on fresh loops?
 
 ## Worked example 1: a point that is on the locus, and its gain
 <!-- bite: 0276b69e-06b4-4c44-b90d-8083977384b2 -->

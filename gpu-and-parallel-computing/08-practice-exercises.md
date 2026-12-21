@@ -4,7 +4,12 @@ id: 993aea7d-0c75-43c7-b81c-577d345733b3
 
 # Practice Exercises
 
-**The hardware problem, stated plainly:** this is the one domain in the vault where the exercises genuinely need hardware you may not own. Three routes:
+**These exercises practise parallelism, the GPU programming model, memory and the roofline, mostly on a free cloud GPU.**
+
+## What these exercises need
+<!-- bite: cb9d40e1-5448-4d53-8d7e-d9f5c92a71ac -->
+
+What hardware do you need? Most of these exercises need a GPU you may not own. Three routes:
 
 | Route | Cost | Good for |
 |---|---|---|
@@ -13,11 +18,9 @@ id: 993aea7d-0c75-43c7-b81c-577d345733b3
 | A cloud instance | ~£0.50/h | Exercises 10–12 |
 | **CPU only** | £0 | Exercises 1, 2, 11 and the *reasoning* in all of them |
 
-**Exercises marked 🖥️ work without a GPU.** The roofline and Amdahl reasoning is hardware-independent and is arguably the most transferable part of the course.
+**Exercises marked 🖥️ work without a GPU.** The roofline and Amdahl reasoning is hardware-independent, and it carries over to any machine you ever use.
 
-Solutions in [[gpu-and-parallel-computing/09-practice-exercises-solutions|note 09]].
-
----
+Solutions are in [[gpu-and-parallel-computing/09-practice-exercises-solutions|note 09]].
 
 ## Part A — Parallelism, before any GPU (note 01)
 <!-- bite: 02861b89-8e32-4244-8357-4c283a889a73 -->

@@ -4,7 +4,7 @@ id: 1d62459a-a2e2-4961-b474-fcdfd8659424
 
 # Lines and Planes in Space
 
-This lesson describes straight lines and flat surfaces, called planes, in three dimensions using arrows with a size and a direction, called vectors. 3D games and design software rely on this maths to work out where things are and where they meet.
+**A line or a plane in space is described with vectors: arrows with a size and a direction.**
 
 ## Before you start
 <!-- bite: 23ec14a5-b522-40cb-a5ba-e6ea4b6d4924 -->
@@ -23,6 +23,11 @@ This lesson describes straight lines and flat surfaces, called planes, in three 
 **Study route:** read 1–6, attempt the prediction in section 5, then run the lab. Block 5 is the part with no two-dimensional counterpart.
 
 ---
+
+## What lines and planes in space are
+<!-- bite: 6529c8b1-166d-46b7-8ee0-713736d2c5ab -->
+
+How do you describe a flat surface in 3D? With vectors: a line is a point plus a direction, and a plane is a point plus the direction it faces. 3D games and design software work this way.
 
 ## 1. Why this exists
 <!-- bite: dd1181f1-f68a-4ee6-bd73-60729a0b45b1 -->

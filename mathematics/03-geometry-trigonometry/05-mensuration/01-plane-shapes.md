@@ -4,7 +4,7 @@ id: c06a8a29-e146-4555-ac37-2e080bccd531
 
 # Mensuration: Plane Shapes
 
-Mensuration is the part of maths that measures the size of shapes, and this lesson covers flat shapes: their perimeter and their area. You use it whenever you work out how many tiles cover a floor or how much fence goes round a compound, and the lesson shows where each formula comes from.
+**Mensuration is the part of maths that measures the size of shapes.**
 
 ## Before you start
 <!-- bite: 1f5d144f-a0f0-4b29-b915-9321c991704e -->
@@ -23,6 +23,11 @@ Mensuration is the part of maths that measures the size of shapes, and this less
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 2 reproduces Archimedes' calculation.
 
 ---
+
+## What mensuration is
+<!-- bite: d511811e-f325-42a9-9400-8f5a3b041761 -->
+
+How much paint does a wall need? You use it whenever you work out how many tiles cover a floor or how much fence goes round a compound.
 
 ## 1. Why this exists
 <!-- bite: 037c146e-08ac-4ee4-a52d-59d4895361c8 -->

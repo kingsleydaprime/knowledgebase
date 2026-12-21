@@ -19,6 +19,11 @@ After this lesson you will be able to:
 
 Study route: core concepts and the fragments, DLQs and ack semantics, the fake-broker run (Worked example 1) and its picture, then backpressure and competing consumers.
 
+## What a message broker is
+<!-- bite: 5dcf96ce-8cb3-441a-92e2-3eb433ad0a10 -->
+
+Why put something between the part that makes work and the part that does it? Because they run at different speeds. A broker holds the work in a queue, so a fast producer never waits on a slow consumer, and each message stays in the queue until a consumer says it's done.
+
 ## Core concepts
 <!-- bite: dafadd15-7153-4a5a-86cf-30cac9ccfeec -->
 

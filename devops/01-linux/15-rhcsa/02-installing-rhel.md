@@ -4,11 +4,12 @@ id: 995063c0-481a-4bd0-b1c5-dc8be8f0ed55
 
 # Installing Red Hat Enterprise Linux
 
-> RHCSA V10
+**Installing RHEL is putting Red Hat Enterprise Linux on a machine, by hand from the installer or automatically with Kickstart.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. Builds on [[01-getting-started-with-rhel|getting-started-with-rhel]].
+## What installing RHEL involves
+<!-- bite: 0a388f8f-dfb1-45c2-a5e4-79aa550c5c52 -->
 
----
+How do you get RHEL onto a machine? It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]] and builds on [[01-getting-started-with-rhel|getting started with RHEL]].
 
 ## Getting the installer
 <!-- bite: 82651f71-0718-4c66-827e-8ec81d27ff13 -->

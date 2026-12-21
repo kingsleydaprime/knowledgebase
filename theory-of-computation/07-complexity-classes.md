@@ -4,7 +4,12 @@ id: 96369484-89f5-4c37-b2b1-c0e0db8b962f
 
 # Complexity Classes
 
-A complexity class is a group of problems that need about the same amount of time or memory to solve as the input grows. This lesson covers P, the problems computers can solve quickly, and NP, the problems whose answers are quick to check, and the famous open question of whether those two are the same.
+**A complexity class is a group of problems that need about the same amount of time or memory to solve as the input grows.**
+
+## What a complexity class is
+<!-- bite: 1669c3e7-0756-412c-8701-ec36a702b4b5 -->
+
+Which problems can computers solve quickly? **P** is the class of problems computers can solve quickly, and **NP** the class whose answers are quick to check. Whether those two are the same is the most famous open question in computer science.
 
 ## From possible to feasible
 <!-- bite: 099b9f29-8933-47be-917e-5b46451207a3 -->

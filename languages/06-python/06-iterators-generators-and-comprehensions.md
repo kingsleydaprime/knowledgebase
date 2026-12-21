@@ -4,7 +4,12 @@ id: 36b3baf7-3337-486a-8d2f-da1585477a70
 
 # Iterators, Generators and Comprehensions
 
-> Intermediate Python · Self-study lesson on the mechanism behind `for`, suspended functions, and processing data one item at a time.
+**An iterator hands out a sequence one item at a time; a generator is a function that pauses after each item it gives; a comprehension builds a collection from another in one expression.**
+
+## What iterators, generators and comprehensions are
+<!-- bite: 3788c2bf-336e-4a63-ba85-740b6ffcc280 -->
+
+What actually happens when you write `for x in something`? Python asks `something` for an iterator and keeps asking it for the next item until there are none. Generators and comprehensions build on that one mechanism, and they let you process data one item at a time instead of loading it all at once.
 
 ## 1. Before you begin
 <!-- bite: 7c1301f5-edfd-46e9-9878-5d38c88f05f7 -->

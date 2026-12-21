@@ -4,6 +4,13 @@ id: 41771841-a257-4155-be20-8a35226c36f3
 
 # Layout Animations: the `layout` prop
 
+**The `layout` prop makes Framer Motion animate an element smoothly whenever its size or position changes in the layout.**
+
+## What layout animation is
+<!-- bite: ee53c391-e5af-412c-981a-901305362cf3 -->
+
+What about changes you can't write as an animate prop?
+
 Some layout changes can't be expressed as an `animate` prop at all — a flex/grid item changing size and pushing its siblings, an element reparenting, or a list item being removed and its neighbors sliding up to fill the gap. These are consequences of layout recalculation, not a value you can hand to `animate` directly. The `layout` prop tells Framer Motion to detect layout changes between renders and animate the transition automatically.
 
 ## Basic usage

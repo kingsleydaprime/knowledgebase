@@ -4,12 +4,17 @@ id: c8ced080-2585-49d3-b15a-38f8ac307e3f
 
 # Replication and Scaling 2: Failover, Partitioning and Sharding
 
-Replication and Scaling 1 kept copies of the data on other machines. What happens when the primary dies, and what if the data is too big for one machine?
+**Failover is promoting a copy of the database when the primary dies; sharding is splitting the data across machines when it is too big for one.**
 
 ## Before you start
 <!-- bite: aaf81212-807e-46d4-a405-3dade369b512 -->
 
 You should have read [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]], which covered why to scale up first, how replicas get their data, synchronous against asynchronous, and read replicas. This lesson carries straight on from it.
+
+## What failover and sharding are
+<!-- bite: 926e767b-fa8a-4dee-b1b5-83152486822b -->
+
+Replication and Scaling 1 kept copies of the data on other machines. What happens when the primary dies, and what if the data is too big for one machine?
 
 ## Failover
 <!-- bite: 38241fcc-2897-4977-a83a-b94f30c332bb -->

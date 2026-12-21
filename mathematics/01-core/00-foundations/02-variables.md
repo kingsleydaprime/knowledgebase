@@ -4,7 +4,7 @@ id: df64759f-4c88-4a25-86ad-c998b2c51d26
 
 # 3. VARIABLES
 
-A variable is a letter, like x, that stands for a number we don't know yet or a number that can change. You have met the idea already whenever a form asks for "your age" or a phone bill depends on how many minutes you used.
+**A variable is a letter, like x, that stands for a number we don't know yet or a number that can change.**
 
 ## Before you start
 <!-- bite: 3726ffc7-5b1a-41f2-9e6b-1bba8d155d6b -->
@@ -75,6 +75,11 @@ $$
 The variable is therefore a **symbol representing a value**.
 
 ---
+
+## What a variable is
+<!-- bite: 36f1d903-ea82-4a44-be19-565ede3b1220 -->
+
+Where have you met one already? You have met the idea already whenever a form asks for "your age" or a phone bill depends on how many minutes you used.
 
 ## Seeing a variable as a slot
 <!-- bite: 5b752079-33b5-4385-bbfe-5005027bea34 -->

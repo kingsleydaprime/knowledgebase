@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - read Unreal's macro dialect — `UCLASS`, `UPROPERTY`, `GENERATED_BODY` — and say what each one buys;
 - explain the standard split: C++ for systems, Blueprints for composing gameplay on top.
 
-## Why two languages
+## What Blueprints and C++ are each for
 <!-- bite: ccb927c6-e637-4433-a093-1635aa49ee6d -->
+
+Why does Unreal have two languages?
 
 Blueprints are fast to change and impossible to type-check: a misspelled node or a wrong pin type fails quietly or not at all, and a big graph becomes spaghetti that diffs as binary noise in version control. C++ is the opposite: slow to compile, unreadable to a designer, but typed, searchable, and fast.
 

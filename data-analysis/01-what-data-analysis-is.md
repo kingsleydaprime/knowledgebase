@@ -4,7 +4,12 @@ id: bcfde595-6223-46ab-996d-b61a5b71cc35
 
 # What Data Analysis Is
 
-Data analysis is the work of answering questions with data so that someone can make a better decision. When a shop owner checks which items sold best last month before ordering new stock, that is data analysis. Every company with an app, from a bank to a food delivery service, has people doing this job.
+**Data analysis is the work of answering questions with data so that someone can make a better decision.**
+
+## What data analysis is
+<!-- bite: 124f719f-02e4-463b-ade4-ce7204664c95 -->
+
+What does that look like day to day? When a shop owner checks which items sold best last month before ordering new stock, that is data analysis. Every company with an app, from a bank to a food delivery service, has people doing this job.
 
 ## Think of it like this
 <!-- bite: 4e731dd5-a726-454c-b631-a4c1b5b7e322 -->

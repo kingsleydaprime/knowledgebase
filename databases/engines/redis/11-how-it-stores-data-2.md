@@ -4,12 +4,17 @@ id: bfc40a7c-21cb-4aea-9925-c98a0fd93ac8
 
 # How It Stores Data 2: Snapshots, the AOF and Eviction, Worked
 
-How It Stores Data 1 gave you snapshots, the AOF and eviction. How much can you lose with each, and how much memory does a key really take?
+**An RDB snapshot copies Redis memory at one moment, the AOF logs every write, and eviction removes keys when memory runs out.**
 
 ## Before you start
 <!-- bite: a93335d5-2151-44c7-bd52-72928bd851f7 -->
 
 You should have read [[databases/engines/redis/10-how-it-stores-data-1|10 — How It Stores Data 1: Snapshots, the AOF and Eviction]], which covered RDB snapshots, the append-only file, the memory cap and eviction. This lesson carries straight on from it.
+
+## What each way of storing can lose
+<!-- bite: 198aa2dc-d155-441f-95fe-3f7e63db676f -->
+
+How It Stores Data 1 gave you snapshots, the AOF and eviction. How much can you lose with each, and how much memory does a key really take?
 
 ## Worked example 1: a five-key photograph
 <!-- bite: 04201d2b-5334-4308-995c-c6f50cf9c060 -->

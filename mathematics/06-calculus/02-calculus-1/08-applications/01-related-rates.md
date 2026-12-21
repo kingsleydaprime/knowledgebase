@@ -4,7 +4,7 @@ id: 735d7c0b-0203-4328-a60e-937be5f70dfd
 
 # Applications of the Derivative
 
-This lesson puts derivatives to work on real questions: how fast one thing changes when it is tied to another, and where a quantity is at its biggest or smallest. For example, how fast the water level rises as you fill a tank, or what shape of box holds the most for the least cardboard.
+**Applications of the derivative are real questions answered with derivatives: how fast one quantity changes when it is tied to another, and where a quantity is biggest or smallest.**
 
 ## Before you start
 <!-- bite: fe7b5289-a768-4266-a90e-624288ff5aa6 -->
@@ -20,6 +20,11 @@ This lesson puts derivatives to work on real questions: how fast one thing chang
 4. Explain what the second derivative tells you that the first does not.
 
 ---
+
+## What the derivative is used for
+<!-- bite: 27b1e2fc-93c7-46bf-86c6-ba553f220077 -->
+
+What can a derivative tell you about the real world? For example, how fast the water level rises as you fill a tank, or what shape of box holds the most for the least cardboard.
 
 ## 1. Related rates
 <!-- bite: 8ae1e638-da3c-4e93-a0b1-786c6e1a96cf -->

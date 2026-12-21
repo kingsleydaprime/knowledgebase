@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - replace per-stall actors with Instanced Static Mesh components in the builder, preserving colours and collision;
 - package and ship Market Maze for Windows and Linux.
 
-## Draw calls: the market's one real cost
+## What a draw call is
 <!-- bite: 008ece93-f153-420a-b39e-1a5f65910ad7 -->
+
+Why do 126 little meshes cost so much?
 
 ![Instancing: many copies of one mesh drawn in a single call, one per instance instead of one call per object](../../images/gd3-instancing.svg)
 

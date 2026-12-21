@@ -4,6 +4,13 @@ id: 10954b51-c7c4-413f-824b-2c43729b3bb2
 
 # Errors and Debugging
 
+**Debugging is finding out why code doesn't do what you meant, and fixing it.**
+
+## What debugging is
+<!-- bite: 05dabffc-fa70-4589-9d1e-0cbab58a2db1 -->
+
+Is broken code a bad sign?
+
 Code not working is the normal state of code. **Debugging is not a sign you're bad at this; it's most of the job**, and it's a skill with actual technique rather than a talent you have or don't.
 
 ## The three kinds of error

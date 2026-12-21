@@ -4,12 +4,17 @@ id: 83a90e40-b40f-4931-9ba9-844754a1beb0
 
 # Modelling the Data 2: One Table from Four Questions, Worked
 
-Modelling the Data 1 designed one table from four questions. What does that table hold, and how do the questions read it?
+**The worked model is the one DynamoDB table built from four questions, filled with real items and read by each question in turn.**
 
 ## Before you start
 <!-- bite: 9624ae77-8748-4464-9c59-36eadf8090ab -->
 
 You should have read [[databases/engines/dynamodb/02-modelling-the-data-1|02 — Modelling the Data 1: One Table from Four Questions]], which covered designing one table from its access questions, and the 400 KB item limit. This lesson carries straight on from it.
+
+## What the worked model is
+<!-- bite: afc62df8-56d5-4999-addf-5baddf3d1036 -->
+
+Modelling the Data 1 designed one table from four questions. What does that table hold, and how do the questions read it?
 
 ## Worked example 1: counting the single table
 <!-- bite: a919092a-32e9-42f3-86f2-5d37ffb687b8 -->

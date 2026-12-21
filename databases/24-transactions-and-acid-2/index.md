@@ -4,12 +4,17 @@ id: a6ba66e6-1cf3-4708-a84c-1f147b3fe9c0
 
 # Transactions and ACID 2: Isolation Levels and What They Cost
 
-Transactions and ACID 1 showed what goes wrong when two transactions touch the same data. How much does each isolation level protect you, and at what cost?
+**An isolation level is how much a transaction is protected from other transactions running at the same time.**
 
 ## Before you start
 <!-- bite: 246ae599-ec5d-47fc-aab9-97361797a9c9 -->
 
 You should have read [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]], which covered what a transaction is, and the anomalies two transactions can cause, the lost update and write skew among them. This lesson carries straight on from it.
+
+## What an isolation level is
+<!-- bite: ca997cda-a943-4ae8-8b91-440a9357d97a -->
+
+Transactions and ACID 1 showed what goes wrong when two transactions touch the same data. How much does each isolation level protect you, and at what cost?
 
 ## 1. The isolation levels
 <!-- bite: 06448ee0-f401-49ce-ac96-f0333f0f8031 -->

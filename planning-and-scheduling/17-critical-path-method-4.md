@@ -17,6 +17,13 @@ After this lesson you will be able to:
 2. test whether an arrow between two critical events is really critical;
 3. avoid the common mistakes of arrow-diagram CPM.
 
+## What a dummy is
+<!-- bite: 23699ccb-038c-4c76-8e9e-874866d1613e -->
+
+Why draw an arrow that takes no time? On an arrow diagram, two activities can't share both a start event and an end event, and some waiting logic can't be drawn with real arrows alone. A **dummy** is the fix: a dashed arrow with zero duration that carries only "this must finish first".
+
+In the forward and backward passes a dummy adds nothing. It just passes an event time across, so the event at its head can't happen before the event at its tail.
+
 ## Worked example 1: a four-event arrow network
 <!-- bite: af738e28-388c-472d-8dc3-3c05166e9adf -->
 

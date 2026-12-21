@@ -4,11 +4,16 @@ id: 1195dddd-4cae-4bdf-a8a9-b3f2b058b927
 
 # Practice Exercises
 
-Every one is a few dozen lines of Python with `numpy`/`scipy`/`matplotlib`. **Plot everything** — this domain is visual, and half the learning is in the picture. Solutions with expected results in [[digital-signal-processing/11-practice-exercises-solutions|note 11]].
+**These exercises turn the DSP ideas into code and plots: sampling, the FFT, filters and spectra, plus two optional radio exercises.**
 
-The last two need a **~$30 RTL-SDR dongle** and are optional — but they're the most fun in the folder.
+## What these exercises need
+<!-- bite: 2830c7da-f7d5-43fd-ae9c-0d2a4a82caa9 -->
 
----
+What do you need? Python with `numpy`, `scipy` and `matplotlib`; each exercise is a few dozen lines. **Plot everything**: this subject is visual, and half the learning is in the picture.
+
+The last two need a **~$30 RTL-SDR dongle** and are optional, but they're the most fun here.
+
+Solutions with expected results are in [[digital-signal-processing/11-practice-exercises-solutions|note 11]].
 
 ## Part A — Sampling and the frequency domain (notes 02–04)
 <!-- bite: fba120d6-c201-41b3-a99e-65faf057fa9b -->

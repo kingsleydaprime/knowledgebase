@@ -4,7 +4,7 @@ id: cf357f6b-4c5b-443a-9afd-bdd62e011e0a
 
 # Coupling and Cohesion
 
-**Coupling is how much one part of your code depends on the insides of another. Cohesion is how well the things inside one part belong together.** Good code has low coupling and high cohesion: each part has one clear job and only needs the others at a few agreed points, like a school group project where everyone can get on without interrupting each other.
+**Coupling is how much one part of your code depends on the insides of another; cohesion is how well the things inside one part belong together.**
 
 ## Before you start
 <!-- bite: 0c3e38b4-f02b-4845-9191-2c6c2a250a18 -->
@@ -22,6 +22,11 @@ After this lesson you will be able to:
 4. Measure fan-in, fan-out and instability for the modules of a real project, and find import cycles.
 
 **Study route.** *Think of it like this* and §1–4 are the ideas. §5 is the measurement; run the lab on the sample, then on one of your own projects. Stop at *Check your understanding* before reading the answers.
+
+## What coupling and cohesion are
+<!-- bite: e63980dd-b705-49f2-8465-324b24928b6d -->
+
+What does good code look like from far away? Low coupling and high cohesion: each part has one clear job, and only needs the others at a few agreed points.
 
 ## Think of it like this
 <!-- bite: 98f75147-c81a-4b00-9dd7-c58c75b11f85 -->

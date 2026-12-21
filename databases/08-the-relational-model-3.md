@@ -4,12 +4,17 @@ id: 69cd32ad-86f4-46d0-9eaa-f0af0d8fff96
 
 # The Relational Model 3: Declarative Queries, NULL and Keys
 
-The Relational Model 2 rewrote queries with algebra. What do you gain by saying only *what* you want, and what does an unknown value, NULL, do to your answers?
+**A declarative query says what result you want, not how to find it; NULL is SQL's marker for an unknown or missing value; a key is a set of columns that picks out exactly one row.**
 
 ## Before you start
 <!-- bite: 3ae7b363-b9b9-4665-9694-1a3bd334a168 -->
 
 You should have read [[databases/07-the-relational-model-2|07 — The Relational Model 2: Relational Algebra and Its Equivalences]], which covered relational algebra, a join defined literally, and the equivalences the optimiser uses to rewrite queries. This lesson carries straight on from it.
+
+## What declarative queries, NULL and keys are
+<!-- bite: 5d14d7e3-3b23-4f66-9e04-7decd7ad9da4 -->
+
+The Relational Model 2 rewrote queries with algebra. What do you gain by saying only *what* you want, and what does an unknown value, NULL, do to your answers?
 
 ## Declarative, and what it costs
 <!-- bite: 4cf86af4-b453-437f-90a3-3b3ece2a7665 -->

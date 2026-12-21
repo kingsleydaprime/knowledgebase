@@ -4,7 +4,7 @@ id: 5847c756-598b-4177-b169-3fce5b46ff3c
 
 # Your First Window
 
-**Pygame is a library that opens a window for you and lets you draw on it with code, one frame at a time.** Everything is installed. Now we open a 640 × 352 window, paint the sky, draw one rooftop strip along the bottom, and put Ada on it as a blue box. Nothing moves yet — that is the next two lessons.
+**Pygame is a library that opens a window for you and lets you draw on it with code, one frame at a time.**
 
 ## Before you start
 <!-- bite: f9073615-0f6a-4a10-972a-b4261e471431 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - open a Pygame window of an exact size and title it;
 - draw filled rectangles at pixel positions, and say where a rectangle's corners are;
 - explain why the window needs an event loop even when nothing moves, and show the picture on screen with `flip()`.
+
+## What Pygame is
+<!-- bite: b3b64061-7c05-45fe-b2a2-76f9515a2dd5 -->
+
+What do you need before anything can move? Everything is installed. Now we open a 640 × 352 window, paint the sky, draw one rooftop strip along the bottom, and put Ada on it as a blue box. Nothing moves yet — that is the next two lessons.
 
 ## Where we stopped
 <!-- bite: 5929f8b6-e41b-4c5c-a923-11c595864363 -->

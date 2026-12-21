@@ -2,8 +2,14 @@
 id: f46f7120-b7f5-48d8-88ab-ad8852dad8dd
 ---
 
-## Docker Networking
+# Docker Networking
+
+**Docker networking is how containers talk to each other and to the outside world.**
+
+## What Docker networking is
 <!-- bite: 34ec2c2c-b43d-41df-b626-eb34f1921681 -->
+
+How does your app container find its database container?
 
 By default containers are isolated — they can't talk to each other or the outside world unless you explicitly configure it.
 

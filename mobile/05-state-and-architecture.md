@@ -4,7 +4,12 @@ id: c6927b60-f291-41ff-89ea-403630f604a2
 
 # State and Architecture
 
-State is the data an app is holding right now, and architecture is how the app's code is split into parts with separate jobs. A well-built app keeps the screen, the app's logic and the data apart. This lesson shows how that split keeps an app easy to change and test.
+**State is the data an app is holding right now, and architecture is how the app's code is split into parts with separate jobs.**
+
+## What state and architecture are
+<!-- bite: 4c008acc-94d7-4324-89e0-bf63537b75c2 -->
+
+Where does an app keep what it knows right now? A well-built app keeps the screen, the app's logic and the data apart.
 
 ## Think of it like this
 <!-- bite: 96590b09-bd3c-4895-bdb1-4638f62058c4 -->

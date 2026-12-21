@@ -19,6 +19,11 @@ After this lesson you will be able to:
 
 Study route: streaming, the CSV bug and its parser (Worked example 1), chunking arithmetic and the driver gotcha, the SQL-shape run (Worked example 2) with its picture, then tuning and strategy tables.
 
+## What batch processing is
+<!-- bite: e91f642d-aaaf-4364-9593-3a6c09c8c569 -->
+
+How do you load a million rows without running out of memory? You never hold them all. Read one row at a time, write them to the database in chunks, and memory stays flat while the round-trips fall from a million to a few hundred.
+
 ## Streaming — processing without loading
 <!-- bite: 3730dc89-6b64-42a3-a1a7-e4e19e1618b3 -->
 

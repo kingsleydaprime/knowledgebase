@@ -6,6 +6,9 @@ id: 477b7ff4-0052-4a98-ae65-af44f5374b0b
 
 **Helix is a free, open-source modal text editor for the terminal, written in Rust, that ships with the IDE features built in — language servers, Tree-sitter syntax and navigation work out of the box.**
 
+## What Helix is
+<!-- bite: 2f0d949b-2265-40da-9ac1-bdee98714eac -->
+
 - **What it is:** A post-Vim modal editor built from scratch: selection-first editing (multiple selections are a core primitive, inspired by Kakoune), syntax-tree-aware navigation and text objects, built-in LSP completion/diagnostics/goto-definition with no extra configuration, a fuzzy finder, project-wide search and surround editing among the defaults. No Electron, no VimScript, no JavaScript — it is made to run over SSH and tmux on a plain terminal.
 - **Why it is worth keeping:** It is the batteries-included answer to Neovim: the modern terminal-editor experience (LSP, highlighting, motions) with far less fiddling, which makes it the easier on-ramp to modal editing and the simpler tool to keep working. Its own FAQ puts it plainly — if Neovim is the modern Vim, Helix is post-modern.
 - **Link:** [helix-editor.com](https://helix-editor.com/) — feature tour, docs and GitHub.

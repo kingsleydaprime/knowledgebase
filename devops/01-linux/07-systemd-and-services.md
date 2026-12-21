@@ -4,13 +4,19 @@ id: 32ce6f66-bf94-40f4-a542-54851d3eac75
 
 # systemd & Services
 
-Every background program running on your system — nginx, postgres, redis, ssh — is managed by **systemd** as a **service**.
+**systemd is the program, running as PID 1, that starts, stops and watches every background service on a Linux system.**
 
-systemd is PID 1. It starts, stops, restarts, and monitors all services. If a service crashes, systemd can automatically restart it.
+## What systemd is
+<!-- bite: d88eaa89-45ad-49f0-ac5b-39acb64f4eb6 -->
+
+Who keeps nginx and postgres running? Every background program running on your system — nginx, postgres, redis, ssh — is managed by **systemd** as a **service**.
+
+It starts, stops, restarts, and monitors all services. If a service crashes, systemd can automatically restart it.
 
 ---
 
-### Basic service commands
+## Basic service commands
+<!-- bite: 17c3c1da-746a-4b1d-b40d-8132996f72bf -->
 
 ```bash
 sudo systemctl start service      # start a service
@@ -25,7 +31,8 @@ sudo systemctl is-active service  # quick check — active or not
 
 ---
 
-### Viewing all services
+## Viewing all services
+<!-- bite: bc1dfe56-411d-4a29-9267-294c5bf72e70 -->
 
 ```bash
 systemctl list-units --type=service              # all active services

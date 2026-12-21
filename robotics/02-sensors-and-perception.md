@@ -4,7 +4,12 @@ id: 3eee042c-b8f4-44f6-9a66-c597b9155b2b
 
 # Sensors and Perception
 
-A sensor is a part that lets a robot measure something, either about its own body, like how far a joint has turned, or about the world around it, like how far away a wall is. Your phone is full of them: the camera, the GPS and the motion sensor that turns the screen when you rotate it. Every sensor is wrong in its own way, which is why a robot never trusts just one.
+**A sensor is a part that lets a robot measure something, either about its own body, like how far a joint has turned, or about the world around it, like how far away a wall is.**
+
+## What a sensor is
+<!-- bite: c62b3c6d-a8cf-4a9a-bbf4-9cd5b957f922 -->
+
+How does a robot know where its own arm is? Your phone is full of them: the camera, the GPS and the motion sensor that turns the screen when you rotate it. Every sensor is wrong in its own way, which is why a robot never trusts just one.
 
 ## The two questions
 <!-- bite: efcabc1d-91fc-4f1d-bb87-aad280c3d842 -->

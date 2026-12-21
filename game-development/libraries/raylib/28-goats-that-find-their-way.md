@@ -4,7 +4,7 @@ id: a4e5f382-65d0-4585-91cf-67109da12026
 
 # Goats That Find Their Way
 
-**The goat is a grey box at cell (9, 7). Ada is at (1, 1), behind 63 stalls. How does the goat get to her without walking into furniture?**
+**Pathfinding is searching the market's grid for the shortest walkable route, here with A\*, so the goat goes round stalls instead of into them.**
 
 ## Before you start
 <!-- bite: 184104c5-24ea-4513-b480-aaa32da373b1 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - run A* on the market grid in `astar3d.c`, with the tie-break written out;
 - follow a path cell-centre to cell-centre at 2.5 m/s;
 - re-plan twice a second as Ada moves, and say what the expansion count measures.
+
+## What pathfinding is
+<!-- bite: 3ae56ca1-6a34-4b60-9c7d-72363be1edd8 -->
+
+The goat is a grey box at cell (9, 7). Ada is at (1, 1), behind 63 stalls. How does the goat get to her without walking into furniture?
 
 ## Terms used in this lesson
 <!-- bite: bc8611d2-efda-414c-bd87-7f00fc364598 -->

@@ -4,7 +4,12 @@ id: 71eb9002-b103-499d-9a46-e43f44b9c2a3
 
 # Oracles, Flash Loans and Price Manipulation
 
-Price manipulation is when an attacker pushes a price up or down for a moment to trick a smart contract that reads it. A contract can't check the internet, so it often asks a nearby exchange for the price, and an attacker with borrowed money can move that price within one transaction. This lesson shows how these attacks work and how to read prices safely.
+**Price manipulation is when an attacker pushes a price up or down for a moment to trick a smart contract that reads it.**
+
+## What price manipulation is
+<!-- bite: 0dd3eafd-3072-480a-92a5-ffd46e9026a4 -->
+
+How does a contract know a price? A contract can't check the internet, so it often asks a nearby exchange for the price, and an attacker with borrowed money can move that price within one transaction.
 
 ## Think of it like this
 <!-- bite: 143a4176-1f4d-4436-a64b-440b23e7402e -->

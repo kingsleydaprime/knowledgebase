@@ -4,6 +4,13 @@ id: 0439640d-6d00-4f73-8bcd-202712ace0ad
 
 # Collections
 
+**A collection holds many values under one name, with ways to add, find, remove and go through them.**
+
+## What a collection is
+<!-- bite: 49954afd-8b5d-4b32-b907-22e26c67c3bf -->
+
+What do you do when you don't know how many values there are?
+
 A variable holds one value. Real programs handle many: a shopping list, users, scores, rows from a database. **You cannot solve this with more variables** — `item1`, `item2`, `item3` collapses the moment you don't know how many there are, which is nearly always.
 
 Collections hold many values under one name, and give you ways to add, find, remove and iterate.

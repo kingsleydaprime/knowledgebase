@@ -4,7 +4,7 @@ id: 1e121ba5-9644-4f0b-bb4c-c16df2b3f51e
 
 # Inference and Estimation
 
-Inference is using a small sample to make a careful guess about a much bigger group. Opinion polls do this when they ask a thousand people and report what a whole country thinks, along with how sure they are.
+**Inference is using a small sample to make a careful guess about a much bigger group.**
 
 ## Before you start
 <!-- bite: d79e3b83-3dcb-4465-ad8d-b890c90b2e55 -->
@@ -23,6 +23,11 @@ Inference is using a small sample to make a careful guess about a much bigger gr
 **Study route:** read 1–5, attempt the prediction in section 3, then run the lab. Block 3 measures whether the intervals do what they claim.
 
 ---
+
+## What inference is
+<!-- bite: cf536e10-b3aa-4e14-a124-31f9b9165408 -->
+
+How can a thousand people speak for a whole country? Opinion polls do this when they ask a thousand people and report what a whole country thinks, along with how sure they are.
 
 ## 1. Why this exists
 <!-- bite: ba8c6e9c-436a-459e-b531-f5a9085896a9 -->

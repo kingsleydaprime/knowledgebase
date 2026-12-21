@@ -4,7 +4,14 @@ id: f1311fa3-df8a-42c1-9a5f-1482307e0672
 
 # CD, Deployment Strategies and Releases
 
-Deployment is putting a new version of an app live so real users get it. CD is doing that automatically once the code has passed its checks. This lesson covers how a deploy pipeline is set up, how to roll back a bad release, and how to cut a release; the ways to switch users over to the new version safely each have their own lesson after it.
+**Deployment is putting a new version of an app live so real users get it.**
+
+## What deployment is
+<!-- bite: c0b1e661-5d07-4245-9ff0-1880b529df85 -->
+
+How does a new version reach real users? CD is doing that automatically once the code has passed its checks.
+
+A deploy pipeline needs setting up, a way to roll back a bad release, and a way to cut a release; the ways to switch users over to the new version safely each come after it.
 
 ## CD Pipeline — Deployment
 <!-- bite: 833d0941-8bfe-42d8-a06a-161d5cd521d6 -->

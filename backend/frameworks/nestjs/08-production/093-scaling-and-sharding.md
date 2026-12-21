@@ -4,6 +4,13 @@ id: 66d22fac-09bc-47c7-b921-3af30d74d4f5
 
 # Scaling and Sharding
 
+**Scaling is growing a NestJS backend to handle more users; sharding is splitting the database across machines once one isn't enough.**
+
+## What scaling is
+<!-- bite: 692a2922-547a-4dd2-a501-46248a94f731 -->
+
+When does an app need more than one server? Scaling happens in stages, and each stage changes one thing as the user count grows.
+
 ## Scaling & Sharding
 <!-- bite: a348c79d-cbde-4746-bd3f-9b6fff5464b4 -->
 

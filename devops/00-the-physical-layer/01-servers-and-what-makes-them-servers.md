@@ -4,7 +4,12 @@ id: 935b63f6-e6d0-45ec-a27a-8d85e3dd740e
 
 # Servers, and What Actually Makes Them Servers
 
-Every layer in this vault eventually runs on a physical box in a building. [[devops/08-cloud/01-cloud-fundamentals|Cloud fundamentals]] opens with "the cloud is someone else's computers" and then, reasonably, never mentions the computers again. This note is the computers.
+**A server is a computer built to run services for other computers all day, every day, usually in a rack in a data centre.**
+
+## What a server is
+<!-- bite: d8aa072a-6b95-4677-921b-4cf5ab2ede4d -->
+
+Where does "the cloud" actually run? On physical boxes in buildings. [[devops/08-cloud/01-cloud-fundamentals|Cloud fundamentals]] opens with "the cloud is someone else's computers" and then never mentions the computers again; these are the computers.
 
 ## A server is not a different kind of machine
 <!-- bite: a229f9ed-cb99-4a98-b594-bff88d935298 -->

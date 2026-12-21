@@ -4,7 +4,7 @@ id: ace89474-0ac0-4349-ba52-d89d446f8d6c
 
 # Module 24: Latches and Flip-Flops (Feedback Becomes Memory)
 
-A latch or flip-flop is a small circuit that remembers one bit, a single 0 or 1, by feeding its own output back into itself. Every circuit before this one forgot everything as soon as its inputs changed. This is the first step towards the memory that keeps your open apps and unsent message alive.
+**A latch or flip-flop is a small circuit that remembers one bit, a single 0 or 1, by feeding its own output back into itself.**
 
 ## Before you start
 <!-- bite: 5a6de638-eb97-470e-8696-1e34763011e3 -->
@@ -23,6 +23,11 @@ A latch or flip-flop is a small circuit that remembers one bit, a single 0 or 1,
 **Study route:** section 3 is the leap. Section 7 (metastability) cashes a promise made back in module 5 and is the most important practical content in Part VII.
 
 ---
+
+## What a latch and a flip-flop are
+<!-- bite: ac7c8b56-a8e0-4231-bcd4-6bf150e294e2 -->
+
+How can a circuit remember? Every circuit before this one forgot everything as soon as its inputs changed. This is the first step towards the memory that keeps your open apps and unsent message alive.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 6d39b82f-6f36-415a-9c4b-e126c11c4d6f -->

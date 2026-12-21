@@ -6,6 +6,9 @@ id: 960c0768-00a1-4a8b-8ed1-b22015290f33
 
 **Visual Studio Code (VS Code) is Microsoft's free graphical code editor, built on an open-source codebase, with the largest extension ecosystem of any editor in this group.**
 
+## What Visual Studio Code is
+<!-- bite: 5426f7e1-f429-4c57-ae8c-5ca3ee9028e9 -->
+
 - **What it is:** A graphical editor for Windows, macOS and Linux (and in the browser at vscode.dev) with language support, integrated terminal, debugger, git and remote development over SSH, containers and WSL. Thousands of extensions in the Visual Studio Marketplace add languages, linters, themes and workflows. As of the last check its homepage leads with agents: you can collaborate with agents in the editor, orchestrate teams of agents in parallel, and choose the model and harness — Copilot, Claude, Codex or your own key.
 - **Why it is worth keeping:** It is the editor most tutorials, courses and employers assume, and the codebase Cursor and PearAI forked — so habits, keybindings and many extensions transfer between all three. When in doubt, this is the baseline everything else is measured against.
 - **Link:** [code.visualstudio.com](https://code.visualstudio.com/) — downloads, docs and the marketplace.

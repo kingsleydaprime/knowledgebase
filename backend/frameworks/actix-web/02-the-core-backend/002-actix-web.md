@@ -4,7 +4,12 @@ id: 7b824aab-33e0-4d02-bc83-c7ceda5730db
 
 # Actix Web
 
-Actix Web is a framework for building web servers in Rust. It is the main alternative to Axum: just as fast, with its own middleware system and a thread-per-core design.
+**Actix Web is a framework for building web servers in Rust.**
+
+## What Actix Web is
+<!-- bite: 96584099-aa37-400e-8549-878f80004384 -->
+
+Which Rust framework should you pick? It is the main alternative to Axum: just as fast, with its own middleware system and a thread-per-core design.
 
 ## An Actix Web server
 <!-- bite: e7bc9f9a-600b-4e7a-989e-5619d84bae69 -->

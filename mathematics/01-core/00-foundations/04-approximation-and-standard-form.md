@@ -4,7 +4,7 @@ id: 116a68e8-3d41-46f2-b2e9-90048ac18b77
 
 # 7. SCIENTIFIC NOTATION
 
-Scientific notation is a short way of writing very big or very small numbers as a number between 1 and 10 times a power of ten, like 5 × 10^10 instead of 50,000,000,000. Engineers and scientists use it all the time, because counting zeros by hand is slow and easy to get wrong.
+**Scientific notation is a short way of writing very big or very small numbers as a number between 1 and 10 times a power of ten, like $5 \times 10^{10}$ instead of 50,000,000,000.**
 
 ## Before you start
 <!-- bite: f471da88-e4f2-40b1-b2a3-61c26b875588 -->
@@ -19,6 +19,11 @@ Scientific notation is a short way of writing very big or very small numbers as 
 4. Estimate an order of magnitude and check a result for plausibility.
 
 **Study route:** read the lesson, then attempt every problem before opening the answers.
+
+## What scientific notation is
+<!-- bite: e7d4e500-9211-4b34-9b5e-7a272f9181e6 -->
+
+Who needs numbers that big? Engineers and scientists use it all the time, because counting zeros by hand is slow and easy to get wrong.
 
 ## Scientific notation
 <!-- bite: 66829698-42d4-4b66-9a91-3b8397d575b5 -->

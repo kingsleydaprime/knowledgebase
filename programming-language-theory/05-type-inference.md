@@ -4,7 +4,12 @@ id: 3f540157-4a70-424a-8076-f5e753fb9f42
 
 # Type Inference
 
-Type inference is the compiler working out the types in your program by itself, without you writing them down. In TypeScript, when you write `let x = 5`, it already knows `x` is a number. This lesson shows the method compilers use to work out types for a whole program.
+**Type inference is the compiler working out the types in your program by itself, without you writing them down.**
+
+## What type inference is
+<!-- bite: a3dc8ad8-7f5d-4ded-93c4-aaf3ee3ca3a3 -->
+
+How does TypeScript know `x` is a number when you write `let x = 5`? It infers it. OCaml and Haskell go further and infer the types of a whole program, with a method called Algorithm W.
 
 ## The problem
 <!-- bite: c143bcf5-b835-4330-b4ef-b775f7049fdb -->

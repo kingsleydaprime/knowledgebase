@@ -4,7 +4,7 @@ id: 944d2e93-e77f-4c0e-adf8-eb53eac4c76c
 
 # Structural Patterns
 
-Structural patterns are common, tested ways of fitting pieces of code together, such as wrapping one object inside another to add behaviour or to make it fit. A phone charger adapter that lets your plug fit a different socket is the same idea. This lesson covers adapter, decorator, proxy and facade.
+**Structural patterns are common, tested ways of fitting pieces of code together, such as wrapping one object inside another to add behaviour or to make it fit.**
 
 ## Before you start
 <!-- bite: e4ff802e-9df8-46eb-876c-8d9c5726aa27 -->
@@ -21,6 +21,11 @@ After this lesson you will be able to:
 3. Stack wrappers around one interface and predict how the **order** of wrapping changes behaviour.
 
 **Study route.** §1–2 are the core idea; §3–6 are the four patterns. Run the worked example, and make the prediction before you run it.
+
+## What structural patterns are
+<!-- bite: 4d2b2095-26b8-4c94-8aa3-6451598e252f -->
+
+How do you make two pieces of code fit that weren't built for each other? A phone charger adapter that lets your plug fit a different socket is the same idea.
 
 ## Think of it like this
 <!-- bite: 8c7b976c-5862-4cfc-93ea-facf0e2a7086 -->

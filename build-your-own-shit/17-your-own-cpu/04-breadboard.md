@@ -4,7 +4,12 @@ id: 473cec33-1539-45ee-a436-c23148519797
 
 # Track 4 — The Breadboard (Touch the Machine)
 
-**[Advanced]** — Weeks, not evenings. £150–250 of parts. Produces a **physical computer** you can put a scope on. The slowest track by a wide margin, and the one nobody who finishes it ever forgets.
+**The breadboard track is building a cut-down PRIME-1 from real chips and wires on breadboards: a physical computer you can put a scope on.**
+
+## What the breadboard track is
+<!-- bite: f98251e9-aa2f-44b5-8a7e-957eba02574c -->
+
+What does it take to build a computer you can touch? Weeks, not evenings, and £150–250 of parts. It's the slowest track by a wide margin, and the one nobody who finishes it ever forgets.
 
 ## An honest warning before you buy anything
 <!-- bite: f4aa4dbd-f329-42df-acc2-1dd47148237a -->

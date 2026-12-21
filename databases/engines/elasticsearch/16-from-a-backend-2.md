@@ -4,12 +4,17 @@ id: 909b61d3-d2a7-4685-ba3a-dbd46aa4053e
 
 # From a Backend 2: Dual Write, CDC and Reconciling, Worked
 
-From a Backend 1 gave you dual write, CDC and the backstop. How stale can the copy get with each?
+**Dual write, change data capture (CDC) and reconciling are three ways of keeping an Elasticsearch copy in step with the main database, each with its own staleness.**
 
 ## Before you start
 <!-- bite: 51df1907-e406-4464-be13-044506aadd0d -->
 
 You should have read [[databases/engines/elasticsearch/15-from-a-backend-1|15 — From a Backend 1: Dual Write, CDC and Reconciling]], which covered dual write, outbox events and CDC, reconciling by count, and calling it from code. This lesson carries straight on from it.
+
+## What keeps the search copy in step
+<!-- bite: ed7ce875-0d15-4fcc-a838-5e385b93aef6 -->
+
+From a Backend 1 gave you dual write, CDC and the backstop. How stale can the copy get with each?
 
 ## Worked example 1: the dual-write window, priced at one stale dish
 <!-- bite: 87d23874-cf05-4b74-9960-4a9bf777e8d8 -->

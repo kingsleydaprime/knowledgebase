@@ -4,7 +4,9 @@ id: 90fbf1ce-3bc6-4113-a0d5-ebd9628c086b
 
 # Simulation
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]]. The code below was run and its output checked.
+**Simulation is answering a question about a system by building a model of it on a computer and running it many times with random inputs.**
+
+The code below was run and its output checked.
 
 ## Before you start
 <!-- bite: 97766f77-95de-40cf-afd2-f0eb5f101fbd -->
@@ -18,6 +20,11 @@ After this lesson you will be able to:
 3. Name the main ways a simulation gives misleading answers — warm-up, too few runs, a wrong model — and guard against each.
 
 **Study route:** sections 1–3 (Monte Carlo), then run the queue simulation (section 4) and compare with note 17. Then sections 5–6.
+
+## What simulation is
+<!-- bite: 68b19bce-fd88-45a8-82c1-401803b44772 -->
+
+When do you simulate instead of solve? When the system is too messy for a formula: a hospital, a factory, a bank branch. You act it out thousands of times and read the answer off the results.
 
 ## Think of it like this
 <!-- bite: 469b31cb-cbc5-441f-b9fe-619bc06b008a -->

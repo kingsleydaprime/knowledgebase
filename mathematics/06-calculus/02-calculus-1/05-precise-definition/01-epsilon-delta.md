@@ -4,7 +4,7 @@ id: cabfd8d7-2b90-45d9-9d21-8240d262b0d1
 
 # The Precise Definition of a Limit
 
-The precise definition of a limit, often called the epsilon-delta definition, is an exact way of saying what "gets as close as you like" means. It replaces a loose idea with a clear test, and it is what turned calculus from a set of handy tricks into proper, checkable mathematics.
+**The precise definition of a limit, often called the epsilon-delta definition, is an exact way of saying what "gets as close as you like" means.**
 
 ## Before you start
 <!-- bite: 1128179b-912c-4958-9d01-cba5275c0ce8 -->
@@ -22,6 +22,11 @@ The precise definition of a limit, often called the epsilon-delta definition, is
 > **This lesson is harder than the ones around it, and you can build on the rest of calculus without it.** Read it for why the subject is trustworthy rather than to acquire a technique.
 
 ---
+
+## What the precise definition of a limit is
+<!-- bite: df6d2e63-0f8c-4c50-a2c3-030d62907cba -->
+
+What does "as close as you like" really mean? It replaces a loose idea with a clear test, and it is what turned calculus from a set of handy tricks into proper, checkable mathematics.
 
 ## 1. Why the informal definition is not enough
 <!-- bite: 26cfb64a-4e30-4b4a-ad4c-6c0a1fa97619 -->

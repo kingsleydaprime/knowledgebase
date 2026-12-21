@@ -4,15 +4,14 @@ id: 21438855-aa4e-49a9-807f-12afe4f96da4
 
 # Practice Exercises
 
-The course's own honest note says it plainly: *"this is a reading course with no problems in it, which is exactly the criticism note 12 makes of reading courses."* This is that fixed.
+**These exercises turn the programming fundamentals into problems you solve yourself, in any language.**
 
-**Use any language.** Examples are in Python because it has the least syntax between you and the idea, but every exercise works in JavaScript, Java, Go or C — and doing a few in a second language is itself exercise 2.
+## What these exercises need
+<!-- bite: 001eb129-0918-45cf-8def-5d6bd24f38a5 -->
 
-**Work in order.** Several build on earlier output. Solutions in [[programming-fundamentals/17-practice-exercises-solutions|note 16]] — **genuinely try each one first.** The failures are the lesson; a solution you read is a solution you don't own.
+What do you need? **Any language** and an editor; several exercises work in a browser console. Examples are in Python because it has the least syntax between you and the idea, but every exercise works in JavaScript, Java, Go or C, and doing a few in a second language is itself exercise 2.
 
-**Time budget:** the whole set is roughly 8–12 hours. None of it needs anything installed beyond a language and an editor — several work in a browser console.
-
----
+**Work in order**: several build on earlier output. The whole set takes roughly 8–12 hours. Solutions are in [[programming-fundamentals/17-practice-exercises-solutions|the solutions note]] — **genuinely try each one first.** The failures are the lesson; a solution you read is a solution you don't own.
 
 ## Part A — The model (notes 01–04)
 <!-- bite: 28c53779-a3db-4540-a2a0-3dc9fc44a8d4 -->

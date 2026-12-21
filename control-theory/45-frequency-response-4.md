@@ -4,12 +4,17 @@ id: 57fdf200-5bad-4731-b972-15b2edb5c7b2
 
 # Frequency Response 4: Loop Shaping and Margins, Worked
 
-Frequency Response 3 gave you sensitivity, bandwidth and the two margins. What do they come to when you put numbers on a loop you've never seen?
+**Loop shaping is choosing a controller so the loop gain has the right size at each frequency; gain and phase margins say how far the loop is from instability.**
 
 ## Before you start
 <!-- bite: 97c3d15d-f856-4fcc-92e2-151e4290b3b5 -->
 
 You should have read [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]], which covered shaping a loop by its Bode plot, bandwidth, and the gain and phase margins that say how safe it is. This lesson carries straight on from it.
+
+## What loop shaping and margins are
+<!-- bite: a6cb57f9-b3b9-4f80-8392-57a26f617de9 -->
+
+Frequency Response 3 gave you sensitivity, bandwidth and the two margins. What do they come to when you put numbers on a loop you've never seen?
 
 ## Worked example 1: both margins on a fresh loop
 <!-- bite: 58092db1-fd96-4386-b93d-2e0ed49c034d -->

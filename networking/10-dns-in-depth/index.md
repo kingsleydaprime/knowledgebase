@@ -4,7 +4,7 @@ id: 7e34fa52-e542-4878-940c-c7c4e1ebef84
 
 # DNS in Depth
 
-DNS is the internet's phone book: it turns a name like google.com into the IP address a computer needs to reach it. Every time you open a website or an app connects to its server, a DNS lookup happens first. When DNS goes wrong, it often looks like the whole site is down.
+**DNS is the internet's phone book: it turns a name like google.com into the IP address a computer needs to reach it.**
 
 ## Before you start
 <!-- bite: f76fd71f-ede6-49ca-8f77-17226b42549f -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Diagnose the classic DNS failures: stale records, NXDOMAIN after creation, search-list query storms, and DNS as a single point of failure.
 
 **Study route:** sections 1–4 cover how a lookup works. Stop at the predictions in sections 3, 5 and 7 and try them before reading on. Section 9 is the lab. This week's "by Sunday" task, *what happens when I type google.com?*, starts here: write your answer before reading this lesson, and again after all three.
+
+## What DNS is
+<!-- bite: e43345db-acea-4180-938d-c952f7f6b34e -->
+
+How does your phone find google.com? Every time you open a website or an app connects to its server, a DNS lookup happens first. When DNS goes wrong, it often looks like the whole site is down.
 
 ## Think of it like this
 <!-- bite: d75ddad5-7f5a-49b7-9248-81c214588a09 -->

@@ -4,7 +4,12 @@ id: cc34a509-b70c-40ae-9d93-7ee0a4380796
 
 # Parallel Patterns
 
-Parallel patterns are the common shapes of work that can be split up and done at the same time by many workers. Examples are doing the same thing to every item, adding everything up and sorting. Counting votes at many polling units at once and then adding the totals together is the same idea.
+**Parallel patterns are the common shapes of work that can be split up and done at the same time by many workers.**
+
+## What parallel patterns are
+<!-- bite: 8356efc5-64fa-427d-abd9-ba9b566940e3 -->
+
+What kinds of work split well? Examples are doing the same thing to every item, adding everything up and sorting. Counting votes at many polling units at once and then adding the totals together is the same idea.
 
 ## Map
 <!-- bite: 3936c9d8-4b07-4f24-84b1-6799c927da50 -->

@@ -6,6 +6,11 @@ id: f8f820dd-1a48-49f2-83bd-93e9e2133001
 
 **With one partition a month, throwing a month away is dropping one table, but partitioning brings rules about keys and missing months.**
 
+## What dropping a partition is
+<!-- bite: a2c0b4cd-c9e1-4a7c-a0f6-d7c099fb1944 -->
+
+How do you delete a whole month of orders in one step? Drop its partition: one table goes, with no row-by-row delete and nothing left to clean up. The price is a set of rules, about primary keys and about months that don't have a partition yet.
+
 ## Why retention is partitioning's best trick
 <!-- bite: 6960322b-da17-4e50-9964-0153601c9187 -->
 

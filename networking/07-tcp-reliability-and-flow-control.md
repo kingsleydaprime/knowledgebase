@@ -4,6 +4,13 @@ id: ccda0a7d-d37b-4cca-8302-8b642b333694
 
 # TCP Reliability & Flow Control
 
+**TCP reliability is making sure every byte arrives, in order, even when packets get lost; flow control is making sure the sender never overwhelms the receiver.**
+
+## What reliability and flow control are
+<!-- bite: 55b0fd53-828e-4e38-a643-4ca80102f8fb -->
+
+Doesn't TCP just send the data? It also has to limit how fast it sends, and there are two separate limits:
+
 - **Flow control** — don't overwhelm the **receiver**. Solved by the receive window.
 - **Congestion control** — don't overwhelm the **network**. Solved by the congestion window. → [[networking/08-congestion-control|next note]]
 

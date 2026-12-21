@@ -4,7 +4,12 @@ id: 14561b34-fcb5-4d69-9d38-90ff2824805e
 
 # Getting Started
 
-**Astronomy is unusually accessible.** The sky is free, the data is public, and amateurs still make genuine contributions — which is true of almost no other science.
+**Getting started in astronomy means learning the sky with your own eyes first, then adding free software, binoculars and, much later, a telescope.**
+
+## What getting started looks like
+<!-- bite: 5ffb57d9-d53f-4c59-ad5b-6dc089fc8325 -->
+
+Where does a beginner start? Closer than you think. **Astronomy is unusually accessible.** The sky is free, the data is public, and amateurs still make genuine contributions, which is true of almost no other science.
 
 ## Start with your eyes
 <!-- bite: a6dedb56-f8e5-4ae8-8525-c8530bb35618 -->

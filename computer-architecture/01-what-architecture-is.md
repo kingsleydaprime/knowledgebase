@@ -4,10 +4,12 @@ id: 6ad52a71-8d08-4ca7-b7bb-ff4994a01b69
 
 # What Computer Architecture Is
 
-**Source:** `[reference]` — see [[computer-architecture/index|the domain note]].
+**Computer architecture is the layer between digital logic and the operating system: the instructions a processor offers, and how the hardware carries them out.**
 
-## The gap this fills
+## What computer architecture is
 <!-- bite: 0ba4d7dd-dd88-4224-bcbf-3038bd9b41fe -->
+
+Where does it sit?
 
 **Above:** [[os/index|operating systems]] assume a CPU that executes instructions and a memory that stores things.
 

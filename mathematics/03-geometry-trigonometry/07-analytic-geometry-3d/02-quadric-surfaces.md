@@ -4,7 +4,7 @@ id: b106054d-3f3c-469f-85a8-2078e042b02b
 
 # Quadric Surfaces
 
-A quadric surface is a curved surface in 3D described by an equation with squared terms, like a sphere, a bowl or a saddle shape. Some cooling towers at power stations are one of these shapes, and they can be built entirely from straight beams.
+**A quadric surface is a curved surface in 3D described by an equation with squared terms, like a sphere, a bowl or a saddle shape.**
 
 ## Before you start
 <!-- bite: 196f84fd-0920-45f1-a020-c64e71d3809a -->
@@ -23,6 +23,11 @@ A quadric surface is a curved surface in 3D described by an equation with square
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 3 verifies the fact that sounds impossible.
 
 ---
+
+## What a quadric surface is
+<!-- bite: 5c556dd2-90aa-4093-b9c1-89e084b08518 -->
+
+What shape is a cooling tower? Some cooling towers at power stations are one of these shapes, and they can be built entirely from straight beams.
 
 ## 1. Why this exists
 <!-- bite: 7be9fa20-e31d-4441-a386-78a64e261431 -->

@@ -4,12 +4,17 @@ id: a413a63b-bb16-40de-97f0-9648f2fd034a
 
 # Time Response 4: Reading a Step Test
 
-Time Response 3 showed when far-off poles can be ignored and why delay can't. How do you get a model at all when all you have is a recorded step?
+**Reading a step test is fitting a simple model, such as a gain, a time constant and a delay, to a recorded step response.**
 
 ## Before you start
 <!-- bite: 97b55a05-3e64-4a5f-9cc3-5a479c65b0b6 -->
 
 You should have read [[control-theory/21-time-response-3|21 — Time Response 3: Dominant Poles and Time Delay]], which covered when a high-order plant acts like a second-order one, and why delay is so harmful. This lesson carries straight on from it.
+
+## What reading a step test is
+<!-- bite: e44bc258-a10c-49f8-ae95-6a0474dbb771 -->
+
+Time Response 3 showed when far-off poles can be ignored and why delay can't. How do you get a model at all when all you have is a recorded step?
 
 ## Reading a real step test
 <!-- bite: 5fdca932-1d60-4a4e-9c37-029cc37483f0 -->

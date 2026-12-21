@@ -4,7 +4,12 @@ id: db702a2f-3241-426b-9c0a-cc4b8977e0c8
 
 # Communicating Analysis
 
-Communicating analysis is explaining what you found in the data so clearly that people understand it and act on it. A correct finding that nobody reads or believes changes nothing. This lesson covers leading with the answer, telling a clear story and staying honest with charts and numbers.
+**Communicating analysis is explaining what you found in the data so clearly that people understand it and act on it.**
+
+## What communicating analysis is
+<!-- bite: 5f9cf140-c167-47d4-ba86-d3dd13854e44 -->
+
+Why isn't a correct answer enough? A correct finding that nobody reads or believes changes nothing.
 
 ## Think of it like this
 <!-- bite: f72d831a-e6f7-476c-ac89-6ff3d8218412 -->

@@ -4,7 +4,12 @@ id: 2e740f26-3174-42c8-a6c7-6a9791985c46
 
 # How Delivery Practice Evolved
 
-Job ads treat these as a pile of interchangeable buzzwords. They aren't. **Each is a response to a specific bottleneck that the previous approach produced by succeeding** — which means the sequence is causal, and knowing the causes tells you which one a given organisation actually needs.
+**Delivery practice is how teams get code from a developer to users, and it evolved through Agile, DevOps, SRE and platform engineering.**
+
+## What drove each stage
+<!-- bite: c464f77e-e0fb-4d6b-aad4-13cdd969ef0c -->
+
+Are these just buzzwords? They aren't. **Each is a response to a specific bottleneck that the previous approach produced by succeeding** — which means the sequence is causal, and knowing the causes tells you which one a given organisation actually needs.
 
 The whole thing is one pattern repeated: *speed up one stage, and the bottleneck moves to the next stage.*
 

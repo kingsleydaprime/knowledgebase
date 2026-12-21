@@ -4,13 +4,14 @@ id: 26d5b45e-7216-499b-ae84-05b577990211
 
 # Data Migrations
 
-**[[concepts/01-best-practices/index|01 — Best Practices]], note 8.** **[Intermediate → Advanced]** `[reference]`
+**A data migration is moving records from one system into another that models them differently.**
 
-Moving records from one system into another that models them differently. **A task most developers do once, under time pressure, without a playbook** — and then never write down what they learned.
+## What a data migration is
+<!-- bite: 2fa52f61-dd89-4fca-87d9-d6de6a5089a5 -->
+
+Why does it need a playbook? **It's a task most developers do once, under time pressure, without one**, and then never write down what they learned.
 
 **Worked example:** munakalati — 434 blog posts, Wix → Sanity, where every claim here has a scar attached.
-
----
 
 ## The five phases
 <!-- bite: 0a513c8e-d99d-45b6-81d4-9f3667713dbe -->

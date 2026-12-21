@@ -4,7 +4,12 @@ id: ff0a39c7-736e-4a62-ae56-4acdbde99465
 
 # Syntax and the Shape of a Statement
 
-**Syntax is a language's grammar** — the rules about what arrangements of characters are valid. Break them and the program doesn't run; you get a **syntax error** and a line number.
+**Syntax is a language's grammar: the rules about what arrangements of characters are valid.**
+
+## What syntax is
+<!-- bite: 513e510d-5186-4ebf-9818-403a4007665e -->
+
+Why is the computer so strict?
 
 Beginners experience this as pointless strictness. It isn't. **An unambiguous grammar is the precondition for mechanical translation.** English tolerates ambiguity because a human listener resolves it from context; there's no listener here, so the grammar has to make every valid program mean exactly one thing.
 

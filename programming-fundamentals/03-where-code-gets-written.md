@@ -4,6 +4,13 @@ id: c1f7d202-890a-4da0-9fca-765b1a0f9081
 
 # Where Code Gets Written
 
+**An editor, or IDE, is where code gets written: a text editor plus the tools that catch mistakes, run the code and help you find your way around it.**
+
+## What an editor gives you
+<!-- bite: f6cb74af-768d-4885-b715-83edbec5d328 -->
+
+Why not just use Notepad?
+
 Code is plain text. You could write it in Notepad and it would run. **Nobody does**, and the reasons are worth understanding rather than just accepting, because each one names a real problem.
 
 ## The editor, and what it does for you

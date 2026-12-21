@@ -4,7 +4,7 @@ id: 1563dbd1-9b8f-4937-a95e-202eb1b267e6
 
 # Latitude and Longitude
 
-Latitude and longitude are two angles that give the position of any place on Earth, one for how far north or south it is and one for how far east or west. Your phone's GPS and every map app use them, and this lesson shows how to work out distances on the round Earth.
+**Latitude and longitude are two angles that give the position of any place on Earth, one for how far north or south it is and one for how far east or west.**
 
 ## Before you start
 <!-- bite: 583b51a2-4e06-435d-b440-b06508ac3dac -->
@@ -23,6 +23,11 @@ Latitude and longitude are two angles that give the position of any place on Ear
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Blocks 3 and 4 are the payoff.
 
 ---
+
+## What latitude and longitude are
+<!-- bite: dd2a236c-d7d3-458e-9b5a-518de80a6719 -->
+
+How does your phone say where you are? Your phone's GPS and every map app use them.
 
 ## 1. Why this exists
 <!-- bite: b555e493-5a08-4714-b5b2-8791be60e783 -->

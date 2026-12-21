@@ -4,7 +4,7 @@ id: fa2e9db0-c863-437b-99b2-67098ec6dbcd
 
 # Shipping Rooftop Runner
 
-**Shipping a raylib game means making the same folder run in places `make && ./rooftop-runner` cannot go: a browser tab (C compiled to WebAssembly with Emscripten) and a desktop folder someone else can download.** The game code does not change — raylib's web build can even keep the `while (!WindowShouldClose())` loop, with Emscripten's ASYNCIFY flag — and then both builds are test-what-you-ship exercises: play the build, not the source.
+**Shipping a raylib game means making the same folder run in places `make && ./rooftop-runner` cannot go: a browser tab (C compiled to WebAssembly with Emscripten) and a desktop folder someone else can download.**
 
 ## Before you start
 <!-- bite: 20ec105f-3383-486f-8508-17b7d319d1ff -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - add `release` and `web` targets to the Makefile;
 - build a web version with Emscripten, test the build locally, and archive it for itch.io;
 - build a desktop folder with an optimised, stripped binary and zip it for download.
+
+## What shipping a game means
+<!-- bite: aa8411e7-5289-4b3a-a5eb-ae906a7c283e -->
+
+How does someone else play your game? The game code does not change — raylib's web build can even keep the `while (!WindowShouldClose())` loop, with Emscripten's ASYNCIFY flag — and then both builds are test-what-you-ship exercises: play the build, not the source.
 
 ## Terms used in this lesson
 <!-- bite: 4af9e9c3-cb19-44c4-a397-24b6d246be04 -->

@@ -18,7 +18,7 @@ After this lesson you will be able to:
 3. follow netiquette and avoid the common email mistakes;
 4. prepare an agenda and take minutes.
 
-## Business communication
+## What business communication is
 <!-- bite: 276d3d10-630d-443a-9336-9d6b2689d4f4 -->
 
 [[english-writing/18-emails-and-formal-letters|Emails and Formal Letters]] covered writing to people outside your organisation or above you. What about writing inside it? Most workplace writing is shorter and more routine: memos to staff, emails to colleagues, the agenda before a meeting and the minutes after it. All of it shares three rules:

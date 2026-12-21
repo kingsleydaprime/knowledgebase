@@ -4,7 +4,7 @@ id: 11a25a9a-0888-465d-8ccc-78008e91eec0
 
 # Module 30: Build the Hardware (Deriving the Control Unit)
 
-The control unit is the part of a CPU that reads each instruction and switches on the right parts of the circuit to carry it out. In this lesson you will work out PRIME-1's control unit step by step from its instruction set. Then you will pick one of four build tracks for building the hardware itself.
+**The control unit is the part of a CPU that reads each instruction and switches on the right parts of the circuit to carry it out.**
 
 ## Before you start
 <!-- bite: d2af84ba-6628-4055-b10a-4337d02a84f1 -->
@@ -23,6 +23,11 @@ The control unit is the part of a CPU that reads each instruction and switches o
 **Study route:** section 4 is the derivation — the whole point of this module. The build itself lives in the four tracks; this module makes sure you understand what you are building before you wire it.
 
 ---
+
+## What the control unit is
+<!-- bite: bb315290-5506-4b7d-81eb-b52800a8b9b7 -->
+
+Who switches on the right parts for each instruction? You work the control unit out step by step from PRIME-1's instruction set, then pick one of four tracks for building the hardware itself.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 54185e0a-3b3d-425d-9476-26f63a763414 -->

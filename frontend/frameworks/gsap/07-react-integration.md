@@ -4,6 +4,13 @@ id: eb0a6a48-65fa-4326-8972-a63be3d2777f
 
 # GSAP in React
 
+**Using GSAP in React means bridging two models: GSAP changes DOM nodes directly, while React wants to own the DOM.**
+
+## What GSAP in React involves
+<!-- bite: 72e3d92a-de36-41ec-b354-e2d5c4fd42ba -->
+
+How do two different ideas of the DOM share one page?
+
 GSAP predates React and doesn't know anything about components, so using it inside React means bridging two different mental models: GSAP wants to imperatively grab a DOM node and mutate it; React wants to declaratively describe what the DOM should look like. Refs are the bridge.
 
 ## The naive approach, and why it's incomplete

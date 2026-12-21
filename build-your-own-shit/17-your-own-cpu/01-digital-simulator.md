@@ -4,7 +4,14 @@ id: 2b0f0430-7f27-4c39-9aac-4ba07f0f9f72
 
 # Track 1 — The Digital Simulator (See the Datapath)
 
-**[Advanced]** — A weekend. Produces a **clickable circuit** where you single-step the clock and watch buses light up. The track that makes "datapath" stop being a word and start being a thing.
+**The digital simulator track is building the PRIME-1 processor as a clickable circuit, where you single-step the clock and watch values move along the buses.**
+
+## What the digital simulator track is
+<!-- bite: 31ac8ad7-ecc9-44fb-867b-c029a8a2d896 -->
+
+What does a processor look like inside? This track shows you. It takes a weekend, and you finish with a circuit on screen that you can click through one clock tick at a time.
+
+It's the track that makes "datapath" stop being a word and become a thing you have watched work.
 
 ## Why this track
 <!-- bite: 4972bb82-afdc-4306-9024-4e740966f465 -->

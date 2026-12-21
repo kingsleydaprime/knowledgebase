@@ -4,6 +4,13 @@ id: fbcc1eff-5ab0-4fb8-9f2c-7beddd2a0017
 
 # Choosing What to Build Next
 
+**Choosing what to build next means picking your own first projects, so you practise the decisions a tutorial makes for you.**
+
+## What comes after the concepts
+<!-- bite: 102a5080-72b6-455a-bb2c-bade19e8ebdc -->
+
+Why does building still feel impossible once you know the concepts?
+
 You've reached the end of the concepts. Variables, control flow, collections, functions, recursion, debugging, planning. **Every mainstream language is now a matter of syntax and libraries rather than new ideas.**
 
 And you will still, most likely, feel unable to build anything. That feeling is accurate, and it's not a knowledge problem.

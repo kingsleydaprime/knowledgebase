@@ -4,7 +4,12 @@ id: 349e4b8c-a82f-490b-808f-68acbabdcf16
 
 # Scheduling
 
-Scheduling is how the operating system decides which program gets to use the processor, for how long, and on which core. Your laptop has far more programs wanting to run than it has cores. The scheduler switches between them so quickly that they all seem to run at once.
+**Scheduling is how the operating system decides which program gets to use the processor, for how long, and on which core.**
+
+## What scheduling is
+<!-- bite: 6bcc2b63-4918-4e7c-8c3c-372e6ee4ede7 -->
+
+How do dozens of programs share a few cores? Your laptop has far more programs wanting to run than it has cores. The scheduler switches between them so quickly that they all seem to run at once.
 
 ## The problem
 <!-- bite: 5c51f9ce-4678-4890-be0b-3352a64858e6 -->

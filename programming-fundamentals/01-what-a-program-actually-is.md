@@ -4,7 +4,12 @@ id: ab7fc360-4318-4e6c-a51e-447943178c82
 
 # What a Program Actually Is
 
-A program is **a sequence of instructions precise enough that a machine with no understanding can follow it and produce a useful result.**
+**A program is a sequence of instructions precise enough that a machine with no understanding can follow it and produce a useful result.**
+
+## What a program is
+<!-- bite: a3d8e9bf-3586-4899-ad8b-b3f6c1e0f89e -->
+
+Which part of that matters most?
 
 Every word there is load-bearing, but one especially: **no understanding.** The computer is not interpreting your intent, inferring what you meant, or noticing that something looks wrong. It executes what you wrote.
 

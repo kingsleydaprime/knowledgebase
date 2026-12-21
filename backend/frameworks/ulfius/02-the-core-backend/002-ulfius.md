@@ -4,7 +4,12 @@ id: ff03d8c1-395b-4532-b0fa-443fc36792ab
 
 # Ulfius
 
-Ulfius is a C framework for building REST APIs. It sits on top of libmicrohttpd and adds the parts that library leaves out: routing with path parameters, JSON, and a chain of callbacks that works like middleware.
+**Ulfius is a C framework for building REST APIs.**
+
+## What Ulfius is
+<!-- bite: c25772c4-655b-49e3-a023-abfbf9260115 -->
+
+What does libmicrohttpd leave out? It sits on top of libmicrohttpd and adds the parts that library leaves out: routing with path parameters, JSON, and a chain of callbacks that works like middleware.
 
 ## An Ulfius endpoint
 <!-- bite: a26d2929-2354-4bbf-9728-32629751e42a -->

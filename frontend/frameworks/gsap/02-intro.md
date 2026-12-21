@@ -4,6 +4,13 @@ id: 1e47228a-e066-434e-85b2-775c87d34048
 
 # GSAP: Intro
 
+**GSAP (GreenSock Animation Platform) is a JavaScript animation engine that animates any numeric property on any object.**
+
+## What GSAP is
+<!-- bite: 1a919658-1565-417c-a329-a58ab70dc28c -->
+
+What can it animate?
+
 GSAP (GreenSock Animation Platform) is a JavaScript animation engine that animates *any* numeric property on *any* object — DOM elements, SVG, Canvas/WebGL objects, plain JS objects — not just the CSS-animatable subset a browser natively supports. That's the core reason it exists: CSS transitions/animations can only tween `transform`, `opacity`, and a handful of other properties smoothly, and coordinating multiple elements with precise timing in raw CSS gets unwieldy fast. GSAP gives you one consistent API and a real timeline model for all of it.
 
 As of GSAP 3.13 (2025), GreenSock was acquired by Webflow and **every plugin — including ScrollTrigger, SplitText, MorphSVG, Draggable, the works — is now free** for everyone, no Club GreenSock membership required. So the modules in this course cover the full toolkit without any "this part is paywalled" caveats.

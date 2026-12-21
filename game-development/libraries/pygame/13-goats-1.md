@@ -4,7 +4,7 @@ id: 6b9cfc93-9e19-46e5-8f41-607e33d33490
 
 # Goats 1: Patrol
 
-**A goat is a body with a direction: it walks at a steady speed, looks one pixel ahead for a wall or a drop, and turns round before either.** Level 1 has one `G` at tile (12, 7). This lesson turns that letter into a goat patrolling its rooftop — reusing Ada's `move_x`/`move_y`, so goats land, stop at walls and fall exactly like she does. Touching Ada comes in lesson 14.
+**A goat is a body with a direction: it walks at a steady speed, looks one pixel ahead for a wall or a drop, and turns round before either.**
 
 ## Before you start
 <!-- bite: 0ad536d6-7162-43e7-9c0e-62ee2a78adf0 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - make a goat a body, so `move_x` and `move_y` move it like Ada;
 - look one pixel ahead for a wall or a drop and turn round;
 - spawn every `G` in the level.
+
+## What a patrolling goat is
+<!-- bite: b77e766f-5fef-4a3b-811a-331348799981 -->
+
+How does a goat walk without falling off the roof? Level 1 has one `G` at tile (12, 7). Now we turn that letter into a goat patrolling its rooftop — reusing Ada's `move_x`/`move_y`, so goats land, stop at walls and fall exactly like she does. Touching Ada comes in lesson 14.
 
 ## Terms used in this lesson
 <!-- bite: 6fc417e9-d8ed-4481-81e8-32c893684c08 -->

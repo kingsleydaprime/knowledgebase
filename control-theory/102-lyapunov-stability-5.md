@@ -4,7 +4,7 @@ id: 00ca473e-d6bb-4572-9e12-b320da47174e
 
 # Lyapunov Stability 5: Global Stability, LaSalle and Discrete Time
 
-Lesson 100 proved stability near the origin. What extra condition on $V$ stretches that to every starting point — and what if $V$ only stops falling instead of always falling? Lyapunov's method extends to every starting state, to energy that only stops falling, and to discrete-time systems.
+**Lyapunov's method extends to every starting state, to energy that only stops falling, and to discrete-time systems.**
 
 ## Before you start
 <!-- bite: a9b044e9-8c50-413d-8914-cbaf38f5e5b0 -->
@@ -17,6 +17,11 @@ After this lesson you will be able to:
 2. choose a free constant in a quadratic $V$ to cancel a cross term;
 3. use LaSalle's argument when $\dot{V}$ is only negative semidefinite;
 4. estimate a region of attraction, and apply the direct method to discrete-time systems.
+
+## What global stability and LaSalle's principle are
+<!-- bite: b6f6bf7e-7cf0-400f-82ab-2eb8cdd65627 -->
+
+Lesson 100 proved stability near the origin. What extra condition on $V$ stretches that to every starting point — and what if $V$ only stops falling instead of always falling?
 
 ## Terms used in global stability
 <!-- bite: b6f3b942-b7d4-42e8-a12b-b899320f3dda -->

@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - replace per-colour stall meshes with two GPU-instanced draws, keeping colliders;
 - export Market Maze to the web without overwriting Rooftop Runner's build.
 
-## Draw calls: the market's one real cost
+## What a draw call is
 <!-- bite: 8da8165a-f646-422a-9110-1f3eee4fab7a -->
+
+Why do 126 little meshes cost so much?
 
 ![Instancing: many copies of one mesh drawn in a single call, one per instance instead of one call per object](../../images/gd3-instancing.svg)
 

@@ -4,7 +4,7 @@ id: ef98f801-f33c-4f68-a49c-77d0c9864cb8
 
 # Continuity
 
-A continuous function is one whose graph you can draw without lifting your pen, with no gaps or sudden jumps. Continuity is what lets you find a limit by simply putting the number in, and one of its results is the same idea as hunting for a bug by cutting the search in half each time.
+**A continuous function is one whose graph you can draw without lifting your pen, with no gaps or sudden jumps.**
 
 ## Before you start
 <!-- bite: cbca5b38-afb0-4b91-bf49-9bb47ed6f715 -->
@@ -19,6 +19,11 @@ A continuous function is one whose graph you can draw without lifting your pen, 
 4. Explain why continuity is what justifies evaluating a limit by substitution.
 
 ---
+
+## What continuity is
+<!-- bite: f1216b1f-f9a7-410d-8599-a5787ddcdaba -->
+
+Can you draw the graph without lifting your pen? Continuity is what lets you find a limit by simply putting the number in, and one of its results is the same idea as hunting for a bug by cutting the search in half each time.
 
 ## 1. The definition
 <!-- bite: 700e7e42-3519-4813-9375-e399d4a60977 -->

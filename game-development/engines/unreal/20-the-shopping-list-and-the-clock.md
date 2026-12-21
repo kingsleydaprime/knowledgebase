@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - run a round state machine (SHOPPING / WON / LOST) with a 120 s clock in a GameMode;
 - charge the goat's bump as a flat −10 s penalty, once per bump.
 
-## The round, as states
+## What a round's states are
 <!-- bite: 6bf7c2e0-f602-405c-b644-8de9d4b3d193 -->
+
+What ends a round of Market Maze?
 
 ![The goat's behaviour and the round rules share one picture's worth of constants: 120 seconds, minus 10 per bump, items then exit](../../images/gd3-behaviour-tree.svg)
 

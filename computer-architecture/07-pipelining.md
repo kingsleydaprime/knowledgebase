@@ -4,7 +4,12 @@ id: 0dd3eacb-3133-4e74-86e8-c4d1225549e9
 
 # Pipelining
 
-Pipelining is when a processor starts the next instruction before the last one has finished, so every part of it stays busy. It works like a factory line, where each worker does one step and passes the item on. This lesson also covers the three kinds of problem that make the line stop.
+**Pipelining is when a processor starts the next instruction before the last one has finished, so every part of it stays busy.**
+
+## What pipelining is
+<!-- bite: 1956c751-74a5-49e2-b393-6cb3b6e76fb4 -->
+
+How can a processor work on five instructions at once? It works like a factory line, where each worker does one step and passes the item on.
 
 ## The idea
 <!-- bite: 5ff36edc-d36c-4e81-949a-637e948f2b40 -->

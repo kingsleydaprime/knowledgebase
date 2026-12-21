@@ -4,7 +4,7 @@ id: ff471003-3250-45cb-b1c3-3eb0e947d2bd
 
 # Module 29: The PRIME-1 ISA (The Contract)
 
-An ISA, short for instruction set architecture, is the exact list of instructions a CPU understands and the pattern of 0s and 1s used to write each one. It is the agreement that the hardware and every program must both stick to. In this lesson you will write that agreement for PRIME-1.
+**An ISA, short for instruction set architecture, is the exact list of instructions a CPU understands and the pattern of 0s and 1s used to write each one.**
 
 ## Before you start
 <!-- bite: e1a2f8c4-83e5-4c3c-aac0-d5fd4f7a262c -->
@@ -23,6 +23,11 @@ An ISA, short for instruction set architecture, is the exact list of instruction
 **Study route:** section 4 is the specification you will keep open while building. Section 6 is the verification technique, and it found a real bug in this very spec.
 
 ---
+
+## What an ISA is
+<!-- bite: e4f0d489-061b-495f-a38a-cc19a7a0fda0 -->
+
+How do hardware and software agree? It is the agreement that the hardware and every program must both stick to.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 89ff20d6-2a62-443b-8524-bbcac94681b8 -->

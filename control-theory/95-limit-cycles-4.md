@@ -4,12 +4,17 @@ id: 2d8d87fb-c60f-4f64-9128-56590bcd153b
 
 # Limit Cycles 4: Existence Tests, Worked
 
-Limit Cycles 3 gave you Bendixson's test, trapping regions and the index theorem. Can you run each one on a fresh system?
+**An existence test tells you whether a system can or cannot have a limit cycle, without solving it.**
 
 ## Before you start
 <!-- bite: 655d4b91-6444-4948-8e1f-37a68a0ec210 -->
 
 You should have read [[control-theory/94-limit-cycles-3|94 — Limit Cycles 3: Proving They Exist or Don't]], which covered proving an oscillation exists or can't exist, without solving anything. This lesson carries straight on from it.
+
+## What an existence test is
+<!-- bite: 01f3411a-9603-4b9c-933e-6d4a49470d67 -->
+
+Limit Cycles 3 gave you Bendixson's test, trapping regions and the index theorem. Can you run each one on a fresh system?
 
 ## Worked example 1: Bendixson, passing and failing
 <!-- bite: 6feb0e06-7b59-4e92-89f6-0a45ee8671ce -->

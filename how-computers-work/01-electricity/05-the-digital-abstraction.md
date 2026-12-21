@@ -4,7 +4,7 @@ id: 294e5a30-b6c7-4275-a37f-4a480e77e755
 
 # Module 5: The Digital Abstraction (Buying the Right to Stop Thinking About Voltage)
 
-The digital abstraction is the decision to treat every voltage as just one of two values, 0 or 1, and stop worrying about the exact number. Every photo, message and song on your phone is stored as 0s and 1s because of this choice. This lesson explains why it is safe to ignore the physics underneath.
+**The digital abstraction is the decision to treat every voltage as just one of two values, 0 or 1, and stop worrying about the exact number.**
 
 ## Before you start
 <!-- bite: 228bb510-91a3-49e9-8ce6-55579939b436 -->
@@ -23,6 +23,11 @@ The digital abstraction is the decision to treat every voltage as just one of tw
 **Study route:** sections 1–3 pose the problem, 4–6 give the mechanism. Section 7 is the philosophical payoff and is the reason this lesson exists — do not stop before it.
 
 ---
+
+## What the digital abstraction is
+<!-- bite: 50821eea-55c9-4514-8f7a-fa949d7886c3 -->
+
+Why only 0 and 1? Every photo, message and song on your phone is stored as 0s and 1s because of this choice.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: d288d236-1cd5-4dd0-b647-99ab7099deb6 -->

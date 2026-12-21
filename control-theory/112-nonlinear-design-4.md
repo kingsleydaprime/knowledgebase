@@ -4,12 +4,17 @@ id: 5d410172-8a75-4ba7-8436-172b91158f35
 
 # Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked
 
-Nonlinear Design 3 cancelled, overpowered and learned nonlinearities. What happens when you cancel one with the wrong number, and how big is sliding mode's switching?
+**Feedback linearisation cancels a nonlinearity with its exact opposite; sliding mode overpowers it by switching hard about a chosen surface.**
 
 ## Before you start
 <!-- bite: 670b24b2-18f4-492d-95a5-d2257b5a6ba1 -->
 
 You should have read [[control-theory/111-nonlinear-design-3|111 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]], which covered cancelling, overpowering or learning a nonlinearity. This lesson carries straight on from it.
+
+## What feedback linearisation and sliding mode are
+<!-- bite: 85f28945-68ec-44b6-8dbd-e52c93f61592 -->
+
+Nonlinear Design 3 cancelled, overpowered and learned nonlinearities. What happens when you cancel one with the wrong number, and how big is sliding mode's switching?
 
 ## Worked example 1: cancelling a fresh pendulum coefficient
 <!-- bite: 6b412052-f613-4557-b245-5739061ca1ad -->

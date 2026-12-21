@@ -4,7 +4,12 @@ id: 3f6688b8-ceb5-444c-b4d0-634e467052a1
 
 # Native vs Cross-Platform
 
-Native development means writing a separate app for iPhone and for Android, each in its own language, and cross-platform means writing one app that runs on both. Flutter and React Native are popular cross-platform tools. This lesson compares the two approaches and how to choose between them.
+**Native development means writing a separate app for iPhone and for Android, each in its own language, and cross-platform means writing one app that runs on both.**
+
+## What native and cross-platform development are
+<!-- bite: 08a1170f-8434-4533-aa59-1e2c8ff9e9b1 -->
+
+One app or two? Flutter and React Native are popular cross-platform tools.
 
 ## Think of it like this
 <!-- bite: 4ed8ce41-9b03-4c48-b090-1995c5c156b6 -->

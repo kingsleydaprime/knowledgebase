@@ -4,6 +4,13 @@ id: f650811c-c0e4-4f53-9e64-fa81a7f3dedb
 
 # Three.js: Intro
 
+**Three.js is a JavaScript 3D graphics library that wraps WebGL in a much friendlier object-oriented API.**
+
+## What Three.js is
+<!-- bite: 7d04c246-f515-4ea3-9055-738822237c39 -->
+
+Why not use WebGL directly?
+
 Three.js is a JavaScript 3D graphics library that wraps **WebGL** — the browser's low-level, GPU-accelerated 3D rendering API — in a much friendlier object-oriented API. Raw WebGL requires writing shader programs (GLSL) and manually managing buffers just to draw a single triangle; three.js gives you `Mesh`, `Camera`, `Light` objects and handles the WebGL calls underneath.
 
 This is a genuinely different domain from [[frontend/frameworks/gsap/index|GSAP]] and [[frontend/frameworks/framer-motion/index|Framer Motion]] — those animate 2D DOM/SVG properties; three.js renders an actual 3D scene onto a `<canvas>` element, with its own coordinate system, cameras, and lighting model borrowed from real-world graphics/physics concepts.

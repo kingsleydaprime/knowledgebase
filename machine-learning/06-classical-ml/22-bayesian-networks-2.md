@@ -18,10 +18,17 @@ After this lesson you will be able to:
 - reason backwards from evidence to a cause, such as P(Burglary | Alarm);
 - explain conditional independence and the main ways to do inference.
 
+## What inference in a Bayesian network is
+<!-- bite: f335ecb2-dba7-4543-ac1f-a4d9e83c2784 -->
+
+Bayesian Networks 1 drew a network and its tables. But how do you get an answer out of it, like "how likely is a burglary, now that John has called?"
+
+That's inference. You never need a new table for it. Every answer comes from the tables you already have, put together with the product rule and Bayes' theorem, one example at a time.
+
 ## The burglary alarm network
 <!-- bite: 80e10b79-3dae-437c-9f32-55deba0ec8a7 -->
 
-Bayesian Networks 1 drew the network and its tables. But how do we actually calculate a probability with it? Now we use the network and Bayes theorem on an example. The network has two causes (Burglary and Earthquake) that can set off an Alarm. When the Alarm sounds, John and Mary may call.
+The network has two causes (Burglary and Earthquake) that can set off an Alarm. When the Alarm sounds, John and Mary may call.
 
 The arcs are: Burglary → Alarm, Earthquake → Alarm, Alarm → John Calls and Alarm → Mary Calls.
 

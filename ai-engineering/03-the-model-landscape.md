@@ -4,7 +4,7 @@ id: 0d5ff656-23cd-4c5d-a25b-7a317abc6dc7
 
 # The model landscape
 
-The model landscape is the range of AI models you can choose from today: who makes them, what each kind is good at, and how you get access to them. Some are sold by companies through the internet and some you can download and run yourself. Picking the right one for a feature affects its cost, its speed and its quality.
+**The model landscape is the range of AI models you can choose from today: who makes them, what each kind is good at, and how you get access to them.**
 
 ## Before you start
 <!-- bite: 72968d3c-308e-4e32-ae44-f28b00bbf7ea -->
@@ -22,6 +22,11 @@ After this lesson you will be able to:
 4. Read a model's licence before shipping it.
 
 **Study route.** Read §1–4, do the prediction in the worked example before reading its answer, then the practice task.
+
+## What the model landscape is
+<!-- bite: aa991442-478d-4684-a639-1f8e0a708e5c -->
+
+Which model should a feature use? Some are sold by companies through the internet and some you can download and run yourself. Picking the right one for a feature affects its cost, its speed and its quality.
 
 ## Think of it like this
 <!-- bite: 69b0fee5-b78b-402e-ac5f-347ef646f01c -->

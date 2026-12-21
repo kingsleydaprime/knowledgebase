@@ -4,7 +4,12 @@ id: d0a65b78-d79e-4cdc-8927-b20470ebfae2
 
 # Safety and Real-Time
 
-A real-time system is one that must always respond within a fixed deadline, not one that is simply fast. For a robot, missing a deadline can mean a motor keeps moving when it should stop. This lesson covers those deadlines and how to make a machine fail safely when it can hurt someone.
+**A real-time system is one that must always respond within a fixed deadline, not one that is simply fast.**
+
+## What a real-time system is
+<!-- bite: 9a00e3e3-9a2b-49d2-ac49-60b51858fab5 -->
+
+Is real-time the same as fast? For a robot, missing a deadline can mean a motor keeps moving when it should stop.
 
 ## Real-time means deadlines, not speed
 <!-- bite: 1d2c3035-8a47-4f0b-be88-110ced291c38 -->

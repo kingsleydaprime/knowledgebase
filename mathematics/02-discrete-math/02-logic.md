@@ -4,7 +4,12 @@ id: 54f522df-c72a-45d1-b4fd-86ebced23d52
 
 # Logic
 
-Logic is the study of statements that are either true or false, and of how to combine them with words like and, or, not and if-then. Every if statement in a program and every search filter in an app is logic at work.
+**Logic is the study of statements that are either true or false, and of how to combine them with words like and, or, not and if-then.**
+
+## What logic is
+<!-- bite: 1e440f7d-6495-4271-bb65-e14ede786f3f -->
+
+What does an if statement have to do with maths? Every if statement in a program and every search filter in an app is logic at work.
 
 ## Propositional logic
 <!-- bite: 1e897122-2716-40bc-b693-71ff877d10b0 -->

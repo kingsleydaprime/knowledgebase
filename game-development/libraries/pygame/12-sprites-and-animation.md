@@ -4,7 +4,7 @@ id: 962c58a5-a077-41a9-8145-e9d45da085c7
 
 # Sprites and Animation
 
-**A sprite sheet is one image holding many 32 × 32 pictures; animation is choosing which picture to draw, and copying that square out of the sheet with `subsurface`.** Ada's sheet has a row per animation — idle, run, jump, fall — and `anim.py` picks the row from what Ada is doing and the column from how long she has been doing it. Facing is a flipped copy of the frame, made once at load, not every frame.
+**A sprite sheet is one image holding many 32 × 32 pictures; animation is choosing which picture to draw, and copying that square out of the sheet with `subsurface`.**
 
 ## Before you start
 <!-- bite: 88820761-658f-4c18-8adb-aea2a6f6d1b2 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - load Ada's sheet with `load_sized_svg` and cut frames from it with `subsurface`;
 - pick the animation and frame with `anim.py`;
 - mirror Ada to face left with a flipped copy, made once.
+
+## What a sprite sheet is
+<!-- bite: 8821259e-0e96-4ac6-91c7-15e239f1d46b -->
+
+How does Ada look like she's running? Ada's sheet has a row per animation — idle, run, jump, fall — and `anim.py` picks the row from what Ada is doing and the column from how long she has been doing it. Facing is a flipped copy of the frame, made once at load, not every frame.
 
 ## Terms used in this lesson
 <!-- bite: 691d61c6-2fe5-483c-b6d2-933dd76604fb -->

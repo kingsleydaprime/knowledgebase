@@ -4,7 +4,7 @@ id: cdc9b8c3-d8e5-4113-aada-ea0a3ef12940
 
 # Saving Progress
 
-**The save is a small text file — `save.txt`, next to `main.c` in the project folder — carrying a version number, your best time on level 1, puff-puff collected over all runs, and the volume settings.** Versioned, because a save from an older game must upgrade instead of break; forgiving, because a save cut in half by a crash must become a fresh one instead of crashing the game on every launch after. Plain C has no JSON library in the standard library, so the file is `key=value` lines — the same shape, the same rules, parsed with `strstr` and `strtod`.
+**The save is a small text file — `save.txt`, next to `main.c` in the project folder — carrying a version number, your best time on level 1, puff-puff collected over all runs, and the volume settings.**
 
 ## Before you start
 <!-- bite: a1febfa8-8f3d-4d9b-8520-7450cb521888 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - save and load a versioned text save with `save.c`;
 - upgrade a version 1 save to version 2;
 - test saving without a window, because `save.c` never touches the filesystem itself.
+
+## What the save file is
+<!-- bite: 6a6e5d2c-51c5-48d4-aac1-4e54373d7c46 -->
+
+How does the game remember your best time? Versioned, because a save from an older game must upgrade instead of break; forgiving, because a save cut in half by a crash must become a fresh one instead of crashing the game on every launch after. Plain C has no JSON library in the standard library, so the file is `key=value` lines — the same shape, the same rules, parsed with `strstr` and `strtod`.
 
 ## Terms used in this lesson
 <!-- bite: 73b51fe8-09cf-4cb6-82d1-e5525b6a211d -->

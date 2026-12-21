@@ -4,7 +4,7 @@ id: 04e1d01b-1a79-41d9-abeb-229681f5ab3d
 
 # The Game Loop 1: Frames and Delta Time
 
-**A game loop is: read what happened, change the world a little, draw it, repeat — and the amount the world changes each time is speed multiplied by how long the last frame took.** Last lesson's loop repainted the same frame forever. Now Ada runs to the right on her own, at 220 pixels per second on a 60 Hz screen, a 120 Hz screen, or a tired old laptop that manages 30 frames a second.
+**A game loop is: read what happened, change the world a little, draw it, repeat — and the amount the world changes each time is speed multiplied by how long the last frame took.**
 
 ## Before you start
 <!-- bite: 27b8b1f3-7c66-4fb2-8561-49c1f923679a -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - keep a steady frame rate with `pygame.time.Clock`;
 - measure each frame's `dt` in seconds and move Ada at 220 px/s at any frame rate;
 - explain, with numbers, why moving "3 pixels per frame" is a bug and not a shortcut.
+
+## What a game loop is
+<!-- bite: a456f30c-5936-43a2-966f-cf9195faada7 -->
+
+How does Ada run at the same speed on every screen? Last lesson's loop repainted the same frame forever. Now Ada runs to the right on her own, at 220 pixels per second on a 60 Hz screen, a 120 Hz screen, or a tired old laptop that manages 30 frames a second.
 
 ## Where we stopped
 <!-- bite: 32ca46cc-41e7-457b-ad6f-32fc942aafdd -->

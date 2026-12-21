@@ -4,7 +4,12 @@ id: 6a81943f-b9f4-4811-ba49-9bd90177a300
 
 # Boost.Beast
 
-Boost.Beast is a C++ library for reading and writing HTTP and WebSocket messages, built on asio. It is not a framework: there is no routing, middleware or JSON, so you build those yourself on top of it.
+**Boost.Beast is a C++ library for reading and writing HTTP and WebSocket messages, built on asio.**
+
+## What Boost.Beast is
+<!-- bite: dde0a1b0-f78b-4a42-879b-da9e65ae02c1 -->
+
+Is it a framework? It is not a framework: there is no routing, middleware or JSON, so you build those yourself on top of it.
 
 ## Reading and writing a message
 <!-- bite: 65e02107-de34-4d61-ab59-cdf7240c2b39 -->

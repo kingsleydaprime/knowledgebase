@@ -4,7 +4,14 @@ id: 53992400-1b82-4ac0-977d-7a02ffb76e14
 
 # Concurrency Primitives
 
-Concurrency primitives are the basic tools that stop two threads from changing the same data at the same time and messing it up. Picture two people updating the same bank balance at the same moment, where one update gets lost. The locks in every programming language are built from a few small tools the processor and operating system provide, and this lesson shows them.
+**Concurrency primitives are the basic tools that stop two threads from changing the same data at the same time and messing it up.**
+
+## What concurrency primitives are
+<!-- bite: 26d46422-a930-45c3-a172-3cef4ec707ee -->
+
+What happens when two threads change the same data? Picture two people updating the same bank balance at the same moment, where one update gets lost.
+
+The locks in every programming language are built from a few small tools the processor and operating system provide.
 
 ## The layer under everything
 <!-- bite: 32f44834-b9ae-4bef-99f1-2dbdb861f3e5 -->

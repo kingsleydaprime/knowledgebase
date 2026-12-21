@@ -4,7 +4,7 @@ id: ca0571e0-380d-4303-b302-ba28ba12b181
 
 # Mensuration: Solids
 
-This lesson measures solid shapes, like boxes, tins, cones and balls, by their surface area and their volume. Surface area is how much material covers the outside, and volume is how much it can hold, like the amount of water in a tank.
+**Mensuration of solids is measuring solid shapes, like boxes, tins, cones and balls, by their surface area and their volume.**
 
 ## Before you start
 <!-- bite: 761cdb89-a8d3-4beb-a562-a220596eb8cc -->
@@ -23,6 +23,11 @@ This lesson measures solid shapes, like boxes, tins, cones and balls, by their s
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 1 is the derivation that matters.
 
 ---
+
+## What surface area and volume are
+<!-- bite: e6e2f2d3-cfe1-4e2a-9d98-3ead08930d36 -->
+
+How much does a tin hold? Surface area is how much material covers the outside, and volume is how much it can hold, like the amount of water in a tank.
 
 ## 1. Why this exists
 <!-- bite: 1538350b-065f-43be-8530-5061b10746bf -->

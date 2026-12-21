@@ -6,6 +6,9 @@ id: ea8c9489-663a-4c3b-980d-02f5256115d6
 
 **Perch AI is a general agent harness that runs the same agent across web, desktop and terminal — and Perch Code is that harness pointed at a codebase, with shell, search, file editing, background jobs and a sealed sandbox.**
 
+## What Perch AI is
+<!-- bite: fdd01e3b-db13-449d-aa1d-643d991be38a -->
+
 - **What it is:** You hand it a job in plain language; it reads the files in the folder you open, runs commands, splits big jobs across helper agents, checks their findings and cites where each claim came from. On desktop and CLI it is a full coding harness: real `bash`/`grep`/`glob`, validated file edits, detached background builds and tests, a network-disabled sandbox whose runs are recorded, plan mode with mutating tools blocked, and git/GitHub work where publishing sits behind an explicit permission gate. The web surface is the light one — cited answers in the browser, with no filesystem, shell or sandbox.
 - **Why it is worth keeping:** It is the contrasting shape in this group. Claude Code is vendor-built and coding-first; OpenCode is coding-first and self-configured. Perch is general work first — built for audited document, legal and financial work — with coding as one workload on the same machinery, so the same session, memory and permission rules carry from a repo to the documents around it. Its permissions are also drawn by a useful line: reversible work can run alone, irreversible work (force pushes, bulk deletes, sends) always stops for you.
 - **Link:** [perchai.app](https://perchai.app/) — product overview; [Perch Code](https://perchai.app/code) for the coding harness, and the [harness docs](https://perchai.app/docs/concepts/harness) for the full toolset and permission modes.

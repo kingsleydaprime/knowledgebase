@@ -4,7 +4,12 @@ id: 1a3ad619-874b-466a-9cbe-237d9481a14c
 
 # Performance and the Roofline
 
-The roofline model is a simple chart that shows whether a program is held back by how fast the chip can calculate or by how fast it can fetch data. It tells you which kind of fix will actually help. Without it, you can spend days speeding up the wrong part of a program.
+**The roofline model is a simple chart that shows whether a program is held back by how fast the chip can calculate or by how fast it can fetch data.**
+
+## What the roofline model is
+<!-- bite: 8d356b53-31f3-445a-81b9-4f61c3356c6c -->
+
+Why draw it? It tells you which kind of fix will actually help. Without it, you can spend days speeding up the wrong part of a program.
 
 ## Arithmetic intensity
 <!-- bite: 45abedac-93f9-4287-9c62-186c96e70c90 -->

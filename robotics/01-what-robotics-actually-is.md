@@ -4,7 +4,12 @@ id: 83ff40cc-3a25-46bd-b66b-914767d16f1c
 
 # What Robotics Actually Is
 
-**Source:** `[reference]` — see [[robotics/index|the domain note]], which is blunt about what that means here.
+**Robotics is building machines that sense the world, decide what to do, and act on it, over and over in a loop.**
+
+## What robotics is
+<!-- bite: 33af640c-7d42-4425-ad67-7e81c96c120b -->
+
+What do a robot vacuum, a surgical arm and a Mars rover have in common? The same loop: sense, decide, act, then sense again. Everything in robotics is about making some part of that loop work in the messy real world.
 
 ## The loop
 <!-- bite: d49258b7-0853-4382-a018-778b379f539e -->

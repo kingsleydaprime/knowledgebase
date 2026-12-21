@@ -4,7 +4,12 @@ id: 24651eaa-e626-46cd-ad03-a05737dc5160
 
 # Track 3 — The Python Emulator (Build This First)
 
-**[Intermediate]** — One evening. Produces the **reference implementation** every other track is tested against, and makes the ISA concrete before you commit a single wire.
+**The Python emulator track is writing PRIME-1 as a Python program that runs its instructions, so every other track has a known-right answer to test against.**
+
+## What the Python emulator track is
+<!-- bite: b9481e91-ea24-489b-b7ef-8e2023c207d5 -->
+
+Why build the machine in software before building it in hardware? Because the emulator says what the machine should do, in a form you can run. It takes one evening, and it makes the instruction set concrete before you wire anything.
 
 ## Why this track goes first
 <!-- bite: 223e6b3e-8af3-402a-b781-5691eec868f8 -->

@@ -4,7 +4,12 @@ id: e9c00e96-ebdb-4bfc-b3c4-b25ac2203213
 
 # What a Network Actually Is
 
-A network is a set of computers joined together so they can send messages to each other. Every WhatsApp message, video call and web page you open travels across one, usually the internet. This first lesson introduces the two ideas the whole course is built on.
+**A network is a set of computers joined together so they can send messages to each other.**
+
+## What a network is
+<!-- bite: ad4aeaeb-7075-4cf6-8b6f-882b1f1c3e48 -->
+
+How does a WhatsApp message reach your friend? Every WhatsApp message, video call and web page you open travels across one, usually the internet.
 
 ## Think of it like this
 <!-- bite: e265ab4e-065b-4e23-93bf-6503dd72e6c4 -->

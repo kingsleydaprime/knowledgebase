@@ -4,12 +4,17 @@ id: 66bcd838-da66-4bfc-9ed4-e644a4f14b8b
 
 # Nyquist 5: Uncertainty and Limits, Worked
 
-Nyquist 4 described model error, the waterbed and the impossible plant. What do those limits say when you put numbers on a real loop?
+**Model uncertainty is the gap between the plant you designed for and the real one, and it sets hard limits on what any controller can do.**
 
 ## Before you start
 <!-- bite: dac50fba-f6d2-47af-825d-d14ab93608a7 -->
 
 You should have read [[control-theory/51-nyquist-4|51 — Nyquist 4: Uncertainty and Fundamental Limits]], which covered how wrong a model can be, the waterbed effect, and the limits no controller can beat. This lesson carries straight on from it.
+
+## What uncertainty and limits are
+<!-- bite: e8c9fcc7-bcc3-419a-bea2-6be532da94c8 -->
+
+Nyquist 4 described model error, the waterbed and the impossible plant. What do those limits say when you put numbers on a real loop?
 
 ## Worked example 1: running the robust stability test
 <!-- bite: ec913a30-ea99-4d04-89ca-eab38247028b -->

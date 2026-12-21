@@ -4,7 +4,12 @@ id: 640454ae-285c-4f15-9d8a-c1b4904772bd
 
 # Service Mesh
 
-A service mesh is a layer of small helper programs that handles the network calls between the many services of a large app. It takes care of jobs like encrypting those calls, retrying failures and measuring traffic, so each service does not have to. It only pays off once a system has a lot of services.
+**A service mesh is a layer of small helper programs that handles the network calls between the many services of a large app.**
+
+## What a service mesh is
+<!-- bite: e0c3b67f-c6e9-45ec-baa2-a7547ba70c69 -->
+
+Who handles the calls between fifty services? It takes care of jobs like encrypting those calls, retrying failures and measuring traffic, so each service does not have to. It only pays off once a system has a lot of services.
 
 ## The problem
 <!-- bite: 79daa2ac-c850-4ea6-ae3c-3db7b6d3a33b -->

@@ -4,6 +4,13 @@ id: a4a8cbec-e89f-4a39-8be4-912e3413653e
 
 # Monorepos
 
+**A monorepo is one repository holding several apps and the code they share, such as an API, a worker and their common libraries.**
+
+## What a monorepo is
+<!-- bite: d95be8b2-91fc-467c-858c-870a306a5884 -->
+
+One repository or many? When services share code and change together, keeping them in one repo saves you from publishing and versioning that shared code separately.
+
 ## Monorepos
 <!-- bite: 13a50b0d-ea6d-4391-a11b-7085699e6fb2 -->
 

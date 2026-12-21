@@ -4,12 +4,17 @@ id: bbd40d0d-2ef6-4556-941d-ca5d5cb9da78
 
 # Modelling 10: Fluid Systems
 
-Modelling 9 showed that a heated block is a first-order lag. Does a tank of water filling through a pipe behave the same way?
+**A fluid system model describes how levels and flows in tanks and pipes change, using fluid resistance and capacitance.**
 
 ## Before you start
 <!-- bite: 45a6ee0e-d045-4e5c-a074-b645e6025f8e -->
 
 You should have read [[control-theory/11-modelling-9|11 — Modelling 9: Thermal Systems]], which covered thermal resistance and capacitance, and the same first-order lag in heat, fluid and electrical systems. This lesson carries straight on from it.
+
+## What a fluid system model is
+<!-- bite: 46bf05cd-b69b-4550-9870-d017232f18f8 -->
+
+Modelling 9 showed that a heated block is a first-order lag. Does a tank of water filling through a pipe behave the same way?
 
 ## Fluid systems: the volume balance
 <!-- bite: f901726c-7ec0-4e02-bd27-77df8a9064ea -->

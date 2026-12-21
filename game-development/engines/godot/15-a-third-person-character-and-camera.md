@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - move camera-relative: input rotated by the camera yaw, body turning to the heading;
 - rig a `SpringArm3D` so the camera follows behind and shortens when a wall intervenes.
 
-## Camera-relative movement
+## What camera-relative movement is
 <!-- bite: c06433b9-70b5-4589-bcc6-805649d1d12e -->
+
+When you press W, which way should Ada go?
 
 ![A third-person follow camera: the camera sits behind and above the player, eased toward its target position](../../images/gd3-follow-camera.svg)
 

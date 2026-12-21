@@ -4,7 +4,7 @@ id: f3c74177-964d-4678-ab8c-708d6309b18f
 
 # Module 25: Registers and Counters (From One Bit to a Machine That Steps)
 
-A register is a row of flip-flops that holds a whole number at once, and a counter is a register that adds one to itself on every tick of a clock. The processor keeps the numbers it is working on in registers. One special counter, the program counter, keeps track of which instruction comes next, and that is what turns a calculator into a computer.
+**A register is a row of flip-flops that holds a whole number at once, and a counter is a register that adds one to itself on every tick of a clock.**
 
 ## Before you start
 <!-- bite: da535ee3-0ad5-4d71-8f16-120febb0f959 -->
@@ -23,6 +23,11 @@ A register is a row of flip-flops that holds a whole number at once, and a count
 **Study route:** section 6 (register file) is where modules 19 and 23 combine. Section 7 (program counter) is the one that changes what the machine *is*.
 
 ---
+
+## What registers and counters are
+<!-- bite: 92b5599c-f7f6-4f1e-9a16-42382d4875dd -->
+
+Where does a processor keep the numbers it's working on? The processor keeps the numbers it is working on in registers. One special counter, the program counter, keeps track of which instruction comes next, and that is what turns a calculator into a computer.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 49511d8a-8327-444c-9b9c-d370d00cd5ab -->

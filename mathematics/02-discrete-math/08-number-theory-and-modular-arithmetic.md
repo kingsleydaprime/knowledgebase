@@ -4,7 +4,12 @@ id: 6e1403ed-971f-4021-ac65-88908442d935
 
 # Number Theory and Modular Arithmetic
 
-Number theory is the study of whole numbers, how they divide and what their remainders are, and modular arithmetic is clock arithmetic, where numbers wrap back round after a fixed point. It was pure maths for a long time, and now it is what keeps your bank app and WhatsApp messages secure.
+**Number theory is the study of whole numbers, how they divide and what their remainders are, and modular arithmetic is clock arithmetic, where numbers wrap back round after a fixed point.**
+
+## What number theory and modular arithmetic are
+<!-- bite: 35088741-0540-4333-a6af-d0ab3883026a -->
+
+What time will it be 30 hours from now? It was pure maths for a long time, and now it is what keeps your bank app and WhatsApp messages secure.
 
 ## Divisibility and GCD
 <!-- bite: fece9aa1-c103-4760-b491-fc547e6450dc -->

@@ -4,7 +4,12 @@ id: 50edad9b-0b82-48de-a68f-3734324b6452
 
 # Out-of-Order and Superscalar Execution
 
-Superscalar means a processor can start more than one instruction at the same time, and out-of-order means it can run instructions in a different order from the one written, as soon as each is ready. The results still come out as if everything ran in order. Every modern phone and laptop processor does both to go faster.
+**Superscalar means a processor can start more than one instruction at the same time, and out-of-order means it can run instructions in a different order from the one written, as soon as each is ready.**
+
+## What superscalar and out-of-order execution are
+<!-- bite: 548a8d4f-a0d6-4b6e-8de3-f86709d77de4 -->
+
+How does one core do several things at once? The results still come out as if everything ran in order. Every modern phone and laptop processor does both to go faster.
 
 ## Two separate ideas
 <!-- bite: e28b1972-4ec0-4089-a89f-e5b07d8940dc -->

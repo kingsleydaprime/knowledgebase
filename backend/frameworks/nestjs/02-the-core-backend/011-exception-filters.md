@@ -4,8 +4,12 @@ id: 81a65329-94d3-4990-9f84-6715da458c80
 
 # Exception Filters
 
-## Exception Filters
+**An exception filter catches errors thrown anywhere in a NestJS app and formats them into one consistent error response.**
+
+## What an exception filter is
 <!-- bite: e73ab366-ec92-42f8-b9cf-36f8318dede4 -->
+
+Why should all your errors look the same?
 
 Filters catch errors thrown anywhere in your app and format them into a consistent error response.
 

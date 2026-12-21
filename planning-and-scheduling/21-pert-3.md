@@ -17,6 +17,13 @@ After this lesson you will be able to:
 2. find the probability that all paths finish by a date;
 3. find the time that gives a stated level of confidence.
 
+## What all-paths PERT is
+<!-- bite: 77e3f23c-1ddc-42b1-ba70-3007a70dfa4b -->
+
+Can only the critical path make you late? No. Basic PERT in lesson 20 looks at the critical path alone, but a shorter path with a wide spread of times can run over too.
+
+All-paths PERT gives every path its own chance of finishing by the deadline. Multiplying those chances treats the paths as independent, and that is the one assumption to keep in mind.
+
 ## Lesson exercise: lesson 20's method on a computer installation
 <!-- bite: 8d0ade93-b342-4699-91e3-ca2b98abcb5d -->
 

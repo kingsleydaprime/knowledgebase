@@ -4,7 +4,7 @@ id: bc3029dd-8a48-49b1-b5b2-c18f30b00411
 
 # Reliability and plumbing
 
-Reliability and plumbing is the work of making AI calls hold up when things go wrong, such as a slow reply, a busy server or a network drop. It covers retrying at the right times, setting time limits and logging what happened. An app that keeps working smoothly when the AI service has a bad day has this plumbing done well.
+**Reliability and plumbing is the work of making AI calls hold up when things go wrong, such as a slow reply, a busy server or a network drop.**
 
 ## Before you start
 <!-- bite: 2cf60d7f-e640-4279-9e33-5bd8605a7104 -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Run the evals gate in CI without a model or a key, and say what that setup can't catch.
 
 **Study route.** Read §1–6, then do the prediction in §7 before reading on. Run the lab, then do this week's Build (the practice task).
+
+## What reliability and plumbing are
+<!-- bite: 38a547d5-f23f-4084-b91e-196fcaad203f -->
+
+What happens when the AI service is slow or down? It covers retrying at the right times, setting time limits and logging what happened. An app that keeps working smoothly when the AI service has a bad day has this plumbing done well.
 
 ## Think of it like this
 <!-- bite: aef6fd48-4144-46c9-b2d0-f253ea250ab6 -->

@@ -4,7 +4,7 @@ id: ced10488-fd39-44d0-9e90-feaaae24464f
 
 # Module 9: Doping (Engineering a Semiconductor)
 
-Doping is adding a tiny amount of another kind of atom to pure silicon on purpose, to change how well it conducts. Even one extra atom in millions makes a huge difference. Every chip in your phone or laptop is made of silicon that has been doped this way.
+**Doping is adding a tiny amount of another kind of atom to pure silicon on purpose, to change how well it conducts.**
 
 ## Before you start
 <!-- bite: a037048a-4806-4aca-a4bf-ac3cefd64d6a -->
@@ -23,6 +23,11 @@ Doping is adding a tiny amount of another kind of atom to pure silicon on purpos
 **Study route:** section 4 (shallow levels) is the mechanism, section 6 (mass action) is the non-obvious result. Both are needed for module 10.
 
 ---
+
+## What doping is
+<!-- bite: 3db8ec69-313f-495a-9b8e-e213783a5af0 -->
+
+How do you control how well silicon conducts? Even one extra atom in millions makes a huge difference. Every chip in your phone or laptop is made of silicon that has been doped this way.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: e194c4fb-26ae-48ce-b2f8-1b465d98fdd8 -->

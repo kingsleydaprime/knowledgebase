@@ -6,6 +6,11 @@ id: 8ec81b4d-c7c9-4605-9832-fc0e9ee4815e
 
 **Cache-aside fails in three ways: everyone misses at the same moment, a missing thing misses every time, and keys cached together expire together.**
 
+## What goes wrong with cache-aside
+<!-- bite: e25e6abf-30db-4495-b2a3-d35bb4f2cd3d -->
+
+When does a cache make things worse? Three ways show up again and again: everyone misses at the same moment and hits the database together, something that doesn't exist is looked up over and over, and keys cached at the same time all expire at the same time. Each has its own guard.
+
 ## Where plain cache-aside breaks
 <!-- bite: 14dc8cdf-940c-40b1-bd8e-b1d8171b4a72 -->
 

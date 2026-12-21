@@ -4,7 +4,7 @@ id: d30c8b05-9eff-4385-a13a-f4c6e86844ff
 
 # Safety and production
 
-Safety in production means protecting an AI feature, and the people who use it, once it is live in a real app. The main danger is prompt injection, where text hidden in an email, web page or document tricks the model into doing something it should not. Any app that lets AI read people's messages or act on their account has to plan for this.
+**Safety in production means protecting an AI feature, and the people who use it, once it is live in a real app.**
 
 ## Before you start
 <!-- bite: 4750ddbd-d737-4d0e-9812-6afea3cd4d95 -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Write up an AI feature with its evals, its safety measures and a failure the evals caught.
 
 **Study route.** Read §1–4, stop at the prediction in §3, then §5–6. Run the lab. Then the practice task, which is this week's Build.
+
+## What safety in production means
+<!-- bite: 09524410-96c3-42b7-8849-33c70c8c9fc2 -->
+
+What can go wrong once an AI feature is live? The main danger is prompt injection, where text hidden in an email, web page or document tricks the model into doing something it should not. Any app that lets AI read people's messages or act on their account has to plan for this.
 
 ## Think of it like this
 <!-- bite: 4136164b-47d3-46e2-83b7-1c32c7ad3553 -->

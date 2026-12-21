@@ -4,7 +4,7 @@ id: 3bfafdc4-5ea6-43f7-b401-60ff4fbe9b80
 
 # Performance
 
-**Measure the worst frame, not the average — one 31.5 ms frame in a row of 10 ms frames is a visible stutter the average hides — and draw only the tile columns the camera can see.** This game is tiny and will likely never stutter, but these are the two habits that find out why a bigger game does: a ring buffer of frame times on an F3 overlay, and culling everything off screen.
+**Measure the worst frame, not the average — one 31.5 ms frame in a row of 10 ms frames is a visible stutter the average hides — and draw only the tile columns the camera can see.**
 
 ## Before you start
 <!-- bite: 844ea17a-2560-4eba-8d54-8d058cbe592a -->
@@ -17,6 +17,11 @@ After this lesson you will be able to:
 - show the worst frame and the count over budget on an F3 overlay;
 - draw only the visible tile columns;
 - profile a run with `gprof` and name its slowest function.
+
+## What the worst frame tells you
+<!-- bite: 4e108b15-94f9-4561-ac13-83c0a87806ed -->
+
+Why measure the worst frame, not the average? This game is tiny and will likely never stutter, but these are the two habits that find out why a bigger game does: a ring buffer of frame times on an F3 overlay, and culling everything off screen.
 
 ## Terms used in this lesson
 <!-- bite: 5df29b72-4e60-4e0f-a8c6-7b93b673220d -->

@@ -4,7 +4,12 @@ id: 5b5c03e1-98ca-4e78-9148-242cfee7158e
 
 # Source Coding and Compression
 
-Compression is storing or sending data using fewer bits than the original, by taking out what is predictable. Zip files, the photos on your phone and the videos you stream are all compressed. Source coding is the theory behind it, and it proves there is a hard limit on how small any file can get.
+**Compression is storing or sending data using fewer bits than the original, by taking out what is predictable.**
+
+## What source coding is
+<!-- bite: 76063936-21a5-4d8a-87ef-bbd358894f4d -->
+
+How small can a file get? Zip files, the photos on your phone and the videos you stream are all compressed. Source coding is the theory behind it, and it proves there is a hard limit: no code, however clever, beats the entropy of the source.
 
 ## Shannon's source coding theorem
 <!-- bite: 4ca3aefb-d437-47de-af52-b3c176a6ebbe -->

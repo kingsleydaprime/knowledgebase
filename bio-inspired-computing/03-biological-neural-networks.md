@@ -17,7 +17,7 @@ After this lesson you will be able to:
 2. compute the output of an artificial neuron with a step or sigmoid activation, and explain the bias;
 3. compare feedforward and feedback networks and the three kinds of learning, and apply Hebb's rule.
 
-## The biological neuron
+## What a biological neuron is
 <!-- bite: 4857f3c4-3af4-4b19-a187-04684e315997 -->
 
 How does a brain built from slow, noisy cells recognise a face in a blink? It wires billions of simple neurons together and lets the connections learn. Artificial neural networks copy that design, so start with the real neuron.

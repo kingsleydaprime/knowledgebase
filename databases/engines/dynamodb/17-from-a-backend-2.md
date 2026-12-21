@@ -4,12 +4,17 @@ id: e4feafe0-14f1-4a91-8c50-87baa5bc1abe
 
 # From a Backend 2: The Client, Idempotency and Streams, Worked
 
-From a Backend 1 gave you the client, idempotent writes and the stream consumer. What does each one do when it runs?
+**The client, idempotent writes and the stream consumer are the three pieces that connect a Node.js backend to DynamoDB.**
 
 ## Before you start
 <!-- bite: fdf5b262-ffa0-4e0b-a9f4-d06e1334445a -->
 
 You should have read [[databases/engines/dynamodb/16-from-a-backend-1|16 — From a Backend 1: The Client, Idempotency and Streams]], which covered the client, idempotent writes, the transactional checkout from code, and the stream consumer. This lesson carries straight on from it.
+
+## What the backend pieces do
+<!-- bite: c6a5ad48-09de-4f8b-9a48-06add16b4d45 -->
+
+From a Backend 1 gave you the client, idempotent writes and the stream consumer. What does each one do when it runs?
 
 ## Worked example 1: one dish through GetCommand
 <!-- bite: c1796bec-f638-4d2a-914e-27b55ca8172c -->

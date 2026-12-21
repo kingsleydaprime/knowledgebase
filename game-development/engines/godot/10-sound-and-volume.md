@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - generate a tone as 16-bit PCM samples and wrap it in an `AudioStreamWav`;
 - play sounds from the signal handlers you already have in Main.
 
-## Buses first
+## What an audio bus is
 <!-- bite: bbf4625c-b0f2-49e2-826b-6a296bcfcc2a -->
+
+How do you turn the music down without touching the effects?
 
 ![Two buses under the Master bus: Music carries the loop, SFX carries one-shot effects, each with its own volume](../../images/gd-audio-buses.svg)
 

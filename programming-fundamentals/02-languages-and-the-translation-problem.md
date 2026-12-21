@@ -4,6 +4,13 @@ id: 597e4b56-b27a-455c-b02b-024fdef3c682
 
 # Languages and the Translation Problem
 
+**A programming language is a way of writing instructions that sits somewhere between the machine code a processor runs and plain English, which no machine can execute.**
+
+## What a language's level is
+<!-- bite: 8e311e40-cc80-479a-bf68-59babbb83461 -->
+
+Why are there so many languages?
+
 Every language sits between two extremes: the machine code the processor runs, and plain English, which no machine can execute. **"Level" is just where on that line a language sits.**
 
 ## Low level and high level

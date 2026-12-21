@@ -4,7 +4,12 @@ id: e33c8710-ad8d-4c37-8b28-e04aebd0fd3c
 
 # Forward Kinematics and DH Parameters
 
-Forward kinematics is working out where a robot arm's hand ends up when you know the angle of every joint. Think of your own arm: if you know how your shoulder, elbow and wrist are bent, you can tell where your hand is. This is the easy direction, and DH parameters are the standard way of writing down an arm's shape so the sums are always done the same way.
+**Forward kinematics is working out where a robot arm's hand ends up when you know the angle of every joint.**
+
+## What forward kinematics is
+<!-- bite: 901d6222-af6a-426a-8c47-4ffc81dd247a -->
+
+Where is the robot's hand? Think of your own arm: if you know how your shoulder, elbow and wrist are bent, you can tell where your hand is. This is the easy direction, and DH parameters are the standard way of writing down an arm's shape so the sums are always done the same way.
 
 ## The problem
 <!-- bite: c1b152cf-b790-4699-be1e-2d3a22c14d51 -->

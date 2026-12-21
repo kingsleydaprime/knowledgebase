@@ -4,9 +4,14 @@ id: 983ae99a-61c9-472a-bf7e-60dd8a2dd6ff
 
 # Error Handling and Retries
 
-**A workflow that works is a demo. A workflow that fails correctly is a system.**
+**Error handling in a workflow is deciding what happens when a step fails: retry it, send it down an error branch, or raise an alert.**
 
-And the failure that costs most is not the loud one. It's the workflow that **stopped running three weeks ago** and nobody noticed, because nothing was expected to arrive.
+## What error handling is
+<!-- bite: 627beb33-1e6a-452c-8700-4cf23cd11e25 -->
+
+Which failure costs the most? Not the loud one. It's the workflow that **stopped running three weeks ago** and nobody noticed, because nothing was expected to arrive.
+
+**A workflow that works is a demo. A workflow that fails correctly is a system.**
 
 ## Classify the failure before you retry
 <!-- bite: 5d4d1059-a5a2-4a30-85ea-db9b20e914c6 -->

@@ -4,11 +4,12 @@ id: f81680a9-0df1-4b0d-86b7-5a0741f036b3
 
 # Tune System Performance
 
-> RHCSA V10
+**Tuning system performance is adjusting how RHEL shares CPU and other resources, with tuned profiles and process priorities.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. Builds on [[devops/01-linux/06-process-management|Process Management]], which already covers `top` and the `NI` (nice) column shown there.
+## What tuning system performance is
+<!-- bite: 111cc476-439a-4e4f-afa6-bcbdb8ffba5b -->
 
----
+How do you make one program matter more than another? It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]] and builds on [[devops/01-linux/06-process-management|Process Management]], which already covers `top` and the `NI` (nice) column shown there.
 
 ## nice and renice — process priority
 <!-- bite: 2f51bdb4-f081-4307-ae2c-1b8e22315596 -->

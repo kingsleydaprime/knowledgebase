@@ -4,11 +4,12 @@ id: 581fbdca-fc8c-4233-a825-f907b8e8cd2e
 
 # Analyze & Store Logs
 
-> RHCSA V10
+**Analysing and storing logs on RHEL means reading the system's records with journald and rsyslog and keeping them across reboots.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. **These aren't two independent, parallel loggers** — `systemd-journald` is the actual collection point for everything (kernel messages, early boot output, every daemon's stdout/stderr, and syslog events), and `rsyslog` sits *downstream* of it, reading from the journal (via its `imjournal` module) to sort messages into the traditional text files under `/var/log/`. journald's own copy is structured/binary and — by default — **not persistent across reboots**; rsyslog's text files in `/var/log/` are what actually survives long-term, which is exactly why "make the journal persistent" (below) is worth doing rather than relying on rsyslog's copy alone.
+## What RHEL's logging is
+<!-- bite: 3b0334aa-1994-44e7-87e9-4950ee052959 -->
 
----
+Are journald and rsyslog two separate loggers? **No** — `systemd-journald` is the actual collection point for everything (kernel messages, early boot output, every daemon's stdout/stderr, and syslog events), and `rsyslog` sits *downstream* of it, reading from the journal (via its `imjournal` module) to sort messages into the traditional text files under `/var/log/`. journald's own copy is structured/binary and — by default — **not persistent across reboots**; rsyslog's text files in `/var/log/` are what actually survives long-term, which is exactly why "make the journal persistent" (below) is worth doing rather than relying on rsyslog's copy alone. It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]].
 
 ## journald / journalctl
 <!-- bite: 684a5fac-c9aa-447e-8828-cd0e9ba4d783 -->

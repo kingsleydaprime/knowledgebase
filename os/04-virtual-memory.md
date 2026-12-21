@@ -4,7 +4,12 @@ id: 3ef52396-f189-44cd-bbe7-bd99825e507e
 
 # Virtual Memory
 
-Virtual memory is the trick where every program is given its own private view of memory, which the computer quietly maps onto the real memory chips. Each program believes it has a huge stretch of memory all to itself, even on a laptop with only 16 GB. This lesson shows how that mapping works and what it makes possible.
+**Virtual memory is the trick where every program is given its own private view of memory, which the computer quietly maps onto the real memory chips.**
+
+## What virtual memory is
+<!-- bite: bc0466b4-196b-470f-b5e2-2960177089c7 -->
+
+How does every program get memory all to itself? Each program believes it has a huge stretch of memory all to itself, even on a laptop with only 16 GB.
 
 ## The lie every process is told
 <!-- bite: 402da76e-5ddf-49ae-85d9-8ae0c3c384a9 -->

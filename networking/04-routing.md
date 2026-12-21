@@ -4,7 +4,12 @@ id: b3530cdd-df33-4654-b98d-f2ab0b68673e
 
 # Routing — Finding a Path Nobody Knows
 
-Routing is how a message finds its way across the internet from your device to a server far away, one step at a time. No single machine knows the whole path. Each router along the way only knows which direction to send the message next, like signposts on a road.
+**Routing is how a message finds its way across the internet from your device to a server far away, one step at a time.**
+
+## What routing is
+<!-- bite: 8a0b9daf-abe2-4ee3-98cf-436d84c9be45 -->
+
+How does a message cross the world when no machine knows the whole way? No single machine knows the whole path. Each router along the way only knows which direction to send the message next, like signposts on a road.
 
 ## Think of it like this
 <!-- bite: 8406412b-62c8-4558-9997-4240aa089c1a -->

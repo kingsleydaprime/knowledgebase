@@ -4,7 +4,7 @@ id: 13c6255d-e0d2-4f04-ae93-8654e413e0e1
 
 # Models, Materials and Lights
 
-**Every cube in the market is one flat colour today — a stall's top and its shaded side look the same. How do we light it like a real place, with a sun?**
+**A model is a mesh plus a material, and lighting is a shader working out how bright each surface is from the direction of the light.**
 
 ## Before you start
 <!-- bite: d9bd3b24-1d44-4a17-bffe-b0740a907bb8 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - write the Lambert sum in `lighting.c` and test it without a window;
 - give a model a material colour and the market's lighting shader;
 - say what a real shadow map costs, and why this game fakes shadows with blobs instead.
+
+## What models, materials and lights are
+<!-- bite: 476984b6-16f9-4054-b764-d4a459f93db6 -->
+
+Every cube in the market is one flat colour today — a stall's top and its shaded side look the same. How do we light it like a real place, with a sun?
 
 ## Terms used in this lesson
 <!-- bite: 4b8bc905-6aa6-4090-b158-69b82cc18cf9 -->

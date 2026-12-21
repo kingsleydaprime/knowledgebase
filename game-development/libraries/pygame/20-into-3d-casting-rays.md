@@ -4,7 +4,7 @@ id: 88a0df48-b017-4f30-9437-9f6b7ba0c679
 
 # Into 3D: Casting Rays
 
-**A raycaster never draws a 3D world: it casts one flat ray per screen column into the flat map, and the length of each ray decides how tall that column of wall is.** Pygame has no 3D at all, so *Market Maze* here is a first-person view built from a top-down grid — the trick behind the first 3D shooters, and the reason a 1992 game could look like this on a home computer. This lesson casts the rays; lesson 22 turns them into walls.
+**A raycaster never draws a 3D world: it casts one flat ray per screen column into the flat map, and the length of each ray decides how tall that column of wall is.**
 
 ## Before you start
 <!-- bite: a0a09fa8-6964-4bd4-84a2-f49330b94382 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - start Market Maze as its own project next to Rooftop Runner;
 - cast a ray through a grid cell by cell with DDA and say where it stopped;
 - draw the rays from above, so you can see what the 3D view will be built from.
+
+## What a raycaster is
+<!-- bite: 85273b45-9342-4f0a-b60a-4bb9fa5f4117 -->
+
+How do you draw 3D with a library that has no 3D? Pygame has no 3D at all, so *Market Maze* here is a first-person view built from a top-down grid — the trick behind the first 3D shooters, and the reason a 1992 game could look like this on a home computer. Now we cast the rays; lesson 22 turns them into walls.
 
 ## Terms used in this lesson
 <!-- bite: d63d56b7-1936-4edc-b0df-4a2c40aa3022 -->

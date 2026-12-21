@@ -4,7 +4,12 @@ id: a7415473-a231-4173-b162-b6be7d3c942d
 
 # Firewalls and Hardening
 
-A firewall is a set of rules that decides which network connections can reach a computer. Hardening is the wider job of closing anything on a server that does not need to be open. A new cloud server often has no firewall at all, and automated scanners on the internet find it within minutes.
+**A firewall is a set of rules that decides which network connections can reach a computer.**
+
+## What firewalls and hardening are
+<!-- bite: 901f0b4c-7612-4caa-bbce-268539c87288 -->
+
+Which connections should reach your server? Hardening is the wider job of closing anything on a server that does not need to be open. A new cloud server often has no firewall at all, and automated scanners on the internet find it within minutes.
 
 ## Think of it like this
 <!-- bite: 1092fa14-3aaf-4712-826e-13116c7c26b4 -->

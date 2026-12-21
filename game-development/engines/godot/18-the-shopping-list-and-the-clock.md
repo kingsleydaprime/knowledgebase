@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - run a round state (shopping / won / lost) with a countdown and a hit penalty;
 - show list, clock and messages on a CanvasLayer HUD updated from game state.
 
-## The round, as states
+## What a round's states are
 <!-- bite: 6f7e6187-4353-4462-a86d-5602b7cbe095 -->
+
+What ends a round of Market Maze?
 
 ![The goat's behaviour and the round rules share one picture's worth of constants: 120 seconds, minus 10 per bump, items then exit](../../images/gd3-behaviour-tree.svg)
 

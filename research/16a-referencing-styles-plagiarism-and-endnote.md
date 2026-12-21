@@ -19,7 +19,7 @@ After this lesson you will be able to:
 4. explain plagiarism, how to avoid it and the red flags that suggest it;
 5. import references into EndNote from Google Scholar and from other sources.
 
-## Referencing and its two components
+## What a citation and a reference are
 <!-- bite: 0bda927d-1184-4796-b9d0-8b7eba1e1fc7 -->
 
 [[research/16-citations-referencing-and-tools|Citations, Referencing and Tools]] taught when and how to cite, and how to run Zotero with BibTeX. But which style do you use, and what exactly counts as plagiarism? Every style has the same two components:

@@ -4,7 +4,12 @@ id: 5fb0e48d-37da-4057-ada8-01551cc73eeb
 
 # Architecture and Interfaces
 
-Once requirements exist, you decide **what parts there will be and how they connect.** Systems engineering's distinctive claim is that **the connections deserve more attention than the parts**, because that's where the failures actually happen.
+**Architecture is deciding what parts a system will have and how they connect; the interfaces are those connections.**
+
+## What architecture and interfaces are
+<!-- bite: 69a9cc85-4a7a-4a97-9a7f-10e86f59060e -->
+
+Where do systems actually fail? Mostly at the joins. Once requirements exist you decide the parts and their connections, and systems engineering's distinctive claim is that **the connections deserve more attention than the parts**.
 
 ## Functional versus physical
 <!-- bite: 277740f4-7b8b-4a99-88e3-e3c3810be342 -->

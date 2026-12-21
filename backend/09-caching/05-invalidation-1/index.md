@@ -6,6 +6,11 @@ id: 790d39f2-e265-414d-b9da-ba57e170c4d1
 
 **Deleting a cached copy when the data changes usually works, but a slow reader can put the old value back just after the delete, where it stays for the whole TTL.**
 
+## What the stale-copy race is
+<!-- bite: 72bf0156-2ea6-4fb1-a9f0-30a971870810 -->
+
+Can deleting a cached copy still leave old data behind? Yes. A reader that fetched the old value just before the change can write it back just after the delete, and nothing removes it until the TTL runs out.
+
 ## Why invalidation is hard
 <!-- bite: 57daa2c9-4b27-49ec-baa4-4f0f8026dcb7 -->
 

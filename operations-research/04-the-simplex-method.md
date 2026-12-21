@@ -4,7 +4,9 @@ id: 92a6e212-e6c1-4d84-b40d-c8a93ef96c27
 
 # The Simplex Method
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]]. The code below was run and its output checked.
+**The simplex method solves a linear program by walking from corner to corner of the allowed region, always uphill, until no edge goes higher.**
+
+The code below was run and its output checked.
 
 ## Before you start
 <!-- bite: 9eb51a81-16db-409e-9d19-6e7fa181351e -->
@@ -19,6 +21,11 @@ After this lesson you will be able to:
 4. Implement a working tableau simplex and test it.
 
 **Study route:** sections 1–3, then **close the note** and redo the workshop tableau on paper. Then sections 4–6 and the code.
+
+## What the simplex method is
+<!-- bite: acda5ac3-dc10-4dce-a022-dcca56ebb8f0 -->
+
+How do you find the best corner without checking them all? Start at one corner, move along an edge that improves the goal, and repeat. When no edge improves it, you're at the best answer, and the method can prove it.
 
 ## Think of it like this
 <!-- bite: f32bab18-ab2a-438a-8f7f-daa0d77f457e -->

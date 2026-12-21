@@ -4,7 +4,12 @@ id: 7ed4b8dc-088e-4f94-b52e-27015f943df2
 
 # Reading and Writing Chain State
 
-Reading and writing chain state means an app asking a blockchain what is stored right now, or sending it a change. Checking a balance is free and instant, while sending money costs a fee and takes time to confirm. This lesson covers the handful of requests every app uses to do both.
+**Reading and writing chain state means an app asking a blockchain what is stored right now, or sending it a change.**
+
+## What reading and writing chain state are
+<!-- bite: 5905b77e-6635-45fd-965a-fda45084e725 -->
+
+What does it cost to talk to a blockchain? Checking a balance is free and instant, while sending money costs a fee and takes time to confirm.
 
 ## The RPC methods that matter
 <!-- bite: 92398e74-1610-49ce-8a85-5c531c18157f -->

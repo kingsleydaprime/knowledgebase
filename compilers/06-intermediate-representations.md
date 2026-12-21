@@ -4,7 +4,12 @@ id: 9df15e6f-66ba-4549-bbf2-47d781e83452
 
 # Intermediate Representations
 
-An intermediate representation is a simpler, in-between form of a program that a compiler turns your code into before making machine code. It is a bit like making a rough outline of an essay before writing the final draft. Most of a compiler's real work, such as optimisation, happens on this form.
+**An intermediate representation is a simpler, in-between form of a program that a compiler turns your code into before making machine code.**
+
+## What an intermediate representation is
+<!-- bite: aa3d63b1-eb9b-4b86-979f-555b5c150d75 -->
+
+What does a compiler turn your code into first? It is a bit like making a rough outline of an essay before writing the final draft. Most of a compiler's real work, such as optimisation, happens on this form.
 
 ## Why lower the AST at all
 <!-- bite: 603a0fc8-23a4-4bf1-9c4c-7dbc0b4fefa2 -->

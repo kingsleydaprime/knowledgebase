@@ -4,7 +4,7 @@ id: 88027caa-3cae-4092-adde-d4853d9858b6
 
 # Module 14: Making a Chip (How Transistors Are Actually Built)
 
-Making a chip means building billions of tiny transistors onto a silicon wafer at once, layer by layer, using light to print the patterns. Nobody touches any single transistor. This is how the processor in your phone was made.
+**Making a chip means building billions of tiny transistors onto a silicon wafer at once, layer by layer, using light to print the patterns.**
 
 ## Before you start
 <!-- bite: 7b5caa81-6a94-4e70-aa6b-1487b141727d -->
@@ -25,6 +25,11 @@ Making a chip means building billions of tiny transistors onto a silicon wafer a
 **Study route:** section 3 is the core loop — everything else is that loop repeated. Section 5 (interconnect) answers "how are gates made from wires". Section 7 is the economics that shapes the whole industry.
 
 ---
+
+## What making a chip involves
+<!-- bite: 36fe2d78-82a6-455a-928f-898aca7b1efc -->
+
+How do you build billions of transistors at once? Nobody touches any single transistor. This is how the processor in your phone was made.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: c03abc8b-ba8a-4c1d-9997-5703768cd015 -->

@@ -4,7 +4,9 @@ id: 39b50011-85ee-4238-a628-566f3e19f6a1
 
 # Nonlinear Optimisation
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]]. The numbers in the worked example were checked by hand; the SciPy script itself has not been run yet — see "Still to run" in [[operations-research/index|the index]].
+**Nonlinear optimisation is finding the best answer when the goal or the limits curve, so the best point need not sit at a corner.**
+
+The numbers in the worked example were checked by hand; the SciPy script has not been run yet.
 
 ## Before you start
 <!-- bite: 70c015b2-eb3d-4b1a-ad31-dd9595316c22 -->
@@ -19,6 +21,11 @@ After this lesson you will be able to:
 4. Set up a minimum-variance portfolio as a quadratic program.
 
 **Study route:** sections 1–3. Stop after the fence example and redo it on paper. Then KKT (section 4), the portfolio and the code.
+
+## What nonlinear optimisation is
+<!-- bite: dd79917c-09cf-482f-96cc-561d286d919a -->
+
+What changes when the lines bend? The best point can be in the middle of the region, and there can be several hills, so reaching a top doesn't prove you've found the highest one.
 
 ## Think of it like this
 <!-- bite: d6fbad38-2575-425b-ae82-e0574ac00618 -->

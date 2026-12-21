@@ -4,12 +4,17 @@ id: c83e2170-9623-40e5-9eb1-82eeeaf27d3c
 
 # Operating It 2: INFO, Connections, Slow Commands and Memory, Worked
 
-Operating It 1 gave you the instrument panel. What do its readings say on a real budget, a slow log and a memory report?
+**Redis's operating readings, from INFO, the connection count, the slow log and the memory report, show how close the server is to its limits.**
 
 ## Before you start
 <!-- bite: df923c64-94e2-4217-b27d-d48979a14fa6 -->
 
 You should have read [[databases/engines/redis/16-operating-it-1|16 — Operating It 1: INFO, Connections, Slow Commands and Memory]], which covered reading INFO, connection budgets, slow commands and memory. This lesson carries straight on from it.
+
+## What the readings say
+<!-- bite: d3928eaa-9458-4a77-ba39-72e6066cc209 -->
+
+Operating It 1 gave you the instrument panel. What do its readings say on a real budget, a slow log and a memory report?
 
 ## Worked example 1: the budget against a live-read cap
 <!-- bite: c4a5aa64-5a6f-43d9-8977-c545bdf304ad -->

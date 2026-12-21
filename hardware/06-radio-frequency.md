@@ -4,7 +4,12 @@ id: 6d3ebdf3-cec8-4f4c-a9f1-9b1f0e451810
 
 # Radio Frequency (RF)
 
-This is where embedded systems get wild. RF is how your devices talk wirelessly — and understanding it separates people who copy-paste WiFi examples from people who can actually design reliable wireless systems.
+**Radio frequency (RF) is how devices talk wirelessly: data carried on electromagnetic waves.**
+
+## What RF is
+<!-- bite: eec89fee-0beb-42f5-8cc6-bf95ce0728a8 -->
+
+What separates someone who copies a WiFi example from someone who can design a reliable wireless link? Knowing RF. Radio waves are the same kind of thing as visible light, at much lower frequencies, and that physics decides how far a signal goes and what blocks it.
 
 ## The Electromagnetic Spectrum
 <!-- bite: 99166a9e-297d-4926-bec4-72362cf0101b -->

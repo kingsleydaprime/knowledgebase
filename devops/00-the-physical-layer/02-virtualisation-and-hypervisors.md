@@ -4,7 +4,12 @@ id: 3af4e58f-0695-4300-8aa8-adc1213c64cc
 
 # Virtualisation and Hypervisors
 
-The previous note ended on four problems with one-app-per-server: underutilisation, slow scaling, duplicated environments, hardware-shaped backups. **All four are solved by changing what you hand out.** Stop allocating physical machines. Allocate slices of one.
+**Virtualisation is running several virtual machines on one physical server, with a hypervisor sharing its hardware between them.**
+
+## What virtualisation is
+<!-- bite: 57f0dcfe-d416-46c8-97d1-1d8cf1fb16a8 -->
+
+Why not give every app its own server? One app per server leaves four problems: underutilisation, slow scaling, duplicated environments and hardware-shaped backups. **All four are solved by changing what you hand out.** Stop allocating physical machines. Allocate slices of one.
 
 ## The idea
 <!-- bite: 3af41cf3-0aaa-4fb2-904b-232cc9fc4221 -->

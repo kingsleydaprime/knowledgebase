@@ -4,7 +4,7 @@ id: 05ee776f-5326-44f9-93d8-942bd84bff02
 
 # Derivative Rules
 
-The derivative rules are shortcuts for finding derivatives quickly, without going back to the limit definition every time. This lesson works out where each rule comes from, and the chain rule, for one function inside another, is the one to know best.
+**The derivative rules are shortcuts for finding derivatives quickly, without going back to the limit definition every time.**
 
 ## Before you start
 <!-- bite: 042c7dbd-2f51-4476-9efb-4b1f8afa79be -->
@@ -20,6 +20,11 @@ The derivative rules are shortcuts for finding derivatives quickly, without goin
 4. Explain why the chain rule is the foundation of backpropagation.
 
 ---
+
+## What the derivative rules are
+<!-- bite: 7f378653-5e7d-4665-8fe2-a355f731d3db -->
+
+Do you need the limit every time? No. Each rule is the limit definition worked out once for a whole family of functions, so you can use the result straight away.
 
 ## 1. The rules
 <!-- bite: 03d83960-023d-48de-9329-290c2c23b10e -->

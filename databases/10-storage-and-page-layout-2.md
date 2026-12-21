@@ -4,12 +4,17 @@ id: 446d8487-fe4c-4414-9554-6a6c2f479648
 
 # Storage and Page Layout 2: Lab: Building a Page
 
-Storage and Page Layout 1 worked pages out on paper. Can you build one in code and make it tidy up after deletes?
+**A slotted page is the fixed-size block a database stores rows in, with a slot directory pointing to where each row sits.**
 
 ## Before you start
 <!-- bite: 74cb27c1-e778-4732-882c-dcc9cae0ff96 -->
 
 You should have read [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]], which covered why databases store everything in fixed-size pages, what sits inside one, and working out what fits. This lesson carries straight on from it.
+
+## What a slotted page is
+<!-- bite: 8a53b6bc-798b-44fd-b03b-e03359812f74 -->
+
+Storage and Page Layout 1 worked pages out on paper. Can you build one in code and make it tidy up after deletes?
 
 ## Lab — build the page before building the database
 <!-- bite: 0943992a-a9f2-4da5-a23e-5312778aabde -->

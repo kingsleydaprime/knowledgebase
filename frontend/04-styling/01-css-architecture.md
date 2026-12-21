@@ -4,7 +4,12 @@ id: 6135dfbc-91ac-4c64-9758-0d519ca92558
 
 # CSS Architecture
 
-CSS architecture is how you organise the styles of a website so they stay easy to change as the site grows. CSS rules can affect parts of a page you did not mean them to touch. On a big site, that makes small style changes surprisingly risky.
+**CSS architecture is how you organise the styles of a website so they stay easy to change as the site grows.**
+
+## What CSS architecture is
+<!-- bite: 37826138-2e7f-4668-9686-17637491ed31 -->
+
+Why does changing one style break another page? CSS rules can affect parts of a page you did not mean them to touch. On a big site, that makes small style changes surprisingly risky.
 
 ## Why CSS is hard at scale
 <!-- bite: 47f41816-2dbc-4641-8051-48c4449eec19 -->

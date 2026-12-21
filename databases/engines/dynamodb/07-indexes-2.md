@@ -4,12 +4,17 @@ id: 72ed6992-06eb-4c2f-9138-467e2c81ce0b
 
 # Indexes 2: Global, Local and Sparse Indexes, Worked
 
-Indexes 1 gave you global, local and sparse indexes. What does each one cost to write and save to read?
+**A DynamoDB index costs write capacity on every write it copies, and saves read capacity on every question it answers.**
 
 ## Before you start
 <!-- bite: cd437c3d-c684-4ec6-aa31-15a8461750cb -->
 
 You should have read [[databases/engines/dynamodb/06-indexes-1|06 — Indexes 1: Global, Local and Sparse Indexes]], which covered global, local and sparse indexes, and the rule of no query without an access path. This lesson carries straight on from it.
+
+## What an index costs
+<!-- bite: ab8d74f3-6ef0-4828-8474-5925aa67909f -->
+
+Indexes 1 gave you global, local and sparse indexes. What does each one cost to write and save to read?
 
 ## Worked example 1: two global indexes, one order write
 <!-- bite: 884b47f1-abea-43bf-aa6e-1aaf639a9cc1 -->

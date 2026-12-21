@@ -4,7 +4,12 @@ id: 62c89bae-a35a-4310-b6d0-67afcc0c1fdb
 
 # Microcontrollers
 
-A microcontroller (MCU) is a complete computer on a single chip — CPU, memory (Flash + SRAM), and peripherals (GPIO, ADC, UART, SPI, I2C, timers) all in one package. Compare this to a microprocessor (like the Intel chip in your laptop) which is just the CPU — it needs external RAM, storage, and peripherals.
+**A microcontroller (MCU) is a complete computer on a single chip — CPU, memory (Flash + SRAM), and peripherals (GPIO, ADC, UART, SPI, I2C, timers) all in one package.**
+
+## What a microcontroller is
+<!-- bite: 2a72dee5-155d-4219-9951-063bbb82c627 -->
+
+How is it different from the chip in your laptop? Compare this to a microprocessor (like the Intel chip in your laptop) which is just the CPU — it needs external RAM, storage, and peripherals.
 
 ## The Big Players
 <!-- bite: d0232a7d-96f8-4c71-bd76-6f59cc22b554 -->

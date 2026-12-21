@@ -4,7 +4,12 @@ id: 61ead275-18e0-4bae-a13d-ba59bca11f26
 
 # Case Studies — Where the Money Actually Went
 
-**Read this note before the technical ones if you like.** Nothing motivates the practices in this folder like seeing what happens without them.
+**A case study here is a real hack or failure, traced to where the money actually went and to the practice that would have stopped it.**
+
+## What these case studies are for
+<!-- bite: 38e3c785-1c22-483f-9526-cce8fb792aa9 -->
+
+Why read about other people's disasters? Nothing explains the security practices like seeing what happens without them. You can read these before the technical ones if you like.
 
 ## The DAO — June 2016, ~3.6M ETH
 <!-- bite: 4105b479-f83d-46b4-83cb-2449848f3f51 -->

@@ -4,6 +4,13 @@ id: 38a32b97-f749-4220-a6d0-49846b5173dc
 
 # Advanced Patterns
 
+**Advanced patterns are the designs a NestJS app reaches for as it grows, starting with event-driven code that reacts to things happening instead of calling everything directly.**
+
+## What these patterns are
+<!-- bite: 9d2504ec-d252-49f5-92e7-dedbc1d78d1b -->
+
+What happens when one action has to trigger five others? Calling each one directly ties them all together. An event lets the first part announce what happened, and anything interested reacts.
+
 ## Advanced Patterns
 <!-- bite: 76ab02df-9868-48b3-9b78-721b3cd13b29 -->
 

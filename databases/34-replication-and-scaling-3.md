@@ -4,12 +4,17 @@ id: b3cc9971-7d84-40af-bb3e-9c74e775d6d6
 
 # Replication and Scaling 3: Pooling, Caching and the Order to Try Things
 
-Replication and Scaling 2 split data across machines. Before that, what cheaper fixes, pooling and caching, should you try first?
+**Connection pooling is reusing a small set of database connections across many requests; caching is keeping answers in fast memory so the database isn't asked again.**
 
 ## Before you start
 <!-- bite: e95d0d2e-f597-4683-8976-ed30eeea270b -->
 
 You should have read [[databases/33-replication-and-scaling-2|33 — Replication and Scaling 2: Failover, Partitioning and Sharding]], which covered failover, partitioning inside one database, and sharding across machines with the right key. This lesson carries straight on from it.
+
+## What pooling and caching are
+<!-- bite: cca87a30-2b39-4552-91ac-0a2145f53ddc -->
+
+Replication and Scaling 2 split data across machines. Before that, what cheaper fixes, pooling and caching, should you try first?
 
 ## Connection pooling
 <!-- bite: 35558835-3200-40d2-8bc3-a37d0475bee1 -->

@@ -4,11 +4,14 @@ id: aa4fd667-3cef-4ab7-af22-95b042756ddc
 
 # Practice Exercises
 
-The track's own README says the reps here are *building*: a RAG system over your own docs, a small MCP server, an agent with real tools, an eval set. This is that list, made concrete. Each exercise names the note it exercises and what "done" looks like.
+**These exercises build the core AI-engineering pieces yourself: a RAG system over your own docs, a small MCP server, an agent with real tools and an eval set.**
+
+## What these exercises need
+<!-- bite: 8661f870-cbeb-4de3-8027-c7b17ad774ba -->
+
+What do you need?
 
 Work in order — several build on earlier output. Budget roughly $2 total on small hosted models, or nothing at all on local models through Ollama → [[ai-engineering/16-local-and-open-models/index|local and open models]]. `qwen3.5:4b` covers the chat exercises, slowly; 7–9 also need an embedding model, such as `nomic-embed-text`; and 4 and 14 compare against a larger model, which a 16 GB laptop can't run quickly — use a hosted one there, or skip the comparison. The track's lessons already include working TypeScript code for several exercises: 3 and 6 build on the [[ai-engineering/12-evals/index|evals]] and [[ai-engineering/11-structured-output/index|structured output]] labs, and 2 on [[ai-engineering/02-how-llms-work/index|how LLMs work]].
-
----
 
 ## Part A — The mechanism (notes 02, 04, 05, 14)
 <!-- bite: f6fd5fd2-e7c9-4793-bd8b-f685ebc4ae40 -->

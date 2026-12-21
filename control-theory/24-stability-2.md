@@ -4,12 +4,17 @@ id: 52c8b35f-e909-49fd-a5a0-cc6d08bbcaac
 
 # Stability 2: Routh with the Gain Left In
 
-Stability 1 counted unstable poles for fixed numbers. What if the gain is still yours to choose?
+**Routh's test with the gain left in finds the range of gain for which a closed loop stays stable.**
 
 ## Before you start
 <!-- bite: 6158bc66-94cf-4a94-9b88-a01b25f72b10 -->
 
 You should have read [[control-theory/23-stability-1|23 — Stability 1: What Stability Means and the Routh Array]], which covered what makes a loop stable, and counting unstable poles with the Routh array without solving for them. This lesson carries straight on from it.
+
+## What Routh with a gain is
+<!-- bite: 0f94b8cf-0f92-4d7e-9502-da2e4af0170a -->
+
+Stability 1 counted unstable poles for fixed numbers. What if the gain is still yours to choose?
 
 ## Routh with the gain left in
 <!-- bite: aea6bdf4-f9e2-418e-b428-25f45707564d -->

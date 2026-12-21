@@ -4,7 +4,7 @@ id: 56b399d3-f39c-454f-8279-454afdd25517
 
 # Brooks' Algorithm 2: The 2019/20 Exam Question
 
-**This worked example runs Brooks' algorithm on the 2019/20 exam question in full, and shows how staff limits stretch a 13.33-week network to 30.83 weeks.**
+**Running Brooks' algorithm in full means stepping the clock from one finish to the next and, at each stop, starting the highest-priority ready tasks the free staff can cover.**
 
 ## Before you start
 <!-- bite: df833e9e-3a08-4bb6-8757-8b83810b5530 -->
@@ -16,6 +16,13 @@ After this lesson you will be able to:
 1. schedule a two-resource project with Brooks' algorithm;
 2. compare the result with the unconstrained CPM time;
 3. explain which task causes the delay and why.
+
+## What a full Brooks run is
+<!-- bite: 7ee3c6a3-763c-4743-96bc-6964b5a3f03d -->
+
+What does an exam mean by "run Brooks' algorithm"? It wants every clock stop written down. With unlimited staff every task starts the moment its predecessors finish. With a fixed number of staff of each type, some ready tasks have to wait until others finish and hand their people back.
+
+The table of those stops is the answer: when each task starts, which ones waited, and why.
 
 ## Worked example 1: the 2019/20 question, run in full
 <!-- bite: 11750f1f-9da0-4d7e-8910-5a6135dfd075 -->

@@ -4,7 +4,7 @@ id: cd712cf4-02a6-49c1-aa33-2e7c9f7034f0
 
 # The Market as a Grid
 
-**The market is 12 by 10 cells of text: 63 stalls, five shopping-list items, Ada, a goat and an exit, all placed by characters in one file.** Where Rooftop Runner's level was a picture Ada runs across, this grid is the world she is *inside* — the raycaster casts into exactly these rows, and later lessons pathfind on them. One cell is one unit here; the Three.js market's cells are 2 m, and a raycaster only ever measures in cells.
+**The market is 12 by 10 cells of text: 63 stalls, five shopping-list items, Ada, a goat and an exit, all placed by characters in one file.**
 
 ## Before you start
 <!-- bite: 2e104f71-13b2-4bde-a804-3fe8d04f18ca -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - read `market.txt` into stalls, items, Ada, the goat and the exit;
 - convert a cell to the point at its centre, and a point back to its cell;
 - ask "is this cell blocked?" including off the edge of the map.
+
+## What the market grid is
+<!-- bite: b84ff3a6-ce86-45c6-87c2-6ff6821de1d0 -->
+
+Where does the market come from? Where Rooftop Runner's level was a picture Ada runs across, this grid is the world she is *inside* — the raycaster casts into exactly these rows, and later lessons pathfind on them. One cell is one unit here; the Three.js market's cells are 2 m, and a raycaster only ever measures in cells.
 
 ## Terms used in this lesson
 <!-- bite: f398318f-8727-4665-8aaf-0aa1615984b2 -->

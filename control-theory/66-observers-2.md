@@ -4,12 +4,17 @@ id: a37da74b-180a-4cbe-b362-054fc97529ef
 
 # Observers 2: Observers, Worked
 
-Observers 1 built the Luenberger observer and its error dynamics. Can you choose its gain and check its poles with real numbers?
+**An observer is a model run alongside the plant that estimates the states you can't measure from the ones you can.**
 
 ## Before you start
 <!-- bite: 62c81db8-8d68-4620-9a0a-adc7f2f44c57 -->
 
 You should have read [[control-theory/65-observers-1|65 — Observers 1: The Luenberger Observer]], which covered estimating the states you can't measure with a model that corrects itself, and the separation principle. This lesson carries straight on from it.
+
+## What an observer is
+<!-- bite: e5bb2b07-bef2-4dc3-9aff-16878b4dc510 -->
+
+Observers 1 built the Luenberger observer and its error dynamics. Can you choose its gain and check its poles with real numbers?
 
 ## Worked example 1: scalar error dynamics with numbers
 <!-- bite: 2be5c773-c731-40a1-9315-8dcf562d7232 -->

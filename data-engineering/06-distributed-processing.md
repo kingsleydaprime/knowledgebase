@@ -4,14 +4,16 @@ id: 871c975e-a607-4a80-a7f1-b841ee274525
 
 # Distributed Processing — Spark and Beyond
 
-Distributed processing is splitting a job that is too big for one computer across many computers, running the same work on each piece at the same time, then joining the results. Spark is the best-known tool for it, and this lesson also asks honestly whether you need it at all.
+**Distributed processing is splitting a job that is too big for one computer across many computers, running the same work on each piece at the same time, then joining the results.**
 
-## Think of it like this
+## What distributed processing is
 <!-- bite: 800e3fbb-0158-4fa9-a451-c09b1f4720e8 -->
+
+What do you do when the data won't fit on one computer?
 
 Some datasets are too big to process on one computer. The solution: **split the data across many machines, run the same computation on each piece in parallel, then combine the results.** One machine counting a trillion rows takes forever; a hundred machines each counting ten billion takes a hundredth of the time.
 
-The catch is that coordinating a hundred machines — moving data between them, handling the ones that crash — is where all the difficulty lives.
+The catch is that coordinating a hundred machines — moving data between them, handling the ones that crash — is where all the difficulty lives. Spark is the best-known tool for it.
 
 ## The heritage: MapReduce
 <!-- bite: 238edd98-269d-4409-b5c3-04939f34a2fc -->

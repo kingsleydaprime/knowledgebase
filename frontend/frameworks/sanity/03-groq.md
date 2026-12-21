@@ -4,10 +4,14 @@ id: 5ccbc489-a329-4b09-9bda-5994ba4452a7
 
 # GROQ
 
-**Part of [[frontend/frameworks/sanity/index|frameworks/sanity]].** `[reference]`
-**Real code:** munakalati — 24 queries against 434 posts · **Compare:** [[databases/sql-reference|SQL reference]]
+**GROQ is Sanity's query language: you say which documents you want and what shape the answer should have.**
 
----
+## What GROQ is
+<!-- bite: 379014cf-5768-4ace-a4c5-1e1b6ecb3eb9 -->
+
+How do you get content out of Sanity? With a GROQ query.
+
+**Real code:** munakalati — 24 queries against 434 posts · **Compare:** [[databases/sql-reference|SQL reference]]
 
 ## Every query has the same three parts
 <!-- bite: d1ddec60-881e-4b69-9816-f8c55f250741 -->

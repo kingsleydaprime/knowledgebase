@@ -4,7 +4,7 @@ id: 487423b6-e6f5-40a3-ac0f-06521c448038
 
 # Eigenvalues and Eigenvectors
 
-An eigenvector of a matrix is a direction that the matrix only stretches or shrinks, without turning it, and the eigenvalue is how much it stretches. Finding these special directions makes hard matrix problems much simpler, and they sit behind things like how search engines rank pages.
+**An eigenvector of a matrix is a direction that the matrix only stretches or shrinks, without turning it, and the eigenvalue is how much it stretches.**
 
 ## Before you start
 <!-- bite: 6efaccc5-3e40-4849-bf37-3983356afd16 -->
@@ -23,6 +23,11 @@ An eigenvector of a matrix is a direction that the matrix only stretches or shri
 **Study route:** read 1–5, attempt the prediction in section 3, then run the lab. Block 5 is PageRank in miniature.
 
 ---
+
+## What eigenvalues and eigenvectors are
+<!-- bite: bbbf964d-eeb4-4dce-a27f-5ac0001c8197 -->
+
+Which directions does a matrix leave pointing the same way? Finding these special directions makes hard matrix problems much simpler, and they sit behind things like how search engines rank pages.
 
 ## 1. Why this exists
 <!-- bite: a2855442-7541-4e28-b970-799b58f90c5a -->

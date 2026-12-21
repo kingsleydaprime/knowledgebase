@@ -4,12 +4,17 @@ id: 6334dd2f-9d49-4fd6-bbb7-f259b4752c1f
 
 # Indexes 2: Postings, Analysers and Paging, Worked
 
-Indexes 1 gave you postings, analysers and paging. What do they look like on real tokens and real pages?
+**A posting is one entry in the inverted index, a document that contains a token; an analyser decides what the tokens are.**
 
 ## Before you start
 <!-- bite: 39938843-3154-4640-86b9-f3389aa8c717 -->
 
 You should have read [[databases/engines/elasticsearch/06-indexes-1|06 — Indexes 1: Postings, Analysers and Paging]], which covered posting lists, analysers, keyword sub-fields and paging cost. This lesson carries straight on from it.
+
+## What postings and analysers are
+<!-- bite: e309fcfb-7d55-4daa-975f-0f9eb9264e22 -->
+
+Indexes 1 gave you postings, analysers and paging. What do they look like on real tokens and real pages?
 
 ## Worked example 1: one token, two posting lists
 <!-- bite: 6f908f74-0572-4ae7-947e-b05dbd444d52 -->

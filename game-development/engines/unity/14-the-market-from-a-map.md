@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - build a stall **prefab** (mesh + collider, shared materials) and instance it from code;
 - parse one text file into geometry plus named positions for later lessons.
 
-## One file, two outputs
+## What the market map file builds
 <!-- bite: 359c2752-4d83-4dce-ad1b-7ef916ccd4bf -->
+
+How does one text file become a 3D market?
 
 ![The market map as a 12 by 10 grid: 63 stalls, 5 shopping items, Ada's start, the goat and the exit](../../images/gd3-market-map.svg)
 

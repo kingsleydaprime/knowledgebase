@@ -4,7 +4,7 @@ id: 9aa5ddcd-bcd3-44b0-afc2-83767ee0759e
 
 # Tools and MCP
 
-A tool is a function in your own code that an AI model can ask your app to run, such as "look up this order" or "check the weather". The model only asks. Your code decides whether to run it and sends the result back. MCP is a shared standard for offering tools like these, so one tool can work with many AI apps.
+**A tool is a function in your own code that an AI model can ask your app to run, such as "look up this order" or "check the weather".**
 
 ## Before you start
 <!-- bite: 28a38162-bb86-4a71-835f-1c9daa143943 -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Expose tools as an MCP server over stdio, and explain hosts, clients and servers, discovery, and the two kinds of MCP error.
 
 **Study route.** Read §1–4, stop at the prediction in §2, then read §5–6. Run the lab. This week's Build depends on a decision you make in the practice task, so read that before writing any code.
+
+## What a tool is
+<!-- bite: 80fc5b28-8caa-4e8b-a422-6c113bc4671d -->
+
+How does a model look up an order? The model only asks. Your code decides whether to run it and sends the result back. MCP is a shared standard for offering tools like these, so one tool can work with many AI apps.
 
 ## Think of it like this
 <!-- bite: 10e291f5-a29a-4c09-89db-3e08ec53acd9 -->

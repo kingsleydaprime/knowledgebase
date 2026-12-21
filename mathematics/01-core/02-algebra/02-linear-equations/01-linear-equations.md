@@ -4,7 +4,7 @@ id: d56a76d7-8fa7-408a-abc8-710f044d9b91
 
 # 4. EQUATIONS
 
-An equation is a statement that two things have the same value, like x + 5 = 12. Solving it means finding the number that makes the statement true, the same way you work out how much change you should get back at the shop.
+**An equation is a statement that two things have the same value, like $x + 5 = 12$.**
 
 ## Before you start
 <!-- bite: 0295fdad-91c5-47fc-8a1a-f391c853bf3a -->
@@ -93,6 +93,11 @@ So mathematics isn't merely something sitting beside engineering.
 **Mathematics is how we describe what the engineering system is doing.**
 
 ---
+
+## What an equation is
+<!-- bite: c1f21721-4ac1-4162-879b-6684a98118f1 -->
+
+What does solving it mean? Solving it means finding the number that makes the statement true, the same way you work out how much change you should get back at the shop.
 
 ## Seeing equations as graphs
 <!-- bite: 6f47bccc-496d-482d-bb85-3f8972984977 -->

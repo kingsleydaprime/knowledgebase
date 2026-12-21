@@ -2,8 +2,14 @@
 id: 86d0b3c0-0367-4561-bb00-85bb90b68373
 ---
 
-## File Operations & Text Manipulation
+# File Operations & Text Manipulation
+
+**File operations are reading, creating, copying, moving, searching and editing files from the terminal.**
+
+## What file operations are
 <!-- bite: 488318fa-9ac1-4565-bb9c-a5ab594b126c -->
+
+How do you work with files when there's no window to click?
 
 This is where the terminal becomes genuinely powerful. On a server there's no GUI — everything is reading, searching, and editing files through the terminal.
 

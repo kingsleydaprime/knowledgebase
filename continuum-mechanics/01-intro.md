@@ -4,9 +4,12 @@ id: 4dbaa873-f0ca-4a7d-b929-b21889a95351
 
 # Module 01: Fundamentals of Continuum Mechanics
 
-Welcome to the **Continuum Mechanics** module. In physics and engineering, matter is composed of discrete atoms separated by empty space. In this course, we establish the fundamental continuum hypothesis—the mathematical framing that allows us to treat discrete physical matter as a continuous medium using the power of calculus.
+**Continuum mechanics treats matter, which is really atoms with empty space between them, as a smooth continuous material, so calculus can describe how it moves and deforms.**
 
----
+## What continuum mechanics is
+<!-- bite: 6dfa2045-4c21-477c-bd83-95437ac7ed6f -->
+
+Why not just model every atom? A cubic centimetre of solid holds about $10^{23}$ atoms. Treating the material as smooth instead gives one density, one velocity and one stress at each point, and that's what makes the whole field work.
 
 ## 1. Why Do We Need Continuum Mechanics? (Real-World Motivation)
 <!-- bite: 29786612-5126-47ce-86c6-0f1815ff6d37 -->

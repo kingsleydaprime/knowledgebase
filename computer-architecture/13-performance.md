@@ -4,7 +4,12 @@ id: 4951bf27-9979-4e72-948a-9068f5efaf7e
 
 # Performance
 
-Performance is how fast a program runs, and this lesson turns the whole course into a step-by-step method for making code faster. The order of the steps matters more than any single trick. You will learn to measure first, then fix what the measurements point to.
+**Performance is how fast a program runs, and making it faster is a method, not a bag of tricks.**
+
+## What performance work is
+<!-- bite: 48774715-4156-4a21-a1ba-95a31737ec6b -->
+
+Where do you start when code is slow? With a measurement. The order of the steps matters more than any single trick: measure first, then fix what the measurements point to.
 
 ## The method
 <!-- bite: 6cb5418b-6f36-4769-8638-d4c57e7c629d -->

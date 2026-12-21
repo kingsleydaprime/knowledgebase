@@ -4,6 +4,13 @@ id: b7e4d733-6b38-444b-be2b-23577de824cb
 
 # Structuring pull requests
 
+**A well-structured pull request is a small change with one purpose, packaged so a reviewer can understand and check it quickly.**
+
+## What a well-structured pull request is
+<!-- bite: 7d6e4492-6521-4f63-af06-edda44df2aa8 -->
+
+What makes a PR easy to review?
+
 1. Keep PR Focused on one purpose (not a whole feature or a whole project)
 2. Don't mix refactoring with making new logic. (Do a refactor first and then make the logic)
 3. Clenup what is only related to your PR

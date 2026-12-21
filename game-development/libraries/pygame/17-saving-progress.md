@@ -4,7 +4,7 @@ id: fea70507-911f-4dd9-9dca-7bbf159dc329
 
 # Saving Progress
 
-**The save is a small JSON file — `save.json`, next to `main.py` — carrying a version number, your best time per level, puff-puff collected over all runs, and the volume settings.** Versioned, because a save from an older game must upgrade instead of break; forgiving, because a save cut in half by a crash must become a fresh one instead of crashing the game on every launch after.
+**The save is a small JSON file — `save.json`, next to `main.py` — carrying a version number, your best time per level, puff-puff collected over all runs, and the volume settings.**
 
 ## Before you start
 <!-- bite: 9f5fb808-3d62-418b-9317-7bdd7cff266c -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - save and load a versioned JSON save with `save.py`;
 - upgrade a version 1 save to version 2;
 - test saving without a window, because `save.py` never touches the filesystem itself.
+
+## What the save file is
+<!-- bite: 17dc107c-1119-4314-8ebc-28c6caba889a -->
+
+How does the game remember your best time? Versioned, because a save from an older game must upgrade instead of break; forgiving, because a save cut in half by a crash must become a fresh one instead of crashing the game on every launch after.
 
 ## Terms used in this lesson
 <!-- bite: 3e936fae-8c56-4b33-ad74-220c81147bdc -->

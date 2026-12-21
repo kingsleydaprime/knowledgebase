@@ -4,7 +4,12 @@ id: ca0f1eff-fc32-4325-8b57-2b44c713563e
 
 # CI/CD Tools
 
-**Partly grounded** — the GitHub Actions walkthrough dissects this vault's *actual* deploy pipeline (`.github/workflows/deploy.yml`). The other tools are `[reference]`. Notes [[devops/05-ci-cd/03-github-actions-fundamentals|03]]–[[devops/05-ci-cd/15-troubleshooting-workflows|12]] take Actions apart properly; this one is the orientation.
+**CI/CD tools are the services that run your pipelines, such as GitHub Actions, GitLab CI and Jenkins.**
+
+## What CI/CD tools are
+<!-- bite: 60fa28bc-c3eb-4d9d-94a8-cc4dafa6df1a -->
+
+Which tool runs your pipeline? The GitHub Actions walkthrough takes apart a real deploy pipeline (`.github/workflows/deploy.yml`); the others are compared from their documentation. [[devops/05-ci-cd/03-github-actions-fundamentals|GitHub Actions fundamentals]] onwards take Actions apart properly.
 
 ## GitHub Actions — dissected from a real pipeline
 <!-- bite: 33d4db8e-adf8-4731-b45d-47db1742da28 -->

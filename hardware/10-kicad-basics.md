@@ -4,9 +4,12 @@ id: e99080ae-25dd-42ea-a34a-031c1fbfdc8f
 
 # KiCad Basics & Schematic Fundamentals
 
-> Covers KiCad terminology, the schematic workflow, and the standard circuits you'll see on every microcontroller schematic (power pins, decoupling caps, crystal oscillators, USB power).
+**KiCad is a free program for designing circuit boards: you draw the schematic, then lay out the board that gets made.**
 
----
+## What KiCad is
+<!-- bite: fc2a5f20-ae94-48eb-a94f-9f675821f5ca -->
+
+What do you need before you can design your own board? The words KiCad uses, the steps from schematic to finished board, and the standard circuits every microcontroller board has: power pins, decoupling capacitors, crystal oscillators and USB power.
 
 ## Table of Contents
 <!-- bite: f2e68d74-9ab8-4e81-b3bf-fce78a54dbc6 -->

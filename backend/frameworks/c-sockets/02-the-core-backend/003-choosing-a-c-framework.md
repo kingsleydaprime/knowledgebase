@@ -4,7 +4,14 @@ id: 5baf4234-3a5a-47eb-bcdb-ab8d5287ce8d
 
 # Choosing a C Framework
 
-A C web framework is a library that handles the work of running a web server so you can write your backend in the C language. This lesson puts the main ones side by side (libmicrohttpd, Kore, Ulfius and civetweb, each of which has its own subject) and asks honestly when any of them is the right choice.
+**A C web framework is a library that handles the work of running a web server so you can write your backend in the C language.**
+
+## What a C web framework is
+<!-- bite: efa39200-a0e6-44b3-8437-406d9c23e27e -->
+
+Which one should you use?
+
+The main ones are libmicrohttpd, Kore, Ulfius and civetweb, each with its own subject, and the honest question is when any of them is the right choice.
 
 ## The options
 <!-- bite: faab7037-6361-4891-acc2-97ddb870f430 -->

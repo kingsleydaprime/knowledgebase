@@ -4,7 +4,7 @@ id: 21f40e8e-561d-49b8-a099-bef4e6c8feea
 
 # Shipping Market Maze
 
-**Rooftop Runner shipped from `dist/` and the browser. Market Maze is a bigger game — instanced stalls, a custom shader, a map file. What changes about shipping it?**
+**Shipping Market Maze is building it for the desktop and the browser, with its map file, shader and instanced stalls packed in.**
 
 ## Before you start
 <!-- bite: dec36156-5391-4a3e-bf3e-1bcb79350e5b -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - add `release` and `web` targets that ship `market.txt` beside/with the game;
 - build the desktop folder and the Emscripten web build, and test both builds;
 - put Market Maze on itch.io at its native 1280 × 720.
+
+## What shipping a 3D game involves
+<!-- bite: 2d7eddde-1ba0-4fad-8e18-ce0276d9d12d -->
+
+Rooftop Runner shipped from `dist/` and the browser. Market Maze is a bigger game — instanced stalls, a custom shader, a map file. What changes about shipping it?
 
 ## Terms used in this lesson
 <!-- bite: 44bfb4a1-0f50-4c98-aca9-7ee078910ae1 -->

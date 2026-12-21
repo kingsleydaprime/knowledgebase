@@ -4,7 +4,12 @@ id: 4660e6f8-3126-4308-a5bb-dd2b7049be43
 
 # Voice & Realtime
 
-**Source:** Part II of the AI-engineer track. [[ai-engineering/09-multimodal/index|Multimodal AI]] covered speech-to-text and text-to-speech as *building blocks*; this note is what you assemble from them — a conversational **voice agent** — and the realtime constraints that make it a distinct engineering problem. Code is illustrative shape.
+**A voice agent is a conversational AI you talk to out loud: it turns your speech into text, decides what to say, and speaks the answer back, fast enough to feel like a conversation.**
+
+## What a voice agent is
+<!-- bite: e978f313-4df1-406f-9f93-fc3b7e5509ee -->
+
+What does it take to talk to an AI out loud? The building blocks from [[ai-engineering/09-multimodal/index|Multimodal AI]]: speech-to-text and text-to-speech. A voice agent chains them around a model, and the hard part is time, because a long pause feels broken.
 
 ## Two ways to build a voice agent
 <!-- bite: 3c4ecf7a-af38-408e-aea9-a4634d6867e8 -->

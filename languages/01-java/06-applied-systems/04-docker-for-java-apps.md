@@ -19,6 +19,11 @@ After this lesson you will be able to:
 
 Study route: core concepts and the compose file, the multi-stage shape, the jar run (Worked example 1) with its picture, then descriptor limits.
 
+## What Docker is
+<!-- bite: 888c4ebd-a2b0-4cae-822d-aa3270f18060 -->
+
+Why does an app run on your laptop and break on the server? Because the laptop has things the server doesn't: a JDK, a database, a broker, all set up by hand. Docker packs the app and what it needs into an image, so the same thing runs everywhere.
+
 ## Core concepts
 <!-- bite: f692904f-0193-40e4-95ab-3f84af9ae35b -->
 

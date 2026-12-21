@@ -2,8 +2,14 @@
 id: e03347d9-1cc6-4033-b1fc-835e55b54262
 ---
 
-## Networking Fundamentals
+# Networking Fundamentals
+
+**Networking fundamentals are the ideas, such as IP addresses, ports and DNS, and the Linux commands for checking how a machine talks to others.**
+
+## What networking fundamentals are
 <!-- bite: fcc467fe-bfcb-406f-b1dc-6483a83796cb -->
+
+How does your server find another machine?
 
 Before commands, you need to understand the concepts.
 

@@ -4,7 +4,7 @@ id: 345ec940-66ab-4941-bacc-6575b99724eb
 
 # Trigonometric Ratios and Right Triangles
 
-Trigonometry is the maths that links the angles of a triangle to the lengths of its sides, starting with triangles that have a right angle. It is how people measure things they cannot reach, like the height of a tall building or a tree, from a distance and one angle.
+**Trigonometry is the maths that links the angles of a triangle to the lengths of its sides, starting with triangles that have a right angle.**
 
 ## Before you start
 <!-- bite: ffe5b157-0d02-4cc8-bdca-7ede2a7b1842 -->
@@ -23,6 +23,11 @@ Trigonometry is the maths that links the angles of a triangle to the lengths of 
 **Study route:** read 1–5, attempt the prediction in section 5, then run the lab. Do the practice task before moving to graphs.
 
 ---
+
+## What trigonometry is
+<!-- bite: 2a0339d5-2fc5-4907-9a1d-7a887d1bab0b -->
+
+How do you measure a building you can't climb? It is how people measure things they cannot reach, like the height of a tall building or a tree, from a distance and one angle.
 
 ## 1. Why this exists
 <!-- bite: accd8ea6-e10d-4664-bded-b949f7fbbc5d -->

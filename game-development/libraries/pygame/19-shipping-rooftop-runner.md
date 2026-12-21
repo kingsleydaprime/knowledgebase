@@ -4,7 +4,7 @@ id: 4be4a9a2-bad2-419c-b182-5f9eb46ca3de
 
 # Shipping Rooftop Runner
 
-**Shipping a Pygame game means making the same folder run in places `python main.py` cannot go: a browser tab (pygbag, Python compiled to WebAssembly) and a desktop double-click (PyInstaller).** The game code does not change; the entry point gains `async`, bundled files gain a path helper, and then both builds are test-what-you-ship exercises — play the build, not the source.
+**Shipping a Pygame game means making the same folder run in places `python main.py` cannot go: a browser tab (pygbag, Python compiled to WebAssembly) and a desktop double-click (PyInstaller).**
 
 ## Before you start
 <!-- bite: 83136df7-f54b-4b3c-8daa-a0dbca86024b -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - make `main.py` pygbag-ready with an async entry point and a `resource_path` helper;
 - build a web version with pygbag, test the build locally, and archive it for itch.io;
 - build a desktop version with PyInstaller and zip it for download.
+
+## What shipping a game means
+<!-- bite: 4c26736b-0e9f-4778-8971-3fa98643f165 -->
+
+How does someone else play your game? The game code does not change; the entry point gains `async`, bundled files gain a path helper, and then both builds are test-what-you-ship exercises — play the build, not the source.
 
 ## Terms used in this lesson
 <!-- bite: 7a65f471-29a2-4bc1-83d1-b68cdbcde1d5 -->

@@ -4,12 +4,17 @@ id: 1795b37d-f38d-4fc4-aeb2-7b929209b330
 
 # Nyquist 2: The Nyquist Criterion, Worked
 
-Nyquist 1 gave you $N = Z - P$ and the margins on a Nyquist curve. Can you count the wraps when the plant itself is unstable?
+**The Nyquist criterion counts how many times the loop's Nyquist curve wraps $-1$ to find how many closed-loop poles are unstable.**
 
 ## Before you start
 <!-- bite: c72a88ad-0b39-46e1-beb8-8947c1092f8e -->
 
 You should have read [[control-theory/48-nyquist-1|48 — Nyquist 1: The Nyquist Criterion]], which covered deciding stability by counting how often one curve goes around −1, and the margins on that curve. This lesson carries straight on from it.
+
+## What the Nyquist criterion is
+<!-- bite: 5723d8e2-3510-476c-af3f-64e09297e2e7 -->
+
+Nyquist 1 gave you $N = Z - P$ and the margins on a Nyquist curve. Can you count the wraps when the plant itself is unstable?
 
 ## Worked example 1: counting encirclements on a fresh contour
 <!-- bite: c5c3f1df-23cb-4210-ac23-fb0dfd09dd1c -->

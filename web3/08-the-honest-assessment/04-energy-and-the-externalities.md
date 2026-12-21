@@ -4,7 +4,12 @@ id: 9d8cee68-2ec1-48e2-b818-3d60ead8f14c
 
 # Energy and the Externalities
 
-This lesson looks at the energy blockchains use and the other costs they push onto everyone else. Bitcoin uses about as much electricity in a year as a mid-sized country. That use is on purpose, because the cost of the work is what keeps the network safe, and this lesson weighs that cost honestly.
+**A blockchain's externalities are the costs it pushes onto everyone else, the biggest being the electricity proof of work uses.**
+
+## What a blockchain's energy cost is
+<!-- bite: 28fe28ce-0921-417e-a893-6c3b858521b1 -->
+
+How much power does Bitcoin use? Bitcoin uses about as much electricity in a year as a mid-sized country. That use is on purpose, because the cost of the work is what keeps the network safe.
 
 ## The proof-of-work numbers
 <!-- bite: 1ecaf729-60e7-46f1-81b9-ff506f332a86 -->

@@ -4,7 +4,12 @@ id: 8ac17891-c338-4849-965a-5f8f46094ca3
 
 # Bytecode and Virtual Machines
 
-Bytecode is a simple, compact set of instructions made for a program to read instead of a real CPU, and a virtual machine is the program that reads and runs those instructions. Java, Python and many game scripting languages work this way. This lesson shows how bytecode is designed and how a virtual machine runs it.
+**Bytecode is a simple, compact set of instructions made for a program to read instead of a real CPU, and a virtual machine is the program that reads and runs those instructions.**
+
+## What bytecode and a virtual machine are
+<!-- bite: e5024471-0150-4e4c-a7c4-6478c54ac381 -->
+
+How does Python run your code? Java, Python and many game scripting languages work this way.
 
 ## Why bytecode
 <!-- bite: f398913c-6351-47d0-929e-01f479273f99 -->

@@ -4,7 +4,7 @@ id: be8c7a77-ae77-4ce8-a2c9-643e3021b6fe
 
 # Module 16: Boolean Algebra (Circuit Optimisation as Algebra)
 
-Boolean algebra is a kind of maths where every value is either true or false, 1 or 0, and the only operations are things like AND, OR and NOT. It lets you rewrite a circuit into a simpler one that does exactly the same job. A simpler circuit means a cheaper, faster and cooler chip.
+**Boolean algebra is a kind of maths where every value is either true or false, 1 or 0, and the only operations are things like AND, OR and NOT.**
 
 ## Before you start
 <!-- bite: 4daf5499-89ca-491a-95e7-b1beee674872 -->
@@ -23,6 +23,11 @@ Boolean algebra is a kind of maths where every value is either true or false, 1 
 **Study route:** section 4 (De Morgan) is the practically important one. Section 6 shows why this module beats the previous one for cost saving.
 
 ---
+
+## What Boolean algebra is
+<!-- bite: e10ca59e-6c5e-4e54-9d8a-0c623de3874a -->
+
+Can you simplify a circuit the way you simplify an equation? It lets you rewrite a circuit into a simpler one that does exactly the same job. A simpler circuit means a cheaper, faster and cooler chip.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: a6c2a202-23ff-4cbd-9628-b365a8fca7aa -->

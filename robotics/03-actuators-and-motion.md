@@ -4,7 +4,12 @@ id: 3f108076-00e2-4283-a1c9-1e5d5e1e1322
 
 # Actuators and Motion
 
-An actuator is the part of a robot that makes it move, usually an electric motor. The vibration motor in your phone and the motor in a ceiling fan are simple examples. Choosing the right motor decides what a robot can do more than any code, because no software can fix a motor that is too weak.
+**An actuator is the part of a robot that makes it move, usually an electric motor.**
+
+## What an actuator is
+<!-- bite: 9a7c5bb5-2049-4546-ad61-70fc75d529bb -->
+
+What makes a robot move? The vibration motor in your phone and the motor in a ceiling fan are simple examples. Choosing the right motor decides what a robot can do more than any code, because no software can fix a motor that is too weak.
 
 ## The choice
 <!-- bite: 596ea36a-e8bb-4831-82f9-655ce8e8ded0 -->

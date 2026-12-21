@@ -4,7 +4,7 @@ id: 12c3f2fe-5d18-42fb-b191-e408bebaacbf
 
 # References and `const`
 
-A reference is another name for an existing variable, and `const` is a promise that a value will not be changed. They decide how values are passed into functions in almost every line of C++ you will read. Used well, they make code both faster and safer.
+**A reference is another name for an existing variable, and `const` is a promise that a value will not be changed.**
 
 ## References
 <!-- bite: 781cacff-88f0-44cc-9c4f-62e839bf808e -->
@@ -41,6 +41,11 @@ void maybe(int *x)   { if (x) *x = 42; } // may be null
 ```
 
 Under the hood a reference is usually a pointer the compiler dereferences for you. The difference is entirely in what the type system permits.
+
+## What references and const are
+<!-- bite: 9c805d99-cbec-49d7-9295-92701dc0f0c4 -->
+
+How should a function receive its arguments? They decide how values are passed into functions in almost every line of C++ you will read. Used well, they make code both faster and safer.
 
 ## Passing arguments
 <!-- bite: e7b1b310-1233-43e1-96fc-a7c81c1b9452 -->

@@ -4,7 +4,7 @@ id: 554140b1-6de5-4a5e-8b85-81f7a5c221a4
 
 # Module 3: Circuit Laws (Kirchhoff, Series, Parallel and the Divider)
 
-Circuit laws are the rules for how current and voltage share themselves out when many parts are joined together. Real circuits, like the one inside a torch or a phone, are never just one part on its own. One simple setup from this lesson, the voltage divider, is how every logic gate later in the course works.
+**Circuit laws are the rules for how current and voltage share themselves out when many parts are joined together.**
 
 ## Before you start
 <!-- bite: 557147c8-541c-420b-8f0c-cbd4c82493ee -->
@@ -22,6 +22,11 @@ Circuit laws are the rules for how current and voltage share themselves out when
 **Study route:** work sections 3–5 with a pencil. Section 6 is the payoff — it is where Part II connects to Part IV.
 
 ---
+
+## What circuit laws are
+<!-- bite: 184e45c4-e4ee-4e3d-b9ed-029f7a93082f -->
+
+How does current share itself out when parts are joined? Real circuits, like the one inside a torch or a phone, are never just one part on its own.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 4c891952-d699-4799-828e-702eeadec80a -->

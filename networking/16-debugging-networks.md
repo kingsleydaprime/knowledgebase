@@ -4,7 +4,12 @@ id: 1f8c3d4c-2e12-4758-a560-66482e29f295
 
 # Debugging Networks
 
-Debugging a network means finding out where a connection is broken when something cannot reach something else. Think of the times a site will not load but your Wi-Fi seems fine. This lesson gives you a step-by-step method and the tools to use, so you check instead of guessing.
+**Debugging a network means finding out where a connection is broken when something cannot reach something else.**
+
+## What debugging a network means
+<!-- bite: 1a0d4f8b-55f4-4caf-bc67-ebd91a24777d -->
+
+Where do you start when something can't reach something else? Think of the times a site will not load but your Wi-Fi seems fine.
 
 ## The method: bisect the layers
 <!-- bite: 5f6c27c4-2e9c-4177-8d08-d1ca84871855 -->

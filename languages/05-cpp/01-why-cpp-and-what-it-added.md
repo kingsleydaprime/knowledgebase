@@ -4,7 +4,12 @@ id: 053abe04-7b6e-430c-8e0e-e79578ed9de5
 
 # Why C++, and What It Added
 
-**Source:** `[reference]` — cross-referenced against [roadmap.sh C++](https://roadmap.sh/cpp). No C++ project in this vault. See [[project-ideas|Project Ideas]].
+**C++ is C with abstraction added: classes, templates and a large standard library, built so you pay nothing for the features you don't use.**
+
+## What C++ is
+<!-- bite: a46405d9-3cc5-4a69-91d4-b201b65b15a5 -->
+
+Why would anyone pick C++ today? For abstraction without giving up control: you can build a `string`, a `vector` or a `Matrix` that behaves like a built-in type and runs as fast as hand-written C.
 
 ## The premise
 <!-- bite: e67d6170-1fd9-4cc2-bea9-403f0e5a2887 -->

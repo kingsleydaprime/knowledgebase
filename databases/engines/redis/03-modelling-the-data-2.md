@@ -4,12 +4,17 @@ id: 7ab8f1a8-1526-4c7c-a2da-77baf003b364
 
 # Modelling the Data 2: Keys and the Six Structures, Worked
 
-Modelling the Data 1 gave you the six structures and the key that names each one. What do their replies look like when you run them on Mama Put data?
+**Each Redis structure, string, hash, list, set, sorted set and stream, answers its own kind of question, and its replies show the shape of that answer.**
 
 ## Before you start
 <!-- bite: 072d3434-6565-4349-b4c1-8dc687bbde9b -->
 
 You should have read [[databases/engines/redis/02-modelling-the-data-1|02 — Modelling the Data 1: Keys and the Six Structures]], which covered keys and the data structures: strings, hashes, lists, sets, sorted sets and streams. This lesson carries straight on from it.
+
+## What the six structures reply
+<!-- bite: a9383cff-0751-4abf-95b0-324559deb6c6 -->
+
+Modelling the Data 1 gave you the six structures and the key that names each one. What do their replies look like when you run them on Mama Put data?
 
 ## Worked example 1: a counter with a one-hour life
 <!-- bite: 03ae7662-1ae8-4624-9593-af708be9369e -->

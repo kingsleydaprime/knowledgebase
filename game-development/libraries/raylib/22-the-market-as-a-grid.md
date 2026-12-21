@@ -4,7 +4,7 @@ id: 84e3c6b1-22f1-4bf1-9846-0a24f82cd660
 
 # The Market as a Grid
 
-**One hand-placed stall was a demo. The real market has 63 stalls, five shopping items, a goat and an exit — where does the game get them all?**
+**The market grid is a text file of 12 by 10 cells whose characters place the 63 stalls, five items, Ada, the goat and the exit.**
 
 ## Before you start
 <!-- bite: 8df4ea52-953b-4fee-9e7a-950d0be5dcce -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - parse `market.txt` into stalls, items, Ada, the goat and the exit, refusing a ragged row;
 - convert cells to world positions and back, at 2 m a cell;
 - draw the whole market from the one file the other subjects also use.
+
+## What the market grid is
+<!-- bite: 4be8dfd2-df8f-49bb-a7af-f4d9c8c3705c -->
+
+One hand-placed stall was a demo. The real market has 63 stalls, five shopping items, a goat and an exit — where does the game get them all?
 
 ## Terms used in this lesson
 <!-- bite: 8c0cb4be-e7f0-47a3-8290-2c7edb3cac63 -->

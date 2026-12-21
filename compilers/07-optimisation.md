@@ -4,7 +4,12 @@ id: aeefa2f6-d050-4680-9af1-e564c18e3787
 
 # Optimisation
 
-Optimisation is the compiler changing your program so it runs faster or uses less memory, without changing what it does. It is why the same code can run much faster when you build it in release mode. This lesson covers the classic tricks compilers use and what stops them working.
+**Optimisation is the compiler changing your program so it runs faster or uses less memory, without changing what it does.**
+
+## What optimisation is
+<!-- bite: e36fab24-c20b-4f07-9813-b6edd756a76c -->
+
+Can a compiler make your code faster than you wrote it? It is why the same code can run much faster when you build it in release mode.
 
 ## The contract
 <!-- bite: 2f438799-33f3-4a5a-8316-db0bd2e51602 -->

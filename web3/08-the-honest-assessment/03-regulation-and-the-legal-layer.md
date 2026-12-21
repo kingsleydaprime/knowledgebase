@@ -4,7 +4,12 @@ id: 373d594f-f1b0-4929-b1ab-da4370ca4d15
 
 # Regulation and the Legal Layer
 
-Regulation here means the laws and government rules that apply to crypto projects and the people behind them. Early builders believed a system with no one in charge would sit outside the law. Courts have shown that the people who build and run these projects can still be held responsible, and this lesson looks at how.
+**Regulation here means the laws and government rules that apply to crypto projects and the people behind them.**
+
+## What crypto regulation is
+<!-- bite: c1e81757-784b-44f1-be5c-c47dba5c2d7a -->
+
+Does the law apply to a system with no one in charge? Early builders believed a system with no one in charge would sit outside the law. Courts have shown that the people who build and run these projects can still be held responsible.
 
 ## The premise that failed
 <!-- bite: 4804013b-1921-4c2b-bd1d-f64683410b3d -->

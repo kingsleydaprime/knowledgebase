@@ -4,7 +4,12 @@ id: 4f492773-0039-4aa4-8ce5-dca276360fe8
 
 # Tokens, Coins and NFTs
 
-A coin is the money built into a blockchain itself, a token is a balance list kept inside one program on that blockchain, and an NFT is the same kind of list where each entry is one unique numbered item. You may have heard of Bitcoin, USDT or NFT art pictures. This lesson shows what each one really is underneath.
+**A coin is the money built into a blockchain itself, a token is a balance list kept inside one program on that blockchain, and an NFT is the same kind of list where each entry is one unique numbered item.**
+
+## What coins, tokens and NFTs are
+<!-- bite: 54c0a7ee-f225-444c-8965-e15ccf6f4ab7 -->
+
+Aren't they all just crypto? You may have heard of Bitcoin, USDT or NFT art pictures. They are three different things, kept in different places.
 
 ## Think of it like this
 <!-- bite: c07741d0-cc9a-4d87-8379-8fb5ed09f100 -->

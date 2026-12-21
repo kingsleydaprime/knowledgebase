@@ -4,7 +4,7 @@ id: 6cb37997-74df-41e8-80f7-71789bf9c77e
 
 # Module 18: Universal Gates (One Gate Is Enough)
 
-A universal gate is a single kind of logic gate that can be used to build every other kind. NAND is one of them. This is why real chips can be made almost entirely from one simple building block.
+**A universal gate is a single kind of logic gate that can be used to build every other kind.**
 
 ## Before you start
 <!-- bite: 0ac360b2-c44b-4746-b963-f70263c1a46e -->
@@ -23,6 +23,11 @@ A universal gate is a single kind of logic gate that can be used to build every 
 **Study route:** section 4 is the proof, section 5 is the surprising negative result, section 7 is the honest accounting of what universality costs.
 
 ---
+
+## What a universal gate is
+<!-- bite: 5454a848-1fd3-43df-b8a9-4b6c291a4e0d -->
+
+How many kinds of gate does a chip really need? Just one: NAND is a universal gate. This is why real chips can be made almost entirely from one simple building block.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: d63d23cd-e51f-4bd6-a80d-111379048fce -->

@@ -4,12 +4,17 @@ id: 03052b53-63c9-4c3b-ad2a-e2bc69d2a930
 
 # Your First SQL 2: Asking Questions, Counting and Grouping
 
-Your First SQL 1 built the shop's tables and filled them. How do you ask those tables questions, and total up what they hold?
+**Querying is asking a table for the rows you want with SELECT and WHERE; grouping is totalling those rows with GROUP BY and functions like COUNT and SUM.**
 
 ## Before you start
 <!-- bite: d6ed2bf7-b1c5-4caa-9644-7226a6c61266 -->
 
 You should have read [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]], which covered setting up a database, making the shop's tables and filling them with `INSERT`. This lesson carries straight on from it.
+
+## What querying and grouping are
+<!-- bite: a9c71bcd-548e-44e5-9b51-ec0330169eae -->
+
+Your First SQL 1 built the shop's tables and filled them. How do you ask those tables questions, and total up what they hold?
 
 ## 1. Asking questions: `SELECT`
 <!-- bite: 40719f92-7a92-46ad-a77e-d6cd63106d04 -->

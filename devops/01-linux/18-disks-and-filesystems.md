@@ -4,7 +4,12 @@ id: 9800ee04-4839-41e3-9221-71076492da1a
 
 # Disks and Filesystems
 
-A filesystem is the way a disk is organised so it can hold files and folders instead of raw data. Before Linux can use a new disk, you divide it into parts, format it with a filesystem, and attach it to a folder. This lesson walks through those steps and what to do when a disk fills up.
+**A filesystem is the way a disk is organised so it can hold files and folders instead of raw data.**
+
+## What a filesystem is
+<!-- bite: b5b6020b-8e2e-4795-a355-4abbd207433c -->
+
+What does Linux do with a brand-new disk? Before Linux can use a new disk, you divide it into parts, format it with a filesystem, and attach it to a folder.
 
 ## Think of it like this
 <!-- bite: 27d71ac4-04b8-470d-9779-d4bfff6c04c6 -->

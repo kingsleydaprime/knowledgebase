@@ -4,7 +4,12 @@ id: 2e01abba-7b42-49cf-9f27-d960484154e5
 
 # Assembly
 
-Assembly is a way of writing a processor's instructions as short words, like add or mov, instead of 0s and 1s. You will rarely write it, but reading it shows you what your own code really turns into. This lesson covers reading it, along with how the stack and function calls work underneath.
+**Assembly is a way of writing a processor's instructions as short words, like add or mov, instead of 0s and 1s.**
+
+## What assembly is
+<!-- bite: febdfe39-9e79-44a8-8105-151737f0f6da -->
+
+Why learn to read it? You will rarely write it, but reading it shows you what your own code really turns into.
 
 ## Why read assembly
 <!-- bite: d70e2dfd-adae-47cd-b753-43d1763852d3 -->

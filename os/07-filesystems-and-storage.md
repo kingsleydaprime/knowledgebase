@@ -4,7 +4,14 @@ id: 1f20cf67-d824-4f6a-9fb9-29f5a85d0c92
 
 # Filesystems and Storage
 
-A filesystem is the part of the operating system that organises data on a disk into files and folders. When you save a document, it passes through several layers before it is safely stored. This lesson follows a save from your code down to the disk, and shows why a file can still be lost after the program thinks it is saved.
+**A filesystem is the part of the operating system that organises data on a disk into files and folders.**
+
+## What a filesystem is
+<!-- bite: c72808c9-4584-450f-9b0d-c957f38f5a45 -->
+
+What happens when you press Save? When you save a document, it passes through several layers before it is safely stored.
+
+And a file can still be lost after the program thinks it's saved.
 
 ## The layers
 <!-- bite: be010987-4d22-477f-898d-3f98c9afb222 -->

@@ -4,7 +4,12 @@ id: 0d1187aa-7a7f-48bd-af2b-29f1dea087b7
 
 # Why Parallelism
 
-**Source:** `[reference]` — see [[gpu-and-parallel-computing/index|the domain note]].
+**Parallelism is doing many pieces of work at the same time, and since about 2005 it has been the main way left to make programs faster.**
+
+## What parallelism is
+<!-- bite: 3f0611c7-66a8-4779-8009-e5012641c9e6 -->
+
+Why can't chips just keep getting faster? Until about 2005 they did: single-thread performance doubled every couple of years. Then heat stopped clock speeds rising, and the only way left to go faster was to do more things at once.
 
 ## The end of free performance
 <!-- bite: 34b019a8-9ae0-48ce-8c0d-7ec9052bb1da -->

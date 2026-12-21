@@ -4,12 +4,17 @@ id: c4163fba-3e65-4b32-9c7f-54677d930974
 
 # Replication and Scaling 2: Replica Sets and Sharding, Worked
 
-Replication and Scaling 1 gave you replica sets and sharding. Can you count the votes, the stale window and where writes land?
+**A MongoDB replica set elects one primary by majority vote; a sharded cluster sends each write to the shard that owns its key range.**
 
 ## Before you start
 <!-- bite: 9166e9eb-95bb-4fe2-b5d2-795788c1118c -->
 
 You should have read [[databases/engines/mongodb/08-replication-and-scaling-1|08 — Replication and Scaling 1: Replica Sets and Sharding]], which covered replica sets, elections and read preference, and sharding with its key. This lesson carries straight on from it.
+
+## What replica sets and shards do
+<!-- bite: 66d85eca-0d0c-4615-9f10-81cd2d6d938c -->
+
+Replication and Scaling 1 gave you replica sets and sharding. Can you count the votes, the stale window and where writes land?
 
 ## Worked example 1: majority arithmetic decides survivability
 <!-- bite: a8383e43-9145-4eed-bee7-d0151d3508f9 -->

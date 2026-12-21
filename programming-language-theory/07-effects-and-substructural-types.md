@@ -4,7 +4,12 @@ id: 4963b8dc-adcf-4d68-8a01-72bbf37d603e
 
 # Effects and Substructural Types
 
-Effects are the things a function does besides returning a value, such as reading a file or throwing an error, and substructural types are types that limit how many times a value can be used. A normal type says what a function returns but not what it does along the way. Rust's rules about who owns a value come from this second idea.
+**Effects are the things a function does besides returning a value, such as reading a file or throwing an error; substructural types are types that limit how many times a value can be used.**
+
+## What effects and substructural types are
+<!-- bite: 284156bf-6609-4147-ab31-ca0d0134395a -->
+
+What does `int compute(int x)` do besides return an int? Its type won't tell you. Effect systems put that in the type. Substructural types go another way and control how often a value can be used, and Rust's ownership rules come from them.
 
 ## The problem with types
 <!-- bite: 290263ee-5b12-4399-8cd4-fb104bdd64ef -->

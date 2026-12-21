@@ -4,6 +4,13 @@ id: c422dff5-f708-43f3-8472-797216f6cc76
 
 # Error Handler in react
 
+**An error handler turns any error your app catches into one plain message the user can read.**
+
+## What a universal error handler is
+<!-- bite: 02512ad6-d477-4d25-a4cb-5743f7a5e02b -->
+
+What should the user see when something fails? One clear sentence, whatever went wrong underneath: a server error, a failed validation, a dropped connection.
+
 ```ts
 import axios, { AxiosError } from "axios";
 import { ZodError } from "zod";

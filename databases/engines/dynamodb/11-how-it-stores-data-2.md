@@ -4,12 +4,17 @@ id: bfa676b0-e5c5-4c77-b2c3-d912eaa5f39a
 
 # How It Stores Data 2: Capacity Units and Partitions, Worked
 
-How It Stores Data 1 gave you the unit rules and partitions. How many units does each real read and write cost?
+**A capacity unit is DynamoDB's unit of read or write work, rounded up per item, so every real read and write can be priced in them.**
 
 ## Before you start
 <!-- bite: 8ef635ab-e151-4392-ba20-b50db442a1ef -->
 
 You should have read [[databases/engines/dynamodb/10-how-it-stores-data-1|10 — How It Stores Data 1: Capacity Units and Partitions]], which covered capacity units, partitions, hot partitions, adaptive capacity, and provisioned against on-demand. This lesson carries straight on from it.
+
+## What capacity units are
+<!-- bite: 4863b830-5c69-4e76-9fb0-d60e72baf900 -->
+
+How It Stores Data 1 gave you the unit rules and partitions. How many units does each real read and write cost?
 
 ## Worked example 1: read units by stated size
 <!-- bite: 976cffbc-3e6d-4615-a04f-f8c4a83bbc9f -->

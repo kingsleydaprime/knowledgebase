@@ -6,6 +6,11 @@ id: 21500234-6958-4ac0-a767-27be5b17e55a
 
 **Adding a shard means moving some customers to it, and the design decides whether that's a fifth of them or four-fifths.**
 
+## What adding a shard involves
+<!-- bite: 7e72c94e-39e3-4f4f-a19e-a756fb1129e2 -->
+
+What happens to the customers when a fifth database joins four? Some of them have to move to it. With a good design about a fifth move; with routing by `% 4` turned into `% 5`, most of them do.
+
 ## Why adding a shard is the hard part
 <!-- bite: 7dcbe31a-aebe-4b8f-b223-8d1fdf4c156f -->
 

@@ -4,7 +4,12 @@ id: b80b2c36-a880-4074-9c23-bfa4ebc1ca94
 
 # The Boot Process
 
-The boot process is everything a computer does between you pressing the power button and seeing a login screen. It happens in stages, and each stage only knows how to find and start the next one. Knowing those stages is how you fix a machine that will not start.
+**The boot process is everything a computer does between you pressing the power button and seeing a login screen.**
+
+## What the boot process is
+<!-- bite: 51a20e4f-63c2-414c-ae5a-7e98bda90f0c -->
+
+What happens between the power button and the login screen? It happens in stages, and each stage only knows how to find and start the next one. Knowing those stages is how you fix a machine that will not start.
 
 ## Think of it like this
 <!-- bite: 01760d37-3c05-4c45-b09d-af69cb878af4 -->

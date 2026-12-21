@@ -4,8 +4,12 @@ id: f696add4-f0d8-4a14-a5b3-a043c7ba83e3
 
 # Interceptors
 
-## Interceptors
+**An interceptor is NestJS code that wraps the request and response, running before and after the controller.**
+
+## What an interceptor is
 <!-- bite: 4696f4b7-375b-4f65-a8c0-0ad1061282d4 -->
+
+How do you change every response the same way?
 
 Interceptors wrap around the request/response cycle. They run before and after the controller. Almost always global.
 

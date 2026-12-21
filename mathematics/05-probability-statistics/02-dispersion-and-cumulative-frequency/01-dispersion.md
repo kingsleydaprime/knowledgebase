@@ -4,7 +4,7 @@ id: b1aeb353-051d-4e63-a492-19fcb24640d6
 
 # Dispersion and Cumulative Frequency
 
-Dispersion is how spread out a set of data is, and cumulative frequency is a running total that shows how many values fall below each point. Two classes can have the same average score, but in one everybody scored close to it and in the other the scores were all over the place.
+**Dispersion is how spread out a set of data is, and cumulative frequency is a running total that shows how many values fall below each point.**
 
 ## Before you start
 <!-- bite: ac4c5b64-89d5-4651-baae-e8edc6f69818 -->
@@ -22,6 +22,11 @@ Dispersion is how spread out a set of data is, and cumulative frequency is a run
 **Study route:** read 1–5, attempt the prediction in section 3, then run the lab. Block 3 settles the $n-1$ question with numbers rather than assertion.
 
 ---
+
+## What dispersion and cumulative frequency are
+<!-- bite: 80dfedb8-cb8b-4d68-875b-5c6f081d39c5 -->
+
+Can two classes with the same average be different? Two classes can have the same average score, but in one everybody scored close to it and in the other the scores were all over the place.
 
 ## 1. Why this exists
 <!-- bite: b66a6ee5-a21e-418b-bf60-9b39c6a43554 -->

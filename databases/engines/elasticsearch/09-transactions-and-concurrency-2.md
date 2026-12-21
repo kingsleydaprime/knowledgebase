@@ -4,12 +4,17 @@ id: a6981fa6-a141-46b1-b6d0-ca7a32b024cb
 
 # Transactions and Concurrency 2: Refresh, Versions and Bulk, Worked
 
-Transactions and Concurrency 1 gave you refresh, versions and bulk. What happens when a rival or a crash lands between them?
+**A refresh makes recent Elasticsearch writes searchable, a version check stops one writer overwriting another, and a bulk request sends many writes at once.**
 
 ## Before you start
 <!-- bite: f62228c3-964b-41bd-846c-a0955c13ca38 -->
 
 You should have read [[databases/engines/elasticsearch/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: Refresh, Versions and Bulk]], which covered refresh, optimistic concurrency with `seq_no`, partial updates, bulk, and the missing transaction. This lesson carries straight on from it.
+
+## What refresh, versions and bulk do
+<!-- bite: 1f3fdc18-511d-4dd8-9082-8c911e91b886 -->
+
+Transactions and Concurrency 1 gave you refresh, versions and bulk. What happens when a rival or a crash lands between them?
 
 ## Worked example 1: indexed, invisible, then searchable
 <!-- bite: 4dc98829-1f25-47b1-8a6b-10686e70df82 -->

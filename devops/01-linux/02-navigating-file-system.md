@@ -2,8 +2,14 @@
 id: 350dc168-5fa3-4b27-9020-73199705738e
 ---
 
-## Navigating the Filesystem
+# Navigating the Filesystem
+
+**Navigating the filesystem is moving around Linux's folders, looking at what's in them and setting who may use them, all from the terminal.**
+
+## What navigating the filesystem is
 <!-- bite: cbabbcdf-063c-417c-ab04-c443ba4f42cf -->
+
+Where am I, and how do I get somewhere else?
 
 The commands you'll use every single day. Let's go hands-on.
 

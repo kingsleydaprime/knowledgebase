@@ -4,7 +4,12 @@ id: a2205077-5e88-49b9-bb92-94c894b0c394
 
 # Operator Overloading
 
-Operator overloading is giving symbols like `+`, `==` or `<<` a meaning for your own types. It is why you can add two strings with `+` in C++, or print a value with `<<`. Used with care, it makes code read naturally, and this lesson shows how to do it well.
+**Operator overloading is giving symbols like `+`, `==` or `<<` a meaning for your own types.**
+
+## What operator overloading is
+<!-- bite: 960b856e-c64c-4a5a-b140-780062cea910 -->
+
+Why can you add two strings with `+`? It is why you can add two strings with `+` in C++, or print a value with `<<`. Used with care, it makes code read naturally.
 
 ## Why it exists
 <!-- bite: 247e754e-2fbe-409d-bee9-6e9be0da3f90 -->

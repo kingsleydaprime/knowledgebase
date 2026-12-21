@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - sense walls and floor edges with line traces in Tick;
 - tell a stomp from a hurt by velocity and heights, and collect pickups with overlap events.
 
-## The goat, sensor by sensor
+## What the goat senses
 <!-- bite: c3fd4dcd-10fd-4819-9517-9c46ce9e3b94 -->
+
+How does a goat know where Ada is, and where the edge of the roof is?
 
 ![The goat patrols between the gap at column 9 and the wall at column 15, turning round at each](../../images/gd-goat-patrol.svg)
 

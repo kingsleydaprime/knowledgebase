@@ -4,7 +4,7 @@ id: 6f0c73ac-5953-47fa-b9fd-61505153ddcd
 
 # The Engineering Roles
 
-The engineering roles are the different jobs on a software team, such as frontend, backend, security and the people who keep the servers running. Everyone works on the same product, but each role worries about a different thing going wrong, the same way a chef and a waiter in one restaurant do.
+**The engineering roles are the different jobs on a software team, such as frontend, backend, security and the people who keep the servers running.**
 
 ## Before you start
 <!-- bite: ef5f51b4-4366-41f9-bf56-9a6cd28ba108 -->
@@ -21,6 +21,11 @@ After this lesson you will be able to:
 3. Say what separates junior, mid, senior and staff, independent of specialism.
 
 **Study route.** Read straight through. Stop at *Check your understanding*; the practice task uses real job ads, so have two or three open when you get there.
+
+## What the engineering roles are
+<!-- bite: 7678add9-0119-44c6-946c-2425491c8a1f -->
+
+Who builds the app on your phone? A team, and each person on it guards a different part: the screens, the servers, the data, the security, the uptime. They all ship the same product, but each one is watching for a different thing to go wrong.
 
 ## Think of it like this
 <!-- bite: 7ba3ed3c-f5d9-4ec4-8f42-093672accbf1 -->

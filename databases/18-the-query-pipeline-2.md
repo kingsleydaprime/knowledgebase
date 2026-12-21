@@ -4,12 +4,17 @@ id: d6b7b46c-332b-485c-b222-de8f09a83908
 
 # The Query Pipeline 2: Planning and Executing
 
-The Query Pipeline 1 turned SQL text into a checked, rewritten query. How does the database choose a plan, and how does it run one?
+**Planning is the database choosing how to run a query; executing is running that plan, passing rows from one step to the next.**
 
 ## Before you start
 <!-- bite: 2ab733ee-51c0-47a2-b25e-c44f4ad16041 -->
 
 You should have read [[databases/17-the-query-pipeline-1|17 — The Query Pipeline 1: Parse, Bind and Rewrite]], which covered the stages a query goes through, and the first three: parsing, binding and rewriting. This lesson carries straight on from it.
+
+## What planning and executing are
+<!-- bite: e61d2169-a2c8-4b50-833c-821649544fa4 -->
+
+The Query Pipeline 1 turned SQL text into a checked, rewritten query. How does the database choose a plan, and how does it run one?
 
 ## Plan
 <!-- bite: f9684e6c-11f8-48f9-8560-0294f6e6427a -->

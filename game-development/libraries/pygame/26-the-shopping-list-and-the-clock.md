@@ -4,7 +4,7 @@ id: a8bf6d74-84d7-4f3a-b2b5-a386d2a8510c
 
 # The Shopping List and the Clock
 
-**One round of Market Maze is five items, 120 seconds, and a goat whose bumps cost 10 seconds each — get the list, reach the exit, beat the clock.** The rules live in one small module that knows nothing about pixels: what has been collected, how much time is left, whether the round is won or lost, and which of three things the goat should do next — run home, chase, or wander — decided by a selector in that order. At 1.25 cells a second the goat's 14-step run home to Ada takes her about 11 seconds to escape; the 3-second run-home after a bump is what stops one bump becoming five.
+**One round of Market Maze is five items, 120 seconds, and a goat whose bumps cost 10 seconds each — get the list, reach the exit, beat the clock.**
 
 ## Before you start
 <!-- bite: e4d05967-14c5-45e7-8a5d-1b7163b2e63b -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - collect the five items by walking over them and finish only at the exit with all five;
 - count the clock down, lose 10 seconds per goat bump, and lose at zero;
 - drive the goat by a three-branch selector — home, chase, wander — and show it all on a HUD.
+
+## What a round is
+<!-- bite: b2cc6169-2ee7-4272-955e-79711873c426 -->
+
+What turns walking round a market into a game? The rules live in one small module that knows nothing about pixels: what has been collected, how much time is left, whether the round is won or lost, and which of three things the goat should do next — run home, chase, or wander — decided by a selector in that order. At 1.25 cells a second the goat's 14-step run home to Ada takes her about 11 seconds to escape; the 3-second run-home after a bump is what stops one bump becoming five.
 
 ## Terms used in this lesson
 <!-- bite: f6e06aa2-6820-4b2b-a6b8-563602f45495 -->

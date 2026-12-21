@@ -4,7 +4,7 @@ id: b3a493dd-4e8b-4e6a-b915-c8b9d833451c
 
 # Formulating Linear Programs
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]].
+**A linear program is a decision written as a goal and a set of limits, where every cost and every limit grows in straight-line proportion.**
 
 ## Before you start
 <!-- bite: 7710f71d-006b-4475-bb91-853a6f91cacb -->
@@ -19,6 +19,11 @@ After this lesson you will be able to:
 4. Solve a small linear program with a real solver and read its output.
 
 **Study route:** sections 1–3, then stop and try the first two check questions. Then patterns (section 4), the worked example, and the practice task.
+
+## What a linear program is
+<!-- bite: 1951d66e-e910-4f5c-8f25-933699b1ffaf -->
+
+What kind of decision can you write as one? How many cakes and biscuits to bake with the eggs and flour you have; how much of each product a factory should make with its machine hours. You pick the decision variables, write the goal as a sum, and write each limit as a sum that can't pass a number.
 
 ## Think of it like this
 <!-- bite: b7769135-5bfc-4d29-a8d5-501dccea6925 -->

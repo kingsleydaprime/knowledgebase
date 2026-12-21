@@ -2,8 +2,14 @@
 id: 30257590-448c-486b-b260-aa16a9ad6460
 ---
 
-## Docker — The Big Picture
+# Docker — The Big Picture
+
+**Docker is a tool that packs an app and everything it needs into a container that runs the same way on any machine.**
+
+## What Docker is
 <!-- bite: 22f9cd92-7a82-4699-9dce-d71e1a576fcc -->
+
+Why does "it works on my machine" keep happening?
 
 Before commands, you need to understand what Docker actually is and why it exists.
 

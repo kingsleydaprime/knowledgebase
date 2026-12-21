@@ -4,7 +4,12 @@ id: 956a2a07-67ed-4e54-ab89-dcc7f860f5fc
 
 # Conservation Laws
 
-Conservation laws are the rules that say mass, momentum and energy are never lost, only moved around or changed in form. This lesson writes four of these rules for materials that bend and flow, using one pattern: what changes inside a region equals what flows in plus what is made there.
+**Conservation laws say that mass, momentum and energy are never lost, only moved around or changed in form.**
+
+## What a conservation law is
+<!-- bite: 85d1e51c-dccb-4506-b953-be6f885d854b -->
+
+How do you write one for a material that bends and flows? With one pattern every time: what changes inside a region equals what flows in across its boundary plus what is made inside it.
 
 ## The pattern
 <!-- bite: a992e7b3-7cd7-40a7-a4d1-2c3397ed4cc3 -->

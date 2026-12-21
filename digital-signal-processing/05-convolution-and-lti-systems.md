@@ -4,14 +4,18 @@ id: 6493832f-0f5a-408f-92c3-30c18a971886
 
 # Convolution and LTI Systems
 
-Convolution is a way of working out what a system will do to any signal, once you know how it reacts to a single short spike. An LTI system is a system that behaves the same way at every moment and treats a bigger input as a bigger copy of a smaller one. Echo effects in music, blur filters on photos and parts of the AI that recognises faces all use convolution.
+**Convolution is a way of working out what a system will do to any signal, once you know how it reacts to a single short spike.**
 
-## Think of it like this
+## What convolution is
 <!-- bite: 6a84fca5-6552-4246-a96e-07f32883ab35 -->
+
+How can one spike tell you what a system does to every signal?
 
 You know an [[digital-signal-processing/01-signals-and-systems|LTI system]] completely once you know its response to one impulse (a single spike). **Convolution is the operation that uses that impulse response to compute the system's output for *any* input** — you slide the impulse response along the input, multiplying and summing as you go.
 
 That's the whole mechanism behind echoes, filters, blur, edge detection, and — the same maths — the convolutional layer in a neural network.
+
+An **LTI system** (linear, time-invariant) behaves the same way at every moment and treats a bigger input as a bigger copy of a smaller one.
 
 ## The impulse response
 <!-- bite: c3c32247-1c40-4708-84ce-e87196026dc4 -->

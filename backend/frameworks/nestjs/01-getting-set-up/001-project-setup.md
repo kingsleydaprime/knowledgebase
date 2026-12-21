@@ -4,10 +4,12 @@ id: 053a1cf6-21dc-41aa-8928-1ec541469ed1
 
 # Project Setup
 
-> Written from experience building Nextvibe. Start here on every new project.
+**Project setup is the fixed sequence of steps that turns an empty folder into a working NestJS backend.**
 
-## Project Setup
+## What project setup is
 <!-- bite: fe7f0d84-b4a7-450d-b78d-0e5f5366486a -->
+
+Where does every new NestJS project start?
 
 Every new NestJS project follows this exact sequence. Don't skip steps.
 

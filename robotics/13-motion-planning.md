@@ -4,7 +4,12 @@ id: aaf8ba17-6bf6-4ecc-852f-5d088f74b493
 
 # Motion Planning
 
-Motion planning is finding a path for a robot from where it is to where it needs to be without hitting anything. A robot vacuum finding its way around chairs and a delivery robot steering round people both do it. For a robot arm with many joints, the problem has more dimensions than you can picture, so this lesson shows the trick that makes it manageable.
+**Motion planning is finding a path for a robot from where it is to where it needs to be without hitting anything.**
+
+## What motion planning is
+<!-- bite: a658bc51-c222-4493-ac13-a11a6be5c33a -->
+
+How does a robot get there without hitting anything? A robot vacuum finding its way around chairs and a delivery robot steering round people both do it. For a robot arm with many joints, the problem has more dimensions than you can picture.
 
 ## Configuration space
 <!-- bite: 7a8bbd54-f9d3-4975-baf8-a61ee0f8ff22 -->

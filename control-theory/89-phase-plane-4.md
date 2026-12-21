@@ -4,12 +4,17 @@ id: f389f948-39a9-4051-83f2-44ebcef70630
 
 # Phase Plane 4: Linear Equilibria, Worked
 
-Phase Plane 3 named the six shapes a linear portrait can take. Can you classify fresh systems and sketch them from the eigenvalues?
+**A linear system's equilibrium takes one of six shapes, set by the eigenvalues of its system matrix.**
 
 ## Before you start
 <!-- bite: 27aec2a5-20d1-40cb-a9de-c595acc010ba -->
 
 You should have read [[control-theory/88-phase-plane-3|88 — Phase Plane 3: The Equilibria of Linear Systems]], which covered the six shapes a linear system's portrait can take. This lesson carries straight on from it.
+
+## What a linear equilibrium's shape is
+<!-- bite: 0ea581e1-5268-4c11-b67d-2050368751ff -->
+
+Phase Plane 3 named the six shapes a linear portrait can take. Can you classify fresh systems and sketch them from the eigenvalues?
 
 ## Worked example 1: a fresh stable node
 <!-- bite: 36ef1eea-3000-4578-83c7-27527d3d57c5 -->

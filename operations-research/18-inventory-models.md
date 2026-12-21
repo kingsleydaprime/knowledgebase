@@ -4,7 +4,9 @@ id: c0cad2a8-0f7b-4a8d-b46d-be9cf98261ac
 
 # Inventory Models
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]]. The code below was run and its output checked.
+**An inventory model works out how much stock to order and when, balancing the cost of ordering against the cost of holding stock and of running out.**
+
+The code below was run and its output checked.
 
 ## Before you start
 <!-- bite: 64ee4f7a-4d2b-4696-bd85-178599b3427b -->
@@ -18,6 +20,11 @@ After this lesson you will be able to:
 3. Solve a newsvendor problem with the critical ratio, and explain the answer in terms of the costs of too much and too little.
 
 **Study route:** sections 1–3 (EOQ) with a pencil; stop and derive the formula yourself. Then sections 4–5.
+
+## What an inventory model is
+<!-- bite: b09b7a02-02fd-41fc-b9d2-e00f16287e6f -->
+
+How much should a shop order at a time? Order often and you pay for many deliveries; order a lot and you pay to store it. Inventory models find the amount and timing that keep the total cost lowest.
 
 ## Think of it like this
 <!-- bite: cab120e3-0381-4a9a-832d-e22c72956380 -->

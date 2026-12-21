@@ -4,7 +4,7 @@ id: 6dce78e0-190e-429f-b903-f3141950005d
 
 # The AI engineer role
 
-An AI engineer is a software developer who builds app features on top of AI models that already exist, instead of training new models from scratch. The work is deciding when a feature needs a model at all, picking the right one and making it behave reliably. The chat helper in a banking app or the reply suggestions in an email app are the kind of thing an AI engineer builds.
+**An AI engineer is a software developer who builds app features on top of AI models that already exist, instead of training new models from scratch.**
 
 ## Before you start
 <!-- bite: a454e178-acb1-42e5-a454-aefda47ff39c -->
@@ -21,6 +21,11 @@ After this lesson you will be able to:
 3. Name the cheaper option a model has to beat, before building with one.
 
 **Study route.** Read it straight through, then do the practice task on your own flagship. It takes about half an hour.
+
+## What an AI engineer is
+<!-- bite: f8d07dae-8711-44cb-b4e7-fecf9b2365d7 -->
+
+Do you need to train a model to build with AI? The work is deciding when a feature needs a model at all, picking the right one and making it behave reliably. The chat helper in a banking app or the reply suggestions in an email app are the kind of thing an AI engineer builds.
 
 ## Think of it like this
 <!-- bite: f3508232-05da-4c5c-9b03-cdcc9d8243b6 -->

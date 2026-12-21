@@ -4,7 +4,7 @@ id: ee32b0e4-9270-4cd1-a9f6-76b2d709480e
 
 # The Camera
 
-**The camera is a 640 × 352 window sliding over the level: Ada's world position never changes, and drawing subtracts the camera's x from everything.** Pygame has no canvas transform to do the shifting for us, so every world drawing call subtracts `round(cam.x)` — and the HUD, drawn in screen coordinates, does not. The flag is finally reachable.
+**The camera is a 640 × 352 window sliding over the level: Ada's world position never changes, and drawing subtracts the camera's x from everything.**
 
 ## Before you start
 <!-- bite: 5f0ec974-0d2f-43e9-8911-51df21d2a637 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - follow Ada with a dead zone using `camera.py`;
 - draw the world through the camera by subtracting its offset;
 - draw a HUD counter in screen coordinates with a Pygame font.
+
+## What the camera is
+<!-- bite: 89a8cc2f-9d59-44ae-8f22-7691a0e7d8ab -->
+
+How does a level wider than the window fit on screen? Pygame has no canvas transform to do the shifting for us, so every world drawing call subtracts `round(cam.x)` — and the HUD, drawn in screen coordinates, does not. The flag is finally reachable.
 
 ## Terms used in this lesson
 <!-- bite: b57d977e-b86a-4677-b596-6314f4c13384 -->

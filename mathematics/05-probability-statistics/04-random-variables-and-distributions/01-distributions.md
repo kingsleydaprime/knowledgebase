@@ -4,7 +4,7 @@ id: df07b638-2f89-4485-ae75-390c106719c0
 
 # Random Variables and Distributions
 
-A random variable is a number whose value depends on chance, like the total when you roll two dice, and its distribution lists how likely each value is. A handful of standard distributions describe most real situations, from how many customers arrive at a bank in an hour to people's heights.
+**A random variable is a number whose value depends on chance, like the total when you roll two dice, and its distribution lists how likely each value is.**
 
 ## Before you start
 <!-- bite: 66d544d7-a36c-49b5-8efb-dab21895f599 -->
@@ -23,6 +23,11 @@ A random variable is a number whose value depends on chance, like the total when
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 4 shows one distribution turning into another.
 
 ---
+
+## What a random variable is
+<!-- bite: cd820142-9c49-405b-b36d-921b69c4f213 -->
+
+What do you get when you roll two dice? A handful of standard distributions describe most real situations, from how many customers arrive at a bank in an hour to people's heights.
 
 ## 1. Why this exists
 <!-- bite: e3a598b1-3536-4eb1-8b8e-d9cc44843545 -->

@@ -4,7 +4,7 @@ id: 8bcce746-d977-4372-aeb6-d1a978fef060
 
 # Installing and Setting Up Django
 
-**Django is a Python framework for building full web applications, and it comes with nearly everything.** This lesson gets that framework working on your machine and makes the empty Mama Put project every later lesson builds in: a Python toolchain, a virtual environment, the project folder, and Docker checked and ready. It writes no route and starts no server; that starts in [[backend/frameworks/django/02-the-core-backend/002-django|002 — Django]].
+**Django is a Python framework for building full web applications, and it comes with nearly everything. This lesson gets that framework working on your machine and makes the empty Mama Put project every later lesson builds in: a Python toolchain, a virtual environment, the project folder, and Docker checked and ready.**
 
 ## Before you start
 <!-- bite: 25fb6607-f538-42aa-a9a3-22d04c9c55ec -->
@@ -17,6 +17,13 @@ After this lesson you will be able to:
 2. Make the `mama-put-api` folder with a virtual environment inside it, and install Django into that environment only.
 3. Make the Django project with `django-admin`, and prove the project runs one machine check.
 4. Check Docker works, ready for the PostgreSQL in Data with PostgreSQL 1.
+
+## What Django is
+<!-- bite: c8987954-8dde-43d3-b968-c395c96cf000 -->
+
+What do you get out of the box? It writes no route and starts no server; that starts in [[backend/frameworks/django/02-the-core-backend/002-django|002 — Django]].
+
+An admin site, a database layer, user accounts and forms all come with it.
 
 ## Think of it like this
 <!-- bite: 9588a9e7-7147-4ec8-a576-06e2216ca4b4 -->

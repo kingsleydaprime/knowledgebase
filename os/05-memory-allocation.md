@@ -4,7 +4,12 @@ id: 76343f08-8636-4391-bb6b-9941e90fb15b
 
 # Memory Allocation
 
-Memory allocation is how a program asks for a piece of memory while it runs and gives it back when it is done. Every time an app loads a photo or opens a new chat, it needs some extra memory to hold it. This lesson shows the two layers that hand out that memory and what goes wrong when they are used badly.
+**Memory allocation is how a program asks for a piece of memory while it runs and gives it back when it is done.**
+
+## What memory allocation is
+<!-- bite: 577bea7e-1e88-4f8b-98f2-ee0f9203eb36 -->
+
+Where does an app's extra memory come from? Every time an app loads a photo or opens a new chat, it needs some extra memory to hold it.
 
 ## Two layers
 <!-- bite: 6743778f-b328-4b21-9049-79171250b3d0 -->

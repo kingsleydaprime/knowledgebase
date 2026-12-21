@@ -4,12 +4,17 @@ id: 7a9191e7-cdd0-461e-a68c-648ff6bf236b
 
 # Replication and Scaling 2: Replicas, Sentinel and Cluster, Worked
 
-Replication and Scaling 1 gave you replicas, Sentinel and Cluster. Can you put numbers on the stale window, the slots and the votes?
+**Redis replicas copy a primary, Sentinel promotes a replica when the primary fails, and Cluster splits keys across 16384 hash slots.**
 
 ## Before you start
 <!-- bite: 1bf105fd-2434-400c-8fed-b325f4eb3c77 -->
 
 You should have read [[databases/engines/redis/12-replication-and-scaling-1|12 — Replication and Scaling 1: Replicas, Sentinel and Cluster]], which covered replicas, Sentinel and Redis Cluster. This lesson carries straight on from it.
+
+## What replicas, Sentinel and Cluster do
+<!-- bite: 2e5543f7-df5e-4662-80c8-9f02de22befd -->
+
+Replication and Scaling 1 gave you replicas, Sentinel and Cluster. Can you put numbers on the stale window, the slots and the votes?
 
 ## Worked example 1: the two-second stale window
 <!-- bite: bdcd0c9b-c8f0-408b-a5c7-a607e8a23606 -->

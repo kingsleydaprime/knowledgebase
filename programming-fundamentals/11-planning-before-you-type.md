@@ -4,9 +4,16 @@ id: 7bec727b-3332-4211-b395-f82007b5e31f
 
 # Planning Before You Type
 
+**Planning before you type means understanding the problem and sketching a solution before you open the editor.**
+
+## What planning before you type is
+<!-- bite: b9fc7fb6-a05c-496b-933d-3f902b09c979 -->
+
+What goes wrong when you start typing straight away?
+
 The instinct when given a problem is to open an editor and start typing. For anything past twenty lines, this reliably produces code you rewrite three times, discover a missing case halfway through, and then bolt something on at the end.
 
-**Most professional programming time goes to thinking, reading and deciding rather than typing** — see [[software-engineering/01-what-software-engineering-is|what software engineering is]]. This note is the beginner-scale version of that.
+**Most professional programming time goes to thinking, reading and deciding rather than typing** — see [[software-engineering/01-what-software-engineering-is|what software engineering is]].
 
 ## Understand the problem first
 <!-- bite: a4b44d8e-3c9f-436f-acb2-f2a27baa087d -->

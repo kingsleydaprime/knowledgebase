@@ -4,7 +4,7 @@ id: f0754c19-2c4c-4b45-bfe4-0a4fec31b504
 
 # Clean Code
 
-Clean code is code that another person, or you a few months later, can read, understand and change without fear of breaking it. Most of a developer's time goes on reading and changing code that already exists. This lesson shows the habits that make code easy to read, like clear names and small functions.
+**Clean code is code that another person, or you a few months later, can read, understand and change without fear of breaking it.**
 
 ## Before you start
 <!-- bite: 735c7c3f-08cc-40dd-832b-fb3440aeb3dd -->
@@ -22,6 +22,11 @@ After this lesson you will be able to:
 4. Tell a useful comment from a useless one.
 
 **Study route.** §1–6 are the ideas. Then attempt the worked example's refactor *yourself* before reading the solution. The practice task links to the interview bank.
+
+## What clean code is
+<!-- bite: ca7912b2-793f-4d9d-adfb-e615c66440c0 -->
+
+Who is code written for? Most of a developer's time goes on reading and changing code that already exists.
 
 ## Think of it like this
 <!-- bite: a49d22b4-73d3-4738-bd91-e61d3eb421c6 -->

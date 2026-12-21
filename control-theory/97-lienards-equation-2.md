@@ -4,12 +4,17 @@ id: 547009d1-cc24-4a13-97f2-343b3f5890d8
 
 # Liénard's Equation 2: Relaxation Oscillations, Worked
 
-Liénard's Equation 1 gave you Liénard's equation and when it has a limit cycle. What does that cycle look like as the damping grows and the motion turns into slow drifts and sudden jumps?
+**A relaxation oscillation is a limit cycle made of slow drifts and sudden jumps, which Liénard's equation produces when its damping is large.**
 
 ## Before you start
 <!-- bite: 4a196e71-ee2d-4e29-ae40-c97431a8410e -->
 
 You should have read [[control-theory/96-lienards-equation-1|96 — Liénard's Equation 1: The Transformation and When a Cycle Exists]], which covered Liénard's equation, the Liénard transformation, and the theorem that says when it has a limit cycle. This lesson carries straight on from it.
+
+## What a relaxation oscillation is
+<!-- bite: 41ff5f7a-4445-4728-8cb6-aa39c4c8cfe6 -->
+
+Liénard's Equation 1 gave you Liénard's equation and when it has a limit cycle. What does that cycle look like as the damping grows and the motion turns into slow drifts and sudden jumps?
 
 ## Worked example 1: the gentle oscillator, mu = 1
 <!-- bite: b478313f-4a85-48a4-8b2e-ed6c2819530d -->

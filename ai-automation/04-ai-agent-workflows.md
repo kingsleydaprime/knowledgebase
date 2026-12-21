@@ -4,7 +4,12 @@ id: 5d49de27-0983-4b2e-8003-0c916314ffa1
 
 # AI and Agent Workflows
 
-The change that made this domain interesting: **a model is just another node.** Free text, a PDF or an email can now enter a workflow and come out as something the graph can branch on.
+**An AI workflow is an automation where a language model is one of the steps.**
+
+## What an AI workflow is
+<!-- bite: 769b908e-259b-48cb-9826-b45ea5753406 -->
+
+What changed when language models arrived? **A model is just another node.** Before, a workflow could only handle neat data: form fields, rows, JSON. Now free text, a PDF or an email can go in and come out as a label, a number or a draft the graph can branch on.
 
 ## The four uses, in order of how safe they are
 <!-- bite: fe2ac313-910b-42bf-b698-ae8b97a03fbd -->

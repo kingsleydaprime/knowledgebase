@@ -4,7 +4,12 @@ id: f48977ef-85d6-43c8-85b1-d492adaadd0e
 
 # GitOps
 
-GitOps is a way of deploying where the description of what should be running lives in a git repository, and a tool keeps the live system matching it. To change the live system, you change the repository. To undo a bad change, you undo the commit.
+**GitOps is a way of deploying where the description of what should be running lives in a git repository, and a tool keeps the live system matching it.**
+
+## What GitOps is
+<!-- bite: 6d006cae-82ab-4f53-a8ff-8d7e8545046c -->
+
+What if a deploy were just a commit? To change the live system, you change the repository. To undo a bad change, you undo the commit.
 
 ## The idea
 <!-- bite: 363790ea-4faa-49b7-b3e3-9879c65b7c57 -->

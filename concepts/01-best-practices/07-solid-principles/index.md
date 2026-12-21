@@ -4,7 +4,7 @@ id: 71c1c846-75fd-48e4-99bd-ed8412cf2406
 
 # SOLID Principles
 
-SOLID is a set of five guidelines for arranging code so that adding a new feature doesn't mean breaking or rewriting old code. Picture adding a new payment method to a shop app by adding one new piece, without touching the ones that already work. This lesson explains each of the five with small code examples.
+**SOLID is a set of five guidelines for arranging code so that adding a new feature doesn't mean breaking or rewriting old code.**
 
 ## Before you start
 <!-- bite: 71744774-99d3-4f17-81df-9e5888aad9a4 -->
@@ -22,6 +22,11 @@ After this lesson you will be able to:
 4. Say when applying a principle would be over-engineering.
 
 **Study route.** §1–6 cover the five principles. Run the worked example, then stop at *Check your understanding*. The pitfalls section is not optional reading.
+
+## What SOLID is
+<!-- bite: e4c8388a-be15-428c-8bf6-4526a5665b3e -->
+
+How do you add a feature without breaking old code? Picture adding a new payment method to a shop app by adding one new piece, without touching the ones that already work.
 
 ## Think of it like this
 <!-- bite: f08a29b3-1f65-46ef-9cae-0755470e4e1c -->

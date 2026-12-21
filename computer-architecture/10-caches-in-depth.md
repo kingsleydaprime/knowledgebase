@@ -4,7 +4,12 @@ id: 1bb3d9c7-bfec-4779-a4f7-fa5be2efd183
 
 # Caches in Depth
 
-A cache is a small, very fast memory close to the processor that keeps copies of the data it used recently. This lesson looks at how a cache decides where to put data, what to throw out and when to save changes. It also shows the cases that make a correct program mysteriously slow.
+**A cache is a small, very fast memory close to the processor that keeps copies of the data it used recently.**
+
+## What a cache is
+<!-- bite: bf88c995-4885-4aa8-b562-eb421e8d7597 -->
+
+Why keep copies close by? Because main memory is far slower than the processor. How a cache decides where data goes, what to throw out and when to save changes explains why a correct program can still be mysteriously slow.
 
 ## Anatomy
 <!-- bite: 139493a3-a406-4c1c-906d-8a587fae9b82 -->

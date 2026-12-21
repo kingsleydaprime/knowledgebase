@@ -4,7 +4,14 @@ id: ff26e7f4-10dc-4327-ad2f-f548b81578cb
 
 # Rendering — CSR, SSR, SSG, ISR, Hydration
 
-"Rendering" just means turning application code + data into the actual HTML a browser displays — the real architectural question is **where and when** that happens, and the four common answers below trade off differently on speed, SEO, and server cost.
+**Rendering is turning application code and data into the HTML a browser displays.**
+
+## What rendering is
+<!-- bite: 0f82e0ec-af01-4cc1-bef1-9c2e1739b40f -->
+
+Where and when does the HTML get made?
+
+That's the real architectural question, and there are four common answers: CSR, SSR, SSG and ISR. Each trades speed, freshness and cost differently.
 
 ## CSR — Client-Side Rendering
 <!-- bite: 94193d78-1bf0-4936-8bd0-67f2689c130f -->

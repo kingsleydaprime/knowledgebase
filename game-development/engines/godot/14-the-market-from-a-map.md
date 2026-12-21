@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - build a `StaticBody3D` stall (mesh + collision shape) from code, with shared materials;
 - parse one text file into geometry plus named positions for later lessons.
 
-## One file, two outputs
+## What the market map file builds
 <!-- bite: 6e072a4d-f82d-436f-9fd2-f881ec12b727 -->
+
+How does one text file become a 3D market?
 
 ![The market map as a 12 by 10 grid: 63 stalls, 5 shopping items, Ada's start, the goat and the exit](../../images/gd3-market-map.svg)
 

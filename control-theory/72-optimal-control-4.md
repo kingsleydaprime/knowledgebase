@@ -4,12 +4,17 @@ id: 93217070-a901-40e5-847a-4e7532208664
 
 # Optimal Control 4: Minimum Energy and Deadbeat, Worked
 
-Optimal Control 3 solved minimum-energy control on a runaway plant and met deadbeat. Does the plan look the same on a plant that doesn't run away?
+**Minimum-energy control reaches a target state with the least control effort; deadbeat control reaches it in the fewest possible steps.**
 
 ## Before you start
 <!-- bite: b8e1df19-2022-4b9d-a73c-ae4716b76edd -->
 
 You should have read [[control-theory/71-optimal-control-3|71 — Optimal Control 3: Minimum-Energy Control and Deadbeat]], which covered reaching a target with the least effort, and the fastest possible discrete controller. This lesson carries straight on from it.
+
+## What minimum-energy and deadbeat control are
+<!-- bite: 3129306f-b98f-4f44-a431-21443ce01fd0 -->
+
+Optimal Control 3 solved minimum-energy control on a runaway plant and met deadbeat. Does the plan look the same on a plant that doesn't run away?
 
 ## Worked example 1: spreading effort on a cart that only adds
 <!-- bite: 496b03f7-f4b0-4a18-a02a-83370e63c01f -->

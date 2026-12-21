@@ -4,6 +4,13 @@ id: fa752414-87d2-456a-8577-33e87e1d72b7
 
 # Recursion and the Call Stack
 
+**Recursion is a function calling itself.**
+
+## What recursion is
+<!-- bite: c6382e61-431b-4eef-b01e-975af68e02b8 -->
+
+How can a function call itself without running forever?
+
 **Recursion is a function calling itself.** It sounds circular and useless. It's one of the most powerful ideas in programming, and it's the natural way to handle anything with a nested or self-similar shape.
 
 ```python

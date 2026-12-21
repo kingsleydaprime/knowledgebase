@@ -4,12 +4,17 @@ id: 6eeeb234-23a5-482d-8366-2ba9d9aca1e9
 
 # Querying 2: Commands, Pipelines, Scripts and SCAN, Worked
 
-Querying 1 gave you pipelines, Lua scripts, SCAN and pub/sub. How many trips, and how much blocking, does each one save on real commands?
+**Pipelines, Lua scripts and SCAN are ways of sending Redis commands that save round trips or avoid blocking the server.**
 
 ## Before you start
 <!-- bite: f8bd2f73-e2e7-45ad-ae48-bb73fe8ec514 -->
 
 You should have read [[databases/engines/redis/04-querying-1|04 — Querying 1: Commands, Pipelines, Scripts and SCAN]], which covered commands, pipelines, Lua scripts, SCAN and pub/sub. This lesson carries straight on from it.
+
+## What each way of sending commands saves
+<!-- bite: 725ec9ec-4e5c-4b71-a4eb-4ddeff7efa01 -->
+
+Querying 1 gave you pipelines, Lua scripts, SCAN and pub/sub. How many trips, and how much blocking, does each one save on real commands?
 
 ## Worked example 1: three values, three trips or one
 <!-- bite: e849a087-a0d7-44a5-8103-36ee8561723d -->

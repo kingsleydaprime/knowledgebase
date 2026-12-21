@@ -4,7 +4,7 @@ id: 39e35a70-945c-4976-aa72-b2e6337875dd
 
 # Module 15: Gates from Transistors (Building the Logic Primitives)
 
-A logic gate is a small circuit that takes one or more 0s and 1s in and gives one 0 or 1 out by a fixed rule, such as AND, OR or NOT. Gates are built from a few transistors each. Every calculation your phone or laptop does is made of gates like these.
+**A logic gate is a small circuit that takes one or more 0s and 1s in and gives one 0 or 1 out by a fixed rule, such as AND, OR or NOT.**
 
 ## Before you start
 <!-- bite: 25f8a0b0-68c0-48ba-b703-b3d1e7b2aeb5 -->
@@ -23,6 +23,11 @@ A logic gate is a small circuit that takes one or more 0s and 1s in and gives on
 **Study route:** section 3 is the construction recipe. Section 6 is the design conclusion that shapes every standard cell library in existence.
 
 ---
+
+## What a logic gate is
+<!-- bite: 7bc94657-d6a6-4ec6-b39b-b7abe2a1e954 -->
+
+How do transistors make a decision? Gates are built from a few transistors each. Every calculation your phone or laptop does is made of gates like these.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 33d82fe4-b814-420b-8883-a934af538058 -->

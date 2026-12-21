@@ -18,10 +18,17 @@ After this lesson you will be able to:
 3. use voice, eye contact, posture and gesture to support the message;
 4. run a question-and-answer session.
 
+## What public speaking is
+<!-- bite: f2fbe42b-bad7-4c11-ada2-2c5a9217371b -->
+
+What changes when the reader becomes a listener? A reader can slow down, go back a page or skip ahead. A listener can't: they get each sentence once, at your speed, while they watch you.
+
+Engineers do this all the time: a design review, a project defence, a proposal to management, a safety briefing. Each one works only if the audience can follow it on one hearing.
+
 ## Prepare for the audience
 <!-- bite: 4b50594f-c673-444c-9b9e-d18f54e54be4 -->
 
-What changes when the reader becomes a listener? Engineers present all the time: a design review, a project defence, a proposal to management, a safety briefing. A talk is not a report read aloud.
+A talk is not a report read aloud, so plan it for the people listening.
 
 Before you write a slide, answer:
 

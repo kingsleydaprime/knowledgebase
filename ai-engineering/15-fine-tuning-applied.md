@@ -4,7 +4,12 @@ id: c96f5415-314c-4915-906b-e96b3ba8cdb6
 
 # Fine-Tuning (Applied)
 
-**Source:** Part II of the AI-engineer track. [[ai-engineering/06-rag-and-embeddings/index|RAG & embeddings]] covered *when* to fine-tune vs. retrieve; this note is the applied *how* — from the perspective of someone building on pre-trained models, not training from scratch. The deep mechanics (backprop, the training loop, RLHF) live in the ML-engineer track's [[machine-learning/12-building-and-fine-tuning/03-fine-tuning|fine-tuning note]]; this is the API-side, decision-and-recipe view.
+**Fine-tuning is training an existing model a little further on your own examples, so it picks up a format, a style or a narrow task.**
+
+## What fine-tuning is
+<!-- bite: 805fae39-64de-4cdd-9386-2ca732f52322 -->
+
+Should you fine-tune or retrieve? Fine-tuning changes how a model behaves; retrieval changes what it knows. [[ai-engineering/06-rag-and-embeddings/index|RAG and embeddings]] covers when to pick each; here you're building on a pre-trained model, not training one from scratch.
 
 ## First: are you sure you need it?
 <!-- bite: 324df3f4-3dfa-43ea-bd71-05957ef340f4 -->

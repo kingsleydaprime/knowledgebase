@@ -6,6 +6,11 @@ id: a83f9289-cdad-4413-b843-e89d0b002f3e
 
 **When data changes, a cache can delete its copy, take the new value (write-through), or take the write first and pass it on later (write-behind).**
 
+## What a write does to the cache
+<!-- bite: 71356600-ac9f-4b07-8b30-1abc681c21b5 -->
+
+When a price changes, what happens to the cached copy? Delete it and let the next read fetch the new one, overwrite it with the new value straight away, or let the cache take the write and pass it to the database later. Prices that must be right and page views that change every second need different answers.
+
 ## Three ways to handle a write
 <!-- bite: 9de78120-d205-4b23-ae42-a1d67b527cd9 -->
 

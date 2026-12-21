@@ -4,12 +4,17 @@ id: 93aee62d-384d-4c37-beb8-60567c0ae8bb
 
 # Lyapunov Stability 4: The Direct Method, Worked
 
-Lyapunov Stability 3 gave you Lyapunov's theorem and $\dot{V}$. What does it prove on real systems, and where does it say nothing?
+**Lyapunov's direct method proves stability by finding an energy-like function $V$ that is positive everywhere except at the equilibrium and never increases along the motion.**
 
 ## Before you start
 <!-- bite: 1809a80a-7c46-43b6-b11d-3d06a9df8050 -->
 
 You should have read [[control-theory/100-lyapunov-stability-3|100 — Lyapunov Stability 3: The Direct Method]], which covered proving stability with an energy-like function that never increases. This lesson carries straight on from it.
+
+## What the direct method is
+<!-- bite: e70f99cd-3afd-4bb3-b971-040f1d2db4ac -->
+
+Lyapunov Stability 3 gave you Lyapunov's theorem and $\dot{V}$. What does it prove on real systems, and where does it say nothing?
 
 ## Worked example 1: V-dot along a computed trajectory
 <!-- bite: a4516ccd-8ce4-411f-b95f-47993e9bbe64 -->

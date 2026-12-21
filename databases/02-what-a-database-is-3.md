@@ -4,12 +4,17 @@ id: 9750bed2-c86f-4e68-af45-77410ab78dfc
 
 # What a Database Is 3: The Kinds of Database
 
-What a Database Is 2 gave you ACID and the split between shop work and reports. With so many databases on offer, which one should you start with?
+**The kinds of database are the families databases fall into by the shape they store data in: relational tables, documents, key-value pairs, wide columns, graphs, search indexes and time series.**
 
 ## Before you start
 <!-- bite: add4c6a0-1598-4152-a1e8-aeedd5eacad3 -->
 
 You should have read [[databases/01-what-a-database-is-2|01 — What a Database Is 2: ACID, and OLTP against OLAP]], which covered the four ACID promises in plain words, and why shop work and reports want different storage. This lesson carries straight on from it.
+
+## What the kinds of database are
+<!-- bite: be5a6386-52a8-47d4-9476-07547c6eef74 -->
+
+What a Database Is 2 gave you ACID and the split between shop work and reports. With so many databases on offer, which one should you start with?
 
 ## The landscape
 <!-- bite: 17dda77f-d9f1-4d89-8abe-5220a790c675 -->

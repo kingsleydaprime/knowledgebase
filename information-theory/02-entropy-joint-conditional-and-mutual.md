@@ -4,7 +4,12 @@ id: 153001ba-a568-43a9-949e-2f01572042f6
 
 # Joint, Conditional and Mutual Information
 
-This lesson extends entropy, the measure of how uncertain something is, from one thing to two. It asks how uncertain two things are together, how uncertain one is once you know the other, and how much knowing one tells you about the other. Knowing today's weather tells you something about tomorrow's, and mutual information puts a number on how much.
+**Joint, conditional and mutual information extend entropy from one variable to two: how uncertain two things are together, how uncertain one is once you know the other, and how much knowing one tells you about the other.**
+
+## What joint, conditional and mutual information are
+<!-- bite: de39fc86-f77f-44fd-8bf2-1b58835f4d9f -->
+
+Does knowing today's weather tell you anything about tomorrow's? A little, yes. Mutual information puts a number on how much, in bits, using the same entropy you met in [[information-theory/01-what-information-is|What Information Is]].
 
 ## Joint entropy
 <!-- bite: 9b7b3e09-451a-4ee5-a472-73b2840d235c -->

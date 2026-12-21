@@ -4,7 +4,12 @@ id: 32ec3be0-58f4-4bb9-90c0-de1fe68c9caf
 
 # Code Generation
 
-Code generation is the step where a compiler turns its in-between form of your program into real instructions the CPU can run. It has to choose the right instructions, decide which values sit in the CPU's few fast storage slots (registers), and follow the rules for calling functions. This is the last step before you get a program you can run.
+**Code generation is the step where a compiler turns its in-between form of your program into real instructions the CPU can run.**
+
+## What code generation is
+<!-- bite: ed7d07c7-6571-49f8-953d-7778c1d4c6b8 -->
+
+How does your program finally become CPU instructions? It has to choose the right instructions, decide which values sit in the CPU's few fast storage slots (registers), and follow the rules for calling functions. This is the last step before you get a program you can run.
 
 ## The three problems
 <!-- bite: bca734af-08f1-44dd-a74a-537d8ef5eba6 -->

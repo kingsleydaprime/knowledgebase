@@ -4,7 +4,9 @@ id: d6814aa7-4603-4254-bf14-ff5489a7c120
 
 # Dynamic Programming
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]]. The code below was run and its output checked.
+**Dynamic programming solves a big decision problem by splitting it into stages and working backwards, reusing the best answer from each stage.**
+
+The code below was run and its output checked.
 
 ## Before you start
 <!-- bite: 36ab5dc0-4053-4cd4-bda8-caa63ceac0bd -->
@@ -19,6 +21,11 @@ After this lesson you will be able to:
 4. Say when dynamic programming is the right tool and when the state space makes it hopeless.
 
 **Study route:** sections 1–3, then **close the note** and rebuild the allocation tables yourself. Then section 4 (uncertainty) and the code.
+
+## What dynamic programming is
+<!-- bite: f36cb4c0-14e4-43c0-a7cb-fd3e05494c17 -->
+
+Why work backwards? Because the best way to finish from any point doesn't depend on how you got there. Solve the last stage first, then the one before it, and each answer is built from the ones already found.
 
 ## Think of it like this
 <!-- bite: ede9d616-a838-4231-8c56-ff79c3193165 -->

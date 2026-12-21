@@ -4,7 +4,7 @@ id: 12727cd0-5759-4ccd-8971-0e2053dba0c4
 
 # Where Control Is Going
 
-After 65 lessons of loops, proofs and designs, what should you actually reach for on a real plant — and what is fashion? Modern control is moving towards optimising on every step, learning from data and provable safety, while PID still runs most loops.
+**Modern control is moving towards optimising on every step, learning from data and provable safety, while PID still runs most loops.**
 
 ## Before you start
 <!-- bite: d51865b5-fb71-4532-a499-85ffd6d5bd58 -->
@@ -17,6 +17,11 @@ After this lesson you will be able to:
 2. describe learning-based control and control barrier functions;
 3. name the main trends: MPC, networked and multi-agent control, data-driven control;
 4. say what to take away from the whole subject.
+
+## What modern control is reaching for
+<!-- bite: 34b74e38-5bf4-4130-8a19-1f0898c4ebe0 -->
+
+After 65 lessons of loops, proofs and designs, what should you actually reach for on a real plant — and what is fashion?
 
 ## Terms used in where control is going
 <!-- bite: b71ec413-3036-4afd-b957-ec7e7391e2c1 -->

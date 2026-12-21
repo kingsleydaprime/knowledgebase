@@ -4,6 +4,13 @@ id: aadd9b68-84af-4bfb-b769-8b3096371f77
 
 # ScrollTrigger
 
+**ScrollTrigger is the GSAP plugin that links a tween or timeline to the scroll position.**
+
+## What ScrollTrigger is
+<!-- bite: 21749a10-c3d3-4605-babd-88222d3408b1 -->
+
+What if an animation should play as the user scrolls, not on page load?
+
 ScrollTrigger links any tween or timeline to scroll position — the animation plays, reverses, pins, or scrubs based on where the user has scrolled to, instead of running once on page load. It's the plugin behind almost every "animate in as you scroll" and "pin this section while content scrolls past it" effect on modern marketing sites.
 
 Free since GSAP 3.13 (previously Club GreenSock-only) — see [[frontend/frameworks/gsap/02-intro|intro]].

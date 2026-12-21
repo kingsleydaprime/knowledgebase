@@ -4,7 +4,12 @@ id: cafacf85-de58-4435-b2a0-aa964c3a9d1a
 
 # Performance and Battery
 
-Performance is how fast an app opens and how smoothly it scrolls, and battery use is how much of the phone's charge it drains. People notice all three and quietly uninstall apps that are slow or drain the battery. This lesson shows how to measure each one and keep it in good shape.
+**Performance is how fast an app opens and how smoothly it scrolls, and battery use is how much of the phone's charge it drains.**
+
+## What performance and battery use are
+<!-- bite: 39c2b91d-20ff-4056-80ff-fae515d516dc -->
+
+Why do people uninstall apps? People notice all three and quietly uninstall apps that are slow or drain the battery.
 
 ## Think of it like this
 <!-- bite: 7090a29d-6299-4e15-ab27-71abc49c6fab -->

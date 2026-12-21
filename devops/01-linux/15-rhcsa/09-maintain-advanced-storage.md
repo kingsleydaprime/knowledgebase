@@ -4,11 +4,12 @@ id: b6c1bdc3-67e2-48af-accb-5b1c05fd9d67
 
 # Maintain Advanced Storage
 
-> RHCSA V10
+**Advanced storage on RHEL means LVM, the Logical Volume Manager, which pools disks so volumes can grow and shrink.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. Builds directly on [[08-maintain-basic-storage|maintain-basic-storage]] — LVM sits on top of raw partitions, and RHEL's default install layout is already LVM (see [[02-installing-rhel|installing-rhel]]), so this is the normal state of things, not an advanced edge case.
+## What LVM is
+<!-- bite: 43f81db6-cd7e-4a9c-9434-5fe1b2917a61 -->
 
----
+What if a partition runs out of space? With LVM you grow the volume instead. LVM sits on top of raw partitions ([[08-maintain-basic-storage|basic storage]]), and RHEL's default install layout is already LVM (see [[02-installing-rhel|installing RHEL]]), so this is the normal state of things, not an advanced edge case. It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]].
 
 ## Why LVM exists
 <!-- bite: 5289e57a-255a-4caf-99e6-bfa6a940dabc -->

@@ -6,7 +6,10 @@ id: b1db3e87-7a45-4d4d-b1e0-d14d11dcf442
 
 **Observability is being able to tell what a live system is doing, and why, from the data it gives off: metrics, logs and traces.**
 
-This lesson is the concepts view. The [[languages/01-java/03-tooling/05-logging-and-observability|Java logging & observability lesson]] covers the application side (SLF4J/Logback, Micrometer → Prometheus metrics, the four pipeline signals) from a real project.
+## What observability is
+<!-- bite: 2f544758-d41e-4401-a242-858b31d8e860 -->
+
+How do you know what your app is doing right now? You read what it gives off. The application side (SLF4J/Logback, Micrometer → Prometheus metrics, the four pipeline signals) is in the [[languages/01-java/03-tooling/05-logging-and-observability|Java logging & observability lesson]], from a real project.
 
 ## Before you start
 <!-- bite: ea90be15-7f7e-490a-a9ea-b504bf5e48ce -->

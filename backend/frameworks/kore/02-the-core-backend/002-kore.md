@@ -4,7 +4,12 @@ id: bd1c1b73-f686-488a-8de6-8dac602d2ff4
 
 # Kore
 
-Kore is a full web framework for C, with routing, TLS and WebSockets built in. It is designed around security: its worker processes run with as little power as possible, so a bug in one does limited damage.
+**Kore is a full web framework for C, with routing, TLS and WebSockets built in.**
+
+## What Kore is
+<!-- bite: aad219d4-5de3-4ce7-bfd5-e104a9609dd3 -->
+
+Can a web framework in C be safe? It is designed around security: its worker processes run with as little power as possible, so a bug in one does limited damage.
 
 ## A Kore application
 <!-- bite: e6a82400-8af6-477b-b349-aa65be8026de -->

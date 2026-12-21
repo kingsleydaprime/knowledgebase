@@ -4,12 +4,17 @@ id: 8c61051e-3aa6-4816-8c93-05f9c97c77c1
 
 # Optimal Control 6: The Riccati Equation, Worked
 
-Optimal Control 5 swept the Riccati equation and priced fixed gains. Can you run the sweep on a stable plant and price a gain that pushes too hard?
+**The Riccati equation, swept backwards from the final time, gives the optimal feedback gain at every step of a linear-quadratic problem.**
 
 ## Before you start
 <!-- bite: 39569e3b-370c-448b-bb67-1ea148ba4422 -->
 
 You should have read [[control-theory/73-optimal-control-5|73 — Optimal Control 5: The Discrete Riccati Equation]], which covered turning an optimal plan into feedback with the Riccati sweep, and pricing a fixed gain. This lesson carries straight on from it.
+
+## What the Riccati sweep is
+<!-- bite: a971644f-ce04-4c95-9511-ddbf7240fc79 -->
+
+Optimal Control 5 swept the Riccati equation and priced fixed gains. Can you run the sweep on a stable plant and price a gain that pushes too hard?
 
 ## Worked example 1: one Riccati step on a stable plant
 <!-- bite: 8cb3ce1f-f485-4d03-8d01-e3b03e19dc42 -->

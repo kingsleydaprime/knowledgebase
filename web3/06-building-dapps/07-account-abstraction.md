@@ -4,7 +4,12 @@ id: 661ee8ba-932a-4aae-9c42-9702f242c674
 
 # Account Abstraction
 
-Account abstraction is a way of making a blockchain account a small program, so it can follow rules you choose instead of fixed ones. A normal Ethereum account needs a seed phrase and its own coins before it can do anything. Account abstraction allows things like logging in with your phone's fingerprint or having an app pay your fees.
+**Account abstraction is a way of making a blockchain account a small program, so it can follow rules you choose instead of fixed ones.**
+
+## What account abstraction is
+<!-- bite: 10afbc41-0097-47e2-b95d-b0e198618617 -->
+
+Why is a new crypto account so hard to use? A normal Ethereum account needs a seed phrase and its own coins before it can do anything. Account abstraction allows things like logging in with your phone's fingerprint or having an app pay your fees.
 
 ## The problem it solves
 <!-- bite: f4908699-df9a-4548-a041-3f9b8b753897 -->

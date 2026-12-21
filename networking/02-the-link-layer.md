@@ -4,7 +4,12 @@ id: a0d25ad6-4394-49e3-8b6f-4cd10059624e
 
 # The Link Layer — Getting to the Next Machine
 
-The link layer is the part of networking that moves data from one machine to the very next machine it is directly connected to, over a cable or Wi-Fi. When your phone sends something to your home router, this is the layer doing it. It knows nothing about the wider internet, only the next hop.
+**The link layer is the part of networking that moves data from one machine to the very next machine it is directly connected to, over a cable or Wi-Fi.**
+
+## What the link layer is
+<!-- bite: 81d284c9-497b-4606-9302-7b33a9238e66 -->
+
+How does data get from your phone to your router? When your phone sends something to your home router, this is the layer doing it. It knows nothing about the wider internet, only the next hop.
 
 ## Think of it like this
 <!-- bite: a983b03a-9eb0-4523-a87c-013df0103761 -->

@@ -4,7 +4,7 @@ id: 784a4480-659f-47ad-ae9b-8c2db45259e9
 
 # Walls in Perspective
 
-**One ray per screen column, and each column's wall is as tall as the window is high divided by how far away the wall is: a stall 1 cell ahead fills the screen, 2 cells ahead fills half of it, 4 cells ahead a quarter.** That single division is the whole of raycaster perspective. The window here is 640×480, Ada stands at her start facing east down the top walkway, and for the first time the market looks like a place instead of a diagram.
+**One ray per screen column, and each column's wall is as tall as the window is high divided by how far away the wall is: a stall 1 cell ahead fills the screen, 2 cells ahead fills half of it, 4 cells ahead a quarter.**
 
 ## Before you start
 <!-- bite: efafa915-4670-471a-9cd2-672b35771c7e -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - aim one ray per column using a direction and a camera plane;
 - turn a ray's distance into a wall strip's height, with no fisheye bulge;
 - draw ceiling, floor and shaded walls from the hit's side.
+
+## What raycaster perspective is
+<!-- bite: 39973817-2c48-4132-a734-bf1ed85096b6 -->
+
+How tall should a wall be on screen? That single division is the whole of raycaster perspective. The window here is 640×480, Ada stands at her start facing east down the top walkway, and for the first time the market looks like a place instead of a diagram.
 
 ## Terms used in this lesson
 <!-- bite: 595a815e-f419-4131-9285-49b601dc5a6e -->

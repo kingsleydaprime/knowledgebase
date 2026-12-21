@@ -4,7 +4,7 @@ id: 93402c9d-4442-4e18-b2cf-7c35f359f9f3
 
 # The Camera
 
-**The camera is a 640 × 352 window sliding over the level: Ada's world position never changes, and drawing shifts everything by the camera's x.** raylib does that shifting for us with `Camera2D` — everything drawn between `BeginMode2D` and `EndMode2D` is drawn through the camera — while *where* the camera sits is our own dead-zone maths in `camera.c`, testable with no window. The HUD is drawn after `EndMode2D`, in screen coordinates. The flag is finally reachable.
+**The camera is a 640 × 352 window sliding over the level: Ada's world position never changes, and drawing shifts everything by the camera's x.**
 
 ## Before you start
 <!-- bite: 234a7ff7-39f3-4488-bf28-4150c75f6aee -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - follow Ada with a dead zone using `camera.c`;
 - draw the world through a raylib `Camera2D` with `BeginMode2D`;
 - draw a HUD counter in screen coordinates with `DrawText`.
+
+## What the camera is
+<!-- bite: 72e2189b-7244-40e7-96c0-5e5bec05e149 -->
+
+How does a level wider than the window fit on screen? raylib does that shifting for us with `Camera2D` — everything drawn between `BeginMode2D` and `EndMode2D` is drawn through the camera — while *where* the camera sits is our own dead-zone maths in `camera.c`, testable with no window. The HUD is drawn after `EndMode2D`, in screen coordinates. The flag is finally reachable.
 
 ## Terms used in this lesson
 <!-- bite: a153c293-df72-42e3-aa19-dcee2966adf7 -->

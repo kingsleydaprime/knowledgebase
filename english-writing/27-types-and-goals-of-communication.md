@@ -18,7 +18,7 @@ After this lesson you will be able to:
 3. name the five purposes of a document;
 4. choose a channel for a message, and word it without stereotypes.
 
-## The communication process
+## What the communication process is
 <!-- bite: 647b1137-aecc-4512-9dea-daf3878697de -->
 
 Why do messages go wrong? Every email, report and talk goes through the same process, and each part of it is a place where the message can fail.

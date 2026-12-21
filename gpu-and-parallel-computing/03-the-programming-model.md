@@ -4,7 +4,12 @@ id: c1972a4a-ecfd-4bf2-aae2-9b3d9016e0b0
 
 # The Programming Model
 
-The GPU programming model is the basic shape of a program that runs on a graphics card. You copy the data onto the card, run one small function on thousands of pieces of the data at once, then copy the results back. It is like a teacher handing the same worksheet to a whole hall of students instead of marking every question alone.
+**The GPU programming model is the basic shape of a program that runs on a graphics card.**
+
+## What the GPU programming model is
+<!-- bite: 536b9cb1-96a5-403b-bfb8-5a0fdc10909c -->
+
+What does a GPU program look like? You copy the data onto the card, run one small function on thousands of pieces of the data at once, then copy the results back. It is like a teacher handing the same worksheet to a whole hall of students instead of marking every question alone.
 
 ## The shape of a GPU program
 <!-- bite: d665fd7e-1531-4c8f-9484-473418174eb1 -->

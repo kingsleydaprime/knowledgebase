@@ -4,12 +4,17 @@ id: a2b34d8e-73d8-4d84-9ec2-d3ca79042ebe
 
 # Nonlinear Design 2: Describing Functions and Scheduling, Worked
 
-Nonlinear Design 1 predicted limit cycles with describing functions and introduced gain scheduling. What numbers do they give on a real saturation, a relay and a schedule?
+**A describing function treats a nonlinearity as a gain that depends on the size of the signal, so a limit cycle shows up where that gain meets the loop.**
 
 ## Before you start
 <!-- bite: 69290b12-4fdb-4688-8acf-5db47247d380 -->
 
 You should have read [[control-theory/109-nonlinear-design-1|109 — Nonlinear Design 1: Describing Functions and Gain Scheduling]], which covered predicting oscillations caused by hard nonlinearities, and gain scheduling. This lesson carries straight on from it.
+
+## What a describing function predicts
+<!-- bite: 36ad69a8-f493-46d3-ba85-2d68a50419ec -->
+
+Nonlinear Design 1 predicted limit cycles with describing functions and introduced gain scheduling. What numbers do they give on a real saturation, a relay and a schedule?
 
 ## Worked example 1: the saturation describing function at three amplitudes
 <!-- bite: c9f369da-a8a5-4ebd-bb79-54db96285f20 -->

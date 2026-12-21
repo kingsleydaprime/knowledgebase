@@ -4,8 +4,12 @@ id: 522e13f0-07a6-4ba1-ac24-a56b088dd44e
 
 # Guards
 
-## Guards
+**A guard is NestJS code that runs before the controller and decides whether a request may go through.**
+
+## What a guard is
 <!-- bite: a677898a-7d8c-4707-bbf5-acf186eeea01 -->
+
+Who decides whether a request gets in?
 
 Guards run first in the request pipeline. They decide whether to allow the request through. Return `true` = proceed, `false` = block with 403.
 

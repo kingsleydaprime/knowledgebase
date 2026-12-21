@@ -4,7 +4,12 @@ id: 57476fbd-f7cb-4ea9-a5dc-bbb86dbd70f4
 
 # The Ethereum Roadmap
 
-The Ethereum roadmap is the list of upgrades to Ethereum that have already shipped, are planned, or are only ideas so far. Much of what you read online either talks about unfinished features as if they exist or is years out of date. This lesson sorts the upgrades into done, planned and hoped-for.
+**The Ethereum roadmap is the list of upgrades to Ethereum that have already shipped, are planned, or are only ideas so far.**
+
+## What the Ethereum roadmap is
+<!-- bite: c9bd4f5d-e237-4075-a8b2-765800970e98 -->
+
+What has shipped, and what is still just an idea? Much of what you read online either talks about unfinished features as if they exist or is years out of date.
 
 ## Why this note exists
 <!-- bite: 97f504fa-233a-4d9f-ba45-90a4c9b4c896 -->

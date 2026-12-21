@@ -4,7 +4,12 @@ id: 46bef119-5e94-4b20-8216-5657394cc0ed
 
 # Data Fetching and Server State
 
-Data fetching is how a web app gets information from a server, and server state is that information once it is on your screen. Your bank balance or your list of chats really lives on the server, and the app only holds a copy. This lesson is about treating that copy like a copy that can go out of date.
+**Data fetching is how a web app gets information from a server, and server state is that information once it is on your screen.**
+
+## What data fetching and server state are
+<!-- bite: d8251def-a672-4c7b-9a10-84c5ac2687c6 -->
+
+Whose data is on your screen? Your bank balance or your list of chats really lives on the server, and the app only holds a copy.
 
 ## The distinction that reorganises everything
 <!-- bite: c32dbdbc-79f5-45ac-91ef-c35d2f20bf6e -->

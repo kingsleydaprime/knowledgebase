@@ -4,7 +4,12 @@ id: 9684b567-5aff-4421-802e-a5d4f2460cac
 
 # Lexical Analysis
 
-Lexical analysis is the first step of a compiler, where it reads your code one character at a time and groups the characters into words called tokens. It is like reading a sentence and first picking out the words before working out what the sentence means. Every compiler and code editor highlighting your code does this step.
+**Lexical analysis is the first step of a compiler, where it reads your code one character at a time and groups the characters into words called tokens.**
+
+## What lexical analysis is
+<!-- bite: e5a453cd-d56b-47df-999f-07a0734ada27 -->
+
+What does a compiler do first? It is like reading a sentence and first picking out the words before working out what the sentence means. Every compiler and code editor highlighting your code does this step.
 
 ## The job
 <!-- bite: f6faf3c6-9e6c-455a-8627-0de69c9055ec -->

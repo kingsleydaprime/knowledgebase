@@ -4,7 +4,7 @@ id: bf6d4ab1-4ced-41e7-aff5-765239f8094b
 
 # Matrices and Determinants
 
-A matrix is a rectangular table of numbers, arranged in rows and columns, that can act on other numbers, for example to stretch or turn a picture. A determinant is a single number worked out from a square matrix that tells you whether that action can be undone. Photo editing apps and 3D games use matrices all the time.
+**A matrix is a rectangular table of numbers, arranged in rows and columns, that can act on other numbers, for example to stretch or turn a picture.**
 
 ## Before you start
 <!-- bite: 7a33a8e1-51fc-484d-a918-d2d8e70ddc3c -->
@@ -22,6 +22,11 @@ A matrix is a rectangular table of numbers, arranged in rows and columns, that c
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 3 is the one that explains what a determinant *is*.
 
 ---
+
+## What matrices and determinants are
+<!-- bite: 82fc7e2f-bb51-4e22-b07e-6ddac3370b6b -->
+
+How do you stretch or turn a whole picture at once? A determinant is a single number worked out from a square matrix that tells you whether that action can be undone. Photo editing apps and 3D games use matrices all the time.
 
 ## 1. Why this exists
 <!-- bite: 44dceec5-f6ec-42be-8150-e860d68a7a1f -->

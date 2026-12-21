@@ -4,7 +4,12 @@ id: af5910af-9626-450f-a22a-a29fcb1becca
 
 # Time Series Analysis
 
-A time series is a set of measurements taken over time, like daily sales or the hourly temperature, and time series analysis is the study of the patterns in it. Your phone's weekly screen-time chart is a simple time series. Analysts use these patterns to understand the past and forecast what comes next.
+**A time series is a set of measurements taken over time, like daily sales or the hourly temperature, and time series analysis is the study of the patterns in it.**
+
+## What a time series is
+<!-- bite: 9c05fa71-04e3-4254-99a6-2805aa06b476 -->
+
+Where have you seen one? Your phone's weekly screen-time chart is a simple time series. Analysts use these patterns to understand the past and forecast what comes next.
 
 ## Think of it like this
 <!-- bite: b1f66094-b4d3-4ca1-b8ac-80792e7743ea -->

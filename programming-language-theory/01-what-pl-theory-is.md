@@ -4,9 +4,9 @@ id: 62592f27-f623-4bb0-a86b-e0627cc7c005
 
 # What PL Theory Is
 
-**Source:** `[reference]` — see [[programming-language-theory/index|the domain note]].
+**Programming language theory asks what a program means, and what you can prove about it.**
 
-## The question
+## What PL theory is
 <!-- bite: aec6d868-8212-4643-acaf-58e449dea216 -->
 
 **[[compilers/index|Compilers]] asks: how do I *implement* a language?**

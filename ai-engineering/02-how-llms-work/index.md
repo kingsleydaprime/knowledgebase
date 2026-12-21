@@ -4,7 +4,7 @@ id: 47ca552e-9092-4e7d-bfde-c3e09635c637
 
 # How LLMs Work
 
-A large language model (LLM) is a program that writes text by guessing the next small piece of a word, adding it and guessing again, over and over. Everything it does comes from that one trick. ChatGPT, Claude and the AI helpers inside WhatsApp and Google search are all LLMs.
+**A large language model (LLM) is a program that writes text by guessing the next small piece of a word, adding it and guessing again, over and over.**
 
 ## Before you start
 <!-- bite: f4982c7b-24e1-41bf-bf5e-4fb7f95eb63c -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Explain **mechanically** why a model hallucinates. This is week 1's closed-book question.
 
 **Study route.** Read §1–6. Run the lab, then predict what `live.ts` will print for your own prompt before you run it. The pitfalls and checks come last.
+
+## What a large language model is
+<!-- bite: bdd7a7e2-05df-49c8-884b-43c981218540 -->
+
+How does ChatGPT write an answer? Everything it does comes from that one trick. ChatGPT, Claude and the AI helpers inside WhatsApp and Google search are all LLMs.
 
 ## Think of it like this
 <!-- bite: 1ccc31bd-bf1c-4d26-b810-071103050b01 -->

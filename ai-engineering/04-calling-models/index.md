@@ -4,7 +4,7 @@ id: c1f62702-ae8b-468c-a5e6-996d83b2280c
 
 # Calling Models
 
-Calling a model means sending it a message from your own code and reading back its reply, the same way an app talks to any online service. Each request carries the whole conversation, because the model does not remember earlier messages by itself. Every AI feature in an app, from a chatbot to a summary button, starts with a call like this.
+**Calling a model means sending it a message from your own code and reading back its reply, the same way an app talks to any online service.**
 
 ## Before you start
 <!-- bite: bd9984c3-d9ba-4561-b2a0-88791c2a2d42 -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Put model calls behind a port, so tests use a fake and switching providers touches one file.
 
 **Study route.** Read §1–6, then run the lab. Before you run `live.ts`, guess how long the first token and the whole reply will take.
+
+## What calling a model is
+<!-- bite: 0ab45f7c-3478-4aee-9556-a4d2a6b434c8 -->
+
+How does your code talk to an AI model? Each request carries the whole conversation, because the model does not remember earlier messages by itself. Every AI feature in an app, from a chatbot to a summary button, starts with a call like this.
 
 ## Think of it like this
 <!-- bite: 69cd723b-c332-4709-b62d-4a0754a65713 -->

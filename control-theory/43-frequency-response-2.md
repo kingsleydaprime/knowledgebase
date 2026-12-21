@@ -4,12 +4,17 @@ id: d56f59f0-559c-4f7c-995a-131f3bdb3534
 
 # Frequency Response 2: Bode Plots, Worked
 
-Frequency Response 1 gave you decibels, corner frequencies and the straight-line sketch. Can you use them on fresh loops, with a zero, a resonance and a delay?
+**A Bode plot shows a loop's gain in decibels and its phase, both against frequency on a log scale.**
 
 ## Before you start
 <!-- bite: a51495e7-671a-4bf2-a909-daeda2bea229 -->
 
 You should have read [[control-theory/42-frequency-response-1|42 — Frequency Response 1: Bode Plots]], which covered how a system treats slow and fast wiggles, and sketching its Bode plot from the pieces. This lesson carries straight on from it.
+
+## What a Bode plot is
+<!-- bite: 6e410dc3-7ef9-47a0-a143-fb285b9ad284 -->
+
+Frequency Response 1 gave you decibels, corner frequencies and the straight-line sketch. Can you use them on fresh loops, with a zero, a resonance and a delay?
 
 ## Worked example 1: gain and phase at chosen frequencies
 <!-- bite: 0cabc79a-d77b-4d86-8152-06db78f4c649 -->

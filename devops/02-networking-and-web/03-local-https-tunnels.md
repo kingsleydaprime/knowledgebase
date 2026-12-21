@@ -4,12 +4,12 @@ id: 53316613-6156-44ad-8a66-dbd9b9162172
 
 # Local HTTPS Tunnels
 
-Exposing a service running on `localhost` at a public HTTPS URL, so external systems can
-reach your development machine. Part of the [[devops/index|DevOps curriculum]].
+**A local HTTPS tunnel exposes a service running on `localhost` at a public HTTPS URL, so outside systems can reach your development machine.**
 
-Written 2026-08-12, prompted by TikTok's Login Kit refusing `http://localhost` redirect URIs.
+## What a tunnel is for
+<!-- bite: fcd6e419-a701-45c0-b9b6-36715ef2e439 -->
 
----
+Why would a laptop need a public URL? Because some services refuse to talk to `http://localhost` — TikTok's Login Kit, for example, rejects localhost redirect URIs — and webhooks need somewhere public to send to.
 
 ## 1. Why You Need One
 <!-- bite: 222a564c-3426-422b-938e-fdbf779fa929 -->

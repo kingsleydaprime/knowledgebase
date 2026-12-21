@@ -4,8 +4,12 @@ id: 6bdec737-c5be-4d29-8911-f433ada3b6a9
 
 # Controllers
 
-## Controllers
+**A controller is the NestJS class that receives HTTP requests, calls services and returns data.**
+
+## What a controller is
 <!-- bite: aca0a6d9-a72b-48e5-bdaa-9e16f55849a1 -->
+
+Who answers `GET /events`?
 
 Controllers handle HTTP requests. They call services and return data. Zero business logic — no database calls, no calculations.
 

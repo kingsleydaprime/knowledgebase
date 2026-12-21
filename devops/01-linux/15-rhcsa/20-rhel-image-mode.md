@@ -4,11 +4,12 @@ id: 0df0c8d3-8b61-4c67-a3b2-0de6e51a6689
 
 # RHEL Image Mode (bootc)
 
-> RHCSA V10 — added after reviewing the official RH134 course book (Red Hat System Administration II, RHEL 10.0). This is RHEL 10's newest, most different-paradigm feature — zero prior coverage in this vault, and conceptually unlike everything else in this folder, which all assumes the traditional package-based install model.
+**RHEL image mode is installing, running and updating the whole operating system as a container image, with bootc.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. Everything else in this folder — `dnf`, RPM, Kickstart in [[02-installing-rhel|installing-rhel]] — is the **package mode** most of RHEL's history has worked. Image mode is a genuinely different way to install, run, and update RHEL itself, built on the same container tooling ([[13-running-containers|running-containers]]) already covers for applications.
+## What image mode is
+<!-- bite: e9f3fd74-b3f5-4b4c-909d-47e167fc8983 -->
 
----
+What if the OS updated like a container? `dnf`, RPM and Kickstart in [[02-installing-rhel|installing RHEL]] are the **package mode** most of RHEL's history has worked. Image mode is RHEL 10's newest feature and a genuinely different way to install, run and update RHEL itself, built on the same container tooling [[13-running-containers|running containers]] covers for applications. It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]].
 
 ## The core idea: treat the whole OS like a container image
 <!-- bite: 48abfb87-76c5-44a7-8146-71a118be15bf -->

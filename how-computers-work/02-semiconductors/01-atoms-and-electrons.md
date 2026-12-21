@@ -4,7 +4,7 @@ id: dbd0cb79-3ea4-4eda-a681-e5aa7713bb48
 
 # Module 6: Atoms and Electrons (Why Some Matter Conducts)
 
-An atom is the tiny building block of all matter, and its electrons are what decide whether a material lets electricity through. That is why the copper inside a cable conducts and the plastic around it does not. Silicon, the material chips are made from, sits somewhere in between.
+**An atom is the tiny building block of all matter, and its electrons are what decide whether a material lets electricity through.**
 
 ## Before you start
 <!-- bite: 514c1460-8fba-43d4-8f9e-4d99ff54915f -->
@@ -23,6 +23,11 @@ An atom is the tiny building block of all matter, and its electrons are what dec
 **Study route:** sections 1–5 build the model. Section 6 is the one that sets up the entire rest of Part III.
 
 ---
+
+## What makes a material conduct
+<!-- bite: f1852219-1a12-4764-ae35-80d9f87adcd1 -->
+
+Why does copper conduct and plastic not? Electrons. They are why the copper inside a cable conducts and the plastic around it does not. Silicon, the material chips are made from, sits somewhere in between.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: bbeb521a-798d-4fac-8605-ad28025f6d74 -->

@@ -4,7 +4,14 @@ id: 2ad9c282-bf4a-4890-b347-8e91fbd905a7
 
 # Permissions and Privacy
 
-Permissions are the user's approval that an app needs before it can use things like the camera, contacts or location. You have seen the pop-up that asks "Allow this app to use your location?". The user can say no, so this lesson shows how to ask well and how to keep the app working when they refuse.
+**Permissions are the user's approval that an app needs before it can use things like the camera, contacts or location.**
+
+## What a permission is
+<!-- bite: 028e00c6-aa18-40fa-a9de-7a706b45ecb7 -->
+
+Can an app just use your camera? You have seen the pop-up that asks "Allow this app to use your location?".
+
+The user can say no, so the app has to keep working when they do.
 
 ## Think of it like this
 <!-- bite: c505716a-9d5d-45e6-be9a-22db14d88781 -->

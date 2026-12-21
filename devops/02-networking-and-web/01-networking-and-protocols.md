@@ -4,7 +4,12 @@ id: 374097fc-c08b-4fbc-bacd-d8985eaedf27
 
 # Networking & Protocols
 
-Networking is how computers send data to each other, and a protocol is an agreed set of rules for doing it. Every time your phone loads a web page, it uses several protocols together, such as DNS to find the server and HTTP to ask for the page. This lesson covers the ones you need when something on a server stops responding.
+**Networking is how computers send data to each other, and a protocol is an agreed set of rules for doing it.**
+
+## What networking and protocols are
+<!-- bite: 7ec36c57-d364-4299-9e11-a75053af0a81 -->
+
+What happens when your phone loads a page? Every time your phone loads a web page, it uses several protocols together, such as DNS to find the server and HTTP to ask for the page.
 
 ## The OSI model — a debugging map
 <!-- bite: 50282535-68cb-4bc5-9c4b-a0ae3e98fd3d -->

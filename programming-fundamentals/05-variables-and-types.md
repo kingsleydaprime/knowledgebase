@@ -4,7 +4,12 @@ id: 2d30340a-f84d-4f71-9cad-aa333fb3ba15
 
 # Variables and Types
 
-A **variable** is a name for a piece of storage holding a value you can look at and change.
+**A variable is a name for a piece of storage holding a value you can look at and change.**
+
+## What a variable is
+<!-- bite: 7507bd9a-a443-4260-9523-a4310092ba67 -->
+
+What does that look like?
 
 The usual metaphor is a labelled box: write a label, put something in, look inside later, swap the contents. It's a good starting model and it breaks in one specific way that matters — covered below.
 
@@ -13,6 +18,9 @@ score = 0          # create it, put 0 in
 score = 10         # replace the contents
 print(score)       # look inside → 10
 ```
+
+## Why variables matter
+<!-- bite: 8c2c2d02-8953-465a-9a65-56363c49ff7b -->
 
 **Why bother?** Three reasons, and the third is the real one:
 

@@ -4,7 +4,7 @@ id: dbd11cbc-c688-4a0f-a5d5-3901fa6badaa
 
 # Jumping That Feels Good
 
-**A jump that only works when her feet are exactly on a roof feels unfair, so the game forgives: a few steps after leaving a ledge still count (coyote time), a press a few steps before landing still counts (jump buffering), and letting go early cuts the jump short.** Three small timers in `player.py`, counted in steps because everything else in this game is counted in steps. Nothing else about jumping changes.
+**A jump that only works when her feet are exactly on a roof feels unfair, so the game forgives: a few steps after leaving a ledge still count (coyote time), a press a few steps before landing still counts (jump buffering), and letting go early cuts the jump short.**
 
 ## Before you start
 <!-- bite: bcd4411a-bbdf-4969-b702-a809ff8ca2ef -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - add coyote time and a jump buffer with two step counters;
 - cut the jump short when jump is released while rising;
 - remember which way Ada faces, for drawing in the next lessons.
+
+## What a forgiving jump is
+<!-- bite: 06e3fe5a-3274-4d04-b325-66f9c9ca3650 -->
+
+Why does a strict jump feel unfair? Three small timers in `player.py`, counted in steps because everything else in this game is counted in steps. Nothing else about jumping changes.
 
 ## Terms used in this lesson
 <!-- bite: 5b259c72-e75c-4164-ae01-d4ff32694ec3 -->

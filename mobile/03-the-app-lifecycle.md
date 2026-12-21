@@ -4,7 +4,12 @@ id: eadf490f-f184-4df2-bf55-ee7db14e8346
 
 # The App Lifecycle
 
-The app lifecycle is the set of states an app moves through: on screen, in the background, and closed. You see it when you switch from WhatsApp to your camera and back, or when an app you left open starts again from the beginning. The phone moves your app between these states without asking, and this lesson shows how to make sure nothing is lost when it does.
+**The app lifecycle is the set of states an app moves through: on screen, in the background, and closed.**
+
+## What the app lifecycle is
+<!-- bite: 11ba5aef-8c12-408c-ad79-d61322a34710 -->
+
+Why does an app sometimes start again from the beginning? You see it when you switch from WhatsApp to your camera and back, or when an app you left open starts again from the beginning.
 
 ## Think of it like this
 <!-- bite: 6e9e5d14-31d0-4588-8348-e3aab38b41af -->

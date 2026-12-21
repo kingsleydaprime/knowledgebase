@@ -4,7 +4,7 @@ id: 74218c33-1493-4f90-9d5d-55a54041522e
 
 # Goats 2: Chasing and Stomping
 
-**The goat gets a second state: when Ada is within 160 px on its level it chases, and it only gives up past 240 px — the gap between 160 and 240 is hysteresis, and it stops the goat flickering between states.** And when Ada and a goat touch, one question decides who wins: where were her feet *last* step? Landing on top from above stomps; anything else costs a life.
+**The goat gets a second state: when Ada is within 160 px on its level it chases, and it only gives up past 240 px — the gap between 160 and 240 is hysteresis, and it stops the goat flickering between states.**
 
 ## Before you start
 <!-- bite: 51d00839-7387-46e1-8823-9d6453dc8fda -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - add a chase state with two thresholds to the goat;
 - decide stomp or hurt from Ada's feet in the previous step;
 - give Ada three lives and send her back to the start when hurt.
+
+## What chasing and stomping are
+<!-- bite: fc3e5fab-092f-4e53-8b35-f7137ad8fad5 -->
+
+When does the goat chase Ada, and who wins when they touch? And when Ada and a goat touch, one question decides who wins: where were her feet *last* step? Landing on top from above stomps; anything else costs a life.
 
 ## Terms used in this lesson
 <!-- bite: 515d200d-560c-4bc2-9dfe-4c9f68bdace4 -->

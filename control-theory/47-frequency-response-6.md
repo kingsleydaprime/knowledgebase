@@ -4,12 +4,17 @@ id: b78bf9f7-625e-47e1-84b7-92ebb9901ed9
 
 # Frequency Response 6: Reading Bode Plots and Gain Adjustment, Worked
 
-Frequency Response 5 read Bode plots backwards and set the margin with the gain. Can you do both on fresh plots, from slope to transfer function to gain?
+**Reading a Bode plot backwards means working from its slopes and corners to the transfer function; gain adjustment is setting the gain to give a chosen margin.**
 
 ## Before you start
 <!-- bite: e58ec514-c493-4c0c-b638-66d6ba2553b1 -->
 
 You should have read [[control-theory/46-frequency-response-5|46 — Frequency Response 5: Reading Bode Plots and Design by Gain Adjustment]], which covered reading a Bode plot backwards, setting margins by choosing the gain, and closed-loop bandwidth. This lesson carries straight on from it.
+
+## What reading a Bode plot backwards is
+<!-- bite: 3536c818-b8b7-409c-a6fb-06a34ed14ad6 -->
+
+Frequency Response 5 read Bode plots backwards and set the margin with the gain. Can you do both on fresh plots, from slope to transfer function to gain?
 
 ## Worked example 1: reading a type 2 system
 <!-- bite: 02b32a25-5753-4247-abef-0164773e5806 -->

@@ -4,12 +4,17 @@ id: 8c9e3044-0211-4846-adab-8244e0f0db86
 
 # Modelling the Data 2: Mappings, Text and Keyword, Worked
 
-Modelling the Data 1 gave you mappings, text and keyword. What happens to real documents under each choice?
+**A mapping decides how Elasticsearch stores each field: a `text` field is broken into words for searching, a `keyword` field is kept whole for exact matches.**
 
 ## Before you start
 <!-- bite: dfec552f-e262-47e2-813c-8b5bd061a8b5 -->
 
 You should have read [[databases/engines/elasticsearch/02-modelling-the-data-1|02 — Modelling the Data 1: Mappings, Text and Keyword]], which covered declaring a mapping, text against keyword, a second document shape, and why the index is a copy. This lesson carries straight on from it.
+
+## What text and keyword do
+<!-- bite: ddb7a013-b273-41e8-8f35-8e746ba87417 -->
+
+Modelling the Data 1 gave you mappings, text and keyword. What happens to real documents under each choice?
 
 ## Worked example 1: six fields declared before any document
 <!-- bite: fa8299c2-c1e9-478b-aa7f-4aa5f2c8cfd4 -->

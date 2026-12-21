@@ -4,7 +4,7 @@ id: 1ccdcb62-2b2a-4b0b-b5f9-98120714807a
 
 # Stochastic Processes
 
-A stochastic process is something that changes over time by chance, and a Markov chain is one where the next step depends only on where you are now, not on how you got there. A board game like Snakes and Ladders works this way, and so does the next-word suggestion on a phone keyboard in its simplest form.
+**A stochastic process is something that changes over time by chance, and a Markov chain is one where the next step depends only on where you are now, not on how you got there.**
 
 ## Before you start
 <!-- bite: 47212e5a-b7e4-4d25-bb7f-41f1c7d13366 -->
@@ -23,6 +23,11 @@ A stochastic process is something that changes over time by chance, and a Markov
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 5 is the result that governs every capacity decision you will ever make.
 
 ---
+
+## What a stochastic process is
+<!-- bite: a15da918-6de5-4a4a-9447-5332c49eb345 -->
+
+What happens next, if it's up to chance? A board game like Snakes and Ladders works this way, and so does the next-word suggestion on a phone keyboard in its simplest form.
 
 ## 1. Why this exists
 <!-- bite: 3a4e0daa-a3af-497f-90ed-d6bf76655891 -->

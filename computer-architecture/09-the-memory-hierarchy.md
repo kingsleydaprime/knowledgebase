@@ -4,7 +4,12 @@ id: eb931c49-4085-4439-94c2-4a8254536189
 
 # The Memory Hierarchy
 
-The memory hierarchy is the set of storage layers in a computer, from tiny and very fast to huge and slow. Processors became much faster than main memory over the years, so they spend a lot of time waiting for data. This is a big reason an app can feel slow even on a powerful phone.
+**The memory hierarchy is the set of storage layers in a computer, from tiny and very fast to huge and slow.**
+
+## What the memory hierarchy is
+<!-- bite: 547a49c3-cb14-477a-be6b-c67b9dc4cb6e -->
+
+Why doesn't a computer use one big, fast memory? Processors became much faster than main memory over the years, so they spend a lot of time waiting for data. This is a big reason an app can feel slow even on a powerful phone.
 
 ## The wall
 <!-- bite: a004dfca-3c03-407a-badc-5fd77c19d5af -->

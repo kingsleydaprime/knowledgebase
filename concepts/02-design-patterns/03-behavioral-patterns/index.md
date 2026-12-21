@@ -4,7 +4,7 @@ id: 8b464306-7b5e-4eee-ab83-30bb60b280b0
 
 # Behavioral Patterns
 
-Behavioural patterns are common, tested ways of organising how objects talk to each other and share work. When a delivery app tells you each time your order moves to a new stage, patterns like these are behind it. This lesson covers observer, strategy, command, state and iterator.
+**Behavioural patterns are common, tested ways of organising how objects talk to each other and share work.**
 
 ## Before you start
 <!-- bite: e6f0915e-7066-4519-9caf-f65f5dbc6e66 -->
@@ -21,6 +21,11 @@ After this lesson you will be able to:
 3. Add a reaction to an event without editing the code that raises it.
 
 **Study route.** §1–6 are the patterns; §5 (State) and the worked example are the heaviest. Make the prediction before running the example.
+
+## What behavioural patterns are
+<!-- bite: 97def510-cd4f-46e4-a4af-d2cb76e78f81 -->
+
+How does one object tell others that something happened? When a delivery app tells you each time your order moves to a new stage, patterns like these are behind it.
 
 ## Think of it like this
 <!-- bite: aca5f294-1dfc-4fe3-9496-f57a08b06c9f -->

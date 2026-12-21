@@ -4,7 +4,12 @@ id: f7c55996-a32a-489d-a256-97eb96526b51
 
 # The Data Centre Network
 
-[[networking/index|The networking course]] teaches the internet: a wide-area network of untrusted, unequal, variable-latency links where you must assume loss and congestion. **A data centre network inverts nearly every one of those assumptions**, and the result is a genuinely different design.
+**A data centre network is the wiring and switches that connect thousands of servers inside one building.**
+
+## What a data centre network is
+<!-- bite: 07157eb8-fec8-4b0f-a70c-16a8217d4839 -->
+
+How is it different from the internet? The internet is a wide-area network of untrusted, unequal, variable-latency links where you must assume loss and congestion ([[networking/index|networking]] covers it). **A data centre network inverts nearly every one of those assumptions**, and the result is a genuinely different design.
 
 | | **The internet** | **Inside a data centre** |
 |---|---|---|

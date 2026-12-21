@@ -4,7 +4,12 @@ id: cc6483cb-8828-443a-9051-ac17127536ec
 
 # Boot and Init
 
-Booting is everything a computer does between the moment you press the power button and the moment you can log in. The computer starts a small program, which loads a bigger one, which loads the operating system, which then starts all your background services. This lesson follows that chain step by step and shows how to fix it when it breaks.
+**Booting is everything a computer does between the moment you press the power button and the moment you can log in.**
+
+## What booting is
+<!-- bite: caae056a-f78d-42e2-a5e2-b71ba1d56764 -->
+
+What happens after you press the power button? The computer starts a small program, which loads a bigger one, which loads the operating system, which then starts all your background services.
 
 ## The chain
 <!-- bite: ee20d6bb-b3e5-4ded-b08d-452d90b5cda3 -->

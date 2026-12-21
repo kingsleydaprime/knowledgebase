@@ -4,16 +4,12 @@ id: 8d263aec-67a7-4c78-8e8b-c6e94917be18
 
 # sed and awk
 
-The two stream processors. `grep` finds lines; `sed` and `awk` *transform* them.
+**sed and awk are Linux's two stream processors: `grep` finds lines; `sed` and `awk` *transform* them.**
 
-Written 2026-08-11 — `sed` appeared in [[devops/01-linux/linux-reference|linux-reference]]
-as lookup material but was never taught in the numbered sequence, and heavy `sed` use
-during a documentation migration made the gap obvious.
+## What sed and awk are
+<!-- bite: 8dbbd6e7-cb49-47f8-b4c4-45b9f93c5fcf -->
 
-Assumes [[devops/01-linux/15-rhcsa/14-text-processing-and-searching|text processing]]
-(grep, find, regex) and [[devops/01-linux/12-bash-scripting|bash scripting]].
-
----
+How do you change the same thing in a thousand lines at once? With `sed` or `awk`. It assumes [[devops/01-linux/15-rhcsa/14-text-processing-and-searching|text processing]] (grep, find, regex) and [[devops/01-linux/12-bash-scripting|bash scripting]].
 
 ## Which tool for which job
 <!-- bite: 3db492ca-df88-42e5-8e7e-ee987f14e5da -->

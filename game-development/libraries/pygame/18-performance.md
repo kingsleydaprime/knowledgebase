@@ -4,7 +4,7 @@ id: 685443a3-c715-4937-bde7-c9465f7fc176
 
 # Performance
 
-**Measure the worst frame, not the average — one 31.5 ms frame in a row of 10 ms frames is a visible stutter the average hides — and draw only the tile columns the camera can see.** This game is tiny and will likely never stutter, but these are the two habits that find out why a bigger game does: a ring buffer of frame times on an F3 overlay, and culling everything off screen.
+**Measure the worst frame, not the average — one 31.5 ms frame in a row of 10 ms frames is a visible stutter the average hides — and draw only the tile columns the camera can see.**
 
 ## Before you start
 <!-- bite: 7c4708d9-c0bb-4fd1-a439-099bc39c4a23 -->
@@ -17,6 +17,11 @@ After this lesson you will be able to:
 - show the worst frame and the count over budget on an F3 overlay;
 - draw only the visible tile columns;
 - profile a run with Python's `cProfile` and name its slowest function.
+
+## What the worst frame tells you
+<!-- bite: b708ab1e-07cf-41ee-993f-6411fcf131a1 -->
+
+Why measure the worst frame, not the average? This game is tiny and will likely never stutter, but these are the two habits that find out why a bigger game does: a ring buffer of frame times on an F3 overlay, and culling everything off screen.
 
 ## Terms used in this lesson
 <!-- bite: c6b4c158-de54-4a40-8c58-98e43938371a -->

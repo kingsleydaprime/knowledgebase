@@ -4,7 +4,7 @@ id: 2e2478d7-28fd-47bb-9f56-34494220730a
 
 # Module 10: PN Junctions and Diodes (The First Asymmetric Device)
 
-A PN junction is the place where two differently doped kinds of silicon meet, and it lets current flow one way but not the other. A diode is a part built from one. The tiny lights in your TV remote and phone screen, called LEDs, are diodes too.
+**A PN junction is the place where two differently doped kinds of silicon meet, and it lets current flow one way but not the other.**
 
 ## Before you start
 <!-- bite: 4d6feaaf-2f43-470a-9456-4ead1725f7ca -->
@@ -23,6 +23,11 @@ A PN junction is the place where two differently doped kinds of silicon meet, an
 **Study route:** sections 3–4 are the mechanism and the heart of Part III. Section 8 explains why this device, despite being remarkable, is not yet enough.
 
 ---
+
+## What a PN junction is
+<!-- bite: cf461525-5dfe-44e5-a232-15752f99b13a -->
+
+How do you make current flow one way only? A diode is a part built from one. The tiny lights in your TV remote and phone screen, called LEDs, are diodes too.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 08510587-34bf-4c07-8669-55d074d03c87 -->

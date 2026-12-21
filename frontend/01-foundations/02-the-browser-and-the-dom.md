@@ -4,7 +4,12 @@ id: e5ed515b-2caf-4c2d-b82f-8c2080cffe36
 
 # The Browser and the DOM
 
-The DOM is the browser's own model of a web page, a tree of every heading, button and image on it that code can read and change. The browser builds it from the page's HTML, then turns it into the picture on your screen. Knowing those steps explains most advice about making websites fast.
+**The DOM is the browser's own model of a web page, a tree of every heading, button and image on it that code can read and change.**
+
+## What the DOM is
+<!-- bite: 6db44275-9633-415f-8b36-ae9b5b8ed96b -->
+
+How does a browser turn HTML into what you see? The browser builds it from the page's HTML, then turns it into the picture on your screen. Knowing those steps explains most advice about making websites fast.
 
 ## From URL to pixels
 <!-- bite: eb1f7203-777c-427b-858c-d7b4c9d48c2c -->

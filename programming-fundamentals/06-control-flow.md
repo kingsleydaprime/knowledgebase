@@ -4,6 +4,13 @@ id: 56cd3181-fd4e-46df-9322-ebf5c923d77a
 
 # Control Flow
 
+**Control flow is how a program branches on what's true and repeats without you writing the steps out.**
+
+## What control flow is
+<!-- bite: 70b547e3-124d-445b-9603-2c85efffadb9 -->
+
+What happens without it?
+
 Without control flow, a program runs top to bottom, once, doing the same thing regardless of input. Useless for almost everything. **Control flow is how a program branches on what's true and repeats without you writing the steps out.**
 
 Two ideas. That's the whole chapter, and between them they cover everything.

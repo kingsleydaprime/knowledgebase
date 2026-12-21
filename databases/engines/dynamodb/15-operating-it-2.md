@@ -4,12 +4,17 @@ id: 7e676754-2745-4ac4-a1ae-8f3c6dfe84fe
 
 # Operating It 2: Throttles, Alarms and Cost, Worked
 
-Operating It 1 gave you throttles, alarms and cost levers. What do they look like in numbers?
+**Throttles, alarms and cost in DynamoDB can each be read as numbers: request rates against capacity, alarm thresholds, and a monthly bill.**
 
 ## Before you start
 <!-- bite: 4f530914-ed98-42f5-9397-16fa292cc818 -->
 
 You should have read [[databases/engines/dynamodb/14-operating-it-1|14 — Operating It 1: Throttles, Alarms and Cost]], which covered throttle signals, headroom and alarms, cost levers, and what DynamoDB Local cannot show. This lesson carries straight on from it.
+
+## What the operating numbers are
+<!-- bite: 8809b004-7eb6-401c-83b0-c85d77682d99 -->
+
+Operating It 1 gave you throttles, alarms and cost levers. What do they look like in numbers?
 
 ## Worked example 1: one throttled minute, modelled
 <!-- bite: d81ac1ac-e7e5-41ad-9d10-bffda10d0d7e -->

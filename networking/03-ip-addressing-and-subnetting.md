@@ -4,7 +4,12 @@ id: c26f9673-6047-48fb-a668-9b99ea5ad8ee
 
 # IP Addressing & Subnetting
 
-An IP address is the number that tells the internet where a device is, a bit like a postal address for your phone or laptop. Subnetting is splitting a range of those addresses into smaller groups. It is how your home Wi-Fi, a school or a company keeps its own devices together.
+**An IP address is the number that tells the internet where a device is, a bit like a postal address for your phone or laptop.**
+
+## What an IP address is
+<!-- bite: 4e6251ad-977b-457c-9649-33825a570079 -->
+
+How does the internet find your phone? Subnetting is splitting a range of those addresses into smaller groups. It is how your home Wi-Fi, a school or a company keeps its own devices together.
 
 ## Think of it like this
 <!-- bite: 41f1fe16-a143-45bc-a702-d25accd79f80 -->

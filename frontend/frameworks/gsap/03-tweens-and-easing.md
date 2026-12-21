@@ -4,7 +4,12 @@ id: 12c22bdb-a0a5-474b-a18f-3ad55cc57e7f
 
 # Tweens, Stagger, and Easing
 
-A **tween** is a single animation instance — the object returned by `gsap.to()`/`.from()`/`.fromTo()`. This module covers the vars you'll reach for on almost every tween.
+**A tween is a single GSAP animation: the object returned by `gsap.to()`, `.from()` or `.fromTo()`.**
+
+## What a tween is
+<!-- bite: 5321cbd0-88cd-4504-9f79-83243d60f6bb -->
+
+What do you set on almost every tween? How long it runs, how it eases in and out and, for a group of elements, how much each one is staggered after the last.
 
 ## Common tween vars
 <!-- bite: d56cdf1f-e43b-4497-8008-b0f410ec56d2 -->

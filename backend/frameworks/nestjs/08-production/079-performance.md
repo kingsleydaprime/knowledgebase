@@ -4,6 +4,13 @@ id: fa56bb99-b4bf-4ba4-9c60-a6111b047b5c
 
 # Performance
 
+**Performance work in a NestJS app is making the busiest paths fast, starting with caching hot data in Redis.**
+
+## What performance work is
+<!-- bite: c6d3d4c0-3fed-4774-a3fd-fbf9ea092072 -->
+
+Where does a slow API spend its time? Usually waiting on the database. Caching hot data in Redis is the first fix to reach for.
+
 ## Performance
 <!-- bite: 609a2c7a-3449-4615-98da-c74803c48ff3 -->
 

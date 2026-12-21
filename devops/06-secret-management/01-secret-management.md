@@ -4,7 +4,12 @@ id: 76f9a944-abc0-4c53-beb5-aed3125ffb7d
 
 # Secret Management
 
-A secret is any password, key or token an app needs to work, such as the password to its database. Secret management is keeping those secrets safe: out of the code, out of chat messages, and in one locked place the app can read from. A password pushed to a code repository once stays in its history forever, even after you delete it.
+**A secret is any password, key or token an app needs to work, such as the password to its database.**
+
+## What secret management is
+<!-- bite: 10314167-74d9-4f58-ae35-912f7f4a3d2a -->
+
+Where should your database password live? Secret management is keeping those secrets safe: out of the code, out of chat messages, and in one locked place the app can read from. A password pushed to a code repository once stays in its history forever, even after you delete it.
 
 ## The problem
 <!-- bite: 4457fc59-a85e-4c6b-8521-81351659111d -->

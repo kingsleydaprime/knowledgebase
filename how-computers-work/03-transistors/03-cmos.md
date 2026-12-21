@@ -4,7 +4,7 @@ id: 970da88d-f596-4975-8f79-26df74dde236
 
 # Module 13: CMOS (Why Your Laptop Doesn't Melt)
 
-CMOS is a way of building circuits from two kinds of transistor that work in opposite ways, so that almost no current is wasted while a circuit sits still. It is the reason your laptop does not melt and your phone battery lasts a day. Nearly every chip made today uses it.
+**CMOS is a way of building circuits from two kinds of transistor that work in opposite ways, so that almost no current is wasted while a circuit sits still.**
 
 ## Before you start
 <!-- bite: 960499ac-a8cd-4daa-8ea6-e71a9c614396 -->
@@ -24,6 +24,11 @@ CMOS is a way of building circuits from two kinds of transistor that work in opp
 **Study route:** section 3 is the circuit, section 5 is the derivation module 2 owed you, section 6 is where every earlier thread ties off.
 
 ---
+
+## What CMOS is
+<!-- bite: 0e5ee43b-9ba5-49ea-b8ed-ef95187e5246 -->
+
+How can a circuit waste almost no power while it sits still? It is the reason your laptop does not melt and your phone battery lasts a day. Nearly every chip made today uses it.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 75847bbb-a33f-4f8d-baff-428dfb834a6a -->

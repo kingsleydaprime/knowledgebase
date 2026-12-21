@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - run a two-state patrol/chase machine with hysteresis (notice at 1.6 units, give up at 2.4);
 - tell a stomp from a hurt by velocity and heights, and collect pickups with trigger colliders and events.
 
-## The goat, sensor by sensor
+## What the goat senses
 <!-- bite: ab4c7db1-1d52-441f-9fb8-01e04381a722 -->
+
+How does a goat know where Ada is, and where the edge of the roof is?
 
 ![The goat patrols between the gap at column 9 and the wall at column 15, turning round at each](../../images/gd-goat-patrol.svg)
 

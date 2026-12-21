@@ -4,7 +4,12 @@ id: 3f163d49-0327-4972-af55-a1cdce92dc38
 
 # Oracles
 
-An oracle is a service that brings facts from the outside world, like prices or match results, onto a blockchain. A blockchain can't check the internet on its own. Whatever brings the data in has to be trusted, and this lesson looks at how oracles try to keep that trust small.
+**An oracle is a service that brings facts from the outside world, like prices or match results, onto a blockchain.**
+
+## What an oracle is
+<!-- bite: ab80bc32-fafb-49eb-8711-96c8be859770 -->
+
+How does a blockchain learn a price or a match result? A blockchain can't check the internet on its own. Whatever brings the data in has to be trusted, so a good oracle keeps that trust as small as it can.
 
 ## The oracle problem
 <!-- bite: cb9fd1c5-2756-425b-b051-eadfa5264d77 -->

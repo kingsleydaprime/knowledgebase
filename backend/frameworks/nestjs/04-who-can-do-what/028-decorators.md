@@ -4,6 +4,13 @@ id: 76d92536-91ed-4595-963e-3d81b2cbd8e3
 
 # Decorators
 
+**A decorator is a function written with `@` that attaches behaviour or information to a class, method or parameter.**
+
+## What a decorator is
+<!-- bite: 810628f6-8ce7-4dbd-b91f-35f2d3189d62 -->
+
+Where does `@CurrentUser()` come from? You write it. NestJS is built from decorators like `@Controller()` and `@Get()`, and your own let you pull common things, like the logged-in user, out of the request in one word.
+
 ## Decorators
 <!-- bite: 4cb1ad0b-da17-488e-8a23-de654040d961 -->
 

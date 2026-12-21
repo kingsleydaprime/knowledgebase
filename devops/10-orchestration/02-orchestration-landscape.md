@@ -4,7 +4,12 @@ id: 17058ff2-1ec6-41d0-818c-d3bc521d5088
 
 # The Orchestration Landscape
 
-Kubernetes ([[devops/10-orchestration/01-kubernetes|previous note]]) won the orchestration war, but it isn't the only option, and "run raw upstream k8s yourself" is rarely the right choice. This note maps the alternatives and — more usefully — the *managed* options that most teams actually use.
+**The orchestration landscape is the set of options for running containers across machines, from Kubernetes itself to simpler tools and managed services.**
+
+## What the orchestration landscape is
+<!-- bite: 43d63b29-0b7a-42dd-b0d6-88eb60c2ebc7 -->
+
+Do you have to run Kubernetes yourself? [[devops/10-orchestration/01-kubernetes|Kubernetes]] won the orchestration war, but it isn't the only option, and "run raw upstream k8s yourself" is rarely the right choice. Most teams use a *managed* option, mapped here beside the alternatives.
 
 ## Self-managed alternatives to raw Kubernetes
 <!-- bite: 7261f74a-9798-4f5d-aa38-c924052ce8cf -->

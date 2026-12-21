@@ -4,11 +4,16 @@ id: 341c25f8-d2ba-4852-ae38-7afa9e032052
 
 # Practice Exercises
 
+**These exercises turn the numerical methods into short scripts you write and run yourself.**
+
+## What these exercises need
+<!-- bite: 6211cdc3-151f-4a6a-8350-fb8a9e79bee7 -->
+
+What do you need?
+
 Each exercise is a short script, a few dozen lines long. Python with `numpy`/`matplotlib` is easiest, but pure Python works for most, and the arithmetic is the same in any language.
 
 Solutions with measured results in [[mathematics/07-applied-and-computational/01-numerical-methods/16-practice-exercises-solutions|16 — Practice Exercises: Solutions]].
-
----
 
 ## Part A — Error and conditioning (lessons 01–03)
 <!-- bite: 939e0b7f-3701-4775-93bb-bf11b39ff4e6 -->

@@ -4,12 +4,17 @@ id: 03729bbc-cb9e-46ca-9934-9ac9d08b3f91
 
 # The Kalman Filter 2: The Kalman Filter, Worked
 
-The Kalman Filter 1 ran the Kalman update and showed how to tune it. Can you run full cycles by hand and find where the gain settles?
+**The Kalman filter estimates a system's state by blending a model's prediction with a noisy measurement, each weighted by how much it is trusted.**
 
 ## Before you start
 <!-- bite: 82ede5b1-071b-4ab1-8fdf-a9bf572b1e5e -->
 
 You should have read [[control-theory/67-kalman-filter-1|67 — The Kalman Filter 1: Predict, Update and Tuning]], which covered the best estimator when sensors and model are both noisy: the update, tuning and checking it. This lesson carries straight on from it.
+
+## What the Kalman filter does
+<!-- bite: 13daa348-729d-42fb-af8f-c1b6fcebfa27 -->
+
+The Kalman Filter 1 ran the Kalman update and showed how to tune it. Can you run full cycles by hand and find where the gain settles?
 
 ## Worked example 1: one full predict and update cycle
 <!-- bite: 604caaf7-8540-47fd-be21-65457a1de55a -->

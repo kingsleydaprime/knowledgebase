@@ -4,7 +4,12 @@ id: b4d872ab-06ec-4a3c-86dc-fa8873feb5ed
 
 # Contexts, Secrets and Environments
 
-Contexts are the pieces of information GitHub Actions gives a workflow while it runs, such as which branch was pushed or who pushed it. Secrets are passwords and keys the workflow needs but must never show in its files. Environments let you keep separate settings and secrets for testing and for the live app.
+**Contexts are the pieces of information GitHub Actions gives a workflow while it runs, such as which branch was pushed or who pushed it.**
+
+## What contexts, secrets and environments are
+<!-- bite: d352d919-7ab6-4dfb-bbb7-a57a130cee84 -->
+
+How does a workflow know which branch was pushed, or the database password? Secrets are passwords and keys the workflow needs but must never show in its files. Environments let you keep separate settings and secrets for testing and for the live app.
 
 ## Contexts and Expressions
 <!-- bite: 53dfe099-ab02-4206-b6cc-3064f6733e4d -->

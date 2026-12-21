@@ -4,7 +4,12 @@ id: 833e97dc-c2f8-41aa-805f-a4963d706302
 
 # Combinatorics and Counting
 
-Combinatorics is the maths of counting how many ways something can happen, without listing every one. It tells you how many PINs a four-digit code allows, or how long it would take to guess a password, and so whether trying every option is even possible.
+**Combinatorics is the maths of counting how many ways something can happen, without listing every one.**
+
+## What combinatorics is
+<!-- bite: dee5f3f4-ab14-45b9-8b2f-fdcf61f26186 -->
+
+How do you count without listing? It tells you how many PINs a four-digit code allows, or how long it would take to guess a password, and so whether trying every option is even possible.
 
 ## Why counting is a subject
 <!-- bite: 565bb509-c45b-427e-8105-651d32d9a865 -->

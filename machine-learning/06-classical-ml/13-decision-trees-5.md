@@ -17,7 +17,7 @@ After this lesson you will be able to:
 - calculate the Gini Index (the weighted average) of an attribute;
 - choose a tree's root node by the smallest Gini Index.
 
-## Gini Impurity
+## What Gini impurity is
 <!-- bite: 359ea63b-85d9-4f26-bd3d-dbff5dfb2c51 -->
 
 Entropy is one way to pick the best split. But is there another? Yes: Gini impurity.

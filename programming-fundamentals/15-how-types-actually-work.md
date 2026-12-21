@@ -4,9 +4,14 @@ id: d60c36e7-0421-461a-b0bb-16aacc4a86e3
 
 # How Types Actually Work
 
-[[programming-fundamentals/05-variables-and-types|Note 05]] gave you the working knowledge: here are the types, here's the reference-vs-value trap, convert at the boundary. That's enough to write correct code, and if you're mid-course you can keep going.
+**Types are how a language decides what a stretch of bytes in memory means, and what you may do with it.**
 
-This note is the layer under it, and it's here at the end deliberately — it makes far more sense once you've met [[programming-fundamentals/07-collections|collections]], [[programming-fundamentals/13-objects-and-classes|objects]] and [[programming-fundamentals/14-programming-paradigms|paradigms]], because the distinctions below are exactly what separate those ideas.
+## What types are underneath
+<!-- bite: ff5c508f-31f0-4e4a-88f4-1a95f4288358 -->
+
+What's underneath the types you already use? [[programming-fundamentals/05-variables-and-types|Variables and Types]] gave you the working knowledge: the types, the reference-vs-value trap, converting at the boundary. That's enough to write correct code.
+
+This is the layer under it, and it makes far more sense once you've met [[programming-fundamentals/07-collections|collections]], [[programming-fundamentals/13-objects-and-classes|objects]] and [[programming-fundamentals/14-programming-paradigms|paradigms]], because these distinctions are exactly what separate those ideas.
 
 ## The same bits mean different things
 <!-- bite: c23bbcf6-2f76-4ab4-a5d7-6aa3c1d04375 -->

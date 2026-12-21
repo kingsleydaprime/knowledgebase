@@ -4,7 +4,7 @@ id: 4209b2a8-f68b-40c0-837a-017e159a3574
 
 # Goats That Find Their Way
 
-**A\* searches outward from the goat but always looks next at the cell with the smallest $f = g + h$ — steps taken plus a Manhattan-distance guess of steps remaining — so it walks round stalls to Ada instead of into them.** From its start at $(9, 7)$ the goat finds Ada's start in 14 steps. Then the goat has to exist in her view: a sprite projected into camera space, sized by its depth, and hidden when a stall is in front of it. The goat walks at 1.25 cells a second, slower than Ada's 2, so she can get away.
+**A\* searches outward from the goat but always looks next at the cell with the smallest $f = g + h$ — steps taken plus a Manhattan-distance guess of steps remaining — so it walks round stalls to Ada instead of into them.**
 
 ## Before you start
 <!-- bite: 9cee0cb5-c4c7-4c1b-8ba2-44c5479605a6 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - find the shortest four-way path between two cells on the market grid with A\*;
 - walk the goat along a path's cell centres, re-planning twice a second;
 - project the goat into Ada's view as a sprite, depth-tested against the walls.
+
+## What A* search is
+<!-- bite: 12436bff-c718-417d-8afa-beca97e37d51 -->
+
+How does the goat find its way round the stalls? From its start at $(9, 7)$ the goat finds Ada's start in 14 steps. Then the goat has to exist in her view: a sprite projected into camera space, sized by its depth, and hidden when a stall is in front of it. The goat walks at 1.25 cells a second, slower than Ada's 2, so she can get away.
 
 ## Terms used in this lesson
 <!-- bite: 95772b14-28f7-49cb-a876-775dba358d21 -->

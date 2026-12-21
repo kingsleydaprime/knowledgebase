@@ -4,9 +4,14 @@ id: 7b917207-77ea-4a55-b536-5cdb0b9f989a
 
 # What Astronomy Is
 
-Astronomy is unusual among sciences in one structural way: **you cannot experiment on your subject.** You cannot heat a star, collide two galaxies, or rerun the Big Bang. **Everything is inference from light that has already arrived.**
+**Astronomy is the science of everything beyond Earth's atmosphere, worked out almost entirely from the light that reaches us.**
 
-That single constraint shapes the whole discipline — its instruments, its statistics, and its characteristic humility about error bars.
+## What astronomy is
+<!-- bite: 59e6c74a-2279-4266-b94b-e6ef69a9925b -->
+
+What makes it different from other sciences? **You cannot experiment on your subject.** You cannot heat a star, collide two galaxies, or rerun the Big Bang. **Everything is inference from light that has already arrived.**
+
+That one constraint shapes the whole discipline: its instruments, its statistics, and its humility about error bars.
 
 ## The neighbouring words
 <!-- bite: d0845078-4465-42c2-bc3a-69f286b67401 -->

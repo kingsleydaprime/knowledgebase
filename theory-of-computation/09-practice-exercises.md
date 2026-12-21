@@ -4,11 +4,14 @@ id: 86a99ebb-2b9e-40d5-81e0-181e164a4681
 
 # Practice Exercises
 
-This course's own honest note names the gap precisely: the equivalences are *"described rather than derived"*. These derive them.
+**These exercises derive the equivalences between automata, grammars and machines by hand, then build them in code.**
 
-**Paper for A–C. A compiler for D.** Solutions in [[theory-of-computation/10-practice-exercises-solutions|note 10]].
+## What these exercises need
+<!-- bite: 4f2659d3-1f49-46ce-a78b-8cbdc4080bec -->
 
----
+What do you need? **Paper for Parts A–C. A compiler for Part D.** The equivalences are usually described rather than derived; these exercises derive them.
+
+Solutions are in [[theory-of-computation/10-practice-exercises-solutions|note 10]].
 
 ## Part A — Automata and regular languages (notes 02–03)
 <!-- bite: 543cbbd1-43f2-4be6-97e4-853fc55542b7 -->

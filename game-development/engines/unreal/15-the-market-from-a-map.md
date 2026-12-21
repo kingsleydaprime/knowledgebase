@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - build a market in C++: read a text file, spawn static stall Actors with mesh, collision and shared materials;
 - record spawn, goat, exit, item and floor points for the lessons that use them.
 
-## One file, two outputs
+## What the market map file builds
 <!-- bite: f3fb643a-ec10-489f-83b3-b7afabafc32e -->
+
+How does one text file become a 3D market?
 
 ![The market map as a 12 by 10 grid: 63 stalls, 5 shopping items, Ada's start, the goat and the exit](../../images/gd3-market-map.svg)
 

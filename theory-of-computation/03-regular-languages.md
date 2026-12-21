@@ -4,7 +4,12 @@ id: a19d2728-147d-473b-9e0d-21cefaf2a061
 
 # Regular Languages
 
-A regular language is any set of strings that a finite automaton, a machine with no memory beyond its current state, can recognise. They are exactly the patterns you can write as regular expressions, like the check a sign-up form uses to see if an email address looks valid, and this lesson also shows how to prove a pattern is beyond them.
+**A regular language is any set of strings that a finite automaton, a machine with no memory beyond its current state, can recognise.**
+
+## What a regular language is
+<!-- bite: fb6b1736-66f3-447e-8998-c068fafc95e4 -->
+
+Where have you met one? Every regular expression describes one, like the check a sign-up form uses to see if an email address looks valid. Not every pattern is regular, though, and you can prove when one isn't.
 
 ## Three equivalent definitions
 <!-- bite: 4c23b9b4-b4d1-4d6b-9b25-d6b63b6c8cae -->

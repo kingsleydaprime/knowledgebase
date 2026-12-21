@@ -4,7 +4,12 @@ id: 21ff8c34-5b2e-40e1-811f-0a9112ea7e32
 
 # Crow
 
-Crow is a small C++ web framework that comes as a single header file. Its routing looks like Python's Flask, which makes it easy to read and easy to drop into an existing C++ program.
+**Crow is a small C++ web framework that comes as a single header file.**
+
+## What Crow is
+<!-- bite: c41744b7-2d35-4673-98f7-441ba1031d63 -->
+
+What does a Flask-style C++ framework look like? Its routing looks like Python's Flask, which makes it easy to read and easy to drop into an existing C++ program.
 
 ## A Crow server
 <!-- bite: b257c99c-f2ff-48cc-8add-8b2c4ebdb4b4 -->

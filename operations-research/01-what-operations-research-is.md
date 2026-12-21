@@ -4,7 +4,7 @@ id: 2fb46eb7-b68f-4dc5-8b50-1d959296f048
 
 # What Operations Research Is
 
-**Source:** `[reference]` — read and assembled from textbooks (Hillier & Lieberman, Winston, Taha) and solver documentation, not from running operations research on a real organisation. See [[operations-research/index|the domain note]].
+**Operations research is using maths to find the best decision when resources such as money, time and people are limited.**
 
 ## Before you start
 <!-- bite: dabbe693-b5da-48c1-9fbe-a2f7803828b0 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 1. Say what makes a problem an operations research problem, and what doesn't.
 2. Take a decision described in words and name its decision variables, objective and constraints.
 3. Place a problem on the map (deterministic or uncertain, optimise or evaluate) and so know which later note handles it.
+
+## What operations research is
+<!-- bite: 5e4c30a4-9ad3-4b02-ba77-afc96b76bbd6 -->
+
+What does it look like? An airline choosing which plane flies which route, a hospital setting nurse rotas, a factory deciding how much of each product to make. Each one is a decision with rules and a goal, written down so a method can find the best answer.
 
 ## Think of it like this
 <!-- bite: f70cf4ac-2d10-40f6-a978-590840d230b4 -->

@@ -4,7 +4,12 @@ id: 3ad2c7e1-92a6-4381-acf2-ab683f8d77a0
 
 # civetweb
 
-civetweb is a tiny web server for C that comes as one header and one source file. It is what you reach for when a device or desktop app needs a small web page or API, and it is common in firmware.
+**civetweb is a tiny web server for C that comes as one header and one source file.**
+
+## What civetweb is
+<!-- bite: 86e8c2da-0d16-4432-bcf9-820eb512b2a1 -->
+
+When does a device need its own web server? It is what you reach for when a device or desktop app needs a small web page or API, and it is common in firmware.
 
 ## A civetweb server
 <!-- bite: 5c95ea45-8a7d-4db7-9dcc-8c107a300a78 -->

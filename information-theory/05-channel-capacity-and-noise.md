@@ -4,7 +4,12 @@ id: 49f29644-7855-462a-b095-c51c0f2a2023
 
 # Channel Capacity and Noise
 
-A channel is any path that carries a message from one place to another, like a Wi-Fi link or a phone call, and noise is whatever scrambles the message on the way. Channel capacity is the most information a channel can carry reliably per second. It explains why your Wi-Fi has the top speed it does.
+**Channel capacity is the most information a channel can carry reliably per second.**
+
+## What a channel and its capacity are
+<!-- bite: 6aa315be-aac5-48a3-a53f-03373c9b723a -->
+
+What sets your Wi-Fi's top speed? A **channel** is any path that carries a message from one place to another, like a Wi-Fi link or a phone call, and **noise** is whatever scrambles the message on the way. Capacity is the limit the noise sets, and no amount of engineering gets past it.
 
 ## The channel
 <!-- bite: f25c9f2a-d24b-4585-bcac-c26fbb6f2ec2 -->

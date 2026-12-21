@@ -4,7 +4,12 @@ id: fbfe3efa-87a3-4008-96f0-27e3f9452224
 
 # Parsing HTTP Safely
 
-Parsing HTTP means reading the raw bytes of a web request and working out what the request is asking for. It is the first code that runs on anything a stranger on the internet sends you. In C, nothing stops you from reading past the end of your data, which is why so many security holes start here.
+**Parsing HTTP means reading the raw bytes of a web request and working out what the request is asking for.**
+
+## What parsing HTTP is
+<!-- bite: d85c5f94-935c-479b-a0a5-e94925e5539d -->
+
+Why is it dangerous? It is the first code that runs on anything a stranger on the internet sends you. In C, nothing stops you from reading past the end of your data, which is why so many security holes start here.
 
 ## The threat model
 <!-- bite: 5ab92abe-f60e-4b3a-9873-83151f990433 -->

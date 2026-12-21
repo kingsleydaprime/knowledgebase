@@ -4,7 +4,12 @@ id: 9a1d7f6e-9bf9-4ade-9131-5abeda990ada
 
 # Congestion Control
 
-Congestion control is how computers sending data across the internet slow down on their own when the network gets crowded, so it does not jam. Nobody is in charge of the traffic. Each sender watches for signs of trouble and adjusts, which is part of why a video call gets blurry instead of freezing when the connection is busy.
+**Congestion control is how computers sending data across the internet slow down on their own when the network gets crowded, so it does not jam.**
+
+## What congestion control is
+<!-- bite: b8e4cfd4-0d63-4655-87cc-dcf8bbcccf29 -->
+
+Who stops the internet from jamming? Nobody is in charge of the traffic. Each sender watches for signs of trouble and adjusts, which is part of why a video call gets blurry instead of freezing when the connection is busy.
 
 ## Think of it like this
 <!-- bite: 927bbf74-c822-46ac-9052-9b2ff5bd700d -->

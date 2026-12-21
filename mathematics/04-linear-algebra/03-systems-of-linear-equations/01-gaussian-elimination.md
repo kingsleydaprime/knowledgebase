@@ -4,7 +4,7 @@ id: 27146914-a35b-4e6e-b445-7ae2efd0344d
 
 # Systems of Linear Equations
 
-A system of linear equations is a set of equations that must all be true at the same time, and Gaussian elimination is a step-by-step method for solving it. It is the method computers actually use, and this lesson also shows the small change that stops it from giving wrong answers.
+**A system of linear equations is a set of equations that must all be true at the same time, and Gaussian elimination is a step-by-step method for solving it.**
 
 ## Before you start
 <!-- bite: 5e1df7bb-1752-4910-9b5c-3cfa965f805b -->
@@ -23,6 +23,11 @@ A system of linear equations is a set of equations that must all be true at the 
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 4 is the one that matters — it is a correct algorithm returning a wrong answer.
 
 ---
+
+## What a system of linear equations is
+<!-- bite: f2411da3-d7a8-4a1f-a025-5ede2f4b484f -->
+
+What if several equations must all be true at once? It is the method computers actually use.
 
 ## 1. Why this exists
 <!-- bite: 5bd52459-eff7-422d-be34-99a073d8aad1 -->

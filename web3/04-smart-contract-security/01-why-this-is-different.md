@@ -4,7 +4,12 @@ id: fb8e08b2-31ed-4609-a415-899139d33b70
 
 # Why Security Is Different Here
 
-Smart contract security is the work of keeping programs on a blockchain safe from people trying to steal the money they hold. It is different from keeping a normal website safe, because the code can't be patched, anyone can call it, and the reward for finding a bug is the money itself. This lesson sets out the five main differences.
+**Smart contract security is the work of keeping programs on a blockchain safe from people trying to steal the money they hold.**
+
+## What smart contract security is
+<!-- bite: 3fa75a86-69fd-4139-afb1-68c52d59375d -->
+
+Why can't you just patch the bug? It is different from keeping a normal website safe, because the code can't be patched, anyone can call it, and the reward for finding a bug is the money itself.
 
 ## The five differences
 <!-- bite: 599f4539-2b68-4479-a28e-4ef6baf2a219 -->

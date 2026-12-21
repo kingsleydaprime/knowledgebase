@@ -4,7 +4,12 @@ id: eb2ab663-afa9-4fcd-85ef-fa2e58e5afdd
 
 # Access Control and Key Management
 
-Access control is deciding who is allowed to run each part of a smart contract, and key management is keeping the secret keys of those people safe. More money has been lost through stolen admin keys and unguarded functions than through clever hacks. This lesson covers the common mistakes and how to guard against them.
+**Access control is deciding who is allowed to run each part of a smart contract, and key management is keeping the secret keys of those people safe.**
+
+## What access control and key management are
+<!-- bite: 8cdb19aa-cc8b-45cc-99fd-2225d9cd06dd -->
+
+Who is allowed to run this function? More money has been lost through stolen admin keys and unguarded functions than through clever hacks.
 
 ## The uncomfortable headline
 <!-- bite: 610f79d2-43ab-4106-be06-369b79701cae -->

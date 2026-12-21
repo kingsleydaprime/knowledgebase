@@ -4,7 +4,12 @@ id: 2ee0ffe2-c21a-4b8e-ab37-55345a0991dd
 
 # Why Discrete Math
 
-**Source:** `[reference]` — see [[mathematics/02-discrete-math/index|the domain note]].
+**Discrete maths is the maths of separate, countable things, such as true-or-false statements, whole numbers, sets and networks, rather than smooth quantities.**
+
+## What discrete maths is
+<!-- bite: 0260273d-7a3f-4190-aa5a-87b9180ca9d9 -->
+
+Why does a programmer need it? Computers work in separate steps on separate values, so the maths underneath them is about counting, logic and structure, not smooth curves.
 
 ## Continuous vs discrete
 <!-- bite: 74170b43-78c9-4302-8b77-d56606a48cfd -->

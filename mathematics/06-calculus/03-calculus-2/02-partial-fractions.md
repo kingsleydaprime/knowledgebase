@@ -4,7 +4,7 @@ id: 45e37ddc-2f17-49d9-8269-70dda1538e88
 
 # Partial Fractions
 
-Partial fractions is a way of splitting one complicated fraction made of algebra into a sum of simpler fractions. It is mostly used so that you can integrate the pieces, because each simple piece is one you already know how to handle.
+**Partial fractions is a way of splitting one complicated fraction made of algebra into a sum of simpler fractions.**
 
 ## Before you start
 <!-- bite: cb3a4e8a-a47e-4352-9380-a8c7b71b8501 -->
@@ -20,6 +20,11 @@ Partial fractions is a way of splitting one complicated fraction made of algebra
 4. Reduce an improper fraction by division before decomposing.
 
 ---
+
+## What partial fractions are
+<!-- bite: af0c861f-bb79-40a8-b3e6-6c3fb03a296b -->
+
+Why split one fraction into several? It is mostly used so that you can integrate the pieces, because each simple piece is one you already know how to handle.
 
 ## 1. The problem
 <!-- bite: 356f677d-f43c-45df-8d23-8335e3bbf364 -->

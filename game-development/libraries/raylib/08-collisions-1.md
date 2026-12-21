@@ -4,7 +4,7 @@ id: f9fd3deb-d52f-4920-bc6a-cc09d6ef082f
 
 # Collisions 1: Boxes That Overlap
 
-**Two boxes overlap when they overlap on the x axis AND on the y axis — four comparisons, and every 2D game you will ever write starts with exactly this test.** Ada still runs through the rooftops as if they were painted on, held up by lesson 06's flat floor. This lesson gives the game a way to know when two things touch, and proves it on screen the first safe way there is: puff-puff that disappears when Ada jumps into it. Making the rooftops solid is lesson 09.
+**Two boxes overlap when they overlap on the x axis AND on the y axis — four comparisons, and every 2D game you will ever write starts with exactly this test.**
 
 ## Before you start
 <!-- bite: bf8d3850-a44d-4105-8f7f-d616a35ac4d4 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - write `box_overlaps` and `box_overlap_amount` for a `Box` with an `x`, `y`, `w` and `h`;
 - say why touching edges do not count as overlapping;
 - collect puff-puff by touch in `main.c`.
+
+## What a box overlap test is
+<!-- bite: 91a30f0f-f672-475f-8d7d-751dd44dd37e -->
+
+How does the game know two things touch? Ada still runs through the rooftops as if they were painted on, held up by lesson 06's flat floor. Now we give the game a way to know when two things touch, and proves it on screen the first safe way there is: puff-puff that disappears when Ada jumps into it. Making the rooftops solid is lesson 09.
 
 ## Terms used in this lesson
 <!-- bite: 08b97cc9-2693-4b66-adb7-0e447ad821d7 -->

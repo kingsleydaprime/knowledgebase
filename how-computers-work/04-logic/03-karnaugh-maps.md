@@ -4,7 +4,7 @@ id: 847e83fc-e827-4245-88ee-cdf7fec4ef75
 
 # Module 17: Karnaugh Maps (Seeing the Simplification)
 
-A Karnaugh map is a grid you draw to simplify a logic circuit by spotting patterns, instead of pushing symbols around. It also tells you clearly when you are done. Real chip design tools use the same idea, done by a computer.
+**A Karnaugh map is a grid you draw to simplify a logic circuit by spotting patterns, instead of pushing symbols around.**
 
 ## Before you start
 <!-- bite: b65e0b02-aad1-43a8-8132-462bd22909a0 -->
@@ -23,6 +23,11 @@ A Karnaugh map is a grid you draw to simplify a logic circuit by spotting patter
 **Study route:** section 3 is why the layout works — the rest follows from it. Section 7 (hazards) is the one that connects back to real timing.
 
 ---
+
+## What a Karnaugh map is
+<!-- bite: 654e5f0d-bac9-4963-8c3c-935a82b9a750 -->
+
+How do you know a circuit is as simple as it gets? It also tells you clearly when you are done. Real chip design tools use the same idea, done by a computer.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 91ee890e-c3c9-4a32-8bdc-ae306e0197be -->

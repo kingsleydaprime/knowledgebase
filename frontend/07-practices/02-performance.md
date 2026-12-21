@@ -4,7 +4,12 @@ id: f37d5428-53e8-4277-86f6-1715d8f59905
 
 # Performance
 
-Frontend performance is how fast a web page loads and how quickly it responds when you tap or scroll. People leave a slow site, especially on a cheap phone with weak data. This lesson covers how to measure it on real users' devices and the fixes that actually help.
+**Frontend performance is how fast a web page loads and how quickly it responds when you tap or scroll.**
+
+## What frontend performance is
+<!-- bite: e1110931-9f75-44f0-928c-31d1b0b94cd6 -->
+
+How fast is fast enough? People leave a slow site, especially on a cheap phone with weak data.
 
 ## Measure first, and measure the right thing
 <!-- bite: bc896cc6-5046-4d58-93b1-0388a28ce4f5 -->

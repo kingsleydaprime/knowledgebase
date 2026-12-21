@@ -4,11 +4,12 @@ id: f6e4d0f8-fe27-4022-b0b0-c4eec5fc8dfa
 
 # Accessing the Command Line
 
-> RHCSA V10
+**Accessing the command line is opening a shell on RHEL, at the console, in a terminal window or over SSH.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. Leads into [[devops/01-linux/02-navigating-file-system|Navigating the Filesystem]] for the commands themselves.
+## What accessing the command line involves
+<!-- bite: 15f11e49-61eb-4ffc-8a66-543c8b96afcf -->
 
----
+Where do you type commands on RHEL? It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]; [[devops/01-linux/02-navigating-file-system|Navigating the Filesystem]] has the commands themselves.
 
 ## The ways in
 <!-- bite: 72461552-44c3-4978-ab5c-83f6994e95f8 -->

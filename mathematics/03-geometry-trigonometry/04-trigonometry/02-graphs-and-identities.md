@@ -4,7 +4,7 @@ id: ceb04074-8374-4b94-a4ec-7743fb8782c9
 
 # Trigonometric Graphs and Identities
 
-This lesson takes sine, cosine and tangent beyond the angles of a right triangle to every angle, using a circle, and draws them as waves. It also covers identities, which are equations that stay true for every angle, the same way the wave of a sound or a swing keeps repeating.
+**Trigonometric graphs are sine, cosine and tangent drawn for every angle as waves; identities are equations between them that are true for every angle.**
 
 ## Before you start
 <!-- bite: d06e2eb7-8362-49f8-9707-5525b2363bfd -->
@@ -22,6 +22,11 @@ This lesson takes sine, cosine and tangent beyond the angles of a right triangle
 **Study route:** read 1–5. Attempt the prediction in section 5 before section 6. Run the lab — its plot block makes periodicity visible.
 
 ---
+
+## What trigonometric graphs and identities are
+<!-- bite: 62901c8e-bb57-40da-ae68-f70467a798b5 -->
+
+What happens to sine past 90°? A circle answers it: sine, cosine and tangent take a value for every angle, and drawn against the angle they make waves. An identity holds for every angle, so you can swap one form for another.
 
 ## 1. Why this exists
 <!-- bite: 51e74337-7051-4b2b-b047-b737f89cfcd8 -->

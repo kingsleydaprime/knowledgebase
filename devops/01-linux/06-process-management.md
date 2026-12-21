@@ -2,8 +2,14 @@
 id: b21d4431-45bd-460f-87d2-b0a083c0139d
 ---
 
-## Process Management
+# Process Management
+
+**A process is a running program, and process management is watching, pausing and stopping those programs.**
+
+## What a process is
 <!-- bite: c23fd343-3180-4d08-9765-4ef46837fd08 -->
+
+What is your computer running right now?
 
 Every program running on your system is a **process**. Your browser, your terminal, your music player — all processes.
 

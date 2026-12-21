@@ -4,7 +4,7 @@ id: 0a4ce339-770f-4109-910f-08ff5c0abc52
 
 # Moving Relative to the Camera
 
-**Turn the camera 90 degrees with Q, then press W. Should Ada walk north on the map, or away from you on the screen?**
+**Camera-relative movement turns the player's keys into directions measured from where the camera faces, not from the map.**
 
 ## Before you start
 <!-- bite: abb162ac-10ee-4fdd-8783-2cbcab34ae0b -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - turn WASD into a world direction for any camera yaw, in `controller3d.c`;
 - walk Ada at 4 m/s in fixed steps, diagonally no faster than straight;
 - face Ada the way she walks, with a nose that shows it.
+
+## What camera-relative movement is
+<!-- bite: ec5b2af5-9805-442e-b6a4-7d08d9f14f06 -->
+
+Turn the camera 90 degrees with Q, then press W. Should Ada walk north on the map, or away from you on the screen?
 
 ## Terms used in this lesson
 <!-- bite: 98577dc5-938a-4ccd-81c4-08e877258a9f -->

@@ -4,12 +4,17 @@ id: c9f823ea-3c80-44b4-b0cd-073f244b7b00
 
 # Phase Plane 6: Linearising, Worked
 
-Phase Plane 5 classified nonlinear equilibria through the Jacobian. What happens on systems with several equilibria, and one the Jacobian can't decide?
+**Linearising is replacing a nonlinear system near an equilibrium with the linear system given by its Jacobian.**
 
 ## Before you start
 <!-- bite: ebc24bcc-64ea-4c72-890c-875c941b4899 -->
 
 You should have read [[control-theory/90-phase-plane-5|90 — Phase Plane 5: Linearising Around an Equilibrium]], which covered classifying a nonlinear system's equilibria from its linearisation, and when that fails. This lesson carries straight on from it.
+
+## What linearising is
+<!-- bite: cd8388d8-93aa-46d7-9a51-b480a1d14e67 -->
+
+Phase Plane 5 classified nonlinear equilibria through the Jacobian. What happens on systems with several equilibria, and one the Jacobian can't decide?
 
 ## Worked example 1: a pendulum variant, both equilibria
 <!-- bite: 4355ec81-4937-4178-8d12-575da4b81e57 -->

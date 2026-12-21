@@ -4,7 +4,12 @@ id: 13f9295d-8eda-4371-a60a-980ecb6324e3
 
 # Distributed and Multi-GPU
 
-Distributed and multi-GPU computing is using many graphics cards together, often across many computers, on one big job. It is needed when a model is too big to fit on one card or would take far too long to train on one. The large AI models behind chat apps are trained this way, on thousands of GPUs working together.
+**Distributed and multi-GPU computing is using many graphics cards together, often across many computers, on one big job.**
+
+## What distributed and multi-GPU computing is
+<!-- bite: 1eb19725-eaa7-49f1-8301-60ccb8dad8fe -->
+
+When is one GPU not enough? It is needed when a model is too big to fit on one card or would take far too long to train on one. The large AI models behind chat apps are trained this way, on thousands of GPUs working together.
 
 ## Why one GPU isn't enough
 <!-- bite: bfe72106-d2a1-4250-bba7-3e597283bfee -->

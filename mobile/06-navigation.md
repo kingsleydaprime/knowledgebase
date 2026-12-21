@@ -4,7 +4,12 @@ id: 1cc0a3ea-5ae1-4e5e-9c48-267133824903
 
 # Navigation
 
-Navigation is how an app moves you between its screens and brings you back. On a phone there is no address bar, so the app keeps a pile of screens: open one and it goes on top, press back and it comes off. This lesson covers how that works, including links that open a specific screen and what happens when the phone closes the app.
+**Navigation is how an app moves you between its screens and brings you back.**
+
+## What navigation is
+<!-- bite: 03cc4402-4691-4ad7-845d-60fcd5c1f126 -->
+
+How does the back button know where to go? On a phone there is no address bar, so the app keeps a pile of screens: open one and it goes on top, press back and it comes off.
 
 ## Think of it like this
 <!-- bite: 47ba44a6-89e2-40a9-9255-720e5c133005 -->

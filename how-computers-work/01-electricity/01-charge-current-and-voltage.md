@@ -4,7 +4,7 @@ id: fcabcc6f-cce0-41a1-86fb-ce937ebf2ce4
 
 # Module 1: Charge, Current and Voltage (What Is Actually Moving)
 
-Charge is the thing electricity is made of, current is how much of it flows past a point each second, and voltage is the push that makes it flow. Every time you plug in your phone charger, these three are at work in the cable. Every other idea in this course is built on them.
+**Charge is the thing electricity is made of, current is how much of it flows past a point each second, and voltage is the push that makes it flow.**
 
 ## Before you start
 <!-- bite: 3cf4400f-2f70-4093-acc5-bf6527332dee -->
@@ -23,6 +23,11 @@ Charge is the thing electricity is made of, current is how much of it flows past
 **Study route:** read sections 1–4, then stop and attempt the prediction in section 5 before reading on. The independent task at the end is a calculation, not code.
 
 ---
+
+## What charge, current and voltage are
+<!-- bite: f79d1df2-09a5-4666-9542-968d892d42e4 -->
+
+What is actually moving in a phone charger cable? Every time you plug in your phone charger, these three are at work in the cable.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: f03ba798-1770-4eea-a918-2bde8fb589eb -->

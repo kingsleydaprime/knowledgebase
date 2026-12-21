@@ -4,7 +4,7 @@ id: eed7c57e-1de6-4c41-81e6-8f6c793a98f1
 
 # Turning and Walking
 
-**Turning rotates two vectors at once — her direction and her camera plane — by the same angle, and walking adds her direction, scaled by speed and time, to her position.** At 2 cells a second (the Canvas Ada's 4 m/s in 2 m cells) and a turn rate of 2.4 radians a second, Ada can now look and walk down the market's walkways — straight through stalls, which lesson 24 fixes properly. Rows increase downwards on this map, so a positive angle turns clockwise as seen from above: east rotates to south.
+**Turning rotates two vectors at once — her direction and her camera plane — by the same angle, and walking adds her direction, scaled by speed and time, to her position.**
 
 ## Before you start
 <!-- bite: 24a75ea2-4228-4864-9b57-eb193a399960 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - hold Ada's facing as a direction vector and a plane, and rotate both together;
 - turn with the left and right arrows and walk forward and back with up/down or W/S;
 - say why she currently walks through stalls, and what changes next lesson.
+
+## What turning and walking are
+<!-- bite: f165aff2-f6d1-4fcb-9e77-085907b89b16 -->
+
+How does Ada look round and walk? At 2 cells a second (the Canvas Ada's 4 m/s in 2 m cells) and a turn rate of 2.4 radians a second, Ada can now look and walk down the market's walkways — straight through stalls, which lesson 24 fixes properly. Rows increase downwards on this map, so a positive angle turns clockwise as seen from above: east rotates to south.
 
 ## Terms used in this lesson
 <!-- bite: e4228691-0adc-4cd2-920c-cb508f29a429 -->

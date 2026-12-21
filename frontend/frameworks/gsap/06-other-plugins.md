@@ -4,6 +4,13 @@ id: 8cdd6b85-c950-455f-b227-c784e9c72d41
 
 # Other Plugins: Draggable, Flip, SplitText, MotionPath
 
+**GSAP's other plugins are special-purpose tools, each for one hard problem: Draggable, Flip, SplitText and MotionPath.**
+
+## What the other plugins are
+<!-- bite: a863d32f-3168-41d8-9f09-cc32327d1272 -->
+
+What does GSAP offer beyond ScrollTrigger?
+
 Beyond ScrollTrigger, GSAP ships several special-purpose plugins — all free as of GSAP 3.13 (see [[frontend/frameworks/gsap/02-intro|intro]]). Each targets a specific hard problem that would be painful to hand-roll.
 
 ## Draggable

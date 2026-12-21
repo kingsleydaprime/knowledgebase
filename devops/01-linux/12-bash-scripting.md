@@ -2,10 +2,16 @@
 id: 1535e6b6-561e-4ceb-9ebe-4d3d2a7a296e
 ---
 
-## Shell Scripting
+# Shell Scripting
+
+**A shell script is a file of terminal commands that runs them all for you, in order.**
+
+## What a shell script is
 <!-- bite: 6efdb037-c24d-4ce1-bb34-9a3b1b1a8869 -->
 
-A shell script is just a file containing commands you'd normally type in the terminal — automated and reusable.
+What if you type the same ten commands every day?
+
+Put the commands you'd normally type in a file, and they become automated and reusable.
 
 ---
 

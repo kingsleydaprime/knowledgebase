@@ -4,8 +4,12 @@ id: 2b65b86e-58b9-4426-8306-612221517e5e
 
 # Testing Overview and Unit Tests
 
-## Testing Overview
+**Testing a NestJS app means checking it at three levels: unit tests for one piece, integration tests with a real database, and end-to-end tests through HTTP.**
+
+## What testing a NestJS app involves
 <!-- bite: ae9ed1ec-a8c4-485c-8f0c-7ab419bbc094 -->
+
+How do you know a change didn't break anything?
 
 NestJS comes with Jest pre-configured. Three levels of testing — you need all three.
 

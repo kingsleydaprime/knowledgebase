@@ -4,7 +4,12 @@ id: c7c3b2d3-fce5-4f0f-a0dd-ad87e6b2efbb
 
 # Index Notation and Tensors
 
-Index notation is a short way of writing equations that involve many numbers at once, using small letters under the symbols to say which numbers go together. A tensor is a quantity that needs a whole table of numbers to describe it, like the push and pull inside a loaded bridge, and almost every equation in this course is written this way.
+**Index notation is a short way of writing equations that involve many numbers at once, using small letters under the symbols to say which numbers go together.**
+
+## What index notation and tensors are
+<!-- bite: af4ae294-9b31-4ca2-a729-ecad56ded756 -->
+
+Why write equations with little letters under the symbols? Because some quantities need a whole table of numbers. A **tensor** is one of those, like the push and pull inside a loaded bridge, and index notation lets you write an equation about it in one short line.
 
 ## Why index notation
 <!-- bite: 73821156-68de-4510-ba75-a4ad0349e7ff -->

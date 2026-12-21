@@ -4,11 +4,14 @@ id: 259256b1-2b3b-47ad-9ef3-0b8284160502
 
 # Practice Exercises
 
-This course's own note says it's *"unusually cheap to make concrete"* — and it is. Pure Python; no libraries needed except where marked.
+**These exercises turn information theory into numbers you measure yourself, in pure Python.**
 
-Solutions with measured results in [[information-theory/09-practice-exercises-solutions|note 09]].
+## What these exercises need
+<!-- bite: c199163c-039a-42cd-b319-8bfdf9ba20fb -->
 
----
+What do you need? Python, with no libraries except where marked, and a few files you own. Information theory is unusually cheap to make concrete: most exercises are a dozen lines.
+
+Solutions with measured results are in [[information-theory/09-practice-exercises-solutions|note 09]].
 
 ## Part A — Entropy (notes 01–02)
 <!-- bite: b8f4bb47-370b-44ef-ab64-0cbbfde288a0 -->

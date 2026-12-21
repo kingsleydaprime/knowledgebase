@@ -4,7 +4,7 @@ id: fe7beb23-c38b-4619-aedc-59509e1502ca
 
 # Module 22: Multipliers and Comparators (Beyond Addition)
 
-A multiplier is a circuit that multiplies two binary numbers, and a comparator is a circuit that tells you which of two numbers is bigger, or if they are equal. Your phone does both all the time, for example when it sorts your contacts or resizes a photo. Multiplying turns out to be much harder to build than adding.
+**A multiplier is a circuit that multiplies two binary numbers, and a comparator is a circuit that tells you which of two numbers is bigger, or if they are equal.**
 
 ## Before you start
 <!-- bite: ff63487c-6bd5-4855-843c-d9e6ac64497c -->
@@ -23,6 +23,11 @@ A multiplier is a circuit that multiplies two binary numbers, and a comparator i
 **Study route:** section 3 is the hand trace — do it on paper. Section 5 (carry-save) is the clever idea that makes fast multipliers possible.
 
 ---
+
+## What multipliers and comparators are
+<!-- bite: 02043dee-b258-4dab-b665-8f2e14514ff3 -->
+
+How does a circuit multiply, or tell which number is bigger? Your phone does both all the time, for example when it sorts your contacts or resizes a photo. Multiplying turns out to be much harder to build than adding.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 4b97a20a-aefb-44bb-b87a-a7d0cb2d8349 -->

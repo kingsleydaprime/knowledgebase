@@ -4,7 +4,7 @@ id: 50418732-8497-41cd-bbc1-d0ae612f980f
 
 # RAG and embeddings
 
-RAG (retrieval-augmented generation) means finding the right documents first and handing them to the AI model along with the question, so it answers from real sources instead of guessing. Embeddings are lists of numbers that let the computer find text with a similar meaning, even when the words are different. A help chatbot that answers from a company's own guides works this way.
+**RAG (retrieval-augmented generation) means finding the right documents first and handing them to the AI model along with the question, so it answers from real sources instead of guessing.**
 
 ## Before you start
 <!-- bite: 7445ca47-faf6-4346-a71a-55c51449c0db -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Write a grounded prompt, and check an answer's citations before showing it.
 
 **Study route.** Read §1–5, stop at the prediction in §4, then §6–7 and the lab. The practice task is exercises 7 and 8 from the practice set, building on the lab.
+
+## What RAG and embeddings are
+<!-- bite: 28f8b23f-b39f-4d0c-9c0e-5bc279cb863d -->
+
+How does a model answer questions about your own documents? Embeddings are lists of numbers that let the computer find text with a similar meaning, even when the words are different. A help chatbot that answers from a company's own guides works this way.
 
 ## Think of it like this
 <!-- bite: cc2ff89a-cd4b-45af-a32e-75f210fa444f -->

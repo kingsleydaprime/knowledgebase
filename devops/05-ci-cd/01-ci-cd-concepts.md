@@ -4,7 +4,12 @@ id: 4e167524-a045-4be2-aca6-dea3c503aca3
 
 # CI/CD Concepts
 
-CI/CD is the practice of having a computer automatically build, test and release your code every time you make a change. CI, continuous integration, is the testing half; CD, continuous delivery or deployment, is the release half. It is how apps like WhatsApp can ship small updates often without breaking things.
+**CI/CD is the practice of having a computer automatically build, test and release your code every time you make a change.**
+
+## What CI/CD is
+<!-- bite: 3e313b40-741c-4407-86e8-09359b383d5e -->
+
+What if every change were tested and released for you? CI, continuous integration, is the testing half; CD, continuous delivery or deployment, is the release half. It is how apps like WhatsApp can ship small updates often without breaking things.
 
 ## The three terms, precisely
 <!-- bite: 62dd4eec-021d-43cb-849f-06b29a4e5c38 -->

@@ -4,7 +4,7 @@ id: 9f83f074-bfcb-4bed-920b-79aee0f2b4d6
 
 # Cost, caching and latency
 
-Cost and latency are how much each AI call charges you and how long it makes the user wait. Caching means reusing work that was already done so you pay less and get answers faster. Every reply from an AI service is billed by the amount of text sent and received, so a busy chat feature can get expensive quickly.
+**Cost and latency are how much each AI call charges you and how long it makes the user wait.**
 
 ## Before you start
 <!-- bite: 443fb55c-687e-4a9a-ad2e-5278943df027 -->
@@ -24,6 +24,11 @@ After this lesson you will be able to:
 4. Measure latency the way users feel it: time to first token, p50 and p95.
 
 **Study route.** Read §1–4, and stop at the prediction in §3 before reading on. Then §5–7, the lab, and this week's Build.
+
+## What cost, caching and latency are
+<!-- bite: be15036c-adcf-4449-865f-8d70761bca0e -->
+
+What does each AI call cost you? Caching means reusing work that was already done so you pay less and get answers faster. Every reply from an AI service is billed by the amount of text sent and received, so a busy chat feature can get expensive quickly.
 
 ## Think of it like this
 <!-- bite: a38dc7e5-e032-4f6a-9603-9ddee6a03ca1 -->

@@ -4,12 +4,17 @@ id: dfd05b9f-299a-461f-8aa2-e5b573736893
 
 # Transactions and ACID 3: Fixing the Lost Update, Write Skew and the Lab
 
-Transactions and ACID 2 showed which levels stop which anomalies. How do you actually fix a lost update or a write skew in your own code?
+**A lost update is one transaction overwriting another's change without seeing it; write skew is two transactions each making a safe-looking change that together break a rule.**
 
 ## Before you start
 <!-- bite: 6f482701-ee1b-43f7-9260-4653b6c3bb85 -->
 
 You should have read [[databases/24-transactions-and-acid-2/index|24 — Transactions and ACID 2: Isolation Levels and What They Cost]], which covered the isolation levels, what the standard and the real defaults are, and what each level costs. This lesson carries straight on from it.
+
+## What a lost update and write skew are
+<!-- bite: acef21df-dc0b-4370-8a64-cceac4f28ed8 -->
+
+Transactions and ACID 2 showed which levels stop which anomalies. How do you actually fix a lost update or a write skew in your own code?
 
 ## 1. Four ways to fix the lost update
 <!-- bite: ede84223-972d-4bfa-a440-74798dfdaf9a -->

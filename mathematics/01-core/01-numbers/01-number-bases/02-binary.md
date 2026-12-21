@@ -4,7 +4,7 @@ id: 90ef5d3f-befc-44cf-9709-d2fcb38dfd60
 
 # Binary (Base 2)
 
-Binary is the counting system that uses only two digits, 0 and 1. Every photo, message and song on your phone is stored as long rows of these two digits, and the sizes you see, like 64 GB, are built on powers of two.
+**Binary is the counting system that uses only two digits, 0 and 1.**
 
 ## Before you start
 <!-- bite: 2b1300a5-b541-4b46-a56f-29f78e0ac9f1 -->
@@ -20,6 +20,11 @@ Binary is the counting system that uses only two digits, 0 and 1. Every photo, m
 4. Explain why 1 KB is sometimes 1000 and sometimes 1024 bytes.
 
 ---
+
+## What binary is
+<!-- bite: fc7642d5-53eb-4b0b-831e-20de17cb6a26 -->
+
+How does a phone store a photo? Every photo, message and song on your phone is stored as long rows of these two digits, and the sizes you see, like 64 GB, are built on powers of two.
 
 ## 1. Two digits, and what follows
 <!-- bite: b45c7956-c370-4cb5-a2c8-11365b0c8fb4 -->

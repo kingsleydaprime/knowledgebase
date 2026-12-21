@@ -4,7 +4,7 @@ id: d8b5371c-5989-4663-8d39-7405a48e6f06
 
 # Vector Spaces
 
-A vector space is any collection of things you can add together and scale up or down while following the same rules arrows do. Lists of numbers, polynomials and even functions can all count, so one set of results covers all of them.
+**A vector space is any collection of things you can add together and scale up or down while following the same rules arrows do.**
 
 ## Before you start
 <!-- bite: 5342c682-2b9b-4772-9e00-ff895cbbe015 -->
@@ -23,6 +23,11 @@ A vector space is any collection of things you can add together and scale up or 
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 5 is the one that justifies the abstraction.
 
 ---
+
+## What a vector space is
+<!-- bite: 7ed73c53-5369-44de-96f0-9f960a7c0081 -->
+
+What do arrows, polynomials and functions have in common? Lists of numbers, polynomials and even functions can all count, so one set of results covers all of them.
 
 ## 1. Why this exists
 <!-- bite: be3d9486-a84b-4b7e-bba7-99adff14e9db -->

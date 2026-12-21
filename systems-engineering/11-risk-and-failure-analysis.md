@@ -4,7 +4,12 @@ id: ab1c5acd-300d-4f5f-a3ad-0827ef16b8bd
 
 # Risk and Failure Analysis
 
-Verification proves the system meets its requirements. **This is the separate activity that asks what happens when things go wrong in ways nobody wrote a requirement about** — and it's the part of the discipline that transfers most directly into software.
+**Risk and failure analysis asks what happens when things go wrong in ways nobody wrote a requirement about.**
+
+## What risk and failure analysis is
+<!-- bite: 9f071eb8-81de-41b8-b8f9-439d37b12498 -->
+
+Isn't that what testing is for? No. Verification proves the system meets its requirements. This is the separate activity for everything nobody wrote a requirement about, and it's the part of the discipline that carries over most directly into software.
 
 ## Risk
 <!-- bite: c5968b73-46af-4e5d-a1ce-7cb08dec13e6 -->

@@ -4,6 +4,13 @@ id: a2d1329b-c144-4261-aeb3-774a9f81fa24
 
 # Timelines
 
+**A timeline is a container that runs several tweens in sequence against one playhead you can control.**
+
+## What a timeline is
+<!-- bite: b52d6179-6271-475d-8934-a662b2ded529 -->
+
+Why not just add delays?
+
 A **timeline** is a container that sequences multiple tweens against a single, controllable playhead. This is GSAP's biggest advantage over CSS animations: instead of manually calculating `animation-delay` on every element to make them line up, you build a timeline and add tweens to it in order — GSAP handles the offsets.
 
 ```js

@@ -4,12 +4,17 @@ id: 19de3c18-2903-44ad-874b-c75b4f5cd7e4
 
 # Querying 2: GetItem, Query, Scan and Consistency, Worked
 
-Querying 1 gave you the three reads and the consistency choice. What does each read cost on real items?
+**Each DynamoDB read, GetItem, Query or Scan, has a cost you can count in capacity units before you run it.**
 
 ## Before you start
 <!-- bite: 15176d88-9eed-4bef-acda-64a9746e1e6a -->
 
 You should have read [[databases/engines/dynamodb/04-querying-1|04 — Querying 1: GetItem, Query, Scan and Consistency]], which covered `GetItem`, `Query`, `Scan` and read consistency. This lesson carries straight on from it.
+
+## What each read costs
+<!-- bite: 7410a6c9-de01-4156-a3b4-1c066d8028da -->
+
+Querying 1 gave you the three reads and the consistency choice. What does each read cost on real items?
 
 ## Worked example 1: one dish, exact key
 <!-- bite: 17c62f81-e46f-4cf2-bf11-19a51a204514 -->

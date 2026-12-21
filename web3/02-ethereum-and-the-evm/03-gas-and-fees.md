@@ -4,7 +4,12 @@ id: 2f4ef1bb-e497-4b29-b634-7190fbe63b3e
 
 # Gas and Fees
 
-Gas is the price you pay for each step of work the Ethereum computer does for you. It is a bit like a prepaid meter: you load a limit before you start, the meter counts down as the work runs, and you get the change back if it finishes early. This lesson explains why every action has a price and how fees are worked out.
+**Gas is the price you pay for each step of work the Ethereum computer does for you.**
+
+## What gas is
+<!-- bite: 271b0096-ff2a-4bc2-8505-e0f4a179c8a2 -->
+
+Why does every Ethereum action cost a fee? It is a bit like a prepaid meter: you load a limit before you start, the meter counts down as the work runs, and you get the change back if it finishes early.
 
 ## Think of it like this
 <!-- bite: a7323049-5e97-4084-8992-f8123cc0d635 -->

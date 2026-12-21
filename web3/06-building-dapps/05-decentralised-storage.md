@@ -4,7 +4,12 @@ id: a4bc4d4a-85b5-4a79-befd-3bdc039d4a32
 
 # Decentralised Storage
 
-Decentralised storage is a way of keeping files like images and documents across many computers instead of on one company's server. Saving a file on the blockchain itself is far too expensive, so the chain only keeps a pointer to the file. This lesson looks at the options for where the file lives and what keeps it from disappearing.
+**Decentralised storage is a way of keeping files like images and documents across many computers instead of on one company's server.**
+
+## What decentralised storage is
+<!-- bite: 1fc63e70-77fe-42df-bb84-24378c2de113 -->
+
+Where does an NFT's picture actually live? Saving a file on the blockchain itself is far too expensive, so the chain only keeps a pointer to the file.
 
 ## The problem
 <!-- bite: db756869-d666-4454-b136-607a5f5ead25 -->

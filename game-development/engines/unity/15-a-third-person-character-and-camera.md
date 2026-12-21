@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - move camera-relative: input rotated by the rig yaw, body turning to the heading;
 - rig a Cinemachine camera behind a yaw node so it follows and shortens when a wall intervenes.
 
-## Camera-relative movement
+## What camera-relative movement is
 <!-- bite: b74c3272-d336-4775-aa2b-5a49c84091c6 -->
+
+When you press W, which way should Ada go?
 
 ![A third-person follow camera: the camera sits behind and above the player, eased toward its target position](../../images/gd3-follow-camera.svg)
 

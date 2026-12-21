@@ -4,7 +4,7 @@ id: 793144ad-6ce4-4e36-a058-47a1134b0dcf
 
 # Collisions 2: Pushing Out of the Tiles
 
-**Move, check, push back: move along one axis, and if the box ends up inside a solid tile, put it flush against that tile's edge and stop.** That one method, applied to x and then to y, is how Ada stands on rooftops, stops at walls and bonks her head — and it replaces lesson 06's flat floor entirely. The rooftops stop being decoration in this lesson.
+**Move, check, push back: move along one axis, and if the box ends up inside a solid tile, put it flush against that tile's edge and stop.**
 
 ## Before you start
 <!-- bite: a3cf4d7c-8961-475f-8de7-2ff3c0e3cab2 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - move a body through the tile map with `body_move_x` and `body_move_y`;
 - set `on_ground` from a landing and use it for jumping;
 - start Ada on her `P` tile and send her back there when she falls off the roofs.
+
+## What move, check, push back is
+<!-- bite: 32aaaea8-3b45-44be-adaf-5beedf651a43 -->
+
+How does Ada stand on a rooftop instead of falling through it? That one method, applied to x and then to y, is how Ada stands on rooftops, stops at walls and bonks her head — and it replaces lesson 06's flat floor entirely. The rooftops stop being decoration in this lesson.
 
 ## Terms used in this lesson
 <!-- bite: 8dcf9a76-c317-421f-aa85-ca6f2a0d2a76 -->

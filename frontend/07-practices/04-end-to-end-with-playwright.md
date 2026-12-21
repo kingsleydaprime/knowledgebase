@@ -4,6 +4,13 @@ id: 97360439-cdbf-448e-879a-d49528273812
 
 # End-to-End with Playwright
 
+**An end-to-end (E2E) test drives the whole app the way a user would, in a real browser.**
+
+## What an end-to-end test is
+<!-- bite: fb6a17f6-fd02-4dbe-92d8-554ae84d3df4 -->
+
+Where does it sit among your tests?
+
 **E2E tests are the top of the pyramid** → [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]]: slowest, most expensive, and the only ones that prove the whole thing works together.
 
 **Have few of them, and make those few reliable.** A flaky E2E suite is worse than none, because people start re-running until green — and then it catches nothing.

@@ -4,7 +4,12 @@ id: 2eae5744-1298-468e-9885-252ae2c6a042
 
 # Context-Free Languages
 
-A context-free language is a set of strings that can be described by a grammar, a list of rules for building valid strings, and recognised by a machine that has a stack for memory. That stack lets it handle nesting, like matching brackets, which is why programming languages are described this way.
+**A context-free language is a set of strings that can be described by a grammar, a list of rules for building valid strings, and recognised by a machine that has a stack for memory.**
+
+## What a context-free language is
+<!-- bite: c7618eab-39e7-43dd-8484-38b52da31026 -->
+
+Why are programming languages described with grammars? That stack lets it handle nesting, like matching brackets, which is why programming languages are described this way.
 
 ## Context-free grammars
 <!-- bite: a0257469-35c5-463e-a870-2bdef61a0fd1 -->

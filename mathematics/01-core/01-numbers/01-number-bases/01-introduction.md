@@ -4,7 +4,7 @@ id: 10c6617a-0084-4bb9-9427-7fb14263cb33
 
 # Number Bases
 
-A number base is the number of different digits a counting system uses before it moves to the next place. We count in base ten because we have ten fingers, but computers count in base two, and the colour codes you see in apps and websites are written in base sixteen.
+**A number base is the number of different digits a counting system uses before it moves to the next place.**
 
 ## Before you start
 <!-- bite: 2c14fb01-c108-40c9-8dd2-8a37f23e43f9 -->
@@ -23,6 +23,11 @@ A number base is the number of different digits a counting system uses before it
 **Study route:** read sections 1–4, run the lab, then attempt the practice before opening the hint.
 
 ---
+
+## What a number base is
+<!-- bite: 1eb45aac-a3bb-49db-b01e-750d9890106a -->
+
+Why do we count in tens? We count in base ten because we have ten fingers, but computers count in base two, and the colour codes you see in apps and websites are written in base sixteen.
 
 ## 1. A number is not a numeral
 <!-- bite: 13554788-1c9e-42f2-bb7c-68742c39025b -->

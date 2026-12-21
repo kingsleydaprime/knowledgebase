@@ -4,12 +4,17 @@ id: aae6bfe4-20b2-4de0-b96f-2ead37c31768
 
 # Sensitivity to Parameter Changes 2: Time Constants, Sensors and Peaking
 
-Sensitivity to Parameter Changes 1 showed feedback shrinking the effect of a drifting plant gain. Does it protect you just as well when a time constant or the sensor drifts?
+**Sensitivity measures how much a closed loop's behaviour changes when one part, such as a time constant or the sensor, drifts.**
 
 ## Before you start
 <!-- bite: 463757f5-8967-41ed-b62c-1c56ee9820fb -->
 
 You should have read [[control-theory/30-sensitivity-to-parameter-changes-1|30 — Sensitivity to Parameter Changes 1: How Feedback Shrinks Drift]], which covered how much a loop's output shifts when the plant's gain drifts, and how feedback shrinks that. This lesson carries straight on from it.
+
+## What sensitivity to a drifting part is
+<!-- bite: 95f32cf7-1a14-406a-b75e-d8c09e43891d -->
+
+Sensitivity to Parameter Changes 1 showed feedback shrinking the effect of a drifting plant gain. Does it protect you just as well when a time constant or the sensor drifts?
 
 ## Worked example 3: a time constant drifts instead of a gain
 <!-- bite: 34f519e5-a660-4a90-bf3c-5ca7f7b0153e -->

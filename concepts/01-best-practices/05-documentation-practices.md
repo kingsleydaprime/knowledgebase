@@ -4,7 +4,12 @@ id: a63da666-544f-49ab-8144-97e361a4bcfb
 
 # Documentation Practices
 
-Documentation exists to transfer context from someone who has it (right now, while building something) to someone who doesn't (later — a teammate, a future contributor, or future-you after enough time has passed to forget the details). Writing it well is mostly about being honest with yourself about what that future reader will actually need and won't already know.
+**Documentation exists to transfer context from someone who has it (right now, while building something) to someone who doesn't (later — a teammate, a future contributor, or future-you after enough time has passed to forget the details).**
+
+## What documentation is for
+<!-- bite: d9d6f500-f7bc-47fa-a5d1-75f1c2a2aff0 -->
+
+Who is documentation written for? Writing it well is mostly about being honest with yourself about what that future reader will actually need and won't already know.
 
 ## The layers of documentation, and what each is actually for
 <!-- bite: 7e1c5658-ef35-4b71-a1a9-2bec359b052b -->

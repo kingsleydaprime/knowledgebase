@@ -4,7 +4,7 @@ id: 7778f8f8-297a-4052-8189-a416f1bc157d
 
 # Applications of Integration
 
-This lesson uses integration to work out real quantities: the area between two curves, the volume of a solid shape, the length of a curve and the average of a changing value. It is how you could work out how much water a curved bowl holds.
+**Applications of integration are real quantities worked out with integrals: the area between two curves, the volume of a solid, the length of a curve and the average of a changing value.**
 
 ## Before you start
 <!-- bite: 6ba5d975-2b63-4dfe-867d-7ff9f21a221f -->
@@ -20,6 +20,11 @@ This lesson uses integration to work out real quantities: the area between two c
 4. Explain why probability density integrates to 1.
 
 ---
+
+## What integration is used for
+<!-- bite: 5a77781c-8cd0-405d-9248-8f1916557efa -->
+
+What can you measure by adding up tiny pieces? It is how you could work out how much water a curved bowl holds.
 
 ## 1. The pattern behind every application
 <!-- bite: 6e70499d-8ee7-4319-878a-7504413a84c9 -->

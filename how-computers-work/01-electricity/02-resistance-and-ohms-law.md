@@ -4,7 +4,7 @@ id: 46cbcbc6-e4c7-4e5f-868e-4b6a92cf83e5
 
 # Module 2: Resistance and Ohm's Law (The Cost of Moving Charge)
 
-Resistance is how hard a material makes it for current to flow through it. Ohm's law is the simple rule that ties voltage, current and resistance together. It also explains why your phone and laptop get warm when they work hard.
+**Resistance is how hard a material makes it for current to flow through it.**
 
 ## Before you start
 <!-- bite: ff98584b-2c65-4252-9de0-5babad5dfd5f -->
@@ -23,6 +23,11 @@ Resistance is how hard a material makes it for current to flow through it. Ohm's
 **Study route:** sections 1–5 are the core. Section 6 is where the whole course starts pointing forwards — do not skip it, it is the reason CMOS exists.
 
 ---
+
+## What resistance is
+<!-- bite: 51abdde3-6215-47ac-aacb-f680d14507b9 -->
+
+What decides how much current flows? Ohm's law is the simple rule that ties voltage, current and resistance together. It also explains why your phone and laptop get warm when they work hard.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: c77e75af-c3e3-407b-9c7f-b26c3a43b578 -->

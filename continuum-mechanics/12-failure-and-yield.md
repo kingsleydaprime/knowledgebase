@@ -4,7 +4,12 @@ id: 282d695c-d7ae-4005-85ad-71a0ff0cf539
 
 # Failure and Yield
 
-Failure is when a material breaks, and yield is when it bends for good and does not spring back. This lesson shows how engineers turn the many numbers describing stress inside a part into one number they can compare with a simple pulling test, to decide if the part is safe.
+**Failure is when a material breaks, and yield is when it bends for good and does not spring back.**
+
+## What failure and yield are
+<!-- bite: 25a741f3-4a06-47c8-96f1-1214c123b13c -->
+
+Is this part safe? Inside a loaded part the stress is six numbers at every point, but a pulling test on the material gives you one. A failure criterion turns the six into one you can compare.
 
 ## The problem
 <!-- bite: a5d36560-7c09-4e7f-86ae-e7d6db359ed3 -->

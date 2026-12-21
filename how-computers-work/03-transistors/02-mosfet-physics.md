@@ -4,7 +4,7 @@ id: 702a4c14-2e82-4c98-99df-eb47ace27bfe
 
 # Module 12: MOSFET Physics (How Voltage Becomes a Channel)
 
-A MOSFET is the kind of transistor used in almost every modern chip, and it turns on when a voltage pulls a thin path for current into existence inside the silicon. This lesson opens one up to show how that path appears and disappears. It is happening billions of times a second inside your phone.
+**A MOSFET is the kind of transistor used in almost every modern chip, and it turns on when a voltage pulls a thin path for current into existence inside the silicon.**
 
 ## Before you start
 <!-- bite: 01cc0e4a-cb43-4949-89a7-6970980c5a38 -->
@@ -24,6 +24,11 @@ A MOSFET is the kind of transistor used in almost every modern chip, and it turn
 **Study route:** section 3 is the conceptual leap. Section 5 (pinch-off) is the part most people find genuinely confusing — the diagram is there to help.
 
 ---
+
+## What a MOSFET is
+<!-- bite: d75aa9c3-10ac-4169-9f16-9222c263b1d9 -->
+
+How does a voltage make a path for current? It is happening billions of times a second inside your phone.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 44645a1b-7a8d-4ef2-8dcb-d177ee0c43cd -->

@@ -4,7 +4,12 @@ id: 41ad3c5b-90cd-4ac8-a956-26ad0e052451
 
 # IoT Architecture
 
-An IoT system isn't just a sensor — it's the full chain from physical measurement to cloud storage to user interface.
+**An IoT system is the full chain from a physical measurement to cloud storage to a screen someone reads, not just a sensor.**
+
+## What an IoT system is
+<!-- bite: be62ae67-83f3-4d36-8115-a25e9542c25e -->
+
+What happens between a sensor in the soil and a farmer seeing a chart on their phone? Three layers: the device at the edge, a gateway, and the cloud. Each layer has its own job, its own protocols and its own power budget.
 
 ## The Three Layers
 <!-- bite: c2f3c3bf-5e07-4ae0-ae43-2cf85ee961ba -->

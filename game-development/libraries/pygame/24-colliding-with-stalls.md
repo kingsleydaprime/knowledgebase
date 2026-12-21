@@ -4,7 +4,7 @@ id: 1a0d693e-f64a-4623-81da-34e4415b9934
 
 # Colliding with Stalls
 
-**Ada is a square 0.4 of a cell across, and she moves one axis at a time: try the x move, keep it only if her square fits; try the y move the same way.** A blocked axis simply doesn't move, which is exactly what makes her slide along a stall's face instead of sticking to it — the same trick Rooftop Runner used against rooftops in lessons 09 and 24, laid flat. One more guard belongs here: clamp the frame time, or a half-second stall after dragging the window would move her a whole cell in one step and tunnel her through a stall.
+**Ada is a square 0.4 of a cell across, and she moves one axis at a time: try the x move, keep it only if her square fits; try the y move the same way.**
 
 ## Before you start
 <!-- bite: 7e5d3c05-16c0-4d96-8a8c-992c95fe0b9a -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - test whether Ada's square fits at a position, stalls and map edge included;
 - move axis by axis so she stops at stalls and slides along them;
 - clamp delta time so a hitch cannot tunnel her through a wall.
+
+## What one-axis-at-a-time collision is
+<!-- bite: 9a0b6983-1b69-4b6c-8a83-6c8de13bf0e1 -->
+
+How does Ada slide along a stall instead of sticking to it? A blocked axis simply doesn't move, which is exactly what makes her slide along a stall's face instead of sticking to it — the same trick Rooftop Runner used against rooftops in lessons 09 and 24, laid flat. One more guard belongs here: clamp the frame time, or a half-second stall after dragging the window would move her a whole cell in one step and tunnel her through a stall.
 
 ## Terms used in this lesson
 <!-- bite: f4e9fb06-c209-48d8-b615-36e5ef2e23b9 -->

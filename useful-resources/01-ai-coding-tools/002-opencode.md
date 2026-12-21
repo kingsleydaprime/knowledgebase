@@ -6,6 +6,9 @@ id: f07e4fd3-b343-40c9-866c-1b7701c0d713
 
 **OpenCode is an open-source coding agent for the terminal — with desktop and web interfaces too — that connects to the LLM provider of your choice and gives the model file, search and command tools to work on your code.**
 
+## What OpenCode is
+<!-- bite: 08140591-3a09-4dec-afde-e69b92d98733 -->
+
 - **What it is:** A coding agent you configure yourself. It ships with built-in support for many LLM providers (connect with `/connect`), and agents, permissions, skills, commands, plugins and MCP servers are all defined in configuration you control. Its built-in agents are **Build** (the default coding agent) and **Plan** (explores and plans without editing), plus **General** and **Explore** subagents for research and searching.
 - **Why it is worth keeping:** It does not lock you to one vendor's model — swap providers without swapping tools, and tune permissions per agent. It is also the harness this knowledgebase is currently being worked in, so its behaviour, costs and sharp edges are the ones actually observed here rather than read about.
 - **Link:** [OpenCode documentation](https://opencode.ai/docs/) — install methods, providers, agents and configuration all start there.

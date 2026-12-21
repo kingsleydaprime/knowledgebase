@@ -4,7 +4,9 @@ id: 2db87ce4-05b4-439e-8b75-153db41d9372
 
 # Decision Analysis and Game Theory
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]]. The numbers in the worked example were checked by hand; the SciPy script itself has not been run yet — see "Still to run" in [[operations-research/index|the index]].
+**Decision analysis is choosing well when the outcome depends on chance; game theory is choosing well when it depends on what someone else chooses.**
+
+The numbers in the worked example were checked by hand; the SciPy script has not been run yet.
 
 ## Before you start
 <!-- bite: 2986baf3-e8e8-4fbf-a821-c23baa0d0ff3 -->
@@ -19,6 +21,11 @@ After this lesson you will be able to:
 4. Find the optimal mixed strategy in a two-player zero-sum game, by hand and as an LP.
 
 **Study route:** sections 1–4 (decisions under uncertainty), then stop and redo the survey calculation. Then sections 5–6 (games).
+
+## What decision analysis and game theory are
+<!-- bite: c89002a2-b73e-446b-a698-9abb72ef3010 -->
+
+Should a company build a new factory, or cut its prices? The first depends on demand, which doesn't care what the company does. The second depends on a rival, who does. Each needs its own method.
 
 ## Think of it like this
 <!-- bite: 5c6d4e80-17ef-453d-b558-2fe5ac916922 -->

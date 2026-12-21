@@ -4,7 +4,7 @@ id: 531a175a-fef4-4a3b-8c7a-f4182fa226e8
 
 # The Shopping List and the Clock
 
-**The goat can chase Ada forever now. Forever isn't a game — what ends a round, what does Ada collect, and what does a bump cost her?**
+**A round is the rules that turn movement into a game: five items to collect, an exit to reach, a 120-second clock, and a cost for every goat bump.**
 
 ## Before you start
 <!-- bite: fdf87028-92c0-4b84-aaed-189de647c82d -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - run a round in `roundrules.c`: 120 s clock, five-item list, −10 s bumps, win at the exit;
 - drive the goat with a three-branch selector: run home, chase, wander;
 - draw the HUD and restart a finished round with Enter.
+
+## What a round is
+<!-- bite: f7b085cb-b42a-4cc6-9477-3fbbe1880bbc -->
+
+The goat can chase Ada forever now. Forever isn't a game — what ends a round, what does Ada collect, and what does a bump cost her?
 
 ## Terms used in this lesson
 <!-- bite: b6a2b4eb-2fa5-4d48-895f-954788ffbc5f -->

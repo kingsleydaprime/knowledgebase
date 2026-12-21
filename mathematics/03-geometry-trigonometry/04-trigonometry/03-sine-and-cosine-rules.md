@@ -4,7 +4,7 @@ id: e45052f9-a5b5-4ce8-86ba-d55e1377eead
 
 # Sine and Cosine Rules
 
-The sine rule and the cosine rule are two formulas for finding missing sides and angles in any triangle, not just ones with a right angle. Surveyors use them to measure land, because real plots of land are rarely right-angled.
+**The sine rule and the cosine rule are two formulas for finding missing sides and angles in any triangle, not just ones with a right angle.**
 
 ## Before you start
 <!-- bite: ada713d2-bcec-4639-a918-3d631fd6defb -->
@@ -23,6 +23,11 @@ The sine rule and the cosine rule are two formulas for finding missing sides and
 **Study route:** read 1–5, attempt the prediction in section 5, then run the lab. Block 4 is the one that matters.
 
 ---
+
+## What the sine and cosine rules are
+<!-- bite: 0ea8d0ad-bc70-42ae-9e31-642478f00e55 -->
+
+What if the triangle has no right angle? Surveyors use them to measure land, because real plots of land are rarely right-angled.
 
 ## 1. Why this exists
 <!-- bite: d70c49bc-b9bb-41d8-b369-d8d84234b340 -->

@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - generate a tone as float samples and wrap it in an `AudioClip`;
 - play sounds from the event handlers you already have in GameManager.
 
-## Mixer groups first
+## What a mixer group is
 <!-- bite: d8030a09-5e85-4a56-83ea-6d1ede9a9e90 -->
+
+How do you turn the music down without touching the effects?
 
 ![Two buses under the Master bus: Music carries the loop, SFX carries one-shot effects, each with its own volume](../../images/gd-audio-buses.svg)
 

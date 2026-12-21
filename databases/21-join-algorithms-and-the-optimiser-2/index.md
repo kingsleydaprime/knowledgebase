@@ -4,12 +4,17 @@ id: c1108a1e-7442-46f2-b96e-0e5bc78cf0c4
 
 # Join Algorithms and the Optimiser 2: Join Order and Cost Estimation
 
-Join Algorithms and the Optimiser 1 counted the three join algorithms by hand. How does PostgreSQL pick one, in which order does it join tables, and why do its guesses go wrong?
+**Cost estimation is the planner guessing how many rows and how much work each plan will take, so it can pick a join algorithm and an order to join the tables in.**
 
 ## Before you start
 <!-- bite: c1cdd2c5-57f1-4aec-9ef0-a7b360c60e27 -->
 
 You should have read [[databases/20-join-algorithms-and-the-optimiser-1/index|20 — Join Algorithms and the Optimiser 1: The Three Join Algorithms]], which covered why join algorithms matter, and the nested loop, hash and merge joins counted side by side. This lesson carries straight on from it.
+
+## What join order and cost estimation are
+<!-- bite: 487efb4d-c4bf-4c67-b7ce-dcda1b5d9f30 -->
+
+Join Algorithms and the Optimiser 1 counted the three join algorithms by hand. How does PostgreSQL pick one, in which order does it join tables, and why do its guesses go wrong?
 
 ## 1. What PostgreSQL actually chooses
 <!-- bite: e5462933-11a0-44d7-8b86-14b06fc5fd3f -->

@@ -4,7 +4,14 @@ id: 139a33bb-44bc-4e88-b481-71bc1e5843e9
 
 # Verifying What It Tells You
 
-Verifying means checking that what an AI tells you is actually true before you rely on it. A model sounds just as sure when it is wrong as when it is right. This is the most important lesson in the course, because a wrong answer can cost you a grade, money or your health.
+**Verifying means checking that what an AI tells you is actually true before you rely on it.**
+
+## What verifying means
+<!-- bite: 576c7536-6e1a-4991-b5f4-65c15ad36bd6 -->
+
+Why check at all? A model sounds just as sure when it is wrong as when it is right.
+
+Nothing else in using AI matters as much, because a wrong answer can cost you a grade, money or your health.
 
 ## Think of it like this
 <!-- bite: 8617eeb5-caeb-4535-8e96-c0c080de5a95 -->

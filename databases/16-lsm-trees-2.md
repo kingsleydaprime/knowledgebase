@@ -4,12 +4,17 @@ id: b45188af-4f1f-4b8a-9785-b2cc804658de
 
 # LSM Trees 2: Reads, Compaction and Choosing
 
-LSM Trees 1 made writes cheap by appending. What does that cost every read, and how do you choose between an LSM tree and a B-tree?
+**Compaction is the background work that merges an LSM tree's files, so a read has fewer places to look.**
 
 ## Before you start
 <!-- bite: fe6e2f67-702f-4664-80b4-a20545a4d26a -->
 
 You should have read [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]], which covered why B-trees struggle with heavy writes, and the LSM idea: write to memory, flush, then merge. This lesson carries straight on from it.
+
+## What compaction is
+<!-- bite: b384803d-2712-4631-a06f-b17544e83e60 -->
+
+LSM Trees 1 made writes cheap by appending. What does that cost every read, and how do you choose between an LSM tree and a B-tree?
 
 ## Reads are the price
 <!-- bite: aa2eab9f-8b90-445c-914a-da86f5c0a7c7 -->

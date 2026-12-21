@@ -4,7 +4,12 @@ id: f35b65b0-9e2e-4b73-a023-30b9b9503e83
 
 # What This Thing Actually Is
 
-A large language model is a computer program that has read a huge amount of text and writes answers by guessing what words usually come next. ChatGPT, Claude and Gemini are all built on one. This first lesson gives you the plain words the rest of the course uses.
+**A large language model is a computer program that has read a huge amount of text and writes answers by guessing what words usually come next.**
+
+## What a large language model is
+<!-- bite: a3765ad0-efc5-4423-9303-18aa86f28939 -->
+
+Have you used an AI chat app? ChatGPT, Claude and Gemini are all built on one.
 
 ## Think of it like this
 <!-- bite: 1ef13051-fd8e-445d-80e0-d64282d982c7 -->

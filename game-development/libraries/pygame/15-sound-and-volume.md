@@ -4,7 +4,7 @@ id: 8fde2bd0-0864-4068-a95c-e28f1feeeb83
 
 # Sound and Volume
 
-**Sound people measure loudness in decibels, but Pygame's `set_volume` wants a plain multiplier between 0 and 1 — so the game keeps a tiny mixer in decibels and converts at the last moment.** There is no browser autoplay rule to work around here: Pygame's mixer starts with `pygame.init()`. The sounds themselves are generated as WAV data in memory — sine-wave beeps and a little tune — so the game ships no audio files at all.
+**Sound people measure loudness in decibels, but Pygame's `set_volume` wants a plain multiplier between 0 and 1 — so the game keeps a tiny mixer in decibels and converts at the last moment.**
 
 ## Before you start
 <!-- bite: d36a976b-d598-421d-ab35-1704e532db0b -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - convert decibels to gain with `mixer.py`, and test it;
 - generate short tones and a looping tune as WAV bytes with `tones.py`;
 - play them through Pygame's mixer at the right volume per bus.
+
+## What decibels are
+<!-- bite: 546aa025-f184-4523-b34f-de228674fa85 -->
+
+How loud is loud? There is no browser autoplay rule to work around here: Pygame's mixer starts with `pygame.init()`. The sounds themselves are generated as WAV data in memory — sine-wave beeps and a little tune — so the game ships no audio files at all.
 
 ## Terms used in this lesson
 <!-- bite: 8a929843-5164-43c5-991a-3868cde3d730 -->

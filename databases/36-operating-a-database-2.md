@@ -4,12 +4,17 @@ id: f253707e-074e-4826-843b-cc65b4717409
 
 # Operating a Database 2: ORMs, N+1 and Monitoring
 
-Operating a Database 1 changed a live database safely. What does your application's own code do to the database, and how do you watch it?
+**An ORM is a library that maps database rows to objects in your code; the N+1 problem is sending one query for a list and then one more for every item in it.**
 
 ## Before you start
 <!-- bite: a77b26d0-0d2f-4f51-833f-0e98e5bf2400 -->
 
 You should have read [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], which covered changing a live database safely: cheap and costly schema changes, expand–contract, and batched backfills. This lesson carries straight on from it.
+
+## What ORMs and the N+1 problem are
+<!-- bite: ea303212-f7d4-4b19-8611-c988d05210a4 -->
+
+Operating a Database 1 changed a live database safely. What does your application's own code do to the database, and how do you watch it?
 
 ## ORMs and N+1
 <!-- bite: bb2bdb6a-9b30-4838-869e-c26c681e2021 -->

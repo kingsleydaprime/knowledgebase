@@ -4,7 +4,7 @@ id: 14ecba23-a28b-4991-bc4e-4bc6e52fe512
 
 # Sound and Volume
 
-**Sound people measure loudness in decibels, but raylib's `SetSoundVolume` wants a plain multiplier between 0 and 1 — so the game keeps a tiny mixer in decibels and converts at the last moment.** The sounds themselves are generated as WAV data in memory — sine-wave beeps and a little tune — so the game ships no audio files at all. raylib's mixer starts with `InitAudioDevice()`, after the window.
+**Sound people measure loudness in decibels, but raylib's `SetSoundVolume` wants a plain multiplier between 0 and 1 — so the game keeps a tiny mixer in decibels and converts at the last moment.**
 
 ## Before you start
 <!-- bite: ac2e3b4a-d0fd-45ae-bd22-7bd5f092cd80 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - convert decibels to gain with `mixer.c`, and test it;
 - generate short tones and a looping tune as WAV bytes with `tones.c`;
 - play them through raylib's audio device at the right volume per bus.
+
+## What decibels are
+<!-- bite: 9d5ecf30-7e6d-4a4e-8984-6aecd25c145d -->
+
+How loud is loud? The sounds themselves are generated as WAV data in memory — sine-wave beeps and a little tune — so the game ships no audio files at all. raylib's mixer starts with `InitAudioDevice()`, after the window.
 
 ## Terms used in this lesson
 <!-- bite: 3a13fa59-c877-41c2-9720-232238c7bbf1 -->

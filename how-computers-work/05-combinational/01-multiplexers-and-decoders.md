@@ -4,7 +4,7 @@ id: 77e113d3-8352-4c7c-aa9a-86e878856c8a
 
 # Module 20: Multiplexers and Decoders (Selection and Addressing)
 
-A multiplexer is a circuit that picks one of several inputs to pass through, and a decoder is a circuit that turns a number into "switch on line number X". Picking and pointing are what every computer memory and processor is built on. When your phone fetches a photo from memory, circuits like these choose which spot to read.
+**A multiplexer is a circuit that picks one of several inputs to pass through, and a decoder is a circuit that turns a number into "switch on line number X".**
 
 ## Before you start
 <!-- bite: b586fac5-bf8a-4fd8-9cc8-7dd92b53f026 -->
@@ -22,6 +22,11 @@ A multiplexer is a circuit that picks one of several inputs to pass through, and
 **Study route:** section 3 and 4 are the two primitives. Section 6 (MUX as lookup table) is the one with the biggest downstream consequence.
 
 ---
+
+## What multiplexers and decoders are
+<!-- bite: 54892186-d491-4588-81cd-013ade720fdb -->
+
+How does a computer pick one thing out of many? Picking and pointing are what every computer memory and processor is built on. When your phone fetches a photo from memory, circuits like these choose which spot to read.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: d910990c-774a-4f12-b3ae-b45220ad8849 -->

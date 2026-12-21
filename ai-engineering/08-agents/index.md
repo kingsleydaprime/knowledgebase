@@ -4,7 +4,7 @@ id: ba795cf9-2877-4c57-aaac-30db9b6436a9
 
 # Agents
 
-An agent is an AI setup where the model decides its own next steps, calling tools again and again until a task is done, instead of following a fixed list of steps written by a programmer. That freedom makes it flexible, but also harder to predict and more expensive. Coding assistants that read files, run commands and fix their own mistakes are agents.
+**An agent is an AI setup where the model decides its own next steps, calling tools again and again until a task is done, instead of following a fixed list of steps written by a programmer.**
 
 ## Before you start
 <!-- bite: d46ffc8e-4b3c-4e0d-962e-fffcf2416c79 -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Explain short-term and long-term memory, and when more than one agent is worth the cost.
 
 **Study route.** Read §1–3 first: they answer this week's closed-book question. Then §4–5, stopping at the prediction in §4, then the lab, then §6–8.
+
+## What an agent is
+<!-- bite: 7a091533-ba86-4757-b0ca-d5490a39d480 -->
+
+Who decides the next step? That freedom makes it flexible, but also harder to predict and more expensive. Coding assistants that read files, run commands and fix their own mistakes are agents.
 
 ## Think of it like this
 <!-- bite: a791a4fd-98a8-4c96-b0ff-b8832c8f99d4 -->

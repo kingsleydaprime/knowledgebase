@@ -4,12 +4,17 @@ id: b4941161-263d-4ded-bf68-19f8c2fa45c8
 
 # Indexes 2: Sets and Sorted Sets as Indexes, Worked
 
-Indexes 1 built indexes by hand from sets and sorted sets. What does each one answer, and what breaks when a write lands halfway?
+**A Redis index is a set or sorted set you keep beside the data yourself, so you can answer a question the keys alone can't.**
 
 ## Before you start
 <!-- bite: fb83e199-00e4-4a5e-be9d-f2335bd83273 -->
 
 You should have read [[databases/engines/redis/06-indexes-1|06 — Indexes 1: Sets and Sorted Sets as Indexes]], which covered why Redis has no secondary indexes, and the sets and sorted sets you keep in their place. This lesson carries straight on from it.
+
+## What a hand-built index answers
+<!-- bite: abd91813-02be-4f28-ae1f-d8d64b84a468 -->
+
+Indexes 1 built indexes by hand from sets and sorted sets. What does each one answer, and what breaks when a write lands halfway?
 
 ## Worked example 1: rice dishes without reading every dish
 <!-- bite: 4db4a1a7-2e86-45b2-996b-1e3a26fd5a71 -->

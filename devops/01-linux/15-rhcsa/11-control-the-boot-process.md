@@ -4,11 +4,12 @@ id: 63666ae7-7eed-4c85-a8ab-8165b7368926
 
 # Control the Boot Process
 
-> RHCSA V10
+**Controlling the boot process is choosing what RHEL starts into, and stepping in during boot to fix problems.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. This is where "reset a lost root password" lives — one of the most classic RHCSA exam tasks, walked through in full below.
+## What controlling the boot process involves
+<!-- bite: ed4dfc15-d0cd-483d-8098-22e4a1ebbc6a -->
 
----
+How do you reset a lost root password? By stepping into the boot process — one of the most classic [[devops/01-linux/15-rhcsa/index|RHCSA]] exam tasks, walked through in full below.
 
 ## The boot sequence
 <!-- bite: 427c056a-c4ef-42bc-8166-88ba35a48a62 -->

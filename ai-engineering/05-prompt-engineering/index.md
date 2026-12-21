@@ -4,7 +4,7 @@ id: 92ba88db-d632-4600-a184-c042eb60bf54
 
 # Prompt Engineering
 
-Prompt engineering is writing the instructions you give an AI model so that it does what you actually want, reliably. A vague request gets a vague answer, and a clear one with examples gets a much better answer. If you have ever reworded a question to ChatGPT to get a better reply, you have already done a little of this.
+**Prompt engineering is writing the instructions you give an AI model so that it does what you actually want, reliably.**
 
 ## Before you start
 <!-- bite: 8cd96258-70a1-4165-9908-2d7875eb07fa -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Keep prompts as versioned files, and decide between two prompts with a number rather than a feeling.
 
 **Study route.** Read §1–6. Before running `live.ts`, write down how many of the 12 reviews you expect each prompt to get right, and which ones you expect both to miss.
+
+## What prompt engineering is
+<!-- bite: c56f7e06-af70-4eb8-b534-d10a44883461 -->
+
+Why does rewording a question get a better answer? A vague request gets a vague answer, and a clear one with examples gets a much better answer. If you have ever reworded a question to ChatGPT to get a better reply, you have already done a little of this.
 
 ## Think of it like this
 <!-- bite: 7c5e1842-6369-4d9b-a258-10b223c176ee -->

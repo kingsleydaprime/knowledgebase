@@ -4,6 +4,13 @@ id: 690d96a0-8e43-4d5c-b34b-956fd47d6561
 
 # AnimatePresence: Exit Animations
 
+**AnimatePresence is the Framer Motion component that lets a component play an exit animation before React removes it.**
+
+## What AnimatePresence is
+<!-- bite: 930f8406-0c89-439f-98d1-e829d86fcb22 -->
+
+Why doesn't an exit animation just play?
+
 React unmounts a removed component synchronously — the DOM node is gone before any exit animation could visibly play. `AnimatePresence` solves this by intercepting the unmount: it keeps the outgoing component mounted in the DOM just long enough to run its `exit` animation, then removes it for real once that animation finishes.
 
 ## Basic usage

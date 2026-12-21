@@ -4,7 +4,12 @@ id: a450966f-9256-45f8-94e3-09658295e93c
 
 # What a Compiler Is
 
-**Source:** `[reference]` — built August 2026 to unblock [[BUILD-PLAN|build-your-own-language]]. No compiler project in this vault yet.
+**A compiler is a program that translates source code into another form, usually machine code, through a pipeline of phases.**
+
+## What a compiler is
+<!-- bite: 8ad84909-261d-4028-946f-fd1276949b6a -->
+
+What happens between typing `let x = 1 + 2;` and the CPU running it? A compiler reads your text, checks it, and turns it into instructions a machine can run. It works in phases, and each phase hands a simpler form of the program to the next.
 
 ## The pipeline
 <!-- bite: 0e687672-5d42-4cbc-9d74-2767f0cd040a -->

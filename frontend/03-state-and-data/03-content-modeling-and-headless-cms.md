@@ -4,13 +4,14 @@ id: e0abd09b-f48a-4189-bce8-8e04392c9ac7
 
 # Content Modelling and the Headless CMS
 
-**[[frontend/03-state-and-data/index|03 — State and Data]], note 3.** **[Intermediate]** `[reference]`
+**Content modelling is deciding what kinds of content a site has and how they relate, so editors can change them safely and any front end can show them.**
 
-**Framework-agnostic.** The Sanity implementation is [[frontend/frameworks/sanity/index|frameworks/sanity]]; a real 16-type model is munakalati.
+## What content modelling is
+<!-- bite: b1ba78e0-1be3-4f6a-b608-1e5b89995e7d -->
 
-> **The one idea:** content modelling is a third design discipline, distinct from database design and from component design — and the question it answers is not *"what shape is this data?"* but ***"what should a non-technical person be able to change, and how badly can they break the page doing it?"***
+Isn't that just database design? No. **Content modelling is a third design discipline, distinct from database design and from component design** — and the question it answers is not *"what shape is this data?"* but ***"what should a non-technical person be able to change, and how badly can they break the page doing it?"***
 
----
+The ideas here work with any CMS. The Sanity implementation is [[frontend/frameworks/sanity/index|frameworks/sanity]]; a real 16-type model is munakalati.
 
 ## Coupled vs. headless
 <!-- bite: 65edfb76-5910-4c41-b7fe-e8df7c256b95 -->

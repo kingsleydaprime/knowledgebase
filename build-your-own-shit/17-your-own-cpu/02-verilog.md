@@ -4,7 +4,12 @@ id: 1ff5cd26-0610-4ed8-83eb-58dc4468624b
 
 # Track 2 — Verilog (Describe the Hardware)
 
-**[Advanced]** — Two or three evenings. Produces **synthesisable HDL** that simulates on your laptop and runs on an FPGA if you have one. The track that teaches how hardware is actually built professionally.
+**The Verilog track is describing the PRIME-1 processor in Verilog, a hardware description language, so a tool can simulate it and turn it into gates on an FPGA.**
+
+## What the Verilog track is
+<!-- bite: 46323c63-40be-4567-8800-14802446add3 -->
+
+How is real hardware built? Not by drawing gates: by writing text that a tool turns into gates. This track takes two or three evenings and ends with synthesisable Verilog that simulates on your laptop and runs on an FPGA if you have one.
 
 > [!WARNING]
 > **The Verilog on this page has not been simulated.** Unlike tracks 1 and 3, whose Python was executed and whose output is the real output, this environment had no `iverilog` or `verilator` available.

@@ -4,7 +4,7 @@ id: 89a74ce4-d472-43bd-8506-4aed01c18d8f
 
 # The Geometry of Linear Programs
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]].
+**The geometry of a linear program is the picture of its limits as a region with straight edges, and of its goal as a direction to push in.**
 
 ## Before you start
 <!-- bite: 938a2841-1ba5-419b-849f-fcc4978542c0 -->
@@ -18,6 +18,11 @@ After this lesson you will be able to:
 3. Convert an LP to standard form with slack variables, and list its basic solutions by hand.
 
 **Study route:** sections 1–3 with a pencil and graph paper. Stop after section 3 and do the workshop graph yourself with the note closed. Then sections 4–5.
+
+## What the geometry of a linear program is
+<!-- bite: cfb55e76-d893-4cfe-9565-7d24a4935898 -->
+
+Why draw a linear program? With two variables you can see the whole problem: the allowed region is a shape with straight sides, and the best answer always sits at one of its corners. Every method for solving linear programs builds on that one fact.
 
 ## Think of it like this
 <!-- bite: 729352b4-ad2d-4434-bb59-ad122ae9d6cd -->

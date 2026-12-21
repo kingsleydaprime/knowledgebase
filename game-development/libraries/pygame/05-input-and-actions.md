@@ -4,7 +4,7 @@ id: 00c306a1-1356-4209-85c7-18db422eb242
 
 # Input and Actions
 
-**An action is a named intention — "left", "right", "jump" — and the game asks about actions, never about physical keys.** Pygame reports keys as events (`KEYDOWN`, `KEYUP`) whenever they happen, which is not when our fixed steps run. This lesson puts an `Input` class between the events and the game, so the game can ask three different questions: is it **held**, was it **pressed** this step, was it **released** this step?
+**An action is a named intention — "left", "right", "jump" — and the game asks about actions, never about physical keys.**
 
 ## Before you start
 <!-- bite: ef45f093-2272-4d0a-a1f6-8f89093265b1 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - turn `KEYDOWN`/`KEYUP` events into a small set of actions with an `Input` class;
 - tell a tap from a hold, and stop one press counting in several steps;
 - drive Ada's box left and right with actions, and clear one-off events at the end of each step.
+
+## What an action is
+<!-- bite: 3d551866-cfa7-4619-9c23-0306ba699a3b -->
+
+Should the game care which key you pressed? Pygame reports keys as events (`KEYDOWN`, `KEYUP`) whenever they happen, which is not when our fixed steps run. Now we put an `Input` class between the events and the game, so the game can ask three different questions: is it **held**, was it **pressed** this step, was it **released** this step?
 
 ## Terms used in this lesson
 <!-- bite: 4312359d-5d5b-485a-b5e9-5c4dea9e1a2a -->

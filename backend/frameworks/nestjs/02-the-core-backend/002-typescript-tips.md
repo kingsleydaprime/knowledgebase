@@ -4,6 +4,13 @@ id: 02d1359c-607d-4e91-953c-a4c3c6402254
 
 # TypeScript Tips
 
+**These are the TypeScript types and habits you meet constantly in a NestJS codebase.**
+
+## What these TypeScript tips cover
+<!-- bite: 0e09f472-113b-48d2-a11e-c2d80ce86b9f -->
+
+Which TypeScript do you actually need for NestJS? Not all of it. A handful of types turn up in almost every file, and knowing where each one comes from makes the errors readable.
+
 ## TypeScript Tips
 <!-- bite: 9b9c05a4-c0e7-4d70-8dc9-735a2d8bcd35 -->
 

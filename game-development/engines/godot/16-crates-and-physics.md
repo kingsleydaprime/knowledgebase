@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - place rigid bodies and let the physics server settle them;
 - push a rigid body from a character body with an impulse after `move_and_slide()`.
 
-## Three body types, one market
+## What the three body types are
 <!-- bite: 93f7fb46-31a9-4235-9ef4-44e083cd9632 -->
+
+Why does a crate fall when a stall doesn't?
 
 ![Three kinds of body: static stalls that never move, a kinematic character your code moves, and dynamic crates gravity moves](../../images/gd3-body-types.svg)
 

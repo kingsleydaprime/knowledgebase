@@ -4,7 +4,12 @@ id: 8b38f769-b3a7-4413-9a69-57f08dd80b3c
 
 # GitHub Actions — Fundamentals
 
-GitHub Actions is GitHub's built-in tool for running tasks automatically when something happens in a repository, such as code being pushed. You describe the tasks in a small text file, and GitHub runs them on its own machines. This lesson covers how those files are laid out and how a run works.
+**GitHub Actions is GitHub's built-in tool for running tasks automatically when something happens in a repository, such as code being pushed.**
+
+## What GitHub Actions is
+<!-- bite: 3b85693b-1d82-4e4f-afd3-bcdf1c483574 -->
+
+How do you make GitHub run your tests on every push? You describe the tasks in a small text file, and GitHub runs them on its own machines.
 
 ## GitHub Actions — How It Works
 <!-- bite: 877fe6f0-1a05-4f90-8720-8f657569a8f5 -->

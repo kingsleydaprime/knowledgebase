@@ -4,9 +4,9 @@ id: 43565e00-6b41-40a6-8606-514381f181a0
 
 # What Information Is
 
-**Source:** `[reference]` — see [[information-theory/index|the domain note]].
+**Information is surprise: the less likely a message was, the more information it carries.**
 
-## The question
+## What information is
 <!-- bite: c93137fc-2931-4346-96bc-aaf6fd2987dc -->
 
 **1948. Claude Shannon, at Bell Labs, asks: how much information is in a message?**

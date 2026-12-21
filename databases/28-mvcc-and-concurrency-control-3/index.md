@@ -4,12 +4,17 @@ id: 86a01ae5-0e15-4957-ae6e-14fe7235350c
 
 # MVCC and Concurrency Control 3: Locks, Deadlocks and the Lab
 
-MVCC and Concurrency Control 2 cleaned up old versions. Writers still block writers, so what do locks queue up, and how do deadlocks form?
+**A lock makes one writer wait for another; a deadlock is two transactions each waiting for a lock the other holds.**
 
 ## Before you start
 <!-- bite: da26d241-e75b-4651-b081-948bf5033d11 -->
 
 You should have read [[databases/27-mvcc-and-concurrency-control-2/index|27 — MVCC and Concurrency Control 2: Old Versions, VACUUM and Wraparound]], which covered where PostgreSQL and InnoDB keep old versions, HOT updates, `VACUUM` and what blocks it, and transaction ID wraparound. This lesson carries straight on from it.
+
+## What locks and deadlocks are
+<!-- bite: e564e885-223c-4332-ab25-5de8d1435eb3 -->
+
+MVCC and Concurrency Control 2 cleaned up old versions. Writers still block writers, so what do locks queue up, and how do deadlocks form?
 
 ## 1. Locking
 <!-- bite: 9fa707c5-bf9b-4827-8871-66d2579b3bf5 -->

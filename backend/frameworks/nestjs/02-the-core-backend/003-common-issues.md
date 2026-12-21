@@ -4,6 +4,13 @@ id: 8279981a-db49-4f15-9767-b7abd385455e
 
 # Common Issues
 
+**These are the NestJS errors you'll hit most often, each with its cause and its fix.**
+
+## What these issues are
+<!-- bite: c843588f-da7c-4d39-9225-8cd03a5e403b -->
+
+Why does Nest say it "can't resolve dependencies"? Most NestJS errors come from a short list of mistakes, and each prints a message you can learn to recognise. Each issue here starts with the exact error text and ends with the fix.
+
 ## Common Issues
 <!-- bite: 37c6c9c4-a574-4d24-ae5f-941168185cea -->
 

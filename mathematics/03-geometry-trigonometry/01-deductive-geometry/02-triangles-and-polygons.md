@@ -4,7 +4,7 @@ id: a0fb4ece-9023-4751-ba3b-0ff070b122c8
 
 # Triangles and Polygons
 
-A triangle is a flat shape with three straight sides, and a polygon is any flat shape with straight sides, like a square or the six-sided cells of a honeycomb. This lesson shows why a triangle's angles always add up to 180 degrees, and how to tell when two triangles are exactly the same shape and size.
+**A triangle is a flat shape with three straight sides, and a polygon is any flat shape with straight sides, like a square or the six-sided cells of a honeycomb.**
 
 ## Before you start
 <!-- bite: 40ca2d73-e99f-45df-b385-d308088d5286 -->
@@ -22,6 +22,11 @@ A triangle is a flat shape with three straight sides, and a polygon is any flat 
 **Study route:** read 1–5, attempt the prediction in section 6 before reading past it, then run the lab — its third block is the one worth your attention.
 
 ---
+
+## What triangles and polygons are
+<!-- bite: 2ab77de0-9cae-4fd6-9d0e-1cdeff307574 -->
+
+What do a square and a honeycomb cell have in common? Straight sides, and angles that follow fixed rules you can prove, starting with the three angles of a triangle adding up to 180°.
 
 ## 1. Why this exists
 <!-- bite: 4c745ace-af49-4e1a-b00d-dfde1f17fbfc -->

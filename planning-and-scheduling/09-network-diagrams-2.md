@@ -18,7 +18,7 @@ After this lesson you will be able to:
 3. add up path lengths along the arrows;
 4. compare the two methods and avoid the common drawing mistakes.
 
-## Drawing it as activity on arrow
+## What an activity-on-arrow diagram is
 <!-- bite: 5d67b754-6098-4cbe-890f-759cd29a1ed2 -->
 
 The fence drew neatly as boxes. What changes when each activity becomes an arrow instead?

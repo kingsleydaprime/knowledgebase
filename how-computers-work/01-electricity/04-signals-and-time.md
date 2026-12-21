@@ -4,7 +4,7 @@ id: 72976ee2-9c20-4824-ade1-14f038cfc40e
 
 # Module 4: Signals and Time (Why Nothing Happens Instantly)
 
-A signal is a voltage that changes over time to carry information, and changing a voltage always takes a little time. Nothing in a circuit switches instantly. That small delay is what decides how fast your phone's processor can run.
+**A signal is a voltage that changes over time to carry information, and changing a voltage always takes a little time.**
 
 ## Before you start
 <!-- bite: 6cef9a03-cf0f-4c86-9384-1bdc1fca1418 -->
@@ -23,6 +23,11 @@ A signal is a voltage that changes over time to carry information, and changing 
 **Study route:** sections 1–5 build the model. Section 6 is the one that connects to processor design — read it slowly.
 
 ---
+
+## What a signal is
+<!-- bite: 7c7233d4-e413-4f5e-b522-76e97e800406 -->
+
+Can a voltage change instantly? Nothing in a circuit switches instantly. That small delay is what decides how fast your phone's processor can run.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: e2b121e0-d998-43e9-99cb-a7f63ad1ea58 -->

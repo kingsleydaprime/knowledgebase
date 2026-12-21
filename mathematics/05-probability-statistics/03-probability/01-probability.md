@@ -4,7 +4,7 @@ id: a815f537-2237-4cab-984b-d0c7ad7b4537
 
 # Probability
 
-Probability is a number between 0 and 1 that says how likely something is to happen, where 0 means it never will and 1 means it surely will. Weather apps, football predictions and games of chance with dice or cards all rely on it.
+**Probability is a number between 0 and 1 that says how likely something is to happen, where 0 means it never will and 1 means it surely will.**
 
 ## Before you start
 <!-- bite: 3fd06f70-0f5c-4b54-9557-bc906e1f79d2 -->
@@ -23,6 +23,11 @@ Probability is a number between 0 and 1 that says how likely something is to hap
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 4 is the result most people refuse to believe.
 
 ---
+
+## What probability is
+<!-- bite: 8762b358-c690-43f9-91fc-6f90f61ca56c -->
+
+How likely is rain tomorrow? Weather apps, football predictions and games of chance with dice or cards all rely on it.
 
 ## 1. Why this exists
 <!-- bite: 69dec04a-2040-4a7f-950e-c9a9a7aff9a8 -->

@@ -4,7 +4,12 @@ id: 4761e608-6ee5-40b1-b5cd-c88350658aaa
 
 # Kinematics of Deformation
 
-Kinematics of deformation is describing how a body moves and changes shape, without asking yet what forces caused it. It is pure geometry: you compare the body before and after, like a sponge before and after you squeeze it.
+**Kinematics of deformation is describing how a body moves and changes shape, without asking yet what forces caused it.**
+
+## What kinematics of deformation is
+<!-- bite: e6a05d25-70fc-4023-9d81-8dd7b01e5f1e -->
+
+How do you describe a squeeze without asking what caused it? It is pure geometry: you compare the body before and after, like a sponge before and after you squeeze it.
 
 ## The two configurations
 <!-- bite: 76b96e39-ee83-4698-a533-c4bce2357971 -->

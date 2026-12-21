@@ -4,7 +4,7 @@ id: 7f490df2-4488-46fd-918f-c567d6cd4b84
 
 # Multimodal
 
-Multimodal means an AI model that can take in more than text, such as photos, screenshots, PDFs or audio. It lets an app do things like read a receipt from a photo or describe a picture. Sending a picture to a chatbot and asking what is in it is the everyday version.
+**Multimodal means an AI model that can take in more than text, such as photos, screenshots, PDFs or audio.**
 
 ## Before you start
 <!-- bite: 07c62e71-f4f1-41aa-a72d-6b65d7c6d4c6 -->
@@ -23,6 +23,11 @@ After this lesson you will be able to:
 4. Extract data from an image with the same checks as text, and name the generation, speech and video models an engineer reaches for.
 
 **Study route.** Read §1–4, stop at the prediction in §3, then §5–6 and the lab.
+
+## What multimodal means
+<!-- bite: 258669d2-81cb-4d04-b950-f467035c426c -->
+
+Can a model read a photo of a receipt? It lets an app do things like read a receipt from a photo or describe a picture. Sending a picture to a chatbot and asking what is in it is the everyday version.
 
 ## Think of it like this
 <!-- bite: 6dc78d20-6245-45c3-acd4-7573c06ac6c5 -->

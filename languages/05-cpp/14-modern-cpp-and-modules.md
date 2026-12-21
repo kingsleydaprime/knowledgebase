@@ -4,7 +4,12 @@ id: bf49a605-6213-4988-927f-963ebbeac949
 
 # Modern C++ and Modules
 
-Modern C++ means the language as it has been since C++11, with many newer, safer ways of doing things, and modules are a newer way of sharing code between files instead of headers. Much C++ you meet online is still written in the older style. This lesson shows what changed in each version, which parts to use, and where modules stand today.
+**Modern C++ means the language as it has been since C++11, with many newer, safer ways of doing things, and modules are a newer way of sharing code between files instead of headers.**
+
+## What modern C++ is
+<!-- bite: 9b6da066-7a61-4930-9755-b9563f64c3a2 -->
+
+Why does C++ look so different from one website to the next? Much C++ you meet online is still written in the older style.
 
 ## The dividing line
 <!-- bite: 9ae2e083-596e-45d7-a8cd-2687ec42d3ed -->

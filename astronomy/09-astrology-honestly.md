@@ -4,9 +4,14 @@ id: 8448ddc3-2627-4c92-a401-8d32e741a4be
 
 # Astrology, Honestly
 
-**This note exists because astronomy and astrology get named in the same breath, and the relationship between them is genuinely interesting.** It is written to be accurate rather than either dismissive or credulous — and it is placed in an astronomy folder, so it should be clear from the start where it lands: **astrology has been tested as a predictive system, repeatedly, and does not work.**
+**Astrology is the belief that the positions of the Sun, Moon and planets, especially at your birth, shape your character and your life.**
 
-**That is a claim about predictive validity, not about the people who find meaning in it** — and the second half of this note is about why something that fails testing can still feel so precise, which is a real and well-studied psychological question.
+## What astrology is
+<!-- bite: c2bf6796-3791-40c3-94e8-4444533e1938 -->
+
+Why does it come up in astronomy at all? Because the two get named in the same breath, and for most of history they were the same thing. Today the answer is clear: **astrology has been tested as a predictive system, repeatedly, and does not work.**
+
+**That is a claim about predictive validity, not about the people who find meaning in it.** Why something that fails testing can still feel so precise is a real and well-studied question in psychology.
 
 ## They were the same thing for most of history
 <!-- bite: 84bd7f13-7bf7-4a37-8a30-5fdf2b36290b -->

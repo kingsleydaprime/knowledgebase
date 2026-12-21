@@ -4,7 +4,7 @@ id: a66fc49f-6a51-49c9-83f3-54086822ff7f
 
 # Coordinate Geometry
 
-Coordinate geometry is describing points and lines with numbers, using a grid where every point has an x value and a y value. A map app does the same thing when it finds the distance between you and a shop, and once shapes are numbers, geometry questions become algebra questions.
+**Coordinate geometry is describing points and lines with numbers, using a grid where every point has an x value and a y value.**
 
 ## Before you start
 <!-- bite: 984c0710-e38f-4623-ad5f-61c357259654 -->
@@ -23,6 +23,11 @@ Coordinate geometry is describing points and lines with numbers, using a grid wh
 **Study route:** read 1–6, attempt the prediction in section 5, then run the lab. Block 5 of the lab is the point of the lesson.
 
 ---
+
+## What coordinate geometry is
+<!-- bite: e5fc7b93-b49c-454b-a354-9a23af4c9c80 -->
+
+How do you describe a point with numbers? A map app does the same thing when it finds the distance between you and a shop, and once shapes are numbers, geometry questions become algebra questions.
 
 ## 1. Why this exists
 <!-- bite: 6726835e-0eeb-4785-824a-765df82aa30a -->

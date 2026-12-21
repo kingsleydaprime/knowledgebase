@@ -4,12 +4,17 @@ id: 8d4a6441-3262-4501-9e7c-1c87b348c9fa
 
 # Optimal Control 2: The Discrete Recipe, Worked
 
-Optimal Control 1 built the Hamiltonian recipe and solved one problem. Can you score plans, run the costate backwards and handle both kinds of end?
+**Discrete optimal control finds the input sequence that minimises a cost over a horizon, with a state equation run forwards and a costate run backwards.**
 
 ## Before you start
 <!-- bite: c6378810-1449-4b52-8244-e93306558087 -->
 
 You should have read [[control-theory/69-optimal-control-1|69 — Optimal Control 1: The Performance Index and the Discrete Recipe]], which covered choosing the inputs that make a cost smallest, and the Hamiltonian recipe solved on a two-step problem. This lesson carries straight on from it.
+
+## What the discrete recipe is
+<!-- bite: 19f59934-9834-4bf5-9518-634a980fbcda -->
+
+Optimal Control 1 built the Hamiltonian recipe and solved one problem. Can you score plans, run the costate backwards and handle both kinds of end?
 
 ## Worked example 1: scoring fresh candidate plans
 <!-- bite: c4f943a2-c3c2-4f1c-bebc-a3b1ee4aedf6 -->

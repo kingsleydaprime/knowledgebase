@@ -4,7 +4,7 @@ id: 472b88d1-b418-49b8-8ce4-a0a9fb745fb6
 
 # Partial Derivatives
 
-A partial derivative is the rate of change of a function that has several inputs, when you change just one input and hold the others still. Think of a hill: how steep it is depends on which direction you walk. The same idea is used when machine learning models learn.
+**A partial derivative is the rate of change of a function that has several inputs, when you change just one input and hold the others still.**
 
 ## Before you start
 <!-- bite: 9c53de3d-b519-4804-af17-3b5f9753165b -->
@@ -20,6 +20,11 @@ A partial derivative is the rate of change of a function that has several inputs
 4. Explain why gradient descent works, in terms of the gradient's direction.
 
 ---
+
+## What a partial derivative is
+<!-- bite: 6c86b48e-e5b3-49a7-a919-19d882ab359b -->
+
+How steep is a hill? Think of a hill: how steep it is depends on which direction you walk. The same idea is used when machine learning models learn.
 
 ## 1. Several inputs, one output
 <!-- bite: bff1f6cb-95e8-4a1f-9e5a-fae256928940 -->

@@ -4,7 +4,12 @@ id: b65d3ca4-1bdc-4393-b62d-2b492420ed01
 
 # Exploratory and Diagnostic Analysis
 
-Exploratory analysis is looking through data to understand it before you trust it, and diagnostic analysis is digging into the data to find out why something changed. If an app's sign-ups suddenly drop on Tuesday, diagnostic analysis is how you find the cause. These are the skills analysts use most to get to a correct answer.
+**Exploratory analysis is looking through data to understand it before you trust it, and diagnostic analysis is digging into the data to find out why something changed.**
+
+## What exploratory and diagnostic analysis are
+<!-- bite: 76625985-1cbe-40c5-8738-5f0c1eb60c29 -->
+
+When do you need them? If an app's sign-ups suddenly drop on Tuesday, diagnostic analysis is how you find the cause. These are the skills analysts use most to get to a correct answer.
 
 ## Think of it like this
 <!-- bite: 737cf492-a4b7-499a-b6de-620c3e2dd788 -->

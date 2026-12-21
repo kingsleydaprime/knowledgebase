@@ -4,7 +4,12 @@ id: 30f046db-6c33-4dba-86f1-2d2e3a20db67
 
 # What Makes Mobile Different
 
-Mobile development is building apps that run on phones and tablets, like the apps on your own phone. A phone app runs on a battery, in someone's hand, on a network that keeps dropping, and the phone can close it at any moment. Everything that makes mobile different from building websites comes from those facts.
+**Mobile development is building apps that run on phones and tablets, like the apps on your own phone.**
+
+## What mobile development is
+<!-- bite: a5bc377a-8f1e-48f1-88fb-85bca0479d8e -->
+
+What makes a phone app different from a website? A phone app runs on a battery, in someone's hand, on a network that keeps dropping, and the phone can close it at any moment. Everything that makes mobile different from building websites comes from those facts.
 
 ## Think of it like this
 <!-- bite: d4608292-442d-4e70-a889-2a4f064cda77 -->

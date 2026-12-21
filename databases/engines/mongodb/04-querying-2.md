@@ -4,12 +4,17 @@ id: bb94016f-9077-4cc3-ab4e-a3504711e52f
 
 # Querying 2: find, Updates and Pipelines, Worked
 
-Querying 1 gave you `find`, updates and pipelines. What does each stage hand to the next on real documents?
+**A MongoDB query finds documents with `find` or changes them with an update; an aggregation pipeline passes documents through stages, each handing its output to the next.**
 
 ## Before you start
 <!-- bite: 08eadfc3-c5ff-4587-827c-62acd13d2689 -->
 
 You should have read [[databases/engines/mongodb/03-querying-1|03 — Querying 1: find, Updates and Pipelines]], which covered `find`, updates, and aggregation pipelines with `$lookup` and `$unwind`. This lesson carries straight on from it.
+
+## What a pipeline does
+<!-- bite: c85f923d-8b59-42aa-8e0c-87799537251f -->
+
+Querying 1 gave you `find`, updates and pipelines. What does each stage hand to the next on real documents?
 
 ## Worked example 1: dishes tagged rice
 <!-- bite: e1f5d2f2-83fb-476c-b8aa-3e1a55a98fff -->

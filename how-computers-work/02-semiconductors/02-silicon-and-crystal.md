@@ -4,7 +4,7 @@ id: ab151c6f-ac70-4191-b246-71bcc3f8433e
 
 # Module 7: Silicon and the Crystal Lattice (From Sand to Wafer)
 
-Silicon is the material almost every computer chip is made from, and a crystal is a solid whose atoms sit in a neat, repeating pattern. Silicon starts out as ordinary sand. This lesson follows how it becomes the very pure, thin discs, called wafers, that the chip in your phone was cut from.
+**Silicon is the material almost every computer chip is made from, and a crystal is a solid whose atoms sit in a neat, repeating pattern.**
 
 ## Before you start
 <!-- bite: 9e391ffa-a663-427c-85f6-5acead42f7d2 -->
@@ -22,6 +22,13 @@ Silicon is the material almost every computer chip is made from, and a crystal i
 **Study route:** section 5 contains the argument the rest of Part III depends on. Sections 3–4 are process description — read for understanding, not memorisation.
 
 ---
+
+## What silicon and a crystal are
+<!-- bite: ed37b094-a06e-432f-8c64-382d0aabdeb1 -->
+
+What are chips made from? Silicon starts out as ordinary sand.
+
+It ends up as very pure, thin discs called wafers.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 5c4dfafe-0904-4e70-8ef2-5576849cd57d -->

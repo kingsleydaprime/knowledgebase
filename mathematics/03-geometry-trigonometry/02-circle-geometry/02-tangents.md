@@ -4,7 +4,7 @@ id: 7347eb38-4026-4966-a310-d40675b54814
 
 # Tangents to a Circle
 
-A tangent is a straight line that just touches a circle at one point without cutting into it, like a ruler resting against a coin. This lesson covers the rules tangents follow and how they connect to the lines that do cut through a circle.
+**A tangent is a straight line that just touches a circle at one point without cutting into it, like a ruler resting against a coin.**
 
 ## Before you start
 <!-- bite: 8eb3146e-78cf-42e3-bffc-98e55e99be3f -->
@@ -23,6 +23,11 @@ A tangent is a straight line that just touches a circle at one point without cut
 **Study route:** read 1–5, attempt the prediction in section 5, then run the lab, then the practice task.
 
 ---
+
+## What a tangent is
+<!-- bite: c0efa46f-725a-4b26-85a0-6fb30a866075 -->
+
+What happens where a straight line just touches a circle? It meets the radius at a right angle, and much of what tangents do follows from that one fact.
 
 ## 1. Why this exists
 <!-- bite: 81dbb6b6-8ca4-40e0-a437-66d3cfbeac94 -->

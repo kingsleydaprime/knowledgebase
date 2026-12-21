@@ -4,7 +4,7 @@ id: b4dab19f-e8f1-4817-bdc2-f9b988a15ac1
 
 # Linking and Loading
 
-Linking is joining the separate compiled pieces of a program, and the libraries it uses, into one file you can run, and loading is the operating system putting that file into memory and starting it. Every time you open an app, a loader does this for you. This lesson shows how the pieces find each other.
+**Linking is joining the separate compiled pieces of a program, and the libraries it uses, into one file you can run, and loading is the operating system putting that file into memory and starting it.**
 
 ## Before you start
 <!-- bite: dc55cd03-9982-462e-ba78-ed7872c9aee4 -->
@@ -21,6 +21,11 @@ Linking is joining the separate compiled pieces of a program, and the libraries 
 4. Explain the difference between static and dynamic linking, and what the dynamic loader does.
 
 ---
+
+## What linking and loading are
+<!-- bite: 28df69d1-5eb2-42c4-a0e3-4664e138975a -->
+
+What happens when you open an app? Every time you open an app, a loader does this for you.
 
 ## 1. The gap this fills
 <!-- bite: 2d190e35-ca68-4fc4-9c11-7faa47c10443 -->

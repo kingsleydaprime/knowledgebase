@@ -4,7 +4,12 @@ id: 4de029d4-4d2e-41dc-ac0b-cfca4abf2f23
 
 # Transactions and the Mempool
 
-A transaction is a signed request from your account to Ethereum, such as sending money or calling a program, and the mempool is the waiting room where it sits before it is added to the chain. Every account numbers its transactions in order, a bit like numbered cheques in a cheque book. This lesson covers the bugs that numbering causes and how transactions wait and get replaced.
+**A transaction is a signed request from your account to Ethereum, such as sending money or calling a program, and the mempool is the waiting room where it sits before it is added to the chain.**
+
+## What a transaction and the mempool are
+<!-- bite: 184a6c19-143e-4c31-93e6-e01e1cb0e2e2 -->
+
+Where does your transaction wait? Every account numbers its transactions in order, a bit like numbered cheques in a cheque book.
 
 ## The nonce, and the three bugs it causes
 <!-- bite: ef354382-ad65-46fd-8bc7-2bf408e45bdc -->

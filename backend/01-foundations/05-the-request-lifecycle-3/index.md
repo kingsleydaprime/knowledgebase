@@ -6,6 +6,11 @@ id: b8bd1341-83a3-4750-a9c5-84cf3bc36253
 
 **The order of a backend's middleware decides what each stage can see and what it protects, so the same nine stages in a different order can let password guessers through, break every browser, or turn "slow down" into "we broke".**
 
+## What middleware order decides
+<!-- bite: 35dd9d1d-f9a4-41df-adf8-1b5b4881bcca -->
+
+Does it matter which stage runs first? Yes. Each stage only sees what the stages before it let through, so the rate limiter, the CORS check and the login check each protect only what comes after them.
+
 ## Why the order matters
 <!-- bite: 15e8b279-87ba-4749-8d9f-45a504751da9 -->
 

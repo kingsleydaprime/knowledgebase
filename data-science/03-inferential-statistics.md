@@ -4,7 +4,12 @@ id: bb91383f-2af5-4ab9-8ad6-7c580097c801
 
 # Inferential Statistics
 
-Inferential statistics is the part of statistics that lets you use a small group (a sample) to say something about a much bigger group (the population), and to say how sure you can be. You almost never have data on everyone. An election poll that asks 1,000 people and reports a margin of error is doing exactly this.
+**Inferential statistics is using a small group (a sample) to say something about a much bigger group (the population), and saying how sure you can be.**
+
+## What inferential statistics is
+<!-- bite: 3e0da132-690c-49a1-8fcd-834ce0857bc2 -->
+
+Why not just ask everyone? You almost never can. An election poll asks 1,000 people and reports a margin of error: that margin is inferential statistics at work.
 
 ## Population vs sample — the whole point
 <!-- bite: 3506f405-bf12-457b-9f04-51355860f5a0 -->

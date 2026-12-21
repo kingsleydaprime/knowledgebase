@@ -4,12 +4,17 @@ id: 218a5574-1ddf-4be7-a272-36d7e868682d
 
 # State Space 3: Solution and Eigenvalues, Worked
 
-State Space 2 solved the state equation and read the poles as eigenvalues. What happens when you work real models through it, slips included?
+**The solution of the state equation gives the state at any time from its start and the input, and the eigenvalues of $A$ are the system's poles.**
 
 ## Before you start
 <!-- bite: 9eb6fa64-f262-4c31-8264-fff52addd318 -->
 
 You should have read [[control-theory/56-state-space-2|56 — State Space 2: Solution, Eigenvalues and Conversions]], which covered solving the state equation, why the eigenvalues are the poles, converting to transfer functions, and discretising. This lesson carries straight on from it.
+
+## What the state solution and eigenvalues are
+<!-- bite: 9c39637d-708f-49bb-a84d-847a1846a813 -->
+
+State Space 2 solved the state equation and read the poles as eigenvalues. What happens when you work real models through it, slips included?
 
 ## Worked example 1: a repeated pole from a mechanics model
 <!-- bite: ec32f8d0-14ae-4bb4-a087-1019841b1e9a -->

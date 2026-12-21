@@ -4,11 +4,12 @@ id: 24f3032b-6eae-4e16-ae3d-22069671bad7
 
 # Access Network-Attached Storage
 
-> RHCSA V10
+**Network-attached storage is storage on another machine that you mount over the network, usually with NFS.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. RHCSA tests the **client** side of this — mounting storage that lives on another machine — not standing up an NFS server yourself.
+## What network-attached storage is
+<!-- bite: 05fd1503-9cc5-4e8b-9810-40d99cd89cc7 -->
 
----
+How do you use a disk that's on another server? Mount it. The [[devops/01-linux/15-rhcsa/index|RHCSA]] tests this **client** side — mounting storage that lives on another machine — not standing up an NFS server yourself.
 
 ## NFS — Network File System
 <!-- bite: c9edc44c-a7e9-44c4-bbd3-80b76692fbae -->

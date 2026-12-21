@@ -4,7 +4,12 @@ id: 0ae61803-ede2-45af-88b0-45fb67aa4e06
 
 # ROS and Robot Software
 
-ROS, the Robot Operating System, is a widely used set of tools for writing robot software as many small programs that send messages to each other. One program might read the camera, another plan the path and another drive the motors. If one of them crashes, the others keep going.
+**ROS, the Robot Operating System, is a widely used set of tools for writing robot software as many small programs that send messages to each other.**
+
+## What ROS is
+<!-- bite: 609abd45-343c-413e-9acb-d01acfad9272 -->
+
+How do a robot's many programs work together? One program might read the camera, another plan the path and another drive the motors. If one of them crashes, the others keep going.
 
 ## Why an architecture at all
 <!-- bite: bcd76c3f-a58d-4654-8add-d3cea04f18ec -->

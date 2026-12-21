@@ -4,7 +4,12 @@ id: 8bcb6a26-0dff-4f70-b6c2-61a9fb4c63cd
 
 # Caching, Artifacts and Matrix Builds
 
-Caching is saving work from one pipeline run, such as downloaded packages, so the next run can reuse it instead of starting over. Artifacts are files one job produces and passes to another, and a matrix runs the same job on many versions at once. Together they make pipelines faster and check more cases.
+**Caching is saving work from one pipeline run, such as downloaded packages, so the next run can reuse it instead of starting over.**
+
+## What caching, artifacts and matrix builds are
+<!-- bite: 252d1414-1f8d-4a2e-87dd-8516c9cae3be -->
+
+Why download the same packages on every run? Artifacts are files one job produces and passes to another, and a matrix runs the same job on many versions at once. Together they make pipelines faster and check more cases.
 
 ## Caching
 <!-- bite: dc5d6cf3-d8a6-4b04-88d9-54035ee92956 -->

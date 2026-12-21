@@ -4,6 +4,13 @@ id: 1cf27b1c-faee-4bc1-8894-a95b9611263a
 
 # Programming Paradigms
 
+**A programming paradigm is a style of organising a program: a set of ideas about what the building blocks are and how they fit together.**
+
+## What a paradigm is
+<!-- bite: 11e23741-272a-449c-aa5d-0155335133f3 -->
+
+Why do people argue about paradigms?
+
 A **paradigm** is a style of organising a program — a set of ideas about what the building blocks are and how they fit together. The words get used loosely and territorially. They're less mystical than they sound, and there are really only two roots.
 
 ## The root distinction: how vs what

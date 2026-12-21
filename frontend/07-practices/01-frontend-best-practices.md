@@ -4,7 +4,12 @@ id: 0d6abc95-ba2b-40dc-ba9e-bd6734d1f3ff
 
 # Frontend Best Practices — Accessibility, Performance, Component Design
 
-The practices that separate a frontend that works on your machine, with your mouse, on your fast connection, from one that actually works for everyone it's shipped to.
+**Frontend best practices are the habits that make a frontend work for everyone it ships to, not just on your machine, with your mouse, on your fast connection.**
+
+## What frontend best practices are
+<!-- bite: 67e6ca5e-1896-49a6-a370-1c99d23a0988 -->
+
+Does it work everywhere, or just for you? Accessibility, performance and component design are the three places a frontend most often works for its builder and fails its users.
 
 ## Accessibility (a11y) — not an edge case
 <!-- bite: fef7f726-f4d9-4d5d-8a7e-6b84d782790f -->

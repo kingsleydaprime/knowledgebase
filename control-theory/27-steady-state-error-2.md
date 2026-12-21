@@ -4,12 +4,17 @@ id: 4b72fb4c-0d03-4a42-bf91-fe9a3610b57e
 
 # Steady-State Error 2: Error Constants Worked and Designing a Gain
 
-Steady-State Error 1 gave you the three error constants and the integrator table. How do you use them on ramps and parabolas, and pick a gain that meets an error limit?
+**An error constant sets the steady-state error a loop leaves for a step, a ramp or a parabola.**
 
 ## Before you start
 <!-- bite: 5aa3a9cb-5c51-4d02-aaca-bed51d26d5bf -->
 
 You should have read [[control-theory/26-steady-state-error-1|26 — Steady-State Error 1: Test Inputs and Error Constants]], which covered the error left once a response settles, the three test inputs, and how the number of integrators decides it. This lesson carries straight on from it.
+
+## What the error constants are
+<!-- bite: b99f8aef-f294-4e2c-a2c3-da1d6c9b283d -->
+
+Steady-State Error 1 gave you the three error constants and the integrator table. How do you use them on ramps and parabolas, and pick a gain that meets an error limit?
 
 ## Worked example 2: a velocity constant and ramp errors
 <!-- bite: 45a4a879-8607-405c-8240-15c1e96b0dec -->

@@ -4,7 +4,12 @@ id: 4cc52cff-f841-46df-ba78-40935cb50e52
 
 # Platform Engineering
 
-The discipline exists because of a specific, well-documented failure: **DevOps succeeded, and then stopped scaling.**
+**Platform engineering is building an internal platform of self-service tools so product teams can ship without each running their own infrastructure.**
+
+## What platform engineering is
+<!-- bite: f4fdc277-587c-492e-9308-3c00c9f20ded -->
+
+Why did it appear? Because of a specific, well-documented failure: **DevOps succeeded, and then stopped scaling.**
 
 ## The two ways a successful DevOps team breaks
 <!-- bite: 6c1461c4-ebff-4b61-b6cf-35b5da0b543d -->

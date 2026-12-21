@@ -4,12 +4,17 @@ id: c80238fc-daf0-4124-b68e-d91401c20e93
 
 # Signal Flow Graphs 3: Mason's Gain Formula, Worked
 
-Signal Flow Graphs 2 built Mason's formula from loops, the determinant and cofactors. Can you apply it cleanly when the graph gets crowded?
+**Mason's gain formula gives the overall gain of a signal flow graph from its forward paths, its loops and its determinant.**
 
 ## Before you start
 <!-- bite: 97c2a050-c834-4083-ba08-7840b738b169 -->
 
 You should have read [[control-theory/17-signal-flow-graphs-2|17 — Signal Flow Graphs 2: Mason's Gain Formula]], which covered Mason's formula: the determinant, the cofactors, and the transfer function in one step from a signal flow graph. This lesson carries straight on from it.
+
+## What Mason's gain formula is
+<!-- bite: bd01c4eb-82c9-466a-9985-49ffface3c01 -->
+
+Signal Flow Graphs 2 built Mason's formula from loops, the determinant and cofactors. Can you apply it cleanly when the graph gets crowded?
 
 ## Worked example 2: one path, every loop touching it
 <!-- bite: f50c1e38-9eb8-4bbe-a3ec-fa9237ac3042 -->

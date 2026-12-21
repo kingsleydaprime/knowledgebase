@@ -4,7 +4,7 @@ id: fd779309-b45c-43ab-b995-5dfcfecb3ae6
 
 # Screens, Menus and the HUD
 
-**The game's screens are a state machine — title, playing, paused, won, over — with a table of which event moves between which modes, and only `playing` moves the world.** raylib already draws the world every frame whatever the mode; this lesson teaches `update` to stand still, gives Enter and Escape their jobs, and puts a message on screen for every mode but playing. The flag finally ends the game.
+**The game's screens are a state machine — title, playing, paused, won, over — with a table of which event moves between which modes, and only `playing` moves the world.**
 
 ## Before you start
 <!-- bite: 2df57776-008b-4098-868f-1a8f52c736cb -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - write the game's modes as a transition table in `modes.c`;
 - only update the world while playing, and draw a message in the other modes;
 - reset the level when a new game starts, and win at the flag.
+
+## What a screen state machine is
+<!-- bite: de7db8dd-fcda-458b-885c-778f72e5cbe5 -->
+
+What stops the world while the game is paused? raylib already draws the world every frame whatever the mode; now we teach `update` to stand still, gives Enter and Escape their jobs, and puts a message on screen for every mode but playing. The flag finally ends the game.
 
 ## Terms used in this lesson
 <!-- bite: ff4ffe5a-f97a-437e-aff9-2226556d838e -->

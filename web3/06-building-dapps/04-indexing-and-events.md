@@ -4,7 +4,12 @@ id: e841c674-6c7e-410f-88a0-aac33d5467d7
 
 # Indexing and Events
 
-Indexing is copying data out of a blockchain into a normal database, so an app can search and sort it quickly. A blockchain can't answer questions like "show me all my past trades", even though your wallet shows you that list. This lesson shows how apps build that searchable copy from the messages contracts announce.
+**Indexing is copying data out of a blockchain into a normal database, so an app can search and sort it quickly.**
+
+## What indexing is
+<!-- bite: dbe3d763-ac36-441e-804d-2af36929ae64 -->
+
+Can a blockchain search its own history? A blockchain can't answer questions like "show me all my past trades", even though your wallet shows you that list.
 
 ## The problem, stated once
 <!-- bite: 19cce8c8-a9a8-44d6-a270-780b46c9b39c -->

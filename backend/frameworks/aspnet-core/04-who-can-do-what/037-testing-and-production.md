@@ -4,7 +4,12 @@ id: 35791ee4-0897-4ea8-bbb0-08951890c011
 
 # Testing and Production
 
-This lesson covers testing an ASP.NET Core backend and getting it ready for real users. A tool called WebApplicationFactory runs your whole app inside a test, so you can send it requests without a real network. Testcontainers adds a real database for those tests.
+**Testing an ASP.NET Core backend means running the whole app inside a test and sending it real requests; getting it ready for production means everything it needs before real users depend on it.**
+
+## What testing and production work involve
+<!-- bite: 2318319c-ad07-4b57-95fb-8a4b594795ec -->
+
+How do you test the whole app without deploying it? A tool called WebApplicationFactory runs your whole app inside a test, so you can send it requests without a real network. Testcontainers adds a real database for those tests.
 
 ## Integration testing is unusually good here
 <!-- bite: aa939c9c-3857-453d-b31a-66bc4e7c5a2c -->

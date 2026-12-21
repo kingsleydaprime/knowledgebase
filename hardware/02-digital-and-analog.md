@@ -4,7 +4,14 @@ id: c807d936-1bdc-41b1-bf92-983e5502279b
 
 # Digital vs Analog
 
-An analog signal changes smoothly over a range, like the volume knob on an old radio, while a digital signal has only a few fixed values, usually on and off. The real world is analog, but computers only work in digital. This lesson covers the parts that convert between the two, so a device can read a sensor or dim a light.
+**An analog signal changes smoothly over a range, like the volume knob on an old radio, while a digital signal has only a few fixed values, usually on and off.**
+
+## What analog and digital signals are
+<!-- bite: 5d22ed05-30b5-4719-aadf-516917d98b7a -->
+
+Why does a computer need help reading a thermometer? The real world is analog, but computers only work in digital.
+
+So a device needs parts that convert between the two, to read a sensor or dim a light.
 
 ## Analog: The Real World
 <!-- bite: 37faea54-6610-4555-9040-3b6484c9ff52 -->

@@ -2,8 +2,14 @@
 id: c6ce6c0e-2c41-4f13-80ea-973c445b59fb
 ---
 
-## Writing a systemd Service
+# Writing a systemd Service
+
+**A systemd service is your own program, described in a unit file, that systemd starts, stops and restarts for you.**
+
+## What a service unit file is
 <!-- bite: be9abf28-aa92-47f0-ba31-0a04cae75ab3 -->
+
+How do you make your own program run like nginx or postgres?
 
 A service unit file tells systemd how to run your program — what to execute, when to start, what to do if it crashes.
 

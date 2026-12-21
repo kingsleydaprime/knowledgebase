@@ -4,7 +4,12 @@ id: 910b6bb0-64e9-4f91-af35-812bb1fde40f
 
 # The Network Layer — Nodes, Gossip and the Mempool
 
-A blockchain network is a crowd of ordinary computers, called nodes, that pass messages to each other with no central server. When you send a payment from a crypto wallet, the wallet tells one computer, which tells its neighbours, a bit like news spreading through a WhatsApp group. This lesson follows a payment from your wallet until it ends up in the shared record.
+**A blockchain network is a crowd of ordinary computers, called nodes, that pass messages to each other with no central server.**
+
+## What a blockchain network is
+<!-- bite: 7a17bac3-9942-4038-a2ce-27b02ef8fd2b -->
+
+How does your payment reach every computer? When you send a payment from a crypto wallet, the wallet tells one computer, which tells its neighbours, a bit like news spreading through a WhatsApp group.
 
 ## Think of it like this
 <!-- bite: a361beaf-0b9b-466f-8853-fc4ce4efd762 -->

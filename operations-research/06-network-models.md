@@ -4,7 +4,9 @@ id: 7b262398-8c35-4299-9247-597041a78cc7
 
 # Network Models
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]]. The numbers in the worked example were checked by hand; the SciPy script itself has not been run yet — see "Still to run" in [[operations-research/index|the index]].
+**A network model is an optimisation problem drawn as nodes joined by arcs, with something flowing along the arcs.**
+
+The numbers in the worked example were checked by hand; the SciPy script has not been run yet.
 
 ## Before you start
 <!-- bite: 7031eaea-c366-453f-a2a7-76cab3065449 -->
@@ -19,6 +21,11 @@ After this lesson you will be able to:
 4. Find a project's critical path and its slack activities.
 
 **Study route:** sections 1–2, then max flow (section 4) with a pencil. Stop and do check question 2. Then assignment, project scheduling and the code.
+
+## What a network model is
+<!-- bite: ec4e2a23-cac9-48ee-8ee9-c931870625b9 -->
+
+What do roads, cables, job assignments and project schedules have in common? Each can be drawn as points joined by lines with a flow along them. Shortest path, maximum flow, minimum cost and assignment problems all use that one picture.
 
 ## Think of it like this
 <!-- bite: 91059357-f3bd-4f8b-a390-5a7513bc1a97 -->

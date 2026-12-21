@@ -4,12 +4,17 @@ id: 3a295566-89a7-4617-af25-c48121d4f81c
 
 # Root Locus 2: Sketching the Locus, Worked
 
-Root Locus 1 drew one locus rule by rule. Can you sketch fresh ones, and predict what an added zero or pole will do?
+**A root locus is the set of paths the closed-loop poles follow as the gain rises from zero.**
 
 ## Before you start
 <!-- bite: aa2f8f31-1f63-4020-bcde-04829c23246a -->
 
 You should have read [[control-theory/36-root-locus-1|36 — Root Locus 1: Sketching the Locus]], which covered the six rules for drawing where the closed-loop poles go as the gain rises, used on one loop from start to finish. This lesson carries straight on from it.
+
+## What a root locus is
+<!-- bite: 133c527f-a426-472b-b3e7-3bfa0f13a658 -->
+
+Root Locus 1 drew one locus rule by rule. Can you sketch fresh ones, and predict what an added zero or pole will do?
 
 ## Worked example 1: sketching a fresh locus by the six rules
 <!-- bite: a2aa574d-5660-4ac7-9922-18f66e10548d -->

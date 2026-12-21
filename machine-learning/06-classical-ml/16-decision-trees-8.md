@@ -18,7 +18,7 @@ After this lesson you will be able to:
 - explain how random forests and gradient boosting combine many trees;
 - work a forest's vote and average, a bootstrap sample, and two rounds of gradient boosting by hand.
 
-## Pruning: Preventing Over-fitting in Decision Trees
+## What pruning is
 <!-- bite: c0f0e488-ba1f-48cb-9a1c-edc84c637f3e -->
 
 A tree grown until every leaf is pure fits its training data too closely. But how do we stop that? That's pruning. Remember that decision trees are prone to over-fitting. If we let the tree grow until every leaf is pure, it fits the training data too closely and will not generalize well.

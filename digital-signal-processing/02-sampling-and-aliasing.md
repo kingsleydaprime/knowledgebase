@@ -4,14 +4,18 @@ id: db99c068-7be0-46b7-82ab-253d025ce912
 
 # Sampling and Aliasing
 
-Sampling is measuring a real-world signal again and again at regular moments, so the computer can store it as a list of numbers. Aliasing is what goes wrong when you measure too slowly: you get a false signal that looks real. It is why car wheels in a video can look like they are spinning backwards.
+**Sampling is measuring a real-world signal again and again at regular moments, so the computer can store it as a list of numbers.**
 
-## Think of it like this
+## What sampling is
 <!-- bite: ac9d3e20-c7d6-4778-872f-5a81064b6a06 -->
+
+How does a sound become numbers?
 
 To get a real-world signal into a computer, you measure it repeatedly — a snapshot every so often. **Sampling is taking those snapshots**; each one becomes a number.
 
 The critical question: how *often* must you snapshot to capture the signal faithfully? Too slow, and you don't just lose detail — you get **a completely wrong signal** that looks real. That failure has a name (aliasing), a cause, and a precise rule that prevents it.
+
+It is why car wheels in a video can look like they are spinning backwards.
 
 ## Sampling
 <!-- bite: 781cedc8-a0ca-4329-923c-f992412e0017 -->

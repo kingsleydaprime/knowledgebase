@@ -4,7 +4,12 @@ id: 4b1502b6-8c25-44d6-87d4-e57533fef16d
 
 # State Estimation and Filtering
 
-State estimation is a robot's best guess of where it is and how it is moving, built from sensors that are all a bit wrong. Filtering is the method for updating that guess each time a new reading comes in. Your phone's map does something similar when it blends GPS with its motion sensors to show the blue dot.
+**State estimation is a robot's best guess of where it is and how it is moving, built from sensors that are all a bit wrong.**
+
+## What state estimation is
+<!-- bite: 3f125b82-1719-4dc2-b1f3-604d17d9916a -->
+
+Where does a robot think it is? Filtering is the method for updating that guess each time a new reading comes in. Your phone's map does something similar when it blends GPS with its motion sensors to show the blue dot.
 
 ## The premise
 <!-- bite: 490150c9-c38f-4660-bace-385aba80ec8c -->

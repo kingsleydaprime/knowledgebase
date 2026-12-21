@@ -4,9 +4,12 @@ id: f63094df-aee7-4fea-aa9f-32a09b32bf97
 
 # RHCSA Practice Exercises
 
-> RHCSA V10
+**These RHCSA practice exercises are goal-only tasks: you're told the end state you need, not the commands to get there.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. Goal-only tasks, no walkthroughs — this mirrors the actual exam format: you're told the end state you need, not the commands to get there. Each task has a **Verify** line so you can confirm you actually got there, not just that you think you did.
+## What these exercises are
+<!-- bite: e5dd8268-efe9-4824-ae6c-76f50dbad635 -->
+
+How close is this to the exam? Very: the real [[devops/01-linux/15-rhcsa/index|RHCSA]] gives you goals, not walkthroughs. Each task has a **Verify** line so you can confirm you actually got there, not just that you think you did.
 
 ## How to use this
 <!-- bite: 2863318f-51c7-4cf2-95e9-420a5ab11dc9 -->

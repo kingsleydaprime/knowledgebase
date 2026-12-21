@@ -4,7 +4,12 @@ id: 11fb2aa1-4323-45f3-af1d-b5b45d4df798
 
 # Self-Hosting n8n
 
-Self-hosting n8n means running the n8n automation tool on your own server instead of using the paid cloud version. The main reason is to keep your data, such as emails and passwords for other services, on a machine you control. This lesson covers how to set it up and when hosting it yourself is the wrong choice.
+**Self-hosting n8n means running the n8n automation tool on your own server instead of using the paid cloud version.**
+
+## What self-hosting n8n is
+<!-- bite: 4af29831-3bfe-49c3-916b-78c74873da07 -->
+
+Why run it yourself? Mostly to keep your data, such as emails and passwords for other services, on a machine you control. That comes with a price: the server, its database, its backups and its upgrades are now yours to look after.
 
 ## Why self-host
 <!-- bite: dab082a0-4b55-4fb7-a2b5-35018afd6bbd -->

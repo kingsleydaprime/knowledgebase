@@ -4,7 +4,12 @@ id: 7d7c99e6-14a3-4632-a823-32eaaa748e16
 
 # What Web3 Actually Is
 
-Web3 is the idea of building apps on a shared list of records that thousands of computers keep together, with no single company in charge of it. Today, when you have money in your bank app or a username on Instagram, one company keeps the list that says it is yours. Web3 asks what changes when nobody holds that list alone.
+**Web3 is the idea of building apps on a shared list of records that thousands of computers keep together, with no single company in charge of it.**
+
+## What Web3 is
+<!-- bite: 02b5f802-5ccb-4df7-aa03-7cd843232042 -->
+
+Who keeps the records when no company is in charge? Today, when you have money in your bank app or a username on Instagram, one company keeps the list that says it is yours. Web3 asks what changes when nobody holds that list alone.
 
 ## Think of it like this
 <!-- bite: 4c59189b-0375-4dc1-8b66-5ca7ceaa85d0 -->

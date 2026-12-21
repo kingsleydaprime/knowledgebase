@@ -4,13 +4,14 @@ id: 8e03fe30-a0bf-42bf-a0fb-acbe66e3c710
 
 # Text Processing & Searching — grep, find, wc, and friends
 
-> RHCSA V10
+**Text processing and searching is finding files and lines with `grep` and `find`, counting with `wc`, and chaining such tools into pipelines.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]] — the depth-and-examples layer behind "Improving Command Line Productivity Using Shell Scripts" and "Manage files from the Command Line." The base syntax for these tools already exists in [[devops/01-linux/linux-reference|Linux Reference]] (§6 text processing, §20.1 find) and [[devops/01-linux/03-file-operations|File Operations & Text Manipulation]] — this note is the exam-drill version: more examples, more combining-tools-into-pipelines, because that's exactly the shape RHCSA tasks take ("find every file matching X, then do Y to it").
+## What text processing and searching is
+<!-- bite: 0ca34fb9-9a39-458d-9ebb-da1603ae5478 -->
 
-These are also, not coincidentally, the exact commands I lean on constantly while working in this repo — `grep` to locate a section across files, `wc -l` to size up a file before reading it, `find` to locate something by name or type. Muscle memory here pays off far beyond the exam.
+How do you find every file matching X, then do Y to it? Combine tools into a pipeline — exactly the shape [[devops/01-linux/15-rhcsa/index|RHCSA]] tasks take. The base syntax is also in [[devops/01-linux/linux-reference|Linux Reference]] (§6 text processing, §20.1 find) and [[devops/01-linux/03-file-operations|File Operations & Text Manipulation]]; here come more examples and more pipelines.
 
----
+These are also the commands you lean on constantly in any big repo — `grep` to locate a section across files, `wc -l` to size up a file before reading it, `find` to locate something by name or type. Muscle memory here pays off far beyond the exam.
 
 ## cat, tac, nl — reading files with more control
 <!-- bite: fbbca661-1372-4bd0-981c-d5aede1ffef2 -->

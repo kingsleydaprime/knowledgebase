@@ -4,12 +4,17 @@ id: 95b63e6f-9a3a-44a7-8419-7ae378a71683
 
 # Lyapunov Stability 6: Global Stability and LaSalle, Worked
 
-Lyapunov Stability 5 went from local to global, added LaSalle and discrete time. Can you pick the constants, size a region of attraction and step a discrete $V$?
+**A region of attraction is the set of starting points from which a system is guaranteed to return to its equilibrium.**
 
 ## Before you start
 <!-- bite: 9196f105-3878-4ca3-94c2-fab8166c263e -->
 
 You should have read [[control-theory/102-lyapunov-stability-5|102 — Lyapunov Stability 5: Global Stability, LaSalle and Discrete Time]], which covered stability for every starting state, LaSalle's idea, and discrete time. This lesson carries straight on from it.
+
+## What a region of attraction is
+<!-- bite: a9a893f5-84d4-41bb-9f8d-5ddbb229bbec -->
+
+Lyapunov Stability 5 went from local to global, added LaSalle and discrete time. Can you pick the constants, size a region of attraction and step a discrete $V$?
 
 ## Worked example 1: choosing the constant afresh
 <!-- bite: c92c0f8c-b5cd-45ab-a38b-401768e62f43 -->

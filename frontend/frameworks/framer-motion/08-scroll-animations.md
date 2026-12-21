@@ -4,6 +4,13 @@ id: 894be408-9f3b-45ff-a277-c88b83097456
 
 # Scroll-Linked Animations: useScroll, useTransform, useSpring
 
+**Scroll-linked animation ties a value to the scroll position, so it changes continuously as the user scrolls.**
+
+## What scroll-linked animation is
+<!-- bite: 3cae9987-da63-402f-8e0f-2820db242fe7 -->
+
+What if an animation should follow the scroll, not just start on it?
+
 [[frontend/frameworks/framer-motion/04-gestures|`whileInView`]] handles the common "animate once when it enters the viewport" case, but doesn't let a value track scroll position *continuously* — for that (a progress bar that fills as you scroll, a parallax layer, an element that rotates proportionally to scroll distance), Framer Motion provides motion-value hooks. This is the direct equivalent of GSAP's [[frontend/frameworks/gsap/05-scrolltrigger|`scrub: true`]].
 
 ## Motion values

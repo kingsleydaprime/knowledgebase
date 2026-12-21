@@ -4,7 +4,12 @@ id: 607d3672-fb3d-46d5-99c0-0ec324088822
 
 # Beyond P vs NP
 
-This lesson looks at kinds of computing beyond the ordinary P and NP picture: programs that flip coins, quantum computers, proofs that work as a conversation, and limits on memory instead of time. Some of these already show up in practice, for example in how computers test whether a huge number is prime.
+**Beyond P and NP sit the classes for computers that flip coins, quantum computers, proofs that work as a conversation, and limits on memory instead of time.**
+
+## What lies beyond P vs NP
+<!-- bite: ce845352-80d0-491a-8b03-1c5c4ca2a2bc -->
+
+Does every computer just run steps one after another? Not quite. Some flip coins, some use quantum effects, some prove things through back-and-forth questions. Some of these already show up in practice, for example in how computers test whether a huge number is prime.
 
 ## Randomised computation
 <!-- bite: 1398b894-11ce-4d24-89e5-4a560e00f9a0 -->

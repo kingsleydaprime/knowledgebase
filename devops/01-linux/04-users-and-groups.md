@@ -2,8 +2,14 @@
 id: 371db7cc-e7cb-47d1-be0f-09d3d28dee24
 ---
 
-## Users & Groups
+# Users & Groups
+
+**A user is an account that can log in and own files; a group is a set of users who share permissions.**
+
+## What users and groups are
 <!-- bite: b4df6c6f-1a55-4312-a5f0-5bc42e85481d -->
+
+Who is allowed to do what on a Linux machine?
 
 Linux is a multi-user system. From day one it was designed for many people using one machine simultaneously. Everything ties back to that.
 

@@ -4,7 +4,7 @@ id: 78efdec3-eb53-42ea-b672-e66f94ccee84
 
 # Crates with Your Own Physics
 
-**Stalls stand still, so push-out was enough. Crates fall, bounce and get shoved — and raylib has no physics engine. What is the smallest simulation that behaves?**
+**A physics step moves every body's velocity and position forward by one frame, with gravity, bounces and friction as small rules.**
 
 ## Before you start
 <!-- bite: 2e65bf54-9d49-4c09-88dd-a29973f56fac -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - simulate a crate with gravity, a floor bounce and ground friction in `crate.c`;
 - say why velocity-before-position (lesson 06's order) is the step;
 - shove a crate when Ada runs into it, and keep it out of the stalls.
+
+## What a physics step is
+<!-- bite: 2e732d42-afde-4e85-91ef-9f3dd05e2a1f -->
+
+Stalls stand still, so push-out was enough. Crates fall, bounce and get shoved — and raylib has no physics engine. What is the smallest simulation that behaves?
 
 ## Terms used in this lesson
 <!-- bite: ef2166ba-0599-4f4a-830d-945ae755aa10 -->

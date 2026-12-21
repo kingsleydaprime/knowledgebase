@@ -4,7 +4,7 @@ id: c859286b-0e35-4b52-bd25-91e49d330855
 
 # Testing Fundamentals — Unit, Integration, E2E, Test Doubles, TDD
 
-**A test is a small program that runs your code and checks it did what it should, so you find a bug before your users do.** There are three main kinds: unit tests check one piece on its own, integration tests check pieces working together, and end-to-end tests use the whole app the way a person would. Code changes every day, so tests run automatically after every change.
+**A test is a small program that runs your code and checks it did what it should, so you find a bug before your users do. There are three main kinds: unit tests check one piece on its own, integration tests check pieces working together, and end-to-end tests use the whole app the way a person would.**
 
 ## Before you start
 <!-- bite: be49c804-2472-4942-a821-3c65df693fb9 -->
@@ -22,6 +22,11 @@ After this lesson you will be able to:
 4. Run your tests automatically on every push.
 
 **Study route.** *Think of it like this* and §1–5 are the ideas; §6 is the one that bites in production. Run the worked example, making the prediction first. The practice task is this week's flagship milestone.
+
+## What a test is
+<!-- bite: 85c81f61-7fa1-42b3-9cd2-8d0af0d4323a -->
+
+How do you find a bug before your users do? Code changes every day, so tests run automatically after every change.
 
 ## Think of it like this
 <!-- bite: 927b1044-284c-4b83-b105-a0af1b5ef560 -->

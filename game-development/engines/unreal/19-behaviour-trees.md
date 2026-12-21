@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - build a selector tree with decorator-gated sequences for home, chase and wander;
 - run the tree from the AI Controller and feed it from Tick, replacing the hand-written selector.
 
-## The selector, drawn
+## What a behaviour tree is
 <!-- bite: a9766500-683f-4fc2-b556-ea87d92de3f6 -->
+
+How does the goat choose what to do next?
 
 ![The goat's behaviour selector as a tree: home if it just bumped Ada, else chase inside 10 m, else wander](../../images/gd3-behaviour-tree.svg)
 

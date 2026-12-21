@@ -4,7 +4,7 @@ id: fb648ecb-2573-4745-9349-e90907ea1ef7
 
 # Module 33: Build the Language (The Two Directions Meet)
 
-A compiler is a program that turns code written in a programming language into instructions a CPU can run. In this lesson you will build a compiler for a small language of your own design, producing instructions for the PRIME-1 CPU you also designed. This is where the hardware you built from below meets the software you build from above.
+**A compiler is a program that turns code written in a programming language into instructions a CPU can run.**
 
 ## Before you start
 <!-- bite: 22ee8b55-3739-41b0-926c-c5aa62749fab -->
@@ -23,6 +23,11 @@ A compiler is a program that turns code written in a programming language into i
 **Study route:** section 4 (code generation) is where the ISA decisions from module 28 come back to help or hurt you.
 
 ---
+
+## What a compiler is
+<!-- bite: a5cdf083-568b-4c5f-b460-b2885690071b -->
+
+How does your own language reach the CPU? This is where the hardware you built from below meets the software you build from above.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 185e396e-a326-498f-80e7-c4c41501904e -->

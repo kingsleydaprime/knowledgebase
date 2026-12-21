@@ -4,7 +4,12 @@ id: df7203d9-228e-4dd4-94af-eeb99c9e63ef
 
 # Requirements
 
-**Requirements defects are the most expensive class of defect there is**, because everything downstream is competent work aimed at the wrong target. Every survey of failed projects puts requirements at or near the top of the causes.
+**A requirement is a statement of what a system must do, or how well it must do it, traceable to a need.**
+
+## What a requirement is
+<!-- bite: d79a4ca9-060c-421f-a5ba-c20aacdc3054 -->
+
+Why do so many projects fail before anyone builds anything? **Requirements defects are the most expensive class of defect there is**, because everything downstream is competent work aimed at the wrong target. Every survey of failed projects puts requirements at or near the top of the causes.
 
 ## The hierarchy
 <!-- bite: 9a822ccd-9749-4f3b-806e-b3bc4302f83f -->

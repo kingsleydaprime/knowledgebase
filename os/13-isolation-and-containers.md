@@ -4,7 +4,12 @@ id: 264f60d8-12e1-4d80-b3a6-9d083fe0a942
 
 # Isolation and Containers
 
-A container is an ordinary program that the operating system has fenced off, so it sees only its own files, network and processes, and can use only a set share of the machine. Tools like Docker build containers out of these fences. This lesson shows what each fence does, which helps when a container won't start.
+**A container is an ordinary program that the operating system has fenced off, so it sees only its own files, network and processes, and can use only a set share of the machine.**
+
+## What a container is
+<!-- bite: 2334eadb-04bc-4b38-8626-58cc7e32df7e -->
+
+Is a container a tiny virtual machine? No. Tools like Docker build containers out of fences the kernel already has, and knowing what each fence does helps when a container won't start.
 
 ## The claim
 <!-- bite: 1ffb3a02-93a3-496f-80e5-64419749acf2 -->

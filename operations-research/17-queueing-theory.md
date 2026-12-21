@@ -4,7 +4,9 @@ id: c4ad4b3e-08c0-40cb-af42-f4a0be182155
 
 # Queueing Theory
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]]. The code below was run and its output checked.
+**Queueing theory is the maths of waiting lines: how long people or jobs wait, and how many are waiting, given how fast they arrive and how fast they are served.**
+
+The code below was run and its output checked.
 
 ## Before you start
 <!-- bite: ff980b67-4cf3-481e-9bab-76a1bb6f6a86 -->
@@ -19,6 +21,11 @@ After this lesson you will be able to:
 4. Say how variability in arrivals and service changes waiting, and what that means for capacity planning.
 
 **Study route:** sections 1–3, then stop and do check question 1. Then M/M/c and pooling (section 5), variability, and the code.
+
+## What queueing theory is
+<!-- bite: ab28308f-1023-4b06-878c-e6c9481fcdd4 -->
+
+Why do queues form when the server is fast enough on average? Because arrivals bunch up and some jobs take longer than others. Queueing theory turns that randomness into numbers you can plan with: the average wait, the queue length, how busy the server is.
 
 ## Think of it like this
 <!-- bite: efbda929-48d7-443b-b26e-59f29ae1f613 -->

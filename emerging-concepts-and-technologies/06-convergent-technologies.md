@@ -18,7 +18,7 @@ After this lesson you will be able to:
 3. explain additive manufacturing and the steps, prospects and challenges of recycling PET bottles into filament;
 4. name the risks of poor integration, and the main future trends and opportunities for Nigeria.
 
-## Integration and convergence
+## What technology convergence is
 <!-- bite: 34e0af45-5744-4b88-ade9-87777b37ca64 -->
 
 What happens when these technologies meet? The biggest changes now come less from one new technology than from several combining: AI with sensors, satellites with phones, nanomaterials with batteries.

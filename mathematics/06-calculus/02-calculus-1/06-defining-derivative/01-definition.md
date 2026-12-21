@@ -4,7 +4,7 @@ id: c35caa96-1fd7-4060-9db4-476f6b5c1362
 
 # Defining the Derivative
 
-A derivative is the rate at which something is changing at one exact moment, like your speed at the instant you look at the speedometer. It is defined using a limit, and everything else in differential calculus grows from that one definition.
+**A derivative is the rate at which something is changing at one exact moment, like your speed at the instant you look at the speedometer.**
 
 ## Before you start
 <!-- bite: 814935f4-1f1a-42ac-9eed-32aa3d3e9bf8 -->
@@ -20,6 +20,11 @@ A derivative is the rate at which something is changing at one exact moment, lik
 4. Explain what it means for a function to be non-differentiable at a point.
 
 ---
+
+## What a derivative is
+<!-- bite: 295d4b51-d888-4cbe-a95a-0d7de14696fa -->
+
+How fast are you going right now? It is defined using a limit, and everything else in differential calculus grows from that one definition.
 
 ## 1. The problem, restated
 <!-- bite: 8da23a8e-50b9-426b-bf58-6702be5cf660 -->

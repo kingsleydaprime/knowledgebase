@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - possess a pawn with a Blueprint AI Controller and steer it with AI Move To;
 - run the shared selector: home for 3 s after a bump, chase within 10 m, otherwise wander.
 
-## Baking the walkable surface
+## What a navigation mesh is
 <!-- bite: 4f6a21c4-85ff-41e4-bb38-75ba1ed434b3 -->
+
+How does the goat know where it can walk?
 
 ![A path through the market aisles from the goat to Ada, routed around the stalls](../../images/gd3-market-path.svg)
 

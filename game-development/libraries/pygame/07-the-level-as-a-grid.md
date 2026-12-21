@@ -4,7 +4,7 @@ id: deec2d4f-ee2f-4cd8-9975-e8eb531aec93
 
 # The Level as a Grid
 
-**A tile map is a level written as rows of text: one character per tile, `#` for solid rooftop, `.` for empty sky.** Ada runs over a flat line at $y = 288$. The real level is 40 tiles wide and 11 tall, with rooftops, gaps, puff-puff to collect, a goat, a flag and her starting point — all in one text file you can edit in any editor. This lesson loads it, answers questions about it, and draws it. Colliding with it is lessons 08–09.
+**A tile map is a level written as rows of text: one character per tile, `#` for solid rooftop, `.` for empty sky.**
 
 ## Before you start
 <!-- bite: fc057690-50dd-4b97-aaf9-2d8001a58619 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - download the level file into the project and load it with `pathlib`;
 - parse it into a `Level` and look tiles up by tile or pixel coordinates;
 - draw every rooftop tile and the puff-puff from the text, with no coordinates written by hand.
+
+## What a tile map is
+<!-- bite: 2a0a951a-f00c-4755-9409-a88b71d5bb6b -->
+
+How do you write a level down? Ada runs over a flat line at $y = 288$. The real level is 40 tiles wide and 11 tall, with rooftops, gaps, puff-puff to collect, a goat, a flag and her starting point — all in one text file you can edit in any editor. Now we load it, answers questions about it, and draws it. Colliding with it is lessons 08–09.
 
 ## Terms used in this lesson
 <!-- bite: eaf5928f-950e-47ca-a628-33c125f3810b -->

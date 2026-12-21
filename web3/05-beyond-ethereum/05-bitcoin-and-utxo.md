@@ -4,7 +4,12 @@ id: 6cbaa315-b2f6-4aa1-b080-23e633e9156c
 
 # Bitcoin and the UTXO Model
 
-Bitcoin is the first blockchain, and it tracks money as separate unspent chunks rather than as account balances. It works more like the notes and coins in your wallet than like the balance in your bank app. This lesson shows how that model works and why Bitcoin's limits are mostly choices, not weaknesses.
+**Bitcoin is the first blockchain, and it tracks money as separate unspent chunks rather than as account balances.**
+
+## What Bitcoin's UTXO model is
+<!-- bite: c2c08913-96d8-406a-9b9a-5e078e56b09f -->
+
+How does Bitcoin keep track of who owns what? It works more like the notes and coins in your wallet than like the balance in your bank app.
 
 ## Why this note exists
 <!-- bite: ed54f2a6-d11e-49f8-be96-ac0d4189f995 -->

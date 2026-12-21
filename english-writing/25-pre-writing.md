@@ -18,7 +18,7 @@ After this lesson you will be able to:
 3. brainstorm and turn the ideas into an outline;
 4. say what belongs in revising, what in editing and what in proofreading.
 
-## The five steps
+## What the writing process is
 <!-- bite: a00c3791-6bb5-47e2-a800-a857445516a1 -->
 
 Where does a good document start? Rarely with the first sentence. The planning, brainstorming and outlining, comes before any writing at all.

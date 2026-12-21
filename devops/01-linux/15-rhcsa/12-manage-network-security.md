@@ -4,11 +4,12 @@ id: 1eb06d30-3fba-414d-b15b-f11b27d4ac8f
 
 # Manage Network Security
 
-> RHCSA V10
+**Managing network security on RHEL means using firewalld to decide which connections may reach the machine.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. RHEL's firewall stack — where Ubuntu/Debian notes in this vault use `ufw` (see [[devops/01-linux/13-network-fundamentals|Networking Fundamentals]]), RHEL uses **firewalld**. The actual kernel-level packet filter underneath is **`nftables`** — the modern successor to the older `iptables`/`ip6tables` (still convertible via `iptables-translate`) — and `firewalld` is the recommended, higher-level front end to it; you almost never touch `nftables` rules directly.
+## What RHEL's firewall is
+<!-- bite: 12a3825f-92d7-4d3b-a145-23cac8b282c3 -->
 
----
+Which firewall does RHEL use? Where Ubuntu and Debian use `ufw` (see [[devops/01-linux/13-network-fundamentals|Networking Fundamentals]]), RHEL uses **firewalld**. The actual kernel-level packet filter underneath is **`nftables`** — the modern successor to the older `iptables`/`ip6tables` (still convertible via `iptables-translate`) — and `firewalld` is the recommended, higher-level front end to it; you almost never touch `nftables` rules directly. It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]].
 
 ## firewalld vs. ufw — the mental model shift
 <!-- bite: 27f59be0-d866-4a34-99fe-a13785642ff9 -->

@@ -4,7 +4,7 @@ id: 78dd2148-d58b-49bc-8771-c42b6c0d08c5
 
 # Running and Gravity
 
-**Velocity is speed with a direction, and gravity is velocity that grows every step; position is updated from velocity, never the other way round.** Ada currently slides at full speed and stops dead, and she cannot leave the ground. This lesson gives her a `Player` with real numbers: acceleration up to run speed, a jump, falling capped at a top speed, and landing on the flat rooftop strip. The tile map replaces that strip in lesson 08.
+**Velocity is speed with a direction, and gravity is velocity that grows every step; position is updated from velocity, never the other way round.**
 
 ## Before you start
 <!-- bite: da036d61-f80b-433c-a8c4-dc054b3fbdba -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - keep Ada's state in a `Player` object: position, velocity, size, on the ground;
 - speed her up and slow her down with `approach`, without overshooting;
 - jump and fall with gravity, landing on a flat floor, once per press.
+
+## What velocity and gravity are
+<!-- bite: 021da22f-e32e-430b-a862-5c99a27b875e -->
+
+How does Ada speed up, jump and fall? Ada currently slides at full speed and stops dead, and she cannot leave the ground. Now we give her a `Player` with real numbers: acceleration up to run speed, a jump, falling capped at a top speed, and landing on the flat rooftop strip. The tile map replaces that strip in lesson 08.
 
 ## Terms used in this lesson
 <!-- bite: c53ab3d1-9981-426a-ac2b-7bf0f42aba77 -->

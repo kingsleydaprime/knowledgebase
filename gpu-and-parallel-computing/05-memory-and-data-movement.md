@@ -4,7 +4,12 @@ id: 78b3e74a-6ec3-4196-ad5c-b6d292e55580
 
 # Memory and Data Movement
 
-Memory and data movement is about how data gets to the GPU's cores and how long that takes. A GPU can do maths far faster than it can fetch the numbers to work on, so most slow GPU programs are slow because of waiting for data. It is like a fast cook who spends most of the time waiting for ingredients to arrive from the shop.
+**Memory and data movement is about how data gets to the GPU's cores and how long that takes.**
+
+## What memory and data movement is about
+<!-- bite: 22d43a51-667e-4252-bf91-87dbde724e80 -->
+
+Why are most GPU programs slow? A GPU can do maths far faster than it can fetch the numbers to work on, so most slow GPU programs are slow because of waiting for data. It is like a fast cook who spends most of the time waiting for ingredients to arrive from the shop.
 
 ## The central fact
 <!-- bite: 80a52263-e855-46da-b0a8-f5f08b47560f -->

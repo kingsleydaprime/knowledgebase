@@ -4,11 +4,12 @@ id: 942563be-38e2-4f55-a6f0-4af2f4154cc6
 
 # Flatpak
 
-> RHCSA V10 — added after reviewing the official RH124 course book (Red Hat System Administration I, RHEL 10.0), which gives Flatpak its own chapter. Zero prior coverage in this vault — everything so far has been RPM/`dnf`.
+**Flatpak is a way of installing desktop apps as self-contained bundles that carry their own libraries, separate from the system's RPM packages.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. Builds on the package-management comparison table in [[01-getting-started-with-rhel|getting-started-with-rhel]] — Flatpak is a genuinely different packaging model from RPM, not just an alternate syntax for the same idea.
+## What Flatpak is
+<!-- bite: f5fd734f-7b0a-460f-ac2a-2fa8bb759a49 -->
 
----
+Isn't `dnf` enough? For the system, yes; Flatpak is a genuinely different packaging model from RPM, not just an alternate syntax for the same idea (compare the package-management table in [[01-getting-started-with-rhel|getting started with RHEL]]). It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]].
 
 ## Why Flatpak exists — a different problem than RPM solves
 <!-- bite: b3128a61-2e6d-471c-b5f1-7a3dc399ae42 -->

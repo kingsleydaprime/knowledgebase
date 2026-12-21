@@ -4,7 +4,12 @@ id: e3c0a2c0-e755-48db-97a6-358941d6d780
 
 # State Management — Local, Global, Server State
 
-"State" is just data that changes over time and affects what's rendered. The actual design question in frontend work isn't "how do I manage state" in the abstract — it's "where should *this specific piece* of state live," and the three categories below need genuinely different tools because they behave differently.
+**State is data that changes over time and affects what is on screen.**
+
+## What state is
+<!-- bite: 261e5062-ab19-4efd-b923-4d5d158e73eb -->
+
+What's the real question? The actual design question in frontend work isn't "how do I manage state" in the abstract — it's "where should *this specific piece* of state live," and the three categories below need genuinely different tools because they behave differently.
 
 ## Local state — owned by a single component
 <!-- bite: f4d3e42c-cc98-44a8-8914-c2785e308861 -->

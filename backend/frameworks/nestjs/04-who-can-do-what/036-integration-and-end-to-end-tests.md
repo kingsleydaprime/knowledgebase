@@ -4,8 +4,12 @@ id: d1a03a1e-79ab-409a-8c03-8cfd85961af0
 
 # Integration and End-to-End Tests
 
-## Integration Tests
+**An integration test runs your code against a real database; an end-to-end test sends real HTTP requests to the whole app.**
+
+## What an integration test is
 <!-- bite: 6f832768-9b80-4552-8045-e9f311720bad -->
+
+Does your code really work with Postgres?
 
 Integration tests use a real database. They verify your code actually works with real Postgres.
 

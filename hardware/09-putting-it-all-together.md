@@ -4,7 +4,12 @@ id: d990f73f-ffdf-4124-8010-5fdfad90ff06
 
 # Putting It All Together
 
-Here's how all of this connects in a real system. A soil moisture monitoring system for a farm:
+**Putting it all together means one real system that uses every earlier piece: an analog sensor, a protocol, a radio link, a gateway and the cloud.**
+
+## What the whole system looks like
+<!-- bite: 88694ca7-2024-478f-a669-6093e56c1e9e -->
+
+What does a real system built from all this look like? Take a soil moisture monitoring system for a farm.
 
 **Edge:**
 - ESP32 reads soil moisture via ADC (analog signal → digital number)
@@ -16,6 +21,9 @@ Here's how all of this connects in a real system. A soil moisture monitoring sys
 - Decodes the sensor data
 - Publishes to MQTT broker: `farm/field-a/node-03/moisture` = 42%
 
+## The cloud end, and why the design works
+<!-- bite: ea0d8fd2-7ec5-42df-873f-2341dc4fcfc2 -->
+
 **Cloud:**
 - MQTT broker receives messages
 - InfluxDB logs every reading with timestamp
@@ -24,8 +32,6 @@ Here's how all of this connects in a real system. A soil moisture monitoring sys
 - Valve controller subscribes to that topic, actuates the irrigation valve
 
 The RF link (LoRa) enables the sensor to be kilometers from the gateway with no WiFi infrastructure. The edge MCU spends 99% of its time in deep sleep, lasting a full growing season on a battery pack. The gateway handles protocol translation and cloud connectivity. The cloud provides persistence, visualization, and automation.
-
----
 
 ## Where to Go From Here
 <!-- bite: 3c136647-9659-4d2e-b452-ba65bb8485c6 -->

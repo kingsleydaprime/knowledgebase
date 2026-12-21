@@ -4,7 +4,7 @@ id: 723aae64-f5be-4335-9475-9df952b7be2d
 
 # 1. NUMBER SYSTEMS
 
-A number system is a family of numbers that follow the same rules, like the counting numbers, the whole numbers with negatives, the fractions, and the decimals that never end. Each family was added to fix a problem the one before it could not handle, such as owing money or sharing one cake between three people.
+**A number system is a family of numbers that follow the same rules, like the counting numbers, the whole numbers with negatives, the fractions, and the decimals that never end.**
 
 ## Before you start
 <!-- bite: b6ba3bfc-676a-4112-b7be-700a13b09633 -->
@@ -32,6 +32,11 @@ But interestingly, mathematics doesn't have just one "type" of number.
 We have different number systems.
 
 ---
+
+## What a number system is
+<!-- bite: b9fb0a1b-7da7-46f8-ac65-89cff69d5740 -->
+
+Why do we need more than counting numbers? Each family was added to fix a problem the one before it could not handle, such as owing money or sharing one cake between three people.
 
 ## 1.1 Natural Numbers
 <!-- bite: 487666a4-f90f-4d0c-ab64-3dec90594743 -->

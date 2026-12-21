@@ -4,9 +4,14 @@ id: 635e16b3-a543-4b5d-af6a-f8cfaf41d71d
 
 # The Kinds of Software Engineering
 
-[[software-engineering/03-the-engineering-roles|The roles note]] listed eleven roles from a **product** perspective — frontend, backend, data, ML. This note cuts the field a different way: **by the constraint the software runs under**, which is what actually makes the disciplines different.
+**The kinds of software engineering are the branches of the field, split by the constraint the software runs under: web, mobile, embedded, real-time, systems, games and more.**
 
-**Most people meet only web and mobile**, because that's where the volume of jobs is. It's a small part of the software that exists.
+## What the kinds of software engineering are
+<!-- bite: aca81e3d-8054-4095-b33e-f36a4ab96a98 -->
+
+Is all software engineering like building websites? No. [[software-engineering/03-the-engineering-roles|The Engineering Roles]] split a team by product: frontend, backend, data, ML. Split the field by **the constraint the software runs under** instead, and you see what really makes the disciplines different: a game has 16 ms per frame, a pacemaker has deadlines that are part of being correct, a microcontroller has a few kilobytes of memory.
+
+**Most people meet only web and mobile**, because that's where most of the jobs are. It's a small part of the software that exists.
 
 ## The tree
 <!-- bite: c51197c8-ff63-4908-9610-e4e2ecaecbd8 -->

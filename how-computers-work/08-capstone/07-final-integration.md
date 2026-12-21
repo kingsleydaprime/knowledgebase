@@ -4,7 +4,7 @@ id: 096849b1-11c7-497d-8ac7-7cf1ce8f77f1
 
 # Module 34: Final Integration (Source Code to Electrons)
 
-Final integration is putting every part you have built together and following one line of your own language all the way down to transistors switching on and off. In this last lesson you will trace that whole path yourself. Nothing on the way is taken on trust.
+**Final integration is putting every part you have built together and following one line of your own language all the way down to transistors switching on and off.**
 
 ## Before you start
 <!-- bite: aea8ea33-2c7b-40cb-b618-f4a2fa05f8a3 -->
@@ -20,6 +20,11 @@ Final integration is putting every part you have built together and following on
 **Study route:** run the lab, then do section 6 closed-book. **The closed-book attempt is the actual assessment** — everything before it is preparation.
 
 ---
+
+## What final integration is
+<!-- bite: c2bb57b7-2c0d-4e8e-a14f-6d144248abd9 -->
+
+Can you trace one line of code down to electrons? Yes: every layer on the way is one you built, so nothing is taken on trust.
 
 ## 1. The question this course was built to answer
 <!-- bite: 9981a069-f4b1-4cfb-a7ad-be393c13f118 -->

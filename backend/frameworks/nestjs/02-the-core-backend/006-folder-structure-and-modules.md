@@ -4,8 +4,12 @@ id: 805261f4-be84-4327-a9f6-5f6d30dac2c8
 
 # Folder Structure and Modules
 
-## Folder Structure
+**Folder structure and modules are how a NestJS project is laid out: one module per feature, each in its own folder.**
+
+## What the folder structure is
 <!-- bite: 09f2d1fd-62b2-418d-9f2c-af142afe17f6 -->
+
+Where does each file go?
 
 | Folder | What goes here | Rule |
 |--------|---------------|------|

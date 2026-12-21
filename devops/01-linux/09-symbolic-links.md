@@ -2,10 +2,16 @@
 id: b99fe858-3613-4d23-be45-5efb96a0ea8d
 ---
 
-## Symbolic Links
+# Symbolic Links
+
+**A symbolic link, or symlink, is a file that points to another file or directory.**
+
+## What a symlink is
 <!-- bite: 52049dc2-f48a-43ea-b281-892313dcf663 -->
 
-A symlink is a pointer to another file or directory. Like a shortcut on Windows but more powerful — the OS treats it as if it were the actual file.
+How can one file live in two places?
+
+It's like a shortcut on Windows but more powerful — the OS treats it as if it were the actual file.
 
 ```bash
 # create a symlink

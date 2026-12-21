@@ -4,7 +4,7 @@ id: b81c0d8a-51f1-4ed7-99bd-bfd496138baa
 
 # Input and Actions
 
-**An action is a named intention — "left", "right", "jump" — and the game asks about actions, never about physical keys.** raylib reports keys through `IsKeyDown` (held), `IsKeyPressed` (went down this frame) and `IsKeyReleased` (came up this frame), which is not when our fixed steps run. This lesson puts an `Input` between raylib's keys and the game, so the game can ask three different questions: is it **held**, was it **pressed** this step, was it **released** this step?
+**An action is a named intention — "left", "right", "jump" — and the game asks about actions, never about physical keys.**
 
 ## Before you start
 <!-- bite: 8c36abe4-fdb6-4004-bbf8-065ff9f90b58 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - turn raylib's keys into a small set of actions with an `Input` struct;
 - tell a tap from a hold, and stop one press counting in several steps;
 - drive Ada's box left and right with actions, and clear one-off events at the end of each step.
+
+## What an action is
+<!-- bite: 7d1e9ff1-5ba9-40d4-ac36-9945b20e0357 -->
+
+Should the game care which key you pressed? raylib reports keys through `IsKeyDown` (held), `IsKeyPressed` (went down this frame) and `IsKeyReleased` (came up this frame), which is not when our fixed steps run. Now we put an `Input` between raylib's keys and the game, so the game can ask three different questions: is it **held**, was it **pressed** this step, was it **released** this step?
 
 ## Terms used in this lesson
 <!-- bite: 26bab7bd-d024-4207-a80a-64e23f1d0f03 -->

@@ -4,7 +4,12 @@ id: 18648c62-7dc9-4f6b-a750-30d4fb109cbc
 
 # Trade Studies
 
-A **trade study** (trade-off analysis) is the formal method for choosing between design alternatives. It's what turns "we went with Kubernetes" into a decision with a recorded reason.
+**A trade study (trade-off analysis) is the formal method for choosing between design alternatives.**
+
+## What a trade study is
+<!-- bite: d2e7271f-451d-4c17-9a21-131e35ac1aad -->
+
+What's the difference between "we went with Kubernetes" and a decision? A recorded reason. A trade study writes down the options, the criteria and the scores, so anyone can see why the choice was made, and redo it when things change.
 
 ## The method
 <!-- bite: 99010b09-07de-4f73-b6a7-e0c368544b21 -->

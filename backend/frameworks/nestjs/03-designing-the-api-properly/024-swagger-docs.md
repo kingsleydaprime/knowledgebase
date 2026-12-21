@@ -4,6 +4,13 @@ id: 1883c1c7-dfca-4ee1-96aa-7c504ea65b70
 
 # Swagger Docs
 
+**Swagger docs are an interactive page, generated from your NestJS code, that lists every endpoint and lets you try it.**
+
+## What Swagger docs are
+<!-- bite: 79c6dc01-2509-444d-a429-96f5f089e391 -->
+
+How does the frontend team know what your API accepts? They open the Swagger page. NestJS builds it from your controllers and DTOs, so it stays in step with the code.
+
 ## Swagger Docs
 <!-- bite: 61cc9a69-2df4-4d02-99d9-1a64f48fc1a5 -->
 

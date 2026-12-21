@@ -4,6 +4,13 @@ id: c34fb226-ef33-4274-a47e-28c7b7f91ad3
 
 # Geometries, Materials, and Meshes
 
+**A mesh is the thing three.js actually draws: a geometry (the shape) combined with a material (how its surface looks).**
+
+## What a mesh is
+<!-- bite: 4b1f70ad-a89e-4ffc-b718-f4d0d5726378 -->
+
+What does it take to draw a sphere?
+
 A **`Mesh`** — the thing you actually see rendered — is always the combination of two separate objects: a **`Geometry`** (the shape — vertex positions) and a **`Material`** (how the surface responds to light/color). This separation is deliberate: the same geometry can be reused with different materials, and vice versa, without duplicating data.
 
 ```js

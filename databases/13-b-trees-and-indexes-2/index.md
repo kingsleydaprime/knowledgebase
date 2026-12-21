@@ -4,12 +4,17 @@ id: d8e79a15-7b39-4fa0-bc87-b14f8a4c25b2
 
 # B-Trees and Indexes 2: Structure, Clustered and Composite Indexes
 
-B-Trees and Indexes 1 showed why a wide tree needs only a few page reads. How is that tree actually built, and how do you design an index on several columns?
+**A B+ tree is the index structure that keeps every key in its leaves, in order, with routing keys above them; a composite index is one built on several columns.**
 
 ## Before you start
 <!-- bite: 4443d4dc-65e7-430e-9307-41b2b83d9da7 -->
 
 You should have read [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]], which covered why an index beats scanning, why a binary tree won't do, and how fanout keeps the tree only a few levels deep. This lesson carries straight on from it.
+
+## What a B+ tree and a composite index are
+<!-- bite: ae0aa5ff-d3dc-4b24-8785-d335c9acec3d -->
+
+B-Trees and Indexes 1 showed why a wide tree needs only a few page reads. How is that tree actually built, and how do you design an index on several columns?
 
 ## 1. The structure, and how it grows
 <!-- bite: 5a73fb28-3258-47f7-9e46-4ecdf76e7f97 -->

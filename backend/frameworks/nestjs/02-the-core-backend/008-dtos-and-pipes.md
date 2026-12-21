@@ -4,8 +4,12 @@ id: 7321dfb4-b7f8-4a6c-98fe-c018ee0d399e
 
 # DTOs and Pipes
 
-## DTOs
+**A DTO (data transfer object) is a class that defines the shape of a request body and validates it; a pipe is what runs that validation.**
+
+## What a DTO is
 <!-- bite: 42acff30-4586-40c6-8e4a-9db7bd4cfc7b -->
+
+How do you reject a bad request body before it reaches your code?
 
 DTOs define the shape of request bodies and validate them automatically using `class-validator` decorators. They are TypeScript **classes**, not interfaces — because decorators only work on classes.
 

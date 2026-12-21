@@ -4,12 +4,17 @@ id: 9c46a0ad-d620-4e4a-8caa-8c5da9b315e1
 
 # Modelling 7: Rotational Systems and the DC Motor, Worked
 
-Modelling 6 built the geared DC motor out of inertias, gears and two motor equations. What do those models give when you put real numbers through them?
+**A DC motor model is the transfer function from voltage to shaft speed or angle, built from inertias, gears and the motor's electrical and mechanical equations.**
 
 ## Before you start
 <!-- bite: d7cd509d-4569-46af-a459-88efea56c083 -->
 
 You should have read [[control-theory/08-modelling-6|08 — Modelling 6: Rotational Systems, Gears and the DC Motor]], which covered rotating systems, gear trains and the DC motor, joined into one block diagram. This lesson carries straight on from it.
+
+## What a DC motor model is
+<!-- bite: 1cfca9c2-7a8f-4ceb-b389-75e293eee757 -->
+
+Modelling 6 built the geared DC motor out of inertias, gears and two motor equations. What do those models give when you put real numbers through them?
 
 ## Worked example 1: a two-inertia system whose angle never settles
 <!-- bite: 0c4bdbc1-ab4a-4a37-910b-f507de575d6e -->

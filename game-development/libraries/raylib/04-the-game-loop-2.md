@@ -4,7 +4,7 @@ id: 8def5764-6a7f-49a7-b987-32f428159576
 
 # The Game Loop 2: a Fixed Timestep
 
-**A fixed timestep means the game world always changes in steps of exactly 1/60 of a second, however long each real frame took.** Lesson 03 made Ada's average speed right on any screen, but each step was a different size: 7.33 px on a slow frame, 1.53 px on a fast one, and whatever a hiccup hands you. Step 1 of the hitches is where jumps start tunnelling through floors. This lesson is the accumulator from [[game-development/04-the-fixed-timestep|the core lesson]], written as its own small module so it can be tested without a window.
+**A fixed timestep means the game world always changes in steps of exactly 1/60 of a second, however long each real frame took.**
 
 ## Before you start
 <!-- bite: db9a663b-60e4-4a2d-8909-c63ef34c324e -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - write the accumulator as a `Loop` struct in its own files, `loop.h` and `loop.c`;
 - test it with a plain C test program, with no window open;
 - drive `update` from `loop_advance` so `update` always receives exactly $1/60$ s.
+
+## What a fixed timestep is
+<!-- bite: 3f832227-41b5-4947-8e8b-b7486ae74869 -->
+
+Why should every step of the world be the same size? Lesson 03 made Ada's average speed right on any screen, but each step was a different size: 7.33 px on a slow frame, 1.53 px on a fast one, and whatever a hiccup hands you. Step 1 of the hitches is where jumps start tunnelling through floors. Now we i the accumulator from [[game-development/04-the-fixed-timestep|the core lesson]], written as its own small module so it can be tested without a window.
 
 ## Terms used in this lesson
 <!-- bite: 6f1423da-997e-4f20-b246-30b1fd8ebd71 -->

@@ -4,7 +4,7 @@ id: 13a945f3-248a-42f0-b410-739aa5dde52a
 
 # The 3D Frame Budget
 
-**The game is complete. Now the question every 3D game must answer before shipping: how long does a frame take, and what is it spent drawing?**
+**A frame budget is the time each frame may take, such as 16.7 ms at 60 frames a second, shared between updating the world and drawing it.**
 
 ## Before you start
 <!-- bite: 199b67dd-9fcf-4c9f-8ca5-65942ba8446c -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - record frame times in a 120-slot ring and read the worst frame (F3);
 - draw 63 stalls and 63 awnings in two instanced draw calls;
 - say exactly what instancing saved (126 → 2 calls) and what it didn't (the same triangles, the same blobs).
+
+## What a frame budget is
+<!-- bite: f8711b21-eac7-4db5-9e84-567a7319167e -->
+
+The game is complete. Now the question every 3D game must answer before shipping: how long does a frame take, and what is it spent drawing?
 
 ## Terms used in this lesson
 <!-- bite: f43dd42b-11c4-48f0-8cd6-aee6e8a67a31 -->

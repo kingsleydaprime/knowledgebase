@@ -4,12 +4,17 @@ id: 7ae9bddc-a7e5-4835-9529-7d95b44fb7e7
 
 # From a Backend 2: Pools, Parameters and Migrations, Worked
 
-From a Backend 1 gave you pools, parameters and migrations. What do they do when the app runs them?
+**A connection pool, parameterised queries and numbered migrations are how a backend talks to MySQL safely and changes its schema in order.**
 
 ## Before you start
 <!-- bite: 0496cfe4-0129-4a9d-86c9-a96647d9698e -->
 
 You should have read [[databases/engines/mysql/10-from-a-backend-1|10 — From a Backend 1: Pools, Parameters and Migrations]], which covered connection pools, parameters, and migrations around implicit commits. This lesson carries straight on from it.
+
+## What pools, parameters and migrations do
+<!-- bite: 52b72a62-888d-49e2-9040-d3e1ed9074b9 -->
+
+From a Backend 1 gave you pools, parameters and migrations. What do they do when the app runs them?
 
 ## Worked example 1: spend the pool budget from the app side
 <!-- bite: c5ede088-b584-40bb-b3c1-fd39cadf4364 -->

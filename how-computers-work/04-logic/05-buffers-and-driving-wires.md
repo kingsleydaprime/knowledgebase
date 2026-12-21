@@ -4,7 +4,7 @@ id: 703e780a-cc31-4cca-9215-89906819abb4
 
 # Module 19: Buffers, Fan-out and Driving Real Wires
 
-A buffer is a circuit that takes a signal and passes it on with more strength, so it can reach many other parts. Fan-out is how many inputs one gate's output has to feed. A gate can only push so hard, the same way one phone charger can only charge so many devices at once.
+**A buffer is a circuit that takes a signal and passes it on with more strength, so it can reach many other parts.**
 
 ## Before you start
 <!-- bite: 5789284d-a96b-4786-a937-dcbc3851234d -->
@@ -24,6 +24,11 @@ A buffer is a circuit that takes a signal and passes it on with more strength, s
 **Study route:** section 3 is fan-out, section 5 is tri-state, section 6 is the practical electrical layer you need before building anything physical.
 
 ---
+
+## What a buffer and fan-out are
+<!-- bite: 3071d830-0f12-4776-bac6-9b56f632079b -->
+
+How many inputs can one gate drive? Fan-out is how many inputs one gate's output has to feed. A gate can only push so hard, the same way one phone charger can only charge so many devices at once.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 7040de33-704c-4e72-b301-c0140df36e4b -->

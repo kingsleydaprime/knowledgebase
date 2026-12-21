@@ -4,7 +4,7 @@ id: 1ab4dd10-d5af-4b35-9040-9456902d4eff
 
 # Duality and Sensitivity
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]].
+**Duality pairs every linear program with a second one whose answers are what each resource is worth; sensitivity analysis asks how far the data can change before the best plan changes.**
 
 ## Before you start
 <!-- bite: 8430f22d-a53f-4a23-80af-6c27a90fc2d8 -->
@@ -19,6 +19,11 @@ After this lesson you will be able to:
 4. Explain a sensitivity report to someone who has never heard of linear programming.
 
 **Study route:** sections 1–3 (the dual), then stop and write the dual of the paint problem from note 02. Then sections 4–6 (sensitivity).
+
+## What duality and sensitivity are
+<!-- bite: 3bb39432-f2d3-46d0-9913-e3298159c390 -->
+
+What is one more hour of machine time worth to you? The dual answers that, for every resource at once. Sensitivity analysis then tells you how far a price or a limit can move before your best plan stops being best.
 
 ## Think of it like this
 <!-- bite: f879e865-ea24-4137-948a-1ac3fc3885b8 -->

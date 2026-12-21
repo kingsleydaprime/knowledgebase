@@ -4,9 +4,12 @@ id: ec70a1ed-be70-411c-acff-bdba525036f2
 
 # Tailwind CSS
 
-> **[Intermediate]** · Utility-first — the argument for it, the honest objection, and v4's changes.
+**Tailwind CSS is a utility-first styling tool: you style elements with many small ready-made classes instead of writing your own CSS rules.**
 
-**Tailwind appeared nowhere in this vault except one project note** until Aug 2026, despite being one of the most-used styling approaches in the ecosystem.
+## What Tailwind is
+<!-- bite: 8492c6a5-338d-4404-826b-de3b051fcc15 -->
+
+Why style with dozens of small classes? It sounds messy, and the objection is fair. Yet Tailwind is one of the most-used styling approaches there is, and version 4 changed how it's set up.
 
 ## The idea
 <!-- bite: 535d7dc3-6da5-4801-acec-e571f7a4c41f -->

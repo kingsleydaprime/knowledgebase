@@ -4,12 +4,17 @@ id: 92765bc3-3971-4919-89c1-8e1dcc276134
 
 # Design by Root Locus 2: Lead and Lag, Worked
 
-Design by Root Locus 1 designed a lead and a lag on one loop. Can you do both again from scratch on fresh numbers?
+**A lead compensator adds phase to speed a loop up; a lag compensator adds low-frequency gain to cut its steady-state error.**
 
 ## Before you start
 <!-- bite: 41379ebe-dd7f-43a7-b12b-0de22b5a6d9d -->
 
 You should have read [[control-theory/40-root-locus-design-1|40 — Design by Root Locus 1: Lead and Lag Compensators]], which covered reshaping the locus with lead and lag compensators to meet a specification. This lesson carries straight on from it.
+
+## What lead and lag compensators are
+<!-- bite: 1d0ef62b-5cb3-4681-be06-4f2267ba4646 -->
+
+Design by Root Locus 1 designed a lead and a lag on one loop. Can you do both again from scratch on fresh numbers?
 
 ## Worked example 1: a lead design from an angle deficiency
 <!-- bite: 089387d0-538a-4b91-944d-55778e13be7d -->

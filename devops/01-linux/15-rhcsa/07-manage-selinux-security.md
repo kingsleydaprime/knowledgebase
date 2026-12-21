@@ -4,11 +4,12 @@ id: 647fca34-7cd3-47ef-a298-77c77a72fb1c
 
 # Manage SELinux Security
 
-> RHCSA V10
+**SELinux is a RHEL security layer that labels every file, process and port and allows only the access its rules permit, even to root.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. RHEL-specific — no equivalent exists elsewhere in this vault, since the other Linux notes here are Ubuntu/Debian-based, which use AppArmor instead. This is the single biggest conceptual gap between "knows Linux" and "knows RHEL," and it shows up constantly on the exam as "why won't this service start / serve files / connect out, even though the permissions are clearly right."
+## What SELinux is
+<!-- bite: c2ba78fc-2723-4d43-86ad-09749b1e5f48 -->
 
----
+Why won't a service start, serve files or connect out, even though the permissions are clearly right? Usually SELinux. Ubuntu and Debian use AppArmor instead, so this is the single biggest conceptual gap between "knows Linux" and "knows RHEL," and it shows up constantly on the [[devops/01-linux/15-rhcsa/index|RHCSA]] exam.
 
 ## The core idea: MAC vs. DAC
 <!-- bite: eee21f04-a005-486b-aa9b-cbdfedff95c5 -->

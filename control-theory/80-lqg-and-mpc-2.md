@@ -4,12 +4,17 @@ id: ebe408e4-b3a6-4e74-bc99-68c21ec7e752
 
 # LQG and MPC 2: LQG and MPC, Worked
 
-LQG and MPC 1 explained LQG's lost margins and MPC's receding horizon. What does one MPC step look like when you price the plans yourself?
+**LQG combines an LQR controller with a Kalman filter; MPC solves a small optimal-control problem at every step and applies only its first move.**
 
 ## Before you start
 <!-- bite: fcef65bf-926e-475a-b27d-6fcb992deb8c -->
 
 You should have read [[control-theory/79-lqg-and-mpc-1|79 — LQG and MPC 1: Lost Margins and Receding Horizons]], which covered adding a Kalman filter to LQR, and model predictive control for systems with limits. This lesson carries straight on from it.
+
+## What LQG and MPC are
+<!-- bite: aa604f72-3a60-480c-b9f7-f509d351140c -->
+
+LQG and MPC 1 explained LQG's lost margins and MPC's receding horizon. What does one MPC step look like when you price the plans yourself?
 
 ## Worked example 1: three plans priced by hand
 <!-- bite: 484eb580-da8b-4f9f-b4c8-bad6bc96cd62 -->

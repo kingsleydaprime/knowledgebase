@@ -4,7 +4,7 @@ id: e3fed3fe-7b08-4628-8f28-844a21025dbc
 
 # What Software Engineering Is
 
-Software engineering is building software that keeps working for other people over a long time, not just writing code that runs once. The bank app or WhatsApp on your phone gets changed every week by many people, and most of the job is making sure those changes don't break it.
+**Software engineering is building software that keeps working for other people over a long time, not just writing code that runs once.**
 
 ## Before you start
 <!-- bite: a194626c-d0ed-462a-85c2-b215522f3e8e -->
@@ -18,6 +18,11 @@ After this lesson you will be able to:
 3. Name the three habits — abstraction, decomposition, trade-offs — and point to one of each in code you've written.
 
 **Study route.** Read straight through; it's short. Stop at *Check your understanding*, answer from memory, then do the practice task. The task is the finish line, not the reading.
+
+## What software engineering is
+<!-- bite: ad09452f-2b94-4487-9364-9588ff918842 -->
+
+What's the difference between writing code and engineering software? Time and other people. The bank app or WhatsApp on your phone gets changed every week by many people, and most of the job is making sure those changes don't break it.
 
 ## Think of it like this
 <!-- bite: c3250632-5ae6-4128-ab06-587f413f9fb6 -->

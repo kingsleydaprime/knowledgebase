@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - steer a `NavMeshAgent` with `SetDestination`;
 - implement the goat's three-choice behaviour (home / chase / wander) from the Canvas build's round rules.
 
-## Baking the walkable surface
+## What a navigation mesh is
 <!-- bite: 5ec3691f-2998-421c-9b0b-a224c4fca593 -->
+
+How does the goat know where it can walk?
 
 ![A path through the market aisles from the goat to Ada, routed around the stalls](../../images/gd3-market-path.svg)
 

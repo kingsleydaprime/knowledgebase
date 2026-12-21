@@ -4,7 +4,12 @@ id: 64eefe0a-afbc-44c7-8df0-7f0f076dd3b0
 
 # Parsing
 
-Parsing is the step where a compiler takes the list of tokens and works out how they fit together, following the grammar of the language. It is like working out the subject, verb and object of a sentence. It is also how a compiler knows that `1 + 2 * 3` means `1 + (2 * 3)`.
+**Parsing is the step where a compiler takes the list of tokens and works out how they fit together, following the grammar of the language.**
+
+## What parsing is
+<!-- bite: 05809ac6-ed28-4bf8-b400-4c45a1d86559 -->
+
+How does a compiler know what your code means? It is like working out the subject, verb and object of a sentence. It is also how a compiler knows that `1 + 2 * 3` means `1 + (2 * 3)`.
 
 ## Grammars
 <!-- bite: b2e0e602-3119-4f4a-b438-584c415702fc -->

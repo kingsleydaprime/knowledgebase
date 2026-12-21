@@ -4,7 +4,12 @@ id: 13fedf4c-cec7-4006-a552-3a88435df785
 
 # libmicrohttpd
 
-libmicrohttpd is a small GNU library that adds an HTTP server to a C program. It is the usual choice when an existing C program needs to answer web requests, because it can run inside an event loop you already have.
+**libmicrohttpd is a small GNU library that adds an HTTP server to a C program.**
+
+## What libmicrohttpd is
+<!-- bite: 9b3b09bd-87ec-4522-9766-cd3c4c6dcba5 -->
+
+How does an existing C program answer web requests? It is the usual choice when an existing C program needs to answer web requests, because it can run inside an event loop you already have.
 
 ## A libmicrohttpd server
 <!-- bite: a174a523-d614-4d9b-bece-f059d8f9595a -->

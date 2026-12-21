@@ -4,9 +4,14 @@ id: 1d163e04-4476-4966-9720-592609ff49a9
 
 # What Workflow Automation Is
 
-Workflow automation is **connecting systems that weren't designed to talk to each other**, so that something happening in one causes something to happen in another, without a person in the middle.
+**Workflow automation is connecting systems that weren't designed to talk to each other, so that something happening in one causes something to happen in another, without a person in the middle.**
 
-A form submission creates a CRM record, posts to Slack, and sends a templated email. An invoice PDF lands in a mailbox, gets its fields extracted, and appears in the accounting system. A support ticket is classified and routed. **None of these are hard problems. All of them are tedious, and all of them break in the same handful of ways.**
+## What workflow automation is
+<!-- bite: 99391eb5-c782-407e-9fc1-e01a1a0a4185 -->
+
+What does that look like? A form submission creates a CRM record, posts to Slack, and sends a templated email. An invoice PDF lands in a mailbox, gets its fields extracted, and appears in the accounting system. A support ticket is classified and routed.
+
+**None of these are hard problems. All of them are tedious, and all of them break in the same handful of ways.**
 
 ## Triggers and actions
 <!-- bite: 577f1959-5f78-4857-884b-00bf41610b0e -->

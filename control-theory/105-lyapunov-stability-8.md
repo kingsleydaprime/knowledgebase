@@ -4,12 +4,17 @@ id: 2b1cd33d-8d51-45cd-bba2-2faa173291af
 
 # Lyapunov Stability 8: The Lyapunov Equation, Worked
 
-Lyapunov Stability 7 found $V$ automatically from the Lyapunov equation. Can you solve it by hand and use it to bound a nonlinear system?
+**The Lyapunov equation $A^T P + P A = -Q$ finds a quadratic $V = x^T P x$ for a linear system automatically.**
 
 ## Before you start
 <!-- bite: 935f8e15-d2f7-4238-b540-c794710581d4 -->
 
 You should have read [[control-theory/104-lyapunov-stability-7|104 — Lyapunov Stability 7: The Lyapunov Equation and the Indirect Method]], which covered computing that function for linear systems, and why linearisation works. This lesson carries straight on from it.
+
+## What the Lyapunov equation is
+<!-- bite: 61788a0c-76d5-4102-989a-d225045c583f -->
+
+Lyapunov Stability 7 found $V$ automatically from the Lyapunov equation. Can you solve it by hand and use it to bound a nonlinear system?
 
 ## Worked example 1: solving a fresh 2x2 system by hand
 <!-- bite: 80ce312f-80a3-4c7c-9413-324ab257ccac -->

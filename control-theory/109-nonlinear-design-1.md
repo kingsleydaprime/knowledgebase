@@ -4,7 +4,7 @@ id: a5fed056-e9d8-4b06-a2b0-0c0f26dea0f0
 
 # Nonlinear Design 1: Describing Functions and Gain Scheduling
 
-Lessons 92–95 could prove a limit cycle exists. When a loop with a relay or saturation does oscillate, what size will it be? A describing function predicts limit cycles caused by hard nonlinearities, and gain scheduling handles smooth ones.
+**A describing function predicts limit cycles caused by hard nonlinearities, and gain scheduling handles smooth ones.**
 
 ## Before you start
 <!-- bite: 0aee4055-fd09-45ea-994d-5f0e52c8cef4 -->
@@ -17,6 +17,11 @@ After this lesson you will be able to:
 2. compute the describing function of an ideal relay and use it to predict a limit cycle's size and frequency;
 3. explain relay auto-tuning;
 4. describe gain scheduling and its two caveats.
+
+## What describing functions and gain scheduling are
+<!-- bite: 6e1d2a32-a396-4635-a675-b5255b33ed13 -->
+
+Lessons 92–95 could prove a limit cycle exists. When a loop with a relay or saturation does oscillate, what size will it be?
 
 ## Terms used in nonlinear design 1
 <!-- bite: 7dff3a61-2d33-4a0c-a0ac-c3fc778a07cc -->

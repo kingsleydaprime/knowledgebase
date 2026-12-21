@@ -4,12 +4,17 @@ id: ac1ced38-a0ff-4bb8-9f3f-3890541eef08
 
 # Querying 2: Match, Term, Bool and Aggregations, Worked
 
-Querying 1 gave you the query types and aggregations. What do they return, and in what order?
+**Match, term and bool queries decide which documents an Elasticsearch search returns and in what order; aggregations count and group them.**
 
 ## Before you start
 <!-- bite: 26ec8bc6-613e-4608-892c-48e8faa74bbb -->
 
 You should have read [[databases/engines/elasticsearch/04-querying-1|04 — Querying 1: Match, Term, Bool and Aggregations]], which covered `match`, `term`, `multi_match`, `bool` and aggregations. This lesson carries straight on from it.
+
+## What the queries return
+<!-- bite: d7283f8d-2634-45ac-ae2a-6577bfac51e1 -->
+
+Querying 1 gave you the query types and aggregations. What do they return, and in what order?
 
 ## Worked example 1: match OR ranks the two-token dish first
 <!-- bite: f5d25457-0573-489c-bf16-37ece12fa43b -->

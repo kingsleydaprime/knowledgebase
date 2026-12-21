@@ -4,6 +4,13 @@ id: 4900fc63-4d7c-4e91-949a-1459035b2029
 
 # Accessibility
 
+**Accessibility is building a site so that everyone can use it, including people with a disability, a temporary injury or a difficult situation.**
+
+## What accessibility is
+<!-- bite: f431db86-e601-4f0f-aec5-9841f2a61d96 -->
+
+Who is it for?
+
 **Roughly 15% of people have a disability.** Accessibility also covers the temporary (a broken arm), the situational (bright sunlight, a noisy train, one hand on a phone), and simply being older. **It is not an edge case.**
 
 **And it is increasingly law** — the European Accessibility Act, the ADA in the US, and equivalents elsewhere. WCAG 2.2 AA is the usual conformance target.

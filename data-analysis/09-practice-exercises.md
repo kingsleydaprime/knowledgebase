@@ -4,9 +4,14 @@ id: d4e15f3c-62d5-4249-9d2d-6ae3938b4295
 
 # Practice Exercises
 
-Use any warehouse or **DuckDB** (free, in-process, reads CSV/Parquet directly — the easiest way to practise). A public dataset with orders/users/events works for most; the [TPC-H sample](https://duckdb.org/docs) or any e-commerce dataset is ideal. Solutions and expected shapes in [[data-analysis/10-practice-exercises-solutions|note 10]].
+**These exercises practise analytical SQL, metrics, product analytics and communication on a real dataset.**
 
----
+## What these exercises need
+<!-- bite: eb3c3d12-637e-4c63-adc3-af828741bf16 -->
+
+What do you need? Any warehouse, or **DuckDB** (free, in-process, reads CSV/Parquet directly — the easiest way to practise). A public dataset with orders, users and events works for most; the [TPC-H sample](https://duckdb.org/docs) or any e-commerce dataset is ideal.
+
+Solutions and expected shapes are in [[data-analysis/10-practice-exercises-solutions|note 10]].
 
 ## Part A — Analytical SQL (note 02)
 <!-- bite: a354f822-1053-43ee-ae04-f158ba7d4e95 -->

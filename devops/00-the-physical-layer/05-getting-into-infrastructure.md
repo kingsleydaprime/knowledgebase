@@ -4,7 +4,12 @@ id: e99893db-d1b1-49bc-9100-07ca02685f39
 
 # Getting Into Infrastructure
 
-The previous four notes describe the machine, the building and the wiring. **This one is about working on them**, because "data centre" covers several genuinely different jobs.
+**Infrastructure work is the set of jobs that build, run and repair the machines, buildings and wiring underneath every app.**
+
+## What infrastructure work is
+<!-- bite: e6e8542d-56c3-4634-82a7-86ae1e920ebf -->
+
+Who actually works on the servers? Several different kinds of people, because "data centre" covers several genuinely different jobs.
 
 ## The roles, and what separates them
 <!-- bite: 7e1a3d19-a513-4971-8fb5-538526a6372c -->

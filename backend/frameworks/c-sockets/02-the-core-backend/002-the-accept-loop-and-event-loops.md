@@ -4,7 +4,12 @@ id: 10c51920-f88c-4b09-b906-43ab2d5ccee5
 
 # The Accept Loop and Event Loops
 
-**Source:** `[reference]`. Assumes [[languages/04-c/index|the C course]] and [[networking/09-sockets-and-the-network-api|sockets]].
+**The accept loop is the part of a C server that waits for new connections and hands each one off; an event loop lets one thread watch many connections at once.**
+
+## What the accept loop is
+<!-- bite: cf37d865-3232-4c2d-87ab-8fcb0ca6fcdb -->
+
+How does a server written in plain C handle many clients? It sits in a loop accepting connections, and an event loop tells it which of them have something to read. It builds on [[languages/04-c/index|the C course]] and [[networking/09-sockets-and-the-network-api|sockets]].
 
 ## The blocking server
 <!-- bite: 4482bd2f-c55d-45c4-8b1a-016e33d8f3f7 -->

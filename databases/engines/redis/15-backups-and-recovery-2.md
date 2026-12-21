@@ -4,12 +4,17 @@ id: faa07d7c-1fd7-431b-9c54-2a2a7e122145
 
 # Backups and Recovery 2: RDB and AOF Backups, Worked
 
-Backups and Recovery 1 gave you RDB and AOF backups and the recovery point. What do they look like on a real file and a real restart?
+**An RDB backup restores Redis to the moment of a snapshot; an AOF backup replays writes up to its last flush.**
 
 ## Before you start
 <!-- bite: 144d5c31-304f-4529-b5ac-da7f215465cd -->
 
 You should have read [[databases/engines/redis/14-backups-and-recovery-1|14 — Backups and Recovery 1: RDB and AOF Backups]], which covered backing up and restoring RDB and AOF files, and pricing the recovery point. This lesson carries straight on from it.
+
+## What a Redis backup restores
+<!-- bite: 8256eab6-7295-4f76-a44c-0a2511378cea -->
+
+Backups and Recovery 1 gave you RDB and AOF backups and the recovery point. What do they look like on a real file and a real restart?
 
 ## Worked example 1: the 149-byte round trip
 <!-- bite: 05f10e14-49b2-4df7-a26e-38caa33eb972 -->

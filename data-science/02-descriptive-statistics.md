@@ -4,7 +4,14 @@ id: 2cf61aa0-49a6-4066-8d6e-17c06e93c794
 
 # Descriptive Statistics
 
-Descriptive statistics *describe the data you have* (no claims beyond it); [[data-science/03-inferential-statistics|inferential]] statistics generalize from a sample to a population. This note is the first.
+**Descriptive statistics describe the data you have, and make no claims beyond it.**
+
+## What descriptive statistics are
+<!-- bite: a4b5594a-3e42-4139-8b79-f68aef37d665 -->
+
+How would you sum up a class's exam scores in a line? You'd give a typical score, say how spread out the scores were, and note whether a few people pulled the average up. Those are the four things here: the typical value, the spread, the shape, and how two variables move together.
+
+[[data-science/03-inferential-statistics|Inferential statistics]] goes one step further: it generalises from a sample to a whole population.
 
 ## Central tendency — the "typical" value
 <!-- bite: 9a2cbab7-3fce-42e2-bc3e-35401bc29383 -->

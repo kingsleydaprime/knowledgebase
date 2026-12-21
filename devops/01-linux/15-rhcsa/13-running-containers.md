@@ -4,11 +4,12 @@ id: 5167eccc-cfed-45b5-88b2-223266355596
 
 # Running Containers
 
-> RHCSA V10
+**Running containers on RHEL means using Podman, Red Hat's container tool, to pull images and run them.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. RHEL's container tooling is **Podman**, not Docker — this shows up on newer RHCSA objectives (RHEL 8+) as its own section.
+## What Podman is
+<!-- bite: 915656e6-c2b1-4be0-89b0-d80b1ac1055e -->
 
----
+Is there Docker on RHEL? No: RHEL's container tooling is **Podman**, and it has its own section on newer [[devops/01-linux/15-rhcsa/index|RHCSA]] objectives (RHEL 8+).
 
 ## Podman vs. Docker
 <!-- bite: 728401ef-b0fc-461d-bbb1-26aebc22b53f -->

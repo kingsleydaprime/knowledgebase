@@ -4,10 +4,12 @@ id: 59ddea14-fc7a-45e7-98a6-ec5926cd6757
 
 # The FFT
 
-The FFT (Fast Fourier Transform) is a quick method for working out which frequencies are inside a signal. It gives exactly the same answer as the slow, direct way, just far faster. It runs inside phones, music apps, Wi-Fi and medical scanners every second of the day.
+**The FFT (Fast Fourier Transform) is a quick method for working out which frequencies are inside a signal.**
 
-## Think of it like this
+## What the FFT is
 <!-- bite: 64e6d4db-6f31-4ab9-9898-a6e178b4b22b -->
+
+Why is the frequency domain in every phone, and not just in textbooks?
 
 Computing a signal's frequency content ([[digital-signal-processing/03-the-frequency-domain|the DFT]]) the direct way is *slow* — for a big signal, impossibly slow. The **Fast Fourier Transform** is a clever shortcut that gets the identical answer in a tiny fraction of the work.
 

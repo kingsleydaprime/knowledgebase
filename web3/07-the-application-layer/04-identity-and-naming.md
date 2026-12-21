@@ -4,7 +4,12 @@ id: 0b67d22f-2106-4b75-892f-08f93f1586c0
 
 # Identity and Naming
 
-Identity on a blockchain is the problem of knowing who is behind an address, and naming is giving an address a readable name instead of a long string of characters. A bank app knows who you are, but a blockchain only sees addresses, so one person can pretend to be many. This lesson shows why that limits so much in Web3 and the tools that try to fix it.
+**Identity on a blockchain is the problem of knowing who is behind an address, and naming is giving an address a readable name instead of a long string of characters.**
+
+## What blockchain identity and naming are
+<!-- bite: 4807cea0-f11a-493d-b698-330f004eb45f -->
+
+Who is behind this address? A bank app knows who you are, but a blockchain only sees addresses, so one person can pretend to be many.
 
 ## Why this matters more than it looks
 <!-- bite: 53a56ce0-11ab-4d86-b80b-7e9e562261f7 -->

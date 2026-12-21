@@ -4,12 +4,17 @@ id: 87aff4cb-0739-46cb-b7fc-594482716e87
 
 # Operating a Database 3: Security and Choosing a Database
 
-Operating a Database 2 found slow queries and watched the database. How do you keep it safe, and how do you choose a database in the first place?
+**Database security is limiting who can connect and what each user may do, and protecting the data at rest, in transit and in backups.**
 
 ## Before you start
 <!-- bite: 599013b2-aae5-401a-9797-3e9e8e7c257e -->
 
 You should have read [[databases/36-operating-a-database-2|36 — Operating a Database 2: ORMs, N+1 and Monitoring]], which covered the N+1 problem and other ORM traps, and monitoring connections, bloat and slow queries. This lesson carries straight on from it.
+
+## What database security is
+<!-- bite: 89ba982f-50fb-41a9-bdce-3acea5e7276b -->
+
+Operating a Database 2 found slow queries and watched the database. How do you keep it safe, and how do you choose a database in the first place?
 
 ## Security
 <!-- bite: 8a57ca9f-1ef1-4de4-9d0f-581424f1cc48 -->

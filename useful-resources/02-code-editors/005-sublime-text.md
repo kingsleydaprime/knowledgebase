@@ -6,6 +6,9 @@ id: 59fd40e9-45b8-47cb-a562-17af024db418
 
 **Sublime Text is a fast, lightweight graphical editor for code, markup and prose — quick to open, quick to search, and paid for once rather than by subscription.**
 
+## What Sublime Text is
+<!-- bite: cbb329d7-289c-478e-ba44-bf2be4dc792a -->
+
 - **What it is:** A proprietary editor for Windows, macOS and Linux, known for GPU-rendered speed, multiple selections (edit every occurrence of a word at once), Goto Anything navigation, split panes and tab multi-select. Its Python plugin API powers packages such as LSP support, so language features arrive as plugins rather than built-ins.
 - **Why it is worth keeping:** It is the own-it-outright option in a group that increasingly wants monthly subscriptions: one personal licence covers every machine you own, and the editor stays lean because AI, debuggers and frameworks are left to plugins and external tools — the same separation as group 01's terminal agents.
 - **Link:** [sublimetext.com](https://www.sublimetext.com/) — download and feature tour; licences are sold at [sublimehq.com/store/text](https://www.sublimehq.com/store/text).

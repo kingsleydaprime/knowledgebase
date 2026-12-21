@@ -4,16 +4,20 @@ id: 4c892b72-322d-4130-8571-cb85d37addd8
 
 # Batch and Streaming
 
-Batch and streaming are the two ways of processing data. Batch collects data into a pile and works through it all at once on a schedule, like a bank sending your statement at the end of the month. Streaming handles each piece the moment it arrives, like the alert that pops up on your phone right after you pay for something.
+**Batch and streaming are the two ways of processing data.**
 
-## Think of it like this
+## What batch and streaming are
 <!-- bite: 987dca30-614e-40d3-9e1d-5ce70672b59a -->
+
+When does an answer need to be fresh?
 
 **Batch:** collect data into a pile, then process the whole pile at once, on a schedule. *"Every night at 2am, process yesterday's orders."* Simple, cheap, and the answer is a few hours old.
 
 **Streaming:** process each record the moment it arrives, forever. *"The instant an order is placed, update the dashboard."* Complex, more expensive, and the answer is seconds old.
 
 **The question is never "which is better" — it's "how fresh does the answer need to be, and what will you pay for freshness."**
+
+Your bank statement at the end of the month is batch. The alert on your phone the moment you pay for something is streaming.
 
 ## The distinction that actually matters: bounded vs unbounded
 <!-- bite: c8a38f4e-60b0-4db1-b760-988fa6592c35 -->

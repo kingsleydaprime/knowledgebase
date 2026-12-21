@@ -4,7 +4,12 @@ id: bd8c09dd-62fd-4800-8ea1-e516cd17d8cd
 
 # Electricity
 
-Before you touch a microcontroller or antenna, you need to internalize three things: **voltage**, **current**, and **resistance**. Everything else is built on top of these.
+**Electricity is the flow of charge through a circuit, described by three quantities: voltage, current and resistance.**
+
+## What electricity is
+<!-- bite: 43a26080-b74c-43dc-8c0c-0e8a69ab2425 -->
+
+Where do you start before touching a microcontroller or an antenna? Here. **Voltage** pushes, **current** flows, **resistance** holds it back, and everything else in hardware is built on these three.
 
 ## The Water Analogy (and Why It's Actually Useful)
 <!-- bite: db51a797-ef31-4e07-b0b0-45a5e3fcf1df -->

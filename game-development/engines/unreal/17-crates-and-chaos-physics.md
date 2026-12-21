@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - say which body kind each thing in the market is — static, character, or simulated — and why;
 - shove a dynamic body from a character with an impulse, and compute the velocity it gains.
 
-## Three body types, one market
+## What the three body types are
 <!-- bite: ac553c0a-6b87-47b4-807e-f5844ca3e8a8 -->
+
+Why does a crate fall when a stall doesn't?
 
 ![Three kinds of body: static stalls that never move, a kinematic character your code moves, and dynamic crates gravity moves](../../images/gd3-body-types.svg)
 

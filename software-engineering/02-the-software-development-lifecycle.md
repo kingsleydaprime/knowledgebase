@@ -4,7 +4,7 @@ id: 57be8664-3656-48dd-bb1a-fdd81bd1a251
 
 # The Software Development Lifecycle
 
-The software development lifecycle is the set of stages a piece of software goes through, from someone asking for a feature to people using it and the team keeping it running. This lesson names six stages, what each one is for, and what goes wrong when a team skips one.
+**The software development lifecycle is the set of stages a piece of software goes through, from someone asking for a feature to people using it and the team keeping it running.**
 
 ## Before you start
 <!-- bite: 06a2ea72-edd9-4078-8a2b-ac8ad9e6f411 -->
@@ -21,6 +21,13 @@ After this lesson you will be able to:
 3. Explain waterfall and agile as the same phases at different batch sizes.
 
 **Study route.** Read §1–4, then stop and attempt the worked example's classification yourself before reading the answers under it.
+
+## What the software development lifecycle is
+<!-- bite: ea726c5d-f9fc-47bf-8cf3-12816d45071c -->
+
+Does software really go through stages? Every feature does. Someone asks for it, someone plans it, someone builds and tests it, it reaches users, and then the team keeps it running.
+
+Each stage catches a different kind of mistake. Skip one and the mistake it would have caught turns up later, usually in front of users.
 
 ## Think of it like this
 <!-- bite: 199e49ee-df05-4870-b9ac-f13f107f586d -->

@@ -4,7 +4,12 @@ id: 3874a8ea-7482-453d-8cdf-d6e0a4cf5908
 
 # Localisation and SLAM
 
-Localisation is a robot working out where it is on a map. SLAM is the harder job of building the map and working out where it is on it at the same time, in a place it has never seen before. A robot vacuum that maps your house on its first run is doing SLAM.
+**Localisation is a robot working out where it is on a map.**
+
+## What localisation and SLAM are
+<!-- bite: 1609a2f5-e16f-4f44-a28c-2dd87cb026a7 -->
+
+Where am I, and what does this place look like? SLAM is the harder job of building the map and working out where it is on it at the same time, in a place it has never seen before. A robot vacuum that maps your house on its first run is doing SLAM.
 
 ## Three related problems
 <!-- bite: 842a7c3f-48e6-4489-8d15-a340e25cd571 -->

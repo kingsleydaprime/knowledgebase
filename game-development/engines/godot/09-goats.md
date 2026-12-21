@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - run a two-state patrol/chase machine with hysteresis (notice at 160 px, give up at 240 px);
 - tell a stomp from a hurt by velocity and heights, and collect pickups with an `Area2D`.
 
-## The goat, sensor by sensor
+## What the goat senses
 <!-- bite: 36be3949-fae3-4e2b-b2a0-fbf5b06c1d9e -->
+
+How does a goat know where Ada is, and where the edge of the roof is?
 
 ![The goat patrols between the gap at column 9 and the wall at column 15, turning round at each](../../images/gd-goat-patrol.svg)
 

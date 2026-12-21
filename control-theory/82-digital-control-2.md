@@ -4,12 +4,17 @@ id: a7f9b34d-0a08-4e82-bdce-627ba0693710
 
 # Digital Control 2: Sampling and the z-Transform, Worked
 
-Digital Control 1 gave you the hold, aliasing and the z-plane. Can you put numbers on each, from where a pole lands to which sample rate to pick?
+**Sampling turns a continuous signal into numbers at fixed times, and the z-transform is the tool for analysing a system that works on those numbers.**
 
 ## Before you start
 <!-- bite: 89648a71-582e-4d95-b681-18983f7c7482 -->
 
 You should have read [[control-theory/81-digital-control-1|81 — Digital Control 1: Sampling and the z-Transform]], which covered what running a controller on a computer does to a loop, and the z-transform. This lesson carries straight on from it.
+
+## What sampling and the z-transform are
+<!-- bite: 1e62eb49-32f3-4f5b-9f58-ba6b3ee5cd95 -->
+
+Digital Control 1 gave you the hold, aliasing and the z-plane. Can you put numbers on each, from where a pole lands to which sample rate to pick?
 
 ## Worked example 1: where do the poles land?
 <!-- bite: 65710b2d-250b-4977-8037-8928566d9c9b -->

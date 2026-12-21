@@ -4,12 +4,17 @@ id: d6537053-a92b-4713-9fbd-b07a58eed05e
 
 # Optimal Control 8: Euler–Lagrange, Worked
 
-Optimal Control 7 solved the inductor with the Euler–Lagrange equations. How does the answer change when the plant leaks more, runs away, or the end is free?
+**The Euler–Lagrange equations are the conditions an optimal trajectory must satisfy in continuous time.**
 
 ## Before you start
 <!-- bite: 320e9139-54a6-405d-96fd-231295bb977c -->
 
 You should have read [[control-theory/75-optimal-control-7|75 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]], which covered the same recipe for continuous-time plants: the Euler–Lagrange equations, solved on an inductor. This lesson carries straight on from it.
+
+## What the Euler–Lagrange equations are
+<!-- bite: 4f5734bf-dbff-445f-8386-89507e6e3e6a -->
+
+Optimal Control 7 solved the inductor with the Euler–Lagrange equations. How does the answer change when the plant leaks more, runs away, or the end is free?
 
 ## Worked example 1: a leakier plant, pushed later and harder
 <!-- bite: ac6af8da-9da8-4d53-96f6-c427c7d723c2 -->

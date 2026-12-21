@@ -4,7 +4,7 @@ id: bcc225fa-5fd4-4cbd-90b9-7b6ea474bc4f
 
 # Creational Patterns
 
-Creational patterns are common, tested ways of creating objects in code, so the rest of the program doesn't need to know exactly how each one is made. A design pattern is a known answer to a problem that keeps coming up. This lesson covers four of them: factory, builder, singleton and prototype.
+**Creational patterns are common, tested ways of creating objects in code, so the rest of the program doesn't need to know exactly how each one is made.**
 
 ## Before you start
 <!-- bite: 509f9f14-9faf-43d4-b6f5-e33793b9b932 -->
@@ -21,6 +21,11 @@ After this lesson you will be able to:
 3. **Demonstrate** — with a failing pair of tests — why a singleton leaks state, and replace it with a factory plus injection.
 
 **Study route.** §1–5 are the patterns. Make the prediction in the worked example before running it; that test pair is the point of the lesson.
+
+## What creational patterns are
+<!-- bite: d025265e-a5fd-4132-a04f-6b2d6d2adb33 -->
+
+Who should decide how an object gets made? A design pattern is a known answer to a problem that keeps coming up.
 
 ## Think of it like this
 <!-- bite: cdd29c1d-d075-4fe1-8895-7935692d91be -->

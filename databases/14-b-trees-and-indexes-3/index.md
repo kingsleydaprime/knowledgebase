@@ -4,12 +4,17 @@ id: dd5166cd-e07b-4a35-84f2-3495069f2e00
 
 # B-Trees and Indexes 3: Other Index Types and the Lab
 
-B-Trees and Indexes 2 built the B+ tree and designed composite indexes. What other kinds of index are there, when does an index hurt, and does a real PostgreSQL behave like the model?
+**Beyond the B-tree, databases offer other kinds of index, such as partial, GIN, GiST and BRIN indexes, each fast for one kind of question.**
 
 ## Before you start
 <!-- bite: d1ca5dc4-a5a3-429e-95f8-86a1de0c6091 -->
 
 You should have read [[databases/13-b-trees-and-indexes-2/index|13 — B-Trees and Indexes 2: Structure, Clustered and Composite Indexes]], which covered how a B+ tree is built and grows, clustered and secondary indexes, index-only scans, and composite indexes. This lesson carries straight on from it.
+
+## What the other index types are
+<!-- bite: 8b5a52f2-8c63-46ac-a98d-28695d97b152 -->
+
+B-Trees and Indexes 2 built the B+ tree and designed composite indexes. What other kinds of index are there, when does an index hurt, and does a real PostgreSQL behave like the model?
 
 ## 1. Index types beyond B-tree
 <!-- bite: d8f23aba-00f8-4e94-ba47-ed71908c3bb4 -->

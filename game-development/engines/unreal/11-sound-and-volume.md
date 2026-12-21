@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - route sounds through `SC_SFX` and `SC_Music` sound classes mixed at 0 dB and −12 dB;
 - play one-shots from gameplay events with Play Sound 2D, and loop music from an Ambient Sound actor.
 
-## Buses first — Unreal's version
+## What a sound class is
 <!-- bite: dc333ea0-a51a-496a-9fde-01ca6d49b8fd -->
+
+How do you turn the music down without touching the effects?
 
 ![Two sound classes under the master bus: Music carries the loop, SFX carries one-shot effects, each with its own volume](../../images/gd-audio-buses.svg)
 

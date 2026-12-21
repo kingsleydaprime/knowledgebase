@@ -4,7 +4,12 @@ id: 4105a881-9dfa-409b-8a5a-e5cef1a8e31a
 
 # Framer Motion (Motion): Intro
 
-Framer Motion is a declarative animation library built specifically for React. Where [[frontend/frameworks/gsap/index|GSAP]] is imperative — you call `gsap.to(el, {...})` and it mutates the DOM directly — Framer Motion expresses animation as **props on a component**, matching how React already thinks about UI: state changes, and the render describes what should be on screen.
+**Framer Motion (now called Motion) is a declarative animation library built for React.**
+
+## What Framer Motion is
+<!-- bite: 3dc7e41a-f2fe-4d4c-ae73-7f70c694165e -->
+
+How is it different from GSAP? Where [[frontend/frameworks/gsap/index|GSAP]] is imperative — you call `gsap.to(el, {...})` and it mutates the DOM directly — Framer Motion expresses animation as **props on a component**, matching how React already thinks about UI: state changes, and the render describes what should be on screen.
 
 ## The rebrand: "Motion"
 <!-- bite: e5427a6e-6407-4584-9a01-5cc477e43c98 -->

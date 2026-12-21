@@ -4,10 +4,14 @@ id: 527dbcb8-aa1d-4804-9f9b-2f7811018eaa
 
 # Portable Text and Images
 
-**Part of [[frontend/frameworks/sanity/index|frameworks/sanity]].** `[reference]`
-**Real code:** munakalati · **Converting *into* it:** the Wix migration
+**Portable Text is Sanity's format for rich text: structured blocks instead of HTML, so any front end can render them.**
 
----
+## What Portable Text is
+<!-- bite: 1645d1f9-e48b-4864-b9ec-395031ec3a6a -->
+
+How does Sanity store a post with headings, links and images? As Portable Text: a list of blocks that your front end turns into HTML, with each image stored as a reference to an uploaded asset.
+
+**Real code:** munakalati · **Converting *into* it:** the Wix migration
 
 ## Part 1 — Portable Text
 <!-- bite: 0fcef8d6-cf8f-446b-9ef0-5c3ab71fde3e -->

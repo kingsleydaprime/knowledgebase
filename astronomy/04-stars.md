@@ -4,9 +4,12 @@ id: 6f323b7b-62e9-4311-b8c7-da756a5eef3b
 
 # Stars
 
-**A star is a self-gravitating ball of plasma in hydrostatic equilibrium**, fusing light elements into heavier ones and radiating the energy released.
+**A star is a self-gravitating ball of plasma in hydrostatic equilibrium, fusing light elements into heavier ones and radiating the energy released.**
 
-**The equilibrium is the whole story.** Gravity pulls inward; radiation and gas pressure from fusion push outward. **A star is a controlled explosion balanced against its own collapse for billions of years** — and every stage of stellar evolution is that balance being renegotiated as fuel runs out.
+## What a star is
+<!-- bite: 7a2e694c-e143-4a93-93f3-d075c60229c6 -->
+
+What keeps a star from collapsing or blowing apart? **The balance.** Gravity pulls inward; radiation and gas pressure from fusion push outward. **A star is a controlled explosion balanced against its own collapse for billions of years**, and every stage of its life is that balance being renegotiated as fuel runs out.
 
 ## Mass decides everything
 <!-- bite: ca957d55-9c0b-4668-9b0c-5a49cbaee4b6 -->

@@ -4,7 +4,7 @@ id: 331df12f-2efd-49a1-b31f-10f276b6d4f3
 
 # Screens, Menus and the HUD
 
-**The game's screens are a state machine — title, playing, paused, won, over — with a table of which event moves between which modes, and only `playing` moves the world.** Pygame already draws the world every frame whatever the mode; this lesson teaches `update` to stand still, gives Enter and Escape their jobs, and puts a message on screen for every mode but playing. The flag finally ends the game.
+**The game's screens are a state machine — title, playing, paused, won, over — with a table of which event moves between which modes, and only `playing` moves the world.**
 
 ## Before you start
 <!-- bite: 48d0c028-3455-4e8a-844f-1be0b7db8c74 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - write the game's modes as a transition table in `modes.py`;
 - only update the world while playing, and draw a message in the other modes;
 - reset the level when a new game starts, and win at the flag.
+
+## What a screen state machine is
+<!-- bite: d07eead8-4955-49ea-b65c-94569d0f7771 -->
+
+What stops the world while the game is paused? Pygame already draws the world every frame whatever the mode; now we teach `update` to stand still, gives Enter and Escape their jobs, and puts a message on screen for every mode but playing. The flag finally ends the game.
 
 ## Terms used in this lesson
 <!-- bite: 0b5e373c-ea7e-4651-b27d-d4b7b125e16e -->

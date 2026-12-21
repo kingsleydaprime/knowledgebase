@@ -4,7 +4,12 @@ id: 335aa464-9c41-4ec1-8613-6cf43e381363
 
 # Garbage Collection
 
-Garbage collection is a language automatically finding memory the program no longer uses and freeing it. Languages like Java, Python, Go and JavaScript all do this, so their programmers rarely free memory by hand. This lesson covers the main ways it is done and their trade-offs.
+**Garbage collection is a language automatically finding memory the program no longer uses and freeing it.**
+
+## What garbage collection is
+<!-- bite: 2b36fcec-afa8-4464-9804-0883a274f327 -->
+
+Who frees the memory in Python? Languages like Java, Python, Go and JavaScript all do this, so their programmers rarely free memory by hand.
 
 ## The problem
 <!-- bite: 6d617721-2c9c-4782-a9b6-69134291bda2 -->

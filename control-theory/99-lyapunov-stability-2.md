@@ -4,12 +4,17 @@ id: afa10b1c-d4b9-4080-9693-af9bc12271d9
 
 # Lyapunov Stability 2: Stability Definitions, Worked
 
-Lyapunov Stability 1 pinned down stable, asymptotically stable and unstable. Can you apply the definitions to systems right on the borderline?
+**Stable, asymptotically stable and unstable are the three precise verdicts on what happens to a start near an equilibrium.**
 
 ## Before you start
 <!-- bite: 404f756c-c67b-4190-8c3f-e4de793f5038 -->
 
 You should have read [[control-theory/98-lyapunov-stability-1|98 — Lyapunov Stability 1: What Stable Means]], which covered exactly what "stable" means, and why converging isn't enough. This lesson carries straight on from it.
+
+## What the stability definitions are
+<!-- bite: 4c3b1159-7a6f-4a23-a738-76397280e869 -->
+
+Lyapunov Stability 1 pinned down stable, asymptotically stable and unstable. Can you apply the definitions to systems right on the borderline?
 
 ## Worked example 1: two decaying modes
 <!-- bite: 92d9a484-5f7c-4044-a5d9-bf355cd12550 -->

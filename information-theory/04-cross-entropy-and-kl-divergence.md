@@ -4,7 +4,12 @@ id: 9f7663d7-7c54-4e82-871c-ea3b7c306851
 
 # Cross-Entropy and KL Divergence
 
-Cross-entropy measures how much extra it costs when you make predictions using a guess about how likely things are, instead of the true odds. KL divergence is just that extra cost on its own. Most AI models, including the ones behind chat apps, are trained by making their cross-entropy smaller.
+**Cross-entropy measures how much extra it costs to encode data using a guess about how likely things are, instead of the true odds; KL divergence is that extra cost on its own.**
+
+## What cross-entropy is
+<!-- bite: 0c6b41c5-8671-4f14-bfb6-e19b4f3585e4 -->
+
+Why does it matter to AI? Most AI models, including the ones behind chat apps, are trained by making their cross-entropy smaller. Every training step nudges the model's guesses closer to the real odds in the data.
 
 ## Cross-entropy
 <!-- bite: ae752885-b7bc-4082-9f60-e4f4ee990695 -->

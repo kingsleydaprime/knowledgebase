@@ -4,7 +4,12 @@ id: 68853b34-e8c7-4912-979e-4122302d72cb
 
 # Practice Exercises
 
-That's this course's own diagnosis: *"reading a proof is to writing one what reading code is to writing it — you follow along, it all seems reasonable, and then a blank page defeats you."*
+**These exercises practise writing proofs and counting arguments on paper, from logic to number theory.**
+
+## What these exercises need
+<!-- bite: c68c1a4d-4d7a-4664-9760-6bc28f99ec19 -->
+
+How do you learn to write a proof?
 
 **Rules of engagement:**
 - **Paper first.** Typing a proof and writing one are different activities
@@ -13,8 +18,6 @@ That's this course's own diagnosis: *"reading a proof is to writing one what rea
 - Solutions in [[mathematics/02-discrete-math/10-practice-exercises-solutions|note 10]]
 
 **Optional but strongly recommended:** work through Lean's [Natural Number Game](https://adam.math.hhu.de/) alongside these. **It will not let you skip a step**, which is exactly the discipline a blank page doesn't enforce.
-
----
 
 ## Part A — Logic (note 02)
 <!-- bite: b7b24676-45f4-40d2-bd5c-2baad215b17b -->

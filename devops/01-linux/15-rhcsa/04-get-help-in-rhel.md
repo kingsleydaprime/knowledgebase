@@ -4,11 +4,12 @@ id: cffe863c-0b52-4849-b4eb-fd3871d44259
 
 # Get Help in Red Hat Enterprise Linux
 
-> RHCSA V10
+**Getting help in RHEL means using the documentation built into the system, mainly `man` pages and `--help`.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. This matters more than it looks on the exam — you get zero internet access during RHCSA, so `man` and `--help` are the *only* references you have.
+## What getting help in RHEL means
+<!-- bite: aef1f3c4-ba67-4cff-8b56-7bd353a384a2 -->
 
----
+What do you do in an exam with no internet? It matters more than it looks: you get zero internet access during the [[devops/01-linux/15-rhcsa/index|RHCSA]], so `man` and `--help` are the *only* references you have.
 
 ## man — the primary reference
 <!-- bite: 16ac9a20-fb88-47b3-b7f9-50f39fa52d00 -->

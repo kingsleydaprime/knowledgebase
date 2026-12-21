@@ -4,7 +4,7 @@ id: b2ac3f8a-2cca-4d0f-821c-9050c5021a00
 
 # Colliding with Stalls
 
-**Ada walks through stalls like a ghost. Stalls are boxes, Ada is a circle on the floor — when they overlap, who moves, and which way?**
+**Colliding with stalls is finding where Ada's circle overlaps a stall's box and pushing her back out the shortest way.**
 
 ## Before you start
 <!-- bite: d90cafa6-2df3-483a-aec2-c6a9103110b7 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - push a circle out of a box to exactly its radius, face-on or corner-on, in `collide3d.c`;
 - collide Ada against the 3 × 3 cells around her and slide along walls;
 - say what the "centre inside the box" case can't do, and why it can't happen at 4 m/s in 1/60 s steps.
+
+## What circle-against-box collision is
+<!-- bite: 6e908151-d7da-418d-b9c8-4a7f9bf57fd5 -->
+
+Ada walks through stalls like a ghost. Stalls are boxes, Ada is a circle on the floor — when they overlap, who moves, and which way?
 
 ## Terms used in this lesson
 <!-- bite: 2be3a5c6-26e6-4172-9244-5659487b9974 -->

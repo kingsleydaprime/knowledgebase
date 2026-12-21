@@ -4,6 +4,13 @@ id: 97b8ee8a-66b4-46c6-b247-f33e25adb22f
 
 # Database Design Patterns
 
+**Database design patterns are the habits that keep a NestJS app's data easy to query and safe to change as it grows.**
+
+## What these patterns are
+<!-- bite: f848b44c-2cf0-48ed-bb1b-c9e66eb057ae -->
+
+What goes wrong in a schema? Usually a shortcut that looked harmless, like storing an array in a column. Each pattern shows the wrong way beside the right one.
+
 ## DB Design Patterns
 <!-- bite: ee6e7aed-4300-428e-a710-003649a837a5 -->
 

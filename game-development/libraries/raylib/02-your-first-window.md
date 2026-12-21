@@ -4,7 +4,7 @@ id: cd8ac4f1-f9ef-42de-908a-93ce37cec264
 
 # Your First Window
 
-**raylib is a small C library that opens a window for you and lets you draw on it with function calls, one frame at a time.** Everything is installed. Now we open a 640 × 352 window, paint the sky, draw one rooftop strip along the bottom, and put Ada on it as a blue box. Nothing moves yet — that is the next two lessons.
+**raylib is a small C library that opens a window for you and lets you draw on it with function calls, one frame at a time.**
 
 ## Before you start
 <!-- bite: f9f7df85-37e2-439f-87ea-ba0ad8f39182 -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - open a raylib window of an exact size and title it;
 - draw filled rectangles at pixel positions, and say where a rectangle's corners are;
 - explain why the window needs a loop even when nothing moves, and why drawing happens between `BeginDrawing()` and `EndDrawing()`.
+
+## What raylib is
+<!-- bite: fadacefe-f3f8-4793-8afc-ed1a19126d04 -->
+
+What do you need before anything can move? Everything is installed. Now we open a 640 × 352 window, paint the sky, draw one rooftop strip along the bottom, and put Ada on it as a blue box. Nothing moves yet — that is the next two lessons.
 
 ## Where we stopped
 <!-- bite: d8bad24f-df2a-4d79-8003-cffcd597e540 -->

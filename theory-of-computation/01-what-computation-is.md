@@ -4,9 +4,9 @@ id: 4390b6c2-224e-41df-aed7-a27e3b645a60
 
 # What Computation Is
 
-**Source:** `[reference]` — see [[theory-of-computation/index|the domain note]].
+**The theory of computation asks what can be computed at all, by any machine, given unlimited time and memory.**
 
-## The question
+## What computation is
 <!-- bite: 78f42c5b-3484-411a-af93-d169434d7ba5 -->
 
 **What can be computed?**

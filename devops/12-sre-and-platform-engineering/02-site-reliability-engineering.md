@@ -4,7 +4,12 @@ id: 212dfb85-5531-4857-a249-d2c371630665
 
 # Site Reliability Engineering
 
-[[devops/07-observability/01-observability-fundamentals/index|Observability fundamentals]] already covers the vocabulary — SLI, SLO, SLA, error budgets — and [[devops/devops-reference|the devops reference]] has the maths. **This note is deliberately about the other half: the operational practices that are what SRE actually looks like day to day**, and which the numbers exist to serve.
+**Site reliability engineering (SRE) is running production systems with software-engineering methods, against explicit reliability targets.**
+
+## What SRE looks like day to day
+<!-- bite: 470e5b6d-056e-4d8f-8f1c-1e320aff6f3d -->
+
+What does an SRE actually do? The vocabulary — SLI, SLO, SLA, error budgets — is in [[devops/07-observability/01-observability-fundamentals/index|observability fundamentals]], with the maths in [[devops/devops-reference|the devops reference]]. The other half is the operational practices the numbers exist to serve.
 
 ## The founding claim
 <!-- bite: da7e303a-b3f9-4a7e-910c-9fbf8a58432b -->

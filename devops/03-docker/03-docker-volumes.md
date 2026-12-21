@@ -2,8 +2,14 @@
 id: 1bd59569-ed01-4038-b2e9-17066617096a
 ---
 
-## Docker Volumes
+# Docker Volumes
+
+**A Docker volume is storage that lives outside a container, so data survives when the container is deleted.**
+
+## What a volume is
 <!-- bite: 06b11dae-3c0d-43bb-b6c0-60c18ea89c09 -->
+
+Where does your database's data go when the container is removed?
 
 Containers are ephemeral — when you delete a container, everything written inside it is gone. Volumes solve this by storing data outside the container lifecycle.
 

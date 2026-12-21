@@ -4,7 +4,12 @@ id: 10e9be47-2260-410f-af8e-aa257cb33a30
 
 # TCP Connection Lifecycle
 
-TCP is the set of rules most apps use to send data reliably, and its connection lifecycle is how a connection is opened, used and closed. There is no real wire between your phone and the server, only messages that might get lost. TCP builds a dependable conversation out of them, and it is behind most web pages you load.
+**TCP is the set of rules most apps use to send data reliably, and its connection lifecycle is how a connection is opened, used and closed.**
+
+## What TCP is
+<!-- bite: 2511534e-84cf-4d62-bb98-db23b251f4a7 -->
+
+How do you get a reliable conversation out of messages that might get lost? There is no real wire between your phone and the server, only messages that might get lost. TCP builds a dependable conversation out of them, and it is behind most web pages you load.
 
 ## Think of it like this
 <!-- bite: 76efb923-1013-4535-8ae8-7982a4a507b0 -->

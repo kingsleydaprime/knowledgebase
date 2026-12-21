@@ -4,7 +4,7 @@ id: 76008ca2-21fb-4e9c-b8a0-759da54b003f
 
 # Linear Transformations
 
-A linear transformation is a way of moving every point in space, by stretching, turning or flipping, so that straight lines stay straight and the centre stays put. Every matrix is one of these, and this lesson shows why that explains the strange rule for multiplying matrices.
+**A linear transformation is a way of moving every point in space, by stretching, turning or flipping, so that straight lines stay straight and the centre stays put.**
 
 ## Before you start
 <!-- bite: 83777a24-1d42-4eb0-bba0-065297b6ae22 -->
@@ -23,6 +23,11 @@ A linear transformation is a way of moving every point in space, by stretching, 
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 4 derives a trigonometric identity from matrix algebra.
 
 ---
+
+## What a linear transformation is
+<!-- bite: bb601f42-a511-41e2-9091-8acbe1938652 -->
+
+What does a matrix do to space? Every matrix is one of these.
 
 ## 1. Why this exists
 <!-- bite: 5df5c481-9d2d-407c-93fa-3d87bf358c42 -->

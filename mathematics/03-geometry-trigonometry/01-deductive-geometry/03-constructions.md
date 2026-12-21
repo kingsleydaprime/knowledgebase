@@ -4,7 +4,7 @@ id: ef8c0b27-ae0d-4ab1-a891-05087a7313a7
 
 # Constructions
 
-A construction is an exact drawing made with only a compass and a ruler that has no markings, so you cannot measure anything. With just these two tools you can cut a line exactly in half, split an angle in two and draw angles like 60 and 90 degrees, then prove the drawing is right.
+**A construction is an exact drawing made with only a compass and a ruler that has no markings, so you cannot measure anything.**
 
 ## Before you start
 <!-- bite: b277aacf-9833-4771-a653-27628abdd97f -->
@@ -23,6 +23,11 @@ A construction is an exact drawing made with only a compass and a ruler that has
 **Study route:** read 1–3, do at least one construction physically before section 4, then run the lab, then attempt the practice task.
 
 ---
+
+## What a construction is
+<!-- bite: 552676f0-0baf-4e56-b4f3-c2859fc5344d -->
+
+Can you draw exactly without measuring? With just these two tools you can cut a line exactly in half, split an angle in two and draw angles like 60 and 90 degrees, then prove the drawing is right.
 
 ## 1. Why this exists
 <!-- bite: 2be23e32-bc75-4af2-bed9-5848158410da -->

@@ -4,12 +4,17 @@ id: 24434150-a0a3-41ea-b53b-9a0cffa4c3ef
 
 # Inverse Nyquist Plots 2: The Inverse Plot, Worked
 
-Inverse Nyquist Plots 1 turned every Nyquist rule into its inverse form. Can you read the verdicts straight off an inverse plot you've never seen?
+**An inverse Nyquist plot draws $1/G(j\omega)$ instead of $G(j\omega)$, and its stability verdicts are read against the same point, $-1$.**
 
 ## Before you start
 <!-- bite: d7ae8720-c1e1-4f20-a828-b9f57092b36d -->
 
 You should have read [[control-theory/53-inverse-nyquist-plots-1|53 — Inverse Nyquist Plots 1: Reading the Inverse Plot]], which covered plotting 1/G, and reading margins, encirclements and the sensitivity disc from the inverse plot. This lesson carries straight on from it.
+
+## What an inverse Nyquist plot is
+<!-- bite: f817b6ae-bdc9-42a1-9ed0-d5048919b2fd -->
+
+Inverse Nyquist Plots 1 turned every Nyquist rule into its inverse form. Can you read the verdicts straight off an inverse plot you've never seen?
 
 ## Worked example 1: reading both margins from the inverse plot
 <!-- bite: 4cc84110-3c45-492c-85b3-2272fb745f27 -->

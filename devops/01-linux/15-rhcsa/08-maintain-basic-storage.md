@@ -4,11 +4,12 @@ id: 3bf76b52-5160-4f60-85ed-dd6343ff5dc1
 
 # Maintain Basic Storage
 
-> RHCSA V10
+**Maintaining basic storage is partitioning disks, making filesystems on them and mounting them, the way RHEL does it.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. Pairs with [[09-maintain-advanced-storage|maintain-advanced-storage]] for LVM. Some of this overlaps with mount/fstab/mkfs basics already in [[devops/01-linux/linux-reference|Linux Reference]] — this note goes deeper on the partitioning side and the RHEL-specific defaults (XFS, GPT-first tooling).
+## What basic storage involves
+<!-- bite: d35cc60f-a361-4fac-9a88-98615055d0ab -->
 
----
+How does a new disk become somewhere you can save files? Partition it, format it and mount it. RHEL's defaults are XFS and GPT-first tooling; mount and fstab basics are also in [[devops/01-linux/linux-reference|Linux Reference]], and [[09-maintain-advanced-storage|advanced storage]] adds LVM. It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]].
 
 ## Partition tables: MBR vs. GPT
 <!-- bite: 6076221c-b80b-42e1-acde-168be5e11e9d -->

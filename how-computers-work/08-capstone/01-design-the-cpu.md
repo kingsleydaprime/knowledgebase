@@ -4,7 +4,7 @@ id: 9899ebca-2825-43e7-9d29-66e01283d86d
 
 # Module 28: Design the PRIME-1 CPU (Every Choice Costs Something)
 
-A CPU is the part of a computer that reads instructions and carries them out, one after another. In this capstone lesson you will design your own small CPU, called PRIME-1, before building it. Every choice you make here uses up space you cannot get back.
+**A CPU is the part of a computer that reads instructions and carries them out, one after another.**
 
 ## Before you start
 <!-- bite: 7e61b5a3-f948-46b2-a487-3a14c2b758c5 -->
@@ -22,6 +22,11 @@ A CPU is the part of a computer that reads instructions and carries them out, on
 **Study route:** section 3 is the budget that drives everything else. Do the lab before reading section 6 — the numbers make the argument better than prose.
 
 ---
+
+## What a CPU is
+<!-- bite: be74bd80-2d46-4217-b955-3052b6ddd55e -->
+
+What does it take to design one? PRIME-1 is the small CPU you design before building it, and every choice you make uses up space you can't get back.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: b903d9c3-e7f6-47ec-828f-e2a1fbaac281 -->

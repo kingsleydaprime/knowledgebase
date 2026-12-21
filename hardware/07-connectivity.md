@@ -4,7 +4,14 @@ id: e88e8228-7d5e-46d0-9d48-aafb2f99dd3c
 
 # Connectivity
 
-Connectivity is how a device gets online so it can send and receive data. Your phone does it over WiFi at home and over the mobile network when you are out. This lesson covers the three main ways, Ethernet cable, WiFi and cellular, and how to choose between them.
+**Connectivity is how a device gets online so it can send and receive data.**
+
+## What connectivity is
+<!-- bite: 110e46b9-f300-4a08-8f2b-154bc606613d -->
+
+How does your phone stay online? Your phone does it over WiFi at home and over the mobile network when you are out.
+
+A device has three main ways: an Ethernet cable, WiFi and cellular.
 
 ## Three Ways to Get a Device Online
 <!-- bite: cf58f503-3d0a-4504-a5cd-ad58b6a60649 -->

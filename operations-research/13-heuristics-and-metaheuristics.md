@@ -4,7 +4,9 @@ id: 536f3769-94e9-4dad-beb1-bcda98d90c92
 
 # Heuristics and Metaheuristics
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]]. The code below was run and its output checked.
+**A heuristic is a quick rule that finds a good answer, not always the best; a metaheuristic is a general strategy for improving such answers, such as simulated annealing or a genetic algorithm.**
+
+The code below was run and its output checked.
 
 ## Before you start
 <!-- bite: e4ce3de4-5213-4328-a52f-4634763b83e2 -->
@@ -18,6 +20,11 @@ After this lesson you will be able to:
 3. Evaluate a heuristic honestly: against a bound, across several random seeds, and on more than one instance.
 
 **Study route:** sections 1–4 (build, improve), then do the 2-opt check question by hand. Then metaheuristics and evaluation.
+
+## What heuristics and metaheuristics are
+<!-- bite: f19e3036-01a5-4c04-ae00-0c0908c67a66 -->
+
+When is "good enough" the right goal? When the problem is too big for exact methods: thousands of stops, many vans, time windows. A heuristic gets a good answer fast, and a metaheuristic keeps improving it.
 
 ## Think of it like this
 <!-- bite: 9155c72e-46ce-4d4b-bb97-b6f1748164f1 -->

@@ -4,7 +4,9 @@ id: 59d64b38-338f-4668-8eb0-29d3424102f8
 
 # Integer Programming
 
-**Source:** `[reference]` — see [[operations-research/index|the domain note]]. The numbers in the worked example were checked by hand; the SciPy script itself has not been run yet — see "Still to run" in [[operations-research/index|the index]].
+**Integer programming is optimisation where some answers have to be whole numbers or yes/no.**
+
+The numbers in the worked example were checked by hand; the SciPy script has not been run yet.
 
 ## Before you start
 <!-- bite: bcb0e78d-9c04-43f5-a9fd-5d04c36ccd89 -->
@@ -19,6 +21,11 @@ After this lesson you will be able to:
 4. Read a solver's progress log: incumbent, bound and gap.
 
 **Study route:** sections 1–3 (modelling) are the most useful part; stop and do check question 1. Then branch and bound (section 4) with a pencil, and the rest.
+
+## What integer programming is
+<!-- bite: f7fd4bbe-6407-4f0a-8cdc-688446dbcff5 -->
+
+Why does it matter? You can't build half a warehouse or hire 2.4 drivers. Whole-number answers also let you write rules like "if we open this depot, we must buy a truck for it", which a linear program can't say.
 
 ## Think of it like this
 <!-- bite: 00457176-82d2-4e02-b6cb-9c49919f032d -->

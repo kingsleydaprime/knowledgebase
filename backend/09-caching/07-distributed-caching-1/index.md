@@ -6,6 +6,11 @@ id: a5d804dc-5db2-4536-aeac-ee18d2a4bc1e
 
 **With several API servers, each server's own cache is fastest but can disagree with the others, so it's paired with a shared Redis and kept in step by messages.**
 
+## What a two-level cache is
+<!-- bite: 6eebc9c6-20de-47c5-b549-de6d740e390f -->
+
+Why not just give each API server its own cache? It's the fastest cache there is, but three servers mean three memories that can disagree. A shared Redis behind them, with messages to keep the local copies in step, fixes that.
+
 ## Where the cache lives
 <!-- bite: 170d457a-ea97-4f67-b04e-54e1018b2f63 -->
 

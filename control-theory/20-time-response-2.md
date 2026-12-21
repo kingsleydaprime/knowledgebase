@@ -4,12 +4,17 @@ id: 035220ab-a0f6-4302-8971-6c5be78e4a38
 
 # Time Response 2: Second-Order Systems and Step Specifications
 
-Time Response 1 gave you one number, the time constant. Why does a car's suspension bounce when a first-order system never can?
+**A second-order system is one whose response is set by two poles; its step response can overshoot and ring, described by the damping ratio and the natural frequency.**
 
 ## Before you start
 <!-- bite: 327dfa10-0e42-4cc9-b757-067734ae76f7 -->
 
 You should have read [[control-theory/19-time-response-1|19 — Time Response 1: First-Order Systems]], which covered how a first-order system responds to a step, the time constant, and reading a model off a plot. This lesson carries straight on from it.
+
+## What a second-order system is
+<!-- bite: 09b792b7-526a-4a8c-b40f-129727ea38c3 -->
+
+Time Response 1 gave you one number, the time constant. Why does a car's suspension bounce when a first-order system never can?
 
 ## Second-order systems: the two numbers
 <!-- bite: e40d93cc-cf88-40fa-a4e5-f6b79f046ac0 -->

@@ -4,7 +4,7 @@ id: 3c8241ee-7ef1-4000-a3c1-d1eee0f47941
 
 # Transforms with raymath
 
-**A sign sits on top of a stall. When the stall turns, how does the sign know where to go?**
+**A transform is a model's position, rotation and scale combined in one matrix, and raymath is raylib's library for building and combining them.**
 
 ## Before you start
 <!-- bite: ece79f72-c87d-45c4-9d32-c6bc2c51c2bd -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - work out a vector's length and direction, and turn a point about the y axis, in `space3d.c`;
 - find a child's world position from its parent's position, turn and scale;
 - place a sign on a turning stall with raymath's `Vector3RotateByAxisAngle`.
+
+## What a transform is
+<!-- bite: 000d5c51-f884-4f12-b177-47dc5f533f7e -->
+
+A sign sits on top of a stall. When the stall turns, how does the sign know where to go?
 
 ## Terms used in this lesson
 <!-- bite: 20c6af68-9084-4bbd-90cc-90b5b2dd20f6 -->

@@ -4,7 +4,7 @@ id: aef9b08d-c908-4ce8-b16f-4bf0f07a8f75
 
 # Lyapunov Stability 1: What Stable Means
 
-What does it mean, precisely, for a start near an equilibrium to stay near it — and what else besides staying near could go wrong? Stable in the sense of Lyapunov means starting close keeps you close, and asymptotically stable means you also come back.
+**Stable in the sense of Lyapunov means starting close keeps you close, and asymptotically stable means you also come back.**
 
 ## Before you start
 <!-- bite: f999ebe3-dc5a-437c-8ba1-52cc95d128e3 -->
@@ -17,6 +17,11 @@ After this lesson you will be able to:
 2. explain, with an example, why "every trajectory converges" doesn't mean stable;
 3. give the stability conditions for linear systems in continuous and discrete time, including the Jordan-block subtlety;
 4. state the conditions for a linear time-varying system.
+
+## What stable means
+<!-- bite: 483a5420-b767-415a-9c17-d2019dfdd677 -->
+
+What does it mean, precisely, for a start near an equilibrium to stay near it — and what else besides staying near could go wrong?
 
 ## Terms used in Lyapunov stability 1
 <!-- bite: 9c072ff5-4565-4941-b1d9-d4c7207ff918 -->

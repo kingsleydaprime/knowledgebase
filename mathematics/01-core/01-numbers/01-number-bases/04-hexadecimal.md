@@ -4,7 +4,7 @@ id: 745d2709-10d6-4a8b-8e73-69a0fe457d94
 
 # Hexadecimal (Base 16)
 
-Hexadecimal is the counting system with sixteen digits: 0 to 9, then the letters A to F. You have seen it in colour codes like #FF5733 on websites and in design apps, because one hex digit stands neatly for four binary digits.
+**Hexadecimal is the counting system with sixteen digits: 0 to 9, then the letters A to F.**
 
 ## Before you start
 <!-- bite: 4afef54a-18c0-4021-94ff-f4f4ba8ae1d9 -->
@@ -20,6 +20,11 @@ Hexadecimal is the counting system with sixteen digits: 0 to 9, then the letters
 4. Recognise hex in the wild and know what it is describing.
 
 ---
+
+## What hexadecimal is
+<!-- bite: 53cf5123-d355-4d02-8b51-221433627a61 -->
+
+Where have you seen #FF5733? You have seen it in colour codes like #FF5733 on websites and in design apps, because one hex digit stands neatly for four binary digits.
 
 ## 1. Sixteen digits
 <!-- bite: 93d7513c-c3b8-4060-930e-5716877c50a0 -->

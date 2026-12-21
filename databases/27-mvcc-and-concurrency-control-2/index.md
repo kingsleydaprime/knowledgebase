@@ -4,12 +4,17 @@ id: 0750fea9-3077-48ef-9eef-ec3fb7bec8c8
 
 # MVCC and Concurrency Control 2: Old Versions, VACUUM and Wraparound
 
-MVCC and Concurrency Control 1 showed readers and writers working from snapshots. Where do all the old versions go, and what has to clean them up?
+**VACUUM is PostgreSQL's clean-up job: it removes row versions no transaction can see any more, and freezes old rows before transaction IDs wrap around.**
 
 ## Before you start
 <!-- bite: f5cbd0fb-dbca-4e3f-bd5b-0ab6f49528d4 -->
 
 You should have read [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]], which covered locking against keeping versions, and how MVCC lets each transaction read its own snapshot. This lesson carries straight on from it.
+
+## What VACUUM is
+<!-- bite: 445a4dc6-a448-4858-9d35-b7f85f71e8e3 -->
+
+MVCC and Concurrency Control 1 showed readers and writers working from snapshots. Where do all the old versions go, and what has to clean them up?
 
 ## 1. PostgreSQL and InnoDB
 <!-- bite: 0a229a73-fe74-45e6-aa03-11046e8576d1 -->

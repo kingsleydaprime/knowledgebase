@@ -4,7 +4,12 @@ id: e6e69724-ea66-4086-a212-7791158f9544
 
 # Jacobians and Singularities
 
-The Jacobian is the table that tells you how fast and in which direction a robot's hand moves when each joint moves a little. A singularity is a position where the arm loses the ability to move in some direction, like your arm held fully straight, which cannot push any further outwards. This lesson covers both and why singularities are dangerous.
+**The Jacobian is the table that tells you how fast and in which direction a robot's hand moves when each joint moves a little.**
+
+## What the Jacobian is
+<!-- bite: b73415ab-0fb8-4a0d-bd84-4d46419aacdf -->
+
+How does the hand move when one joint moves a little? A singularity is a position where the arm loses the ability to move in some direction, like your arm held fully straight, which cannot push any further outwards.
 
 ## The Jacobian
 <!-- bite: 2a453bb5-f814-4369-abb9-132dc0e06e57 -->

@@ -4,7 +4,7 @@ id: 4c892487-d96c-4575-9450-f1f3bfb706d0
 
 # 5. ALGEBRAIC MANIPULATION
 
-Algebraic manipulation is changing the way an expression is written without changing what it is worth, for example by opening brackets or pulling out a common factor. It is how you tidy a messy expression into a simpler one before you work it out.
+**Algebraic manipulation is changing the way an expression is written without changing what it is worth, for example by opening brackets or pulling out a common factor.**
 
 ## Before you start
 <!-- bite: dec7c688-84a5-4eed-9424-e2c52b0c7c98 -->
@@ -73,6 +73,11 @@ This ability is called **algebraic manipulation**.
 And you're going to use it constantly in engineering.
 
 ---
+
+## What algebraic manipulation is
+<!-- bite: e36c7b16-95e8-44f5-9233-637751d1a228 -->
+
+How can one expression be written two ways? It is how you tidy a messy expression into a simpler one before you work it out.
 
 ## Seeing the balance
 <!-- bite: 03f0a524-5a1b-4df7-964e-a9afe2cc5bbc -->

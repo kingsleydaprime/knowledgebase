@@ -4,7 +4,12 @@ id: 5312519b-08be-40e9-9834-f686de529234
 
 # Habits That Make Change Easier
 
-These are everyday coding habits that make code easier to understand, easier to change and harder to break. Past a point, getting better as a developer is less about learning another language and more about habits like these. This lesson is the practical, at-the-keyboard side of clean code and SOLID.
+**Habits that make change easier are everyday coding habits that keep code easy to understand, easy to change and hard to break.**
+
+## What these habits are
+<!-- bite: 785f4e53-68f1-4db3-b92c-88a752e041f0 -->
+
+How do experienced developers keep getting better? Past a point, it's less about learning another language and more about habits like these. They rarely write cleverer code; they write simpler code.
 
 ## Think of it like this
 <!-- bite: cc907852-2609-4b74-bf5d-e5e8984dfdef -->

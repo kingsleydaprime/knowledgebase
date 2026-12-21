@@ -4,7 +4,12 @@ id: 200def15-a8af-4940-b78c-ac5b2b924b58
 
 # Solana and the Alternative Model
 
-Solana is a blockchain built on the bet that one very fast chain is better than many smaller add-on systems. Ethereum keeps its main chain small and pushes most work onto separate systems called rollups. Solana goes the other way, and this lesson compares the two approaches fairly.
+**Solana is a blockchain built on the bet that one very fast chain is better than many smaller add-on systems.**
+
+## What Solana is
+<!-- bite: 3f8e6ade-5737-44b2-8a05-c933ee187c32 -->
+
+One fast chain, or many small add-ons? Ethereum keeps its main chain small and pushes most work onto separate systems called rollups. Solana goes the other way and keeps everything on one fast chain.
 
 ## The bet
 <!-- bite: 86b8fee6-a0cb-4e26-833b-cc3c6f89a4c3 -->

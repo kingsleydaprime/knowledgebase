@@ -2,8 +2,14 @@
 id: 6e6c9d04-cac6-4b44-898f-5ab7274aa987
 ---
 
-## SSH — Secure Shell
+# SSH — Secure Shell
+
+**SSH, the Secure Shell, is a way to control another computer's terminal over an encrypted connection.**
+
+## What SSH is
 <!-- bite: d1a4acc4-a559-4ac7-829f-30acbf16d47a -->
+
+How do you work on a server that's in another country?
 
 SSH lets you remotely control another Linux machine through an encrypted terminal session. Every server you deploy to, every cloud instance you spin up — you access via SSH.
 

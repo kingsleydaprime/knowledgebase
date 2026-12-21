@@ -4,12 +4,17 @@ id: 97855df1-f80b-476e-b76d-907a8122b024
 
 # PID Control 2: The Derivative Term
 
-PID Control 1 covered the terms that push on the error now and on its history. What does the third term, which looks at where the error is heading, add, and what can go wrong with it?
+**The derivative term of a PID controller pushes on how fast the error is changing, which damps the response but amplifies noise.**
 
 ## Before you start
 <!-- bite: 4b34115c-7315-4422-acb6-1a235639ebba -->
 
 You should have read [[control-theory/32-pid-control-1|32 — PID Control 1: Proportional and Integral]], which covered what P, I and D each do, the offset P leaves, and the integral windup bug and its fixes. This lesson carries straight on from it.
+
+## What the derivative term is
+<!-- bite: 5136b38d-0d0b-4715-9739-2236d0d7e10d -->
+
+PID Control 1 covered the terms that push on the error now and on its history. What does the third term, which looks at where the error is heading, add, and what can go wrong with it?
 
 ## Derivative
 <!-- bite: b8c423c2-6f62-415d-a107-7bca0a0b50c0 -->

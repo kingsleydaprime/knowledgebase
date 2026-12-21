@@ -4,7 +4,12 @@ id: d90623fe-bead-45c8-b5eb-674f9802b926
 
 # Practice Exercises
 
-This course's own honest note says the gap here is *"less excusable than in `engineering/` or `robotics/`"* — no hardware to buy, no lab, just `perf` and an afternoon. This is that afternoon.
+**These exercises measure the ideas of computer architecture on your own machine: number formats, caches, branch prediction and performance.**
+
+## What these exercises need
+<!-- bite: 56e9a590-4c6e-40ef-8334-957c9cc5ab8d -->
+
+What do you need? No hardware to buy and no lab: just a C compiler, `perf` and an afternoon.
 
 **Setup:** a C compiler (`gcc` or `clang`) and, on Linux, `perf`:
 ```bash
@@ -16,13 +21,14 @@ No `perf`? Most exercises work with wall-clock timing alone; the ones that don't
 
 **A warning that is itself the lesson: several of these fail to reproduce at `-O2`.** That isn't a broken exercise — modern compilers defeat the classic demonstrations, and finding out *how* teaches more than the original result. Solutions in [[computer-architecture/15-practice-exercises-solutions|note 15]].
 
+## Know your machine first
+<!-- bite: 7a2cada2-44ee-49cb-8c70-cffae5583b9c -->
+
 **First, know your machine:**
 ```bash
 lscpu | grep -E "Model name|^CPU\(s\)|cache"
 ```
 Write down your L1d, L2 and L3 sizes. Several exercises need them.
-
----
 
 ## Part A — Representation and instructions (notes 02–04)
 <!-- bite: 22cd156e-bca5-4f51-8e8a-429de5618bc4 -->

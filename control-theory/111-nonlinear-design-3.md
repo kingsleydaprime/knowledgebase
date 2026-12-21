@@ -4,7 +4,7 @@ id: 310ac35b-8037-4f8f-adc0-dfe202a2985f
 
 # Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control
 
-Gain scheduling works around a nonlinearity. What if you could cancel it, overpower it, or learn it instead — and what does each choice cost? When gain scheduling isn't enough, four methods design directly for the nonlinearity, each with a stability proof and a price.
+**When gain scheduling isn't enough, four methods design directly for the nonlinearity, each with a stability proof and a price.**
 
 ## Before you start
 <!-- bite: ec11a90c-741b-481d-84b3-b6b3ba3be3c0 -->
@@ -17,6 +17,11 @@ After this lesson you will be able to:
 2. design a sliding surface and explain chattering and its fix;
 3. describe backstepping and adaptive control, and when each is used;
 4. choose among the nonlinear methods for a given problem.
+
+## What designing for the nonlinearity means
+<!-- bite: cb467d3b-ceb1-4577-84c2-d3c1a58f3cfb -->
+
+Gain scheduling works around a nonlinearity. What if you could cancel it, overpower it, or learn it instead — and what does each choice cost?
 
 ## Terms used in nonlinear design 2
 <!-- bite: 34fdd690-0a53-4f9a-b601-a919652a3f93 -->

@@ -4,7 +4,12 @@ id: 9645c3e6-9cd0-4e4e-a723-8d8a667b8662
 
 # The Datapath
 
-The datapath is the route an instruction takes through the processor, and the parts it passes through to get done. Each instruction is fetched, worked out, carried out and its result saved. This happens billions of times a second inside your phone.
+**The datapath is the route an instruction takes through the processor, and the parts it passes through to get done.**
+
+## What the datapath is
+<!-- bite: f95f6e26-2f04-4085-989f-8454765634e1 -->
+
+What happens to one instruction inside the processor? Each instruction is fetched, worked out, carried out and its result saved. This happens billions of times a second inside your phone.
 
 ## The five stages
 <!-- bite: 2627dd5e-b654-4c42-9a07-a32b7d021c83 -->

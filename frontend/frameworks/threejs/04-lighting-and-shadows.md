@@ -4,6 +4,13 @@ id: 82433f1f-7503-4706-b382-60ab4e8d4404
 
 # Lighting and Shadows
 
+**Lights are the objects that make most three.js materials visible, and shadows are what they cast.**
+
+## What lighting does
+<!-- bite: 3c626c66-2855-4710-9f35-0c46f78342c8 -->
+
+Why is your sphere black?
+
 Most materials (anything except `MeshBasicMaterial`, see [[frontend/frameworks/threejs/03-geometries-materials-meshes|geometries, materials, and meshes]]) are dark or invisible without a light source in the scene — lighting isn't decoration in three.js, it's required for the standard rendering path to produce anything visible at all.
 
 ## Light types

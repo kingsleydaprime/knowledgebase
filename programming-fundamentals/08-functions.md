@@ -4,7 +4,12 @@ id: f88e67e9-2f3c-4cd3-9a64-7e731263472d
 
 # Functions
 
-A **function** is a named block of code you can run by writing its name. Everything else here is detail.
+**A function is a named block of code you can run by writing its name.**
+
+## What a function is
+<!-- bite: 1ff95431-0b34-4b24-8465-8c1110de8c21 -->
+
+What does that look like?
 
 ```python
 def greet():

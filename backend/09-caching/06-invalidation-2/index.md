@@ -6,6 +6,11 @@ id: ee4dbb62-2ffa-4be5-b13c-68aea43c32c8
 
 **When one fact appears in many cached pages, changing it means finding all of those keys, and the way you find them decides whether that's 2 commands or a thousand.**
 
+## What invalidating many pages involves
+<!-- bite: 08340348-34e8-4b0b-8116-9cdc2d032e1a -->
+
+What happens when one dish's price appears on ten cached menu pages? Changing it means clearing every page that shows it. How you find those keys, by tracking them or by searching for them, decides how much work each change costs.
+
 ## When one change touches many keys
 <!-- bite: a24b22d8-c940-4814-b4c6-7f7276c22835 -->
 

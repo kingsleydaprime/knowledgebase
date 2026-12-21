@@ -4,7 +4,7 @@ id: 0eb19632-e3ee-4395-b95a-a08d4a12c1e1
 
 # Angles and Parallel Lines
 
-An angle is the amount of turn between two lines that meet, and parallel lines are lines that run side by side and never meet, like the two rails of a train track. When one line cuts across two parallel lines, measuring just one angle tells you all the others.
+**An angle is the amount of turn between two lines that meet, and parallel lines are lines that run side by side and never meet, like the two rails of a train track.**
 
 ## Before you start
 <!-- bite: 69aa0386-7934-447d-8984-2603fe487acd -->
@@ -22,6 +22,11 @@ An angle is the amount of turn between two lines that meet, and parallel lines a
 **Study route:** read sections 1–4, attempt the prediction in section 5 before reading on, then run the lab and do the practice task.
 
 ---
+
+## What angles and parallel lines are
+<!-- bite: 89f94143-96f6-4366-ac55-489aeb5e8218 -->
+
+What happens when a line crosses two rails? When one line cuts across two parallel lines, measuring just one angle tells you all the others.
 
 ## 1. Why this exists
 <!-- bite: 09c5f422-324a-4aa7-9987-0c73301d8daa -->

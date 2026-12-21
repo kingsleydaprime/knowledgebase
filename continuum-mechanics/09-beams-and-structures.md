@@ -4,7 +4,12 @@ id: 4a88702d-9e74-47eb-b98c-1dca4dc4cbfc
 
 # Beams and Structures
 
-A beam is a long, slender part that carries loads by bending, like a shelf, a floor joist or a bridge girder. Because one direction is much longer than the others, the full 3D problem can be cut down to a much simpler one, and this is the engineering people actually do day to day.
+**A beam is a long, slender part that carries loads by bending, like a shelf, a floor joist or a bridge girder.**
+
+## What a beam is
+<!-- bite: 7901f0e3-d1fe-4ee6-aa9d-dfd7d0cf46dd -->
+
+Why is a shelf easier to analyse than a block? Because one direction is much longer than the others, the full 3D problem can be cut down to a much simpler one, and this is the engineering people actually do day to day.
 
 ## The idea
 <!-- bite: a4641409-0354-4828-aade-e51ad703ccbd -->

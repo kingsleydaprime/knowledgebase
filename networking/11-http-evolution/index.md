@@ -4,7 +4,7 @@ id: 9f429d32-abbd-4352-a7f6-1e03a03ed235
 
 # HTTP and Its Evolution
 
-HTTP is the set of rules a browser or app uses to ask a server for a web page or data and get an answer back. Almost everything you do online, from loading a news site to refreshing your bank app, uses it. This lesson follows how HTTP has changed over thirty years to make pages load faster.
+**HTTP is the set of rules a browser or app uses to ask a server for a web page or data and get an answer back.**
 
 ## Before you start
 <!-- bite: 3f63cdf9-4fb5-40cc-b54d-f47d50cfaf2a -->
@@ -24,6 +24,13 @@ After this lesson you will be able to:
 4. Read an HTTP/1.1 response on the wire, including chunked encoding, and explain why disagreements about message length cause request smuggling.
 
 **Study route:** sections 1–3 cover HTTP/1.1. Stop at the predictions in sections 3 and 5 and try them before reading on. Section 7 is the lab. Then read [[networking/12-tls-and-transport-security/index|TLS]], which this connection runs inside.
+
+## What HTTP is
+<!-- bite: 2137c612-5a97-498b-83e6-57159a0f8e14 -->
+
+What happens when you refresh your bank app? Almost everything you do online, from loading a news site to refreshing your bank app, uses it.
+
+It has changed a lot in thirty years, almost all of it to make pages load faster.
 
 ## Think of it like this
 <!-- bite: 4d81ed50-e436-4309-9602-445ae0ffdf21 -->

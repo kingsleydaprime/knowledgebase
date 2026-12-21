@@ -4,7 +4,12 @@ id: 4d466feb-88d3-439e-b4b6-31939052a210
 
 # Connecting APIs and Webhooks
 
-Most of a workflow's real complexity is here. The trigger and the happy path take ten minutes; **these four take the rest**, and skipping them is why automations that "worked yesterday" stop.
+**Connecting APIs and webhooks is the part of a workflow that talks to outside services: receiving their calls, signing in, paging through results, staying under rate limits and not doing the same thing twice.**
+
+## What connecting APIs and webhooks involves
+<!-- bite: 1c104291-1fe4-4cf3-8726-29e03c3ab960 -->
+
+Why do automations that "worked yesterday" stop today? Usually because of this part. The trigger and the happy path take ten minutes; **webhooks, authentication, pagination, rate limits and idempotency take the rest.**
 
 ## Webhooks as triggers
 <!-- bite: 08b31556-bae8-4b61-a1da-153453dfd7f3 -->

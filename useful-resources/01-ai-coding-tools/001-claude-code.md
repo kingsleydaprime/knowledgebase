@@ -6,6 +6,9 @@ id: 522024c6-ae90-4bf6-8a64-6c5c1b1d16f5
 
 **Claude Code is Anthropic's agentic coding tool: a program that reads your codebase, edits files and runs commands to carry out a task you describe, from the terminal, an IDE extension, a desktop app or the web.**
 
+## What Claude Code is
+<!-- bite: 2629b02f-a659-4a33-b84d-a7f67c61b444 -->
+
 - **What it is:** Anthropic's own coding agent. You describe the work ("write tests for the auth module, run them, and fix any failures"), and it plans, edits across files, runs commands and checks its own results. It can also connect to external tools through MCP, follow project instructions in `CLAUDE.md` files, run reusable skills and hooks, and spawn sub-agents for parallel work.
 - **Why it is worth keeping:** It is the vendor-built reference point for this category — the tool to compare every other coding agent against, and the one most documentation, examples and team setups assume. If a workflow is described anywhere as "in Claude Code", this is the original.
 - **Link:** [Claude Code documentation](https://code.claude.com/docs/en/overview) — start there; it covers install, surfaces and pricing links.

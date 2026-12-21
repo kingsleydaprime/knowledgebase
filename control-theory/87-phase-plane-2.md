@@ -4,12 +4,17 @@ id: 5f791c00-c8d8-451b-97ff-cc9c59e75cef
 
 # Phase Plane 2: Vector Fields and Isoclines, Worked
 
-Phase Plane 1 drew vector fields and isoclines. Can you build a portrait yourself, arrow by arrow and point by point?
+**A phase portrait is a picture of the trajectories of a two-state system; vector fields and isoclines are the tools for drawing one by hand.**
 
 ## Before you start
 <!-- bite: 524ed842-6b8c-4f5f-8561-32d489223054 -->
 
 You should have read [[control-theory/86-phase-plane-1|86 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]], which covered drawing every motion of a two-state system as curves in one picture. This lesson carries straight on from it.
+
+## What a phase portrait is
+<!-- bite: a7761901-44ec-44b8-a358-c9ea365207f8 -->
+
+Phase Plane 1 drew vector fields and isoclines. Can you build a portrait yourself, arrow by arrow and point by point?
 
 ## Worked example 1: one arrow, read properly
 <!-- bite: 5ecb17a4-293d-4fa0-88db-ed294c342f05 -->

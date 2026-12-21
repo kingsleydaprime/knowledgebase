@@ -4,7 +4,12 @@ id: f2bdbb83-968a-4b9d-b7aa-11f6be783ba5
 
 # Triggers, Jobs and Runners
 
-A trigger is the event that starts a GitHub Actions workflow, such as a push or a pull request. A job is a group of steps that run together, and a runner is the machine that runs them. This lesson goes through each of these in detail.
+**A trigger is the event that starts a GitHub Actions workflow, such as a push or a pull request.**
+
+## What triggers, jobs and runners are
+<!-- bite: a68d21c9-4413-4abd-b1c4-9b9d30b2d242 -->
+
+What starts a workflow, and where does it run? A job is a group of steps that run together, and a runner is the machine that runs them.
 
 ## Triggers — on:
 <!-- bite: 7167edc7-04cf-46a6-af39-84ceb27c6910 -->

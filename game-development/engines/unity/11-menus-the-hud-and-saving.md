@@ -17,8 +17,10 @@ After this lesson you will be able to:
 - pause the world with `Time.timeScale = 0` while menus stay interactive;
 - save a versioned best score as JSON to the persistent data path, and ignore saves from other versions.
 
-## The game as a state machine
+## What a game state machine is
 <!-- bite: ca450ea2-927e-44e1-b2db-889fc45bed09 -->
+
+What decides whether the world moves or the pause menu shows?
 
 ![The game's screens as states: title to playing, playing to paused and back, playing to game over, and restart from pause or game over](../../images/gd-modes.svg)
 

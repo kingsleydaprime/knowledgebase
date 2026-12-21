@@ -4,7 +4,12 @@ id: 85348b51-c4ce-4bba-a94c-9f66e9050375
 
 # JIT Compilation
 
-JIT (just-in-time) compilation is turning code into machine instructions while the program is running, instead of before. It is a big part of why JavaScript in your browser and Java on a server run as fast as they do. This lesson covers how JIT compilers decide what to compile and how they make guesses safely.
+**JIT (just-in-time) compilation is turning code into machine instructions while the program is running, instead of before.**
+
+## What JIT compilation is
+<!-- bite: bab40339-a831-4679-9daf-c0c7462657f7 -->
+
+Can a program be compiled while it runs? It is a big part of why JavaScript in your browser and Java on a server run as fast as they do.
 
 ## The claim
 <!-- bite: 1876b1ef-50a6-4bf1-8531-545cdadefa2d -->

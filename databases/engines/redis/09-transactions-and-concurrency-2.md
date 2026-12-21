@@ -4,12 +4,17 @@ id: 3b5855ac-3aa7-4856-b109-a577b7742bad
 
 # Transactions and Concurrency 2: MULTI, WATCH and Lua, Worked
 
-Transactions and Concurrency 1 gave you `MULTI`/`EXEC`, `WATCH` and Lua. What actually happens when an error or a rival lands inside the block?
+**MULTI and EXEC queue commands and run them together, WATCH cancels the block if a watched key changes, and a Lua script runs as one step.**
 
 ## Before you start
 <!-- bite: d3ec203d-77ce-4d7d-8108-249f59ca73c3 -->
 
 You should have read [[databases/engines/redis/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: MULTI, WATCH and Lua]], which covered `MULTI`/`EXEC`, `WATCH`, atomic Lua scripts and the single thread. This lesson carries straight on from it.
+
+## What happens inside a transaction
+<!-- bite: 04d64ffb-ae23-479a-b52f-f1c284033e87 -->
+
+Transactions and Concurrency 1 gave you `MULTI`/`EXEC`, `WATCH` and Lua. What actually happens when an error or a rival lands inside the block?
 
 ## Worked example 1: the happy block
 <!-- bite: 3da5a220-fc95-4094-b1be-186e1638fda9 -->

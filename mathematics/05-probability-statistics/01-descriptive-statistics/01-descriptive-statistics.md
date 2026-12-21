@@ -4,7 +4,7 @@ id: 30182ac6-3f14-41e4-8e90-bc0df65c9307
 
 # Descriptive Statistics
 
-Descriptive statistics is summing up a set of data with a few numbers and pictures, like the average score in a class or a bar chart of results. You see it every day in sports tables, election results and the step count on your phone.
+**Descriptive statistics is summing up a set of data with a few numbers and pictures, like the average score in a class or a bar chart of results.**
 
 ## Before you start
 <!-- bite: b198e411-c8d0-4fd5-8081-39cb9c9c74f3 -->
@@ -22,6 +22,11 @@ Descriptive statistics is summing up a set of data with a few numbers and pictur
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 4 is the one that changes how you use the rest.
 
 ---
+
+## What descriptive statistics is
+<!-- bite: b05b17ab-896b-4ee7-8695-58dbd0544bb8 -->
+
+How do you sum up a class's results in a few numbers? You see it every day in sports tables, election results and the step count on your phone.
 
 ## 1. Why this exists
 <!-- bite: ea3af8fc-c687-47ee-b82f-618d34abc8d3 -->

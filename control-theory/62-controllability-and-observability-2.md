@@ -4,12 +4,17 @@ id: a38b93ea-02c0-4cf3-869d-23776be50937
 
 # Controllability and Observability 2: Controllability and Observability, Worked
 
-Controllability and Observability 1 gave you both rank tests and duality. What do they catch when a model hides an unstable mode?
+**Controllability asks whether the input can move every state; observability asks whether the output can reveal every state.**
 
 ## Before you start
 <!-- bite: fc65fa83-d3e7-4263-80d1-e0ccb31158a7 -->
 
 You should have read [[control-theory/61-controllability-and-observability-1|61 — Controllability and Observability 1: The Rank Tests]], which covered whether the inputs can steer, and the sensors see, every part of a system, tested by rank. This lesson carries straight on from it.
+
+## What controllability and observability are
+<!-- bite: 815d2378-6e9d-426f-b26d-166bc865f49b -->
+
+Controllability and Observability 1 gave you both rank tests and duality. What do they catch when a model hides an unstable mode?
 
 ## Worked example 1: controllability of a companion system
 <!-- bite: 331f4ac8-062c-4191-ba44-0869927ff182 -->

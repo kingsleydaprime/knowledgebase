@@ -4,7 +4,7 @@ id: 92aa3b07-fb49-46df-858c-7d52be2fab04
 
 # Decimal (Base 10)
 
-Decimal is the base-ten counting system you have used since primary school, with the digits 0 to 9. It feels natural only because we have ten fingers, and this lesson looks at it closely to show what is special about it and what is not.
+**Decimal is the base-ten counting system you have used since primary school, with the digits 0 to 9.**
 
 ## Before you start
 <!-- bite: da59f8ff-918c-4409-af83-25fa183ed079 -->
@@ -18,6 +18,11 @@ Decimal is the base-ten counting system you have used since primary school, with
 3. Explain why $0.999\ldots = 1$ exactly.
 
 ---
+
+## What decimal is
+<!-- bite: 3775c53d-c15d-496b-812d-09f82c766a30 -->
+
+Why ten digits? It feels natural only because we have ten fingers.
 
 ## 1. Why ten
 <!-- bite: 5b5d9183-e057-459a-8a68-08673bdc7425 -->

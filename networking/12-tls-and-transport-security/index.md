@@ -4,7 +4,7 @@ id: 7a1ad5b0-3603-467a-92af-87e3d27720e2
 
 # TLS & Transport Security
 
-TLS is the protection that keeps data private and untampered while it travels between your device and a website. The padlock in your browser's address bar means TLS is on. It lets two machines that have never met talk safely across a network run by strangers.
+**TLS is the protection that keeps data private and untampered while it travels between your device and a website.**
 
 ## Before you start
 <!-- bite: 75a41c39-5c2f-4469-984e-d550d045f6c2 -->
@@ -24,6 +24,11 @@ After this lesson you will be able to:
 4. Trace the TLS 1.3 handshake, and say what forward secrecy is and why TLS 1.3 made it mandatory.
 
 **Study route:** sections 1–6 are the protocol; section 7 is the maths, and can be read on its own. Stop at the predictions in sections 4 and 7 and try them before reading on. Section 8 is the lab.
+
+## What TLS is
+<!-- bite: 8fb1943b-8a59-4e0b-8860-d63eb23b2162 -->
+
+Who keeps your password safe on its way to the bank? The padlock in your browser's address bar means TLS is on. It lets two machines that have never met talk safely across a network run by strangers.
 
 ## Think of it like this
 <!-- bite: 6300feed-cf68-4dd3-a5ac-1193aa15827a -->

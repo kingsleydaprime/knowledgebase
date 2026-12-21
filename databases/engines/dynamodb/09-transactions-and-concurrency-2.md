@@ -4,12 +4,17 @@ id: 64ce6f21-5fd0-4b43-8576-d5ed2951238e
 
 # Transactions and Concurrency 2: Transactions, Conditions and Versions, Worked
 
-Transactions and Concurrency 1 gave you transactions, conditions and versions. What happens when the guard fails or two tills race?
+**A DynamoDB transaction or conditional write either lands whole or is rejected, and a version number tells a writer whether someone changed the item first.**
 
 ## Before you start
 <!-- bite: ed29c50c-4f44-4beb-86aa-4118e12d3c18 -->
 
 You should have read [[databases/engines/dynamodb/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: Transactions, Conditions and Versions]], which covered the three-write checkout transaction, conditions, optimistic locking and their limits. This lesson carries straight on from it.
+
+## What happens when a guard fails
+<!-- bite: d9054d05-cf50-48ba-844b-6a875124d995 -->
+
+Transactions and Concurrency 1 gave you transactions, conditions and versions. What happens when the guard fails or two tills race?
 
 ## Worked example 1: the happy clip lands three writes
 <!-- bite: 0ff8f602-b116-4831-8a5b-112faf612db2 -->

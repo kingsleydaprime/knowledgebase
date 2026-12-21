@@ -4,7 +4,12 @@ id: b948c46c-a9e9-405e-a505-a0d9f8ccab76
 
 # Robot Control
 
-Robot control is the part of the software that keeps checking where each joint is and adjusts the motors so the robot follows the path it was given. It happens many times a second, in loops inside loops. This lesson covers how those loops are arranged and the problems that come up with robot arms.
+**Robot control is the part of the software that keeps checking where each joint is and adjusts the motors so the robot follows the path it was given.**
+
+## What robot control is
+<!-- bite: b5673bfc-4f25-4c7a-bb84-6586424ac91f -->
+
+How does a robot stay on its path? It happens many times a second, in loops inside loops.
 
 ## The cascade
 <!-- bite: 56d9c720-7445-49f4-808a-2e379a3bffd0 -->

@@ -4,7 +4,7 @@ id: 716edaa2-49bf-4fd8-87c5-5899358f1d90
 
 # Limit Laws
 
-The limit laws are the rules that let you work out a limit by breaking it into smaller pieces, such as the limit of a sum being the sum of the limits. They save you from working out every limit from scratch, as long as each piece has a limit to begin with.
+**The limit laws are the rules that let you work out a limit by breaking it into smaller pieces, such as the limit of a sum being the sum of the limits.**
 
 ## Before you start
 <!-- bite: 89697565-aadf-405e-a255-e97fd0595f8d -->
@@ -19,6 +19,11 @@ The limit laws are the rules that let you work out a limit by breaking it into s
 4. Use the Squeeze Theorem on a limit the ordinary laws cannot touch.
 
 ---
+
+## What the limit laws are
+<!-- bite: a03548fb-f12d-45c0-919f-7ea03f2a8273 -->
+
+Can you split a hard limit into easy ones? They save you from working out every limit from scratch, as long as each piece has a limit to begin with.
 
 ## 1. The laws
 <!-- bite: eda5b80f-c078-4706-bb40-e2e3dac0684e -->

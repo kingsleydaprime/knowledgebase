@@ -4,6 +4,13 @@ id: e934b9c2-8819-489f-8986-1be355bc36fc
 
 # Textures
 
+**A texture maps a 2D image onto a 3D surface.**
+
+## What a texture is
+<!-- bite: 279c683a-fad3-462f-a6ae-fb036a9d095b -->
+
+How does a grey sphere become a planet?
+
 A texture maps a 2D image onto a 3D surface, replacing (or modulating) the flat `color` a material would otherwise use. This is how three.js gets from "grey plastic sphere" to "photorealistic planet" or "wood-grain floor."
 
 ## Loading and applying a texture

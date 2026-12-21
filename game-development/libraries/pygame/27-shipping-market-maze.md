@@ -4,7 +4,7 @@ id: 4677efcd-ee1f-4264-a527-be3180f18e5e
 
 # Shipping Market Maze
 
-**Shipping Market Maze is the same two moves as Rooftop Runner in lesson 19: make the entry point async and load `market.txt` through a path helper, then build for the browser with pygbag (640×480 this time) and for the desktop with PyInstaller.** The game in `main.py` below is the assembled game of lessons 20–26, nothing added — this lesson changes how it *starts*, not how it plays. The one honest difference from the desktop game: a browser tab has nowhere persistent to keep a save, and this game keeps none, so the web build loses nothing.
+**Shipping Market Maze is the same two moves as Rooftop Runner in lesson 19: make the entry point async and load `market.txt` through a path helper, then build for the browser with pygbag (640×480 this time) and for the desktop with PyInstaller.**
 
 ## Before you start
 <!-- bite: 13834656-1477-4066-8a8c-c07776a7aabc -->
@@ -16,6 +16,11 @@ After this lesson you will be able to:
 - make this `main.py` build-ready with an async entry point and `resource_path`;
 - build and test the web version with pygbag at 640×480, and archive it for itch.io;
 - build the desktop version with PyInstaller, bundling `market.txt`.
+
+## What shipping Market Maze involves
+<!-- bite: f45b0280-af70-4e6b-973c-9eaa30abc62a -->
+
+What changes when you ship the second game? The game in `main.py` below is the assembled game of lessons 20–26, nothing added — now we change how it *starts*, not how it plays. The one honest difference from the desktop game: a browser tab has nowhere persistent to keep a save, and this game keeps none, so the web build loses nothing.
 
 ## Terms used in this lesson
 <!-- bite: af782b28-0bf1-4277-b1c1-d1abd189df41 -->

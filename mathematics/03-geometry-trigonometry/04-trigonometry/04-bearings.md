@@ -4,7 +4,7 @@ id: cf2ae200-cb71-4bc2-8053-c3bdc890fbef
 
 # Bearings
 
-A bearing is a direction given as an angle measured clockwise from north, written with three figures, like 045 degrees for north-east. Pilots, ships and hikers use bearings to say exactly which way to go, and this lesson shows how to turn a journey into a triangle you can solve.
+**A bearing is a direction given as an angle measured clockwise from north, written with three figures, like 045 degrees for north-east.**
 
 ## Before you start
 <!-- bite: a1ddad5c-73bc-486a-9c42-6bfad15a9e9b -->
@@ -22,6 +22,11 @@ A bearing is a direction given as an angle measured clockwise from north, writte
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 4 is the useful check.
 
 ---
+
+## What a bearing is
+<!-- bite: 222b2793-6a63-469f-b4f0-91e280e7c8e3 -->
+
+How do pilots say which way to go? Pilots, ships and hikers use bearings to say exactly which way to go.
 
 ## 1. Why this exists
 <!-- bite: 99036bf3-ca2d-4a6d-a311-94e2c7c0818b -->

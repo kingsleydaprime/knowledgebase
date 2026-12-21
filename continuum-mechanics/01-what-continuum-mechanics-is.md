@@ -4,10 +4,12 @@ id: 1a38f540-418b-4d7e-8847-3366388c5e90
 
 # What Continuum Mechanics Is
 
-**Source:** `[reference]` — see [[continuum-mechanics/index|the domain note]] on what that means here.
+**Continuum mechanics is the study of materials treated as continuously distributed, so every point has a density, a velocity and a stress that vary smoothly.**
 
-## The continuum hypothesis
+## What continuum mechanics assumes
 <!-- bite: f9be4d69-086e-4601-873b-281492040fa3 -->
+
+Is matter really smooth?
 
 Matter is atoms with space between them. Continuum mechanics ignores that entirely and treats material as **continuously distributed** — every point in a body has a density, a velocity, a stress, and these vary smoothly.
 

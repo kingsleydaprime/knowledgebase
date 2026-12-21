@@ -4,12 +4,17 @@ id: 389954a8-a837-45e6-b073-5502f9e3cf78
 
 # What a Database Is 2: ACID, and OLTP against OLAP
 
-What a Database Is 1 showed the problems files leave you to solve. What exactly does a database promise in return, and why do reports need a different kind of storage?
+**ACID is the four promises a database makes about every change; OLTP and OLAP are the two kinds of work it serves: many small transactions, and large reports.**
 
 ## Before you start
 <!-- bite: 8ac9e171-09ba-473f-bad7-6ecae1a5c376 -->
 
 You should have read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]], which covered why not just use files: the six problems a database solves for you. This lesson carries straight on from it.
+
+## What ACID, OLTP and OLAP are
+<!-- bite: c9a4257f-d824-403a-92e6-0325ab3f4133 -->
+
+What a Database Is 1 showed the problems files leave you to solve. What exactly does a database promise in return, and why do reports need a different kind of storage?
 
 ## ACID
 <!-- bite: c2807437-e92c-4554-b68b-5ae4687176e5 -->

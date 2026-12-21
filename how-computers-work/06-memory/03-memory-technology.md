@@ -4,7 +4,7 @@ id: 69ad978f-7726-4a65-8fd7-a1187a45c319
 
 # Module 26: Memory Technology (Six Transistors Versus One Capacitor)
 
-Memory technology is the different ways of building circuits that store bits, from fast but costly ones to slow but cheap ones. That trade-off is why your phone has a small amount of very fast memory and a much larger amount of slower storage. This lesson shows where the difference comes from.
+**Memory technology is the different ways of building circuits that store bits, from fast but costly ones to slow but cheap ones.**
 
 ## Before you start
 <!-- bite: 55f90853-046b-4b4b-a8a7-000707e2df20 -->
@@ -24,6 +24,11 @@ Memory technology is the different ways of building circuits that store bits, fr
 **Study route:** section 3 and 4 are the two competing cell designs. Section 7 is the payoff — the hierarchy falling out of the numbers.
 
 ---
+
+## What memory technology is
+<!-- bite: 169aeec1-f273-4460-9a0e-6150c7cfcee4 -->
+
+Why not build all memory the fast way? Because fast memory costs far more per bit. That trade-off is why your phone has a small amount of very fast memory and a much larger amount of slower storage.
 
 ## 1. Why this exists (real-world motivation)
 <!-- bite: 5463c0d2-bfff-492d-a352-ae72af90b3d8 -->

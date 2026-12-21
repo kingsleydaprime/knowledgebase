@@ -19,6 +19,11 @@ After this lesson you will be able to:
 
 Study route: the generator first, then the birthday numbers worked step by step, both generator programmes, the comparison table, and idempotency last.
 
+## What ID generation is
+<!-- bite: 7cc6ceca-1375-41a0-a911-147b533422b2 -->
+
+What should a record be called? A name that never collides with another record's, doesn't give away the order records were made in, and stays the same when the same source record arrives twice. That last part is what makes a retry safe.
+
 ## Generating unique IDs
 <!-- bite: 14a6725e-3d3b-4182-a8ea-fa09d678b4ee -->
 

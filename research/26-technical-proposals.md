@@ -18,7 +18,7 @@ After this lesson you will be able to:
 3. lay out a technical proposal section by section;
 4. use ethos, logos and pathos, and a few rhetorical devices, honestly.
 
-## Report or proposal?
+## What a technical proposal is
 <!-- bite: 5fcc856e-055f-4060-9c56-c49744d76cbd -->
 
 A report says what was done and found. What if the work has not been done yet? Then you write a proposal, and it differs from a report in almost every way:

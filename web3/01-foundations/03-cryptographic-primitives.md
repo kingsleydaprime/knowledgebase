@@ -4,7 +4,12 @@ id: 2858c003-3244-426e-9212-77e19768f3ba
 
 # The Cryptographic Primitives
 
-**This note deliberately does not re-teach cryptography.** Hash functions, asymmetric keys and signatures are covered properly in [[cybersecurity/05-cryptography/index|cybersecurity/05]]. Read that first if any of it is unfamiliar. What's here is **the blockchain-specific usage** — which is narrower and stranger than general crypto use.
+**Cryptographic primitives are the few building blocks a blockchain is made from: hash functions, key pairs and digital signatures.**
+
+## What the cryptographic primitives are
+<!-- bite: f227e8e3-a720-427b-bbe1-e6caf728cb61 -->
+
+Which bits of cryptography does a blockchain actually use? Three: a hash function to fingerprint data, a key pair to own an address, and a signature to prove you approved a transaction. They're taught properly in [[cybersecurity/05-cryptography/index|Cryptography]]; read that first if any of them is unfamiliar.
 
 ## 1. Hash functions — used as identity, not as integrity
 <!-- bite: 2a50119d-c00d-47a3-8ccf-bcd3410a2e0e -->

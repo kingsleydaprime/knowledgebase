@@ -4,7 +4,12 @@ id: 73b1dfd1-c1d0-4bfa-89b0-f89361b2b36d
 
 # Storage Layout and the State Trie
 
-Contract storage is the place where an Ethereum program keeps its data, set out as a huge row of numbered boxes. The compiler decides which box each piece of data goes in by counting them in the order you wrote them. So moving one line of code around can make a live program read the wrong data, and this lesson shows how to avoid that.
+**Contract storage is the place where an Ethereum program keeps its data, set out as a huge row of numbered boxes.**
+
+## What contract storage is
+<!-- bite: 57aa8df9-4412-47b5-9f6c-9c5e102dda93 -->
+
+Where does a contract keep its data? The compiler decides which box each piece of data goes in by counting them in the order you wrote them. So moving one line of code around can make a live program read the wrong data.
 
 ## Think of it like this
 <!-- bite: 77d63fa8-586c-4f72-8f8e-4a468dd2a026 -->

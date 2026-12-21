@@ -4,6 +4,13 @@ id: a5a09173-77c0-4f44-a8d2-24a3f2a6620c
 
 # Gestures: whileHover, whileTap, drag, whileInView
 
+**Gestures in Framer Motion are user interactions, like hover, tap, drag and scrolling into view, used as animation triggers.**
+
+## What gestures are
+<!-- bite: d6b402c5-42aa-4836-b946-3ca4cdf7302c -->
+
+How do you animate a button while it's pressed?
+
 Framer Motion treats user interaction as just another animation trigger — a `while*` prop defines the state to animate to *while* a gesture is active, and it automatically animates back when the gesture ends. This is meaningfully less code than the CSS equivalent (`:hover`/`:active` pseudo-classes can't be animated with a spring, and JS event listeners for enter/leave would need manual state tracking).
 
 ## `whileHover` and `whileTap`

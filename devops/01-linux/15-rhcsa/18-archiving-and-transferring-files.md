@@ -4,11 +4,12 @@ id: cfe840da-c3ca-4c72-9200-46d67217f1ee
 
 # Archiving and Transferring Files
 
-> RHCSA V10 — added after reviewing the official RH134 course book (Red Hat System Administration II, RHEL 10.0), which gives this its own two chapters not previously covered in this folder in any depth (the RHCSA README only pointed to a brief `tar`/`scp` mention in [[devops/01-linux/linux-reference|Linux Reference]]).
+**Archiving bundles many files into one; transferring moves files between machines securely over SSH.**
 
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]]. Two related but distinct problems: **archiving** bundles many files into one (for backup, or to move a whole tree at once), **transferring** moves files between machines securely over SSH.
+## What archiving and transferring are
+<!-- bite: a0276e1f-90e8-464b-9ab3-0f2ded49c00a -->
 
----
+How do you back up a whole folder, or move it to another server? Two related but distinct problems: **archiving** (for backup, or to move a whole tree at once) and **transferring** over SSH. It's part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]].
 
 ## tar — bundling files into one archive
 <!-- bite: 56ea69c0-e05e-4305-870e-74dfbf89f940 -->

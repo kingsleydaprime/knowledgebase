@@ -4,13 +4,19 @@ id: 698b8d80-f277-40ba-be0b-16f04ec2fb61
 
 # The Linux Filesystem
 
-First thing to understand — in Linux, **everything is a file.** Devices, processes, sockets, hardware — all represented as files somewhere.
+**The Linux filesystem is one tree of folders, starting at `/`, that holds every file, device and process on the system.**
+
+## What the Linux filesystem is
+<!-- bite: 349a6607-ada5-42e3-9e80-e9a1ea97ff52 -->
+
+Where does everything live? First thing to understand — in Linux, **everything is a file.** Devices, processes, sockets, hardware — all represented as files somewhere.
 
 And it all starts from one place: **`/`** (called "root").
 
 No `C:\` or `D:\` like Windows. One tree, everything hangs off `/`.
 
----
+## The top-level directories
+<!-- bite: b5719f08-23b0-4cbc-8834-c7d9823c93d5 -->
 
 Open your terminal and run:
 
@@ -45,7 +51,8 @@ You'll see the top-level directories. Here's what the important ones mean:
 | `/lost+found` | If your filesystem crashes and the OS recovers broken file fragments, they end up here | Filesystem debris — you'd only look here after a crash |
 ---
 
-### Interesting commands to run
+## Interesting commands to run
+<!-- bite: 628448a9-4df9-4838-a5ac-8293ee600405 -->
 
 ```sh
 ls /etc | head -20

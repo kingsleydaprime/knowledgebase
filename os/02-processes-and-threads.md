@@ -4,7 +4,12 @@ id: e378b886-5050-407a-81d6-ccba76ffbbd1
 
 # Processes and Threads
 
-A process is a program that is running, with its own memory and resources, and a thread is one line of work inside that process. When you have Chrome, Spotify and WhatsApp open at once, each one is at least one process. Inside one app, several threads can run side by side, like one loading a page while another plays sound.
+**A process is a program that is running, with its own memory and resources, and a thread is one line of work inside that process.**
+
+## What processes and threads are
+<!-- bite: 972a04d2-6acf-4d87-8fff-787489535c32 -->
+
+What's running when you have three apps open? When you have Chrome, Spotify and WhatsApp open at once, each one is at least one process. Inside one app, several threads can run side by side, like one loading a page while another plays sound.
 
 ## A process is four things
 <!-- bite: 5fffe3ab-3fa4-49a5-8349-353bf5eb6ef6 -->

@@ -4,12 +4,17 @@ id: c3efae7b-6f2e-47af-a4b4-9d35c04c6b02
 
 # NoSQL Models 2: Key-Value, Graphs and Choosing
 
-NoSQL Models 1 stored Mama Put as documents and wide-column partitions. What about plain keys with a time to live, and data that is really a web of links?
+**A key-value store keeps each value under one key, often with a time to live; a graph database stores data as nodes joined by relationships.**
 
 ## Before you start
 <!-- bite: 419ec751-aac2-4bdb-b8b7-3f72719fc9b4 -->
 
 You should have read [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]], which covered what NoSQL means, the four shapes side by side, and the document and wide-column models on Mama Put. This lesson carries straight on from it.
+
+## What key-value and graph databases are
+<!-- bite: 1468cd7e-e082-459f-bf76-156bbb372d87 -->
+
+NoSQL Models 1 stored Mama Put as documents and wide-column partitions. What about plain keys with a time to live, and data that is really a web of links?
 
 ## The key-value model
 <!-- bite: e8d5be94-0cbd-4050-a4d1-ac66c10aabea -->

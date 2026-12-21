@@ -4,12 +4,17 @@ id: 63c8720a-fda5-4612-a590-988c0500de5f
 
 # Operating It 2: Health, Allocation, Slow Log and ILM, Worked
 
-Operating It 1 gave you the health, allocation and slow-log readings. What do they say on a real cluster?
+**Cluster health, shard allocation, the slow log and index lifecycle management (ILM) are the readings that say what an Elasticsearch cluster is doing.**
 
 ## Before you start
 <!-- bite: fd1fda06-48a3-45b5-b5e3-fcb1155d2d26 -->
 
 You should have read [[databases/engines/elasticsearch/13-operating-it-1|13 — Operating It 1: Health, Allocation, Slow Log and ILM]], which covered health colours, allocation explain, the slow log, indexing pressure and ILM. This lesson carries straight on from it.
+
+## What the cluster readings say
+<!-- bite: f84a4c82-79d8-48ab-92a9-9e18398869c0 -->
+
+Operating It 1 gave you the health, allocation and slow-log readings. What do they say on a real cluster?
 
 ## Worked example 1: three colours, counted
 <!-- bite: d4799944-2126-49e3-bc9d-930f5743d7cf -->
