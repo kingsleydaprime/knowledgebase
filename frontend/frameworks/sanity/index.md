@@ -4,9 +4,16 @@
 
 **Sanity is a headless CMS: a place where people write and manage a website's content, separate from the website's code.** Your app fetches that content with Sanity's own query language, GROQ.
 
-**A full course — 3 notes.** The headless CMS: a hosted document store, a query language of its own, and a schema that doubles as the editing UI.
+It is a hosted document store with a query language of its own and a schema that doubles as the editing UI. What a headless CMS is for, and how to model content in any of them, is in [[frontend/03-state-and-data/03-content-modeling-and-headless-cms|Content Modelling and the Headless CMS]]. Read that first if you've never modelled content before.
 
-Sanity is the **implementation**; the framework-agnostic half — what a headless CMS is for, and how to model content — lives in [[frontend/03-state-and-data/03-content-modeling-and-headless-cms|04 — content modelling and headless CMS]]. Read that first if you've never modelled content before.
+## What you'll be able to do
+
+By the end you'll be able to:
+
+- set up a Sanity project, run the Studio and write schemas in JavaScript;
+- query content with GROQ, including joins with `->`, projections and parameters;
+- render Portable Text and images from Sanity's CDN;
+- fetch Sanity content in a Next.js app and revalidate pages when an editor publishes.
 
 ## Lessons
 
@@ -28,14 +35,16 @@ Three consequences worth holding onto:
 - **`required()` is enforced by the Studio, not the API.** Anything written by a script or a migration can violate it. Guard in the query with `defined()`.
 - **The projection, not the filter, is where query performance lives.** GROQ returns the shape you ask for; ask for less.
 
-## Where the material actually is
+## More Sanity in the project notes
 
-**~7,000 words against real code** — 16 document types, 24 queries, and 434 posts migrated in from Wix:
-
-- munakalati — Sanity *(5 notes)*
-- munakalati — the Wix→Sanity migration *(5 notes)* — the harder half
+The munakalati project notes use Sanity against real code: 16 document types, 24 queries, and 434 posts migrated in from Wix, with the Wix-to-Sanity migration as the harder half.
 
 ## Related
 - [[frontend/03-state-and-data/03-content-modeling-and-headless-cms|content modelling and headless CMS]] — the concepts this implements
 - [[frontend/frameworks/next/index|Next.js]] — the framework it's usually paired with
-- [[frontend/frameworks/index|frameworks/]]
+- [[frontend/frameworks/index|Frontend Frameworks]]
+
+## About this subject
+
+- **Level:** beginner to intermediate; it builds on the intermediate lesson Content Modelling and the Headless CMS.
+- **Not covered yet:** lessons 01 (set-up), 05 (Sanity in a Next.js App) and 06 (Previews and Visual Editing).

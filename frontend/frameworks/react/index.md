@@ -6,6 +6,15 @@
 
 React gives you components, state and hooks, and nothing else: no routing, no data fetching, no server. You pick those yourself, or use a framework built on React, such as [[frontend/frameworks/next/index|Next.js]].
 
+## What you'll be able to do
+
+By the end you'll be able to:
+
+- build Mama Put Web, a React and TypeScript customer site for the Mama Put API, from an empty folder;
+- explain UI as a function of state, what a render costs, and the rules behind hooks;
+- handle cart state, server data, forms, login, Paystack payments and live order updates;
+- make the app accessible and fast, test it, and deploy it with CI.
+
 ## Lessons
 
 This subject builds **one real web app** from the first lesson to the last, the React way: **Mama Put Web**, the customer site for the [[backend/frameworks/express/index|Mama Put API]]. Customers browse the menu, fill a cart, pay with Paystack, track their order live and chat with the rider; the kitchen gets a board of orders that updates itself. Then it is made accessible, fast, tested and deployed. [[frontend/frameworks/next/index|Next.js]] builds the same app in the same order, so the two compare lesson by lesson. Each stop below is one lesson; a stop marked *Coming soon* is still to write.
@@ -88,7 +97,7 @@ This subject builds **one real web app** from the first lesson to the last, the 
 
 ## More React in the project notes
 
-About 44,000 words of React and Next material sit in the project notes, taught against real code with the real bug attached: state management with Redux Toolkit and RTK Query, server state with TanStack Query, auth and login redirects, uploads, real-time UI with Socket.IO, payments, performance, TypeScript and JSX, and project architecture. Those notes stay where they are; the lessons above will link to them where they help.
+React and Next material sits in the project notes, taught against real code with the real bug attached: state management with Redux Toolkit and RTK Query, server state with TanStack Query, auth and login redirects, uploads, real-time UI with Socket.IO, payments, performance, TypeScript and JSX, and project architecture. Those notes stay where they are; the lessons above will link to them where they help.
 
 ## Related
 - [[frontend/index|The frontend course]] · [[frontend/frameworks/index|All frontend frameworks]]
@@ -97,4 +106,6 @@ About 44,000 words of React and Next material sit in the project notes, taught a
 
 ## About this subject
 
-`[reference]`. Until 2026-12-10 this was two short notes (The React Model, and an error handler). They now sit in their slots on the shared list: The React Model as lesson 002, the error handler as Errors the User Sees.
+- **Level:** beginner to intermediate; lesson 003 is intermediate.
+- **Sources:** the React documentation.
+- **Not covered yet:** every lesson marked *Coming soon*.

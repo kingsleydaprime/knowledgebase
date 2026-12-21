@@ -4,7 +4,16 @@
 
 **Framer Motion is a library for adding animation to React apps.** You describe how something should look when it appears, changes or leaves, and the library animates it for you.
 
-**[Beginner → Advanced]** — a declarative animation library built for React: animation expressed as props (`initial`/`animate`/`exit`) that stay in sync with component state, rather than imperative calls. Part of the [[frontend/index|frontend]] course.
+Animation is written as props (`initial`/`animate`/`exit`) that stay in sync with component state, rather than as imperative calls. Part of the [[frontend/index|frontend]] course.
+
+## What you'll be able to do
+
+By the end you'll be able to:
+
+- animate components with `initial`, `animate`, `exit` and `transition`, using springs or tweens;
+- respond to hover, tap, drag and scrolling into view;
+- orchestrate children with variants, and run exit animations with `AnimatePresence`;
+- animate layout changes and shared elements, and link animation to scroll.
 
 ## Lessons
 
@@ -21,6 +30,10 @@
 10. [[frontend/frameworks/framer-motion/10-performance-and-gotchas|10 — Performance and Gotchas]]: `LazyMotion`, SSR, common "why isn't this animating" causes
 
 ## Related
-- [[frontend/index|frontend course map]]
+- [[frontend/index|The frontend course]]
 - [[frontend/frameworks/gsap/index|GSAP]] — the imperative alternative, stronger for timeline/scroll-scrubbing/SVG-path work
-- [[frontend/index|frontend concepts]]
+
+## About this subject
+
+- **Level:** beginner to advanced.
+- **Not covered yet:** the lessons marked *Coming soon* above.

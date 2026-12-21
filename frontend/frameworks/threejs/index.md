@@ -4,7 +4,16 @@
 
 **Three.js is a JavaScript library for drawing 3D graphics in the browser.** You build a scene out of objects, lights and a camera, and Three.js draws it on the page.
 
-**[Beginner → Advanced]** — a JavaScript 3D graphics library wrapping WebGL: scenes, cameras, lights, geometry, and materials rendered onto a canvas. A different domain from [[frontend/frameworks/gsap/index|GSAP]]/[[frontend/frameworks/framer-motion/index|Framer Motion]] (2D DOM/SVG animation) — this is real-time 3D rendering. Part of the [[frontend/index|frontend]] course.
+It wraps WebGL and renders scenes, cameras, lights, geometry and materials onto a canvas. That is real-time 3D rendering, a different job from [[frontend/frameworks/gsap/index|GSAP]] and [[frontend/frameworks/framer-motion/index|Framer Motion]], which animate 2D page elements and SVG. Part of the [[frontend/index|frontend]] course.
+
+## What you'll be able to do
+
+By the end you'll be able to:
+
+- set up a scene, camera and renderer, and build meshes from geometries and materials;
+- light a scene, cast shadows and apply textures;
+- animate objects in a render loop, orbit the camera and pick objects with the mouse;
+- write the same scene in React Three Fiber, and keep it fast with `dispose()`, instancing and level of detail.
 
 ## Lessons
 
@@ -21,6 +30,10 @@
 10. [[frontend/frameworks/threejs/10-performance-and-gotchas|10 — Performance and Gotchas]]: manual `dispose()`, draw calls, InstancedMesh, LOD
 
 ## Related
-- [[frontend/index|frontend course map]]
+- [[frontend/index|The frontend course]]
 - [[frontend/frameworks/gsap/index|GSAP]] / [[frontend/frameworks/framer-motion/index|Framer Motion]] — 2D animation libraries, different rendering model entirely
-- [[frontend/index|frontend concepts]]
+
+## About this subject
+
+- **Level:** beginner to advanced.
+- **Not covered yet:** the lessons marked *Coming soon* above.

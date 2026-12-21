@@ -31,6 +31,15 @@ app/
 
 **`next/image` and `next/font`** solve two real Core Web Vitals problems — layout shift from unsized images, and font-swap flash → [[frontend/07-practices/02-performance|performance]].
 
+## What you'll be able to do
+
+By the end you'll be able to:
+
+- build Mama Put Web with the App Router, file-system routing and layouts;
+- decide which code runs as a Server Component and where `"use client"` goes;
+- render each route statically, dynamically or with revalidation, and control caching;
+- write Server Actions that check who is calling, and deploy the app with CI.
+
 ## Lessons
 
 This subject builds **one real web app** from the first lesson to the last, the Next.js way: **Mama Put Web**, the customer site for the [[backend/frameworks/express/index|Mama Put API]]. Customers browse the menu, fill a cart, pay with Paystack, track their order live and chat with the rider; the kitchen gets a board of orders that updates itself. Then it is made accessible, fast, tested and deployed. [[frontend/frameworks/react/index|React]] builds the same app in the same order, so the two compare lesson by lesson. Each stop below is one lesson; a stop marked *Coming soon* is still to write.
@@ -113,7 +122,7 @@ This subject builds **one real web app** from the first lesson to the last, the 
 
 ## More Next.js in the project notes
 
-About 6,600 words on the App Router and routing model sit in the project notes, against real code: routing in nextvibe, the App Router in socioboom, and the App Router with ISR and a CMS on Next 16 in munakalati (async `params` and `searchParams`, private folders, `typedRoutes`).
+More on the App Router and routing model sits in the project notes, against real code: routing in nextvibe, the App Router in socioboom, and the App Router with ISR and a CMS on Next 16 in munakalati (async `params` and `searchParams`, private folders, `typedRoutes`).
 
 ## Related
 - [[frontend/frameworks/react/index|React]] · [[frontend/frameworks/index|All frontend frameworks]]
@@ -122,4 +131,5 @@ About 6,600 words on the App Router and routing model sit in the project notes, 
 
 ## About this subject
 
-`[reference]`. Until 2026-12-10 this was an index with no lessons; its overview is kept above as "The shape".
+- **Level:** beginner to intermediate; lesson 000 is beginner.
+- **Not covered yet:** every lesson marked *Coming soon*.
