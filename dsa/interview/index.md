@@ -5,10 +5,12 @@ kind: reference
 
 # DSA — Interview Prep
 
-From [[dsa/index|the DSA course]] and [[dsa/04-patterns/index|the 15 patterns]]. This folder is about **how to run a coding interview**, not about grinding more problems — the problems live in [[dsa/neetcode-150/interview-playbook|the NeetCode playbook]].
+**The coding round is the interview where you solve a problem live while explaining your thinking, and it is graded on communication as much as on the answer.**
+
+This bank draws on [[dsa/index|the DSA subject]] and [[dsa/04-patterns/index|the 15 patterns]]. It is about **how to run a coding interview**, not about grinding more problems; the problems live in [[dsa/neetcode-150/interview-playbook|the NeetCode playbook]].
 
 ## Files
-1. [[dsa/interview/01-the-coding-round|The Coding Round]] — the method, the pattern-recognition table, complexity talk, and the behaviours that get you rejected with a correct solution
+1. [[dsa/interview/01-the-coding-round|01 — The Coding Round]] — the method, the pattern-recognition table, complexity talk, and the behaviours that get you rejected with a correct solution
 
 ## The uncomfortable truth about this round
 
@@ -16,7 +18,7 @@ From [[dsa/index|the DSA course]] and [[dsa/04-patterns/index|the 15 patterns]].
 
 ## The 60-second pattern lookup
 
-The single highest-value thing from [[dsa/04-patterns/index|the patterns folder]] — what the problem's phrasing tells you to reach for:
+The most useful thing from [[dsa/04-patterns/index|LeetCode Patterns]]: what the problem's phrasing tells you to reach for:
 
 | The problem says… | Reach for | Pattern |
 |---|---|---|
@@ -46,7 +48,11 @@ One bank per lesson: micro-questions with the answers hidden behind toggles, for
 ---
 
 ## Related
-- [[dsa/index|DSA course]] · [[dsa/04-patterns/index|the 15 patterns]]
+- [[dsa/index|Data Structures & Algorithms]] · [[dsa/04-patterns/index|LeetCode Patterns]]
 - [[dsa/neetcode-150/interview-playbook|NeetCode 150 playbook]]
 - [[languages/01-java/interview/01-language-and-collections|Java collections]] — know your language's data structures cold
-- [[PRIMETECHIE|The Primetechie Path]] — Rank I gate
+
+## About this bank
+
+- **Level:** intermediate; it assumes the patterns and data structures from the rest of the subject.
+- **Format:** one lesson on the method, a lookup table from a problem's wording to the pattern it needs, and a question bank with the answers hidden behind toggles.

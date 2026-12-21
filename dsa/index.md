@@ -95,8 +95,8 @@ Read in the order below. Inside each folder, the file numbers follow this order.
 
 ## Practice
 
-- **Question banks:** every lesson has a matching `-qb` note: short questions with hidden answers, for testing yourself without looking. Start with [[dsa/01-loops-and-what-they-cost-qb|Loops and What They Cost: question bank]]. The method is explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
-23. [[dsa/04-patterns/index|LeetCode Patterns]]: 15 techniques that keep coming up in problems, such as two pointers and sliding window. Recognising which one a problem needs is most of the battle. Do these after Step 6.
+- **Question banks:** every lesson has a matching question bank: short questions with hidden answers, for testing yourself without looking. Start with [[dsa/01-loops-and-what-they-cost-qb|Loops and What They Cost: question bank]]. The method is explained in [[dsa/02-data-structures/01-arrays-qb|the arrays bank]].
+- [[dsa/04-patterns/index|LeetCode Patterns]]: 15 techniques that keep coming up in problems, such as two pointers and sliding window. Recognising which one a problem needs is most of the battle. Do these after Step 6.
 - **Problems:** [[dsa/neetcode-150/index|NeetCode 150]] has all 150 problems from a well-known practice list, each worked through and linked to the lesson behind it.
 - **Interviews:** [[dsa/interview/index|DSA interview prep]], and the [[dsa/neetcode-150/interview-playbook|interview playbook]] for a step-by-step process to use in a coding interview.
 
@@ -116,10 +116,9 @@ Read in the order below. Inside each folder, the file numbers follow this order.
 
 ---
 
-## About this course
+## About this subject
 
-- **Size:** about 40,000 words across 30 lesson notes, each with a question bank, plus about 50,000 words working through all 150 NeetCode problems.
-- **Where it came from:** written against a Codility course (its material is in `dsa/pdfs/`), then checked against the NeetCode 150 list to fill gaps. Several lessons (amortised analysis, recursion, dynamic programming, A\*, and others) were added after a real interview showed they were missing; see [[interview-gap-roadmap|the interview gap list]].
-- **How the files are organised:** ways of storing data are in `02-data-structures/`; methods are in `03-algorithms/`, unless a method belongs to one structure, in which case it's filed with that structure (so graph searching lives under `09-graphs/`).
-- **Renumbered in November 2026** so the files follow the reading order: stacks and queues now come before trees and graphs, and searching before sorting.
-- **Not covered yet:** fast text searching (the KMP algorithm), and segment and Fenwick trees.
+- **Level:** beginner to advanced. It starts from loops and Big-O, most lessons are intermediate, and the last graph algorithms, quicksort and the hardest patterns are advanced.
+- **Sources:** written against a Codility course, then checked against the NeetCode 150 list; the 15 patterns follow Ashish Pratap Singh's AlgoMaster article.
+- **Checked:** every lab in Data Structures has been run against its expected output, and the Algorithms labs take their expected output from a real run; many are built to break the algorithm on purpose.
+- **Not covered yet:** Sparse Matrices; fast text searching (the KMP algorithm); segment and Fenwick trees.

@@ -1,10 +1,16 @@
 # NeetCode 150 — Solved
 
-Every problem of the [NeetCode 150](https://neetcode.io/practice) list, each in its own file, worked **extensively**: problem statement → brute force → optimal, with code, complexity, and the key insight. The one-line "why this problem is here" and the link to the underlying **concept note** stay in the tables below; the files are the full solutions.
+**NeetCode 150 is a well-known list of 150 coding-interview problems, grouped by topic; here every one is worked from brute force to the optimal solution.**
 
-This complements the concept notes in the folders above ([[dsa/02-data-structures/03-hash-maps|data-structures]], [[01-growth-and-asymptotic-notation|algorithms]], [[dsa/04-patterns/index|patterns]]) — read the concept first to learn the tool, then these to see it applied.
+Each problem has its own file with the problem statement, a brute-force solution, the optimal one with code and complexity, and the key insight. The tables below give the one-line idea and the lesson each problem rests on. Read the lesson first to learn the tool ([[dsa/02-data-structures/03-hash-maps|Hash Maps & Hash Sets]], [[01-growth-and-asymptotic-notation|Algorithms & Complexity Analysis]], [[dsa/04-patterns/index|LeetCode Patterns]]), then these to see it applied.
 
-**Structure:** every solution lives flat in **`questions/`**, numbered `001`–`150` in NeetCode order (so the folder reads in curriculum order without nesting). The topic grouping lives *here in this index*, not in the folder layout — this README is the map, `questions/` is the content.
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- read a problem's wording and constraints and name the tool it is asking for;
+- go from a brute-force solution to the optimal one and state both complexities;
+- solve all 150 problems across the 18 topics, from arrays and hashing to bit manipulation.
 
 > **New to interviews?** Read the **[[interview-playbook|interview playbook]]** first — the UMPIRE process (reword → clarify → examples → brute-force-then-optimize → code → test) and how to **read a problem's constraints and stated complexity to guess the intended approach** before you've solved it. The cheat-sheet below is *shape → tool*; the playbook is *how to run the whole interview*.
 
@@ -14,52 +20,29 @@ Most of the interview battle is **recognizing which of ~18 tools a problem is as
 
 | When you see… | Reach for | Note |
 |---|---|---|
-| "have I seen this?", count occurrences, dedupe, find a pair by value | **Hash map / set** — trade space for O(1) lookup | [[03-hash-maps\|hash-maps]] |
-| **sorted** array + find a pair/triplet, palindrome, work from both ends | **Two pointers** converging inward (O(1) space) | [[02-two-pointers\|two-pointers]] |
-| longest/shortest **contiguous** substring/subarray meeting a constraint | **Sliding window** — grow right, shrink left when invalid | [[03-sliding-window\|sliding-window]] |
-| matched brackets, "most recent unclosed", **next greater/smaller** element | **Stack** / **monotonic stack** | [[05-stacks-and-queues\|stacks]] · [[06-monotonic-stack\|monotonic-stack]] |
-| **sorted** input & search; OR "minimize the max / min feasible speed/capacity" | **Binary search** — incl. **on the answer** (monotonic predicate) | [[09-modified-binary-search\|modified-binary-search]] |
-| reverse a list, detect a cycle, find the middle / n-th from end | **Linked-list pointers** — reversal, **fast/slow** | [[05-linked-list-reversal\|reversal]] · [[04-fast-slow-pointers\|fast-slow]] |
-| "do X at every node, combine children"; OR level-by-level | **Tree DFS** (return up / carry down) · **BFS** by level | [[11-dfs-pattern\|dfs]] · [[12-bfs-pattern\|bfs]] |
-| prefix / autocomplete queries, search many words in a grid | **Trie** (+ backtracking for grids) | [[08-tries\|tries]] |
-| "k largest/smallest", "top k", running median, merge k sorted | **Heap** (size-k, or two-heap) | [[07-heaps\|heaps]] · [[07-top-k-elements\|top-k]] |
-| "generate **all** subsets / permutations / combinations", place-then-undo | **Backtracking** (choose → recurse → un-choose) | [[14-backtracking\|backtracking]] |
-| grid connectivity, islands, flood fill, fewest steps on a grid | **Graph DFS/BFS** (multi-source BFS for nearest) | [[13-matrix-traversal\|matrix-traversal]] · [[09-graphs/index\|graphs]] |
-| prerequisites, build/task ordering, "can everything be ordered?" | **Topological sort** (Kahn's) = cycle detection | [[01-topological-sort\|topological-sort]] |
-| "same group?", dynamic connectivity, cycle in an **undirected** graph | **Union-Find** (a failed `union` = a cycle) | [[10-union-find\|union-find]] |
-| shortest path with **weights**; OR connect everything at min cost | **Dijkstra** · **MST** (Prim/Kruskal); hop-limited → Bellman-Ford | [[02-dijkstra\|dijkstra]] · [[06-minimum-spanning-tree\|MST]] |
-| "count the ways", min/max over choices, **overlapping subproblems** | **Dynamic programming** (find the recurrence) | [[15-dynamic-programming\|DP]] |
-| a locally-optimal choice that's provably globally optimal | **Greedy** (justify with an exchange argument) | [[01-when-greedy-works\|greedy]] |
-| overlapping ranges, merge intervals, meeting rooms | **Intervals** — sort by start/end, then sweep (+ heap) | [[08-overlapping-intervals\|overlapping-intervals]] |
-| O(1) space demanded, "appears once", XOR hints, powers of two | **Bit manipulation** (XOR cancel, `n & (n-1)`) | [[11-bit-manipulation\|bit-manipulation]] |
-| rotate/spiral/zero a matrix in place, fast `xⁿ`, big-int arithmetic | **Math & geometry** (in-place tricks, binary exponentiation) | [[12-math-and-geometry\|math-and-geometry]] |
+| "have I seen this?", count occurrences, dedupe, find a pair by value | **Hash map / set** — trade space for O(1) lookup | [[03-hash-maps\|Hash Maps & Hash Sets]] |
+| **sorted** array + find a pair/triplet, palindrome, work from both ends | **Two pointers** converging inward (O(1) space) | [[02-two-pointers\|Two Pointers]] |
+| longest/shortest **contiguous** substring/subarray meeting a constraint | **Sliding window** — grow right, shrink left when invalid | [[03-sliding-window\|Sliding Window]] |
+| matched brackets, "most recent unclosed", **next greater/smaller** element | **Stack** / **monotonic stack** | [[05-stacks-and-queues\|Stacks and Queues]] · [[06-monotonic-stack\|Monotonic Stack]] |
+| **sorted** input & search; OR "minimize the max / min feasible speed/capacity" | **Binary search** — incl. **on the answer** (monotonic predicate) | [[09-modified-binary-search\|Modified Binary Search]] |
+| reverse a list, detect a cycle, find the middle / n-th from end | **Linked-list pointers** — reversal, **fast/slow** | [[05-linked-list-reversal\|Linked List In-place Reversal]] · [[04-fast-slow-pointers\|Fast & Slow Pointers]] |
+| "do X at every node, combine children"; OR level-by-level | **Tree DFS** (return up / carry down) · **BFS** by level | [[11-dfs-pattern\|DFS as a Problem-Solving Pattern]] · [[12-bfs-pattern\|BFS as a Problem-Solving Pattern]] |
+| prefix / autocomplete queries, search many words in a grid | **Trie** (+ backtracking for grids) | [[08-tries\|Tries / Prefix Trees]] |
+| "k largest/smallest", "top k", running median, merge k sorted | **Heap** (size-k, or two-heap) | [[07-heaps\|Heaps & Priority Queues]] · [[07-top-k-elements\|Top 'K' Elements]] |
+| "generate **all** subsets / permutations / combinations", place-then-undo | **Backtracking** (choose → recurse → un-choose) | [[14-backtracking\|Backtracking]] |
+| grid connectivity, islands, flood fill, fewest steps on a grid | **Graph DFS/BFS** (multi-source BFS for nearest) | [[13-matrix-traversal\|Matrix Traversal]] · [[09-graphs/index\|Graphs]] |
+| prerequisites, build/task ordering, "can everything be ordered?" | **Topological sort** (Kahn's) = cycle detection | [[01-topological-sort\|Topological Sort]] |
+| "same group?", dynamic connectivity, cycle in an **undirected** graph | **Union-Find** (a failed `union` = a cycle) | [[10-union-find\|Union-Find / Disjoint Set Union]] |
+| shortest path with **weights**; OR connect everything at min cost | **Dijkstra** · **MST** (Prim/Kruskal); hop-limited → Bellman-Ford | [[02-dijkstra\|Dijkstra's Algorithm]] · [[06-minimum-spanning-tree\|Minimum Spanning Tree]] |
+| "count the ways", min/max over choices, **overlapping subproblems** | **Dynamic programming** (find the recurrence) | [[15-dynamic-programming\|Dynamic Programming]] |
+| a locally-optimal choice that's provably globally optimal | **Greedy** (justify with an exchange argument) | [[01-when-greedy-works\|Greedy Algorithms]] |
+| overlapping ranges, merge intervals, meeting rooms | **Intervals** — sort by start/end, then sweep (+ heap) | [[08-overlapping-intervals\|Overlapping Intervals]] |
+| O(1) space demanded, "appears once", XOR hints, powers of two | **Bit manipulation** (XOR cancel, `n & (n-1)`) | [[11-bit-manipulation\|Bit Manipulation]] |
+| rotate/spiral/zero a matrix in place, fast `xⁿ`, big-int arithmetic | **Math & geometry** (in-place tricks, binary exponentiation) | [[12-math-and-geometry\|Math & Geometry]] |
 
-**Also read the constraints first.** The input size `n` usually leaks the intended complexity — `n ≤ 20` hints at exponential backtracking/bitmask, `n ≤ ~5000` at O(n²) DP, `n ≤ 10⁵` at O(n log n) or O(n), `n ≥ 10⁹` at O(log n) or math. See the constraint→complexity heuristic in [[01-growth-and-asymptotic-notation\|algorithms]].
+**Also read the constraints first.** The input size `n` usually leaks the intended complexity — `n ≤ 20` hints at exponential backtracking/bitmask, `n ≤ ~5000` at O(n²) DP, `n ≤ 10⁵` at O(n log n) or O(n), `n ≥ 10⁹` at O(log n) or math. See the constraint→complexity heuristic in [[01-growth-and-asymptotic-notation\|Algorithms & Complexity Analysis]].
 
-## Progress
-
-- [x] Arrays & Hashing (9)
-- [x] Two Pointers (5)
-- [x] Sliding Window (6)
-- [x] Stack (7)
-- [x] Binary Search (7)
-- [x] Linked List (11)
-- [x] Trees (15)
-- [x] Tries (3)
-- [x] Heap / Priority Queue (7)
-- [x] Backtracking (9)
-- [x] Graphs (13)
-- [x] Advanced Graphs (6)
-- [x] 1-D Dynamic Programming (12)
-- [x] 2-D Dynamic Programming (11)
-- [x] Greedy (8)
-- [x] Intervals (6)
-- [x] Math & Geometry (8)
-- [x] Bit Manipulation (7)
-
-**All 150 solved.** ✅
-
-## Arrays & Hashing — [[03-hash-maps|hash-maps]]
+## Arrays & Hashing — [[03-hash-maps|Hash Maps & Hash Sets]]
 
 Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) scan to O(n).
 
@@ -75,7 +58,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 36 | [[008-valid-sudoku\|Valid Sudoku]] | hash sets per row/col/box |
 | 128 | [[009-longest-consecutive-sequence\|Longest Consecutive Sequence]] | set; start a run only at its left edge |
 
-## Two Pointers — [[02-two-pointers|two-pointers]]
+## Two Pointers — [[02-two-pointers|Two Pointers]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -85,7 +68,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 11 | [[013-container-with-most-water\|Container With Most Water]] | widest first; move the shorter wall inward |
 | 42 | [[014-trapping-rain-water\|Trapping Rain Water]] | two pointers tracking left/right max walls |
 
-## Sliding Window — [[03-sliding-window|sliding-window]]
+## Sliding Window — [[03-sliding-window|Sliding Window]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -96,7 +79,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 76 | [[019-minimum-window-substring\|Minimum Window Substring]] | expand to satisfy, contract to minimize |
 | 239 | [[020-sliding-window-maximum\|Sliding Window Maximum]] | monotonic deque of candidate maxima |
 
-## Stack — [[05-stacks-and-queues|stacks-and-queues]]
+## Stack — [[05-stacks-and-queues|Stacks and Queues]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -108,7 +91,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 853 | [[026-car-fleet\|Car Fleet]] | sort by position; monotonic stack of times |
 | 84 | [[027-largest-rectangle-in-histogram\|Largest Rectangle in Histogram]] | monotonic stack of increasing heights |
 
-## Binary Search — [[09-modified-binary-search|modified-binary-search]]
+## Binary Search — [[09-modified-binary-search|Modified Binary Search]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -120,7 +103,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 981 | [[033-time-based-key-value-store\|Time Based Key-Value Store]] | binary search over timestamps |
 | 4 | [[034-median-of-two-sorted-arrays\|Median of Two Sorted Arrays]] | binary search on the partition |
 
-## Linked List — [[04-linked-lists|linked-lists]]
+## Linked List — [[04-linked-lists|Linked Lists]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -136,7 +119,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 23 | [[044-merge-k-sorted-lists\|Merge K Sorted Lists]] | min-heap of k heads |
 | 25 | [[045-reverse-nodes-in-k-group\|Reverse Nodes in k-Group]] | reverse each k-block |
 
-## Trees — [[01-trees|trees]] · [[04-traversal/index|traversal]]
+## Trees — [[01-trees|Trees]] · [[04-traversal/index|Traversal]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -156,7 +139,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 124 | [[059-binary-tree-maximum-path-sum\|Binary Tree Maximum Path Sum]] | DFS best-arm + global max |
 | 297 | [[060-serialize-and-deserialize-binary-tree\|Serialize and Deserialize Binary Tree]] | pre-order with null markers |
 
-## Tries — [[08-tries|tries]]
+## Tries — [[08-tries|Tries / Prefix Trees]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -164,7 +147,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 211 | [[062-design-add-and-search-words-data-structure\|Design Add and Search Words]] | wildcard `.` → branch DFS |
 | 212 | [[063-word-search-ii\|Word Search II]] | one trie + grid backtracking |
 
-## Heap / Priority Queue — [[07-heaps|heaps]] · [[07-top-k-elements|top-k]]
+## Heap / Priority Queue — [[07-heaps|Heaps & Priority Queues]] · [[07-top-k-elements|Top 'K' Elements]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -176,7 +159,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 355 | [[069-design-twitter\|Design Twitter]] | k-way merge via heap |
 | 295 | [[070-find-median-from-data-stream\|Find Median from Data Stream]] | two heaps |
 
-## Backtracking — [[14-backtracking|backtracking]]
+## Backtracking — [[14-backtracking|Backtracking]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -190,7 +173,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 17 | [[078-letter-combinations-of-a-phone-number\|Letter Combinations of a Phone Number]] | product over digit→letters |
 | 51 | [[079-n-queens\|N-Queens]] | place per row; column/diagonal sets |
 
-## Graphs — [[09-graphs/index|graphs]] · [[13-matrix-traversal|matrix-traversal]]
+## Graphs — [[09-graphs/index|Graphs]] · [[13-matrix-traversal|Matrix Traversal]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -208,7 +191,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 261 | [[091-graph-valid-tree\|Graph Valid Tree]] | union-find; n−1 edges, no cycle |
 | 127 | [[092-word-ladder\|Word Ladder]] | BFS over one-letter-change neighbors |
 
-## Advanced Graphs — [[02-dijkstra|dijkstra]] · [[06-minimum-spanning-tree|MST]] · [[01-topological-sort|topo-sort]]
+## Advanced Graphs — [[02-dijkstra|Dijkstra's Algorithm]] · [[06-minimum-spanning-tree|Minimum Spanning Tree]] · [[01-topological-sort|Topological Sort]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -219,7 +202,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 269 | [[097-alien-dictionary\|Alien Dictionary]] | precedence edges → topological sort |
 | 787 | [[098-cheapest-flights-within-k-stops\|Cheapest Flights Within K Stops]] | Bellman-Ford bounded to k+1 |
 
-## 1-D Dynamic Programming — [[15-dynamic-programming|dynamic-programming]]
+## 1-D Dynamic Programming — [[15-dynamic-programming|Dynamic Programming]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -236,7 +219,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 300 | [[109-longest-increasing-subsequence\|Longest Increasing Subsequence]] | dp[i]=1+max(dp[j]<); O(n log n) |
 | 416 | [[110-partition-equal-subset-sum\|Partition Equal Subset Sum]] | subset-sum to total/2 |
 
-## 2-D Dynamic Programming — [[15-dynamic-programming|dynamic-programming]]
+## 2-D Dynamic Programming — [[15-dynamic-programming|Dynamic Programming]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -252,7 +235,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 312 | [[120-burst-balloons\|Burst Balloons]] | interval DP on last balloon |
 | 10 | [[121-regular-expression-matching\|Regular Expression Matching]] | 2-D with `*`/`.` transitions |
 
-## Greedy — [[01-when-greedy-works|greedy]]
+## Greedy — [[01-when-greedy-works|Greedy Algorithms]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -265,7 +248,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 763 | [[128-partition-labels\|Partition Labels]] | extend to last index of each char |
 | 678 | [[129-valid-parenthesis-string\|Valid Parenthesis String]] | track min/max open count |
 
-## Intervals — [[08-overlapping-intervals|overlapping-intervals]]
+## Intervals — [[08-overlapping-intervals|Overlapping Intervals]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -276,7 +259,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 253 | [[134-meeting-rooms-ii\|Meeting Rooms II]] | min-heap of end times |
 | 1851 | [[135-minimum-interval-to-include-each-query\|Minimum Interval to Include Each Query]] | sort + heap by size |
 
-## Math & Geometry — [[12-math-and-geometry|math-and-geometry]]
+## Math & Geometry — [[12-math-and-geometry|Math & Geometry]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -289,7 +272,7 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 43 | [[142-multiply-strings\|Multiply Strings]] | digit-by-digit multiply |
 | 2013 | [[143-detect-squares\|Detect Squares]] | point-count hash map |
 
-## Bit Manipulation — [[11-bit-manipulation|bit-manipulation]]
+## Bit Manipulation — [[11-bit-manipulation|Bit Manipulation]]
 
 | # | Problem | Key idea |
 |---|---|---|
@@ -302,5 +285,10 @@ Trade space for O(1) lookup; recognize when a hash map/set collapses an O(n²) s
 | 7 | [[150-reverse-integer\|Reverse Integer]] | reverse digits with overflow guard |
 
 ## Related
-- [[dsa/neetcode-150/index|DSA index]] — the concept notes underneath
-- [[dsa/04-patterns/index|patterns overview]] — the pattern layer these drill
+- [[dsa/index|Data Structures & Algorithms]] — the lessons underneath
+- [[dsa/04-patterns/index|LeetCode Patterns]] — the pattern layer these drill
+
+## About this section
+
+- **Level:** intermediate to advanced; each problem assumes the lesson and pattern it links to.
+- **Sources:** the [NeetCode 150](https://neetcode.io/practice) list. Problem numbers in the tables are the LeetCode numbers; file numbers `001`–`150` follow NeetCode's order.

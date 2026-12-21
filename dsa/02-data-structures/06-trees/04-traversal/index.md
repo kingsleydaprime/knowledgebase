@@ -1,13 +1,21 @@
 # Traversal
 
-**Visiting every node in a tree, and the fact that the order is a choice.**
+**Tree traversal is visiting every node in a tree once, in an order you choose.**
 
 A tree holds its data in a shape, not in a sequence. So the moment you want to *do* something to every node — print them, sum them, free them, write them to a file — you have to pick an order to meet them in. **There are four standard answers, they all cost $O(n)$, and they are not interchangeable.** Choosing the wrong one gives you code that nearly works, which is the most expensive kind.
 
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- write pre-order, in-order and post-order traversals both recursively and with an explicit stack;
+- write level-order traversal with a queue;
+- pick the right order from which way the information flows: down from the root, up from the leaves, sorted, or by distance.
+
 ## The lessons
 
-1. [[01-depth-first-traversals|01 — Depth-First Traversals]] — **[Intermediate]** — pre-order, in-order and post-order: the three orders that go deep before going wide. Each one recursively **and** iteratively with an explicit stack, including the two standard tricks for iterative post-order
-2. [[02-level-order-traversal|02 — Level-Order Traversal]] — **[Intermediate]** — the one that is not depth-first: a queue instead of a stack, and the level-by-level sweep that falls out of it
+1. [[01-depth-first-traversals|01 — Depth-First Traversals]] — pre-order, in-order and post-order: the three orders that go deep before going wide. Each one recursively **and** iteratively with an explicit stack, including the two standard tricks for iterative post-order
+2. [[02-level-order-traversal|02 — Level-Order Traversal]] — the one that is not depth-first: a queue instead of a stack, and the level-by-level sweep that falls out of it
 
 ## The thread through both
 
@@ -37,4 +45,10 @@ One bank per lesson: micro-questions with the answers hidden behind toggles, for
 - [[../03-binary-search-trees|03 — Binary Search Trees]] — where in-order earns its place
 - [[../../05-stacks-and-queues|05 — Stacks and Queues]] — the stack and the queue these are built on
 - [[01-depth-first-search|Depth-First Search]] · [[02-breadth-first-search|Breadth-First Search]] — the same two ideas on a general graph, where cycles mean you also need a visited set
-- [[../index|the trees folder]]
+- [[../index|Trees]] — the parent section
+
+## About this section
+
+- **Level:** intermediate.
+- **Sources:** written against a Codility course, then checked against the NeetCode 150 list.
+- **Checked:** lesson 01's lab runs the iterative in-order on a 3,000-node chain, the case that overflows the recursive version.

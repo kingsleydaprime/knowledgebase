@@ -1,10 +1,12 @@
 # Complexity Analysis
 
-**The measuring system.** Every other note in this course is written in the vocabulary this folder establishes, which is why it is numbered `01` and why it should be read second, immediately after [[01-loops-and-what-they-cost|loops and what they cost]].
+**Complexity analysis is measuring how an algorithm's time and memory grow as its input grows.**
+
+Every other lesson in this subject is written in this vocabulary, so read it second, straight after [[01-loops-and-what-they-cost|Loops and What They Cost]].
 
 > **The one idea:** you are never measuring *how long* an algorithm takes — that depends on the machine, the language, the compiler and what else is running. You are measuring **how the time changes when the input grows**. That number is a property of the algorithm itself, it survives being moved to different hardware, and it is the only one worth arguing about.
 
-## Why this is a folder and not one note
+## Two questions under one word
 
 Two genuinely different questions hide under the word "complexity", and conflating them is where most confusion comes from:
 
@@ -13,12 +15,21 @@ Two genuinely different questions hide under the word "complexity", and conflati
 
 The second is the one that gets skipped, and it is the one interviews reach for when they want to go past "what is $O(n)$?". A dynamic array append is $O(n)$ in the worst case and $O(1)$ amortised, and being able to say *why*, with a method rather than a hand-wave, is a different skill from reading a nested loop.
 
-**The third question — "how do I get a growth rate when the algorithm calls itself?" — is recurrences, and it lives next door in [[02-recursion/index|02-recursion]]**, because you cannot read a recursion tree before you understand recursion. Read this folder, then that one.
+**The third question — "how do I get a growth rate when the algorithm calls itself?" — is recurrences, and it lives next door in [[02-recursion/index|Recursion]]**, because you cannot read a recursion tree before you understand recursion. Read this section, then that one.
+
+## What you'll be able to do
+
+By the end of this section you will be able to:
+
+- use $O$, $\Omega$ and $\Theta$ correctly, and keep best, average and worst case separate from the notation;
+- work out the time and space of a piece of code, including the call stack;
+- read a problem's input limits and guess the complexity it expects;
+- cost a sequence of operations with the aggregate, accounting and potential methods.
 
 ## The lessons
 
-1. [[01-growth-and-asymptotic-notation|01 — Growth and Asymptotic Notation]] — **[Beginner → Intermediate]** — what an algorithm is; growth rate instead of wall-clock time; $O$, $\Omega$ and $\Theta$ and why they are not interchangeable; best, average and worst case as a *separate axis* from the notation; space complexity including the call stack; reading a constraint to guess the intended complexity.
-2. [[02-amortized-analysis|02 — Amortised Analysis]] — **[Intermediate → Advanced]** — the aggregate, accounting and potential methods, each applied to the same structure; **why amortised is not average-case**, and why a hash map gets one and a dynamic array gets the other; the catalogue — array append, multipop, two-stack queue, binary counter, union-find; and **the drill of turning a table of operation costs into an amortised cost**.
+1. [[01-growth-and-asymptotic-notation|01 — Growth and Asymptotic Notation]] — what an algorithm is; growth rate instead of wall-clock time; $O$, $\Omega$ and $\Theta$ and why they are not interchangeable; best, average and worst case as a *separate axis* from the notation; space complexity including the call stack; reading a constraint to guess the intended complexity.
+2. [[02-amortized-analysis|02 — Amortised Analysis]] — the aggregate, accounting and potential methods, each applied to the same structure; **why amortised is not average-case**, and why a hash map gets one and a dynamic array gets the other; the catalogue — array append, multipop, two-stack queue, binary counter, union-find; and **the drill of turning a table of operation costs into an amortised cost**.
 
 ## Question banks
 
@@ -32,8 +43,14 @@ One bank per lesson: micro-questions with the answers hidden behind toggles, for
 ## Related
 
 - [[01-loops-and-what-they-cost|Loops and What They Cost]] — the on-ramp: counting iterations before naming the growth
-- [[03-algorithms/index|03-algorithms]] — the parent folder
+- [[03-algorithms/index|Algorithms]] — the parent section
 - [[02-dynamic-arrays|Dynamic Arrays]] — where amortised analysis first earns its keep
 - [[10-union-find|Union-Find]] — the $O(\alpha(n))$ result that only amortised analysis can prove
-- [[02-recursion/index|Recursion]] — recurrences and the Master Theorem, the third question
+- [[02-recursion/index|02 — Recursion]] — recurrences and the Master Theorem, the third question
 - [[05-induction-and-recursion|Discrete maths: induction and recursion]] — the proof machinery behind the Master Theorem
+
+## About this section
+
+- **Level:** beginner to advanced. Growth and Asymptotic Notation starts at beginner; Amortised Analysis ends at advanced.
+- **Sources:** written against a Codility course, then checked against the NeetCode 150 list; the proof side is in Discrete maths.
+- **Checked:** the labs measure the ratio per doubling (2.00× for $O(n)$, 4.01× for $O(n^2)$), show that growing an array by one instead of doubling makes append $O(n)$, and show a charge of 2 per append going into debt at $-510$ while a charge of 3 never does.
