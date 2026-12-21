@@ -17,10 +17,25 @@ After this lesson you will be able to:
 2. turn objective values into fitness for maximising and for minimising, and select parents with a roulette wheel;
 3. apply one-point crossover, mutation and elitism by hand, and keep track of the best so far.
 
-## The parameters you fix first
-<!-- bite: b5b443ca-505f-40cc-923d-8ef54dbfdfb9 -->
+## What running a genetic algorithm by hand is
+<!-- bite: aba42585-44af-45b2-b186-b7177210ec86 -->
 
 Can you run a genetic algorithm with only a pencil? Yes, and exams ask you to.
+
+By hand you run one generation, maybe two, and write every number down in a table. That table is the answer the exam wants.
+
+The work is always the same five steps, in this order:
+
+1. **Decode:** turn each chromosome's bits into the real values of the variables.
+2. **Score:** put those values into the objective, then turn the objective into fitness.
+3. **Select:** spin the roulette wheel to pick the parents.
+4. **Cross over:** swap the tails of two parents to make two children.
+5. **Mutate:** flip the odd bit in a child, and keep the best so far.
+
+Before step 1, though, a few things are fixed for the whole run.
+
+## The parameters you fix first
+<!-- bite: b5b443ca-505f-40cc-923d-8ef54dbfdfb9 -->
 
 Before generation 0, a genetic algorithm (GA) fixes:
 
