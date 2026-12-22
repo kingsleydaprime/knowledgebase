@@ -9,7 +9,7 @@ id: 7060fa2d-8dda-428b-99b5-e709290379a7
 ## Before you start
 <!-- bite: a7ce1d9f-1500-48f9-bb81-1d92381d907e -->
 
-You should have lessons 01–12 of [[languages/08-swift/index|Swift]] complete: the profile snippet of [[languages/08-swift/01-why-swift-and-the-toolchain|01]], Point and Node from [[languages/08-swift/02-values-references-and-optionals|02]], Person and Apartment from [[languages/08-swift/03-memory-and-arc|03]], Greeter from [[languages/08-swift/04-protocols-and-generics|04]], `LoadState` from [[languages/08-swift/05-enums-and-pattern-matching|05]], and the actor, Codable, testing and interop shapes of 09–12. Every programme in those lessons was written-not-run, and this capstone keeps the same honesty exactly.
+You should have lessons 01–12 of [[languages/08-swift/index|Swift]] complete: the profile snippet of [[languages/08-swift/01-installing-and-setting-up-swift|01]], Point and Node from [[languages/08-swift/02-values-references-and-optionals|02]], Person and Apartment from [[languages/08-swift/03-memory-and-arc|03]], Greeter from [[languages/08-swift/04-protocols-and-generics|04]], `LoadState` from [[languages/08-swift/05-enums-and-pattern-matching|05]], and the actor, Codable, testing and interop shapes of 09–12. Every programme in those lessons was written-not-run, and this capstone keeps the same honesty exactly.
 
 After this lesson you will be able to:
 

@@ -9,7 +9,7 @@ id: 93a54ebd-8dcf-4026-8607-23483817d97a
 ## Before you start
 <!-- bite: da93cd8a-2003-4425-847d-544774f97274 -->
 
-You should already be able to read the profile snippet from [[languages/08-swift/01-why-swift-and-the-toolchain|01 — Why Swift, and the Toolchain]], and say what `let`, a struct and a printed line do there. Comparing with Java, Kotlin or Python helps, because the habit this lesson replaces — every collection silently shared, every reference silently possibly missing — is the one to unlearn.
+You should already be able to read the profile snippet from [[languages/08-swift/01-installing-and-setting-up-swift|01 — Installing and Setting Up Swift]], and say what `let`, a struct and a printed line do there. Comparing with Java, Kotlin or Python helps, because the habit this lesson replaces — every collection silently shared, every reference silently possibly missing — is the one to unlearn.
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ Think of a paper recipe card and a shared whiteboard. Hand someone a photocopy o
 ## Where we stopped
 <!-- bite: 395935e5-8ef1-482c-a2eb-2f6f6a592d24 -->
 
-The profile snippet from lesson 01 is the thread so far, reached by name; no cumulative project folder was invented for it. This lesson adds standalone snippets of its own — the Point and Node snippets, the list snippet, and the name and user snippets for optionals — each either a whole programme or labelled a fragment where it leans on types defined elsewhere. Outputs are what each snippet should print or return, modelled in `scripts/diagrams/swift_course.py`; nothing here was run on the authoring machine.
+`swift-course/` holds lesson 01's `profile.swift` and the `menu` package. This lesson's snippets are new files saved beside them and run with `swift <file>.swift`. This lesson adds standalone snippets of its own — the Point and Node snippets, the list snippet, and the name and user snippets for optionals — each either a whole programme or labelled a fragment where it leans on types defined elsewhere. Outputs are what each snippet should print or return, modelled in `scripts/diagrams/swift_course.py`; nothing here was run on the authoring machine.
 
 ## Terms used in this lesson
 <!-- bite: faceaa12-3ff6-4113-8451-afc3b4ec3acb -->

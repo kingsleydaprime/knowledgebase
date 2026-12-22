@@ -24,7 +24,7 @@
 **01–03 are the model** and are worth reading in order. 04–09 are the language's features. 10–12 are the runtime and the tooling. 13–15 are the capstone: one programme, `logwatch-swift`, built from the examples the earlier lessons used.
 
 - [[languages/08-swift/00-introduction|00 — Introduction to Swift]] — what the language is for and the route through the subject, before lesson 01.
-1. [[languages/08-swift/01-why-swift-and-the-toolchain|01 — Why Swift, and the Toolchain]] — what it's for, SPM, and an honest word about Xcode
+1. [[languages/08-swift/01-installing-and-setting-up-swift|01 — Installing and Setting Up Swift]] — install Swift on any system, record your version, VS Code with the Swift extension, run a first file and a first package with SPM, and an honest word about Xcode
 2. [[languages/08-swift/02-values-references-and-optionals|02 — Values, References and Optionals]] — **the two defining ideas.** Structs copy, classes share; there is no null, and absence is a type
 3. [[languages/08-swift/03-memory-and-arc|03 — Memory and ARC]] — deterministic deallocation without a GC, and **the one bug it doesn't prevent**: retain cycles, and `[weak self]`
 4. [[languages/08-swift/04-protocols-and-generics|04 — Protocols and Generics]] — protocol extensions instead of base classes, and **`some` vs `any`, which is where the performance lives**

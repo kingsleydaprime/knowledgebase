@@ -9,7 +9,7 @@ id: 53de66b4-99f3-4449-a492-7ad7c17f0a18
 ## Before you start
 <!-- bite: 5236c696-0dbd-4863-a2b6-8344f2f271a3 -->
 
-You should already be able to read the greet and User snippets from [[languages/09-kotlin/01-why-kotlin-and-the-toolchain|01 — Why Kotlin, and the Toolchain]], and say what `val`, a string template and `copy` do there. Comparing with Java helps, because the Java habit this lesson replaces — any reference may silently be missing — is the one to unlearn.
+You should already be able to read the greet and User snippets from [[languages/09-kotlin/01-installing-and-setting-up-kotlin|01 — Installing and Setting Up Kotlin]], and say what `val`, a string template and `copy` do there. Comparing with Java helps, because the Java habit this lesson replaces — any reference may silently be missing — is the one to unlearn.
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ Think of filling in a paper form at a clinic. Some boxes are marked must-fill-in
 ## Where we stopped
 <!-- bite: 1ccfae24-7de8-4371-9993-7dd3ad38d37a -->
 
-The greet snippet and the User snippet from lesson 01 are the thread so far, reached by name; no cumulative project folder was invented for them. This lesson adds standalone snippets of its own — the maybe snippet, the user and address chain, the repository `find` fragments, and the Java-boundary fragment — each either a whole programme with a `main`, or labelled a fragment where it leans on types defined elsewhere. Outputs are what each snippet should print or return, modelled in `scripts/diagrams/kotlin_course.py`; nothing here was run on the authoring machine.
+`kotlin-course/` holds lesson 01's `hello.kt` and `user.kt`. This lesson's snippets are new files saved beside them and run the same way. This lesson adds standalone snippets of its own — the maybe snippet, the user and address chain, the repository `find` fragments, and the Java-boundary fragment — each either a whole programme with a `main`, or labelled a fragment where it leans on types defined elsewhere. Outputs are what each snippet should print or return, modelled in `scripts/diagrams/kotlin_course.py`; nothing here was run on the authoring machine.
 
 ## Terms used in this lesson
 <!-- bite: 791aaedd-cf7f-4f44-a8fd-6f3579dd69ab -->

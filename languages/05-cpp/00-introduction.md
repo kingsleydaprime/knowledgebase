@@ -16,14 +16,14 @@ By the end of this lesson you can:
 - say in your own words what C++ is for;
 - name the route through this subject, and say what the central idea is;
 - say what kinds of programs you will be writing along that route;
-- say what to have ready before lesson 01 explains what C++ added.
+- say what to have ready before lesson 01 sets up the tools.
 
 ## What C++ is
 <!-- bite: b8d3fd3e-b5a7-4477-aacc-4ebee8e86129 -->
 
 Games, web browsers and trading systems are written in it.
 
-C++ began with a clear premise, stated in lesson 01 as a principle it has never compromised: what you do not use, you do not pay for, and what you do use, you could not hand-code any better. There is no garbage collector and no runtime doing work for you. Instead, abstraction is built into types, so a container or a string manages its own memory, and a resource is acquired when an object is created and released when that object ends. Putting the clean-up in the type, rather than at every place the resource is used, is the central idea of this subject, and everything else is in service of it or in reaction to it.
+C++ began with a clear premise, stated in lesson 01a as a principle it has never compromised: what you do not use, you do not pay for, and what you do use, you could not hand-code any better. There is no garbage collector and no runtime doing work for you. Instead, abstraction is built into types, so a container or a string manages its own memory, and a resource is acquired when an object is created and released when that object ends. Putting the clean-up in the type, rather than at every place the resource is used, is the central idea of this subject, and everything else is in service of it or in reaction to it.
 
 Just as important is what C++ kept. It is almost a superset of C, so raw pointers, manual memory handling and the hazards they bring are all still there. C++ is safer than C when used well, and it is not safe: nothing checks you. It is also, in effect, several languages accumulated over decades, which is why learning C++ is mostly learning which subset to write. It suits game engines, browsers, trading systems, databases and any large existing codebase where speed and abstraction are both needed. It is a poor fit where building speed and easy onboarding matter more.
 
@@ -39,7 +39,7 @@ The analogy stops at safety. Tools on a wall do not quietly become dangerous whe
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **C plus tools, at the same speed.** C++ adds classes, templates and a standard library, and you pay nothing for the parts you don't use (lesson 01).
+1. **C plus tools, at the same speed.** C++ adds classes, templates and a standard library, and you pay nothing for the parts you don't use (lesson 01a).
 2. **Objects clean up after themselves.** An object releases its memory, files or locks when it goes out of scope; this is called RAII (lesson 03).
 3. **Moving hands over, copying duplicates.** A move passes an object's insides to another without copying them, which keeps big objects cheap (lesson 04).
 4. **Smart pointers say who owns memory.** One owner or shared owners, written in the type, so memory is freed at the right time (lesson 05).
@@ -50,7 +50,8 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 
 The route starts from C, builds the central idea of resource management in types, and then works through the rest of the language in widening circles:
 
-- **Getting oriented:** [[languages/05-cpp/01-why-cpp-and-what-it-added|Why C++, and What It Added]]; [[languages/05-cpp/02-references-and-const|References and const]].
+- **Set up:** [[languages/05-cpp/01-installing-and-setting-up-cpp|Installing and Setting Up C++]].
+- **Getting oriented:** [[languages/05-cpp/01a-what-cpp-added|What C++ Added]]; [[languages/05-cpp/02-references-and-const|References and const]].
 - **The core:** [[languages/05-cpp/03-classes-and-raii|Classes and RAII]]; [[languages/05-cpp/04-copy-move-and-the-rule-of-five|Copy, Move and the Rule of Five]]; [[languages/05-cpp/05-smart-pointers-and-ownership|Smart Pointers and Ownership]].
 - **Polymorphism:** [[languages/05-cpp/06-inheritance-and-virtual-dispatch|Inheritance and Virtual Dispatch]]; [[languages/05-cpp/07-operator-overloading|Operator Overloading]]; [[languages/05-cpp/08-templates-and-concepts|Templates and Concepts]].
 - **The standard library:** [[languages/05-cpp/09-the-stl-containers|The STL Containers]]; [[languages/05-cpp/10-iterators-and-algorithms|Iterators and Algorithms]].
@@ -59,7 +60,7 @@ The route starts from C, builds the central idea of resource management in types
 
 By the end, the programs in view are large, fast systems built from types that clean up after themselves, using the modern subset of the language rather than everything it permits.
 
-Read in order. Nothing here installs anything or asks you to write code.
+**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. If you set up the C subject, you already have the compiler. Lesson 01 installs it and VS Code otherwise; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: 1103f38b-7e07-40e5-8e0f-68e7202d1e74 -->
@@ -101,13 +102,13 @@ Try each one before you open the answer.
 
 **Done when** you can say, in your own words and without looking: what C++ is for, why the C course comes first, the central idea of clean-up in the type, and the route through this subject in its main groups.
 
-**Next:** [[languages/05-cpp/01-why-cpp-and-what-it-added|Why C++, and What It Added]]. It explains the no-overhead premise, lists what C++ added to C and what it kept, and names the building model it inherits from C.
+**Next:** [[languages/05-cpp/01-installing-and-setting-up-cpp|Installing and Setting Up C++]]. It installs a C++ compiler and your editor, and builds the first `menu/` program with `g++` and every useful warning on.
 
 ## Related
 <!-- bite: 2618b822-b3c3-4fa9-b2c5-da140aa2bda1 -->
 
 - [[languages/index|Languages]] — every language course, and which language suits which work.
-- [[languages/05-cpp/01-why-cpp-and-what-it-added|Why C++, and What It Added]] — the next lesson: the premise, and what was added to C.
+- [[languages/05-cpp/01-installing-and-setting-up-cpp|Installing and Setting Up C++]] — the next lesson: install a compiler, set up the editor, build `menu/`.
 
 ## About this lesson
 <!-- bite: 7179254f-51c2-4caa-b7fb-2e05d6e2c8d0 -->

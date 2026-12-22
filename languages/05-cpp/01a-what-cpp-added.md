@@ -2,11 +2,16 @@
 id: 053abe04-7b6e-430c-8e0e-e79578ed9de5
 ---
 
-# Why C++, and What It Added
+# What C++ Added
 
 **C++ is C with abstraction added: classes, templates and a large standard library, built so you pay nothing for the features you don't use.**
 
-## What C++ is
+## Before you start
+<!-- bite: 2b7f975a-49b5-4a69-beb9-997c55afcd86 -->
+
+You need `g++` working and `menu/main.cpp` printing its greeting from [[languages/05-cpp/01-installing-and-setting-up-cpp|01 — Installing and Setting Up C++]], and C's [[languages/04-c/01a-the-compilation-model|compilation model]].
+
+## What C++ added
 <!-- bite: a46405d9-3cc5-4a69-91d4-b201b65b15a5 -->
 
 Why would anyone pick C++ today? For abstraction without giving up control: you can build a `string`, a `vector` or a `Matrix` that behaves like a built-in type and runs as fast as hand-written C.
@@ -126,27 +131,6 @@ clang++ -std=c++23 ...
 
 Use `g++`/`clang++`, not `gcc`, or you won't link the C++ standard library.
 
-## Hello, world
-<!-- bite: 6ea715f4-ec1a-437f-b6c8-4a25166f5144 -->
-
-```cpp
-#include <iostream>
-#include <string>
-
-int main() {
-    std::string name = "world";
-    std::cout << "Hello, " << name << "!\n";
-    return 0;                    // optional in main
-}
-```
-
-- **`std::`** — everything in the standard library is in namespace `std`
-- **`<<`** — an overloaded operator, not a shift. `std::cout` is an object
-- **`std::string`** manages its own memory; it frees itself
-- **`"\n"` over `std::endl`** — `endl` also flushes, which is usually an unwanted cost
-
-**Never write `using namespace std;`** at file scope in a header, and preferably not at all. It pulls ~2,000 names into your scope and produces baffling ambiguity errors (`std::count` vs your `count`).
-
 ## Where C++ fits
 <!-- bite: 1a927f1e-7b27-438b-8b20-6b5a3da6d74a -->
 
@@ -167,24 +151,16 @@ The comparison that matters now that all four are here:
 
 C++ and Rust occupy nearly the same performance niche. The difference is that C++ gives you RAII and asks you to be careful, while Rust gives you RAII and checks.
 
-## The standards
-<!-- bite: c7eb2807-fd43-443a-a474-447270d0857a -->
+## Before moving on
+<!-- bite: 4c9b7391-702c-4a5f-a8b2-30778fd0d33b -->
 
-| | Notable |
-|---|---|
-| **C++98/03** | the original standard; templates, STL |
-| **C++11** | the language changed. `auto`, lambdas, move semantics, smart pointers, range-for, `nullptr`, threads |
-| **C++14** | generic lambdas, `make_unique` |
-| **C++17** | structured bindings, `std::optional`, `std::variant`, `if constexpr`, filesystem |
-| **C++20** | concepts, ranges, modules, coroutines, `<=>` |
-| **C++23** | `std::expected`, `std::print`, deducing `this` |
+You know what C++ added to C, what it kept, and the subset of modern C++ these lessons write. The first piece of that subset is how C++ passes values around without copying them.
 
-**C++11 is the dividing line.** Code before it and after it look like different languages, and "modern C++" means C++11 or later. Target **C++17 as a safe floor** and **C++20** where the toolchain allows.
-
----
+**Next:** [[languages/05-cpp/02-references-and-const|02 — References and const]]. References, `const` by default, `auto` and `nullptr`.
 
 ## Related
 <!-- bite: 2fc34804-3e34-457d-affa-4db3d1f99c23 -->
+- [[languages/05-cpp/01-installing-and-setting-up-cpp|Installing and Setting Up C++]] — the compiler and the build command
 - [[languages/05-cpp/03-classes-and-raii|Classes and RAII]] — the central idea
 - [[languages/04-c/01a-the-compilation-model|C: The Compilation Model]] — the model C++ inherited
 - [[languages/05-cpp/14-modern-cpp-and-modules|Modern C++ and Modules]] — what changed and what to write

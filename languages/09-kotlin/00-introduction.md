@@ -52,7 +52,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 
 This subject has eight lessons. Lessons two and five carry the most weight. Lesson two is the missing-value safety Kotlin is known for. Lesson five, on background work, is the most important lesson here and the one that takes longest to learn properly.
 
-1. Why Kotlin exists, what transfers from Java, and the toolchain questions.
+1. Installing a JDK and Kotlin, compiling and running a first file, and what transfers from Java.
 2. Missing values in the type system, and the hole where Java code crosses the boundary.
 3. Types and data holders, including sealed hierarchies that force every case to be handled.
 4. Functions and the everyday idioms that make Kotlin code read smoothly.
@@ -62,6 +62,8 @@ This subject has eight lessons. Lessons two and five carry the most weight. Less
 8. Sharing code across platforms, and where Kotlin's costs actually are.
 
 By the end you should be able to look at Kotlin app code and ask the Kotlin questions first: could this be missing, is this value meant to change, and who is responsible for stopping background work when it is no longer needed?
+
+**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. Lesson 01 installs a JDK, Kotlin and IntelliJ IDEA; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: ff3e4722-a3ea-4f03-a9ef-3c9aa5f14de7 -->
@@ -104,13 +106,13 @@ Try each one before you open the answer.
 
 Done when you can summarise, in your own words, what Kotlin is for, what it keeps from Java, and the order this subject follows from missing values through data holders and functions to coroutines, testing and shared code.
 
-**Next:** [[languages/09-kotlin/01-why-kotlin-and-the-toolchain|01 — Why Kotlin, and the Toolchain]] — because you need to know what transfers from Java and what tools you will be living with before the feature lessons start changing how you write.
+**Next:** [[languages/09-kotlin/01-installing-and-setting-up-kotlin|01 — Installing and Setting Up Kotlin]] — it installs a JDK, Kotlin and IntelliJ IDEA, runs your first two programs, and shows what transfers from Java.
 
 ## Related
 <!-- bite: 0a04ca98-404a-498c-a2e8-b077c15ede9c -->
 
 - [[languages/index|Languages]] — the course map for every language subject.
-- [[languages/09-kotlin/01-why-kotlin-and-the-toolchain|01 — Why Kotlin, and the Toolchain]] — the first lesson after this introduction.
+- [[languages/09-kotlin/01-installing-and-setting-up-kotlin|01 — Installing and Setting Up Kotlin]] — the next lesson: install Kotlin, set up the editor, run a first file.
 
 ## About this lesson
 <!-- bite: f6716cb2-ae21-4807-adc4-2c70815df2f1 -->

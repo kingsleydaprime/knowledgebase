@@ -30,7 +30,8 @@ If you take one idea from C++ into other languages, take that one. [[languages/0
 **Getting oriented**
 
 0. [[languages/05-cpp/00-introduction|00 — Introduction to C++]] — what C++ is, what it is for, and the route through this subject
-1. [[languages/05-cpp/01-why-cpp-and-what-it-added|01 — Why C++, and What It Added]] — the zero-overhead principle, what it added to C, what it kept, and the "several languages in one" problem
+1. [[languages/05-cpp/01-installing-and-setting-up-cpp|01 — Installing and Setting Up C++]] — install a C++ compiler on any system, record your version, set up VS Code, build the `menu/` greeting with `g++`, and see why `gcc` can't link it
+    - [[languages/05-cpp/01a-what-cpp-added|01a — What C++ Added]] — the zero-overhead principle, what it added to C, what it kept, and the "several languages in one" problem
 2. [[languages/05-cpp/02-references-and-const|02 — References and `const`]] — references vs pointers, `const` correctness, `auto`, and the argument-passing rules
 
 **The core**
