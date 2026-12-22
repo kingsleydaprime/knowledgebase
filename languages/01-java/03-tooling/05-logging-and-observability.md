@@ -9,7 +9,7 @@ id: c9b6b4f5-a611-44dd-b944-840e642a4250
 ## Before you start
 <!-- bite: 335b58d8-7cd9-4d12-a91c-1338e25dd549 -->
 
-You need [[languages/01-java/03-tooling/03-lombok-and-builders|03 — Lombok & Builders]] for the `@Slf4j` field that was generated and verified there, [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for exceptions and stack traces, and these jar facts stated once: `java.util.logging` needs nothing, and `slf4j-api-2.0.17` plus Logback `1.5.32` jars were found in the local Gradle cache, so both logging stacks below run for real; Log4j2 and Micrometer have no core jars here and stay labelled fragments.
+You need [[languages/01-java/03-tooling/03-lombok-and-builders|03 — Lombok & Builders]] for the `@Slf4j` field that was generated and verified there, [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for exceptions and stack traces, and these jar facts stated once: `java.util.logging` needs nothing, and `slf4j-api-2.0.17` plus Logback `1.5.32` jars were found in the local Gradle cache, so both logging stacks below run for real; Log4j2 and Micrometer have no core jars here and stay labelled fragments.
 
 After this lesson you will be able to:
 

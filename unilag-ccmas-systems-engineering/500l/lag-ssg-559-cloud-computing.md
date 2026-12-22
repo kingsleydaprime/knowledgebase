@@ -24,6 +24,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[devops/08-cloud/01-cloud-fundamentals#Billing — the part that bites|Billing — the part that bites]]
    - [[devops/08-cloud/01-cloud-fundamentals#Regions and availability zones|Regions and availability zones]]
 2. **[[devops/00-the-physical-layer/02-virtualisation-and-hypervisors|Virtualisation]]**
+   - [[devops/00-the-physical-layer/02-virtualisation-and-hypervisors#What virtualisation is|What virtualisation is]]
    - [[devops/00-the-physical-layer/02-virtualisation-and-hypervisors#The idea|The idea]]
    - [[devops/00-the-physical-layer/02-virtualisation-and-hypervisors#Type 1 and Type 2|Type 1 and Type 2]]
    - [[devops/00-the-physical-layer/02-virtualisation-and-hypervisors#What the hardware does for you|What the hardware does for you]]
@@ -35,6 +36,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[devops/03-docker/index#What you'll be able to do|What you'll be able to do]]
    - [[devops/03-docker/index#Reading order|Reading order]]
 4. **[[devops/08-cloud/03-object-storage-and-direct-uploads|Cloud infrastructure: storage, networking and compute]]**
+   - [[devops/08-cloud/03-object-storage-and-direct-uploads#What direct uploads are|What direct uploads are]]
    - [[devops/08-cloud/03-object-storage-and-direct-uploads#1. The S3 API Is a Standard, Not a Product|1. The S3 API Is a Standard, Not a Product]]
    - [[devops/08-cloud/03-object-storage-and-direct-uploads#2. Never Proxy Uploads Through Your API|2. Never Proxy Uploads Through Your API]]
    - [[devops/08-cloud/03-object-storage-and-direct-uploads#3. CORS — The Failure Everyone Hits Once|3. CORS — The Failure Everyone Hits Once]]
@@ -45,6 +47,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[devops/06-secret-management/index#What you'll be able to do|What you'll be able to do]]
    - [[devops/06-secret-management/index#Reading order|Reading order]]
 6. **[[devops/11-delivery-and-advanced/04-cloud-design-patterns|Developing, deploying and scaling cloud applications]]**
+   - [[devops/11-delivery-and-advanced/04-cloud-design-patterns#What cloud design patterns are|What cloud design patterns are]]
    - [[devops/11-delivery-and-advanced/04-cloud-design-patterns#The premise: the cloud fails, by design|The premise: the cloud fails, by design]]
    - [[devops/11-delivery-and-advanced/04-cloud-design-patterns#Availability & resilience patterns|Availability & resilience patterns]]
    - [[devops/11-delivery-and-advanced/04-cloud-design-patterns#Scalability & data patterns|Scalability & data patterns]]
@@ -57,6 +60,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[devops/05-ci-cd/index#Reading order|Reading order]]
    - [[devops/05-ci-cd/index#Where neighbouring topics live|Where neighbouring topics live]]
 10. **[[devops/09-infrastructure-as-code/01-provisioning-and-terraform|Infrastructure as code]]**
+   - [[devops/09-infrastructure-as-code/01-provisioning-and-terraform#What infrastructure as code is|What infrastructure as code is]]
    - [[devops/09-infrastructure-as-code/01-provisioning-and-terraform#Infrastructure as Code — the idea|Infrastructure as Code — the idea]]
    - [[devops/09-infrastructure-as-code/01-provisioning-and-terraform#Two disciplines: provisioning vs configuration|Two disciplines: provisioning vs configuration]]
    - [[devops/09-infrastructure-as-code/01-provisioning-and-terraform#Terraform|Terraform]]

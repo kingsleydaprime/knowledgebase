@@ -39,6 +39,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 10. **[[rigid-body-dynamics/08-moments-and-products-of-inertia|Moments of inertia]]**
 11. **[[rigid-body-dynamics/15-spinning-tops-and-gyrostats|Gyroscopes and precession]]**
 12. **[[astronomy/06-gravity-and-relativity|Gravitation, Kepler's laws, escape velocity and orbits]]**
+   - [[astronomy/06-gravity-and-relativity#What gravity is|What gravity is]]
    - [[astronomy/06-gravity-and-relativity#Newton, and where he still works|Newton, and where he still works]]
    - [[astronomy/06-gravity-and-relativity#General relativity|General relativity]]
    - [[astronomy/06-gravity-and-relativity#Black holes|Black holes]]

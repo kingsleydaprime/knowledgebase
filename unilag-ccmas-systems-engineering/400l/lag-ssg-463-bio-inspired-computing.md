@@ -65,7 +65,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[bio-inspired-computing/08-teaching-learning-based-optimisation#The running example|Worked examples]] (5)
    - [[bio-inspired-computing/08-teaching-learning-based-optimisation#Your turn: a teacher-phase step|Your turn: a teacher-phase step]]
 8. **[[bio-inspired-computing/03-biological-neural-networks|Biological neural networks]]**
-   - [[bio-inspired-computing/03-biological-neural-networks#The biological neuron|The biological neuron]]
+   - [[bio-inspired-computing/03-biological-neural-networks#What a biological neuron is|What a biological neuron is]]
    - [[bio-inspired-computing/03-biological-neural-networks#The artificial neuron|The artificial neuron]]
    - [[bio-inspired-computing/03-biological-neural-networks#Activation functions|Activation functions]]
    - [[bio-inspired-computing/03-biological-neural-networks#Worked example 1: a neuron that computes AND|Worked examples]] (2)

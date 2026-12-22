@@ -9,7 +9,7 @@ id: db9088c1-a67c-498d-ade1-692b829c06ff
 ## Before you start
 <!-- bite: c87683b1-3320-4a69-b0f0-8f239ccce9c3 -->
 
-You should have the five desktop places from [[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]]: the tour typing in the Command Window, `x`, `y` and `A` held in the Workspace, and a trailing semicolon understood.
+You should have MATLAB or Octave running and the `mtable/` folder from [[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]]: the tour typing in the Command Window, `x`, `y` and `A` held in the Workspace, a trailing semicolon understood, and `hello.m` run by name.
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ Think of a recipe card and a borrowed tool. A script is the recipe card you foll
 ## Where we stopped
 <!-- bite: 0aa32440-b182-483b-aea8-340f6db9f001 -->
 
-In `mtable/` the tour typing is still unsaved. This lesson saves it by name: `build_table.m` as a script building the same $2$ by $3$ table, `double_row.m` as a function doubling a row, and `stats2.m` returning a sum with a count beside it. Snippets kept by name, not one growing programme — each file below is shown in full and labelled written-not-run.
+Lesson 01 left `mtable/` with `hello.m`, run by typing `hello`, while the tour typing is still unsaved. This lesson saves the tour by name: `build_table.m` as a script building the same $2$ by $3$ table, `double_row.m` as a function doubling a row, and `stats2.m` returning a sum with a count beside it. Snippets kept by name, not one growing programme — each file below is shown in full and labelled written-not-run.
 
 ## Terms used in this lesson
 <!-- bite: 28811f5b-8c1d-4c0c-bee1-44905eede80f -->
@@ -321,7 +321,7 @@ Scripts run in your Workspace and leave everything behind; functions copy inputs
 ## Related
 <!-- bite: ba939bd9-2d7a-4fff-9274-3161f4245b22 -->
 
-- [[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]] — the desktop the files live on
+- [[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]] — the desktop the files live on
 - [[languages/11-matlab/index|MATLAB]] — the subject page, with the route through all seven lessons
 
 ## About this lesson

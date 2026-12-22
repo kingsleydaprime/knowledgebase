@@ -16,12 +16,14 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition|Limits and continuity]]**
+   - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#What a limit is|What a limit is]]
    - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#1. The definition, informally|1. The definition, informally]]
    - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#2. A function whose limit and value disagree|2. A function whose limit and value disagree]]
    - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#3. How to actually evaluate a limit|3. How to actually evaluate a limit]]
    - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#4. One-sided limits, and when the limit fails|4. One-sided limits, and when the limit fails]]
    - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#5. Practice — problems|5. Practice — problems]]
 2. **[[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules|Differentiation]]**
+   - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#What the derivative rules are|What the derivative rules are]]
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#1. The rules|1. The rules]]
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#2. Two derivations|2. Two derivations]]
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#3. The chain rule — the important one|3. The chain rule — the important one]]
@@ -29,6 +31,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#5. Practice — problems|5. Practice — problems]]
 3. **[[mathematics/06-calculus/05-ode/02-first-order-odes-1|Linear first-order differential equations]]**
 4. **[[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|Partial derivatives and composite functions]]**
+   - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#What a partial derivative is|What a partial derivative is]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#1. Several inputs, one output|1. Several inputs, one output]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#2. The definition|2. The definition]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#3. The gradient|3. The gradient]]
@@ -38,6 +41,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#7. Practice — problems|7. Practice — problems]]
 5. **[[mathematics/06-calculus/04-calculus-3/04-total-differentials|Total derivatives]]**
 6. **[[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices and determinants]]**
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#What matrices and determinants are|What matrices and determinants are]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#2. Terminology|2. Terminology]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#3. Operations|3. Operations]]

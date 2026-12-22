@@ -39,6 +39,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/24-solenoids-and-relays#Worked example 1: solenoid pull from NI, area and gap|Worked examples]] (4)
    - [[mechatronics/24-solenoids-and-relays#Runnable check|Runnable check]]
 5. **[[robotics/03-actuators-and-motion|Motors]]**
+   - [[robotics/03-actuators-and-motion#What an actuator is|What an actuator is]]
    - [[robotics/03-actuators-and-motion#The choice|The choice]]
    - [[robotics/03-actuators-and-motion#Brushed DC|Brushed DC]]
    - [[robotics/03-actuators-and-motion#Brushless|Brushless]]
@@ -83,6 +84,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/34-parallel-manipulators#Tutorial Q3: moving to a new target|Tutorial Q3: moving to a new target]]
    - [[mechatronics/34-parallel-manipulators#The two types of singularity|The two types of singularity]]
 10. **[[robotics/07-jacobians-and-singularities|Differential kinematics: the Jacobian and singularities]]**
+   - [[robotics/07-jacobians-and-singularities#What the Jacobian is|What the Jacobian is]]
    - [[robotics/07-jacobians-and-singularities#The Jacobian|The Jacobian]]
    - [[robotics/07-jacobians-and-singularities#Computing it|Computing it]]
    - [[robotics/07-jacobians-and-singularities#What it's used for|What it's used for]]
@@ -110,6 +112,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/35-robot-dynamics#The appendix code|The appendix code]]
    - [[mechatronics/35-robot-dynamics#Why dynamics is hard in practice|Why dynamics is hard in practice]]
 12. **[[robotics/09-dynamics|Forward dynamics of open chains]]**
+   - [[robotics/09-dynamics#What dynamics is|What dynamics is]]
    - [[robotics/09-dynamics#Kinematics vs dynamics|Kinematics vs dynamics]]
    - [[robotics/09-dynamics#The equation of motion|The equation of motion]]
    - [[robotics/09-dynamics#Two directions|Two directions]]
@@ -119,6 +122,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/09-dynamics#Identification|Identification]]
    - [[robotics/09-dynamics#Practical notes|Practical notes]]
 13. **[[robotics/13-motion-planning|Trajectory generation: pick and place, continuous path]]**
+   - [[robotics/13-motion-planning#What motion planning is|What motion planning is]]
    - [[robotics/13-motion-planning#Configuration space|Configuration space]]
    - [[robotics/13-motion-planning#Collision checking|Collision checking]]
    - [[robotics/13-motion-planning#Grid and graph search|Grid and graph search]]
@@ -131,6 +135,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 14. **[[robotics/18-trajectories-1-polynomial-and-trigonometric|Polynomial, trigonometric and blended trajectories; double-S velocity profiles]]**
 15. **[[robotics/20-trajectory-optimisation|Trajectory optimisation]]**
 16. **[[robotics/15-localisation-and-slam|Autonomous mobile robots: locomotion, kinematics and perception]]**
+   - [[robotics/15-localisation-and-slam#What localisation and SLAM are|What localisation and SLAM are]]
    - [[robotics/15-localisation-and-slam#Three related problems|Three related problems]]
    - [[robotics/15-localisation-and-slam#Localisation with a known map|Localisation with a known map]]
    - [[robotics/15-localisation-and-slam#Map representations|Map representations]]

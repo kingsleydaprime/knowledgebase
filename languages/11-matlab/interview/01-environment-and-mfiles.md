@@ -32,9 +32,9 @@ x = 5        % fragment: should display in the Command Window, live in the Works
 
 **Follow-up:** You close MATLAB and reopen it. What survived, and what did not?
 
-**Detail worth adding:** Only saved files survived. The Workspace is live memory, so typed lines and their variables are gone unless saved as `.m` files — that limit is exactly why the next lesson saves the tour as `build_table.m` ([[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]]).
+**Detail worth adding:** Only saved files survived. The Workspace is live memory, so typed lines and their variables are gone unless saved as `.m` files — that limit is exactly why the next lesson saves the tour as `build_table.m` ([[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]]).
 
-**Revise:** [[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]].
+**Revise:** [[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]].
 
 </details>
 
@@ -62,9 +62,9 @@ M = [2 5 1; 9 3 4];   % semicolon: stored, not displayed (modelled)
 
 **Follow-up:** Which line would you delete to make the tour quietest without losing `M`?
 
-**Detail worth adding:** Add semicolons to the named lines; the stored values do not change. The semicolon is an echo rule only — it never stops storage, which is the single most misread line in the first lesson ([[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]]).
+**Detail worth adding:** Add semicolons to the named lines; the stored values do not change. The semicolon is an echo rule only — it never stops storage, which is the single most misread line in the first lesson ([[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]]).
 
-**Revise:** [[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]].
+**Revise:** [[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]].
 
 </details>
 
@@ -84,9 +84,9 @@ A line ending in a semicolon prints nothing. Is that a failed line, and how do y
 
 **Follow-up:** A bare expression with a semicolon — what changes, and where does the answer go?
 
-**Detail worth adding:** The value still lands in `ans`; only its display is suppressed. Silent never means absent — check the Workspace before retyping a line that printed nothing ([[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]]).
+**Detail worth adding:** The value still lands in `ans`; only its display is suppressed. Silent never means absent — check the Workspace before retyping a line that printed nothing ([[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]]).
 
-**Revise:** [[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]].
+**Revise:** [[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]].
 
 </details>
 
@@ -112,9 +112,9 @@ A bare `5*6` is typed, then later a bare `2*9`. What does `ans` hold after each,
 
 **Follow-up:** Where do named answers live instead, and which pane lists them?
 
-**Detail worth adding:** Named values live in the Workspace, listed by name and size. The tour's four held names — `a`, `b`, `M`, `ans` in the fresh trace above — show the split: three named, one automatic and disposable ([[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]]).
+**Detail worth adding:** Named values live in the Workspace, listed by name and size. The tour's four held names — `a`, `b`, `M`, `ans` in the fresh trace above — show the split: three named, one automatic and disposable ([[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]]).
 
-**Revise:** [[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]].
+**Revise:** [[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]].
 
 </details>
 
@@ -141,9 +141,9 @@ clear      % every variable: removed (fragment)
 
 **Follow-up:** You tidy the window before a demo. Did you just delete your variables?
 
-**Detail worth adding:** No — window and Workspace are different places cleared by different spellings. Confusing them is the classic first-week accident, and the modelled counts ($4$ after `clc`, $3$ after `clear b`) are the safe way to learn it without a machine ([[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]]).
+**Detail worth adding:** No — window and Workspace are different places cleared by different spellings. Confusing them is the classic first-week accident, and the modelled counts ($4$ after `clc`, $3$ after `clear b`) are the safe way to learn it without a machine ([[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]]).
 
-**Revise:** [[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]].
+**Revise:** [[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]].
 
 </details>
 
@@ -232,9 +232,9 @@ lookfor sideways   % fragment: keyword search by job, name unknown
 
 **Follow-up:** By what rule do you choose between the three spellings?
 
-**Detail worth adding:** Name known: `help` for a summary, `doc` for the full page. Name unknown: `lookfor` with job words. The choice is about what you know, not about which is "better" ([[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]]).
+**Detail worth adding:** Name known: `help` for a summary, `doc` for the full page. Name unknown: `lookfor` with job words. The choice is about what you know, not about which is "better" ([[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]]).
 
-**Revise:** [[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]].
+**Revise:** [[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]].
 
 </details>
 
@@ -299,6 +299,6 @@ end
 <!-- bite: 16cce837-4781-4b87-89af-92b5a5f75a79 -->
 
 - [[languages/11-matlab/interview/index|MATLAB interview prep]] — how this bank fits the round
-- [[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]] — the desktop, the tour and the clearing spellings
+- [[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]] — the desktop, the tour and the clearing spellings
 - [[languages/11-matlab/02-m-files|02 — M-Files]] — scripts, functions and file organisation
 - [[languages/11-matlab/index|MATLAB]] — the subject page, with the route through all ten lessons

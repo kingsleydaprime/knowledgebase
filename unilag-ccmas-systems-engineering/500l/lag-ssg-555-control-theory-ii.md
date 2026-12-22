@@ -17,6 +17,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[systems-engineering/01-what-systems-engineering-is|Fundamental concepts and dynamic system variables]]**
+   - [[systems-engineering/01-what-systems-engineering-is#What systems engineering is|What systems engineering is]]
    - [[systems-engineering/01-what-systems-engineering-is#The problem it exists to solve|The problem it exists to solve]]
    - [[systems-engineering/01-what-systems-engineering-is#The three things it actually does|The three things it actually does]]
    - [[systems-engineering/01-what-systems-engineering-is#Emergence — the concept underneath all of it|Emergence — the concept underneath all of it]]
@@ -25,7 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-engineering/01-what-systems-engineering-is#Where it shows up in this vault|Where it shows up in this vault]]
 2. **[[systems-engineering/02-the-postulates-of-systems-analysis|The fundamental postulates of systems analysis]]**
 3. **[[information-theory/01-what-information-is|Information, signals and feedback]]**
-   - [[information-theory/01-what-information-is#The question|The question]]
+   - [[information-theory/01-what-information-is#What information is|What information is]]
    - [[information-theory/01-what-information-is#Self-information|Self-information]]
    - [[information-theory/01-what-information-is#Entropy|Entropy]]
    - [[information-theory/01-what-information-is#The binary entropy function|The binary entropy function]]

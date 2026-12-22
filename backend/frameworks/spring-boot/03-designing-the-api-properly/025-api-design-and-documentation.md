@@ -66,7 +66,7 @@ One modernising note, stated rather than smuggled: `RestTemplate` remains the sa
 
 | Exception | Usual cause |
 |---|---|
-| `NullPointerException` | Called a method on a `null` reference — guard with a null check before use (see [[languages/01-java/01-language/01-fundamentals]]) |
+| `NullPointerException` | Called a method on a `null` reference — guard with a null check before use (see [[languages/01-java/01-language/02-fundamentals]]) |
 | `HttpMessageNotReadableException` | Malformed JSON body, wrong field type, or an enum value that doesn't match any constant |
 | `MethodArgumentNotValidException` | A `@NotBlank`/`@NotNull` field failed validation |
 | `NoSuchBeanDefinitionException` | Spring can't find a dependency to inject — the target class is missing `@Service`/`@Component`/`@Bean`, or sits outside the scanned package |
@@ -302,7 +302,7 @@ What the shelf still cannot do is say who is calling. The staff key legitimises 
 - [[backend/frameworks/spring-boot/03-designing-the-api-properly/024-api-docs-2|Previous: API Docs with OpenAPI 2]]
 - [[backend/frameworks/spring-boot/02-the-core-backend/002-spring-boot|Spring Boot & Scheduling]] — the controller layer this whole file annotates
 - [[languages/01-java/04-persistence/01-jdbc-and-data-modeling|Persistence & Data Modeling]] — the provision pattern as a normalization decision
-- [[languages/01-java/01-language/01-fundamentals|Fundamentals]] — enums as a language feature, before their use here as a validation mechanism
+- [[languages/01-java/01-language/02-fundamentals|Fundamentals]] — enums as a language feature, before their use here as a validation mechanism
 
 ## About this lesson
 <!-- bite: 520ae722-cf28-47dc-a6f8-fb09dceba436 -->

@@ -17,6 +17,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[robotics/15-localisation-and-slam|Mobile robots: navigation, localisation and mapping]]**
+   - [[robotics/15-localisation-and-slam#What localisation and SLAM are|What localisation and SLAM are]]
    - [[robotics/15-localisation-and-slam#Three related problems|Three related problems]]
    - [[robotics/15-localisation-and-slam#Localisation with a known map|Localisation with a known map]]
    - [[robotics/15-localisation-and-slam#Map representations|Map representations]]
@@ -25,6 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/15-localisation-and-slam#The main systems|The main systems]]
    - [[robotics/15-localisation-and-slam#Practical notes|Practical notes]]
 2. **[[robotics/13-motion-planning|Path and motion planning]]**
+   - [[robotics/13-motion-planning#What motion planning is|What motion planning is]]
    - [[robotics/13-motion-planning#Configuration space|Configuration space]]
    - [[robotics/13-motion-planning#Collision checking|Collision checking]]
    - [[robotics/13-motion-planning#Grid and graph search|Grid and graph search]]
@@ -38,6 +40,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 4. **[[robotics/24-swarm-robotics|Swarm robotics]]**
 5. **[[robotics/22-mobile-manipulation|Mobile manipulation]]**
 6. **[[robotics/11-robot-control|Control for positioning, tracking and impedance]]**
+   - [[robotics/11-robot-control#What robot control is|What robot control is]]
    - [[robotics/11-robot-control#The cascade|The cascade]]
    - [[robotics/11-robot-control#Joint space vs Cartesian space|Joint space vs Cartesian space]]
    - [[robotics/11-robot-control#Trajectory generation|Trajectory generation]]
@@ -47,6 +50,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/11-robot-control#Visual servoing|Visual servoing]]
    - [[robotics/11-robot-control#What actually goes wrong|What actually goes wrong]]
 7. **[[robotics/02-sensors-and-perception|Robot perception]]**
+   - [[robotics/02-sensors-and-perception#What a sensor is|What a sensor is]]
    - [[robotics/02-sensors-and-perception#The two questions|The two questions]]
    - [[robotics/02-sensors-and-perception#Encoders|Encoders]]
    - [[robotics/02-sensors-and-perception#IMUs|IMUs]]

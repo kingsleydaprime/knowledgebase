@@ -9,7 +9,7 @@ id: 2bdfb929-ee62-4fcc-ba95-35bfa520f96a
 ## Before you start
 <!-- bite: 14d00b75-2dfe-48aa-a842-da31a1f141de -->
 
-You need [[languages/01-java/01-language/02-oop|02 — OOP]] for interfaces and polymorphism — depending on a `Store` interface is the payoff this lesson makes structural — [[languages/01-java/03-tooling/01-build-tools|01 — Build Tools]] for the jar these classes are packaged into, and plain `javac` only: both programmes below are standard-library scratch programmes, and every Spring spelling is a labelled fragment.
+You need [[languages/01-java/01-language/03-oop|03 — OOP]] for interfaces and polymorphism — depending on a `Store` interface is the payoff this lesson makes structural — [[languages/01-java/03-tooling/01-build-tools|01 — Build Tools]] for the jar these classes are packaged into, and plain `javac` only: both programmes below are standard-library scratch programmes, and every Spring spelling is a labelled fragment.
 
 After this lesson you will be able to:
 
@@ -78,7 +78,7 @@ The two fragments above are the whole idea in miniature. Worked example 1 runs t
 ## Why bother
 <!-- bite: ef54ac16-abd1-438a-9a35-c22bab9100da -->
 
-- **Decoupling** — `SubscriptionService` depends on the `Store` *interface*, not `InMemoryStore`. Swap the implementation (in-memory → database-backed) with zero change to the service. This is the [[languages/01-java/01-language/02-oop|polymorphism]] payoff made structural.
+- **Decoupling** — `SubscriptionService` depends on the `Store` *interface*, not `InMemoryStore`. Swap the implementation (in-memory → database-backed) with zero change to the service. This is the [[languages/01-java/01-language/03-oop|polymorphism]] payoff made structural.
 - **Testability** — a test injects a *fake* or *mock* `Store` ([[languages/01-java/03-tooling/04-testing|Testing]]) instead of a real database. A class that `new`s its own dependencies can't be tested in isolation; a class that receives them can.
 - **Single source of truth** — one shared `Store` instance, not accidental duplicates each holding different data.
 
@@ -531,7 +531,7 @@ Collaborators are now handed in, counted and cached — the service no longer bu
 <!-- bite: 3e2a8ba1-876c-4925-a064-2cf29c02024e -->
 - [[backend/frameworks/spring-boot/02-the-core-backend/002-spring-boot|Spring Boot]] — DI applied across a real service
 - [[languages/01-java/03-tooling/04-testing|Testing]] — injecting mocks is why DI makes code testable
-- [[languages/01-java/01-language/02-oop|OOP]] — depending on interfaces, the abstraction DI exploits
+- [[languages/01-java/01-language/03-oop|OOP]] — depending on interfaces, the abstraction DI exploits
 - [[concepts/02-design-patterns/index|Design Patterns]] — DI vs the Factory/Service Locator patterns
 
 ## About this lesson

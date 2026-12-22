@@ -9,7 +9,7 @@ id: c597b1e3-e884-4ae5-846b-9d3a19d0739b
 ## Before you start
 <!-- bite: 629fdc78-6a1b-40c9-80c0-6d6c2db89223 -->
 
-You need [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for methods, `throws` clauses and `null`, and [[languages/01-java/01-language/02-oop|02 — OOP]] for inheritance, because the whole exception hierarchy is a class tree. You also lean on [[languages/01-java/01-language/05-functional-programming|05 — Functional Programming]] for one contrast this lesson uses: an `Optional` is the cheap way to signal a missing value, an exception is the expensive way to abandon a plan.
+You need [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for methods, `throws` clauses and `null`, and [[languages/01-java/01-language/03-oop|03 — OOP]] for inheritance, because the whole exception hierarchy is a class tree. You also lean on [[languages/01-java/01-language/06-functional-programming|06 — Functional Programming]] for one contrast this lesson uses: an `Optional` is the cheap way to signal a missing value, an exception is the expensive way to abandon a plan.
 
 After this lesson you will be able to:
 
@@ -535,11 +535,11 @@ Checked exceptions buy a compile-time obligation at every boundary and pay in si
 
 Failures now have a shape: checked where the compiler forces a decision, unchecked where they signal a bug, propagated through `finally` tidy-ups into the most specific catch, wrapped with causes chained, and cleaned up automatically with suppressed close failures preserved. The next question is what modern Java changed about writing the code around all of this — data carriers, closed hierarchies, and matching values without cast dances.
 
-**Next:** [[languages/01-java/01-language/07-modern-java|07 — Modern Java]]. Records, sealed classes, pattern matching, `var`, text blocks and switch expressions — the idioms the Lombok-heavy project code predated.
+**Next:** [[languages/01-java/01-language/08-modern-java|08 — Modern Java]]. Records, sealed classes, pattern matching, `var`, text blocks and switch expressions — the idioms the Lombok-heavy project code predated.
 
 ## Related
 <!-- bite: 96a8dd37-b40b-431f-9d66-1a5699115f20 -->
-- [[languages/01-java/01-language/01-fundamentals|Fundamentals]] — where try-with-resources first appears
+- [[languages/01-java/01-language/02-fundamentals|Fundamentals]] — where try-with-resources first appears
 - [[languages/01-java/03-tooling/05-logging-and-observability|Logging & Observability]] — logging a throwable with its stack trace
 - [[languages/01-java/06-applied-systems/01-messaging-with-rabbitmq|Messaging with RabbitMQ]] — exceptions as a pipeline failure-handling strategy
 

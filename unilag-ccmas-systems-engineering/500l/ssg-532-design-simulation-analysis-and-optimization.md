@@ -35,6 +35,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[computer-graphics/48-graphics-api-programming|API graphics programming in Python or C++]]**
 4. **[[finite-element-method/01-what-the-finite-element-method-is|Finite element design applications]]**
 5. **[[continuum-mechanics/13-computational-methods-and-fem|CFD and multiphysical simulation for linear and non-linear constitutive models]]**
+   - [[continuum-mechanics/13-computational-methods-and-fem#What the finite element method is|What the finite element method is]]
    - [[continuum-mechanics/13-computational-methods-and-fem#Why numerical methods|Why numerical methods]]
    - [[continuum-mechanics/13-computational-methods-and-fem#The finite element method|The finite element method]]
    - [[continuum-mechanics/13-computational-methods-and-fem#Elements|Elements]]

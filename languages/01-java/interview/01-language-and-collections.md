@@ -28,7 +28,7 @@ What's the difference between `==` and `.equals()`, and what contract must you n
 
 **Detail worth adding:** At 128 it's `false`. `Integer.valueOf` caches the boxed values −128 to 127, so small values share one object and larger ones don't. Never compare boxed types with `==`. `record` types generate `equals` and `hashCode` correctly, which is one good reason to reach for them.
 
-**Revise:** [[languages/01-java/01-language/02-oop|Object-Oriented Programming in Java]].
+**Revise:** [[languages/01-java/01-language/03-oop|Object-Oriented Programming in Java]].
 
 </details>
 
@@ -51,7 +51,7 @@ Why is `String` immutable, and what's the interning trap?
 
 **Detail worth adding:** Each `+` makes a new string and copies the old one, so the loop is O(n²); use a `StringBuilder`. Since Java 9, `+` compiles to `invokedynamic` with `StringConcatFactory`, which is faster than the old `StringBuilder` translation, but it still isn't free in a loop.
 
-**Revise:** [[languages/01-java/01-language/08-core-apis|Core APIs]].
+**Revise:** [[languages/01-java/01-language/09-core-apis|Core APIs]].
 
 </details>
 
@@ -76,7 +76,7 @@ Why is `String` immutable, and what's the interning trap?
 
 **Detail worth adding:** Big-O ignores constant factors, and at realistic sizes the memory hierarchy dominates: a cache miss on every node costs far more than shifting a contiguous block. Saying "O(1) insert, so LinkedList" is the wrong answer; this is a mechanical-sympathy question in disguise.
 
-**Revise:** [[languages/01-java/01-language/04-collections|The Collections Framework]].
+**Revise:** [[languages/01-java/01-language/05-collections|The Collections Framework]].
 
 </details>
 
@@ -99,7 +99,7 @@ How does `HashMap` work internally?
 
 **Detail worth adding:** Historically, two threads resizing at once could form a circular linked list, so a later `get` spun forever at 100% CPU, a bug you'll never see in a test; use `ConcurrentHashMap`. The tree buckets were added partly to blunt hash-collision denial of service, where an attacker sends keys built to land in one bucket and turns every lookup into O(n).
 
-**Revise:** [[languages/01-java/01-language/04-collections|The Collections Framework]].
+**Revise:** [[languages/01-java/01-language/05-collections|The Collections Framework]].
 
 </details>
 
@@ -122,7 +122,7 @@ What's the difference between a stream and a collection, and when do streams hur
 
 **Detail worth adding:** No. In allocation-sensitive code you keep streams off the hot path for the same reason you avoid boxing: every allocation is GC pressure, and GC pressure shows up as p99 latency. See [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|JVM internals]] for the GC side.
 
-**Revise:** [[languages/01-java/01-language/05-functional-programming|Functional Programming]].
+**Revise:** [[languages/01-java/01-language/06-functional-programming|Functional Programming]].
 
 </details>
 
@@ -146,7 +146,7 @@ What does `final` mean in each place it can appear?
 
 **Detail worth adding:** Yes. The Java memory model guarantees that a properly constructed object's `final` fields are visible to other threads without synchronisation, as long as the reference doesn't escape during construction. That's why immutability is a real concurrency strategy, not just a style preference.
 
-**Revise:** [[languages/01-java/01-language/01-fundamentals|Java Fundamentals]], [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|JVM Internals]].
+**Revise:** [[languages/01-java/01-language/02-fundamentals|Java Fundamentals]], [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|JVM Internals]].
 
 </details>
 
@@ -169,7 +169,7 @@ Explain generics and type erasure. What does erasure cost you?
 
 **Detail worth adding:** PECS: Producer Extends, Consumer Super. Use `? extends T` when you only read `T`s out of the collection, and `? super T` when you only put `T`s in. For example, `Collections.copy(List<? super T> dest, List<? extends T> src)`.
 
-**Revise:** [[languages/01-java/01-language/03-generics|Generics]].
+**Revise:** [[languages/01-java/01-language/04-generics|Generics]].
 
 </details>
 
@@ -191,7 +191,7 @@ What are records, sealed types and pattern matching for?
 
 **Detail worth adding:** With a sealed type and a switch over it, the *compiler* tells you when you've missed a case, so a whole class of runtime bug becomes a compile error. Add a new subtype and every switch that doesn't handle it stops compiling. Modelling a domain as data this way is far more pleasant than the visitor-pattern gymnastics it used to need.
 
-**Revise:** [[languages/01-java/01-language/07-modern-java|Modern Java]].
+**Revise:** [[languages/01-java/01-language/08-modern-java|Modern Java]].
 
 </details>
 
@@ -215,7 +215,7 @@ Checked vs unchecked exceptions: what's your actual policy?
 
 **Detail worth adding:** Losing the cause: when you wrap, always pass it on (`new XException(msg, e)`), or you destroy the original stack trace. And don't use exceptions for control flow; they're expensive, mostly because capturing the stack trace is.
 
-**Revise:** [[languages/01-java/01-language/06-exceptions|Exceptions]].
+**Revise:** [[languages/01-java/01-language/07-exceptions|Exceptions]].
 
 </details>
 
@@ -237,6 +237,6 @@ Why is `Optional` recommended as a return type but not as a field or a parameter
 
 **Detail worth adding:** Calling `optional.get()` without checking is just a worse `NullPointerException`. `Optional.of(maybeNull)` throws on null, so use `Optional.ofNullable`. Prefer `orElse`, `orElseGet` (when the default is expensive to build), `map` and `orElseThrow` over `isPresent()` followed by `get()`.
 
-**Revise:** [[languages/01-java/01-language/05-functional-programming|Functional Programming]].
+**Revise:** [[languages/01-java/01-language/06-functional-programming|Functional Programming]].
 
 </details>

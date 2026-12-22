@@ -27,6 +27,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/29-serial-and-parallel-manipulators#Parallel manipulators: challenges|Parallel manipulators: challenges]]
    - [[mechatronics/29-serial-and-parallel-manipulators#Choosing between them|Choosing between them]]
 2. **[[robotics/03-actuators-and-motion|Actuator and joint dynamics; mass, inertia and centre of mass]]**
+   - [[robotics/03-actuators-and-motion#What an actuator is|What an actuator is]]
    - [[robotics/03-actuators-and-motion#The choice|The choice]]
    - [[robotics/03-actuators-and-motion#Brushed DC|Brushed DC]]
    - [[robotics/03-actuators-and-motion#Brushless|Brushless]]
@@ -37,6 +38,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/03-actuators-and-motion#Power|Power]]
    - [[robotics/03-actuators-and-motion#From command to motion|From command to motion]]
 3. **[[robotics/09-dynamics|Lagrangian mechanics: the Euler-Lagrange and Newton-Euler equations]]**
+   - [[robotics/09-dynamics#What dynamics is|What dynamics is]]
    - [[robotics/09-dynamics#Kinematics vs dynamics|Kinematics vs dynamics]]
    - [[robotics/09-dynamics#The equation of motion|The equation of motion]]
    - [[robotics/09-dynamics#Two directions|Two directions]]
@@ -47,6 +49,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/09-dynamics#Practical notes|Practical notes]]
 4. **[[robotics/10-kinematic-calibration|Kinematic calibration and inertial parameter estimation]]**
 5. **[[robotics/11-robot-control|Model-based position and force control; joint space against Cartesian space]]**
+   - [[robotics/11-robot-control#What robot control is|What robot control is]]
    - [[robotics/11-robot-control#The cascade|The cascade]]
    - [[robotics/11-robot-control#Joint space vs Cartesian space|Joint space vs Cartesian space]]
    - [[robotics/11-robot-control#Trajectory generation|Trajectory generation]]
@@ -56,6 +59,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/11-robot-control#Visual servoing|Visual servoing]]
    - [[robotics/11-robot-control#What actually goes wrong|What actually goes wrong]]
 6. **[[robotics/13-motion-planning|Trajectory planning and control]]**
+   - [[robotics/13-motion-planning#What motion planning is|What motion planning is]]
    - [[robotics/13-motion-planning#Configuration space|Configuration space]]
    - [[robotics/13-motion-planning#Collision checking|Collision checking]]
    - [[robotics/13-motion-planning#Grid and graph search|Grid and graph search]]

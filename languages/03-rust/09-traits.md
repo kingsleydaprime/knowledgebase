@@ -754,7 +754,7 @@ The bill counter now speaks in promises: an order and an article both summarise 
 - [[languages/03-rust/10-generics-and-trait-bounds|Generics and Trait Bounds]] — constraining generics with traits
 - [[languages/03-rust/11-collections-and-iterators|Collections and Iterators]] — `Iterator`, the best trait in the library
 - [[languages/02-go/04-methods-and-interfaces|Go: Interfaces]] — implicit satisfaction, for contrast
-- [[languages/01-java/01-language/02-oop|Java: OOP]] — the inheritance model Rust rejected
+- [[languages/01-java/01-language/03-oop|Java: OOP]] — the inheritance model Rust rejected
 - [[languages/03-rust/index|Rust course map]]
 
 ## About this lesson

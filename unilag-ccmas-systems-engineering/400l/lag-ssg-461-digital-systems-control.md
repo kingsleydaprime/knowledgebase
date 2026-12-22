@@ -27,6 +27,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
    - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
 2. **[[digital-signal-processing/02-sampling-and-aliasing|Idealised approximation, the frequency spectrum and reconstruction]]**
+   - [[digital-signal-processing/02-sampling-and-aliasing#What sampling is|What sampling is]]
    - [[digital-signal-processing/02-sampling-and-aliasing#Sampling|Sampling]]
    - [[digital-signal-processing/02-sampling-and-aliasing#The Nyquist–Shannon sampling theorem|The Nyquist–Shannon sampling theorem]]
    - [[digital-signal-processing/02-sampling-and-aliasing#Aliasing — what goes wrong|Aliasing — what goes wrong]]
@@ -46,6 +47,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/83-digital-control-3#Networked and distributed control|Networked and distributed control]]
 4. **[[control-theory/117-digital-control-algorithms|Digital control algorithms]]**
 5. **[[hardware/04-microcontrollers|Hardware for implementation: microcontrollers and PLCs]]**
+   - [[hardware/04-microcontrollers#What a microcontroller is|What a microcontroller is]]
    - [[hardware/04-microcontrollers#The Big Players|The Big Players]]
    - [[hardware/04-microcontrollers#How You Program a Microcontroller|How You Program a Microcontroller]]
    - [[hardware/04-microcontrollers#Clocks and Timing|Clocks and Timing]]

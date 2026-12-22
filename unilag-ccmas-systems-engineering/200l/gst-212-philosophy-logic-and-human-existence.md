@@ -17,6 +17,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[engineers-in-society/01-the-philosophy-of-science|The scope, branches and problems of philosophy]]**
 2. **[[mathematics/02-discrete-math/02-logic|Logic as the tool of philosophy; symbolic logic and rules of inference]]**
+   - [[mathematics/02-discrete-math/02-logic#What logic is|What logic is]]
    - [[mathematics/02-discrete-math/02-logic#Propositional logic|Propositional logic]]
    - [[mathematics/02-discrete-math/02-logic#Implication is the strange one|Implication is the strange one]]
    - [[mathematics/02-discrete-math/02-logic#Equivalences worth knowing|Equivalences worth knowing]]

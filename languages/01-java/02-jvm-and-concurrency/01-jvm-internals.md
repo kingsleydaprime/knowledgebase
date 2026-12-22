@@ -9,7 +9,7 @@ id: d468a727-1621-4f2c-a7bc-2d7ee0fe7d5a
 ## Before you start
 <!-- bite: 74735099-1490-4b7b-9f5d-878cbad4f435 -->
 
-You need [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for `static` initializers, pass-by-value of references, and `StringBuilder`, [[languages/01-java/01-language/02-oop|02 — OOP]] for polymorphism when call sites are discussed, and [[languages/01-java/08-core-apis|08 — Core APIs]] for plain `javac`/`java` runs. Every programme here is plain `javac`/`java` only — no Maven, Gradle or project build anywhere in this section (those are section 03). Toolchain recorded on the authoring machine: Temurin OpenJDK `21.0.13` (`javac 21.0.13`); check yours the same way and record it, pin nothing.
+You need [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for `static` initializers, pass-by-value of references, and `StringBuilder`, [[languages/01-java/01-language/03-oop|03 — OOP]] for polymorphism when call sites are discussed, and [[languages/01-java/01-language/09-core-apis|09 — Core APIs]] for plain `javac`/`java` runs. Every programme here is plain `javac`/`java` only — no Maven, Gradle or project build anywhere in this section (those are section 03). Toolchain recorded on the authoring machine: Temurin OpenJDK `21.0.13` (`javac 21.0.13`); check yours the same way and record it, pin nothing.
 
 After this lesson you will be able to:
 
@@ -63,7 +63,7 @@ Loading is lazy — a class is loaded the first time it's referenced, in three p
 
 1. **Loading** — a class loader reads the `.class` bytes into memory.
 2. **Linking** — *verification* (bytecode is well-formed and safe), *preparation* (static fields get default values), *resolution* (symbolic references resolved).
-3. **Initialization** — static initializers and static field assignments run (this is when a `static { }` block from [[languages/01-java/01-language/01-fundamentals|Fundamentals]] fires).
+3. **Initialization** — static initializers and static field assignments run (this is when a `static { }` block from [[languages/01-java/01-language/02-fundamentals|Fundamentals]] fires).
 
 ## Class loading: parent delegation
 <!-- bite: e263fcd9-f5fa-414f-af62-ff90b147fd3b -->
@@ -134,7 +134,7 @@ The JVM partitions memory into distinct regions — knowing which is which is th
 | **PC register** | per thread | address of the current bytecode instruction | — |
 | **Native method stack** | per thread | native (JNI) call frames | — |
 
-The critical mental model: **objects live on the heap; references to them live on the stack** (or in other objects on the heap). A local variable `Transaction t` is a reference on the stack pointing at a `Transaction` object on the heap. This is exactly why Java is pass-by-value-of-the-reference ([[languages/01-java/01-language/01-fundamentals|Fundamentals]]) and why the heap is what garbage collection manages.
+The critical mental model: **objects live on the heap; references to them live on the stack** (or in other objects on the heap). A local variable `Transaction t` is a reference on the stack pointing at a `Transaction` object on the heap. This is exactly why Java is pass-by-value-of-the-reference ([[languages/01-java/01-language/02-fundamentals|Fundamentals]]) and why the heap is what garbage collection manages.
 
 ## Runtime memory areas: which error is which
 <!-- bite: 6abbd488-3cca-41f7-996c-188204a2b582 -->
@@ -243,7 +243,7 @@ The consequences that matter in practice:
 
 - **Warmup** — a freshly started JVM runs *interpreted*, so the first thousands of requests are slower until C2 kicks in. Latency-sensitive services warm the JVM before taking traffic; benchmarks that don't discard warmup are lying (this is why JMH exists — [[languages/01-java/03-tooling/04-testing|Testing]]).
 - **Inlining** — the JIT inlines small hot methods, erasing call overhead. It's why small getters and lambdas cost nothing in a hot loop, and why "clean, small methods" isn't a performance tax.
-- **Speculative optimization + deoptimization** — C2 optimizes on assumptions (e.g. a call site always hits one implementation) and *deoptimizes* back to the interpreter if an assumption breaks. Megamorphic call sites (many implementations) inline poorly — relevant when polymorphism ([[languages/01-java/01-language/02-oop|OOP]]) sits in a hot path.
+- **Speculative optimization + deoptimization** — C2 optimizes on assumptions (e.g. a call site always hits one implementation) and *deoptimizes* back to the interpreter if an assumption breaks. Megamorphic call sites (many implementations) inline poorly — relevant when polymorphism ([[languages/01-java/01-language/03-oop|OOP]]) sits in a hot path.
 
 ## The JIT compiler: compilation counting, run
 <!-- bite: a72a319e-6d1d-4c5b-a784-fc53876c6d95 -->
@@ -287,7 +287,7 @@ This table *is* the low-latency conversation. A trading/market-data system canno
 
 You rarely tune the collector directly; you reduce how hard it has to work. Every object allocated is future GC work, so allocation rate drives pause frequency. This connects straight to the language notes:
 
-- Building a `String` in a loop with `+` allocates a new object each iteration → `StringBuilder` instead ([[languages/01-java/01-language/01-fundamentals|Fundamentals]]).
+- Building a `String` in a loop with `+` allocates a new object each iteration → `StringBuilder` instead ([[languages/01-java/01-language/02-fundamentals|Fundamentals]]).
 - Boxing (`Integer` for every `int`) allocates; primitive-specialized types (`OptionalInt`, `IntStream`, primitive arrays) don't — the pipeline's `HashSet<Long>` of millions of boxed longs is real allocation pressure, which is exactly why a Bloom filter (a fixed bit array) is offered as the low-memory alternative in [[languages/01-java/06-applied-systems/02-id-generation-and-idempotency|ID Generation]].
 - Pre-sizing collections (`new ArrayList<>(n)`) avoids reallocation churn.
 

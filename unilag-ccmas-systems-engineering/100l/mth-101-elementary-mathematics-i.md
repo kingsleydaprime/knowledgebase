@@ -16,11 +16,14 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/01-core/01-numbers/04-sets/01-sets|Sets, subsets, union, intersection, complements and Venn diagrams]]**
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#What a set is|What a set is]]
    - [[mathematics/01-core/01-numbers/04-sets/01-sets#Why are sets important to computing?|Why are sets important to computing?]]
 2. **[[mathematics/01-core/00-foundations/01-number-systems|Real numbers, integers, rational and irrational numbers]]**
+   - [[mathematics/01-core/00-foundations/01-number-systems#What a number system is|What a number system is]]
    - [[mathematics/01-core/00-foundations/01-number-systems#1.1 Natural Numbers|1.1 Natural Numbers]]
    - [[mathematics/01-core/00-foundations/01-number-systems#Something interesting happens with decimals|Something interesting happens with decimals]]
 3. **[[mathematics/02-discrete-math/05-induction-and-recursion|Mathematical induction]]**
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#What induction and recursion are|What induction and recursion are]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#The idea|The idea]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Weak induction|Weak induction]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Strong induction|Strong induction]]
@@ -54,14 +57,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Roots of unity|Roots of unity]]
    - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Your turn: fourth roots of −16|Your turn: fourth roots of −16]]
 10. **[[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities|Circular measure, the unit circle and trigonometric functions of any angle]]**
-   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#1. Why this exists|1. Why this exists]]
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#2. The unit circle definition|2. The unit circle definition]]
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#3. Signs by quadrant|3. Signs by quadrant]]
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#4. The graphs|4. The graphs]]
-11. **[[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities|Trigonometric identities: addition and factor formulae]]**
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#5. The identities, derived|5. The identities, derived]]
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#6. Solving trigonometric equations|6. Solving trigonometric equations]]
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#Worked example — runnable|Worked example — runnable]]
+11. **[[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities|Trigonometric identities: addition and factor formulae]]**
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#What trigonometric graphs and identities are|What trigonometric graphs and identities are]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#1. Why this exists|1. Why this exists]]
 
 ## About this page
 

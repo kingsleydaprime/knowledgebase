@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/02-discrete-math/06-combinatorics-and-counting|Permutations and combinations]]**
+   - [[mathematics/02-discrete-math/06-combinatorics-and-counting#What combinatorics is|What combinatorics is]]
    - [[mathematics/02-discrete-math/06-combinatorics-and-counting#Why counting is a subject|Why counting is a subject]]
    - [[mathematics/02-discrete-math/06-combinatorics-and-counting#The two basic rules|The two basic rules]]
    - [[mathematics/02-discrete-math/06-combinatorics-and-counting#Permutations and combinations|Permutations and combinations]]
@@ -26,6 +27,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/02-discrete-math/06-combinatorics-and-counting#Where counting is applied|Where counting is applied]]
    - [[mathematics/02-discrete-math/06-combinatorics-and-counting#Practical notes|Practical notes]]
 2. **[[mathematics/05-probability-statistics/03-probability/01-probability|Concepts and principles of probability]]**
+   - [[mathematics/05-probability-statistics/03-probability/01-probability#What probability is|What probability is]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#3. The rules|3. The rules]]
@@ -40,6 +42,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/04-probability-and-statistics/03-bayes-theorem#Why "naive"|Why "naive"]]
    - [[machine-learning/04-probability-and-statistics/03-bayes-theorem#Gotchas|Gotchas]]
 4. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Discrete and continuous random variables, expectation and variance]]**
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#What a random variable is|What a random variable is]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#3. Expectation and variance|3. Expectation and variance]]
@@ -48,6 +51,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#5. Poisson as a limit of binomial|5. Poisson as a limit of binomial]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#Worked example — runnable|Worked example — runnable]]
 6. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Sampling distributions and the central limit theorem]]**
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#What inference is|What inference is]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#3. The Central Limit Theorem|3. The Central Limit Theorem]]
@@ -55,6 +59,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#5. Hypothesis testing|5. Hypothesis testing]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#Worked example — runnable|Worked example — runnable]]
 7. **[[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Exploratory data analysis: frequency graphs, histograms, stem-and-leaf plots, bar charts and scatter plots]]**
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#What descriptive statistics is|What descriptive statistics is]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#3. The three averages|3. The three averages]]

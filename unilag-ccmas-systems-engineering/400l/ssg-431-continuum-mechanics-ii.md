@@ -17,6 +17,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[continuum-mechanics/03-kinematics-of-deformation|Referential and spatial descriptions of deformation and motion]]**
+   - [[continuum-mechanics/03-kinematics-of-deformation#What kinematics of deformation is|What kinematics of deformation is]]
    - [[continuum-mechanics/03-kinematics-of-deformation#The two configurations|The two configurations]]
    - [[continuum-mechanics/03-kinematics-of-deformation#Lagrangian vs Eulerian|Lagrangian vs Eulerian]]
    - [[continuum-mechanics/03-kinematics-of-deformation#The material derivative|The material derivative]]
@@ -26,6 +27,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/03-kinematics-of-deformation#Compatibility|Compatibility]]
    - [[continuum-mechanics/03-kinematics-of-deformation#The small-strain simplification|The small-strain simplification]]
 2. **[[continuum-mechanics/04-strain-measures|The deformation gradient, the polar decomposition and measures of shape change]]**
+   - [[continuum-mechanics/04-strain-measures#What strain is|What strain is]]
    - [[continuum-mechanics/04-strain-measures#The requirement|The requirement]]
    - [[continuum-mechanics/04-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
    - [[continuum-mechanics/04-strain-measures#Green–Lagrange strain|Green–Lagrange strain]]
@@ -36,6 +38,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[continuum-mechanics/15-material-and-spatial-time-derivatives|Material and spatial time derivatives and gradients]]**
 4. **[[continuum-mechanics/14-conservation-laws-for-a-control-volume|The Leibniz-Reynolds transport theorem]]**
 5. **[[continuum-mechanics/05-stress|Stress: Cauchy's lemma and Cauchy's stress law]]**
+   - [[continuum-mechanics/05-stress#What stress is|What stress is]]
    - [[continuum-mechanics/05-stress#Traction|Traction]]
    - [[continuum-mechanics/05-stress#Cauchy's theorem|Cauchy's theorem]]
    - [[continuum-mechanics/05-stress#Reading the components|Reading the components]]
@@ -46,6 +49,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/05-stress#You cannot measure stress|You cannot measure stress]]
    - [[continuum-mechanics/05-stress#Equilibrium|Equilibrium]]
 6. **[[continuum-mechanics/06-conservation-laws|Balance laws of mass, momentum and energy; heat flow and the second law]]**
+   - [[continuum-mechanics/06-conservation-laws#What a conservation law is|What a conservation law is]]
    - [[continuum-mechanics/06-conservation-laws#The pattern|The pattern]]
    - [[continuum-mechanics/06-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
    - [[continuum-mechanics/06-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]
@@ -55,6 +59,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/06-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
    - [[continuum-mechanics/06-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
 7. **[[continuum-mechanics/07-constitutive-models|Constitutive modelling]]**
+   - [[continuum-mechanics/07-constitutive-models#What a constitutive model is|What a constitutive model is]]
    - [[continuum-mechanics/07-constitutive-models#The closure problem|The closure problem]]
    - [[continuum-mechanics/07-constitutive-models#The rules a model must obey|The rules a model must obey]]
    - [[continuum-mechanics/07-constitutive-models#The classification|The classification]]

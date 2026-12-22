@@ -16,7 +16,7 @@
 ## Lessons
 
 - [[languages/11-matlab/00-introduction|00 — Introduction to MATLAB]]: what MATLAB is for and the route, before lesson 01.
-1. [[languages/11-matlab/01-the-matlab-environment|01 — The MATLAB Environment]]: the desktop, the command window and the workspace.
+1. [[languages/11-matlab/01-installing-and-setting-up-matlab|01 — Installing and Setting Up MATLAB]]: getting MATLAB, MATLAB Online or GNU Octave, the version, the desktop, the command window and the workspace, and a first script.
 2. [[languages/11-matlab/02-m-files|02 — M-Files]]: scripts and functions saved as .m files.
 3. [[languages/11-matlab/03-programming-in-matlab|03 — Programming in MATLAB]]: variables, matrices, loops, conditions and functions.
 4. [[languages/11-matlab/04-visualisation|04 — Visualisation]]: plotting data and functions in 2D and 3D.

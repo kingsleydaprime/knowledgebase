@@ -9,7 +9,7 @@ id: b65f4d36-b2c5-4816-8db2-f31eb4bb7296
 ## Before you start
 <!-- bite: 466a8b49-a7ce-4c50-93a9-079ba5f4a6b7 -->
 
-You need [[languages/01-java/01-language/02-oop|02 — OOP]] for inheritance and interfaces, because sealed types close a hierarchy you already know how to open. You also lean on [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for types and declarations (what `var` leaves unsaid), [[languages/01-java/01-language/04-collections|04 — Collections]] for the `HashMap` declaration `var` shortens, [[languages/01-java/01-language/05-functional-programming|05 — Functional Programming]] for the functional style pattern matching pairs with, and [[languages/01-java/01-language/06-exceptions|06 — Exceptions]] for the `IllegalArgumentException` a compact constructor throws.
+You need [[languages/01-java/01-language/03-oop|03 — OOP]] for inheritance and interfaces, because sealed types close a hierarchy you already know how to open. You also lean on [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for types and declarations (what `var` leaves unsaid), [[languages/01-java/01-language/05-collections|05 — Collections]] for the `HashMap` declaration `var` shortens, [[languages/01-java/01-language/06-functional-programming|06 — Functional Programming]] for the functional style pattern matching pairs with, and [[languages/01-java/01-language/07-exceptions|07 — Exceptions]] for the `IllegalArgumentException` a compact constructor throws.
 
 After this lesson you will be able to:
 
@@ -656,13 +656,13 @@ Records trade mutability and inheritance for generated boilerplate: final fields
 
 Data now carries itself, closed hierarchies dispatch exhaustively, and the everyday lines — `var`, text blocks, arrow switches — read the way they mean. One surface remains in this section: the standard library an ordinary programme actually touches day to day — time, patterns, files, sockets and keys.
 
-**Next:** [[languages/01-java/01-language/08-core-apis|08 — Core APIs]]. `java.time`, regular expressions, NIO files, loopback networking, modules, annotations and cryptography — the toolkit lesson that completes section 01.
+**Next:** [[languages/01-java/01-language/09-core-apis|09 — Core APIs]]. `java.time`, regular expressions, NIO files, loopback networking, modules, annotations and cryptography — the toolkit lesson that completes section 01.
 
 ## Related
 <!-- bite: 36a24978-5ee9-4ade-94e2-61222fb6366d -->
 - [[languages/01-java/03-tooling/03-lombok-and-builders|Lombok & Builders]] — the library records partly supersede
-- [[languages/01-java/01-language/02-oop|OOP]] — sealed types close an inheritance hierarchy
-- [[languages/01-java/01-language/05-functional-programming|Functional Programming]] — pattern matching pairs with functional dispatch
+- [[languages/01-java/01-language/03-oop|OOP]] — sealed types close an inheritance hierarchy
+- [[languages/01-java/01-language/06-functional-programming|Functional Programming]] — pattern matching pairs with functional dispatch
 
 ## About this lesson
 <!-- bite: 19a2865b-9685-4b3b-88ab-4e8528910b63 -->

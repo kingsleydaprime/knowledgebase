@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[operations-research/07-integer-programming|Integer programming]]**
+   - [[operations-research/07-integer-programming#What integer programming is|What integer programming is]]
    - [[operations-research/07-integer-programming#1. Why this exists|1. Why this exists]]
    - [[operations-research/07-integer-programming#2. Why not just round?|2. Why not just round?]]
    - [[operations-research/07-integer-programming#3. Modelling with binary variables|3. Modelling with binary variables]]
@@ -25,6 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/07-integer-programming#7. Why it's hard|7. Why it's hard]]
    - [[operations-research/07-integer-programming#Worked example — LP relaxation vs MILP in SciPy|Worked example — LP relaxation vs MILP in SciPy]]
 2. **[[operations-research/08-dynamic-programming|Dynamic programming]]**
+   - [[operations-research/08-dynamic-programming#What dynamic programming is|What dynamic programming is]]
    - [[operations-research/08-dynamic-programming#1. Why this exists|1. Why this exists]]
    - [[operations-research/08-dynamic-programming#2. The principle of optimality|2. The principle of optimality]]
    - [[operations-research/08-dynamic-programming#3. Backward recursion, step by step|3. Backward recursion, step by step]]
@@ -32,6 +34,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/08-dynamic-programming#5. When to use it, and when not|5. When to use it, and when not]]
    - [[operations-research/08-dynamic-programming#Worked example — the allocation recursion in Python|Worked example — the allocation recursion in Python]]
 3. **[[operations-research/06-network-models|Network problems: shortest route and maximum flow]]**
+   - [[operations-research/06-network-models#What a network model is|What a network model is]]
    - [[operations-research/06-network-models#1. Why this exists|1. Why this exists]]
    - [[operations-research/06-network-models#2. One problem underneath them all: minimum-cost flow|2. One problem underneath them all: minimum-cost flow]]
    - [[operations-research/06-network-models#3. Shortest path|3. Shortest path]]
@@ -41,6 +44,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/06-network-models#Worked example — assignment and max flow with SciPy|Worked example — assignment and max flow with SciPy]]
 4. **[[dsa/02-data-structures/09-graphs/05-minimum-spanning-trees|Minimum spanning trees]]**
 5. **[[operations-research/13-heuristics-and-metaheuristics|The travelling salesperson problem]]**
+   - [[operations-research/13-heuristics-and-metaheuristics#What heuristics and metaheuristics are|What heuristics and metaheuristics are]]
    - [[operations-research/13-heuristics-and-metaheuristics#1. Why this exists|1. Why this exists]]
    - [[operations-research/13-heuristics-and-metaheuristics#2. The running problem|2. The running problem]]
    - [[operations-research/13-heuristics-and-metaheuristics#3. Constructive: nearest neighbour|3. Constructive: nearest neighbour]]

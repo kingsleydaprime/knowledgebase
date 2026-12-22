@@ -9,7 +9,7 @@ id: 472a3ffa-7ebc-420c-998d-16b9090c04f5
 ## Before you start
 <!-- bite: f3ce8f15-79db-4af4-bd08-2a046f56ea16 -->
 
-You need [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for lambdas and try-with-resources, [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|01 — JVM Internals]] for the execution engine these threads are scheduled by, and [[languages/01-java/02-jvm-and-concurrency/02-concurrency|02 — Concurrency]] for thread pools, `ReentrantLock` vs `synchronized`, and the memory model virtual threads still live under. Plain `javac`/`java` only — no build tool anywhere in this section; the two concurrency exercises beside the previous lesson stay linked there, untouched here.
+You need [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for lambdas and try-with-resources, [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|01 — JVM Internals]] for the execution engine these threads are scheduled by, and [[languages/01-java/02-jvm-and-concurrency/02-concurrency|02 — Concurrency]] for thread pools, `ReentrantLock` vs `synchronized`, and the memory model virtual threads still live under. Plain `javac`/`java` only — no build tool anywhere in this section; the two concurrency exercises beside the previous lesson stay linked there, untouched here.
 
 After this lesson you will be able to:
 

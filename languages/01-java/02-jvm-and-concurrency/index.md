@@ -10,6 +10,6 @@ How Java actually runs, and how to make it run correctly and fast under concurre
 - [[languages/01-java/02-jvm-and-concurrency/exercises/index|Exercises]] — two unsolved, runnable exercises (a bounded blocking queue and a token-bucket rate limiter) with a red-to-green test harness. The notes give the vocabulary; these build the reps.
 
 ## Related
-- [[languages/01-java/01-language/04-collections|Collections]] — the thread-safe variants (`ConcurrentHashMap`) live at the intersection of these two sections
+- [[languages/01-java/01-language/05-collections|Collections]] — the thread-safe variants (`ConcurrentHashMap`) live at the intersection of these two sections
 - [[languages/01-java/06-applied-systems/03-batch-processing-and-performance|Batch Processing & Performance]] — where GC and concurrency show up as real throughput numbers
 - [[languages/01-java/index|Java course index]]

@@ -9,7 +9,7 @@ id: 1344b2b0-1aaa-4798-9b39-11301699403c
 ## Before you start
 <!-- bite: 7c340f46-9396-4686-87bb-3cefb3293e07 -->
 
-You need [[languages/01-java/01-language/02-oop|02 — OOP]] — classes, interfaces, `Comparable`, and the `equals`/`hashCode` contract — and the collections vocabulary will help but is not required: `List<String>` and `Map<String, SubscriptionRecord>` have been written on sight since the Fundamentals lesson. You should be able to say what a type parameter in `Comparable<T>` is already doing in the OOP lesson's `compareTo` signature.
+You need [[languages/01-java/01-language/03-oop|03 — OOP]] — classes, interfaces, `Comparable`, and the `equals`/`hashCode` contract — and the collections vocabulary will help but is not required: `List<String>` and `Map<String, SubscriptionRecord>` have been written on sight since the Fundamentals lesson. You should be able to say what a type parameter in `Comparable<T>` is already doing in the OOP lesson's `compareTo` signature.
 
 After this lesson you will be able to:
 
@@ -589,13 +589,13 @@ Generics buy compile-time checking for zero runtime cost — no specialised clas
 
 One `Box<T>` now serves every element type, `max` works over anything comparable, and the PECS refusals are quotable diagnostics rather than folklore. Everything so far, though, has used containers one at a time, by hand, in toy programmes. Real code chooses among lists, sets, maps, queues and deques — each with its own implementation costs — and iterates them safely.
 
-**Next:** [[languages/01-java/01-language/04-collections|04 — Collections]]. The `List`/`Set`/`Map`/`Queue`/`Deque` implementations and their costs, `Iterator` fail-fast semantics demonstrated at runtime, and `Comparable` against `Comparator`.
+**Next:** [[languages/01-java/01-language/05-collections|05 — Collections]]. The `List`/`Set`/`Map`/`Queue`/`Deque` implementations and their costs, `Iterator` fail-fast semantics demonstrated at runtime, and `Comparable` against `Comparator`.
 
 ## Related
 <!-- bite: 98b1010d-9d77-473b-805e-eae35516bd30 -->
-- [[languages/01-java/01-language/04-collections|Collections]] — the generics you use constantly
-- [[languages/01-java/01-language/05-functional-programming|Functional Programming]] — `Function<T,R>`, `Predicate<T>`, and other generic functional interfaces
-- [[languages/01-java/01-language/02-oop|OOP]] — `Comparable<T>` and the type bounds it enables
+- [[languages/01-java/01-language/05-collections|Collections]] — the generics you use constantly
+- [[languages/01-java/01-language/06-functional-programming|Functional Programming]] — `Function<T,R>`, `Predicate<T>`, and other generic functional interfaces
+- [[languages/01-java/01-language/03-oop|OOP]] — `Comparable<T>` and the type bounds it enables
 
 ## About this lesson
 <!-- bite: d77c58ad-d6d9-48e8-bb5e-446d65f8a119 -->

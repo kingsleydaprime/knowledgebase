@@ -27,6 +27,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 2. **[[engineering-design-and-prototyping/40-assemblies-and-motion-constraints|Component-based design and assemblies with motion constraints]]**
 3. **[[engineering-design-and-prototyping/41-constrained-motion-and-animation|Constrained motion and animation]]**
 4. **[[hardware/10-kicad-basics|Electronics modelling: component libraries, schematics and board layout]]**
+   - [[hardware/10-kicad-basics#What KiCad is|What KiCad is]]
    - [[hardware/10-kicad-basics#Table of Contents|Table of Contents]]
    - [[hardware/10-kicad-basics#1. The Two Worlds of KiCad|1. The Two Worlds of KiCad]]
    - [[hardware/10-kicad-basics#2. Symbol vs Footprint|2. Symbol vs Footprint]]

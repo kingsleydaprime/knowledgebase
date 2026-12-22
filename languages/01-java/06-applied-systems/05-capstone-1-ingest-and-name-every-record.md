@@ -9,7 +9,7 @@ id: b879be6b-6a3b-499b-83fa-e37196c1a7b5
 ## Before you start
 <!-- bite: c4e59e77-3431-4222-b4f3-0c9f94456d07 -->
 
-You need [[languages/01-java/06-applied-systems/03-batch-processing-and-performance|03 — Batch Processing & Performance]] for streaming and the quote-tracking parser, [[languages/01-java/06-applied-systems/02-id-generation-and-idempotency|02 — ID Generation & Idempotency]] for the Snowflake shape and the business-key hash, and [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for `BigDecimal` amounts. Everything here is plain `javac`/`java` standard library, compiled and run as printed.
+You need [[languages/01-java/06-applied-systems/03-batch-processing-and-performance|03 — Batch Processing & Performance]] for streaming and the quote-tracking parser, [[languages/01-java/06-applied-systems/02-id-generation-and-idempotency|02 — ID Generation & Idempotency]] for the Snowflake shape and the business-key hash, and [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for `BigDecimal` amounts. Everything here is plain `javac`/`java` standard library, compiled and run as printed.
 
 After this lesson you will be able to:
 

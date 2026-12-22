@@ -9,7 +9,7 @@ id: b990d34d-c25b-46dc-93b3-3877459dea55
 ## Before you start
 <!-- bite: b2603cd2-e84b-4188-bdb8-dd9b3a74fc2b -->
 
-You need [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]]: variables and scope, `final`, methods, access modifiers, `static` vs instance, and pass-by-value — polymorphism is pass-by-value with a supertype reference, and the `equals`/`hashCode` contract is what hash collections in the next lessons will assume. You should be able to compile and run a single-file programme with plain `javac`:
+You need [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]]: variables and scope, `final`, methods, access modifiers, `static` vs instance, and pass-by-value — polymorphism is pass-by-value with a supertype reference, and the `equals`/`hashCode` contract is what hash collections in the next lessons will assume. You should be able to compile and run a single-file programme with plain `javac`:
 
 After this lesson you will be able to:
 
@@ -388,7 +388,7 @@ A class declared inside another. Four flavors, by use:
 - **Static nested** — a helper that doesn't need the outer instance (`Map.Entry`).
 - **Inner (non-static)** — holds an implicit reference to the enclosing object; can access its private fields.
 - **Local** — declared inside a method.
-- **Anonymous** — a one-shot implementation at the point of use, largely superseded by lambdas for single-method interfaces (see [[languages/01-java/01-language/05-functional-programming|Functional Programming]]).
+- **Anonymous** — a one-shot implementation at the point of use, largely superseded by lambdas for single-method interfaces (see [[languages/01-java/01-language/06-functional-programming|Functional Programming]]).
 
 All four run in Worked example 4 below: a static nested helper attached to an `Outer` class, an inner object reading the outer's private field, a local class inside a method, and an anonymous `Runnable`.
 
@@ -410,7 +410,7 @@ Break it and a `HashMap` can't find a key you definitely put in, because it look
 @Override public int hashCode() { return Objects.hash(id); }
 ```
 
-This is exactly the boilerplate Lombok's `@Data` and Java `record`s generate for you ([[languages/01-java/03-tooling/03-lombok-and-builders|Lombok]], [[languages/01-java/01-language/07-modern-java|Modern Java]]) — but you have to understand the contract to know why a broken `equals` corrupts a map, and to spot it in code that hand-rolls one.
+This is exactly the boilerplate Lombok's `@Data` and Java `record`s generate for you ([[languages/01-java/03-tooling/03-lombok-and-builders|Lombok]], [[languages/01-java/01-language/08-modern-java|Modern Java]]) — but you have to understand the contract to know why a broken `equals` corrupts a map, and to spot it in code that hand-rolls one.
 
 ## Worked example 3: the contract, broken on purpose and then kept
 <!-- bite: 9ab45ee2-a01f-4296-b6e8-787c171d5fb3 -->
@@ -496,7 +496,7 @@ Car car = new Car("Toyota", "Corolla", 2024);
 System.out.println(car);   // System.out.println(car.toString()) — "2024 Toyota Corolla"
 ```
 
-This is purely for a human-readable representation (logging, debugging) — distinct from `equals`/`hashCode`, which define *identity*. Records and Lombok's `@Data` generate `toString` for you ([[languages/01-java/01-language/07-modern-java|Modern Java]], [[languages/01-java/03-tooling/03-lombok-and-builders|Lombok]]).
+This is purely for a human-readable representation (logging, debugging) — distinct from `equals`/`hashCode`, which define *identity*. Records and Lombok's `@Data` generate `toString` for you ([[languages/01-java/01-language/08-modern-java|Modern Java]], [[languages/01-java/03-tooling/03-lombok-and-builders|Lombok]]).
 
 ## Arrays of objects
 <!-- bite: d3f2fc9e-787f-4660-93fd-4022e02b3e99 -->
@@ -514,12 +514,12 @@ for (Car c : garage) {
 }
 ```
 
-This is the shape behind the beginner "quiz" and "library of books" projects — an array of custom objects walked with a for-each loop. For a resizable version, use `ArrayList<Car>` ([[languages/01-java/01-language/04-collections|Collections]]). Remember the `null` start: printing slot $0$ before assigning it prints `null`, and calling a method on it throws — Worked example 4 prints the fresh slot first so you see it.
+This is the shape behind the beginner "quiz" and "library of books" projects — an array of custom objects walked with a for-each loop. For a resizable version, use `ArrayList<Car>` ([[languages/01-java/01-language/05-collections|Collections]]). Remember the `null` start: printing slot $0$ before assigning it prints `null`, and calling a method on it throws — Worked example 4 prints the fresh slot first so you see it.
 
 ## Object lifecycle and initializer blocks
 <!-- bite: 3a5122f2-56c7-49cb-be07-b1545f321540 -->
 
-An object lives from `new` until it becomes unreachable, at which point it's eligible for garbage collection ([[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|JVM Internals]]). Construction order: static initializers (once, at class load) → instance initializer blocks and field initializers (in source order, top to bottom) → constructor body. `finalize()` is deprecated and effectively dead — for cleanup, use try-with-resources / `AutoCloseable` ([[languages/01-java/01-language/06-exceptions|Exceptions]]), never a finalizer. Compiling a class that overrides `finalize()` with `-Xlint:all` on Temurin 21.0.13 gives one real warning, quoted trimmed:
+An object lives from `new` until it becomes unreachable, at which point it's eligible for garbage collection ([[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|JVM Internals]]). Construction order: static initializers (once, at class load) → instance initializer blocks and field initializers (in source order, top to bottom) → constructor body. `finalize()` is deprecated and effectively dead — for cleanup, use try-with-resources / `AutoCloseable` ([[languages/01-java/01-language/07-exceptions|Exceptions]]), never a finalizer. Compiling a class that overrides `finalize()` with `-Xlint:all` on Temurin 21.0.13 gives one real warning, quoted trimmed:
 
 ```text
 DeprecationCheck.java:3: warning: [removal] finalize() in Object has been deprecated and marked for removal
@@ -791,13 +791,13 @@ Encapsulation trades a little ceremony for invariants that live in one place; in
 
 Classes now carry their state and guard it, subtypes dispatch by object, interfaces promise capabilities, and equal objects hash alike or maps lose them. One limitation stands out in everything you ran: every field type was written out in full — `Box` would need rewriting for `String`, for `Transaction`, for every element type. The compiler knows the shape of the container but nothing about its contents.
 
-**Next:** [[languages/01-java/01-language/03-generics|03 — Generics]]. Type parameters, bounded types, wildcards with the PECS rule taught by compiling and failing programmes, and type erasure — so one `Box<T>` serves every element type, safely.
+**Next:** [[languages/01-java/01-language/04-generics|04 — Generics]]. Type parameters, bounded types, wildcards with the PECS rule taught by compiling and failing programmes, and type erasure — so one `Box<T>` serves every element type, safely.
 
 ## Related
 <!-- bite: 52d3b45f-4f02-4956-b37b-77b6ce30652c -->
-- [[languages/01-java/01-language/01-fundamentals|Fundamentals]] — access modifiers, static vs instance
-- [[languages/01-java/01-language/03-generics|Generics]] — parameterizing the types these classes hold
-- [[languages/01-java/01-language/07-modern-java|Modern Java]] — records and sealed classes, the modern evolution of OOP modeling
+- [[languages/01-java/01-language/02-fundamentals|Fundamentals]] — access modifiers, static vs instance
+- [[languages/01-java/01-language/04-generics|Generics]] — parameterizing the types these classes hold
+- [[languages/01-java/01-language/08-modern-java|Modern Java]] — records and sealed classes, the modern evolution of OOP modeling
 - [[concepts/02-design-patterns/index|Design Patterns]] — OOP patterns applied
 
 ## About this lesson

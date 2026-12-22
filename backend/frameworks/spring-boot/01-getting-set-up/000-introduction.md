@@ -9,7 +9,7 @@ id: 24df1255-88aa-4894-9666-6c80cdf55a2b
 ## Before you start
 <!-- bite: 54873c76-88b3-482d-9443-d44736bfc8ba -->
 
-You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` statements and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You do not need to know Java well yet; each lesson explains the Java it uses, and [[languages/01-java/01-language/01-fundamentals|Java Fundamentals]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
+You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` statements and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You do not need to know Java well yet; each lesson explains the Java it uses, and [[languages/01-java/01-language/02-fundamentals|Java Fundamentals]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
 
 By the end of this lesson you can:
 

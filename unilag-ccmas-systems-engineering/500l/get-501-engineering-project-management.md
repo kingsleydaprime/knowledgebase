@@ -93,6 +93,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/22-risk-and-uncertainty-1#How each category affects economic decisions|How each category affects economic decisions]]
    - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: a market-risk shock priced into present worth|Worked examples]] (2)
 10. **[[operations-research/02-formulating-linear-programs|Linear programming as an aid to decisions; transport and materials handling]]**
+   - [[operations-research/02-formulating-linear-programs#What a linear program is|What a linear program is]]
    - [[operations-research/02-formulating-linear-programs#1. Why this exists|1. Why this exists]]
    - [[operations-research/02-formulating-linear-programs#2. The four assumptions hiding in "linear"|2. The four assumptions hiding in "linear"]]
    - [[operations-research/02-formulating-linear-programs#3. A method for formulating|3. A method for formulating]]

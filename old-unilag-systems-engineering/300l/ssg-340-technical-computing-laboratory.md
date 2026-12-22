@@ -49,16 +49,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[research/17-authoring-tools#Step 4: a tracked read-through|Step 4: a tracked read-through]]
    - [[research/17-authoring-tools#Step 5: export and check the PDF|Step 5: export and check the PDF]]
    - [[research/17-authoring-tools#Your project so far|Your project so far]]
-5. **[[languages/11-matlab/01-the-matlab-environment|The MATLAB environment]]**
-   - [[languages/11-matlab/01-the-matlab-environment#What the MATLAB environment is|What the MATLAB environment is]]
-   - [[languages/11-matlab/01-the-matlab-environment#Where we stopped|Where we stopped]]
-   - [[languages/11-matlab/01-the-matlab-environment#Step 1: look at the five places before typing anything|Step 1: look at the five places before typing anything]]
-   - [[languages/11-matlab/01-the-matlab-environment#Step 2: type the tour, one line at a time|Step 2: type the tour, one line at a time]]
-   - [[languages/11-matlab/01-the-matlab-environment#Step 3: Command Window now, saved file later|Step 3: Command Window now, saved file later]]
-   - [[languages/11-matlab/01-the-matlab-environment#Step 4: the semicolon, and the automatic ans|Step 4: the semicolon, and the automatic ans]]
-   - [[languages/11-matlab/01-the-matlab-environment#Step 5: ask for help from inside the room|Step 5: ask for help from inside the room]]
-   - [[languages/11-matlab/01-the-matlab-environment#Worked example 1: the tour trace|Worked examples]] (3)
-   - [[languages/11-matlab/01-the-matlab-environment#The MATLAB in this lesson|The MATLAB in this lesson]]
+5. **[[languages/11-matlab/01-installing-and-setting-up-matlab|The MATLAB environment]]**
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#What MATLAB is|What MATLAB is]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Where we stopped|Where we stopped]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 1: Get MATLAB, or install Octave|Step 1: Get MATLAB, or install Octave]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 2: Record your version, and what each release brought|Step 2: Record your version, and what each release brought]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 3: Find the five places on the desktop|Step 3: Find the five places on the desktop]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 4: Type the tour, one line at a time|Step 4: Type the tour, one line at a time]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 5: The semicolon, and the automatic `ans`|Step 5: The semicolon, and the automatic `ans`]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 6: Ask for help from inside MATLAB|Step 6: Ask for help from inside MATLAB]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 7: Save and run a first script|Step 7: Save and run a first script]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Worked example 1: the tour trace|Worked examples]] (3)
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#The MATLAB in this lesson|The MATLAB in this lesson]]
 6. **[[languages/11-matlab/02-m-files|M-files]]**
    - [[languages/11-matlab/02-m-files#What an M-file is|What an M-file is]]
    - [[languages/11-matlab/02-m-files#Where we stopped|Where we stopped]]

@@ -41,6 +41,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6)
    - [[control-theory/55-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
 4. **[[control-theory/20-time-response-2|Response analysis of second-order systems]]**
+   - [[control-theory/20-time-response-2#What a second-order system is|What a second-order system is]]
    - [[control-theory/20-time-response-2#Second-order systems: the two numbers|Second-order systems: the two numbers]]
    - [[control-theory/20-time-response-2#Second-order systems: the four shapes|Second-order systems: the four shapes]]
    - [[control-theory/20-time-response-2#Reading the poles|Reading the poles]]

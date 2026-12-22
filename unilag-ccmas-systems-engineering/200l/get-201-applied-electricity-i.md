@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[how-computers-work/01-electricity/01-charge-current-and-voltage|Charge, current and electric fields]]**
+   - [[how-computers-work/01-electricity/01-charge-current-and-voltage#What charge, current and voltage are|What charge, current and voltage are]]
    - [[how-computers-work/01-electricity/01-charge-current-and-voltage#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/01-electricity/01-charge-current-and-voltage#2. Terminology|2. Terminology]]
    - [[how-computers-work/01-electricity/01-charge-current-and-voltage#3. Charge — the underlying quantity|3. Charge — the underlying quantity]]
@@ -28,6 +29,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/01-electricity/01-charge-current-and-voltage#10. Practice — independent task|10. Practice — independent task]]
    - [[how-computers-work/01-electricity/01-charge-current-and-voltage#11. Tradeoffs and limits of this model|11. Tradeoffs and limits of this model]]
 2. **[[how-computers-work/01-electricity/02-resistance-and-ohms-law|Resistance and Ohm's law]]**
+   - [[how-computers-work/01-electricity/02-resistance-and-ohms-law#What resistance is|What resistance is]]
    - [[how-computers-work/01-electricity/02-resistance-and-ohms-law#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/01-electricity/02-resistance-and-ohms-law#2. Terminology|2. Terminology]]
    - [[how-computers-work/01-electricity/02-resistance-and-ohms-law#3. Where resistance comes from|3. Where resistance comes from]]
@@ -42,6 +44,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/01-electricity/02-resistance-and-ohms-law#12. Tradeoffs and limits|12. Tradeoffs and limits]]
 3. **[[circuit-theory/06-magnetic-fields-and-magnetic-circuits|Magnetic fields and B-H curves]]**
 4. **[[how-computers-work/01-electricity/03-circuit-laws|Kirchhoff's laws]]**
+   - [[how-computers-work/01-electricity/03-circuit-laws#What circuit laws are|What circuit laws are]]
    - [[how-computers-work/01-electricity/03-circuit-laws#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/01-electricity/03-circuit-laws#2. Terminology|2. Terminology]]
    - [[how-computers-work/01-electricity/03-circuit-laws#3. Kirchhoff's two laws|3. Kirchhoff's two laws]]

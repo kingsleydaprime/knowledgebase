@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[systems-engineering/01-what-systems-engineering-is|Systems engineering overview]]**
+   - [[systems-engineering/01-what-systems-engineering-is#What systems engineering is|What systems engineering is]]
    - [[systems-engineering/01-what-systems-engineering-is#The problem it exists to solve|The problem it exists to solve]]
    - [[systems-engineering/01-what-systems-engineering-is#The three things it actually does|The three things it actually does]]
    - [[systems-engineering/01-what-systems-engineering-is#Emergence — the concept underneath all of it|Emergence — the concept underneath all of it]]
@@ -23,6 +24,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-engineering/01-what-systems-engineering-is#Why it isn't just senior software engineering|Why it isn't just senior software engineering]]
    - [[systems-engineering/01-what-systems-engineering-is#Where it shows up in this vault|Where it shows up in this vault]]
 2. **[[systems-engineering/06-the-lifecycle-and-the-v-model|The systems engineering process and the system development life cycle]]**
+   - [[systems-engineering/06-the-lifecycle-and-the-v-model#What the V-model is|What the V-model is]]
    - [[systems-engineering/06-the-lifecycle-and-the-v-model#The V|The V]]
    - [[systems-engineering/06-the-lifecycle-and-the-v-model#Verification and validation are different questions|Verification and validation are different questions]]
    - [[systems-engineering/06-the-lifecycle-and-the-v-model#The lifecycle|The lifecycle]]
@@ -36,6 +38,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/04-problem-definition#Methods for problem definition|Methods for problem definition]]
    - [[engineering-design-and-prototyping/04-problem-definition#The four methods on the backpack|The four methods on the backpack]]
 4. **[[systems-engineering/05-requirements|Requirements analysis]]**
+   - [[systems-engineering/05-requirements#What a requirement is|What a requirement is]]
    - [[systems-engineering/05-requirements#The hierarchy|The hierarchy]]
    - [[systems-engineering/05-requirements#Functional and non-functional|Functional and non-functional]]
    - [[systems-engineering/05-requirements#What makes a requirement good|What makes a requirement good]]
@@ -44,6 +47,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-engineering/05-requirements#Traceability|Traceability]]
    - [[systems-engineering/05-requirements#The software translation|The software translation]]
 5. **[[systems-engineering/07-architecture-and-interfaces|Functional analysis, architecting and concept definition]]**
+   - [[systems-engineering/07-architecture-and-interfaces#What architecture and interfaces are|What architecture and interfaces are]]
    - [[systems-engineering/07-architecture-and-interfaces#Functional versus physical|Functional versus physical]]
    - [[systems-engineering/07-architecture-and-interfaces#Coupling and cohesion, in physical systems|Coupling and cohesion, in physical systems]]
    - [[systems-engineering/07-architecture-and-interfaces#The Interface Control Document|The Interface Control Document]]
@@ -51,6 +55,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-engineering/07-architecture-and-interfaces#Design for change|Design for change]]
    - [[systems-engineering/07-architecture-and-interfaces#Conway's Law cuts both ways|Conway's Law cuts both ways]]
 6. **[[systems-engineering/10-mbse-and-modelling|MBSE]]**
+   - [[systems-engineering/10-mbse-and-modelling#What MBSE is|What MBSE is]]
    - [[systems-engineering/10-mbse-and-modelling#The problem with documents|The problem with documents]]
    - [[systems-engineering/10-mbse-and-modelling#SysML in five diagrams|SysML in five diagrams]]
    - [[systems-engineering/10-mbse-and-modelling#SysML v2|SysML v2]]
@@ -58,6 +63,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-engineering/10-mbse-and-modelling#The software parallels|The software parallels]]
    - [[systems-engineering/10-mbse-and-modelling#Is it worth it?|Is it worth it?]]
 7. **[[systems-engineering/08-trade-studies|Design decision support]]**
+   - [[systems-engineering/08-trade-studies#What a trade study is|What a trade study is]]
    - [[systems-engineering/08-trade-studies#The method|The method]]
    - [[systems-engineering/08-trade-studies#The matrix|The matrix]]
    - [[systems-engineering/08-trade-studies#How the matrix lies|How the matrix lies]]
@@ -71,6 +77,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-engineering/08-trade-studies#Consequences|Consequences]]
    - [[systems-engineering/08-trade-studies#When not to run one|When not to run one]]
 8. **[[systems-engineering/11-risk-and-failure-analysis|Risk management]]**
+   - [[systems-engineering/11-risk-and-failure-analysis#What risk and failure analysis is|What risk and failure analysis is]]
    - [[systems-engineering/11-risk-and-failure-analysis#Risk|Risk]]
    - [[systems-engineering/11-risk-and-failure-analysis#FMEA — bottom-up|FMEA — bottom-up]]
    - [[systems-engineering/11-risk-and-failure-analysis#Fault Tree Analysis — top-down|Fault Tree Analysis — top-down]]
@@ -78,6 +85,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-engineering/11-risk-and-failure-analysis#The cognitive part|The cognitive part]]
 9. **[[systems-engineering/13-software-systems-engineering|Software systems engineering]]**
 10. **[[systems-engineering/09-verification-and-validation|System integration, verification and validation]]**
+   - [[systems-engineering/09-verification-and-validation#What verification and validation are|What verification and validation are]]
    - [[systems-engineering/09-verification-and-validation#The four methods|The four methods]]
    - [[systems-engineering/09-verification-and-validation#The levels|The levels]]
    - [[systems-engineering/09-verification-and-validation#Test like reality, not like the lab|Test like reality, not like the lab]]

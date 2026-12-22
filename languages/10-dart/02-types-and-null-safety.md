@@ -9,7 +9,7 @@ id: 224f84b2-2843-4abb-82d9-f1aaee54ec96
 ## Before you start
 <!-- bite: 005dca68-4458-4420-87c1-6747b77d7618 -->
 
-You should already be able to read the syntax and greet snippets from [[languages/10-dart/01-why-dart-and-the-toolchain|01 — Why Dart, and the Toolchain]], and say what `final`, `const`, a default named argument and interpolation do there.
+You should already be able to read the hello and greet programs from [[languages/10-dart/01-installing-and-setting-up-dart|01 — Installing and Setting Up Dart]], and say what `final`, `const`, a default named argument and interpolation do there.
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ Think of a cloakroom with numbered tickets. Some tickets are issued only when a 
 ## Where we stopped
 <!-- bite: 8095398b-eec5-4520-8651-9d56b3501bcb -->
 
-The thread so far is by name: the syntax snippet and greet snippet from lesson 01. This lesson adds standalone snippets of its own — the maybe snippet, the user field snippet, the `late` fragments, and the records and sealed snippets — each either a whole programme with a `main`, or labelled a fragment where it leans on types defined elsewhere. No cumulative project folder was invented for them, and no project tree is shown. Outputs are what each snippet should print or return, modelled in `scripts/diagrams/dart_course.py`; nothing here was run on the authoring machine.
+Lesson 01 left `dart_course/` with `hello.dart` and `greet.dart`, both run with `dart run`. This lesson adds files of its own to the same folder (the maybe snippet, the user field snippet, the `late` examples, and the records and sealed snippets), each a whole program with a `main` you run the same way, or labelled a fragment where it leans on types defined elsewhere. Outputs are what each snippet should print or return, modelled in `scripts/diagrams/dart_course.py`; nothing here was run on the authoring machine.
 
 ## Terms used in this lesson
 <!-- bite: 38dd2a78-3f51-4804-a365-12a03addc009 -->
@@ -467,7 +467,7 @@ Try each one before you open the answer.
 ## Tradeoffs, limits and extensions
 <!-- bite: 4763d26e-508c-4b6d-9ce1-54aeb6589f78 -->
 
-Soundness is bought by there being no Java boundary to cross: within Dart, a `String` is never null at runtime, and the hole that remains in the neighbours' story does not exist here — that contrast is stated as a language rule and linked to the Kotlin lesson rather than re-derived. Promotion's limit is the mirror of that guarantee: it stops at fields other references can rewrite, which is why the copy-to-a-local idiom carries the load. `late` trades the compile-time promise for an initialisation-order promise, and `dynamic` remains the standing escape hatch that moves errors to runtime. Records and sealed classes close the data-modelling gap with Kotlin and Swift, except that `freezed` plus a build step is still needed for generated equality and copying. Runtime behaviour beyond the modelled traces — what a bang assertion throws on a given SDK version, for instance — stays `[reference]` here: stated as a language rule in the original notes, not observed on this machine.
+Soundness is bought by there being no Java boundary to cross: within Dart, a `String` is never null at runtime, and the hole that remains in the neighbours' story does not exist here — that contrast is stated as a language rule and linked to the Kotlin lesson rather than re-derived. Promotion's limit is the mirror of that guarantee: it stops at fields other references can rewrite, which is why the copy-to-a-local idiom carries the load. `late` trades the compile-time promise for an initialisation-order promise, and `dynamic` remains the standing escape hatch that moves errors to runtime. Records and sealed classes close the data-modelling gap with Kotlin and Swift, except that `freezed` plus a build step is still needed for generated equality and copying.
 
 ## Before moving on
 <!-- bite: b33d1290-7cb2-49a7-a468-c257715cbf1d -->
@@ -486,5 +486,5 @@ The maybe programme now passes null safely, narrows honestly on a local copy, an
 <!-- bite: cae3d487-57f6-4b95-9e1f-100533d0be02 -->
 
 - **Not run yet:** no Dart or Flutter toolchain exists on the authoring machine (one bounded recheck: `which dart flutter` found nothing; `/opt/flutter/bin/dart`, `~/flutter/bin/dart`, `~/.pub-cache/bin/dart` and `/usr/lib/dart/bin/dart` do not exist; nothing was installed or downloaded), so the maybe programme and the sealed programme above are what they should print, modelled in `scripts/diagrams/dart_course.py` (the length of `"Ada"` is $3$; a null-aware access on null returns null and coalescing then supplies `'default'`; a local narrows in the model while a field of another object does not until copied; a lazy `late final` loader runs once across two reads; $7 / 2 = 3.5$ against $7$ `~/` $2 = 3$; `analyse([1, 2, 3])` returns $(6, 3)$; three sealed cases render `Loading…`, `2 items` and `No connection`, with a four-item variant at `4 items`) — asserted there before drawing, not observed Dart behaviour, and the promotion states are labelled modelled. Promotion refusals, the bang outcome on null and sealed exhaustiveness failures are stated as language rules. A LIVE-style queue entry for this subject puts the first real compile-and-run of these snippets first among lessons 01–03's risks, ahead of any `freezed` generation check.
-- **Level:** Beginner → Intermediate. Lesson 02 of [[languages/10-dart/index|the Dart subject]]: sound null safety, and what "sound" actually buys. This subject stays deliberately shorter because Dart holds few surprises for anyone who knows Java, C#, Kotlin, Swift or TypeScript, and the Flutter and mobile framework material lives in the mobile track — Flutter depth here stays bounded to the snippets above. `[reference]` — from the pre-conversion notes for this subject (Aug 2026), read from sources rather than learned through shipped production experience; modelled traces do not turn that into run evidence.
+- **Level:** Beginner → Intermediate. Lesson 02 of [[languages/10-dart/index|the Dart subject]]: sound null safety, and what "sound" actually buys. This subject stays deliberately shorter because Dart holds few surprises for anyone who knows Java, C#, Kotlin, Swift or TypeScript, and the Flutter and mobile framework material lives in the mobile track — Flutter depth here stays bounded to the snippets above.
 - **Sources:** the Dart subject's pre-conversion lesson 02 notes and subject page (reference, Aug 2026).

@@ -9,7 +9,7 @@ id: 86f8766e-fffb-4b1a-8759-8209160e44ff
 ## Before you start
 <!-- bite: 844c6249-9ade-48f0-a3f0-db8719f3cac4 -->
 
-You need [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for classes and lambdas, [[languages/01-java/01-language/02-oop|02 — OOP]] for `Runnable`, [[languages/01-java/01-language/05-functional-programming|05 — Functional Programming]] for lambdas capturing shared state, [[languages/01-java/01-language/06-exceptions|06 — Exceptions]] for checked `InterruptedException` and `finally`, and [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|01 — JVM Internals]] for the heap/stack layout these threads share. Plain `javac`/`java` only throughout — no build tool anywhere in this section. One scope note, stated once: the two exercises beside this lesson are linked at Practice, not converted here.
+You need [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for classes and lambdas, [[languages/01-java/01-language/03-oop|03 — OOP]] for `Runnable`, [[languages/01-java/01-language/06-functional-programming|06 — Functional Programming]] for lambdas capturing shared state, [[languages/01-java/01-language/07-exceptions|07 — Exceptions]] for checked `InterruptedException` and `finally`, and [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|01 — JVM Internals]] for the heap/stack layout these threads share. Plain `javac`/`java` only throughout — no build tool anywhere in this section. One scope note, stated once: the two exercises beside this lesson are linked at Practice, not converted here.
 
 After this lesson you will be able to:
 
@@ -102,7 +102,7 @@ class WorkerThread extends Thread {
 ## Threads — the starting point: `sleep()` and `join()`
 <!-- bite: 5b50c715-9508-4438-94dd-b9db496cc13f -->
 
-The single most common beginner mistake: **calling `run()` instead of `start()`.** `run()` just invokes the method on the *current* thread — no concurrency. `start()` is what asks the JVM to spawn a new thread and call `run()` there. `Thread.sleep(millis)` pauses the current thread (it throws the checked `InterruptedException`), and `join()` waits for another thread to finish — both used constantly in the countdown/alarm-clock projects ([[languages/01-java/01-language/08-core-apis|Core APIs]]).
+The single most common beginner mistake: **calling `run()` instead of `start()`.** `run()` just invokes the method on the *current* thread — no concurrency. `start()` is what asks the JVM to spawn a new thread and call `run()` there. `Thread.sleep(millis)` pauses the current thread (it throws the checked `InterruptedException`), and `join()` waits for another thread to finish — both used constantly in the countdown/alarm-clock projects ([[languages/01-java/01-language/09-core-apis|Core APIs]]).
 
 > The **runtime** side of the JVM — class loading, the JIT, the heap/stack layout, and garbage collection — lives in [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|JVM Internals]]. This file keeps only the *memory model* (below), because that's a concurrency concern specifically: it's the set of rules governing what one thread is guaranteed to see of another's writes.
 

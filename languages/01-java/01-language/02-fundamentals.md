@@ -9,7 +9,7 @@ id: bf1a1e05-f2dd-4a95-8b81-f17002fe2e62
 ## Before you start
 <!-- bite: 42ac2734-b702-4edb-a2d5-67bab4198b3e -->
 
-You need the orientation in [[languages/01-java/00-introduction|00 — Introduction to Java]]: what Java and the JVM are for, and how to tell project-grounded notes from `[reference]` notes. No programming experience is assumed beyond having a terminal and a text editor. Every programme in this lesson is a single `.java` file compiled and run with plain `javac` and `java` — no build tool yet; Maven and Gradle belong to section 03, Tooling. The runs quoted here were made with `javac 21.0.13` (Temurin OpenJDK 21.0.13 LTS); that string is recorded for reproducibility, not required of your own machine.
+You need a working JDK and the `java-course/` folder from [[languages/01-java/01-language/01-installing-and-setting-up-java|01 — Installing and Setting Up Java]], where `Hello` was compiled with `javac` and run with `java`. Every programme in this lesson is a single `.java` file compiled and run with plain `javac` and `java` — no build tool yet; Maven and Gradle belong to section 03, Tooling. The runs quoted here were made with `javac 21.0.13` (Temurin OpenJDK 21.0.13 LTS); that string is recorded for reproducibility, not required of your own machine.
 
 After this lesson you will be able to:
 
@@ -37,7 +37,7 @@ Think of every Java variable as a labelled jar on a shelf. The label says what k
 ## Where we stopped
 <!-- bite: a5d46fdb-32a0-4165-b889-9a8972eab1e7 -->
 
-Section 01 as written has no single threaded project: these are standalone topic lessons, and the real-project spine is section 06, Applied Systems. So this lesson builds no project tree to show. What exists by the end is a set of standalone scratch programmes — `Hello`, `TypesCheck`, `StringsArraysCheck`, `PassByValueCheck`, `TempConverter`, `MoneyAndGuessCheck` and the small two-file package programme — each compiled with plain `javac` and run with plain `java` in a scratch folder. Where the original notes tie an example to the SIWES projects (the direct-debit package name, the `Boolean.TRUE.equals(...)` trigger-status line), that tie is kept exactly and the example is labelled a project-grounded fragment; the rest follows the roadmap.sh Java topics and is `[reference]` material, run-verified as described in About this lesson.
+Lesson 01 left `java-course/` with `Hello.java` compiled into `out/`. Section 01 has no single growing project (the real-project spine is section 06, Applied Systems), so each lesson adds standalone programs to the same folder: here `TypesCheck`, `StringsArraysCheck`, `PassByValueCheck`, `TempConverter`, `MoneyAndGuessCheck` and a small two-file package program, each compiled with `javac -d out` and run with `java -cp out`. Where an example comes from the SIWES projects (the direct-debit package name, the `Boolean.TRUE.equals(...)` trigger-status line), it is labelled a project-grounded fragment.
 
 ## Terms used in Java fundamentals
 <!-- bite: 60797bde-5af5-453a-a4c1-002bb5625e64 -->
@@ -87,7 +87,7 @@ A `.java` file is compiled by `javac` into `.class` bytecode, which the JVM load
 ## The program's entry point
 <!-- bite: 01a0d041-622a-431d-859c-7561148c59f1 -->
 
-Every programme starts at one method. Save this complete file as `Hello.java` and run it — **Step 1**:
+Every programme starts at one method. Lesson 01's `Hello.java` had two lines in `main`; here is the smallest version, to look at each word — **Step 1**:
 
 ```java
 public class Hello {
@@ -106,7 +106,7 @@ java -cp out Hello
 
 It printed `Hello`. `main` must be `public static void` with a `String[]` parameter — `static` because the JVM calls it without constructing an object first (see Static vs instance below). Every file's public class name must match the filename exactly (`Hello.java` ↔ `class Hello`).
 
-**Done when** `Hello` prints `Hello` from your own scratch folder, compiled by `javac` and run by `java`, with no build tool involved.
+**Done when** `Hello` prints `Hello` from `java-course/`, compiled by `javac` and run by `java`, and you can say why `main` is `static`.
 
 ## Packages and imports
 <!-- bite: ed17690d-6e7f-48d6-af2b-4d9cbd41af35 -->
@@ -222,7 +222,7 @@ int back = (int) l;     // narrowing — explicit cast required
 int truncated = (int) 3.99;   // 3 — the fractional part is dropped, not rounded
 ```
 
-For objects, a cast asserts a subtype relationship the compiler can't prove; if wrong at runtime it throws `ClassCastException` (which modern **pattern matching** makes safer — see [[languages/01-java/01-language/07-modern-java|Modern Java]]).
+For objects, a cast asserts a subtype relationship the compiler can't prove; if wrong at runtime it throws `ClassCastException` (which modern **pattern matching** makes safer — see [[languages/01-java/01-language/08-modern-java|Modern Java]]).
 
 **Done when** you can say, before running, what `(int) 3.99` gives and why — dropped fraction, never rounded — and what `long l = i` gives for free that the reverse direction does not.
 
@@ -385,7 +385,7 @@ String note = scanner.nextLine();     // now reads real input, not ""
 ## Console I/O: Scanner as a resource
 <!-- bite: 995584be-d427-4a5c-8a26-28f0744f1d6a -->
 
-Because `Scanner` is a resource, the idiomatic form is **try-with-resources**, which closes it automatically ([[languages/01-java/01-language/06-exceptions|Exceptions]]). This is a **project-shaped fragment**, labelled as such; its pieces (next-token reads and `printf`) run complete in Worked example 4:
+Because `Scanner` is a resource, the idiomatic form is **try-with-resources**, which closes it automatically ([[languages/01-java/01-language/07-exceptions|Exceptions]]). This is a **project-shaped fragment**, labelled as such; its pieces (next-token reads and `printf`) run complete in Worked example 4:
 
 ```java
 try (Scanner scanner = new Scanner(System.in)) {
@@ -508,7 +508,7 @@ String user   = email.substring(0, at);   // "Kingsley"  — indices 0..7
 String domain = email.substring(at + 1);  // "gmail.com"  — index 9 to the end
 ```
 
-For multi-line strings, use **text blocks** ([[languages/01-java/01-language/07-modern-java|Modern Java]]) — triple-quoted `"""..."""`, ideal for the ASCII art the beginner dice-roller project builds:
+For multi-line strings, use **text blocks** ([[languages/01-java/01-language/08-modern-java|Modern Java]]) — triple-quoted `"""..."""`, ideal for the ASCII art the beginner dice-roller project builds:
 
 ```java
 String dieFace = """
@@ -532,7 +532,7 @@ int n = xs.length;              // a field, not a method (unlike String.length()
 int[][] grid = new int[3][4];   // 2D
 ```
 
-For a growable sequence, reach for `ArrayList` ([[languages/01-java/01-language/04-collections|Collections]]) — `array-vs-ArrayList` is a classic interview question: arrays are fixed-size and can hold primitives directly; `ArrayList` grows dynamically but only holds objects (boxed primitives).
+For a growable sequence, reach for `ArrayList` ([[languages/01-java/01-language/05-collections|Collections]]) — `array-vs-ArrayList` is a classic interview question: arrays are fixed-size and can hold primitives directly; `ArrayList` grows dynamically but only holds objects (boxed primitives).
 
 ## Arrays: two-dimensional arrays
 <!-- bite: d8f8f6df-1b7f-488d-a165-366356f9a9f7 -->
@@ -652,7 +652,7 @@ while (condition) { ... }                 // check-then-run — may run zero tim
 do { ... } while (condition);             // run-then-check — always runs at least once
 ```
 
-`break` exits the enclosing loop entirely; `continue` skips to that loop's next iteration. **Nested `if`** and **nested loops** compose the same way — an `if` inside an `if`, or a loop inside a loop (the 2D-array walk above is a nested loop). The modern `switch` is covered in [[languages/01-java/01-language/07-modern-java|Modern Java]] (it's now an expression that returns a value).
+`break` exits the enclosing loop entirely; `continue` skips to that loop's next iteration. **Nested `if`** and **nested loops** compose the same way — an `if` inside an `if`, or a loop inside a loop (the 2D-array walk above is a nested loop). The modern `switch` is covered in [[languages/01-java/01-language/08-modern-java|Modern Java]] (it's now an expression that returns a value).
 
 A worked example tying loops, `Random`, and `break` together — the beginner **number-guessing game** — is run complete, with a fixed guess list standing in for the keyboard, in Worked example 5 below. The original interactive shape is kept there as its loop logic; `do...while` runs at least once, which is why guessing games use it.
 
@@ -673,7 +673,7 @@ int sum = add(3, 4);                   // 7 — call and use the returned value
 greet("Kingsley");                     // call for its side effect
 ```
 
-Parameters are passed **by value** (see [Pass-by-value](#pass-by-value--always) below). **Overloading** lets several methods share a name with different parameter lists — the compiler picks by argument types ([[languages/01-java/01-language/02-oop|OOP]]). Methods that don't need an object are `static` (below); the rest are called on an instance.
+Parameters are passed **by value** (see [Pass-by-value](#pass-by-value--always) below). **Overloading** lets several methods share a name with different parameter lists — the compiler picks by argument types ([[languages/01-java/01-language/03-oop|OOP]]). Methods that don't need an object are `static` (below); the rest are called on an instance.
 
 ## Access modifiers
 <!-- bite: 95e4ecc6-bc6d-477d-8b6d-60a16043cf37 -->
@@ -685,7 +685,7 @@ Parameters are passed **by value** (see [Pass-by-value](#pass-by-value--always) 
 | `protected` | Same class + subclasses + same package |
 | *(none — package-private)* | Only the same package |
 
-Rule of thumb: default to `private`; widen only when something outside genuinely needs it. Encapsulation ([[languages/01-java/01-language/02-oop|OOP]]) is built on this.
+Rule of thumb: default to `private`; widen only when something outside genuinely needs it. Encapsulation ([[languages/01-java/01-language/03-oop|OOP]]) is built on this.
 
 ## Static vs instance
 <!-- bite: b530c40d-b424-4a97-98cb-1e9a011241b2 -->
@@ -705,7 +705,7 @@ public class Counter {
 ## Static vs instance: the static initializer
 <!-- bite: 97e671ad-252c-44dc-bcf1-63c2ac56875b -->
 
-A **static initializer block** (`static { ... }`) runs once when the class is first loaded, before any object exists — used for one-time shared setup like a connection pool. This next block is a **fragment** naming an external library type (`HikariDataSource`) that this lesson does not compile — build tools and dependencies belong to section 03 — so the claim that follows stays labelled `[reference]`:
+A **static initializer block** (`static { ... }`) runs once when the class is first loaded, before any object exists — used for one-time shared setup like a connection pool. This next block is a **fragment** naming an external library type (`HikariDataSource`) that this lesson does not compile (build tools and dependencies belong to section 03):
 
 ```java
 public class DatabaseConfig {
@@ -766,7 +766,7 @@ The `Boolean`-under-null idiom: comparing a boxed `Boolean` directly (`if (flag 
 .triggerDebitStatus(Boolean.TRUE.equals(req.getTriggerDebitStatus()))
 ```
 
-Modern Java's `Optional` ([[languages/01-java/01-language/05-functional-programming|Functional Programming]]) is the type-level answer to "this might be absent."
+Modern Java's `Optional` ([[languages/01-java/01-language/06-functional-programming|Functional Programming]]) is the type-level answer to "this might be absent."
 
 ## BigDecimal for money — never double
 <!-- bite: bdce9f5b-4ca0-4750-a83d-bd281eeacb9a -->
@@ -865,7 +865,7 @@ The trace from Worked example 3 as one picture: a copied primitive, a mutated sh
 ## Worked beginner projects
 <!-- bite: bca499b9-a0c6-455f-99b2-e4bf5ada7897 -->
 
-These small programs combine everything above (Scanner, `printf`, `Math`, `Random`, control flow) and match the classic beginner-course project set. Projects that lean on a topic with its own file live there instead: the **calculator** (enhanced `switch`) in [[languages/01-java/01-language/07-modern-java|Modern Java]], the **slot machine** (`HashMap`) in [[languages/01-java/01-language/04-collections|Collections]], the **array-of-objects / banking-with-objects / animals / shapes** in [[languages/01-java/01-language/02-oop|OOP]], and the **audio player, hangman, countdown timer, and alarm clock** in [[languages/01-java/01-language/08-core-apis|Core APIs]].
+These small programs combine everything above (Scanner, `printf`, `Math`, `Random`, control flow) and match the classic beginner-course project set. Projects that lean on a topic with its own file live there instead: the **calculator** (enhanced `switch`) in [[languages/01-java/01-language/08-modern-java|Modern Java]], the **slot machine** (`HashMap`) in [[languages/01-java/01-language/05-collections|Collections]], the **array-of-objects / banking-with-objects / animals / shapes** in [[languages/01-java/01-language/03-oop|OOP]], and the **audio player, hangman, countdown timer, and alarm clock** in [[languages/01-java/01-language/09-core-apis|Core APIs]].
 
 ## Worked beginner projects: temperature converter
 <!-- bite: 36fa5860-1ec4-407b-94b8-f025766c9cec -->
@@ -981,12 +981,12 @@ try (Scanner scanner = new Scanner(System.in)) {
 
 This file is deliberately the ground floor. The topics it used to bundle now have dedicated treatment:
 
-- Classes, objects, inheritance, interfaces, the four OOP pillars → [[languages/01-java/01-language/02-oop|OOP]]
-- `try`/`catch`/`finally`, try-with-resources, checked vs unchecked → [[languages/01-java/01-language/06-exceptions|Exceptions]]
-- `List`/`Map`/`Set` and friends → [[languages/01-java/01-language/04-collections|Collections]]
-- Streams, lambdas, `Optional` → [[languages/01-java/01-language/05-functional-programming|Functional Programming]]
-- `switch` expressions, text blocks, records, `var` → [[languages/01-java/01-language/07-modern-java|Modern Java]]
-- Date/time, regex, files, networking, annotations → [[languages/01-java/01-language/08-core-apis|Core APIs]]
+- Classes, objects, inheritance, interfaces, the four OOP pillars → [[languages/01-java/01-language/03-oop|OOP]]
+- `try`/`catch`/`finally`, try-with-resources, checked vs unchecked → [[languages/01-java/01-language/07-exceptions|Exceptions]]
+- `List`/`Map`/`Set` and friends → [[languages/01-java/01-language/05-collections|Collections]]
+- Streams, lambdas, `Optional` → [[languages/01-java/01-language/06-functional-programming|Functional Programming]]
+- `switch` expressions, text blocks, records, `var` → [[languages/01-java/01-language/08-modern-java|Modern Java]]
+- Date/time, regex, files, networking, annotations → [[languages/01-java/01-language/09-core-apis|Core APIs]]
 
 ## The Java in this lesson
 <!-- bite: 9badbdd1-28d6-4f21-9f2a-6db9fec5919c -->
@@ -1142,18 +1142,18 @@ In your own scratch folder, with plain `javac` and `java` only:
 ## Tradeoffs, limits and extensions
 <!-- bite: 78027d9c-231b-47ba-9eec-11b4e21706b2 -->
 
-Static typing and bytecode buy compile-time checking and portability at the price of verbosity: braces, semicolons and explicit types slow down writing small programmes and speed up reading large ones, which is the trade enterprise Java is built on. Autoboxing buys convenience and brings two traps with it — a `null` wrapper unboxing into an NPE, and `==` comparing wrapper references — both demonstrated by run above rather than asserted. `final` freezes a reference, never the object, and effectively-final capture is what lambdas require; thread-safety questions that capture raises belong to the concurrency lessons, where they can be evidenced instead of folklore. `double` money is wrong in a way that compounds: `0.1 + 0.2` already prints `0.30000000000000004` on a two-operand sum, and a million-transaction ledger multiplies that. `BigDecimal` from a `String` is exact decimal arithmetic; the matching database type is `DECIMAL(18,2)`. Claims about JVM internals repeated in passing — static-initializer failure dying at startup, the cost shapes of boxed collections — stay labelled `[reference]` in this lesson; the JVM and concurrency lessons own that evidence.
+Static typing and bytecode buy compile-time checking and portability at the price of verbosity: braces, semicolons and explicit types slow down writing small programmes and speed up reading large ones, which is the trade enterprise Java is built on. Autoboxing buys convenience and brings two traps with it — a `null` wrapper unboxing into an NPE, and `==` comparing wrapper references — both demonstrated by run above rather than asserted. `final` freezes a reference, never the object, and effectively-final capture is what lambdas require; thread-safety questions that capture raises belong to the concurrency lessons, where they can be evidenced instead of folklore. `double` money is wrong in a way that compounds: `0.1 + 0.2` already prints `0.30000000000000004` on a two-operand sum, and a million-transaction ledger multiplies that. `BigDecimal` from a `String` is exact decimal arithmetic; the matching database type is `DECIMAL(18,2)`. Static-initializer failure dying at startup and the cost of boxed collections are taught with evidence in the JVM and concurrency lessons.
 
 ## Before moving on
 <!-- bite: b98688b7-7c4b-472b-b10f-5049f030422d -->
 
 The ground floor is built: types are declared and checked before anything runs, strings refuse to change in place, arrays keep their length, references are copied on every call while objects are shared, and money is exact decimal. One thing every programme so far has done by hand is grouping state with the behaviour that acts on it — a `Transaction` here, a `Counter` there, always as separate variables and loose methods. Classes exist to bind the two together.
 
-**Next:** [[languages/01-java/01-language/02-oop|02 — OOP]]. Classes and objects, the four pillars, binding, nested classes, and the `equals`/`hashCode` contract — the ground floor you just built, organised into types that carry their own state and behaviour.
+**Next:** [[languages/01-java/01-language/03-oop|03 — OOP]]. Classes and objects, the four pillars, binding, nested classes, and the `equals`/`hashCode` contract — the ground floor you just built, organised into types that carry their own state and behaviour.
 
 ## Related
 <!-- bite: 791d7b0a-72b1-4a54-9ce0-309547f82ff5 -->
-- [[languages/01-java/01-language/02-oop|OOP]] — the next step up
+- [[languages/01-java/01-language/03-oop|OOP]] — the next step up
 - [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|JVM Internals]] — what runs the bytecode this file compiles to
 - [[dsa/index|DSA]] — language-agnostic algorithms and data structures
 - [[languages/01-java/01-language/index|01 — Language]] — the section's reading order
@@ -1161,6 +1161,6 @@ The ground floor is built: types are declared and checked before anything runs, 
 ## About this lesson
 <!-- bite: 5a6f9fd4-0967-4bb1-a303-d83898c07dea -->
 
-- **Source:** the ground-floor material merged from both projects' `01-java-fundamentals.md`, expanded to cover the "Learn the Basics" topics ([roadmap.sh Java](https://roadmap.sh/java)) the projects didn't exercise (type casting, operator/scoping details, `final`, pass-by-value). The deeper topics this file used to bundle now have dedicated homes — see the handoffs below. Project-grounded fragments kept exactly as carried: the `com.itc.direct_debit_sandbox.subscriptions` package line and the `.triggerDebitStatus(Boolean.TRUE.equals(...))` line. The remaining material is `[reference]` roadmap material, run-verified as below; a tested example does not turn it into production experience.
-- **Run-verified:** every complete programme printed here was compiled and run on the authoring machine with `javac 21.0.13` / Temurin OpenJDK `21.0.13` (LTS), standard library only, each with `javac -Xlint:all -d out <file>.java` and `java -cp out <Class>` — `Hello` (prints `Hello`), the two-file `app.Main`/`demo.Greeter` programme (prints `Hello from demo.Greeter`), `TypesCheck` (seeded dice `3 4 1`, percentage `84`, hypotenuse $5.0$), `StringsArraysCheck` (email user length $8$, pad middle $5$, sums $0.0$/$4.0$/$15.0$), `ScannerTrapCheck` (empty leftover line, then `note here`), `PassByValueCheck` (`[a, x]` after mutate, unchanged after reassign, `34100.00` exact), `TempConverter` (`212.0°F`, `$1,234,567.50`, `00001|+42|10.00`), and `MoneyAndGuessCheck` (`$1,647.01`, correct in $3$ attempts). Intentional failures were run to capture real diagnostics, quoted trimmed in place: `FailType` (`incompatible types: int cannot be converted to String`), `FailFinal` (`cannot assign a value to final variable MAX`), and `FailNullUnbox` (`NullPointerException` on unboxing a `null` `Integer`). Fragments are labelled fragment where they stand: the `DatabaseConfig` static-initializer block (external `HikariDataSource` type, not compiled here), the shopping-cart loop, the Mad Libs try-with-resources shape, and the project-grounded lines above. The static-initializer startup-failure claim is carried as a labelled `[reference]` JDK claim, not measured here.
+- **Source:** the ground-floor material merged from both projects' `01-java-fundamentals.md`, expanded to cover the "Learn the Basics" topics ([roadmap.sh Java](https://roadmap.sh/java)) the projects didn't exercise (type casting, operator/scoping details, `final`, pass-by-value). The deeper topics this file used to bundle now have dedicated homes — see the handoffs below. Project-grounded fragments kept exactly as carried: the `com.itc.direct_debit_sandbox.subscriptions` package line and the `.triggerDebitStatus(Boolean.TRUE.equals(...))` line. The remaining material follows the roadmap.sh topics, run-verified as below.
+- **Run-verified:** every complete programme printed here was compiled and run on the authoring machine with `javac 21.0.13` / Temurin OpenJDK `21.0.13` (LTS), standard library only, each with `javac -Xlint:all -d out <file>.java` and `java -cp out <Class>` — `Hello` (prints `Hello`), the two-file `app.Main`/`demo.Greeter` programme (prints `Hello from demo.Greeter`), `TypesCheck` (seeded dice `3 4 1`, percentage `84`, hypotenuse $5.0$), `StringsArraysCheck` (email user length $8$, pad middle $5$, sums $0.0$/$4.0$/$15.0$), `ScannerTrapCheck` (empty leftover line, then `note here`), `PassByValueCheck` (`[a, x]` after mutate, unchanged after reassign, `34100.00` exact), `TempConverter` (`212.0°F`, `$1,234,567.50`, `00001|+42|10.00`), and `MoneyAndGuessCheck` (`$1,647.01`, correct in $3$ attempts). Intentional failures were run to capture real diagnostics, quoted trimmed in place: `FailType` (`incompatible types: int cannot be converted to String`), `FailFinal` (`cannot assign a value to final variable MAX`), and `FailNullUnbox` (`NullPointerException` on unboxing a `null` `Integer`). Fragments are labelled fragment where they stand: the `DatabaseConfig` static-initializer block (external `HikariDataSource` type, not compiled here), the shopping-cart loop, the Mad Libs try-with-resources shape, and the project-grounded lines above. The static-initializer startup-failure claim is from the JDK documentation, not measured here.
 - **Level:** Beginner. **Covers:** static typing and the compile/run split, the entry point, packages and imports, scope and `final`, primitives vs objects with casting, operators, `Math` and `Random`, console I/O with `Scanner` and `printf`, strings, arrays and varargs, control flow, methods, access modifiers, `static` vs instance, pass-by-value always, `null` safety, and `BigDecimal` money.

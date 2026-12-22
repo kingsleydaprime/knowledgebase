@@ -544,7 +544,7 @@ COURSES = [
     ("Linux fundamentals", ["devops/01-linux/01-file-system"]),
     ("Linux commands", ["devops/01-linux/02-navigating-file-system"]),
     ("Office software such as OpenOffice", ["research/17-authoring-tools"]),
-    ("The MATLAB environment", ["languages/11-matlab/01-the-matlab-environment"]),
+    ("The MATLAB environment", ["languages/11-matlab/01-installing-and-setting-up-matlab"]),
     ("M-files", ["languages/11-matlab/02-m-files"]),
     ("Programming in MATLAB", ["languages/11-matlab/03-programming-in-matlab"]),
     ("Visualisation in MATLAB", ["languages/11-matlab/04-visualisation"]),

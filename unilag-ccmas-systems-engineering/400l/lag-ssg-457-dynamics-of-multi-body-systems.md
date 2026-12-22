@@ -18,6 +18,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[rigid-body-dynamics/07-rigid-bodies-and-the-key-theorems|Kinematics and dynamics of points and rigid bodies]]**
 2. **[[robotics/05-rigid-body-transforms|Formulating and parametrising rotations]]**
+   - [[robotics/05-rigid-body-transforms#What a rigid body transform is|What a rigid body transform is]]
    - [[robotics/05-rigid-body-transforms#Why this comes first|Why this comes first]]
    - [[robotics/05-rigid-body-transforms#Frames|Frames]]
    - [[robotics/05-rigid-body-transforms#Rotations|Rotations]]

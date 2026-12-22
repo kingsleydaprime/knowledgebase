@@ -24,7 +24,7 @@
 Dart holds few surprises for anyone who knows Java, C# or TypeScript, so these lessons cover what's actually different.
 
 - [[languages/10-dart/00-introduction|00 — Introduction to Dart]] — what the language is for and the route through the subject, before lesson 01.
-1. [[languages/10-dart/01-why-dart-and-the-toolchain|01 — Why Dart, and the Toolchain]] — **the JIT/AOT trick that makes hot reload possible**, pub, and where Dart is weaker
+1. [[languages/10-dart/01-installing-and-setting-up-dart|01 — Installing and Setting Up Dart]] — install the SDK (or Flutter), VS Code + the Dart extension, `dart_course/` and a first run, **the JIT/AOT trick that makes hot reload possible**, pub, and where Dart is weaker
 2. [[languages/10-dart/02-types-and-null-safety|02 — Types and Null Safety]] — **sound** null safety (no platform-type hole, unlike Kotlin), flow promotion and where it fails, and Dart 3's records, patterns and sealed classes
 3. [[languages/10-dart/03-classes-and-collections|03 — Classes and Collections]] — mixins, `const` constructors (a real Flutter performance win), lazy `Iterable`s, and **control flow inside collection literals** — the syntax that makes widget trees read well
 4. [[languages/10-dart/04-async-and-isolates|04 — Async and Isolates]] — a single-threaded event loop, so **no locks and no data races** — and isolates for when CPU work would freeze the UI

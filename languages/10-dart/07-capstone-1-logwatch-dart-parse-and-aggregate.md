@@ -9,7 +9,7 @@ id: a22dfd3f-69cc-4c00-ae00-84fc25bf42b8
 ## Before you start
 <!-- bite: 18bc76c9-4c05-458e-899c-1f9d1046c465 -->
 
-You should have lessons 01–06 complete: the syntax and greet snippets from [[languages/10-dart/01-why-dart-and-the-toolchain|01]], the maybe snippet and records from [[languages/10-dart/02-types-and-null-safety|02]], the `User` and users collection snippets from [[languages/10-dart/03-classes-and-collections|03]], the fetch, stream and isolate snippets from [[languages/10-dart/04-async-and-isolates|04]], the sealed `Result` and test-group snippets from [[languages/10-dart/05-testing-and-errors|05]], and the `freezed` and JSON shapes from [[languages/10-dart/06-tooling-and-codegen|06]]. Every programme in those lessons was written-not-run, and this capstone keeps the same honesty exactly.
+You should have lessons 01–06 complete: the hello and greet programs from [[languages/10-dart/01-installing-and-setting-up-dart|01]], the maybe snippet and records from [[languages/10-dart/02-types-and-null-safety|02]], the `User` and users collection snippets from [[languages/10-dart/03-classes-and-collections|03]], the fetch, stream and isolate snippets from [[languages/10-dart/04-async-and-isolates|04]], the sealed `Result` and test-group snippets from [[languages/10-dart/05-testing-and-errors|05]], and the `freezed` and JSON shapes from [[languages/10-dart/06-tooling-and-codegen|06]]. Every programme in those lessons was written-not-run, and this capstone keeps the same honesty exactly.
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ Think of a market gatekeeper with a tally book. Lorries roll past one by one, ea
 ## Where we stopped
 <!-- bite: 0497e327-d43a-47ae-8827-f1d111c7657b -->
 
-The course threaded by named snippets, reached by name and never by one cumulative folder: the syntax and greet snippets from lesson 01, the maybe snippet from lesson 02, the `User` and users collection snippets from lesson 03, the fetch and isolate snippets from lesson 04, the sealed `Result` and test-group snippets from lesson 05, and the `freezed` and JSON snippets from lesson 06. Logwatch-dart needs those mechanisms at once, on text that arrives as lines. This lesson states that honestly: logwatch-dart is a new programme assembled on paper from fragments composing the snippet thread — no files are built by this lesson, nothing was run on the authoring machine, and outputs are what each fragment should print or return, modelled in `scripts/diagrams/dart_course.py`.
+The course threaded by named snippets, reached by name and never by one cumulative folder: the hello and greet programs from lesson 01, the maybe snippet from lesson 02, the `User` and users collection snippets from lesson 03, the fetch and isolate snippets from lesson 04, the sealed `Result` and test-group snippets from lesson 05, and the `freezed` and JSON snippets from lesson 06. Logwatch-dart needs those mechanisms at once, on text that arrives as lines. This lesson states that honestly: logwatch-dart is a new programme assembled on paper from fragments composing the snippet thread — no files are built by this lesson, nothing was run on the authoring machine, and outputs are what each fragment should print or return, modelled in `scripts/diagrams/dart_course.py`.
 
 ## Terms used in this lesson
 <!-- bite: 80dc80ea-404d-4bf3-b1ff-5a44cd3a9ee1 -->

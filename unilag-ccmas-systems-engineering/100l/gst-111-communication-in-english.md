@@ -78,7 +78,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 9. **[[engineers-in-society/06-logic-and-arguments|Logical and critical thinking: syllogisms, inductive and deductive argument]]**
 10. **[[engineers-in-society/11-ethics-copyright-and-infringement|Ethics, copyright and infringement]]**
 11. **[[english-writing/25-pre-writing|Pre-writing: brainstorming and outlining]]**
-   - [[english-writing/25-pre-writing#The five steps|The five steps]]
+   - [[english-writing/25-pre-writing#What the writing process is|What the writing process is]]
    - [[english-writing/25-pre-writing#Planning: three questions first|Planning: three questions first]]
    - [[english-writing/25-pre-writing#Brainstorming|Brainstorming]]
    - [[english-writing/25-pre-writing#Outlining|Outlining]]
@@ -173,6 +173,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 19. **[[english-writing/26-essays-and-note-making|Essays and note-making]]**
 20. **[[english-writing/30-ict-in-language-learning|ICT in modern language learning]]**
 21. **[[english-writing/29-public-speaking|The art of public speaking]]**
+   - [[english-writing/29-public-speaking#What public speaking is|What public speaking is]]
    - [[english-writing/29-public-speaking#Prepare for the audience|Prepare for the audience]]
    - [[english-writing/29-public-speaking#Structure|Structure]]
    - [[english-writing/29-public-speaking#Slides and visual aids|Slides and visual aids]]

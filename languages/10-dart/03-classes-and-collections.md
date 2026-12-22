@@ -9,7 +9,7 @@ id: 5d8c4a5f-e008-45c4-9c54-909c0c9a6169
 ## Before you start
 <!-- bite: ffb8b34c-d5dd-4e81-a33f-d0b3a3161042 -->
 
-You should already be able to read the syntax and greet snippets from [[languages/10-dart/01-why-dart-and-the-toolchain|01 — Why Dart, and the Toolchain]], and trace a nullable value through a check and a promotion, as [[languages/10-dart/02-types-and-null-safety|02 — Types and Null Safety]] left the maybe snippet doing. Named parameters with `required` appeared there as a preview; here they carry a whole class.
+You should already be able to read the hello and greet programs from [[languages/10-dart/01-installing-and-setting-up-dart|01 — Installing and Setting Up Dart]], and trace a nullable value through a check and a promotion, as [[languages/10-dart/02-types-and-null-safety|02 — Types and Null Safety]] left the maybe snippet doing. Named parameters with `required` appeared there as a preview; here they carry a whole class.
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ Think of a printed form with named boxes — this box for an id, that box for a 
 ## Where we stopped
 <!-- bite: b3e20182-cf73-429b-93c2-e9e2d9a01d74 -->
 
-The thread so far is by name: the syntax and greet snippets from lesson 01, the maybe snippet from lesson 02. This lesson promotes a User type to a full class treatment and adds standalone snippets of its own — the Mixins fragment, the Repository and FakeRepo `implements` fragment, the users collection snippet and the widget literal fragment. The originals are standalone snippets rather than files built up lesson by lesson, so no cumulative project folder is claimed and no project tree is shown; a whole programme says so and carries a `main`, and a fragment leaning on types defined elsewhere is labelled. Nothing here was run on the authoring machine: outputs are what each snippet should print or return, modelled in `scripts/diagrams/dart_course.py`.
+The thread so far is by name: the hello and greet programs from lesson 01, the maybe snippet from lesson 02. This lesson promotes a User type to a full class treatment and adds standalone snippets of its own — the Mixins fragment, the Repository and FakeRepo `implements` fragment, the users collection snippet and the widget literal fragment. The originals are standalone snippets rather than files built up lesson by lesson, so no cumulative project folder is claimed and no project tree is shown; a whole programme says so and carries a `main`, and a fragment leaning on types defined elsewhere is labelled. Nothing here was run on the authoring machine: outputs are what each snippet should print or return, modelled in `scripts/diagrams/dart_course.py`.
 
 ## Terms used in this lesson
 <!-- bite: 1c2a9c79-54c9-480e-a11a-3a3e02ed248b -->

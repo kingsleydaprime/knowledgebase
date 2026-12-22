@@ -20,6 +20,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 2. **[[biomechanics/05-musculoskeletal-anatomy|Musculoskeletal anatomy; muscle and joint loads]]**
 3. **[[biomechanics/07-muscle-mechanics|Muscle mechanics and mechanical models of tissue]]**
 4. **[[continuum-mechanics/10-finite-deformation|Large deformation kinematics and sources of non-linearity]]**
+   - [[continuum-mechanics/10-finite-deformation#What finite deformation is|What finite deformation is]]
    - [[continuum-mechanics/10-finite-deformation#When you need it|When you need it]]
    - [[continuum-mechanics/10-finite-deformation#The three nonlinearities|The three nonlinearities]]
    - [[continuum-mechanics/10-finite-deformation#Total vs updated Lagrangian|Total vs updated Lagrangian]]
@@ -29,6 +30,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/10-finite-deformation#Numerical solution|Numerical solution]]
    - [[continuum-mechanics/10-finite-deformation#The honest summary|The honest summary]]
 5. **[[continuum-mechanics/06-conservation-laws|Conservation of mass, momentum and energy; the governing equations]]**
+   - [[continuum-mechanics/06-conservation-laws#What a conservation law is|What a conservation law is]]
    - [[continuum-mechanics/06-conservation-laws#The pattern|The pattern]]
    - [[continuum-mechanics/06-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
    - [[continuum-mechanics/06-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]
@@ -38,6 +40,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/06-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
    - [[continuum-mechanics/06-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
 6. **[[continuum-mechanics/07-constitutive-models|Constitutive models, material symmetry and anisotropy]]**
+   - [[continuum-mechanics/07-constitutive-models#What a constitutive model is|What a constitutive model is]]
    - [[continuum-mechanics/07-constitutive-models#The closure problem|The closure problem]]
    - [[continuum-mechanics/07-constitutive-models#The rules a model must obey|The rules a model must obey]]
    - [[continuum-mechanics/07-constitutive-models#The classification|The classification]]

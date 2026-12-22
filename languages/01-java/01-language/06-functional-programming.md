@@ -9,7 +9,7 @@ id: d78fdc5b-d14b-44c8-9498-95c99ed05cfa
 ## Before you start
 <!-- bite: a51fbae4-86cb-417d-b1d3-f46c9192b620 -->
 
-You need [[languages/01-java/01-language/04-collections|04 — Collections]]: the `List`/`Map`/`Set` surfaces streams flow over, `Comparator` composition, and safe iteration. You also lean on [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for one rule this lesson cannot relax: a lambda may capture only `final` or effectively final locals. Generics fluency (`Function<T, R>`, `Predicate<T>`) comes from [[languages/01-java/01-language/03-generics|03 — Generics]].
+You need [[languages/01-java/01-language/05-collections|05 — Collections]]: the `List`/`Map`/`Set` surfaces streams flow over, `Comparator` composition, and safe iteration. You also lean on [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for one rule this lesson cannot relax: a lambda may capture only `final` or effectively final locals. Generics fluency (`Function<T, R>`, `Predicate<T>`) comes from [[languages/01-java/01-language/04-generics|04 — Generics]].
 
 After this lesson you will be able to:
 
@@ -74,7 +74,7 @@ This shape — a delivery callback from the projects' messaging code — runs co
 ## Functional interfaces and lambdas: anonymous classes
 <!-- bite: f6beff1d-3b2c-4bdd-bb78-2d79febcc215 -->
 
-Before lambdas, the way to supply a one-off implementation inline was an **anonymous class**: `new SomeType() { ... }` creates an unnamed class *and* an instance of it in one expression, right where it's needed — no separate named class, used once. It's still the tool when the interface has **more than one method** (so a lambda can't apply), as with `TimerTask` ([[languages/01-java/01-language/08-core-apis|Core APIs]]):
+Before lambdas, the way to supply a one-off implementation inline was an **anonymous class**: `new SomeType() { ... }` creates an unnamed class *and* an instance of it in one expression, right where it's needed — no separate named class, used once. It's still the tool when the interface has **more than one method** (so a lambda can't apply), as with `TimerTask` ([[languages/01-java/01-language/09-core-apis|Core APIs]]):
 
 ```java
 Runnable r = new Runnable() {              // anonymous class implementing Runnable
@@ -85,7 +85,7 @@ Runnable r = new Runnable() {              // anonymous class implementing Runna
 Runnable r2 = () -> System.out.println("running");
 ```
 
-An anonymous class can capture effectively-final locals and can hold its own fields/multiple methods — the two things a lambda can't. It's a **local/inner class** distinction covered structurally in [[languages/01-java/01-language/02-oop|OOP]]; here the point is the lambda-vs-anonymous-class tradeoff.
+An anonymous class can capture effectively-final locals and can hold its own fields/multiple methods — the two things a lambda can't. It's a **local/inner class** distinction covered structurally in [[languages/01-java/01-language/03-oop|OOP]]; here the point is the lambda-vs-anonymous-class tradeoff.
 
 ## Functional interfaces and lambdas: the java.util.function shelf
 <!-- bite: caf9acb1-7ca4-4ec0-b14e-c7faed38a583 -->
@@ -100,7 +100,7 @@ The `java.util.function` package supplies the general-purpose ones you'll use co
 | `Supplier<T>` | `() -> T` | lazy/deferred value |
 | `BiFunction<T,U,R>` | `(T,U) -> R` | two-arg transform |
 
-A lambda captures surrounding local variables, which must be **effectively final** (assigned once) — the same rule from [[languages/01-java/01-language/01-fundamentals|Fundamentals]], and why loop bodies sometimes copy a counter into a `final` local before using it in a lambda. The next bite runs both the refusal and the fix, because capture is where first lambdas fail.
+A lambda captures surrounding local variables, which must be **effectively final** (assigned once) — the same rule from [[languages/01-java/01-language/02-fundamentals|Fundamentals]], and why loop bodies sometimes copy a counter into a `final` local before using it in a lambda. The next bite runs both the refusal and the fix, because capture is where first lambdas fail.
 
 ## Functional interfaces and lambdas: capture, refused and fixed
 <!-- bite: 32354bb8-4135-48aa-b654-f1b6ac62403d -->
@@ -368,7 +368,7 @@ Function<Transaction, String> describe =
                 .andThen(BigDecimal::toPlainString);            // f.andThen(g) = g(f(x))
 ```
 
-`Comparator` composition (`comparing(...).thenComparing(...).reversed()`) is the most common real use — see [[languages/01-java/01-language/04-collections|Collections]].
+`Comparator` composition (`comparing(...).thenComparing(...).reversed()`) is the most common real use — see [[languages/01-java/01-language/05-collections|Collections]].
 
 The earnings of composition are naming and reuse: `flag` in the fragment is one test built from two named tests, each readable and reusable alone; `describe` is `getAmount` then `toPlainString`, read left to right as written. Worked example 4 runs both shapes over real transaction stand-ins.
 
@@ -686,13 +686,13 @@ Lambdas trade named-class ceremony for inline behaviour, and pay with the captur
 
 Behaviour is now passable: lambdas fill single-method slots, captures obey their one rule, streams pull lazily and stop early, predicates compose into named tests, and absence carries a type. One question every programme so far has kept at arm's length is what happens when the work itself fails midway — a parse, a file, a lookup that throws.
 
-**Next:** [[languages/01-java/01-language/06-exceptions|06 — Exceptions]]. Checked against unchecked, the exception hierarchy, custom exceptions, and try-with-resources — the failure side of every mechanism in this section.
+**Next:** [[languages/01-java/01-language/07-exceptions|07 — Exceptions]]. Checked against unchecked, the exception hierarchy, custom exceptions, and try-with-resources — the failure side of every mechanism in this section.
 
 ## Related
 <!-- bite: 1ba2a2b0-d25f-4923-809b-66e167be7ba1 -->
-- [[languages/01-java/01-language/03-generics|Generics]] — the `<T,R>` type parameters on every functional interface
-- [[languages/01-java/01-language/04-collections|Collections]] — what streams flow over
-- [[languages/01-java/01-language/07-modern-java|Modern Java]] — pattern matching pairs with functional style
+- [[languages/01-java/01-language/04-generics|Generics]] — the `<T,R>` type parameters on every functional interface
+- [[languages/01-java/01-language/05-collections|Collections]] — what streams flow over
+- [[languages/01-java/01-language/08-modern-java|Modern Java]] — pattern matching pairs with functional style
 
 ## About this lesson
 <!-- bite: 5985e293-c271-40c4-a6c9-23ea1ebb6e1f -->

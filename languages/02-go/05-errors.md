@@ -701,7 +701,7 @@ Failure now has a shape you can hold: a value in the second slot, wrapped layer 
 - [[languages/02-go/04-methods-and-interfaces|Methods and Interfaces]] — the nil-interface trap, which shows up as a phantom error
 - [[languages/02-go/08-context|Context]] — `context.Canceled` and `DeadlineExceeded` as sentinels
 - [[backend/01-foundations/03-the-request-lifecycle-1/index|The Request Lifecycle]] — where error→status mapping belongs
-- [[languages/01-java/01-language/06-exceptions|Java: Exceptions]] — checked exceptions, the road not taken
+- [[languages/01-java/01-language/07-exceptions|Java: Exceptions]] — checked exceptions, the road not taken
 - [[languages/02-go/index|Go course map]]
 
 ## About this lesson

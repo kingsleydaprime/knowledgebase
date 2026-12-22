@@ -9,7 +9,7 @@ id: 9dcef995-52ae-4984-9794-ac0bd99bbf69
 ## Before you start
 <!-- bite: 26bca04f-67b2-4164-96ac-fbd081cd1ece -->
 
-You need [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for `BigDecimal` money amounts and the JDBC type bridging it names, and [[languages/01-java/02-jvm-and-concurrency/02-concurrency|02 — Concurrency]] for `ConcurrentHashMap`, the store this lesson builds by hand before the database version. Plain `javac`/`java` runs the in-memory store; the SQL runs against a labelled scratch Postgres container; the HikariCP, Flyway and JDBC spellings are labelled fragments where stated, because no PostgreSQL driver jar exists on the authoring machine (searched in the local Gradle cache, verdict in About).
+You need [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for `BigDecimal` money amounts and the JDBC type bridging it names, and [[languages/01-java/02-jvm-and-concurrency/02-concurrency|02 — Concurrency]] for `ConcurrentHashMap`, the store this lesson builds by hand before the database version. Plain `javac`/`java` runs the in-memory store; the SQL runs against a labelled scratch Postgres container; the HikariCP, Flyway and JDBC spellings are labelled fragments where stated, because no PostgreSQL driver jar exists on the authoring machine (searched in the local Gradle cache, verdict in About).
 
 After this lesson you will be able to:
 
@@ -120,9 +120,9 @@ SELECT * FROM transactions ORDER BY created_at DESC LIMIT 50 OFFSET 100;  -- pag
 | SQL type | Java type | Notes |
 |---|---|---|
 | `VARCHAR(n)` | `String` | Bounded text |
-| `DECIMAL(18,2)` | `BigDecimal` | Exact decimal — always for money, see [[languages/01-java/01-language/01-fundamentals]] |
+| `DECIMAL(18,2)` | `BigDecimal` | Exact decimal — always for money, see [[languages/01-java/01-language/02-fundamentals]] |
 | `BIGINT` | `long` | Auto-increment IDs |
-| `DATETIME`/`TIMESTAMP` | `LocalDateTime` | See the JDBC bridging note in [[languages/01-java/01-language/01-fundamentals]] |
+| `DATETIME`/`TIMESTAMP` | `LocalDateTime` | See the JDBC bridging note in [[languages/01-java/01-language/02-fundamentals]] |
 
 ## Primary key design — surrogate vs natural keys
 <!-- bite: 4e40c3b2-6e17-47c2-8cf2-5545eaeb4488 -->

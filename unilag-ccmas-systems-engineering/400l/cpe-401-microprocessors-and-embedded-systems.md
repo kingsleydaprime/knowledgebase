@@ -17,7 +17,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[computer-architecture/01-what-architecture-is|A basic microprocessor system: CPU, memory, I/O and buses]]**
-   - [[computer-architecture/01-what-architecture-is#The gap this fills|The gap this fills]]
+   - [[computer-architecture/01-what-architecture-is#What computer architecture is|What computer architecture is]]
    - [[computer-architecture/01-what-architecture-is#The layers|The layers]]
    - [[computer-architecture/01-what-architecture-is#The ISA is a contract|The ISA is a contract]]
    - [[computer-architecture/01-what-architecture-is#The major ISAs|The major ISAs]]
@@ -26,6 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-architecture/01-what-architecture-is#The abstractions that leak|The abstractions that leak]]
    - [[computer-architecture/01-what-architecture-is#Reading this track|Reading this track]]
 2. **[[computer-architecture/06-the-datapath|The fetch and execute cycle]]**
+   - [[computer-architecture/06-the-datapath#What the datapath is|What the datapath is]]
    - [[computer-architecture/06-the-datapath#The five stages|The five stages]]
    - [[computer-architecture/06-the-datapath#The components|The components]]
    - [[computer-architecture/06-the-datapath#Single-cycle vs multi-cycle|Single-cycle vs multi-cycle]]
@@ -45,6 +46,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-architecture/03-instruction-sets#Specialised instructions|Specialised instructions]]
    - [[computer-architecture/03-instruction-sets#Practical notes|Practical notes]]
 5. **[[os/11-syscalls-interrupts-and-the-abi|Interrupts: vectors, external, single and multiple interrupts]]**
+   - [[os/11-syscalls-interrupts-and-the-abi#What syscalls and interrupts are|What syscalls and interrupts are]]
    - [[os/11-syscalls-interrupts-and-the-abi#One mechanism, four names|One mechanism, four names]]
    - [[os/11-syscalls-interrupts-and-the-abi#Making a system call|Making a system call]]
    - [[os/11-syscalls-interrupts-and-the-abi#What it costs|What it costs]]
@@ -54,6 +56,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[os/11-syscalls-interrupts-and-the-abi#The ABI|The ABI]]
    - [[os/11-syscalls-interrupts-and-the-abi#eBPF|eBPF]]
 6. **[[os/04-virtual-memory|Protected mode: memory management, address translation, descriptor and page tables]]**
+   - [[os/04-virtual-memory#What virtual memory is|What virtual memory is]]
    - [[os/04-virtual-memory#The lie every process is told|The lie every process is told]]
    - [[os/04-virtual-memory#Page tables|Page tables]]
    - [[os/04-virtual-memory#The TLB|The TLB]]
@@ -68,6 +71,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 7. **[[embedded/05-memory-interfacing-and-address-decoding|Memory interfacing and address decoding]]**
 8. **[[embedded/06-i-o-interfacing|I/O interfacing: memory-mapped and isolated I/O, bus timing]]**
 9. **[[hardware/05-communication-protocols|Peripheral interfacing: PPI/PIA, USART/UART, DMA, timers and counters]]**
+   - [[hardware/05-communication-protocols#What a communication protocol is|What a communication protocol is]]
    - [[hardware/05-communication-protocols#UART — The Simplest|UART — The Simplest]]
    - [[hardware/05-communication-protocols#I2C — Many Devices, Two Wires|I2C — Many Devices, Two Wires]]
    - [[hardware/05-communication-protocols#SPI — Fast and Simple|SPI — Fast and Simple]]
@@ -76,6 +80,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[hardware/05-communication-protocols#1-Wire|1-Wire]]
    - [[hardware/05-communication-protocols#Choosing the Right Protocol|Choosing the Right Protocol]]
 10. **[[computer-architecture/04-assembly|Assembly language programming]]**
+   - [[computer-architecture/04-assembly#What assembly is|What assembly is]]
    - [[computer-architecture/04-assembly#Why read assembly|Why read assembly]]
    - [[computer-architecture/04-assembly#Two syntaxes|Two syntaxes]]
    - [[computer-architecture/04-assembly#Reading x86-64|Reading x86-64]]
@@ -115,6 +120,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[embedded/10-how-code-gets-onto-the-chip#Simulator first, then the hardware debugger|Simulator first, then the hardware debugger]]
    - [[embedded/10-how-code-gets-onto-the-chip#Configuration bits|Configuration bits]]
    - [[embedded/10-how-code-gets-onto-the-chip#Your turn: check a HEX record|Your turn: check a HEX record]]
+   - [[hardware/04-microcontrollers#What a microcontroller is|What a microcontroller is]]
    - [[hardware/04-microcontrollers#The Big Players|The Big Players]]
    - [[hardware/04-microcontrollers#How You Program a Microcontroller|How You Program a Microcontroller]]
    - [[hardware/04-microcontrollers#Clocks and Timing|Clocks and Timing]]

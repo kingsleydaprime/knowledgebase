@@ -18,6 +18,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[continuum-mechanics/14-conservation-laws-for-a-control-volume|Kinematics and the governing equations for mass, momentum and energy]]**
 2. **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Constitutive laws for linear and non-linear fluids; laminar, turbulent and compressible flow]]**
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#What a viscous fluid is|What a viscous fluid is]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Newtonian fluids|Newtonian fluids]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The convective term|The convective term]]
@@ -31,6 +32,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[fluid-mechanics/11-ideal-and-two-dimensional-flow|Ideal fluids and isochoric flow]]**
 4. **[[fluid-mechanics/14-pumps-and-turbines|Designing and analysing turbomachinery]]**
 5. **[[continuum-mechanics/13-computational-methods-and-fem|Numerical methods and professional design software]]**
+   - [[continuum-mechanics/13-computational-methods-and-fem#What the finite element method is|What the finite element method is]]
    - [[continuum-mechanics/13-computational-methods-and-fem#Why numerical methods|Why numerical methods]]
    - [[continuum-mechanics/13-computational-methods-and-fem#The finite element method|The finite element method]]
    - [[continuum-mechanics/13-computational-methods-and-fem#Elements|Elements]]

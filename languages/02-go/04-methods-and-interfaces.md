@@ -686,7 +686,7 @@ Behaviour now lives on the types: items tax and discount themselves, the menu fi
 - [[languages/02-go/05-errors|Errors]] — `error` is just an interface
 - [[languages/02-go/10-the-standard-library|The Standard Library]] — `io.Reader`/`io.Writer` in practice
 - [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index|Hexagonal Architecture]] — what consumer-side interfaces give you for free
-- [[languages/01-java/01-language/02-oop|Java: OOP]] — inheritance and explicit `implements`, for contrast
+- [[languages/01-java/01-language/03-oop|Java: OOP]] — inheritance and explicit `implements`, for contrast
 - [[languages/02-go/index|Go course map]]
 
 ## About this lesson

@@ -47,6 +47,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 6. **[[electrical-measurement-and-instrumentation/07-potentiometers|Potentiometers and the Q-meter]]**
 7. **[[electrical-measurement-and-instrumentation/09-dc-bridges|DC and AC bridges: Wheatstone, Kelvin, Maxwell, Schering and Wien]]**
 8. **[[digital-signal-processing/06-spectral-analysis|Signal, wave, harmonic distortion and spectrum analysers]]**
+   - [[digital-signal-processing/06-spectral-analysis#What spectral analysis is|What spectral analysis is]]
    - [[digital-signal-processing/06-spectral-analysis#Leakage — the first problem|Leakage — the first problem]]
    - [[digital-signal-processing/06-spectral-analysis#Windowing — the fix|Windowing — the fix]]
    - [[digital-signal-processing/06-spectral-analysis#The resolution/latency trade — the second problem|The resolution/latency trade — the second problem]]
@@ -65,6 +66,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/07-choosing-and-classifying-sensors#The role of the datasheet|The role of the datasheet]]
    - [[mechatronics/07-choosing-and-classifying-sensors#Worked example 1: the range coverage check|Worked examples]] (4)
 11. **[[continuum-mechanics/04-strain-measures|Resistive transducers: potentiometers and strain gauges]]**
+   - [[continuum-mechanics/04-strain-measures#What strain is|What strain is]]
    - [[continuum-mechanics/04-strain-measures#The requirement|The requirement]]
    - [[continuum-mechanics/04-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
    - [[continuum-mechanics/04-strain-measures#Green–Lagrange strain|Green–Lagrange strain]]

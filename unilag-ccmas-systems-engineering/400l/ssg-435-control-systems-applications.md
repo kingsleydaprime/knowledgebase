@@ -26,6 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/69-optimal-control-1#A worked problem: two candidates|A worked problem: two candidates]]
    - [[control-theory/69-optimal-control-1#Checking by brute force|Checking by brute force]]
 2. **[[mathematics/06-calculus/04-calculus-3/03-optimization|The calculus of extrema and single-stage decisions]]**
+   - [[mathematics/06-calculus/04-calculus-3/03-optimization#What multivariable optimisation is|What multivariable optimisation is]]
    - [[mathematics/06-calculus/04-calculus-3/03-optimization#1. Critical points|1. Critical points]]
    - [[mathematics/06-calculus/04-calculus-3/03-optimization#2. The saddle point|2. The saddle point]]
    - [[mathematics/06-calculus/04-calculus-3/03-optimization#3. The second derivative test|3. The second derivative test]]

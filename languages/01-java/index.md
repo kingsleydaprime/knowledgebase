@@ -19,14 +19,15 @@ Part of the [[languages/index|languages]] course: the language, the JVM, and the
 - [[languages/01-java/00-introduction|00 — Introduction to Java]] — what Java and the JVM are for, and the six-section route.
 ### [[languages/01-java/01-language/index|01 — Language]]
 The language itself, beginner to fluent.
-1. [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] — syntax, types, variables, operators, strings, arrays, control flow, packages, access modifiers, `static`/`final`, pass-by-value, `null`, `BigDecimal`
-2. [[languages/01-java/01-language/02-oop|02 — OOP]] — classes/objects, the four pillars, inheritance, interfaces vs abstract classes, overloading/overriding, static vs dynamic binding, nested classes, `equals`/`hashCode`
-3. [[languages/01-java/01-language/03-generics|03 — Generics]] — type parameters, bounded types, wildcards, type erasure
-4. [[languages/01-java/01-language/04-collections|04 — Collections]] — `List`/`Set`/`Map`/`Queue`/`Deque`, implementation tradeoffs + Big-O, `Iterator`, `Comparable`/`Comparator`
-5. [[languages/01-java/01-language/05-functional-programming|05 — Functional Programming]] — functional interfaces, lambdas, method references, the Stream API, higher-order functions, `Optional`
-6. [[languages/01-java/01-language/06-exceptions|06 — Exceptions]] — checked vs unchecked, the hierarchy, custom exceptions, try-with-resources
-7. [[languages/01-java/01-language/07-modern-java|07 — Modern Java]] — records, sealed classes, pattern matching, `var`, text blocks, switch expressions
-8. [[languages/01-java/01-language/08-core-apis|08 — Core APIs]] — date/time, regex, IO/NIO, files, networking, modules, annotations, cryptography
+1. [[languages/01-java/01-language/01-installing-and-setting-up-java|01 — Installing and Setting Up Java]] — install a JDK per OS, record `java -version`, IntelliJ IDEA (or VS Code), `java-course/` and a first program compiled with `javac` and run with `java`
+2. [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] — syntax, types, variables, operators, strings, arrays, control flow, packages, access modifiers, `static`/`final`, pass-by-value, `null`, `BigDecimal`
+3. [[languages/01-java/01-language/03-oop|03 — OOP]] — classes/objects, the four pillars, inheritance, interfaces vs abstract classes, overloading/overriding, static vs dynamic binding, nested classes, `equals`/`hashCode`
+4. [[languages/01-java/01-language/04-generics|04 — Generics]] — type parameters, bounded types, wildcards, type erasure
+5. [[languages/01-java/01-language/05-collections|05 — Collections]] — `List`/`Set`/`Map`/`Queue`/`Deque`, implementation tradeoffs + Big-O, `Iterator`, `Comparable`/`Comparator`
+6. [[languages/01-java/01-language/06-functional-programming|06 — Functional Programming]] — functional interfaces, lambdas, method references, the Stream API, higher-order functions, `Optional`
+7. [[languages/01-java/01-language/07-exceptions|07 — Exceptions]] — checked vs unchecked, the hierarchy, custom exceptions, try-with-resources
+8. [[languages/01-java/01-language/08-modern-java|08 — Modern Java]] — records, sealed classes, pattern matching, `var`, text blocks, switch expressions
+9. [[languages/01-java/01-language/09-core-apis|09 — Core APIs]] — date/time, regex, IO/NIO, files, networking, modules, annotations, cryptography
 
 ### [[languages/01-java/02-jvm-and-concurrency/index|02 — JVM & Concurrency]]
 How Java actually runs — the section that matters most for a low-latency/systems target.
@@ -73,7 +74,7 @@ High-throughput work from the two SIWES projects, ending in a three-lesson capst
 ## Related
 - [[languages/index|languages course map]]
 - [[backend/index|backend]] — the Node.js/Express/Nest equivalent
-- [[dsa/index|DSA]] — language-agnostic algorithms behind [[languages/01-java/01-language/04-collections|collections]]
+- [[dsa/index|DSA]] — language-agnostic algorithms behind [[languages/01-java/01-language/05-collections|collections]]
 - [[concepts/02-design-patterns/index|design patterns]]
 - [[devops/03-docker/index|Docker]]
 - [[languages/01-java/interview/index|Java interview prep]]: what interviewers ask about all this.

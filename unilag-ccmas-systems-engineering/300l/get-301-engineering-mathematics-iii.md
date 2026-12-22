@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices, determinants and inverses]]**
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#What matrices and determinants are|What matrices and determinants are]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#2. Terminology|2. Terminology]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#3. Operations|3. Operations]]
@@ -23,6 +24,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#5. Solving $A\mathbf{x} = \mathbf{b}$|5. Solving $A\mathbf{x} = \mathbf{b}$]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#Worked example — runnable|Worked example — runnable]]
 2. **[[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|The theory of linear equations]]**
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#What a system of linear equations is|What a system of linear equations is]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#2. Terminology|2. Terminology]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#3. The algorithm|3. The algorithm]]
@@ -30,6 +32,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#5. Partial pivoting|5. Partial pivoting]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#Worked example — runnable|Worked example — runnable]]
 3. **[[mathematics/04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors|Eigenvalues and eigenvectors]]**
+   - [[mathematics/04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors#What eigenvalues and eigenvectors are|What eigenvalues and eigenvectors are]]
    - [[mathematics/04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors#2. The definition|2. The definition]]
    - [[mathematics/04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors#3. Finding them|3. Finding them]]
@@ -37,6 +40,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors#5. Markov chains and power iteration|5. Markov chains and power iteration]]
    - [[mathematics/04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors#Worked example — runnable|Worked example — runnable]]
 4. **[[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes|Analytical and solid geometry]]**
+   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#What lines and planes in space are|What lines and planes in space are]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#1. Why this exists|1. Why this exists]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#2. Terminology|2. Terminology]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#3. The two products|3. The two products]]
@@ -45,6 +49,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#6. Skew lines|6. Skew lines]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#Worked example — runnable|Worked example — runnable]]
 5. **[[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations|Coordinate transformations]]**
+   - [[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations#What a linear transformation is|What a linear transformation is]]
    - [[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations#2. The definition|2. The definition]]
    - [[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations#3. The columns are the images of the basis vectors|3. The columns are the images of the basis vectors]]
@@ -53,6 +58,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations#Worked example — runnable|Worked example — runnable]]
 6. **[[mathematics/06-calculus/07-vector-calculus/04-polar-cylindrical-and-spherical-coordinates|Polar, cylindrical and spherical coordinates]]**
 7. **[[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|Functions of several variables]]**
+   - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#What a partial derivative is|What a partial derivative is]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#1. Several inputs, one output|1. Several inputs, one output]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#2. The definition|2. The definition]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#3. The gradient|3. The gradient]]
@@ -61,6 +67,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#6. The multivariable chain rule|6. The multivariable chain rule]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#7. Practice — problems|7. Practice — problems]]
 8. **[[mathematics/06-calculus/04-calculus-3/02-multiple-integrals|Double and triple integrals]]**
+   - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#What a multiple integral is|What a multiple integral is]]
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#1. From intervals to regions|1. From intervals to regions]]
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#2. Iterated integration|2. Iterated integration]]
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#3. Non-rectangular regions|3. Non-rectangular regions]]

@@ -9,7 +9,7 @@ id: 40851f93-82e7-439a-870b-8a58908133df
 ## Before you start
 <!-- bite: 663c44bc-2dc9-4c4f-9564-9937d42035f5 -->
 
-You need [[languages/01-java/01-language/03-generics|03 — Generics]]: type parameters, wildcards, and why `List<String>` refuses a wrong-typed element at compile time. You also lean on [[languages/01-java/01-language/02-oop|02 — OOP]] for one rule collections assume everywhere: equal objects must hash equally, or a `HashMap` loses keys it holds. If `ArrayList` growth and `HashSet` deduplication are already familiar from the Fundamentals lesson's two lines, so much the better — this lesson makes both precise, with costs.
+You need [[languages/01-java/01-language/04-generics|04 — Generics]]: type parameters, wildcards, and why `List<String>` refuses a wrong-typed element at compile time. You also lean on [[languages/01-java/01-language/03-oop|03 — OOP]] for one rule collections assume everywhere: equal objects must hash equally, or a `HashMap` loses keys it holds. If `ArrayList` growth and `HashSet` deduplication are already familiar from the Fundamentals lesson's two lines, so much the better — this lesson makes both precise, with costs.
 
 After this lesson you will be able to:
 
@@ -109,7 +109,7 @@ Two traps hide in that surface, both visible in the run below. `remove("apple")`
 | `LinkedHashSet` | insertion order | O(1) average |
 | `TreeSet` | sorted (natural or `Comparator`) | O(log n) |
 
-`Set` membership is why the cross-consumer ID dedup uses `ConcurrentHashMap.newKeySet()` — an O(1) "have I seen this ID?" check. Correct `Set` behavior depends entirely on `equals`/`hashCode` ([[languages/01-java/01-language/02-oop|OOP]]): a broken `hashCode` lets duplicates slip in because they land in different buckets.
+`Set` membership is why the cross-consumer ID dedup uses `ConcurrentHashMap.newKeySet()` — an O(1) "have I seen this ID?" check. Correct `Set` behavior depends entirely on `equals`/`hashCode` ([[languages/01-java/01-language/03-oop|OOP]]): a broken `hashCode` lets duplicates slip in because they land in different buckets.
 
 The run below shows the three orderings side by side on equal input: `HashSet` refusing the second `SUB1` (`add` returns `false`, size stays $1$), `LinkedHashSet` printing `[SUB2, SUB1, SUB3]` in insertion order, `TreeSet` printing `[SUB1, SUB2, SUB3]` sorted. Only the first behaviour is hash-dependent; the other two orders are promises the implementations keep.
 
@@ -583,12 +583,12 @@ Every implementation on the shelf trades the same currencies: order, duplicates,
 
 Lists shift, sets refuse duplicates, maps overwrite and iterate as chosen, deques work both ends, priority queues poll the smallest, iterators police their own walks, and orderings live inside types or beside them. What none of those structures do yet is *transform* their contents declaratively — filter, map, group, reduce — as a lazy pipeline explained once and run on demand.
 
-**Next:** [[languages/01-java/01-language/05-functional-programming|05 — Functional Programming]]. Functional interfaces, lambdas with their capture rules, method references, the Stream API traced element by element, composition, and `Optional` — absence as a type.
+**Next:** [[languages/01-java/01-language/06-functional-programming|06 — Functional Programming]]. Functional interfaces, lambdas with their capture rules, method references, the Stream API traced element by element, composition, and `Optional` — absence as a type.
 
 ## Related
 <!-- bite: ed081914-1a76-4c61-bc9b-0817c21b4a65 -->
-- [[languages/01-java/01-language/03-generics|Generics]] — every collection is generic
-- [[languages/01-java/01-language/05-functional-programming|Functional Programming]] — streams operate over collections
+- [[languages/01-java/01-language/04-generics|Generics]] — every collection is generic
+- [[languages/01-java/01-language/06-functional-programming|Functional Programming]] — streams operate over collections
 - [[languages/01-java/02-jvm-and-concurrency/02-concurrency|Concurrency]] — the thread-safe collection variants
 - [[dsa/index|DSA]] — the data structures and their Big-O, language-agnostic
 

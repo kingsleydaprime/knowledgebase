@@ -93,7 +93,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/11-other-architectures/07-rational-decision-making-1#Worked example 3: when every option loses|Worked examples]] (2)
    - [[machine-learning/11-other-architectures/07-rational-decision-making-1#Five lessons for rational decision making|Five lessons for rational decision making]]
 10. **[[information-theory/01-what-information-is|Information theory]]**
-   - [[information-theory/01-what-information-is#The question|The question]]
+   - [[information-theory/01-what-information-is#What information is|What information is]]
    - [[information-theory/01-what-information-is#Self-information|Self-information]]
    - [[information-theory/01-what-information-is#Entropy|Entropy]]
    - [[information-theory/01-what-information-is#The binary entropy function|The binary entropy function]]

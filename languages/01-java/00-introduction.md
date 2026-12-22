@@ -9,14 +9,14 @@ id: dee1db7d-3907-477e-b49c-9515be111ea5
 ## Before you start
 <!-- bite: 4eb53b13-952a-43a7-b140-56e1d414b3a7 -->
 
-You should have the basic ideas every language shares, such as variables, choices, loops and functions, or be ready to meet them again slowly in section 01. [[programming-fundamentals/index|Programming Fundamentals]] covers them if needed. No earlier Java is assumed, because section 01 starts at the ground floor.
+You should have the basic ideas every language shares, such as variables, choices, loops and functions, or be ready to meet them again slowly in section 01. [[programming-fundamentals/index|Programming Fundamentals]] covers them if needed. No earlier Java is assumed: section 01 starts by installing it.
 
 By the end of this lesson you can:
 
 - say what Java and the JVM are for, mainly large, long-lived programs that many engineers must keep changing safely;
 - name the six-section route, language, how Java runs, tooling, persistence, web and API material, and applied systems;
 - say what you will write and study, small Java programs first and later system-shaped work from real projects, without mistaking reference summaries for practice;
-- know what to ready before the first lesson: programming basics if you have them, and a clear grip on the project-grounded versus reference distinction below.
+- know what to have ready before lesson 01, which installs Java and your editor.
 
 ## What Java is
 <!-- bite: f5994d05-757c-4f8f-baba-cd309f70f421 -->
@@ -52,14 +52,18 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 
 The reading order runs through six themed sections, from the language itself, to how it runs, to the tooling around it, then persistence, web and API material, and finally applied systems.
 
-1. **01 — Language:** beginner to fluent, from fundamentals and object-oriented programming through generics, collections, functional programming, exceptions, modern Java and core APIs.
+1. **01 — Language:** set up first (installing a JDK and an editor, and running a first program), then beginner to fluent, from fundamentals and object-oriented programming through generics, collections, functional programming, exceptions, modern Java and core APIs.
 2. **02 — JVM and concurrency:** how Java runs, including internals, threads and the memory model, virtual threads, and unsolved exercises. This is the key section for a low-latency or systems target.
 3. **03 — Tooling:** building, wiring, testing and observing, covering build tools, dependency injection, Lombok and builders, testing, and logging.
 4. **04 — Persistence:** JDBC and data modelling, then ORM work with JPA and Hibernate.
 5. **05 — Web and API:** moved, not duplicated, to the backend frameworks subject, because the language subject teaches the language and the frameworks subject teaches frameworks built on it. A signpost remains.
-6. **06 — Applied systems:** project-grounded high-throughput work, from RabbitMQ messaging and ID generation to batch performance and Docker for Java apps.
+6. **06 — Applied systems:** project-grounded high-throughput work, from RabbitMQ messaging and ID generation to batch performance and Docker for Java apps, ending in a three-part capstone ([[languages/01-java/06-applied-systems/05-capstone-1-ingest-and-name-every-record|Capstone 1]], [[languages/01-java/06-applied-systems/06-capstone-2-store-idempotently-and-package|2]] and [[languages/01-java/06-applied-systems/07-capstone-3-measure-it-and-prove-it|3]]) where you build a CSV ingest pipeline that names every record, stores it idempotently, ships in Docker and is measured.
+
+An [[languages/01-java/interview/index|interview bank]] follows, for when you can build and want to explain it under questions.
 
 By the end, the aim is not just Java that compiles. It is understanding what the JVM does with your code, the tools and data choices around a real system, and which knowledge came from building versus reading.
+
+**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. Lesson 01 installs a JDK and IntelliJ IDEA; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: 7593f399-967f-4b4d-a1cb-cff53f8ce4c8 -->
@@ -102,15 +106,15 @@ Try each one before you open the answer.
 
 Done when you can summarise, in your own words, what Java and the JVM are for, name the six sections in order, and tell a project-grounded note from a reference note.
 
-**Next:** [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] in 01 — Language, because syntax, types, variables, operators, strings, arrays and control flow are the ground floor that every later section builds on.
+**Next:** [[languages/01-java/01-language/01-installing-and-setting-up-java|01 — Installing and Setting Up Java]] in 01 — Language — it installs a JDK and your editor, and compiles and runs your first program.
 
 ## Related
 <!-- bite: 06245487-f7ad-45e8-bbf4-1124103e0529 -->
 
 - [[languages/index|Languages]] — the course map for every language subject.
-- [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] — the first lesson after this introduction.
+- [[languages/01-java/01-language/01-installing-and-setting-up-java|01 — Installing and Setting Up Java]] — the next lesson: install a JDK, set up the editor, run a first program.
 
 ## About this lesson
 <!-- bite: 4a701dd5-e879-4dd8-a6c4-41afb42d08fa -->
 
-**Level:** Beginner to advanced. **Covers:** what Java and the JVM are for, the six-section route, and the project-grounded versus reference distinction. **Sources:** the Java subject index, and Fundamentals for the typed, compiled and portable description.
+**Level:** Beginner to advanced. **Covers:** what Java and the JVM are for, the six-section route, the project-grounded versus reference distinction, and what to have ready before lesson 01. **Sources:** the Java subject index, and Fundamentals for the typed, compiled and portable description.

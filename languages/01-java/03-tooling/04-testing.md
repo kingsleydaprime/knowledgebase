@@ -9,7 +9,7 @@ id: 1e79a228-aecb-482a-ac0b-6bbe5a874180
 ## Before you start
 <!-- bite: 496552b8-f45a-423f-ade7-e954d1048a89 -->
 
-You need [[languages/01-java/03-tooling/02-dependency-injection|02 — Dependency Injection]] for constructor injection — the mechanism that admits fakes — [[languages/01-java/01-language/02-oop|02 — OOP]] for the service-under-test shapes, and one jar fact stated once: no JUnit, Mockito or AssertJ jar exists in this machine's caches (only their BOM POMs), so every framework spelling below is a labelled fragment and Worked example 1's hand-rolled assert harness is what actually runs, under plain `javac`.
+You need [[languages/01-java/03-tooling/02-dependency-injection|02 — Dependency Injection]] for constructor injection — the mechanism that admits fakes — [[languages/01-java/01-language/03-oop|03 — OOP]] for the service-under-test shapes, and one jar fact stated once: no JUnit, Mockito or AssertJ jar exists in this machine's caches (only their BOM POMs), so every framework spelling below is a labelled fragment and Worked example 1's hand-rolled assert harness is what actually runs, under plain `javac`.
 
 After this lesson you will be able to:
 

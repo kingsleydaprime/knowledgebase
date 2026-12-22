@@ -96,6 +96,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/73-optimal-control-5#The steady state, and a surprise|The steady state, and a surprise]]
    - [[control-theory/73-optimal-control-5#Pricing a fixed gain: the Lyapunov equation|Pricing a fixed gain: the Lyapunov equation]]
 10. **[[control-theory/98-lyapunov-stability-1|Lyapunov stability and the direct method]]**
+   - [[control-theory/98-lyapunov-stability-1#What stable means|What stable means]]
    - [[control-theory/98-lyapunov-stability-1#Why we need a careful definition|Why we need a careful definition]]
    - [[control-theory/98-lyapunov-stability-1#The definitions|The definitions]]
    - [[control-theory/98-lyapunov-stability-1#Asymptotic, marginal and unstable|Asymptotic, marginal and unstable]]

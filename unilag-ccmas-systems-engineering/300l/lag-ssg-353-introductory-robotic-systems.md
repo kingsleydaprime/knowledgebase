@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[robotics/01-what-robotics-actually-is|What robotics is; industrial, mobile, service, serial and parallel robots]]**
+   - [[robotics/01-what-robotics-actually-is#What robotics is|What robotics is]]
    - [[robotics/01-what-robotics-actually-is#The loop|The loop]]
    - [[robotics/01-what-robotics-actually-is#Why this is harder than software|Why this is harder than software]]
    - [[robotics/01-what-robotics-actually-is#The three layers|The three layers]]
@@ -25,6 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/01-what-robotics-actually-is#What you actually build|What you actually build]]
    - [[robotics/01-what-robotics-actually-is#Reading this track|Reading this track]]
 2. **[[robotics/02-sensors-and-perception|Robot sensors]]**
+   - [[robotics/02-sensors-and-perception#What a sensor is|What a sensor is]]
    - [[robotics/02-sensors-and-perception#The two questions|The two questions]]
    - [[robotics/02-sensors-and-perception#Encoders|Encoders]]
    - [[robotics/02-sensors-and-perception#IMUs|IMUs]]
@@ -34,6 +36,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/02-sensors-and-perception#GPS and absolute positioning|GPS and absolute positioning]]
    - [[robotics/02-sensors-and-perception#The rules|The rules]]
 3. **[[robotics/03-actuators-and-motion|Robot actuators]]**
+   - [[robotics/03-actuators-and-motion#What an actuator is|What an actuator is]]
    - [[robotics/03-actuators-and-motion#The choice|The choice]]
    - [[robotics/03-actuators-and-motion#Brushed DC|Brushed DC]]
    - [[robotics/03-actuators-and-motion#Brushless|Brushless]]
@@ -44,6 +47,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/03-actuators-and-motion#Power|Power]]
    - [[robotics/03-actuators-and-motion#From command to motion|From command to motion]]
 4. **[[robotics/05-rigid-body-transforms|Rigid motion, homogeneous transformations, unit quaternions and the product of exponentials]]**
+   - [[robotics/05-rigid-body-transforms#What a rigid body transform is|What a rigid body transform is]]
    - [[robotics/05-rigid-body-transforms#Why this comes first|Why this comes first]]
    - [[robotics/05-rigid-body-transforms#Frames|Frames]]
    - [[robotics/05-rigid-body-transforms#Rotations|Rotations]]
@@ -52,6 +56,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/05-rigid-body-transforms#Conventions to pin down|Conventions to pin down]]
    - [[robotics/05-rigid-body-transforms#Debugging transforms|Debugging transforms]]
 5. **[[robotics/06-forward-kinematics-and-dh-parameters|Joints, degrees of freedom, D-H parameters and forward kinematics]]**
+   - [[robotics/06-forward-kinematics-and-dh-parameters#What forward kinematics is|What forward kinematics is]]
    - [[robotics/06-forward-kinematics-and-dh-parameters#The problem|The problem]]
    - [[robotics/06-forward-kinematics-and-dh-parameters#A worked two-link arm|A worked two-link arm]]
    - [[robotics/06-forward-kinematics-and-dh-parameters#Denavit–Hartenberg parameters|Denavit–Hartenberg parameters]]
@@ -61,6 +66,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/06-forward-kinematics-and-dh-parameters#Where forward kinematics is used|Where forward kinematics is used]]
    - [[robotics/06-forward-kinematics-and-dh-parameters#Practical notes|Practical notes]]
 6. **[[robotics/08-inverse-kinematics|Inverse kinematics, arm configuration, task and joint space]]**
+   - [[robotics/08-inverse-kinematics#What inverse kinematics is|What inverse kinematics is]]
    - [[robotics/08-inverse-kinematics#Why it's hard|Why it's hard]]
    - [[robotics/08-inverse-kinematics#Analytical IK|Analytical IK]]
    - [[robotics/08-inverse-kinematics#Numerical IK|Numerical IK]]
@@ -68,6 +74,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/08-inverse-kinematics#Redundancy|Redundancy]]
    - [[robotics/08-inverse-kinematics#Practical notes|Practical notes]]
 7. **[[robotics/07-jacobians-and-singularities|The manipulator Jacobian, singularities and manipulability]]**
+   - [[robotics/07-jacobians-and-singularities#What the Jacobian is|What the Jacobian is]]
    - [[robotics/07-jacobians-and-singularities#The Jacobian|The Jacobian]]
    - [[robotics/07-jacobians-and-singularities#Computing it|Computing it]]
    - [[robotics/07-jacobians-and-singularities#What it's used for|What it's used for]]
@@ -76,6 +83,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/07-jacobians-and-singularities#Dealing with them|Dealing with them]]
    - [[robotics/07-jacobians-and-singularities#Practical notes|Practical notes]]
 8. **[[robotics/13-motion-planning|Path and trajectory planning]]**
+   - [[robotics/13-motion-planning#What motion planning is|What motion planning is]]
    - [[robotics/13-motion-planning#Configuration space|Configuration space]]
    - [[robotics/13-motion-planning#Collision checking|Collision checking]]
    - [[robotics/13-motion-planning#Grid and graph search|Grid and graph search]]
@@ -86,6 +94,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/13-motion-planning#Task and behaviour layers|Task and behaviour layers]]
    - [[robotics/13-motion-planning#Practical notes|Practical notes]]
 9. **[[robotics/16-ros-and-robot-software|Robotics middleware: ROS, YARP, OROCOS and Microsoft RDS]]**
+   - [[robotics/16-ros-and-robot-software#What ROS is|What ROS is]]
    - [[robotics/16-ros-and-robot-software#Why an architecture at all|Why an architecture at all]]
    - [[robotics/16-ros-and-robot-software#Core concepts|Core concepts]]
    - [[robotics/16-ros-and-robot-software#The transform system|The transform system]]

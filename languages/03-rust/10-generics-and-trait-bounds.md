@@ -136,7 +136,7 @@ Consequences, all of them significant:
 ## Monomorphisation: the alternatives and the mitigation
 <!-- bite: be47fe09-e9cc-4e27-b325-377a48a2775f -->
 
-Compare with [[languages/01-java/01-language/03-generics|Java's erasure]] (one copy, boxing, no runtime type info) and [[languages/02-go/09-generics|Go's GC-shape stenciling]] (a hybrid, which is why Go generics aren't faster than interfaces). Rust picked the fast-at-runtime, slow-at-compile end of the spectrum, deliberately.
+Compare with [[languages/01-java/01-language/04-generics|Java's erasure]] (one copy, boxing, no runtime type info) and [[languages/02-go/09-generics|Go's GC-shape stenciling]] (a hybrid, which is why Go generics aren't faster than interfaces). Rust picked the fast-at-runtime, slow-at-compile end of the spectrum, deliberately.
 
 The mitigation when binary size matters is the **thin-wrapper pattern** — a small generic function that converts and calls a non-generic one:
 
@@ -836,7 +836,7 @@ The bill helpers now generalise the way the language intends: `largest` written 
 - [[languages/03-rust/09-traits|Traits]] — what bounds are made of
 - [[languages/03-rust/05-lifetimes|Lifetimes]] — lifetimes are generic parameters too
 - [[languages/03-rust/18-performance-and-zero-cost|Performance and Zero-Cost Abstractions]] — what monomorphisation buys
-- [[languages/01-java/01-language/03-generics|Java: Generics]] — erasure, for contrast
+- [[languages/01-java/01-language/04-generics|Java: Generics]] — erasure, for contrast
 - [[languages/03-rust/index|Rust course map]]
 
 ## About this lesson

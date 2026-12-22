@@ -108,6 +108,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[dsa/03-algorithms/05-sorting/02-elementary-sorts#3. Why insertion sort wins for small $n$|3. Why insertion sort wins for small $n$]]
    - [[dsa/03-algorithms/05-sorting/02-elementary-sorts#Worked example — runnable|Worked examples]] (2)
 8. **[[programming-fundamentals/13-objects-and-classes|Implementing data structures with objects]]**
+   - [[programming-fundamentals/13-objects-and-classes#What goes wrong without objects|What goes wrong without objects]]
+   - [[programming-fundamentals/13-objects-and-classes#Three problems with loose data|Three problems with loose data]]
    - [[programming-fundamentals/13-objects-and-classes#The idea|The idea]]
    - [[programming-fundamentals/13-objects-and-classes#Encapsulation|Encapsulation]]
    - [[programming-fundamentals/13-objects-and-classes#Inheritance|Inheritance]]
@@ -115,6 +117,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[programming-fundamentals/13-objects-and-classes#Where it stops being the answer|Where it stops being the answer]]
    - [[programming-fundamentals/13-objects-and-classes#What to actually take from this|What to actually take from this]]
 9. **[[languages/05-cpp/06-inheritance-and-virtual-dispatch|Polymorphism and late binding]]**
+   - [[languages/05-cpp/06-inheritance-and-virtual-dispatch#What inheritance and virtual dispatch are|What inheritance and virtual dispatch are]]
    - [[languages/05-cpp/06-inheritance-and-virtual-dispatch#Inheritance|Inheritance]]
    - [[languages/05-cpp/06-inheritance-and-virtual-dispatch#Virtual dispatch and the vtable|Virtual dispatch and the vtable]]
    - [[languages/05-cpp/06-inheritance-and-virtual-dispatch#The virtual destructor rule|The virtual destructor rule]]
@@ -125,6 +128,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/05-cpp/06-inheritance-and-virtual-dispatch#RTTI|RTTI]]
    - [[languages/05-cpp/06-inheritance-and-virtual-dispatch#Practical rules|Practical rules]]
 10. **[[languages/05-cpp/08-templates-and-concepts|Generics and templates]]**
+   - [[languages/05-cpp/08-templates-and-concepts#What templates and concepts are|What templates and concepts are]]
    - [[languages/05-cpp/08-templates-and-concepts#Function templates|Function templates]]
    - [[languages/05-cpp/08-templates-and-concepts#Class templates|Class templates]]
    - [[languages/05-cpp/08-templates-and-concepts#Templates live in headers|Templates live in headers]]
@@ -136,6 +140,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/05-cpp/08-templates-and-concepts#Costs|Costs]]
    - [[languages/05-cpp/08-templates-and-concepts#Templates vs inheritance|Templates vs inheritance]]
 11. **[[languages/05-cpp/10-iterators-and-algorithms|Iterators and enumerators]]**
+   - [[languages/05-cpp/10-iterators-and-algorithms#What iterators and algorithms are|What iterators and algorithms are]]
    - [[languages/05-cpp/10-iterators-and-algorithms#The idea|The idea]]
    - [[languages/05-cpp/10-iterators-and-algorithms#Iterators|Iterators]]
    - [[languages/05-cpp/10-iterators-and-algorithms#`<algorithm>`|`<algorithm>`]]
@@ -146,6 +151,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/05-cpp/10-iterators-and-algorithms#Are they as fast as a loop?|Are they as fast as a loop?]]
    - [[languages/05-cpp/10-iterators-and-algorithms#Practical rules|Practical rules]]
 12. **[[languages/05-cpp/09-the-stl-containers|Code reuse and standard libraries]]**
+   - [[languages/05-cpp/09-the-stl-containers#What the STL containers are|What the STL containers are]]
    - [[languages/05-cpp/09-the-stl-containers#`std::vector` — the default|`std::vector` — the default]]
    - [[languages/05-cpp/09-the-stl-containers#The sequence containers|The sequence containers]]
    - [[languages/05-cpp/09-the-stl-containers#Associative containers|Associative containers]]

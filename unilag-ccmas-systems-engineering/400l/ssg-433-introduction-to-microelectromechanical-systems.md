@@ -18,6 +18,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[mems/01-what-mems-are|What MEMS are; MEMS in radio-frequency, optical and biomedical devices]]**
 2. **[[continuum-mechanics/09-beams-and-structures|MEMS building blocks: cantilever and clamped-clamped beams]]**
+   - [[continuum-mechanics/09-beams-and-structures#What a beam is|What a beam is]]
    - [[continuum-mechanics/09-beams-and-structures#The idea|The idea]]
    - [[continuum-mechanics/09-beams-and-structures#Euler–Bernoulli beam theory|Euler–Bernoulli beam theory]]
    - [[continuum-mechanics/09-beams-and-structures#Timoshenko beam theory|Timoshenko beam theory]]

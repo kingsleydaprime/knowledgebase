@@ -16,7 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[computer-architecture/01-what-architecture-is|Computers and computing]]**
-   - [[computer-architecture/01-what-architecture-is#The gap this fills|The gap this fills]]
+   - [[computer-architecture/01-what-architecture-is#What computer architecture is|What computer architecture is]]
    - [[computer-architecture/01-what-architecture-is#The layers|The layers]]
    - [[computer-architecture/01-what-architecture-is#The ISA is a contract|The ISA is a contract]]
    - [[computer-architecture/01-what-architecture-is#The major ISAs|The major ISAs]]
@@ -35,6 +35,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-architecture/03-instruction-sets#Specialised instructions|Specialised instructions]]
    - [[computer-architecture/03-instruction-sets#Practical notes|Practical notes]]
 3. **[[how-computers-work/04-logic/02-boolean-algebra|Boolean algebra]]**
+   - [[how-computers-work/04-logic/02-boolean-algebra#What Boolean algebra is|What Boolean algebra is]]
    - [[how-computers-work/04-logic/02-boolean-algebra#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/04-logic/02-boolean-algebra#2. Terminology|2. Terminology]]
    - [[how-computers-work/04-logic/02-boolean-algebra#3. The laws|3. The laws]]
@@ -47,6 +48,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/04-logic/02-boolean-algebra#10. Practice — independent task|10. Practice — independent task]]
    - [[how-computers-work/04-logic/02-boolean-algebra#11. Tradeoffs and limits|11. Tradeoffs and limits]]
 4. **[[computer-architecture/02-data-representation|Floating-point arithmetic and representing non-numeric information]]**
+   - [[computer-architecture/02-data-representation#What data representation is|What data representation is]]
    - [[computer-architecture/02-data-representation#Integers|Integers]]
    - [[computer-architecture/02-data-representation#Floating point|Floating point]]
    - [[computer-architecture/02-data-representation#Text|Text]]
@@ -54,6 +56,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-architecture/02-data-representation#Alignment and layout|Alignment and layout]]
    - [[computer-architecture/02-data-representation#Practical notes|Practical notes]]
 5. **[[programming-fundamentals/11-planning-before-you-type|Problem-solving and algorithm development: flowcharts and pseudocode]]**
+   - [[programming-fundamentals/11-planning-before-you-type#What planning before you type is|What planning before you type is]]
    - [[programming-fundamentals/11-planning-before-you-type#Understand the problem first|Understand the problem first]]
    - [[programming-fundamentals/11-planning-before-you-type#Decomposition|Decomposition]]
    - [[programming-fundamentals/11-planning-before-you-type#Pseudocode|Pseudocode]]
@@ -62,6 +65,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[programming-fundamentals/11-planning-before-you-type#How much planning is right|How much planning is right]]
    - [[programming-fundamentals/11-planning-before-you-type#Write it down for later|Write it down for later]]
 6. **[[programming-fundamentals/07-collections|Data models and data structures]]**
+   - [[programming-fundamentals/07-collections#What a collection is|What a collection is]]
    - [[programming-fundamentals/07-collections#Arrays and indexing|Arrays and indexing]]
    - [[programming-fundamentals/07-collections#Dynamic arrays|Dynamic arrays]]
    - [[programming-fundamentals/07-collections#Dictionaries|Dictionaries]]
@@ -71,7 +75,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[programming-fundamentals/07-collections#Nesting|Nesting]]
    - [[programming-fundamentals/07-collections#What's underneath, and where this goes|What's underneath, and where this goes]]
 7. **[[os/01-what-an-os-is|Software and operating systems]]**
-   - [[os/01-what-an-os-is#The three jobs|The three jobs]]
+   - [[os/01-what-an-os-is#What an OS is|What an OS is]]
    - [[os/01-what-an-os-is#The kernel/user split|The kernel/user split]]
    - [[os/01-what-an-os-is#Why a bug in the kernel is different|Why a bug in the kernel is different]]
    - [[os/01-what-an-os-is#Monolithic vs microkernel|Monolithic vs microkernel]]
@@ -80,12 +84,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[os/01-what-an-os-is#Where the boundary actually is|Where the boundary actually is]]
    - [[os/01-what-an-os-is#The honest advice|The honest advice]]
 8. **[[programming-fundamentals/04-syntax-and-the-shape-of-a-statement|Operators and operator precedence]]**
+   - [[programming-fundamentals/04-syntax-and-the-shape-of-a-statement#What syntax is|What syntax is]]
    - [[programming-fundamentals/04-syntax-and-the-shape-of-a-statement#The same idea, three punctuations|The same idea, three punctuations]]
    - [[programming-fundamentals/04-syntax-and-the-shape-of-a-statement#Blocks: how a language knows where something ends|Blocks: how a language knows where something ends]]
    - [[programming-fundamentals/04-syntax-and-the-shape-of-a-statement#The shapes that recur everywhere|The shapes that recur everywhere]]
    - [[programming-fundamentals/04-syntax-and-the-shape-of-a-statement#Reading an error message|Reading an error message]]
    - [[programming-fundamentals/04-syntax-and-the-shape-of-a-statement#Style, and why it isn't taste|Style, and why it isn't taste]]
 9. **[[programming-fundamentals/01-what-a-program-actually-is|The components of a program]]**
+   - [[programming-fundamentals/01-what-a-program-actually-is#What a program is|What a program is]]
    - [[programming-fundamentals/01-what-a-program-actually-is#The gap between what you meant and what you said|The gap between what you meant and what you said]]
    - [[programming-fundamentals/01-what-a-program-actually-is#What the machine actually runs|What the machine actually runs]]
    - [[programming-fundamentals/01-what-a-program-actually-is#So we write in something else|So we write in something else]]
@@ -93,26 +99,31 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[programming-fundamentals/01-what-a-program-actually-is#Programming, and the profession around it|Programming, and the profession around it]]
    - [[programming-fundamentals/01-what-a-program-actually-is#The mental model to carry forward|The mental model to carry forward]]
 10. **[[programming-fundamentals/14-programming-paradigms|Object-oriented, structured and visual programming]]**
+   - [[programming-fundamentals/14-programming-paradigms#What a paradigm is|What a paradigm is]]
    - [[programming-fundamentals/14-programming-paradigms#The root distinction: how vs what|The root distinction: how vs what]]
    - [[programming-fundamentals/14-programming-paradigms#Expressions and statements|Expressions and statements]]
    - [[programming-fundamentals/14-programming-paradigms#The four styles you'll actually meet|The four styles you'll actually meet]]
    - [[programming-fundamentals/14-programming-paradigms#Almost everything is multi-paradigm now|Almost everything is multi-paradigm now]]
-11. **[[languages/11-matlab/01-the-matlab-environment|MATLAB in engineering]]**
-   - [[languages/11-matlab/01-the-matlab-environment#What the MATLAB environment is|What the MATLAB environment is]]
-   - [[languages/11-matlab/01-the-matlab-environment#Where we stopped|Where we stopped]]
-   - [[languages/11-matlab/01-the-matlab-environment#Step 1: look at the five places before typing anything|Step 1: look at the five places before typing anything]]
-   - [[languages/11-matlab/01-the-matlab-environment#Step 2: type the tour, one line at a time|Step 2: type the tour, one line at a time]]
-   - [[languages/11-matlab/01-the-matlab-environment#Step 3: Command Window now, saved file later|Step 3: Command Window now, saved file later]]
-   - [[languages/11-matlab/01-the-matlab-environment#Step 4: the semicolon, and the automatic ans|Step 4: the semicolon, and the automatic ans]]
-   - [[languages/11-matlab/01-the-matlab-environment#Step 5: ask for help from inside the room|Step 5: ask for help from inside the room]]
-   - [[languages/11-matlab/01-the-matlab-environment#Worked example 1: the tour trace|Worked examples]] (3)
-   - [[languages/11-matlab/01-the-matlab-environment#The MATLAB in this lesson|The MATLAB in this lesson]]
+11. **[[languages/11-matlab/01-installing-and-setting-up-matlab|MATLAB in engineering]]**
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#What MATLAB is|What MATLAB is]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Where we stopped|Where we stopped]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 1: Get MATLAB, or install Octave|Step 1: Get MATLAB, or install Octave]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 2: Record your version, and what each release brought|Step 2: Record your version, and what each release brought]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 3: Find the five places on the desktop|Step 3: Find the five places on the desktop]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 4: Type the tour, one line at a time|Step 4: Type the tour, one line at a time]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 5: The semicolon, and the automatic `ans`|Step 5: The semicolon, and the automatic `ans`]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 6: Ask for help from inside MATLAB|Step 6: Ask for help from inside MATLAB]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Step 7: Save and run a first script|Step 7: Save and run a first script]]
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#Worked example 1: the tour trace|Worked examples]] (3)
+   - [[languages/11-matlab/01-installing-and-setting-up-matlab#The MATLAB in this lesson|The MATLAB in this lesson]]
 12. **[[hardware/08-iot-architecture|ICT fundamentals and the Internet of Things]]**
+   - [[hardware/08-iot-architecture#What an IoT system is|What an IoT system is]]
    - [[hardware/08-iot-architecture#The Three Layers|The Three Layers]]
    - [[hardware/08-iot-architecture#MQTT — The IoT Messaging Protocol|MQTT — The IoT Messaging Protocol]]
    - [[hardware/08-iot-architecture#Edge Computing|Edge Computing]]
    - [[hardware/08-iot-architecture#Power Design for IoT|Power Design for IoT]]
 13. **[[software-engineering/01-what-software-engineering-is|Elements of software engineering]]**
+   - [[software-engineering/01-what-software-engineering-is#What software engineering is|What software engineering is]]
    - [[software-engineering/01-what-software-engineering-is#1. Why this exists|1. Why this exists]]
    - [[software-engineering/01-what-software-engineering-is#2. Programming vs engineering|2. Programming vs engineering]]
    - [[software-engineering/01-what-software-engineering-is#3. Where the time actually goes|3. Where the time actually goes]]

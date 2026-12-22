@@ -74,6 +74,37 @@ def pass_by_value():
       mutate -> reassign [label="  mutation sticks, reassignment does not"];''', rankdir='TB')
 
 
+# ---------------------------------------------------------------- 01 set-up toolchain
+
+def setup_toolchain_model():
+    """Set-up lesson 01, run 2026-12-22 on Temurin 21.0.13.1: javac -d out
+    Hello.java then java -cp out Hello printed Hello, Ada and Sum: 3; java
+    Hello.java printed the same with no .class file kept; javap showed class
+    file major version 65, and 61 with --release 17. Major version is the
+    Java version plus 44."""
+    outputs = ['Hello, Ada', f'Sum: {1 + 2}']
+    assert outputs == ['Hello, Ada', 'Sum: 3']
+    major = {21: 65, 17: 61}
+    for version, m in major.items():
+        assert version + 44 == m
+    assert 25 + 44 == 69
+
+
+def setup_toolchain():
+    setup_toolchain_model()
+    graph('setup-toolchain', 'Setting up Java pictured from the lesson run: Hello.java is compiled by javac from the '
+          'JDK into Hello.class bytecode with class file major version 65 for Java 21, the java command starts the JVM '
+          'which runs it and prints Hello, Ada and Sum: 3, and the shortcut java Hello.java compiles in memory and runs '
+          'in one step', f'''
+      src [label="Hello.java\\nsource you write"];
+      javac [label="javac\\ncompiler, from the JDK"];
+      cls [label="out/Hello.class\\nbytecode, major version 65"];
+      jvm [label="java -cp out Hello\\nthe JVM runs it", fillcolor="{FILL['ok']}"];
+      outp [label="Hello, Ada\\nSum: 3", shape=note, fillcolor="white"];
+      src -> javac -> cls -> jvm -> outp;
+      src -> jvm [label="  java Hello.java: compile in memory and run", style=dashed];''', rankdir='LR')
+
+
 # ---------------------------------------------------------------- 02 equals/hashCode buckets
 
 def equals_hash_model():
@@ -992,6 +1023,7 @@ def all_models():
 
 if __name__ == '__main__':
     all_models()
+    setup_toolchain()
     pass_by_value()
     equals_hash_buckets()
     pecs()

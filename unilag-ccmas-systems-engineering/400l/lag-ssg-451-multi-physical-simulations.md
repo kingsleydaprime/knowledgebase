@@ -17,6 +17,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[continuum-mechanics/02-index-notation-and-tensors|Tensor analysis and notation]]**
+   - [[continuum-mechanics/02-index-notation-and-tensors#What index notation and tensors are|What index notation and tensors are]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Why index notation|Why index notation]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Vectors, bases and linear independence|Vectors, bases and linear independence]]
    - [[continuum-mechanics/02-index-notation-and-tensors#The summation convention|The summation convention]]
@@ -34,6 +35,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 2. **[[mathematics/06-calculus/06-pde/01-boundary-value-problems|Partial differential equations and boundary conditions]]**
 3. **[[continuum-mechanics/16-simplifying-by-symmetry|Simplifying problems by symmetry of constitution and loading]]**
 4. **[[continuum-mechanics/05-stress|Mechanics: stress and strain analysis]]**
+   - [[continuum-mechanics/05-stress#What stress is|What stress is]]
    - [[continuum-mechanics/05-stress#Traction|Traction]]
    - [[continuum-mechanics/05-stress#Cauchy's theorem|Cauchy's theorem]]
    - [[continuum-mechanics/05-stress#Reading the components|Reading the components]]
@@ -46,6 +48,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 5. **[[finite-element-method/08-fea-of-heat-transfer|Thermal: heat transfer]]**
 6. **[[continuum-mechanics/17-thermal-stress-and-strain|Thermo-mechanics: thermal stress and strain]]**
 7. **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Fluid dynamics and pore-water movement]]**
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#What a viscous fluid is|What a viscous fluid is]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Newtonian fluids|Newtonian fluids]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The convective term|The convective term]]

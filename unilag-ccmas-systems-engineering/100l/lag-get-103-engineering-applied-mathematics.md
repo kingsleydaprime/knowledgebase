@@ -31,6 +31,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/02-vectors/01-vectors-1#What vectors hold|What vectors hold]]
 2. **[[mathematics/04-linear-algebra/02-vectors/05-direction-cosines|Direction cosines]]**
 3. **[[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces|Linear independence]]**
+   - [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces#What a vector space is|What a vector space is]]
    - [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces#2. The definition|2. The definition]]
    - [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces#3. Independence, basis, dimension|3. Independence, basis, dimension]]
@@ -48,6 +49,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/02-vectors/03-vectors-3#Worked: at right angles to a triangle|Worked: at right angles to a triangle]]
 5. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Differentiating and integrating vectors]]**
 6. **[[mathematics/03-geometry-trigonometry/03-coordinate-geometry/01-coordinate-geometry|Straight lines and circles]]**
+   - [[mathematics/03-geometry-trigonometry/03-coordinate-geometry/01-coordinate-geometry#What coordinate geometry is|What coordinate geometry is]]
    - [[mathematics/03-geometry-trigonometry/03-coordinate-geometry/01-coordinate-geometry#1. Why this exists|1. Why this exists]]
    - [[mathematics/03-geometry-trigonometry/03-coordinate-geometry/01-coordinate-geometry#2. Terminology|2. Terminology]]
    - [[mathematics/03-geometry-trigonometry/03-coordinate-geometry/01-coordinate-geometry#3. Distance, midpoint, gradient|3. Distance, midpoint, gradient]]

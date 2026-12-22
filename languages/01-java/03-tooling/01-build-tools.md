@@ -9,7 +9,7 @@ id: e2d052bf-0448-4f82-8d4a-e154c11166ef
 ## Before you start
 <!-- bite: f147ec4a-7bb1-4873-852a-8a1405dc21c2 -->
 
-You need [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for packages and compilation, [[languages/01-java/01-language/08-core-apis|08 — Core APIs]] for files and modules, and [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|01 — JVM Internals]] for the bytecode every build here produces. Plain `javac`/`java` is present on this machine; no `mvn` and no `gradle` is on the PATH, so Maven and Gradle spellings below are labelled fragments and the manual compile steps underneath them are what actually runs.
+You need [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for packages and compilation, [[languages/01-java/01-language/09-core-apis|09 — Core APIs]] for files and modules, and [[languages/01-java/02-jvm-and-concurrency/01-jvm-internals|01 — JVM Internals]] for the bytecode every build here produces. Plain `javac`/`java` is present on this machine; no `mvn` and no `gradle` is on the PATH, so Maven and Gradle spellings below are labelled fragments and the manual compile steps underneath them are what actually runs.
 
 After this lesson you will be able to:
 
@@ -514,7 +514,7 @@ The manual steps are now named: compile, test, package, and the dependency fetch
 
 ## Related
 <!-- bite: e880fa3d-ffd1-4814-b78b-dbedc2522f49 -->
-- [[languages/01-java/01-language/01-fundamentals|Fundamentals]]
+- [[languages/01-java/01-language/02-fundamentals|Fundamentals]]
 - [[backend/frameworks/spring-boot/02-the-core-backend/002-spring-boot|Spring Boot & Scheduling]]
 - [[languages/01-java/06-applied-systems/04-docker-for-java-apps|Docker for Java Apps]]
 - [[concepts/02-design-patterns/index|design patterns]] — Ports and Adapters is one of many

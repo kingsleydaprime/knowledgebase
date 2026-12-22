@@ -31,6 +31,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 5. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Vectors and vector-valued functions]]**
 6. **[[mathematics/06-calculus/07-vector-calculus/03-line-integrals|Line integrals]]**
 7. **[[mathematics/06-calculus/04-calculus-3/02-multiple-integrals|Multiple integrals and their applications]]**
+   - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#What a multiple integral is|What a multiple integral is]]
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#1. From intervals to regions|1. From intervals to regions]]
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#2. Iterated integration|2. Iterated integration]]
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#3. Non-rectangular regions|3. Non-rectangular regions]]

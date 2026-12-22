@@ -1,0 +1,55 @@
+<svg role="img" width="1041pt" height="115pt"
+ viewBox="0.00 0.00 1041.00 115.00" xmlns="http://www.w3.org/2000/svg">
+<title>Setting up Java pictured from the lesson run: Hello.java is compiled by javac from the JDK into Hello.class bytecode with class file major version 65 for Java 21, the java command starts the JVM which runs it and prints Hello, Ada and Sum: 3, and the shortcut java Hello.java compiles in memory and runs in one step.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 97.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-97.08 1022.75,-97.08 1022.75,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M106.35,-37.08C106.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 106.35,0 106.35,0 112.35,0 118.35,-6 118.35,-12 118.35,-12 118.35,-25.08 118.35,-25.08 118.35,-31.08 112.35,-37.08 106.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="59.17" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Hello.java</text>
+<text xml:space="preserve" text-anchor="middle" x="59.17" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">source you write</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M295.95,-79.08C295.95,-79.08 163.35,-79.08 163.35,-79.08 157.35,-79.08 151.35,-73.08 151.35,-67.08 151.35,-67.08 151.35,-54 151.35,-54 151.35,-48 157.35,-42 163.35,-42 163.35,-42 295.95,-42 295.95,-42 301.95,-42 307.95,-48 307.95,-54 307.95,-54 307.95,-67.08 307.95,-67.08 307.95,-73.08 301.95,-79.08 295.95,-79.08"/>
+<text xml:space="preserve" text-anchor="middle" x="229.65" y="-61.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">javac</text>
+<text xml:space="preserve" text-anchor="middle" x="229.65" y="-48.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">compiler, from the JDK</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M118.63,-33.11C126.43,-35.06 134.56,-37.08 142.71,-39.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="142,-41.82 150.44,-41.04 143.35,-36.39 142,-41.82"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M877.4,-37.08C877.4,-37.08 777.05,-37.08 777.05,-37.08 771.05,-37.08 765.05,-31.08 765.05,-25.08 765.05,-25.08 765.05,-12 765.05,-12 765.05,-6 771.05,0 777.05,0 777.05,0 877.4,0 877.4,0 883.4,0 889.4,-6 889.4,-12 889.4,-12 889.4,-25.08 889.4,-25.08 889.4,-31.08 883.4,-37.08 877.4,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="827.22" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">java &#45;cp out Hello</text>
+<text xml:space="preserve" text-anchor="middle" x="827.22" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the JVM runs it</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M118.7,-18.54C257.27,-18.54 605.06,-18.54 755.29,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="754.95,-21.34 762.95,-18.54 754.95,-15.74 754.95,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="429.7" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;java Hello.java: compile in memory and run</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M720.05,-79.08C720.05,-79.08 563.45,-79.08 563.45,-79.08 557.45,-79.08 551.45,-73.08 551.45,-67.08 551.45,-67.08 551.45,-54 551.45,-54 551.45,-48 557.45,-42 563.45,-42 563.45,-42 720.05,-42 720.05,-42 726.05,-42 732.05,-48 732.05,-54 732.05,-54 732.05,-67.08 732.05,-67.08 732.05,-73.08 726.05,-79.08 720.05,-79.08"/>
+<text xml:space="preserve" text-anchor="middle" x="641.75" y="-61.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">out/Hello.class</text>
+<text xml:space="preserve" text-anchor="middle" x="641.75" y="-48.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">bytecode, major version 65</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M308.27,-60.54C374.38,-60.54 469.78,-60.54 541.45,-60.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="541.44,-63.34 549.44,-60.54 541.44,-57.74 541.44,-63.34"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M726.43,-41.38C736.17,-39.15 746.04,-36.9 755.58,-34.71"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="755.96,-37.5 763.14,-32.98 754.71,-32.04 755.96,-37.5"/>
+</g>
+<g id="node5" class="node">
+<polygon fill="white" stroke="#1f2933" stroke-width="1.3" points="998.75,-37.08 922.4,-37.08 922.4,0 1004.75,0 1004.75,-31.08 998.75,-37.08"/>
+<polyline fill="none" stroke="#1f2933" stroke-width="1.3" points="998.75,-37.08 998.75,-31.08"/>
+<polyline fill="none" stroke="#1f2933" stroke-width="1.3" points="1004.75,-31.08 998.75,-31.08"/>
+<text xml:space="preserve" text-anchor="middle" x="963.57" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Hello, Ada</text>
+<text xml:space="preserve" text-anchor="middle" x="963.57" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Sum: 3</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M889.9,-18.54C897.56,-18.54 905.32,-18.54 912.77,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="912.5,-21.34 920.5,-18.54 912.5,-15.74 912.5,-21.34"/>
+</g>
+</g>
+</svg>

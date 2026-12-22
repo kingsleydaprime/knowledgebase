@@ -290,7 +290,7 @@ COURSES = [
     ("Operators and operator precedence", ["programming-fundamentals/04-syntax-and-the-shape-of-a-statement"]),
     ("The components of a program", ["programming-fundamentals/01-what-a-program-actually-is"]),
     ("Object-oriented, structured and visual programming", ["programming-fundamentals/14-programming-paradigms"]),
-    ("MATLAB in engineering", ["languages/11-matlab/01-the-matlab-environment"]),
+    ("MATLAB in engineering", ["languages/11-matlab/01-installing-and-setting-up-matlab"]),
     ("ICT fundamentals and the Internet of Things", ["hardware/08-iot-architecture"]),
     ("Elements of software engineering", ["software-engineering/01-what-software-engineering-is"]),
   ]),

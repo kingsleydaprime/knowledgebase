@@ -17,6 +17,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[statics/04-equilibrium-of-rigid-bodies|Equilibrium of structural systems]]**
 2. **[[continuum-mechanics/08-linear-elasticity|Stress-strain relations and the generalised Hooke's law]]**
+   - [[continuum-mechanics/08-linear-elasticity#What linear elasticity is|What linear elasticity is]]
    - [[continuum-mechanics/08-linear-elasticity#The assumptions|The assumptions]]
    - [[continuum-mechanics/08-linear-elasticity#Hooke's law|Hooke's law]]
    - [[continuum-mechanics/08-linear-elasticity#The engineering constants|The engineering constants]]
@@ -29,12 +30,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[statics/11-composite-members-and-thermal-stresses|Composite members and stresses from loading and temperature changes]]**
 4. **[[statics/09-beams-and-cables|Shear force and bending moment in beams]]**
 5. **[[continuum-mechanics/09-beams-and-structures|Bending stresses: beam theory]]**
+   - [[continuum-mechanics/09-beams-and-structures#What a beam is|What a beam is]]
    - [[continuum-mechanics/09-beams-and-structures#The idea|The idea]]
    - [[continuum-mechanics/09-beams-and-structures#Euler–Bernoulli beam theory|Euler–Bernoulli beam theory]]
    - [[continuum-mechanics/09-beams-and-structures#Timoshenko beam theory|Timoshenko beam theory]]
 6. **[[continuum-mechanics/09-beams-and-structures|Torsion of circular members]]**
    - [[continuum-mechanics/09-beams-and-structures#Torsion|Torsion]]
 7. **[[continuum-mechanics/05-stress|Stress and strain transformation and Mohr's circle]]**
+   - [[continuum-mechanics/05-stress#What stress is|What stress is]]
    - [[continuum-mechanics/05-stress#Traction|Traction]]
    - [[continuum-mechanics/05-stress#Cauchy's theorem|Cauchy's theorem]]
    - [[continuum-mechanics/05-stress#Reading the components|Reading the components]]

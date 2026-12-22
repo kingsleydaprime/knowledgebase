@@ -12,7 +12,7 @@ id: 68094549-5371-431b-879c-134b51480bc1
 You should be able to:
 
 1. Have the `mama-put` project from [[backend/frameworks/spring-boot/01-getting-set-up/001-installing-and-setting-up-spring-boot|Installing and Setting Up Spring Boot]], run it with `./mvnw spring-boot:run`, and say why its 404 was a pass.
-2. Read a Java class with a constructor and a `final` field. If records are new, [[languages/01-java/01-language/07-modern-java|Modern Java]] covers them; the first half is enough for now.
+2. Read a Java class with a constructor and a `final` field. If records are new, [[languages/01-java/01-language/08-modern-java|Modern Java]] covers them; the first half is enough for now.
 3. Explain what a request and a response are, in a sentence. If you can't yet, read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]] first.
 
 After this lesson you will be able to:

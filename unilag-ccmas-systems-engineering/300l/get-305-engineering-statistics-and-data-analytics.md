@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Descriptive statistics: frequency distributions, central tendency, variance and percentiles]]**
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#What descriptive statistics is|What descriptive statistics is]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#3. The three averages|3. The three averages]]
@@ -23,6 +24,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#5. What summaries hide|5. What summaries hide]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Worked example — runnable|Worked example — runnable]]
 2. **[[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01-dispersion|Populations and samples]]**
+   - [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01-dispersion#What dispersion and cumulative frequency are|What dispersion and cumulative frequency are]]
    - [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01-dispersion#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01-dispersion#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01-dispersion#3. Variance, and the $n-1$|3. Variance, and the $n-1$]]
@@ -30,6 +32,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01-dispersion#5. Which measure to use|5. Which measure to use]]
    - [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01-dispersion#Worked example — runnable|Worked example — runnable]]
 3. **[[mathematics/05-probability-statistics/03-probability/01-probability|Probability]]**
+   - [[mathematics/05-probability-statistics/03-probability/01-probability#What probability is|What probability is]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#3. The rules|3. The rules]]
@@ -37,6 +40,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/03-probability/01-probability#5. Where intuition fails again|5. Where intuition fails again]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#Worked example — runnable|Worked example — runnable]]
 4. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|The binomial, Poisson, hypergeometric and normal distributions]]**
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#What a random variable is|What a random variable is]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#3. Expectation and variance|3. Expectation and variance]]
@@ -44,6 +48,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#5. Poisson as a limit of binomial|5. Poisson as a limit of binomial]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#Worked example — runnable|Worked example — runnable]]
 5. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Statistical inference: intervals, hypothesis tests and significance]]**
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#What inference is|What inference is]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#3. The Central Limit Theorem|3. The Central Limit Theorem]]
@@ -59,6 +64,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 3: is the slope real?|Worked example 3: is the slope real?]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Your turn: a small fit|Your turn: a small fit]]
 7. **[[data-engineering/01-what-data-engineering-is|Big data analytics and cloud computing]]**
+   - [[data-engineering/01-what-data-engineering-is#What data engineering is|What data engineering is]]
    - [[data-engineering/01-what-data-engineering-is#The one distinction: operational vs analytical|The one distinction: operational vs analytical]]
    - [[data-engineering/01-what-data-engineering-is#The shape of a data pipeline|The shape of a data pipeline]]
    - [[data-engineering/01-what-data-engineering-is#ETL vs ELT — the shift that defines the modern field|ETL vs ELT — the shift that defines the modern field]]

@@ -17,6 +17,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[continuum-mechanics/04-strain-measures|Linear approximations of shape change: limits and scope]]**
+   - [[continuum-mechanics/04-strain-measures#What strain is|What strain is]]
    - [[continuum-mechanics/04-strain-measures#The requirement|The requirement]]
    - [[continuum-mechanics/04-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
    - [[continuum-mechanics/04-strain-measures#Green–Lagrange strain|Green–Lagrange strain]]
@@ -25,6 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/04-strain-measures#Reading a strain state|Reading a strain state]]
    - [[continuum-mechanics/04-strain-measures#Measuring it|Measuring it]]
 2. **[[continuum-mechanics/05-stress|Cauchy's law and the stress principle]]**
+   - [[continuum-mechanics/05-stress#What stress is|What stress is]]
    - [[continuum-mechanics/05-stress#Traction|Traction]]
    - [[continuum-mechanics/05-stress#Cauchy's theorem|Cauchy's theorem]]
    - [[continuum-mechanics/05-stress#Reading the components|Reading the components]]
@@ -35,6 +37,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/05-stress#You cannot measure stress|You cannot measure stress]]
    - [[continuum-mechanics/05-stress#Equilibrium|Equilibrium]]
 3. **[[continuum-mechanics/06-conservation-laws|Balance laws of momentum and energy]]**
+   - [[continuum-mechanics/06-conservation-laws#What a conservation law is|What a conservation law is]]
    - [[continuum-mechanics/06-conservation-laws#The pattern|The pattern]]
    - [[continuum-mechanics/06-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
    - [[continuum-mechanics/06-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]
@@ -44,6 +47,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/06-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
    - [[continuum-mechanics/06-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
 4. **[[continuum-mechanics/07-constitutive-models|Constitutive equations of isothermal elasticity and thermo-elasticity]]**
+   - [[continuum-mechanics/07-constitutive-models#What a constitutive model is|What a constitutive model is]]
    - [[continuum-mechanics/07-constitutive-models#The closure problem|The closure problem]]
    - [[continuum-mechanics/07-constitutive-models#The rules a model must obey|The rules a model must obey]]
    - [[continuum-mechanics/07-constitutive-models#The classification|The classification]]
@@ -54,6 +58,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/07-constitutive-models#Getting the parameters|Getting the parameters]]
    - [[continuum-mechanics/07-constitutive-models#The practical advice|The practical advice]]
 5. **[[continuum-mechanics/08-linear-elasticity|Stress functions, classical solutions and boundary conditions in isotropic elasticity]]**
+   - [[continuum-mechanics/08-linear-elasticity#What linear elasticity is|What linear elasticity is]]
    - [[continuum-mechanics/08-linear-elasticity#The assumptions|The assumptions]]
    - [[continuum-mechanics/08-linear-elasticity#Hooke's law|Hooke's law]]
    - [[continuum-mechanics/08-linear-elasticity#The engineering constants|The engineering constants]]

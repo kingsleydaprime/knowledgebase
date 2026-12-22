@@ -17,6 +17,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces|Linear independence, basis vectors and dimension]]**
+   - [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces#What a vector space is|What a vector space is]]
    - [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces#2. The definition|2. The definition]]
    - [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces#3. Independence, basis, dimension|3. Independence, basis, dimension]]
@@ -24,6 +25,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces#5. The abstraction earning its keep|5. The abstraction earning its keep]]
    - [[mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces#Worked example — runnable|Worked example — runnable]]
 2. **[[continuum-mechanics/02-index-notation-and-tensors|Index notation and tensors: the summation convention, products, tensors as linear transformations, invariants and decompositions]]**
+   - [[continuum-mechanics/02-index-notation-and-tensors#What index notation and tensors are|What index notation and tensors are]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Why index notation|Why index notation]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Vectors, bases and linear independence|Vectors, bases and linear independence]]
    - [[continuum-mechanics/02-index-notation-and-tensors#The summation convention|The summation convention]]
@@ -42,6 +44,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 4. **[[mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl|Differentiating vectors and tensors: gradient, divergence and curl]]**
 5. **[[mathematics/06-calculus/07-vector-calculus/07-gauss-divergence-theorem|The integral theorems of Stokes and Gauss]]**
 6. **[[continuum-mechanics/06-conservation-laws|The laws of thermodynamics for continua]]**
+   - [[continuum-mechanics/06-conservation-laws#What a conservation law is|What a conservation law is]]
    - [[continuum-mechanics/06-conservation-laws#The pattern|The pattern]]
    - [[continuum-mechanics/06-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
    - [[continuum-mechanics/06-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]

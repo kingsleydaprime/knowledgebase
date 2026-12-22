@@ -9,7 +9,7 @@ id: 25b760e0-7450-46a2-bd8e-8a004c09b8f1
 ## Before you start
 <!-- bite: 70f625f1-f268-4ece-82f4-16aba33f084f -->
 
-You need [[languages/01-java/01-language/01-fundamentals|01 — Fundamentals]] for classes and fields, [[languages/01-java/03-tooling/02-dependency-injection|02 — Dependency Injection]] for the hand-written constructor Lombok authors next, and these jar facts stated once: no `~/.m2/repository` exists on this machine, but a real `lombok-1.18.46.jar` sits in the local Gradle cache, so the Lombok programmes below compile with annotation processing on for real. The hand-written equivalents need plain `javac` only.
+You need [[languages/01-java/01-language/02-fundamentals|02 — Fundamentals]] for classes and fields, [[languages/01-java/03-tooling/02-dependency-injection|02 — Dependency Injection]] for the hand-written constructor Lombok authors next, and these jar facts stated once: no `~/.m2/repository` exists on this machine, but a real `lombok-1.18.46.jar` sits in the local Gradle cache, so the Lombok programmes below compile with annotation processing on for real. The hand-written equivalents need plain `javac` only.
 
 After this lesson you will be able to:
 
@@ -691,7 +691,7 @@ Boilerplate is now generated, verified by `javap`, and mirrored by hand-written 
 
 ## Related
 <!-- bite: ef695539-c25d-4406-9fcf-e32f546b2360 -->
-- [[languages/01-java/01-language/01-fundamentals|Fundamentals]] — what `@Data` is generating under the hood
+- [[languages/01-java/01-language/02-fundamentals|Fundamentals]] — what `@Data` is generating under the hood
 - [[backend/frameworks/spring-boot/02-the-core-backend/002-spring-boot|Spring Boot & Scheduling]] — `@RequiredArgsConstructor` in the context of dependency injection
 - [[languages/01-java/04-persistence/01-jdbc-and-data-modeling|Persistence & Data Modeling]] — the fallback-resolution and secondary-index patterns that pair with partial updates
 

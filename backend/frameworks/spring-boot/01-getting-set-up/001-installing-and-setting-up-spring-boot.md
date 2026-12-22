@@ -9,7 +9,7 @@ id: 56c51dbc-aab3-418f-a579-87a7d190a20f
 ## Before you start
 <!-- bite: c5dacad6-86ca-47fb-8c6e-38483a1ea70b -->
 
-You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You don't need to know Java well yet; each lesson explains the Java it uses, and [[languages/01-java/01-language/01-fundamentals|Java Fundamentals]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
+You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You don't need to know Java well yet; each lesson explains the Java it uses, and [[languages/01-java/01-language/02-fundamentals|Java Fundamentals]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
 
 After this lesson you will be able to:
 
@@ -340,7 +340,7 @@ You're done when `java -version` and `javac -version` printed 21, `javac Check.j
 <!-- bite: d24cdaba-24f8-4858-b8f1-04fc01c782f6 -->
 
 - [[languages/01-java/03-tooling/01-build-tools|Build Tools]]: the Java course's own start, on Maven, the wrapper and why a project pins its build tool
-- [[languages/01-java/01-language/01-fundamentals|Java Fundamentals]]: the language underneath, before any framework
+- [[languages/01-java/01-language/02-fundamentals|Java Fundamentals]]: the language underneath, before any framework
 - [[backend/01-foundations/02-http-servers/index|HTTP Servers]]: what's underneath every framework
 - [[backend/frameworks/flask/01-getting-set-up/001-installing-and-setting-up-flask|The same lesson in Flask]]: compare how much the other framework needs installed
 - [[backend/frameworks/express/01-getting-set-up/001-installing-and-setting-up-express|The same lesson in Express]]: compare how much Node needs installed

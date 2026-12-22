@@ -253,7 +253,7 @@ Startup-time `expect` with a clear message is fine and idiomatic — failing lou
 ## Why this is better than exceptions
 <!-- bite: f3ff0920-594a-4a6f-9520-acf13ae07aa3 -->
 
-The comparison with [[languages/01-java/01-language/06-exceptions|Java's exceptions]] is worth making explicitly:
+The comparison with [[languages/01-java/01-language/07-exceptions|Java's exceptions]] is worth making explicitly:
 
 - **A function's signature tells you it can fail.** No hidden control flow, no reading the body to find out.
 - **You cannot silently ignore it.** `#[must_use]` warns; there's no empty catch block.

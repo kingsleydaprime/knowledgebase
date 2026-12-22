@@ -18,6 +18,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[reliability-engineering/01-what-reliability-engineering-is|Reliability over the system life cycle]]**
 2. **[[reliability-engineering/05-life-distribution-measurements|Failure, the failure rate and the bath-tub curve]]**
 3. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Reliability distributions: exponential, normal, lognormal, Weibull and gamma]]**
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#What a random variable is|What a random variable is]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#3. Expectation and variance|3. Expectation and variance]]

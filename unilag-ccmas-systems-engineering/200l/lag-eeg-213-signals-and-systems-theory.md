@@ -22,6 +22,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/03-modelling-1#The transforms worth knowing|The transforms worth knowing]]
    - [[control-theory/03-modelling-1#The transfer function of the car|The transfer function of the car]]
 2. **[[signals-and-systems/01-what-signals-are|Analog signals]]**
+   - [[digital-signal-processing/01-signals-and-systems#What signals and systems are|What signals and systems are]]
    - [[digital-signal-processing/01-signals-and-systems#What a signal is, precisely|What a signal is, precisely]]
    - [[digital-signal-processing/01-signals-and-systems#The building-block signals|The building-block signals]]
    - [[digital-signal-processing/01-signals-and-systems#What a system does|What a system does]]
@@ -29,6 +30,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[digital-signal-processing/01-signals-and-systems#Why DSP is everywhere|Why DSP is everywhere]]
    - [[digital-signal-processing/01-signals-and-systems#Key insight|Key insight]]
 3. **[[signals-and-systems/09-convolution-1-the-idea|Convolution and correlation]]**
+   - [[digital-signal-processing/05-convolution-and-lti-systems#What convolution is|What convolution is]]
    - [[digital-signal-processing/05-convolution-and-lti-systems#The impulse response|The impulse response]]
    - [[digital-signal-processing/05-convolution-and-lti-systems#Convolution, mechanically|Convolution, mechanically]]
    - [[digital-signal-processing/05-convolution-and-lti-systems#The convolution theorem — the payoff|The convolution theorem — the payoff]]
@@ -36,6 +38,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[digital-signal-processing/05-convolution-and-lti-systems#Convolution beyond audio|Convolution beyond audio]]
    - [[digital-signal-processing/05-convolution-and-lti-systems#Key insight|Key insight]]
 4. **[[signals-and-systems/12-fourier-series|The Fourier transform]]**
+   - [[digital-signal-processing/03-the-frequency-domain#What the frequency domain is|What the frequency domain is]]
    - [[digital-signal-processing/03-the-frequency-domain#The big idea|The big idea]]
    - [[digital-signal-processing/03-the-frequency-domain#Why the frequency view is so powerful|Why the frequency view is so powerful]]
    - [[digital-signal-processing/03-the-frequency-domain#The Fourier family|The Fourier family]]
@@ -53,6 +56,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Two variations|Two variations]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Your turn: calls to a help line|Your turn: calls to a help line]]
 7. **[[signals-and-systems/20-sampling|Sampled signals and systems]]**
+   - [[digital-signal-processing/02-sampling-and-aliasing#What sampling is|What sampling is]]
    - [[digital-signal-processing/02-sampling-and-aliasing#Sampling|Sampling]]
    - [[digital-signal-processing/02-sampling-and-aliasing#The Nyquist–Shannon sampling theorem|The Nyquist–Shannon sampling theorem]]
    - [[digital-signal-processing/02-sampling-and-aliasing#Aliasing — what goes wrong|Aliasing — what goes wrong]]
