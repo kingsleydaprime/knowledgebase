@@ -89,11 +89,20 @@ A version trap hides here exactly as it did in the PostgreSQL subject. The tag c
 ## 3. Stop, restart, and the volume
 <!-- bite: 9f734ab1-904b-4ad7-8af4-15d681af5d52 -->
 
+When you finish for the day, stop it:
+
 ```sh
 docker stop mama-put-cassandra
+```
+
+The next time you want to study, start it again and check that it's up:
+
+```sh
 docker start mama-put-cassandra
 docker exec -it mama-put-cassandra nodetool status
 ```
+
+If the second command gives an error, wait a minute and try it again. Cassandra takes some time to start.
 
 `nodetool` is Cassandra's administration tool, reached through the Java management port inside the container. Its `status` output names each node, its datacentre and rack, its state and its share of the ring. On the modelled one-node laptop ring, that share is the whole ring. To remove the container entirely: `docker rm mama-put-cassandra`, and only then, when you mean it, `docker volume rm mama-put-cassandra-data`.
 

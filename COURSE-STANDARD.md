@@ -4,6 +4,28 @@ The goal is not to make notes sound academic. It is to make them teach: **explai
 
 This is the standard for new and revised **teaching lessons**, not a claim that the whole vault already meets it. Lookup references, interview banks, project journals, and personal reflections keep their own shapes. `[reference]` still means read-from-sources rather than learned through the author's own production experience; a tested example does not erase that distinction.
 
+## Who we write for
+
+Decided 2026-12-22. The reader is a **high school student or a lay man**. The lessons should
+turn "a lay man" into "an erudite": start in the language they already understand, and bring in
+the jargon one step at a time.
+
+1. **What we assume:** JSS3 maths and English, and nothing technical. The reader can read,
+   understand, and do basic maths. Everything after that is taught, including indices and
+   logarithms.
+2. **A lesson may say "read this first".** An advanced lesson doesn't start from zero. It
+   links the exact lessons it needs in "Before you start". Anything above JSS3 that isn't
+   linked there must be explained in the lesson itself.
+3. **A lesson that introduces a new idea gives its standard definition**, the one an exam
+   would accept, in a bold quote: `> **…**`. Simple words come before it, and every hard word
+   in it is explained after. Worked and practice lessons don't need one. (This is not the bold
+   line under the title, which every lesson has.)
+4. **Old lessons are converted subject by subject**, starting with the subjects the author is
+   studying now.
+
+Three tests for a finished lesson: could a JSS3 student follow it, given only what it links?
+Would its definitions earn the marks in a university exam? Did the reader *do* something?
+
 ## University / high-school course feel
 
 A good course note — whether university or high school — does not just list facts. It gives **definitions, comprehensive explanations, worked examples, and the reason something is defined that way.** The reader should finish a section able to explain the concept in their own words and apply it to a new problem, not just recognise the heading.
@@ -216,9 +238,9 @@ Read that lesson before writing or rewriting any other.
    typing a command in a terminal) before any hardware or maths, and the author's
    Nigerian English warmth where it fits: "it can make you go like ehn? But it's not
    that deep sha…", "Okay!!!!!", "Remember this one:".
-6. **Keep the exam line separate.** When a formal definition matters for an exam,
-   give it as its own line, after the plain explanation: "A one-sentence version for
-   an exam: …"
+6. **Keep the exam line separate.** When a lesson introduces an idea, its standard
+   definition gets its own line, after the plain explanation, as a bold quote:
+   `> **…**` (see [Who we write for](#who-we-write-for)).
 7. **Aim lower than feels natural.** If a sentence needs a term the reader hasn't met,
    the sentence is too early. Lists and comparison tables are for things to memorise,
    after the idea is understood.
@@ -335,7 +357,7 @@ sentence, and a reader who has not yet got the sentence cannot decompress it:
    \end{aligned}$$
 
 5. **Brackets and like terms are operations too.** Open one bracket on its own line; collect like terms after that, on the next line. Do not expand, collect and cancel in a single jump from one line to the next.
-6. **The cover test decides.** Cover every line except the one above and the operation named beside the next line. A reader who knows only what the lesson has already taught — assume a primary-school or high-school reader, not a graduate — must be able to write that next line exactly. If they would have to guess an intermediate line, the step is too big: split it. If you would write the step on paper for a pupil, write it in the lesson.
+6. **The cover test decides.** Cover every line except the one above and the operation named beside the next line. A reader who knows only what the lesson has already taught — assume a JSS3 reader, not a graduate — must be able to write that next line exactly. If they would have to guess an intermediate line, the step is too big: split it. If you would write the step on paper for a pupil, write it in the lesson.
 7. **More lines is better than bigger steps.** This rule applies to all written working: derivations, rearrangements, substitutions, simplifying, arithmetic, and table updates (show the row before and after, with the one change visible). Never compress the steps to fit a bite: a worked solution stays whole in one bite, even if it scrolls, so nobody has to click on to see the rest of its working (his call, 2026-12-21). If the lesson gets too long, split the lesson into parts ([When a topic is too big for one lesson](#when-a-topic-is-too-big-for-one-lesson)), never the working.
 
 This strengthens "one step per line, saying what was done to both sides, nothing skipped" in worked examples: *one step* means *one operation*, shown.
@@ -949,6 +971,8 @@ The project notes in the private repo use the same interview banks and mock inte
 ## Review checklist
 
 - [ ] The prerequisites and outcomes are explicit and realistic.
+- [ ] A JSS3 student could follow it with only the lessons linked in "Before you start". A new idea has its standard definition in a bold quote, with every hard word explained.
+- [ ] Every command block can be copied and run whole. Commands meant for different times ("stop it tonight", "start it tomorrow") are in separate blocks.
 - [ ] The lesson has 5–19 bites and fits one 10–15 minute sitting (`scripts/bite-count.py`); a bigger topic is split into numbered parts (Topic 1, Topic 2…) that each hand off to the next.
 - [ ] A course index opens with a plain sentence saying what the subject is, and keeps word counts and build history at the end.
 - [ ] The lesson reads like the author's own notes ("Write it the way the author writes"): each part ends by leading into the next, one example runs through, ideas come before their names.

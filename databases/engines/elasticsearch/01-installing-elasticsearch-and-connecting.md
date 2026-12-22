@@ -141,10 +141,17 @@ Elasticsearch uses a lot of memory, so stop it when you finish for the day:
 
 ```sh
 docker stop mama-put-es
+```
+
+The next time you want to study, start it again:
+
+```sh
 docker start mama-put-es
 ```
 
-Your data is still there when you start it again. To remove everything, data included:
+Give it about a minute. Your data is still there.
+
+If you ever want to remove everything, data included:
 
 ```sh
 docker rm -f mama-put-es

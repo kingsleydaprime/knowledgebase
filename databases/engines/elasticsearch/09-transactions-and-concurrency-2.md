@@ -194,11 +194,13 @@ Rice is now more expensive, so Jollof rice and Fried rice must both go up by 100
 
 ```sh
 es POST /dishes/_update/1 '{"doc":{"price":1600}}'
-# the power goes off here
-es POST /dishes/_update/5 '{"doc":{"price":1900}}'
 ```
 
-Run only the first line. That's the crash.
+Run that one. Then the power goes off, so the program never gets to send this one. **Don't run it yet:**
+
+```sh
+es POST /dishes/_update/5 '{"doc":{"price":1900}}'
+```
 
 ## Who cleans up?
 <!-- bite: d22b4907-f725-495d-a0cc-a61db9c8bfc2 -->
@@ -210,7 +212,7 @@ Read both dishes. Jollof rice says 1600, and Fried rice still says 1800. One is 
 ## Run it again, safely
 <!-- bite: f845b475-d17c-44f4-b8b4-710e61e8b33c -->
 
-So your program has to do it. Run **both** lines again, from the top. Jollof rice becomes 1600 again, which harms nothing, and Fried rice becomes 1900.
+So your program has to do it. Run **both** commands from Step 6, starting from the first. Jollof rice becomes 1600 again, which harms nothing, and Fried rice becomes 1900.
 
 An action that you can safely repeat like this is called **idempotent**. "Set the price to 1600" is idempotent. "Add 100 to the price" is not, because if you repeat it you get 1700.
 
