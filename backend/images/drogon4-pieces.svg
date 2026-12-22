@@ -1,0 +1,43 @@
+<svg role="img" width="329pt" height="140pt"
+ viewBox="0.00 0.00 329.00 140.00" xmlns="http://www.w3.org/2000/svg">
+<title>Beans gives bea, ean and ans, rice gives ric and ice, ri gives none.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 122)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-122 311.35,-122 311.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M68.85,-104C68.85,-104 34.5,-104 34.5,-104 28.5,-104 22.5,-98 22.5,-92 22.5,-92 22.5,-80 22.5,-80 22.5,-74 28.5,-68 34.5,-68 34.5,-68 68.85,-68 68.85,-68 74.85,-68 80.85,-74 80.85,-80 80.85,-80 80.85,-92 80.85,-92 80.85,-98 74.85,-104 68.85,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="51.68" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">beans</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M91.35,-36C91.35,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 91.35,0 91.35,0 97.35,0 103.35,-6 103.35,-12 103.35,-12 103.35,-24 103.35,-24 103.35,-30 97.35,-36 91.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="51.68" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">bea &#160;ean &#160;ans</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M51.68,-67.66C51.68,-60.89 51.68,-52.98 51.68,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="54.48,-45.97 51.68,-37.97 48.88,-45.97 54.48,-45.97"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M173.68,-104C173.68,-104 143.68,-104 143.68,-104 137.68,-104 131.68,-98 131.68,-92 131.68,-92 131.68,-80 131.68,-80 131.68,-74 137.68,-68 143.68,-68 143.68,-68 173.68,-68 173.68,-68 179.68,-68 185.68,-74 185.68,-80 185.68,-80 185.68,-92 185.68,-92 185.68,-98 179.68,-104 173.68,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="158.68" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rice</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M176.98,-36C176.98,-36 140.38,-36 140.38,-36 134.38,-36 128.38,-30 128.38,-24 128.38,-24 128.38,-12 128.38,-12 128.38,-6 134.38,0 140.38,0 140.38,0 176.98,0 176.98,0 182.98,0 188.98,-6 188.98,-12 188.98,-12 188.98,-24 188.98,-24 188.98,-30 182.98,-36 176.98,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="158.68" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ric &#160;ice</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M158.68,-67.66C158.68,-60.89 158.68,-52.98 158.68,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="161.48,-45.97 158.68,-37.97 155.88,-45.97 161.48,-45.97"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M268.68,-104C268.68,-104 238.68,-104 238.68,-104 232.68,-104 226.68,-98 226.68,-92 226.68,-92 226.68,-80 226.68,-80 226.68,-74 232.68,-68 238.68,-68 238.68,-68 268.68,-68 268.68,-68 274.68,-68 280.68,-74 280.68,-80 280.68,-80 280.68,-92 280.68,-92 280.68,-98 274.68,-104 268.68,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="253.68" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ri</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M281.35,-36C281.35,-36 226,-36 226,-36 220,-36 214,-30 214,-24 214,-24 214,-12 214,-12 214,-6 220,0 226,0 226,0 281.35,0 281.35,0 287.35,0 293.35,-6 293.35,-12 293.35,-12 293.35,-24 293.35,-24 293.35,-30 287.35,-36 281.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="253.68" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no pieces</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M253.68,-67.66C253.68,-60.89 253.68,-52.98 253.68,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="256.48,-45.97 253.68,-37.97 250.88,-45.97 256.48,-45.97"/>
+</g>
+</g>
+</svg>

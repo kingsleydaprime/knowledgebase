@@ -1,0 +1,36 @@
+<svg role="img" width="409pt" height="183pt"
+ viewBox="0.00 0.00 409.00 183.00" xmlns="http://www.w3.org/2000/svg">
+<title>Safe changes add something a client can ignore, breaking changes remove, rename or tighten something it relies on.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 164.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-164.66 391.23,-164.66 391.23,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M242.85,-146.66C242.85,-146.66 112.5,-146.66 112.5,-146.66 106.5,-146.66 100.5,-140.66 100.5,-134.66 100.5,-134.66 100.5,-121.58 100.5,-121.58 100.5,-115.58 106.5,-109.58 112.5,-109.58 112.5,-109.58 242.85,-109.58 242.85,-109.58 248.85,-109.58 254.85,-115.58 254.85,-121.58 254.85,-121.58 254.85,-134.66 254.85,-134.66 254.85,-140.66 248.85,-146.66 242.85,-146.66"/>
+<text xml:space="preserve" text-anchor="middle" x="177.68" y="-129.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">would last year&#39;s client</text>
+<text xml:space="preserve" text-anchor="middle" x="177.68" y="-115.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">still work?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M145.35,-77.58C145.35,-77.58 12,-77.58 12,-77.58 6,-77.58 0,-71.58 0,-65.58 0,-65.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 145.35,0 145.35,0 151.35,0 157.35,-6 157.35,-12 157.35,-12 157.35,-65.58 157.35,-65.58 157.35,-71.58 151.35,-77.58 145.35,-77.58"/>
+<text xml:space="preserve" text-anchor="middle" x="78.68" y="-60.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">yes: safe</text>
+<text xml:space="preserve" text-anchor="middle" x="78.68" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new route</text>
+<text xml:space="preserve" text-anchor="middle" x="78.68" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new field in the answer</text>
+<text xml:space="preserve" text-anchor="middle" x="78.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new optional input</text>
+<text xml:space="preserve" text-anchor="middle" x="78.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">looser rule</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M157.16,-109.03C148.88,-101.72 138.92,-92.94 128.93,-84.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="131.01,-82.22 123.16,-79.03 127.3,-86.42 131.01,-82.22"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M361.23,-77.58C361.23,-77.58 194.12,-77.58 194.12,-77.58 188.12,-77.58 182.12,-71.58 182.12,-65.58 182.12,-65.58 182.12,-12 182.12,-12 182.12,-6 188.12,0 194.12,0 194.12,0 361.23,0 361.23,0 367.23,0 373.23,-6 373.23,-12 373.23,-12 373.23,-65.58 373.23,-65.58 373.23,-71.58 367.23,-77.58 361.23,-77.58"/>
+<text xml:space="preserve" text-anchor="middle" x="277.68" y="-60.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no: breaking</text>
+<text xml:space="preserve" text-anchor="middle" x="277.68" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">field removed or renamed</text>
+<text xml:space="preserve" text-anchor="middle" x="277.68" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same name, new meaning</text>
+<text xml:space="preserve" text-anchor="middle" x="277.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">input now required</text>
+<text xml:space="preserve" text-anchor="middle" x="277.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stricter rule, new status code</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M198.4,-109.03C206.76,-101.72 216.82,-92.94 226.91,-84.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="228.57,-86.39 232.75,-79.02 224.88,-82.18 228.57,-86.39"/>
+</g>
+</g>
+</svg>

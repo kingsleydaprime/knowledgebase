@@ -1,0 +1,33 @@
+<svg role="img" width="315pt" height="168pt"
+ viewBox="0.00 0.00 315.00 168.00" xmlns="http://www.w3.org/2000/svg">
+<title>Of six changes, three are safe and three are breaking.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 150.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-150.08 296.98,-150.08 296.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M109.35,-64.08C109.35,-64.08 12,-64.08 12,-64.08 6,-64.08 0,-58.08 0,-52.08 0,-52.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 109.35,0 109.35,0 115.35,0 121.35,-6 121.35,-12 121.35,-12 121.35,-52.08 121.35,-52.08 121.35,-58.08 115.35,-64.08 109.35,-64.08"/>
+<text xml:space="preserve" text-anchor="middle" x="60.68" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 safe</text>
+<text xml:space="preserve" text-anchor="middle" x="60.68" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">add spicy</text>
+<text xml:space="preserve" text-anchor="middle" x="60.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">names up to 120</text>
+<text xml:space="preserve" text-anchor="middle" x="60.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new route</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M266.98,-64.08C266.98,-64.08 158.38,-64.08 158.38,-64.08 152.38,-64.08 146.38,-58.08 146.38,-52.08 146.38,-52.08 146.38,-12 146.38,-12 146.38,-6 152.38,0 158.38,0 158.38,0 266.98,0 266.98,0 272.98,0 278.98,-6 278.98,-12 278.98,-12 278.98,-52.08 278.98,-52.08 278.98,-58.08 272.98,-64.08 266.98,-64.08"/>
+<text xml:space="preserve" text-anchor="middle" x="212.68" y="-46.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 breaking</text>
+<text xml:space="preserve" text-anchor="middle" x="212.68" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rename available</text>
+<text xml:space="preserve" text-anchor="middle" x="212.68" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">names up to 40</text>
+<text xml:space="preserve" text-anchor="middle" x="212.68" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">202 instead of 201</text>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M166.6,-132.08C166.6,-132.08 106.75,-132.08 106.75,-132.08 100.75,-132.08 94.75,-126.08 94.75,-120.08 94.75,-120.08 94.75,-108.08 94.75,-108.08 94.75,-102.08 100.75,-96.08 106.75,-96.08 106.75,-96.08 166.6,-96.08 166.6,-96.08 172.6,-96.08 178.6,-102.08 178.6,-108.08 178.6,-108.08 178.6,-120.08 178.6,-120.08 178.6,-126.08 172.6,-132.08 166.6,-132.08"/>
+<text xml:space="preserve" text-anchor="middle" x="136.68" y="-108.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6 changes</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M120.18,-95.71C113.36,-88.53 105.16,-79.89 97.06,-71.36"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="99.2,-69.54 91.66,-65.67 95.14,-73.4 99.2,-69.54"/>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.17,-95.71C159.99,-88.53 168.19,-79.89 176.29,-71.36"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="178.21,-73.4 181.69,-65.67 174.15,-69.54 178.21,-73.4"/>
+</g>
+</g>
+</svg>

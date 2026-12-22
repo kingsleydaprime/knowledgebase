@@ -1,0 +1,39 @@
+<svg role="img" width="428pt" height="73pt"
+ viewBox="0.00 0.00 428.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two filters take marks 1 and 2, then the limit takes 3 and the offset takes 4.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 409.65,-55.08 409.65,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M62.85,-37.08C62.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 62.85,0 62.85,0 68.85,0 74.85,-6 74.85,-12 74.85,-12 74.85,-25.08 74.85,-25.08 74.85,-31.08 68.85,-37.08 62.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="37.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">available</text>
+<text xml:space="preserve" text-anchor="middle" x="37.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">$1 = true</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M176.45,-37.08C176.45,-37.08 118.85,-37.08 118.85,-37.08 112.85,-37.08 106.85,-31.08 106.85,-25.08 106.85,-25.08 106.85,-12 106.85,-12 106.85,-6 112.85,0 118.85,0 118.85,0 176.45,0 176.45,0 182.45,0 188.45,-6 188.45,-12 188.45,-12 188.45,-25.08 188.45,-25.08 188.45,-31.08 182.45,-37.08 176.45,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="147.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">maxPrice</text>
+<text xml:space="preserve" text-anchor="middle" x="147.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">$2 = 2000</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M75.37,-18.54C82.43,-18.54 89.92,-18.54 97.3,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="97.03,-21.34 105.03,-18.54 97.03,-15.74 97.03,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M275.05,-37.08C275.05,-37.08 232.45,-37.08 232.45,-37.08 226.45,-37.08 220.45,-31.08 220.45,-25.08 220.45,-25.08 220.45,-12 220.45,-12 220.45,-6 226.45,0 232.45,0 232.45,0 275.05,0 275.05,0 281.05,0 287.05,-6 287.05,-12 287.05,-12 287.05,-25.08 287.05,-25.08 287.05,-31.08 281.05,-37.08 275.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="253.75" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">LIMIT</text>
+<text xml:space="preserve" text-anchor="middle" x="253.75" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">$3 = 10</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M188.9,-18.54C196.14,-18.54 203.7,-18.54 210.98,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="210.5,-21.34 218.5,-18.54 210.5,-15.74 210.5,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M379.65,-37.08C379.65,-37.08 331.05,-37.08 331.05,-37.08 325.05,-37.08 319.05,-31.08 319.05,-25.08 319.05,-25.08 319.05,-12 319.05,-12 319.05,-6 325.05,0 331.05,0 331.05,0 379.65,0 379.65,0 385.65,0 391.65,-6 391.65,-12 391.65,-12 391.65,-25.08 391.65,-25.08 391.65,-31.08 385.65,-37.08 379.65,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="355.35" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OFFSET</text>
+<text xml:space="preserve" text-anchor="middle" x="355.35" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">$4 = 20</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M287.64,-18.54C294.57,-18.54 302,-18.54 309.29,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="308.89,-21.34 316.89,-18.54 308.89,-15.74 308.89,-21.34"/>
+</g>
+</g>
+</svg>

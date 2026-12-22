@@ -44,18 +44,18 @@ This subject builds **one production backend** from the first lesson to the last
 - [[backend/frameworks/drogon/02-the-core-backend/015-data-with-postgres-3|015 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction that commits by itself, and the orders feature.
 - [[backend/frameworks/drogon/02-the-core-backend/016-do-you-need-an-orm|016 — Do You Need an ORM?]]: hand-written SQL, a query builder or an ORM — the spectrum, when teams switch, and the hybrid pattern production actually runs.
 - [[backend/frameworks/drogon/02-the-core-backend/017-database-and-production|017 — Database and Production]]
-- [[backend/frameworks/drogon/02-the-core-backend/018-transactions-and-isolation-1|018 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot. *Coming soon.*
-- [[backend/frameworks/drogon/02-the-core-backend/019-transactions-and-isolation-2|019 — Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]: the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order. *Coming soon.*
+- [[backend/frameworks/drogon/02-the-core-backend/018-transactions-and-isolation-1|018 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot.
+- [[backend/frameworks/drogon/02-the-core-backend/019-transactions-and-isolation-2|019 — Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]: the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order.
 
 ### Part 2: designing the API properly
-- [[backend/frameworks/drogon/03-designing-the-api-properly/020-listing-1|020 — Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]]: the query contract, allow-lists, safe SQL, offset pages and field selection. *Coming soon.*
-- [[backend/frameworks/drogon/03-designing-the-api-properly/021-listing-2|021 — Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen]]: where page numbers skip orders, cursor pagination, and indexes. *Coming soon.*
-- [[backend/frameworks/drogon/03-designing-the-api-properly/022-indexes-and-query-plans-1|022 — Indexes and Query Plans 1: Reading Mama Put's Plans]]: 500,000 test orders, `EXPLAIN ANALYZE` read from the bottom, and the rule for column order. *Coming soon.*
-- [[backend/frameworks/drogon/03-designing-the-api-properly/023-indexes-and-query-plans-2|023 — Indexes and Query Plans 2: Live Tables, Unused Indexes and Search]]: `CREATE INDEX CONCURRENTLY` through the runner, what every index costs, and trigram search. *Coming soon.*
-- [[backend/frameworks/drogon/03-designing-the-api-properly/024-versioning-1|024 — Versioning 1: Breaking Changes and Presenters]]: what breaks clients, the four ways to ask for a version, and one dish shown two ways. *Coming soon.*
-- [[backend/frameworks/drogon/03-designing-the-api-properly/025-versioning-2|025 — Versioning 2: Running Two Versions and Retiring One]]: a router per version, the header way with `Vary`, and deprecating v1 with a sunset date. *Coming soon.*
-- [[backend/frameworks/drogon/03-designing-the-api-properly/026-api-docs-1|026 — API Docs with OpenAPI 1: Schemas That Describe Themselves]]: schemas that describe themselves, response schemas that type the presenters, and JSON Schema from the code. *Coming soon.*
-- [[backend/frameworks/drogon/03-designing-the-api-properly/027-api-docs-2|027 — API Docs with OpenAPI 2: Building, Serving and Checking the Document]]: the document, Swagger UI for both versions, committed spec files, linting, and client types. *Coming soon.*
+- [[backend/frameworks/drogon/03-designing-the-api-properly/020-listing-1|020 — Pagination, Filtering, Searching, Sorting and Field Selection 1: Filters, Sorting and Pages]]: the query contract, allow-lists, safe SQL, offset pages and field selection.
+- [[backend/frameworks/drogon/03-designing-the-api-properly/021-listing-2|021 — Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen]]: where page numbers skip orders, cursor pagination, and indexes.
+- [[backend/frameworks/drogon/03-designing-the-api-properly/022-indexes-and-query-plans-1|022 — Indexes and Query Plans 1: Reading Mama Put's Plans]]: 500,000 test orders, `EXPLAIN ANALYZE` read from the bottom, and the rule for column order.
+- [[backend/frameworks/drogon/03-designing-the-api-properly/023-indexes-and-query-plans-2|023 — Indexes and Query Plans 2: Live Tables, Unused Indexes and Search]]: `CREATE INDEX CONCURRENTLY` through the runner, what every index costs, and trigram search.
+- [[backend/frameworks/drogon/03-designing-the-api-properly/024-versioning-1|024 — Versioning 1: Breaking Changes and Presenters]]: what breaks clients, the four ways to ask for a version, and one dish shown two ways.
+- [[backend/frameworks/drogon/03-designing-the-api-properly/025-versioning-2|025 — Versioning 2: Running Two Versions and Retiring One]]: a router per version, the header way with `Vary`, and deprecating v1 with a sunset date.
+- [[backend/frameworks/drogon/03-designing-the-api-properly/026-api-docs-1|026 — API Docs with OpenAPI 1: Schemas That Describe Themselves]]: schemas that describe themselves, response schemas that type the presenters, and JSON Schema from the code.
+- [[backend/frameworks/drogon/03-designing-the-api-properly/027-api-docs-2|027 — API Docs with OpenAPI 2: Building, Serving and Checking the Document]]: the document, Swagger UI for both versions, committed spec files, linting, and client types.
 
 ### Part 3: who can do what
 - [[backend/frameworks/drogon/04-who-can-do-what/028-authentication-1|028 — Authentication 1: Passwords, Sessions and Tokens]]: argon2id password hashing, sessions versus tokens, and the tables. *Coming soon.*
@@ -183,4 +183,4 @@ This subject builds **one production backend** from the first lesson to the last
 
 ## About this subject
 
-- **Not covered yet:** 83 lessons are still Coming soon.
+- **Not covered yet:** 73 lessons are still Coming soon.

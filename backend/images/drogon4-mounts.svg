@@ -1,0 +1,55 @@
+<svg role="img" width="314pt" height="210pt"
+ viewBox="0.00 0.00 314.00 210.00" xmlns="http://www.w3.org/2000/svg">
+<title>One function mounts the same eight routes at three addresses, all of them use one MenuService.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 192.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-192.16 295.98,-192.16 295.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M172.48,-174.16C172.48,-174.16 105.13,-174.16 105.13,-174.16 99.13,-174.16 93.13,-168.16 93.13,-162.16 93.13,-162.16 93.13,-149.08 93.13,-149.08 93.13,-143.08 99.13,-137.08 105.13,-137.08 105.13,-137.08 172.48,-137.08 172.48,-137.08 178.48,-137.08 184.48,-143.08 184.48,-149.08 184.48,-149.08 184.48,-162.16 184.48,-162.16 184.48,-168.16 178.48,-174.16 172.48,-174.16"/>
+<text xml:space="preserve" text-anchor="middle" x="138.8" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mountMenu</text>
+<text xml:space="preserve" text-anchor="middle" x="138.8" y="-143.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 routes</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M63.6,-105.08C63.6,-105.08 12,-105.08 12,-105.08 6,-105.08 0,-99.08 0,-93.08 0,-93.08 0,-80 0,-80 0,-74 6,-68 12,-68 12,-68 63.6,-68 63.6,-68 69.6,-68 75.6,-74 75.6,-80 75.6,-80 75.6,-93.08 75.6,-93.08 75.6,-99.08 69.6,-105.08 63.6,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="37.8" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/menu</text>
+<text xml:space="preserve" text-anchor="middle" x="37.8" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">version 1</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M111.47,-136.47C99.57,-128.56 85.47,-119.2 72.82,-110.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="74.63,-108.64 66.41,-106.54 71.53,-113.3 74.63,-108.64"/>
+</g>
+<g id="node3" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M164.98,-105.08C164.98,-105.08 112.63,-105.08 112.63,-105.08 106.63,-105.08 100.63,-99.08 100.63,-93.08 100.63,-93.08 100.63,-80 100.63,-80 100.63,-74 106.63,-68 112.63,-68 112.63,-68 164.98,-68 164.98,-68 170.98,-68 176.98,-74 176.98,-80 176.98,-80 176.98,-93.08 176.98,-93.08 176.98,-99.08 170.98,-105.08 164.98,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="138.8" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/v1/menu</text>
+<text xml:space="preserve" text-anchor="middle" x="138.8" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">version 1</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M138.8,-136.64C138.8,-129.88 138.8,-122.02 138.8,-114.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="141.6,-115.08 138.8,-107.08 136,-115.08 141.6,-115.08"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M265.98,-105.08C265.98,-105.08 213.62,-105.08 213.62,-105.08 207.62,-105.08 201.62,-99.08 201.62,-93.08 201.62,-93.08 201.62,-80 201.62,-80 201.62,-74 207.62,-68 213.62,-68 213.62,-68 265.98,-68 265.98,-68 271.98,-68 277.98,-74 277.98,-80 277.98,-80 277.98,-93.08 277.98,-93.08 277.98,-99.08 271.98,-105.08 265.98,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="239.8" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">/v2/menu</text>
+<text xml:space="preserve" text-anchor="middle" x="239.8" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">version 2</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M166.13,-136.47C178.03,-128.56 192.13,-119.2 204.78,-110.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="206.07,-113.3 211.19,-106.54 202.97,-108.64 206.07,-113.3"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M189.73,-36C189.73,-36 87.87,-36 87.87,-36 81.88,-36 75.88,-30 75.88,-24 75.88,-24 75.88,-12 75.88,-12 75.88,-6 81.88,0 87.88,0 87.88,0 189.73,0 189.73,0 195.73,0 201.73,-6 201.73,-12 201.73,-12 201.73,-24 201.73,-24 201.73,-30 195.73,-36 189.73,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="138.8" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one MenuService</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M65.4,-67.36C77.49,-59.39 91.81,-49.96 104.57,-41.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="105.88,-44.04 111.02,-37.3 102.8,-39.37 105.88,-44.04"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M138.8,-67.36C138.8,-60.69 138.8,-53 138.8,-45.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="141.6,-45.76 138.8,-37.76 136,-45.76 141.6,-45.76"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M212.2,-67.36C200.11,-59.39 185.79,-49.96 173.03,-41.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="174.8,-39.37 166.58,-37.3 171.72,-44.04 174.8,-39.37"/>
+</g>
+</g>
+</svg>

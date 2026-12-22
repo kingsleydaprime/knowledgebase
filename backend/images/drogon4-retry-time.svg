@@ -1,0 +1,57 @@
+<svg role="img" width="590pt" height="73pt"
+ viewBox="0.00 0.00 590.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three tries of 10 ms with pauses of up to 60 and 120 ms between them add up to at most 210 ms.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 572.35,-55.08 572.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M45.6,-37.08C45.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 45.6,0 45.6,0 51.6,0 57.6,-6 57.6,-12 57.6,-12 57.6,-25.08 57.6,-25.08 57.6,-31.08 51.6,-37.08 45.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="28.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try 1</text>
+<text xml:space="preserve" text-anchor="middle" x="28.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 ms</text>
+</g>
+<g id="node2" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M146.45,-37.08C146.45,-37.08 101.6,-37.08 101.6,-37.08 95.6,-37.08 89.6,-31.08 89.6,-25.08 89.6,-25.08 89.6,-12 89.6,-12 89.6,-6 95.6,0 101.6,0 101.6,0 146.45,0 146.45,0 152.45,0 158.45,-6 158.45,-12 158.45,-12 158.45,-25.08 158.45,-25.08 158.45,-31.08 152.45,-37.08 146.45,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="124.02" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pause</text>
+<text xml:space="preserve" text-anchor="middle" x="124.02" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">≤ 60 ms</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M58.02,-18.54C64.88,-18.54 72.37,-18.54 79.75,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="79.47,-21.34 87.47,-18.54 79.47,-15.74 79.47,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M236.05,-37.08C236.05,-37.08 202.45,-37.08 202.45,-37.08 196.45,-37.08 190.45,-31.08 190.45,-25.08 190.45,-25.08 190.45,-12 190.45,-12 190.45,-6 196.45,0 202.45,0 202.45,0 236.05,0 236.05,0 242.05,0 248.05,-6 248.05,-12 248.05,-12 248.05,-25.08 248.05,-25.08 248.05,-31.08 242.05,-37.08 236.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="219.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try 2</text>
+<text xml:space="preserve" text-anchor="middle" x="219.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 ms</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M158.95,-18.54C165.96,-18.54 173.39,-18.54 180.53,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="180.51,-21.34 188.51,-18.54 180.51,-15.74 180.51,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M344.4,-37.08C344.4,-37.08 292.05,-37.08 292.05,-37.08 286.05,-37.08 280.05,-31.08 280.05,-25.08 280.05,-25.08 280.05,-12 280.05,-12 280.05,-6 286.05,0 292.05,0 292.05,0 344.4,0 344.4,0 350.4,0 356.4,-6 356.4,-12 356.4,-12 356.4,-25.08 356.4,-25.08 356.4,-31.08 350.4,-37.08 344.4,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="318.22" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pause</text>
+<text xml:space="preserve" text-anchor="middle" x="318.22" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">≤ 120 ms</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M248.56,-18.54C255.4,-18.54 262.89,-18.54 270.33,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="270.17,-21.34 278.17,-18.54 270.17,-15.74 270.17,-21.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M434,-37.08C434,-37.08 400.4,-37.08 400.4,-37.08 394.4,-37.08 388.4,-31.08 388.4,-25.08 388.4,-25.08 388.4,-12 388.4,-12 388.4,-6 394.4,0 400.4,0 400.4,0 434,0 434,0 440,0 446,-6 446,-12 446,-12 446,-25.08 446,-25.08 446,-31.08 440,-37.08 434,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="417.2" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try 3</text>
+<text xml:space="preserve" text-anchor="middle" x="417.2" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 ms</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M357,-18.54C364.09,-18.54 371.5,-18.54 378.59,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="378.48,-21.34 386.48,-18.54 378.48,-15.74 378.48,-21.34"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M542.35,-37.08C542.35,-37.08 490,-37.08 490,-37.08 484,-37.08 478,-31.08 478,-25.08 478,-25.08 478,-12 478,-12 478,-6 484,0 490,0 490,0 542.35,0 542.35,0 548.35,0 554.35,-6 554.35,-12 554.35,-12 554.35,-25.08 554.35,-25.08 554.35,-31.08 548.35,-37.08 542.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="516.17" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">409</text>
+<text xml:space="preserve" text-anchor="middle" x="516.17" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">≤ 210 ms</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M446.51,-18.54C453.35,-18.54 460.84,-18.54 468.28,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="468.12,-21.34 476.12,-18.54 468.12,-15.74 468.12,-21.34"/>
+</g>
+</g>
+</svg>

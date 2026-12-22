@@ -1,0 +1,30 @@
+<svg role="img" width="459pt" height="73pt"
+ viewBox="0.00 0.00 459.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>January to June 2027 is 181 days between the deprecation date and the sunset date.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 440.8,-55.08 440.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M76.35,-37.08C76.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 76.35,0 76.35,0 82.35,0 88.35,-6 88.35,-12 88.35,-12 88.35,-25.08 88.35,-25.08 88.35,-31.08 82.35,-37.08 76.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="44.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 Jan 2027</text>
+<text xml:space="preserve" text-anchor="middle" x="44.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">deprecated</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M294.95,-37.08C294.95,-37.08 132.35,-37.08 132.35,-37.08 126.35,-37.08 120.35,-31.08 120.35,-25.08 120.35,-25.08 120.35,-12 120.35,-12 120.35,-6 126.35,0 132.35,0 132.35,0 294.95,0 294.95,0 300.95,0 306.95,-6 306.95,-12 306.95,-12 306.95,-25.08 306.95,-25.08 306.95,-31.08 300.95,-37.08 294.95,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="213.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">31 + 28 + 31 + 30 + 31 + 30</text>
+<text xml:space="preserve" text-anchor="middle" x="213.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">= 181 days</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M88.74,-18.54C95.71,-18.54 103.16,-18.54 110.82,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="110.39,-21.34 118.39,-18.54 110.39,-15.74 110.39,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M410.8,-37.08C410.8,-37.08 350.95,-37.08 350.95,-37.08 344.95,-37.08 338.95,-31.08 338.95,-25.08 338.95,-25.08 338.95,-12 338.95,-12 338.95,-6 344.95,0 350.95,0 350.95,0 410.8,0 410.8,0 416.8,0 422.8,-6 422.8,-12 422.8,-12 422.8,-25.08 422.8,-25.08 422.8,-31.08 416.8,-37.08 410.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="380.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 Jul 2027</text>
+<text xml:space="preserve" text-anchor="middle" x="380.88" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sunset</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M307.4,-18.54C314.89,-18.54 322.26,-18.54 329.27,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="329.06,-21.34 337.06,-18.54 329.06,-15.74 329.06,-21.34"/>
+</g>
+</g>
+</svg>

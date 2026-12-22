@@ -1,0 +1,65 @@
+<svg role="img" width="414pt" height="211pt"
+ viewBox="0.00 0.00 414.00 211.00" xmlns="http://www.w3.org/2000/svg">
+<title>The search rice gives the pieces ric and ice: Ice cream has only one, Ofada rice has both and is kept, Eric's ice cream has both but fails the final check.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 193.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-193.24 395.98,-193.24 395.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M237.48,-175.24C237.48,-175.24 155.12,-175.24 155.12,-175.24 149.12,-175.24 143.12,-169.24 143.12,-163.24 143.12,-163.24 143.12,-150.16 143.12,-150.16 143.12,-144.16 149.12,-138.16 155.12,-138.16 155.12,-138.16 237.48,-138.16 237.48,-138.16 243.48,-138.16 249.48,-144.16 249.48,-150.16 249.48,-150.16 249.48,-163.24 249.48,-163.24 249.48,-169.24 243.48,-175.24 237.48,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="196.3" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">search: rice</text>
+<text xml:space="preserve" text-anchor="middle" x="196.3" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">pieces: ric, ice</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M106.35,-106.16C106.35,-106.16 50.25,-106.16 50.25,-106.16 44.25,-106.16 38.25,-100.16 38.25,-94.16 38.25,-94.16 38.25,-81.08 38.25,-81.08 38.25,-75.08 44.25,-69.08 50.25,-69.08 50.25,-69.08 106.35,-69.08 106.35,-69.08 112.35,-69.08 118.35,-75.08 118.35,-81.08 118.35,-81.08 118.35,-94.16 118.35,-94.16 118.35,-100.16 112.35,-106.16 106.35,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="78.3" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ice cream</text>
+<text xml:space="preserve" text-anchor="middle" x="78.3" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">only ice</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M164.37,-137.55C150.2,-129.49 133.38,-119.93 118.38,-111.4"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="119.91,-109.05 111.57,-107.54 117.14,-113.92 119.91,-109.05"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M225.85,-106.16C225.85,-106.16 166.75,-106.16 166.75,-106.16 160.75,-106.16 154.75,-100.16 154.75,-94.16 154.75,-94.16 154.75,-81.08 154.75,-81.08 154.75,-75.08 160.75,-69.08 166.75,-69.08 166.75,-69.08 225.85,-69.08 225.85,-69.08 231.85,-69.08 237.85,-75.08 237.85,-81.08 237.85,-81.08 237.85,-94.16 237.85,-94.16 237.85,-100.16 231.85,-106.16 225.85,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="196.3" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ofada rice</text>
+<text xml:space="preserve" text-anchor="middle" x="196.3" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ric and ice</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M196.3,-137.72C196.3,-130.96 196.3,-123.1 196.3,-115.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="199.1,-116.16 196.3,-108.16 193.5,-116.16 199.1,-116.16"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M365.98,-106.16C365.98,-106.16 274.62,-106.16 274.62,-106.16 268.62,-106.16 262.62,-100.16 262.62,-94.16 262.62,-94.16 262.62,-81.08 262.62,-81.08 262.62,-75.08 268.62,-69.08 274.62,-69.08 274.62,-69.08 365.98,-69.08 365.98,-69.08 371.98,-69.08 377.98,-75.08 377.98,-81.08 377.98,-81.08 377.98,-94.16 377.98,-94.16 377.98,-100.16 371.98,-106.16 365.98,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="320.3" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Eric&#39;s ice cream</text>
+<text xml:space="preserve" text-anchor="middle" x="320.3" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ric and ice</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M229.86,-137.55C244.88,-129.42 262.75,-119.75 278.62,-111.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="279.68,-113.78 285.39,-107.51 277.02,-108.85 279.68,-113.78"/>
+</g>
+<g id="node5" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M114.6,-36.54C114.6,-36.54 12,-36.54 12,-36.54 6,-36.54 0,-30.54 0,-24.54 0,-24.54 0,-12.54 0,-12.54 0,-6.54 6,-0.54 12,-0.54 12,-0.54 114.6,-0.54 114.6,-0.54 120.6,-0.54 126.6,-6.54 126.6,-12.54 126.6,-12.54 126.6,-24.54 126.6,-24.54 126.6,-30.54 120.6,-36.54 114.6,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="63.3" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">never a candidate</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M74.28,-68.64C72.74,-61.77 70.95,-53.77 69.27,-46.25"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="72.04,-45.77 67.56,-38.58 66.57,-47 72.04,-45.77"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M236.98,-37.08C236.98,-37.08 163.62,-37.08 163.62,-37.08 157.62,-37.08 151.62,-31.08 151.62,-25.08 151.62,-25.08 151.62,-12 151.62,-12 151.62,-6 157.62,0 163.62,0 163.62,0 236.98,0 236.98,0 242.98,0 248.98,-6 248.98,-12 248.98,-12 248.98,-25.08 248.98,-25.08 248.98,-31.08 242.98,-37.08 236.98,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="200.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">contains rice</text>
+<text xml:space="preserve" text-anchor="middle" x="200.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kept</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M197.37,-68.64C197.78,-61.88 198.24,-54.02 198.69,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="201.45,-47.23 199.14,-39.08 195.86,-46.9 201.45,-47.23"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M351.73,-37.08C351.73,-37.08 288.88,-37.08 288.88,-37.08 282.88,-37.08 276.88,-31.08 276.88,-25.08 276.88,-25.08 276.88,-12 276.88,-12 276.88,-6 282.88,0 288.88,0 288.88,0 351.73,0 351.73,0 357.73,0 363.73,-6 363.73,-12 363.73,-12 363.73,-25.08 363.73,-25.08 363.73,-31.08 357.73,-37.08 351.73,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="320.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no rice in it</text>
+<text xml:space="preserve" text-anchor="middle" x="320.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">thrown out</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M320.3,-68.64C320.3,-61.88 320.3,-54.02 320.3,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="323.1,-47.08 320.3,-39.08 317.5,-47.08 323.1,-47.08"/>
+</g>
+</g>
+</svg>

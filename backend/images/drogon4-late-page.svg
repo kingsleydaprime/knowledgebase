@@ -1,0 +1,37 @@
+<svg role="img" width="312pt" height="156pt"
+ viewBox="0.00 0.00 312.00 156.00" xmlns="http://www.w3.org/2000/svg">
+<title>Page 500 with an offset walks through 10000 rows, with a cursor it reads 21.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 137.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-137.66 293.85,-137.66 293.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M114.97,-119.66C114.97,-119.66 19.12,-119.66 19.12,-119.66 13.12,-119.66 7.12,-113.66 7.12,-107.66 7.12,-107.66 7.12,-81.08 7.12,-81.08 7.12,-75.08 13.12,-69.08 19.12,-69.08 19.12,-69.08 114.97,-69.08 114.97,-69.08 120.97,-69.08 126.97,-75.08 126.97,-81.08 126.97,-81.08 126.97,-107.66 126.97,-107.66 126.97,-113.66 120.97,-119.66 114.97,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="67.05" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OFFSET 9980</text>
+<text xml:space="preserve" text-anchor="middle" x="67.05" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read 9980 rows</text>
+<text xml:space="preserve" text-anchor="middle" x="67.05" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">throw them away</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M122.1,-37.08C122.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 122.1,0 122.1,0 128.1,0 134.1,-6 134.1,-12 134.1,-12 134.1,-25.08 134.1,-25.08 134.1,-31.08 128.1,-37.08 122.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="67.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10000 rows walked</text>
+<text xml:space="preserve" text-anchor="middle" x="67.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for 20 orders</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M67.05,-68.79C67.05,-61.75 67.05,-54.04 67.05,-46.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="69.85,-46.99 67.05,-38.99 64.25,-46.99 69.85,-46.99"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M263.85,-119.66C263.85,-119.66 164.25,-119.66 164.25,-119.66 158.25,-119.66 152.25,-113.66 152.25,-107.66 152.25,-107.66 152.25,-81.08 152.25,-81.08 152.25,-75.08 158.25,-69.08 164.25,-69.08 164.25,-69.08 263.85,-69.08 263.85,-69.08 269.85,-69.08 275.85,-75.08 275.85,-81.08 275.85,-81.08 275.85,-107.66 275.85,-107.66 275.85,-113.66 269.85,-119.66 263.85,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cursor</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jump to the place</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in the index</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M251.1,-37.08C251.1,-37.08 177,-37.08 177,-37.08 171,-37.08 165,-31.08 165,-25.08 165,-25.08 165,-12 165,-12 165,-6 171,0 177,0 177,0 251.1,0 251.1,0 257.1,0 263.1,-6 263.1,-12 263.1,-12 263.1,-25.08 263.1,-25.08 263.1,-31.08 257.1,-37.08 251.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">21 rows read</text>
+<text xml:space="preserve" text-anchor="middle" x="214.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for 20 orders</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M214.05,-68.79C214.05,-61.75 214.05,-54.04 214.05,-46.85"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="216.85,-46.99 214.05,-38.99 211.25,-46.99 216.85,-46.99"/>
+</g>
+</g>
+</svg>

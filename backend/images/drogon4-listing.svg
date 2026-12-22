@@ -1,0 +1,70 @@
+<svg role="img" width="439pt" height="361pt"
+ viewBox="0.00 0.00 439.00 361.00" xmlns="http://www.w3.org/2000/svg">
+<title>One menu request goes through the reader, which gives one 400 with every mistake, then through SqlParts to a count and a page.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 343.49)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-343.49 421.48,-343.49 421.48,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M222.6,-325.49C222.6,-325.49 12,-325.49 12,-325.49 6,-325.49 0,-319.49 0,-313.49 0,-313.49 0,-301.49 0,-301.49 0,-295.49 6,-289.49 12,-289.49 12,-289.49 222.6,-289.49 222.6,-289.49 228.6,-289.49 234.6,-295.49 234.6,-301.49 234.6,-301.49 234.6,-313.49 234.6,-313.49 234.6,-319.49 228.6,-325.49 222.6,-325.49"/>
+<text xml:space="preserve" text-anchor="middle" x="117.3" y="-301.89" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /menu?q=rice&amp;maxPrice=2000</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M186.6,-256.49C186.6,-256.49 48,-256.49 48,-256.49 42,-256.49 36,-250.49 36,-244.49 36,-244.49 36,-231.41 36,-231.41 36,-225.41 42,-219.41 48,-219.41 48,-219.41 186.6,-219.41 186.6,-219.41 192.6,-219.41 198.6,-225.41 198.6,-231.41 198.6,-231.41 198.6,-244.49 198.6,-244.49 198.6,-250.49 192.6,-256.49 186.6,-256.49"/>
+<text xml:space="preserve" text-anchor="middle" x="117.3" y="-239.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">QueryReader</text>
+<text xml:space="preserve" text-anchor="middle" x="117.3" y="-225.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">checks every parameter</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M117.3,-289.1C117.3,-282.17 117.3,-274.03 117.3,-266.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="120.1,-266.5 117.3,-258.5 114.5,-266.5 120.1,-266.5"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M129.1,-176.16C129.1,-176.16 23.5,-176.16 23.5,-176.16 17.5,-176.16 11.5,-170.16 11.5,-164.16 11.5,-164.16 11.5,-151.08 11.5,-151.08 11.5,-145.08 17.5,-139.08 23.5,-139.08 23.5,-139.08 129.1,-139.08 129.1,-139.08 135.1,-139.08 141.1,-145.08 141.1,-151.08 141.1,-151.08 141.1,-164.16 141.1,-164.16 141.1,-170.16 135.1,-176.16 129.1,-176.16"/>
+<text xml:space="preserve" text-anchor="middle" x="76.3" y="-158.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one 400</text>
+<text xml:space="preserve" text-anchor="middle" x="76.3" y="-145.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">with every mistake</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M107.79,-218.78C102.51,-208.7 95.85,-195.98 90.02,-184.83"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="92.65,-183.82 86.46,-178.03 87.69,-186.42 92.65,-183.82"/>
+<text xml:space="preserve" text-anchor="middle" x="125.13" y="-192.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;a mistake</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M370.6,-176.16C370.6,-176.16 178,-176.16 178,-176.16 172,-176.16 166,-170.16 166,-164.16 166,-164.16 166,-151.08 166,-151.08 166,-145.08 172,-139.08 178,-139.08 178,-139.08 370.6,-139.08 370.6,-139.08 376.6,-139.08 382.6,-145.08 382.6,-151.08 382.6,-151.08 382.6,-164.16 382.6,-164.16 382.6,-170.16 376.6,-176.16 370.6,-176.16"/>
+<text xml:space="preserve" text-anchor="middle" x="274.3" y="-158.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SqlParts</text>
+<text xml:space="preserve" text-anchor="middle" x="274.3" y="-145.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">conditions and values, kept apart</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.71,-218.78C176.4,-207.46 205.75,-192.82 229.81,-180.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="230.82,-183.44 236.73,-177.36 228.32,-178.43 230.82,-183.44"/>
+<text xml:space="preserve" text-anchor="middle" x="226.95" y="-192.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;all good</text>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M230.23,-106.08C230.23,-106.08 134.38,-106.08 134.38,-106.08 128.38,-106.08 122.38,-100.08 122.38,-94.08 122.38,-94.08 122.38,-81 122.38,-81 122.38,-75 128.38,-69 134.38,-69 134.38,-69 230.23,-69 230.23,-69 236.23,-69 242.23,-75 242.23,-81 242.23,-81 242.23,-94.08 242.23,-94.08 242.23,-100.08 236.23,-106.08 230.23,-106.08"/>
+<text xml:space="preserve" text-anchor="middle" x="182.3" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">count(*)</text>
+<text xml:space="preserve" text-anchor="middle" x="182.3" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">how many match</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M250.13,-138.73C239.12,-130.59 225.95,-120.84 214.15,-112.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="215.94,-109.95 207.85,-107.44 212.61,-114.45 215.94,-109.95"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M391.48,-106.08C391.48,-106.08 279.12,-106.08 279.12,-106.08 273.12,-106.08 267.12,-100.08 267.12,-94.08 267.12,-94.08 267.12,-81 267.12,-81 267.12,-75 273.12,-69 279.12,-69 279.12,-69 391.48,-69 391.48,-69 397.48,-69 403.48,-75 403.48,-81 403.48,-81 403.48,-94.08 403.48,-94.08 403.48,-100.08 397.48,-106.08 391.48,-106.08"/>
+<text xml:space="preserve" text-anchor="middle" x="335.3" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">LIMIT and OFFSET</text>
+<text xml:space="preserve" text-anchor="middle" x="335.3" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one page</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M290.33,-138.73C297.21,-131.05 305.37,-121.95 312.83,-113.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="314.9,-115.5 318.16,-107.67 310.73,-111.76 314.9,-115.5"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M299.1,-36C299.1,-36 217.5,-36 217.5,-36 211.5,-36 205.5,-30 205.5,-24 205.5,-24 205.5,-12 205.5,-12 205.5,-6 211.5,0 217.5,0 217.5,0 299.1,0 299.1,0 305.1,0 311.1,-6 311.1,-12 311.1,-12 311.1,-24 311.1,-24 311.1,-30 305.1,-36 299.1,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="258.3" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">data and meta</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M202.67,-68.44C211.57,-60.53 222.12,-51.15 231.64,-42.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="233.41,-44.86 237.53,-37.45 229.69,-40.68 233.41,-44.86"/>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M314.67,-68.44C305.65,-60.53 294.95,-51.15 285.31,-42.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="287.19,-40.62 279.33,-37.45 283.5,-44.83 287.19,-40.62"/>
+</g>
+</g>
+</svg>

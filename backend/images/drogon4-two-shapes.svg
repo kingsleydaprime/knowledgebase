@@ -1,0 +1,46 @@
+<svg role="img" width="387pt" height="211pt"
+ viewBox="0.00 0.00 387.00 211.00" xmlns="http://www.w3.org/2000/svg">
+<title>One stored dish costing 1500 naira goes to version 1 as priceNaira 1500 and to version 2 as 150000 kobo with a currency.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 193.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-193.24 368.98,-193.24 368.98,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M204.6,-175.24C204.6,-175.24 101.25,-175.24 101.25,-175.24 95.25,-175.24 89.25,-169.24 89.25,-163.24 89.25,-163.24 89.25,-150.16 89.25,-150.16 89.25,-144.16 95.25,-138.16 101.25,-138.16 101.25,-138.16 204.6,-138.16 204.6,-138.16 210.6,-138.16 216.6,-144.16 216.6,-150.16 216.6,-150.16 216.6,-163.24 216.6,-163.24 216.6,-169.24 210.6,-175.24 204.6,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="152.93" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one Dish</text>
+<text xml:space="preserve" text-anchor="middle" x="152.93" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">priceNaira = 1500</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M122.35,-105.62C122.35,-105.62 83.5,-105.62 83.5,-105.62 77.5,-105.62 71.5,-99.62 71.5,-93.62 71.5,-93.62 71.5,-81.62 71.5,-81.62 71.5,-75.62 77.5,-69.62 83.5,-69.62 83.5,-69.62 122.35,-69.62 122.35,-69.62 128.35,-69.62 134.35,-75.62 134.35,-81.62 134.35,-81.62 134.35,-93.62 134.35,-93.62 134.35,-99.62 128.35,-105.62 122.35,-105.62"/>
+<text xml:space="preserve" text-anchor="middle" x="102.92" y="-82.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">dishV1</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M139.53,-137.72C133.94,-130.24 127.37,-121.42 121.35,-113.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="123.95,-112.14 116.92,-107.4 119.46,-115.48 123.95,-112.14"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M258.48,-106.16C258.48,-106.16 193.38,-106.16 193.38,-106.16 187.38,-106.16 181.38,-100.16 181.38,-94.16 181.38,-94.16 181.38,-81.08 181.38,-81.08 181.38,-75.08 187.38,-69.08 193.38,-69.08 193.38,-69.08 258.48,-69.08 258.48,-69.08 264.48,-69.08 270.48,-75.08 270.48,-81.08 270.48,-81.08 270.48,-94.16 270.48,-94.16 270.48,-100.16 264.48,-106.16 258.48,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="225.93" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">dishV2</text>
+<text xml:space="preserve" text-anchor="middle" x="225.93" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1500 × 100</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M172.49,-137.72C180.75,-130.13 190.51,-121.17 199.4,-112.99"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="201.2,-115.14 205.19,-107.67 197.41,-111.02 201.2,-115.14"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M107.85,-36.54C107.85,-36.54 12,-36.54 12,-36.54 6,-36.54 0,-30.54 0,-24.54 0,-24.54 0,-12.54 0,-12.54 0,-6.54 6,-0.54 12,-0.54 12,-0.54 107.85,-0.54 107.85,-0.54 113.85,-0.54 119.85,-6.54 119.85,-12.54 119.85,-12.54 119.85,-24.54 119.85,-24.54 119.85,-30.54 113.85,-36.54 107.85,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="59.92" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">priceNaira: 1500</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M91.63,-69C86.85,-61.54 81.2,-52.72 76,-44.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="78.49,-43.31 71.82,-38.09 73.78,-46.34 78.49,-43.31"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M338.98,-37.08C338.98,-37.08 156.88,-37.08 156.88,-37.08 150.88,-37.08 144.88,-31.08 144.88,-25.08 144.88,-25.08 144.88,-12 144.88,-12 144.88,-6 150.88,0 156.88,0 156.88,0 338.98,0 338.98,0 344.98,0 350.98,-6 350.98,-12 350.98,-12 350.98,-25.08 350.98,-25.08 350.98,-31.08 344.98,-37.08 338.98,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="247.93" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">price:</text>
+<text xml:space="preserve" text-anchor="middle" x="247.93" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">amount 150000, currency NGN</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M231.82,-68.64C234.09,-61.73 236.73,-53.67 239.21,-46.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="241.71,-47.48 241.54,-39 236.39,-45.73 241.71,-47.48"/>
+</g>
+</g>
+</svg>

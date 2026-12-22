@@ -1,0 +1,47 @@
+<svg role="img" width="474pt" height="143pt"
+ viewBox="0.00 0.00 474.00 143.00" xmlns="http://www.w3.org/2000/svg">
+<title>250000 and 10000000 kobo are accepted, 250050 and 99 are refused.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 125.33)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-125.33 455.6,-125.33 455.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M54.6,-39.33C54.6,-39.33 12,-39.33 12,-39.33 6,-39.33 0,-33.33 0,-27.33 0,-27.33 0,-12 0,-12 0,-6 6,0 12,0 12,0 54.6,0 54.6,0 60.6,0 66.6,-6 66.6,-12 66.6,-12 66.6,-27.33 66.6,-27.33 66.6,-33.33 60.6,-39.33 54.6,-39.33"/>
+<text xml:space="preserve" text-anchor="middle" x="33.3" y="-21.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">250000</text>
+<text xml:space="preserve" text-anchor="middle" x="33.3" y="-8.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">₦2500</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M161.1,-39.33C161.1,-39.33 103.5,-39.33 103.5,-39.33 97.5,-39.33 91.5,-33.33 91.5,-27.33 91.5,-27.33 91.5,-12 91.5,-12 91.5,-6 97.5,0 103.5,0 103.5,0 161.1,0 161.1,0 167.1,0 173.1,-6 173.1,-12 173.1,-12 173.1,-27.33 173.1,-27.33 173.1,-33.33 167.1,-39.33 161.1,-39.33"/>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-21.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10000000</text>
+<text xml:space="preserve" text-anchor="middle" x="132.3" y="-8.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">₦100000</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M304.48,-38.2C304.48,-38.2 210.12,-38.2 210.12,-38.2 204.12,-38.2 198.12,-32.2 198.12,-26.2 198.12,-26.2 198.12,-13.12 198.12,-13.12 198.12,-7.13 204.12,-1.12 210.12,-1.12 210.12,-1.12 304.48,-1.12 304.48,-1.12 310.48,-1.12 316.48,-7.13 316.48,-13.13 316.48,-13.13 316.48,-26.2 316.48,-26.2 316.48,-32.2 310.48,-38.2 304.48,-38.2"/>
+<text xml:space="preserve" text-anchor="middle" x="257.3" y="-20.81" font-family="Helvetica,Arial,sans-serif" font-size="13.00">250050</text>
+<text xml:space="preserve" text-anchor="middle" x="257.3" y="-7.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">50 kobo left over</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M425.6,-39.33C425.6,-39.33 353,-39.33 353,-39.33 347,-39.33 341,-33.33 341,-27.33 341,-27.33 341,-12 341,-12 341,-6 347,0 353,0 353,0 425.6,0 425.6,0 431.6,0 437.6,-6 437.6,-12 437.6,-12 437.6,-27.33 437.6,-27.33 437.6,-33.33 431.6,-39.33 425.6,-39.33"/>
+<text xml:space="preserve" text-anchor="middle" x="389.3" y="-21.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">99</text>
+<text xml:space="preserve" text-anchor="middle" x="389.3" y="-8.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">less than ₦1</text>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M230.23,-107.33C230.23,-107.33 158.38,-107.33 158.38,-107.33 152.38,-107.33 146.38,-101.33 146.38,-95.33 146.38,-95.33 146.38,-83.33 146.38,-83.33 146.38,-77.33 152.38,-71.33 158.38,-71.33 158.38,-71.33 230.23,-71.33 230.23,-71.33 236.23,-71.33 242.23,-77.33 242.23,-83.33 242.23,-83.33 242.23,-95.33 242.23,-95.33 242.23,-101.33 236.23,-107.33 230.23,-107.33"/>
+<text xml:space="preserve" text-anchor="middle" x="194.3" y="-83.73" font-family="Helvetica,Arial,sans-serif" font-size="13.00">checkMoney</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M152.42,-70.73C128.87,-60.83 99.55,-48.51 75.89,-38.56"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="76.98,-35.99 68.52,-35.47 74.81,-41.15 76.98,-35.99"/>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M178.33,-70.9C171.49,-63.44 163.37,-54.57 155.86,-46.38"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="158.23,-44.82 150.76,-40.81 154.1,-48.6 158.23,-44.82"/>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M210.52,-70.9C217.7,-63.2 226.28,-53.99 234.11,-45.57"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="236.04,-47.61 239.44,-39.85 231.94,-43.79 236.04,-47.61"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M242.75,-71.52C269.62,-62.19 303.21,-50.54 331.45,-40.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="332.35,-43.39 338.99,-38.12 330.51,-38.1 332.35,-43.39"/>
+</g>
+</g>
+</svg>

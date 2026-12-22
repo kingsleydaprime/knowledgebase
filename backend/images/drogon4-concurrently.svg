@@ -1,0 +1,51 @@
+<svg role="img" width="479pt" height="210pt"
+ viewBox="0.00 0.00 479.00 210.00" xmlns="http://www.w3.org/2000/svg">
+<title>A plain build makes three new orders wait until it ends, a concurrent build lets them through and collects them in a second pass.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 192.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-192.16 460.73,-192.16 460.73,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M178.35,-174.16C178.35,-174.16 12,-174.16 12,-174.16 6,-174.16 0,-168.16 0,-162.16 0,-162.16 0,-149.08 0,-149.08 0,-143.08 6,-137.08 12,-137.08 12,-137.08 178.35,-137.08 178.35,-137.08 184.35,-137.08 190.35,-143.08 190.35,-149.08 190.35,-149.08 190.35,-162.16 190.35,-162.16 190.35,-168.16 184.35,-174.16 178.35,-174.16"/>
+<text xml:space="preserve" text-anchor="middle" x="95.18" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CREATE INDEX</text>
+<text xml:space="preserve" text-anchor="middle" x="95.18" y="-143.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the table is locked for writing</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M146.1,-105.08C146.1,-105.08 44.25,-105.08 44.25,-105.08 38.25,-105.08 32.25,-99.08 32.25,-93.08 32.25,-93.08 32.25,-81.08 32.25,-81.08 32.25,-75.08 38.25,-69.08 44.25,-69.08 44.25,-69.08 146.1,-69.08 146.1,-69.08 152.1,-69.08 158.1,-75.08 158.1,-81.08 158.1,-81.08 158.1,-93.08 158.1,-93.08 158.1,-99.08 152.1,-105.08 146.1,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="95.18" y="-81.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 new orders wait</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M95.18,-136.44C95.18,-129.77 95.18,-122.08 95.18,-114.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="97.98,-114.84 95.18,-106.84 92.38,-114.84 97.98,-114.84"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M140.85,-37.08C140.85,-37.08 49.5,-37.08 49.5,-37.08 43.5,-37.08 37.5,-31.08 37.5,-25.08 37.5,-25.08 37.5,-12 37.5,-12 37.5,-6 43.5,0 49.5,0 49.5,0 140.85,0 140.85,0 146.85,0 152.85,-6 152.85,-12 152.85,-12 152.85,-25.08 152.85,-25.08 152.85,-31.08 146.85,-37.08 140.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="95.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the build ends</text>
+<text xml:space="preserve" text-anchor="middle" x="95.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the orders go in</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M95.18,-68.6C95.18,-61.88 95.18,-54.05 95.18,-46.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="97.98,-47.12 95.18,-39.12 92.38,-47.12 97.98,-47.12"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M430.73,-174.16C430.73,-174.16 227.62,-174.16 227.62,-174.16 221.62,-174.16 215.62,-168.16 215.62,-162.16 215.62,-162.16 215.62,-149.08 215.62,-149.08 215.62,-143.08 221.62,-137.08 227.62,-137.08 227.62,-137.08 430.73,-137.08 430.73,-137.08 436.73,-137.08 442.73,-143.08 442.73,-149.08 442.73,-149.08 442.73,-162.16 442.73,-162.16 442.73,-168.16 436.73,-174.16 430.73,-174.16"/>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CREATE INDEX CONCURRENTLY</text>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-143.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">first pass</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M407.1,-105.08C407.1,-105.08 251.25,-105.08 251.25,-105.08 245.25,-105.08 239.25,-99.08 239.25,-93.08 239.25,-93.08 239.25,-81.08 239.25,-81.08 239.25,-75.08 245.25,-69.08 251.25,-69.08 251.25,-69.08 407.1,-69.08 407.1,-69.08 413.1,-69.08 419.1,-75.08 419.1,-81.08 419.1,-81.08 419.1,-93.08 419.1,-93.08 419.1,-99.08 413.1,-105.08 407.1,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-81.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 new orders go straight in</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M329.18,-136.44C329.18,-129.77 329.18,-122.08 329.18,-114.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="331.98,-114.84 329.18,-106.84 326.38,-114.84 331.98,-114.84"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M366.6,-37.08C366.6,-37.08 291.75,-37.08 291.75,-37.08 285.75,-37.08 279.75,-31.08 279.75,-25.08 279.75,-25.08 279.75,-12 279.75,-12 279.75,-6 285.75,0 291.75,0 291.75,0 366.6,0 366.6,0 372.6,0 378.6,-6 378.6,-12 378.6,-12 378.6,-25.08 378.6,-25.08 378.6,-31.08 372.6,-37.08 366.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">second pass</text>
+<text xml:space="preserve" text-anchor="middle" x="329.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">adds those 3</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M329.18,-68.6C329.18,-61.88 329.18,-54.05 329.18,-46.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="331.98,-47.12 329.18,-39.12 326.38,-47.12 331.98,-47.12"/>
+</g>
+</g>
+</svg>
