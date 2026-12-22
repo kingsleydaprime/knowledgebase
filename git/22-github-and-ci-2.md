@@ -267,6 +267,39 @@ git reset --hard origin/main
 
 **Done when:** the direct push is rejected.
 
+## Step 1 from the terminal: write the rules
+<!-- bite: 2677dad0-7978-4114-ac2c-7533542c0113 -->
+
+The same ruleset can be made without the website. This needs `gh`, GitHub's own command, which [[git/23-the-github-cli-1|The GitHub CLI 1]] installs. Skip this if you clicked it in already. Save this as `/tmp/ruleset.json`:
+
+```json
+{
+  "name": "main", "target": "branch", "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },
+  "rules": [
+    { "type": "pull_request", "parameters": {
+        "required_approving_review_count": 0, "dismiss_stale_reviews_on_push": false,
+        "require_code_owner_review": false, "require_last_push_approval": false,
+        "required_review_thread_resolution": false } },
+    { "type": "required_status_checks", "parameters": {
+        "strict_required_status_checks_policy": false,
+        "required_status_checks": [{ "context": "check" }] } },
+    { "type": "non_fast_forward" }
+  ]
+}
+```
+
+## Step 1 from the terminal: send the rules to GitHub
+<!-- bite: cfff803b-6a06-4525-b2ff-542455d89840 -->
+
+With the rules saved in `/tmp/ruleset.json`, run this inside the repository. `gh` fills in `{owner}` and `{repo}` itself:
+
+```bash
+gh api -X POST 'repos/{owner}/{repo}/rulesets' --input /tmp/ruleset.json
+```
+
+The three rules are the three boxes you would tick, in the same order. `non_fast_forward` is the one that blocks force pushes.
+
 ## Step 2: watch it catch a bad price
 <!-- bite: 0e44ca79-5e7b-4a21-9522-baf372072c0c -->
 

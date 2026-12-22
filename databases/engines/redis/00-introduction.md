@@ -74,7 +74,7 @@ Try each one before you open the answer.
 
 1. <!-- q: mcq id="6457d7bc" -->
    Mama Put's order book stays in PostgreSQL, but the menu needs a fast cache and the till needs a quick counter. Which engine fits those beside-jobs in this subject?
-   - [ ] Redis, an in-memory key-value store used beside a main database
+   - [x] Redis, an in-memory key-value store used beside a main database
    - [ ] A relational database holding the order book itself
    - [ ] A search engine ranking text by relevance
 

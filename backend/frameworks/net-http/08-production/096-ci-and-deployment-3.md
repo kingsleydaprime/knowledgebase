@@ -99,8 +99,8 @@ And because new vulnerabilities are found in old code, run `govulncheck` on a sc
 The pipeline can deploy to production, so it's worth attacking. A few habits keep it from being the weak point:
 
 1. **Least permissions, per job.** `contents: read` at the top; `packages: write` only for `publish`; the deploy key only in the `production` environment.
-2. **Pin actions to a commit.** `actions/checkout@v4` follows whatever its owners tag as `v4`. If an action you use is ever taken over, the next run uses the attacker's code with your permissions. Writing `actions/checkout@<full commit sha> # v4` pins it exactly. Dependabot (step 7) still updates pinned actions for you. The examples here use `@v4` so they're easy to read; pin them in your repository.
-3. **Never `pull_request_target` with the pull request's code.** Plain `pull_request` runs a stranger's pull request with no secrets and a read-only token, which is safe. `pull_request_target` runs with your secrets, and checking out the pull request's code under it hands your secrets to whoever wrote it.
+2. **Pin actions to a commit.** `actions/checkout@v7` follows whatever its owners tag as `v4`. If an action you use is ever taken over, the next run uses the attacker's code with your permissions. Writing `actions/checkout@<full commit sha> # v7` pins it exactly. Dependabot (step 7) still updates pinned actions for you. The examples here use `@v7` so they're easy to read; pin them in your repository.
+3. **Never `pull_request_target` with the pull request's code.** Plain `pull_request` runs a stranger's pull request with no secrets and a read-only token, which is safe. `pull_request_target` runs with your secrets, and checking out the pull request's code under it hands your secrets to whoever wrote it. `actions/checkout` refuses to do that from v7 on, unless the step sets `allow-unsafe-pr-checkout: true`. Never set it to get past the error.
 4. **Secrets stay on the server.** CI holds one secret that matters, the deploy key, and it can only run `deploy.sh`.
 5. **Approvals for production**, at least until you trust the pipeline.
 6. **Everything in git.** The workflow, the Dockerfile, the Compose file and the scripts are reviewed like code, because they are code.
@@ -192,16 +192,16 @@ Try each one before you open the answer.
    </details>
 
 5. <!-- q: mcq id="02df5a4c" -->
-   A workflow uses `actions/checkout@v4` and a `pull_request_target` trigger that checks out the pull request's code. What is wrong with each?
+   A workflow uses `actions/checkout@v7` and a `pull_request_target` trigger, with `allow-unsafe-pr-checkout: true` so it can check out the pull request's code. What is wrong with each?
 
-   - [x] `@v4` follows whatever the tag points to tomorrow, and `pull_request_target` runs the stranger's code with your secrets in reach
+   - [x] `@v7` follows whatever the tag points to tomorrow, and `pull_request_target` runs the stranger's code with your secrets in reach
    - [ ] Nothing: tags are immutable and `pull_request_target` has no secrets
-   - [ ] `@v4` is too old, and `pull_request_target` is slow
+   - [ ] `@v7` is too new, and `pull_request_target` is slow
    - [ ] Both are fine until Dependabot updates them
 
    <details><summary>Answer</summary>
 
-   Pin actions to a full commit SHA (`actions/checkout@<sha> # v4`) so a moved tag cannot change what runs with your permissions; Dependabot still updates the pin for you. And never check out pull-request code under `pull_request_target`, which runs with secrets — plain `pull_request` runs a stranger's change with no secrets and a read-only token, which is safe.
+   Pin actions to a full commit SHA (`actions/checkout@<sha> # v7`) so a moved tag cannot change what runs with your permissions; Dependabot still updates the pin for you. And never check out pull-request code under `pull_request_target`, which runs with secrets — plain `pull_request` runs a stranger's change with no secrets and a read-only token, which is safe.
 
    </details>
 

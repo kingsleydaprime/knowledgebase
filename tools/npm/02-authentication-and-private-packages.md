@@ -102,9 +102,9 @@ Without `publishConfig`, `npm publish` targets the default registry and either f
 **In GitHub Actions**, the automatic `GITHUB_TOKEN` covers same-repository access without any configured secret:
 
 ```yaml
-- uses: actions/setup-node@v4
+- uses: actions/setup-node@v7
   with:
-    node-version: 20
+    node-version: 24
     registry-url: 'https://npm.pkg.github.com'
     scope: '@acme'
 - run: npm ci

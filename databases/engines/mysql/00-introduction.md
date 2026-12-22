@@ -74,7 +74,7 @@ Try each one before you open the answer.
 
 1. <!-- q: mcq id="3a860fd1" -->
    A website keeps accounts, posts and comments that must stay consistent with each other. Which kind of database is MySQL in this subject?
-   - [ ] A relational database, with related records held across tables
+   - [x] A relational database, with related records held across tables
    - [ ] A store that holds each record as a self-contained document
    - [ ] A cache that sits beside the real database
 

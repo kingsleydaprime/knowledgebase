@@ -63,7 +63,7 @@ test ──┘
     env:
       SQLX_OFFLINE: "true"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with: { components: "clippy, rustfmt" }
       - uses: Swatinem/rust-cache@v2
@@ -97,7 +97,7 @@ test ──┘
       NOTIFICATIONS_DATABASE_URL: postgres://notifications:ci@localhost:5432/mamaput_notifications
       NATS_URL: nats://localhost:4222
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       # Service containers can't take arguments, and NATS needs -js: start it by hand.
@@ -128,11 +128,11 @@ test ──┘
     strategy:
       matrix: { target: [api, worker, notifications, gateway] }
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           target: ${{ matrix.target }}
           push: true

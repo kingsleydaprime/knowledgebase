@@ -572,7 +572,7 @@ Try each one before you open the answer.
 3. <!-- q: mcq id="119e0591" -->
    Which line is malformed under the contract?
 
-   - [ ] `192.0.2.1 - - [10/Oct/2025:13:55:36 +0000] "GET /menu HTTP/1.1" 200 12x`
+   - [x] `192.0.2.1 - - [10/Oct/2025:13:55:36 +0000] "GET /menu HTTP/1.1" 200 12x`
    - [ ] `192.0.2.1 - - [10/Oct/2025:13:55:36 +0000] "GET /menu HTTP/1.1" 200 -`
    - [ ] `192.0.2.1 - - [10/Oct/2025:13:55:36 +0000] "GET /menu HTTP/1.1" 301 0`
 

@@ -409,7 +409,7 @@ Try each one before you open the answer.
 
 1. <!-- q: mcq id="bcc36f93" -->
    The workspace root `Cargo.toml` names `core` and `app` as members. What does that buy over two unrelated packages?
-   - [ ] The binary crate and library crate share one `target/` and one lockfile, and build together by path dependency
+   - [x] The binary crate and library crate share one `target/` and one lockfile, and build together by path dependency
    - [ ] The core crate is compiled only when the app asks for it by name
    - [ ] The two crates become one crate with two roots
 

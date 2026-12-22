@@ -74,7 +74,7 @@ Try each one before you open the answer.
 
 1. <!-- q: mcq id="4db10e17" -->
    The question is which customers are connected through dishes they have both ordered, following links step by step. Which engine in this group is built around that shape?
-   - [ ] Neo4j, where relationships are stored first-class and followed as traversals
+   - [x] Neo4j, where relationships are stored first-class and followed as traversals
    - [ ] SQLite, a whole database in one file with no server
    - [ ] Redis, an in-memory store used beside a main database
 

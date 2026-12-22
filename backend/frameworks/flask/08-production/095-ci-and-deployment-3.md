@@ -148,7 +148,7 @@ The pipeline can deploy to production, so it's worth protecting like production 
 1. **Least permissions per job**, as above: read-only by default, `packages: write` only where images are pushed.
 2. **Secrets only where needed**: the SSH key in the `production` environment, not in the whole repository.
 3. **Pull requests from forks get no secrets.** GitHub's `pull_request` trigger already does this. Never change it to `pull_request_target` for a workflow that runs the pull request's code: that gives strangers' code your secrets.
-4. **Pin third-party Actions.** A tag like `@v6` can be moved by its owner; a full commit hash can't. Dependabot will keep hashes up to date for you.
+4. **Pin third-party Actions.** A tag like `@v7` can be moved by its owner; a full commit hash can't. Dependabot will keep hashes up to date for you.
 5. **Never print secrets.** GitHub hides known secrets in logs, but `echo $SECRET | base64` slips past. Don't echo them at all.
 
 ## The Python in this lesson

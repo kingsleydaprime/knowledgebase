@@ -74,7 +74,7 @@ Try each one before you open the answer.
 
 1. <!-- q: mcq id="4a6e903f" -->
    A team already knows the exact questions its table must answer, and can name the keys for each one. Which engine in this group of subjects is designed around that deal?
-   - [ ] DynamoDB, where tables are designed around named keys and known queries
+   - [x] DynamoDB, where tables are designed around named keys and known queries
    - [ ] SQLite, a whole database in one file with no server
    - [ ] A relational engine queried freely in SQL, joining tables as needed
 

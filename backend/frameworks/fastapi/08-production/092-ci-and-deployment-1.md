@@ -91,9 +91,9 @@ jobs:
       ENVIRONMENT: test
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
@@ -146,7 +146,7 @@ Every line of that workflow is there for a reason.
 2. **`permissions: contents: read`**: this workflow may only *read* the repository. Give every workflow the least it needs; a compromised step can then do little.
 3. **`concurrency` with `cancel-in-progress`**: push twice to a branch quickly, and the first run is cancelled. No point testing code that's already been replaced.
 4. **`services`**: GitHub starts Postgres and both Redis servers as containers next to the job, on `localhost`, exactly as Testing 2's integration tests expect. The same tests, the same real databases, on every change.
-5. **`uv sync --frozen`**: installs exactly what's in the lockfile, so CI tests the same versions production will run.
+5. **`uv sync --frozen`**: installs exactly what's in the lockfile, so CI tests the same versions production will run. `setup-uv` is written with its full version, `@v10.4.2`, because its owners stopped publishing short tags like `@v10`.
 6. **Lint and compile**: ruff for style and common errors, `compileall` as the parse-level smoke check across all three apps and contracts. No type-checker gate is claimed (see the note above Step 1) — the subject's nets are tests and gap-walks, and CI runs all of them.
 7. **Every service's tests.** A change to `contracts/events.py` runs the API's tests *and* notifications' tests, so a change that breaks the other side fails here, not in production. That's the monorepo paying off.
 8. **The OpenAPI check**, API Docs 2's promise. The document is generated from the code; if someone changed a schema and didn't regenerate and commit `openapi.json`, `git diff --exit-code` finds a difference and fails. Reviewers always see the real API change in the pull request — and the pin arithmetic (122 and counting) is enforced by the contract test, not by memory.
@@ -173,14 +173,14 @@ When `main` passes, build each service's image and push it to the registry. Add 
       matrix:
         service: [api, notifications, gateway]
     steps:
-      - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: .
           file: ${{ matrix.service }}/Dockerfile

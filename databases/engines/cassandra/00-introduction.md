@@ -74,7 +74,7 @@ Try each one before you open the answer.
 
 1. <!-- q: mcq id="855f5a13" -->
    A service must absorb a huge stream of writes spread across many machines, with no single leader in charge. Which engine in this group of subjects is built for that shape?
-   - [ ] Cassandra, a wide-column database with no single leader
+   - [x] Cassandra, a wide-column database with no single leader
    - [ ] SQLite, a whole database in one file
    - [ ] Elasticsearch, a search copy beside a main database
 

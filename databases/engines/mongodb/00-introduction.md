@@ -74,7 +74,7 @@ Try each one before you open the answer.
 
 1. <!-- q: mcq id="2e20a8bc" -->
    One order card holds the customer, the dishes and the extras for that single order, and the whole card is read together. Which kind of database fits that shape in this subject?
-   - [ ] A document database, storing JSON-like documents
+   - [x] A document database, storing JSON-like documents
    - [ ] A relational database, storing rows in tables
    - [ ] A search engine ranking text by relevance
 

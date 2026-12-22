@@ -74,7 +74,7 @@ Try each one before you open the answer.
 
 1. <!-- q: mcq id="8c107506" -->
    Mama Put must keep an order and its payment in agreement, and tonight's report joins customers, dishes and orders. Which kind of database does this subject start from?
-   - [ ] A relational database, with related records held across tables
+   - [x] A relational database, with related records held across tables
    - [ ] A cache that sits beside the real database
    - [ ] A search copy rebuilt from another database
 

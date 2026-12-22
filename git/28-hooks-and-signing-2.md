@@ -147,6 +147,18 @@ It should say `Good "git" signature for you@example.com with ED25519 key SHA256:
 
 **Done when:** `--show-signature` says Good.
 
+## Step 1 from the terminal: give GitHub the key
+<!-- bite: 3c11aa37-0ef6-42f2-85c3-88ae2ebf60af -->
+
+`gh` can add the signing key, in place of the **SSH and GPG keys** page:
+
+```bash
+gh auth refresh -h github.com -s admin:ssh_signing_key   # once: let gh add signing keys
+gh ssh-key add ~/.ssh/id_ed25519.pub --type signing
+```
+
+Don't leave out `--type signing`. Without it, `gh` adds the key for logging in, and your commits won't show **Verified**.
+
 ## Step 2: ship 1.0.0
 <!-- bite: ca4a4f1b-2392-4b5c-a9ac-b3193d5f19dd -->
 

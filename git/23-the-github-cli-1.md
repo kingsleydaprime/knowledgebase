@@ -86,6 +86,15 @@ gh repo list <user> --limit 100                        # someone's repos
 
 `gh repo fork --clone` is the one that saves real work: it forks, clones your fork, and adds the original as `upstream` — the three-step setup from [[git/10-remotes-and-collaboration|Remotes and Collaboration]] done correctly by default.
 
+To remove a practice repository you no longer need, on the website it is **Settings → Danger Zone → Delete this repository**. In the terminal:
+
+```bash
+gh auth refresh -h github.com -s delete_repo   # once: let gh delete repositories
+gh repo delete owner/name --yes                # gone, with no question asked
+```
+
+Read the name twice before you press Enter. Leave out `--yes` and `gh` asks you to confirm first.
+
 ## Pull requests — the main event
 <!-- bite: 168a1db3-f8ca-4b30-b7bf-a5331779d322 -->
 

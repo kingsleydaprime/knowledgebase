@@ -71,17 +71,17 @@ The build job, with the vault-specific bits called out:
       run:
         working-directory: quartz     # Quartz isn't at the repo root
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0              # full history — see below
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with: { node-version: 24 }
-      - uses: actions/cache@v5        # npm cache, keyed on package-lock
-      - uses: actions/cache@v5        # plugin cache, keyed on quartz.lock.json
+      - uses: actions/cache@v6        # npm cache, keyed on package-lock
+      - uses: actions/cache@v6        # plugin cache, keyed on quartz.lock.json
       - run: npm ci
       - run: npx quartz plugin install
       - run: npx quartz build
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: quartz/public         # NOT affected by working-directory
 ```

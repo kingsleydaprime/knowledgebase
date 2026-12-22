@@ -100,8 +100,8 @@ jobs:
           --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 15
     env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: ci, PGDATABASE: postgres }
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: sh ci.sh
 
@@ -111,8 +111,8 @@ jobs:
     runs-on: ubuntu-24.04
     permissions: { contents: read, packages: write }
     steps:
-      - uses: actions/checkout@v5
-      - uses: docker/login-action@v3
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
         with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
       - run: |
           image=ghcr.io/${{ github.repository }}/api:${{ github.sha }}

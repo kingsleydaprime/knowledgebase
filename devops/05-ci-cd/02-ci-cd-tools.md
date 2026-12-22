@@ -38,24 +38,24 @@ jobs:
     defaults:
       run: { working-directory: quartz }
     steps:                   # STEPS run in order on the runner
-      - uses: actions/checkout@v6        # reusable ACTION — clone the repo
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7        # reusable ACTION — clone the repo
+      - uses: actions/setup-node@v7
         with: { node-version: 24 }
       - name: Cache dependencies         # CACHING — skip re-downloading unchanged deps
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.npm
           key: ${{ runner.os }}-node-${{ hashFiles('quartz/package-lock.json') }}
       - run: npm ci                       # a shell step
       - run: npx quartz build             # the actual build
-      - uses: actions/upload-pages-artifact@v3   # ARTIFACT — hand off to the next job
+      - uses: actions/upload-pages-artifact@v5   # ARTIFACT — hand off to the next job
         with: { path: quartz/public }
 
   deploy:                    # JOB 2 — ship it
     needs: build             # DEPENDENCY — only runs if build succeeded
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
 ```
 
 What this concretely demonstrates:

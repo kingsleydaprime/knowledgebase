@@ -74,7 +74,7 @@ Try each one before you open the answer.
 
 1. <!-- q: mcq id="419df5e7" -->
    A phone app must store its own records on the device, with no separate database server to maintain. Which engine fits that shape in this subject?
-   - [ ] SQLite, a whole SQL database in one file inside the app
+   - [x] SQLite, a whole SQL database in one file inside the app
    - [ ] A server database that several programs connect to over a network
    - [ ] A managed service reached only over an API
 
