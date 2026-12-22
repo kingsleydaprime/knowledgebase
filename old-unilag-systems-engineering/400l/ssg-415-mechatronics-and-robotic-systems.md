@@ -101,15 +101,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/11-measuring-pressure-and-flow#Flow: a pressure drop that reports a hurry|Flow: a pressure drop that reports a hurry]]
    - [[mechatronics/11-measuring-pressure-and-flow#Worked example 4: flow from a pressure drop|Worked examples]] (2)
    - [[mechatronics/11-measuring-pressure-and-flow#Runnable check|Runnable check]]
-12. **[[continuum-mechanics/04-strain-measures|Stress and strain measurement]]**
-   - [[continuum-mechanics/04-strain-measures#What strain is|What strain is]]
-   - [[continuum-mechanics/04-strain-measures#The requirement|The requirement]]
-   - [[continuum-mechanics/04-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
-   - [[continuum-mechanics/04-strain-measures#Green–Lagrange strain|Green–Lagrange strain]]
-   - [[continuum-mechanics/04-strain-measures#Infinitesimal strain|Infinitesimal strain]]
-   - [[continuum-mechanics/04-strain-measures#The other measures|The other measures]]
-   - [[continuum-mechanics/04-strain-measures#Reading a strain state|Reading a strain state]]
-   - [[continuum-mechanics/04-strain-measures#Measuring it|Measuring it]]
+12. **[[continuum-mechanics/09-strain-measures|Stress and strain measurement]]**
+   - [[continuum-mechanics/09-strain-measures#What strain is|What strain is]]
+   - [[continuum-mechanics/09-strain-measures#The requirement|The requirement]]
+   - [[continuum-mechanics/09-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
+   - [[continuum-mechanics/09-strain-measures#Green–Lagrange strain|Green–Lagrange strain]]
+   - [[continuum-mechanics/09-strain-measures#Infinitesimal strain|Infinitesimal strain]]
+   - [[continuum-mechanics/09-strain-measures#The other measures|The other measures]]
+   - [[continuum-mechanics/09-strain-measures#Reading a strain state|Reading a strain state]]
+   - [[continuum-mechanics/09-strain-measures#Measuring it|Measuring it]]
 13. **[[mechatronics/12-designing-a-sensor-system|Analysis and design of a typical sensor system]]**
    - [[mechatronics/12-designing-a-sensor-system#What a sensor system is|What a sensor system is]]
    - [[mechatronics/12-designing-a-sensor-system#The five budgets, in order|The five budgets, in order]]

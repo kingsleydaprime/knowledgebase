@@ -20,7 +20,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[thermodynamics/10-real-gases|Corresponding states, compressibility and reduced properties]]**
 4. **[[thermodynamics/08-ideal-gases-and-specific-heats|The ideal gas, specific heats and polytropic processes]]**
 5. **[[thermodynamics/03-energy-heat-and-work|The first law for closed and open systems: heat and work]]**
-6. **[[continuum-mechanics/14-conservation-laws-for-a-control-volume|The steady flow energy equation]]**
+6. **[[continuum-mechanics/20-conservation-laws-for-a-control-volume|The steady flow energy equation]]**
 7. **[[thermodynamics/11-the-second-law|The second law, heat cycles and efficiencies]]**
 8. **[[thermodynamics/13-the-carnot-cycle|Ideal gas cycles: Carnot, steam and gas turbines, refrigeration]]**
 

@@ -58,7 +58,7 @@ Real inputs are messy, so systems are judged on simple **test signals**:
 1. **Step**, $r(t) = 1$, $R(s) = 1/s$: a sudden change of setpoint.
 2. **Ramp**, $r(t) = t$, $R(s) = 1/s^2$: a steadily moving target, like tracking a satellite.
 3. **Parabola**, $r(t) = \tfrac12t^2$, $R(s) = 1/s^3$: a steadily accelerating target.
-4. **Impulse**, $R(s) = 1$: a sudden shock. **Sinusoid**: used in frequency response (lesson 42).
+4. **Impulse**, $R(s) = 1$: a sudden shock. **Sinusoid**: used in frequency response (lesson 43).
 
 The response to any of them has two parts: the **natural (transient)** part, which dies away if the system is stable, and the **forced (steady-state)** part, which remains. This lesson is about the forced part.
 
@@ -184,7 +184,7 @@ You can name a loop's type and read the error constants off its open-loop transf
 
 **Level:** Intermediate. **Covers:** The error left once a response settles, the three test inputs, and how the number of integrators decides it.
 
-**Where it sits:** lesson 26 of 119, part 1 of 4 on steady-state error.
+**Where it sits:** lesson 26 of 121, part 1 of 4 on steady-state error.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapters 7 (introduction) and 8 (sections 1 to 3, example 1); gain design after N. S. Nise. Numbers checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-18-` images from `scripts/diagrams/control_wave30.py`, which asserts every $K_p$, $K_v$, $K_a$ and designed gain before drawing.

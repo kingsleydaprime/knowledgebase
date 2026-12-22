@@ -16,13 +16,13 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[engineering-design-and-prototyping/39-design-thinking|Design thinking]]**
-   - [[engineering-design-and-prototyping/39-design-thinking#What design thinking is|What design thinking is]]
-   - [[engineering-design-and-prototyping/39-design-thinking#The five stages|The five stages]]
-   - [[engineering-design-and-prototyping/39-design-thinking#It's a loop too|It's a loop too]]
-   - [[engineering-design-and-prototyping/39-design-thinking#How it maps onto the seven phases|How it maps onto the seven phases]]
-   - [[engineering-design-and-prototyping/39-design-thinking#What each one adds|What each one adds]]
-   - [[engineering-design-and-prototyping/39-design-thinking#The study desk, as design thinking|The study desk, as design thinking]]
+1. **[[engineering-design-and-prototyping/40-design-thinking|Design thinking]]**
+   - [[engineering-design-and-prototyping/40-design-thinking#What design thinking is|What design thinking is]]
+   - [[engineering-design-and-prototyping/40-design-thinking#The five stages|The five stages]]
+   - [[engineering-design-and-prototyping/40-design-thinking#It's a loop too|It's a loop too]]
+   - [[engineering-design-and-prototyping/40-design-thinking#How it maps onto the seven phases|How it maps onto the seven phases]]
+   - [[engineering-design-and-prototyping/40-design-thinking#What each one adds|What each one adds]]
+   - [[engineering-design-and-prototyping/40-design-thinking#The study desk, as design thinking|The study desk, as design thinking]]
 2. **[[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|Engineering drawings: first and third angle orthographic projection]]**
    - [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma#What detailed design is|What detailed design is]]
    - [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma#Why drawings still matter in the age of 3D CAD|Why drawings still matter in the age of 3D CAD]]

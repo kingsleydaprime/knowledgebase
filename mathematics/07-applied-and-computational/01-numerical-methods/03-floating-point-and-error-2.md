@@ -177,7 +177,7 @@ $$\text{forward error} \lesssim \kappa \times \text{backward error}$$
 
 An algorithm is backward stable when its backward error is always about $\epsilon$: it gives the exact answer to a problem a rounding away from yours. That is the best any algorithm can promise, and it is what good libraries such as LAPACK promise.
 
-This splits the blame. The backward error belongs to the algorithm; $\kappa$ belongs to the problem. If the answer is bad but the algorithm is backward stable, the problem is ill-conditioned, and no better algorithm will help. Gaussian elimination with row swaps (partial pivoting) is backward stable in practice; without the swaps it isn't, and that is the reason for pivoting. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems]]
+This splits the blame. The backward error belongs to the algorithm; $\kappa$ belongs to the problem. If the answer is bad but the algorithm is backward stable, the problem is ill-conditioned, and no better algorithm will help. Gaussian elimination with row swaps (partial pivoting) is backward stable in practice; without the swaps it isn't, and that is the reason for pivoting. → [[mathematics/07-applied-and-computational/01-numerical-methods/07-linear-systems-2|Linear Systems]]
 
 ## Worked example 4: how far off is ln 1.01
 <!-- bite: 68ca2030-beb2-451c-9518-b7f4e177a07c -->
@@ -227,7 +227,7 @@ To find where a NaN starts, make the computer stop at the first bad operation: `
 1. **Use `double` unless you have a reason not to.** A `float` keeps about 7 digits, which sounds enough and isn't once errors build up. Choose `float` on purpose: to save memory, or in machine learning, where the data is noisy anyway.
 2. **Add `float` data into a `double` total.** It costs nothing and removes most of the summation error.
 3. **Use the library's careful functions:** `expm1`, `log1p`, `hypot` and `fma` exist because the plain versions lose digits.
-4. **Scale the problem.** Numbers ranging from $10^{-9}$ to $10^{12}$ in one system make it ill-conditioned from the start. Measure in units that keep the numbers near 1, as in [[control-theory/55-state-space-1|state-space scaling]].
+4. **Scale the problem.** Numbers ranging from $10^{-9}$ to $10^{12}$ in one system make it ill-conditioned from the start. Measure in units that keep the numbers near 1, as in [[control-theory/56-state-space-1|state-space scaling]].
 5. **Test with `-ffast-math` off.** That compiler option lets the compiler reorder sums and assume there are no NaNs, which can silently break careful code. If results change when you switch it on, one version is wrong.
 6. **Check convergence by experiment.** Halve the step size and confirm the error falls the way the theory says. It is the cheapest correctness test in numerical work.
 
@@ -350,7 +350,7 @@ You can work out a condition number and use it to predict the error in an answer
 <!-- bite: 19fda7e1-9c14-40e4-bb87-d3bf6c804dc6 -->
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/02-why-numerical-methods-2|Why Numerical Methods 2]]: conditioning and stability for whole problems
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems]]: the condition number of a matrix, where conditioning matters most
+- [[mathematics/07-applied-and-computational/01-numerical-methods/07-linear-systems-2|Linear Systems]]: the condition number of a matrix, where conditioning matters most
 - [[computer-architecture/02-data-representation|Data Representation]]: how infinity, NaN and denormals are stored
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 

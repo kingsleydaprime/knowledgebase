@@ -234,10 +234,10 @@ To make continuum partial differential equations analytically tractable, enginee
 * [[continuum-mechanics/02-index-notation-and-tensors|Index Notation & Tensor Calculus]] — Mathematical prerequisites
 
 
-* [[continuum-mechanics/03-kinematics-of-deformation|Kinematics of Deformation]] — Mathematical description of motion
+* [[continuum-mechanics/08-kinematics-of-deformation|Kinematics of Deformation]] — Mathematical description of motion
 
 
-* [[continuum-mechanics/06-conservation-laws|Conservation Laws]] — Mass, momentum, and energy balance equations
+* [[continuum-mechanics/12-conservation-laws|Conservation Laws]] — Mass, momentum, and energy balance equations
 
 
-* [[continuum-mechanics/07-constitutive-models|Constitutive Models]] — Material behavior equations
+* [[continuum-mechanics/13-constitutive-models|Constitutive Models]] — Material behavior equations

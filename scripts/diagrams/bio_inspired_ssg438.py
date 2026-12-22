@@ -258,7 +258,7 @@ def pictures_08(L, n1, n4, n2, n3):
            (0.45, -3.4, 'rejected (0.325, \u22123.24)', '#6b7280', 'start')])
 
 
-# ---------------------------------------------------------------- AI 11a: genetic algorithms by hand
+# ---------------------------------------------------------------- AI 03/12: genetic algorithms by hand
 
 OUT_GA = os.path.join('artificial-intelligence', '03-heuristic-search', 'images')
 OUT_ML = os.path.join('machine-learning', 'images')
@@ -362,7 +362,7 @@ def pictures_ga(cum):
     s.save('hs-ga11a-we5-crossover.svg', OUT_GA)
 
 
-# ---------------------------------------------------------------- ML 02a: backpropagation by hand
+# ---------------------------------------------------------------- ML 08/03: backpropagation by hand
 
 def sig(x):
     return 1 / (1 + math.exp(-x))

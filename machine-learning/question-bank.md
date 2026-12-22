@@ -916,7 +916,7 @@ Neurons, layers and the training loop.
 
 ### Training a network
 
-→ [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|The Training Loop in PyTorch]]
+→ [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|The Training Loop in PyTorch]]
 
 **List the steps of one training iteration of a neural network, and say what an epoch is.**
 

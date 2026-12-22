@@ -168,6 +168,6 @@ You can state an engineer's duties, choose the right IP protection, run reviews 
 
 **Level:** Beginner. **Covers:** professional duties, COREN, NSE and product liability, the kinds of intellectual property, prior art and NDAs, teams, plans, design reviews and minutes, and design logs, revision control, ECNs and the BOM.
 
-**Where it sits:** lesson 35 of 36, in part 9 (making it and working as a professional).
+**Where it sits:** lesson 35 of 42, in part 9 (making it and working as a professional).
 
 **Source:** written from general engineering practice, because the SSG 532 lecture notes cover codes of ethics but not wider professional practice; it is on the official course outline. The IP durations are rough and vary by country; check Nigerian law for exact terms.

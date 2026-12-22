@@ -22,7 +22,7 @@ $20$ replications give a mean wait of $7.5$ minutes with standard deviation $2$ 
 
 Formula: half-width $= t \\cdot s/\\sqrt{n} = 2.093 \\times 2/\\sqrt{20} \\approx 4.186/4.472 \\approx \\mathbf{0.94}$ minutes (2 marks for the formula, 2 for substitution, 1 for the value), giving roughly $6.56$ to $8.44$ minutes.
 
-**Revise:** [[systems-simulation/34-output-analysis|34 — Output Analysis]].
+**Revise:** [[systems-simulation/36-output-analysis|36 — Output Analysis]].
 
 </details>
 
@@ -35,7 +35,7 @@ About how many replications in total would halve the half-width of part (a)? (5 
 
 Half-width shrinks like $1/\\sqrt{n}$ (2 marks), so halving it needs $2^2 = 4$ times the runs (2 marks): $20 \\times 4 = \\mathbf{80}$ replications (1 mark).
 
-**Revise:** [[systems-simulation/34-output-analysis|34 — Output Analysis]].
+**Revise:** [[systems-simulation/36-output-analysis|36 — Output Analysis]].
 
 </details>
 
@@ -48,7 +48,7 @@ Decide for each: (i) a bank that opens empty at 8 am and closes at 4 pm; (ii) a 
 
 (i) No warm‑up (2 marks): the bank is a terminating simulation — each replication is one real day starting empty, exactly as the real bank does. (ii) Warm‑up and discard (3 marks): the warehouse is steady‑state, and starting every run with empty shelves that the real warehouse rarely has would bias early averages; discard the opening stretch, then average. Warm‑up is for artificial starts, not real ones.
 
-**Revise:** [[systems-simulation/34-output-analysis|34 — Output Analysis]].
+**Revise:** [[systems-simulation/36-output-analysis|36 — Output Analysis]].
 
 </details>
 
@@ -68,7 +68,7 @@ Which pairing of hospital-model inputs to distributions is correct?
 
 Counts are discrete and point Poisson (with exponential gaps between arrivals); consultation times are continuous, positive and skewed, pointing to gamma/Weibull/lognormal rather than a normal that can go negative. Each pairing earns its marks; swapping discrete and continuous families loses them.
 
-**Revise:** [[systems-simulation/28-input-analysis-2|28 — Input Analysis 2]].
+**Revise:** [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2]].
 
 </details>
 
@@ -80,7 +80,7 @@ Treatment times mix quick cases near $8$ minutes (probability $0.6$) with long c
 
 Formula: mixture mean $= 0.6 \\times 8 + 0.4 \\times 40 = 4.8 + 16 = \\mathbf{20.8}$ minutes (2 marks for the weighted formula, 2 for substitution, 1 for the value) — a mean almost no actual treatment takes, which is why the mixture stays split.
 
-**Revise:** [[systems-simulation/29-input-analysis-3|29 — Input Analysis 3]].
+**Revise:** [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]].
 
 </details>
 
@@ -93,7 +93,7 @@ A clinic's NHPP rate is $30$ arrivals per hour between 12:00 and 13:30. How many
 
 Formula: expected $=$ rate $\\times$ period length $= 30 \\times 1.5 = \\mathbf{45}$ arrivals, at the constant rate held within the period — the per‑period NHPP handling of lesson 29, not one daily average.
 
-**Revise:** [[systems-simulation/29-input-analysis-3|29 — Input Analysis 3]].
+**Revise:** [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]].
 
 </details>
 
@@ -108,7 +108,7 @@ Euler on $dy/dt = -y/2$ with $h = 1$ from $y(0) = 10$: what is $y(2)$? (5 marks)
 
 $y(1) = 10 + 1 \\times (-5) = 5$ (2 marks); slope at $5$ is $-2.5$, so $y(2) = 5 - 2.5 = \\mathbf{2.5}$ (3 marks for the second step and value), against exact $10e^{-1} \\approx 3.6788$.
 
-**Revise:** [[systems-simulation/45-simulating-continuous-systems|45 — Simulating Continuous Systems]].
+**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
 
 </details>
 
@@ -121,7 +121,7 @@ RK4 on $dy/dt = -y/2$ with $h = 1$ from $y(0) = 10$: what is $y(1)$, to three si
 
 Slopes: $k_1 = -5$, $k_2 = f(7.5) = -3.75$, $k_3 = f(8.125) = -4.0625$, $k_4 = f(5.9375) = -2.9688$ (3 marks for the four slopes). Increment $= (-5 + 2(-3.75) + 2(-4.0625) - 2.9688)/6 \\approx -3.9323$, so $y(1) \\approx 10 - 3.9323 = \\mathbf{6.07}$ (2 marks), against Euler's $5$ and exact $6.0653$ at $t = 1$.
 
-**Revise:** [[systems-simulation/45-simulating-continuous-systems|45 — Simulating Continuous Systems]].
+**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
 
 </details>
 
@@ -139,7 +139,7 @@ What to check:
 - marked points $(1, 3.93)$ and $(2, 6.32)$ on the curve;
 - flattening slope throughout — the exact curve, not Euler's overshooting steps.
 
-**Revise:** [[systems-simulation/45-simulating-continuous-systems|45 — Simulating Continuous Systems]].
+**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
 
 </details>
 
@@ -154,7 +154,7 @@ A drill model uses `GENERATE 20,4`. What is the smallest possible inter‑arriva
 
 Formula: lower bound $= A - B = 20 - 4 = \\mathbf{16}$ time units (arrivals uniform from $16$ to $24$).
 
-**Revise:** [[systems-simulation/23-gpss-1|23 — GPSS/H 1]].
+**Revise:** [[systems-simulation/25-gpss-1|25 — GPSS/H 1]].
 
 </details>
 
@@ -167,7 +167,7 @@ The same drill is served by `ADVANCE 15,5`, one server. What utilisation should 
 
 Formula: expected utilisation $=$ mean service $/$ mean inter‑arrival $= 15/20 = \\mathbf{0.75}$ (2 marks for the ratio, 1 for each mean identified as the $A$ operands, 1 for the value).
 
-**Revise:** [[systems-simulation/12-measuring-a-queue-1|12 — Measuring a Queue 1]].
+**Revise:** [[systems-simulation/14-measuring-a-queue-1|14 — Measuring a Queue 1]].
 
 </details>
 
@@ -180,7 +180,7 @@ The drill report of part (b) shows utilisation $0.71$ after $100$ castings. A st
 
 Probably not buggy (2 marks): expected utilisation is $0.75$ and one run of $100$ castings is a random sample, so a reported $0.71$ sits within sampling variation of the expectation — the same judgement as the drill report's $0.879$ against $0.9$ in lesson 24. Before declaring a bug (2 marks): check the block counts all reach the run count, the queue/facility names pair correctly, and the `GENERATE` operands match the question (a common trap). A utilisation near half the expectation, by contrast, would indict the model (1 mark).
 
-**Revise:** [[systems-simulation/24-gpss-2|24 — GPSS/H 2]].
+**Revise:** [[systems-simulation/26-gpss-2|26 — GPSS/H 2]].
 
 </details>
 
@@ -195,7 +195,7 @@ An analytic formula gives an average wait of $30$ minutes for a test case; the s
 
 Formula: gap $= (30 - 27)/30 \\times 100 = \\mathbf{10\\%}$ (2 marks for the relative‑gap formula, 1 for substitution, 2 for the value with its judgement: a $10\\%$ gap on one run is a prompt to check replications and half‑widths, not yet a verdict).
 
-**Revise:** [[systems-simulation/32-verification-and-validation-2|32 — Verification and Validation 2]].
+**Revise:** [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]].
 
 </details>
 
@@ -213,7 +213,7 @@ A model is built on January–March data and then asked to reproduce April–Jun
 
 Historical data validation: built on part of the data, tested on the rest — the held‑back months are what make the test honest, exactly as calibration's held‑back data does in part (c)'s lesson.
 
-**Revise:** [[systems-simulation/32-verification-and-validation-2|32 — Verification and Validation 2]].
+**Revise:** [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]].
 
 </details>
 
@@ -226,7 +226,7 @@ During calibration of a stock model, every adjustment is judged against the same
 
 Calibration tunes the model until it fits the data it is judged on (2 marks). Held‑back months the tuner never saw test whether it learned the system or merely memorised those six months (2 marks). With no held‑back data, a perfect fit proves only overfitting, and the first unusual month exposes it (1 mark).
 
-**Revise:** [[systems-simulation/32-verification-and-validation-2|32 — Verification and Validation 2]].
+**Revise:** [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]].
 
 </details>
 
@@ -241,7 +241,7 @@ One server, in arrival order: arrivals at $1$, $3$, $8$ minutes with services $4
 
 Customer 1: $1$ to $5$ (1 mark). Customer 2: starts $\\max(3, 5) = 5$, leaves $7$ (2 marks). Customer 3: starts $\\max(8, 7) = 8$, leaves $8 + 3 = \\mathbf{11}$ minutes (2 marks).
 
-**Revise:** [[systems-simulation/09-discrete-event-simulation|09 — Discrete-Event Simulation]].
+**Revise:** [[systems-simulation/11-discrete-event-simulation|11 — Discrete-Event Simulation]].
 
 </details>
 
@@ -259,7 +259,7 @@ A $15$‑simulation‑minute bank day is played back in $3$ wall‑clock seconds
 
 Speed distortion (lesson 42): $15/3 = 5\\times$ playback compresses every wait fivefold on screen. The simulation minutes are unchanged; only the viewing clock moved, and any shown animation must state its factor.
 
-**Revise:** [[systems-simulation/42-animating-simulation-models|42 — Animating Simulation Models]].
+**Revise:** [[systems-simulation/44-animating-simulation-models|44 — Animating Simulation Models]].
 
 </details>
 
@@ -272,7 +272,7 @@ Lessons 39–41 trace the same bank through SLX blocks, ProModel locations and E
 
 The departures are right (1 mark) — arrivals $0$, $3$, $4$ with service $5$ give $5$, $10$, $15$ in every paradigm — but the runs never happened (2 marks): no SLX, ProModel or Extend installation exists in this vault, and each lesson ran a labelled Python hand‑simulation of the same logic instead, printing those very departures. Agreement across the three paradigm traces (2 marks) therefore evidences the shared queue arithmetic and its Python checks, not three package executions; claiming package runs would invent evidence the subject deliberately does not manufacture.
 
-**Revise:** [[systems-simulation/39-slx|39 — SLX]], [[systems-simulation/40-promodel|40 — ProModel]] and [[systems-simulation/41-extend|41 — Extend]].
+**Revise:** [[systems-simulation/41-slx|41 — SLX]], [[systems-simulation/42-promodel|42 — ProModel]] and [[systems-simulation/43-extend|43 — Extend]].
 
 </details>
 

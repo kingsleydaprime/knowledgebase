@@ -157,9 +157,7 @@ Work each one on paper first, then check.
 ## Before moving on
 <!-- bite: e02560da-ec91-48aa-998e-fb711987f2b5 -->
 
-You can design lead and lag compensators on the root locus. **Next:** [[control-theory/42-frequency-response-1|42 — Frequency Response 1: Bode Plots]], a second way of looking at the same loops.
-
-**Optional detour:** [[control-theory/41a-robust-design-with-the-root-locus|41a — Optional: Robust Design with the Root Locus]] checks that a design still works when the plant drifts.
+You can design lead and lag compensators on the root locus. **Next:** [[control-theory/42-robust-design-with-the-root-locus|42 — Robust Design with the Root Locus]] checks that a design still works when the plant drifts.
 
 ## Related
 <!-- bite: d4db9347-2b92-492d-ac5d-75f6be869d01 -->
@@ -174,6 +172,6 @@ You can design lead and lag compensators on the root locus. **Next:** [[control-
 
 **Level:** Intermediate. **Covers:** A lead design and a lag design worked with fresh numbers, and what one added pole costs.
 
-**Where it sits:** lesson 41 of 119, part 2 of 2 on design by root locus, the design lesson after the two root locus lessons.
+**Where it sits:** lesson 41 of 121, part 2 of 2 on design by root locus, the design lesson after the two root locus lessons.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 11 (sections 1 to 4, examples 1 and 2), with the lead example after N. S. Nise and the lag example after K. Ogata. Every angle, pole and gain is checked in `scripts/diagrams/control_theory.py`.

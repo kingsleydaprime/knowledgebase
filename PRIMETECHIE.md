@@ -141,7 +141,7 @@ Depth becomes bedrock. You stop treating infrastructure as magic because you've 
 - [ ] 🔌 **Design, order, and bring up your own PCB** — schematic → layout → fab → first power-on without releasing the smoke → [[hardware/10-kicad-basics|KiCad]], IoT Bridge PCB
 - [ ] 🔐 **Exploit something end to end in your own lab** — recon → foothold → privilege escalation → written up as a report someone could act on → [[cybersecurity/02-ethical-hacking/12-practice-exercises|practice exercises]]
 - [ ] ☁️ **Run the thing you usually rent** — self-host the database, the queue, the object store, and survive the operational reality of it
-- [ ] 🧠 **Implement the algorithm you usually import** — gradient descent and backprop by hand on a small network, or a decision tree from scratch, then check it against the library version → [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|optimization]], [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|the training loop]]
+- [ ] 🧠 **Implement the algorithm you usually import** — gradient descent and backprop by hand on a small network, or a decision tree from scratch, then check it against the library version → [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|optimization]], [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|the training loop]]
 
 **Also at this rank, whatever your column:**
 - [ ] Write concurrent code and **prove** it correct — where "prove" means a stress test that actually fails on a bad version → [[languages/01-java/02-jvm-and-concurrency/index|concurrency]]

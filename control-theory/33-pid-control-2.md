@@ -170,7 +170,7 @@ You can say what each term does, explain windup and its fixes, and say when to d
 - Previous: [[control-theory/32-pid-control-1|32 — PID Control 1: Proportional and Integral]] — what P, I and D each do, the offset P leaves, and the integral windup bug and its fixes.
 
 - [[control-theory/26-steady-state-error-1|26 — Steady-State Error 1: Test Inputs and Error Constants]]: the steady-state error the I term removes.
-- [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]]: what I and D do to phase.
+- [[control-theory/45-frequency-response-3|45 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]]: what I and D do to phase.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -178,7 +178,7 @@ You can say what each term does, explain windup and its fixes, and say when to d
 
 **Level:** Intermediate. **Covers:** The derivative term: why it is filtered, derivative kick, and why it struggles with dead time.
 
-**Where it sits:** lesson 33 of 119, part 2 of 4 on PID control.
+**Where it sits:** lesson 33 of 121, part 2 of 4 on PID control.
 
 **Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`, which simulates the same controller as lesson 35's program.
 The new worked examples are pictured with `ct-w30-21-` images from `scripts/diagrams/control_wave30.py`, which asserts every term, offset, windup excess and filter gain before drawing.

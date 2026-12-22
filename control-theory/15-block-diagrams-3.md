@@ -88,7 +88,7 @@ A system with several inputs and several outputs (MIMO) is handled the same way,
 
 $$C_1 = T_{11}R_1 + T_{12}R_2, \qquad C_2 = T_{21}R_1 + T_{22}R_2$$
 
-where $T_{ij}$ is the transfer function from input $j$ to output $i$, found with every other input set to zero. Arranged in a matrix, $\mathbf{C} = T(s)\mathbf{R}$: the **transfer function matrix**. The off-diagonal terms are the **coupling** that makes MIMO hard (lesson 02), and state space (lesson 55) is the cleaner way to handle them.
+where $T_{ij}$ is the transfer function from input $j$ to output $i$, found with every other input set to zero. Arranged in a matrix, $\mathbf{C} = T(s)\mathbf{R}$: the **transfer function matrix**. The off-diagonal terms are the **coupling** that makes MIMO hard (lesson 02), and state space (lesson 56) is the cleaner way to handle them.
 
 ## Seeing coupling
 <!-- bite: 7d16b8c6-1d01-4c94-b2a7-600554e85fc2 -->
@@ -220,7 +220,7 @@ Try each one before you open the answer.
 
 - **Linear systems only.** A saturating actuator or a sticking valve makes effects non-additive; superposition then fails exactly when the loop is working hardest (pitfall 1).
 - **One denominator per loop, not per input.** All inputs share the characteristic equation, so a loop unstable from one input is unstable from every input — checking one transfer function checks the poles of all.
-- **The transfer matrix grows fast.** A $2 \times 2$ is readable; a $10 \times 10$ plant wants state space (lesson 55), where coupling lives in the $A$ matrix instead of forty-five separate transfer functions.
+- **The transfer matrix grows fast.** A $2 \times 2$ is readable; a $10 \times 10$ plant wants state space (lesson 56), where coupling lives in the $A$ matrix instead of forty-five separate transfer functions.
 
 ## Check your understanding: worked problems
 <!-- bite: 9d94b270-8758-4b28-b020-b2a9c3a784a9 -->
@@ -294,6 +294,6 @@ You can handle reference and disturbance inputs together, and describe MIMO syst
 
 **Level:** Intermediate. **Covers:** superposition for several inputs, the general disturbance loop, a worked disturbance example with its steady-state effect, and transfer function matrices for MIMO systems.
 
-**Where it sits:** lesson 15 of 119, part 3 of 3 on block diagrams.
+**Where it sits:** lesson 15 of 121, part 3 of 3 on block diagrams.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 3 (section 7, examples 10 to 12 and 19). Checked numerically in `scripts/diagrams/control_theory.py`; the new step-response and coupling-bar pictures come from `scripts/diagrams/control_sweep.py`, which asserts their numbers.

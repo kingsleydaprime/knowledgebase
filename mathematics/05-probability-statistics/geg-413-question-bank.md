@@ -21,7 +21,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
 ### Question 1
 
-- **(a)** Mention five importances of this course in your field of engineering. **(b)** Briefly discuss, with technical measures: engineering statistics, random variables, the cdf, the pdf, expectation. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01a-random-variables-by-hand|Random Variables by Hand]]
+- **(a)** Mention five importances of this course in your field of engineering. **(b)** Briefly discuss, with technical measures: engineering statistics, random variables, the cdf, the pdf, expectation. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/02-random-variables-by-hand|Random Variables by Hand]]
 
   <details><summary>Check</summary>
 
@@ -29,7 +29,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
   </details>
 
-- **(c)** For $x = 0, 1, \dots, 8$ with frequencies 3, 6, 3, 2, 4, 1, 0, 0, 1, find the mean, mode, median and standard deviation, then draw and explain the cumulative frequency curve. → [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01a-frequency-tables-by-hand|Frequency Tables by Hand]]
+- **(c)** For $x = 0, 1, \dots, 8$ with frequencies 3, 6, 3, 2, 4, 1, 0, 0, 1, find the mean, mode, median and standard deviation, then draw and explain the cumulative frequency curve. → [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/02-frequency-tables-by-hand|Frequency Tables by Hand]]
 
   <details><summary>Check</summary>
 
@@ -37,7 +37,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
   </details>
 
-- **(d)** A red and a black die are thrown. $X$ is the sum, $Y$ the difference (red minus black). Find the point probabilities of $X$ and $Y$. Are $X$ and $Y$ independent? → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and Correlation]]
+- **(d)** A red and a black die are thrown. $X$ is the sum, $Y$ the difference (red minus black). Find the point probabilities of $X$ and $Y$. Are $X$ and $Y$ independent? → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation|Covariance and Correlation]]
 
   <details><summary>Check</summary>
 
@@ -47,7 +47,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
 ### Question 2
 
-- **(a)** Vehicles come with or without automatic transmission, with or without air-conditioning, with one of two stereo systems and one of three colours. How many outcomes are in the sample space? → [[mathematics/05-probability-statistics/03-probability/01a-probability-by-hand|Probability by Hand]]
+- **(a)** Vehicles come with or without automatic transmission, with or without air-conditioning, with one of two stereo systems and one of three colours. How many outcomes are in the sample space? → [[mathematics/05-probability-statistics/03-probability/02-probability-by-hand|Probability by Hand]]
 
   <details><summary>Check</summary>
 
@@ -55,7 +55,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
   </details>
 
-- **(b)** In the switching network of Figure Q2, $S_1$ is in parallel with a branch made of $S_2$ in series with ($S_3$ parallel to $S_4$). Each switch is equally likely to work or not. Find the probability of a closed path between $a$ and $b$. → [[mathematics/05-probability-statistics/03-probability/01a-probability-by-hand|Probability by Hand]]
+- **(b)** In the switching network of Figure Q2, $S_1$ is in parallel with a branch made of $S_2$ in series with ($S_3$ parallel to $S_4$). Each switch is equally likely to work or not. Find the probability of a closed path between $a$ and $b$. → [[mathematics/05-probability-statistics/03-probability/02-probability-by-hand|Probability by Hand]]
 
   <details><summary>Check</summary>
 
@@ -65,7 +65,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
 ### Question 3
 
-- **(a)** Express the mean and variance of a continuous $X$ in terms of expectation, using calculus. **(b)** A petrol station's weekly sales $X$ (units of 10,000 litres) have $f(x) = 6(x - 2)(3 - x)$ on $2 \le x \le 3$. Find the mean and variance, and the tank capacity for which the probability of the tank being emptied in a week is 5%. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01a-random-variables-by-hand|Random Variables by Hand]]
+- **(a)** Express the mean and variance of a continuous $X$ in terms of expectation, using calculus. **(b)** A petrol station's weekly sales $X$ (units of 10,000 litres) have $f(x) = 6(x - 2)(3 - x)$ on $2 \le x \le 3$. Find the mean and variance, and the tank capacity for which the probability of the tank being emptied in a week is 5%. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/02-random-variables-by-hand|Random Variables by Hand]]
 
   <details><summary>Check</summary>
 
@@ -73,7 +73,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
   </details>
 
-- **(c)** A bulb's lifetime (thousands of hours) has $f(x) = 6[0.25 - (x - 1.5)^2]$ on $1 \le x \le 2$. Find the probability that none of the three bulbs in a set of traffic lights needs replacing in the first 1200 hours (lifetimes independent). → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01d-continuous-distributions-by-hand|Continuous Distributions by Hand]]
+- **(c)** A bulb's lifetime (thousands of hours) has $f(x) = 6[0.25 - (x - 1.5)^2]$ on $1 \le x \le 2$. Find the probability that none of the three bulbs in a set of traffic lights needs replacing in the first 1200 hours (lifetimes independent). → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/05-continuous-distributions-by-hand|Continuous Distributions by Hand]]
 
   <details><summary>Check</summary>
 
@@ -83,7 +83,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
 ### Question 4
 
-- **(a)** Mention four error types used in linear regression. **(b)** State the assumptions of the underlying data process. **(c)** Fit a linear regression to household size $x$ = 2, 3, 4, 5, 6 and trips per day $y$ = 5, 7, 8, 10, 10 ($t$ for 3 df at 5% is 2.353). **(d)** Find the coefficient of determination, the standard error of estimate and the standard deviation. **(e)** Validate the model. **(f)** Interpret it. → [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis|Regression Analysis]]
+- **(a)** Mention four error types used in linear regression. **(b)** State the assumptions of the underlying data process. **(c)** Fit a linear regression to household size $x$ = 2, 3, 4, 5, 6 and trips per day $y$ = 5, 7, 8, 10, 10 ($t$ for 3 df at 5% is 2.353). **(d)** Find the coefficient of determination, the standard error of estimate and the standard deviation. **(e)** Validate the model. **(f)** Interpret it. → [[mathematics/05-probability-statistics/05-inference-and-estimation/05-regression-analysis|Regression Analysis]]
 
   <details><summary>Check</summary>
 
@@ -91,7 +91,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
   </details>
 
-- **(g)** A shop averages 10 customers an hour. Find the probability that (i) at most 8 enter in a given hour; (ii) at most 80 enter in a 10-hour day. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/05-inference-and-estimation/01a-sampling-distributions-by-hand|Sampling Distributions by Hand]]
+- **(g)** A shop averages 10 customers an hour. Find the probability that (i) at most 8 enter in a given hour; (ii) at most 80 enter in a 10-hour day. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/05-inference-and-estimation/02-sampling-distributions-by-hand|Sampling Distributions by Hand]]
 
   <details><summary>Check</summary>
 
@@ -101,7 +101,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
 ### Question 5
 
-- **(a)** Explain covariance and the correlation coefficient. **(b)** $X$ is the red die and $Y$ the total of a red and a black die; $E(X) = 3.5$, $E(Y) = 7$, $\sigma_X = 1.71$, $\sigma_Y = 2.42$. Find the covariance and correlation. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and Correlation]]
+- **(a)** Explain covariance and the correlation coefficient. **(b)** $X$ is the red die and $Y$ the total of a red and a black die; $E(X) = 3.5$, $E(Y) = 7$, $\sigma_X = 1.71$, $\sigma_Y = 2.42$. Find the covariance and correlation. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation|Covariance and Correlation]]
 
   <details><summary>Check</summary>
 
@@ -109,7 +109,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
   </details>
 
-- **(c)** A machine is claimed to make at most one-sixth defective chips. On the first day it makes 20 chips, 6 defective. Can the company reject the claim? → [[mathematics/05-probability-statistics/05-inference-and-estimation/01c-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
+- **(c)** A machine is claimed to make at most one-sixth defective chips. On the first day it makes 20 chips, 6 defective. Can the company reject the claim? → [[mathematics/05-probability-statistics/05-inference-and-estimation/04-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
 
   <details><summary>Check</summary>
 
@@ -119,7 +119,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
 ### Question 6
 
-- **(a)** If $Y = f(X)$ with $X = (X_1, X_2, X_3)$, find the pdf of $Y$. **(b)** Find the pdf of $Y = \tan X$ when $X$ is uniform on $(-\pi/2, \pi/2)$. **(c)** $X_1, X_2, X_3$ are independent standard normals; $Y_1 = X_1 + X_2 + X_3$, $Y_2 = X_1 - X_2$, $Y_3 = X_2 - X_3$. Find the joint pdf of $Y_1, Y_2, Y_3$. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04a-functions-of-random-variables|Functions of Random Variables]]
+- **(a)** If $Y = f(X)$ with $X = (X_1, X_2, X_3)$, find the pdf of $Y$. **(b)** Find the pdf of $Y = \tan X$ when $X$ is uniform on $(-\pi/2, \pi/2)$. **(c)** $X_1, X_2, X_3$ are independent standard normals; $Y_1 = X_1 + X_2 + X_3$, $Y_2 = X_1 - X_2$, $Y_3 = X_2 - X_3$. Find the joint pdf of $Y_1, Y_2, Y_3$. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/10-functions-of-random-variables|Functions of Random Variables]]
 
   <details><summary>Check</summary>
 
@@ -133,7 +133,7 @@ Transcribed from the scanned paper (Question 1 and any three; 2¼ hours).
 
 Summarised from the compiled course notes (Question 1 and any three; 2 hours).
 
-- **Q1.** The relevance of the course, with engineering illustrations of a random function, discrete and continuous distributions, sampling and sampling distributions. March rainfall has pdf $f = 1/3$ on $(0, 1)$, $2/3$ on $(1, 2)$: find and sketch the cdf. Show $\sigma^2 = E(X^2) - [E(X)]^2$ and $E(X^2) = E[X(X - 1)] + E(X)$, and that $E[(X - c)^2]$ is smallest at $c = \mu$. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01a-random-variables-by-hand|Random Variables by Hand]]
+- **Q1.** The relevance of the course, with engineering illustrations of a random function, discrete and continuous distributions, sampling and sampling distributions. March rainfall has pdf $f = 1/3$ on $(0, 1)$, $2/3$ on $(1, 2)$: find and sketch the cdf. Show $\sigma^2 = E(X^2) - [E(X)]^2$ and $E(X^2) = E[X(X - 1)] + E(X)$, and that $E[(X - c)^2]$ is smallest at $c = \mu$. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/02-random-variables-by-hand|Random Variables by Hand]]
 
   <details><summary>Check</summary>
 
@@ -141,7 +141,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2 hours).
 
   </details>
 
-- **Q2.** (a) COVID transmission as Bernoulli trials until the first success: name the distribution, show $\sum f = 1$, find $F(x)$, the mean and the variance. (b) Uniform internal forces on a bridge: expectation and variance. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01d-continuous-distributions-by-hand|Continuous Distributions by Hand]]
+- **Q2.** (a) COVID transmission as Bernoulli trials until the first success: name the distribution, show $\sum f = 1$, find $F(x)$, the mean and the variance. (b) Uniform internal forces on a bridge: expectation and variance. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/05-continuous-distributions-by-hand|Continuous Distributions by Hand]]
 
   <details><summary>Check</summary>
 
@@ -149,7 +149,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2 hours).
 
   </details>
 
-- **Q3.** (a) Vaccine trials: binomial expectation, variance and mgf. (b) Show $\sum p(x) = 1$; with $n = 6$, $p = 0.1$, find $P(\text{at most one success})$. (c) Defective robot arms, Poisson with 6 expected: show $\sum f = 1$ and find $P(\text{more than 2})$. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01b-moment-generating-functions|Moment-Generating Functions]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]]
+- **Q3.** (a) Vaccine trials: binomial expectation, variance and mgf. (b) Show $\sum p(x) = 1$; with $n = 6$, $p = 0.1$, find $P(\text{at most one success})$. (c) Defective robot arms, Poisson with 6 expected: show $\sum f = 1$ and find $P(\text{more than 2})$. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-moment-generating-functions|Moment-Generating Functions]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-discrete-distributions-by-hand|Discrete Distributions by Hand]]
 
   <details><summary>Check</summary>
 
@@ -157,7 +157,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2 hours).
 
   </details>
 
-- **Q4.** (a) Species uniform on a circle of radius $R$: find $k$, the marginals and $P(\text{distance} \le a)$. (b) Bits in error independently with $p = 0.01$: the model and $P(\text{more than one error})$. (c) Vehicle arrivals: discuss the distribution and show its mean equals its variance. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and Correlation]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01b-moment-generating-functions|Moment-Generating Functions]]
+- **Q4.** (a) Species uniform on a circle of radius $R$: find $k$, the marginals and $P(\text{distance} \le a)$. (b) Bits in error independently with $p = 0.01$: the model and $P(\text{more than one error})$. (c) Vehicle arrivals: discuss the distribution and show its mean equals its variance. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation|Covariance and Correlation]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-moment-generating-functions|Moment-Generating Functions]]
 
   <details><summary>Check</summary>
 
@@ -165,7 +165,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2 hours).
 
   </details>
 
-- **Q5.** (a) A fair ±1 bet: mgf, odd moments 0, even moments 1. (b) Score pdf $f(x) = 4x(9 - x^2)/81$ on $(0, 3)$: the first four moments about the origin, mean, mode and median. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01b-moment-generating-functions|Moment-Generating Functions]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01a-random-variables-by-hand|Random Variables by Hand]]
+- **Q5.** (a) A fair ±1 bet: mgf, odd moments 0, even moments 1. (b) Score pdf $f(x) = 4x(9 - x^2)/81$ on $(0, 3)$: the first four moments about the origin, mean, mode and median. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-moment-generating-functions|Moment-Generating Functions]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/02-random-variables-by-hand|Random Variables by Hand]]
 
   <details><summary>Check</summary>
 
@@ -173,7 +173,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2 hours).
 
   </details>
 
-- **Q6.** (a) Define a statistical hypothesis test. (b) Memory cards fail with $p = 0.05$; 200 are tested and the new process is accepted if $X \le 5$; $H_0$: $p = 0.05$, $H_1$: $p < 0.05$. Find $P(\text{Type I error})$. → [[mathematics/05-probability-statistics/05-inference-and-estimation/01c-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
+- **Q6.** (a) Define a statistical hypothesis test. (b) Memory cards fail with $p = 0.05$; 200 are tested and the new process is accepted if $X \le 5$; $H_0$: $p = 0.05$, $H_1$: $p < 0.05$. Find $P(\text{Type I error})$. → [[mathematics/05-probability-statistics/05-inference-and-estimation/04-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
 
   <details><summary>Check</summary>
 
@@ -187,7 +187,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2 hours).
 
 Summarised from the compiled course notes (Question 1 and any three; 2½ hours).
 
-- **Q1.** (a) 15 balls, 10 blue and 5 red; draw one with each hand: the random phenomenon, the sample space, and "the ball in my left hand is red" as a subset. (b) For the binomial, evaluate $\sum x^2p(x)$. (c) Show the normal pdf integrates to 1. (d) Police spending, $\mu = ₦500$, $\sigma = ₦75$, $n = 40$, $\bar x = ₦465$: what the CLT says, the mean and SE, $P(\bar X < 465)$ and its meaning. → [[mathematics/05-probability-statistics/03-probability/01a-probability-by-hand|Probability by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01b-moment-generating-functions|Moment-Generating Functions]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01d-continuous-distributions-by-hand|Continuous Distributions by Hand]], [[mathematics/05-probability-statistics/05-inference-and-estimation/01a-sampling-distributions-by-hand|Sampling Distributions by Hand]]
+- **Q1.** (a) 15 balls, 10 blue and 5 red; draw one with each hand: the random phenomenon, the sample space, and "the ball in my left hand is red" as a subset. (b) For the binomial, evaluate $\sum x^2p(x)$. (c) Show the normal pdf integrates to 1. (d) Police spending, $\mu = ₦500$, $\sigma = ₦75$, $n = 40$, $\bar x = ₦465$: what the CLT says, the mean and SE, $P(\bar X < 465)$ and its meaning. → [[mathematics/05-probability-statistics/03-probability/02-probability-by-hand|Probability by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-moment-generating-functions|Moment-Generating Functions]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/05-continuous-distributions-by-hand|Continuous Distributions by Hand]], [[mathematics/05-probability-statistics/05-inference-and-estimation/02-sampling-distributions-by-hand|Sampling Distributions by Hand]]
 
   <details><summary>Check</summary>
 
@@ -195,7 +195,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2½ hours).
 
   </details>
 
-- **Q2.** (a) A machine makes 1% defectives: the largest box with $P(\text{two or more defective}) \le 0.5$, and the mean and SD of defectives in it. (b) 3.5 cars sold a month on average; 7 sold after a radio campaign. Significant? → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/05-inference-and-estimation/01c-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
+- **Q2.** (a) A machine makes 1% defectives: the largest box with $P(\text{two or more defective}) \le 0.5$, and the mean and SD of defectives in it. (b) 3.5 cars sold a month on average; 7 sold after a radio campaign. Significant? → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/05-inference-and-estimation/04-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
 
   <details><summary>Check</summary>
 
@@ -203,7 +203,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2½ hours).
 
   </details>
 
-- **Q3.** Duplicate bridge: bid 2, 3 or 4 spades; four make 0.4, three 0.4, only two 0.2. (i) Best bid not vulnerable. (ii) Best bid vulnerable. (iii) The variation in score for one bid. → [[operations-research/14a-payoff-tables-by-hand|Payoff Tables by Hand]]
+- **Q3.** Duplicate bridge: bid 2, 3 or 4 spades; four make 0.4, three 0.4, only two 0.2. (i) Best bid not vulnerable. (ii) Best bid vulnerable. (iii) The variation in score for one bid. → [[operations-research/15-payoff-tables-by-hand|Payoff Tables by Hand]]
 
   <details><summary>Check</summary>
 
@@ -211,7 +211,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2½ hours).
 
   </details>
 
-- **Q4.** (a) $P(A) = 0.5$, $P(B) = 0.3$, $P(A \cap B) = 0.1$: $P(A \mid B)$, $P(B \mid A)$, $P(A \mid A \cup B)$, $P(A \mid A \cap B)$, $P(A \cap B \mid A \cup B)$. (b) Five-option question; you know the answer with probability 0.75: $P(\text{knew} \mid \text{correct})$. → [[mathematics/05-probability-statistics/03-probability/01a-probability-by-hand|Probability by Hand]]
+- **Q4.** (a) $P(A) = 0.5$, $P(B) = 0.3$, $P(A \cap B) = 0.1$: $P(A \mid B)$, $P(B \mid A)$, $P(A \mid A \cup B)$, $P(A \mid A \cap B)$, $P(A \cap B \mid A \cup B)$. (b) Five-option question; you know the answer with probability 0.75: $P(\text{knew} \mid \text{correct})$. → [[mathematics/05-probability-statistics/03-probability/02-probability-by-hand|Probability by Hand]]
 
   <details><summary>Check</summary>
 
@@ -219,7 +219,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2½ hours).
 
   </details>
 
-- **Q5.** (a) $X \sim N(0, \sigma^2)$: $E(X \mid X > 0)$ and $\operatorname{Var}(X \mid X > 0)$. (b) The pdf of $Z = XY$ from $f_{XY}$. (c) $f_{R\Theta}$ for $R = \sqrt{X^2 + Y^2}$, $\Theta = \tan^{-1}(Y/X)$. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and Correlation]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04a-functions-of-random-variables|Functions of Random Variables]]
+- **Q5.** (a) $X \sim N(0, \sigma^2)$: $E(X \mid X > 0)$ and $\operatorname{Var}(X \mid X > 0)$. (b) The pdf of $Z = XY$ from $f_{XY}$. (c) $f_{R\Theta}$ for $R = \sqrt{X^2 + Y^2}$, $\Theta = \tan^{-1}(Y/X)$. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation|Covariance and Correlation]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/10-functions-of-random-variables|Functions of Random Variables]]
 
   <details><summary>Check</summary>
 
@@ -227,7 +227,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2½ hours).
 
   </details>
 
-- **Q6.** (a) 10% of tools defective; sample of 10: $P(\text{exactly 2})$ by binomial and Poisson. (b) Injuries Poisson with mean 2.5 a month: $P(\text{none})$, $P(\text{at least one})$. (c) The covariance of the Dow Jones and Weak-Economy funds (recession 0.2: −300, +200; stable 0.5: +100, +50; expanding 0.3: +250, −100). → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and Correlation]]
+- **Q6.** (a) 10% of tools defective; sample of 10: $P(\text{exactly 2})$ by binomial and Poisson. (b) Injuries Poisson with mean 2.5 a month: $P(\text{none})$, $P(\text{at least one})$. (c) The covariance of the Dow Jones and Weak-Economy funds (recession 0.2: −300, +200; stable 0.5: +100, +50; expanding 0.3: +250, −100). → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation|Covariance and Correlation]]
 
   <details><summary>Check</summary>
 
@@ -241,7 +241,7 @@ Summarised from the compiled course notes (Question 1 and any three; 2½ hours).
 
 Summarised from the compiled course notes (any five; 2½ hours).
 
-- **Q1.** (a) 60% of defective parts can be reworked; batch of 6: $P(\text{at least three})$, $P(\text{none})$, $P(\text{all})$. (b) Warning-light life $f(x) = \tfrac34[1 - (x - 1)^2]$ on $[0, 2]$ (thousand hours): $P(\text{lasts beyond 1.2})$, $P(\text{none of five fails before 1.2})$, $P(\text{at least two fail before 1.2})$. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01d-continuous-distributions-by-hand|Continuous Distributions by Hand]]
+- **Q1.** (a) 60% of defective parts can be reworked; batch of 6: $P(\text{at least three})$, $P(\text{none})$, $P(\text{all})$. (b) Warning-light life $f(x) = \tfrac34[1 - (x - 1)^2]$ on $[0, 2]$ (thousand hours): $P(\text{lasts beyond 1.2})$, $P(\text{none of five fails before 1.2})$, $P(\text{at least two fail before 1.2})$. → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/05-continuous-distributions-by-hand|Continuous Distributions by Hand]]
 
   <details><summary>Check</summary>
 
@@ -249,7 +249,7 @@ Summarised from the compiled course notes (any five; 2½ hours).
 
   </details>
 
-- **Q2.** (a) Tensile strength: Process 1: 2, 5, 10, 11; Process 2: 7, 11, 14, 16; Process 3: 3, 8, 9, 12. Test equal means by ANOVA. (b) Cookies average 6.0 chips: $P(\text{fewer than 5})$, $P(\text{exactly 7})$, $P(\text{5 or more})$, $P(\text{4 or 5})$. → [[mathematics/05-probability-statistics/05-inference-and-estimation/03-analysis-of-variance|Analysis of Variance]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]]
+- **Q2.** (a) Tensile strength: Process 1: 2, 5, 10, 11; Process 2: 7, 11, 14, 16; Process 3: 3, 8, 9, 12. Test equal means by ANOVA. (b) Cookies average 6.0 chips: $P(\text{fewer than 5})$, $P(\text{exactly 7})$, $P(\text{5 or more})$, $P(\text{4 or 5})$. → [[mathematics/05-probability-statistics/05-inference-and-estimation/06-analysis-of-variance|Analysis of Variance]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-discrete-distributions-by-hand|Discrete Distributions by Hand]]
 
   <details><summary>Check</summary>
 
@@ -257,7 +257,7 @@ Summarised from the compiled course notes (any five; 2½ hours).
 
   </details>
 
-- **Q3.** (a) Base bids 70% of the time; Olive wins with probability 0.5 if Base does not bid and 0.25 if it does: $P(\text{Base did not bid} \mid \text{Olive won})$ and $P(\text{Olive wins})$. (b) Plant A: 120 workers, mean 4.17; Plant B: 180 workers, mean 3.61: the overall mean. → [[mathematics/05-probability-statistics/03-probability/01a-probability-by-hand|Probability by Hand]], [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01a-frequency-tables-by-hand|Frequency Tables by Hand]]
+- **Q3.** (a) Base bids 70% of the time; Olive wins with probability 0.5 if Base does not bid and 0.25 if it does: $P(\text{Base did not bid} \mid \text{Olive won})$ and $P(\text{Olive wins})$. (b) Plant A: 120 workers, mean 4.17; Plant B: 180 workers, mean 3.61: the overall mean. → [[mathematics/05-probability-statistics/03-probability/02-probability-by-hand|Probability by Hand]], [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/02-frequency-tables-by-hand|Frequency Tables by Hand]]
 
   <details><summary>Check</summary>
 
@@ -265,7 +265,7 @@ Summarised from the compiled course notes (any five; 2½ hours).
 
   </details>
 
-- **Q4.** (a) Under-or-over-seven: show the expected result of a ₦1 bet on under 7, over 7, and on 7 (paying ₦4) is the same. (b) $X$ uniform on $[2, 10]$: pdf, $P(4 \le X \le 7)$, mean, variance. → [[operations-research/14a-payoff-tables-by-hand|Payoff Tables by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01d-continuous-distributions-by-hand|Continuous Distributions by Hand]]
+- **Q4.** (a) Under-or-over-seven: show the expected result of a ₦1 bet on under 7, over 7, and on 7 (paying ₦4) is the same. (b) $X$ uniform on $[2, 10]$: pdf, $P(4 \le X \le 7)$, mean, variance. → [[operations-research/15-payoff-tables-by-hand|Payoff Tables by Hand]], [[mathematics/05-probability-statistics/04-random-variables-and-distributions/05-continuous-distributions-by-hand|Continuous Distributions by Hand]]
 
   <details><summary>Check</summary>
 
@@ -273,7 +273,7 @@ Summarised from the compiled course notes (any five; 2½ hours).
 
   </details>
 
-- **Q5.** (a) Streetlight bulb life $f(x) = 6[0.25 - (x - 2)^2]$ on $[1.5, 2.5]$; four bulbs: $P(\text{a bulb lasts at least 1800 h})$, $P(\text{all four do})$, $P(\text{at least one fails before 1800 h})$. (b) The frequency table of the undated paper's Q1(c). → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01d-continuous-distributions-by-hand|Continuous Distributions by Hand]], [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01a-frequency-tables-by-hand|Frequency Tables by Hand]]
+- **Q5.** (a) Streetlight bulb life $f(x) = 6[0.25 - (x - 2)^2]$ on $[1.5, 2.5]$; four bulbs: $P(\text{a bulb lasts at least 1800 h})$, $P(\text{all four do})$, $P(\text{at least one fails before 1800 h})$. (b) The frequency table of the undated paper's Q1(c). → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/05-continuous-distributions-by-hand|Continuous Distributions by Hand]], [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/02-frequency-tables-by-hand|Frequency Tables by Hand]]
 
   <details><summary>Check</summary>
 
@@ -281,7 +281,7 @@ Summarised from the compiled course notes (any five; 2½ hours).
 
   </details>
 
-- **Q6.** The binary communication system: noise $N(0, 1)$, signals 0 or 1, observation $x = 0.6$. Make the ML decision and find the Type I and II error probabilities. → [[mathematics/05-probability-statistics/05-inference-and-estimation/01c-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
+- **Q6.** The binary communication system: noise $N(0, 1)$, signals 0 or 1, observation $x = 0.6$. Make the ML decision and find the Type I and II error probabilities. → [[mathematics/05-probability-statistics/05-inference-and-estimation/04-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
 
   <details><summary>Check</summary>
 
@@ -289,7 +289,7 @@ Summarised from the compiled course notes (any five; 2½ hours).
 
   </details>
 
-- **Q7.** (a) The MLEs of $\mu$ and $\sigma^2$ for a normal sample. (b) Exponential data with an exponential prior (parameter $\alpha$) on $\lambda$: the Bayes estimator. → [[mathematics/05-probability-statistics/05-inference-and-estimation/01b-estimation-mle-and-bayes|Estimation]]
+- **Q7.** (a) The MLEs of $\mu$ and $\sigma^2$ for a normal sample. (b) Exponential data with an exponential prior (parameter $\alpha$) on $\lambda$: the Bayes estimator. → [[mathematics/05-probability-statistics/05-inference-and-estimation/03-estimation-mle-and-bayes|Estimation]]
 
   <details><summary>Check</summary>
 

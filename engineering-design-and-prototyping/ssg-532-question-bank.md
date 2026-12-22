@@ -37,7 +37,7 @@ Every question from the SSG 532 (Engineering Design and Prototyping) exam paper,
 
 ## Question 4
 
-**(a)** Describe the standard phases of the engineering design process. Illustrate each phase with appropriate engineering examples, highlighting inputs, outputs and decision-making criteria. *(6 marks)* → [[engineering-design-and-prototyping/02-the-design-process|02 — The Design Process]], with the worked example in [[engineering-design-and-prototyping/37-study-desk-1|37 — Study Desk 1]] and [[engineering-design-and-prototyping/38-study-desk-2|38 — Study Desk 2]]
+**(a)** Describe the standard phases of the engineering design process. Illustrate each phase with appropriate engineering examples, highlighting inputs, outputs and decision-making criteria. *(6 marks)* → [[engineering-design-and-prototyping/02-the-design-process|02 — The Design Process]], with the worked example in [[engineering-design-and-prototyping/38-study-desk-1|38 — Study Desk 1]] and [[engineering-design-and-prototyping/39-study-desk-2|39 — Study Desk 2]]
 
 **(b)** Interpret the different types of requirements used in engineering design and prototyping. Provide appropriate examples to demonstrate how each type influences design decisions. *(9 marks)* → [[engineering-design-and-prototyping/06-requirements-and-requirement-writing|06 — Requirements and Requirement Writing]]
 

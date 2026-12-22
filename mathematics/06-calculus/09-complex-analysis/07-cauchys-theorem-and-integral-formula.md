@@ -178,7 +178,7 @@ All three poles are inside $|z| = 3$. By the partial fractions above, the integr
 ## Before moving on
 <!-- bite: ac98181d-cb51-457f-9125-e30b221236a6 -->
 
-You can decide when closed integrals vanish and evaluate them with partial fractions. **Next:** [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|Cauchy's Integral Formula]], what a closed integral gives when the pole is multiplied by an analytic function.
+You can decide when closed integrals vanish and evaluate them with partial fractions. **Next:** [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula|Cauchy's Integral Formula]], what a closed integral gives when the pole is multiplied by an analytic function.
 
 ## Related
 <!-- bite: 9ef60c6b-2343-47fa-b729-1d7ad885a20b -->
@@ -189,4 +189,4 @@ You can decide when closed integrals vanish and evaluate them with partial fract
 ## About this lesson
 <!-- bite: acdaff98-7b45-4d10-a47b-a6ff35e44a81 -->
 
-**Level:** Intermediate. **Covers:** the Cauchy–Goursat theorem with Cauchy's proof, deforming contours, the extended theorem, closed integrals by partial fractions with contours in either direction, and antiderivatives and path independence. **Sources:** the SSG 433 class notes (sections 11 and 12) and the 2025/26 paper. Every integral is integrated numerically round its contour, and the picture drawn, by `scripts/diagrams/complex_ssg433.py`. Cauchy's integral formula follows in lesson 07a.
+**Level:** Intermediate. **Covers:** the Cauchy–Goursat theorem with Cauchy's proof, deforming contours, the extended theorem, closed integrals by partial fractions with contours in either direction, and antiderivatives and path independence. **Sources:** the SSG 433 class notes (sections 11 and 12) and the 2025/26 paper. Every integral is integrated numerically round its contour, and the picture drawn, by `scripts/diagrams/complex_ssg433.py`. Cauchy's integral formula follows in lesson 08.

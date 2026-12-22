@@ -280,7 +280,7 @@ A numbered caption that the word processor works out itself and renumbers when f
 
 A field: caption numbers, page numbers and cross-references are values the document works out and updates itself, so inserting a figure early renumbers everything correctly. Hand-typed numbers silently point at the wrong figures.
 
-**Revise:** [[research/17-authoring-tools|17 — Authoring Tools]].
+**Revise:** [[research/18-authoring-tools|18 — Authoring Tools]].
 
 </details>
 
@@ -294,7 +294,7 @@ A journal published 45 papers in the window and they have received 315 citations
 
 315 ÷ 45 = **7.0** average recent citations per paper (3 marks for citations over papers, 2 for the division). A rough signal of attention for the journal — not a measure of any one paper in it, and not a reason on its own to submit or to pay.
 
-**Revise:** [[research/18-venues-and-publication|18 — Venues and the Publication Process]].
+**Revise:** [[research/19-venues-and-publication|19 — Venues and the Publication Process]].
 
 </details>
 
@@ -308,7 +308,7 @@ Draft the moves for answering "add a baseline" and "the caption lacks units" in 
 
 Baseline (3 marks): thank and restate ("a number without a baseline cannot show anything is good"), state the change with the new result quoted ("against 61% for the best simple guess, new Table 1"), and point to page and line. Units (1 mark): fix, quote the new caption line, point to it. Order (1 mark): major concern first, minor second, neither skipped — thanks alone, with no change and no pointer, answers nothing.
 
-**Revise:** [[research/19-peer-review-and-rebuttals|19 — Peer Review and Rebuttals]].
+**Revise:** [[research/20-peer-review-and-rebuttals|20 — Peer Review and Rebuttals]].
 
 </details>
 
@@ -322,7 +322,7 @@ Write a 30-second elevator pitch for a study whose apps barely beat guessing, ai
 
 For example (marks for the moves): the hook traders care about ("You plan this week's buying around tomorrow's rain call — how much is that call worth?") (1 mark); what was done in one breath ("I checked three free apps against a rain gauge in Yaba for 28 days, against simply guessing tomorrow copies today") (2 marks); the takeaway with its honest limit ("One app beat the guess, but not by enough that luck is ruled out yet — carry the umbrella on its say-so only sometimes, so far") (2 marks). Plain words, one sentence each — explaining to anyone is a skill with its own check: a listener can repeat the takeaway back.
 
-**Revise:** [[research/20-presenting-and-defending|20 — Presenting and Defending]].
+**Revise:** [[research/21-presenting-and-defending|21 — Presenting and Defending]].
 
 </details>
 
@@ -342,7 +342,7 @@ A student writes weekly entries during industrial training, then builds chapters
 
 A SIWES report: the logbook is its raw material, chapters grow by theme, and it is marked by her department in its format. A lab report is one practical for a lecturer who knows the answer; a technical report recommends a decision to someone who must act; a conference paper argues a contribution to strangers.
 
-**Revise:** [[research/21-what-reports-are|21 — What Reports Are]].
+**Revise:** [[research/22-what-reports-are|22 — What Reports Are]].
 
 </details>
 
@@ -356,7 +356,7 @@ The measured depth is 22.6 mm. As a percentage of theory (theory = 100%), what i
 
 22.6 ÷ 22.1 × 100 ≈ **102.3%** (3 marks for measured over theory, 2 for the percentage). The gauge reads about 2.3% high at this volume — the comparison the whole report is built around.
 
-**Revise:** [[research/22-lab-reports|22 — Lab Reports]].
+**Revise:** [[research/23-lab-reports|23 — Lab Reports]].
 
 </details>
 
@@ -370,7 +370,7 @@ Members on tight budgets re-weight cost to 0.35 (fuel 0.30, time 0.20, smoke 0.1
 
 Clay: 0.30×4 + 0.20×3 + 0.35×4 + 0.15×3 = 1.20+0.60+1.40+0.45 = **3.65**. Metal: 0.30×5 + 0.20×4 + 0.35×2 + 0.15×4 = 1.50+0.80+0.70+0.60 = **3.60** (2 marks each total). The winner flips, by 0.05 (1 mark). The report must say the choice depends on what members value most — fuel saving against cost — and put that decision to the cooperative, with both totals shown (2 marks), instead of hiding it inside one set of weights.
 
-**Revise:** [[research/23-technical-reports|23 — Technical Reports]].
+**Revise:** [[research/24-technical-reports|24 — Technical Reports]].
 
 </details>
 
@@ -383,7 +383,7 @@ She must give a 15-minute SIWES seminar (talk, then questions) and later defend 
 
 SIWES seminar (2 marks): a short talk on her training — logbook themes, the organisation, problems found, recommendations — fitted into 15 minutes by the presenting budget, with an answer ready for every likely question without notes. Defence (2 marks): an oral examination by a panel on the project report itself — one-sentence takeaway, a short talk, and written answers to the questions she dreads (the threats to validity, the missing baseline, the scope). (1 mark) both share the discipline: state limits plainly first, then defend what was actually done.
 
-**Revise:** [[research/24-siwes-and-internship-reports|24 — SIWES and Internship Reports]] and [[research/25-project-and-final-year-reports|25 — Project and Final-Year Reports]].
+**Revise:** [[research/25-siwes-and-internship-reports|25 — SIWES and Internship Reports]] and [[research/26-project-and-final-year-reports|26 — Project and Final-Year Reports]].
 
 </details>
 

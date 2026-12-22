@@ -83,7 +83,7 @@ Pull rests on producing to actual demand, small batches, continuous flow, takt t
 <!-- bite: e07ea036-cca7-40f6-946a-a738137b456c -->
 
 1. **Lean** removes waste and improves **flow and speed**.
-2. **Six Sigma** removes **variation and defects**, using statistics and the DMAIC cycle (Define, Measure, Analyse, Improve, Control). It is taught in [[statistical-quality-control/09-six-sigma|Six Sigma]].
+2. **Six Sigma** removes **variation and defects**, using statistics and the DMAIC cycle (Define, Measure, Analyse, Improve, Control). It is taught in [[statistical-quality-control/11-six-sigma|Six Sigma]].
 3. **Lean Six Sigma (LSS)** combines them: lean makes the process fast and simple, Six Sigma makes it consistent. A slow process with no defects, or a fast one full of defects, is still poor.
 
 For a Nigerian car maker (Innoson, for example), LSS offers lower cost and fewer defects against imported cars, stronger local suppliers and export potential. The barriers are unreliable power and infrastructure, imported components and a thin supplier base, skills gaps, the culture change it needs from managers, funding, and weak data collection.
@@ -235,7 +235,7 @@ You can name the lean principles and wastes, compare push and pull, and calculat
 ## Related
 <!-- bite: cfd57dce-7d8d-4347-8dfe-e9ba566a56d6 -->
 
-- [[statistical-quality-control/09-six-sigma|Six Sigma]]: the statistics side of Lean Six Sigma.
+- [[statistical-quality-control/11-six-sigma|Six Sigma]]: the statistics side of Lean Six Sigma.
 - [[emerging-concepts-and-technologies/ssg-437-question-bank|SSG 437 question bank]]: past exam questions on lean, push and pull, kanban and Lean Six Sigma.
 - [[emerging-concepts-and-technologies/index|Emerging Concepts and Technologies]]
 

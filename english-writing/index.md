@@ -27,7 +27,7 @@ By the end you will be able to:
 Every lesson does three things:
 
 1. **Teaches one habit**, in plain words, with worked examples.
-2. **Fixes it in a running example**: Ada's draft article for the faculty magazine, "Why Our Hostel Needs a Water Tank". It starts with 24 real mistakes; each lesson fixes one kind, and by lesson 19 it's ready to print.
+2. **Fixes it in a running example**: Ada's draft article for the faculty magazine, "Why Our Hostel Needs a Water Tank". It starts with 24 real mistakes; each lesson fixes one kind, and by lesson 20 it's ready to print.
 3. **Fixes it in your own piece**: you choose one piece of your writing in lesson 01, and improve it lesson by lesson. You also keep an **error log** of your own repeated mistakes, so you learn your patterns, not just the rules.
 
 **By the end you'll have** a finished, polished piece of your own, with a before-and-after you can show, and an error log that tells you what to check in everything you write from now on.
@@ -66,30 +66,30 @@ Start at lesson 01 and read in order: each lesson uses only what came before. Pa
 16. [[english-writing/16-reading-for-meaning|16 — Reading for Meaning]]: the main idea, fact and opinion, what's implied, and the writer's tone.
 17. [[english-writing/17-summaries|17 — Summaries]]: shortening a passage to its main points, in your own words.
 18. [[english-writing/18-emails-and-formal-letters|18 — Emails and Formal Letters]]: writing to a lecturer, an office or an employer, and getting a reply.
-    - [[english-writing/18a-memos-netiquette-agendas-and-minutes|18a — Memos, Netiquette, Agendas and Minutes]]: writing inside a workplace: request emails, memos, netiquette, agendas and minutes (GEG 411).
-19. [[english-writing/19-editing-a-whole-piece|19 — Editing a Whole Piece]]: seven passes from big to small, and Ada's article finished.
-20. [[english-writing/20-your-finished-piece|20 — Your Finished Piece]]: polishing your own piece, reading your error log, and sharing it.
+19. [[english-writing/19-memos-netiquette-agendas-and-minutes|19 — Memos, Netiquette, Agendas and Minutes]]: writing inside a workplace: request emails, memos, netiquette, agendas and minutes (GEG 411).
+20. [[english-writing/20-editing-a-whole-piece|20 — Editing a Whole Piece]]: seven passes from big to small, and Ada's article finished.
+21. [[english-writing/21-your-finished-piece|21 — Your Finished Piece]]: polishing your own piece, reading your error log, and sharing it.
 
 ### Language, thinking and speaking
 
-21. [[english-writing/21-sounds-of-english|21 — Sounds of English]]: vowels and consonants, phonetics and phonology. *Coming soon.*
-22. [[english-writing/22-word-formation|22 — Word Formation]]: how English builds words from roots, prefixes and suffixes. *Coming soon.*
-23. [[english-writing/23-modality|23 — Modality]]: can, may, must and the other modal verbs, and what they signal. *Coming soon.*
-24. [[english-writing/24-figures-of-speech|24 — Figures of Speech]]: metaphor, simile, irony and the other figures, and when to use them. *Coming soon.*
-25. [[english-writing/25-pre-writing|25 — Pre-Writing and the Writing Process]]: purpose, reader and key message, brainstorming, outlining, and the five steps from planning to proofreading.
-26. [[english-writing/26-essays-and-note-making|26 — Essays and Note-Making]]: structuring an essay, and making notes from what you read and hear. *Coming soon.*
-27. [[english-writing/27-types-and-goals-of-communication|27 — Types and Goals of Communication]]: the six components of the communication process, the kinds and purposes of communication, and choosing a channel.
-28. [[english-writing/28-interpersonal-communication|28 — Interpersonal Communication]]: talking well one-to-one and in small groups. *Coming soon.*
-29. [[english-writing/29-public-speaking|29 — Public Speaking]]: preparing for the audience, structure, slides, delivery and body language, and handling questions.
-    - [[english-writing/29a-crisis-and-public-communication|29a — Crisis and Public Communication]]: principles, stakeholders, misinformation, press releases, recalls and rewriting a weak public post (GEG 411).
-30. [[english-writing/30-ict-in-language-learning|30 — ICT in Language Learning]]: digital tools for learning and improving a language. *Coming soon.*
+22. [[english-writing/22-sounds-of-english|22 — Sounds of English]]: vowels and consonants, phonetics and phonology. *Coming soon.*
+23. [[english-writing/23-word-formation|23 — Word Formation]]: how English builds words from roots, prefixes and suffixes. *Coming soon.*
+24. [[english-writing/24-modality|24 — Modality]]: can, may, must and the other modal verbs, and what they signal. *Coming soon.*
+25. [[english-writing/25-figures-of-speech|25 — Figures of Speech]]: metaphor, simile, irony and the other figures, and when to use them. *Coming soon.*
+26. [[english-writing/26-pre-writing|26 — Pre-Writing and the Writing Process]]: purpose, reader and key message, brainstorming, outlining, and the five steps from planning to proofreading.
+27. [[english-writing/27-essays-and-note-making|27 — Essays and Note-Making]]: structuring an essay, and making notes from what you read and hear. *Coming soon.*
+28. [[english-writing/28-types-and-goals-of-communication|28 — Types and Goals of Communication]]: the six components of the communication process, the kinds and purposes of communication, and choosing a channel.
+29. [[english-writing/29-interpersonal-communication|29 — Interpersonal Communication]]: talking well one-to-one and in small groups. *Coming soon.*
+30. [[english-writing/30-public-speaking|30 — Public Speaking]]: preparing for the audience, structure, slides, delivery and body language, and handling questions.
+31. [[english-writing/31-crisis-and-public-communication|31 — Crisis and Public Communication]]: principles, stakeholders, misinformation, press releases, recalls and rewriting a weak public post (GEG 411).
+32. [[english-writing/32-ict-in-language-learning|32 — ICT in Language Learning]]: digital tools for learning and improving a language. *Coming soon.*
 
 
 ## Related
 
 - [[research/12-scientific-writing-craft|Scientific Writing Craft]]: the same habits applied to research papers.
-- [[research/21-what-reports-are|What Reports Are]]: lab, technical, SIWES and project reports, which all need clear English.
-- [[research/20-presenting-and-defending|Presenting and Defending]]: speaking about your work as clearly as you write it.
+- [[research/22-what-reports-are|What Reports Are]]: lab, technical, SIWES and project reports, which all need clear English.
+- [[research/21-presenting-and-defending|Presenting and Defending]]: speaking about your work as clearly as you write it.
 
 ## About this course
 

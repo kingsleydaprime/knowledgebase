@@ -201,6 +201,6 @@ You can expand SCAMPER, give its benefits and tips, and run it step by step on a
 
 **Level:** Beginner. **Covers:** what each SCAMPER letter means, its benefits and tips, the systematic steps for applying it, a full backpack example, and SCAMPER in real products.
 
-**Where it sits:** lesson 09 of 36, in part 3 (generating ideas).
+**Where it sits:** lesson 09 of 42, in part 3 (generating ideas).
 
 **Source:** the author's own SSG 532 notes (lecture 2). The systematic steps and the backpack example were written for the exam and are not in the lecture notes. The real-product examples were added.

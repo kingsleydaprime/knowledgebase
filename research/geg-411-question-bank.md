@@ -19,7 +19,7 @@ Past questions for GEG 411 Technical Communications, with model answers. Each qu
 
 ### Section A (1 hr 30 min; Question 1 and any other two)
 
-- **Question 1.** As class representative of the Systems Engineering 2027 cohort, outline the main headings and sub-headings of each chapter of a final-year project report, and write short notes on each. (20 marks) → [[research/25-project-and-final-year-reports|Project and Final-Year Reports]]
+- **Question 1.** As class representative of the Systems Engineering 2027 cohort, outline the main headings and sub-headings of each chapter of a final-year project report, and write short notes on each. (20 marks) → [[research/26-project-and-final-year-reports|Project and Final-Year Reports]]
 
   <details><summary>Check</summary>
 
@@ -27,7 +27,7 @@ Past questions for GEG 411 Technical Communications, with model answers. Each qu
 
   </details>
 
-- **Question 2.** (a) Explain audience analysis in technical communication. (b) Classify the types of audience by their characteristics and the writing strategy for each. (12 marks) → [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]]
+- **Question 2.** (a) Explain audience analysis in technical communication. (b) Classify the types of audience by their characteristics and the writing strategy for each. (12 marks) → [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]]
 
   <details><summary>Check</summary>
 
@@ -35,7 +35,7 @@ Past questions for GEG 411 Technical Communications, with model answers. Each qu
 
   </details>
 
-- **Question 3.** (a) Outline the importance of referencing in documents. (10 marks) (b) Identify the referencing style commonly used in: psychology, business studies, literature, arts, theology, electrical engineering, medicine, telecommunications, pharmacology, humanities. (10 marks) → [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
+- **Question 3.** (a) Outline the importance of referencing in documents. (10 marks) (b) Identify the referencing style commonly used in: psychology, business studies, literature, arts, theology, electrical engineering, medicine, telecommunications, pharmacology, humanities. (10 marks) → [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
 
   <details><summary>Check</summary>
 
@@ -43,7 +43,7 @@ Past questions for GEG 411 Technical Communications, with model answers. Each qu
 
   </details>
 
-- **Question 4.** (a) What is referencing in documents? (b) Outline the two components of referencing. (c) List five referencing styles. → [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
+- **Question 4.** (a) What is referencing in documents? (b) Outline the two components of referencing. (c) List five referencing styles. → [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
 
   <details><summary>Check</summary>
 
@@ -51,7 +51,7 @@ Past questions for GEG 411 Technical Communications, with model answers. Each qu
 
   </details>
 
-- **Question 5.** (a) Outline and write short notes on the components of technical communication (partly illegible on the scan). (b) List four referencing software. (c) Outline four skills required for technical communication. → [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]], [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
+- **Question 5.** (a) Outline and write short notes on the components of technical communication (partly illegible on the scan). (b) List four referencing software. (c) Outline four skills required for technical communication. → [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]], [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
 
   <details><summary>Check</summary>
 
@@ -65,36 +65,36 @@ The options marked on the scanned paper, with the lesson for each. Question 15 i
 
 | No. | Question | Answer | Lesson |
 | :--- | :--- | :--- | :--- |
-| 1 | Technical communication is primarily concerned with | conveying technical information clearly | [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
-| 2 | The most important audience factor in technical writing | technical background | [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
-| 3 | A technical report should primarily be | clear and concise | [[research/23-technical-reports|Technical Reports]] |
-| 4 | An example of technical communication | a user manual | [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
-| 5 | The main goal of audience analysis | to match content to audience needs | [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
-| 6 | The section that summarises the entire document | the abstract | [[research/25-project-and-final-year-reports|Project and Final-Year Reports]] |
-| 7 | The most appropriate tone for technical documents | formal and objective | [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
-| 8 | Graphics in technical communication are mainly used to | clarify complex information | [[research/23-technical-reports|Technical Reports]] |
+| 1 | Technical communication is primarily concerned with | conveying technical information clearly | [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
+| 2 | The most important audience factor in technical writing | technical background | [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
+| 3 | A technical report should primarily be | clear and concise | [[research/24-technical-reports|Technical Reports]] |
+| 4 | An example of technical communication | a user manual | [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
+| 5 | The main goal of audience analysis | to match content to audience needs | [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
+| 6 | The section that summarises the entire document | the abstract | [[research/26-project-and-final-year-reports|Project and Final-Year Reports]] |
+| 7 | The most appropriate tone for technical documents | formal and objective | [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
+| 8 | Graphics in technical communication are mainly used to | clarify complex information | [[research/24-technical-reports|Technical Reports]] |
 | 9 | Google Scholar alerts allow users to | track new publications | [[research/03-finding-a-problem-and-literature-review|Finding a Problem and Literature Review]] |
-| 10 | Referencing helps to | avoid plagiarism | [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
+| 10 | Referencing helps to | avoid plagiarism | [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
 | 11 | Which improves clarity | the active voice | [[english-writing/13-choosing-words|Choosing Words]] |
-| 12 | A feasibility report is used to | determine the practicality of a proposal | [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
-| 13 | A document that explains how to perform a task | a manual | [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
-| 14 | NOT a characteristic of good technical writing | ambiguity | [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
-| 16 | Plagiarism means | copying without acknowledgement | [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
-| 17 | The section that states the problem being addressed | the introduction | [[research/25-project-and-final-year-reports|Project and Final-Year Reports]] |
-| 18 | The purpose of headings | to organise content | [[research/23-technical-reports|Technical Reports]] |
-| 19 | A document that proposes a plan of action | a proposal | [[research/26-technical-proposals|Technical Proposals]] |
-| 20 | The purpose of an executive summary | a brief overview for decision-makers | [[research/26-technical-proposals|Technical Proposals]] |
-| 21 | A document that records experimental procedures and results | a technical report | [[research/23-technical-reports|Technical Reports]] |
-| 22 | The element that shows a document's structure | the table of contents | [[research/23-technical-reports|Technical Reports]] |
-| 23 | A white paper is | an authoritative technical document | [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
-| 24 | Visuals are used in reports for | data clarification | [[research/23-technical-reports|Technical Reports]] |
-| 25 | The referencing style common in engineering | IEEE | [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
-| 26 | APA primarily uses | the author-date system | [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
-| 27 | IEEE in-text citations use | numbers in square brackets | [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
-| 28 | The part listing all cited works | the bibliography (references) | [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
-| 29 | Plagiarism occurs when a writer | copies work without proper citation | [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
-| 30 | A style common in the humanities | MLA | [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
-| 31 | An abstract helps readers to | decide whether an article is relevant | [[research/25-project-and-final-year-reports|Project and Final-Year Reports]] |
+| 12 | A feasibility report is used to | determine the practicality of a proposal | [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
+| 13 | A document that explains how to perform a task | a manual | [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
+| 14 | NOT a characteristic of good technical writing | ambiguity | [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
+| 16 | Plagiarism means | copying without acknowledgement | [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
+| 17 | The section that states the problem being addressed | the introduction | [[research/26-project-and-final-year-reports|Project and Final-Year Reports]] |
+| 18 | The purpose of headings | to organise content | [[research/24-technical-reports|Technical Reports]] |
+| 19 | A document that proposes a plan of action | a proposal | [[research/27-technical-proposals|Technical Proposals]] |
+| 20 | The purpose of an executive summary | a brief overview for decision-makers | [[research/27-technical-proposals|Technical Proposals]] |
+| 21 | A document that records experimental procedures and results | a technical report | [[research/24-technical-reports|Technical Reports]] |
+| 22 | The element that shows a document's structure | the table of contents | [[research/24-technical-reports|Technical Reports]] |
+| 23 | A white paper is | an authoritative technical document | [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]] |
+| 24 | Visuals are used in reports for | data clarification | [[research/24-technical-reports|Technical Reports]] |
+| 25 | The referencing style common in engineering | IEEE | [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
+| 26 | APA primarily uses | the author-date system | [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
+| 27 | IEEE in-text citations use | numbers in square brackets | [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
+| 28 | The part listing all cited works | the bibliography (references) | [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
+| 29 | Plagiarism occurs when a writer | copies work without proper citation | [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
+| 30 | A style common in the humanities | MLA | [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]] |
+| 31 | An abstract helps readers to | decide whether an article is relevant | [[research/26-project-and-final-year-reports|Project and Final-Year Reports]] |
 
 ---
 
@@ -104,7 +104,7 @@ The options marked on the scanned paper, with the lesson for each. Question 15 i
 
 ### Question 1
 
-- **(a)** Write a formal email to a project manager requesting an extension for a technical design document. (10 marks) → [[english-writing/18a-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]]
+- **(a)** Write a formal email to a project manager requesting an extension for a technical design document. (10 marks) → [[english-writing/19-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]]
 
   <details><summary>Check</summary>
 
@@ -128,7 +128,7 @@ The options marked on the scanned paper, with the lesson for each. Question 15 i
 
   </details>
 
-- **(d)** Your manager asks you to omit critical safety concerns from a report to speed up approval. Discuss the ethical implications and how you would handle it. (10 marks) → [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]], [[research/10-research-ethics-and-integrity|Research Ethics and Integrity]]
+- **(d)** Your manager asks you to omit critical safety concerns from a report to speed up approval. Discuss the ethical implications and how you would handle it. (10 marks) → [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]], [[research/10-research-ethics-and-integrity|Research Ethics and Integrity]]
 
   <details><summary>Check</summary>
 
@@ -140,7 +140,7 @@ The options marked on the scanned paper, with the lesson for each. Question 15 i
 
 ### Question 2
 
-- **(a)** Identify and rank the key stakeholders by urgency and importance, with your rationale. **(b)** Give a strategy to address misinformation on social media: key messages, tone and channels. → [[english-writing/29a-crisis-and-public-communication|Crisis and Public Communication]]
+- **(a)** Identify and rank the key stakeholders by urgency and importance, with your rationale. **(b)** Give a strategy to address misinformation on social media: key messages, tone and channels. → [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]]
 
   <details><summary>Check</summary>
 
@@ -150,7 +150,7 @@ The options marked on the scanned paper, with the lesson for each. Question 15 i
 
 ### Question 3
 
-- **(a)** Draft a message to employees about job security and the safety steps being taken. **(b)** Give a communication plan to reassure the client and manage their dissatisfaction, with timely updates. → [[english-writing/18a-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]]
+- **(a)** Draft a message to employees about job security and the safety steps being taken. **(b)** Give a communication plan to reassure the client and manage their dissatisfaction, with timely updates. → [[english-writing/19-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]]
 
   <details><summary>Check</summary>
 
@@ -160,7 +160,7 @@ The options marked on the scanned paper, with the lesson for each. Question 15 i
 
 ### Question 4
 
-- Your team is evaluating a wearable ECG monitor for remote patient monitoring. **(a)** Develop a technical report outline. **(b)** Explain what goes in each section. → [[research/23-technical-reports|Technical Reports]]
+- Your team is evaluating a wearable ECG monitor for remote patient monitoring. **(a)** Develop a technical report outline. **(b)** Explain what goes in each section. → [[research/24-technical-reports|Technical Reports]]
 
   <details><summary>Check</summary>
 
@@ -176,7 +176,7 @@ The options marked on the scanned paper, with the lesson for each. Question 15 i
 
 ### Question 1
 
-- Your team developed a user-friendly home-care ventilator. **(i)** Give the key sections of your technical report and what each contains. (15 marks) **(ii)** Give three crucial qualities of effective technical writing. (6 marks) **(iii)** Give the writing pitfalls to avoid in the user's manual, given users' anxieties. (9 marks) → [[research/23-technical-reports|Technical Reports]], [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]]
+- Your team developed a user-friendly home-care ventilator. **(i)** Give the key sections of your technical report and what each contains. (15 marks) **(ii)** Give three crucial qualities of effective technical writing. (6 marks) **(iii)** Give the writing pitfalls to avoid in the user's manual, given users' anxieties. (9 marks) → [[research/24-technical-reports|Technical Reports]], [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]]
 
   <details><summary>Check</summary>
 
@@ -186,7 +186,7 @@ The options marked on the scanned paper, with the lesson for each. Question 15 i
 
 ### Question 2
 
-- A critical software update caused a widespread outage affecting millions. **(i)** How should the engineering team communicate with the public and stakeholders? (10) **(ii)** What are the consequences of failing to communicate effectively? (5) **(iii)** Draft a press release. (15) → [[english-writing/29a-crisis-and-public-communication|Crisis and Public Communication]]
+- A critical software update caused a widespread outage affecting millions. **(i)** How should the engineering team communicate with the public and stakeholders? (10) **(ii)** What are the consequences of failing to communicate effectively? (5) **(iii)** Draft a press release. (15) → [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]]
 
   <details><summary>Check</summary>
 
@@ -196,7 +196,7 @@ The options marked on the scanned paper, with the lesson for each. Question 15 i
 
 ### Question 3
 
-- A safety issue requires a product recall. **(i)** How should the company communicate the recall and ensure safety? (10) **(ii)** Give two ethical considerations. (5) **(iii)** Draft a press release that builds trust with anxious or angry customers. (15) → [[english-writing/29a-crisis-and-public-communication|Crisis and Public Communication]]
+- A safety issue requires a product recall. **(i)** How should the company communicate the recall and ensure safety? (10) **(ii)** Give two ethical considerations. (5) **(iii)** Draft a press release that builds trust with anxious or angry customers. (15) → [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]]
 
   <details><summary>Check</summary>
 
@@ -206,7 +206,7 @@ The options marked on the scanned paper, with the lesson for each. Question 15 i
 
 ### Question 4
 
-- A nationwide grid failure leaves much of Lagos without power. The distribution company's post reads: "We are aware of the ongoing power outage affecting various parts of Lagos. Our team is working diligently to identify the cause and restore power as soon as possible. We apologize for any inconvenience caused." Customers complain of no restoration time, no updates and poor transparency. **(i)** Give the strengths and weaknesses of the post. (10) **(ii)** Give strategies to improve the communication. (10) **(iii)** Draft a revised post. (10) → [[english-writing/29a-crisis-and-public-communication|Crisis and Public Communication]]
+- A nationwide grid failure leaves much of Lagos without power. The distribution company's post reads: "We are aware of the ongoing power outage affecting various parts of Lagos. Our team is working diligently to identify the cause and restore power as soon as possible. We apologize for any inconvenience caused." Customers complain of no restoration time, no updates and poor transparency. **(i)** Give the strengths and weaknesses of the post. (10) **(ii)** Give strategies to improve the communication. (10) **(iii)** Draft a revised post. (10) → [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]]
 
   <details><summary>Check</summary>
 
@@ -222,7 +222,7 @@ Any three questions; 20 marks each.
 
 ### Question 1
 
-- **(a)** During a staff retreat on Industrial Training, your manager asks you to present your ideas for productivity improvement in the engineering department. What three considerations are important to communicate effectively to your audience? → [[english-writing/29-public-speaking|Public Speaking]]
+- **(a)** During a staff retreat on Industrial Training, your manager asks you to present your ideas for productivity improvement in the engineering department. What three considerations are important to communicate effectively to your audience? → [[english-writing/30-public-speaking|Public Speaking]]
 
   <details><summary>Check</summary>
 
@@ -230,7 +230,7 @@ Any three questions; 20 marks each.
 
   </details>
 
-- **(b)** Communication prefers generic terminology over stereotypes. Rewrite the italicised words in the passage: *female engineer*, *wife to a businessman*, *housewives*, *layman*, *fireman*, *postman*, *salesgirl*, *spokesman*, *policeman*. → [[english-writing/27-types-and-goals-of-communication|Types and Goals of Communication]]
+- **(b)** Communication prefers generic terminology over stereotypes. Rewrite the italicised words in the passage: *female engineer*, *wife to a businessman*, *housewives*, *layman*, *fireman*, *postman*, *salesgirl*, *spokesman*, *policeman*. → [[english-writing/28-types-and-goals-of-communication|Types and Goals of Communication]]
 
   <details><summary>Check</summary>
 
@@ -240,7 +240,7 @@ Any three questions; 20 marks each.
 
 ### Question 2
 
-- **(a)** How would you explain plagiarism to someone who has not heard of it? **(b)** Discuss three things you can do to avoid plagiarism. **(c)** Identify red flags that may indicate plagiarism in a report. → [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
+- **(a)** How would you explain plagiarism to someone who has not heard of it? **(b)** Discuss three things you can do to avoid plagiarism. **(c)** Identify red flags that may indicate plagiarism in a report. → [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
 
   <details><summary>Check</summary>
 
@@ -250,7 +250,7 @@ Any three questions; 20 marks each.
 
 ### Question 3
 
-- You have installed EndNote for your project. **(i)** How would you import references from Google Scholar? **(ii)** Outline the steps to import references not created with EndNote. **(iii)** Name three other reference managers. → [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
+- You have installed EndNote for your project. **(i)** How would you import references from Google Scholar? **(ii)** Outline the steps to import references not created with EndNote. **(iii)** Name three other reference managers. → [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
 
   <details><summary>Check</summary>
 
@@ -260,7 +260,7 @@ Any three questions; 20 marks each.
 
 ### Question 4
 
-- **(a)** The communication process has six basic components. List and describe them. **(b)** Explain the difference between a citation and a reference. → [[english-writing/27-types-and-goals-of-communication|Types and Goals of Communication]], [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
+- **(a)** The communication process has six basic components. List and describe them. **(b)** Explain the difference between a citation and a reference. → [[english-writing/28-types-and-goals-of-communication|Types and Goals of Communication]], [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]
 
   <details><summary>Check</summary>
 

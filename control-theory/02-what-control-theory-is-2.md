@@ -36,7 +36,7 @@ You're steering a bicycle while looking only at the road right under your front 
 1. **It can make a calm system unstable.** This is the central risk. Gain plus delay can make a loop correct too late and too hard, then overcorrect the other way, again and again. You know this from a shower: turn it hotter, feel nothing, turn it more, then both turns arrive and you're scalded. → [[control-theory/23-stability-1|23 — Stability 1: What Stability Means and the Routh Array]]
 2. **It amplifies sensor noise.** The controller can't tell a real error from a noisy reading, so it acts on both. High gain means a jittery actuator.
 3. **It needs a sensor.** Sensors cost money, add delay, and fail. A failed sensor is worse than none, because the controller acts confidently on rubbish.
-4. **Speed and robustness pull against each other.** A faster loop tolerates less model error. This isn't a gap in our methods; it's a law, called the **waterbed effect**: push the loop's error down at some frequencies and it must rise at others. → [[control-theory/51-nyquist-4|51 — Nyquist 4: Uncertainty and Fundamental Limits]]
+4. **Speed and robustness pull against each other.** A faster loop tolerates less model error. This isn't a gap in our methods; it's a law, called the **waterbed effect**: push the loop's error down at some frequencies and it must rise at others. → [[control-theory/52-nyquist-4|52 — Nyquist 4: Uncertainty and Fundamental Limits]]
 
 ## Feedforward: acting before the error
 <!-- bite: 3bdbc224-8c9f-4a8e-a9cf-0b7069f38951 -->
@@ -73,7 +73,7 @@ These fight each other. **A faster response usually means more overshoot and les
 
 **MIMO** means multiple inputs, multiple outputs, usually **coupled**, so changing one input moves several outputs. A drone has four motors and six ways to move (three directions, three rotations); speeding up one motor changes its height, its tilt and its spin at once.
 
-Coupling is what makes MIMO hard: you can't tune each loop alone, because each one disturbs the others. **State-space methods handle MIMO naturally**, which is the main reason they exist. → [[control-theory/55-state-space-1|55 — State Space 1: States and the State Equation]]
+Coupling is what makes MIMO hard: you can't tune each loop alone, because each one disturbs the others. **State-space methods handle MIMO naturally**, which is the main reason they exist. → [[control-theory/56-state-space-1|56 — State Space 1: States and the State Equation]]
 
 ## The two traditions
 <!-- bite: 197c31af-da6d-4615-ba73-ec3e4dc645cc -->
@@ -84,7 +84,7 @@ The field looks like two subjects because it grew up twice.
 
 **Modern control (1960s on)** uses state space and matrices. It was built for aerospace, where many inputs and best-possible answers mattered. It handles MIMO, nonlinearity and optimisation, and is less intuitive. The Kalman filter and LQR come from here, and the Apollo guidance computer is its famous user.
 
-Neither replaced the other. This subject teaches modelling and classical control first (lessons 03 to 49), because its intuition carries over, then modern control (30 to 45), then nonlinear systems (46 to 58).
+Neither replaced the other. This subject teaches modelling and classical control first (lessons 03 to 50), because its intuition carries over, then modern control (30 to 45), then nonlinear systems (46 to 58).
 
 ## Where control shows up
 <!-- bite: 1f4bd7d6-8c72-4b6a-80d4-51932f6257c9 -->
@@ -224,7 +224,7 @@ Try each one before you open the answer.
 ## Limits: the requirements fight each other
 <!-- bite: 141e0d6d-4796-4899-af33-c360e32904ec -->
 
-- **Speed against robustness is a law, not a tuning gap.** The waterbed effect above means error pushed down at one frequency reappears at another; a faster loop tolerates less model error. Lesson 51 makes this precise.
+- **Speed against robustness is a law, not a tuning gap.** The waterbed effect above means error pushed down at one frequency reappears at another; a faster loop tolerates less model error. Lesson 52 makes this precise.
 - **Every number here assumed the sensor and actuator are as specified.** A saturating actuator or a lagging sensor quietly rewrites the design — which is why the requirements list includes them as lines to check, not footnotes.
 - **Feedforward has no error signal to hide behind.** It is exactly as good as its model and its measurement of the disturbance. Where neither exists, feedback is the only option.
 
@@ -300,6 +300,6 @@ You can list feedback's costs, explain feedforward and name the six requirements
 
 **Level:** Beginner. **Covers:** what feedback costs, feedforward, the six requirements, SISO and MIMO, the classical and modern traditions, and where control shows up.
 
-**Where it sits:** lesson 2 of 119, part 2 of 2 on what control theory is.
+**Where it sits:** lesson 2 of 121, part 2 of 2 on what control theory is.
 
 **Source:** `[reference]`, assembled from standard control texts. The original diagram comes from `scripts/diagrams/control_theory.py`; the new worked-example pictures come from `scripts/diagrams/control_sweep.py`, which asserts their numbers.

@@ -52,7 +52,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/01-what-a-project-is#What moving right or up does to planning|What moving right or up does to planning]]
 8. **[[facility-planning/01-what-facility-planning-is|Facilities and layout design]]**
 9. **[[reliability-engineering/08-maintenance-management|Maintenance management]]**
-10. **[[operations-research/16-decision-support-systems|Information systems and operations management]]**
+10. **[[operations-research/17-decision-support-systems|Information systems and operations management]]**
 
 ## About this page
 

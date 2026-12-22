@@ -43,7 +43,7 @@ SSG 434, first semester 2023/24, March 2024 (2 hours; answer any three).
 
 ### Question 2: embedded systems architecture
 
-- **(a)** How do real-time operating systems (RTOS) differ from general-purpose operating systems? (10 marks) → [[embedded/21-the-super-loop-and-the-rtos|The Super Loop and the RTOS]]
+- **(a)** How do real-time operating systems (RTOS) differ from general-purpose operating systems? (10 marks) → [[embedded/23-the-super-loop-and-the-rtos|The Super Loop and the RTOS]]
 
   <details><summary>Check</summary>
 
@@ -51,7 +51,7 @@ SSG 434, first semester 2023/24, March 2024 (2 hours; answer any three).
 
   </details>
 
-- **(b)** Compare and contrast cooperative multitasking and pre-emptive multitasking in embedded system software architectures. How does each approach manage task execution, and what are their respective advantages and disadvantages in terms of system responsiveness and resource utilisation? (10 marks) → [[embedded/21-the-super-loop-and-the-rtos|The Super Loop and the RTOS]]
+- **(b)** Compare and contrast cooperative multitasking and pre-emptive multitasking in embedded system software architectures. How does each approach manage task execution, and what are their respective advantages and disadvantages in terms of system responsiveness and resource utilisation? (10 marks) → [[embedded/23-the-super-loop-and-the-rtos|The Super Loop and the RTOS]]
 
   <details><summary>Check</summary>
 
@@ -63,7 +63,7 @@ SSG 434, first semester 2023/24, March 2024 (2 hours; answer any three).
 
 ### Question 3: MPLAB IDE features
 
-- **(a)** Describe the main features and functionalities of MPLAB IDE when used for PIC32 microcontroller development. (10 marks) → [[embedded/10-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
+- **(a)** Describe the main features and functionalities of MPLAB IDE when used for PIC32 microcontroller development. (10 marks) → [[embedded/11-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
 
   <details><summary>Check</summary>
 
@@ -71,7 +71,7 @@ SSG 434, first semester 2023/24, March 2024 (2 hours; answer any three).
 
   </details>
 
-- **(b)** Outline the typical workflow for creating, building and debugging PIC32 projects using MPLAB IDE, emphasising the role of MPLAB IDE components in each stage. (10 marks) → [[embedded/10-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
+- **(b)** Outline the typical workflow for creating, building and debugging PIC32 projects using MPLAB IDE, emphasising the role of MPLAB IDE components in each stage. (10 marks) → [[embedded/11-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
 
   <details><summary>Check</summary>
 
@@ -81,7 +81,7 @@ SSG 434, first semester 2023/24, March 2024 (2 hours; answer any three).
 
 ### Question 4: debugging and simulation
 
-- **(a)** Discuss the role of MPLAB IDE's debugger and simulators in testing and debugging code, highlighting the advantages of using software simulators before transitioning to hardware debuggers. (10 marks) → [[embedded/10-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
+- **(a)** Discuss the role of MPLAB IDE's debugger and simulators in testing and debugging code, highlighting the advantages of using software simulators before transitioning to hardware debuggers. (10 marks) → [[embedded/11-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
 
   <details><summary>Check</summary>
 
@@ -89,7 +89,7 @@ SSG 434, first semester 2023/24, March 2024 (2 hours; answer any three).
 
   </details>
 
-- **(b)** Explain the role of the IDE, compiler and IPE in developing and programming microcontroller applications, with examples. (10 marks) → [[embedded/10-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
+- **(b)** Explain the role of the IDE, compiler and IPE in developing and programming microcontroller applications, with examples. (10 marks) → [[embedded/11-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
 
   <details><summary>Check</summary>
 
@@ -99,7 +99,7 @@ SSG 434, first semester 2023/24, March 2024 (2 hours; answer any three).
 
 ### Question 5: timing and oscillation
 
-- **(a)** Explain the significance of setting the oscillator selection bit, watchdog timer enable bit and power-up timer bit, with examples of scenarios where each would be configured differently. (10 marks) → [[embedded/10-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
+- **(a)** Explain the significance of setting the oscillator selection bit, watchdog timer enable bit and power-up timer bit, with examples of scenarios where each would be configured differently. (10 marks) → [[embedded/11-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
 
   <details><summary>Check</summary>
 
@@ -107,7 +107,7 @@ SSG 434, first semester 2023/24, March 2024 (2 hours; answer any three).
 
   </details>
 
-- **(b)** Write a C program using MPLAB IDE to toggle an LED connected to pin RB3 of a PIC16F877A with a crystal of 8 MHz, with a delay of 1 second between each state change. Assume the necessary header files are included. (10 marks) → [[embedded/11-registers-and-memory-mapped-peripherals|Registers and Memory-Mapped Peripherals]]
+- **(b)** Write a C program using MPLAB IDE to toggle an LED connected to pin RB3 of a PIC16F877A with a crystal of 8 MHz, with a delay of 1 second between each state change. Assume the necessary header files are included. (10 marks) → [[embedded/12-registers-and-memory-mapped-peripherals|Registers and Memory-Mapped Peripherals]]
 
   <details><summary>Check</summary>
 
@@ -138,9 +138,9 @@ SSG 434 test, first semester 2023/24, 15 February 2024 (1 hour; answer all). The
 
 1. Enumerate the characteristics of embedded systems and explain why they are considered task-specific and how they differ from a general-purpose computer. → 2023/24 exam, Question 1(a); [[embedded/01-what-embedded-systems-are|What Embedded Systems Are]]
 2. Explain how embedded systems work and outline the typical components found in such systems. → 2023/24 exam, Question 1(b)
-3. How do real-time operating systems (RTOS) differ from general-purpose operating systems? → 2023/24 exam, Question 2(a); [[embedded/21-the-super-loop-and-the-rtos|The Super Loop and the RTOS]]
+3. How do real-time operating systems (RTOS) differ from general-purpose operating systems? → 2023/24 exam, Question 2(a); [[embedded/23-the-super-loop-and-the-rtos|The Super Loop and the RTOS]]
 4. Compare and contrast cooperative multitasking and pre-emptive multitasking in embedded system software architectures. → 2023/24 exam, Question 2(b)
-5. Describe the main features and functionalities of MPLAB IDE when used for PIC32 microcontroller development, and explain the typical workflow for creating, building and debugging PIC32 projects. → 2023/24 exam, Question 3; [[embedded/10-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
+5. Describe the main features and functionalities of MPLAB IDE when used for PIC32 microcontroller development, and explain the typical workflow for creating, building and debugging PIC32 projects. → 2023/24 exam, Question 3; [[embedded/11-how-code-gets-onto-the-chip|How Code Gets onto the Chip]]
 
 ---
 
@@ -176,7 +176,7 @@ SSG 434 (2 units), 2020/21 session (120 minutes; answer any three).
 
 ### Question 2
 
-- **(a)** Briefly state five features of a modern 8051 microcontroller. → [[embedded/02a-the-pic18-and-the-8051|The PIC18 and the 8051]]
+- **(a)** Briefly state five features of a modern 8051 microcontroller. → [[embedded/03-the-pic18-and-the-8051|The PIC18 and the 8051]]
 
   <details><summary>Check</summary>
 
@@ -184,7 +184,7 @@ SSG 434 (2 units), 2020/21 session (120 minutes; answer any three).
 
   </details>
 
-- **(b)** Briefly explain what SFRs are. → [[embedded/02a-the-pic18-and-the-8051|The PIC18 and the 8051]]
+- **(b)** Briefly explain what SFRs are. → [[embedded/03-the-pic18-and-the-8051|The PIC18 and the 8051]]
 
   <details><summary>Check</summary>
 
@@ -192,7 +192,7 @@ SSG 434 (2 units), 2020/21 session (120 minutes; answer any three).
 
   </details>
 
-- **(c)** A typical SFR header file for an 8051-family device contains `sfr P0 = 0x80; sfr P1 = 0x90; sfr P2 = 0xA0; sfr P3 = 0xB0;`. Having declared the SFR variables, write some lines of code to write 00001111 to port 1 and also read from port 1. → [[embedded/11-registers-and-memory-mapped-peripherals|Registers and Memory-Mapped Peripherals]]
+- **(c)** A typical SFR header file for an 8051-family device contains `sfr P0 = 0x80; sfr P1 = 0x90; sfr P2 = 0xA0; sfr P3 = 0xB0;`. Having declared the SFR variables, write some lines of code to write 00001111 to port 1 and also read from port 1. → [[embedded/12-registers-and-memory-mapped-peripherals|Registers and Memory-Mapped Peripherals]]
 
   <details><summary>Check</summary>
 
@@ -210,7 +210,7 @@ SSG 434 (2 units), 2020/21 session (120 minutes; answer any three).
 
 ### Question 3
 
-- **(a)** Enumerate the differences between volatile and non-volatile memory employed in embedded systems. → [[embedded/23-memory-on-a-small-chip|Memory on a Small Chip]]
+- **(a)** Enumerate the differences between volatile and non-volatile memory employed in embedded systems. → [[embedded/25-memory-on-a-small-chip|Memory on a Small Chip]]
 
   <details><summary>Check</summary>
 
@@ -218,7 +218,7 @@ SSG 434 (2 units), 2020/21 session (120 minutes; answer any three).
 
   </details>
 
-- **(b)** A super loop is required when there is no operating system to return to, which keeps the program running until power is interrupted. Briefly state two strengths and two weaknesses of super loops. → [[embedded/21-the-super-loop-and-the-rtos|The Super Loop and the RTOS]]
+- **(b)** A super loop is required when there is no operating system to return to, which keeps the program running until power is interrupted. Briefly state two strengths and two weaknesses of super loops. → [[embedded/23-the-super-loop-and-the-rtos|The Super Loop and the RTOS]]
 
   <details><summary>Check</summary>
 
@@ -226,7 +226,7 @@ SSG 434 (2 units), 2020/21 session (120 minutes; answer any three).
 
   </details>
 
-- **(c)** A microcontroller-based central-heating controller has a gas-fired boiler, a room-temperature sensor and a temperature dial (Figure Q3: sensor and dial feed the controller, which drives the boiler). Write a simple C snippet for the system using a super loop. → [[embedded/21-the-super-loop-and-the-rtos|The Super Loop and the RTOS]]
+- **(c)** A microcontroller-based central-heating controller has a gas-fired boiler, a room-temperature sensor and a temperature dial (Figure Q3: sensor and dial feed the controller, which drives the boiler). Write a simple C snippet for the system using a super loop. → [[embedded/23-the-super-loop-and-the-rtos|The Super Loop and the RTOS]]
 
   <details><summary>Check</summary>
 
@@ -247,7 +247,7 @@ SSG 434 (2 units), 2020/21 session (120 minutes; answer any three).
 
 ### Question 4
 
-- **(a)** Why is C the most widely used embedded systems programming language? → [[embedded/29-choosing-a-microcontroller-and-a-language|Choosing a Microcontroller and a Language]]
+- **(a)** Why is C the most widely used embedded systems programming language? → [[embedded/31-choosing-a-microcontroller-and-a-language|Choosing a Microcontroller and a Language]]
 
   <details><summary>Check</summary>
 
@@ -273,7 +273,7 @@ SSG 434 (2 units), 2020/21 session (120 minutes; answer any three).
 
 ### Question 5
 
-- **(a)** Briefly examine five factors that are considered before selecting an embedded programming language to adopt. → [[embedded/29-choosing-a-microcontroller-and-a-language|Choosing a Microcontroller and a Language]]
+- **(a)** Briefly examine five factors that are considered before selecting an embedded programming language to adopt. → [[embedded/31-choosing-a-microcontroller-and-a-language|Choosing a Microcontroller and a Language]]
 
   <details><summary>Check</summary>
 
@@ -281,7 +281,7 @@ SSG 434 (2 units), 2020/21 session (120 minutes; answer any three).
 
   </details>
 
-- **(b)** Implementing a file system for embedded systems can be narrowed down to three steps. Briefly highlight these steps. → [[embedded/23-memory-on-a-small-chip|Memory on a Small Chip]]
+- **(b)** Implementing a file system for embedded systems can be narrowed down to three steps. Briefly highlight these steps. → [[embedded/25-memory-on-a-small-chip|Memory on a Small Chip]]
 
   <details><summary>Check</summary>
 
@@ -289,7 +289,7 @@ SSG 434 (2 units), 2020/21 session (120 minutes; answer any three).
 
   </details>
 
-- **(c)** Delays between processes can be implemented with hardware and software delays. Briefly state two benefits and two challenges of software delays. → [[embedded/13-timers-and-counters|Timers and Counters]]
+- **(c)** Delays between processes can be implemented with hardware and software delays. Briefly state two benefits and two challenges of software delays. → [[embedded/15-timers-and-counters|Timers and Counters]]
 
   <details><summary>Check</summary>
 

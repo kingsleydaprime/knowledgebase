@@ -149,7 +149,7 @@ A Bode magnitude plot starts falling at $-20\ \text{dB/decade}$; at $\omega = 2$
 
 Starting slope $-20\ \text{dB/decade}$ means one integrator: $\mathbf{type\ 1}$ (2 marks). Steepening by $-20$ at $\omega=2$ is a pole at $\mathbf{-2}$; shallowing by $+20$ at $\omega=20$ is a zero at $\mathbf{-20}$ (3 marks). Slope changes are the plot's table of contents: read them in order and the transfer function rebuilds itself.
 
-**Revise:** [[control-theory/46-frequency-response-5|46 — Frequency Response 5: Reading Bode Plots and Design by Gain Adjustment]].
+**Revise:** [[control-theory/47-frequency-response-5|47 — Frequency Response 5: Reading Bode Plots and Design by Gain Adjustment]].
 
 </details>
 
@@ -162,7 +162,7 @@ A loop has phase margin $40^\circ$ at crossover $2\ \text{rad/s}$. A proposed se
 
 Delay margin $= \text{PM(rad)}/\omega_c = (40\pi/180)/2 \approx \mathbf{0.349\ s}$ (3 marks). The added $0.2\ \text{s}$ is inside the margin, so the loop survives — with $0.15\ \text{s}$ to spare (2 marks for the verdict with the comparison).
 
-**Revise:** [[control-theory/51-nyquist-4|51 — Nyquist 4: Uncertainty and Fundamental Limits]].
+**Revise:** [[control-theory/52-nyquist-4|52 — Nyquist 4: Uncertainty and Fundamental Limits]].
 
 </details>
 
@@ -175,7 +175,7 @@ A diagonal system has $A = \mathrm{diag}(-1, -6)$ and $x(0) = [10, 12]$, no inpu
 
 Each channel decays on its own pole: $x_1(t) = 10e^{-t}$, $x_2(t) = 12e^{-6t}$ (3 marks). At $t=1$: $x_1 \approx \mathbf{3.68}$, $x_2 \approx \mathbf{0.030}$ (2 marks). The fast channel is gone for practical purposes; the slow one still carries over a third of its start.
 
-**Revise:** [[control-theory/56-state-space-2|56 — State Space 2: Solution, Eigenvalues and Conversions]].
+**Revise:** [[control-theory/57-state-space-2|57 — State Space 2: Solution, Eigenvalues and Conversions]].
 
 </details>
 
@@ -192,7 +192,7 @@ A signal peaks at $180$ units. The machine's safe limit is $10$ units. (i) What 
 
 (i) $s = 180/6 = \mathbf{30}$ (2 marks). (ii) Peak on the machine $= 180/15 = 12 > 10$: the trace clips flat at the limit and the true peak is lost, however carefully it is read (3 marks). Scale is chosen from the expected peak first; readings are multiplied back by $s$ afterwards.
 
-**Revise:** [[control-theory/60-analogue-computer-simulation|60 — Analogue Computer Simulation]].
+**Revise:** [[control-theory/61-analogue-computer-simulation|61 — Analogue Computer Simulation]].
 
 </details>
 
@@ -205,7 +205,7 @@ A scalar plant is $\dot{x} = -2x + u$ with $y = x$. Choose the observer gain $L$
 
 Error dynamics have pole $a - L$ (2 marks). Setting $-2 - L = -12$ gives $L = \mathbf{10}$ (3 marks). The observer is then roughly six times faster than the plant pole at $-2$, so the estimate settles long before the state moves much.
 
-**Revise:** [[control-theory/65-observers-1|65 — Observers 1: The Luenberger Observer]].
+**Revise:** [[control-theory/66-observers-1|66 — Observers 1: The Luenberger Observer]].
 
 </details>
 
@@ -218,7 +218,7 @@ A plant obeys $x_{k+1} = x_k + 2u_k$ with $x_0 = 0$. In two steps it must reach 
 
 $x_2 = 2u_0 + 2u_1 = 8$, so $u_0 + u_1 = 4$ (2 marks). Minimum effort spreads evenly: $u_0 = u_1 = \mathbf{2}$ (2 marks), cost $= \tfrac12(4+4) = \mathbf{4}$ (1 mark). Two steps is also the fastest possible arrival — deadbeat and minimum-energy coincide here.
 
-**Revise:** [[control-theory/71-optimal-control-3|71 — Optimal Control 3: Minimum-Energy Control and Deadbeat]].
+**Revise:** [[control-theory/72-optimal-control-3|72 — Optimal Control 3: Minimum-Energy Control and Deadbeat]].
 
 </details>
 
@@ -231,7 +231,7 @@ For the linear-quadratic regulator (LQR) with $\dot{x} = u$, $q = 25$, $r = 1$, 
 
 $P = \mathbf{5}$ (positive root) (2 marks); gain $K = P = \mathbf{5}$ (1 mark); closed-loop pole $= -K = \mathbf{-5}$ (2 marks). Raising $q$ from $9$ to $25$ (against the same $r=1$) moved the pole from $-3$ to $-5$: the weights are the tuning knobs.
 
-**Revise:** [[control-theory/77-lqr-1|77 — LQR 1: The Riccati Solution and Choosing Weights]].
+**Revise:** [[control-theory/78-lqr-1|78 — LQR 1: The Riccati Solution and Choosing Weights]].
 
 </details>
 
@@ -248,7 +248,7 @@ A pole at $s = -6$ is discretised with $T = 0.2\ \text{s}$ by the Tustin substit
 
 $z = (1 + sT/2)/(1 - sT/2) = (1 - 0.6)/(1 + 0.6) = \mathbf{0.25}$ (3 marks). Inside the unit circle, so a stable pole stays stable (2 marks). Tustin also puts the whole left half-plane inside the circle — the mapping's one guarantee.
 
-**Revise:** [[control-theory/83-digital-control-3|83 — Digital Control 3: Discretising and Implementing a Controller]].
+**Revise:** [[control-theory/84-digital-control-3|84 — Digital Control 3: Discretising and Implementing a Controller]].
 
 </details>
 
@@ -266,7 +266,7 @@ What to check:
 - trajectories from different starts curving the same rotational sense (counterclockwise here) while shrinking;
 - arrowheads pointing along decreasing radius — a stable spiral, eigenvalues $-1 \pm 2j$, not closed orbits and not a centre.
 
-**Revise:** [[control-theory/88-phase-plane-3|88 — Phase Plane 3: The Equilibria of Linear Systems]].
+**Revise:** [[control-theory/89-phase-plane-3|89 — Phase Plane 3: The Equilibria of Linear Systems]].
 
 </details>
 
@@ -279,7 +279,7 @@ For $\dot{x} = x - x^3 - y$, $\dot{y} = x - 3y$, compute the divergence and stat
 
 Divergence $= \partial\dot{x}/\partial x + \partial\dot{y}/\partial y = (1 - 3x^2) - 3 = \mathbf{-2 - 3x^2} < 0$ everywhere (3 marks). Areas strictly shrink under the flow, so no closed orbit can exist in any simply connected region (2 marks). Failing the test would prove nothing; passing it is decisive.
 
-**Revise:** [[control-theory/94-limit-cycles-3|94 — Limit Cycles 3: Proving They Exist or Don't]].
+**Revise:** [[control-theory/95-limit-cycles-3|95 — Limit Cycles 3: Proving They Exist or Don't]].
 
 </details>
 
@@ -292,7 +292,7 @@ For $\dot{x} = -x$, $\dot{y} = -2y$ with $V = x^2 + 2y^2$, find $\dot{V}$ along 
 
 $\dot{V} = 2x(-x) + 4y(-2y) = \mathbf{-2x^2 - 8y^2}$ (3 marks), negative definite and zero only at the origin, so the origin is asymptotically stable — globally, since $V \to \infty$ as the state grows (2 marks).
 
-**Revise:** [[control-theory/100-lyapunov-stability-3|100 — Lyapunov Stability 3: The Direct Method]].
+**Revise:** [[control-theory/101-lyapunov-stability-3|101 — Lyapunov Stability 3: The Direct Method]].
 
 </details>
 
@@ -309,7 +309,7 @@ A nonlinearity lies in sector $[0.5, 2]$. Find the centre and radius of the disc
 
 The disc joins $-1/0.5 = -2$ and $-1/2 = -0.5$: centre $\mathbf{-1.25}$, radius $\mathbf{0.75}$ (3 marks). Test: the locus of $G(j\omega)$ must stay outside this disc (with the linear part stable) for absolute stability for every nonlinearity in the sector (2 marks).
 
-**Revise:** [[control-theory/106-absolute-stability-1|106 — Absolute Stability 1: The Circle Criterion]].
+**Revise:** [[control-theory/107-absolute-stability-1|107 — Absolute Stability 1: The Circle Criterion]].
 
 </details>
 
@@ -322,7 +322,7 @@ An ideal relay of height $M = 4$ sits in a loop whose linear part has $|L(j\omeg
 
 Balance needs $N(A)|L| = 1$, so $N(A) = 1/0.4 = 2.5$ (2 marks). Relay: $N = 4M/(\pi A) = 16/(\pi A) = 2.5$, giving $A = 16/(2.5\pi) \approx \mathbf{2.04}$ (3 marks). Frequency comes from the linear side (the crossover); amplitude comes from this balance.
 
-**Revise:** [[control-theory/109-nonlinear-design-1|109 — Nonlinear Design 1: Describing Functions and Gain Scheduling]].
+**Revise:** [[control-theory/110-nonlinear-design-1|110 — Nonlinear Design 1: Describing Functions and Gain Scheduling]].
 
 </details>
 
@@ -348,10 +348,10 @@ A spring-mass-damper has $A = \begin{bmatrix}0 & 1 \\ -6 & -5\end{bmatrix}$, $B 
 
 $\dot{x}_1 = 2$ (1 mark). $\dot{x}_2 = -6(1) - 5(2) + 3 = -6 - 10 + 3 = \mathbf{-13}$ (3 marks). So $\dot{x} = [2, -13]$ (1 mark): the velocity state is falling hard under spring and damper, with the input barely denting it.
 
-**Revise:** [[control-theory/55-state-space-1|55 — State Space 1: States and the State Equation]].
+**Revise:** [[control-theory/56-state-space-1|56 — State Space 1: States and the State Equation]].
 
 </details>
 
 ## About this mock exam
 
-Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 01, 05, 10, 14, 17, 19, 23, 28, 34, 40, 46, 51, 55, 56, 60, 65, 71, 77, 83, 88, 94, 100, 106 and 109. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the phase-portrait picture comes from the same script run on the sketch part's own system.
+Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 01, 05, 10, 14, 17, 19, 23, 28, 34, 40, 47, 52, 56, 57, 61, 66, 72, 78, 84, 89, 95, 101, 107 and 110. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the phase-portrait picture comes from the same script run on the sketch part's own system.

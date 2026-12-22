@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 326" width="640" height="326" role="img">
-<title>Arena event calendar traces for the bank of lesson 09: the clock sits at 0, jumps to 3, 4, 5, 10 and 15, moving exactly one entity at each event while the calendar holds the future events in time order</title>
+<title>Arena event calendar traces for the bank of lesson 11: the clock sits at 0, jumps to 3, 4, 5, 10 and 15, moving exactly one entity at each event while the calendar holds the future events in time order</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <text x="320.0" y="34.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">event calendar: clock jumps, one entity moves</text>
 <rect x="90.0" y="58.0" width="460.0" height="30.0" fill="#dbeafe" stroke="#cbd2d9" stroke-width="1" fill-opacity="1"/>

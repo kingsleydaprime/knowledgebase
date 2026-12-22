@@ -3,12 +3,12 @@
     python3 scripts/diagrams/stochastic_ssg411.py      # run from the vault root
 
 The lessons are the letter-suffixed parts of mathematics/05-probability-statistics/06-stochastic-processes
-(01a to 01d, 02a), the filled stub 02-continuous-time-stochastic-processes, the Chebyshev lesson
-04-random-variables-and-distributions/01e, the finite-queue part of operations research (17a) and the SSG 411
+(02 to 05, 07), the filled stub 06-continuous-time-stochastic-processes, the Chebyshev lesson
+04-random-variables-and-distributions/06, the finite-queue part of operations research (19) and the SSG 411
 question bank. Each worked example is computed once here, the figures the lessons print are asserted, and the
 pictures are drawn from the same numbers. Steady states and absorbing-chain matrices are solved exactly with
 fractions, so the printed fractions (90/151 and so on) are checked, not just their decimals. No libraries needed.
-Output: mathematics/images/ssg411-*.svg (and operations-research/images/ssg411-*.svg for 17a).
+Output: mathematics/images/ssg411-*.svg (and operations-research/images/ssg411-*.svg for 19).
 """
 import math
 import os
@@ -229,7 +229,7 @@ def fmt(d):
     return lambda v: f'{v:.{d}f}'
 
 
-# ================================================================ 01a: process types and the Bernoulli process
+# ================================================================ 02: process types and the Bernoulli process
 
 def check_types():
     # label-cutting machine, failure probability 0.1 per use (2025/26 Q3b)
@@ -315,7 +315,7 @@ def draw_types():
     s.save('ssg411-bernoulli.svg', OUT)
 
 
-# ================================================================ 01b: n-step probabilities
+# ================================================================ 03: n-step probabilities
 
 INS = F([[0.98, 0.02], [0.78, 0.22]])
 DELL = F([[0.90, 0.10], [0.35, 0.65]])
@@ -417,7 +417,7 @@ def draw_nstep():
     s.save('ssg411-three-state.svg', OUT)
 
 
-# ================================================================ 01c: steady state and regular chains
+# ================================================================ 04: steady state and regular chains
 
 WEATHER = F([[0.70, 0.10, 0.20], [0.50, 0.25, 0.25], [0.40, 0.30, 0.30]])
 P2526 = F([[0.2, 0.1, 0.7], [0.4, 0.1, 0.5], [0.3, 0.4, 0.3]])
@@ -510,7 +510,7 @@ def draw_steady():
     s.save('ssg411-regular.svg', OUT)
 
 
-# ================================================================ 01d: absorbing chains
+# ================================================================ 05: absorbing chains
 
 def check_absorbing():
     # farms: states A, B (absorbing), Farming
@@ -651,7 +651,7 @@ def draw_poisson():
     s.save('ssg411-grocery.svg', OUT)
 
 
-# ================================================================ 02a: memoryless, superposition, thinning
+# ================================================================ 07: memoryless, superposition, thinning
 
 def check_memoryless():
     # thinning (Example 18.2): men ~ Poisson(5), independent of women
@@ -780,7 +780,7 @@ def draw_memoryless():
     s.save('ssg411-ferry.svg', OUT)
 
 
-# ================================================================ 04/01e: Chebyshev's inequality
+# ================================================================ 04/06: Chebyshev's inequality
 
 def check_chebyshev():
     close(1 - 1 / 2 ** 2, 0.75)
@@ -824,7 +824,7 @@ def draw_chebyshev():
     s.save('ssg411-chebyshev.svg', OUT)
 
 
-# ================================================================ OR 17a: finite queues
+# ================================================================ OR 19: finite queues
 
 def mm1(lam, mu):
     r = lam / mu

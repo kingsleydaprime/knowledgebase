@@ -449,7 +449,7 @@ def check_lesson_extras():
     # 07: cover-up values 2, 5, -3 and the Q4c powers
     assert (4 + 11 - 3) / (2 * 3) == 2 and (4 - 11 - 3) / (-2 * 1) == 5 and (16 - 22 - 3) / (-3 * -1) == -3
     assert (4 - 3j) ** 2 == 7 - 24j and (4 - 3j) ** 3 == -44 - 117j and (3 + 4j) ** 2 == -7 + 24j
-    # 07a: cos z/z round |z| = 1 is 2 pi i
+    # 08: cos z/z round |z| = 1 is 2 pi i
     close(circle_int(lambda z: cmath.cos(z) / z, 0, 1), 2j * PI)
     # 08: radius of 1/(z - 2i) is 2; coefficient of z^3 is 27
     assert abs(2j) == 2

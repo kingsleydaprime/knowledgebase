@@ -74,7 +74,7 @@ There are 18 advantages. Grouped into four, they are easier to recall.
 There are three, and the second matters most.
 
 1. **Building models needs special training.** It is a skill, not just programming.
-2. **Results are hard to interpret.** The inputs are random, so the outputs are random too. When you see a long queue in one run, it is hard to tell whether it comes from how the system is built or just from chance. Lessons 33 and 34 deal with this using replications and confidence intervals.
+2. **Results are hard to interpret.** The inputs are random, so the outputs are random too. When you see a long queue in one run, it is hard to tell whether it comes from how the system is built or just from chance. Lessons 35 and 36 deal with this using replications and confidence intervals.
 3. **It can be time consuming and expensive.** Collecting data and building a credible model takes weeks.
 
 ## When simulation is not appropriate
@@ -314,7 +314,7 @@ You can say why real experiments often fail, what simulation gives and costs, an
 
 **Level:** Beginner. **Covers:** the seven reasons real experiments fail, the advantages grouped in four, the three disadvantages, when simulation is not appropriate, and where it is used.
 
-**Where it sits:** lesson 02 of 38, in part 1 (systems and models).
+**Where it sits:** lesson 02 of 49, in part 1 (systems and models).
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, sections A and 1. The memory hook is added for this lesson.
 

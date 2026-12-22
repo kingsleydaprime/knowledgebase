@@ -16,17 +16,17 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[reliability-engineering/02-deterministic-reliability|Deterministic reliability]]**
-2. **[[continuum-mechanics/12-failure-and-yield|Failure mechanisms]]**
-   - [[continuum-mechanics/12-failure-and-yield#Ductile vs brittle|Ductile and brittle failure]]
-   - [[continuum-mechanics/12-failure-and-yield#Von Mises — for ductile materials|Von Mises and Tresca]]
-   - [[continuum-mechanics/12-failure-and-yield#Tresca — maximum shear stress|Tresca — maximum shear stress]]
-   - [[continuum-mechanics/12-failure-and-yield#Maximum principal stress (Rankine) — for brittle materials|Maximum principal stress (Rankine) — for brittle materials]]
-   - [[continuum-mechanics/12-failure-and-yield#Choosing|Choosing]]
-   - [[continuum-mechanics/12-failure-and-yield#Fatigue|Fatigue]]
-   - [[continuum-mechanics/12-failure-and-yield#Fracture mechanics|Fracture mechanics]]
-   - [[continuum-mechanics/12-failure-and-yield#Other failure modes|Other failure modes]]
-   - [[continuum-mechanics/12-failure-and-yield#Safety factors|Safety factors]]
-   - [[continuum-mechanics/12-failure-and-yield#The practical checklist|The practical checklist]]
+2. **[[continuum-mechanics/18-failure-and-yield|Failure mechanisms]]**
+   - [[continuum-mechanics/18-failure-and-yield#Ductile vs brittle|Ductile and brittle failure]]
+   - [[continuum-mechanics/18-failure-and-yield#Von Mises — for ductile materials|Von Mises and Tresca]]
+   - [[continuum-mechanics/18-failure-and-yield#Tresca — maximum shear stress|Tresca — maximum shear stress]]
+   - [[continuum-mechanics/18-failure-and-yield#Maximum principal stress (Rankine) — for brittle materials|Maximum principal stress (Rankine) — for brittle materials]]
+   - [[continuum-mechanics/18-failure-and-yield#Choosing|Choosing]]
+   - [[continuum-mechanics/18-failure-and-yield#Fatigue|Fatigue]]
+   - [[continuum-mechanics/18-failure-and-yield#Fracture mechanics|Fracture mechanics]]
+   - [[continuum-mechanics/18-failure-and-yield#Other failure modes|Other failure modes]]
+   - [[continuum-mechanics/18-failure-and-yield#Safety factors|Safety factors]]
+   - [[continuum-mechanics/18-failure-and-yield#The practical checklist|The practical checklist]]
 3. **[[reliability-engineering/03-the-arrhenius-model|The Arrhenius model]]**
 4. **[[reliability-engineering/04-screening|Screening]]**
 5. **[[engineering-design-and-prototyping/31-reliability|Statistical reliability]]**
@@ -40,20 +40,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/31-reliability#The key measures|The key measures]]
    - [[engineering-design-and-prototyping/31-reliability#Reliability over time|Reliability over time]]
 7. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|The negative exponential distribution]]**
-   - [[systems-simulation/28-input-analysis-2#Continuous distributions|Continuous distributions]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 1: fifteen arrivals an hour, counted two ways|Worked example 1: fifteen arrivals an hour, counted two ways]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 1 continued: the Poisson-exponential link|The Poisson–exponential link]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5)
+   - [[systems-simulation/30-input-analysis-2#Continuous distributions|Continuous distributions]]
+   - [[systems-simulation/30-input-analysis-2#Worked example 1: fifteen arrivals an hour, counted two ways|Worked example 1: fifteen arrivals an hour, counted two ways]]
+   - [[systems-simulation/30-input-analysis-2#Worked example 1 continued: the Poisson-exponential link|The Poisson–exponential link]]
+   - [[systems-simulation/30-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5)
 8. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|The normal distribution]]**
-   - [[systems-simulation/28-input-analysis-2#Continuous distributions|Continuous distributions]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 1: fifteen arrivals an hour, counted two ways|Worked example 1: fifteen arrivals an hour, counted two ways]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5)
+   - [[systems-simulation/30-input-analysis-2#Continuous distributions|Continuous distributions]]
+   - [[systems-simulation/30-input-analysis-2#Worked example 1: fifteen arrivals an hour, counted two ways|Worked example 1: fifteen arrivals an hour, counted two ways]]
+   - [[systems-simulation/30-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5)
 9. **[[reliability-engineering/05-life-distribution-measurements|The lognormal distribution]]**
 10. **[[reliability-engineering/05-life-distribution-measurements|The Weibull distribution]]**
-11. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/03-the-gamma-distribution|The gamma distribution]]**
-   - [[systems-simulation/28-input-analysis-2#Continuous distributions|Continuous distributions]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 1: fifteen arrivals an hour, counted two ways|Worked example 1: fifteen arrivals an hour, counted two ways]]
-   - [[systems-simulation/28-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5)
+11. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/08-the-gamma-distribution|The gamma distribution]]**
+   - [[systems-simulation/30-input-analysis-2#Continuous distributions|Continuous distributions]]
+   - [[systems-simulation/30-input-analysis-2#Worked example 1: fifteen arrivals an hour, counted two ways|Worked example 1: fifteen arrivals an hour, counted two ways]]
+   - [[systems-simulation/30-input-analysis-2#Worked example 2: matching data to a distribution|Worked examples]] (5)
 12. **[[reliability-engineering/05-life-distribution-measurements|Life distribution measurements]]**
 13. **[[engineering-design-and-prototyping/31-reliability|Reliability models]]**
    - [[engineering-design-and-prototyping/31-reliability#Parts in series|Parts in series]]

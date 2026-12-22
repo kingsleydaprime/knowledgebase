@@ -92,30 +92,30 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Antiderivatives and path independence|Antiderivatives and path independence]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Worked example 4: along a circle (2025/26 Q4c)|Worked example 4: along a circle (2025/26 Q4c)]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Your turn: a rational function|Your turn: a rational function]]
-13. **[[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|Cauchy's integral formula]]**
-   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula#What Cauchy's integral formula is|What Cauchy's integral formula is]]
-   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula#Why it is true|Why it is true]]
-   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula#Using it to evaluate integrals|Using it to evaluate integrals]]
-   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula#Worked example 1: a simple pole|Worked examples]] (4)
-   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula#Your turn: a fourth-order pole|Your turn: a fourth-order pole]]
-14. **[[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Laurent series]]**
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#What Taylor and Laurent series are|What Taylor and Laurent series are]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Standard series|Standard series]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 1: a Maclaurin series (2025/26 Q5b)|Worked examples]] (2)
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Convergence tests|Convergence tests]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 3: absolute convergence (2025/26 Q5d)|Worked example 3: absolute convergence (2025/26 Q5d)]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Laurent series|Laurent series]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 4: one function, two annuli|Worked example 4: one function, two annuli]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Your turn: a Taylor series about 1|Your turn: a Taylor series about 1]]
-15. **[[mathematics/06-calculus/09-complex-analysis/09-residue-calculus|The residue theorem]]**
-   - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#What residues are|What residues are]]
-   - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#The residue theorem|The residue theorem]]
-   - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Computing residues|Computing residues]]
-   - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Worked example 1: simple poles|Worked examples]] (2)
-   - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Real trigonometric integrals|Real trigonometric integrals]]
-   - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Worked example 3: a real integral (2025/26 Q4d)|Worked example 3: a real integral (2025/26 Q4d)]]
-   - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#The general case $a + b\sin\theta$|The general case $a + b\sin\theta$]]
-   - [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus#Your turn: a cosine integral|Your turn: a cosine integral]]
+13. **[[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula|Cauchy's integral formula]]**
+   - [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula#What Cauchy's integral formula is|What Cauchy's integral formula is]]
+   - [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula#Why it is true|Why it is true]]
+   - [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula#Using it to evaluate integrals|Using it to evaluate integrals]]
+   - [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula#Worked example 1: a simple pole|Worked examples]] (4)
+   - [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula#Your turn: a fourth-order pole|Your turn: a fourth-order pole]]
+14. **[[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series|Laurent series]]**
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#What Taylor and Laurent series are|What Taylor and Laurent series are]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Standard series|Standard series]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Worked example 1: a Maclaurin series (2025/26 Q5b)|Worked examples]] (2)
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Convergence tests|Convergence tests]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Worked example 3: absolute convergence (2025/26 Q5d)|Worked example 3: absolute convergence (2025/26 Q5d)]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Laurent series|Laurent series]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Worked example 4: one function, two annuli|Worked example 4: one function, two annuli]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Your turn: a Taylor series about 1|Your turn: a Taylor series about 1]]
+15. **[[mathematics/06-calculus/09-complex-analysis/10-residue-calculus|The residue theorem]]**
+   - [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus#What residues are|What residues are]]
+   - [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus#The residue theorem|The residue theorem]]
+   - [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus#Computing residues|Computing residues]]
+   - [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus#Worked example 1: simple poles|Worked examples]] (2)
+   - [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus#Real trigonometric integrals|Real trigonometric integrals]]
+   - [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus#Worked example 3: a real integral (2025/26 Q4d)|Worked example 3: a real integral (2025/26 Q4d)]]
+   - [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus#The general case $a + b\sin\theta$|The general case $a + b\sin\theta$]]
+   - [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus#Your turn: a cosine integral|Your turn: a cosine integral]]
 
 ## About this page
 

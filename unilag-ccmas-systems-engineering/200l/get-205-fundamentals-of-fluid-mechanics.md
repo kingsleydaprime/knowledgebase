@@ -15,20 +15,20 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Fluid properties]]**
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#What a viscous fluid is|What a viscous fluid is]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Newtonian fluids|Newtonian fluids]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The convective term|The convective term]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Reynolds number|The Reynolds number]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Boundary conditions|Boundary conditions]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Boundary layers|Boundary layers]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Exact solutions|Exact solutions]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Turbulence|Turbulence]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Compressible flow|Compressible flow]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Computational fluid dynamics|Computational fluid dynamics]]
+1. **[[continuum-mechanics/17-viscous-fluids-and-navier-stokes|Fluid properties]]**
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#What a viscous fluid is|What a viscous fluid is]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Newtonian fluids|Newtonian fluids]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The convective term|The convective term]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The Reynolds number|The Reynolds number]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Boundary conditions|Boundary conditions]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Boundary layers|Boundary layers]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Exact solutions|Exact solutions]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Turbulence|Turbulence]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Compressible flow|Compressible flow]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Computational fluid dynamics|Computational fluid dynamics]]
 2. **[[fluid-mechanics/02-hydrostatic-pressure|Hydrostatics]]**
-3. **[[continuum-mechanics/14-conservation-laws-for-a-control-volume|Mass, momentum and energy conservation for a control volume]]**
+3. **[[continuum-mechanics/20-conservation-laws-for-a-control-volume|Mass, momentum and energy conservation for a control volume]]**
 4. **[[fluid-mechanics/08-flow-measurement-in-pipes|Flow measurement in pipes]]**
 5. **[[fluid-mechanics/12-dimensional-analysis|Dimensional analysis and similitude]]**
 6. **[[fluid-mechanics/11-ideal-and-two-dimensional-flow|Two-dimensional flows]]**

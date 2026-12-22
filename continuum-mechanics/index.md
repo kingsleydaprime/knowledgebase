@@ -25,43 +25,38 @@ By the end you will be able to:
 
 **Want a gentler start?** [[continuum-mechanics/01-intro|Fundamentals of Continuum Mechanics]] introduces the core idea with less notation. Then begin the numbered course.
 
-Notes 01–07 are the foundation and build strictly on each other. Notes 08–13 are applications you can read as needed.
+Notes 01–13 are the foundation and build strictly on each other. Notes 14 onwards are applications you can read as needed.
 
 ### The foundation
 
 1. [[continuum-mechanics/01-what-continuum-mechanics-is|What Continuum Mechanics Is]]: treating materials as smooth, when that breaks down, and why solids and fluids are one theory.
 2. [[continuum-mechanics/02-index-notation-and-tensors|Index Notation and Tensors]]: the shorthand the subject is written in, and what a tensor is (a way of describing quantities that change with direction, like stress).
-3. [[continuum-mechanics/03-kinematics-of-deformation|Kinematics of Deformation]]: describing how every point of a material moves, by following the material or by watching fixed points in space.
-4. [[continuum-mechanics/04-strain-measures|Strain Measures]]: measuring how much a material is stretched or twisted, and why the simple measure fails when things rotate.
-5. [[continuum-mechanics/05-stress|Stress]]: the forces inside a material, and the directions where they are largest.
-6. [[continuum-mechanics/06-conservation-laws|Conservation Laws]]: the laws every material obeys, and why they're deliberately not enough on their own.
-7. [[continuum-mechanics/07-constitutive-models|Constitutive Models]]: the missing piece: how a particular material responds. This is where most of the uncertainty lives.
-
-### Optional parts, worked by hand
-
-These sit beside lessons 02 and 04 and work through the tensor algebra and kinematics that the SSG 431 papers examine, with numbers. Read each after the lesson it sits beside.
-
-- [[continuum-mechanics/02a-index-notation-by-hand|02a — Index Notation by Hand]]: the summation rules, the Kronecker delta and the alternating symbol, with proofs such as BAC–CAB.
-- [[continuum-mechanics/02b-dyads-components-and-decompositions|02b — Dyads, Components and Decompositions]]: dyads, chains of dyads, symmetric, skew, spherical and deviatoric parts, and the vector cross.
-- [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors|02c — Invariants, Eigenvalues and Orthogonal Tensors]]: principal invariants, principal stresses, Cayley–Hamilton and rotations.
-- [[continuum-mechanics/02d-differentiating-tensor-functions|02d — Differentiating Tensor Functions]]: the Gateaux differential, and the derivatives of the trace and the invariants.
-- [[continuum-mechanics/02e-field-identities-in-index-notation|02e — Field Identities in Index Notation]]: grad, div and curl in index notation, and proofs of product identities.
-- [[continuum-mechanics/04a-kinematics-and-strain-by-hand|04a — Kinematics and Strain by Hand]]: inverting a motion, displacement, F, C and E, polar decomposition and the velocity gradient.
+3. [[continuum-mechanics/03-index-notation-by-hand|Index Notation by Hand]]: the summation rules, the Kronecker delta and the alternating symbol, with proofs such as BAC–CAB.
+4. [[continuum-mechanics/04-dyads-components-and-decompositions|Dyads, Components and Decompositions]]: dyads, chains of dyads, symmetric, skew, spherical and deviatoric parts, and the vector cross.
+5. [[continuum-mechanics/05-invariants-eigenvalues-and-orthogonal-tensors|Invariants, Eigenvalues and Orthogonal Tensors]]: principal invariants, principal stresses, Cayley–Hamilton and rotations.
+6. [[continuum-mechanics/06-differentiating-tensor-functions|Differentiating Tensor Functions]]: the Gateaux differential, and the derivatives of the trace and the invariants.
+7. [[continuum-mechanics/07-field-identities-in-index-notation|Field Identities in Index Notation]]: grad, div and curl in index notation, and proofs of product identities.
+8. [[continuum-mechanics/08-kinematics-of-deformation|Kinematics of Deformation]]: describing how every point of a material moves, by following the material or by watching fixed points in space.
+9. [[continuum-mechanics/09-strain-measures|Strain Measures]]: measuring how much a material is stretched or twisted, and why the simple measure fails when things rotate.
+10. [[continuum-mechanics/10-kinematics-and-strain-by-hand|Kinematics and Strain by Hand]]: inverting a motion, displacement, F, C and E, polar decomposition and the velocity gradient.
+11. [[continuum-mechanics/11-stress|Stress]]: the forces inside a material, and the directions where they are largest.
+12. [[continuum-mechanics/12-conservation-laws|Conservation Laws]]: the laws every material obeys, and why they're deliberately not enough on their own.
+13. [[continuum-mechanics/13-constitutive-models|Constitutive Models]]: the missing piece: how a particular material responds. This is where most of the uncertainty lives.
 
 ### Applications
 
-8. [[continuum-mechanics/08-linear-elasticity|Linear Elasticity]]: materials that spring back, like steel under normal loads, and why stress gathers around holes and corners.
-9. [[continuum-mechanics/09-beams-and-structures|Beams and Structures]]: bending, twisting and buckling. The engineering you'd actually do.
-10. [[continuum-mechanics/10-finite-deformation|Finite Deformation]]: large stretches, like rubber, where the simple methods stop working.
-11. [[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Viscous Fluids and Navier–Stokes]]: the equations of fluid flow, the thin layer next to surfaces, and where turbulence comes from.
-12. [[continuum-mechanics/12-failure-and-yield|Failure and Yield]]: predicting when a material gives way, and why most real failures come from repeated loading.
-13. [[continuum-mechanics/13-computational-methods-and-fem|Computational Methods and FEM]]: how simulation software solves these problems, and how a believable result can still be wrong.
-14. [[continuum-mechanics/14-conservation-laws-for-a-control-volume|Conservation Laws for a Control Volume]]: coming soon — mass, momentum and energy balances for a fixed region that material flows through.
-15. [[continuum-mechanics/15-material-and-spatial-time-derivatives|Material and Spatial Time Derivatives]]: coming soon — the material derivative, and time derivatives and gradients in the two descriptions of motion.
-16. [[continuum-mechanics/16-simplifying-by-symmetry|Simplifying by Symmetry]]: coming soon — using symmetry of shape and loading to make a problem smaller.
-17. [[continuum-mechanics/17-thermal-stress-and-strain|Thermal Stress and Strain]]: coming soon — thermo-mechanics: stress and strain caused by temperature changes.
-18. [[continuum-mechanics/18-plasticity-and-rheology|Plasticity and Rheology]]: coming soon — permanent deformation and the flow of solids.
-19. [[continuum-mechanics/19-simple-anisotropic-materials|Simple Anisotropic Materials]]: coming soon — extending the models to materials whose properties change with direction.
+14. [[continuum-mechanics/14-linear-elasticity|Linear Elasticity]]: materials that spring back, like steel under normal loads, and why stress gathers around holes and corners.
+15. [[continuum-mechanics/15-beams-and-structures|Beams and Structures]]: bending, twisting and buckling. The engineering you'd actually do.
+16. [[continuum-mechanics/16-finite-deformation|Finite Deformation]]: large stretches, like rubber, where the simple methods stop working.
+17. [[continuum-mechanics/17-viscous-fluids-and-navier-stokes|Viscous Fluids and Navier–Stokes]]: the equations of fluid flow, the thin layer next to surfaces, and where turbulence comes from.
+18. [[continuum-mechanics/18-failure-and-yield|Failure and Yield]]: predicting when a material gives way, and why most real failures come from repeated loading.
+19. [[continuum-mechanics/19-computational-methods-and-fem|Computational Methods and FEM]]: how simulation software solves these problems, and how a believable result can still be wrong.
+20. [[continuum-mechanics/20-conservation-laws-for-a-control-volume|Conservation Laws for a Control Volume]]: coming soon — mass, momentum and energy balances for a fixed region that material flows through.
+21. [[continuum-mechanics/21-material-and-spatial-time-derivatives|Material and Spatial Time Derivatives]]: coming soon — the material derivative, and time derivatives and gradients in the two descriptions of motion.
+22. [[continuum-mechanics/22-simplifying-by-symmetry|Simplifying by Symmetry]]: coming soon — using symmetry of shape and loading to make a problem smaller.
+23. [[continuum-mechanics/23-thermal-stress-and-strain|Thermal Stress and Strain]]: coming soon — thermo-mechanics: stress and strain caused by temperature changes.
+24. [[continuum-mechanics/24-plasticity-and-rheology|Plasticity and Rheology]]: coming soon — permanent deformation and the flow of solids.
+25. [[continuum-mechanics/25-simple-anisotropic-materials|Simple Anisotropic Materials]]: coming soon — extending the models to materials whose properties change with direction.
 
 ## Practice
 
@@ -73,12 +68,12 @@ These sit beside lessons 02 and 04 and work through the tensor algebra and kinem
 
 ## Key ideas to remember
 
-1. **The laws every material obeys are certain; the model of a particular material is a guess.** That's where large errors come from. → [[continuum-mechanics/07-constitutive-models|07]]
-2. **The simple stretching formulas break when things rotate a lot,** even if they barely stretch. → [[continuum-mechanics/04-strain-measures|04]]
-3. **All steel is about equally stiff, whatever the grade.** If a part bends too much, change its shape, not its alloy. → [[continuum-mechanics/08-linear-elasticity|08]]
-4. **Make a beam twice as deep and it gets eight times stiffer.** Depth is the most powerful choice in structural design. → [[continuum-mechanics/09-beams-and-structures|09]]
-5. **You can't measure stress directly.** You measure stretch or force and work stress out through a model. → [[continuum-mechanics/05-stress|05]]
-6. **Most real failures come from repeated loading (fatigue),** which a one-off strength check doesn't catch. → [[continuum-mechanics/12-failure-and-yield|12]]
+1. **The laws every material obeys are certain; the model of a particular material is a guess.** That's where large errors come from. → [[continuum-mechanics/13-constitutive-models|13]]
+2. **The simple stretching formulas break when things rotate a lot,** even if they barely stretch. → [[continuum-mechanics/09-strain-measures|09]]
+3. **All steel is about equally stiff, whatever the grade.** If a part bends too much, change its shape, not its alloy. → [[continuum-mechanics/14-linear-elasticity|14]]
+4. **Make a beam twice as deep and it gets eight times stiffer.** Depth is the most powerful choice in structural design. → [[continuum-mechanics/15-beams-and-structures|15]]
+5. **You can't measure stress directly.** You measure stretch or force and work stress out through a model. → [[continuum-mechanics/11-stress|11]]
+6. **Most real failures come from repeated loading (fatigue),** which a one-off strength check doesn't catch. → [[continuum-mechanics/18-failure-and-yield|18]]
 
 ## Related
 

@@ -104,7 +104,7 @@ The **bias** shifts the point where the neuron switches on, like moving the firi
 ## How networks learn
 <!-- bite: ff8e5958-4098-4a3e-9c44-8817236cc60c -->
 
-1. **Supervised:** each input comes with a target answer, and the weights are changed to shrink the error, by error correction or backpropagation. See [[machine-learning/08-deep-learning/02a-backpropagation-by-hand|Backpropagation by Hand]].
+1. **Supervised:** each input comes with a target answer, and the weights are changed to shrink the error, by error correction or backpropagation. See [[machine-learning/08-deep-learning/03-backpropagation-by-hand|Backpropagation by Hand]].
 2. **Unsupervised:** there are no targets; the network finds structure, as a Kohonen self-organising map does when it groups similar inputs.
 3. **Reinforcement:** the network gets only a reward or penalty, not the right answer.
 
@@ -212,7 +212,7 @@ You can match the parts of a real and an artificial neuron, compute a neuron's o
 <!-- bite: 14a3f80b-06ba-4e2f-9348-de43982af8aa -->
 
 - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]]: artificial networks in depth.
-- [[machine-learning/08-deep-learning/02a-backpropagation-by-hand|Backpropagation by Hand]]: one full training step.
+- [[machine-learning/08-deep-learning/03-backpropagation-by-hand|Backpropagation by Hand]]: one full training step.
 - [[bio-inspired-computing/index|Bio-Inspired Computing]]
 
 ## About this lesson

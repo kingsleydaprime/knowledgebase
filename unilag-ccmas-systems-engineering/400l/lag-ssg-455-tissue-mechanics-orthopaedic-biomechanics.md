@@ -19,37 +19,37 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[biomechanics/01-cells|The structure and function of cells; the hierarchy of tissues]]**
 2. **[[biomechanics/05-musculoskeletal-anatomy|Musculoskeletal anatomy; muscle and joint loads]]**
 3. **[[biomechanics/07-muscle-mechanics|Muscle mechanics and mechanical models of tissue]]**
-4. **[[continuum-mechanics/10-finite-deformation|Large deformation kinematics and sources of non-linearity]]**
-   - [[continuum-mechanics/10-finite-deformation#What finite deformation is|What finite deformation is]]
-   - [[continuum-mechanics/10-finite-deformation#When you need it|When you need it]]
-   - [[continuum-mechanics/10-finite-deformation#The three nonlinearities|The three nonlinearities]]
-   - [[continuum-mechanics/10-finite-deformation#Total vs updated Lagrangian|Total vs updated Lagrangian]]
-   - [[continuum-mechanics/10-finite-deformation#Hyperelasticity|Hyperelasticity]]
-   - [[continuum-mechanics/10-finite-deformation#Fitting hyperelastic parameters|Fitting hyperelastic parameters]]
-   - [[continuum-mechanics/10-finite-deformation#Objective rates|Objective rates]]
-   - [[continuum-mechanics/10-finite-deformation#Numerical solution|Numerical solution]]
-   - [[continuum-mechanics/10-finite-deformation#The honest summary|The honest summary]]
-5. **[[continuum-mechanics/06-conservation-laws|Conservation of mass, momentum and energy; the governing equations]]**
-   - [[continuum-mechanics/06-conservation-laws#What a conservation law is|What a conservation law is]]
-   - [[continuum-mechanics/06-conservation-laws#The pattern|The pattern]]
-   - [[continuum-mechanics/06-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
-   - [[continuum-mechanics/06-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]
-   - [[continuum-mechanics/06-conservation-laws#3. Balance of angular momentum|3. Balance of angular momentum]]
-   - [[continuum-mechanics/06-conservation-laws#4. Conservation of energy|4. Conservation of energy]]
-   - [[continuum-mechanics/06-conservation-laws#The second law|The second law]]
-   - [[continuum-mechanics/06-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
-   - [[continuum-mechanics/06-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
-6. **[[continuum-mechanics/07-constitutive-models|Constitutive models, material symmetry and anisotropy]]**
-   - [[continuum-mechanics/07-constitutive-models#What a constitutive model is|What a constitutive model is]]
-   - [[continuum-mechanics/07-constitutive-models#The closure problem|The closure problem]]
-   - [[continuum-mechanics/07-constitutive-models#The rules a model must obey|The rules a model must obey]]
-   - [[continuum-mechanics/07-constitutive-models#The classification|The classification]]
-   - [[continuum-mechanics/07-constitutive-models#Elasticity|Elasticity]]
-   - [[continuum-mechanics/07-constitutive-models#Viscosity|Viscosity]]
-   - [[continuum-mechanics/07-constitutive-models#Plasticity|Plasticity]]
-   - [[continuum-mechanics/07-constitutive-models#Viscoelasticity|Viscoelasticity]]
-   - [[continuum-mechanics/07-constitutive-models#Getting the parameters|Getting the parameters]]
-   - [[continuum-mechanics/07-constitutive-models#The practical advice|The practical advice]]
+4. **[[continuum-mechanics/16-finite-deformation|Large deformation kinematics and sources of non-linearity]]**
+   - [[continuum-mechanics/16-finite-deformation#What finite deformation is|What finite deformation is]]
+   - [[continuum-mechanics/16-finite-deformation#When you need it|When you need it]]
+   - [[continuum-mechanics/16-finite-deformation#The three nonlinearities|The three nonlinearities]]
+   - [[continuum-mechanics/16-finite-deformation#Total vs updated Lagrangian|Total vs updated Lagrangian]]
+   - [[continuum-mechanics/16-finite-deformation#Hyperelasticity|Hyperelasticity]]
+   - [[continuum-mechanics/16-finite-deformation#Fitting hyperelastic parameters|Fitting hyperelastic parameters]]
+   - [[continuum-mechanics/16-finite-deformation#Objective rates|Objective rates]]
+   - [[continuum-mechanics/16-finite-deformation#Numerical solution|Numerical solution]]
+   - [[continuum-mechanics/16-finite-deformation#The honest summary|The honest summary]]
+5. **[[continuum-mechanics/12-conservation-laws|Conservation of mass, momentum and energy; the governing equations]]**
+   - [[continuum-mechanics/12-conservation-laws#What a conservation law is|What a conservation law is]]
+   - [[continuum-mechanics/12-conservation-laws#The pattern|The pattern]]
+   - [[continuum-mechanics/12-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
+   - [[continuum-mechanics/12-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]
+   - [[continuum-mechanics/12-conservation-laws#3. Balance of angular momentum|3. Balance of angular momentum]]
+   - [[continuum-mechanics/12-conservation-laws#4. Conservation of energy|4. Conservation of energy]]
+   - [[continuum-mechanics/12-conservation-laws#The second law|The second law]]
+   - [[continuum-mechanics/12-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
+   - [[continuum-mechanics/12-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
+6. **[[continuum-mechanics/13-constitutive-models|Constitutive models, material symmetry and anisotropy]]**
+   - [[continuum-mechanics/13-constitutive-models#What a constitutive model is|What a constitutive model is]]
+   - [[continuum-mechanics/13-constitutive-models#The closure problem|The closure problem]]
+   - [[continuum-mechanics/13-constitutive-models#The rules a model must obey|The rules a model must obey]]
+   - [[continuum-mechanics/13-constitutive-models#The classification|The classification]]
+   - [[continuum-mechanics/13-constitutive-models#Elasticity|Elasticity]]
+   - [[continuum-mechanics/13-constitutive-models#Viscosity|Viscosity]]
+   - [[continuum-mechanics/13-constitutive-models#Plasticity|Plasticity]]
+   - [[continuum-mechanics/13-constitutive-models#Viscoelasticity|Viscoelasticity]]
+   - [[continuum-mechanics/13-constitutive-models#Getting the parameters|Getting the parameters]]
+   - [[continuum-mechanics/13-constitutive-models#The practical advice|The practical advice]]
 7. **[[biomechanics/09-biomaterials|Biomaterials, tissue replacement and fracture fixation]]**
 
 ## About this page

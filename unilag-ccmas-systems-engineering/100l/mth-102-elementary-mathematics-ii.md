@@ -71,14 +71,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/03-calculus-2/03-applications#5. Average value|5. Average value]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#6. Probability|6. Probability]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#7. Practice — problems|7. Practice — problems]]
-10. **[[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1|Approximate integration: the trapezium and Simpson's rules]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#What quadrature is|What quadrature is]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Newton–Cotes rules|Newton–Cotes rules]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Why Simpson's rule is free accuracy|Why Simpson's rule is free accuracy]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Worked example 1: Simpson against the trapezoid|Worked examples]] (3)
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Gaussian quadrature|Gaussian quadrature]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Gauss on any interval|Gauss on any interval]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Worked example 4: two-point Gauss on [1, 3]|Worked example 4: two-point Gauss on [1, 3]]]
+10. **[[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1|Approximate integration: the trapezium and Simpson's rules]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1#What quadrature is|What quadrature is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1#Newton–Cotes rules|Newton–Cotes rules]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1#Why Simpson's rule is free accuracy|Why Simpson's rule is free accuracy]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1#Worked example 1: Simpson against the trapezoid|Worked examples]] (3)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1#Gaussian quadrature|Gaussian quadrature]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1#Gauss on any interval|Gauss on any interval]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1#Worked example 4: two-point Gauss on [1, 3]|Worked example 4: two-point Gauss on [1, 3]]]
 
 ## About this page
 

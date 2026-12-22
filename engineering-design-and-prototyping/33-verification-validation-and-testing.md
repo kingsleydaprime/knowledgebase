@@ -175,13 +175,13 @@ You can separate verification from validation, read the V-model, choose tests, p
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
 - [[systems-engineering/09-verification-and-validation|Verification and Validation]] in systems engineering.
-- [[systems-simulation/31-verification-and-validation-1|Verification and Validation 1]]: the same idea applied to simulation models.
+- [[systems-simulation/33-verification-and-validation-1|Verification and Validation 1]]: the same idea applied to simulation models.
 
 ## About this lesson
 <!-- bite: 69e20761-dcbe-47da-98d4-22afa26a2f73 -->
 
 **Level:** Intermediate. **Covers:** verification and validation, the four verification methods and the verification matrix, the V-model and four levels of testing, kinds of test, destructive and non-destructive testing, test documents and regression testing.
 
-**Where it sits:** lesson 33 of 36, in part 8 (making it safe and proving it works).
+**Where it sits:** lesson 33 of 42, in part 8 (making it safe and proving it works).
 
 **Source:** written from general engineering knowledge, because the SSG 532 lecture notes cover testing protocols but not verification and validation; they are on the official course outline. The worked numbers and the diagram come from `scripts/diagrams/engineering_design.py`.

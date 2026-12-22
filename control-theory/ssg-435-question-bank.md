@@ -47,7 +47,7 @@ Some figures on the papers could not be read. Where that happens the question sa
 
 ### Question 2: robust adaptive control and stability ranges
 
-- **(a)** Explain robust adaptive control. → [[control-theory/41a-robust-design-with-the-root-locus|41a — Robust Design with the Root Locus]] and [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators|112a — Adaptive Control: MRAC and Self-Tuning Regulators]]
+- **(a)** Explain robust adaptive control. → [[control-theory/42-robust-design-with-the-root-locus|42 — Robust Design with the Root Locus]] and [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators|114 — Adaptive Control: MRAC and Self-Tuning Regulators]]
 - **(b)** An aircraft autopilot has loop gain $GH = \dfrac{K(s + 1)}{s(s - 1)(s^2 + 4s + 16)}$. Sketch the root locus and find the range of $K$ for stability and the frequencies where the locus crosses the $j\omega$ axis. → [[control-theory/23-stability-1|23 — Stability 1: What Stability Means and the Routh Array]] and [[control-theory/38-root-locus-3|38 — Root Locus 3: Test Points, Departure Angles and Positive Feedback]]
 
   <details><summary>Check</summary>
@@ -76,7 +76,7 @@ Some figures on the papers could not be read. Where that happens the question sa
 
   </details>
 
-- **(d)** Draw an op-amp circuit that realises the lead compensator. → [[control-theory/05-modelling-3|05 — Modelling 3: Transfer Functions of Electrical Circuits]] and [[control-theory/40-root-locus-design-1|25]]
+- **(d)** Draw an op-amp circuit that realises the lead compensator. → [[control-theory/05-modelling-3|05 — Modelling 3: Transfer Functions of Electrical Circuits]] and [[control-theory/40-root-locus-design-1|40]]
 
 ---
 
@@ -86,8 +86,8 @@ Only some of this paper's numbering was kept. The questions below are the ones w
 
 ### Questions 1 and 2: optimal control and adaptive control
 
-- **Euler–Lagrange.** Derive the Euler–Lagrange equation for $J = \int L(x, \dot x, t)\,dt$. → [[control-theory/75-optimal-control-7|75 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]]
-- **Spring and mass.** With $J = \tfrac{1}{2}\int (\dot x^2 - \omega_n^2 x^2)\,dt$, find the optimal path $x(t)$. → [[control-theory/75-optimal-control-7|45]]
+- **Euler–Lagrange.** Derive the Euler–Lagrange equation for $J = \int L(x, \dot x, t)\,dt$. → [[control-theory/76-optimal-control-7|76 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]]
+- **Spring and mass.** With $J = \tfrac{1}{2}\int (\dot x^2 - \omega_n^2 x^2)\,dt$, find the optimal path $x(t)$. → [[control-theory/76-optimal-control-7|76]]
 
   <details><summary>Check</summary>
 
@@ -95,7 +95,7 @@ Only some of this paper's numbering was kept. The questions below are the ones w
 
   </details>
 
-- **Hypersonic drag.** Minimise $J = \int_0^1 x \dot x^3\,dt$ with $x(0) = 0$ and $x(1) = 1$. → [[control-theory/75-optimal-control-7|45]]
+- **Hypersonic drag.** Minimise $J = \int_0^1 x \dot x^3\,dt$ with $x(0) = 0$ and $x(1) = 1$. → [[control-theory/76-optimal-control-7|76]]
 
   <details><summary>Check</summary>
 
@@ -103,7 +103,7 @@ Only some of this paper's numbering was kept. The questions below are the ones w
 
   </details>
 
-- **An extremal.** Find the extremal of $J = \int_0^2 \left(\tfrac{1}{2}\dot x^2 + x\dot x + \dot x + x\right)dt$. → [[control-theory/75-optimal-control-7|45]]
+- **An extremal.** Find the extremal of $J = \int_0^2 \left(\tfrac{1}{2}\dot x^2 + x\dot x + \dot x + x\right)dt$. → [[control-theory/76-optimal-control-7|76]]
 
   <details><summary>Check</summary>
 
@@ -111,7 +111,7 @@ Only some of this paper's numbering was kept. The questions below are the ones w
 
   </details>
 
-- **LQR.** Using the Hamiltonian, derive the optimal state-feedback law for $\dot x = Ax + Bu$ with a quadratic cost, and name the equation $P$ solves. Say how multi-stage optimal control differs. → [[control-theory/77-lqr-1|77 — LQR 1: The Riccati Solution and Choosing Weights]] and [[control-theory/73-optimal-control-5|73 — Optimal Control 5: The Discrete Riccati Equation]]
+- **LQR.** Using the Hamiltonian, derive the optimal state-feedback law for $\dot x = Ax + Bu$ with a quadratic cost, and name the equation $P$ solves. Say how multi-stage optimal control differs. → [[control-theory/78-lqr-1|78 — LQR 1: The Riccati Solution and Choosing Weights]] and [[control-theory/74-optimal-control-5|74 — Optimal Control 5: The Discrete Riccati Equation]]
 
   <details><summary>Check</summary>
 
@@ -119,7 +119,7 @@ Only some of this paper's numbering was kept. The questions below are the ones w
 
   </details>
 
-- **Adaptive control.** Explain why adaptive controllers estimate parameters, and describe model-reference adaptive control. → [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators|112a — Adaptive Control: MRAC and Self-Tuning Regulators]]
+- **Adaptive control.** Explain why adaptive controllers estimate parameters, and describe model-reference adaptive control. → [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators|114 — Adaptive Control: MRAC and Self-Tuning Regulators]]
 
 ### Question 3 (c): lead design
 
@@ -133,7 +133,7 @@ Only some of this paper's numbering was kept. The questions below are the ones w
 
 ### Question 4 (c): a second-order plant with P and PID
 
-- A mass, spring and damper has $G = 1/P(s)$ with $P(s) = s^2 + 10s + 40$, in a unity loop. Find $\omega_n$, $\zeta$ and the overshoot, the proportional gain for a 20% step error, and the closed loop with PID gains $K_p = 200$, $K_i = 180$, $K_d = 60$. → [[control-theory/19-time-response-1|19 — Time Response 1: First-Order Systems]], [[control-theory/26-steady-state-error-1|18]] and [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]]
+- A mass, spring and damper has $G = 1/P(s)$ with $P(s) = s^2 + 10s + 40$, in a unity loop. Find $\omega_n$, $\zeta$ and the overshoot, the proportional gain for a 20% step error, and the closed loop with PID gains $K_p = 200$, $K_i = 180$, $K_d = 60$. → [[control-theory/19-time-response-1|19 — Time Response 1: First-Order Systems]], [[control-theory/26-steady-state-error-1|26]] and [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]]
 
   <details><summary>Check</summary>
 
@@ -183,7 +183,7 @@ As with 2023/24, only some numbering was kept.
 
 These were asked on one or both of the earlier papers; their numbering was not kept.
 
-- **Robustness.** Define robustness, and say how it is measured. → [[control-theory/41a-robust-design-with-the-root-locus|41a — Robust Design with the Root Locus]] and [[control-theory/30-sensitivity-to-parameter-changes-1|30 — Sensitivity to Parameter Changes 1: How Feedback Shrinks Drift]]
+- **Robustness.** Define robustness, and say how it is measured. → [[control-theory/42-robust-design-with-the-root-locus|42 — Robust Design with the Root Locus]] and [[control-theory/30-sensitivity-to-parameter-changes-1|30 — Sensitivity to Parameter Changes 1: How Feedback Shrinks Drift]]
 
   <details><summary>Check</summary>
 
@@ -194,7 +194,7 @@ These were asked on one or both of the earlier papers; their numbering was not k
 - **Feedback.** Compare open-loop, negative-feedback and positive-feedback control. → [[control-theory/01-what-control-theory-is-1|01 — What Control Theory Is 1: The Feedback Loop]]
 - **P, I and D.** Tabulate the effect of raising $K_p$, $K_i$ and $K_d$ on rise time, overshoot, settling time and steady-state error, and give the reason for each. → [[control-theory/32-pid-control-1|32 — PID Control 1: Proportional and Integral]]
 - **Lead and lag.** Compare lead and lag compensators, and say what adding a pole or a zero does to the root locus. → [[control-theory/40-root-locus-design-1|40 — Design by Root Locus 1: Lead and Lag Compensators]]
-- **Root locus rules.** State the rules for sketching a root locus, and test whether $s = -3 + j4$ lies on the locus of the system on the paper. → [[control-theory/36-root-locus-1|23]] and [[control-theory/38-root-locus-3|38 — Root Locus 3: Test Points, Departure Angles and Positive Feedback]]
+- **Root locus rules.** State the rules for sketching a root locus, and test whether $s = -3 + j4$ lies on the locus of the system on the paper. → [[control-theory/36-root-locus-1|36]] and [[control-theory/38-root-locus-3|38 — Root Locus 3: Test Points, Departure Angles and Positive Feedback]]
 - **Block diagrams.** Reduce the block diagram on the paper to a single transfer function. → [[control-theory/14-block-diagrams-2|14 — Block Diagrams 2: Reduction Rules]]
 
 ---

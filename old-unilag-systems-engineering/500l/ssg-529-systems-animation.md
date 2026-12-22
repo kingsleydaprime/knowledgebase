@@ -44,30 +44,30 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-graphics/34-animation-and-simulation#Practical notes|Practical notes]]
    - [[computer-graphics/34-animation-and-simulation#More practical notes on animation|More practical notes on animation]]
    - [[computer-graphics/34-animation-and-simulation#Limits: stable does not mean true|Limits: stable does not mean true]]
-3. **[[systems-simulation/42-animating-simulation-models|Animating systems models]]**
-   - [[systems-simulation/42-animating-simulation-models#What animating a simulation model is|What animating a simulation model is]]
-   - [[systems-simulation/42-animating-simulation-models#Why animate: two jobs, one set of events|Why animate: two jobs, one set of events]]
-   - [[systems-simulation/42-animating-simulation-models#Worked example 1: four frames of the bank|Worked examples]] (2)
-   - [[systems-simulation/42-animating-simulation-models#Runnable check: customer 2's states in Python|Runnable check: customer 2's states in Python]]
-   - [[systems-simulation/42-animating-simulation-models#Runnable check continued: the code|Runnable check continued: the code]]
-   - [[systems-simulation/42-animating-simulation-models#Runnable check continued: what it prints|Runnable check continued: what it prints]]
-   - [[systems-simulation/42-animating-simulation-models#Worked example 2: how fast is the replay?|Worked examples]] (3)
-4. **[[systems-simulation/43-animation-software|Using animation software]]**
-   - [[systems-simulation/43-animation-software#What animation software is|What animation software is]]
-   - [[systems-simulation/43-animation-software#The software map: logic, pictures, playback|The software map: logic, pictures, playback]]
-   - [[systems-simulation/43-animation-software#Worked example 1: the bank's pictures on the shared logic|Worked example 1: the bank's pictures on the shared logic]]
-   - [[systems-simulation/43-animation-software#Runnable check: picture states in Python|Runnable check: picture states in Python]]
-   - [[systems-simulation/43-animation-software#Runnable check continued: the code|Runnable check continued: the code]]
-   - [[systems-simulation/43-animation-software#Runnable check continued: what it prints|Runnable check continued: what it prints]]
-   - [[systems-simulation/43-animation-software#Worked example 2: the same hour at four playback speeds|Worked examples]] (3)
-5. **[[systems-simulation/44-proof-animation|Proof Animation]]**
-   - [[systems-simulation/44-proof-animation#What Proof Animation is|What Proof Animation is]]
-   - [[systems-simulation/44-proof-animation#The paradigm: events drive shapes|The paradigm: events drive shapes]]
-   - [[systems-simulation/44-proof-animation#Worked example 1: four schematic frames of the bank|Worked examples]] (2)
-   - [[systems-simulation/44-proof-animation#Runnable check: customer 2's positions in Python|Runnable check: customer 2's positions in Python]]
-   - [[systems-simulation/44-proof-animation#Runnable check continued: the code|Runnable check continued: the code]]
-   - [[systems-simulation/44-proof-animation#Runnable check continued: what it prints|Runnable check continued: what it prints]]
-   - [[systems-simulation/44-proof-animation#Worked example 2: customer 2's position as a step trace|Worked examples]] (4)
+3. **[[systems-simulation/44-animating-simulation-models|Animating systems models]]**
+   - [[systems-simulation/44-animating-simulation-models#What animating a simulation model is|What animating a simulation model is]]
+   - [[systems-simulation/44-animating-simulation-models#Why animate: two jobs, one set of events|Why animate: two jobs, one set of events]]
+   - [[systems-simulation/44-animating-simulation-models#Worked example 1: four frames of the bank|Worked examples]] (2)
+   - [[systems-simulation/44-animating-simulation-models#Runnable check: customer 2's states in Python|Runnable check: customer 2's states in Python]]
+   - [[systems-simulation/44-animating-simulation-models#Runnable check continued: the code|Runnable check continued: the code]]
+   - [[systems-simulation/44-animating-simulation-models#Runnable check continued: what it prints|Runnable check continued: what it prints]]
+   - [[systems-simulation/44-animating-simulation-models#Worked example 2: how fast is the replay?|Worked examples]] (3)
+4. **[[systems-simulation/45-animation-software|Using animation software]]**
+   - [[systems-simulation/45-animation-software#What animation software is|What animation software is]]
+   - [[systems-simulation/45-animation-software#The software map: logic, pictures, playback|The software map: logic, pictures, playback]]
+   - [[systems-simulation/45-animation-software#Worked example 1: the bank's pictures on the shared logic|Worked example 1: the bank's pictures on the shared logic]]
+   - [[systems-simulation/45-animation-software#Runnable check: picture states in Python|Runnable check: picture states in Python]]
+   - [[systems-simulation/45-animation-software#Runnable check continued: the code|Runnable check continued: the code]]
+   - [[systems-simulation/45-animation-software#Runnable check continued: what it prints|Runnable check continued: what it prints]]
+   - [[systems-simulation/45-animation-software#Worked example 2: the same hour at four playback speeds|Worked examples]] (3)
+5. **[[systems-simulation/46-proof-animation|Proof Animation]]**
+   - [[systems-simulation/46-proof-animation#What Proof Animation is|What Proof Animation is]]
+   - [[systems-simulation/46-proof-animation#The paradigm: events drive shapes|The paradigm: events drive shapes]]
+   - [[systems-simulation/46-proof-animation#Worked example 1: four schematic frames of the bank|Worked examples]] (2)
+   - [[systems-simulation/46-proof-animation#Runnable check: customer 2's positions in Python|Runnable check: customer 2's positions in Python]]
+   - [[systems-simulation/46-proof-animation#Runnable check continued: the code|Runnable check continued: the code]]
+   - [[systems-simulation/46-proof-animation#Runnable check continued: what it prints|Runnable check continued: what it prints]]
+   - [[systems-simulation/46-proof-animation#Worked example 2: customer 2's position as a step trace|Worked examples]] (4)
 
 ## About this page
 

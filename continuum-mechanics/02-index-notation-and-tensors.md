@@ -419,7 +419,7 @@ aᵢbⱼ                    outer product          → order 2
 
 $$A_{ij} = \underbrace{\tfrac{1}{2}(A_{ij} + A_{ji})}_{\text{symmetric}} + \underbrace{\tfrac{1}{2}(A_{ij} - A_{ji})}_{\text{antisymmetric}}$$
 
-This split is physically meaningful and appears repeatedly: the velocity gradient splits into **rate of deformation** (symmetric — actual stretching) and **spin** (antisymmetric — rigid rotation). Only the symmetric part causes stress in a fluid. → [[continuum-mechanics/03-kinematics-of-deformation|Kinematics]]
+This split is physically meaningful and appears repeatedly: the velocity gradient splits into **rate of deformation** (symmetric — actual stretching) and **spin** (antisymmetric — rigid rotation). Only the symmetric part causes stress in a fluid. → [[continuum-mechanics/08-kinematics-of-deformation|Kinematics]]
 
 A symmetric 3×3 tensor has **6 independent components**, an antisymmetric one has 3 (which is why it can be represented as a vector — the axial vector).
 
@@ -427,7 +427,7 @@ A symmetric 3×3 tensor has **6 independent components**, an antisymmetric one h
 
 $$\sigma_{ij} = \underbrace{\tfrac{1}{3}\sigma_{kk}\,\delta_{ij}}_{\text{hydrostatic}} + \underbrace{s_{ij}}_{\text{deviatoric}}$$
 
-Pressure changes volume; the deviator changes shape. **Metals yield on the deviatoric part alone** — hydrostatic pressure doesn't cause plastic flow, which is why deep-sea pressure crushes a hollow sphere but doesn't yield a solid one. → [[continuum-mechanics/12-failure-and-yield|Failure and Yield]]
+Pressure changes volume; the deviator changes shape. **Metals yield on the deviatoric part alone** — hydrostatic pressure doesn't cause plastic flow, which is why deep-sea pressure crushes a hollow sphere but doesn't yield a solid one. → [[continuum-mechanics/18-failure-and-yield|Failure and Yield]]
 
 ## Eigenvalues, principal values, invariants
 <!-- bite: 332e96aa-5462-4df4-a3e7-f02fe8364de5 -->
@@ -446,7 +446,7 @@ The characteristic equation gives three **invariants** — quantities unchanged 
 
 $$I_1 = \sigma_{kk} \qquad I_2 = \tfrac{1}{2}(\sigma_{ii}\sigma_{jj} - \sigma_{ij}\sigma_{ij}) \qquad I_3 = \det(\boldsymbol\sigma)$$
 
-**Invariants are how you write a physical law that doesn't depend on orientation.** An isotropic material's response can only depend on invariants — that's not a convenience, it's forced by the symmetry. → [[continuum-mechanics/07-constitutive-models|Constitutive Models]]
+**Invariants are how you write a physical law that doesn't depend on orientation.** An isotropic material's response can only depend on invariants — that's not a convenience, it's forced by the symmetry. → [[continuum-mechanics/13-constitutive-models|Constitutive Models]]
 
 The von Mises stress is built from the second deviatoric invariant, which is why it's a single number you can compare against a yield stress regardless of how the load is oriented.
 
@@ -469,7 +469,7 @@ $$\text{Laplacian:} \quad \nabla^2\phi = \phi_{,ii}$$
 
 $$\int_S \sigma_{ij}n_j\,dS = \int_V \sigma_{ij,j}\,dV$$
 
-Every balance law in this field is derived by writing it as a surface plus volume integral, applying this, and arguing that since the volume is arbitrary the integrand must vanish. **That derivation pattern appears four times in note 06** — learn it once. → [[continuum-mechanics/06-conservation-laws|Conservation Laws]]
+Every balance law in this field is derived by writing it as a surface plus volume integral, applying this, and arguing that since the volume is arbitrary the integrand must vanish. **That derivation pattern appears four times in note 06** — learn it once. → [[continuum-mechanics/12-conservation-laws|Conservation Laws]]
 
 ## Practical advice
 <!-- bite: 212c8e6f-0b94-4e07-b582-3695e8d28a62 -->
@@ -517,16 +517,16 @@ Try these on paper before looking anything up.
 6. For $\mathbf{a} = (1, 2, 0)$ and $\mathbf{b} = (3, 0, 1)$, write the matrix of $\mathbf{a}\otimes\mathbf{b}$ and check its trace equals $\mathbf{a}\cdot\mathbf{b}$.
 7. Explain in two sentences why a column of numbers is not, by itself, a vector.
 
-**Next:** [[continuum-mechanics/03-kinematics-of-deformation|03 — Kinematics of Deformation]]: putting tensors to work to describe how a body moves and deforms. To practise the notation by hand first, start with [[continuum-mechanics/02a-index-notation-by-hand|02a — Index Notation by Hand]].
+**Next:** [[continuum-mechanics/08-kinematics-of-deformation|08 — Kinematics of Deformation]]: putting tensors to work to describe how a body moves and deforms. To practise the notation by hand first, start with [[continuum-mechanics/03-index-notation-by-hand|03 — Index Notation by Hand]].
 
 ---
 
 ## Related
 <!-- bite: 4bdff31d-dc0b-4dcd-b240-6b14d29a02ba -->
-- [[continuum-mechanics/03-kinematics-of-deformation|Kinematics of Deformation]] — the first real use
-- [[continuum-mechanics/05-stress|Stress]] — the tensor that motivates all of this
+- [[continuum-mechanics/08-kinematics-of-deformation|Kinematics of Deformation]] — the first real use
+- [[continuum-mechanics/11-stress|Stress]] — the tensor that motivates all of this
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — eigenvalues, at the level ML needs
-- [[continuum-mechanics/02a-index-notation-by-hand|Index Notation by Hand]] — optional parts 02a to 02e work this lesson's ideas through with numbers
+- [[continuum-mechanics/03-index-notation-by-hand|Index Notation by Hand]] — lessons 03 to 07 work this lesson's ideas through with numbers
 - [[continuum-mechanics/index|Continuum mechanics map]]
 
 ## About this lesson

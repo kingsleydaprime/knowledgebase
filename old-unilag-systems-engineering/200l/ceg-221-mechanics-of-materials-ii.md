@@ -16,42 +16,42 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[continuum-mechanics/05-stress|Stress at a point and combined stresses]]**
-   - [[continuum-mechanics/05-stress#What stress is|What stress is]]
-   - [[continuum-mechanics/05-stress#Traction|Traction]]
-   - [[continuum-mechanics/05-stress#Cauchy's theorem|Cauchy's theorem]]
-   - [[continuum-mechanics/05-stress#Reading the components|Reading the components]]
-   - [[continuum-mechanics/05-stress#Symmetry|Symmetry]]
-   - [[continuum-mechanics/05-stress#Principal stresses|Principal stresses]]
-   - [[continuum-mechanics/05-stress#The volumetric/deviatoric split|The volumetric/deviatoric split]]
-   - [[continuum-mechanics/05-stress#Three stress tensors|Three stress tensors]]
-   - [[continuum-mechanics/05-stress#You cannot measure stress|You cannot measure stress]]
-   - [[continuum-mechanics/05-stress#Equilibrium|Equilibrium]]
-2. **[[continuum-mechanics/09-beams-and-structures|Deflection of beams]]**
-   - [[continuum-mechanics/09-beams-and-structures#What a beam is|What a beam is]]
-   - [[continuum-mechanics/09-beams-and-structures#The idea|The idea]]
-   - [[continuum-mechanics/09-beams-and-structures#Euler–Bernoulli beam theory|Euler–Bernoulli beam theory]]
-   - [[continuum-mechanics/09-beams-and-structures#Timoshenko beam theory|Timoshenko beam theory]]
-   - [[continuum-mechanics/09-beams-and-structures#Torsion|Torsion]]
-   - [[continuum-mechanics/09-beams-and-structures#Buckling|Buckling]]
-   - [[continuum-mechanics/09-beams-and-structures#Plates and shells|Plates and shells]]
-   - [[continuum-mechanics/09-beams-and-structures#Structural analysis|Structural analysis]]
-   - [[continuum-mechanics/09-beams-and-structures#When these theories fail|When these theories fail]]
-3. **[[continuum-mechanics/17-thermal-stress-and-strain|Thermal stress and strain]]**
-4. **[[continuum-mechanics/12-failure-and-yield|Failure and yield criteria]]**
-   - [[continuum-mechanics/12-failure-and-yield#What failure and yield are|What failure and yield are]]
-   - [[continuum-mechanics/12-failure-and-yield#The problem|The problem]]
-   - [[continuum-mechanics/12-failure-and-yield#Ductile vs brittle|Ductile vs brittle]]
-   - [[continuum-mechanics/12-failure-and-yield#Von Mises — for ductile materials|Von Mises — for ductile materials]]
-   - [[continuum-mechanics/12-failure-and-yield#Tresca — maximum shear stress|Tresca — maximum shear stress]]
-   - [[continuum-mechanics/12-failure-and-yield#Maximum principal stress (Rankine) — for brittle materials|Maximum principal stress (Rankine) — for brittle materials]]
-   - [[continuum-mechanics/12-failure-and-yield#Choosing|Choosing]]
-   - [[continuum-mechanics/12-failure-and-yield#Fatigue|Fatigue]]
-   - [[continuum-mechanics/12-failure-and-yield#Fracture mechanics|Fracture mechanics]]
-   - [[continuum-mechanics/12-failure-and-yield#Other failure modes|Other failure modes]]
-   - [[continuum-mechanics/12-failure-and-yield#Safety factors|Safety factors]]
-   - [[continuum-mechanics/12-failure-and-yield#The practical checklist|The practical checklist]]
-5. **[[continuum-mechanics/18-plasticity-and-rheology|Plasticity]]**
+1. **[[continuum-mechanics/11-stress|Stress at a point and combined stresses]]**
+   - [[continuum-mechanics/11-stress#What stress is|What stress is]]
+   - [[continuum-mechanics/11-stress#Traction|Traction]]
+   - [[continuum-mechanics/11-stress#Cauchy's theorem|Cauchy's theorem]]
+   - [[continuum-mechanics/11-stress#Reading the components|Reading the components]]
+   - [[continuum-mechanics/11-stress#Symmetry|Symmetry]]
+   - [[continuum-mechanics/11-stress#Principal stresses|Principal stresses]]
+   - [[continuum-mechanics/11-stress#The volumetric/deviatoric split|The volumetric/deviatoric split]]
+   - [[continuum-mechanics/11-stress#Three stress tensors|Three stress tensors]]
+   - [[continuum-mechanics/11-stress#You cannot measure stress|You cannot measure stress]]
+   - [[continuum-mechanics/11-stress#Equilibrium|Equilibrium]]
+2. **[[continuum-mechanics/15-beams-and-structures|Deflection of beams]]**
+   - [[continuum-mechanics/15-beams-and-structures#What a beam is|What a beam is]]
+   - [[continuum-mechanics/15-beams-and-structures#The idea|The idea]]
+   - [[continuum-mechanics/15-beams-and-structures#Euler–Bernoulli beam theory|Euler–Bernoulli beam theory]]
+   - [[continuum-mechanics/15-beams-and-structures#Timoshenko beam theory|Timoshenko beam theory]]
+   - [[continuum-mechanics/15-beams-and-structures#Torsion|Torsion]]
+   - [[continuum-mechanics/15-beams-and-structures#Buckling|Buckling]]
+   - [[continuum-mechanics/15-beams-and-structures#Plates and shells|Plates and shells]]
+   - [[continuum-mechanics/15-beams-and-structures#Structural analysis|Structural analysis]]
+   - [[continuum-mechanics/15-beams-and-structures#When these theories fail|When these theories fail]]
+3. **[[continuum-mechanics/23-thermal-stress-and-strain|Thermal stress and strain]]**
+4. **[[continuum-mechanics/18-failure-and-yield|Failure and yield criteria]]**
+   - [[continuum-mechanics/18-failure-and-yield#What failure and yield are|What failure and yield are]]
+   - [[continuum-mechanics/18-failure-and-yield#The problem|The problem]]
+   - [[continuum-mechanics/18-failure-and-yield#Ductile vs brittle|Ductile vs brittle]]
+   - [[continuum-mechanics/18-failure-and-yield#Von Mises — for ductile materials|Von Mises — for ductile materials]]
+   - [[continuum-mechanics/18-failure-and-yield#Tresca — maximum shear stress|Tresca — maximum shear stress]]
+   - [[continuum-mechanics/18-failure-and-yield#Maximum principal stress (Rankine) — for brittle materials|Maximum principal stress (Rankine) — for brittle materials]]
+   - [[continuum-mechanics/18-failure-and-yield#Choosing|Choosing]]
+   - [[continuum-mechanics/18-failure-and-yield#Fatigue|Fatigue]]
+   - [[continuum-mechanics/18-failure-and-yield#Fracture mechanics|Fracture mechanics]]
+   - [[continuum-mechanics/18-failure-and-yield#Other failure modes|Other failure modes]]
+   - [[continuum-mechanics/18-failure-and-yield#Safety factors|Safety factors]]
+   - [[continuum-mechanics/18-failure-and-yield#The practical checklist|The practical checklist]]
+5. **[[continuum-mechanics/24-plasticity-and-rheology|Plasticity]]**
 
 ## About this page
 

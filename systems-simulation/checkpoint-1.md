@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 517 Checkpoint 1: Systems, Models and Measuring a Queue
 
-A 1-hour test on lessons 01 to 12: what a system, a model and a simulation are, when to simulate, describing systems, modelling choices, mathematical models, discrete-event simulation, queueing systems, and measuring a queue. Take it when you have finished lesson 12, before the hand simulation of lesson 13.
+A 1-hour test on lessons 01 to 14: what a system, a model and a simulation are, when to simulate, describing systems, modelling choices, mathematical models, discrete-event simulation, queueing systems, and measuring a queue. Take it when you have finished lesson 14, before the hand simulation of lesson 15.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -67,7 +67,7 @@ Customers arrive at an average rate of $30$ per hour. What is the average inter-
 
 Formula: mean gap $= 60/\lambda = 60/30 = \mathbf{2}$ minutes.
 
-**Revise:** [[systems-simulation/10-queueing-systems-1|10 — Queueing Systems 1]].
+**Revise:** [[systems-simulation/12-queueing-systems-1|12 — Queueing Systems 1]].
 
 </details>
 
@@ -195,7 +195,7 @@ An event list holds events at minutes $14$, $6$ and $20$, and the clock is at $2
 
 The earliest event: $\min(14, 6, 20) = \mathbf{6}$ minutes. The clock jumps straight there; nothing happens in between.
 
-**Revise:** [[systems-simulation/09-discrete-event-simulation|09 — Discrete-Event Simulation]].
+**Revise:** [[systems-simulation/11-discrete-event-simulation|11 — Discrete-Event Simulation]].
 
 </details>
 
@@ -207,7 +207,7 @@ One server, FIFO: customers arrive at minutes $1$ and $5$ with service times $6$
 
 Customer 1: $1$ to $7$. Customer 2 arrives at $5$, starts at $\max(5, 7) = 7$, leaves $7 + 2 = \mathbf{9}$ minutes.
 
-**Revise:** [[systems-simulation/09-discrete-event-simulation|09 — Discrete-Event Simulation]].
+**Revise:** [[systems-simulation/11-discrete-event-simulation|11 — Discrete-Event Simulation]].
 
 </details>
 
@@ -219,7 +219,7 @@ A customer arrives at minute $4$ and starts service at minute $9$ with one serve
 
 Formula: delay $=$ start $-$ arrival $= 9 - 4 = \mathbf{5}$ minutes.
 
-**Revise:** [[systems-simulation/12-measuring-a-queue-1|12 — Measuring a Queue 1]].
+**Revise:** [[systems-simulation/14-measuring-a-queue-1|14 — Measuring a Queue 1]].
 
 </details>
 
@@ -231,7 +231,7 @@ Over a $24$‑minute run a server's service times add up to $18$ minutes. What i
 
 Formula: $\rho = B/T = 18/24 = \mathbf{0.75}$. Idle time is $24 - 18 = 6$ minutes.
 
-**Revise:** [[systems-simulation/12-measuring-a-queue-1|12 — Measuring a Queue 1]].
+**Revise:** [[systems-simulation/14-measuring-a-queue-1|14 — Measuring a Queue 1]].
 
 </details>
 
@@ -249,7 +249,7 @@ What to check:
 - customer 2 served 4 to 6 with no wait (arrives exactly as customer 1 leaves);
 - customer 3 served 9 to 13 with no wait, after an idle gap 6 to 9.
 
-**Revise:** [[systems-simulation/13-measuring-a-queue-2|13 — Measuring a Queue 2]].
+**Revise:** [[systems-simulation/15-measuring-a-queue-2|15 — Measuring a Queue 2]].
 
 </details>
 
@@ -261,7 +261,7 @@ One server, FIFO: arrivals at $0$, $2$, $9$ minutes with service times $5$, $3$,
 
 Delays: customer 1 starts $0$, delay $0$; customer 2 starts $\max(2, 5) = 5$, delay $3$; customer 3 starts $9$, delay $0$. Mean delay $= (0 + 3 + 0)/3 = \mathbf{1}$ minute.
 
-**Revise:** [[systems-simulation/12-measuring-a-queue-1|12 — Measuring a Queue 1]].
+**Revise:** [[systems-simulation/14-measuring-a-queue-1|14 — Measuring a Queue 1]].
 
 </details>
 
@@ -279,7 +279,7 @@ In $D/M/2/15$, what does the $15$ mean?
 
 The fourth slot $N$ is system capacity: at most $15$ in the system. The $2$ is the servers; $D$ and $M$ are deterministic service and exponential arrivals.
 
-**Revise:** [[systems-simulation/11-queueing-systems-2|11 — Queueing Systems 2]].
+**Revise:** [[systems-simulation/13-queueing-systems-2|13 — Queueing Systems 2]].
 
 </details>
 
@@ -292,10 +292,10 @@ At a bus stop: (a) a traveller sees the long line and walks to the next stop wit
 
 (a) **Balking** — never joined. (1 mark) (b) **Reneging** — joined, then left before service. (1 mark) (c) **Jockeying** — left one line for another, which needs at least two lines. (1 mark)
 
-**Revise:** [[systems-simulation/11-queueing-systems-2|11 — Queueing Systems 2]].
+**Revise:** [[systems-simulation/13-queueing-systems-2|13 — Queueing Systems 2]].
 
 </details>
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–12, leaning on the newest section (09–12) with at least one question on each of lessons 09, 10, 11 and 12. Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; the timeline picture comes from the same script run on the sketch question's own data.
+Where the questions came from: fresh examples written from lessons 01–14, leaning on the newest section (09–12) with at least one question on each of lessons 11, 12, 13 and 14. Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; the timeline picture comes from the same script run on the sketch question's own data.

@@ -194,6 +194,6 @@ You can build a functional and physical architecture, allocate functions, list i
 
 **Level:** Intermediate. **Covers:** functional and physical architecture, allocation, the four kinds of interface and the ICD, modular and integral architecture, MBSE and the main SysML diagrams.
 
-**Where it sits:** lesson 16 of 36, in part 4 (choosing and shaping an idea).
+**Where it sits:** lesson 16 of 42, in part 4 (choosing and shaping an idea).
 
 **Source:** written from general systems engineering knowledge, because the SSG 532 lecture notes stop at functional decomposition and the DSM; system architecture and MBSE are on the official course outline. The diagram comes from `scripts/diagrams/engineering_design.py`.

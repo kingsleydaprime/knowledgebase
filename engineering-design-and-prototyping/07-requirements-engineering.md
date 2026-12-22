@@ -185,6 +185,6 @@ You can run the five activities, prioritise with MoSCoW, give each requirement a
 
 **Level:** Beginner to intermediate. **Covers:** the five activities of requirements engineering, the product design specification, MoSCoW, the four verification methods, the traceability matrix and change control.
 
-**Where it sits:** lesson 07 of 36, in part 2 (defining the problem).
+**Where it sits:** lesson 07 of 42, in part 2 (defining the problem).
 
 **Source:** written from general engineering design knowledge, because the SSG 532 lecture notes only cover requirement writing; requirements engineering is on the official course outline.

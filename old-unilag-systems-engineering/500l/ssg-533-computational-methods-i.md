@@ -15,17 +15,17 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[continuum-mechanics/13-computational-methods-and-fem|The finite element method]]**
-   - [[continuum-mechanics/13-computational-methods-and-fem#Why numerical methods|Why numerical methods]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#The finite element method|The finite element method]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Elements|Elements]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#The locking family|The locking family]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Verification and validation|Verification and validation]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#The other methods|The other methods]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Nonlinear and dynamic solution|Nonlinear and dynamic solution]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Where results go wrong|Where results go wrong]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Tools|Tools]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#The honest note|The honest note]]
+1. **[[continuum-mechanics/19-computational-methods-and-fem|The finite element method]]**
+   - [[continuum-mechanics/19-computational-methods-and-fem#Why numerical methods|Why numerical methods]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#The finite element method|The finite element method]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Elements|Elements]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#The locking family|The locking family]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Verification and validation|Verification and validation]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#The other methods|The other methods]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Nonlinear and dynamic solution|Nonlinear and dynamic solution]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Where results go wrong|Where results go wrong]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Tools|Tools]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#The honest note|The honest note]]
 2. **[[finite-element-method/02-truss-elements|Truss elements]]**
 3. **[[finite-element-method/03-beam-elements|Beam elements]]**
 4. **[[finite-element-method/04-rigid-elements-in-an-elastic-environment|Rigid elements in an elastic environment]]**

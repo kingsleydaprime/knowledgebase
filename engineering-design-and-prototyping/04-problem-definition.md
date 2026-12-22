@@ -155,6 +155,6 @@ You can name the four parts of a problem definition, tell them apart, and explai
 
 **Level:** Beginner. **Covers:** objectives, requirements, constraints and criteria for success, and the four methods for problem definition (user research, benchmarking, mind mapping, SCAMPER).
 
-**Where it sits:** lesson 04 of 36, in part 2 (defining the problem).
+**Where it sits:** lesson 04 of 42, in part 2 (defining the problem).
 
 **Source:** the author's own SSG 532 notes (lecture 2). The backpack problem definition was added as a running example.

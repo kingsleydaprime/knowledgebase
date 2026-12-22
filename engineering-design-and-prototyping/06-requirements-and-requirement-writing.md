@@ -72,7 +72,7 @@ A good requirement is:
 5. **Consistent** with the other requirements: it doesn't contradict them.
 6. **Traceable** to a user need: you can say which need it came from.
 
-"The stand should be strong" is weak; "the stand must hold at least 4 textbooks" is good (it comes from the study desk example in lesson 37).
+"The stand should be strong" is weak; "the stand must hold at least 4 textbooks" is good (it comes from the study desk example in lesson 38).
 
 Writing one requirement well is the first skill. A real product has hundreds, so the next lesson covers the whole process of finding, checking and tracking them.
 
@@ -162,6 +162,6 @@ You can name eight types of requirements, show how each influences a design deci
 
 **Level:** Beginner. **Covers:** the types of requirements with a bicycle example, why well-defined requirements matter (design accuracy, project success, risk reduction, stakeholder satisfaction), and what makes a requirement good.
 
-**Where it sits:** lesson 06 of 36, in part 2 (defining the problem).
+**Where it sits:** lesson 06 of 42, in part 2 (defining the problem).
 
 **Source:** written for the SSG 532 exam from general engineering knowledge. It is not in the lecture notes, so check it against any slides the lecturer gave.

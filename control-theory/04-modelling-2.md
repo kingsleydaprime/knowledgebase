@@ -142,7 +142,7 @@ Try each one before you open the answer.
 <!-- bite: 8f9b9b04-50f4-49f5-a6da-30bb133db941 -->
 
 - **Small signals around one operating point.** The transform and the algebra assume a linear plant; push a real machine far from where the model was taken and the poles move. Lesson 10 linearises honestly about a point.
-- **Starting from rest.** $G(s)$ says nothing about a plant already moving; initial conditions need their own terms (lesson 56).
+- **Starting from rest.** $G(s)$ says nothing about a plant already moving; initial conditions need their own terms (lesson 57).
 - **Delay is not a polynomial.** $e^{-sT}$ breaks the poles-and-zeros picture — there is no finite pole list — which is exactly why delay gets its own lesson (15).
 
 ## Check your understanding: worked problems
@@ -201,7 +201,7 @@ You can go from a physical balance to a transfer function, and read its poles an
 
 - Previous: [[control-theory/03-modelling-1|03 — Modelling 1: From Physics to Transfer Functions]] — turning physics into a differential equation, then into a transfer function you can read the DC gain from.
 - [[control-theory/19-time-response-1|19 — Time Response 1: First-Order Systems]]: what these poles produce over time.
-- [[control-theory/55-state-space-1|55 — State Space 1: States and the State Equation]]: the other way to write a model.
+- [[control-theory/56-state-space-1|56 — State Space 1: States and the State Equation]]: the other way to write a model.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -209,6 +209,6 @@ You can go from a physical balance to a transfer function, and read its poles an
 
 **Level:** Intermediate. **Covers:** What a transfer function's poles and zeros tell you, worked on a tank and a suspension.
 
-**Where it sits:** lesson 4 of 119, part 2 of 10 on modelling.
+**Where it sits:** lesson 4 of 121, part 2 of 10 on modelling.
 
 **Source:** `[reference]`, assembled from standard control texts. Original diagrams and numbers from `scripts/diagrams/control_theory.py`; new worked-example pictures from `scripts/diagrams/control_sweep.py`, which asserts their numbers.

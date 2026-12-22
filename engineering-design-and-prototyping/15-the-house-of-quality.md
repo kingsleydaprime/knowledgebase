@@ -211,6 +211,6 @@ You can name the parts of a House of Quality, fill in the relationships, calcula
 
 **Level:** Intermediate. **Covers:** the parts of the House of Quality, translating customer needs into engineering requirements, the 9, 3, 1 relationship scale, technical importance, and the roof.
 
-**Where it sits:** lesson 15 of 36, in part 4 (choosing and shaping an idea).
+**Where it sits:** lesson 15 of 42, in part 4 (choosing and shaping an idea).
 
 **Source:** written from general engineering knowledge; it is not in the SSG 532 lecture notes. The bottle's numbers are an example built on lesson 14, and are checked by `scripts/diagrams/engineering_design.py`.

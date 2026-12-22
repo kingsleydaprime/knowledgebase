@@ -59,7 +59,7 @@ The network in the picture above has layers of 3, 4, 4 and 2 neurons. Every line
 
 **Parameters:** $36 + 10 = 46$ numbers for training to learn.
 
-In general, a dense layer from $m$ neurons to $n$ neurons has $m \times n + n$ parameters. The PyTorch model in [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|The Training Loop in PyTorch]] has layers of 10, 32 and 1: $10 \times 32 + 32 = 352$ and $32 \times 1 + 1 = 33$, so 385.
+In general, a dense layer from $m$ neurons to $n$ neurons has $m \times n + n$ parameters. The PyTorch model in [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|The Training Loop in PyTorch]] has layers of 10, 32 and 1: $10 \times 32 + 32 = 352$ and $32 \times 1 + 1 = 33$, so 385.
 
 ## Seeing example 1
 <!-- bite: c6c58f49-fa22-4267-b9bb-86dfe0fc8892 -->

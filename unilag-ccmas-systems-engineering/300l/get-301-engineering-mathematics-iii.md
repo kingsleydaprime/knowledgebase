@@ -95,15 +95,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#The polar form|The polar form]]
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Worked example 2: where is it differentiable?|Worked example 2: where is it differentiable?]]
    - [[mathematics/06-calculus/09-complex-analysis/02-the-cauchy-riemann-equations#Your turn: test $e^z$|Your turn: test $e^z$]]
-15. **[[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Singularities and zeros]]**
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#What Taylor and Laurent series are|What Taylor and Laurent series are]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Standard series|Standard series]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 1: a Maclaurin series (2025/26 Q5b)|Worked examples]] (2)
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Convergence tests|Convergence tests]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 3: absolute convergence (2025/26 Q5d)|Worked example 3: absolute convergence (2025/26 Q5d)]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Laurent series|Laurent series]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Worked example 4: one function, two annuli|Worked example 4: one function, two annuli]]
-   - [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series#Your turn: a Taylor series about 1|Your turn: a Taylor series about 1]]
+15. **[[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series|Singularities and zeros]]**
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#What Taylor and Laurent series are|What Taylor and Laurent series are]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Standard series|Standard series]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Worked example 1: a Maclaurin series (2025/26 Q5b)|Worked examples]] (2)
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Convergence tests|Convergence tests]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Worked example 3: absolute convergence (2025/26 Q5d)|Worked example 3: absolute convergence (2025/26 Q5d)]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Laurent series|Laurent series]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Worked example 4: one function, two annuli|Worked example 4: one function, two annuli]]
+   - [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series#Your turn: a Taylor series about 1|Your turn: a Taylor series about 1]]
 16. **[[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Contour integration and Cauchy's integral theorems]]**
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#What Cauchy's theorem is|What Cauchy's theorem is]]
    - [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula#Proof sketch|Proof sketch]]

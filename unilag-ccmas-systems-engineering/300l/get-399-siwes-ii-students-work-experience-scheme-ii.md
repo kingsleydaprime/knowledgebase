@@ -13,7 +13,7 @@ kind: guide
 
 ## What the course is
 
-Twelve weeks of work experience in industry in the long vacation after 300 Level, ending with a written report ([[research/24-siwes-and-internship-reports|how to write it]]). The activities include welding and fabrication, automobile repairs, lathe and milling operations, machine tool maintenance, furniture making, and mechanical design with CAD tools such as SolidWorks.
+Twelve weeks of work experience in industry in the long vacation after 300 Level, ending with a written report ([[research/25-siwes-and-internship-reports|how to write it]]). The activities include welding and fabrication, automobile repairs, lathe and milling operations, machine tool maintenance, furniture making, and mechanical design with CAD tools such as SolidWorks.
 
 ## About this page
 

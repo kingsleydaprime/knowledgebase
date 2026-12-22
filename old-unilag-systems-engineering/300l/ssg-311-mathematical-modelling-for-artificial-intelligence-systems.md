@@ -136,7 +136,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - Taught together with Games, strategy and saddle points above: the same parts
 19. **[[operations-research/14-decision-analysis-and-game-theory|Nash's axioms]]**
    - Taught together with Utility theory: [[operations-research/14-decision-analysis-and-game-theory|read the same lesson]]
-20. **[[operations-research/15-the-analytic-hierarchy-process|The analytic hierarchy process]]**
+20. **[[operations-research/16-the-analytic-hierarchy-process|The analytic hierarchy process]]**
 21. **[[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural networks]]**
    - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#What a neural network is|What a neural network is]]
    - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#The perceptron — one neuron|The perceptron — one neuron]]

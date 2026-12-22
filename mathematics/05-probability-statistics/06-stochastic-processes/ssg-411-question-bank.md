@@ -21,7 +21,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
 ### Question 1
 
-- **(a)** Develop a short note on the Bernoulli process. (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
+- **(a)** Develop a short note on the Bernoulli process. (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
 
   <details><summary>Check</summary>
 
@@ -29,7 +29,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(b)** A Markov chain has states $\{1, 2, 3\}$ with stationary distribution $\pi = (0.2, 0.5, 0.3)$. The costs per visit are 4 units, 1 unit and 6 units for states 1, 2 and 3. Evaluate the long-run expected cost per step. (7 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(b)** A Markov chain has states $\{1, 2, 3\}$ with stationary distribution $\pi = (0.2, 0.5, 0.3)$. The costs per visit are 4 units, 1 unit and 6 units for states 1, 2 and 3. Evaluate the long-run expected cost per step. (7 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -37,7 +37,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(c)** A fast-food restaurant has one drive-in window. Cars arrive according to a Poisson distribution, with a mean of 2 cars every 5 minutes. The space in front of the window can accommodate at most 10 cars, including the one being served. Other cars can wait outside the space if necessary. The service time per customer is exponential, with a mean of 1.5 minutes. Evaluate: (i) the probability that the facility is idle (4 marks); (ii) the expected number of customers waiting to be served (4 marks); (iii) the expected time until a customer reaches the window to place an order (3 marks); (iv) the probability that the waiting line will exceed the 10-space capacity (3 marks). → [[operations-research/17a-finite-queues-by-hand|Finite Queues by Hand]]
+- **(c)** A fast-food restaurant has one drive-in window. Cars arrive according to a Poisson distribution, with a mean of 2 cars every 5 minutes. The space in front of the window can accommodate at most 10 cars, including the one being served. Other cars can wait outside the space if necessary. The service time per customer is exponential, with a mean of 1.5 minutes. Evaluate: (i) the probability that the facility is idle (4 marks); (ii) the expected number of customers waiting to be served (4 marks); (iii) the expected time until a customer reaches the window to place an order (3 marks); (iv) the probability that the waiting line will exceed the 10-space capacity (3 marks). → [[operations-research/19-finite-queues-by-hand|Finite Queues by Hand]]
 
   <details><summary>Check</summary>
 
@@ -47,7 +47,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
 ### Question 2
 
-- **(a)** Differentiate between finite-state Markov chains and infinite-state Markov chains. (5 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(a)** Differentiate between finite-state Markov chains and infinite-state Markov chains. (5 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -55,7 +55,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(b)** Assuming that the weekly demand for the sales of the ice cream packs in a tuck shop is a Poisson variable with $\lambda = 3$, evaluate the probability that the shop will sell: (i) at least 3 packs in a week; (ii) at most 7 packs in a week; (iii) more than 20 packs in a month. (4 marks each) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson Process]]
+- **(b)** Assuming that the weekly demand for the sales of the ice cream packs in a tuck shop is a Poisson variable with $\lambda = 3$, evaluate the probability that the shop will sell: (i) at least 3 packs in a week; (ii) at most 7 packs in a week; (iii) more than 20 packs in a month. (4 marks each) → [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|The Poisson Process]]
 
   <details><summary>Check</summary>
 
@@ -63,7 +63,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(c)** Consider a Markov chain with state space $S = \{1, 2, 3\}$ and transition probability matrix $P = \begin{bmatrix} 0.5 & 0.3 & 0.2 \\ 0.4 & 0.4 & 0.2 \\ 0.2 & 0.5 & 0.3 \end{bmatrix}$. Evaluate the stationary distribution of $P$. (8 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(c)** Consider a Markov chain with state space $S = \{1, 2, 3\}$ and transition probability matrix $P = \begin{bmatrix} 0.5 & 0.3 & 0.2 \\ 0.4 & 0.4 & 0.2 \\ 0.2 & 0.5 & 0.3 \end{bmatrix}$. Evaluate the stationary distribution of $P$. (8 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -73,7 +73,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
 ### Question 3
 
-- **(a)** Outline and explain Chebyshev's inequality. (6 marks) → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01e-chebyshevs-inequality|Chebyshev's Inequality]]
+- **(a)** Outline and explain Chebyshev's inequality. (6 marks) → [[mathematics/05-probability-statistics/04-random-variables-and-distributions/06-chebyshevs-inequality|Chebyshev's Inequality]]
 
   <details><summary>Check</summary>
 
@@ -81,7 +81,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(b)** During the use of a machine for cutting labels, its probability of failure is 0.1 per use. Calculate the: (i) probability of no failure in 6 uses (3 marks); (ii) probability first failure occurs at 4th use (3 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
+- **(b)** During the use of a machine for cutting labels, its probability of failure is 0.1 per use. Calculate the: (i) probability of no failure in 6 uses (3 marks); (ii) probability first failure occurs at 4th use (3 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
 
   <details><summary>Check</summary>
 
@@ -89,7 +89,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(c)** Given the transition diagram of a Markov chain on $S_1, S_2, S_3$ with $S_1 \to S_1$ 0.2, $S_1 \to S_2$ 0.1, $S_1 \to S_3$ 0.7; $S_2 \to S_1$ 0.4, $S_2 \to S_2$ 0.1, $S_2 \to S_3$ 0.5; $S_3 \to S_1$ 0.3, $S_3 \to S_2$ 0.4, $S_3 \to S_3$ 0.3: (i) assess whether the Markov chain is A. irreducible (2 marks), B. aperiodic (2 marks), with justification; (ii) evaluate the steady-state (stationary) solution (9 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(c)** Given the transition diagram of a Markov chain on $S_1, S_2, S_3$ with $S_1 \to S_1$ 0.2, $S_1 \to S_2$ 0.1, $S_1 \to S_3$ 0.7; $S_2 \to S_1$ 0.4, $S_2 \to S_2$ 0.1, $S_2 \to S_3$ 0.5; $S_3 \to S_1$ 0.3, $S_3 \to S_2$ 0.4, $S_3 \to S_3$ 0.3: (i) assess whether the Markov chain is A. irreducible (2 marks), B. aperiodic (2 marks), with justification; (ii) evaluate the steady-state (stationary) solution (9 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -99,7 +99,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
 ### Question 4
 
-- **(a)** Describe a transition matrix (3 marks). **(b)** List 4 main properties of a transition matrix (6 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
+- **(a)** Describe a transition matrix (3 marks). **(b)** List 4 main properties of a transition matrix (6 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
 
   <details><summary>Check</summary>
 
@@ -107,7 +107,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(c)** The probabilities $P_n$ of $n$ customers in the system for an M/M/1:(GD/5/∞) queue are: $P_0$ = 0.399, $P_1$ = 0.249, $P_2$ = 0.156, $P_3$ = 0.097, $P_4$ = 0.061, $P_5$ = 0.038. The arrival rate $\lambda$ is 5 customers per hour while the service rate $\mu$ is 8 customers per hour. Compute: (i) the probability that an arriving customer will be able to enter the system; (ii) the rate at which arriving customers will not be able to enter the system; (iii) the expected number in the system; (iv) the average waiting time in the queue. (4 marks each) → [[operations-research/17a-finite-queues-by-hand|Finite Queues by Hand]]
+- **(c)** The probabilities $P_n$ of $n$ customers in the system for an M/M/1:(GD/5/∞) queue are: $P_0$ = 0.399, $P_1$ = 0.249, $P_2$ = 0.156, $P_3$ = 0.097, $P_4$ = 0.061, $P_5$ = 0.038. The arrival rate $\lambda$ is 5 customers per hour while the service rate $\mu$ is 8 customers per hour. Compute: (i) the probability that an arriving customer will be able to enter the system; (ii) the rate at which arriving customers will not be able to enter the system; (iii) the expected number in the system; (iv) the average waiting time in the queue. (4 marks each) → [[operations-research/19-finite-queues-by-hand|Finite Queues by Hand]]
 
   <details><summary>Check</summary>
 
@@ -117,7 +117,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
 ### Question 5
 
-- **(a)** Describe a regular Markov chain. (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(a)** Describe a regular Markov chain. (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -125,7 +125,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(b)** Let $X_n$ denote the quality of the $n$th item produced by a production system, with $X_n = 0$ meaning 'good' and $X_n = 1$ meaning 'defective'. Suppose that $X_n$ evolves as a Markov chain whose transition probability matrix is $\begin{bmatrix} 0.99 & 0.01 \\ 0.12 & 0.88 \end{bmatrix}$. Evaluate the probability that the fourth item is defective given that the first item is defective. (8 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
+- **(b)** Let $X_n$ denote the quality of the $n$th item produced by a production system, with $X_n = 0$ meaning 'good' and $X_n = 1$ meaning 'defective'. Suppose that $X_n$ evolves as a Markov chain whose transition probability matrix is $\begin{bmatrix} 0.99 & 0.01 \\ 0.12 & 0.88 \end{bmatrix}$. Evaluate the probability that the fourth item is defective given that the first item is defective. (8 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
 
   <details><summary>Check</summary>
 
@@ -133,7 +133,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(c)** A Poisson distributed random variable (with mean $E(X)$ and variance equal to $\lambda$) takes the values $0, 1, \dots$ with probability $P(x = k) = e^{-\lambda}\lambda^k/k!$. Develop an expression for $E(X^2)$. (13 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson Process]]
+- **(c)** A Poisson distributed random variable (with mean $E(X)$ and variance equal to $\lambda$) takes the values $0, 1, \dots$ with probability $P(x = k) = e^{-\lambda}\lambda^k/k!$. Develop an expression for $E(X^2)$. (13 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|The Poisson Process]]
 
   <details><summary>Check</summary>
 
@@ -143,7 +143,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
 ### Question 6
 
-- **(a)** Analyse the steady state of a Markov chain (4 marks). **(b)** Outline three properties of a steady state (6 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(a)** Analyse the steady state of a Markov chain (4 marks). **(b)** Outline three properties of a steady state (6 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -151,7 +151,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(c)** In a Lagos harbour, a ferry leaves every $T$ minutes to cross a canal, where $T$ is fixed. Passengers arrive according to a Poisson process with rate $\lambda$. The ferry has ample capacity. Construct a formula for the expected total waiting time of all passengers joining a given crossing. (7 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
+- **(c)** In a Lagos harbour, a ferry leaves every $T$ minutes to cross a canal, where $T$ is fixed. Passengers arrive according to a Poisson process with rate $\lambda$. The ferry has ample capacity. Construct a formula for the expected total waiting time of all passengers joining a given crossing. (7 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/07-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
 
   <details><summary>Check</summary>
 
@@ -159,7 +159,7 @@ SSG 411, first semester 2025/2026 (answer any four; 2 hours). The SSG 451 paper 
 
   </details>
 
-- **(d)** Consider the ON/OFF system of a 2-way gang switch with initial state probabilities $\nu_0 = P(X_0 = 0)$, $\nu_1 = P(X_0 = 1) = 1 - \nu_0$. Evaluate the stationary distribution for the ON/OFF system, where $\nu = (\nu_0, \nu_1)$. (8 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(d)** Consider the ON/OFF system of a 2-way gang switch with initial state probabilities $\nu_0 = P(X_0 = 0)$, $\nu_1 = P(X_0 = 1) = 1 - \nu_0$. Evaluate the stationary distribution for the ON/OFF system, where $\nu = (\nu_0, \nu_1)$. (8 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -175,7 +175,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
 ### Question 1
 
-- **(a)** Write short notes on the following concepts on stochastic models: (i) Bernoulli process; (ii) non-stationary Poisson process; (iii) Markov-modulated batch Poisson process; (iv) discrete-time stochastic process. (2 marks each) → [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]], [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson Process]]
+- **(a)** Write short notes on the following concepts on stochastic models: (i) Bernoulli process; (ii) non-stationary Poisson process; (iii) Markov-modulated batch Poisson process; (iv) discrete-time stochastic process. (2 marks each) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]], [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|The Poisson Process]]
 
   <details><summary>Check</summary>
 
@@ -183,7 +183,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
   </details>
 
-- **(b)** A machine needs frequent maintenance to stay on. The maintenance occurs as a Poisson process with a rate $\mu$. Once the machine receives no maintenance for a time interval of length $h$, it breaks down. It then needs to be repaired, which takes a time Exp($\lambda$) (printed $e^{-\lambda}$), after which it goes back on. (i) Find the probability that the machine will break down before receiving its first maintenance after the machine is started (4 marks). (ii) Find the expected time for the first breakdown (4 marks). (iii) Find the proportion of time the machine is on (2 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
+- **(b)** A machine needs frequent maintenance to stay on. The maintenance occurs as a Poisson process with a rate $\mu$. Once the machine receives no maintenance for a time interval of length $h$, it breaks down. It then needs to be repaired, which takes a time Exp($\lambda$) (printed $e^{-\lambda}$), after which it goes back on. (i) Find the probability that the machine will break down before receiving its first maintenance after the machine is started (4 marks). (ii) Find the expected time for the first breakdown (4 marks). (iii) Find the proportion of time the machine is on (2 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/07-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
 
   <details><summary>Check</summary>
 
@@ -191,7 +191,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
   </details>
 
-- **(c)** If the likelihood of a tagged order form is 0.1, what is the probability that there are fewer than three tagged order forms in the sample of four? (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
+- **(c)** If the likelihood of a tagged order form is 0.1, what is the probability that there are fewer than three tagged order forms in the sample of four? (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
 
   <details><summary>Check</summary>
 
@@ -199,7 +199,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
   </details>
 
-- **(d)** The number of customers arriving at a grocery store is modeled as a Poisson process with intensity $\lambda = 10$ customers per hour. Calculate: (i) the probability that there are two customers between 10:00 and 10:20 (5 marks); (ii) the probability that there are three customers between 10:00 and 10:20 and 7 customers between 10:20 and 11 (3 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson Process]]
+- **(d)** The number of customers arriving at a grocery store is modeled as a Poisson process with intensity $\lambda = 10$ customers per hour. Calculate: (i) the probability that there are two customers between 10:00 and 10:20 (5 marks); (ii) the probability that there are three customers between 10:00 and 10:20 and 7 customers between 10:20 and 11 (3 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|The Poisson Process]]
 
   <details><summary>Check</summary>
 
@@ -209,7 +209,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
 ### Question 2
 
-- **(a)** Discuss the types of stochastic processes. (6 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
+- **(a)** Discuss the types of stochastic processes. (6 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
 
   <details><summary>Check</summary>
 
@@ -217,7 +217,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
   </details>
 
-- **(b)** Suppose that General Motors (GM), Ford (F) and Chrysler (C) each introduce a new SUV vehicle. General Motors keeps 85% of its customers but loses 10% to Ford and 5% to Chrysler. Ford keeps 80% of its customers but loses 10% to General Motors and 10% to Chrysler. Chrysler keeps 60% of its customers but loses 25% to General Motors and 15% to Ford. Find the distribution of the market in the long run. (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(b)** Suppose that General Motors (GM), Ford (F) and Chrysler (C) each introduce a new SUV vehicle. General Motors keeps 85% of its customers but loses 10% to Ford and 5% to Chrysler. Ford keeps 80% of its customers but loses 10% to General Motors and 10% to Chrysler. Chrysler keeps 60% of its customers but loses 25% to General Motors and 15% to Ford. Find the distribution of the market in the long run. (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -225,7 +225,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
   </details>
 
-- **(c)** A businessman parks his car illegally in the streets of Amsterdam twice a day for a period of exactly one hour. Parking surveillances occur according to a Poisson process with an average of $\lambda$ passes per hour. What is the probability of the businessman getting a fine on a given day? (5 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
+- **(c)** A businessman parks his car illegally in the streets of Amsterdam twice a day for a period of exactly one hour. Parking surveillances occur according to a Poisson process with an average of $\lambda$ passes per hour. What is the probability of the businessman getting a fine on a given day? (5 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/07-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
 
   <details><summary>Check</summary>
 
@@ -235,7 +235,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
 ### Question 3
 
-- **(a)** What is a Markov chain? (2 marks) **(b)** Explain the steady state of a Markov chain. List 3 of its properties. (5 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(a)** What is a Markov chain? (2 marks) **(b)** Explain the steady state of a Markov chain. List 3 of its properties. (5 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -243,7 +243,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
   </details>
 
-- **(c)** An extensive survey of customers of three major cable companies (A, B and C) found: Company A will keep 71% of its customers, 12% will move to B and the rest will move to C. Company B will lose 32% of its customers to A and 34% to C. Company C will keep 96% of its customers, with half of the rest moving to A and half to B. Find the steady state vector. (8 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(c)** An extensive survey of customers of three major cable companies (A, B and C) found: Company A will keep 71% of its customers, 12% will move to B and the rest will move to C. Company B will lose 32% of its customers to A and 34% to C. Company C will keep 96% of its customers, with half of the rest moving to A and half to B. Find the steady state vector. (8 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -253,7 +253,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
 ### Question 4
 
-- **(a)** Write short notes on the following: (i) state space; (ii) transition probability; (iii) stationarity; (iv) ergodicity. (1 mark each) → [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
+- **(a)** Write short notes on the following: (i) state space; (ii) transition probability; (iii) stationarity; (iv) ergodicity. (1 mark each) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
 
   <details><summary>Check</summary>
 
@@ -261,7 +261,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
   </details>
 
-- **(b)** A system has 2 server stations 1 and 2 with exponential service times of rates $\lambda_1$ and $\lambda_2$ (printed $e^{\lambda_1}$ and $e^{\lambda_2}$). Whenever a new customer arrives, any customer in the system immediately departs. Customer arrivals are at a rate $\mu$ Poisson process. Calculate: (i) what proportion of customers complete their service? (3 marks); (ii) what proportion of customers stay in the system for more than 1 time unit but do not complete the service? (2 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
+- **(b)** A system has 2 server stations 1 and 2 with exponential service times of rates $\lambda_1$ and $\lambda_2$ (printed $e^{\lambda_1}$ and $e^{\lambda_2}$). Whenever a new customer arrives, any customer in the system immediately departs. Customer arrivals are at a rate $\mu$ Poisson process. Calculate: (i) what proportion of customers complete their service? (3 marks); (ii) what proportion of customers stay in the system for more than 1 time unit but do not complete the service? (2 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/07-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
 
   <details><summary>Check</summary>
 
@@ -269,7 +269,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
   </details>
 
-- **(c)** Given the transition matrix $P = \begin{bmatrix} 0.1 & 0.1 & 0.8 \\ 0.4 & 0.4 & 0.2 \\ 0.1 & 0.2 & 0.7 \end{bmatrix}$, draw the transition diagram. Hence, evaluate the equilibrium vector of the transition matrix. (6 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(c)** Given the transition matrix $P = \begin{bmatrix} 0.1 & 0.1 & 0.8 \\ 0.4 & 0.4 & 0.2 \\ 0.1 & 0.2 & 0.7 \end{bmatrix}$, draw the transition diagram. Hence, evaluate the equilibrium vector of the transition matrix. (6 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -279,7 +279,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
 ### Question 5
 
-- **(a)** What do you understand by an absorbing Markov chain? (2 marks) **(b)** List 3 properties and 3 examples each of an absorbing Markov chain. (6 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains|Absorbing Markov Chains]]
+- **(a)** What do you understand by an absorbing Markov chain? (2 marks) **(b)** List 3 properties and 3 examples each of an absorbing Markov chain. (6 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/05-absorbing-chains|Absorbing Markov Chains]]
 
   <details><summary>Check</summary>
 
@@ -287,7 +287,7 @@ SSG 451/411, first semester 2024/2025 (Question 1 and any other two; 1 hr 45 min
 
   </details>
 
-- **(c)** Mice in a certain experiment involving a choice between path A and B are observed to have the following pattern: of those who choose path A one day, 30% choose path A the next day and 70% choose path B, while of those who choose path B one day, 80% choose path B the next day and 20% choose path A. Suppose 50% of the mice choose path A on Monday and 50% choose path B. Calculate: (i) what percentages of the mice choose each path on Tuesday? (4 marks); (ii) what portion of the mice will choose path A each day and path B in the long run? (3 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(c)** Mice in a certain experiment involving a choice between path A and B are observed to have the following pattern: of those who choose path A one day, 30% choose path A the next day and 70% choose path B, while of those who choose path B one day, 80% choose path B the next day and 20% choose path A. Suppose 50% of the mice choose path A on Monday and 50% choose path B. Calculate: (i) what percentages of the mice choose each path on Tuesday? (4 marks); (ii) what portion of the mice will choose path A each day and path B in the long run? (3 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -303,7 +303,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
 ### Question 1
 
-- **(a)** What do you understand by a steady state solution? (3 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(a)** What do you understand by a steady state solution? (3 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -311,7 +311,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
   </details>
 
-- **(b)** A market analyst is interested in whether consumers prefer Dell or Gateway computers. Two market surveys taken one year apart reveal the following: 10% of Dell owners had switched to Gateway and the rest continued with Dell; 35% of Gateway owners had switched to Dell and the rest continued with Gateway. (i) Calculate the probability of owning a Dell computer after 5 years (4 marks). (ii) Calculate the probability of owning a Gateway computer after 5 years (4 marks). (iii) Find the steady state solution (9 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(b)** A market analyst is interested in whether consumers prefer Dell or Gateway computers. Two market surveys taken one year apart reveal the following: 10% of Dell owners had switched to Gateway and the rest continued with Dell; 35% of Gateway owners had switched to Dell and the rest continued with Gateway. (i) Calculate the probability of owning a Dell computer after 5 years (4 marks). (ii) Calculate the probability of owning a Gateway computer after 5 years (4 marks). (iii) Find the steady state solution (9 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -321,7 +321,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
 ### Question 2
 
-- **(a)** Assuming that the weekly demand for the sales of the ice cream packs in a tuck shop is a Poisson variable with $\lambda = 3$, find the probability that the shop will sell (i) at least 3 packs in a week (3 marks); (ii) at most 7 packs in a week (3 marks); (iii) more than 20 packs in a month (4 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson Process]]
+- **(a)** Assuming that the weekly demand for the sales of the ice cream packs in a tuck shop is a Poisson variable with $\lambda = 3$, find the probability that the shop will sell (i) at least 3 packs in a week (3 marks); (ii) at most 7 packs in a week (3 marks); (iii) more than 20 packs in a month (4 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|The Poisson Process]]
 
   <details><summary>Check</summary>
 
@@ -329,7 +329,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
   </details>
 
-- **(b)** An insurance company classifies drivers as low-risk if they are accident-free for 1 year. Past records indicate that 98% of the drivers in the low-risk category (R) one year will remain in that category the next year, and 78% of the drivers who are not in the low-risk category (R′) one year will be in the low-risk category the next year. Given that 90% of the drivers in the community are in the low-risk category this year: (i) draw the transition diagram (2 marks); (ii) what is the probability that a driver chosen at random from the community will be in the low-risk category next year? (2 marks); (iii) what is the probability that a driver chosen at random from the community will be in the low-risk category in the year after the next? (2 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
+- **(b)** An insurance company classifies drivers as low-risk if they are accident-free for 1 year. Past records indicate that 98% of the drivers in the low-risk category (R) one year will remain in that category the next year, and 78% of the drivers who are not in the low-risk category (R′) one year will be in the low-risk category the next year. Given that 90% of the drivers in the community are in the low-risk category this year: (i) draw the transition diagram (2 marks); (ii) what is the probability that a driver chosen at random from the community will be in the low-risk category next year? (2 marks); (iii) what is the probability that a driver chosen at random from the community will be in the low-risk category in the year after the next? (2 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
 
   <details><summary>Check</summary>
 
@@ -337,7 +337,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
   </details>
 
-- **(c)** The number of injuries per week for a smart chip factory follows a Poisson distribution with $\lambda = 0.5$. Find the probability that in a particular week, less than two accidents occur. (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson Process]]
+- **(c)** The number of injuries per week for a smart chip factory follows a Poisson distribution with $\lambda = 0.5$. Find the probability that in a particular week, less than two accidents occur. (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|The Poisson Process]]
 
   <details><summary>Check</summary>
 
@@ -347,7 +347,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
 ### Question 3
 
-- **(a)** Write short notes on (i) Markov chain; (ii) transition matrix; (iii) absorbing Markov chain; (iv) regular Markov chain. (8 marks) **(b)** List 4 properties of a regular Markov chain. (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]], [[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains|Absorbing Markov Chains]]
+- **(a)** Write short notes on (i) Markov chain; (ii) transition matrix; (iii) absorbing Markov chain; (iv) regular Markov chain. (8 marks) **(b)** List 4 properties of a regular Markov chain. (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]], [[mathematics/05-probability-statistics/06-stochastic-processes/05-absorbing-chains|Absorbing Markov Chains]]
 
   <details><summary>Check</summary>
 
@@ -355,7 +355,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
   </details>
 
-- **(c)** Customers arrive at a store at the rate of 10 per hour. Each is either male or female with a probability of ½. Assume that exactly 10 women entered within a given hour (say 10 am to 11 am). (i) Compute the probability that exactly 10 men also entered (5 marks). (ii) Compute the probability that at least 20 customers have entered (3 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
+- **(c)** Customers arrive at a store at the rate of 10 per hour. Each is either male or female with a probability of ½. Assume that exactly 10 women entered within a given hour (say 10 am to 11 am). (i) Compute the probability that exactly 10 men also entered (5 marks). (ii) Compute the probability that at least 20 customers have entered (3 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/07-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
 
   <details><summary>Check</summary>
 
@@ -365,7 +365,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
 ### Question 4
 
-- **(a)** What is a stochastic process? (1 mark) → [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
+- **(a)** What is a stochastic process? (1 mark) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
 
   <details><summary>Check</summary>
 
@@ -373,7 +373,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
   </details>
 
-- **(b)** In the harbor of Lagos, a ferry leaves every $T$ minutes to cross a canal, where $T$ is fixed. Passengers arrive according to a Poisson process with rate $\lambda$. The ferry has ample capacity. What is the expected total waiting time of all passengers joining a given crossing? (6 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
+- **(b)** In the harbor of Lagos, a ferry leaves every $T$ minutes to cross a canal, where $T$ is fixed. Passengers arrive according to a Poisson process with rate $\lambda$. The ferry has ample capacity. What is the expected total waiting time of all passengers joining a given crossing? (6 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/07-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
 
   <details><summary>Check</summary>
 
@@ -381,7 +381,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
   </details>
 
-- **(c)** Two competing real estate companies are trying to buy all the farms in a particular area for future housing development. Each year, 10% of the farmers sell to company A each year, 40% sell to company B and the remainder continue farming. Neither company ever sells any of the farms they purchase. (i) Draw a transition diagram for this Markov process and determine whether the associated Markov chain is absorbing (6 marks). (ii) Write a transition matrix in standard form (2 marks). (iii) If neither company owns any farms at the beginning of this competitive buying process, estimate the percentage of farms that each company will purchase in the long run (5 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/01d-absorbing-chains|Absorbing Markov Chains]]
+- **(c)** Two competing real estate companies are trying to buy all the farms in a particular area for future housing development. Each year, 10% of the farmers sell to company A each year, 40% sell to company B and the remainder continue farming. Neither company ever sells any of the farms they purchase. (i) Draw a transition diagram for this Markov process and determine whether the associated Markov chain is absorbing (6 marks). (ii) Write a transition matrix in standard form (2 marks). (iii) If neither company owns any farms at the beginning of this competitive buying process, estimate the percentage of farms that each company will purchase in the long run (5 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/05-absorbing-chains|Absorbing Markov Chains]]
 
   <details><summary>Check</summary>
 
@@ -391,7 +391,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
 ### Question 5
 
-- **(a)** What is a Poisson process? (2 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson Process]]
+- **(a)** What is a Poisson process? (2 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|The Poisson Process]]
 
   <details><summary>Check</summary>
 
@@ -399,7 +399,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
   </details>
 
-- **(b)** The number of customers arriving at a grocery store can be modeled by a Poisson process with intensity $\lambda = 10$ customers per hour. (i) Find the probability that there are 2 customers between 10.00am and 10.20am (4 marks). (ii) Find the probability that there are 3 customers between 10.00 and 10.20 and 7 customers between 10.20 and 11am (3 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson Process]]
+- **(b)** The number of customers arriving at a grocery store can be modeled by a Poisson process with intensity $\lambda = 10$ customers per hour. (i) Find the probability that there are 2 customers between 10.00am and 10.20am (4 marks). (ii) Find the probability that there are 3 customers between 10.00 and 10.20 and 7 customers between 10.20 and 11am (3 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|The Poisson Process]]
 
   <details><summary>Check</summary>
 
@@ -407,7 +407,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
   </details>
 
-- **(c)** Outline 3 features of a transition diagram. (3 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
+- **(c)** Outline 3 features of a transition diagram. (3 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
 
   <details><summary>Check</summary>
 
@@ -415,7 +415,7 @@ SSG 411, first semester 2023/2024 (answer any three; 2 hours).
 
   </details>
 
-- **(d)** On the Island of Joy, the weather each day is classified as sunny, cloudy or rainy. The next day's weather depends only on the weather of the present day and not on the weather of the previous days. If the present day is sunny, the next day will be sunny, cloudy or rainy with respective probabilities 0.70, 0.10 and 0.20. The transition probabilities are 0.50, 0.25 and 0.25 when the present day is cloudy and they are 0.40, 0.30 and 0.30 when the present day is rainy. How often is the weather sunny, cloudy and rainy over a long period of time? (8 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(d)** On the Island of Joy, the weather each day is classified as sunny, cloudy or rainy. The next day's weather depends only on the weather of the present day and not on the weather of the previous days. If the present day is sunny, the next day will be sunny, cloudy or rainy with respective probabilities 0.70, 0.10 and 0.20. The transition probabilities are 0.50, 0.25 and 0.25 when the present day is cloudy and they are 0.40, 0.30 and 0.30 when the present day is rainy. How often is the weather sunny, cloudy and rainy over a long period of time? (8 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -431,7 +431,7 @@ SSG 451, first semester 2021/2022 (answer any three; 2 hours).
 
 ### Question 1
 
-- **(a)** In the harbor of Lagos, a ferry leaves every $T$ minutes to cross a canal, where $T$ is fixed. Passengers arrive according to a Poisson process with rate $\lambda$. The ferry has ample capacity. What is the expected total waiting time of all passengers joining a given crossing? (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
+- **(a)** In the harbor of Lagos, a ferry leaves every $T$ minutes to cross a canal, where $T$ is fixed. Passengers arrive according to a Poisson process with rate $\lambda$. The ferry has ample capacity. What is the expected total waiting time of all passengers joining a given crossing? (4 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/07-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]]
 
   <details><summary>Check</summary>
 
@@ -439,7 +439,7 @@ SSG 451, first semester 2021/2022 (answer any three; 2 hours).
 
   </details>
 
-- **(b)** Island of Joy weather (sunny, cloudy, rainy), with the same transition probabilities as in 2023/24 Question 5(d). How often is the weather sunny, cloudy and rainy over a long period of time? (10 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(b)** Island of Joy weather (sunny, cloudy, rainy), with the same transition probabilities as in 2023/24 Question 5(d). How often is the weather sunny, cloudy and rainy over a long period of time? (10 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -447,7 +447,7 @@ SSG 451, first semester 2021/2022 (answer any three; 2 hours).
 
   </details>
 
-- **(c)** Let $X_n$ denote the quality of the $n$th item produced by a production system with $X_n = 0$ meaning 'good' and $X_n = 1$ meaning 'defective'. Suppose that $X_n$ evolves as a Markov chain whose transition probability matrix is $\begin{bmatrix} 0.99 & 0.01 \\ 0.12 & 0.88 \end{bmatrix}$. What is the probability that the fourth item is defective given that the first item is defective? (6 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
+- **(c)** Let $X_n$ denote the quality of the $n$th item produced by a production system with $X_n = 0$ meaning 'good' and $X_n = 1$ meaning 'defective'. Suppose that $X_n$ evolves as a Markov chain whose transition probability matrix is $\begin{bmatrix} 0.99 & 0.01 \\ 0.12 & 0.88 \end{bmatrix}$. What is the probability that the fourth item is defective given that the first item is defective? (6 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
 
   <details><summary>Check</summary>
 
@@ -457,7 +457,7 @@ SSG 451, first semester 2021/2022 (answer any three; 2 hours).
 
 ### Question 2
 
-- **(a)** The insurance question of 2023/24 Question 2(b): (i) draw the transition diagram (3 marks); (ii) the probability of being low-risk next year (5 marks); (iii) the year after the next (5 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
+- **(a)** The insurance question of 2023/24 Question 2(b): (i) draw the transition diagram (3 marks); (ii) the probability of being low-risk next year (5 marks); (iii) the year after the next (5 marks). → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
 
   <details><summary>Check</summary>
 
@@ -465,7 +465,7 @@ SSG 451, first semester 2021/2022 (answer any three; 2 hours).
 
   </details>
 
-- **(b)** The number of injuries per week for a smart chip factory follows a Poisson distribution with $\lambda = 0.5$. Find the probability that in a particular week, less than two accidents occur. (7 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson Process]]
+- **(b)** The number of injuries per week for a smart chip factory follows a Poisson distribution with $\lambda = 0.5$. Find the probability that in a particular week, less than two accidents occur. (7 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|The Poisson Process]]
 
   <details><summary>Check</summary>
 
@@ -475,7 +475,7 @@ SSG 451, first semester 2021/2022 (answer any three; 2 hours).
 
 ### Question 3
 
-- **(a)** What is a Markov chain? (2 marks) **(b)** Write the transition probability matrix of the diagram: A→A 0.6, A→B 0.2, A→C 0.2; B→A 0.9, B→B 0.02, B→C 0.08; C→A 0.4, C→C 0.6. (3 marks) **(c)** Find the first three powers of that transition matrix. (9 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
+- **(a)** What is a Markov chain? (2 marks) **(b)** Write the transition probability matrix of the diagram: A→A 0.6, A→B 0.2, A→C 0.2; B→A 0.9, B→B 0.02, B→C 0.08; C→A 0.4, C→C 0.6. (3 marks) **(c)** Find the first three powers of that transition matrix. (9 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
 
   <details><summary>Check</summary>
 
@@ -483,7 +483,7 @@ SSG 451, first semester 2021/2022 (answer any three; 2 hours).
 
   </details>
 
-- **(d)** Given that a transition matrix $B = \begin{bmatrix} 0.1 & 0.2 & 0.7 \\ 0.3 & 0.1 & 0.6 \\ 0.2 & 0.1 & 0.7 \end{bmatrix}$, evaluate the equilibrium vector of $B$. (7 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]]
+- **(d)** Given that a transition matrix $B = \begin{bmatrix} 0.1 & 0.2 & 0.7 \\ 0.3 & 0.1 & 0.6 \\ 0.2 & 0.1 & 0.7 \end{bmatrix}$, evaluate the equilibrium vector of $B$. (7 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/04-steady-state-and-regular-chains|The Steady State and Regular Chains]]
 
   <details><summary>Check</summary>
 
@@ -493,7 +493,7 @@ SSG 451, first semester 2021/2022 (answer any three; 2 hours).
 
 ### Question 4
 
-- **(a)** What is a stochastic process? (3 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
+- **(a)** What is a stochastic process? (3 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]]
 
   <details><summary>Check</summary>
 
@@ -501,7 +501,7 @@ SSG 451, first semester 2021/2022 (answer any three; 2 hours).
 
   </details>
 
-- **(b)** The ice-cream question of 2023/24 Question 2(a): at least 3 packs in a week, at most 7 in a week, more than 20 in a month. (4 marks each) → [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|The Poisson Process]]
+- **(b)** The ice-cream question of 2023/24 Question 2(a): at least 3 packs in a week, at most 7 in a week, more than 20 in a month. (4 marks each) → [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|The Poisson Process]]
 
   <details><summary>Check</summary>
 
@@ -509,7 +509,7 @@ SSG 451, first semester 2021/2022 (answer any three; 2 hours).
 
   </details>
 
-- **(c)** For $T = \begin{bmatrix} 0 & 0.7 & 0.3 \\ 0.8 & 0 & 0.2 \\ 0.4 & 0.6 & 0 \end{bmatrix}$, draw the transition diagram and find $T^2$. (5 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
+- **(c)** For $T = \begin{bmatrix} 0 & 0.7 & 0.3 \\ 0.8 & 0 & 0.2 \\ 0.4 & 0.6 & 0 \end{bmatrix}$, draw the transition diagram and find $T^2$. (5 marks) → [[mathematics/05-probability-statistics/06-stochastic-processes/03-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]]
 
   <details><summary>Check</summary>
 

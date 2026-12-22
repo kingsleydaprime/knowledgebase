@@ -100,7 +100,7 @@ The three controllers from the worked example, each hit by the same unit-step lo
 
 - **$G_e$ equivalence is exact, but only for the loop drawn.** Move the disturbance entry point and every "$\lim G_1$" conclusion moves with it.
 
-- **A sensor with dynamics shapes the transient too.** $H(s)$ is not just a DC gain; lesson 44's frequency view is where that bites.
+- **A sensor with dynamics shapes the transient too.** $H(s)$ is not just a DC gain; lesson 45's frequency view is where that bites.
 
 - **Disturbance rejection bought with controller gain spends stability margin,** exactly as lesson 34's tuning trades warn. There is no free steady-state accuracy.
 
@@ -172,7 +172,7 @@ You can find the steady-state error of any linear loop, from any input. **Next:*
 
 **Level:** Intermediate. **Covers:** Error caused by a disturbance, and where an integrator must sit to remove it.
 
-**Where it sits:** lesson 29 of 119, part 4 of 4 on steady-state error.
+**Where it sits:** lesson 29 of 121, part 4 of 4 on steady-state error.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 8 (section 4 and the disturbance objective); worked examples after N. S. Nise. Numbers checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-19-` images from `scripts/diagrams/control_wave30.py`, which asserts every $G_e$, settled value and disturbance error before drawing.

@@ -59,7 +59,7 @@ Remember this one: **$\zeta \approx 0.7$ is the classic design target**: about 5
 ## Reading the poles
 <!-- bite: 6a4bf68b-f8ad-4672-8976-2123a832db14 -->
 
-A pole's position in the s-plane carries both numbers, and once you can read it, pole placement (lesson 63) becomes intuitive.
+A pole's position in the s-plane carries both numbers, and once you can read it, pole placement (lesson 64) becomes intuitive.
 
 ![A complex pole drawn in the s-plane: its distance from the origin is the natural frequency, the angle theta from the negative real axis has cosine equal to the damping ratio, its horizontal distance from the imaginary axis is zeta times omega n, which sets the decay rate, and its height is the damped frequency.](images/ct-pole-geometry.svg)
 
@@ -272,7 +272,7 @@ You can sketch first- and second-order step responses and calculate the four spe
 
 **Level:** Intermediate. **Covers:** Second-order systems, their four shapes, reading the poles, and the step specifications you design against.
 
-**Where it sits:** lesson 20 of 119, part 2 of 4 on time response.
+**Where it sits:** lesson 20 of 121, part 2 of 4 on time response.
 
 **Source:** `[reference]` and the author's course notes (A. M. Hussein, *Control Engineering*, Benha University, chapter 7). Diagrams and numbers from `scripts/diagrams/control_theory.py`.
 

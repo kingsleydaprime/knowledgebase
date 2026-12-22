@@ -180,6 +180,6 @@ You can model rotational systems, gears and a DC motor. **Next:** [[control-theo
 
 **Level:** Intermediate. **Covers:** A two-inertia system, a load reflected through gears, motor constants from a curve, and a geared motor end to end.
 
-**Where it sits:** lesson 9 of 119, part 7 of 10 on modelling.
+**Where it sits:** lesson 9 of 121, part 7 of 10 on modelling.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 6 (sections 5 and 7, examples 6, 10 and 13). Numbers and the original diagrams from `scripts/diagrams/control_theory.py`; new worked-example pictures and their numbers from `scripts/diagrams/control_sweep.py`.

@@ -64,7 +64,7 @@ The part computing uses most.
 
 ### 6. Probability and statistics
 
-- [[mathematics/05-probability-statistics/index|Probability and Statistics]]: 6 lessons and 6 coming soon, from averages and charts to probability, distributions, estimating from samples, and processes that change randomly over time.
+- [[mathematics/05-probability-statistics/index|Probability and Statistics]]: 28 lessons and 3 coming soon, from averages and charts to probability, distributions, estimating from samples, and processes that change randomly over time.
 
 ### 7. Calculus
 
@@ -152,40 +152,40 @@ Read in order; each lesson names what it needs.
 60. [[mathematics/06-calculus/09-complex-analysis/05-conformal-mapping|Conformal Mapping]]: mappings that keep angles, and using them to solve problems.
 61. [[mathematics/06-calculus/09-complex-analysis/06-complex-integration|Complex Integration]]: integrating along a path in the complex plane.
 62. [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem]]: why closed integrals of analytic functions vanish, and how partial fractions evaluate the rest.
-   - [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|Cauchy's Integral Formula]]: evaluating closed integrals with poles of any order.
-63. [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Taylor and Laurent Series]]: power series of a complex function, and series with negative powers.
-64. [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus|Residue Calculus]]: residues and using them to evaluate real integrals.
+63. [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula|Cauchy's Integral Formula]]: evaluating closed integrals with poles of any order.
+64. [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series|Taylor and Laurent Series]]: power series of a complex function, and series with negative powers.
+65. [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus|Residue Calculus]]: residues and using them to evaluate real integrals.
    - Test yourself: [[mathematics/06-calculus/09-complex-analysis/ssg-433-question-bank|SSG 433 question bank]], the 2025/26 paper with model answers.
 
 **Fourier series and transforms**
 
-65. [[mathematics/06-calculus/10-fourier-and-transforms/01-fourier-series-1|Fourier Series 1: Periodic Functions]]: coming soon — writing a periodic function as a sum of sines and cosines, and the Dirichlet conditions.
-66. [[mathematics/06-calculus/10-fourier-and-transforms/02-fourier-series-2|Fourier Series 2: Odd, Even and Half-Range Series]]: coming soon — odd and even functions, and half-range sine and cosine series.
-67. [[mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3|Fourier Series 3: Parseval, Differentiation and Integration]]: coming soon — Parseval's identity, and differentiating and integrating a series term by term.
-68. [[mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform|The Laplace Transform]]: coming soon — the Laplace transform, its properties and table, and solving ODEs with it.
-69. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-convolution-theorem|The Convolution Theorem]]: coming soon — convolution, and why the transform of a convolution is a product.
-70. [[mathematics/06-calculus/10-fourier-and-transforms/06-inverse-transforms-and-the-bromwich-integral|Inverse Transforms and the Bromwich Integral]]: coming soon — inverting a Laplace transform by contour integration.
-71. [[mathematics/06-calculus/10-fourier-and-transforms/07-the-multiplication-theorem|The Multiplication Theorem]]: coming soon — the transform of a product, and Parseval's relation.
-72. [[mathematics/06-calculus/10-fourier-and-transforms/08-multiple-fourier-transforms|Multiple Fourier Transforms]]: coming soon — Fourier transforms in two and three dimensions.
-73. [[mathematics/06-calculus/10-fourier-and-transforms/09-the-mellin-hankel-and-hilbert-transforms|The Mellin, Hankel and Hilbert Transforms]]: coming soon — three more integral transforms and the problems each one suits.
-74. [[mathematics/06-calculus/10-fourier-and-transforms/10-operational-methods-for-pdes|Operational Methods for PDEs]]: coming soon — solving partial differential equations with transforms.
-75. [[mathematics/06-calculus/10-fourier-and-transforms/11-linear-integral-equations|Linear Integral Equations]]: coming soon — equations where the unknown sits inside an integral, and how to solve them.
+66. [[mathematics/06-calculus/10-fourier-and-transforms/01-fourier-series-1|Fourier Series 1: Periodic Functions]]: coming soon — writing a periodic function as a sum of sines and cosines, and the Dirichlet conditions.
+67. [[mathematics/06-calculus/10-fourier-and-transforms/02-fourier-series-2|Fourier Series 2: Odd, Even and Half-Range Series]]: coming soon — odd and even functions, and half-range sine and cosine series.
+68. [[mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3|Fourier Series 3: Parseval, Differentiation and Integration]]: coming soon — Parseval's identity, and differentiating and integrating a series term by term.
+69. [[mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform|The Laplace Transform]]: coming soon — the Laplace transform, its properties and table, and solving ODEs with it.
+70. [[mathematics/06-calculus/10-fourier-and-transforms/05-the-convolution-theorem|The Convolution Theorem]]: coming soon — convolution, and why the transform of a convolution is a product.
+71. [[mathematics/06-calculus/10-fourier-and-transforms/06-inverse-transforms-and-the-bromwich-integral|Inverse Transforms and the Bromwich Integral]]: coming soon — inverting a Laplace transform by contour integration.
+72. [[mathematics/06-calculus/10-fourier-and-transforms/07-the-multiplication-theorem|The Multiplication Theorem]]: coming soon — the transform of a product, and Parseval's relation.
+73. [[mathematics/06-calculus/10-fourier-and-transforms/08-multiple-fourier-transforms|Multiple Fourier Transforms]]: coming soon — Fourier transforms in two and three dimensions.
+74. [[mathematics/06-calculus/10-fourier-and-transforms/09-the-mellin-hankel-and-hilbert-transforms|The Mellin, Hankel and Hilbert Transforms]]: coming soon — three more integral transforms and the problems each one suits.
+75. [[mathematics/06-calculus/10-fourier-and-transforms/10-operational-methods-for-pdes|Operational Methods for PDEs]]: coming soon — solving partial differential equations with transforms.
+76. [[mathematics/06-calculus/10-fourier-and-transforms/11-linear-integral-equations|Linear Integral Equations]]: coming soon — equations where the unknown sits inside an integral, and how to solve them.
 
 **Partial differential equations**
 
-76. [[mathematics/06-calculus/06-pde/01-boundary-value-problems|Boundary Value Problems]]: coming soon — differential equations fixed by conditions at the edges.
-77. [[mathematics/06-calculus/06-pde/02-separation-of-variables|Separation of Variables]]: coming soon — solving a partial differential equation by splitting it into ordinary ones.
-78. [[mathematics/06-calculus/06-pde/03-laplaces-equation|Laplace's Equation]]: coming soon — Laplace's equation in rectangular, cylindrical and spherical coordinates.
-79. [[mathematics/06-calculus/06-pde/04-maxwells-equations|Maxwell's Equations]]: coming soon — the four equations of electromagnetism as partial differential equations.
+77. [[mathematics/06-calculus/06-pde/01-boundary-value-problems|Boundary Value Problems]]: coming soon — differential equations fixed by conditions at the edges.
+78. [[mathematics/06-calculus/06-pde/02-separation-of-variables|Separation of Variables]]: coming soon — solving a partial differential equation by splitting it into ordinary ones.
+79. [[mathematics/06-calculus/06-pde/03-laplaces-equation|Laplace's Equation]]: coming soon — Laplace's equation in rectangular, cylindrical and spherical coordinates.
+80. [[mathematics/06-calculus/06-pde/04-maxwells-equations|Maxwell's Equations]]: coming soon — the four equations of electromagnetism as partial differential equations.
 
 **Differential geometry**
 
-80. [[mathematics/06-calculus/11-differential-geometry/01-calculus-on-curves-and-surfaces|Calculus on Curves and Surfaces]]: coming soon — calculus of Euclidean space and of manifolds, the setting for differential geometry.
-81. [[mathematics/06-calculus/11-differential-geometry/02-shape-and-curvature|Shape and Curvature]]: coming soon — how much a curve bends, osculating circles and spheres, evolutes and involutes.
-82. [[mathematics/06-calculus/11-differential-geometry/03-the-fundamental-theorem-of-curves|The Fundamental Theorem of Curves]]: coming soon — why curvature and torsion fix a curve's shape, in the plane and in space.
-83. [[mathematics/06-calculus/11-differential-geometry/04-surfaces-and-the-fundamental-forms|Surfaces and the Fundamental Forms]]: coming soon — regular and ruled surfaces, and the first and second fundamental forms.
-84. [[mathematics/06-calculus/11-differential-geometry/05-manifolds|Manifolds]]: coming soon — differentiable and Riemannian manifolds.
-85. [[mathematics/06-calculus/11-differential-geometry/06-further-geometry|Further Geometry]]: coming soon — cohomology, integral and spectral geometry, knots and links, in outline.
+81. [[mathematics/06-calculus/11-differential-geometry/01-calculus-on-curves-and-surfaces|Calculus on Curves and Surfaces]]: coming soon — calculus of Euclidean space and of manifolds, the setting for differential geometry.
+82. [[mathematics/06-calculus/11-differential-geometry/02-shape-and-curvature|Shape and Curvature]]: coming soon — how much a curve bends, osculating circles and spheres, evolutes and involutes.
+83. [[mathematics/06-calculus/11-differential-geometry/03-the-fundamental-theorem-of-curves|The Fundamental Theorem of Curves]]: coming soon — why curvature and torsion fix a curve's shape, in the plane and in space.
+84. [[mathematics/06-calculus/11-differential-geometry/04-surfaces-and-the-fundamental-forms|Surfaces and the Fundamental Forms]]: coming soon — regular and ruled surfaces, and the first and second fundamental forms.
+85. [[mathematics/06-calculus/11-differential-geometry/05-manifolds|Manifolds]]: coming soon — differentiable and Riemannian manifolds.
+86. [[mathematics/06-calculus/11-differential-geometry/06-further-geometry|Further Geometry]]: coming soon — cohomology, integral and spectral geometry, knots and links, in outline.
 
 
 ### 8. Numerical methods

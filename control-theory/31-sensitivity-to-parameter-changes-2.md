@@ -60,7 +60,7 @@ Sensitivity to Parameter Changes 1 showed feedback shrinking the effect of a dri
 ## Worked example 5 continued: S + T = 1, and the peaking slip
 <!-- bite: 0c04dfd4-0515-4ba8-a4bd-41950689e2f2 -->
 
-**Put in the values.** $1 + L = -j$, so $S = 1/(-j) = \mathbf{j}$ ($|S| = \mathbf{1.00}$) and $T = (-1 - j)/(-j) = 1 - j$ ($|T| = \mathbf{1.41}$). Sum: $j + (1 - j) = \mathbf{1}$, exactly. But $|S| + |T| = 2.41$: adding magnitudes is the slip, and $|T| > 1$ is real — near crossover this loop *amplifies* both disturbances and sensitivity, which is lesson 51's fundamental limit arriving early.
+**Put in the values.** $1 + L = -j$, so $S = 1/(-j) = \mathbf{j}$ ($|S| = \mathbf{1.00}$) and $T = (-1 - j)/(-j) = 1 - j$ ($|T| = \mathbf{1.41}$). Sum: $j + (1 - j) = \mathbf{1}$, exactly. But $|S| + |T| = 2.41$: adding magnitudes is the slip, and $|T| > 1$ is real — near crossover this loop *amplifies* both disturbances and sensitivity, which is lesson 52's fundamental limit arriving early.
 
 ![Magnitudes of S and T against frequency for L equals 8 over s(s plus 2), with S passing 1.00 and T peaking at 1.41 near omega equals 2 radians per second, yet S plus T equals 1 exactly as complex numbers.](images/ct-w30-20-we5-peak.svg)
 
@@ -101,7 +101,7 @@ The last column is the lesson in one line: at every frequency the complex number
 
 4. **Assuming feedback protects against the sensor too.** Worked example 4: a +10% sensor drift moved the output $-7.4\%$, nearly undiminished and with the opposite sign.
 5. **Forgetting that an integrator forces $S(0) = 0$ only at zero frequency.** Loop gain is infinite at steady state and finite everywhere else; the protection is a low-frequency gift.
-6. **Blaming the plant for a sensitivity problem the loop gain caused.** Near crossover $|S|$ and $|T|$ peak whatever the plant; that is a loop-shaping fact (lesson 51), not a modelling error.
+6. **Blaming the plant for a sensitivity problem the loop gain caused.** Near crossover $|S|$ and $|T|$ peak whatever the plant; that is a loop-shaping fact (lesson 52), not a modelling error.
 
 ## Limits: what sensitivity can and cannot promise
 <!-- bite: 5f8ce374-26ff-40f6-b47e-2ef4dee4b001 -->
@@ -180,6 +180,6 @@ You can compute $S$ and $T$, predict percentage changes, and say where feedback 
 
 **Level:** Intermediate. **Covers:** Drift in a time constant, why sensor drift passes straight through, and why the two sensitivity functions always add to one.
 
-**Where it sits:** lesson 31 of 119, part 2 of 2 on sensitivity to parameter changes, between steady-state error (19) and PID control (21).
+**Where it sits:** lesson 31 of 121, part 2 of 2 on sensitivity to parameter changes, between steady-state error (19) and PID control (21).
 
 Planned from the SSG 522 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave30.py`; the runnable check was extracted and run with the output shown.

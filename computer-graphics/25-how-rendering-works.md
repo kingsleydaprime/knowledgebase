@@ -176,7 +176,7 @@ Follow the grey dashed grazing arrow: strength $2.0$, contribution $0$. In the r
 >
 > **Every rendering algorithm ever written is a way of approximating this integral.** Rasterised direct lighting truncates it at one bounce with no integral at all. Path tracing estimates it by Monte Carlo. **Knowing the equation tells you exactly what each technique is throwing away.**
 
-**And note the integral is high-dimensional**, which is why Monte Carlo is the method of choice — quadrature dies above ~4 dimensions and Monte Carlo's error is dimension-independent. → [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/index|Monte Carlo]]
+**And note the integral is high-dimensional**, which is why Monte Carlo is the method of choice — quadrature dies above ~4 dimensions and Monte Carlo's error is dimension-independent. → [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/index|Monte Carlo]]
 
 ## The real-time pipeline
 <!-- bite: 830ecbaa-9da9-4f32-a94e-7b16543b3a16 -->

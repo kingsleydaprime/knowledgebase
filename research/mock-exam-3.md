@@ -276,7 +276,7 @@ Give the two tools that make a long authoring document manageable, and what each
 
 A template (2 marks): styles and page layout already defined — set yours from the venue's or department's template first, then write into it, so structure is right by construction. Track changes (2 marks): every edit recorded by name, acceptable or rejectable one by one — the read-through where a second reader's comments become decisions instead of silent overwrites (1 mark): export the final PDF only after checking the exported file passes the venue's checks.
 
-**Revise:** [[research/17-authoring-tools|17 — Authoring Tools]].
+**Revise:** [[research/18-authoring-tools|18 — Authoring Tools]].
 
 </details>
 
@@ -296,7 +296,7 @@ Which is the strongest warning sign of a predatory venue?
 
 Guaranteed fast acceptance for a fee is the tell: real venues reject papers every week. Open access itself is legitimate (gold via the venue's charge, green via your own posted copy) — predatory venues mimic the charge without the review.
 
-**Revise:** [[research/18-venues-and-publication|18 — Venues and the Publication Process]].
+**Revise:** [[research/19-venues-and-publication|19 — Venues and the Publication Process]].
 
 </details>
 
@@ -309,7 +309,7 @@ Sketch the structure of a good review of someone else's paper, naming what each 
 
 Summary in two sentences (1 mark): what the paper claims, fairly. Strengths (1 mark): what is genuinely good, specifically. Major concerns (2 marks): each with what would fix it — a missing baseline, an unsupported claim — so the authors can act. Minor issues and recommendation with confidence (1 mark): the decision you advise, and how sure you are. A review that only destroys, or only praises, helps nobody; the editor decides, you inform.
 
-**Revise:** [[research/19-peer-review-and-rebuttals|19 — Peer Review and Rebuttals]].
+**Revise:** [[research/20-peer-review-and-rebuttals|20 — Peer Review and Rebuttals]].
 
 </details>
 
@@ -329,7 +329,7 @@ A slide is a full page of bullet text. What is wrong and what replaces it?
 
 A text slide makes the audience read instead of listen, and the speaker becomes a caption-reader. The figure carries the result (your figures from lesson 14 are ready-made slides), the slide carries one line, and the speaker carries the explanation — signposted aloud: "Now the result."
 
-**Revise:** [[research/20-presenting-and-defending|20 — Presenting and Defending]].
+**Revise:** [[research/21-presenting-and-defending|21 — Presenting and Defending]].
 
 </details>
 
@@ -344,7 +344,7 @@ Distinguish an executive summary from an abstract in one sentence each, and say 
 
 Executive summary (2 marks): the answer and recommendation first, for a known reader who may read nothing else — decision, numbers, actions. Abstract (2 marks): a stand-alone summary of the whole paper in five moves (problem, gap, what you did, key result, why it matters), written for strangers deciding whether to read on. A technical report opens with the executive summary (1 mark) because its reader must decide something; a paper opens with the abstract because its reader must first be persuaded.
 
-**Revise:** [[research/21-what-reports-are|21 — What Reports Are]].
+**Revise:** [[research/22-what-reports-are|22 — What Reports Are]].
 
 </details>
 
@@ -358,7 +358,7 @@ Using the diameter uncertainty, decide whether the 2.3% gap is a real difference
 
 Diameter uncertainty: 0.24 ÷ 12.0 = 2% (1 mark). Area depends on d², so the percentage doubles: about 4% in the area, hence about 4% in every theory depth (2 marks). The 2.3% gap sits inside that 4% (1 mark): it cannot be called a real difference until the diameter is measured more precisely (e.g. vernier callipers at ±0.01 cm) (1 mark).
 
-**Revise:** [[research/22-lab-reports|22 — Lab Reports]].
+**Revise:** [[research/23-lab-reports|23 — Lab Reports]].
 
 </details>
 
@@ -380,7 +380,7 @@ What to check:
 
 (2 marks for the three correctly labelled bars, 1 for proportional lengths from zero including the baseline, 1 for the weights being stated, 1 for the winner being identifiable at a glance.)
 
-**Revise:** [[research/23-technical-reports|23 — Technical Reports]].
+**Revise:** [[research/24-technical-reports|24 — Technical Reports]].
 
 </details>
 
@@ -393,7 +393,7 @@ Plan one answer covering both reports: (a) turn ten weeks of logbook entries int
 
 (a) Themes (2 marks): group entries by what was learned to do (pump repairs growing to solo work, safety checks, stockkeeping, training others), weeks cited as evidence inside each theme — never week-by-week. (b) Budget (3 marks): typical ranges Ch.1 6–8, Ch.2 12–15, Ch.3 12–15, Ch.4 15–18, Ch.5 4–5 pages (49–61 in all) for a 60-page body, appendices outside the count holding raw data, code and detail that would bury the chapters. A chapter far over budget sends detail to an appendix; far under means a choice went unexplained.
 
-**Revise:** [[research/24-siwes-and-internship-reports|24 — SIWES and Internship Reports]] and [[research/25-project-and-final-year-reports|25 — Project and Final-Year Reports]].
+**Revise:** [[research/25-siwes-and-internship-reports|25 — SIWES and Internship Reports]] and [[research/26-project-and-final-year-reports|26 — Project and Final-Year Reports]].
 
 </details>
 

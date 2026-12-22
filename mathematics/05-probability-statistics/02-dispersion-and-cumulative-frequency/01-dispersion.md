@@ -389,7 +389,7 @@ You are done with this lesson when you can:
 
 **Recap for later lookup:** range is worst-case fragile; IQR $= Q_3 - Q_1$ is resistant; $s^2 = \frac{1}{n-1}\sum(x-\bar{x})^2$ for a **sample**, $\div n$ for a **population**; dividing by $n$ on a sample underestimates by $\frac{n-1}{n}$; standard deviation restores the original units; ogives are plotted at class **upper bounds**; outlier fences at $Q_1 - 1.5\,\text{IQR}$ and $Q_3 + 1.5\,\text{IQR}$.
 
-**Next:** [[03-probability/01-probability|Probability]] — from describing data you have to reasoning about data you have not seen yet.
+**Next:** [[02-dispersion-and-cumulative-frequency/02-frequency-tables-by-hand|Frequency Tables by Hand]] — grouped data, the interpolated median and quartiles, worked on paper.
 
 ## Related
 <!-- bite: d817a578-ee16-4b13-bddb-3fe83d56c66c -->
@@ -397,7 +397,7 @@ You are done with this lesson when you can:
 - [[01-descriptive-statistics/01-descriptive-statistics|Descriptive Statistics]] — centre, of which this is the other half
 - [[04-random-variables-and-distributions/01-distributions|Distributions]] — where mean and variance become parameters
 - [[05-inference-and-estimation/01-inference|Inference and Estimation]] — where $\sigma/\sqrt{n}$ comes from
-- [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01a-frequency-tables-by-hand|Frequency Tables by Hand]]: grouped tables, ogives, skewness and kurtosis worked by hand (GEG 413)
+- [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/02-frequency-tables-by-hand|Frequency Tables by Hand]]: grouped tables, ogives, skewness and kurtosis worked by hand (GEG 413)
 
 ## About this lesson
 <!-- bite: 0f7002de-cb11-417d-84e8-c61406529bd2 -->

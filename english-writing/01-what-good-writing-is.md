@@ -78,7 +78,7 @@ Ada is a 200-level student in Block C of her hostel. She wrote this draft for th
 >
 > Every morning, the students in Block C wakes up by 5am to fetch water. The tap in the hostel have not worked since january. We carries buckets from the borehole which is behind the faculty, its a fifteen minutes walk. Many of us has missed our first lecture because of this. Last semester, the hall warden promise to buy a tank but nothing have happened. A 5000 litres tank cost about ₦450,000. If each of the 200 students in the block contribute ₦2,250 we can buy it ourself. In my opinion i think that the management should consider the possibility of looking into the matter urgently. Water is life.
 
-Her idea is good: a real problem, a cost, a plan. But the draft has **24 mistakes** of the kinds most student writing has: verbs that don't agree, a wrong tense, punctuation, capitals, numbers, wordiness and no paragraphs. Each lesson fixes one kind. Don't fix it yet: in lesson 19 you'll see it finished.
+Her idea is good: a real problem, a cost, a plan. But the draft has **24 mistakes** of the kinds most student writing has: verbs that don't agree, a wrong tense, punctuation, capitals, numbers, wordiness and no paragraphs. Each lesson fixes one kind. Don't fix it yet: in lesson 20 you'll see it finished.
 
 ## Step 1: set up your folder
 <!-- bite: a7d4292b-1896-4edf-bf9f-a1d49a43893e -->

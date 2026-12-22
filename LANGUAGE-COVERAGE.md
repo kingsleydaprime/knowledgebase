@@ -747,7 +747,7 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication]] | Python | — |
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients\|machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients]] | Python | — |
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization]] | Python | — |
-| other | [[machine-learning/08-deep-learning/03-training-loop-in-pytorch\|machine-learning/08-deep-learning/03-training-loop-in-pytorch]] | Python | — |
+| other | [[machine-learning/08-deep-learning/04-training-loop-in-pytorch\|machine-learning/08-deep-learning/04-training-loop-in-pytorch]] | Python | — |
 | other | [[machine-learning/09-computer-vision/01-cnns\|machine-learning/09-computer-vision/01-cnns]] | Python | — |
 | other | [[machine-learning/09-computer-vision/02-image-data-and-augmentation\|machine-learning/09-computer-vision/02-image-data-and-augmentation]] | Python | — |
 | other | [[machine-learning/09-computer-vision/03-transfer-learning\|machine-learning/09-computer-vision/03-transfer-learning]] | Python | — |
@@ -789,7 +789,7 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains\|mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains]] | Python | — |
 | other | [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1\|mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1]] | Python | — |
 | other | [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1\|mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1]] | Python | — |
-| other | [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/01-riemann-sums\|mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/01-riemann-sums]] | Python | — |
+| other | [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/01-riemann-sums\|mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/01-riemann-sums]] | Python | — |
 | other | [[mobile/04-declarative-ui\|mobile/04-declarative-ui]] | Kotlin | — |
 | other | [[mobile/05-state-and-architecture\|mobile/05-state-and-architecture]] | Kotlin | — |
 | other | [[mobile/06-navigation\|mobile/06-navigation]] | Kotlin | — |
@@ -803,9 +803,9 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[operations-research/09-nonlinear-optimisation\|operations-research/09-nonlinear-optimisation]] | Python | — |
 | other | [[operations-research/13-heuristics-and-metaheuristics\|operations-research/13-heuristics-and-metaheuristics]] | Python | — |
 | other | [[operations-research/14-decision-analysis-and-game-theory\|operations-research/14-decision-analysis-and-game-theory]] | Python | — |
-| other | [[operations-research/17-queueing-theory\|operations-research/17-queueing-theory]] | Python | — |
-| other | [[operations-research/18-inventory-models\|operations-research/18-inventory-models]] | Python | — |
-| other | [[operations-research/19-simulation\|operations-research/19-simulation]] | Python | — |
+| other | [[operations-research/18-queueing-theory\|operations-research/18-queueing-theory]] | Python | — |
+| other | [[operations-research/20-inventory-models\|operations-research/20-inventory-models]] | Python | — |
+| other | [[operations-research/22-simulation\|operations-research/22-simulation]] | Python | — |
 | other | [[os/02-processes-and-threads\|os/02-processes-and-threads]] | C | — |
 | other | [[os/04-virtual-memory\|os/04-virtual-memory]] | C | — |
 | other | [[os/05-memory-allocation\|os/05-memory-allocation]] | C | — |

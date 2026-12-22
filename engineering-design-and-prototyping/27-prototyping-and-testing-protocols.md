@@ -164,6 +164,6 @@ You can tell low- from high-fidelity prototypes, say what a test protocol contai
 
 **Level:** Intermediate. **Covers:** low- and high-fidelity prototypes, what a testing protocol contains, and a full performance and usability protocol for a desk stand.
 
-**Where it sits:** lesson 27 of 36, in part 7 (prototyping and fabrication).
+**Where it sits:** lesson 27 of 42, in part 7 (prototyping and fabrication).
 
 **Source:** the prototyping steps come from the author's own SSG 532 notes. The testing protocol was written for the exam from general engineering knowledge; it is not in the lecture notes.

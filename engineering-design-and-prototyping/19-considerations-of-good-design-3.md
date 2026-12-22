@@ -165,6 +165,6 @@ You can list the five regulatory and social issues, say what standards are and w
 
 **Level:** Beginner. **Covers:** specifications and standards, codes of ethics, public health and safety agencies, human factor engineering, and the behaviour of the end-user.
 
-**Where it sits:** lesson 19 of 36, in part 5 (what makes a design good).
+**Where it sits:** lesson 19 of 42, in part 5 (what makes a design good).
 
 **Source:** the author's own SSG 532 notes (lecture 4). The note on Nigerian standards bodies and the kettle example were added.

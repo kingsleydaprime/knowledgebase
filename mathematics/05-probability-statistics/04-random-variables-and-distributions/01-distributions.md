@@ -409,7 +409,7 @@ You are done with this lesson when you can:
 
 **Recap for later lookup:** $E[X] = \sum xP(x)$; $\operatorname{Var}(X) = E[X^2]-(E[X])^2$; expectation is **always** linear, variance adds only under independence; Bernoulli $p$, $p(1-p)$; binomial $np$, $np(1-p)$; geometric $1/p$; Poisson $\lambda$, $\lambda$ — mean equals variance; normal $\mu$, $\sigma^2$ with $68$–$95$–$99.7$ and $z = \frac{x-\mu}{\sigma}$; Poisson is the $n\to\infty$, $p\to0$, $np=\lambda$ limit of binomial.
 
-**Next:** [[05-inference-and-estimation/01-inference|Inference and Estimation]] — going from a sample back to the population, and what a confidence interval actually promises.
+**Next:** [[04-random-variables-and-distributions/02-random-variables-by-hand|Random Variables by Hand]] — pdf, cdf, moments and percentiles worked on paper.
 
 ## Related
 <!-- bite: 84dc7964-fd6d-4a73-96cc-d9781444ba10 -->
@@ -418,8 +418,8 @@ You are done with this lesson when you can:
 - [[02-dispersion-and-cumulative-frequency/01-dispersion|Dispersion]] — where mean and variance came from
 - [[06-error-correcting-codes|Error-Correcting Codes]] — binomial reasoning about bit errors
 - [[05-inference-and-estimation/01-inference|Inference]] — the Central Limit Theorem in full
-- [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01a-random-variables-by-hand|Random Variables by Hand]] and the parts after it: pdfs, mgfs and the standard distributions worked by hand (GEG 413)
-- [[04-random-variables-and-distributions/01e-chebyshevs-inequality|Chebyshev's Inequality]] — a bound that needs only the mean and variance
+- [[mathematics/05-probability-statistics/04-random-variables-and-distributions/02-random-variables-by-hand|Random Variables by Hand]] and the parts after it: pdfs, mgfs and the standard distributions worked by hand (GEG 413)
+- [[04-random-variables-and-distributions/06-chebyshevs-inequality|Chebyshev's Inequality]] — a bound that needs only the mean and variance
 
 ## About this lesson
 <!-- bite: e48fb7cf-3988-4cbe-b79f-0f7652204301 -->

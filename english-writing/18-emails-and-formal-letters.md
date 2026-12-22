@@ -272,15 +272,15 @@ You're done when you can write a specific subject line, structure a formal email
 
 Recap: a specific subject line; *Dear* + title + name; the purpose in the first sentence; only the details needed; a clear request with a date; *thank you*, *Yours sincerely* and your full details. Polite and direct, on one screen, with no chat language.
 
-**Next:** [[english-writing/19-editing-a-whole-piece|Editing a Whole Piece]]. You've practised every habit one at a time. Next you put them in order, seven passes from big to small, and see Ada's article finished.
+**Next:** [[english-writing/19-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]]. Emails and letters leave the building. Next come the documents that stay inside a workplace: request emails, memos, agendas and minutes.
 
 ## Related
 <!-- bite: 0c35f0fa-c8b1-4c80-9972-96cee748278b -->
 
 - [[english-writing/15-cutting-and-editing|Cutting and Editing]]: specific requests.
 - [[english-writing/11-capitals-numbers-and-abbreviations|Capitals, Numbers and Abbreviations]]: titles, dates and money in emails.
-- [[research/24-siwes-and-internship-reports|SIWES and Internship Reports]]: where many of your formal emails will lead.
-- [[english-writing/18a-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]]: writing inside a workplace.
+- [[research/25-siwes-and-internship-reports|SIWES and Internship Reports]]: where many of your formal emails will lead.
+- [[english-writing/19-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]]: writing inside a workplace.
 
 ## About this lesson
 <!-- bite: f7fd2d23-2cba-416c-b6b0-131fa75bb00d -->

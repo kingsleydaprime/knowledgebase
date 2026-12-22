@@ -44,7 +44,7 @@ Think of a machine filling bottles. Checking only the last bottle tells you almo
 8. **Process improvement**, then **8a, quality management systems**.
 9. **Six Sigma:** DPMO, RTY, DMAIC, DFSS, Taguchi.
 
-Lesson 10 is not written yet; past papers are in the [[statistical-quality-control/ssg-432-question-bank|SSG 432 question bank]].
+Lesson 12 is not written yet; past papers are in the [[statistical-quality-control/ssg-432-question-bank|SSG 432 question bank]].
 
 By the end of the subject you will describe a process's output, watch it with charts, judge capability against a specification, use sampling plans for batches, and improve a process by removing causes of variation.
 
@@ -83,7 +83,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Capability, measured by Cp and Cpk in lesson 06.
+   Capability, measured by Cp and Cpk in lesson 07.
 
    </details>
 

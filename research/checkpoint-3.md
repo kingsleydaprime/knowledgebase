@@ -6,7 +6,7 @@ minutes: 60
 
 # Research and Paper Writing Checkpoint 3: Figures from Data, Types, Citations and Review
 
-A 1-hour test on lessons 01 to 19, leaning on the newest lessons (14 to 19): drawing figures from data, paper types and styles, citations and authoring tools, venues, and peer review. Take it when you have finished lesson 19, before presenting and defending.
+A 1-hour test on lessons 01 to 20, leaning on the newest lessons (14 to 20): drawing figures from data, paper types and styles, citations and authoring tools, venues, and peer review. Take it when you have finished lesson 20, before presenting and defending.
 
 **Instructions:** answer **all 19 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -175,7 +175,7 @@ Every heading in a paper must change font and size. What is the right way, and w
 
 Redefine the style: a style is formatting defined once and applied everywhere, so one edit updates every heading (and the table of contents built from them). Direct formatting on selected text must be repeated heading by heading and is exactly what breaks when the template changes.
 
-**Revise:** [[research/17-authoring-tools|17 — Authoring Tools]].
+**Revise:** [[research/18-authoring-tools|18 — Authoring Tools]].
 
 </details>
 
@@ -187,7 +187,7 @@ Text in the body that says "Figure 2 shows…" and updates itself when figures a
 
 **Cross-reference** — a field pointing at a caption or heading number. Insert a figure early and every caption number and every cross-reference follows without hand renumbering; hand-typed numbers silently point at the wrong figures.
 
-**Revise:** [[research/17-authoring-tools|17 — Authoring Tools]].
+**Revise:** [[research/18-authoring-tools|18 — Authoring Tools]].
 
 </details>
 
@@ -199,7 +199,7 @@ A researcher's papers are cited 12, 10, 6, 6, 5 and 2 times. What is the h-index
 
 Sorted: 12, 10, 6, 6, 5, 2. Five papers have at least 5 citations, but only four have at least 6 — so the largest h with at least h papers cited at least h times is **h = 5**. It counts attention, not quality, and is gamed the moment it is chased.
 
-**Revise:** [[research/18-venues-and-publication|18 — Venues and the Publication Process]].
+**Revise:** [[research/19-venues-and-publication|19 — Venues and the Publication Process]].
 
 </details>
 
@@ -217,7 +217,7 @@ A journal emails you soliciting a paper, promises review in five days and accept
 
 Predatory: it charges to publish without real peer review, and the solicitation, guaranteed speed and absent indexing are the tells. Reach venues through the literature instead — where the papers you cite appeared — and read three recent papers there for style before submitting anywhere.
 
-**Revise:** [[research/18-venues-and-publication|18 — Venues and the Publication Process]].
+**Revise:** [[research/19-venues-and-publication|19 — Venues and the Publication Process]].
 
 </details>
 
@@ -235,7 +235,7 @@ A journal decision reads "major revision". What does it mean?
 
 Major revision: the editor wants substantial changes (here, typically missing baselines, unclear claims or gaps in method) and will send the revised paper back for review. Minor revision asks for small fixes only. Either way the response letter must thank, change, quote, and point to page and line for every concern.
 
-**Revise:** [[research/19-peer-review-and-rebuttals|19 — Peer Review and Rebuttals]].
+**Revise:** [[research/20-peer-review-and-rebuttals|20 — Peer Review and Rebuttals]].
 
 </details>
 
@@ -247,7 +247,7 @@ In a journal's revise-and-resubmit, the author's point-by-point reply sent with 
 
 **Letter.** (A conference rebuttal is the shorter pre-decision reply; a registered report is different again — its plan is reviewed before data collection.) The response letter's job: thank each reviewer, state what changed, quote the new text, and give page and line — for every concern, not only the easy ones.
 
-**Revise:** [[research/19-peer-review-and-rebuttals|19 — Peer Review and Rebuttals]].
+**Revise:** [[research/20-peer-review-and-rebuttals|20 — Peer Review and Rebuttals]].
 
 </details>
 
@@ -265,7 +265,7 @@ A reviewer writes: "The topic is unimportant." What is the strongest reply move?
 
 Significance is a judgement, so answer judgement with evidence: restate the concern fairly, show who decides differently because of this result (effect size in plain units), and point to the exact added lines. Answering only the easy reviews is the fastest way to be rejected at the next round.
 
-**Revise:** [[research/19-peer-review-and-rebuttals|19 — Peer Review and Rebuttals]].
+**Revise:** [[research/20-peer-review-and-rebuttals|20 — Peer Review and Rebuttals]].
 
 </details>
 
@@ -297,10 +297,10 @@ Draft the skeleton of a response-letter entry answering this review: "R2: The co
 
 Thank and restate (1 mark): "We thank the reviewer for this point — a number without a baseline cannot show anything is good, and we have added the baselines throughout." Change and quote (2 marks): the new baseline result inserted, quoted: "App B was right on 79% of days against 61% for the best simple guess (new Table 1, p. 4)" — quoted text, not a promise. Point (1 mark): "Changes on p. 4, lines 12–15 and Table 1; Figure 1 caption now reads '…(%, n = 28)' (p. 5, line 3)." Minor point answered in the same entry (1 mark): the caption unit fixed and pointed to, last. No concern is answered with thanks alone, and none is skipped because it was easy.
 
-**Revise:** [[research/19-peer-review-and-rebuttals|19 — Peer Review and Rebuttals]].
+**Revise:** [[research/20-peer-review-and-rebuttals|20 — Peer Review and Rebuttals]].
 
 </details>
 
 ## About this checkpoint
 
-Covers lessons 01–19, leaning on lessons 14–19 (at least one question on every lesson from 14 to 19). Every example is fresh, and every number is asserted in `scripts/diagrams/research.py` (`wave28_cp_checks`, plus the earlier functions). The chart critique in Question 18 is drawn by the same script (`cp3_chart_critique`).
+Covers lessons 01–20, leaning on lessons 14–20 (at least one question on every lesson from 14 to 20). Every example is fresh, and every number is asserted in `scripts/diagrams/research.py` (`wave28_cp_checks`, plus the earlier functions). The chart critique in Question 18 is drawn by the same script (`cp3_chart_critique`).

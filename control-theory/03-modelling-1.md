@@ -179,7 +179,7 @@ You can turn a physical balance into a transfer function and read its DC gain. *
 
 - Previous: [[control-theory/02-what-control-theory-is-2|02 — What Control Theory Is 2: Costs, Feedforward and Requirements]] — the promises a loop must keep, which these models will be judged against.
 - [[control-theory/19-time-response-1|19 — Time Response 1: First-Order Systems]]: what these poles produce over time.
-- [[control-theory/55-state-space-1|55 — State Space 1: States and the State Equation]]: the other way to write a model.
+- [[control-theory/56-state-space-1|56 — State Space 1: States and the State Equation]]: the other way to write a model.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -187,6 +187,6 @@ You can turn a physical balance into a transfer function and read its DC gain. *
 
 **Level:** Intermediate. **Covers:** Turning physics into a differential equation, then into a transfer function you can read the DC gain from.
 
-**Where it sits:** lesson 3 of 119, part 1 of 10 on modelling.
+**Where it sits:** lesson 3 of 121, part 1 of 10 on modelling.
 
 **Source:** `[reference]`, assembled from standard control texts. Original diagrams and numbers from `scripts/diagrams/control_theory.py`; new worked-example pictures from `scripts/diagrams/control_sweep.py`, which asserts their numbers.

@@ -53,7 +53,7 @@ The **NEPA Watch hub**: the Raspberry Pi that collects readings from the measuri
 
 ## Related
 
-- [[embedded/index|Embedded Systems]]: lesson 26 says when a Linux board is the right choice
+- [[embedded/index|Embedded Systems]]: lesson 28 says when a Linux board is the right choice
 - [[embedded/tools/index|All embedded tools]] · [[os/index|Operating Systems]]
 
 *Source: [scaffold] — drafted for the NEPA Watch hub, Pi 4 and Pi 5. Planned 2026-12-17; every lesson is still a stub.*

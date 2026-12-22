@@ -193,6 +193,6 @@ You can explain why a factor of safety is needed, calculate stress, factor of sa
 
 **Level:** Intermediate. **Covers:** why a factor of safety is needed, stress, factor of safety, allowable stress, typical values, and the safety versus weight and cost trade-off.
 
-**Where it sits:** lesson 25 of 36, in part 6 (detailed design).
+**Where it sits:** lesson 25 of 42, in part 6 (detailed design).
 
 **Source:** written from general engineering knowledge; it is not in the SSG 532 lecture notes. The typical values are rough; real ones come from each industry's standards. The worked numbers are checked by `scripts/diagrams/engineering_design.py`.

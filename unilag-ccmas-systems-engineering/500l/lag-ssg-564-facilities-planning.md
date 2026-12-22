@@ -23,14 +23,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
 5. **[[facility-planning/03-material-handling-systems-design|Designing materials handling systems and selecting equipment]]**
 6. **[[facility-planning/04-analytical-layout-procedures|Layout generation: pairwise exchange and graph-based methods]]**
 7. **[[facility-planning/05-computerised-layout-approaches|Computerised layout: CRAFT, MCRAFT, BLOCPLAN, LOGIC and CORELAP]]**
-8. **[[production-planning-and-inventory-control/19-warehouse-control|Storage and warehouse layout design]]**
-   - [[production-planning-and-inventory-control/19-warehouse-control#What warehouse control is|What warehouse control is]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#The six principles of warehousing|The six principles of warehousing]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#The flow of goods|The flow of goods]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#Handling equipment and storage systems|Handling equipment and storage systems]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#The warehouse management system|The warehouse management system]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#Counting and rotating stock|Counting and rotating stock]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#Worked example: a cycle-count plan|Worked example: a cycle-count plan]]
+8. **[[production-planning-and-inventory-control/20-warehouse-control|Storage and warehouse layout design]]**
+   - [[production-planning-and-inventory-control/20-warehouse-control#What warehouse control is|What warehouse control is]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#The six principles of warehousing|The six principles of warehousing]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#The flow of goods|The flow of goods]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#Handling equipment and storage systems|Handling equipment and storage systems]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#The warehouse management system|The warehouse management system]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#Counting and rotating stock|Counting and rotating stock]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#Worked example: a cycle-count plan|Worked example: a cycle-count plan]]
 
 ## About this page
 

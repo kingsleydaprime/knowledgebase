@@ -34,7 +34,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-architecture/06-the-datapath#Control signals|Control signals]]
    - [[computer-architecture/06-the-datapath#Clocking|Clocking]]
    - [[computer-architecture/06-the-datapath#What real CPUs do instead|What real CPUs do instead]]
-3. **[[embedded/04-typical-8-bit-and-16-bit-microprocessors|Typical 8-bit and 16-bit microprocessors (Intel and Motorola)]]**
+3. **[[embedded/05-typical-8-bit-and-16-bit-microprocessors|Typical 8-bit and 16-bit microprocessors (Intel and Motorola)]]**
 4. **[[computer-architecture/03-instruction-sets|The programming model: registers, memory and addressing modes]]**
    - [[computer-architecture/03-instruction-sets#What an instruction does|What an instruction does]]
    - [[computer-architecture/03-instruction-sets#Registers|Registers]]
@@ -68,8 +68,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[os/04-virtual-memory#Copy-on-write|Copy-on-write]]
    - [[os/04-virtual-memory#Swap|Swap]]
    - [[os/04-virtual-memory#Reading a process's memory|Reading a process's memory]]
-7. **[[embedded/05-memory-interfacing-and-address-decoding|Memory interfacing and address decoding]]**
-8. **[[embedded/06-i-o-interfacing|I/O interfacing: memory-mapped and isolated I/O, bus timing]]**
+7. **[[embedded/06-memory-interfacing-and-address-decoding|Memory interfacing and address decoding]]**
+8. **[[embedded/07-i-o-interfacing|I/O interfacing: memory-mapped and isolated I/O, bus timing]]**
 9. **[[hardware/05-communication-protocols|Peripheral interfacing: PPI/PIA, USART/UART, DMA, timers and counters]]**
    - [[hardware/05-communication-protocols#What a communication protocol is|What a communication protocol is]]
    - [[hardware/05-communication-protocols#UART — The Simplest|UART — The Simplest]]
@@ -109,17 +109,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[embedded/02-microprocessors-microcontrollers-and-single-board-computers#Microcontroller families|Microcontroller families]]
    - [[embedded/02-microprocessors-microcontrollers-and-single-board-computers#Worked example: choosing the kind of computer|Worked example: choosing the kind of computer]]
    - [[embedded/02-microprocessors-microcontrollers-and-single-board-computers#Your turn: RISC or CISC?|Your turn: RISC or CISC?]]
-   - [[embedded/10-how-code-gets-onto-the-chip#What the toolchain is|What the toolchain is]]
-   - [[embedded/10-how-code-gets-onto-the-chip#The steps from source to chip|The steps from source to chip]]
-   - [[embedded/10-how-code-gets-onto-the-chip#Assemblers and object files|Assemblers and object files]]
-   - [[embedded/10-how-code-gets-onto-the-chip#The linker: static and dynamic linking|The linker: static and dynamic linking]]
-   - [[embedded/10-how-code-gets-onto-the-chip#The Intel HEX file|The Intel HEX file]]
-   - [[embedded/10-how-code-gets-onto-the-chip#Worked example: reading a HEX record|Worked example: reading a HEX record]]
-   - [[embedded/10-how-code-gets-onto-the-chip#MPLAB X IDE, the compiler and the IPE|MPLAB X IDE, the compiler and the IPE]]
-   - [[embedded/10-how-code-gets-onto-the-chip#The workflow for a PIC32 project|The workflow for a PIC32 project]]
-   - [[embedded/10-how-code-gets-onto-the-chip#Simulator first, then the hardware debugger|Simulator first, then the hardware debugger]]
-   - [[embedded/10-how-code-gets-onto-the-chip#Configuration bits|Configuration bits]]
-   - [[embedded/10-how-code-gets-onto-the-chip#Your turn: check a HEX record|Your turn: check a HEX record]]
+   - [[embedded/11-how-code-gets-onto-the-chip#What the toolchain is|What the toolchain is]]
+   - [[embedded/11-how-code-gets-onto-the-chip#The steps from source to chip|The steps from source to chip]]
+   - [[embedded/11-how-code-gets-onto-the-chip#Assemblers and object files|Assemblers and object files]]
+   - [[embedded/11-how-code-gets-onto-the-chip#The linker: static and dynamic linking|The linker: static and dynamic linking]]
+   - [[embedded/11-how-code-gets-onto-the-chip#The Intel HEX file|The Intel HEX file]]
+   - [[embedded/11-how-code-gets-onto-the-chip#Worked example: reading a HEX record|Worked example: reading a HEX record]]
+   - [[embedded/11-how-code-gets-onto-the-chip#MPLAB X IDE, the compiler and the IPE|MPLAB X IDE, the compiler and the IPE]]
+   - [[embedded/11-how-code-gets-onto-the-chip#The workflow for a PIC32 project|The workflow for a PIC32 project]]
+   - [[embedded/11-how-code-gets-onto-the-chip#Simulator first, then the hardware debugger|Simulator first, then the hardware debugger]]
+   - [[embedded/11-how-code-gets-onto-the-chip#Configuration bits|Configuration bits]]
+   - [[embedded/11-how-code-gets-onto-the-chip#Your turn: check a HEX record|Your turn: check a HEX record]]
    - [[hardware/04-microcontrollers#What a microcontroller is|What a microcontroller is]]
    - [[hardware/04-microcontrollers#The Big Players|The Big Players]]
    - [[hardware/04-microcontrollers#How You Program a Microcontroller|How You Program a Microcontroller]]

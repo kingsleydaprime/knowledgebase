@@ -18,16 +18,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[mathematics/06-calculus/05-ode/01-what-differential-equations-are|Ordinary differential equations: theory and applications]]**
 2. **[[mathematics/06-calculus/05-ode/02-first-order-odes-1|Methods of solution for first-order ODEs]]**
 3. **[[mathematics/06-calculus/05-ode/04-higher-order-linear-equations|Second-order differential equations]]**
-4. **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1|Solving ODEs numerically]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#What solving an ODE numerically is|What solving an ODE numerically is]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Higher-order ODEs as first-order systems|Higher-order ODEs as first-order systems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 1: a second-order ODE as a system|Worked example 1: a second-order ODE as a system]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Euler's method|Euler's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 2: three Euler steps|Worked examples]] (2)
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Runge–Kutta|Runge–Kutta]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 4: one RK4 step|Worked example 4: one RK4 step]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Adaptive step size|Adaptive step size]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 5: resizing the step|Worked example 5: resizing the step]]
+4. **[[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Solving ODEs numerically]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#What solving an ODE numerically is|What solving an ODE numerically is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Higher-order ODEs as first-order systems|Higher-order ODEs as first-order systems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Worked example 1: a second-order ODE as a system|Worked example 1: a second-order ODE as a system]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Euler's method|Euler's method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Worked example 2: three Euler steps|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Runge–Kutta|Runge–Kutta]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Worked example 4: one RK4 step|Worked example 4: one RK4 step]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Adaptive step size|Adaptive step size]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Worked example 5: resizing the step|Worked example 5: resizing the step]]
 5. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Vectors and vector-valued functions]]**
 6. **[[mathematics/06-calculus/07-vector-calculus/03-line-integrals|Line integrals]]**
 7. **[[mathematics/06-calculus/04-calculus-3/02-multiple-integrals|Multiple integrals and their applications]]**

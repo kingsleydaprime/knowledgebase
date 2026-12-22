@@ -39,7 +39,7 @@ The plateau is the **representative elementary volume (REV)** — large enough t
 - **Rarefied gases** — at high altitude the mean free path approaches the body size. The **Knudsen number** $Kn = \lambda / L$ tells you: $Kn \lesssim 0.01$ and continuum is fine; above ~0.1 you need kinetic theory
 - **Nanoscale** — a 5 nm film is tens of atoms thick. Molecular dynamics territory
 - **Granular materials** — sand is a continuum at the scale of a beach and discrete at the scale of a grain
-- **Cracks** — a crack tip has a stress singularity in continuum theory, which is the theory announcing it's outside its domain. Fracture mechanics works around this → [[continuum-mechanics/12-failure-and-yield|Failure and Yield]]
+- **Cracks** — a crack tip has a stress singularity in continuum theory, which is the theory announcing it's outside its domain. Fracture mechanics works around this → [[continuum-mechanics/18-failure-and-yield|Failure and Yield]]
 
 **What you gain** is enormous: the machinery of calculus. Fields, derivatives, integrals, and PDEs instead of $10^{23}$ coupled ODEs.
 
@@ -50,9 +50,9 @@ The structural insight worth having early. Both obey the same conservation laws:
 
 $$\text{mass} \quad \text{momentum} \quad \text{angular momentum} \quad \text{energy}$$
 
-Those give you equations relating stress to motion, and they're **the same equations for steel, water, air, blood, and rock**. → [[continuum-mechanics/06-conservation-laws|Conservation Laws]]
+Those give you equations relating stress to motion, and they're **the same equations for steel, water, air, blood, and rock**. → [[continuum-mechanics/12-conservation-laws|Conservation Laws]]
 
-The equations are also **underdetermined** — more unknowns than equations. What closes the system is a **constitutive model**: a statement about how _this particular material_ responds to deformation. → [[continuum-mechanics/07-constitutive-models|Constitutive Models]]
+The equations are also **underdetermined** — more unknowns than equations. What closes the system is a **constitutive model**: a statement about how _this particular material_ responds to deformation. → [[continuum-mechanics/13-constitutive-models|Constitutive Models]]
 
 |                     | Solid                                               | Fluid                                                     |
 | ------------------- | --------------------------------------------------- | --------------------------------------------------------- |
@@ -70,11 +70,11 @@ Which is why the same course covers Navier–Stokes and beam bending, and why **
 
 Every problem in this field is assembled from three parts, and knowing which one you're missing is most of getting unstuck:
 
-**1. Kinematics** — the geometry of deformation. How do you describe motion and quantify "how much has this deformed"? No physics, just geometry. → [[continuum-mechanics/03-kinematics-of-deformation|03]], [[continuum-mechanics/04-strain-measures|04]]
+**1. Kinematics** — the geometry of deformation. How do you describe motion and quantify "how much has this deformed"? No physics, just geometry. → [[continuum-mechanics/08-kinematics-of-deformation|08]], [[continuum-mechanics/09-strain-measures|09]]
 
-**2. Balance laws** — conservation of mass, momentum, energy. Physics, and **material-independent**. → [[continuum-mechanics/06-conservation-laws|06]]
+**2. Balance laws** — conservation of mass, momentum, energy. Physics, and **material-independent**. → [[continuum-mechanics/12-conservation-laws|12]]
 
-**3. Constitutive models** — how this material relates stress to deformation. Material-specific, and **empirical**. → [[continuum-mechanics/07-constitutive-models|07]]
+**3. Constitutive models** — how this material relates stress to deformation. Material-specific, and **empirical**. → [[continuum-mechanics/13-constitutive-models|13]]
 
 ```text
 kinematics  +  balance laws  +  constitutive model  =  a solvable problem
@@ -109,14 +109,14 @@ A recurring source of confusion, so it's worth naming now.
 
 **Eulerian (spatial)** — watch a fixed point in space. "What's the velocity _at this location_ right now?" Natural for fluids, where tracking individual water molecules is absurd.
 
-Both describe the same physics. Solid mechanics is usually Lagrangian, fluid mechanics usually Eulerian, and **the translation between them is where a lot of the notation comes from** — the material derivative, the two stress measures, the several strain measures. → [[continuum-mechanics/03-kinematics-of-deformation|Kinematics]]
+Both describe the same physics. Solid mechanics is usually Lagrangian, fluid mechanics usually Eulerian, and **the translation between them is where a lot of the notation comes from** — the material derivative, the two stress measures, the several strain measures. → [[continuum-mechanics/08-kinematics-of-deformation|Kinematics]]
 
 ## The simplifying assumptions
 <!-- bite: 7ccce2d5-b446-4ef0-aedc-a53c3be695e8 -->
 
 Most engineering practice is continuum mechanics plus assumptions that make it tractable. Knowing which are active is the skill:
 
-**Small strain** — deformations under ~1%. Lets you use the linearised strain tensor and ignore the difference between deformed and undeformed geometry. **This one assumption removes most of the difficulty**, and it's why undergraduate solid mechanics is manageable. → [[continuum-mechanics/10-finite-deformation|Finite Deformation]] is what happens without it.
+**Small strain** — deformations under ~1%. Lets you use the linearised strain tensor and ignore the difference between deformed and undeformed geometry. **This one assumption removes most of the difficulty**, and it's why undergraduate solid mechanics is manageable. → [[continuum-mechanics/16-finite-deformation|Finite Deformation]] is what happens without it.
 
 **Linear elasticity** — stress proportional to strain, fully reversible. True for metals below yield, false for rubber, soil, and anything plastic.
 
@@ -152,7 +152,7 @@ The order is deliberate: **kinematics before stress before balance laws before c
 <!-- bite: c531c512-7625-4a61-8ee3-efa92d966987 -->
 
 - [[continuum-mechanics/02-index-notation-and-tensors|Index Notation and Tensors]] — the language
-- [[continuum-mechanics/07-constitutive-models|Constitutive Models]] — where the modelling error lives
+- [[continuum-mechanics/13-constitutive-models|Constitutive Models]] — where the modelling error lives
 - [[hardware/01-electricity|Hardware: Electricity]] — the other physical domain here
 - [[continuum-mechanics/index|Continuum mechanics map]]
 

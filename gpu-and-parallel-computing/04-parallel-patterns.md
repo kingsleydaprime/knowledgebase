@@ -103,7 +103,7 @@ $$y_i = x_0 \oplus x_1 \oplus \cdots \oplus x_i$$
 
 $$y_i = f(x_{i-1}, x_i, x_{i+1})$$
 
-**Convolutions, image filters, finite-difference PDE solvers, cellular automata, blur kernels.** → [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1|Finite Differences]]
+**Convolutions, image filters, finite-difference PDE solvers, cellular automata, blur kernels.** → [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1|Finite Differences]]
 
 **The optimisation that matters: shared memory tiling.**
 

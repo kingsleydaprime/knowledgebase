@@ -314,7 +314,7 @@ You can say why we model, describe the simplicity–accuracy balance, and match 
 
 **Level:** Beginner. **Covers:** why models are needed, what modelling is, simplicity versus accuracy, the three aircraft models, classifying models, and how kinds of model compare.
 
-**Where it sits:** lesson 04 of 38, part 1 of 2 on modelling.
+**Where it sits:** lesson 04 of 49, part 1 of 2 on modelling.
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section C.
 

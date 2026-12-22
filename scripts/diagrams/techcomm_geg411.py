@@ -2,10 +2,10 @@
 
     python3 scripts/diagrams/techcomm_geg411.py      # run from the vault root
 
-The lessons are engineering-design-and-prototyping/36a (what technical communication is, audience analysis),
-english-writing 25 (the writing process), 27 (the communication process), 29 (public speaking) and 18a
-(memos, netiquette, agendas and minutes), research/16a (referencing styles, plagiarism, EndNote) and
-research/26 (technical proposals), plus the GEG 411 question bank. The checks are about the model texts: the
+The lessons are engineering-design-and-prototyping/37 (what technical communication is, audience analysis),
+english-writing 26 (the writing process), 28 (the communication process), 30 (public speaking) and 19
+(memos, netiquette, agendas and minutes), research/17 (referencing styles, plagiarism, EndNote) and
+research/27 (technical proposals), plus the GEG 411 question bank. The checks are about the model texts: the
 word limits the lessons promise (a model email under 150 words, plain-language rewrites shorter than the
 originals), an agenda whose timings add up to the meeting, and the style-by-discipline table used in two places.
 Output: <subject>/images/geg411-*.svg.

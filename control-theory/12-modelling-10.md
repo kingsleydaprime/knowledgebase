@@ -182,6 +182,6 @@ You can model a heated body and a tank as the same first-order lag, combine leak
 
 **Level:** Intermediate. **Covers:** Liquid-level and fluid-flow models, including linearising a tank with an orifice outlet.
 
-**Where it sits:** lesson 12 of 119, part 10 of 10 on modelling, between linearisation (07) and block diagrams (09).
+**Where it sits:** lesson 12 of 121, part 10 of 10 on modelling, between linearisation (07) and block diagrams (09).
 
 Planned from the SSG 435 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_sweep.py`; the runnable check was extracted and run with the output shown.

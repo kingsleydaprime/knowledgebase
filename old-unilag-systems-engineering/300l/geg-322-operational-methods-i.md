@@ -28,28 +28,28 @@ Read the topics in order. Under each topic is every part you read, in the order 
 10. **[[mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3|Parseval's identity]]**
 11. **[[mathematics/06-calculus/10-fourier-and-transforms/03-fourier-series-3|Differentiating and integrating Fourier series]]**
 12. **[[mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform|The Laplace transform and its applications]]**
-13. **[[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1|Classifying partial differential equations: elliptic, parabolic and hyperbolic]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#What solving a PDE numerically is|What solving a PDE numerically is]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Classification decides everything|Classification decides everything]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Worked example 1: classifying three PDEs|Worked example 1: classifying three PDEs]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Finite differences|Finite differences]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Worked example 2: the three-point second derivative|Worked examples]] (2)
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#The CFL condition|The CFL condition]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Worked example 4: what refining the grid costs|Worked example 4: what refining the grid costs]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Implicit schemes and Crank–Nicolson|Implicit schemes and Crank–Nicolson]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Worked example 5: one backward Euler step at r = 1|Worked example 5: one backward Euler step at r = 1]]
-14. **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes|The Navier–Stokes equations]]**
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#What a viscous fluid is|What a viscous fluid is]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Newtonian fluids|Newtonian fluids]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The convective term|The convective term]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Reynolds number|The Reynolds number]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Boundary conditions|Boundary conditions]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Boundary layers|Boundary layers]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Exact solutions|Exact solutions]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Turbulence|Turbulence]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Compressible flow|Compressible flow]]
-   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Computational fluid dynamics|Computational fluid dynamics]]
+13. **[[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1|Classifying partial differential equations: elliptic, parabolic and hyperbolic]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1#What solving a PDE numerically is|What solving a PDE numerically is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1#Classification decides everything|Classification decides everything]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1#Worked example 1: classifying three PDEs|Worked example 1: classifying three PDEs]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1#Finite differences|Finite differences]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1#Worked example 2: the three-point second derivative|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1#The CFL condition|The CFL condition]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1#Worked example 4: what refining the grid costs|Worked example 4: what refining the grid costs]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1#Implicit schemes and Crank–Nicolson|Implicit schemes and Crank–Nicolson]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1#Worked example 5: one backward Euler step at r = 1|Worked example 5: one backward Euler step at r = 1]]
+14. **[[continuum-mechanics/17-viscous-fluids-and-navier-stokes|The Navier–Stokes equations]]**
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#What a viscous fluid is|What a viscous fluid is]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Newtonian fluids|Newtonian fluids]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The convective term|The convective term]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The Reynolds number|The Reynolds number]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Boundary conditions|Boundary conditions]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Boundary layers|Boundary layers]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Exact solutions|Exact solutions]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Turbulence|Turbulence]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Compressible flow|Compressible flow]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Computational fluid dynamics|Computational fluid dynamics]]
 
 ## About this page
 

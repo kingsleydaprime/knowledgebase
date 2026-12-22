@@ -22,7 +22,7 @@ One server, FIFO: customers arrive at minutes $0$, $2$, $5$, $11$ with service t
 
 Customer 1: $0$ to $4$ (1 mark). Customer 2: starts $\max(2, 4) = 4$, leaves $7$ (2 marks). Customer 3: starts $\max(5, 7) = 7$, leaves $7 + 2 = \\mathbf{9}$ minutes (2 marks for the start rule applied again).
 
-**Revise:** [[systems-simulation/09-discrete-event-simulation|09 — Discrete-Event Simulation]].
+**Revise:** [[systems-simulation/11-discrete-event-simulation|11 — Discrete-Event Simulation]].
 
 </details>
 
@@ -35,7 +35,7 @@ Same data: arrivals $0$, $2$, $5$, $11$ and services $4$, $3$, $2$, $2$ minutes,
 
 Delays (start $-$ arrival): $0$, $2$, $2$, $0$ (3 marks for the three starts, including customer 4 starting at its arrival $11$). Mean delay $= (0 + 2 + 2 + 0)/4 = \\mathbf{1}$ minute (2 marks for the sum and division).
 
-**Revise:** [[systems-simulation/12-measuring-a-queue-1|12 — Measuring a Queue 1]].
+**Revise:** [[systems-simulation/14-measuring-a-queue-1|14 — Measuring a Queue 1]].
 
 </details>
 
@@ -54,7 +54,7 @@ What to check:
 - customer 3 waiting $5$–$7$, then served $7$–$9$;
 - customer 4 served $11$–$13$ with no wait after the idle gap $9$–$11$.
 
-**Revise:** [[systems-simulation/13-measuring-a-queue-2|13 — Measuring a Queue 2]].
+**Revise:** [[systems-simulation/15-measuring-a-queue-2|15 — Measuring a Queue 2]].
 
 </details>
 
@@ -69,7 +69,7 @@ Customers arrive at $\\lambda = 9$ per minute; each server handles $\\mu = 4$ pe
 
 Offered load $a = 9/4 = 2.25$ (2 marks). Stability needs $\\rho = a/c < 1$, i.e. $c > 2.25$ (2 marks), so $c = \\mathbf{3}$ servers, giving $\\rho = 0.75$ (1 mark). Two servers give $\\rho = 1.125 > 1$: unstable.
 
-**Revise:** [[systems-simulation/15-the-mmc-queue|15 — The M/M/c Queue]].
+**Revise:** [[systems-simulation/17-the-mmc-queue|17 — The M/M/c Queue]].
 
 </details>
 
@@ -82,7 +82,7 @@ Same queue with $c = 3$: $\\lambda = 9$, $\\mu = 4$ per minute. What is $P_0$, t
 
 $a = 2.25$, $\\rho = 0.75$ (1 mark). Sum $n = 0..2$: $1 + 2.25 + 2.53125 = 5.78125$ (2 marks). Last term: $(a^3/3!)/(1-\\rho) = (11.3906/6)/0.25 \\approx 1.8984/0.25 \\approx 7.5938$ (1 mark). $P_0 = 1/(5.78125 + 7.5938) \\approx \\mathbf{0.075}$ (1 mark).
 
-**Revise:** [[systems-simulation/15-the-mmc-queue|15 — The M/M/c Queue]].
+**Revise:** [[systems-simulation/17-the-mmc-queue|17 — The M/M/c Queue]].
 
 </details>
 
@@ -95,7 +95,7 @@ Same queue: $P(\\text{wait}) \\approx 7.5938 \\times P_0 \\approx 0.568$. What i
 
 $L_q = P(\\text{wait}) \\times \\rho/(1-\\rho) \\approx 0.568 \\times 3 \\approx 1.703$ customers (3 marks: formula, substitution, value). $W_q = L_q/\\lambda \\approx 1.703/9 \\approx \\mathbf{0.19}$ minutes (2 marks).
 
-**Revise:** [[systems-simulation/15-the-mmc-queue|15 — The M/M/c Queue]].
+**Revise:** [[systems-simulation/17-the-mmc-queue|17 — The M/M/c Queue]].
 
 </details>
 
@@ -115,7 +115,7 @@ What to check:
 - the no path Occupied (ADVANCE 5,1) → TRANSFER back to the GATE, forming the redial loop;
 - TABULATE immediately before TERMINATE, so $M1$ covers the whole attempt history.
 
-**Revise:** [[systems-simulation/24-gpss-2|24 — GPSS/H 2]].
+**Revise:** [[systems-simulation/26-gpss-2|26 — GPSS/H 2]].
 
 </details>
 
@@ -128,7 +128,7 @@ In the model of part (a), a caller finds both lines busy, waits a drawn $4$ minu
 
 $M1$ counts everything since creation (2 marks): redial wait $4$ (2 marks) plus talk time $2$ (1 mark) $= \\mathbf{6}$ minutes. Tabulating just before TERMINATE is what lets it include the failed first attempt.
 
-**Revise:** [[systems-simulation/24-gpss-2|24 — GPSS/H 2]].
+**Revise:** [[systems-simulation/26-gpss-2|26 — GPSS/H 2]].
 
 </details>
 
@@ -141,7 +141,7 @@ The storage `Sets` is changed from capacity $2$ to capacity $3$. Explain two eff
 
 Fewer calls find all lines busy (2 marks): the GATE's no‑path to Occupied is taken less often, so fewer redial waits of about $5$ minutes are added into $M1$ and the tabulated transit‑time distribution shifts down and concentrates near the talk time (2 marks). Utilisation per line also falls (1 mark) — the same offered load spread over three lines instead of two — which the report's storage utilisation would show.
 
-**Revise:** [[systems-simulation/24-gpss-2|24 — GPSS/H 2]].
+**Revise:** [[systems-simulation/26-gpss-2|26 — GPSS/H 2]].
 
 </details>
 
@@ -156,7 +156,7 @@ Use the linear congruential method with $X_0 = 21$, $a = 11$, $c = 7$, $m = 100$
 
 Formula: $X_1 = (11 \\times 21 + 7) \\bmod 100 = 238 \\bmod 100 = \\mathbf{38}$ (full product 2 marks, remainder 2 marks, value 1 mark).
 
-**Revise:** [[systems-simulation/17-random-numbers-2|17 — Random Numbers 2]].
+**Revise:** [[systems-simulation/19-random-numbers-2|19 — Random Numbers 2]].
 
 </details>
 
@@ -169,7 +169,7 @@ Three random numbers are $0.15$, $0.5$, $0.85$. In the Kolmogorov‑Smirnov test
 
 Sorted, with $i/N = 1/3, 2/3, 1$: gaps $i/N - R_{(i)}$ are $0.183$, $0.167$, $0.15$ (3 marks for the three gaps). Largest: $D^+ \\approx \\mathbf{0.18}$ (2 marks).
 
-**Revise:** [[systems-simulation/19-testing-random-numbers-1|19 — Testing Random Numbers 1]].
+**Revise:** [[systems-simulation/21-testing-random-numbers-1|21 — Testing Random Numbers 1]].
 
 </details>
 
@@ -181,7 +181,7 @@ $60$ random numbers in $6$ equal classes give observed counts $18$, $12$, $10$, 
 
 Each class expects $60/6 = 10$ (1 mark). Squared deviations: $64, 4, 0, 4, 9, 25$, adding to $106$ (2 marks). $\\chi_0^2 = 106/10 = \\mathbf{10.6}$ (2 marks). Against $11.07$ for $5$ degrees of freedom at $\\alpha = 0.05$ that would not reject uniformity — but the statistic itself is what was asked.
 
-**Revise:** [[systems-simulation/20-testing-random-numbers-2|20 — Testing Random Numbers 2]].
+**Revise:** [[systems-simulation/22-testing-random-numbers-2|22 — Testing Random Numbers 2]].
 
 </details>
 
@@ -196,7 +196,7 @@ Passengers arrive at a security desk with EXPO$(4)$ minutes between them; the ch
 
 Triangular mean $= (1 + 2 + 6)/3 = 3$ minutes (2 marks). Utilisation $\\approx$ mean service $/$ mean gap $= 3/4 = \\mathbf{0.75}$ (3 marks: formula, substitution, value).
 
-**Revise:** [[systems-simulation/38-arena-4|38 — Arena 4]].
+**Revise:** [[systems-simulation/40-arena-4|40 — Arena 4]].
 
 </details>
 
@@ -209,7 +209,7 @@ The desk's DECIDE by chance denies $5\\%$ of passengers. Of $300$ passengers rea
 
 Formula: expected count $=$ total $\\times$ probability $= 300 \\times 0.05 = \\mathbf{15}$ passengers (285 cleared), the expectation the two DISPOSE counts should hover around across replications.
 
-**Revise:** [[systems-simulation/38-arena-4|38 — Arena 4]].
+**Revise:** [[systems-simulation/40-arena-4|40 — Arena 4]].
 
 </details>
 
@@ -222,7 +222,7 @@ Passengers who see $6$ or more already waiting leave without joining. Write the 
 
 A condition‑based DECIDE **before** the PROCESS (2 marks), testing `NQ(queue) >= 6` on arrival (2 marks): true sends the passenger to its own Balked DISPOSE so lost customers are counted (1 mark); false continues into the queue and service as usual. Placing it after PROCESS would count nobody lost, since the decision must precede joining.
 
-**Revise:** [[systems-simulation/38-arena-4|38 — Arena 4]].
+**Revise:** [[systems-simulation/40-arena-4|40 — Arena 4]].
 
 </details>
 
@@ -237,7 +237,7 @@ Euler on $dy/dt = (10 - y)/2$ with $h = 1$ from $y(0) = 0$: what is $y(1)$, in v
 
 Slope at $0$: $(10 - 0)/2 = 5$ (2 marks). $y(1) = 0 + 1 \\times 5 = \\mathbf{5}$ volts (3 marks: step formula, substitution, value) — against exact $3.9347$, the usual Euler overshoot on this curve.
 
-**Revise:** [[systems-simulation/45-simulating-continuous-systems|45 — Simulating Continuous Systems]].
+**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
 
 </details>
 
@@ -250,7 +250,7 @@ Explain, with the RC numbers of part (a), why RK4 at the same step landed at $3.
 
 Euler travels the whole step along the starting slope $5$, the steepest point of this concave‑down curve, so it overshoots (2 marks). RK4 samples four slopes — start $5$, two midpoints $3.75$ and $4.0625$, trial endpoint $2.9688$ — and steps by their weighted average $(5 + 2(3.75) + 2(4.0625) + 2.9688)/6 \\approx 3.9323$ (2 marks for the sampled slopes and averaging), landing within $0.003$ of exact $3.9347$ (1 mark). Four evaluations buy the falling slope inside the step.
 
-**Revise:** [[systems-simulation/45-simulating-continuous-systems|45 — Simulating Continuous Systems]].
+**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
 
 </details>
 
@@ -268,7 +268,7 @@ Euler on $dy/dt = -y/2$ from $y(0) = 10$ is run with $h = 5$, producing $10, -15
 
 Instability (lesson 45): at $h = 5$ Euler's amplification per step is $-1.5$, so the stepped values alternate and grow instead of decaying — a step‑size failure, not a property of the exact decay $10e^{-t/2}$.
 
-**Revise:** [[systems-simulation/45-simulating-continuous-systems|45 — Simulating Continuous Systems]].
+**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
 
 </details>
 

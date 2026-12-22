@@ -136,7 +136,7 @@ At the phase crossover frequency a loop's magnitude is $0.2$. Find the gain marg
 
 GM $= 1/0.2 = \mathbf{5}$ (3 marks), i.e. $20\log_{10}5 \approx \mathbf{14.0\ dB}$ (2 marks). The gain could grow fivefold before the $180^\circ$ point is reached — margin as a factor first, decibels second.
 
-**Revise:** [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]].
+**Revise:** [[control-theory/45-frequency-response-3|45 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]].
 
 </details>
 
@@ -149,7 +149,7 @@ For $G(s) = 15/(s+3)$, find $G(j\omega)$ at $\omega = 3$. (5 marks)
 
 $G(3j) = 15/(3+3j) = 15(3-3j)/18 = \mathbf{2.5 - 2.5j}$ (4 marks for the complex division, 1 mark for the value). Magnitude $2.5\sqrt2$ at $-45^\circ$: exactly halfway through the first lag's phase swing, as a corner-frequency point should be.
 
-**Revise:** [[control-theory/50-nyquist-3|50 — Nyquist 3: Sketching Polar and Nyquist Plots]].
+**Revise:** [[control-theory/51-nyquist-3|51 — Nyquist 3: Sketching Polar and Nyquist Plots]].
 
 </details>
 
@@ -162,7 +162,7 @@ A mass $m = 2$, damper $b = 6$, spring $k = 40$ obeys $m\ddot{x} + b\dot{x} + kx
 
 $\dot{x}_2 = (u - bx_2 - kx_1)/m = \mathbf{-20x_1 - 3x_2 + 0.5u}$ (4 marks for the three coefficients $40/2$, $6/2$, $1/2$; 1 mark for the form). Every coefficient is divided by the mass — the equation you normalised is the model you simulate.
 
-**Revise:** [[control-theory/55-state-space-1|55 — State Space 1: States and the State Equation]].
+**Revise:** [[control-theory/56-state-space-1|56 — State Space 1: States and the State Equation]].
 
 </details>
 
@@ -175,7 +175,7 @@ A diagonal system has $A = \mathrm{diag}(-2, -5)$ and $x(0) = [4, 10]$, no input
 
 $X_1(s) = 4/(s+2)$, $X_2(s) = 10/(s+5)$, so $x_1(t) = 4e^{-2t}$, $x_2(t) = 10e^{-5t}$ (3 marks). At $t=0.5$: $x_1 = 4e^{-1} \approx \mathbf{1.47}$, $x_2 = 10e^{-2.5} \approx \mathbf{0.82}$ (2 marks).
 
-**Revise:** [[control-theory/59-state-space-5|59 — State Space 5: Solving the State Equation with Laplace]].
+**Revise:** [[control-theory/60-state-space-5|60 — State Space 5: Solving the State Equation with Laplace]].
 
 </details>
 
@@ -192,7 +192,7 @@ A double integrator is to have closed-loop poles at $-5$ and $-6$ under $u = -k_
 
 Desired $(s+5)(s+6) = s^2 + 11s + 30$, so $k_2 = \mathbf{11}$ and $k_1 = \mathbf{30}$ (4 marks for matching coefficients, 1 mark for both values). Pole placement is coefficient matching — the art is choosing poles the actuators and sensors can actually deliver.
 
-**Revise:** [[control-theory/63-pole-placement-1|63 — Pole Placement 1: State Feedback and Choosing Poles]].
+**Revise:** [[control-theory/64-pole-placement-1|64 — Pole Placement 1: State Feedback and Choosing Poles]].
 
 </details>
 
@@ -205,7 +205,7 @@ A discrete plan has costates $\lambda_1 = 4$, $\lambda_2 = -2$ with $r = 2$, usi
 
 Inputs: $u_0 = -4/2 = \mathbf{-2}$, $u_1 = -(-2)/2 = \mathbf{1}$ (3 marks). Cost $= \tfrac12(4 + 1) = \mathbf{2.5}$ (2 marks). The costate is the price of state: a negative costate next step buys a positive (cost-incurring) move now.
 
-**Revise:** [[control-theory/69-optimal-control-1|69 — Optimal Control 1: The Performance Index and the Discrete Recipe]].
+**Revise:** [[control-theory/70-optimal-control-1|70 — Optimal Control 1: The Performance Index and the Discrete Recipe]].
 
 </details>
 
@@ -218,7 +218,7 @@ A calculus-of-variations problem has integrand $\tfrac12\dot{x}^2 - \tfrac12x^2$
 
 Euler–Lagrange: $\ddot{x} + x = 0$ (3 marks) — differentiating $-\tfrac12x^2$ contributes $-x$, moving it across gives the harmonic oscillator. Solutions oscillate with $\omega = 1$, period $2\pi/\omega = \mathbf{2\pi \approx 6.28}$ time units (2 marks). Optimality conditions are differential equations in their own right.
 
-**Revise:** [[control-theory/75-optimal-control-7|75 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]].
+**Revise:** [[control-theory/76-optimal-control-7|76 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]].
 
 </details>
 
@@ -231,7 +231,7 @@ A signal at $14\ \text{Hz}$ is sampled at $20\ \text{Hz}$. At what frequency doe
 
 Nyquist frequency is $10\ \text{Hz}$; $14\ \text{Hz}$ folds about it: $20 - 14 = \mathbf{6\ Hz}$ (3 marks), with reversed phase progression (1 mark for naming the fold, 1 mark for the value). Without prior low-pass filtering, the samples cannot distinguish $6$ from $14\ \text{Hz}$.
 
-**Revise:** [[control-theory/81-digital-control-1|81 — Digital Control 1: Sampling and the z-Transform]].
+**Revise:** [[control-theory/82-digital-control-1|82 — Digital Control 1: Sampling and the z-Transform]].
 
 </details>
 
@@ -248,7 +248,7 @@ For $\dot{x} = x - y$, $\dot{y} = x + y$: (i) find the slope $dy/dx$ of trajecto
 
 (i) Slope $= \dot{y}/\dot{x} = (2+1)/(2-1) = \mathbf{3}$ (3 marks). (ii) $\dot{x} = 0$ where $y = x$ (2 marks): there trajectories are vertical — the isocline picture and the slope field are the same drawing read two ways.
 
-**Revise:** [[control-theory/86-phase-plane-1|86 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]].
+**Revise:** [[control-theory/87-phase-plane-1|87 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]].
 
 </details>
 
@@ -261,7 +261,7 @@ A radial equation is $\dot{r} = r(r^2-1)(4-r^2)$. Find the limit cycles and say 
 
 Cycles where $\dot{r} = 0$ (away from the origin): $r = \mathbf{1}$ and $r = \mathbf{2}$ (2 marks). Signs: $\dot{r} < 0$ for $r<1$ (falling to the origin), $> 0$ between $1$ and $2$ (rising away from $1$), $< 0$ beyond $2$ (falling back to $2$) (2 marks). So $r=1$ is unstable and $\mathbf{r=2}$ is the stable, attracting cycle (1 mark).
 
-**Revise:** [[control-theory/92-limit-cycles-1|92 — Limit Cycles 1: Stable, Unstable and Semi-Stable]].
+**Revise:** [[control-theory/93-limit-cycles-1|93 — Limit Cycles 1: Stable, Unstable and Semi-Stable]].
 
 </details>
 
@@ -274,7 +274,7 @@ For $\dot{x} = -x^3$, take $\varepsilon = 0.5$. Using that $|x(t)|$ never increa
 
 Choose $\delta = \varepsilon = \mathbf{0.5}$ (3 marks): starting inside $|x| < 0.5$, the state moves only toward $0$, so it stays inside $|x| < 0.5$ forever. Convergence is algebraic, not exponential — solutions decay like $1/\sqrt{t}$ at large times, slower and slower (2 marks). Stability (the $\varepsilon$–$\delta$ promise) is strictly weaker than exponential decay.
 
-**Revise:** [[control-theory/98-lyapunov-stability-1|98 — Lyapunov Stability 1: What Stable Means]].
+**Revise:** [[control-theory/99-lyapunov-stability-1|99 — Lyapunov Stability 1: What Stable Means]].
 
 </details>
 
@@ -287,7 +287,7 @@ For $A = \begin{bmatrix}-2 & 1 \\ 0 & -3\end{bmatrix}$ and $P = I$, compute $Q =
 
 $A^T + A = \begin{bmatrix}-4 & 1 \\ 1 & -6\end{bmatrix}$, so $Q = \mathbf{\begin{bmatrix}4 & -1 \\ -1 & 6\end{bmatrix}}$ (3 marks). $Q$ is positive definite (leading minors $4 > 0$ and $24 - 1 = 23 > 0$), with $P = I$ positive definite: the Lyapunov equation certifies $A$ Hurwitz (2 marks) — as its eigenvalues $-2, -3$ already said.
 
-**Revise:** [[control-theory/104-lyapunov-stability-7|104 — Lyapunov Stability 7: The Lyapunov Equation and the Indirect Method]].
+**Revise:** [[control-theory/105-lyapunov-stability-7|105 — Lyapunov Stability 7: The Lyapunov Equation and the Indirect Method]].
 
 </details>
 
@@ -304,7 +304,7 @@ An ideal relay of height $M = 5$ sits in a loop with $|L(j\omega_c)| = 0.2$ at p
 
 Balance $N(A)|L| = 1$ needs $N(A) = 5$ (2 marks). Relay describing function $N = 4M/(\pi A) = 20/(\pi A) = 5$, so $A = 20/(5\pi) = 4/\pi \approx \mathbf{1.27}$ (3 marks).
 
-**Revise:** [[control-theory/108-envelope-methods|108 — Envelope Methods]].
+**Revise:** [[control-theory/109-envelope-methods|109 — Envelope Methods]].
 
 </details>
 
@@ -317,7 +317,7 @@ Balance $N(A)|L| = 1$ needs $N(A) = 5$ (2 marks). Relay describing function $N =
 
 (a) $20 \times 0.1 = \mathbf{2.0\ s}$ of predicted future per optimisation (2 marks). (b) Benefit (1 mark): the model can capture behaviour the first-principles model missed, improving prediction where data is rich. Risk (2 marks): data that never excited a mode cannot certify it — the learned model needs the same stability and robustness checks (margins, sensitivity bounds) as any other model, and can fail silently outside its data range.
 
-**Revise:** [[control-theory/113-where-control-is-going|113 — Where Control Is Going]].
+**Revise:** [[control-theory/115-where-control-is-going|115 — Where Control Is Going]].
 
 </details>
 
@@ -354,4 +354,4 @@ Overshoot $= \exp(-\pi(0.8)/0.6) = \exp(-4.19) \approx \mathbf{1.5\%}$ (3 marks)
 
 ## About this mock exam
 
-Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 03, 08, 13, 16, 19, 21, 26, 32, 36, 38, 44, 50, 55, 59, 63, 69, 75, 81, 86, 92, 98, 104, 108 and 113. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the root-locus picture comes from the same script run on the sketch part's own plant.
+Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 03, 08, 13, 16, 19, 21, 26, 32, 36, 38, 45, 51, 56, 60, 64, 70, 76, 82, 87, 93, 99, 105, 109 and 115. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the root-locus picture comes from the same script run on the sketch part's own plant.

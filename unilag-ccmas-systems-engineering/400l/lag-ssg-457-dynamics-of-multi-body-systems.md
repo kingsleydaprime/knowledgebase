@@ -48,26 +48,26 @@ Read the topics in order. Under each topic is every part you read, in the order 
 4. **[[mathematics/06-calculus/04-calculus-3/08-calculus-of-variations|Variational principles: Gauss and Hamilton]]**
 5. **[[rigid-body-dynamics/18-multibody-dynamics-1-kinematic-constraints|Kinematic constraints, quasi-coordinates, holonomic and non-holonomic constraints]]**
 6. **[[rigid-body-dynamics/19-multibody-dynamics-2-coordinate-sets|Coordinate sets: minimal, redundant and unconstrained]]**
-7. **[[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1|Time integration of ODEs and differential-algebraic equations]]**
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#What solving an ODE numerically is|What solving an ODE numerically is]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Higher-order ODEs as first-order systems|Higher-order ODEs as first-order systems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 1: a second-order ODE as a system|Worked example 1: a second-order ODE as a system]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Euler's method|Euler's method]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 2: three Euler steps|Worked examples]] (2)
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Runge–Kutta|Runge–Kutta]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 4: one RK4 step|Worked example 4: one RK4 step]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Adaptive step size|Adaptive step size]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1#Worked example 5: resizing the step|Worked example 5: resizing the step]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#What stiffness is|What stiffness is]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Why explicit methods fail on stiff problems|Why explicit methods fail on stiff problems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Worked example 1: Euler above its limit|Worked examples]] (2)
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Spotting stiffness|Spotting stiffness]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Worked example 3: spotting stiffness|Worked example 3: spotting stiffness]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#The stiff solvers|The stiff solvers]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Structure-preserving methods|Structure-preserving methods]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Worked example 4: one Verlet step, and the energy|Worked example 4: one Verlet step, and the energy]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Boundary value problems|Boundary value problems]]
-   - [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2#Worked example 5: shooting by hand|Worked example 5: shooting by hand]]
+7. **[[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Time integration of ODEs and differential-algebraic equations]]**
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#What solving an ODE numerically is|What solving an ODE numerically is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Higher-order ODEs as first-order systems|Higher-order ODEs as first-order systems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Worked example 1: a second-order ODE as a system|Worked example 1: a second-order ODE as a system]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Euler's method|Euler's method]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Worked example 2: three Euler steps|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Runge–Kutta|Runge–Kutta]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Worked example 4: one RK4 step|Worked example 4: one RK4 step]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Adaptive step size|Adaptive step size]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Worked example 5: resizing the step|Worked example 5: resizing the step]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2#What stiffness is|What stiffness is]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2#Why explicit methods fail on stiff problems|Why explicit methods fail on stiff problems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2#Worked example 1: Euler above its limit|Worked examples]] (2)
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2#Spotting stiffness|Spotting stiffness]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2#Worked example 3: spotting stiffness|Worked example 3: spotting stiffness]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2#The stiff solvers|The stiff solvers]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2#Structure-preserving methods|Structure-preserving methods]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2#Worked example 4: one Verlet step, and the energy|Worked example 4: one Verlet step, and the energy]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2#Boundary value problems|Boundary value problems]]
+   - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2#Worked example 5: shooting by hand|Worked example 5: shooting by hand]]
 8. **[[rigid-body-dynamics/20-multibody-dynamics-3-flexible-bodies|Flexible bodies: the floating frame of reference, beam models and ANCF]]**
 9. **[[rigid-body-dynamics/21-multibody-dynamics-4-solving-big-problems|Multi-field, smooth and non-smooth problems; software and parallelisation]]**
 10. **[[rigid-body-dynamics/22-multibody-dynamics-5-applications|Applications: helicopters, landing gear and aerodynamic control surfaces]]**

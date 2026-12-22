@@ -55,14 +55,14 @@ Notes 02–05 build strictly in order. After that, each note lists what it needs
 ### Uncertainty
 
 14. [[operations-research/14-decision-analysis-and-game-theory|Decision Analysis and Game Theory]]: decision trees, what extra information is worth, attitudes to risk, and games against an opponent.
-    - By hand (GEG 413): [[operations-research/14a-payoff-tables-by-hand|Payoff Tables by Hand]]: expected value, risk, EVPI and the criteria for unknown probabilities.
-15. [[operations-research/15-the-analytic-hierarchy-process|The Analytic Hierarchy Process]]: coming soon — ranking options by pairwise comparisons and weights.
-16. [[operations-research/16-decision-support-systems|Decision Support Systems]]: coming soon — information systems that help managers decide.
-17. [[operations-research/17-queueing-theory|Queueing Theory]]: waiting in line, maths version. Why waiting times explode as a system gets close to full, and why one shared queue beats several.
-    - By hand (SSG 411): [[operations-research/17a-finite-queues-by-hand|Finite Queues by Hand]]: M/M/1 measures, and queues with limited room where customers are turned away.
-18. [[operations-research/18-inventory-models|Inventory Models]]: how much stock to order and when, and how much spare to keep.
-18a. [[operations-research/18a-inventory-policies-by-hand|Inventory Policies by Hand]]: production lots, safety stock with random lead times, the newsvendor and review policies, worked by hand (optional).
-19. [[operations-research/19-simulation|Simulation]]: running thousands of random trials on a computer when the maths is too hard, and checking the results against theory.
+15. [[operations-research/15-payoff-tables-by-hand|Payoff Tables by Hand]]: expected value, risk, EVPI and the criteria for unknown probabilities.
+16. [[operations-research/16-the-analytic-hierarchy-process|The Analytic Hierarchy Process]]: coming soon — ranking options by pairwise comparisons and weights.
+17. [[operations-research/17-decision-support-systems|Decision Support Systems]]: coming soon — information systems that help managers decide.
+18. [[operations-research/18-queueing-theory|Queueing Theory]]: waiting in line, maths version. Why waiting times explode as a system gets close to full, and why one shared queue beats several.
+19. [[operations-research/19-finite-queues-by-hand|Finite Queues by Hand]]: M/M/1 measures, and queues with limited room where customers are turned away.
+20. [[operations-research/20-inventory-models|Inventory Models]]: how much stock to order and when, and how much spare to keep.
+21. [[operations-research/21-inventory-policies-by-hand|Inventory Policies by Hand]]: production lots, safety stock with random lead times, the newsvendor and review policies, worked by hand.
+22. [[operations-research/22-simulation|Simulation]]: running thousands of random trials on a computer when the maths is too hard, and checking the results against theory.
 
 ## Practice
 
@@ -74,8 +74,8 @@ Notes 02–05 build strictly in order. After that, each note lists what it needs
 2. **For a linear program, the best answer is always at a corner.** → [[operations-research/03-the-geometry-of-linear-programs|03]]
 3. **Rounding a fractional answer to whole numbers can be badly wrong,** or not even allowed. → [[operations-research/07-integer-programming|07]]
 4. **A better-written model beats a faster computer.** → [[operations-research/07-integer-programming|07]]
-5. **Waiting times shoot up as a system nears full capacity.** A server at 90% busy has far longer queues than one at 80%. → [[operations-research/17-queueing-theory|17]]
-6. **One shared queue beats separate queues** for each server. → [[operations-research/17-queueing-theory|17]]
+5. **Waiting times shoot up as a system nears full capacity.** A server at 90% busy has far longer queues than one at 80%. → [[operations-research/18-queueing-theory|18]]
+6. **One shared queue beats separate queues** for each server. → [[operations-research/18-queueing-theory|18]]
 
 ## Related
 

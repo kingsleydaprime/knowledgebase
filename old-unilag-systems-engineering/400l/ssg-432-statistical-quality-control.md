@@ -42,70 +42,70 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statistical-quality-control/03-statistical-process-control#Worked example 3: a one-sigma shift, samples of four|Worked examples]] (2)
    - [[statistical-quality-control/03-statistical-process-control#Rational subgroups, Phase I and Phase II|Rational subgroups, Phase I and Phase II]]
    - [[statistical-quality-control/03-statistical-process-control#Your turn: a two-sigma shift|Your turn: a two-sigma shift]]
-4. **[[statistical-quality-control/03a-patterns-and-run-tests|Patterns and run rules]]**
-   - [[statistical-quality-control/03a-patterns-and-run-tests#What run rules are for|What run rules are for]]
-   - [[statistical-quality-control/03a-patterns-and-run-tests#The patterns|The patterns]]
-   - [[statistical-quality-control/03a-patterns-and-run-tests#The run rules|The run rules]]
-   - [[statistical-quality-control/03a-patterns-and-run-tests#Worked example 1: the median run test|Worked examples]] (4)
-   - [[statistical-quality-control/03a-patterns-and-run-tests#Your turn: too few ups and downs|Your turn: too few ups and downs]]
-5. **[[statistical-quality-control/04-control-charts-1|Control charts]]**
-   - [[statistical-quality-control/04-control-charts-1#What the x-bar and R charts are|What the x-bar and R charts are]]
-   - [[statistical-quality-control/04-control-charts-1#The chart factors|The chart factors]]
-   - [[statistical-quality-control/04-control-charts-1#Where A2 comes from|Where A2 comes from]]
-   - [[statistical-quality-control/04-control-charts-1#Worked example 1: bag weights|Worked examples]] (2)
-   - [[statistical-quality-control/04-control-charts-1#Individuals and moving range charts|Individuals and moving range charts]]
-   - [[statistical-quality-control/04-control-charts-1#Worked example 3: delivery times|Worked examples]] (2)
-   - [[statistical-quality-control/04-control-charts-1#Your turn: limits from summaries|Your turn: limits from summaries]]
-   - [[statistical-quality-control/05-control-charts-2#What attributes charts are|What attributes charts are]]
-   - [[statistical-quality-control/05-control-charts-2#Choosing an attributes chart|Choosing an attributes chart]]
-   - [[statistical-quality-control/05-control-charts-2#Worked example 1: a p chart|Worked examples]] (5)
-   - [[statistical-quality-control/05-control-charts-2#Assumptions and overdispersion|Assumptions and overdispersion]]
-   - [[statistical-quality-control/05-control-charts-2#Your turn: a c chart|Your turn: a c chart]]
-6. **[[statistical-quality-control/06-process-capability|Process capability]]**
-   - [[statistical-quality-control/06-process-capability#What process capability is|What process capability is]]
-   - [[statistical-quality-control/06-process-capability#Cp and Cpk|Cp and Cpk]]
-   - [[statistical-quality-control/06-process-capability#Worked example 1: a centred process|Worked examples]] (5)
-   - [[statistical-quality-control/06-process-capability#Short-term and long-term capability|Short-term and long-term capability]]
-   - [[statistical-quality-control/06-process-capability#Your turn: Cp against Cpk|Your turn: Cp against Cpk]]
-7. **[[statistical-quality-control/07-acceptance-sampling|Acceptance sampling]]**
-   - [[statistical-quality-control/07-acceptance-sampling#What acceptance sampling is|What acceptance sampling is]]
-   - [[statistical-quality-control/07-acceptance-sampling#The OC curve|The OC curve]]
-   - [[statistical-quality-control/07-acceptance-sampling#Worked example 1: the chance of acceptance|Worked examples]] (2)
-   - [[statistical-quality-control/07-acceptance-sampling#Average outgoing quality|Average outgoing quality]]
-   - [[statistical-quality-control/07-acceptance-sampling#Worked example 3: AOQ and AOQL|Worked examples]] (2)
-   - [[statistical-quality-control/07-acceptance-sampling#Advantages and limits|Advantages and limits]]
-   - [[statistical-quality-control/07-acceptance-sampling#Your turn: zero-acceptance plan|Your turn: zero-acceptance plan]]
-8. **[[statistical-quality-control/08-process-improvement|Process improvement]]**
-   - [[statistical-quality-control/08-process-improvement#What process improvement uses|What process improvement uses]]
-   - [[statistical-quality-control/08-process-improvement#More QC tools: causes, relations and flow|More QC tools: causes, relations and flow]]
-   - [[statistical-quality-control/08-process-improvement#Worked example 1: a Pareto analysis|Worked example 1: a Pareto analysis]]
-   - [[statistical-quality-control/08-process-improvement#The cost of quality|The cost of quality]]
-   - [[statistical-quality-control/08-process-improvement#Worked example 2: investing in prevention|Worked example 2: investing in prevention]]
-   - [[statistical-quality-control/08-process-improvement#The PDCA cycle|The PDCA cycle]]
-   - [[statistical-quality-control/08-process-improvement#Poka-yoke and 5S|Poka-yoke and 5S]]
-   - [[statistical-quality-control/08-process-improvement#Little's law|Little's law]]
-   - [[statistical-quality-control/08-process-improvement#Worked example 3: claims processing time|Worked example 3: claims processing time]]
-   - [[statistical-quality-control/08-process-improvement#Your turn: Little's law|Your turn: Little's law]]
-9. **[[statistical-quality-control/08a-quality-management-systems|Quality management]]**
-   - [[statistical-quality-control/08a-quality-management-systems#What a quality management system does|What a quality management system does]]
-   - [[statistical-quality-control/08a-quality-management-systems#Deming's 14 points|Deming's 14 points]]
-   - [[statistical-quality-control/08a-quality-management-systems#Deming's seven deadly diseases|Deming's seven deadly diseases]]
-   - [[statistical-quality-control/08a-quality-management-systems#Total quality management|Total quality management]]
-   - [[statistical-quality-control/08a-quality-management-systems#ISO 9001 and its principles|ISO 9001 and its principles]]
-   - [[statistical-quality-control/08a-quality-management-systems#ISO 9001 clauses|ISO 9001 clauses]]
-   - [[statistical-quality-control/08a-quality-management-systems#ISO 9001: documents and benefits|ISO 9001: documents and benefits]]
-   - [[statistical-quality-control/08a-quality-management-systems#The Baldrige criteria|The Baldrige criteria]]
-10. **[[statistical-quality-control/09-six-sigma|Six Sigma]]**
-   - [[statistical-quality-control/09-six-sigma#What Six Sigma is|What Six Sigma is]]
-   - [[statistical-quality-control/09-six-sigma#Defect metrics|Defect metrics]]
-   - [[statistical-quality-control/09-six-sigma#Worked example 1: DPMO and sigma level|Worked examples]] (2)
-   - [[statistical-quality-control/09-six-sigma#Critical-to-quality characteristics|Critical-to-quality characteristics]]
-   - [[statistical-quality-control/09-six-sigma#DMAIC|DMAIC]]
-   - [[statistical-quality-control/09-six-sigma#A DMAIC example: bank waiting time|A DMAIC example: bank waiting time]]
-   - [[statistical-quality-control/09-six-sigma#DFSS and DMAIC compared|DFSS and DMAIC compared]]
-   - [[statistical-quality-control/09-six-sigma#Worked example 3: tolerance stack-up|Worked examples]] (2)
-   - [[statistical-quality-control/09-six-sigma#The Six Sigma organisation, and lean|The Six Sigma organisation, and lean]]
-   - [[statistical-quality-control/09-six-sigma#Your turn: DPMO|Your turn: DPMO]]
+4. **[[statistical-quality-control/04-patterns-and-run-tests|Patterns and run rules]]**
+   - [[statistical-quality-control/04-patterns-and-run-tests#What run rules are for|What run rules are for]]
+   - [[statistical-quality-control/04-patterns-and-run-tests#The patterns|The patterns]]
+   - [[statistical-quality-control/04-patterns-and-run-tests#The run rules|The run rules]]
+   - [[statistical-quality-control/04-patterns-and-run-tests#Worked example 1: the median run test|Worked examples]] (4)
+   - [[statistical-quality-control/04-patterns-and-run-tests#Your turn: too few ups and downs|Your turn: too few ups and downs]]
+5. **[[statistical-quality-control/05-control-charts-1|Control charts]]**
+   - [[statistical-quality-control/05-control-charts-1#What the x-bar and R charts are|What the x-bar and R charts are]]
+   - [[statistical-quality-control/05-control-charts-1#The chart factors|The chart factors]]
+   - [[statistical-quality-control/05-control-charts-1#Where A2 comes from|Where A2 comes from]]
+   - [[statistical-quality-control/05-control-charts-1#Worked example 1: bag weights|Worked examples]] (2)
+   - [[statistical-quality-control/05-control-charts-1#Individuals and moving range charts|Individuals and moving range charts]]
+   - [[statistical-quality-control/05-control-charts-1#Worked example 3: delivery times|Worked examples]] (2)
+   - [[statistical-quality-control/05-control-charts-1#Your turn: limits from summaries|Your turn: limits from summaries]]
+   - [[statistical-quality-control/06-control-charts-2#What attributes charts are|What attributes charts are]]
+   - [[statistical-quality-control/06-control-charts-2#Choosing an attributes chart|Choosing an attributes chart]]
+   - [[statistical-quality-control/06-control-charts-2#Worked example 1: a p chart|Worked examples]] (5)
+   - [[statistical-quality-control/06-control-charts-2#Assumptions and overdispersion|Assumptions and overdispersion]]
+   - [[statistical-quality-control/06-control-charts-2#Your turn: a c chart|Your turn: a c chart]]
+6. **[[statistical-quality-control/07-process-capability|Process capability]]**
+   - [[statistical-quality-control/07-process-capability#What process capability is|What process capability is]]
+   - [[statistical-quality-control/07-process-capability#Cp and Cpk|Cp and Cpk]]
+   - [[statistical-quality-control/07-process-capability#Worked example 1: a centred process|Worked examples]] (5)
+   - [[statistical-quality-control/07-process-capability#Short-term and long-term capability|Short-term and long-term capability]]
+   - [[statistical-quality-control/07-process-capability#Your turn: Cp against Cpk|Your turn: Cp against Cpk]]
+7. **[[statistical-quality-control/08-acceptance-sampling|Acceptance sampling]]**
+   - [[statistical-quality-control/08-acceptance-sampling#What acceptance sampling is|What acceptance sampling is]]
+   - [[statistical-quality-control/08-acceptance-sampling#The OC curve|The OC curve]]
+   - [[statistical-quality-control/08-acceptance-sampling#Worked example 1: the chance of acceptance|Worked examples]] (2)
+   - [[statistical-quality-control/08-acceptance-sampling#Average outgoing quality|Average outgoing quality]]
+   - [[statistical-quality-control/08-acceptance-sampling#Worked example 3: AOQ and AOQL|Worked examples]] (2)
+   - [[statistical-quality-control/08-acceptance-sampling#Advantages and limits|Advantages and limits]]
+   - [[statistical-quality-control/08-acceptance-sampling#Your turn: zero-acceptance plan|Your turn: zero-acceptance plan]]
+8. **[[statistical-quality-control/09-process-improvement|Process improvement]]**
+   - [[statistical-quality-control/09-process-improvement#What process improvement uses|What process improvement uses]]
+   - [[statistical-quality-control/09-process-improvement#More QC tools: causes, relations and flow|More QC tools: causes, relations and flow]]
+   - [[statistical-quality-control/09-process-improvement#Worked example 1: a Pareto analysis|Worked example 1: a Pareto analysis]]
+   - [[statistical-quality-control/09-process-improvement#The cost of quality|The cost of quality]]
+   - [[statistical-quality-control/09-process-improvement#Worked example 2: investing in prevention|Worked example 2: investing in prevention]]
+   - [[statistical-quality-control/09-process-improvement#The PDCA cycle|The PDCA cycle]]
+   - [[statistical-quality-control/09-process-improvement#Poka-yoke and 5S|Poka-yoke and 5S]]
+   - [[statistical-quality-control/09-process-improvement#Little's law|Little's law]]
+   - [[statistical-quality-control/09-process-improvement#Worked example 3: claims processing time|Worked example 3: claims processing time]]
+   - [[statistical-quality-control/09-process-improvement#Your turn: Little's law|Your turn: Little's law]]
+9. **[[statistical-quality-control/10-quality-management-systems|Quality management]]**
+   - [[statistical-quality-control/10-quality-management-systems#What a quality management system does|What a quality management system does]]
+   - [[statistical-quality-control/10-quality-management-systems#Deming's 14 points|Deming's 14 points]]
+   - [[statistical-quality-control/10-quality-management-systems#Deming's seven deadly diseases|Deming's seven deadly diseases]]
+   - [[statistical-quality-control/10-quality-management-systems#Total quality management|Total quality management]]
+   - [[statistical-quality-control/10-quality-management-systems#ISO 9001 and its principles|ISO 9001 and its principles]]
+   - [[statistical-quality-control/10-quality-management-systems#ISO 9001 clauses|ISO 9001 clauses]]
+   - [[statistical-quality-control/10-quality-management-systems#ISO 9001: documents and benefits|ISO 9001: documents and benefits]]
+   - [[statistical-quality-control/10-quality-management-systems#The Baldrige criteria|The Baldrige criteria]]
+10. **[[statistical-quality-control/11-six-sigma|Six Sigma]]**
+   - [[statistical-quality-control/11-six-sigma#What Six Sigma is|What Six Sigma is]]
+   - [[statistical-quality-control/11-six-sigma#Defect metrics|Defect metrics]]
+   - [[statistical-quality-control/11-six-sigma#Worked example 1: DPMO and sigma level|Worked examples]] (2)
+   - [[statistical-quality-control/11-six-sigma#Critical-to-quality characteristics|Critical-to-quality characteristics]]
+   - [[statistical-quality-control/11-six-sigma#DMAIC|DMAIC]]
+   - [[statistical-quality-control/11-six-sigma#A DMAIC example: bank waiting time|A DMAIC example: bank waiting time]]
+   - [[statistical-quality-control/11-six-sigma#DFSS and DMAIC compared|DFSS and DMAIC compared]]
+   - [[statistical-quality-control/11-six-sigma#Worked example 3: tolerance stack-up|Worked examples]] (2)
+   - [[statistical-quality-control/11-six-sigma#The Six Sigma organisation, and lean|The Six Sigma organisation, and lean]]
+   - [[statistical-quality-control/11-six-sigma#Your turn: DPMO|Your turn: DPMO]]
 11. **[[emerging-concepts-and-technologies/02-lean-manufacturing|Lean]]**
    - [[emerging-concepts-and-technologies/02-lean-manufacturing#What lean is|What lean is]]
    - [[emerging-concepts-and-technologies/02-lean-manufacturing#The five lean principles|The five lean principles]]

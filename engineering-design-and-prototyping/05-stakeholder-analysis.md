@@ -190,6 +190,6 @@ You can find a design's stakeholders, place them on the power-interest grid, and
 
 **Level:** Beginner. **Covers:** what a stakeholder is, three ways to sort stakeholders, the power-interest grid, ways to find needs, needs versus wants, and handling conflicts.
 
-**Where it sits:** lesson 05 of 36, in part 2 (defining the problem).
+**Where it sits:** lesson 05 of 42, in part 2 (defining the problem).
 
 **Source:** written from general engineering design knowledge, because the SSG 532 lecture notes don't cover stakeholder analysis; it is on the official course outline. The diagram comes from `scripts/diagrams/engineering_design.py`.

@@ -140,7 +140,7 @@ Yes: keep a bracket at all times, try a fast step, and accept it only if it land
 
 Brent's method is what `scipy.optimize.brentq`, MATLAB's `fzero` and Boost's `toms748` run. For a root in one variable, call one of them rather than writing your own. If you must write one, **Ridders' method** behaves much the same and is simpler.
 
-The same idea, a fast method that can fail inside a slow method that can't, appears in [[control-theory/48-nyquist-1|robust control]] and in the line searches of optimisation.
+The same idea, a fast method that can fail inside a slow method that can't, appears in [[control-theory/49-nyquist-1|robust control]] and in the line searches of optimisation.
 
 ## Newton for systems of equations
 <!-- bite: d83f072d-4391-4ea0-8046-c193aa1325e6 -->
@@ -151,7 +151,7 @@ Put them in the form $\mathbf F(\mathbf x) = \mathbf 0$. Newton replaces each fu
 
 $$J(\mathbf x_n)\,\Delta\mathbf x = -\mathbf F(\mathbf x_n), \qquad \mathbf x_{n+1} = \mathbf x_n + \Delta\mathbf x$$
 
-where $J$ is the Jacobian. Each step solves this linear system; it never inverts $J$. → [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems]]
+where $J$ is the Jacobian. Each step solves this linear system; it never inverts $J$. → [[mathematics/07-applied-and-computational/01-numerical-methods/07-linear-systems-1|Linear Systems]]
 
 Several dimensions are harder than one:
 
@@ -361,18 +361,18 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: b79815d1-9a41-4869-b3a4-6d3fa0f28835 -->
 
-You can take secant steps, compare methods by evaluations rather than steps, take a Newton step for a system, and choose a stopping test that scaling can't fool. Every Newton step for a system solves a linear system $J\,\Delta\mathbf x = -\mathbf F$, so the next lesson is about solving those fast and accurately. First, [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|04a — Root Finding by Hand]] runs every one-variable method as a full iteration table.
+You can take secant steps, compare methods by evaluations rather than steps, take a Newton step for a system, and choose a stopping test that scaling can't fool. Every Newton step for a system solves a linear system $J\,\Delta\mathbf x = -\mathbf F$, so the next lesson is about solving those fast and accurately. First, [[mathematics/07-applied-and-computational/01-numerical-methods/05-root-finding-by-hand|05 — Root Finding by Hand]] runs every one-variable method as a full iteration table.
 
-**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/04a-root-finding-by-hand|04a — Root Finding by Hand]]: bisection, regula falsi, Newton and secant worked as iteration tables.
+**Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/05-root-finding-by-hand|05 — Root Finding by Hand]]: bisection, regula falsi, Newton and secant worked as iteration tables.
 
 ---
 
 ## Related
 <!-- bite: 68972a53-7d0a-4293-9efc-feb4d1d09d97 -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/04b-fixed-point-aitken-and-systems|Fixed-Point Iteration, Aitken and Systems]]: Newton for two equations by hand
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-1|Linear Systems]]: solved inside every Newton step for a system
-- [[mathematics/07-applied-and-computational/01-numerical-methods/14-numerical-optimisation-1|Numerical Optimisation]]: line searches and trust regions again
+- [[mathematics/07-applied-and-computational/01-numerical-methods/06-fixed-point-aitken-and-systems|Fixed-Point Iteration, Aitken and Systems]]: Newton for two equations by hand
+- [[mathematics/07-applied-and-computational/01-numerical-methods/07-linear-systems-1|Linear Systems]]: solved inside every Newton step for a system
+- [[mathematics/07-applied-and-computational/01-numerical-methods/20-numerical-optimisation-1|Numerical Optimisation]]: line searches and trust regions again
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

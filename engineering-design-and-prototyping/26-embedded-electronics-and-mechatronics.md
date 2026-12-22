@@ -195,6 +195,6 @@ You can describe a mechatronic system, choose sensors and actuators, work out AD
 
 **Level:** Intermediate. **Covers:** what mechatronics is, the sense-think-act loop, open and closed loop, sensors and actuators, the microcontroller's GPIO, ADC, PWM and buses, drivers and power budgets, integration problems, and prototyping electronics.
 
-**Where it sits:** lesson 26 of 36, in part 6 (detailed design).
+**Where it sits:** lesson 26 of 42, in part 6 (detailed design).
 
 **Source:** written from general engineering knowledge, because the SSG 532 lecture notes don't cover embedded electronics; it is on the official course outline. The worked numbers are checked by `scripts/diagrams/engineering_design.py`; the diagram comes from the same script.

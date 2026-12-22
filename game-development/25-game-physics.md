@@ -204,7 +204,7 @@ You can step motion with semi-implicit Euler and say why, spot a tunnelling risk
 ## About this lesson
 <!-- bite: 49a69f07-05ef-4c6b-86c4-d55bbbdb35bb -->
 
-- **Level:** intermediate. Core lesson 25 of [[game-development/index|Game Development]]. Integration is taught properly in [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1|Ordinary Differential Equations]].
+- **Level:** intermediate. Core lesson 25 of [[game-development/index|Game Development]]. Integration is taught properly in [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Ordinary Differential Equations]].
 - **Rewritten:** 2026-12-09, from the August 2026 note "Game Physics" (note 04, then 24). Broad and narrow phase and constraint solving moved to lesson 26.
 - **Checked:** the spring's 68,903 and 4.52, the falling step, the tunnelling speeds and the quaternions are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Source:** checked against the [roadmap.sh game developer roadmap](https://roadmap.sh/game-developer).

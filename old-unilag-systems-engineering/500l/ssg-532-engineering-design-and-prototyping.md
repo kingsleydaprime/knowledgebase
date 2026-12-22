@@ -99,12 +99,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/34-manufacturing-processes#Comparing the processes|The main processes]] *(asked in past papers)*
    - [[engineering-design-and-prototyping/34-manufacturing-processes#The break-even quantity|The break-even quantity]]
    - [[engineering-design-and-prototyping/34-manufacturing-processes#Reading the break-even answer|Reading the break-even answer]]
-16. **[[engineering-design-and-prototyping/39-design-thinking|Human creativity in design]]**
-   - [[engineering-design-and-prototyping/39-design-thinking#The five stages|The five stages of design thinking]]
-   - [[engineering-design-and-prototyping/39-design-thinking#It's a loop too|It's a loop too]]
-   - [[engineering-design-and-prototyping/39-design-thinking#How it maps onto the seven phases|How it maps onto the design process]]
-   - [[engineering-design-and-prototyping/39-design-thinking#What each one adds|What each one adds]]
-   - [[engineering-design-and-prototyping/39-design-thinking#The study desk, as design thinking|The study desk, as design thinking]]
+16. **[[engineering-design-and-prototyping/40-design-thinking|Human creativity in design]]**
+   - [[engineering-design-and-prototyping/40-design-thinking#The five stages|The five stages of design thinking]]
+   - [[engineering-design-and-prototyping/40-design-thinking#It's a loop too|It's a loop too]]
+   - [[engineering-design-and-prototyping/40-design-thinking#How it maps onto the seven phases|How it maps onto the design process]]
+   - [[engineering-design-and-prototyping/40-design-thinking#What each one adds|What each one adds]]
+   - [[engineering-design-and-prototyping/40-design-thinking#The study desk, as design thinking|The study desk, as design thinking]]
 
 ## Whole papers and mock exams
 

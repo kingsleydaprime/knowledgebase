@@ -8,13 +8,13 @@ Difficulty: 🟢 starter (hours–days) · 🟡 intermediate (a week or two) · 
 
 ## Projects
 
-- 🟢 **Verify a beam by hand and by code** — cantilever deflection analytically, then numerically. **Done when:** they agree to several digits, and you know which assumptions you made. Exercises: [[continuum-mechanics/09-beams-and-structures|beams]].
+- 🟢 **Verify a beam by hand and by code** — cantilever deflection analytically, then numerically. **Done when:** they agree to several digits, and you know which assumptions you made. Exercises: [[continuum-mechanics/15-beams-and-structures|beams]].
 
-- 🟡 ⭐ **Write a 1D finite element solver** — bar under axial load: shape functions, assembly, boundary conditions, solve. **Done when:** it matches the analytical solution, and refining the mesh converges. **FEM stops being a black box the moment you assemble the stiffness matrix yourself.** Exercises: [[continuum-mechanics/13-computational-methods-and-fem|FEM]].
+- 🟡 ⭐ **Write a 1D finite element solver** — bar under axial load: shape functions, assembly, boundary conditions, solve. **Done when:** it matches the analytical solution, and refining the mesh converges. **FEM stops being a black box the moment you assemble the stiffness matrix yourself.** Exercises: [[continuum-mechanics/19-computational-methods-and-fem|FEM]].
 
 - 🟡 **2D heat or stress on a plate** — extend the solver, or use FEniCS/scikit-fem, and validate against a known case. **Done when:** your answer matches a textbook benchmark.
 
-- 🔴 **A CFD toy** — lid-driven cavity flow by finite differences. **Done when:** your streamlines match the published benchmark at the same Reynolds number. Exercises: [[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Navier-Stokes]].
+- 🔴 **A CFD toy** — lid-driven cavity flow by finite differences. **Done when:** your streamlines match the published benchmark at the same Reynolds number. Exercises: [[continuum-mechanics/17-viscous-fluids-and-navier-stokes|Navier-Stokes]].
 
 ## If you only do one
 

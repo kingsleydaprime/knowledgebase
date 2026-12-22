@@ -466,17 +466,17 @@ SUBTOPICS.update({
   "SSG 523": {
     "Solid modelling": dict(subs=_solid),
     "Finite element analysis of 1D, 2D and 3D structures": dict(subs=[
-      S("Why numerical methods", CM + "13-computational-methods-and-fem#Why numerical methods", "Real shapes and loads are too complicated to solve by hand, so the equations are solved approximately on a computer."),
-      S("The finite element method", CM + "13-computational-methods-and-fem#The finite element method", "FEM splits a body into small elements, writes simple equations for each and solves them all together."),
-      S("Elements", CM + "13-computational-methods-and-fem#Elements", "Bars, beams, shells and solids are element types, each suited to a different shape."),
-      S("Verification and validation", CM + "13-computational-methods-and-fem#Verification and validation", "Verification checks the equations are solved right; validation checks they are the right equations."),
-      S("Where results go wrong", CM + "13-computational-methods-and-fem#Where results go wrong", "Bad meshes, wrong boundary conditions and singular corners are the usual causes of wrong answers."),
+      S("Why numerical methods", CM + "19-computational-methods-and-fem#Why numerical methods", "Real shapes and loads are too complicated to solve by hand, so the equations are solved approximately on a computer."),
+      S("The finite element method", CM + "19-computational-methods-and-fem#The finite element method", "FEM splits a body into small elements, writes simple equations for each and solves them all together."),
+      S("Elements", CM + "19-computational-methods-and-fem#Elements", "Bars, beams, shells and solids are element types, each suited to a different shape."),
+      S("Verification and validation", CM + "19-computational-methods-and-fem#Verification and validation", "Verification checks the equations are solved right; validation checks they are the right equations."),
+      S("Where results go wrong", CM + "19-computational-methods-and-fem#Where results go wrong", "Bad meshes, wrong boundary conditions and singular corners are the usual causes of wrong answers."),
     ]),
     "Finite element analysis of fluids": dict(subs=[
-      S("The Navier–Stokes equations", CM + "11-viscous-fluids-and-navier-stokes#The Navier–Stokes equations", "The Navier–Stokes equations are Newton's second law for a flowing fluid."),
-      S("The Reynolds number", CM + "11-viscous-fluids-and-navier-stokes#The Reynolds number", "The Reynolds number compares inertia with viscosity and tells you whether flow is smooth or turbulent."),
-      S("Boundary layers", CM + "11-viscous-fluids-and-navier-stokes#Boundary layers", "Near a wall the fluid slows to zero, in a thin layer where most of the friction happens."),
-      S("Computational fluid dynamics", CM + "11-viscous-fluids-and-navier-stokes#Computational fluid dynamics", "CFD solves the flow equations on a mesh, the fluid version of finite element analysis."),
+      S("The Navier–Stokes equations", CM + "17-viscous-fluids-and-navier-stokes#The Navier–Stokes equations", "The Navier–Stokes equations are Newton's second law for a flowing fluid."),
+      S("The Reynolds number", CM + "17-viscous-fluids-and-navier-stokes#The Reynolds number", "The Reynolds number compares inertia with viscosity and tells you whether flow is smooth or turbulent."),
+      S("Boundary layers", CM + "17-viscous-fluids-and-navier-stokes#Boundary layers", "Near a wall the fluid slows to zero, in a thin layer where most of the friction happens."),
+      S("Computational fluid dynamics", CM + "17-viscous-fluids-and-navier-stokes#Computational fluid dynamics", "CFD solves the flow equations on a mesh, the fluid version of finite element analysis."),
     ]),
     "Using finite element software": dict(subs=_comsol, past=_comsol_past),
   },
@@ -675,14 +675,14 @@ SUBTOPICS.update({
   },
   "SSG 517": {
     "Discrete event simulation": dict(subs=[
-      S("The four building blocks", SIM + "09-discrete-event-simulation#What discrete-event simulation is", "Events, state variables, the clock and the event list make up a discrete-event model."),
-      S("How the clock moves", SIM + "09-discrete-event-simulation#How the clock moves", "The clock jumps straight from one event to the next, skipping the time in between."),
-      S("A one-teller bank by hand", SIM + "09-discrete-event-simulation#Worked example 1: a one-teller bank, by hand", "Arrivals and service times stepped through in a table, event by event."),
+      S("The four building blocks", SIM + "11-discrete-event-simulation#What discrete-event simulation is", "Events, state variables, the clock and the event list make up a discrete-event model."),
+      S("How the clock moves", SIM + "11-discrete-event-simulation#How the clock moves", "The clock jumps straight from one event to the next, skipping the time in between."),
+      S("A one-teller bank by hand", SIM + "11-discrete-event-simulation#Worked example 1: a one-teller bank, by hand", "Arrivals and service times stepped through in a table, event by event."),
     ]),
     "Simulating production systems": dict(subs=[
-      S("The eight steps of model building", SIM + "25-model-building-1#The eight steps", "From defining the problem through building, checking and using the model.", True),
-      S("The production control case", SIM + "26-model-building-2#What the production control case is", "A worked factory model: its data, logic and the questions it answers.", True),
-      S("Collecting data well", SIM + "26-model-building-2#Collecting data well", "Data for the model comes from records, timing studies and the people who do the work.", True),
+      S("The eight steps of model building", SIM + "27-model-building-1#The eight steps", "From defining the problem through building, checking and using the model.", True),
+      S("The production control case", SIM + "28-model-building-2#What the production control case is", "A worked factory model: its data, logic and the questions it answers.", True),
+      S("Collecting data well", SIM + "28-model-building-2#Collecting data well", "Data for the model comes from records, timing studies and the people who do the work.", True),
     ], past=[
       ("2025/26 Q1: a manufacturing system", SIB + "Question 1: a manufacturing system"),
       ("2025/26 Q5: developing a smart microgrid model", SIB + "Question 5: developing a smart microgrid model"),
@@ -690,52 +690,52 @@ SUBTOPICS.update({
       ("SSG 418 Q1: a car assembly line", SIB + "Q1 (repeated as Q8): a car assembly line"),
     ]),
     "Simulating service systems": dict(subs=[
-      S("What a queueing system is", SIM + "10-queueing-systems-1#What a queueing system is", "Customers arrive, wait in a line and are served, and the model tracks the waiting.", True),
-      S("The seven characteristics", SIM + "10-queueing-systems-1#The seven characteristics: timing and the line", "Calling population, capacity, arrivals, service time, inter-arrival time, queue behaviour and queue discipline describe any queue."),
-      S("Queue discipline", SIM + "11-queueing-systems-2#Queue discipline", "The rule for who is served next: first come first served, last in first out, or priority."),
-      S("Kendall's notation", SIM + "11-queueing-systems-2#Kendall's notation", "A short code such as M/M/1 says how arrivals and service behave and how many servers there are.", True),
+      S("What a queueing system is", SIM + "12-queueing-systems-1#What a queueing system is", "Customers arrive, wait in a line and are served, and the model tracks the waiting.", True),
+      S("The seven characteristics", SIM + "12-queueing-systems-1#The seven characteristics: timing and the line", "Calling population, capacity, arrivals, service time, inter-arrival time, queue behaviour and queue discipline describe any queue."),
+      S("Queue discipline", SIM + "13-queueing-systems-2#Queue discipline", "The rule for who is served next: first come first served, last in first out, or priority."),
+      S("Kendall's notation", SIM + "13-queueing-systems-2#Kendall's notation", "A short code such as M/M/1 says how arrivals and service behave and how many servers there are.", True),
     ], practice=[
       ("SSG 418 Q2: a bank branch with long queues", SIB + "Q2: a bank branch with long queues"),
       ("SSG 418 Q3: a traffic intersection with lights", SIB + "Q3: a traffic intersection with lights"),
       ("SSG 418 Q5: hospital ICU beds", SIB + "Q5: hospital ICU beds"),
     ]),
     "Principles of simulation languages": dict(subs=[
-      S("What GPSS/H is", SIM + "23-gpss-1#What GPSS/H is", "GPSS/H is a simulation language where transactions flow through blocks."),
-      S("Facility and storage", SIM + "23-gpss-1#Facility and storage", "A facility serves one at a time; a storage holds several at once."),
-      S("The main blocks", SIM + "23-gpss-1#The main blocks", "GENERATE, QUEUE, SEIZE, ADVANCE, RELEASE and TERMINATE build most models."),
+      S("What GPSS/H is", SIM + "25-gpss-1#What GPSS/H is", "GPSS/H is a simulation language where transactions flow through blocks."),
+      S("Facility and storage", SIM + "25-gpss-1#Facility and storage", "A facility serves one at a time; a storage holds several at once."),
+      S("The main blocks", SIM + "25-gpss-1#The main blocks", "GENERATE, QUEUE, SEIZE, ADVANCE, RELEASE and TERMINATE build most models."),
     ]),
     "GPSS/H": dict(subs=[
-      S("The heart of a single-server queue", SIM + "23-gpss-1#Worked example 2: one casting through the heart of the queue", "The block sequence every single-server queue in GPSS/H is built on."),
-      S("The castings and drill model", SIM + "24-gpss-2#Worked example 1: the castings and the drill", "A first full GPSS/H model and how to read its report."),
-      S("A telephone system model", SIM + "24-gpss-2#Worked example 2: a simple telephone system", "A second model with calls that can be blocked."),
+      S("The heart of a single-server queue", SIM + "25-gpss-1#Worked example 2: one casting through the heart of the queue", "The block sequence every single-server queue in GPSS/H is built on."),
+      S("The castings and drill model", SIM + "26-gpss-2#Worked example 1: the castings and the drill", "A first full GPSS/H model and how to read its report."),
+      S("A telephone system model", SIM + "26-gpss-2#Worked example 2: a simple telephone system", "A second model with calls that can be blocked."),
     ]),
     "Arena": dict(subs=[
-      S("Flowchart and data modules", SIM + "35-arena-1#The main modules", "Arena models are drawn from flowchart modules and filled in with data modules."),
-      S("The event calendar and entity states", SIM + "36-arena-2#The five entity states", "Arena tracks each entity as active, ready, time-delayed, condition-delayed or dormant."),
-      S("The bank model", SIM + "37-arena-3#Worked example 1: building the bank in seven steps", "A bank queue built in Arena, then checked against queueing theory.", True),
-      S("Branching and balking", SIM + "38-arena-4#Modelling balking", "Customers who see a long queue and leave are modelled with a decide module."),
+      S("Flowchart and data modules", SIM + "37-arena-1#The main modules", "Arena models are drawn from flowchart modules and filled in with data modules."),
+      S("The event calendar and entity states", SIM + "38-arena-2#The five entity states", "Arena tracks each entity as active, ready, time-delayed, condition-delayed or dormant."),
+      S("The bank model", SIM + "39-arena-3#Worked example 1: building the bank in seven steps", "A bank queue built in Arena, then checked against queueing theory.", True),
+      S("Branching and balking", SIM + "40-arena-4#Modelling balking", "Customers who see a long queue and leave are modelled with a decide module."),
     ], past=[("2025/26 Q6: a bank queue in Arena", SIB + "Question 6: a bank queue in Arena")]),
     "Model validation": dict(subs=[
-      S("Verification and validation", SIM + "31-verification-and-validation-1#Verification and validation compared", "Verification asks if the model was built right; validation asks if the right model was built.", True),
-      S("Verification techniques", SIM + "31-verification-and-validation-1#Verification techniques", "Tracing, stepping through and checking against hand calculations.", True),
-      S("The validation methods", SIM + "32-verification-and-validation-2#The validation methods", "Face validity, testing assumptions and comparing outputs with the real system.", True),
-      S("Calibration", SIM + "32-verification-and-validation-2#Calibration", "Adjusting the model until its outputs match the real system's.", True),
-      S("The limits of validation", SIM + "33-verification-and-validation-3#Credibility costs money", "No model is fully valid; more confidence costs more time and money.", True),
+      S("Verification and validation", SIM + "33-verification-and-validation-1#Verification and validation compared", "Verification asks if the model was built right; validation asks if the right model was built.", True),
+      S("Verification techniques", SIM + "33-verification-and-validation-1#Verification techniques", "Tracing, stepping through and checking against hand calculations.", True),
+      S("The validation methods", SIM + "34-verification-and-validation-2#The validation methods", "Face validity, testing assumptions and comparing outputs with the real system.", True),
+      S("Calibration", SIM + "34-verification-and-validation-2#Calibration", "Adjusting the model until its outputs match the real system's.", True),
+      S("The limits of validation", SIM + "35-verification-and-validation-3#Credibility costs money", "No model is fully valid; more confidence costs more time and money.", True),
     ], past=[("2025/26 Q2: credibility of a logistics model", SIB + "Question 2: credibility of a logistics model")]),
     "Analysis of simulation input data": dict(subs=[
-      S("The four steps of input analysis", SIM + "27-input-analysis-1#The four steps", "Collect the data, pick a distribution, estimate its parameters and test the fit.", True),
-      S("Choosing a distribution", SIM + "28-input-analysis-2#Worked example 2: matching data to a distribution", "The shape of the data and how it arises suggest which distribution to try.", True),
-      S("The four challenges", SIM + "29-input-analysis-3#What the four challenges are", "Little data, odd distributions, data that changes over time, and correlated data.", True),
-      S("Collecting and preparing data", SIM + "30-collecting-and-preparing-data#The preprocessing framework", "Where data comes from, what goes wrong with it, and how to clean it before use.", True),
+      S("The four steps of input analysis", SIM + "29-input-analysis-1#The four steps", "Collect the data, pick a distribution, estimate its parameters and test the fit.", True),
+      S("Choosing a distribution", SIM + "30-input-analysis-2#Worked example 2: matching data to a distribution", "The shape of the data and how it arises suggest which distribution to try.", True),
+      S("The four challenges", SIM + "31-input-analysis-3#What the four challenges are", "Little data, odd distributions, data that changes over time, and correlated data.", True),
+      S("Collecting and preparing data", SIM + "32-collecting-and-preparing-data#The preprocessing framework", "Where data comes from, what goes wrong with it, and how to clean it before use.", True),
     ], past=[
       ("2025/26 Q3: input modelling for urban traffic", SIB + "Question 3: input modelling for urban traffic"),
       ("2025/26 Q4: data challenges in a hospital model", SIB + "Question 4: data challenges in a hospital model"),
       ("2024/25: data collection for a hospital and a kiosk", SIB + "SSG 517, 2024/25 paper: data collection"),
     ], practice=[("SSG 418 Q4: delivery times under uncertain weather", SIB + "Q4: delivery times under uncertain weather")]),
     "Analysis of simulation output data": dict(subs=[
-      S("Replications", SIM + "34-output-analysis#Replications", "A model is run many times with different random numbers, because one run proves little."),
-      S("Confidence intervals", SIM + "34-output-analysis#Worked example 2: a confidence interval from ten replications", "A range that very likely holds the true average, worked from the replications."),
-      S("How long to run", SIM + "34-output-analysis#How long to run", "Warm-up is thrown away and the run made long enough for steady results."),
+      S("Replications", SIM + "36-output-analysis#Replications", "A model is run many times with different random numbers, because one run proves little."),
+      S("Confidence intervals", SIM + "36-output-analysis#Worked example 2: a confidence interval from ten replications", "A range that very likely holds the true average, worked from the replications."),
+      S("How long to run", SIM + "36-output-analysis#How long to run", "Warm-up is thrown away and the run made long enough for steady results."),
     ], practice=[("SSG 418 Q6: core concepts", SIB + "Q6: core concepts")]),
   },
 })
@@ -753,34 +753,34 @@ CT = "control-theory/"
 EDB = "engineering-design-and-prototyping/ssg-532-question-bank#"
 EE = "engineering-economics/"
 _lin = [
-  S("Linearising around an equilibrium", CT + "90-phase-plane-5#What linearising around an equilibrium means", "Near an equilibrium a non-linear system behaves almost like a linear one, found from the Jacobian."),
-  S("The Jacobian", CT + "90-phase-plane-5#The Jacobian", "The Jacobian is the matrix of partial derivatives, evaluated at the equilibrium."),
-  S("The pendulum's two equilibria", CT + "90-phase-plane-5#The pendulum's two equilibria", "Hanging down is a stable centre or focus; standing up is a saddle."),
-  S("When linearisation fails", CT + "90-phase-plane-5#When linearisation fails: the centre", "If the linear part is a centre, the non-linear terms decide, so Lyapunov's first method gives no answer."),
+  S("Linearising around an equilibrium", CT + "91-phase-plane-5#What linearising around an equilibrium means", "Near an equilibrium a non-linear system behaves almost like a linear one, found from the Jacobian."),
+  S("The Jacobian", CT + "91-phase-plane-5#The Jacobian", "The Jacobian is the matrix of partial derivatives, evaluated at the equilibrium."),
+  S("The pendulum's two equilibria", CT + "91-phase-plane-5#The pendulum's two equilibria", "Hanging down is a stable centre or focus; standing up is a saddle."),
+  S("When linearisation fails", CT + "91-phase-plane-5#When linearisation fails: the centre", "If the linear part is a centre, the non-linear terms decide, so Lyapunov's first method gives no answer."),
 ]
 _513 = lambda t: SUBTOPICS["SSG 513"][t]["subs"]
 
 SUBTOPICS.update({
   "SSG 531": {
     "The phase plane portrait": dict(subs=[
-      S("Why use the phase plane", CT + "86-phase-plane-1#Why use the phase plane", "Plotting position against velocity shows every possible motion of a second-order system in one picture."),
-      S("The vector field", CT + "86-phase-plane-1#The vector field", "An arrow at each point shows which way the state moves from there."),
-      S("The isocline method", CT + "86-phase-plane-1#The isocline method", "Isoclines are curves where the trajectories all have the same slope, used to sketch the portrait by hand."),
-      S("The six linear portraits", CT + "88-phase-plane-3#The six portraits", "The eigenvalues decide whether an equilibrium is a node, saddle, focus or centre, stable or unstable."),
+      S("Why use the phase plane", CT + "87-phase-plane-1#Why use the phase plane", "Plotting position against velocity shows every possible motion of a second-order system in one picture."),
+      S("The vector field", CT + "87-phase-plane-1#The vector field", "An arrow at each point shows which way the state moves from there."),
+      S("The isocline method", CT + "87-phase-plane-1#The isocline method", "Isoclines are curves where the trajectories all have the same slope, used to sketch the portrait by hand."),
+      S("The six linear portraits", CT + "89-phase-plane-3#The six portraits", "The eigenvalues decide whether an equilibrium is a node, saddle, focus or centre, stable or unstable."),
     ] + _lin),
     "Linearisation of non-linear second-order systems (Lyapunov's first method)": dict(subs=_lin + [
-      S("The indirect method in full", CT + "104-lyapunov-stability-7#What the indirect method says, in full", "Lyapunov's first method: the linearised system's eigenvalues decide local stability, unless one has zero real part."),
+      S("The indirect method in full", CT + "105-lyapunov-stability-7#What the indirect method says, in full", "Lyapunov's first method: the linearised system's eigenvalues decide local stability, unless one has zero real part."),
     ]),
     "Limit cycles": dict(subs=[
-      S("What a limit cycle is", CT + "92-limit-cycles-1#What a limit cycle is", "A limit cycle is an isolated closed path that nearby trajectories spiral toward or away from."),
-      S("The three types", CT + "92-limit-cycles-1#Limit cycles and their three types", "Stable, unstable and semi-stable limit cycles."),
-      S("Bendixson's criterion", CT + "94-limit-cycles-3#Bendixson's criterion: no limit cycles", "If the divergence keeps one sign in a region, there is no limit cycle there."),
-      S("Poincaré–Bendixson", CT + "94-limit-cycles-3#Poincaré–Bendixson: a limit cycle exists", "A region that trajectories can't leave and that has no equilibrium must hold a limit cycle."),
-      S("The index theorem", CT + "94-limit-cycles-3#The index theorem", "Any limit cycle must circle equilibria whose indices add up to +1."),
+      S("What a limit cycle is", CT + "93-limit-cycles-1#What a limit cycle is", "A limit cycle is an isolated closed path that nearby trajectories spiral toward or away from."),
+      S("The three types", CT + "93-limit-cycles-1#Limit cycles and their three types", "Stable, unstable and semi-stable limit cycles."),
+      S("Bendixson's criterion", CT + "95-limit-cycles-3#Bendixson's criterion: no limit cycles", "If the divergence keeps one sign in a region, there is no limit cycle there."),
+      S("Poincaré–Bendixson", CT + "95-limit-cycles-3#Poincaré–Bendixson: a limit cycle exists", "A region that trajectories can't leave and that has no equilibrium must hold a limit cycle."),
+      S("The index theorem", CT + "95-limit-cycles-3#The index theorem", "Any limit cycle must circle equilibria whose indices add up to +1."),
     ]),
     "Gradient system decomposition": dict(subs=[
-      S("The Lyapunov equation", CT + "104-lyapunov-stability-7#What the Lyapunov equation is", "$A^T P + P A = -Q$ gives a Lyapunov function for a linear system."),
-      S("Gradient systems", CT + "104-lyapunov-stability-7#Gradient systems and gradient descent", "A gradient system always moves downhill on a function, which then serves as its Lyapunov function."),
+      S("The Lyapunov equation", CT + "105-lyapunov-stability-7#What the Lyapunov equation is", "$A^T P + P A = -Q$ gives a Lyapunov function for a linear system."),
+      S("Gradient systems", CT + "105-lyapunov-stability-7#Gradient systems and gradient descent", "A gradient system always moves downhill on a function, which then serves as its Lyapunov function."),
     ]),
   },
   "SSG 532": {
@@ -842,8 +842,8 @@ SUBTOPICS.update({
       S("QFD", ED + "14-concept-refinement#3. QFD for the bottle", "Quality function deployment links what customers want to what engineers can measure."),
     ]),
     "Human creativity in design": dict(subs=[
-      S("The five stages of design thinking", ED + "39-design-thinking#The five stages", "Empathise, define, ideate, prototype and test."),
-      S("How it maps onto the design process", ED + "39-design-thinking#How it maps onto the seven phases", "Design thinking's stages line up with the seven phases of the design process."),
+      S("The five stages of design thinking", ED + "40-design-thinking#The five stages", "Empathise, define, ideate, prototype and test."),
+      S("How it maps onto the design process", ED + "40-design-thinking#How it maps onto the seven phases", "Design thinking's stages line up with the seven phases of the design process."),
     ]),
   },
   "SSG 533": {
@@ -915,9 +915,9 @@ _rel = [
   S("Parts in parallel", ED + "31-reliability#Parts in parallel: redundancy", "Spare parts in parallel keep the system working until all of them fail."),
 ]
 _dist = [
-  S("Continuous distributions", SIM + "28-input-analysis-2#Continuous distributions", "Exponential for times between failures, normal for averages, and gamma, Weibull and lognormal for reliability data and repair times."),
-  S("The Poisson–exponential link", SIM + "28-input-analysis-2#Worked example 1 continued: the Poisson-exponential link", "If events arrive as a Poisson process, the times between them are exponential."),
-  S("Matching data to a distribution", SIM + "28-input-analysis-2#Worked example 2: matching data to a distribution", "The data's shape and how it arises point to the right distribution."),
+  S("Continuous distributions", SIM + "30-input-analysis-2#Continuous distributions", "Exponential for times between failures, normal for averages, and gamma, Weibull and lognormal for reliability data and repair times."),
+  S("The Poisson–exponential link", SIM + "30-input-analysis-2#Worked example 1 continued: the Poisson-exponential link", "If events arrive as a Poisson process, the times between them are exponential."),
+  S("Matching data to a distribution", SIM + "30-input-analysis-2#Worked example 2: matching data to a distribution", "The data's shape and how it arises point to the right distribution."),
 ]
 
 SUBTOPICS.update({
@@ -997,28 +997,28 @@ SUBTOPICS.update({
       S("Principal values and invariants", CM + "02-index-notation-and-tensors#Eigenvalues, principal values, invariants", "Every symmetric tensor has three principal values and directions, and invariants that no rotation changes."),
     ]),
     "Analysis of stress": dict(subs=[
-      S("Traction and Cauchy's theorem", CM + "05-stress#Cauchy's theorem", "The force per area on any surface is the stress tensor times the surface's normal."),
-      S("Principal stresses", CM + "05-stress#Principal stresses", "On some planes the stress is purely normal; those values are the principal stresses."),
-      S("Volumetric and deviatoric parts", CM + "05-stress#The volumetric/deviatoric split", "Stress splits into a part that changes volume and a part that changes shape."),
-      S("Equilibrium", CM + "05-stress#Equilibrium", "Inside a body at rest, the stress changes balance the body forces."),
+      S("Traction and Cauchy's theorem", CM + "11-stress#Cauchy's theorem", "The force per area on any surface is the stress tensor times the surface's normal."),
+      S("Principal stresses", CM + "11-stress#Principal stresses", "On some planes the stress is purely normal; those values are the principal stresses."),
+      S("Volumetric and deviatoric parts", CM + "11-stress#The volumetric/deviatoric split", "Stress splits into a part that changes volume and a part that changes shape."),
+      S("Equilibrium", CM + "11-stress#Equilibrium", "Inside a body at rest, the stress changes balance the body forces."),
     ]),
     "Analysis of deformation": dict(subs=[
-      S("The deformation gradient", CM + "03-kinematics-of-deformation#The deformation gradient", "F maps small lines in the original body to where they end up."),
-      S("Polar decomposition", CM + "03-kinematics-of-deformation#Polar decomposition", "Any deformation splits into a stretch and a rotation."),
-      S("Small strain", CM + "03-kinematics-of-deformation#The small-strain simplification", "For small deformations the strain is the symmetric part of the displacement gradient."),
-      S("Compatibility", CM + "03-kinematics-of-deformation#Compatibility", "Strains must fit together so the body stays in one piece."),
+      S("The deformation gradient", CM + "08-kinematics-of-deformation#The deformation gradient", "F maps small lines in the original body to where they end up."),
+      S("Polar decomposition", CM + "08-kinematics-of-deformation#Polar decomposition", "Any deformation splits into a stretch and a rotation."),
+      S("Small strain", CM + "08-kinematics-of-deformation#The small-strain simplification", "For small deformations the strain is the symmetric part of the displacement gradient."),
+      S("Compatibility", CM + "08-kinematics-of-deformation#Compatibility", "Strains must fit together so the body stays in one piece."),
     ]),
     "Eulerian and Lagrangian descriptions": dict(subs=[
-      S("The two configurations", CM + "03-kinematics-of-deformation#The two configurations", "The body before and after it deforms."),
-      S("Lagrangian and Eulerian", CM + "03-kinematics-of-deformation#Lagrangian vs Eulerian", "Lagrangian follows each particle; Eulerian watches fixed points in space."),
-      S("The material derivative", CM + "03-kinematics-of-deformation#The material derivative", "The rate of change seen by a moving particle: the local change plus the change from moving."),
+      S("The two configurations", CM + "08-kinematics-of-deformation#The two configurations", "The body before and after it deforms."),
+      S("Lagrangian and Eulerian", CM + "08-kinematics-of-deformation#Lagrangian vs Eulerian", "Lagrangian follows each particle; Eulerian watches fixed points in space."),
+      S("The material derivative", CM + "08-kinematics-of-deformation#The material derivative", "The rate of change seen by a moving particle: the local change plus the change from moving."),
     ]),
     "The basic physical laws of a moving continuum": dict(subs=[
-      S("Conservation of mass", CM + "06-conservation-laws#1. Conservation of mass", "Mass is neither made nor lost, giving the continuity equation."),
-      S("Balance of linear momentum", CM + "06-conservation-laws#2. Balance of linear momentum", "Newton's second law for a continuum: Cauchy's equation of motion."),
-      S("Balance of angular momentum", CM + "06-conservation-laws#3. Balance of angular momentum", "Without body couples, it makes the stress tensor symmetric."),
-      S("Conservation of energy", CM + "06-conservation-laws#4. Conservation of energy", "The first law: the change in energy equals the work done plus the heat added."),
-      S("The second law", CM + "06-conservation-laws#The second law", "Entropy can't decrease, which limits the material models allowed."),
+      S("Conservation of mass", CM + "12-conservation-laws#1. Conservation of mass", "Mass is neither made nor lost, giving the continuity equation."),
+      S("Balance of linear momentum", CM + "12-conservation-laws#2. Balance of linear momentum", "Newton's second law for a continuum: Cauchy's equation of motion."),
+      S("Balance of angular momentum", CM + "12-conservation-laws#3. Balance of angular momentum", "Without body couples, it makes the stress tensor symmetric."),
+      S("Conservation of energy", CM + "12-conservation-laws#4. Conservation of energy", "The first law: the change in energy equals the work done plus the heat added."),
+      S("The second law", CM + "12-conservation-laws#The second law", "Entropy can't decrease, which limits the material models allowed."),
     ]),
   },
   "SSG 527": {
@@ -1081,10 +1081,10 @@ SUBTOPICS.update({
   },
   "SSG 549": {
     "Failure mechanisms": dict(subs=[
-      S("Ductile and brittle failure", CM + "12-failure-and-yield#Ductile vs brittle", "Ductile materials stretch and yield before breaking; brittle ones crack suddenly."),
-      S("Von Mises and Tresca", CM + "12-failure-and-yield#Von Mises — for ductile materials", "Yield criteria that predict when a ductile material starts to yield under combined stress."),
-      S("Fatigue", CM + "12-failure-and-yield#Fatigue", "Repeated loads well below the strength grow cracks until the part breaks."),
-      S("Fracture mechanics", CM + "12-failure-and-yield#Fracture mechanics", "How a crack's size and the stress decide whether it grows."),
+      S("Ductile and brittle failure", CM + "18-failure-and-yield#Ductile vs brittle", "Ductile materials stretch and yield before breaking; brittle ones crack suddenly."),
+      S("Von Mises and Tresca", CM + "18-failure-and-yield#Von Mises — for ductile materials", "Yield criteria that predict when a ductile material starts to yield under combined stress."),
+      S("Fatigue", CM + "18-failure-and-yield#Fatigue", "Repeated loads well below the strength grow cracks until the part breaks."),
+      S("Fracture mechanics", CM + "18-failure-and-yield#Fracture mechanics", "How a crack's size and the stress decide whether it grows."),
     ]),
     "Statistical reliability": dict(subs=_rel),
     "Operational reliability": dict(subs=_rel[2:] + [

@@ -69,48 +69,45 @@ Read the sections in order. Section 01 sets up the words every later lesson uses
 31. [[artificial-intelligence/03-heuristic-search/09-beam-search|09 — Beam Search]]: keep only the few most promising states at each level.
 32. [[artificial-intelligence/03-heuristic-search/10-simulated-annealing|10 — Simulated Annealing]]: sometimes step downhill on purpose, less and less as things cool.
 33. [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms|11 — Genetic Algorithms]]: evolve a population of solutions, and how to choose among this section's methods.
-
-**Optional detour (11a)**, after 33:
-
-- [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand|11a — Optional: Genetic Algorithms by Hand]]: decoding, fitness for minimising, the roulette wheel, crossover, mutation and elitism on paper.
+34. [[artificial-intelligence/03-heuristic-search/12-genetic-algorithms-by-hand|12 — Genetic Algorithms by Hand]]: decoding, fitness for minimising, the roulette wheel, crossover, mutation and elitism on paper.
 
 - [[artificial-intelligence/checkpoint-3|Checkpoint 3: Heuristic Search]]: a 1-hour test on everything in sections 01 to 03.
 
 ### 04. Adversarial search
 
-34. [[artificial-intelligence/04-adversarial-search/01-games-as-search|01 — Games as Search]]: what changes when someone is playing against you, and how big game trees get.
-35. [[artificial-intelligence/04-adversarial-search/02-minimax-1|02 — Minimax 1: Choosing the Best Move]]: pick the move whose worst case is best, worked on the class-notes tree.
-36. [[artificial-intelligence/04-adversarial-search/03-nim|03 — Nim: Solving a Whole Game with Minimax]]: a small game solved to the end, and who wins with perfect play.
-37. [[artificial-intelligence/04-adversarial-search/04-minimax-2|04 — Minimax 2: Cost, Cut-offs and Evaluation Functions]]: solving tic-tac-toe, and estimating positions when the tree is too big.
-38. [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|05 — Alpha-Beta Pruning 1: Skipping What Can't Matter]]: alpha, beta and the pruning rule, traced step by step.
-39. [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2|06 — Alpha-Beta Pruning 2: Move Ordering and How Much It Saves]]: why the order of moves decides the saving, and searching twice as deep.
+35. [[artificial-intelligence/04-adversarial-search/01-games-as-search|01 — Games as Search]]: what changes when someone is playing against you, and how big game trees get.
+36. [[artificial-intelligence/04-adversarial-search/02-minimax-1|02 — Minimax 1: Choosing the Best Move]]: pick the move whose worst case is best, worked on the class-notes tree.
+37. [[artificial-intelligence/04-adversarial-search/03-nim|03 — Nim: Solving a Whole Game with Minimax]]: a small game solved to the end, and who wins with perfect play.
+38. [[artificial-intelligence/04-adversarial-search/04-minimax-2|04 — Minimax 2: Cost, Cut-offs and Evaluation Functions]]: solving tic-tac-toe, and estimating positions when the tree is too big.
+39. [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|05 — Alpha-Beta Pruning 1: Skipping What Can't Matter]]: alpha, beta and the pruning rule, traced step by step.
+40. [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2|06 — Alpha-Beta Pruning 2: Move Ordering and How Much It Saves]]: why the order of moves decides the saving, and searching twice as deep.
 
 ### 05. Constraint satisfaction
 
-40. [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|01 — Constraint Satisfaction Problems]]: variables, domains and constraints; backtracking, and crossing values off ahead of time.
-41. [[artificial-intelligence/05-constraint-satisfaction/02-cryptarithmetic-1|02 — Cryptarithmetic 1: The Rules and a Worked Sum]]: sums in letters, solved column by column.
-42. [[artificial-intelligence/05-constraint-satisfaction/03-cryptarithmetic-2|03 — Cryptarithmetic 2: The Exam Puzzles and the Search Tree]]: the two puzzles the past papers set, and how to draw the search tree.
+41. [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|01 — Constraint Satisfaction Problems]]: variables, domains and constraints; backtracking, and crossing values off ahead of time.
+42. [[artificial-intelligence/05-constraint-satisfaction/02-cryptarithmetic-1|02 — Cryptarithmetic 1: The Rules and a Worked Sum]]: sums in letters, solved column by column.
+43. [[artificial-intelligence/05-constraint-satisfaction/03-cryptarithmetic-2|03 — Cryptarithmetic 2: The Exam Puzzles and the Search Tree]]: the two puzzles the past papers set, and how to draw the search tree.
 
 ### 06. Logic and knowledge
 
-43. [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge|01 — Representing Knowledge]]: ways to write down what a program knows: rules, frames, semantic nets and logic.
-44. [[artificial-intelligence/06-logic-and-knowledge/02-the-case-for-logic|02 — The Case for Logic]]: why logic is a good language for knowledge.
-45. [[artificial-intelligence/06-logic-and-knowledge/03-reasoning-with-knowledge|03 — Reasoning with Knowledge]]: inference: getting new facts from known ones.
-46. [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|04 — Logic Programming]]: programs written as facts and rules, run by search.
-47. [[artificial-intelligence/06-logic-and-knowledge/05-prolog|05 — Prolog]]: writing and running logic programs in Prolog.
-48. [[artificial-intelligence/06-logic-and-knowledge/06-ai-applications-of-logic-programming|06 — AI Applications of Logic Programming]]: where logic programs are used in AI.
-49. [[artificial-intelligence/06-logic-and-knowledge/07-lisp|07 — Lisp]]: the list-processing language of classical AI.
-50. [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems|08 — Implementing Expert Systems]]: building a rule-based expert system: knowledge base, inference engine, explanation.
+44. [[artificial-intelligence/06-logic-and-knowledge/01-representing-knowledge|01 — Representing Knowledge]]: ways to write down what a program knows: rules, frames, semantic nets and logic.
+45. [[artificial-intelligence/06-logic-and-knowledge/02-the-case-for-logic|02 — The Case for Logic]]: why logic is a good language for knowledge.
+46. [[artificial-intelligence/06-logic-and-knowledge/03-reasoning-with-knowledge|03 — Reasoning with Knowledge]]: inference: getting new facts from known ones.
+47. [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|04 — Logic Programming]]: programs written as facts and rules, run by search.
+48. [[artificial-intelligence/06-logic-and-knowledge/05-prolog|05 — Prolog]]: writing and running logic programs in Prolog.
+49. [[artificial-intelligence/06-logic-and-knowledge/06-ai-applications-of-logic-programming|06 — AI Applications of Logic Programming]]: where logic programs are used in AI.
+50. [[artificial-intelligence/06-logic-and-knowledge/07-lisp|07 — Lisp]]: the list-processing language of classical AI.
+51. [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems|08 — Implementing Expert Systems]]: building a rule-based expert system: knowledge base, inference engine, explanation.
 
 ### 07. Planning
 
-51. [[artificial-intelligence/07-planning/01-planning|01 — Planning]]: states, actions and goals, and searching for a plan.
+52. [[artificial-intelligence/07-planning/01-planning|01 — Planning]]: states, actions and goals, and searching for a plan.
 
 ### 08. Reasoning under uncertainty
 
-52. [[artificial-intelligence/08-reasoning-under-uncertainty/01-reasoning-under-uncertainty|01 — Reasoning Under Uncertainty]]: why rules need degrees of belief, and the main ways to represent them.
-53. [[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors|02 — Certainty Factors]]: the MYCIN way of combining evidence in an expert system.
-54. [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets|03 — Fuzzy Sets]]: membership by degree, fuzzy rules and fuzzy inference.
+53. [[artificial-intelligence/08-reasoning-under-uncertainty/01-reasoning-under-uncertainty|01 — Reasoning Under Uncertainty]]: why rules need degrees of belief, and the main ways to represent them.
+54. [[artificial-intelligence/08-reasoning-under-uncertainty/02-certainty-factors|02 — Certainty Factors]]: the MYCIN way of combining evidence in an expert system.
+55. [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets|03 — Fuzzy Sets]]: membership by degree, fuzzy rules and fuzzy inference.
 
 ### Coming later
 

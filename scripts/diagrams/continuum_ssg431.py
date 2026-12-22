@@ -2,8 +2,8 @@
 
     python3 scripts/diagrams/continuum_ssg431.py      # run from the vault root
 
-The lessons are continuum-mechanics/02a (index notation by hand), 02b (dyads and decompositions), 02c (invariants,
-eigenvalues and orthogonal tensors), 02d (differentiating tensor functions), 02e (field identities) and 04a
+The lessons are continuum-mechanics/03 (index notation by hand), 04 (dyads and decompositions), 05 (invariants,
+eigenvalues and orthogonal tensors), 06 (differentiating tensor functions), 07 (field identities) and 10
 (kinematics and strain by hand), plus continuum-mechanics/ssg-431-question-bank. The checks run the epsilon-delta
 identities over every index, multiply out the worked tensors, verify every eigenpair, test each derivative of an
 invariant against a finite difference, test each field identity at a point by finite differences, and invert the
@@ -107,7 +107,7 @@ def triple(a, b, c):
     return dot(cross(a, b), c)
 
 
-# ================================================================ 02a index notation
+# ================================================================ 03 index notation
 
 def check_index():
     for j, k, m, n in itertools.product(R3, repeat=4):
@@ -140,7 +140,7 @@ def check_index():
     assert det(A) == 6
 
 
-# ================================================================ 02b dyads and decompositions
+# ================================================================ 04 dyads and decompositions
 
 def check_dyads():
     # (a (x) b)(c (x) d) = (b.c) a (x) d, and the four-dyad chain of 2025/26 Q1b
@@ -191,7 +191,7 @@ def check_dyads():
     assert tr(mul(T(Sm), Tm)) == sum(Sm[i][j] * Tm[i][j] for i in R3 for j in R3)
 
 
-# ================================================================ 02c invariants, eigenvalues, orthogonal tensors
+# ================================================================ 05 invariants, eigenvalues, orthogonal tensors
 
 Q1A = [[3 / 4, S3 / 4, 1 / 2], [S3 / 4, 1 / 4, -S3 / 2], [-1 / 2, S3 / 2, 0]]
 SIG = [[57, 0, 24], [0, 50, 0], [24, 0, 43]]
@@ -250,7 +250,7 @@ def check_invariants():
     assert invariants([[2, 0, 0], [0, 3, 0], [0, 0, 4]]) == (9, 26, 24)
 
 
-# ================================================================ 02d derivatives of tensor functions
+# ================================================================ 06 derivatives of tensor functions
 
 def num_grad(f, S, h=1e-6):
     """Finite-difference derivative of a scalar function of a tensor: G_ij = df/dS_ij."""
@@ -306,7 +306,7 @@ def check_derivatives():
     assert mclose(num_grad(lambda X: tr(mul(mul(X, X), X)), D), [[3, 0, 0], [0, 12, 0], [0, 0, 27]], tol)
 
 
-# ================================================================ 02e field identities
+# ================================================================ 07 field identities
 
 def fd(f, x, l, h=1e-5):
     xp, xm = list(x), list(x)
@@ -373,7 +373,7 @@ def check_fields():
     assert close(div_v(lambda x: [phi(x) * c for c in v(x)], p), -5, tol)
 
 
-# ================================================================ 04a kinematics and strain
+# ================================================================ 10 kinematics and strain
 
 def check_kinematics():
     t = 0.7
@@ -432,20 +432,20 @@ def check_kinematics():
 
 def check_lesson_extras():
     """Numbers quoted in the lessons that the other checks do not cover."""
-    # 02a Your turn: eps_1jk eps_1jk = 2
+    # 03 Your turn: eps_1jk eps_1jk = 2
     assert sum(eps(0, j, k) * eps(0, j, k) for j in R3 for k in R3) == 2
-    # 02c: I2 of sigma as the sum of principal minors
+    # 05: I2 of sigma as the sum of principal minors
     m = [SIG[1][1] * SIG[2][2] - SIG[1][2] * SIG[2][1], SIG[0][0] * SIG[2][2] - SIG[0][2] * SIG[2][0],
          SIG[0][0] * SIG[1][1] - SIG[0][1] * SIG[1][0]]
     assert m == [2150, 1875, 2850] and sum(m) == 6875
-    # 02c direction equations: (57 - 75) n1 + 24 n3 = -18 n1 + 24 n3; (57 - 25) n1 + 24 n3 = 32 n1 + 24 n3
+    # 05 direction equations: (57 - 75) n1 + 24 n3 = -18 n1 + 24 n3; (57 - 25) n1 + 24 n3 = 32 n1 + 24 n3
     assert (57 - 75, 24) == (-18, 24) and (57 - 25, 24) == (32, 24)
     assert close(-18 * 0.8 + 24 * 0.6, 0) and close(32 * -0.6 + 24 * 0.8, 0)
     # the principal axis is turned atan(0.6 / 0.8) = 36.9 degrees from e1
     assert round(math.degrees(math.atan(0.75)), 1) == 36.9
-    # 04a: the vertical edge of the sheared block, (-1,-1)-(-1,1) -> (2,3)-(3,5), has stretch sqrt(5)/2 = 1.118
+    # 10: the vertical edge of the sheared block, (-1,-1)-(-1,1) -> (2,3)-(3,5), has stretch sqrt(5)/2 = 1.118
     assert round(math.hypot(3 - 2, 5 - 3) / 2, 3) == 1.118
-    # 04a: Q6c read literally (third component X2) gives J = 0
+    # 10: Q6c read literally (third component X2) gives J = 0
     assert det([[1, 0.5, 0], [0, 1, 0], [0, 1, 0]]) == 0
 
 

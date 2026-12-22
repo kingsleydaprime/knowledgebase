@@ -2,7 +2,7 @@
 
     python3 scripts/diagrams/ppc_ssg439.py      # run from the vault root
 
-The lessons are production-planning-and-inventory-control 01 to 19 (with 07a), operations-research/18a and the
+The lessons are production-planning-and-inventory-control 01 to 20, operations-research/21 and the
 SSG 439 question bank. Each worked example is computed once here, the figures the lessons print are asserted,
 and the pictures are drawn from the same numbers. Past-paper data (the apple sales, the wholesale distributor,
 the paint company, the nursing home, the toothpaste orders, Action Bitters) are copied from the scanned papers.
@@ -29,7 +29,7 @@ def close(a, b, tol=0.006):
     return abs(a - b) <= tol
 
 
-# ================================================================ forecasting (07, 07a)
+# ================================================================ forecasting (07, 08)
 
 def sma(data, n):
     return sum(data[-n:]) / n
@@ -115,7 +115,7 @@ def check_regression():
         and close(sums[4], 1947.59)
     assert close(a, -6.196, 0.001) and close(b, 0.19933, 0.00001) and close(r, 0.853, 0.0005)
     assert close(a + 127 * b, 19.12, 0.005)
-    # the producer (07a Your turn), from the sums in the class notes
+    # the producer (08 Your turn), from the sums in the class notes
     n, sx, sy, sxy, sxx, syy = 10, 1311, 24.6, 3284.9, 177253, 61.36
     num, dx, dy = n * sxy - sx * sy, n * sxx - sx ** 2, n * syy - sy ** 2
     assert close(num, 598.4) and dx == 53809 and close(dy, 8.44)
@@ -399,7 +399,7 @@ def check_drp():
     return central
 
 
-# ================================================================ OR 18a: EPQ, ROP, newsvendor, (Q, R)
+# ================================================================ OR 21: EPQ, ROP, newsvendor, (Q, R)
 
 def check_or18a():
     d, p, h, s, D = 200, 800, 1, 45, 48000

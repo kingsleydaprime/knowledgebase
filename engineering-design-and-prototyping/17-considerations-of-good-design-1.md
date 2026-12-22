@@ -238,6 +238,6 @@ You can name the three groups of design considerations and explain all seven per
 
 **Level:** Beginner. **Covers:** the three groups of design considerations, and the seven performance requirements (functional, behaviour, environmental, aesthetic, human factors engineering, manufacturing technology, cost and economy) with a screw jack example.
 
-**Where it sits:** lesson 17 of 36, in part 5 (what makes a design good).
+**Where it sits:** lesson 17 of 42, in part 5 (what makes a design good).
 
 **Source:** the author's own SSG 532 notes (lecture 4). The screw jack examples for the later requirements were extended from the lecture's own example.

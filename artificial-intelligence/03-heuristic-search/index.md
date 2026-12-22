@@ -13,10 +13,7 @@ Giving search a sense of direction with an estimate of the distance to the goal,
 9. [[artificial-intelligence/03-heuristic-search/09-beam-search|09 — Beam Search]]: keep only the few most promising states at each level.
 10. [[artificial-intelligence/03-heuristic-search/10-simulated-annealing|10 — Simulated Annealing]]: sometimes step downhill on purpose, less and less as things cool.
 11. [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms|11 — Genetic Algorithms]]: evolve a population of solutions, and how to choose among this section's methods.
-
-**Optional detour (11a)**, after 11:
-
-- [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand|11a — Optional: Genetic Algorithms by Hand]]: decoding chromosomes onto a range, fitness for minimising, the roulette wheel, crossover, mutation and elitism, all worked on paper.
+12. [[artificial-intelligence/03-heuristic-search/12-genetic-algorithms-by-hand|12 — Genetic Algorithms by Hand]]: decoding chromosomes onto a range, fitness for minimising, the roulette wheel, crossover, mutation and elitism, all worked on paper.
 
 
 ## About this section

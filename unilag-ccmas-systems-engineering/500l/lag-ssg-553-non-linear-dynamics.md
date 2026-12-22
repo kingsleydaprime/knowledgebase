@@ -16,29 +16,29 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[control-theory/86-phase-plane-1|Graphical solutions of non-linear differential equations: phase portraits]]**
-   - [[control-theory/86-phase-plane-1#What phase plane analysis is|What phase plane analysis is]]
-   - [[control-theory/86-phase-plane-1#Why use the phase plane|Why use the phase plane]]
-   - [[control-theory/86-phase-plane-1#The vector field|The vector field]]
-   - [[control-theory/86-phase-plane-1#The pendulum's vector field|The pendulum's vector field]]
-   - [[control-theory/86-phase-plane-1#The isocline method|The isocline method]]
-   - [[control-theory/86-phase-plane-1#Isoclines of the pendulum|Isoclines of the pendulum]]
-   - [[control-theory/86-phase-plane-1#Adding friction|Adding friction]]
-   - [[control-theory/86-phase-plane-1#The spiral with friction|The spiral with friction]]
-2. **[[control-theory/90-phase-plane-5|Fixed points and their stability]]**
-   - [[control-theory/90-phase-plane-5#What linearising around an equilibrium means|What linearising around an equilibrium means]]
-   - [[control-theory/90-phase-plane-5#The Jacobian|The Jacobian]]
-   - [[control-theory/90-phase-plane-5#The pendulum's two equilibria|The pendulum's two equilibria]]
-   - [[control-theory/90-phase-plane-5#The tunnel-diode circuit: the model|The tunnel-diode circuit: the model]]
-   - [[control-theory/90-phase-plane-5#The tunnel-diode circuit: classifying|The tunnel-diode circuit: classifying]]
-   - [[control-theory/90-phase-plane-5#The global picture: a bistable circuit|The global picture: a bistable circuit]]
-   - [[control-theory/90-phase-plane-5#When linearisation fails: the centre|When linearisation fails: the centre]]
-3. **[[control-theory/92-limit-cycles-1|Limit cycles]]**
-   - [[control-theory/92-limit-cycles-1#What a limit cycle is|What a limit cycle is]]
-   - [[control-theory/92-limit-cycles-1#The trouble with linear oscillators|The trouble with linear oscillators]]
-   - [[control-theory/92-limit-cycles-1#Limit cycles and their three types|Limit cycles and their three types]]
-   - [[control-theory/92-limit-cycles-1#Example 1a: a stable limit cycle|Worked examples]] (2)
-   - [[control-theory/92-limit-cycles-1#The recipe for polar systems|The recipe for polar systems]]
+1. **[[control-theory/87-phase-plane-1|Graphical solutions of non-linear differential equations: phase portraits]]**
+   - [[control-theory/87-phase-plane-1#What phase plane analysis is|What phase plane analysis is]]
+   - [[control-theory/87-phase-plane-1#Why use the phase plane|Why use the phase plane]]
+   - [[control-theory/87-phase-plane-1#The vector field|The vector field]]
+   - [[control-theory/87-phase-plane-1#The pendulum's vector field|The pendulum's vector field]]
+   - [[control-theory/87-phase-plane-1#The isocline method|The isocline method]]
+   - [[control-theory/87-phase-plane-1#Isoclines of the pendulum|Isoclines of the pendulum]]
+   - [[control-theory/87-phase-plane-1#Adding friction|Adding friction]]
+   - [[control-theory/87-phase-plane-1#The spiral with friction|The spiral with friction]]
+2. **[[control-theory/91-phase-plane-5|Fixed points and their stability]]**
+   - [[control-theory/91-phase-plane-5#What linearising around an equilibrium means|What linearising around an equilibrium means]]
+   - [[control-theory/91-phase-plane-5#The Jacobian|The Jacobian]]
+   - [[control-theory/91-phase-plane-5#The pendulum's two equilibria|The pendulum's two equilibria]]
+   - [[control-theory/91-phase-plane-5#The tunnel-diode circuit: the model|The tunnel-diode circuit: the model]]
+   - [[control-theory/91-phase-plane-5#The tunnel-diode circuit: classifying|The tunnel-diode circuit: classifying]]
+   - [[control-theory/91-phase-plane-5#The global picture: a bistable circuit|The global picture: a bistable circuit]]
+   - [[control-theory/91-phase-plane-5#When linearisation fails: the centre|When linearisation fails: the centre]]
+3. **[[control-theory/93-limit-cycles-1|Limit cycles]]**
+   - [[control-theory/93-limit-cycles-1#What a limit cycle is|What a limit cycle is]]
+   - [[control-theory/93-limit-cycles-1#The trouble with linear oscillators|The trouble with linear oscillators]]
+   - [[control-theory/93-limit-cycles-1#Limit cycles and their three types|Limit cycles and their three types]]
+   - [[control-theory/93-limit-cycles-1#Example 1a: a stable limit cycle|Worked examples]] (2)
+   - [[control-theory/93-limit-cycles-1#The recipe for polar systems|The recipe for polar systems]]
 4. **[[nonlinear-dynamics-and-chaos/03-bifurcations-1|Bifurcations]]**
 5. **[[nonlinear-dynamics-and-chaos/08-strange-attractors|Strange attractors, Poincaré maps and Lorenz maps]]**
 6. **[[nonlinear-dynamics-and-chaos/14-multiscale-perturbation-theory|Multiscale perturbation theory]]**

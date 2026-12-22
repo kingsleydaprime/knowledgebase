@@ -46,15 +46,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[digital-signal-processing/03-the-frequency-domain#Why complex numbers?|Why complex numbers?]]
    - [[digital-signal-processing/03-the-frequency-domain#Key insight|Key insight]]
 5. **[[mathematics/06-calculus/10-fourier-and-transforms/04-the-laplace-transform|The Laplace transform]]**
-6. **[[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes|Random processes]]**
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#What a Poisson process counts|What a Poisson process counts]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#The Poisson process|The Poisson process]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Three equivalent descriptions|Three equivalent descriptions]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Worked example 1: injuries in a week (2021/22 and 2023/24)|Worked examples]] (3)
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#When the events happen: the gamma waiting time|When the events happen: the gamma waiting time]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Worked example 4: waiting for the 10th event|Worked examples]] (2)
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Two variations|Two variations]]
-   - [[mathematics/05-probability-statistics/06-stochastic-processes/02-continuous-time-stochastic-processes#Your turn: calls to a help line|Your turn: calls to a help line]]
+6. **[[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes|Random processes]]**
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes#What a Poisson process counts|What a Poisson process counts]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes#The Poisson process|The Poisson process]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes#Three equivalent descriptions|Three equivalent descriptions]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes#Worked example 1: injuries in a week (2021/22 and 2023/24)|Worked examples]] (3)
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes#When the events happen: the gamma waiting time|When the events happen: the gamma waiting time]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes#Worked example 4: waiting for the 10th event|Worked examples]] (2)
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes#Two variations|Two variations]]
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/06-continuous-time-stochastic-processes#Your turn: calls to a help line|Your turn: calls to a help line]]
 7. **[[signals-and-systems/20-sampling|Sampled signals and systems]]**
    - [[digital-signal-processing/02-sampling-and-aliasing#What sampling is|What sampling is]]
    - [[digital-signal-processing/02-sampling-and-aliasing#Sampling|Sampling]]
@@ -65,15 +65,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[digital-signal-processing/02-sampling-and-aliasing#Quantisation — the other approximation|Quantisation — the other approximation]]
    - [[digital-signal-processing/02-sampling-and-aliasing#Key insight|Key insight]]
 8. **[[signals-and-systems/22-the-z-transform|Discrete transforms and the z-transform]]**
-   - [[control-theory/81-digital-control-1#What digital control is|What digital control is]]
-   - [[control-theory/81-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
-   - [[control-theory/81-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
-   - [[control-theory/81-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
-   - [[control-theory/81-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
-   - [[control-theory/81-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
-   - [[control-theory/81-digital-control-1#The z-transform|The z-transform]]
-   - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
-   - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
+   - [[control-theory/82-digital-control-1#What digital control is|What digital control is]]
+   - [[control-theory/82-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
+   - [[control-theory/82-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
+   - [[control-theory/82-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
+   - [[control-theory/82-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
+   - [[control-theory/82-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
+   - [[control-theory/82-digital-control-1#The z-transform|The z-transform]]
+   - [[control-theory/82-digital-control-1#Discrete stability|Discrete stability]]
+   - [[control-theory/82-digital-control-1#The discrete stability test|The discrete stability test]]
 9. **[[signals-and-systems/23-analog-filters|Analog and digital filters]]**
    - [[digital-signal-processing/07-digital-filters#What a filter is|What a filter is]]
    - [[digital-signal-processing/07-digital-filters#FIR — Finite Impulse Response|FIR — Finite Impulse Response]]
@@ -112,17 +112,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/30-sensitivity-to-parameter-changes-1#What sensitivity to parameter changes is|What sensitivity to parameter changes is]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#The two functions, derived|The two functions, derived]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#Worked example 1: S and T at several frequencies|Worked examples]] (4)
-14. **[[control-theory/42-frequency-response-1|Frequency-domain design, lag and lead compensation]]**
-   - [[control-theory/42-frequency-response-1#What frequency response is|What frequency response is]]
-   - [[control-theory/42-frequency-response-1#Why engineers love it|Why engineers love it]]
-   - [[control-theory/42-frequency-response-1#Bode plots and decibels|Bode plots and decibels]]
-   - [[control-theory/42-frequency-response-1#The building blocks|The building blocks]]
-   - [[control-theory/42-frequency-response-1#One pole in detail|One pole in detail]]
-   - [[control-theory/42-frequency-response-1#Sketching by hand|Sketching by hand]]
-   - [[control-theory/42-frequency-response-1#Sketching our loop|Sketching our loop]]
-   - [[control-theory/42-frequency-response-1#Our loop's Bode plot|Our loop's Bode plot]]
-   - [[control-theory/42-frequency-response-1#Second-order resonance|Second-order resonance]]
-   - [[control-theory/42-frequency-response-1#Why resonance is dangerous|Why resonance is dangerous]]
+14. **[[control-theory/43-frequency-response-1|Frequency-domain design, lag and lead compensation]]**
+   - [[control-theory/43-frequency-response-1#What frequency response is|What frequency response is]]
+   - [[control-theory/43-frequency-response-1#Why engineers love it|Why engineers love it]]
+   - [[control-theory/43-frequency-response-1#Bode plots and decibels|Bode plots and decibels]]
+   - [[control-theory/43-frequency-response-1#The building blocks|The building blocks]]
+   - [[control-theory/43-frequency-response-1#One pole in detail|One pole in detail]]
+   - [[control-theory/43-frequency-response-1#Sketching by hand|Sketching by hand]]
+   - [[control-theory/43-frequency-response-1#Sketching our loop|Sketching our loop]]
+   - [[control-theory/43-frequency-response-1#Our loop's Bode plot|Our loop's Bode plot]]
+   - [[control-theory/43-frequency-response-1#Second-order resonance|Second-order resonance]]
+   - [[control-theory/43-frequency-response-1#Why resonance is dangerous|Why resonance is dangerous]]
 15. **[[control-theory/32-pid-control-1|PID controllers]]**
    - [[control-theory/32-pid-control-1#What PID control is|What PID control is]]
    - [[control-theory/32-pid-control-1#Worked example 1: the three terms at one instant|Worked examples]] (2)
@@ -133,14 +133,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/32-pid-control-1#Worked example 3: windup counted in units, before it is seen|Worked examples]] (2)
    - [[control-theory/32-pid-control-1#Windup in the car|Windup in the car]]
    - [[control-theory/32-pid-control-1#Three fixes for windup|Three fixes for windup]]
-16. **[[control-theory/85-nonlinear-systems|Elements of non-linear control]]**
-   - [[control-theory/85-nonlinear-systems#What a nonlinear system is|What a nonlinear system is]]
-   - [[control-theory/85-nonlinear-systems#Hard nonlinearities|Hard nonlinearities]]
-   - [[control-theory/85-nonlinear-systems#Equilibrium points|Equilibrium points]]
-   - [[control-theory/85-nonlinear-systems#Behaviours with no linear equivalent|Behaviours with no linear equivalent]]
-   - [[control-theory/85-nonlinear-systems#Stability becomes local|Stability becomes local]]
-   - [[control-theory/85-nonlinear-systems#Worked example 1: three equilibria, classified|Worked examples]] (6)
-   - [[control-theory/85-nonlinear-systems#Runnable check: classify the three equilibria|Runnable check: classify the three equilibria]]
+16. **[[control-theory/86-nonlinear-systems|Elements of non-linear control]]**
+   - [[control-theory/86-nonlinear-systems#What a nonlinear system is|What a nonlinear system is]]
+   - [[control-theory/86-nonlinear-systems#Hard nonlinearities|Hard nonlinearities]]
+   - [[control-theory/86-nonlinear-systems#Equilibrium points|Equilibrium points]]
+   - [[control-theory/86-nonlinear-systems#Behaviours with no linear equivalent|Behaviours with no linear equivalent]]
+   - [[control-theory/86-nonlinear-systems#Stability becomes local|Stability becomes local]]
+   - [[control-theory/86-nonlinear-systems#Worked example 1: three equilibria, classified|Worked examples]] (6)
+   - [[control-theory/86-nonlinear-systems#Runnable check: classify the three equilibria|Runnable check: classify the three equilibria]]
 
 ## About this page
 

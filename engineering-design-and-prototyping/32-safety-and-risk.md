@@ -189,6 +189,6 @@ You can tell hazard from risk and safety from reliability, rate risks, apply the
 
 **Level:** Intermediate. **Covers:** hazards and risks, safety versus reliability, finding hazards, the likelihood-severity risk matrix, ALARP, the hierarchy of controls, residual risk and fail-safe design.
 
-**Where it sits:** lesson 32 of 36, in part 8 (making it safe and proving it works).
+**Where it sits:** lesson 32 of 42, in part 8 (making it safe and proving it works).
 
 **Source:** written from general safety engineering knowledge, because the SSG 532 lecture notes only name public health and safety as a design consideration; safety and risk are on the official course outline. The risk banding is a typical one; real organisations set their own. The diagram comes from `scripts/diagrams/engineering_design.py`.

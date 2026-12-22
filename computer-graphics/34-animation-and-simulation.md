@@ -52,7 +52,7 @@ A flipbook: you draw the pose at a few key pages — arm down, arm halfway, arm 
 
 **Store poses at key times; interpolate between them.**
 
-**Interpolating positions is straightforward** — linear, or a spline for smoothness. → [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|Interpolation]]
+**Interpolating positions is straightforward** — linear, or a spline for smoothness. → [[mathematics/07-applied-and-computational/01-numerical-methods/12-interpolation-and-approximation-1|Interpolation]]
 
 **Interpolating rotations is not.**
 
@@ -173,7 +173,7 @@ The edge case is the $180^\circ$ twist from the bite above, in numbers: identity
 ## Rigid body physics
 <!-- bite: c01565bb-a125-4910-ab53-6f39838ecdfe -->
 
-**Integrate the equations of motion.** → [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1|ODEs]]
+**Integrate the equations of motion.** → [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|ODEs]]
 
 $$\dot{\mathbf{x}} = \mathbf{v}, \qquad \dot{\mathbf{v}} = \mathbf{F}/m$$
 $$\dot{\mathbf{q}} = \tfrac{1}{2}\boldsymbol\omega\,q, \qquad I\dot{\boldsymbol\omega} + \boldsymbol\omega\times I\boldsymbol\omega = \boldsymbol\tau$$
@@ -198,7 +198,7 @@ $\dot{\mathbf{x}} = \mathbf{v}$ and $\dot{\mathbf{v}} = \mathbf{F}/m$ in steps o
 
 **Velocity Verlet** — second-order, symplectic, time-reversible. **The standard for anything needing long-term energy conservation.**
 
-> **This is the same argument as [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2|note 20]]:** for physics you want **long-term qualitative correctness** — the simulation shouldn't gain energy and fly apart — **rather than per-step accuracy.** RK4 is more accurate per step and drifts in energy; symplectic integrators don't.
+> **This is the same argument as [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2|note 20]]:** for physics you want **long-term qualitative correctness** — the simulation shouldn't gain energy and fly apart — **rather than per-step accuracy.** RK4 is more accurate per step and drifts in energy; symplectic integrators don't.
 >
 > **A fixed timestep is essential.** Variable timesteps break the symplectic property and make simulations non-deterministic. **Use a fixed physics step with an accumulator**, interpolating for rendering — the standard "fix your timestep" pattern.
 
@@ -289,9 +289,9 @@ After $1$ second the explicit ball sits where the semi-implicit ball was at $0.5
 
 **Cloth** — a mass-spring system (structural, shear and bend springs) or a proper continuum FEM model. **Position-based dynamics dominates in games**, FEM in film.
 
-**Soft bodies** — FEM with a hyperelastic material model, or shape matching. **This is [[continuum-mechanics/10-finite-deformation|finite deformation]] applied at interactive rates.**
+**Soft bodies** — FEM with a hyperelastic material model, or shape matching. **This is [[continuum-mechanics/16-finite-deformation|finite deformation]] applied at interactive rates.**
 
-**Fluids** — **SPH** (particles, Lagrangian) or **grid-based** (Eulerian, solving Navier–Stokes). **FLIP/PIC hybrids** are the film standard. → [[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Navier–Stokes]]
+**Fluids** — **SPH** (particles, Lagrangian) or **grid-based** (Eulerian, solving Navier–Stokes). **FLIP/PIC hybrids** are the film standard. → [[continuum-mechanics/17-viscous-fluids-and-navier-stokes|Navier–Stokes]]
 
 **Hair and fur** — strands as constrained particle chains, with the difficulty being self-collision at enormous count.
 
@@ -492,7 +492,7 @@ That ends Part 2. **Next:** the [[computer-graphics/35-practice-exercises|practi
 ## Related
 <!-- bite: 2a072d74-df88-4f06-852d-bef1f552c8cc -->
 - [[robotics/09-dynamics|Robot Dynamics]] — the same equations, more rigour
-- [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-2|ODEs]] — integrators and why symplectic matters
+- [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-2|ODEs]] — integrators and why symplectic matters
 - [[computer-graphics/26-geometry-and-meshes|Geometry and Meshes]] — what gets deformed
 - [[computer-graphics/index|Computer graphics map]]
 

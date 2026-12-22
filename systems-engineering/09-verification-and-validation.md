@@ -25,7 +25,7 @@ Every requirement is verified by one of these, and **choosing the method is part
 
 **Prefer test.** Use analysis where a test is impossible — you cannot test a bridge to destruction, or a satellite in orbit before launch, or a 40-year fatigue life.
 
-**And when you rely on analysis, the model becomes the thing that must be trusted.** That's where a whole discipline lives → [[mathematics/07-applied-and-computational/01-numerical-methods/index|numerical methods]] on conditioning and error, and [[continuum-mechanics/13-computational-methods-and-fem|FEM]] on whether your simulation resembles reality.
+**And when you rely on analysis, the model becomes the thing that must be trusted.** That's where a whole discipline lives → [[mathematics/07-applied-and-computational/01-numerical-methods/index|numerical methods]] on conditioning and error, and [[continuum-mechanics/19-computational-methods-and-fem|FEM]] on whether your simulation resembles reality.
 
 ## The levels
 <!-- bite: 8f532e11-cdec-446c-85cf-43bed1919180 -->

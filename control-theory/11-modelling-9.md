@@ -204,6 +204,6 @@ You can write the energy balance of a heated body and read its time constant. **
 
 **Level:** Intermediate. **Covers:** Thermal resistance and capacitance, and the same first-order lag in heat, fluid and electrical systems.
 
-**Where it sits:** lesson 11 of 119, part 9 of 10 on modelling, between linearisation (07) and block diagrams (09).
+**Where it sits:** lesson 11 of 121, part 9 of 10 on modelling, between linearisation (07) and block diagrams (09).
 
 Planned from the SSG 435 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_sweep.py`; the runnable check was extracted and run with the output shown.

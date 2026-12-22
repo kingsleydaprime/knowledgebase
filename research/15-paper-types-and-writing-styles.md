@@ -140,7 +140,7 @@ If you find yourself writing "it's a bit of everything", pick the type of your s
 ## Step 2: choose a target
 <!-- bite: c374dbfc-fcd4-4d8b-af35-62b4f18f554f -->
 
-Choose where this paper is aimed. For a first study, the default is a **short paper (4 pages) for a student or regional conference that uses the IEEE conference template**: the format many engineering conferences in Nigeria and elsewhere use. Ask a lecturer which student conferences or workshops your faculty sends papers to; [[research/18-venues-and-publication|Venues and the Publication Process]] says more about choosing well.
+Choose where this paper is aimed. For a first study, the default is a **short paper (4 pages) for a student or regional conference that uses the IEEE conference template**: the format many engineering conferences in Nigeria and elsewhere use. Ask a lecturer which student conferences or workshops your faculty sends papers to; [[research/19-venues-and-publication|Venues and the Publication Process]] says more about choosing well.
 
 If you have no venue yet, write for that default anyway. It's a sensible shape, and changing later is easy.
 
@@ -318,7 +318,7 @@ Recap: there's no single paper template. The type (empirical, systems, theory, h
 
 - [[research/01-what-research-is|What Research Is]]: the kinds of research behind these paper types.
 - [[research/11-anatomy-of-a-paper|The Anatomy of a Paper]]: the sections this lesson reshapes.
-- [[research/18-venues-and-publication|Venues and the Publication Process]]: choosing where to submit.
+- [[research/19-venues-and-publication|Venues and the Publication Process]]: choosing where to submit.
 - [[research/12-scientific-writing-craft|Scientific Writing Craft]]: the sentence habits that hold in every register.
 
 ## About this lesson

@@ -79,7 +79,7 @@ A vague ending gives the reader nothing to do. Ask: **who** should do **what**, 
 2. "**In my opinion I think that** the management should…" → cut the doubled opinion: the article is Ada's view.
 3. "should **consider the possibility of looking into the matter urgently**" → a specific request: "**We ask the hall management to approve the collection this month**, so the tank is in place before the dry season."
 
-The new ending is shorter than the old sentence, and it asks for something a reader can say yes to. Make all three fixes in `ada.md`: **all 24 mistakes are now fixed**. Lesson 19 checks the whole article from top to bottom.
+The new ending is shorter than the old sentence, and it asks for something a reader can say yes to. Make all three fixes in `ada.md`: **all 24 mistakes are now fixed**. Lesson 20 checks the whole article from top to bottom.
 
 ## How much to cut
 <!-- bite: cf9bc078-40b8-44c6-8988-0bceb4683a43 -->
@@ -236,7 +236,7 @@ Recap: say it once, plainly, and get to the point. Cut openers, doubled opinions
 <!-- bite: 98ed4eb8-2ca6-4d3b-a7c4-7484c6e2fb74 -->
 
 - [[english-writing/13-choosing-words|Choosing Words]]: plain words and hidden verbs.
-- [[research/23-technical-reports|Technical Reports]]: specific recommendations, the same habit at work.
+- [[research/24-technical-reports|Technical Reports]]: specific recommendations, the same habit at work.
 
 ## About this lesson
 <!-- bite: 910ec4bd-c869-45df-a30a-6d3fc18d7bd1 -->

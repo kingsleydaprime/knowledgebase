@@ -292,7 +292,7 @@ A paper's headings each have different fonts because they were formatted one by 
 
 Direct formatting repeats the same decision on every heading and breaks at the first template change. A style is defined once and applied everywhere, so changing the heading style changes all headings — and the table of contents and cross-references built from them — together.
 
-**Revise:** [[research/17-authoring-tools|17 — Authoring Tools]].
+**Revise:** [[research/18-authoring-tools|18 — Authoring Tools]].
 
 </details>
 
@@ -306,7 +306,7 @@ A researcher's papers are cited 20, 15, 11, 9, 9, 4, 4 and 2 times. What is the 
 
 Sorted as given. Five papers have at least 5 citations; only five have at least 6, so h = 6 fails and **h = 5** (3 marks for the sorted check, 2 for the largest-h rule). It counts attention, not quality — and stops meaning anything the moment it is chased.
 
-**Revise:** [[research/18-venues-and-publication|18 — Venues and the Publication Process]].
+**Revise:** [[research/19-venues-and-publication|19 — Venues and the Publication Process]].
 
 </details>
 
@@ -326,7 +326,7 @@ A reviewer praises the writing but writes: "Sound experiment, but nothing new he
 
 Novelty: is it new? Soundness (is it correct?), significance (does it matter?) and clarity (can it be followed?) are the other usual criteria — a paper can pass three and fail on novelty, and the response must answer the failing one with evidence, not adjectives.
 
-**Revise:** [[research/19-peer-review-and-rebuttals|19 — Peer Review and Rebuttals]].
+**Revise:** [[research/20-peer-review-and-rebuttals|20 — Peer Review and Rebuttals]].
 
 </details>
 
@@ -340,7 +340,7 @@ Her six parts are budgeted at 60, 120, 180, 360, 120 and 60 seconds. How many mi
 
 60+120+180+360+120+60 = 900 seconds = **15 minutes** (3 marks for the sum, 2 for converting). The key result correctly takes the largest share (360 of 900 seconds, 40%) — more than a third of the talk for the one figure that carries the argument.
 
-**Revise:** [[research/20-presenting-and-defending|20 — Presenting and Defending]].
+**Revise:** [[research/21-presenting-and-defending|21 — Presenting and Defending]].
 
 </details>
 
@@ -356,7 +356,7 @@ Her report has 6 pages of front matter (title page showing no number, then i–v
 
 6 + 42 = **48 numbered pages** counting the unnumbered title page in the front-matter six as the lesson's own budget does (2 marks for the sum with the title-page convention stated). A section break (3 marks) between front matter (Roman i, ii…) and body (Arabic from 1) — the word processor's way of letting two parts number pages differently; appendices and back matter follow the body.
 
-**Revise:** [[research/21-what-reports-are|21 — What Reports Are]].
+**Revise:** [[research/22-what-reports-are|22 — What Reports Are]].
 
 </details>
 
@@ -374,7 +374,7 @@ What depth does theory predict for 250 mL, in mm, to one decimal place? (5 marks
 
 Area A = π(12.0/2)² = π × 36 ≈ 113.1 cm² (2 marks). h = V ÷ A = 250 ÷ 113.1 ≈ 2.21 cm = **22.1 mm** (3 marks for the division and the ×10 from cm to mm, V in mL being cm³).
 
-**Revise:** [[research/22-lab-reports|22 — Lab Reports]].
+**Revise:** [[research/23-lab-reports|23 — Lab Reports]].
 
 </details>
 
@@ -388,7 +388,7 @@ What is the metal stove's weighted total? (5 marks)
 
 0.45×5 + 0.25×4 + 0.20×2 + 0.10×4 = 2.25 + 1.00 + 0.40 + 0.40 = **4.05** (3 marks for multiplying each score by its weight, 2 for summing). The clay stove totals 1.80+0.75+0.80+0.30 = 3.65 and the baseline 0.45+0.50+1.00+0.10 = 2.05, so the metal stove leads on these weights.
 
-**Revise:** [[research/23-technical-reports|23 — Technical Reports]].
+**Revise:** [[research/24-technical-reports|24 — Technical Reports]].
 
 </details>
 
@@ -401,7 +401,7 @@ Her SIWES logbook becomes Chapter 3 themes in that report, and next term the sam
 
 Chapter 3 by theme, not by week (2 marks): gather the logbook's weeks into what she learned to do — repairs growing from supervised to solo work, safety practice, stockkeeping — each theme citing its weeks, so competence growth is visible. The project report's five chapters (3 marks): 1 Introduction (problem, aim, objectives, scope), 2 Literature review by theme ending in the gap, 3 Method in full, 4 Results and discussion objective by objective, 5 Conclusion and recommendations — with front matter (certification, abstract, contents) before and references/appendices after, sized by a page budget agreed with the supervisor.
 
-**Revise:** [[research/24-siwes-and-internship-reports|24 — SIWES and Internship Reports]] and [[research/25-project-and-final-year-reports|25 — Project and Final-Year Reports]].
+**Revise:** [[research/25-siwes-and-internship-reports|25 — SIWES and Internship Reports]] and [[research/26-project-and-final-year-reports|26 — Project and Final-Year Reports]].
 
 </details>
 

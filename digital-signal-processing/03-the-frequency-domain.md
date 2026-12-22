@@ -91,7 +91,7 @@ Practically, the two numbers per frequency (real/imaginary, or magnitude/phase) 
 - [[digital-signal-processing/04-the-fft|the FFT]] — the algorithm that computes the DFT fast enough to matter
 - [[digital-signal-processing/05-convolution-and-lti-systems|convolution]] — why "convolution in time = multiplication in frequency"
 - [[digital-signal-processing/06-spectral-analysis|spectral analysis]] — the DFT applied to real, noisy, finite data
-- [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2|approximation]] — Fourier as a basis expansion
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12-interpolation-and-approximation-2|approximation]] — Fourier as a basis expansion
 
 ## About this lesson
 <!-- bite: 003461b7-fd11-460b-a370-92cd2efe018d -->

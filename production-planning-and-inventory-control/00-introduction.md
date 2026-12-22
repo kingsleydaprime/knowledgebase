@@ -42,7 +42,7 @@ The route has three parts.
 
 **Inventory and materials (11 to 19).** Types and motives of inventory and stock levels; objectives and planning levels; inventory costs and the EOQ; ABC analysis; purchasing and quantity discounts; material requirements planning; just-in-time and kanban; distribution requirements planning; warehouse control.
 
-The [[production-planning-and-inventory-control/ssg-439-question-bank|SSG 439 question bank]] holds the past papers with worked answers. Forecasting calculations come up more than anything else, so lessons 07 and 07a repay the most practice.
+The [[production-planning-and-inventory-control/ssg-439-question-bank|SSG 439 question bank]] holds the past papers with worked answers. Forecasting calculations come up more than anything else, so lessons 07 and 08 repay the most practice.
 
 ## Check your understanding
 <!-- bite: b1705f86-8c3d-4d8b-81fc-54d1a2aeb8f3 -->

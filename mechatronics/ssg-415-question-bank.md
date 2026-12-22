@@ -117,7 +117,7 @@ These two papers ask the same questions on the same topics, Questions 2 to 5 inc
 
 ### Question 4: a one-link robot arm
 
-- A one-link arm obeys $\tau = \tfrac{1}{3}ma^2\ddot\theta + \tfrac{1}{2}mga\sin\theta$. Linearise it about $\theta = 0$, write it in state-space form with $x_1 = \theta$ and $x_2 = \dot\theta$, and find $\Theta(s)/\tau(s)$. → [[mechatronics/35-robot-dynamics|35 — Robot Dynamics: Newton–Euler and Lagrangian]], [[control-theory/03-modelling-1|Control Theory 03 — Modelling 1]] and [[control-theory/55-state-space-1|Control Theory 55 — State Space 1]]
+- A one-link arm obeys $\tau = \tfrac{1}{3}ma^2\ddot\theta + \tfrac{1}{2}mga\sin\theta$. Linearise it about $\theta = 0$, write it in state-space form with $x_1 = \theta$ and $x_2 = \dot\theta$, and find $\Theta(s)/\tau(s)$. → [[mechatronics/35-robot-dynamics|35 — Robot Dynamics: Newton–Euler and Lagrangian]], [[control-theory/03-modelling-1|Control Theory 03 — Modelling 1]] and [[control-theory/56-state-space-1|Control Theory 55 — State Space 1]]
 
   <details><summary>Check</summary>
 

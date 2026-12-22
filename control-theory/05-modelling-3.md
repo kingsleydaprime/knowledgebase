@@ -208,6 +208,6 @@ You can write a circuit's transfer function from impedances, meshes or an op-amp
 
 **Level:** Intermediate. **Covers:** Transfer functions of circuits from impedances, mesh analysis and op-amps, and why loading stops stages simply multiplying.
 
-**Where it sits:** lesson 5 of 119, part 3 of 10 on modelling.
+**Where it sits:** lesson 5 of 121, part 3 of 10 on modelling.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University: chapter 3 (sections 2 and 3, examples 1 to 4) and chapter 6 (section 6); worked circuits after N. S. Nise, *Control Systems Engineering*. Numbers checked in `scripts/diagrams/control_theory.py`; new worked-example pictures and their numbers from `scripts/diagrams/control_sweep.py`.

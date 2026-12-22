@@ -13,7 +13,7 @@ kind: guide
 
 ## What the course is
 
-Students, preferably in groups, choose a capstone project in one or more of the department's teaching areas; a multidisciplinary project outside the department needs the head of department's permission through the project advisor. The literature survey and review of existing systems must be done to a satisfactory level in this first semester. The project continues in [[unilag-ccmas-systems-engineering/500l/ssg-560-final-year-project-ii|SSG 560]]. For the write-up, see [[research/25-project-and-final-year-reports|project and final-year reports]].
+Students, preferably in groups, choose a capstone project in one or more of the department's teaching areas; a multidisciplinary project outside the department needs the head of department's permission through the project advisor. The literature survey and review of existing systems must be done to a satisfactory level in this first semester. The project continues in [[unilag-ccmas-systems-engineering/500l/ssg-560-final-year-project-ii|SSG 560]]. For the write-up, see [[research/26-project-and-final-year-reports|project and final-year reports]].
 
 ## About this page
 

@@ -135,7 +135,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/01-what-a-project-is#Reading size against uncertainty|Reading size against uncertainty]]
    - [[planning-and-scheduling/01-what-a-project-is#Where the named jobs sit|Where the named jobs sit]]
    - [[planning-and-scheduling/01-what-a-project-is#What moving right or up does to planning|What moving right or up does to planning]]
-22. **[[operations-research/16-decision-support-systems|Decision support systems]]**
+22. **[[operations-research/17-decision-support-systems|Decision support systems]]**
 
 ## How the course runs
 

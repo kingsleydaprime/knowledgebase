@@ -98,7 +98,7 @@ Most microcontrollers are Harvard machines (PIC, AVR, 8051); PCs are von Neumann
 | AVR (Atmel, now Microchip) | 8 (and 32) | modified Harvard | RISC, 32 working registers, most instructions in one clock | Flash, SRAM, EEPROM; inside the Arduino Uno |
 | ARM Cortex-M (many makers) | 32 | Harvard (M3, M4) or von Neumann (M0) | RISC (Thumb-2) | large Flash and RAM, many peripherals |
 
-The PIC and the 8051 are looked at closely in the optional lesson that follows this one.
+The PIC and the 8051 are looked at closely in the next lesson.
 
 ## Worked example: choosing the kind of computer
 <!-- bite: bf83a234-deba-44e1-926b-be99c1dee4bd -->
@@ -171,7 +171,7 @@ CISC. Its instructions have **variable length**, and arithmetic works **directly
 ## Before moving on
 <!-- bite: b03c39ff-a739-4d57-9978-d9e2ac13e0d0 -->
 
-You can tell a microprocessor from a microcontroller and an SBC, and compare RISC with CISC and Harvard with von Neumann. **Next:** [[embedded/02a-the-pic18-and-the-8051|02a — The PIC18 and the 8051]], the two microcontrollers the SSG 434 notes and papers use; or carry on with the main route at [[embedded/03-inside-a-microprocessor-system|03 — Inside a Microprocessor System]].
+You can tell a microprocessor from a microcontroller and an SBC, and compare RISC with CISC and Harvard with von Neumann. **Next:** [[embedded/03-the-pic18-and-the-8051|03 — The PIC18 and the 8051]], the two microcontrollers the SSG 434 notes and papers use.
 
 ## Related
 <!-- bite: d92cedb7-db4c-4c3b-b61c-8c207360f08f -->

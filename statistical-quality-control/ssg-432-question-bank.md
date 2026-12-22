@@ -41,7 +41,7 @@ The SSG 432 (Statistical Quality Control) 2021/22 and 2023/24 papers, and a prac
 
   </details>
 
-- **(e)** An R chart was used to monitor a process. All the sample points fell within the control limits of the chart. Is it necessary and sufficient to say that the process is random? Justify your answer with suitable diagrams. → [[statistical-quality-control/03a-patterns-and-run-tests|03a — Patterns and Run Tests]]
+- **(e)** An R chart was used to monitor a process. All the sample points fell within the control limits of the chart. Is it necessary and sufficient to say that the process is random? Justify your answer with suitable diagrams. → [[statistical-quality-control/04-patterns-and-run-tests|04 — Patterns and Run Tests]]
 
   <details><summary>Check</summary>
 
@@ -59,7 +59,7 @@ The SSG 432 (Statistical Quality Control) 2021/22 and 2023/24 papers, and a prac
 
 ### Question 2: control-chart calculations (20 marks)
 
-- **(a)** A quality control analyst took five samples, each of four observations, of the time for a mixture to solidify (minutes). From previous experience, the standard deviation of the process is 0.02 minutes. Use a suitable control chart to determine whether the process is in control. → [[statistical-quality-control/04-control-charts-1|04 — Control Charts 1: Variables]]
+- **(a)** A quality control analyst took five samples, each of four observations, of the time for a mixture to solidify (minutes). From previous experience, the standard deviation of the process is 0.02 minutes. Use a suitable control chart to determine whether the process is in control. → [[statistical-quality-control/05-control-charts-1|05 — Control Charts 1: Variables]]
 
   | Observation | Sample 1 | Sample 2 | Sample 3 | Sample 4 | Sample 5 |
   |---|---|---|---|---|---|
@@ -74,7 +74,7 @@ The SSG 432 (Statistical Quality Control) 2021/22 and 2023/24 papers, and a prac
 
   </details>
 
-- **(b)** When is it advisable to use a p chart and a c chart? → [[statistical-quality-control/05-control-charts-2|05 — Control Charts 2: Attributes]]
+- **(b)** When is it advisable to use a p chart and a c chart? → [[statistical-quality-control/06-control-charts-2|06 — Control Charts 2: Attributes]]
 
   <details><summary>Check</summary>
 
@@ -82,7 +82,7 @@ The SSG 432 (Statistical Quality Control) 2021/22 and 2023/24 papers, and a prac
 
   </details>
 
-- **(c)** An inspector counted the defective monthly billing statements of a telephone company in each of 20 samples of 100 statements. Construct a three-sigma control chart and state your finding. Defectives, samples 1 to 20: 4, 10, 12, 3, 9, 11, 10, 22, 13, 10, 8, 12, 9, 10, 21, 10, 8, 12, 10, 16. → [[statistical-quality-control/05-control-charts-2|05]]
+- **(c)** An inspector counted the defective monthly billing statements of a telephone company in each of 20 samples of 100 statements. Construct a three-sigma control chart and state your finding. Defectives, samples 1 to 20: 4, 10, 12, 3, 9, 11, 10, 22, 13, 10, 8, 12, 9, 10, 21, 10, 8, 12, 10, 16. → [[statistical-quality-control/06-control-charts-2|06]]
 
   <details><summary>Check</summary>
 
@@ -92,7 +92,7 @@ The SSG 432 (Statistical Quality Control) 2021/22 and 2023/24 papers, and a prac
 
 ### Question 3: patterns and run tests (20 marks)
 
-- **(a)** What are patterns? **(b)** List the different patterns that may be present in a process control chart. **(c)** For combined control charts, all sample points fell within the control limits. Can it be concluded that the process is random? → [[statistical-quality-control/03a-patterns-and-run-tests|03a]]
+- **(a)** What are patterns? **(b)** List the different patterns that may be present in a process control chart. **(c)** For combined control charts, all sample points fell within the control limits. Can it be concluded that the process is random? → [[statistical-quality-control/04-patterns-and-run-tests|04]]
 
   <details><summary>Check</summary>
 
@@ -100,7 +100,7 @@ The SSG 432 (Statistical Quality Control) 2021/22 and 2023/24 papers, and a prac
 
   </details>
 
-- **(d)** Twenty sample means are given below; assume the median is 11.0. Use the median and up-and-down run tests with $z = 2$ to decide whether assignable causes are present. Means 1 to 20: 10.0, 10.4, 10.2, 11.5, 10.8, 11.6, 11.1, 11.2, 10.6, 10.9, 10.7, 11.3, 10.8, 11.8, 11.2, 11.6, 11.2, 10.6, 10.7, 10.6. → [[statistical-quality-control/03a-patterns-and-run-tests|03a]]
+- **(d)** Twenty sample means are given below; assume the median is 11.0. Use the median and up-and-down run tests with $z = 2$ to decide whether assignable causes are present. Means 1 to 20: 10.0, 10.4, 10.2, 11.5, 10.8, 11.6, 11.1, 11.2, 10.6, 10.9, 10.7, 11.3, 10.8, 11.8, 11.2, 11.6, 11.2, 10.6, 10.7, 10.6. → [[statistical-quality-control/04-patterns-and-run-tests|04]]
 
   <details><summary>Check</summary>
 
@@ -110,7 +110,7 @@ The SSG 432 (Statistical Quality Control) 2021/22 and 2023/24 papers, and a prac
 
 ### Question 4: capability, sampling, Six Sigma (20 marks)
 
-- **(a)** What is process capability? **(b)** A quality control manager can use any one of three machines for a job, with standard deviations A 0.13 mm, B 0.08 mm and C 0.16 mm. Determine which machines are capable if the specification is 10.00 to 10.80 mm. → [[statistical-quality-control/06-process-capability|06 — Process Capability]]
+- **(a)** What is process capability? **(b)** A quality control manager can use any one of three machines for a job, with standard deviations A 0.13 mm, B 0.08 mm and C 0.16 mm. Determine which machines are capable if the specification is 10.00 to 10.80 mm. → [[statistical-quality-control/07-process-capability|07 — Process Capability]]
 
   <details><summary>Check</summary>
 
@@ -118,7 +118,7 @@ The SSG 432 (Statistical Quality Control) 2021/22 and 2023/24 papers, and a prac
 
   </details>
 
-- **(c)** Define acceptance sampling. **(d)** Briefly explain the term Six Sigma. → [[statistical-quality-control/07-acceptance-sampling|07]], [[statistical-quality-control/09-six-sigma|09]]
+- **(c)** Define acceptance sampling. **(d)** Briefly explain the term Six Sigma. → [[statistical-quality-control/08-acceptance-sampling|08]], [[statistical-quality-control/11-six-sigma|11]]
 
   <details><summary>Check</summary>
 
@@ -134,8 +134,8 @@ The paper's data tables are not reproduced here; each question gives the summary
 
 ### Question 1 (compulsory)
 
-- **(a)** Short notes on critical-to-quality characteristics, the process flow diagram, and quality improvement. → [[statistical-quality-control/09-six-sigma|09]], [[statistical-quality-control/08-process-improvement|08]]
-- **(b)** Luggage-handling times at a university guest house were sampled for 28 days, five a day. The table gives $\bar{\bar x} = 5.363$ and $\bar R = 3.729$ ($d_2 = 2.326$, $d_3 = 0.864$). Construct the $\bar x$ and R charts and comment. → [[statistical-quality-control/04-control-charts-1|04]]
+- **(a)** Short notes on critical-to-quality characteristics, the process flow diagram, and quality improvement. → [[statistical-quality-control/11-six-sigma|11]], [[statistical-quality-control/09-process-improvement|09]]
+- **(b)** Luggage-handling times at a university guest house were sampled for 28 days, five a day. The table gives $\bar{\bar x} = 5.363$ and $\bar R = 3.729$ ($d_2 = 2.326$, $d_3 = 0.864$). Construct the $\bar x$ and R charts and comment. → [[statistical-quality-control/05-control-charts-1|05]]
 
   <details><summary>Check</summary>
 
@@ -143,7 +143,7 @@ The paper's data tables are not reproduced here; each question gives the summary
 
   </details>
 
-- **(c)** Biscuit carton weights: $N = 27$, mean 26.30, standard deviation 10.85, LSL 20.5 and USL 32.5. Find Cp and Cpk and comment. → [[statistical-quality-control/06-process-capability|06]]
+- **(c)** Biscuit carton weights: $N = 27$, mean 26.30, standard deviation 10.85, LSL 20.5 and USL 32.5. Find Cp and Cpk and comment. → [[statistical-quality-control/07-process-capability|07]]
 
   <details><summary>Check</summary>
 
@@ -153,11 +153,11 @@ The paper's data tables are not reproduced here; each question gives the summary
 
 ### Question 2
 
-DMAIC with tools for each phase; DMAIC against DFSS; the ISO 9001 clauses; Deming's 14 points. → [[statistical-quality-control/09-six-sigma|09]], [[statistical-quality-control/08a-quality-management-systems|08a]]
+DMAIC with tools for each phase; DMAIC against DFSS; the ISO 9001 clauses; Deming's 14 points. → [[statistical-quality-control/11-six-sigma|11]], [[statistical-quality-control/10-quality-management-systems|10]]
 
 ### Question 3
 
-The Shewhart cycle; the moving range; the Six Sigma organisation; common and special causes. **(e)** A rice distributor's accounts receivable over 30 days give $\bar x = 21.68$ and $\overline{MR} = 7.603$. Construct the I and MR charts by the moving range method. → [[statistical-quality-control/04-control-charts-1|04]]
+The Shewhart cycle; the moving range; the Six Sigma organisation; common and special causes. **(e)** A rice distributor's accounts receivable over 30 days give $\bar x = 21.68$ and $\overline{MR} = 7.603$. Construct the I and MR charts by the moving range method. → [[statistical-quality-control/05-control-charts-1|05]]
 
 <details><summary>Check</summary>
 
@@ -167,7 +167,7 @@ $\hat\sigma = 7.603/1.128 = 6.74$. I chart: UCL **41.90**, LCL **1.46**. MR char
 
 ### Question 4
 
-The seven QC tools; the three quality-management processes. **(c)** A process holds 1,500 units of work in progress and completes 100 a day: find the processing time. → [[statistical-quality-control/08-process-improvement|08]]
+The seven QC tools; the three quality-management processes. **(c)** A process holds 1,500 units of work in progress and completes 100 a day: find the processing time. → [[statistical-quality-control/09-process-improvement|09]]
 
 <details><summary>Check</summary>
 
@@ -177,7 +177,7 @@ By Little's law, $1500/100 = $ **15 days**.
 
 ### Question 5
 
-Quality costs; Deming's seven deadly diseases; the dimensions of quality. **(c)** Four steps have yields 0.98, 0.95, 0.90 and 0.80: find the rolled throughput yield. → [[statistical-quality-control/09-six-sigma|09]], [[statistical-quality-control/08a-quality-management-systems|08a]]
+Quality costs; Deming's seven deadly diseases; the dimensions of quality. **(c)** Four steps have yields 0.98, 0.95, 0.90 and 0.80: find the rolled throughput yield. → [[statistical-quality-control/11-six-sigma|11]], [[statistical-quality-control/10-quality-management-systems|10]]
 
 <details><summary>Check</summary>
 
@@ -191,49 +191,49 @@ $0.98 \times 0.95 \times 0.90 \times 0.80 = $ **0.670** (67.0%).
 
 Fresh numbers in the style of the course's practice questions.
 
-1. A process has $\mu = 40$ and $\sigma = 0.6$; samples are of 9. Find the $\bar x$ chart limits. → [[statistical-quality-control/04-control-charts-1|04]]
+1. A process has $\mu = 40$ and $\sigma = 0.6$; samples are of 9. Find the $\bar x$ chart limits. → [[statistical-quality-control/05-control-charts-1|05]]
    <details><summary>Check</summary>
 
    $40 \pm 3(0.6/3)$: **39.4 to 40.6**.
 
    </details>
-2. Defects on six assemblies: 3, 5, 2, 6, 4, 4. Find the c chart limits. → [[statistical-quality-control/05-control-charts-2|05]]
+2. Defects on six assemblies: 3, 5, 2, 6, 4, 4. Find the c chart limits. → [[statistical-quality-control/06-control-charts-2|06]]
    <details><summary>Check</summary>
 
    $\bar c = 4$; UCL $4 + 3 \times 2 = $ **10**, LCL 0.
 
    </details>
-3. 3,000 units with 2 opportunities each show 90 defects. Find the DPMO and sigma level. → [[statistical-quality-control/09-six-sigma|09]]
+3. 3,000 units with 2 opportunities each show 90 defects. Find the DPMO and sigma level. → [[statistical-quality-control/11-six-sigma|11]]
    <details><summary>Check</summary>
 
    DPMO **15,000**; $z(0.985) + 1.5 = $ about **3.67**.
 
    </details>
-4. LSL 30, USL 36, mean 34, $\sigma = 0.8$. Find Cp and Cpk. → [[statistical-quality-control/06-process-capability|06]]
+4. LSL 30, USL 36, mean 34, $\sigma = 0.8$. Find Cp and Cpk. → [[statistical-quality-control/07-process-capability|07]]
    <details><summary>Check</summary>
 
    $C_p = 6/4.8 = $ **1.25**; $C_{pk} = 2/2.4 = $ **0.83**: re-centre.
 
    </details>
-5. Three steps have yields 0.95, 0.90 and 0.97. Find the RTY. → [[statistical-quality-control/09-six-sigma|09]]
+5. Three steps have yields 0.95, 0.90 and 0.97. Find the RTY. → [[statistical-quality-control/11-six-sigma|11]]
    <details><summary>Check</summary>
 
    **0.829**.
 
    </details>
-6. Quality costs (₦ million): prevention 1, appraisal 4, internal failure 6, external failure 9. Find the total and the share from poor quality. → [[statistical-quality-control/08-process-improvement|08]]
+6. Quality costs (₦ million): prevention 1, appraisal 4, internal failure 6, external failure 9. Find the total and the share from poor quality. → [[statistical-quality-control/09-process-improvement|09]]
    <details><summary>Check</summary>
 
    Total **₦20 million**; failures $15/20 = $ **75%**.
 
    </details>
-7. A lot of 500 is sampled with $n = 40$, $c = 1$; the sample has 2 defectives. Accept or reject? → [[statistical-quality-control/07-acceptance-sampling|07]]
+7. A lot of 500 is sampled with $n = 40$, $c = 1$; the sample has 2 defectives. Accept or reject? → [[statistical-quality-control/08-acceptance-sampling|08]]
    <details><summary>Check</summary>
 
    $2 > 1$: **reject**.
 
    </details>
-8. A process holds 630 jobs and completes 45 a day. Find the lead time. → [[statistical-quality-control/08-process-improvement|08]]
+8. A process holds 630 jobs and completes 45 a day. Find the lead time. → [[statistical-quality-control/09-process-improvement|09]]
    <details><summary>Check</summary>
 
    **14 days**.
@@ -245,7 +245,7 @@ Fresh numbers in the style of the course's practice questions.
    **3 minutes** per unit.
 
    </details>
-10. Customers arrive at 20 an hour and are served at 25 an hour (M/M/1). Find the utilisation, the average number in the system, and the average time in the system and in the queue. → [[statistical-quality-control/08-process-improvement|08]]
+10. Customers arrive at 20 an hour and are served at 25 an hour (M/M/1). Find the utilisation, the average number in the system, and the average time in the system and in the queue. → [[statistical-quality-control/09-process-improvement|09]]
     <details><summary>Check</summary>
 
     $\rho = 0.8$; $L = \rho/(1-\rho) = $ **4**; $W = 1/(\mu - \lambda) = $ **12 min**; $W_q = \rho/(\mu-\lambda) = $ **9.6 min**. Waits grow sharply as $\rho \to 1$.

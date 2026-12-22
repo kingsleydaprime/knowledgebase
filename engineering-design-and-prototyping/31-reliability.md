@@ -179,6 +179,6 @@ You can define the reliability measures, read the bathtub curve, calculate serie
 
 **Level:** Intermediate. **Covers:** reliability, failure rate, MTBF, MTTF, MTTR, availability, the exponential reliability formula, the bathtub curve, series and parallel systems, and designing for reliability.
 
-**Where it sits:** lesson 31 of 36, in part 8 (making it safe and proving it works).
+**Where it sits:** lesson 31 of 42, in part 8 (making it safe and proving it works).
 
 **Source:** written from general reliability engineering knowledge, because the SSG 532 lecture notes cover FMEA but not reliability itself; it is on the official course outline. The worked numbers and the diagram come from `scripts/diagrams/engineering_design.py`.

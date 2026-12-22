@@ -65,15 +65,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/07-choosing-and-classifying-sensors#The six selection criteria|The six selection criteria]]
    - [[mechatronics/07-choosing-and-classifying-sensors#The role of the datasheet|The role of the datasheet]]
    - [[mechatronics/07-choosing-and-classifying-sensors#Worked example 1: the range coverage check|Worked examples]] (4)
-11. **[[continuum-mechanics/04-strain-measures|Resistive transducers: potentiometers and strain gauges]]**
-   - [[continuum-mechanics/04-strain-measures#What strain is|What strain is]]
-   - [[continuum-mechanics/04-strain-measures#The requirement|The requirement]]
-   - [[continuum-mechanics/04-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
-   - [[continuum-mechanics/04-strain-measures#Green–Lagrange strain|Green–Lagrange strain]]
-   - [[continuum-mechanics/04-strain-measures#Infinitesimal strain|Infinitesimal strain]]
-   - [[continuum-mechanics/04-strain-measures#The other measures|The other measures]]
-   - [[continuum-mechanics/04-strain-measures#Reading a strain state|Reading a strain state]]
-   - [[continuum-mechanics/04-strain-measures#Measuring it|Measuring it]]
+11. **[[continuum-mechanics/09-strain-measures|Resistive transducers: potentiometers and strain gauges]]**
+   - [[continuum-mechanics/09-strain-measures#What strain is|What strain is]]
+   - [[continuum-mechanics/09-strain-measures#The requirement|The requirement]]
+   - [[continuum-mechanics/09-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
+   - [[continuum-mechanics/09-strain-measures#Green–Lagrange strain|Green–Lagrange strain]]
+   - [[continuum-mechanics/09-strain-measures#Infinitesimal strain|Infinitesimal strain]]
+   - [[continuum-mechanics/09-strain-measures#The other measures|The other measures]]
+   - [[continuum-mechanics/09-strain-measures#Reading a strain state|Reading a strain state]]
+   - [[continuum-mechanics/09-strain-measures#Measuring it|Measuring it]]
 12. **[[electrical-measurement-and-instrumentation/15-capacitive-and-inductive-transducers-and-the-lvdt|Capacitive and inductive transducers; the LVDT]]**
 13. **[[mechatronics/09-measuring-temperature|Temperature transducers: thermocouples, thermistors and RTDs]]**
    - [[mechatronics/09-measuring-temperature#What measuring temperature is|What measuring temperature is]]

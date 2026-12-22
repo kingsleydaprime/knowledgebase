@@ -45,7 +45,7 @@ SSG 439, first semester 2025/2026 (Question 1 and any other three; 2 hours).
 
   </details>
 
-- **(d)** A firm finds the relationship exists between the apple sales of one of its product groups and a given economic indicator. A comparison between the past sales and the corresponding values of the economic indicator reveals the following: periods 1 to 10, sales (₦10,000) 2.1, 1.9, 2.3, 1.5, 1.2, 2.7, 3.6, 1.4, 0.9, 2; index 104, 101, 106, 99, 95, 109, 120, 98, 90, 103. Evaluate the strength of the relationship by computing the value of coefficient of correlation for the two variables. (4 marks) (i) Evaluate the equation of the line of best fit by means of the method least squares. (4 marks) (ii) If the value of the economic index for a future period is expected to be 112, what sales can be expected during that period? (3 marks) → [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation|Forecasting by Regression and Correlation]]
+- **(d)** A firm finds the relationship exists between the apple sales of one of its product groups and a given economic indicator. A comparison between the past sales and the corresponding values of the economic indicator reveals the following: periods 1 to 10, sales (₦10,000) 2.1, 1.9, 2.3, 1.5, 1.2, 2.7, 3.6, 1.4, 0.9, 2; index 104, 101, 106, 99, 95, 109, 120, 98, 90, 103. Evaluate the strength of the relationship by computing the value of coefficient of correlation for the two variables. (4 marks) (i) Evaluate the equation of the line of best fit by means of the method least squares. (4 marks) (ii) If the value of the economic index for a future period is expected to be 112, what sales can be expected during that period? (3 marks) → [[production-planning-and-inventory-control/08-forecasting-by-regression-and-correlation|Forecasting by Regression and Correlation]]
 
   <details><summary>Check</summary>
 
@@ -199,7 +199,7 @@ SSG 439, first semester 2024/2025 (any three questions; 2 hours).
 
 ### Question 1
 
-- **(a)** Explain the Just-in-Time (JIT) inventory system. What are its advantages and disadvantages? (8 marks) → [[production-planning-and-inventory-control/17-jit-and-kanban|Just-in-Time and Kanban]]
+- **(a)** Explain the Just-in-Time (JIT) inventory system. What are its advantages and disadvantages? (8 marks) → [[production-planning-and-inventory-control/18-jit-and-kanban|Just-in-Time and Kanban]]
 
   <details><summary>Check</summary>
 
@@ -207,7 +207,7 @@ SSG 439, first semester 2024/2025 (any three questions; 2 hours).
 
   </details>
 
-- **(b)** What is the Economic Order Quantity (EOQ) model, and what are its key assumptions? (7 marks) → [[production-planning-and-inventory-control/13-inventory-costs|Inventory Costs]]
+- **(b)** What is the Economic Order Quantity (EOQ) model, and what are its key assumptions? (7 marks) → [[production-planning-and-inventory-control/14-inventory-costs|Inventory Costs]]
 
   <details><summary>Check</summary>
 
@@ -215,7 +215,7 @@ SSG 439, first semester 2024/2025 (any three questions; 2 hours).
 
   </details>
 
-- **(c)** A company has an annual demand of 10,000 units for a product. The ordering cost is ₦50 per order, and the holding cost is ₦2 per unit per year. (i) Calculate the EOQ. (3 marks) (ii) How many orders will the company place each year? (2 marks) → [[production-planning-and-inventory-control/13-inventory-costs|Inventory Costs]]
+- **(c)** A company has an annual demand of 10,000 units for a product. The ordering cost is ₦50 per order, and the holding cost is ₦2 per unit per year. (i) Calculate the EOQ. (3 marks) (ii) How many orders will the company place each year? (2 marks) → [[production-planning-and-inventory-control/14-inventory-costs|Inventory Costs]]
 
   <details><summary>Check</summary>
 
@@ -225,7 +225,7 @@ SSG 439, first semester 2024/2025 (any three questions; 2 hours).
 
 ### Question 2
 
-- **(a)** A food processing plant struggles with excess inventory of finished goods and raw materials, leading to high holding costs and product spoilage. How would you redesign their production planning to align with real-time demand? (12 marks) → [[production-planning-and-inventory-control/17-jit-and-kanban|Just-in-Time and Kanban]]
+- **(a)** A food processing plant struggles with excess inventory of finished goods and raw materials, leading to high holding costs and product spoilage. How would you redesign their production planning to align with real-time demand? (12 marks) → [[production-planning-and-inventory-control/18-jit-and-kanban|Just-in-Time and Kanban]]
 
   <details><summary>Check</summary>
 
@@ -233,7 +233,7 @@ SSG 439, first semester 2024/2025 (any three questions; 2 hours).
 
   </details>
 
-- **(b)** A factory uses 5,000 units of raw materials per year. The cost of placing an order is ₦40, and the annual holding cost is ₦5 per unit. (i) Calculate the EOQ. (4 marks) (ii) Find the total cost of inventory management. (4 marks) → [[production-planning-and-inventory-control/13-inventory-costs|Inventory Costs]]
+- **(b)** A factory uses 5,000 units of raw materials per year. The cost of placing an order is ₦40, and the annual holding cost is ₦5 per unit. (i) Calculate the EOQ. (4 marks) (ii) Find the total cost of inventory management. (4 marks) → [[production-planning-and-inventory-control/14-inventory-costs|Inventory Costs]]
 
   <details><summary>Check</summary>
 
@@ -243,7 +243,7 @@ SSG 439, first semester 2024/2025 (any three questions; 2 hours).
 
 ### Question 3
 
-- **(a)** A company is designing a supply chain for a new product with high demand uncertainty, high product value-to-weight ratio, short product life cycle and high transportation costs. Propose an appropriate supply chain designs for this product. (6 marks) → [[production-planning-and-inventory-control/18-distribution-requirements-planning|Distribution Requirements Planning]]
+- **(a)** A company is designing a supply chain for a new product with high demand uncertainty, high product value-to-weight ratio, short product life cycle and high transportation costs. Propose an appropriate supply chain designs for this product. (6 marks) → [[production-planning-and-inventory-control/19-distribution-requirements-planning|Distribution Requirements Planning]]
 
   <details><summary>Check</summary>
 
@@ -277,7 +277,7 @@ SSG 439, first semester 2024/2025 (any three questions; 2 hours).
 
   </details>
 
-- **(b)** The production data from a bitters manufacturer is given: periods 1 to 12, demand 37, 40, 41, 37, 45, 50, 43, 47, 56, 52, 55, 54. Use simple linear regression to forecast the demand for the 13th period. (14 marks) → [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation|Forecasting by Regression and Correlation]]
+- **(b)** The production data from a bitters manufacturer is given: periods 1 to 12, demand 37, 40, 41, 37, 45, 50, 43, 47, 56, 52, 55, 54. Use simple linear regression to forecast the demand for the 13th period. (14 marks) → [[production-planning-and-inventory-control/08-forecasting-by-regression-and-correlation|Forecasting by Regression and Correlation]]
 
   <details><summary>Check</summary>
 
@@ -353,7 +353,7 @@ SSG 439, first semester 2023/2024 (Question 1 and any two others; 90 minutes).
 
   </details>
 
-- **(c)** A wholesale distributor finds that the number of one of his products sold during past seven years is related to an economic index: index 87, 122, 119, 130, 93, 124, 115; sales (1000 units) 13.1, 17.4, 15.3, 22.8, 11.6, 19.2, 14.7. (a) Determine the equation of the least squares line that gives the relationship between the economic index and sales. (3 marks) (b) Determine the coefficient of correlation between the two variables. (3 marks) (c) If the value of the economic index for a future period is 127, what sales can be expected during that period? (4 marks) → [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation|Forecasting by Regression and Correlation]]
+- **(c)** A wholesale distributor finds that the number of one of his products sold during past seven years is related to an economic index: index 87, 122, 119, 130, 93, 124, 115; sales (1000 units) 13.1, 17.4, 15.3, 22.8, 11.6, 19.2, 14.7. (a) Determine the equation of the least squares line that gives the relationship between the economic index and sales. (3 marks) (b) Determine the coefficient of correlation between the two variables. (3 marks) (c) If the value of the economic index for a future period is 127, what sales can be expected during that period? (4 marks) → [[production-planning-and-inventory-control/08-forecasting-by-regression-and-correlation|Forecasting by Regression and Correlation]]
 
   <details><summary>Check</summary>
 
@@ -363,7 +363,7 @@ SSG 439, first semester 2023/2024 (Question 1 and any two others; 90 minutes).
 
 ### Question 3
 
-- **(a)** Warehouse management is commonly associated with six basic principles; discuss them. (6 marks) → [[production-planning-and-inventory-control/19-warehouse-control|Warehouse Control]]
+- **(a)** Warehouse management is commonly associated with six basic principles; discuss them. (6 marks) → [[production-planning-and-inventory-control/20-warehouse-control|Warehouse Control]]
 
   <details><summary>Check</summary>
 
@@ -371,7 +371,7 @@ SSG 439, first semester 2023/2024 (Question 1 and any two others; 90 minutes).
 
   </details>
 
-- **(b)** Explain the importance of handling equipment and storage systems in warehouse logistics management. (5 marks) → [[production-planning-and-inventory-control/19-warehouse-control|Warehouse Control]]
+- **(b)** Explain the importance of handling equipment and storage systems in warehouse logistics management. (5 marks) → [[production-planning-and-inventory-control/20-warehouse-control|Warehouse Control]]
 
   <details><summary>Check</summary>
 
@@ -379,7 +379,7 @@ SSG 439, first semester 2023/2024 (Question 1 and any two others; 90 minutes).
 
   </details>
 
-- **(c)** Describe Warehouse Management System (WMS). (4 marks) → [[production-planning-and-inventory-control/19-warehouse-control|Warehouse Control]]
+- **(c)** Describe Warehouse Management System (WMS). (4 marks) → [[production-planning-and-inventory-control/20-warehouse-control|Warehouse Control]]
 
   <details><summary>Check</summary>
 
@@ -387,7 +387,7 @@ SSG 439, first semester 2023/2024 (Question 1 and any two others; 90 minutes).
 
   </details>
 
-- **(d)** Discuss managerial functions of WMS. (5 marks) → [[production-planning-and-inventory-control/19-warehouse-control|Warehouse Control]]
+- **(d)** Discuss managerial functions of WMS. (5 marks) → [[production-planning-and-inventory-control/20-warehouse-control|Warehouse Control]]
 
   <details><summary>Check</summary>
 
@@ -485,7 +485,7 @@ Production Planning and Scheduling (SSG 439) test, 45 minutes, answer all.
 
   </details>
 
-- **(c)** The apple sales data of 2025/26 Q1d: (i) the coefficient of correlation; (ii) the line of best fit by least squares; (iii) expected sales at an index of 112. → [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation|Forecasting by Regression and Correlation]]
+- **(c)** The apple sales data of 2025/26 Q1d: (i) the coefficient of correlation; (ii) the line of best fit by least squares; (iii) expected sales at an index of 112. → [[production-planning-and-inventory-control/08-forecasting-by-regression-and-correlation|Forecasting by Regression and Correlation]]
 
   <details><summary>Check</summary>
 

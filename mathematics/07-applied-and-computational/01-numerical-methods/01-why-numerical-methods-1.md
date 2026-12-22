@@ -46,8 +46,8 @@ Numerical methods sit underneath work you'll meet in other subjects. Each of the
 
 | Where | What it needs from this subject |
 |---|---|
-| [[continuum-mechanics/13-computational-methods-and-fem\|Finite element analysis]] | numerical integration, linear solvers, stability |
-| [[control-theory/81-digital-control-1\|Digital control]] | turning continuous equations into steps |
+| [[continuum-mechanics/19-computational-methods-and-fem\|Finite element analysis]] | numerical integration, linear solvers, stability |
+| [[control-theory/82-digital-control-1\|Digital control]] | turning continuous equations into steps |
 | [[robotics/08-inverse-kinematics\|Inverse kinematics]] | Newton's method |
 | [[robotics/14-state-estimation-and-filtering\|Kalman filters]] | conditioning, numerical stability |
 | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|Optimisation in machine learning]] | gradient descent, conditioning |
@@ -362,8 +362,8 @@ You can tell truncation error from rounding error, work out a forward-difference
 <!-- bite: 6ceb0987-b005-4a67-ae8d-3f4733497512 -->
 
 - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|Floating Point and Error]]: the rounding error in detail
-- [[mathematics/07-applied-and-computational/01-numerical-methods/05-linear-systems-2|Linear Systems]]: the condition number of a matrix
-- [[continuum-mechanics/13-computational-methods-and-fem|Computational Methods and FEM]]: these ideas at work in engineering
+- [[mathematics/07-applied-and-computational/01-numerical-methods/07-linear-systems-2|Linear Systems]]: the condition number of a matrix
+- [[continuum-mechanics/19-computational-methods-and-fem|Computational Methods and FEM]]: these ideas at work in engineering
 - [[mathematics/07-applied-and-computational/01-numerical-methods/index|Numerical methods map]]
 
 ## About this lesson

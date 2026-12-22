@@ -2,13 +2,13 @@
 
     python3 scripts/diagrams/statistics_geg413.py      # run from the vault root
 
-The lessons are the letter-suffixed parts of mathematics/05-probability-statistics (01a, 03-probability/01a,
-04-random-variables-and-distributions/01a to 01d and 04a, 05-inference-and-estimation/01a to 01c), the lessons
+The lessons are the by-hand lessons of mathematics/05-probability-statistics (02-dispersion/02, 03-probability/02,
+04-random-variables-and-distributions/02 to 05 and 10, 05-inference-and-estimation/02 to 04), the lessons
 that were stubs (multinomial, gamma, covariance and correlation, regression, analysis of variance), the payoff-table
-part of operations research (14a) and the GEG 413 question bank. Each worked example is computed once here, the
+part of operations research (15) and the GEG 413 question bank. Each worked example is computed once here, the
 figures the lessons print are asserted, and the pictures are drawn from the same numbers. No libraries needed:
 the chi-square, t and F tail areas are integrated with Simpson's rule. Output: mathematics/images/geg413-*.svg
-(and operations-research/images/geg413-*.svg for 14a).
+(and operations-research/images/geg413-*.svg for 15).
 """
 import math
 import os
@@ -158,7 +158,7 @@ def fmt(d):
     return lambda v: f'{v:.{d}f}'
 
 
-# ================================================================ frequency tables (02-dispersion/01a)
+# ================================================================ frequency tables (02-dispersion/02)
 
 GOALS_X, GOALS_F = [0, 1, 2, 3, 4, 5], [4, 7, 5, 2, 1, 1]
 LIFE_F = [5, 12, 18, 10, 5]   # classes 0-10, ..., 40-50
@@ -276,7 +276,7 @@ def draw_freq():
     s.save('geg413-freq-skew.svg', OUT)
 
 
-# ================================================================ probability by hand (03-probability/01a)
+# ================================================================ probability by hand (03-probability/02)
 
 def check_prob():
     assert 3 * 2 * 4 * 2 == 48
@@ -384,7 +384,7 @@ def draw_prob():
     s.save('geg413-prob-network.svg', OUT)
 
 
-# ================================================================ random variables by hand (04/01a)
+# ================================================================ random variables by hand (04/02)
 
 def solve_inc(F, target, lo, hi):
     for _ in range(80):
@@ -487,7 +487,7 @@ def draw_rv():
     s.save('geg413-rv-percentile.svg', OUT)
 
 
-# ================================================================ moment-generating functions (04/01b)
+# ================================================================ moment-generating functions (04/03)
 
 def deriv(f, x, h=1e-4):
     return (f(x + h) - f(x - h)) / (2 * h)
@@ -580,7 +580,7 @@ def draw_mgf():
     s.save('geg413-mgf-identify.svg', OUT)
 
 
-# ================================================================ discrete distributions (04/01c)
+# ================================================================ discrete distributions (04/04)
 
 def p_two_or_more(n, p):
     return 1 - (1 - p) ** n - n * p * (1 - p) ** (n - 1)
@@ -657,7 +657,7 @@ def draw_discrete():
     s.save('geg413-disc-approx-box.svg', OUT)
 
 
-# ================================================================ continuous distributions (04/01d)
+# ================================================================ continuous distributions (04/05)
 
 def check_continuous():
     close(5 / 15, 1 / 3)
@@ -990,7 +990,7 @@ def draw_cov():
     s.save('geg413-cov-scatter.svg', OUT)
 
 
-# ================================================================ functions of random variables (04/04a)
+# ================================================================ functions of random variables (04/10)
 
 def det3(m):
     return (m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
@@ -1069,7 +1069,7 @@ def draw_transform():
     s.save('geg413-trans-polar.svg', OUT)
 
 
-# ================================================================ sampling distributions (05/01a)
+# ================================================================ sampling distributions (05/02)
 
 def check_sampling():
     se = 75 / sqrt(40)
@@ -1148,7 +1148,7 @@ def draw_sampling():
     s.save('geg413-samp-f.svg', OUT)
 
 
-# ================================================================ estimation (05/01b)
+# ================================================================ estimation (05/03)
 
 POIS_DATA = [2, 0, 3, 1, 4]
 LIFE_DATA = [120, 80, 200, 150, 50]
@@ -1235,7 +1235,7 @@ def draw_estimation():
     s.save('geg413-est-bayes.svg', OUT)
 
 
-# ================================================================ hypothesis tests and decisions (05/01c)
+# ================================================================ hypothesis tests and decisions (05/04)
 
 def check_tests():
     close(sum(binom(200, 0.05, k) for k in range(6)), 0.0623, 5e-5)
@@ -1458,7 +1458,7 @@ def draw_anova():
     s.save('geg413-anova-f.svg', OUT)
 
 
-# ================================================================ payoff tables (operations-research/14a)
+# ================================================================ payoff tables (operations-research/15)
 
 PROBS = [0.2, 0.4, 0.4]           # only two spades make, three make, four make
 NV = {2: [110, 140, 170], 3: [-50, 140, 170], 4: [-100, -50, 420]}

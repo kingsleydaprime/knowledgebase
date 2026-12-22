@@ -123,86 +123,86 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/41-root-locus-design-2#What lead and lag compensators are|What lead and lag compensators are]]
    - [[control-theory/41-root-locus-design-2#Worked example 1: a lead design from an angle deficiency|Worked examples]] (6)
    - [[control-theory/41-root-locus-design-2#Runnable check: deficiency and lag ratio|Runnable check: deficiency and lag ratio]]
-16. **[[control-theory/41a-robust-design-with-the-root-locus|Robust design with the root locus]]**
-   - [[control-theory/41a-robust-design-with-the-root-locus#What robust design with the root locus is|What robust design with the root locus is]]
-   - [[control-theory/41a-robust-design-with-the-root-locus#Robust design on one page|Robust design on one page]]
-   - [[control-theory/41a-robust-design-with-the-root-locus#Worked example 1: a gain margin read off the locus|Worked examples]] (4)
-   - [[control-theory/41a-robust-design-with-the-root-locus#Your turn: a root contour|Your turn: a root contour]]
-   - [[control-theory/41a-robust-design-with-the-root-locus#Worked example 3: the root sensitivity of a pole|Worked examples]] (6)
-   - [[control-theory/41a-robust-design-with-the-root-locus#Your turn: a robust nominal gain|Your turn: a robust nominal gain]]
-17. **[[control-theory/42-frequency-response-1|Bode plots]]**
-   - [[control-theory/42-frequency-response-1#What frequency response is|What frequency response is]]
-   - [[control-theory/42-frequency-response-1#Why engineers love it|Why engineers love it]]
-   - [[control-theory/42-frequency-response-1#Bode plots and decibels|Bode plots and decibels]]
-   - [[control-theory/42-frequency-response-1#The building blocks|The building blocks]]
-   - [[control-theory/42-frequency-response-1#One pole in detail|One pole in detail]]
-   - [[control-theory/42-frequency-response-1#Sketching by hand|Sketching by hand]]
-   - [[control-theory/42-frequency-response-1#Sketching our loop|Sketching our loop]]
-   - [[control-theory/42-frequency-response-1#Our loop's Bode plot|Our loop's Bode plot]]
-   - [[control-theory/42-frequency-response-1#Second-order resonance|Second-order resonance]]
-   - [[control-theory/42-frequency-response-1#Why resonance is dangerous|Why resonance is dangerous]]
-18. **[[control-theory/48-nyquist-1|Nyquist diagrams]]**
-   - [[control-theory/48-nyquist-1#What the Nyquist plot is|What the Nyquist plot is]]
-   - [[control-theory/48-nyquist-1#Why the point −1|Why the point −1]]
-   - [[control-theory/48-nyquist-1#The criterion|The criterion]]
-   - [[control-theory/48-nyquist-1#The two cases in practice|The two cases in practice]]
-   - [[control-theory/48-nyquist-1#Our loop on a Nyquist plot|Our loop on a Nyquist plot]]
-   - [[control-theory/48-nyquist-1#Reading margins off the plot|Reading margins off the plot]]
-   - [[control-theory/48-nyquist-1#Margins can lie|Margins can lie]]
-   - [[control-theory/48-nyquist-1#What a good $M_s$ guarantees|What a good $M_s$ guarantees]]
-19. **[[control-theory/50-nyquist-3|Polar plots]]**
-   - [[control-theory/50-nyquist-3#What sketching a polar plot is|What sketching a polar plot is]]
-   - [[control-theory/50-nyquist-3#The basic shapes|The basic shapes]]
-   - [[control-theory/50-nyquist-3#The sketching procedure|The sketching procedure]]
-   - [[control-theory/50-nyquist-3#Worked: a type-0 third-order loop|Worked: a type-0 third-order loop]]
-   - [[control-theory/50-nyquist-3#The type-0 loop's plot and verdict|The type-0 loop's plot and verdict]]
-   - [[control-theory/50-nyquist-3#Poles at the origin: closing the contour|Poles at the origin: closing the contour]]
-   - [[control-theory/50-nyquist-3#Worked: our type-1 loop sketched|Worked examples]] (7)
-   - [[control-theory/50-nyquist-3#Runnable check: the sketch points themselves|Runnable check: the sketch points themselves]]
-20. **[[control-theory/53-inverse-nyquist-plots-1|Inverse Nyquist plots]]**
-   - [[control-theory/53-inverse-nyquist-plots-1#What the inverse Nyquist plot is|What the inverse Nyquist plot is]]
-   - [[control-theory/53-inverse-nyquist-plots-1#The mapping, in rules|The mapping, in rules]]
-   - [[control-theory/53-inverse-nyquist-plots-1#Reading the margins off the inverse plot|Reading the margins off the inverse plot]]
-   - [[control-theory/53-inverse-nyquist-plots-1#Counting encirclements on the inverse plot|Counting encirclements on the inverse plot]]
-   - [[control-theory/53-inverse-nyquist-plots-1#The sensitivity circle, inverted|The sensitivity circle, inverted]]
-21. **[[control-theory/55-state-space-1|State-space description of control systems]]**
-   - [[control-theory/55-state-space-1#What state space is|What state space is]]
-   - [[control-theory/55-state-space-1#What "state" really means|What "state" really means]]
-   - [[control-theory/55-state-space-1#The suspension in state space|The suspension in state space]]
-   - [[control-theory/55-state-space-1#Watching the state move|Watching the state move]]
-   - [[control-theory/55-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
-   - [[control-theory/55-state-space-1#Why bother|Why bother]]
-   - [[control-theory/55-state-space-1#Many inputs and outputs|Many inputs and outputs]]
-   - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6)
-   - [[control-theory/55-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
-22. **[[control-theory/60-analogue-computer-simulation|Analogue computer simulation of control systems]]**
-   - [[control-theory/60-analogue-computer-simulation#What analogue computer simulation is|What analogue computer simulation is]]
-   - [[control-theory/60-analogue-computer-simulation#The three building blocks|The three building blocks]]
-   - [[control-theory/60-analogue-computer-simulation#Worked example 1: patching a first-order equation|Worked examples]] (8)
-   - [[control-theory/60-analogue-computer-simulation#Runnable check: simulating the patch in Python|Runnable check: simulating the patch in Python]]
-23. **[[control-theory/75-optimal-control-7|Optimal control and LQR]]**
-   - [[control-theory/75-optimal-control-7#What continuous-time optimal control is|What continuous-time optimal control is]]
-   - [[control-theory/75-optimal-control-7#The Euler–Lagrange equations|The Euler–Lagrange equations]]
-   - [[control-theory/75-optimal-control-7#The worked problem: charging an inductor|The worked problem: charging an inductor]]
-   - [[control-theory/75-optimal-control-7#The worked problem: finding c|The worked problem: finding c]]
-   - [[control-theory/75-optimal-control-7#Why the voltage rises|Why the voltage rises]]
-   - [[control-theory/75-optimal-control-7#A second-order plant: the suspension test|A second-order plant: the suspension test]]
-   - [[control-theory/75-optimal-control-7#When you need a computer|When you need a computer]]
-   - [[control-theory/77-lqr-1#What LQR is|What LQR is]]
-   - [[control-theory/77-lqr-1#The LQR solution|The LQR solution]]
-   - [[control-theory/77-lqr-1#A scalar LQR on the car|A scalar LQR on the car]]
-   - [[control-theory/77-lqr-1#Choosing Q and R|Choosing Q and R]]
-   - [[control-theory/77-lqr-1#The tuning loop|The tuning loop]]
-   - [[control-theory/77-lqr-1#Why it beats pole placement|Why it beats pole placement]]
-24. **[[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators|Adaptive control]]**
-   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#What adaptive control is|What adaptive control is]]
-   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#The MRAC loop|The MRAC loop]]
-   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#The MIT rule on one page|The MIT rule on one page]]
-   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Worked example 1: the ideal gain for three plants|Worked examples]] (2)
-   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Your turn: an MIT-rule step|Your turn: an MIT-rule step]]
-   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Worked example 3: watching the gain converge|Worked examples]] (4)
-   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Your turn: estimate and retune|Your turn: estimate and retune]]
-   - [[control-theory/112a-adaptive-control-mrac-and-self-tuning-regulators#Choosing: scheduling, MRAC or self-tuning|Choosing: scheduling, MRAC or self-tuning]]
+16. **[[control-theory/42-robust-design-with-the-root-locus|Robust design with the root locus]]**
+   - [[control-theory/42-robust-design-with-the-root-locus#What robust design with the root locus is|What robust design with the root locus is]]
+   - [[control-theory/42-robust-design-with-the-root-locus#Robust design on one page|Robust design on one page]]
+   - [[control-theory/42-robust-design-with-the-root-locus#Worked example 1: a gain margin read off the locus|Worked examples]] (4)
+   - [[control-theory/42-robust-design-with-the-root-locus#Your turn: a root contour|Your turn: a root contour]]
+   - [[control-theory/42-robust-design-with-the-root-locus#Worked example 3: the root sensitivity of a pole|Worked examples]] (6)
+   - [[control-theory/42-robust-design-with-the-root-locus#Your turn: a robust nominal gain|Your turn: a robust nominal gain]]
+17. **[[control-theory/43-frequency-response-1|Bode plots]]**
+   - [[control-theory/43-frequency-response-1#What frequency response is|What frequency response is]]
+   - [[control-theory/43-frequency-response-1#Why engineers love it|Why engineers love it]]
+   - [[control-theory/43-frequency-response-1#Bode plots and decibels|Bode plots and decibels]]
+   - [[control-theory/43-frequency-response-1#The building blocks|The building blocks]]
+   - [[control-theory/43-frequency-response-1#One pole in detail|One pole in detail]]
+   - [[control-theory/43-frequency-response-1#Sketching by hand|Sketching by hand]]
+   - [[control-theory/43-frequency-response-1#Sketching our loop|Sketching our loop]]
+   - [[control-theory/43-frequency-response-1#Our loop's Bode plot|Our loop's Bode plot]]
+   - [[control-theory/43-frequency-response-1#Second-order resonance|Second-order resonance]]
+   - [[control-theory/43-frequency-response-1#Why resonance is dangerous|Why resonance is dangerous]]
+18. **[[control-theory/49-nyquist-1|Nyquist diagrams]]**
+   - [[control-theory/49-nyquist-1#What the Nyquist plot is|What the Nyquist plot is]]
+   - [[control-theory/49-nyquist-1#Why the point −1|Why the point −1]]
+   - [[control-theory/49-nyquist-1#The criterion|The criterion]]
+   - [[control-theory/49-nyquist-1#The two cases in practice|The two cases in practice]]
+   - [[control-theory/49-nyquist-1#Our loop on a Nyquist plot|Our loop on a Nyquist plot]]
+   - [[control-theory/49-nyquist-1#Reading margins off the plot|Reading margins off the plot]]
+   - [[control-theory/49-nyquist-1#Margins can lie|Margins can lie]]
+   - [[control-theory/49-nyquist-1#What a good $M_s$ guarantees|What a good $M_s$ guarantees]]
+19. **[[control-theory/51-nyquist-3|Polar plots]]**
+   - [[control-theory/51-nyquist-3#What sketching a polar plot is|What sketching a polar plot is]]
+   - [[control-theory/51-nyquist-3#The basic shapes|The basic shapes]]
+   - [[control-theory/51-nyquist-3#The sketching procedure|The sketching procedure]]
+   - [[control-theory/51-nyquist-3#Worked: a type-0 third-order loop|Worked: a type-0 third-order loop]]
+   - [[control-theory/51-nyquist-3#The type-0 loop's plot and verdict|The type-0 loop's plot and verdict]]
+   - [[control-theory/51-nyquist-3#Poles at the origin: closing the contour|Poles at the origin: closing the contour]]
+   - [[control-theory/51-nyquist-3#Worked: our type-1 loop sketched|Worked examples]] (7)
+   - [[control-theory/51-nyquist-3#Runnable check: the sketch points themselves|Runnable check: the sketch points themselves]]
+20. **[[control-theory/54-inverse-nyquist-plots-1|Inverse Nyquist plots]]**
+   - [[control-theory/54-inverse-nyquist-plots-1#What the inverse Nyquist plot is|What the inverse Nyquist plot is]]
+   - [[control-theory/54-inverse-nyquist-plots-1#The mapping, in rules|The mapping, in rules]]
+   - [[control-theory/54-inverse-nyquist-plots-1#Reading the margins off the inverse plot|Reading the margins off the inverse plot]]
+   - [[control-theory/54-inverse-nyquist-plots-1#Counting encirclements on the inverse plot|Counting encirclements on the inverse plot]]
+   - [[control-theory/54-inverse-nyquist-plots-1#The sensitivity circle, inverted|The sensitivity circle, inverted]]
+21. **[[control-theory/56-state-space-1|State-space description of control systems]]**
+   - [[control-theory/56-state-space-1#What state space is|What state space is]]
+   - [[control-theory/56-state-space-1#What "state" really means|What "state" really means]]
+   - [[control-theory/56-state-space-1#The suspension in state space|The suspension in state space]]
+   - [[control-theory/56-state-space-1#Watching the state move|Watching the state move]]
+   - [[control-theory/56-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
+   - [[control-theory/56-state-space-1#Why bother|Why bother]]
+   - [[control-theory/56-state-space-1#Many inputs and outputs|Many inputs and outputs]]
+   - [[control-theory/56-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6)
+   - [[control-theory/56-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
+22. **[[control-theory/61-analogue-computer-simulation|Analogue computer simulation of control systems]]**
+   - [[control-theory/61-analogue-computer-simulation#What analogue computer simulation is|What analogue computer simulation is]]
+   - [[control-theory/61-analogue-computer-simulation#The three building blocks|The three building blocks]]
+   - [[control-theory/61-analogue-computer-simulation#Worked example 1: patching a first-order equation|Worked examples]] (8)
+   - [[control-theory/61-analogue-computer-simulation#Runnable check: simulating the patch in Python|Runnable check: simulating the patch in Python]]
+23. **[[control-theory/76-optimal-control-7|Optimal control and LQR]]**
+   - [[control-theory/76-optimal-control-7#What continuous-time optimal control is|What continuous-time optimal control is]]
+   - [[control-theory/76-optimal-control-7#The Euler–Lagrange equations|The Euler–Lagrange equations]]
+   - [[control-theory/76-optimal-control-7#The worked problem: charging an inductor|The worked problem: charging an inductor]]
+   - [[control-theory/76-optimal-control-7#The worked problem: finding c|The worked problem: finding c]]
+   - [[control-theory/76-optimal-control-7#Why the voltage rises|Why the voltage rises]]
+   - [[control-theory/76-optimal-control-7#A second-order plant: the suspension test|A second-order plant: the suspension test]]
+   - [[control-theory/76-optimal-control-7#When you need a computer|When you need a computer]]
+   - [[control-theory/78-lqr-1#What LQR is|What LQR is]]
+   - [[control-theory/78-lqr-1#The LQR solution|The LQR solution]]
+   - [[control-theory/78-lqr-1#A scalar LQR on the car|A scalar LQR on the car]]
+   - [[control-theory/78-lqr-1#Choosing Q and R|Choosing Q and R]]
+   - [[control-theory/78-lqr-1#The tuning loop|The tuning loop]]
+   - [[control-theory/78-lqr-1#Why it beats pole placement|Why it beats pole placement]]
+24. **[[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators|Adaptive control]]**
+   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#What adaptive control is|What adaptive control is]]
+   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#The MRAC loop|The MRAC loop]]
+   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#The MIT rule on one page|The MIT rule on one page]]
+   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#Worked example 1: the ideal gain for three plants|Worked examples]] (2)
+   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#Your turn: an MIT-rule step|Your turn: an MIT-rule step]]
+   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#Worked example 3: watching the gain converge|Worked examples]] (4)
+   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#Your turn: estimate and retune|Your turn: estimate and retune]]
+   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#Choosing: scheduling, MRAC or self-tuning|Choosing: scheduling, MRAC or self-tuning]]
 
 ## Whole papers and mock exams
 

@@ -173,6 +173,6 @@ You can justify FMEA, follow its seven steps, calculate an RPN, and give failure
 
 **Level:** Intermediate. **Covers:** the purpose of FMEA, its seven steps, the risk priority number, and the retractable ballpoint pen example.
 
-**Where it sits:** lesson 30 of 36, in part 8 (making it safe and proving it works).
+**Where it sits:** lesson 30 of 42, in part 8 (making it safe and proving it works).
 
 **Source:** written for the SSG 532 exam from general engineering knowledge. It is not in the lecture notes, so check it against any slides the lecturer gave. The pen's S, O and D ratings are illustrative.

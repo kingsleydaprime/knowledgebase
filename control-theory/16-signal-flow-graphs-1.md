@@ -284,7 +284,7 @@ Lesson 15 reduced block diagrams by moving points around. What if one drawing co
 
 **Level:** Intermediate. **Covers:** signal flow graph terms, building a graph from equations and from a block diagram, and listing paths and loops.
 
-**Where it sits:** lesson 16 of 119, part 1 of 3 on signal flow graphs.
+**Where it sits:** lesson 16 of 121, part 1 of 3 on signal flow graphs.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 4 (sections 1 to 4, examples 1 and 2). Graphs drawn by `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-12-` images from `scripts/diagrams/control_wave30.py`, which asserts their branch and gain counts.

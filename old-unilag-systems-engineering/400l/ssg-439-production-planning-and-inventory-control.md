@@ -78,112 +78,112 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[production-planning-and-inventory-control/07-forecasting#Exponential smoothing|Exponential smoothing]]
    - [[production-planning-and-inventory-control/07-forecasting#Worked example 3: service calls|Worked examples]] (3)
    - [[production-planning-and-inventory-control/07-forecasting#Measuring forecast error|Measuring forecast error]]
-   - [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation#What least-squares regression is|What least-squares regression is]]
-   - [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation#The formulas|The formulas]]
-   - [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation#Worked example 1: a trend projection (2024/25 Q4)|Worked examples]] (4)
-   - [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation#Your turn: the producer and the index|Your turn: the producer and the index]]
-8. **[[production-planning-and-inventory-control/08-aggregate-planning|Aggregate planning]]**
-   - [[production-planning-and-inventory-control/08-aggregate-planning#What aggregate planning is|What aggregate planning is]]
-   - [[production-planning-and-inventory-control/08-aggregate-planning#The options|The options]]
-   - [[production-planning-and-inventory-control/08-aggregate-planning#Level, chase and mixed strategies|Level, chase and mixed strategies]]
-   - [[production-planning-and-inventory-control/08-aggregate-planning#Worked example 1: the level rate|Worked examples]] (2)
-   - [[production-planning-and-inventory-control/08-aggregate-planning#Limitations of aggregate planning|Limitations of aggregate planning]]
-9. **[[production-planning-and-inventory-control/09-capacity-planning|Capacity planning]]**
-   - [[production-planning-and-inventory-control/09-capacity-planning#What capacity is|What capacity is]]
-   - [[production-planning-and-inventory-control/09-capacity-planning#Worked example 1: utilisation and efficiency|Worked example 1: utilisation and efficiency]]
-   - [[production-planning-and-inventory-control/09-capacity-planning#Levels of capacity planning|Levels of capacity planning]]
-   - [[production-planning-and-inventory-control/09-capacity-planning#Available hours|Available hours]]
-   - [[production-planning-and-inventory-control/09-capacity-planning#Worked example 2: a load profile|Worked example 2: a load profile]]
-   - [[production-planning-and-inventory-control/09-capacity-planning#Responding to overload and underload|Responding to overload and underload]]
-   - [[production-planning-and-inventory-control/09-capacity-planning#Long-term capacity strategies|Long-term capacity strategies]]
-10. **[[production-planning-and-inventory-control/10-assembly-line-balancing|Assembly line balancing]]**
-   - [[production-planning-and-inventory-control/10-assembly-line-balancing#What line balancing is|What line balancing is]]
-   - [[production-planning-and-inventory-control/10-assembly-line-balancing#The formulas|The formulas]]
-   - [[production-planning-and-inventory-control/10-assembly-line-balancing#The largest-candidate rule|The largest-candidate rule]]
-   - [[production-planning-and-inventory-control/10-assembly-line-balancing#Worked example: seven tasks|Worked examples]] (2)
-   - [[production-planning-and-inventory-control/10-assembly-line-balancing#Your turn|Your turn]]
-11. **[[production-planning-and-inventory-control/11-inventory-in-manufacturing-and-distribution|Inventory in manufacturing and distribution]]**
-   - [[production-planning-and-inventory-control/11-inventory-in-manufacturing-and-distribution#What inventory is|What inventory is]]
-   - [[production-planning-and-inventory-control/11-inventory-in-manufacturing-and-distribution#Why firms hold inventory|Why firms hold inventory]]
-   - [[production-planning-and-inventory-control/11-inventory-in-manufacturing-and-distribution#Inventory level and inventory position|Inventory level and inventory position]]
-   - [[production-planning-and-inventory-control/11-inventory-in-manufacturing-and-distribution#Stock levels|Stock levels]]
-   - [[production-planning-and-inventory-control/11-inventory-in-manufacturing-and-distribution#Worked example: setting the levels|Worked example: setting the levels]]
-   - [[production-planning-and-inventory-control/11-inventory-in-manufacturing-and-distribution#Techniques of inventory control|Techniques of inventory control]]
-12. **[[production-planning-and-inventory-control/12-objectives-and-planning-levels|Objectives of inventory management]]**
-   - [[production-planning-and-inventory-control/12-objectives-and-planning-levels#What the objectives are|What the objectives are]]
-   - [[production-planning-and-inventory-control/12-objectives-and-planning-levels#Measuring service and turnover|Measuring service and turnover]]
-   - [[production-planning-and-inventory-control/12-objectives-and-planning-levels#Further objectives|Further objectives]]
-13. **[[production-planning-and-inventory-control/12-objectives-and-planning-levels|Planning levels]]**
-   - [[production-planning-and-inventory-control/12-objectives-and-planning-levels#The planning levels|The planning levels]]
-   - [[production-planning-and-inventory-control/12-objectives-and-planning-levels#How the levels connect|How the levels connect]]
-14. **[[production-planning-and-inventory-control/13-inventory-costs|Costing types]]**
-   - [[production-planning-and-inventory-control/13-inventory-costs#What the costing types are|What the costing types are]]
-15. **[[operations-research/18-inventory-models|Order point systems]]**
-   - [[operations-research/18-inventory-models#What an inventory model is|What an inventory model is]]
-   - [[operations-research/18-inventory-models#1. Why this exists|1. Why this exists]]
-   - [[operations-research/18-inventory-models#2. The economic order quantity|2. The economic order quantity]]
-   - [[operations-research/18-inventory-models#3. Why EOQ is so forgiving|3. Why EOQ is so forgiving]]
-   - [[operations-research/18-inventory-models#4. Random demand: reorder points and safety stock|4. Random demand: reorder points and safety stock]]
-   - [[operations-research/18-inventory-models#5. The newsvendor: one chance to order|5. The newsvendor: one chance to order]]
-   - [[operations-research/18-inventory-models#Worked example — EOQ and the newsvendor in Python|Worked example — EOQ and the newsvendor in Python]]
-   - [[operations-research/18a-inventory-policies-by-hand#What an inventory policy is|What an inventory policy is]]
-   - [[operations-research/18a-inventory-policies-by-hand#The production-lot model (EPQ)|The production-lot model (EPQ)]]
-   - [[operations-research/18a-inventory-policies-by-hand#Worked example 1: toy wheels|Worked example 1: toy wheels]]
-   - [[operations-research/18a-inventory-policies-by-hand#Reorder point with random demand|Reorder point with random demand]]
-   - [[operations-research/18a-inventory-policies-by-hand#Worked example 2: the restaurant sauce|Worked example 2: the restaurant sauce]]
-   - [[operations-research/18a-inventory-policies-by-hand#The newsvendor with normal and discrete demand|The newsvendor with normal and discrete demand]]
-   - [[operations-research/18a-inventory-policies-by-hand#The (Q, R) continuous-review policy|The (Q, R) continuous-review policy]]
-   - [[operations-research/18a-inventory-policies-by-hand#Worked example 4: TV sets|Worked example 4: TV sets]]
-   - [[operations-research/18a-inventory-policies-by-hand#Periodic review|Periodic review]]
-16. **[[production-planning-and-inventory-control/13-inventory-costs|Order quantities]]**
-   - [[production-planning-and-inventory-control/13-inventory-costs#The annual cost of an order size|The annual cost of an order size]]
-   - [[production-planning-and-inventory-control/13-inventory-costs#The EOQ model and its assumptions|The EOQ model and its assumptions]]
-   - [[production-planning-and-inventory-control/13-inventory-costs#The EOQ assumptions|The EOQ assumptions]]
-   - [[production-planning-and-inventory-control/13-inventory-costs#Worked example 1: 2024/25 Q1c|Worked examples]] (3)
-17. **[[production-planning-and-inventory-control/14-abc-analysis|ABC analysis]]**
-   - [[production-planning-and-inventory-control/14-abc-analysis#What ABC analysis is|What ABC analysis is]]
-   - [[production-planning-and-inventory-control/14-abc-analysis#The steps|The steps]]
-   - [[production-planning-and-inventory-control/14-abc-analysis#Worked example: ten items|Worked examples]] (2)
-   - [[production-planning-and-inventory-control/14-abc-analysis#Reading the classes|Reading the classes]]
-   - [[production-planning-and-inventory-control/14-abc-analysis#Other selective controls|Other selective controls]]
-18. **[[production-planning-and-inventory-control/15-purchasing|Purchasing]]**
-   - [[production-planning-and-inventory-control/15-purchasing#What purchasing is|What purchasing is]]
-   - [[production-planning-and-inventory-control/15-purchasing#The purchasing procedure|The purchasing procedure]]
-   - [[production-planning-and-inventory-control/15-purchasing#Choosing suppliers|Choosing suppliers]]
-   - [[production-planning-and-inventory-control/15-purchasing#Lead time|Lead time]]
-   - [[production-planning-and-inventory-control/15-purchasing#Quantity discounts|Quantity discounts]]
-   - [[production-planning-and-inventory-control/15-purchasing#Worked example: the tyre order|Worked examples]] (2)
-19. **[[production-planning-and-inventory-control/16-material-requirements-planning|Material requirements planning (MRP)]]**
-   - [[production-planning-and-inventory-control/16-material-requirements-planning#What MRP is|What MRP is]]
-   - [[production-planning-and-inventory-control/16-material-requirements-planning#The MRP logic|The MRP logic]]
-   - [[production-planning-and-inventory-control/16-material-requirements-planning#Worked example 1: exploding the BOM|Worked example 1: exploding the BOM]]
-   - [[production-planning-and-inventory-control/16-material-requirements-planning#The MRP record|The MRP record]]
-   - [[production-planning-and-inventory-control/16-material-requirements-planning#Lot sizing|Lot sizing]]
-   - [[production-planning-and-inventory-control/16-material-requirements-planning#Worked example 2: comparing lot sizes|Worked example 2: comparing lot sizes]]
-   - [[production-planning-and-inventory-control/16-material-requirements-planning#Conditions, benefits and limits|Conditions, benefits and limits]]
-   - [[production-planning-and-inventory-control/16-material-requirements-planning#ERP and BPR|ERP and BPR]]
-20. **[[production-planning-and-inventory-control/17-jit-and-kanban|Just-in-time and kanban]]**
-   - [[production-planning-and-inventory-control/17-jit-and-kanban#What JIT is|What JIT is]]
-   - [[production-planning-and-inventory-control/17-jit-and-kanban#The seven wastes|The seven wastes]]
-   - [[production-planning-and-inventory-control/17-jit-and-kanban#Elements of JIT|Elements of JIT]]
-   - [[production-planning-and-inventory-control/17-jit-and-kanban#Advantages of JIT|Advantages of JIT]]
-   - [[production-planning-and-inventory-control/17-jit-and-kanban#Disadvantages of JIT|Disadvantages of JIT]]
-   - [[production-planning-and-inventory-control/17-jit-and-kanban#Kanban|Kanban]]
-   - [[production-planning-and-inventory-control/17-jit-and-kanban#Worked example 1: the number of kanbans|Worked examples]] (3)
-21. **[[production-planning-and-inventory-control/18-distribution-requirements-planning|Distribution requirements planning (DRP)]]**
-   - [[production-planning-and-inventory-control/18-distribution-requirements-planning#What DRP is|What DRP is]]
-   - [[production-planning-and-inventory-control/18-distribution-requirements-planning#The DRP record|The DRP record]]
-   - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Worked example: two depots|Worked examples]] (2)
-   - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Echelon inventory|Echelon inventory]]
-   - [[production-planning-and-inventory-control/18-distribution-requirements-planning#Choosing a supply chain design|Choosing a supply chain design]]
-22. **[[production-planning-and-inventory-control/19-warehouse-control|Warehouse control]]**
-   - [[production-planning-and-inventory-control/19-warehouse-control#What warehouse control is|What warehouse control is]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#The six principles of warehousing|The six principles of warehousing]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#The flow of goods|The flow of goods]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#Handling equipment and storage systems|Handling equipment and storage systems]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#The warehouse management system|The warehouse management system]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#Counting and rotating stock|Counting and rotating stock]]
-   - [[production-planning-and-inventory-control/19-warehouse-control#Worked example: a cycle-count plan|Worked example: a cycle-count plan]]
+   - [[production-planning-and-inventory-control/08-forecasting-by-regression-and-correlation#What least-squares regression is|What least-squares regression is]]
+   - [[production-planning-and-inventory-control/08-forecasting-by-regression-and-correlation#The formulas|The formulas]]
+   - [[production-planning-and-inventory-control/08-forecasting-by-regression-and-correlation#Worked example 1: a trend projection (2024/25 Q4)|Worked examples]] (4)
+   - [[production-planning-and-inventory-control/08-forecasting-by-regression-and-correlation#Your turn: the producer and the index|Your turn: the producer and the index]]
+8. **[[production-planning-and-inventory-control/09-aggregate-planning|Aggregate planning]]**
+   - [[production-planning-and-inventory-control/09-aggregate-planning#What aggregate planning is|What aggregate planning is]]
+   - [[production-planning-and-inventory-control/09-aggregate-planning#The options|The options]]
+   - [[production-planning-and-inventory-control/09-aggregate-planning#Level, chase and mixed strategies|Level, chase and mixed strategies]]
+   - [[production-planning-and-inventory-control/09-aggregate-planning#Worked example 1: the level rate|Worked examples]] (2)
+   - [[production-planning-and-inventory-control/09-aggregate-planning#Limitations of aggregate planning|Limitations of aggregate planning]]
+9. **[[production-planning-and-inventory-control/10-capacity-planning|Capacity planning]]**
+   - [[production-planning-and-inventory-control/10-capacity-planning#What capacity is|What capacity is]]
+   - [[production-planning-and-inventory-control/10-capacity-planning#Worked example 1: utilisation and efficiency|Worked example 1: utilisation and efficiency]]
+   - [[production-planning-and-inventory-control/10-capacity-planning#Levels of capacity planning|Levels of capacity planning]]
+   - [[production-planning-and-inventory-control/10-capacity-planning#Available hours|Available hours]]
+   - [[production-planning-and-inventory-control/10-capacity-planning#Worked example 2: a load profile|Worked example 2: a load profile]]
+   - [[production-planning-and-inventory-control/10-capacity-planning#Responding to overload and underload|Responding to overload and underload]]
+   - [[production-planning-and-inventory-control/10-capacity-planning#Long-term capacity strategies|Long-term capacity strategies]]
+10. **[[production-planning-and-inventory-control/11-assembly-line-balancing|Assembly line balancing]]**
+   - [[production-planning-and-inventory-control/11-assembly-line-balancing#What line balancing is|What line balancing is]]
+   - [[production-planning-and-inventory-control/11-assembly-line-balancing#The formulas|The formulas]]
+   - [[production-planning-and-inventory-control/11-assembly-line-balancing#The largest-candidate rule|The largest-candidate rule]]
+   - [[production-planning-and-inventory-control/11-assembly-line-balancing#Worked example: seven tasks|Worked examples]] (2)
+   - [[production-planning-and-inventory-control/11-assembly-line-balancing#Your turn|Your turn]]
+11. **[[production-planning-and-inventory-control/12-inventory-in-manufacturing-and-distribution|Inventory in manufacturing and distribution]]**
+   - [[production-planning-and-inventory-control/12-inventory-in-manufacturing-and-distribution#What inventory is|What inventory is]]
+   - [[production-planning-and-inventory-control/12-inventory-in-manufacturing-and-distribution#Why firms hold inventory|Why firms hold inventory]]
+   - [[production-planning-and-inventory-control/12-inventory-in-manufacturing-and-distribution#Inventory level and inventory position|Inventory level and inventory position]]
+   - [[production-planning-and-inventory-control/12-inventory-in-manufacturing-and-distribution#Stock levels|Stock levels]]
+   - [[production-planning-and-inventory-control/12-inventory-in-manufacturing-and-distribution#Worked example: setting the levels|Worked example: setting the levels]]
+   - [[production-planning-and-inventory-control/12-inventory-in-manufacturing-and-distribution#Techniques of inventory control|Techniques of inventory control]]
+12. **[[production-planning-and-inventory-control/13-objectives-and-planning-levels|Objectives of inventory management]]**
+   - [[production-planning-and-inventory-control/13-objectives-and-planning-levels#What the objectives are|What the objectives are]]
+   - [[production-planning-and-inventory-control/13-objectives-and-planning-levels#Measuring service and turnover|Measuring service and turnover]]
+   - [[production-planning-and-inventory-control/13-objectives-and-planning-levels#Further objectives|Further objectives]]
+13. **[[production-planning-and-inventory-control/13-objectives-and-planning-levels|Planning levels]]**
+   - [[production-planning-and-inventory-control/13-objectives-and-planning-levels#The planning levels|The planning levels]]
+   - [[production-planning-and-inventory-control/13-objectives-and-planning-levels#How the levels connect|How the levels connect]]
+14. **[[production-planning-and-inventory-control/14-inventory-costs|Costing types]]**
+   - [[production-planning-and-inventory-control/14-inventory-costs#What the costing types are|What the costing types are]]
+15. **[[operations-research/20-inventory-models|Order point systems]]**
+   - [[operations-research/20-inventory-models#What an inventory model is|What an inventory model is]]
+   - [[operations-research/20-inventory-models#1. Why this exists|1. Why this exists]]
+   - [[operations-research/20-inventory-models#2. The economic order quantity|2. The economic order quantity]]
+   - [[operations-research/20-inventory-models#3. Why EOQ is so forgiving|3. Why EOQ is so forgiving]]
+   - [[operations-research/20-inventory-models#4. Random demand: reorder points and safety stock|4. Random demand: reorder points and safety stock]]
+   - [[operations-research/20-inventory-models#5. The newsvendor: one chance to order|5. The newsvendor: one chance to order]]
+   - [[operations-research/20-inventory-models#Worked example — EOQ and the newsvendor in Python|Worked example — EOQ and the newsvendor in Python]]
+   - [[operations-research/21-inventory-policies-by-hand#What an inventory policy is|What an inventory policy is]]
+   - [[operations-research/21-inventory-policies-by-hand#The production-lot model (EPQ)|The production-lot model (EPQ)]]
+   - [[operations-research/21-inventory-policies-by-hand#Worked example 1: toy wheels|Worked example 1: toy wheels]]
+   - [[operations-research/21-inventory-policies-by-hand#Reorder point with random demand|Reorder point with random demand]]
+   - [[operations-research/21-inventory-policies-by-hand#Worked example 2: the restaurant sauce|Worked example 2: the restaurant sauce]]
+   - [[operations-research/21-inventory-policies-by-hand#The newsvendor with normal and discrete demand|The newsvendor with normal and discrete demand]]
+   - [[operations-research/21-inventory-policies-by-hand#The (Q, R) continuous-review policy|The (Q, R) continuous-review policy]]
+   - [[operations-research/21-inventory-policies-by-hand#Worked example 4: TV sets|Worked example 4: TV sets]]
+   - [[operations-research/21-inventory-policies-by-hand#Periodic review|Periodic review]]
+16. **[[production-planning-and-inventory-control/14-inventory-costs|Order quantities]]**
+   - [[production-planning-and-inventory-control/14-inventory-costs#The annual cost of an order size|The annual cost of an order size]]
+   - [[production-planning-and-inventory-control/14-inventory-costs#The EOQ model and its assumptions|The EOQ model and its assumptions]]
+   - [[production-planning-and-inventory-control/14-inventory-costs#The EOQ assumptions|The EOQ assumptions]]
+   - [[production-planning-and-inventory-control/14-inventory-costs#Worked example 1: 2024/25 Q1c|Worked examples]] (3)
+17. **[[production-planning-and-inventory-control/15-abc-analysis|ABC analysis]]**
+   - [[production-planning-and-inventory-control/15-abc-analysis#What ABC analysis is|What ABC analysis is]]
+   - [[production-planning-and-inventory-control/15-abc-analysis#The steps|The steps]]
+   - [[production-planning-and-inventory-control/15-abc-analysis#Worked example: ten items|Worked examples]] (2)
+   - [[production-planning-and-inventory-control/15-abc-analysis#Reading the classes|Reading the classes]]
+   - [[production-planning-and-inventory-control/15-abc-analysis#Other selective controls|Other selective controls]]
+18. **[[production-planning-and-inventory-control/16-purchasing|Purchasing]]**
+   - [[production-planning-and-inventory-control/16-purchasing#What purchasing is|What purchasing is]]
+   - [[production-planning-and-inventory-control/16-purchasing#The purchasing procedure|The purchasing procedure]]
+   - [[production-planning-and-inventory-control/16-purchasing#Choosing suppliers|Choosing suppliers]]
+   - [[production-planning-and-inventory-control/16-purchasing#Lead time|Lead time]]
+   - [[production-planning-and-inventory-control/16-purchasing#Quantity discounts|Quantity discounts]]
+   - [[production-planning-and-inventory-control/16-purchasing#Worked example: the tyre order|Worked examples]] (2)
+19. **[[production-planning-and-inventory-control/17-material-requirements-planning|Material requirements planning (MRP)]]**
+   - [[production-planning-and-inventory-control/17-material-requirements-planning#What MRP is|What MRP is]]
+   - [[production-planning-and-inventory-control/17-material-requirements-planning#The MRP logic|The MRP logic]]
+   - [[production-planning-and-inventory-control/17-material-requirements-planning#Worked example 1: exploding the BOM|Worked example 1: exploding the BOM]]
+   - [[production-planning-and-inventory-control/17-material-requirements-planning#The MRP record|The MRP record]]
+   - [[production-planning-and-inventory-control/17-material-requirements-planning#Lot sizing|Lot sizing]]
+   - [[production-planning-and-inventory-control/17-material-requirements-planning#Worked example 2: comparing lot sizes|Worked example 2: comparing lot sizes]]
+   - [[production-planning-and-inventory-control/17-material-requirements-planning#Conditions, benefits and limits|Conditions, benefits and limits]]
+   - [[production-planning-and-inventory-control/17-material-requirements-planning#ERP and BPR|ERP and BPR]]
+20. **[[production-planning-and-inventory-control/18-jit-and-kanban|Just-in-time and kanban]]**
+   - [[production-planning-and-inventory-control/18-jit-and-kanban#What JIT is|What JIT is]]
+   - [[production-planning-and-inventory-control/18-jit-and-kanban#The seven wastes|The seven wastes]]
+   - [[production-planning-and-inventory-control/18-jit-and-kanban#Elements of JIT|Elements of JIT]]
+   - [[production-planning-and-inventory-control/18-jit-and-kanban#Advantages of JIT|Advantages of JIT]]
+   - [[production-planning-and-inventory-control/18-jit-and-kanban#Disadvantages of JIT|Disadvantages of JIT]]
+   - [[production-planning-and-inventory-control/18-jit-and-kanban#Kanban|Kanban]]
+   - [[production-planning-and-inventory-control/18-jit-and-kanban#Worked example 1: the number of kanbans|Worked examples]] (3)
+21. **[[production-planning-and-inventory-control/19-distribution-requirements-planning|Distribution requirements planning (DRP)]]**
+   - [[production-planning-and-inventory-control/19-distribution-requirements-planning#What DRP is|What DRP is]]
+   - [[production-planning-and-inventory-control/19-distribution-requirements-planning#The DRP record|The DRP record]]
+   - [[production-planning-and-inventory-control/19-distribution-requirements-planning#Worked example: two depots|Worked examples]] (2)
+   - [[production-planning-and-inventory-control/19-distribution-requirements-planning#Echelon inventory|Echelon inventory]]
+   - [[production-planning-and-inventory-control/19-distribution-requirements-planning#Choosing a supply chain design|Choosing a supply chain design]]
+22. **[[production-planning-and-inventory-control/20-warehouse-control|Warehouse control]]**
+   - [[production-planning-and-inventory-control/20-warehouse-control#What warehouse control is|What warehouse control is]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#The six principles of warehousing|The six principles of warehousing]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#The flow of goods|The flow of goods]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#Handling equipment and storage systems|Handling equipment and storage systems]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#The warehouse management system|The warehouse management system]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#Counting and rotating stock|Counting and rotating stock]]
+   - [[production-planning-and-inventory-control/20-warehouse-control#Worked example: a cycle-count plan|Worked example: a cycle-count plan]]
 
 ## Whole papers and mock exams
 

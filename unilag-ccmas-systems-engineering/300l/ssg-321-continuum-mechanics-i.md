@@ -43,16 +43,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[mathematics/06-calculus/07-vector-calculus/05-orthogonal-curvilinear-coordinates|Cartesian and curvilinear orthogonal coordinates]]**
 4. **[[mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl|Differentiating vectors and tensors: gradient, divergence and curl]]**
 5. **[[mathematics/06-calculus/07-vector-calculus/07-gauss-divergence-theorem|The integral theorems of Stokes and Gauss]]**
-6. **[[continuum-mechanics/06-conservation-laws|The laws of thermodynamics for continua]]**
-   - [[continuum-mechanics/06-conservation-laws#What a conservation law is|What a conservation law is]]
-   - [[continuum-mechanics/06-conservation-laws#The pattern|The pattern]]
-   - [[continuum-mechanics/06-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
-   - [[continuum-mechanics/06-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]
-   - [[continuum-mechanics/06-conservation-laws#3. Balance of angular momentum|3. Balance of angular momentum]]
-   - [[continuum-mechanics/06-conservation-laws#4. Conservation of energy|4. Conservation of energy]]
-   - [[continuum-mechanics/06-conservation-laws#The second law|The second law]]
-   - [[continuum-mechanics/06-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
-   - [[continuum-mechanics/06-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
+6. **[[continuum-mechanics/12-conservation-laws|The laws of thermodynamics for continua]]**
+   - [[continuum-mechanics/12-conservation-laws#What a conservation law is|What a conservation law is]]
+   - [[continuum-mechanics/12-conservation-laws#The pattern|The pattern]]
+   - [[continuum-mechanics/12-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
+   - [[continuum-mechanics/12-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]
+   - [[continuum-mechanics/12-conservation-laws#3. Balance of angular momentum|3. Balance of angular momentum]]
+   - [[continuum-mechanics/12-conservation-laws#4. Conservation of energy|4. Conservation of energy]]
+   - [[continuum-mechanics/12-conservation-laws#The second law|The second law]]
+   - [[continuum-mechanics/12-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
+   - [[continuum-mechanics/12-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
 7. **[[languages/11-matlab/07-symbolic-maths|Symbolic algebra and computed illustrations]]**
    - [[languages/11-matlab/07-symbolic-maths#What symbolic maths is|What symbolic maths is]]
    - [[languages/11-matlab/07-symbolic-maths#Where we stopped|Where we stopped]]

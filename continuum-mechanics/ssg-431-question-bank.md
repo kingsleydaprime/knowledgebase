@@ -23,7 +23,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
 ### Question 1: orthogonal tensors and dyads
 
-- **(a)** Given $\mathbf{Q} = \begin{bmatrix} 3/4 & \sqrt3/4 & 1/2 \\ \sqrt3/4 & 1/4 & -\sqrt3/2 \\ -1/2 & \sqrt3/2 & 0 \end{bmatrix}$, show that $\mathbf{Q}$ is orthogonal and say whether it is proper. With $\mathbf{F} = \operatorname{diag}(1, 2, 3)$, compute $\mathbf{Q}\mathbf{F}\mathbf{Q}^\mathsf{T}$, and give the eigenvalues and eigenvectors of $\mathbf{F}$ and of $\mathbf{Q}\mathbf{F}\mathbf{Q}^\mathsf{T}$. → [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors|Invariants, Eigenvalues and Orthogonal Tensors]]
+- **(a)** Given $\mathbf{Q} = \begin{bmatrix} 3/4 & \sqrt3/4 & 1/2 \\ \sqrt3/4 & 1/4 & -\sqrt3/2 \\ -1/2 & \sqrt3/2 & 0 \end{bmatrix}$, show that $\mathbf{Q}$ is orthogonal and say whether it is proper. With $\mathbf{F} = \operatorname{diag}(1, 2, 3)$, compute $\mathbf{Q}\mathbf{F}\mathbf{Q}^\mathsf{T}$, and give the eigenvalues and eigenvectors of $\mathbf{F}$ and of $\mathbf{Q}\mathbf{F}\mathbf{Q}^\mathsf{T}$. → [[continuum-mechanics/05-invariants-eigenvalues-and-orthogonal-tensors|Invariants, Eigenvalues and Orthogonal Tensors]]
 
   <details><summary>Check</summary>
 
@@ -35,7 +35,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
   </details>
 
-- **(b)** Show that $(\mathbf{e}_\alpha\otimes\mathbf{e}_\beta)(\mathbf{e}_m\otimes\mathbf{e}_n)(\mathbf{e}_p\otimes\mathbf{e}_q)(\mathbf{e}_i\otimes\mathbf{e}_j) = (\mathbf{e}_\alpha\otimes\mathbf{e}_j)(\mathbf{e}_\beta\cdot\mathbf{e}_m)(\mathbf{e}_n\cdot\mathbf{e}_p)(\mathbf{e}_q\cdot\mathbf{e}_i)$. → [[continuum-mechanics/02b-dyads-components-and-decompositions|Dyads, Components and Decompositions]]
+- **(b)** Show that $(\mathbf{e}_\alpha\otimes\mathbf{e}_\beta)(\mathbf{e}_m\otimes\mathbf{e}_n)(\mathbf{e}_p\otimes\mathbf{e}_q)(\mathbf{e}_i\otimes\mathbf{e}_j) = (\mathbf{e}_\alpha\otimes\mathbf{e}_j)(\mathbf{e}_\beta\cdot\mathbf{e}_m)(\mathbf{e}_n\cdot\mathbf{e}_p)(\mathbf{e}_q\cdot\mathbf{e}_i)$. → [[continuum-mechanics/04-dyads-components-and-decompositions|Dyads, Components and Decompositions]]
 
   <details><summary>Check</summary>
 
@@ -45,7 +45,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
 ### Question 2: field identities and a dyad
 
-- **(a)** Show that $\operatorname{grad}(\mathbf{u}\times\mathbf{v}) = (\mathbf{u}\times)\operatorname{grad}\mathbf{v} - (\mathbf{v}\times)\operatorname{grad}\mathbf{u}$. → [[continuum-mechanics/02e-field-identities-in-index-notation|Field Identities in Index Notation]]
+- **(a)** Show that $\operatorname{grad}(\mathbf{u}\times\mathbf{v}) = (\mathbf{u}\times)\operatorname{grad}\mathbf{v} - (\mathbf{v}\times)\operatorname{grad}\mathbf{u}$. → [[continuum-mechanics/07-field-identities-in-index-notation|Field Identities in Index Notation]]
 
   <details><summary>Check</summary>
 
@@ -53,7 +53,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
   </details>
 
-- **(b)** Show that $\operatorname{curl}(\phi\mathbf{v}) = \phi\operatorname{curl}\mathbf{v} + (\operatorname{grad}\phi)\times\mathbf{v}$. → [[continuum-mechanics/02e-field-identities-in-index-notation|Field Identities in Index Notation]]
+- **(b)** Show that $\operatorname{curl}(\phi\mathbf{v}) = \phi\operatorname{curl}\mathbf{v} + (\operatorname{grad}\phi)\times\mathbf{v}$. → [[continuum-mechanics/07-field-identities-in-index-notation|Field Identities in Index Notation]]
 
   <details><summary>Check</summary>
 
@@ -61,7 +61,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
   </details>
 
-- **(c)** For $\mathbf{a} = 3\mathbf{e}_1 + \mathbf{e}_2 - 2\mathbf{e}_3$ and $\mathbf{b} = \mathbf{e}_1 - 3\mathbf{e}_2 + 4\mathbf{e}_3$, find $\mathbf{a}\otimes\mathbf{b}$ and its trace. → [[continuum-mechanics/02b-dyads-components-and-decompositions|Dyads, Components and Decompositions]]
+- **(c)** For $\mathbf{a} = 3\mathbf{e}_1 + \mathbf{e}_2 - 2\mathbf{e}_3$ and $\mathbf{b} = \mathbf{e}_1 - 3\mathbf{e}_2 + 4\mathbf{e}_3$, find $\mathbf{a}\otimes\mathbf{b}$ and its trace. → [[continuum-mechanics/04-dyads-components-and-decompositions|Dyads, Components and Decompositions]]
 
   <details><summary>Check</summary>
 
@@ -71,7 +71,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
 ### Question 3: derivatives of tensor functions
 
-- **(a)** Show that $\dfrac{\partial}{\partial\mathbf{S}}\operatorname{tr}(\mathbf{A}\mathbf{S}^\mathsf{T}\mathbf{B}^\mathsf{T}) = \mathbf{B}^\mathsf{T}\mathbf{A}$. → [[continuum-mechanics/02d-differentiating-tensor-functions|Differentiating Tensor Functions]]
+- **(a)** Show that $\dfrac{\partial}{\partial\mathbf{S}}\operatorname{tr}(\mathbf{A}\mathbf{S}^\mathsf{T}\mathbf{B}^\mathsf{T}) = \mathbf{B}^\mathsf{T}\mathbf{A}$. → [[continuum-mechanics/06-differentiating-tensor-functions|Differentiating Tensor Functions]]
 
   <details><summary>Check</summary>
 
@@ -79,7 +79,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
   </details>
 
-- **(b)** Find the derivatives of the three principal invariants $I_1$, $I_2$, $I_3$ of $\mathbf{S}$ with respect to $\mathbf{S}$. → [[continuum-mechanics/02d-differentiating-tensor-functions|Differentiating Tensor Functions]]
+- **(b)** Find the derivatives of the three principal invariants $I_1$, $I_2$, $I_3$ of $\mathbf{S}$ with respect to $\mathbf{S}$. → [[continuum-mechanics/06-differentiating-tensor-functions|Differentiating Tensor Functions]]
 
   <details><summary>Check</summary>
 
@@ -89,7 +89,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
 ### Question 4: eigenvalues and principal stresses
 
-- **(a)** Show that the eigenvalues of a tensor $\mathbf{T}$ satisfy $\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0$. → [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors|Invariants, Eigenvalues and Orthogonal Tensors]]
+- **(a)** Show that the eigenvalues of a tensor $\mathbf{T}$ satisfy $\lambda^3 - I_1\lambda^2 + I_2\lambda - I_3 = 0$. → [[continuum-mechanics/05-invariants-eigenvalues-and-orthogonal-tensors|Invariants, Eigenvalues and Orthogonal Tensors]]
 
   <details><summary>Check</summary>
 
@@ -97,7 +97,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
   </details>
 
-- **(b)** The stress at a point is $\boldsymbol{\sigma} = \begin{bmatrix} 57 & 0 & 24 \\ 0 & 50 & 0 \\ 24 & 0 & 43 \end{bmatrix}$ MPa. Find the principal stresses and their directions. → [[continuum-mechanics/02c-invariants-eigenvalues-and-orthogonal-tensors|Invariants, Eigenvalues and Orthogonal Tensors]]
+- **(b)** The stress at a point is $\boldsymbol{\sigma} = \begin{bmatrix} 57 & 0 & 24 \\ 0 & 50 & 0 \\ 24 & 0 & 43 \end{bmatrix}$ MPa. Find the principal stresses and their directions. → [[continuum-mechanics/05-invariants-eigenvalues-and-orthogonal-tensors|Invariants, Eigenvalues and Orthogonal Tensors]]
 
   <details><summary>Check</summary>
 
@@ -107,7 +107,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
 ### Question 5: the vector cross and a rotation
 
-- **(a)** For $\mathbf{u} = \mathbf{e}_1 + 4\mathbf{e}_2 - 3\mathbf{e}_3$, find the vector cross $(\mathbf{u}\times)$ using $(\mathbf{u}\times) = \epsilon_{ijk}u_j\,\mathbf{e}_i\otimes\mathbf{e}_k$. Is it deviatoric? → [[continuum-mechanics/02b-dyads-components-and-decompositions|Dyads, Components and Decompositions]]
+- **(a)** For $\mathbf{u} = \mathbf{e}_1 + 4\mathbf{e}_2 - 3\mathbf{e}_3$, find the vector cross $(\mathbf{u}\times)$ using $(\mathbf{u}\times) = \epsilon_{ijk}u_j\,\mathbf{e}_i\otimes\mathbf{e}_k$. Is it deviatoric? → [[continuum-mechanics/04-dyads-components-and-decompositions|Dyads, Components and Decompositions]]
 
   <details><summary>Check</summary>
 
@@ -115,7 +115,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
   </details>
 
-- **(b)** For $x_1 = X_1\cos\alpha - X_2\sin\alpha$, $x_2 = X_1\sin\alpha + X_2\cos\alpha$, $x_3 = X_3$, find the Green–Lagrange strain and explain the result. → [[continuum-mechanics/04a-kinematics-and-strain-by-hand|Kinematics and Strain by Hand]]
+- **(b)** For $x_1 = X_1\cos\alpha - X_2\sin\alpha$, $x_2 = X_1\sin\alpha + X_2\cos\alpha$, $x_3 = X_3$, find the Green–Lagrange strain and explain the result. → [[continuum-mechanics/10-kinematics-and-strain-by-hand|Kinematics and Strain by Hand]]
 
   <details><summary>Check</summary>
 
@@ -125,7 +125,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
 ### Question 6: kinematics
 
-- **(a)** For the motion $x_1 = X_1e^t + X_3(e^t - 1)$, $x_2 = X_2 + X_3(e^t - e^{-t})$, $x_3 = X_3$, find (i) the Eulerian description (the inverse), and (ii) the displacement in material and spatial form. → [[continuum-mechanics/04a-kinematics-and-strain-by-hand|Kinematics and Strain by Hand]]
+- **(a)** For the motion $x_1 = X_1e^t + X_3(e^t - 1)$, $x_2 = X_2 + X_3(e^t - e^{-t})$, $x_3 = X_3$, find (i) the Eulerian description (the inverse), and (ii) the displacement in material and spatial form. → [[continuum-mechanics/10-kinematics-and-strain-by-hand|Kinematics and Strain by Hand]]
 
   <details><summary>Check</summary>
 
@@ -135,7 +135,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
   </details>
 
-- **(c)** The motion $\boldsymbol{\chi}(\mathbf{X}) = (3.5 + X_1 + 0.5X_2)\,\mathbf{e}_1 + (4 + X_2)\,\mathbf{e}_2 + X_2\,\mathbf{e}_3$ acts on a square block of side 2 centred at the origin. Find (i) the deformation gradient, and (ii) the displacement, and sketch the deformed block. → [[continuum-mechanics/04a-kinematics-and-strain-by-hand|Kinematics and Strain by Hand]]
+- **(c)** The motion $\boldsymbol{\chi}(\mathbf{X}) = (3.5 + X_1 + 0.5X_2)\,\mathbf{e}_1 + (4 + X_2)\,\mathbf{e}_2 + X_2\,\mathbf{e}_3$ acts on a square block of side 2 centred at the origin. Find (i) the deformation gradient, and (ii) the displacement, and sketch the deformed block. → [[continuum-mechanics/10-kinematics-and-strain-by-hand|Kinematics and Strain by Hand]]
 
   <details><summary>Check</summary>
 
@@ -149,7 +149,7 @@ SSG 431 (also GEG 431), first semester 2025/26 (2 hours; answer any four).
 
 ## Class Assignment 2
 
-Use the Gateaux–Fréchet method and explain every step. → [[continuum-mechanics/02d-differentiating-tensor-functions|Differentiating Tensor Functions]]
+Use the Gateaux–Fréchet method and explain every step. → [[continuum-mechanics/06-differentiating-tensor-functions|Differentiating Tensor Functions]]
 
 1. Show that $\dfrac{d}{d\mathbf{S}}\operatorname{tr}(\mathbf{S}^2) = 2\mathbf{S}^\mathsf{T}$.
 2. Show that $\dfrac{dI_2}{d\mathbf{S}} = (\operatorname{tr}\mathbf{S})\mathbf{I} - \mathbf{S}^\mathsf{T}$.

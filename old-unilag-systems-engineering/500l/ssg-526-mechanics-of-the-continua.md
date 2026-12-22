@@ -28,33 +28,33 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/02-index-notation-and-tensors#Eigenvalues, principal values, invariants|Principal values and invariants]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Tensor calculus|Tensor calculus]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Practical advice|Practical advice]]
-2. **[[continuum-mechanics/03-kinematics-of-deformation|Eulerian and Lagrangian descriptions]]**
-   - [[continuum-mechanics/03-kinematics-of-deformation#The two configurations|The two configurations]]
-   - [[continuum-mechanics/03-kinematics-of-deformation#Lagrangian vs Eulerian|Lagrangian and Eulerian]]
-   - [[continuum-mechanics/03-kinematics-of-deformation#The material derivative|The material derivative]]
-3. **[[continuum-mechanics/03-kinematics-of-deformation|Analysis of deformation]]**
-   - [[continuum-mechanics/03-kinematics-of-deformation#The deformation gradient|The deformation gradient]]
-   - [[continuum-mechanics/03-kinematics-of-deformation#Polar decomposition|Polar decomposition]]
-   - [[continuum-mechanics/03-kinematics-of-deformation#The velocity gradient|The velocity gradient]]
-   - [[continuum-mechanics/03-kinematics-of-deformation#Compatibility|Compatibility]]
-   - [[continuum-mechanics/03-kinematics-of-deformation#The small-strain simplification|Small strain]]
-4. **[[continuum-mechanics/05-stress|Analysis of stress]]**
-   - [[continuum-mechanics/05-stress#Cauchy's theorem|Traction and Cauchy's theorem]]
-   - [[continuum-mechanics/05-stress#Reading the components|Reading the components]]
-   - [[continuum-mechanics/05-stress#Symmetry|Symmetry]]
-   - [[continuum-mechanics/05-stress#Principal stresses|Principal stresses]]
-   - [[continuum-mechanics/05-stress#The volumetric/deviatoric split|Volumetric and deviatoric parts]]
-   - [[continuum-mechanics/05-stress#Three stress tensors|Three stress tensors]]
-   - [[continuum-mechanics/05-stress#You cannot measure stress|You cannot measure stress]]
-   - [[continuum-mechanics/05-stress#Equilibrium|Equilibrium]]
-5. **[[continuum-mechanics/06-conservation-laws|The basic physical laws of a moving continuum]]**
-   - [[continuum-mechanics/06-conservation-laws#1. Conservation of mass|Conservation of mass]]
-   - [[continuum-mechanics/06-conservation-laws#2. Balance of linear momentum|Balance of linear momentum]]
-   - [[continuum-mechanics/06-conservation-laws#3. Balance of angular momentum|Balance of angular momentum]]
-   - [[continuum-mechanics/06-conservation-laws#4. Conservation of energy|Conservation of energy]]
-   - [[continuum-mechanics/06-conservation-laws#The second law|The second law]]
-   - [[continuum-mechanics/06-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
-   - [[continuum-mechanics/06-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
+2. **[[continuum-mechanics/08-kinematics-of-deformation|Eulerian and Lagrangian descriptions]]**
+   - [[continuum-mechanics/08-kinematics-of-deformation#The two configurations|The two configurations]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#Lagrangian vs Eulerian|Lagrangian and Eulerian]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#The material derivative|The material derivative]]
+3. **[[continuum-mechanics/08-kinematics-of-deformation|Analysis of deformation]]**
+   - [[continuum-mechanics/08-kinematics-of-deformation#The deformation gradient|The deformation gradient]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#Polar decomposition|Polar decomposition]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#The velocity gradient|The velocity gradient]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#Compatibility|Compatibility]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#The small-strain simplification|Small strain]]
+4. **[[continuum-mechanics/11-stress|Analysis of stress]]**
+   - [[continuum-mechanics/11-stress#Cauchy's theorem|Traction and Cauchy's theorem]]
+   - [[continuum-mechanics/11-stress#Reading the components|Reading the components]]
+   - [[continuum-mechanics/11-stress#Symmetry|Symmetry]]
+   - [[continuum-mechanics/11-stress#Principal stresses|Principal stresses]]
+   - [[continuum-mechanics/11-stress#The volumetric/deviatoric split|Volumetric and deviatoric parts]]
+   - [[continuum-mechanics/11-stress#Three stress tensors|Three stress tensors]]
+   - [[continuum-mechanics/11-stress#You cannot measure stress|You cannot measure stress]]
+   - [[continuum-mechanics/11-stress#Equilibrium|Equilibrium]]
+5. **[[continuum-mechanics/12-conservation-laws|The basic physical laws of a moving continuum]]**
+   - [[continuum-mechanics/12-conservation-laws#1. Conservation of mass|Conservation of mass]]
+   - [[continuum-mechanics/12-conservation-laws#2. Balance of linear momentum|Balance of linear momentum]]
+   - [[continuum-mechanics/12-conservation-laws#3. Balance of angular momentum|Balance of angular momentum]]
+   - [[continuum-mechanics/12-conservation-laws#4. Conservation of energy|Conservation of energy]]
+   - [[continuum-mechanics/12-conservation-laws#The second law|The second law]]
+   - [[continuum-mechanics/12-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
+   - [[continuum-mechanics/12-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
 
 ## About this page
 

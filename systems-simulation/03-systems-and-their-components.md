@@ -47,7 +47,7 @@ The most important split, because it decides the kind of simulation you build:
 1. **Discrete system:** variables change instantly, at separate points in time. The number of people in a bank queue jumps from 3 to 4 the moment someone walks in; it is never 3.5.
 2. **Continuous system:** variables change smoothly with time. The water level behind a dam rises a little every second while it rains.
 
-Discrete systems are simulated by jumping from one change to the next (lesson 09). Continuous systems are simulated with equations that describe the rate of change (lesson 05).
+Discrete systems are simulated by jumping from one change to the next (lesson 11). Continuous systems are simulated with equations that describe the rate of change (lesson 05).
 
 ## Five more ways to classify a system
 <!-- bite: dde68323-f012-4e9d-83b1-7e52bc933aec -->
@@ -298,7 +298,7 @@ You can classify a system and describe it with the five components. **Next:** [[
 
 **Level:** Beginner. **Covers:** discrete and continuous systems, five other ways to classify a system, the five components, the four-system table, and the attribute/state and activity/event differences.
 
-**Where it sits:** lesson 03 of 38, in part 1 (systems and models).
+**Where it sits:** lesson 03 of 49, in part 1 (systems and models).
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section B.
 

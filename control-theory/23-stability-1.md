@@ -189,7 +189,7 @@ You can build a Routh array and count the right-half-plane roots from its first 
 - Previous: [[control-theory/22-time-response-4|22 — Time Response 4: Reading a Step Test]] — the responses whose settling this lesson tests for.
 
 - [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]]: the ultimate gain in Ziegler–Nichols.
-- [[control-theory/98-lyapunov-stability-1|98 — Lyapunov Stability 1: What Stable Means]]: what stability means for nonlinear systems.
+- [[control-theory/99-lyapunov-stability-1|99 — Lyapunov Stability 1: What Stable Means]]: what stability means for nonlinear systems.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -197,7 +197,7 @@ You can build a Routh array and count the right-half-plane roots from its first 
 
 **Level:** Intermediate. **Covers:** What makes a loop stable, and counting unstable poles with the Routh array without solving for them.
 
-**Where it sits:** lesson 23 of 119, part 1 of 3 on stability.
+**Where it sits:** lesson 23 of 121, part 1 of 3 on stability.
 
 **Source:** `[reference]`, assembled from standard control texts. The numbers are checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-16-` images from `scripts/diagrams/control_wave30.py`, which asserts every first column, gain range and oscillation frequency before drawing.

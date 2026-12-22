@@ -15,7 +15,7 @@ kind: guide
 
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
-1. **[[english-writing/21-sounds-of-english|Sounds of English: vowels, consonants, phonetics and phonology]]**
+1. **[[english-writing/22-sounds-of-english|Sounds of English: vowels, consonants, phonetics and phonology]]**
 2. **[[english-writing/02-parts-of-speech|Word classes]]**
    - [[english-writing/02-parts-of-speech#What parts of speech are|What parts of speech are]]
    - [[english-writing/02-parts-of-speech#Where we stopped|Where we stopped]]
@@ -27,7 +27,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[english-writing/02-parts-of-speech#Step 1: label two sentences|Step 1: label two sentences]]
    - [[english-writing/02-parts-of-speech#Step 2: find every verb in your piece|Step 2: find every verb in your piece]]
    - [[english-writing/02-parts-of-speech#Your writing so far|Your writing so far]]
-3. **[[english-writing/22-word-formation|Word formation]]**
+3. **[[english-writing/23-word-formation|Word formation]]**
 4. **[[english-writing/03-the-sentence|The sentence and its types]]**
    - [[english-writing/03-the-sentence#What a sentence is|What a sentence is]]
    - [[english-writing/03-the-sentence#Where we stopped|Where we stopped]]
@@ -61,7 +61,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[english-writing/04-concord-1#Step 1: practise|Step 1: practise]]
    - [[english-writing/04-concord-1#Step 2: check every verb in your piece|Step 2: check every verb in your piece]]
    - [[english-writing/04-concord-1#Your writing so far|Your writing so far]]
-7. **[[english-writing/23-modality|Modality]]**
+7. **[[english-writing/24-modality|Modality]]**
 8. **[[english-writing/16-reading-for-meaning|Reading and comprehension skills]]**
    - [[english-writing/16-reading-for-meaning#What reading for meaning is|What reading for meaning is]]
    - [[english-writing/16-reading-for-meaning#Where we stopped|Where we stopped]]
@@ -77,14 +77,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[english-writing/16-reading-for-meaning#Your writing so far|Your writing so far]]
 9. **[[engineers-in-society/06-logic-and-arguments|Logical and critical thinking: syllogisms, inductive and deductive argument]]**
 10. **[[engineers-in-society/11-ethics-copyright-and-infringement|Ethics, copyright and infringement]]**
-11. **[[english-writing/25-pre-writing|Pre-writing: brainstorming and outlining]]**
-   - [[english-writing/25-pre-writing#What the writing process is|What the writing process is]]
-   - [[english-writing/25-pre-writing#Planning: three questions first|Planning: three questions first]]
-   - [[english-writing/25-pre-writing#Brainstorming|Brainstorming]]
-   - [[english-writing/25-pre-writing#Outlining|Outlining]]
-   - [[english-writing/25-pre-writing#Worked example: a memo on lab safety|Worked example: a memo on lab safety]]
-   - [[english-writing/25-pre-writing#Revising, editing and proofreading|Revising, editing and proofreading]]
-   - [[english-writing/25-pre-writing#Your turn: plan an email|Your turn: plan an email]]
+11. **[[english-writing/26-pre-writing|Pre-writing: brainstorming and outlining]]**
+   - [[english-writing/26-pre-writing#What the writing process is|What the writing process is]]
+   - [[english-writing/26-pre-writing#Planning: three questions first|Planning: three questions first]]
+   - [[english-writing/26-pre-writing#Brainstorming|Brainstorming]]
+   - [[english-writing/26-pre-writing#Outlining|Outlining]]
+   - [[english-writing/26-pre-writing#Worked example: a memo on lab safety|Worked example: a memo on lab safety]]
+   - [[english-writing/26-pre-writing#Revising, editing and proofreading|Revising, editing and proofreading]]
+   - [[english-writing/26-pre-writing#Your turn: plan an email|Your turn: plan an email]]
 12. **[[english-writing/14-paragraphs|Paragraphing]]**
    - [[english-writing/14-paragraphs#What a paragraph is|What a paragraph is]]
    - [[english-writing/14-paragraphs#Where we stopped|Where we stopped]]
@@ -170,17 +170,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/36-technical-communication#Writing clearly|Writing clearly]]
    - [[engineering-design-and-prototyping/36-technical-communication#Figures and tables|Figures and tables]]
    - [[engineering-design-and-prototyping/36-technical-communication#Presentations and design reviews|Presentations and design reviews]]
-19. **[[english-writing/26-essays-and-note-making|Essays and note-making]]**
-20. **[[english-writing/30-ict-in-language-learning|ICT in modern language learning]]**
-21. **[[english-writing/29-public-speaking|The art of public speaking]]**
-   - [[english-writing/29-public-speaking#What public speaking is|What public speaking is]]
-   - [[english-writing/29-public-speaking#Prepare for the audience|Prepare for the audience]]
-   - [[english-writing/29-public-speaking#Structure|Structure]]
-   - [[english-writing/29-public-speaking#Slides and visual aids|Slides and visual aids]]
-   - [[english-writing/29-public-speaking#Delivery and non-verbal communication|Delivery and non-verbal communication]]
-   - [[english-writing/29-public-speaking#Handling questions|Handling questions]]
-   - [[english-writing/29-public-speaking#Worked example: ideas for a manager (2021/22)|Worked example: ideas for a manager (2021/22)]]
-   - [[english-writing/29-public-speaking#Your turn: a slide headline|Your turn: a slide headline]]
+19. **[[english-writing/27-essays-and-note-making|Essays and note-making]]**
+20. **[[english-writing/32-ict-in-language-learning|ICT in modern language learning]]**
+21. **[[english-writing/30-public-speaking|The art of public speaking]]**
+   - [[english-writing/30-public-speaking#What public speaking is|What public speaking is]]
+   - [[english-writing/30-public-speaking#Prepare for the audience|Prepare for the audience]]
+   - [[english-writing/30-public-speaking#Structure|Structure]]
+   - [[english-writing/30-public-speaking#Slides and visual aids|Slides and visual aids]]
+   - [[english-writing/30-public-speaking#Delivery and non-verbal communication|Delivery and non-verbal communication]]
+   - [[english-writing/30-public-speaking#Handling questions|Handling questions]]
+   - [[english-writing/30-public-speaking#Worked example: ideas for a manager (2021/22)|Worked example: ideas for a manager (2021/22)]]
+   - [[english-writing/30-public-speaking#Your turn: a slide headline|Your turn: a slide headline]]
 
 ## About this page
 

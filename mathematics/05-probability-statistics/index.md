@@ -14,27 +14,35 @@ Strictly sequential. Inference needs distributions, which need probability, whic
 
 1. [[01-descriptive-statistics/01-descriptive-statistics|01 — Descriptive Statistics]] — mean, median, mode, grouped data, and **Anscombe's quartet**: four datasets agreeing on every statistic and looking nothing alike
 2. [[02-dispersion-and-cumulative-frequency/01-dispersion|02 — Dispersion and Cumulative Frequency]] — range, IQR, variance, ogives, outliers, and **why the variance formula divides by $n-1$**, demonstrated rather than asserted
-   - By hand (GEG 413): [[02-dispersion-and-cumulative-frequency/01a-frequency-tables-by-hand|Frequency Tables by Hand]] — grouped data, interpolated median and quartiles, skewness and kurtosis
-3. [[03-probability/01-probability|03 — Probability]] — **[Beginner → Intermediate]** — sample spaces, the rules, conditional probability, Bayes, and why a **99%-accurate test is wrong 91% of the time it fires**
-   - By hand (GEG 413): [[03-probability/01a-probability-by-hand|Probability by Hand]] — counting, events as subsets, Bayes, switching networks
-4. [[04-random-variables-and-distributions/01-distributions|04 — Random Variables and Distributions]] — expectation, variance, and the five distributions worth knowing, each tied to the mechanism that produces it
-   - By hand (GEG 413): [[04-random-variables-and-distributions/01a-random-variables-by-hand|Random Variables by Hand]] (pdf, cdf, moments, percentiles), [[04-random-variables-and-distributions/01b-moment-generating-functions|Moment-Generating Functions]], [[04-random-variables-and-distributions/01c-discrete-distributions-by-hand|Discrete Distributions by Hand]], [[04-random-variables-and-distributions/01d-continuous-distributions-by-hand|Continuous Distributions by Hand]]
-   - [[04-random-variables-and-distributions/01e-chebyshevs-inequality|Chebyshev's Inequality]] — how much probability lies near the mean, for any distribution (SSG 411)
-5. [[04-random-variables-and-distributions/02-the-multinomial-distribution|05 — The Multinomial Distribution]] — counts across more than two outcomes
-6. [[04-random-variables-and-distributions/03-the-gamma-distribution|06 — The Gamma Distribution]] — waiting times for several events, and the gamma function
-7. [[04-random-variables-and-distributions/04-covariance-and-correlation|07 — Covariance and Correlation]] — joint, marginal and conditional distributions, and how two random variables move together
-   - [[04-random-variables-and-distributions/04a-functions-of-random-variables|Functions of Random Variables]] — the cdf method, Jacobians, products and polar coordinates
-8. [[04-random-variables-and-distributions/05-the-theory-of-errors|08 — The Theory of Errors]] — coming soon — random and systematic errors in measurement, the normal law of errors, and how errors combine
-9. [[05-inference-and-estimation/01-inference|09 — Inference and Estimation]] — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
-   - By hand (GEG 413): [[05-inference-and-estimation/01a-sampling-distributions-by-hand|Sampling Distributions by Hand]] (CLT, chi-square, t, F), [[05-inference-and-estimation/01b-estimation-mle-and-bayes|Estimation: Maximum Likelihood and Bayes]], [[05-inference-and-estimation/01c-hypothesis-tests-and-decisions|Hypothesis Tests and Decisions]]
-10. [[05-inference-and-estimation/02-regression-analysis|10 — Regression Analysis]] — fitting a line by least squares and testing it
-11. [[05-inference-and-estimation/03-analysis-of-variance|11 — Analysis of Variance]] — testing whether several group means differ, with the F-test (ANOVA)
-12. [[06-stochastic-processes/01-markov-chains|12 — Stochastic Processes]] — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
-   - By hand (SSG 411): [[06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process|Stochastic Processes and the Bernoulli Process]], [[06-stochastic-processes/01b-markov-chains-n-step-by-hand|Markov Chains: n-Step Probabilities by Hand]], [[06-stochastic-processes/01c-steady-state-and-regular-chains|The Steady State and Regular Chains]], [[06-stochastic-processes/01d-absorbing-chains|Absorbing Markov Chains]]
-13. [[06-stochastic-processes/02-continuous-time-stochastic-processes|13 — Continuous-Time Stochastic Processes]] — the Poisson process: counts in intervals, exponential gaps, gamma waiting times and Poisson moments
-   - [[06-stochastic-processes/02a-memoryless-superposition-and-thinning|Memoryless Times, Superposition and Thinning]] — splitting and merging streams, racing clocks, and the ferry waiting-time problem
-14. [[06-stochastic-processes/03-renewal-processes|14 — Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
-15. [[06-stochastic-processes/04-replacement-models|15 — Replacement Models]] — coming soon — when to replace equipment that wears out or fails
+3. [[02-dispersion-and-cumulative-frequency/02-frequency-tables-by-hand|03 — Frequency Tables by Hand]] — grouped data, interpolated median and quartiles, skewness and kurtosis
+4. [[03-probability/01-probability|04 — Probability]] — **[Beginner → Intermediate]** — sample spaces, the rules, conditional probability, Bayes, and why a **99%-accurate test is wrong 91% of the time it fires**
+5. [[03-probability/02-probability-by-hand|05 — Probability by Hand]] — counting, events as subsets, Bayes, switching networks
+6. [[04-random-variables-and-distributions/01-distributions|06 — Random Variables and Distributions]] — expectation, variance, and the five distributions worth knowing, each tied to the mechanism that produces it
+7. [[04-random-variables-and-distributions/02-random-variables-by-hand|07 — Random Variables by Hand]] — pdf, cdf, moments and percentiles worked on paper
+8. [[04-random-variables-and-distributions/03-moment-generating-functions|08 — Moment-Generating Functions]] — one function whose derivatives give every moment
+9. [[04-random-variables-and-distributions/04-discrete-distributions-by-hand|09 — Discrete Distributions by Hand]] — Bernoulli, binomial, geometric and Poisson counts
+10. [[04-random-variables-and-distributions/05-continuous-distributions-by-hand|10 — Continuous Distributions by Hand]] — uniform, exponential and normal measurements, and combining components
+11. [[04-random-variables-and-distributions/06-chebyshevs-inequality|11 — Chebyshev's Inequality]] — how much probability lies near the mean, for any distribution
+12. [[04-random-variables-and-distributions/07-the-multinomial-distribution|12 — The Multinomial Distribution]] — counts across more than two outcomes
+13. [[04-random-variables-and-distributions/08-the-gamma-distribution|13 — The Gamma Distribution]] — waiting times for several events, and the gamma function
+14. [[04-random-variables-and-distributions/09-covariance-and-correlation|14 — Covariance and Correlation]] — joint, marginal and conditional distributions, and how two random variables move together
+15. [[04-random-variables-and-distributions/10-functions-of-random-variables|15 — Functions of Random Variables]] — the cdf method, Jacobians, products and polar coordinates
+16. [[04-random-variables-and-distributions/11-the-theory-of-errors|16 — The Theory of Errors]] — coming soon — random and systematic errors in measurement, the normal law of errors, and how errors combine
+17. [[05-inference-and-estimation/01-inference|17 — Inference and Estimation]] — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
+18. [[05-inference-and-estimation/02-sampling-distributions-by-hand|18 — Sampling Distributions by Hand]] — the CLT, chi-square, t and F worked with numbers
+19. [[05-inference-and-estimation/03-estimation-mle-and-bayes|19 — Estimation: Maximum Likelihood and Bayes]] — two ways of turning a sample into a guess at a parameter
+20. [[05-inference-and-estimation/04-hypothesis-tests-and-decisions|20 — Hypothesis Tests and Decisions]] — acceptance and rejection regions, and weighing the two kinds of error
+21. [[05-inference-and-estimation/05-regression-analysis|21 — Regression Analysis]] — fitting a line by least squares and testing it
+22. [[05-inference-and-estimation/06-analysis-of-variance|22 — Analysis of Variance]] — testing whether several group means differ, with the F-test (ANOVA)
+23. [[06-stochastic-processes/01-markov-chains|23 — Stochastic Processes]] — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
+24. [[06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|24 — Stochastic Processes and the Bernoulli Process]] — families of random variables over time, and the simplest one
+25. [[06-stochastic-processes/03-markov-chains-n-step-by-hand|25 — Markov Chains: n-Step Probabilities by Hand]] — where a chain is after n steps, worked with matrices
+26. [[06-stochastic-processes/04-steady-state-and-regular-chains|26 — The Steady State and Regular Chains]] — the distribution one more step leaves unchanged
+27. [[06-stochastic-processes/05-absorbing-chains|27 — Absorbing Markov Chains]] — states a chain can enter but never leave, and how long it takes to get there
+28. [[06-stochastic-processes/06-continuous-time-stochastic-processes|28 — Continuous-Time Stochastic Processes]] — the Poisson process: counts in intervals, exponential gaps, gamma waiting times and Poisson moments
+29. [[06-stochastic-processes/07-memoryless-superposition-and-thinning|29 — Memoryless Times, Superposition and Thinning]] — splitting and merging streams, racing clocks, and the ferry waiting-time problem
+30. [[06-stochastic-processes/08-renewal-processes|30 — Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
+31. [[06-stochastic-processes/09-replacement-models|31 — Replacement Models]] — coming soon — when to replace equipment that wears out or fails
 
 **Practice:** [[geg-413-question-bank|GEG 413 question bank]] — four past papers with worked answers, each linked to its lesson.
 **Practice:** [[06-stochastic-processes/ssg-411-question-bank|SSG 411 question bank]] — four past papers on Markov chains and the Poisson process, with worked answers, each linked to its lesson.
@@ -79,5 +87,5 @@ Strictly sequential. Inference needs distributions, which need probability, whic
 
 - [[mathematics/index|mathematics/]] — the parent course and the full topic map
 - [[02-discrete-math/06-combinatorics-and-counting|Combinatorics]] — the counting probability is built on
-- [[04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors|Eigenvalues]] — the steady state of lesson 6, algebraically
+- [[04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors|Eigenvalues]] — the steady state of a Markov chain, algebraically
 - [[machine-learning/index|machine-learning/]] — where distributions, inference and the CLT are used daily

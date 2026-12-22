@@ -195,6 +195,6 @@ You can list the seven phases of the total life cycle, explain the sustainable m
 
 **Level:** Beginner. **Covers:** the seven phases of the total life cycle, the sustainable material life cycle and its limits, and material selection, material conservation, durability and recycling.
 
-**Where it sits:** lesson 18 of 36, in part 5 (what makes a design good).
+**Where it sits:** lesson 18 of 42, in part 5 (what makes a design good).
 
 **Source:** the author's own SSG 532 notes (lecture 4). The drink can walk-through and the plain meanings of the six material properties were added.

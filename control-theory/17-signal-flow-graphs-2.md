@@ -193,7 +193,7 @@ Lesson 16 listed every path and loop of a graph, but gave no number for the syst
 
 **Level:** Intermediate. **Covers:** Mason's formula: the determinant, the cofactors, and the transfer function in one step from a signal flow graph.
 
-**Where it sits:** lesson 17 of 119, part 2 of 3 on signal flow graphs.
+**Where it sits:** lesson 17 of 121, part 2 of 3 on signal flow graphs.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 4 (section 5, examples 3 to 8). Both examples are checked numerically against a direct solution in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-13-` images from `scripts/diagrams/control_wave30.py`, which asserts every $\Delta$, cofactor and $T$ before drawing.

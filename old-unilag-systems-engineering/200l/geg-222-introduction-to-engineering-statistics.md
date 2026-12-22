@@ -56,13 +56,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - Taught together with Discrete and continuous distributions above: the same parts
 13. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Expectation and other moments]]**
    - Taught together with The expectation of a sum above: the same parts
-14. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and correlation]]**
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#What a joint distribution is|What a joint distribution is]]
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 1: sum and difference of two dice|Worked examples]] (3)
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Covariance and correlation|Covariance and correlation]]
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 4: red die and total|Worked examples]] (2)
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Your turn: the half-normal|Your turn: the half-normal]]
-15. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/05-the-theory-of-errors|The theory of errors]]**
+14. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation|Covariance and correlation]]**
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation#What a joint distribution is|What a joint distribution is]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation#Worked example 1: sum and difference of two dice|Worked examples]] (3)
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation#Covariance and correlation|Covariance and correlation]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation#Worked example 4: red die and total|Worked examples]] (2)
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation#Your turn: the half-normal|Your turn: the half-normal]]
+15. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors|The theory of errors]]**
 16. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|The De Moivre–Laplace limit theorem]]**
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#What inference is|What inference is]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#1. Why this exists|1. Why this exists]]
@@ -73,14 +73,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#Worked example — runnable|Worked example — runnable]]
 17. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Estimating variance and correlation]]**
    - Taught together with The De Moivre–Laplace limit theorem: [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|read the same lesson]]
-18. **[[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis|Linear regression]]**
-   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#What least squares does|What least squares does]]
-   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 1: fitting the line|Worked example 1: fitting the line]]
-   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#The error measures|The error measures]]
-   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 2: how good is the fit?|Worked example 2: how good is the fit?]]
-   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Testing the slope|Testing the slope]]
-   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 3: is the slope real?|Worked example 3: is the slope real?]]
-   - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Your turn: a small fit|Your turn: a small fit]]
+18. **[[mathematics/05-probability-statistics/05-inference-and-estimation/05-regression-analysis|Linear regression]]**
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/05-regression-analysis#What least squares does|What least squares does]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/05-regression-analysis#Worked example 1: fitting the line|Worked example 1: fitting the line]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/05-regression-analysis#The error measures|The error measures]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/05-regression-analysis#Worked example 2: how good is the fit?|Worked example 2: how good is the fit?]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/05-regression-analysis#Testing the slope|Testing the slope]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/05-regression-analysis#Worked example 3: is the slope real?|Worked example 3: is the slope real?]]
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/05-regression-analysis#Your turn: a small fit|Your turn: a small fit]]
 19. **[[languages/12-r/01-installing-and-setting-up-r|Lab: introduction to R]]**
    - [[languages/12-r/01-installing-and-setting-up-r#What R is|What R is]]
    - [[languages/12-r/01-installing-and-setting-up-r#Where we stopped|Where we stopped]]
@@ -139,10 +139,10 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/12-r/06-modelling-real-data#Step 5: reading a fitted line out loud|Step 5: reading a fitted line out loud]]
    - [[languages/12-r/06-modelling-real-data#Worked example 1: five points by hand, the whole method|Worked examples]] (5)
    - [[languages/12-r/06-modelling-real-data#The R in this lesson|The R in this lesson]]
-24. **[[systems-simulation/21-generating-random-variates|Lab: generic methods for sampling from univariate distributions]]**
-   - [[systems-simulation/21-generating-random-variates#What a random variate is|What a random variate is]]
-   - [[systems-simulation/21-generating-random-variates#The inverse-transform idea|The inverse-transform idea]]
-   - [[systems-simulation/21-generating-random-variates#Worked example 1: an exponential gap from R = 0.6|Worked examples]] (4)
+24. **[[systems-simulation/23-generating-random-variates|Lab: generic methods for sampling from univariate distributions]]**
+   - [[systems-simulation/23-generating-random-variates#What a random variate is|What a random variate is]]
+   - [[systems-simulation/23-generating-random-variates#The inverse-transform idea|The inverse-transform idea]]
+   - [[systems-simulation/23-generating-random-variates#Worked example 1: an exponential gap from R = 0.6|Worked examples]] (4)
 
 ## About this page
 

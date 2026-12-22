@@ -459,7 +459,7 @@ You are done with this lesson when you can:
 
 **Recap for later lookup:** $P(A) = \frac{|A|}{|S|}$ for equally likely outcomes; $P(A') = 1-P(A)$; $P(A\cup B) = P(A)+P(B)-P(A\cap B)$; $P(A\cap B) = P(A)P(B\mid A)$, and $=P(A)P(B)$ only when independent; $P(A\mid B) = \frac{P(B\mid A)P(A)}{P(B)}$; mutually exclusive events with positive probability are never independent; a rare condition makes false positives dominate.
 
-**Next:** [[04-random-variables-and-distributions/01-distributions|Random Variables and Distributions]] — attaching numbers to outcomes, and the handful of distributions that describe most of reality.
+**Next:** [[03-probability/02-probability-by-hand|Probability by Hand]] — counting, events as subsets, Bayes and switching networks, worked on paper.
 
 ## Related
 <!-- bite: 39722ef1-5f88-49fc-9c9b-1cc8365f2cd5 -->
@@ -468,7 +468,7 @@ You are done with this lesson when you can:
 - [[04-sets/01-sets|Sets]] — where inclusion–exclusion comes from
 - [[06-stochastic-processes/01-markov-chains|Stochastic Processes]] — probability that evolves over time
 - [[05-inference-and-estimation/01-inference|Inference]] — using probability to reason back from data
-- [[mathematics/05-probability-statistics/03-probability/01a-probability-by-hand|Probability by Hand]]: counting, conditional probability and Bayes worked by hand (GEG 413)
+- [[mathematics/05-probability-statistics/03-probability/02-probability-by-hand|Probability by Hand]]: counting, conditional probability and Bayes worked by hand (GEG 413)
 
 ## About this lesson
 <!-- bite: 84084c51-876d-49de-a2fc-67902e13a8fb -->

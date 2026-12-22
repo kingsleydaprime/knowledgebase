@@ -199,7 +199,7 @@ You can step velocity and position by hand, explain why the game's jump is a lit
 ## Related
 <!-- bite: 20dc2d46-415f-4335-81a7-8c29eacd6aa2 -->
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/12-ordinary-differential-equations-1|Ordinary differential equations]]: Euler's method and why the order matters.
+- [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Ordinary differential equations]]: Euler's method and why the order matters.
 - [[game-development/25-game-physics|Game Physics]]: integration in more depth.
 
 ## About this lesson

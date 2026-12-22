@@ -93,7 +93,7 @@ Take the bank manager's question, "will a third teller cut the queue?", and walk
 The mathematical model then has two ways forward.
 
 4. **Mathematical model:** customers arrive at some rate, each teller serves at some rate.
-5. **Analytical solution:** if arrivals and service follow neat patterns, a queueing formula (lesson 14) gives the average wait directly.
+5. **Analytical solution:** if arrivals and service follow neat patterns, a queueing formula (lesson 16) gives the average wait directly.
 
 ## Worked example 1 continued: the messy bank goes to simulation
 <!-- bite: 89f0b96e-adf2-40a6-9a4e-80613f8511d1 -->
@@ -294,7 +294,7 @@ You can say what a system, a model and a simulation are, and walk a problem down
 
 **Level:** Beginner. **Covers:** what a system is, the tree of ways to study a system, and the definitions of model and simulation.
 
-**Where it sits:** lesson 01 of 38, the start of part 1 (systems and models).
+**Where it sits:** lesson 01 of 49, the start of part 1 (systems and models).
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section A. The diagram comes from `scripts/diagrams/systems_simulation.py`.
 

@@ -91,7 +91,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   </details>
 
-- **(c)** Evaluate $\oint_{|z| = 5}\dfrac{\sin z}{z^2 - 4}\,dz$. → [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|Cauchy's Integral Formula]]
+- **(c)** Evaluate $\oint_{|z| = 5}\dfrac{\sin z}{z^2 - 4}\,dz$. → [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula|Cauchy's Integral Formula]]
 
   <details><summary>Check</summary>
 
@@ -99,7 +99,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   </details>
 
-- **(d)** Evaluate $\oint_{|z| = 1}\dfrac{dz}{z^2\sin z}$. → [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus|Residue Calculus]]
+- **(d)** Evaluate $\oint_{|z| = 1}\dfrac{dz}{z^2\sin z}$. → [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus|Residue Calculus]]
 
   <details><summary>Check</summary>
 
@@ -109,7 +109,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
 ### Question 4: Cauchy's theorems
 
-- **(a)** State the Cauchy–Goursat theorem and Cauchy's integral formula. → [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem]] and [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|Cauchy's Integral Formula]]
+- **(a)** State the Cauchy–Goursat theorem and Cauchy's integral formula. → [[mathematics/06-calculus/09-complex-analysis/07-cauchys-theorem-and-integral-formula|Cauchy's Theorem]] and [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula|Cauchy's Integral Formula]]
 
   <details><summary>Check</summary>
 
@@ -117,7 +117,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   </details>
 
-- **(b)** Evaluate $\oint_{|z - \pi/2| = 1}\dfrac{\cos z}{(z - \pi/4)^3}\,dz$. → [[mathematics/06-calculus/09-complex-analysis/07a-cauchys-integral-formula|Cauchy's Integral Formula]]
+- **(b)** Evaluate $\oint_{|z - \pi/2| = 1}\dfrac{\cos z}{(z - \pi/4)^3}\,dz$. → [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula|Cauchy's Integral Formula]]
 
   <details><summary>Check</summary>
 
@@ -133,7 +133,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   </details>
 
-- **(d)** Show that $\int_0^{2\pi}\dfrac{d\theta}{2 + \sin\theta} = \dfrac{2\pi}{\sqrt3}$. → [[mathematics/06-calculus/09-complex-analysis/09-residue-calculus|Residue Calculus]]
+- **(d)** Show that $\int_0^{2\pi}\dfrac{d\theta}{2 + \sin\theta} = \dfrac{2\pi}{\sqrt3}$. → [[mathematics/06-calculus/09-complex-analysis/10-residue-calculus|Residue Calculus]]
 
   <details><summary>Check</summary>
 
@@ -151,7 +151,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   </details>
 
-- **(b)** Find the Maclaurin series of $\dfrac{z}{(1 - 3z)^2}$ and its radius of convergence. → [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Taylor and Laurent Series]]
+- **(b)** Find the Maclaurin series of $\dfrac{z}{(1 - 3z)^2}$ and its radius of convergence. → [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series|Taylor and Laurent Series]]
 
   <details><summary>Check</summary>
 
@@ -159,7 +159,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   </details>
 
-- **(c)** Find the Taylor series of $\dfrac{z^2 + z}{(1 - z)^2}$ about $z = -1$ and its radius of convergence. → [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Taylor and Laurent Series]]
+- **(c)** Find the Taylor series of $\dfrac{z^2 + z}{(1 - z)^2}$ about $z = -1$ and its radius of convergence. → [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series|Taylor and Laurent Series]]
 
   <details><summary>Check</summary>
 
@@ -167,7 +167,7 @@ SSG 433, first semester 2025/26 (answer any four).
 
   </details>
 
-- **(d)** Test $\sum\left(\dfrac{\alpha n}{\alpha n + 1}\right)^{n^2}i^n$ for absolute convergence. → [[mathematics/06-calculus/09-complex-analysis/08-taylor-and-laurent-series|Taylor and Laurent Series]]
+- **(d)** Test $\sum\left(\dfrac{\alpha n}{\alpha n + 1}\right)^{n^2}i^n$ for absolute convergence. → [[mathematics/06-calculus/09-complex-analysis/09-taylor-and-laurent-series|Taylor and Laurent Series]]
 
   <details><summary>Check</summary>
 

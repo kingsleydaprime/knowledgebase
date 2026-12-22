@@ -191,6 +191,6 @@ You can explain tooling cost and cost per part, describe five manufacturing proc
 
 **Level:** Intermediate. **Covers:** tooling cost and cost per part, injection moulding, casting, forging, extrusion, sheet metal forming, a comparison table, and the break-even quantity.
 
-**Where it sits:** lesson 34 of 36, in part 9 (making it and working as a professional).
+**Where it sits:** lesson 34 of 42, in part 9 (making it and working as a professional).
 
 **Source:** written from general engineering knowledge; it is not in the SSG 532 lecture notes. The volumes in the table are rough guides. The break-even numbers are checked by `scripts/diagrams/engineering_design.py`.

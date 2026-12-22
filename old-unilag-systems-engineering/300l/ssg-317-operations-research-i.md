@@ -82,14 +82,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/13-heuristics-and-metaheuristics#5. Metaheuristics: escaping local optima|5. Metaheuristics: escaping local optima]]
    - [[operations-research/13-heuristics-and-metaheuristics#6. Measuring a heuristic honestly|6. Measuring a heuristic honestly]]
    - [[operations-research/13-heuristics-and-metaheuristics#Worked example — nearest neighbour, 2-opt and brute force|Worked example — nearest neighbour, 2-opt and brute force]]
-14. **[[operations-research/18-inventory-models|Inventory problems]]**
-   - [[operations-research/18-inventory-models#What an inventory model is|What an inventory model is]]
-   - [[operations-research/18-inventory-models#1. Why this exists|1. Why this exists]]
-   - [[operations-research/18-inventory-models#2. The economic order quantity|2. The economic order quantity]]
-   - [[operations-research/18-inventory-models#3. Why EOQ is so forgiving|3. Why EOQ is so forgiving]]
-   - [[operations-research/18-inventory-models#4. Random demand: reorder points and safety stock|4. Random demand: reorder points and safety stock]]
-   - [[operations-research/18-inventory-models#5. The newsvendor: one chance to order|5. The newsvendor: one chance to order]]
-   - [[operations-research/18-inventory-models#Worked example — EOQ and the newsvendor in Python|Worked example — EOQ and the newsvendor in Python]]
+14. **[[operations-research/20-inventory-models|Inventory problems]]**
+   - [[operations-research/20-inventory-models#What an inventory model is|What an inventory model is]]
+   - [[operations-research/20-inventory-models#1. Why this exists|1. Why this exists]]
+   - [[operations-research/20-inventory-models#2. The economic order quantity|2. The economic order quantity]]
+   - [[operations-research/20-inventory-models#3. Why EOQ is so forgiving|3. Why EOQ is so forgiving]]
+   - [[operations-research/20-inventory-models#4. Random demand: reorder points and safety stock|4. Random demand: reorder points and safety stock]]
+   - [[operations-research/20-inventory-models#5. The newsvendor: one chance to order|5. The newsvendor: one chance to order]]
+   - [[operations-research/20-inventory-models#Worked example — EOQ and the newsvendor in Python|Worked example — EOQ and the newsvendor in Python]]
 
 ## About this page
 

@@ -1,4 +1,4 @@
-"""Draw the pictures for control-theory lessons 25a (robust design with the root locus) and 65a
+"""Draw the pictures for control-theory lessons 42 (robust design with the root locus) and 114
 (adaptive control: MRAC and self-tuning regulators), asserting every number the lessons print first.
 
     python3 scripts/diagrams/control_robust.py      # run from the vault root
@@ -259,7 +259,7 @@ def fig_we5():
     pl.save('ct-25a-we5-range.svg')
 
 
-# ================= lesson 65a: adaptive control =================
+# ================= lesson 114: adaptive control =================
 
 def fig65_mrac():
     b = Blocks(760, 330, 'MRAC: the reference model and the plant get the same command; the error e = y - ym '

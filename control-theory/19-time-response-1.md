@@ -178,7 +178,7 @@ You can sketch a first-order step response, split it into forced and natural par
 
 **Level:** Intermediate. **Covers:** How a first-order system responds to a step, the time constant, and reading a model off a plot.
 
-**Where it sits:** lesson 19 of 119, part 1 of 4 on time response.
+**Where it sits:** lesson 19 of 121, part 1 of 4 on time response.
 
 **Source:** `[reference]` and the author's course notes (A. M. Hussein, *Control Engineering*, Benha University, chapter 7). Diagrams and numbers from `scripts/diagrams/control_theory.py`.
 

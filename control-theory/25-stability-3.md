@@ -314,7 +314,7 @@ You can handle both special cases and design a parameter for stability. **Next:*
 
 **Level:** Intermediate. **Covers:** the epsilon method, the auxiliary polynomial, imaginary-axis poles, and stability design with a gain or parameter.
 
-**Where it sits:** lesson 25 of 119, part 3 of 3 on stability, before the root locus.
+**Where it sits:** lesson 25 of 121, part 3 of 3 on stability, before the root locus.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 9 (sections 3 to 6); special-case polynomials after N. S. Nise. Roots checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-17-` images from `scripts/diagrams/control_wave30.py`, which asserts every epsilon sign pattern, auxiliary root and parameter range before drawing.

@@ -2,8 +2,8 @@
 
     python3 scripts/diagrams/numerical_geg412.py      # run from the vault root
 
-The lessons are the letter-suffixed parts of mathematics/07-applied-and-computational/01-numerical-methods
-(03a, 03b, 04a, 08a, 11a, 12a) and the two lessons that were stubs (06, 09), plus the GEG 412 question
+The lessons are the by-hand lessons of mathematics/07-applied-and-computational/01-numerical-methods
+(05, 06, 08, 13, 17, 19) and the two lessons that were stubs (10, 14), plus the GEG 412 question
 bank. Each worked example is computed once here, the figures the lessons print are asserted, and the
 pictures are drawn from the same numbers. No libraries needed. Output: mathematics/images/geg412-*.svg.
 """
@@ -266,7 +266,7 @@ def crank_nicolson(u, r, n):
 
 # ================================================================ data shared by the checks and pictures
 
-F3 = lambda x: x ** 3 + x - 3          # noqa: E731   lesson 03a and 03b
+F3 = lambda x: x ** 3 + x - 3          # noqa: E731   lesson 05 and 06
 DF3 = lambda x: 3 * x * x + 1          # noqa: E731
 ROOT3 = newton(F3, DF3, 1.2, 40)[-1]
 FL = lambda x: x * math.log(x) - 1     # noqa: E731   the relay
@@ -280,7 +280,7 @@ GE_SYSTEM = [[1, 2, -1, 2], [3, -1, 2, 7], [2, 3, 1, 11]]
 JA, JB = [[10, -1, 2], [-1, 11, -1], [2, -1, 10]], [6, 22, -10]
 RA, RB = [[7, -1, 2], [1, 6, -2], [1, -2, 5]], [19, 2, 15]     # after reordering
 
-CUBIC = lambda x: x ** 3 - 2 * x + 1    # noqa: E731   lesson 06 table
+CUBIC = lambda x: x ** 3 - 2 * x + 1    # noqa: E731   lesson 10 table
 SQUARES_BAD = [0, 1, 4, 9, 17, 25, 36, 49]
 
 LN4 = {x: rd(math.log(x), 4) for x in (2, 3, 4, 5)}
@@ -376,7 +376,7 @@ def check_03a():
     gd = lambda x: math.cos(x) + math.exp(-x)  # noqa: E731
     close(newton(g, gd, 0.6, 40)[-1], 0.588533, 1e-6)
     close(newton(g, gd, 3.1, 40)[-1], 3.096364, 1e-6)
-    print('03a ok')
+    print('05 ok')
 
 
 def check_bank():
@@ -495,7 +495,7 @@ def check_03b():
         X, Y = X + dx, Y + dy
     close(X, 0.826579, 1e-6)
     close(Y, 0.563322, 1e-6)
-    print('03b ok')
+    print('06 ok')
     return xs, ys, steps
 
 
@@ -551,7 +551,7 @@ def check_04a():
                              (0.190901, 0.333481, -0.421668)]):
         for a, b in zip(got, want):
             close(a, b, 1e-6)
-    print('04a ok')
+    print('08 ok')
     return stages, J, G, R
 
 
@@ -593,7 +593,7 @@ def check_06():
     assert differences(half)[3] == [0.75, 0.75]
     # central first-derivative error h^2 f'''/6 = 1 for the cubic with h = 1
     assert (ys[3] - ys[1]) / 2 - 10 == 1 * 6 / 6
-    print('06 ok')
+    print('10 ok')
     return t, tb
 
 
@@ -626,7 +626,7 @@ def check_08a():
     # bank checks
     close(lagrange([1, 3, 5], [2.7182, 2.4979, 2.0674], 3.4), 2.428616, 1e-6)
     close(lagrange([2, 2.5, 3], [0.69315, 0.91629, 1.09861], 2.75), 1.012553, 1e-6)
-    print('08a ok')
+    print('13 ok')
     return res
 
 
@@ -699,7 +699,7 @@ def check_09():
     dd = differences([1.7918, 1.8718, 1.9218, 1.9718], 4)
     s = 1.6
     close(1.7918 + s * dd[1][0] + s * (s - 1) / 2 * dd[2][0] + s * (s - 1) * (s - 2) / 6 * dd[3][0], 1.903480, 1e-6)
-    print('09 ok')
+    print('14 ok')
     return t, d, (P01, P02, P03, P012, P013, P0123), lin, ti
 
 
@@ -775,7 +775,7 @@ def check_11a():
     mo = euler(lambda t, w: (20 - 0.06 * w) / 0.02, 0, 0, 0.4, 2)
     close(mo[1][1], 400)
     close(mo[2][1], 320)
-    print('11a ok')
+    print('17 ok')
     return E, H, R, errs, pies, RCs
 
 
@@ -863,11 +863,11 @@ def check_12a():
     # your turn: largest stable dt for alpha = 1e-4, dx = 0.01
     close(0.5 * 0.01 ** 2 / 1e-4, 0.5, 1e-12)
     close(0.32 * 0 + 0.36 * math.sin(math.pi / 4) + 0.32 * 1, 0.574558, 1e-6)
-    print('12a ok')
+    print('19 ok')
     return rows, stab, nums, cn
 
 
-# ================================================================ pictures: 03a
+# ================================================================ pictures: 05
 
 def pic_03a_bisection():
     s = Svg(720, 336, 'Bisection on x cubed plus x minus 3 from [1, 2]: midpoints 1.5, 1.25, 1.125, 1.1875 close in on the root 1.2134')
@@ -996,7 +996,7 @@ def pic_03a_relay():
     s.save('geg412-03a-relay.svg', OUT)
 
 
-# ================================================================ pictures: 03b
+# ================================================================ pictures: 06
 
 def pic_03b_cobweb(xs):
     s = Svg(720, 342, 'Cobweb pictures. Left: x = cube root of (3 − x) from 1 spirals in to 1.2134 because the slope of g is small. Right: x = 3 − x cubed from 1.2 spirals outward because the slope of g is about 4')
@@ -1096,7 +1096,7 @@ def pic_03b_newton2d(steps):
     s.save('geg412-03b-newton2d.svg', OUT)
 
 
-# ================================================================ pictures: 04a
+# ================================================================ pictures: 08
 
 def frac(v):
     v = Fr(v)
@@ -1237,7 +1237,7 @@ def pic_06_derivatives():
     s.save('geg412-06-derivatives.svg', OUT)
 
 
-# ================================================================ pictures: 08a
+# ================================================================ pictures: 13
 
 def pic_08a_ln(res):
     s = Svg(720, 330, 'Interpolating ln x at 2.4: the linear estimate 0.8553 from 2 and 3, quadratic 0.8694 adding 4, cubic 0.8728 adding 5, against the true 0.8755')
@@ -1415,7 +1415,7 @@ def pic_09_inverse(lin, ti):
     s.save('geg412-09-inverse.svg', OUT)
 
 
-# ================================================================ pictures: 11a
+# ================================================================ pictures: 17
 
 def pic_11a_euler(E):
     s = Svg(720, 320, "Euler's method on y′ = t − y, y(0) = 1, h = 0.1: steps to 0.9, 0.82, 0.758 along the tangent at the start of each step, drifting below the exact curve, which is 0.7816 at t = 0.3")
@@ -1522,7 +1522,7 @@ def pic_11a_orders(errs):
     s.save('geg412-11a-orders.svg', OUT)
 
 
-# ================================================================ pictures: 12a
+# ================================================================ pictures: 19
 
 def pic_12a_classify():
     s = Svg(720, 220, 'Classifying a·u(xx) + b·u(xy) + c·u(yy): b squared − 4ac below zero is elliptic (Laplace, steady state), equal to zero is parabolic (heat, diffusion), above zero is hyperbolic (wave, advection)')

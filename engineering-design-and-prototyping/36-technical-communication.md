@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 A design that nobody understands doesn't get built. Engineers spend a large share of their time explaining: to managers who approve the money, to technicians who make the parts, to users who need instructions, and to examiners who mark the project.
 
-**Technical communication** is presenting technical information so that a specific reader can understand it and act on it. This lesson uses the study desk project (lessons 37 and 38) as the example of something to report.
+**Technical communication** is presenting technical information so that a specific reader can understand it and act on it. This lesson uses the study desk project (lessons 38 and 39) as the example of something to report.
 
 ## Know your audience
 <!-- bite: 7ca8e83a-9d59-4af4-a5f5-c58aba51c380 -->
@@ -175,19 +175,19 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 085f8fa1-c630-4d9b-9258-5cbd465f7b1d -->
 
-You can match a message to its audience, structure a design report, write and illustrate clearly, and give a focused presentation. **Next:** [[engineering-design-and-prototyping/37-study-desk-1|37 — Study Desk 1: Defining the Problem and Choosing a Concept]]: a student study desk stand, from the problem to the chosen idea.
+You can match a message to its audience, structure a design report, write and illustrate clearly, and give a focused presentation. **Next:** [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|37 — Technical Communication and Audience Analysis]]: definitions, characteristics, document types and ethics, with the reader in front of you.
 
 ## Related
 <!-- bite: 5f1f4232-0511-46a1-99f9-ed292c9aac3a -->
 
 - [[engineering-design-and-prototyping/index|Engineering design and prototyping map]]
-- [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]]: definitions, document types and the four audience types (GEG 411)
+- [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]]: definitions, document types and the four audience types (GEG 411)
 
 ## About this lesson
 <!-- bite: d5d8335c-8693-4363-a4da-15d76e9b2357 -->
 
 **Level:** Beginner. **Covers:** audiences, the design report's structure, clear writing, figures and tables, and presentations and design reviews.
 
-**Where it sits:** lesson 36 of 36, in part 9 (making it and working as a professional).
+**Where it sits:** lesson 36 of 42, in part 9 (making it and working as a professional).
 
 **Source:** written from general engineering practice, because the SSG 532 lecture notes don't cover communication; it is on the official course outline.

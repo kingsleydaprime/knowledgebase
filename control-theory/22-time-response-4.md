@@ -192,7 +192,7 @@ You can check the dominant-pole rule, cost a delay and fit a model to a step tes
 <!-- bite: 15ec2b66-1c08-47e8-b5a4-6fdf7d23ce1c -->
 - Previous: [[control-theory/21-time-response-3|21 — Time Response 3: Dominant Poles and Time Delay]] — when a high-order plant acts like a second-order one, and why delay is so harmful.
 
-- [[control-theory/44-frequency-response-3|44 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]]: delay and phase margin.
+- [[control-theory/45-frequency-response-3|45 — Frequency Response 3: Loop Shaping, Bandwidth and Margins]]: delay and phase margin.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
@@ -200,7 +200,7 @@ You can check the dominant-pole rule, cost a delay and fit a model to a step tes
 
 **Level:** Intermediate. **Covers:** Getting a model from a recorded step test: dead time, time constant and gain, and the damping from a trace that rings.
 
-**Where it sits:** lesson 22 of 119, part 4 of 4 on time response.
+**Where it sits:** lesson 22 of 121, part 4 of 4 on time response.
 
 **Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-15-` images from `scripts/diagrams/control_wave30.py`, which asserts every ratio, zero and step-test number before drawing.

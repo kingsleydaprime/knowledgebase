@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img">
-<title>Four schematic animation frames for the bank of lesson 09, labelled schematic traces and not screenshots: at t 0 customer 1 is at the teller, at t 3 customer 2 enters the queue, at t 5 customer 1 leaves and customer 2 is served, and at t 10 customer 2 leaves and customer 3 is served</title>
+<title>Four schematic animation frames for the bank of lesson 11, labelled schematic traces and not screenshots: at t 0 customer 1 is at the teller, at t 3 customer 2 enters the queue, at t 5 customer 1 leaves and customer 2 is served, and at t 10 customer 2 leaves and customer 3 is served</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <rect x="20.0" y="40.0" width="170.0" height="140.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
 <text x="105.0" y="64.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">t = 0</text>

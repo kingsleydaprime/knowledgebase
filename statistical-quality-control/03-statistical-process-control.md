@@ -27,7 +27,7 @@ Lesson 02 split variation into common and special causes. How do you tell, sampl
 2. an **upper control limit (UCL)** and a **lower control limit (LCL)**;
 3. sometimes **warning limits** at two standard deviations.
 
-A point outside the limits, or a non-random pattern inside them (lesson 03a), signals a special cause. The chart is the detector in the **SPC loop**: process → measure the output → plot → signal → find the root cause → correct → check that the fix worked.
+A point outside the limits, or a non-random pattern inside them (lesson 04), signals a special cause. The chart is the detector in the **SPC loop**: process → measure the output → plot → signal → find the root cause → correct → check that the fix worked.
 
 ## Think of it like this
 <!-- bite: 135a1de0-f57a-454d-8841-a96e192e8f15 -->
@@ -48,7 +48,7 @@ If $w$ is the plotted statistic, with in-control mean $\mu_w$ and standard devia
 
 $$\text{UCL} = \mu_w + L\sigma_w, \qquad \text{CL} = \mu_w, \qquad \text{LCL} = \mu_w - L\sigma_w$$
 
-with $L = 3$ in almost all charts. Every chart in lessons 04 and 05 is this model with a particular $w$: for the mean of $n$ parts, $\sigma_w = \sigma/\sqrt{n}$, the **standard error**.
+with $L = 3$ in almost all charts. Every chart in lessons 05 and 06 is this model with a particular $w$: for the mean of $n$ parts, $\sigma_w = \sigma/\sqrt{n}$, the **standard error**.
 
 ## Seeing the Shewhart chart
 <!-- bite: 4a131154-970c-4b63-a8d6-a4679bccad1f -->
@@ -223,7 +223,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: aab3ba7d-019c-4016-9b55-01d417453e8a -->
 
-You can describe a control chart and its model, compute false-alarm rates and run lengths, and explain Phase I and II. **Next:** [[statistical-quality-control/03a-patterns-and-run-tests|03a — Patterns and Run Tests]].
+You can describe a control chart and its model, compute false-alarm rates and run lengths, and explain Phase I and II. **Next:** [[statistical-quality-control/04-patterns-and-run-tests|04 — Patterns and Run Tests]].
 
 ## Related
 <!-- bite: bb759405-0a15-436e-931c-269f6bb24ba0 -->

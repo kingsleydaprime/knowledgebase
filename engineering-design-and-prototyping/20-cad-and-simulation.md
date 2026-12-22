@@ -189,6 +189,6 @@ You can describe parametric modelling and design intent, list CAD's outputs, cho
 
 **Level:** Intermediate. **Covers:** parametric, feature-based CAD, design intent, assemblies and outputs, the kinds of simulation, the steps of FEA, and how to trust a simulation.
 
-**Where it sits:** lesson 20 of 36, in part 6 (detailed design).
+**Where it sits:** lesson 20 of 42, in part 6 (detailed design).
 
 **Source:** written from general engineering knowledge, because the SSG 532 lecture notes only name CAD and simulation as prototyping tools; they are on the official course outline. The worked numbers are checked by `scripts/diagrams/engineering_design.py`.

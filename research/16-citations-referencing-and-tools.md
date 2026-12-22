@@ -344,7 +344,7 @@ You're done when you can say when a sentence needs a citation, paraphrase withou
 
 Recap: cite every fact, idea, method, dataset and exact phrase that isn't yours or common knowledge, citing the original you've read. Paraphrase in your own words and structure, quote sparingly. Keep every source in Zotero from the day you read it, export `refs.bib`, cite by key, and let pandoc (or LaTeX) format everything in the venue's style.
 
-**Next:** [[research/17-authoring-tools|Authoring Tools]]. pandoc gave you a plain `paper.docx`. Next you put it into the venue's template in a word processor, with proper styles, numbered captions, live cross-references and a PDF ready to submit.
+**Next:** [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]. You can cite in one style with Zotero. Next you meet the styles other disciplines use, the red flags of plagiarism, and EndNote, the reference manager many departments still expect.
 
 ## Related
 <!-- bite: 6b0ca242-77b4-4436-9e52-3f0a2b467d03 -->
@@ -353,7 +353,7 @@ Recap: cite every fact, idea, method, dataset and exact phrase that isn't yours 
 - [[research/02-reading-papers|Reading Papers]]: where your Zotero library started.
 - [[research/03-finding-a-problem-and-literature-review|Finding a Problem and the Literature Review]]: the sources you're citing.
 - [[research/15-paper-types-and-writing-styles|Paper Types and Writing Styles]]: the style sheet that names your citation style.
-- [[research/16a-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]: styles by discipline, plagiarism red flags and EndNote imports (GEG 411).
+- [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]]: styles by discipline, plagiarism red flags and EndNote imports (GEG 411).
 
 ## About this lesson
 <!-- bite: 9d4fce93-727a-4d17-8e81-4a417ddc6880 -->

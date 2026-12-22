@@ -28,19 +28,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/24-materials-polymers-and-frames#The recommendation|The recommendation]]
 6. **[[engineering-materials-and-the-environment/04-composites|Composites]]**
 7. **[[engineering-materials-and-the-environment/05-mechanical-properties|Mechanical properties: strength, toughness and stiffness]]**
-8. **[[continuum-mechanics/12-failure-and-yield|Failure analysis]]**
-   - [[continuum-mechanics/12-failure-and-yield#What failure and yield are|What failure and yield are]]
-   - [[continuum-mechanics/12-failure-and-yield#The problem|The problem]]
-   - [[continuum-mechanics/12-failure-and-yield#Ductile vs brittle|Ductile vs brittle]]
-   - [[continuum-mechanics/12-failure-and-yield#Von Mises — for ductile materials|Von Mises — for ductile materials]]
-   - [[continuum-mechanics/12-failure-and-yield#Tresca — maximum shear stress|Tresca — maximum shear stress]]
-   - [[continuum-mechanics/12-failure-and-yield#Maximum principal stress (Rankine) — for brittle materials|Maximum principal stress (Rankine) — for brittle materials]]
-   - [[continuum-mechanics/12-failure-and-yield#Choosing|Choosing]]
-   - [[continuum-mechanics/12-failure-and-yield#Fatigue|Fatigue]]
-   - [[continuum-mechanics/12-failure-and-yield#Fracture mechanics|Fracture mechanics]]
-   - [[continuum-mechanics/12-failure-and-yield#Other failure modes|Other failure modes]]
-   - [[continuum-mechanics/12-failure-and-yield#Safety factors|Safety factors]]
-   - [[continuum-mechanics/12-failure-and-yield#The practical checklist|The practical checklist]]
+8. **[[continuum-mechanics/18-failure-and-yield|Failure analysis]]**
+   - [[continuum-mechanics/18-failure-and-yield#What failure and yield are|What failure and yield are]]
+   - [[continuum-mechanics/18-failure-and-yield#The problem|The problem]]
+   - [[continuum-mechanics/18-failure-and-yield#Ductile vs brittle|Ductile vs brittle]]
+   - [[continuum-mechanics/18-failure-and-yield#Von Mises — for ductile materials|Von Mises — for ductile materials]]
+   - [[continuum-mechanics/18-failure-and-yield#Tresca — maximum shear stress|Tresca — maximum shear stress]]
+   - [[continuum-mechanics/18-failure-and-yield#Maximum principal stress (Rankine) — for brittle materials|Maximum principal stress (Rankine) — for brittle materials]]
+   - [[continuum-mechanics/18-failure-and-yield#Choosing|Choosing]]
+   - [[continuum-mechanics/18-failure-and-yield#Fatigue|Fatigue]]
+   - [[continuum-mechanics/18-failure-and-yield#Fracture mechanics|Fracture mechanics]]
+   - [[continuum-mechanics/18-failure-and-yield#Other failure modes|Other failure modes]]
+   - [[continuum-mechanics/18-failure-and-yield#Safety factors|Safety factors]]
+   - [[continuum-mechanics/18-failure-and-yield#The practical checklist|The practical checklist]]
 9. **[[engineering-materials-and-the-environment/06-chemical-properties-and-corrosion|Chemical properties: oxidation and corrosion]]**
 10. **[[engineering-materials-and-the-environment/07-physical-properties|Physical properties: density, conductivity and magnetism]]**
 11. **[[engineering-design-and-prototyping/34-manufacturing-processes|Manufacturing methods for each material]]**

@@ -220,7 +220,7 @@ For the service calls, February to December: the errors are 3, 3.1, −1.83, 6.7
 ## Before moving on
 <!-- bite: ad4b43d3-03d3-4026-8dff-632298e06637 -->
 
-You can choose a method, run the process, and compute and judge time-series forecasts. **Next:** [[production-planning-and-inventory-control/07a-forecasting-by-regression-and-correlation|07a — Forecasting by Regression and Correlation]], the trend line and the economic-index questions that open most SSG 439 papers.
+You can choose a method, run the process, and compute and judge time-series forecasts. **Next:** [[production-planning-and-inventory-control/08-forecasting-by-regression-and-correlation|08 — Forecasting by Regression and Correlation]], the trend line and the economic-index questions that open most SSG 439 papers.
 
 ## Related
 <!-- bite: 198f2d64-7485-4ddf-b82b-70604f8df312 -->

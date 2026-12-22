@@ -24,7 +24,7 @@ Remember the Pugh matrix's weakness? +1 said "better" but not *how much* better.
 
 AHP goes further, for decisions that are big and complicated, with many criteria and many people to satisfy. It breaks the decision into levels and compares things two at a time.
 
-We start with the decision matrix, because it's the one you'll use most (and the one lesson 37 uses for the study desk).
+We start with the decision matrix, because it's the one you'll use most (and the one lesson 38 uses for the study desk).
 
 ## The decision matrix
 <!-- bite: 956c1735-965f-44cf-bcf3-6f081772c6fc -->
@@ -194,6 +194,6 @@ You can build a decision matrix and total it, describe AHP's five steps, and cho
 
 **Level:** Beginner. **Covers:** the decision matrix with the lecture's office location example (and a correction to its totals), how it differs from the Pugh matrix, and AHP with the fitness tracker example.
 
-**Where it sits:** lesson 13 of 36, in part 4 (choosing and shaping an idea).
+**Where it sits:** lesson 13 of 42, in part 4 (choosing and shaping an idea).
 
 **Source:** the author's own SSG 532 notes (lecture 3). The office totals are checked by `scripts/diagrams/engineering_design.py`.

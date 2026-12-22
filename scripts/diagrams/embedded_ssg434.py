@@ -2,8 +2,8 @@
 
     python3 scripts/diagrams/embedded_ssg434.py      # run from the vault root
 
-The lessons are embedded/01, 02, 02a (the PIC18 and the 8051), 10, 11, 12, 12a (the character LCD), 13, 15, 17,
-20, 21, 22, 23 and 29, plus embedded/ssg-434-question-bank. The checks recompute the timer preloads and control
+The lessons are embedded/01, 02, 03 (the PIC18 and the 8051), 11, 12, 13, 14 (the character LCD), 15, 17, 19,
+22, 23, 24, 25 and 31, plus embedded/ssg-434-question-bank. The checks recompute the timer preloads and control
 words, the Intel HEX checksum, the bit masks, the seven-segment codes, the LCD addresses, the ADC and DAC
 conversions, the INTCON values, the super-loop timing, the rate-monotonic and EDF tests (by simulating the
 schedules) and the memory-map sizes. Output: embedded/images/ssg434-*.svg.
@@ -265,7 +265,7 @@ def check_memory():
 
 
 def check_lesson_extras():
-    # 02a: 20 MHz crystal -> 0.2 us; a 5-cycle loop -> 1 us a pass, 1000 passes a millisecond; 4 MHz -> 1 us
+    # 03: 20 MHz crystal -> 0.2 us; a 5-cycle loop -> 1 us a pass, 1000 passes a millisecond; 4 MHz -> 1 us
     assert close(4 / 20e6, 0.2e-6) and close(5 * 0.2e-6, 1e-6) and close(1e-3 / 1e-6, 1000)
     assert close(4 / 4e6, 1e-6)
     # 11: LATC = 0x3C, clear bit 2 -> 0x38

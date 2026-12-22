@@ -482,7 +482,7 @@ You are done with this lesson when you can:
 
 **Recap for later lookup:** parameters are fixed and unknown, statistics are known and random; CLT — sample means tend to $N(\mu, \sigma^2/n)$ for **any** finite-variance population; standard error $\sigma/\sqrt{n}$, so precision costs quadratically; a $95\%$ CI is $\bar{x} \pm z^*\frac{s}{\sqrt{n}}$, or $t^*$ when $\sigma$ is estimated, and the $95\%$ is the procedure's hit rate; $p = P(\text{data this extreme}\mid H_0)$, never $P(H_0\mid\text{data})$; Type I rate $\alpha$, Type II rate $\beta$, power $1-\beta$; $k$ independent tests give $1-(1-\alpha)^k$ chance of a false positive.
 
-**Next:** [[06-stochastic-processes/01-markov-chains|Stochastic Processes]] — probability that evolves over time.
+**Next:** [[05-inference-and-estimation/02-sampling-distributions-by-hand|Sampling Distributions by Hand]] — the CLT, chi-square, t and F worked with numbers.
 
 ## Related
 <!-- bite: 846bdb83-b19a-4d91-aa9a-a4ca9852a687 -->
@@ -490,7 +490,7 @@ You are done with this lesson when you can:
 - [[04-random-variables-and-distributions/01-distributions|Distributions]] — the normal the CLT delivers
 - [[03-probability/01-probability|Probability]] — Bayes, and the conditional that $p$-values reverse
 - [[06-eigenvalues/01-eigenvalues-and-eigenvectors|Eigenvalues]] — the steady state the next lesson needs
-- [[mathematics/05-probability-statistics/05-inference-and-estimation/01a-sampling-distributions-by-hand|Sampling Distributions by Hand]] and the parts after it: CLT, chi-square, t, F, estimation and tests worked by hand (GEG 413)
+- [[mathematics/05-probability-statistics/05-inference-and-estimation/02-sampling-distributions-by-hand|Sampling Distributions by Hand]] and the parts after it: CLT, chi-square, t, F, estimation and tests worked by hand (GEG 413)
 
 ## About this lesson
 <!-- bite: f4c0563a-ffb4-4502-9a77-48277c0f4d70 -->

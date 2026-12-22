@@ -24,7 +24,7 @@ def close(a, b, tol=1e-6):
     return abs(a - b) <= tol
 
 
-# ---------- queues (lessons 09 to 15, 24, 37, 38) ----------
+# ---------- queues (lessons 11 to 17, 26, 39, 40) ----------
 
 def hand_sim(arrivals, services):
     """Single server, FIFO. Returns rows of (arrival, start, service, departure, delay, time in system)."""
@@ -56,7 +56,7 @@ def pk_wq(lam, mean_s, var_s):
     return lam * (var_s + mean_s ** 2) / (2 * (1 - rho))
 
 
-# ---------- random numbers (lessons 16 to 22) ----------
+# ---------- random numbers (lessons 18 to 24) ----------
 
 def lcg(x0, a, c, m, n):
     xs, x = [], x0
@@ -606,7 +606,7 @@ if __name__ == '__main__':
     arena_airport()
 
 
-# ---------- lessons 01-11 appended 2026-12-13 ----------
+# ---------- lessons 01-13 appended 2026-12-13 ----------
 
 def _chain(name, title, labels, hot=None):
     assert labels and all(isinstance(x, str) and x for x in labels)
@@ -1229,7 +1229,7 @@ if __name__ == '__main__':
 
 
 def ss11_checks():
-    # Kendall slots and the discipline traces used in lesson 11 and its quiz
+    # Kendall slots and the discipline traces used in lesson 13 and its quiz
     code = 'M/M/3/10'.split('/')
     assert code == ['M', 'M', '3', '10'] and len(code) == 4
     assert 'G/M/1' == '/'.join(['G', 'M', '1'])
@@ -1313,10 +1313,10 @@ if __name__ == '__main__':
     ss11_fuel_behaviour()
 
 
-# ---------- lessons 12-22 appended 2026-12-14 ----------
+# ---------- lessons 14-24 appended 2026-12-14 ----------
 
 def ss12_checks():
-    # lesson 12 worked examples and worked-problems numbers
+    # lesson 14 worked examples and worked-problems numbers
     r = hand_sim([1, 2], [3, 4])
     assert [x[1] for x in r] == [1, 4] and [x[3] for x in r] == [4, 8] and [x[4] for x in r] == [0, 2]
     assert close(sum(x[4] for x in r) / 2, 1) and close(sum(x[5] for x in r) / 2, 4.5) and close(7 / 8, 0.875)
@@ -2045,7 +2045,7 @@ if __name__ == '__main__':
     ss22_vendors()
 
 
-# ---------- lessons 23-33 appended 2026-12-14 ----------
+# ---------- lessons 25-35 appended 2026-12-14 ----------
 
 def ss23_checks():
     assert close(15 - 4.5, 10.5) and close(15 + 4.5, 19.5)
@@ -2736,7 +2736,7 @@ if __name__ == '__main__':
     ss33_credibility_table()
 
 
-# ---------- lessons 34-41 appended 2026-12-14 ----------
+# ---------- lessons 36-43 appended 2026-12-14 ----------
 
 def ss34_checks():
     hw = 2.262 * 1.5 / math.sqrt(10)
@@ -2891,7 +2891,7 @@ def ss36_event_calendar():
             ('4', 'arrival 3: waits'), ('5', 'departure 1: customer 2 starts'),
             ('10', 'departure 2: customer 3 starts'), ('15', 'departure 3: queue empty')]
     assert [r[0] for r in rows] == ['0', '3', '4', '5', '10', '15']
-    s = Svg(640, 90 + 36 * len(rows) + 20, 'Arena event calendar traces for the bank of lesson 09: the clock sits at '
+    s = Svg(640, 90 + 36 * len(rows) + 20, 'Arena event calendar traces for the bank of lesson 11: the clock sits at '
                                            '0, jumps to 3, 4, 5, 10 and 15, moving exactly one entity at each event '
                                            'while the calendar holds the future events in time order')
     s.text(320, 34, 'event calendar: clock jumps, one entity moves', size=13, weight='bold')
@@ -3048,7 +3048,7 @@ def ss38_balking_trace():
     body = ['a [label="Customer arrives\\nreads NQ(Teller.Queue)"];',
             'd [label="DECIDE by condition\\nNQ >= 4?", shape=diamond, style="filled", fillcolor="#fef3c7"];',
             'b [label="DISPOSE: Balked\\ncounted as lost", fillcolor="#fee2e2"];',
-            'p [label="PROCESS: join and serve\\n(as in lesson 37)"];',
+            'p [label="PROCESS: join and serve\\n(as in lesson 39)"];',
             'a -> d; d -> b [label=" yes: balk"]; d -> p [label=" no: join"];']
     dot_graph(body, 'ss-38-balking-trace.svg',
               'Modelling balking with a condition DECIDE before the PROCESS module: each arrival reads the number '
@@ -3087,12 +3087,12 @@ def ss39_blocks():
             'q [label="Queue for the resource\\nwaiting entities", fillcolor="#fef3c7"];',
             'svc [label="Service activity\\nresource seized, delay, released", fillcolor="#dbeafe"];',
             'out [label="Entities leave\\nstatistics collected"];',
-            'cal [label="Event calendar\\njumps event to event (lesson 09)", fillcolor="#fee2e2"];',
+            'cal [label="Event calendar\\njumps event to event (lesson 11)", fillcolor="#fee2e2"];',
             'src -> q -> svc -> out; cal -> svc [style=dashed, label=" schedules the finish"];']
     dot_graph(body, 'ss-39-slx-blocks.svg',
               'A discrete-event model in the SLX style drawn as a paradigm diagram: entities arrive, wait in a '
               'queue for a resource, seize it for a service activity, release it and leave, while an event '
-              'calendar schedules event to event jumps exactly as in lesson 09',
+              'calendar schedules event to event jumps exactly as in lesson 11',
               rankdir='LR')
 
 def ss39_event_trace():
@@ -3101,7 +3101,7 @@ def ss39_event_trace():
     timeline(rows, 'ss-39-event-trace.svg',
              'The runnable Python check of the SLX-paradigm bank trace from minute 0 to 15: customer 1 is served '
              '0 to 5, customer 2 waits 3 to 5 and is served 5 to 10, and customer 3 waits 4 to 10 and is served '
-             '10 to 15, the same departures as lesson 09', 15)
+             '10 to 15, the same departures as lesson 11', 15)
 
 def ss39_animation_states():
     body = ['a [label="Customer 2 arrives\\nminute 3, animation: enters"];',
@@ -3163,7 +3163,7 @@ def ss40_import_export():
     dot_graph(body, 'ss-40-import-export.svg',
               'Importing and exporting around a ProModel-paradigm model: input data tables for arrivals and '
               'service times are imported into the locations-entities-resources model, and the output report of '
-              'waiting times, utilisation and queue lengths is exported for analysis in the style of lesson 34',
+              'waiting times, utilisation and queue lengths is exported for analysis in the style of lesson 36',
               rankdir='LR')
 
 
@@ -3211,7 +3211,7 @@ def ss41_trace():
     timeline(rows, 'ss-41-entity-trace.svg',
              'The runnable Python check of the block-model bank trace from minute 0 to 15: customer 1 is served '
              '0 to 5, customer 2 waits 3 to 5 and is served 5 to 10, and customer 3 waits 4 to 10 and is served '
-             '10 to 15, the same departures as lessons 09, 39 and 40', 15)
+             '10 to 15, the same departures as lessons 11, 41 and 42', 15)
 
 
 if __name__ == '__main__':
@@ -3221,7 +3221,7 @@ if __name__ == '__main__':
     ss41_trace()
 
 
-# ---------- lessons 42-46 appended 2026-12-14 ----------
+# ---------- lessons 44-48 appended 2026-12-14 ----------
 
 def ss42_checks():
     rows = hand_sim([0, 3, 4], [5, 5, 5])
@@ -3233,7 +3233,7 @@ def ss42_anim_frames():
     frames = [('t = 0', 'customer 1 at teller', [1]), ('t = 3', 'customer 2 enters, queue', [1, 2]),
               ('t = 5', 'customer 1 leaves, 2 served', [2, 3]), ('t = 10', 'customer 2 leaves, 3 served', [3])]
     assert [f[0] for f in frames] == ['t = 0', 't = 3', 't = 5', 't = 10']
-    s = Svg(760, 260, 'Four schematic animation frames for the bank of lesson 09, labelled schematic traces and not '
+    s = Svg(760, 260, 'Four schematic animation frames for the bank of lesson 11, labelled schematic traces and not '
                       'screenshots: at t 0 customer 1 is at the teller, at t 3 customer 2 enters the queue, at t 5 '
                       'customer 1 leaves and customer 2 is served, and at t 10 customer 2 leaves and customer 3 '
                       'is served')
@@ -3361,7 +3361,7 @@ def _proof_frame(s, x, lab, occ):
 def ss44_proof_frames():
     frames = [('t = 0', [(1, 2)]), ('t = 3', [(1, 2), (2, 1)]),
               ('t = 5', [(2, 2), (3, 1)]), ('t = 10', [(3, 2)])]
-    s = Svg(760, 240, 'Four schematic Proof Animation frames for the bank of lesson 09, labelled schematic traces '
+    s = Svg(760, 240, 'Four schematic Proof Animation frames for the bank of lesson 11, labelled schematic traces '
                       'and not screenshots: shapes move Entrance to Queue to Service to Exit as events fire, with '
                       'customer 1 at Service at t 0, customer 2 joining the Queue at t 3, customer 2 at Service '
                       'with customer 3 queued at t 5, and customer 3 at Service at t 10')
@@ -3544,7 +3544,7 @@ def ss46_csmp_blocks():
     dot_graph(body, 'ss-46-csmp-blocks.svg',
               'A continuous model in CSMP-paradigm form: inputs feed a derivative computation f of y, an integrator '
               'block advances the state y by fixed steps, the output y over time is fed back into the derivative, '
-              'and the fixed step h is the integrator parameter whose size lesson 45 showed can stabilise or ruin '
+              'and the fixed step h is the integrator parameter whose size lesson 47 showed can stabilise or ruin '
               'the run',
               rankdir='LR')
 
@@ -3681,7 +3681,7 @@ def ss22_cp2_gpss():
     body += [f'b{i} -> b{i + 1};' for i in range(len(blocks) - 1)]
     dot_graph(body, 'ss-cp2-gpss-blocks.svg',
               'Checkpoint 2 GPSS block diagram: GENERATE 8,2 flows to QUEUE Line, SEIZE Bay, DEPART Line, '
-              'ADVANCE 6,1, RELEASE Bay and TERMINATE 1, the single-server heart of lesson 23')
+              'ADVANCE 6,1, RELEASE Bay and TERMINATE 1, the single-server heart of lesson 25')
 
 def ss22_m2_pics():
     r = hand_sim([0, 2, 5, 11], [4, 3, 2, 2])

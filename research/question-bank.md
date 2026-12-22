@@ -135,7 +135,7 @@ Divide the line by the number of tests: 0.05 ÷ 4 = **0.0125 per test**. Run fou
 
 ## Part B: Writing the paper
 
-Lessons 11–17: the paper's shape and order, writing clearly, figures and tables, paper types and venues' styles, citations, and authoring tools.
+Lessons 11–18: the paper's shape and order, writing clearly, figures and tables, paper types and venues' styles, citations, and authoring tools.
 
 ### Writing a paper results-first (from the lessons)
 
@@ -217,13 +217,13 @@ No — that is patchwriting, and it is still plagiarism despite the citation. A 
 
 Caption numbers and cross-references are fields: the word processor works them out and updates them when the document changes, so the inserted figure becomes Figure 1, the old Figure 1 becomes Figure 2, and every "Figure 2 shows…" in the text follows automatically. Hand-typed numbers stay wrong — the text would point at the wrong figures until someone renumbers the whole paper by eye. The same discipline as styles over direct formatting: define each thing once, in one place, and let the tool carry it everywhere.
 
-**Revise:** [[research/17-authoring-tools|17 — Authoring Tools]].
+**Revise:** [[research/18-authoring-tools|18 — Authoring Tools]].
 
 </details>
 
 ## Part C: Getting it out
 
-Lessons 18–20: choosing where to publish, surviving peer review, and presenting and defending the work.
+Lessons 19–21: choosing where to publish, surviving peer review, and presenting and defending the work.
 
 ### Impact factor and h-index (from the lessons)
 
@@ -233,7 +233,7 @@ Lessons 18–20: choosing where to publish, surviving peer review, and presentin
 
 Impact factor = citations ÷ papers = 240 ÷ 48 = **5.0** average recent citations per paper. For the h-index, sorted citations are 14, 9, 8, 4, 2, 1: the largest h with at least h papers cited at least h times is **h = 4** (four papers have at least 4 citations; only three have at least 5). Both are rough signals of attention, not quality — chase them and they stop meaning anything.
 
-**Revise:** [[research/18-venues-and-publication|18 — Venues and the Publication Process]].
+**Revise:** [[research/19-venues-and-publication|19 — Venues and the Publication Process]].
 
 </details>
 
@@ -245,7 +245,7 @@ Impact factor = citations ÷ papers = 240 ÷ 48 = **5.0** average recent citatio
 
 That is a predatory venue: it charges to publish without real peer review, and the guaranteed acceptance and advertised fast turnaround are the giveaway — real venues reject papers every week. Walk away and use a venue you reached through the literature instead: find where the papers you cite were published, check that the venue is run by a known society or publisher, and read three of its recent papers — which also gives you its style sheet. Paying a predatory charge buys a website, not a publication anyone trusts.
 
-**Revise:** [[research/18-venues-and-publication|18 — Venues and the Publication Process]].
+**Revise:** [[research/19-venues-and-publication|19 — Venues and the Publication Process]].
 
 </details>
 
@@ -257,7 +257,7 @@ That is a predatory venue: it charges to publish without real peer review, and t
 
 R1 is a major concern: it attacks soundness, and it is right — answer it by adding the baseline, then thank the reviewer and point to exactly where the change is, with page and line. R2 is a minor issue: fix the caption, thank, and point to it. R3 attacks significance, the judgement call: reply respectfully with evidence of who cares (the gap in your literature review), without arguing tone. Every concern gets: thank, say what you changed (quote the new text if you can), and never answer only the easy ones.
 
-**Revise:** [[research/19-peer-review-and-rebuttals|19 — Peer Review and Rebuttals]].
+**Revise:** [[research/20-peer-review-and-rebuttals|20 — Peer Review and Rebuttals]].
 
 </details>
 
@@ -269,7 +269,7 @@ R1 is a major concern: it attacks soundness, and it is right — answer it by ad
 
 Thank the reviewer and restate the concern fairly, in one sentence, so the editor sees you understood it. Then bring evidence, not adjectives: who decided differently because of this result, with the numbers — for example, five more right days a month for a trader deciding whether to carry stock, from the effect size you reported. Close by pointing to where that significance argument now sits in the revised paper (introduction's "so what?" and the discussion's scope), quoting the added lines. If the evidence truly is thin, say what narrower claim you now make instead of inflating this one.
 
-**Revise:** [[research/19-peer-review-and-rebuttals|19 — Peer Review and Rebuttals]].
+**Revise:** [[research/20-peer-review-and-rebuttals|20 — Peer Review and Rebuttals]].
 
 </details>
 
@@ -281,13 +281,13 @@ Thank the reviewer and restate the concern fairly, in one sentence, so the edito
 
 Hook 20 s, problem 40 s, what we did 60 s, key result 120 s, limits 40 s, takeaway 20 s — total **300 s = 5 minutes**. The key result gets the most time, 120 s or 40% of the talk (more than a third), because the talk exists to land that one figure; the hook and takeaway are short bookends carrying the same sentence. About one slide per minute keeps the slide count honest against this budget.
 
-**Revise:** [[research/20-presenting-and-defending|20 — Presenting and Defending]].
+**Revise:** [[research/21-presenting-and-defending|21 — Presenting and Defending]].
 
 </details>
 
 ## Part D: Reports
 
-Lessons 21–25: reports against papers, the lab report, the technical report with its decision matrix, the SIWES report, and the final-year project report.
+Lessons 22–26: reports against papers, the lab report, the technical report with its decision matrix, the SIWES report, and the final-year project report.
 
 ### Front matter, body, back matter (from the lessons)
 
@@ -297,7 +297,7 @@ Lessons 21–25: reports against papers, the lab report, the technical report wi
 
 A section break between the front matter and the body: it lets the two parts number pages differently (Roman in the first section, Arabic starting at 1 in the second, with the title page itself usually showing no number). Front matter is everything before the body — title page, certification, abstract, contents and lists of figures and tables; back matter is what follows it — references and appendices holding raw data, code and forms a reader may want but should not have to read through.
 
-**Revise:** [[research/21-what-reports-are|21 — What Reports Are]].
+**Revise:** [[research/22-what-reports-are|22 — What Reports Are]].
 
 </details>
 
@@ -309,7 +309,7 @@ A section break between the front matter and the body: it lets the two parts num
 
 Base area A = π(d/2)² = π × 4.0² = π × 16 ≈ **50.27 cm²**. Depth h = V ÷ A = 120 ÷ 50.27 ≈ 2.387 cm = **23.87 mm** (multiply by 10, since V in mL is cm³ and A in cm² gives h in cm). The aim is checkable, the theory defines every symbol, and the measurement that follows can be compared with this number — that comparison, with its uncertainty, is where the report earns its marks.
 
-**Revise:** [[research/22-lab-reports|22 — Lab Reports]].
+**Revise:** [[research/23-lab-reports|23 — Lab Reports]].
 
 </details>
 
@@ -321,7 +321,7 @@ Base area A = π(d/2)² = π × 4.0² = π × 16 ≈ **50.27 cm²**. Depth h = V
 
 Diameter uncertainty = 0.24 ÷ 12.0 = 2%. Area depends on d², so a 1% change in d makes about a 2% change in area — the percentage doubles: **about 4% in the area**, and therefore about 4% in every theory depth calculated from it. Any measured–theory gap inside that 4% cannot be called a real difference until the diameter is measured more precisely.
 
-**Revise:** [[research/22-lab-reports|22 — Lab Reports]].
+**Revise:** [[research/23-lab-reports|23 — Lab Reports]].
 
 </details>
 
@@ -333,7 +333,7 @@ Diameter uncertainty = 0.24 ÷ 12.0 = 2%. Area depends on d², so a 1% change in
 
 First weights: X = 0.4×4 + 0.3×3 + 0.2×5 + 0.1×2 = 1.6 + 0.9 + 1.0 + 0.2 = **3.70**; Y = 2.0 + 1.2 + 0.6 + 0.3 = **4.10**; Z = 0.8 + 0.6 + 0.8 + 0.5 = **2.70** — Y wins. Under the data-heavy weights: X = 1.0 + 0.75 + 1.75 + 0.3 = **3.80**; Y = 1.25 + 1.0 + 1.05 + 0.45 = **3.75**; Z = 0.5 + 0.5 + 1.4 + 0.75 = **3.15** — X wins by a hair. The sensitivity check has done its job: the report must say the choice between X and Y depends on what members value most (rain accuracy against data use), and put that decision to the reader instead of hiding it inside one set of weights.
 
-**Revise:** [[research/23-technical-reports|23 — Technical Reports]].
+**Revise:** [[research/24-technical-reports|24 — Technical Reports]].
 
 </details>
 
@@ -345,7 +345,7 @@ First weights: X = 0.4×4 + 0.3×3 + 0.2×5 + 0.1×2 = 1.6 + 0.9 + 1.0 + 0.2 = *
 
 By theme, not by week: (1) pump repair, growing from supervised to solo work; (2) safety checks and workshop practice; (3) stockkeeping and training others — each theme gathering its weeks' entries, with the logbook weeks cited as evidence. A week-by-week chapter forces the reader to reassemble your training themselves and buries what you actually learned to do; themes show competence growing. The organisation chapter then describes the company from its chart, and recommendations follow the problems the themes exposed, addressed to someone specific.
 
-**Revise:** [[research/24-siwes-and-internship-reports|24 — SIWES and Internship Reports]].
+**Revise:** [[research/25-siwes-and-internship-reports|25 — SIWES and Internship Reports]].
 
 </details>
 
@@ -357,7 +357,7 @@ By theme, not by week: (1) pump repair, growing from supervised to solo work; (2
 
 The ranges sum to a minimum of 6+12+12+15+4 = **49 pages** and a maximum of 8+15+15+18+5 = **61 pages**, so 60 sits inside the typical shape but near its top — every chapter must run long. One exact allocation totalling 60: Ch.1 **8**, Ch.2 **15**, Ch.3 **15**, Ch.4 **18**, Ch.5 **4** (8+15+15+18+4 = 60), appendices excluded from the count. If a chapter runs far over its share, detail moves to an appendix; far under usually means a choice went unexplained.
 
-**Revise:** [[research/25-project-and-final-year-reports|25 — Project and Final-Year Reports]].
+**Revise:** [[research/26-project-and-final-year-reports|26 — Project and Final-Year Reports]].
 
 </details>
 
@@ -369,7 +369,7 @@ The ranges sum to a minimum of 6+12+12+15+4 = **49 pages** and a maximum of 8+15
 
 An executive summary first: the answer ("Adopt Y, because…"), with the key numbers, in the first lines — for a reader who may read nothing else. Then the specific recommendations, numbered, each saying who does what and by when. Only then the background, the options compared (decision matrix included, baseline option and all), and the workings in the body and appendices. A report is written for a known reader who must decide something; making them hunt for the decision on page 9 is the failure the format exists to prevent.
 
-**Revise:** [[research/23-technical-reports|23 — Technical Reports]].
+**Revise:** [[research/24-technical-reports|24 — Technical Reports]].
 
 </details>
 

@@ -25,57 +25,57 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/01-what-control-theory-is-1#What feedback buys you: disturbances and a wrong model|What feedback buys you: disturbances and a wrong model]]
    - [[control-theory/01-what-control-theory-is-1#What feedback buys you: unstable plants and faster ones|What feedback buys you: unstable plants and faster ones]]
    - [[control-theory/01-what-control-theory-is-1#Worked example 1: a boat, open loop against closed loop on a current|Worked examples]] (6)
-2. **[[control-theory/81-digital-control-1|Digital control with MATLAB and Simulink]]**
-   - [[control-theory/81-digital-control-1#What digital control is|What digital control is]]
-   - [[control-theory/81-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
-   - [[control-theory/81-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
-   - [[control-theory/81-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
-   - [[control-theory/81-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
-   - [[control-theory/81-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
-   - [[control-theory/81-digital-control-1#The z-transform|The z-transform]]
-   - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
-   - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
-3. **[[control-theory/77-lqr-1|Linear quadratic regulators]]**
-   - [[control-theory/77-lqr-1#What LQR is|What LQR is]]
-   - [[control-theory/77-lqr-1#The LQR solution|The LQR solution]]
-   - [[control-theory/77-lqr-1#A scalar LQR on the car|A scalar LQR on the car]]
-   - [[control-theory/77-lqr-1#Choosing Q and R|Choosing Q and R]]
-   - [[control-theory/77-lqr-1#The tuning loop|The tuning loop]]
-   - [[control-theory/77-lqr-1#Why it beats pole placement|Why it beats pole placement]]
-4. **[[control-theory/79-lqg-and-mpc-1|The linear quadratic Gaussian regulator]]**
-   - [[control-theory/79-lqg-and-mpc-1#What LQG and MPC are|What LQG and MPC are]]
-   - [[control-theory/79-lqg-and-mpc-1#LQG and the loss of margins|LQG and the loss of margins]]
-   - [[control-theory/79-lqg-and-mpc-1#What to do about LQG|What to do about LQG]]
-   - [[control-theory/79-lqg-and-mpc-1#LQR variants|LQR variants]]
-   - [[control-theory/79-lqg-and-mpc-1#Model predictive control|Model predictive control]]
-   - [[control-theory/79-lqg-and-mpc-1#Constraints are the whole point|Constraints are the whole point]]
-   - [[control-theory/79-lqg-and-mpc-1#What MPC costs|What MPC costs]]
-   - [[control-theory/79-lqg-and-mpc-1#Practical guidance|Practical guidance]]
-5. **[[control-theory/115-h2-and-h-infinity-control|H-infinity and H2 optimisation and performance tests]]**
+2. **[[control-theory/82-digital-control-1|Digital control with MATLAB and Simulink]]**
+   - [[control-theory/82-digital-control-1#What digital control is|What digital control is]]
+   - [[control-theory/82-digital-control-1#Effect 1: the hold adds delay|Effect 1: the hold adds delay]]
+   - [[control-theory/82-digital-control-1#Effect 2: aliasing|Effect 2: aliasing]]
+   - [[control-theory/82-digital-control-1#Effect 3: quantisation|Effect 3: quantisation]]
+   - [[control-theory/82-digital-control-1#Choosing the sample rate|Choosing the sample rate]]
+   - [[control-theory/82-digital-control-1#Too slow, too fast, and jitter|Too slow, too fast, and jitter]]
+   - [[control-theory/82-digital-control-1#The z-transform|The z-transform]]
+   - [[control-theory/82-digital-control-1#Discrete stability|Discrete stability]]
+   - [[control-theory/82-digital-control-1#The discrete stability test|The discrete stability test]]
+3. **[[control-theory/78-lqr-1|Linear quadratic regulators]]**
+   - [[control-theory/78-lqr-1#What LQR is|What LQR is]]
+   - [[control-theory/78-lqr-1#The LQR solution|The LQR solution]]
+   - [[control-theory/78-lqr-1#A scalar LQR on the car|A scalar LQR on the car]]
+   - [[control-theory/78-lqr-1#Choosing Q and R|Choosing Q and R]]
+   - [[control-theory/78-lqr-1#The tuning loop|The tuning loop]]
+   - [[control-theory/78-lqr-1#Why it beats pole placement|Why it beats pole placement]]
+4. **[[control-theory/80-lqg-and-mpc-1|The linear quadratic Gaussian regulator]]**
+   - [[control-theory/80-lqg-and-mpc-1#What LQG and MPC are|What LQG and MPC are]]
+   - [[control-theory/80-lqg-and-mpc-1#LQG and the loss of margins|LQG and the loss of margins]]
+   - [[control-theory/80-lqg-and-mpc-1#What to do about LQG|What to do about LQG]]
+   - [[control-theory/80-lqg-and-mpc-1#LQR variants|LQR variants]]
+   - [[control-theory/80-lqg-and-mpc-1#Model predictive control|Model predictive control]]
+   - [[control-theory/80-lqg-and-mpc-1#Constraints are the whole point|Constraints are the whole point]]
+   - [[control-theory/80-lqg-and-mpc-1#What MPC costs|What MPC costs]]
+   - [[control-theory/80-lqg-and-mpc-1#Practical guidance|Practical guidance]]
+5. **[[control-theory/117-h2-and-h-infinity-control|H-infinity and H2 optimisation and performance tests]]**
 6. **[[control-theory/30-sensitivity-to-parameter-changes-1|Sensitivity and robust stability]]**
    - [[control-theory/30-sensitivity-to-parameter-changes-1#What sensitivity to parameter changes is|What sensitivity to parameter changes is]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#The two functions, derived|The two functions, derived]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#Worked example 1: S and T at several frequencies|Worked examples]] (4)
-7. **[[control-theory/55-state-space-1|MIMO systems]]**
-   - [[control-theory/55-state-space-1#What state space is|What state space is]]
-   - [[control-theory/55-state-space-1#What "state" really means|What "state" really means]]
-   - [[control-theory/55-state-space-1#The suspension in state space|The suspension in state space]]
-   - [[control-theory/55-state-space-1#Watching the state move|Watching the state move]]
-   - [[control-theory/55-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
-   - [[control-theory/55-state-space-1#Why bother|Why bother]]
-   - [[control-theory/55-state-space-1#Many inputs and outputs|Many inputs and outputs]]
-   - [[control-theory/55-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6)
-   - [[control-theory/55-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
-8. **[[control-theory/48-nyquist-1|Asymptotic stability and the Nyquist criterion]]**
-   - [[control-theory/48-nyquist-1#What the Nyquist plot is|What the Nyquist plot is]]
-   - [[control-theory/48-nyquist-1#Why the point −1|Why the point −1]]
-   - [[control-theory/48-nyquist-1#The criterion|The criterion]]
-   - [[control-theory/48-nyquist-1#The two cases in practice|The two cases in practice]]
-   - [[control-theory/48-nyquist-1#Our loop on a Nyquist plot|Our loop on a Nyquist plot]]
-   - [[control-theory/48-nyquist-1#Reading margins off the plot|Reading margins off the plot]]
-   - [[control-theory/48-nyquist-1#Margins can lie|Margins can lie]]
-   - [[control-theory/48-nyquist-1#What a good $M_s$ guarantees|What a good $M_s$ guarantees]]
-9. **[[control-theory/116-intelligent-controllers|Intelligent controllers]]**
+7. **[[control-theory/56-state-space-1|MIMO systems]]**
+   - [[control-theory/56-state-space-1#What state space is|What state space is]]
+   - [[control-theory/56-state-space-1#What "state" really means|What "state" really means]]
+   - [[control-theory/56-state-space-1#The suspension in state space|The suspension in state space]]
+   - [[control-theory/56-state-space-1#Watching the state move|Watching the state move]]
+   - [[control-theory/56-state-space-1#Many coordinate choices, one system|Many coordinate choices, one system]]
+   - [[control-theory/56-state-space-1#Why bother|Why bother]]
+   - [[control-theory/56-state-space-1#Many inputs and outputs|Many inputs and outputs]]
+   - [[control-theory/56-state-space-1#Worked example 1: a fresh mass, spring and damper in matrices|Worked examples]] (6)
+   - [[control-theory/56-state-space-1#Runnable check: step the state equation|Runnable check: step the state equation]]
+8. **[[control-theory/49-nyquist-1|Asymptotic stability and the Nyquist criterion]]**
+   - [[control-theory/49-nyquist-1#What the Nyquist plot is|What the Nyquist plot is]]
+   - [[control-theory/49-nyquist-1#Why the point −1|Why the point −1]]
+   - [[control-theory/49-nyquist-1#The criterion|The criterion]]
+   - [[control-theory/49-nyquist-1#The two cases in practice|The two cases in practice]]
+   - [[control-theory/49-nyquist-1#Our loop on a Nyquist plot|Our loop on a Nyquist plot]]
+   - [[control-theory/49-nyquist-1#Reading margins off the plot|Reading margins off the plot]]
+   - [[control-theory/49-nyquist-1#Margins can lie|Margins can lie]]
+   - [[control-theory/49-nyquist-1#What a good $M_s$ guarantees|What a good $M_s$ guarantees]]
+9. **[[control-theory/118-intelligent-controllers|Intelligent controllers]]**
 
 ## About this page
 

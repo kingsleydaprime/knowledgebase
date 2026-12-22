@@ -208,7 +208,7 @@ A cubic with four control points. It starts at $P_0$ and ends at $P_3$, leaving 
 
 > **This is the CAD/graphics divide.** **CAD uses NURBS** because manufacturing needs exact analytic surfaces. **Real-time graphics tessellates everything to triangles** because that's what GPUs rasterise. **Importing CAD into a renderer means tessellating**, and the tessellation tolerance is a real quality/performance knob.
 
-→ [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-2|Splines]]
+→ [[mathematics/07-applied-and-computational/01-numerical-methods/12-interpolation-and-approximation-2|Splines]]
 
 **Subdivision surfaces** — start with a coarse control mesh, repeatedly refine.
 
@@ -326,7 +326,7 @@ repeat:
 ## Mesh processing: remeshing and more
 <!-- bite: 7ae98c13-d3a0-49c1-9a55-8173084794b0 -->
 
-**Remeshing** — improve triangle quality. **Sliver triangles cause numerical problems** in both rendering and simulation. → [[continuum-mechanics/13-computational-methods-and-fem|FEM mesh quality]]
+**Remeshing** — improve triangle quality. **Sliver triangles cause numerical problems** in both rendering and simulation. → [[continuum-mechanics/19-computational-methods-and-fem|FEM mesh quality]]
 
 **Repair** — fill holes, fix non-manifold edges, correct inconsistent winding. **Necessary before almost any serious processing**, and before 3D printing.
 
@@ -493,9 +493,9 @@ A mesh stores its corners in the object's own coordinates, not where they sit on
 ## Related
 <!-- bite: 20a44886-99c2-463d-9ad5-48d011ed4eee -->
 - [[computer-graphics/19-curves-1|Curves 1–5]] — the hand calculations, and the Cox–de Boor recursion
-- [[mathematics/07-applied-and-computational/01-numerical-methods/09-interpolation-and-approximation-1|Interpolation]] — the spline mathematics
+- [[mathematics/07-applied-and-computational/01-numerical-methods/12-interpolation-and-approximation-1|Interpolation]] — the spline mathematics
 - [[computer-graphics/34-animation-and-simulation|Animation and Simulation]] — deforming these
-- [[continuum-mechanics/13-computational-methods-and-fem|FEM]] — meshes for simulation rather than rendering
+- [[continuum-mechanics/19-computational-methods-and-fem|FEM]] — meshes for simulation rather than rendering
 - [[computer-graphics/index|Computer graphics map]]
 
 ## About this lesson

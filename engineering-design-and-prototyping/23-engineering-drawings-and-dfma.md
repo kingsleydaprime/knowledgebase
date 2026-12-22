@@ -179,6 +179,6 @@ You can explain why drawings still matter, list what they convey beyond a 3D mod
 
 **Level:** Intermediate. **Covers:** detailed design, why engineering drawings still matter, what a drawing conveys beyond a 3D model, and the four key principles of DFMA.
 
-**Where it sits:** lesson 23 of 36, in part 6 (detailed design).
+**Where it sits:** lesson 23 of 42, in part 6 (detailed design).
 
 **Source:** written for the SSG 532 exam from general engineering knowledge. It is not in the lecture notes, so check it (especially which four DFMA principles your lecturer used) against any slides the lecturer gave.

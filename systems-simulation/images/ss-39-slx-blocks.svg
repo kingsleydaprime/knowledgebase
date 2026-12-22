@@ -1,6 +1,6 @@
 <svg role="img" width="850pt" height="133pt"
  viewBox="0.00 0.00 850.00 133.00" xmlns="http://www.w3.org/2000/svg">
-<title>A discrete-event model in the SLX style drawn as a paradigm diagram: entities arrive, wait in a queue for a resource, seize it for a service activity, release it and leave, while an event calendar schedules event to event jumps exactly as in lesson 09</title>
+<title>A discrete-event model in the SLX style drawn as a paradigm diagram: entities arrive, wait in a queue for a resource, seize it for a service activity, release it and leave, while an event calendar schedules event to event jumps exactly as in lesson 11</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 115)">
 <polygon fill="white" stroke="none" points="-18,18 -18,-115 831.75,-115 831.75,18 -18,18"/>
 <g id="node1" class="node">
@@ -38,7 +38,7 @@
 <g id="node5" class="node">
 <path fill="#fee2e2" stroke="#1f2933" stroke-width="1.2" d="M353,-36C353,-36 189.25,-36 189.25,-36 183.25,-36 177.25,-30 177.25,-24 177.25,-24 177.25,-12 177.25,-12 177.25,-6 183.25,0 189.25,0 189.25,0 353,0 353,0 359,0 365,-6 365,-12 365,-12 365,-24 365,-24 365,-30 359,-36 353,-36"/>
 <text xml:space="preserve" text-anchor="middle" x="271.12" y="-19.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Event calendar</text>
-<text xml:space="preserve" text-anchor="middle" x="271.12" y="-6.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">jumps event to event (lesson 09)</text>
+<text xml:space="preserve" text-anchor="middle" x="271.12" y="-6.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">jumps event to event (lesson 11)</text>
 </g>
 <g id="edge4" class="edge">
 <path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M365.3,-22.24C400.18,-23.83 440.01,-25.64 475.82,-27.27"/>

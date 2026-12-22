@@ -84,7 +84,7 @@ There are two ways to get a model:
 
 Often both are combined: the structure of the model comes from physics, and the uncertain numbers in it come from measurements.
 
-**Every model has a limited validity range,** even one built on physical laws. A model from system identification is especially risky outside the range of the experiment that produced it. Lesson 33 calls this the model's bounds of validity.
+**Every model has a limited validity range,** even one built on physical laws. A model from system identification is especially risky outside the range of the experiment that produced it. Lesson 35 calls this the model's bounds of validity.
 
 ## The two kinds of relationship
 <!-- bite: 860c3694-8b87-4df8-afd0-675d388b0c7d -->
@@ -325,9 +325,7 @@ Formula first, then the values, on each one.
 ## Before moving on
 <!-- bite: 08bcb8b1-8783-4866-9555-39a2c7947e2e -->
 
-You can state the fundamental axiom, build a small model from a balance and a constitutive relation, and say where a model can be trusted. **Next:** [[systems-simulation/06-types-and-components-of-simulation-models|06 — Types and Components of Simulation Models]].
-
-**Optional detour:** [[systems-simulation/05a-models-of-technical-systems|05a — Optional: Models of Technical Systems]] builds second-order models: RLC circuits and a pendulum on a moving support.
+You can state the fundamental axiom, build a small model from a balance and a constitutive relation, and say where a model can be trusted. **Next:** [[systems-simulation/06-models-of-technical-systems|06 — Models of Technical Systems]] builds second-order models: RLC circuits and a pendulum on a moving support.
 
 ## Related
 <!-- bite: 72edd460-76d8-4c7e-a32e-a7e24dfbc8e7 -->
@@ -341,7 +339,7 @@ You can state the fundamental axiom, build a small model from a balance and a co
 
 **Level:** Beginner to intermediate. **Covers:** the fundamental axiom, across and through variables, the three kinds of two-terminal component, first principles versus system identification, conservation and constitutive relations, the procedure, the RC filter and linearisation.
 
-**Where it sits:** lesson 05 of 38, part 2 of 2 on modelling.
+**Where it sits:** lesson 05 of 49, part 2 of 2 on modelling.
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section C (from the process control chapter). The tank and pump examples are added for this lesson.
 

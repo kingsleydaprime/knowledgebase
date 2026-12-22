@@ -87,7 +87,7 @@ Two more regularization techniques, both used while training.
 
 First, dropout. But what does it drop?
 
-**Dropout** — during training, randomly zero out a fraction of a layer's neurons on each forward pass, forcing the network to not rely too heavily on any single neuron or narrow path through the network. Disabled automatically at inference time (this is part of why `model.eval()` matters, see [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|training-loop-in-pytorch]]).
+**Dropout** — during training, randomly zero out a fraction of a layer's neurons on each forward pass, forcing the network to not rely too heavily on any single neuron or narrow path through the network. Disabled automatically at inference time (this is part of why `model.eval()` matters, see [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|training-loop-in-pytorch]]).
 
 ```python
 nn.Dropout(p=0.5)   # zero out 50% of activations during training
@@ -223,7 +223,7 @@ Regularization makes memorising harder. L2 penalises big weights, with $\lambda$
 <!-- bite: c1767685-e99b-4ad9-b0e4-6e6dfdbdcb82 -->
 - [[03-train-val-test-splits|train-val-test-splits]]
 - [[machine-learning/05-model-evaluation/01-evaluation-metrics-1|evaluation-metrics]]
-- [[machine-learning/08-deep-learning/03-training-loop-in-pytorch|training-loop-in-pytorch]]
+- [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|training-loop-in-pytorch]]
 
 ## About this lesson
 <!-- bite: 12266fee-ea61-4f1e-9010-b9d92feb7bc5 -->

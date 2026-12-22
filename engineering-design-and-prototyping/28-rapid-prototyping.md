@@ -182,6 +182,6 @@ You can explain additive versus subtractive manufacturing, describe three 3D pri
 
 **Level:** Intermediate. **Covers:** additive and subtractive manufacturing, fused deposition modelling, stereolithography, selective laser sintering, CNC machining, laser cutting, and choosing a method.
 
-**Where it sits:** lesson 28 of 36, in part 7 (prototyping and fabrication).
+**Where it sits:** lesson 28 of 42, in part 7 (prototyping and fabrication).
 
 **Source:** written from general engineering knowledge; it is not in the SSG 532 lecture notes.

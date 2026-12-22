@@ -34,18 +34,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
 2. **[[engineering-design-and-prototyping/21-cad-packages|Graphic design software through a GUI]]**
 3. **[[computer-graphics/48-graphics-api-programming|API graphics programming in Python or C++]]**
 4. **[[finite-element-method/01-what-the-finite-element-method-is|Finite element design applications]]**
-5. **[[continuum-mechanics/13-computational-methods-and-fem|CFD and multiphysical simulation for linear and non-linear constitutive models]]**
-   - [[continuum-mechanics/13-computational-methods-and-fem#What the finite element method is|What the finite element method is]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Why numerical methods|Why numerical methods]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#The finite element method|The finite element method]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Elements|Elements]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#The locking family|The locking family]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Verification and validation|Verification and validation]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#The other methods|The other methods]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Nonlinear and dynamic solution|Nonlinear and dynamic solution]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Where results go wrong|Where results go wrong]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#Tools|Tools]]
-   - [[continuum-mechanics/13-computational-methods-and-fem#The honest note|The honest note]]
+5. **[[continuum-mechanics/19-computational-methods-and-fem|CFD and multiphysical simulation for linear and non-linear constitutive models]]**
+   - [[continuum-mechanics/19-computational-methods-and-fem#What the finite element method is|What the finite element method is]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Why numerical methods|Why numerical methods]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#The finite element method|The finite element method]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Elements|Elements]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#The locking family|The locking family]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Verification and validation|Verification and validation]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#The other methods|The other methods]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Nonlinear and dynamic solution|Nonlinear and dynamic solution]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Where results go wrong|Where results go wrong]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#Tools|Tools]]
+   - [[continuum-mechanics/19-computational-methods-and-fem#The honest note|The honest note]]
 6. **[[finite-element-method/09-nastran|Simulation and analysis tools: Fusion 360, NASTRAN, ANSYS and SolidWorks]]**
 7. **[[engineering-design-and-prototyping/22-multi-objective-design-optimisation|Graphics for scenario analysis, automation and optimisation]]**
 

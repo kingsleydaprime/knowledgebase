@@ -23,7 +23,7 @@ Scalar plant $x_{k+1} = x_ku_k + 1$, cost $J = \tfrac12\sum_{k=0}^{1}u_k^2$, $N 
 - **(b)** Assume $\lambda_2$ is known. Solve for $\lambda_0$, $\lambda_1$ in terms of $\lambda_2$ and the state, express $x_2$ in terms of $\lambda_2$ and $x_0$, and find a quartic for $\lambda_2$.
 - **(c)** With $x_0 = 1$, find the optimal states, costates, controls and cost.
 
-→ [[control-theory/69-optimal-control-1|69 — Optimal Control 1: The Performance Index and the Discrete Recipe]] (worked in full)
+→ [[control-theory/70-optimal-control-1|70 — Optimal Control 1: The Performance Index and the Discrete Recipe]] (worked in full)
 
 <details><summary>Check</summary>
 
@@ -35,7 +35,7 @@ Scalar plant $x_{k+1} = x_ku_k + 1$, cost $J = \tfrac12\sum_{k=0}^{1}u_k^2$, $N 
 
 $x_{k+1} = Ax_k + Dx_ku_k + bu_k$, $x_k \in \mathbb{R}^n$, $u_k$ scalar, $J = \tfrac12x_N^TS_Nx_N + \tfrac12\sum(x_k^TQx_k + ru_k^2)$. Show the optimal control is $u_k = -(b + Dx_k)^T\lambda_{k+1}/r$, and find the state and costate equations with $u_k$ eliminated.
 
-→ [[control-theory/69-optimal-control-1|69 — Optimal Control 1: The Performance Index and the Discrete Recipe]] (practice task)
+→ [[control-theory/70-optimal-control-1|70 — Optimal Control 1: The Performance Index and the Discrete Recipe]] (practice task)
 
 <details><summary>Check</summary>
 
@@ -53,11 +53,11 @@ Rederive the recipe for $Ex_{k+1} = f^k(x_k, u_k)$ with $E$ singular. The multip
 
 ### 2.2-1 The Lyapunov equation as a vector equation *(struck through, not set)*
 
-Stacking the columns of $S$ into a vector $s(S)$ turns $S_k = A^TS_{k+1}A + Q$ into $s(S_k) = (A^T \otimes A^T)s(S_{k+1}) + s(Q)$, using the Kronecker product. → [[control-theory/73-optimal-control-5|73]]
+Stacking the columns of $S$ into a vector $s(S)$ turns $S_k = A^TS_{k+1}A + Q$ into $s(S_k) = (A^T \otimes A^T)s(S_{k+1}) + s(Q)$, using the Kronecker product. → [[control-theory/74-optimal-control-5|74]]
 
 ### 2.2-2 Solutions to the algebraic Lyapunov equation *(struck through, not set)*
 
-$A = \begin{bmatrix}\tfrac12 & 1 \\ 0 & -\tfrac12\end{bmatrix}$, $C = [2\ \ 0]$, $Q = C^TC$. Solve $P = A^TPA + Q$ by writing $P = \begin{bmatrix}p_1 & p_2 \\ p_3 & p_4\end{bmatrix}$. → [[control-theory/73-optimal-control-5|73 — Optimal Control 5: The Discrete Riccati Equation]]
+$A = \begin{bmatrix}\tfrac12 & 1 \\ 0 & -\tfrac12\end{bmatrix}$, $C = [2\ \ 0]$, $Q = C^TC$. Solve $P = A^TPA + Q$ by writing $P = \begin{bmatrix}p_1 & p_2 \\ p_3 & p_4\end{bmatrix}$. → [[control-theory/74-optimal-control-5|74 — Optimal Control 5: The Discrete Riccati Equation]]
 
 <details><summary>Check</summary>
 
@@ -67,7 +67,7 @@ $A$'s eigenvalues are $\pm\tfrac12$, so the equation has exactly one solution, a
 
 ### 2.2-3 Joseph-stabilised Riccati equation *(struck through, not set)*
 
-Show the Joseph form $S_k = (A - BK_k)^TS_{k+1}(A - BK_k) + K_k^TRK_k + Q$, with the optimal $K_k$, equals the standard Riccati update. Expand and substitute $K_k = (B^TS_{k+1}B + R)^{-1}B^TS_{k+1}A$. → [[control-theory/73-optimal-control-5|73]]
+Show the Joseph form $S_k = (A - BK_k)^TS_{k+1}(A - BK_k) + K_k^TRK_k + Q$, with the optimal $K_k$, equals the standard Riccati update. Expand and substitute $K_k = (B^TS_{k+1}B + R)^{-1}B^TS_{k+1}A$. → [[control-theory/74-optimal-control-5|74]]
 
 ### 2.2-4 Control of a scalar system
 
@@ -77,7 +77,7 @@ $x_{k+1} = 2x_k + u_k$.
 - **(b)** Find the minimum-energy control that drives $x_0 = 3$ to $x_5 = 0$, and check the trajectory.
 - **(c)** Find the optimal feedback gains $K_k$ minimising $J_0 = 5x_5^2 + \tfrac12\sum_{k=0}^{4}(x_k^2 + u_k^2)$, the resulting trajectory, and the costs to go $J_k^*$.
 
-→ (a, b) [[control-theory/71-optimal-control-3|71 — Optimal Control 3: Minimum-Energy Control and Deadbeat]], (c) [[control-theory/73-optimal-control-5|73 — Optimal Control 5: The Discrete Riccati Equation]] (both worked in full)
+→ (a, b) [[control-theory/72-optimal-control-3|72 — Optimal Control 3: Minimum-Energy Control and Deadbeat]], (c) [[control-theory/74-optimal-control-5|74 — Optimal Control 5: The Discrete Riccati Equation]] (both worked in full)
 
 <details><summary>Check</summary>
 
@@ -94,7 +94,7 @@ $x_{k+1} = \begin{bmatrix}-\tfrac12 & \tfrac12 \\ 3 & -1\end{bmatrix}x_k + \begi
 - **(c)** With $J_c = 10x_2^Tx_2 + J_a$, use the discrete LQ algorithm to find $u_0$, $u_1$ and the optimal cost.
 - **(d)** Compare the trajectories. **(e)** With $x_0 = [1\ \ 2]^T$, how must each controller change?
 
-→ (a) [[control-theory/71-optimal-control-3|71]], (b) [[control-theory/71-optimal-control-3|71]], (c) [[control-theory/73-optimal-control-5|73]]
+→ (a) [[control-theory/72-optimal-control-3|72]], (b) [[control-theory/72-optimal-control-3|72]], (c) [[control-theory/74-optimal-control-5|74]]
 
 <details><summary>Check</summary>
 
@@ -106,7 +106,7 @@ $x_{k+1} = \begin{bmatrix}-\tfrac12 & \tfrac12 \\ 3 & -1\end{bmatrix}x_k + \begi
 
 $x_{k+1} = Ax_k + Bu_k$, $J = S_Nx_N + \sum(Qx_k + Ru_k)$, scalar. Write the state and costate equations and stationarity. What is the problem?
 
-→ [[control-theory/69-optimal-control-1|69 — Optimal Control 1: The Performance Index and the Discrete Recipe]] (quiz question 5)
+→ [[control-theory/70-optimal-control-1|70 — Optimal Control 1: The Performance Index and the Discrete Recipe]] (quiz question 5)
 
 <details><summary>Check</summary>
 
@@ -120,7 +120,7 @@ $x_{k+1} = ax_k + bu_k$, $J = \tfrac13s_Nx_N^3 + \tfrac13\sum(qx_k^3 + ru_k^3)$.
 
 - **(a)** State and costate equations and stationarity. **(b)** When can you solve for $u_k$? Eliminate it. **(c)** Solve the open-loop problem with $x_N$ fixed, $s_N = 0$, $q = 0$.
 
-→ [[control-theory/69-optimal-control-1|69 — Optimal Control 1: The Performance Index and the Discrete Recipe]]
+→ [[control-theory/70-optimal-control-1|70 — Optimal Control 1: The Performance Index and the Discrete Recipe]]
 
 <details><summary>Check</summary>
 
@@ -133,7 +133,7 @@ $x_{k+1} = ax_k + bu_k$, $J = \tfrac13s_Nx_N^3 + \tfrac13\sum(qx_k^3 + ru_k^3)$.
 - **(a)** Redo 2.2-4c with $J = 5x_5^2 + \tfrac12\sum_{k=0}^{4}(x_k^2 + u_k^2 + 2x_ku_k)$.
 - **(b)** Redo 2.2-5c with $2x_k^Tu_k$ added to $J_a$.
 
-→ [[control-theory/73-optimal-control-5|73 — Optimal Control 5: The Discrete Riccati Equation]]
+→ [[control-theory/74-optimal-control-5|74 — Optimal Control 5: The Discrete Riccati Equation]]
 
 <details><summary>Check</summary>
 
@@ -153,7 +153,7 @@ $\dot{x} = -x^3 + u$, $x(0) = \tfrac12$, $J = \tfrac12x^2(2) + \tfrac12\int_0^2(
 - **(b)** Show that if $x$ stays small, $\lambda \approx x - x^3$.
 - **(c)** Find $x(t)$ for this costate. **(d)** Find the approximate optimal control.
 
-→ [[control-theory/75-optimal-control-7|75 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]]
+→ [[control-theory/76-optimal-control-7|76 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]]
 
 <details><summary>Check</summary>
 
@@ -165,7 +165,7 @@ $\dot{x} = -x^3 + u$, $x(0) = \tfrac12$, $J = \tfrac12x^2(2) + \tfrac12\int_0^2(
 
 $m\ddot{y} + ky = u$, state $x = [y\ \ \dot{y}]^T$. Move from rest to $y(T) = h$, $\dot{y}(T) = 0$, minimising $\tfrac12\int_0^Tu^2\,dt$. Use $m = k = 1$, $T = 2$, $h = -3$ from part d.
 
-→ [[control-theory/55-state-space-1|55]] (part a) and [[control-theory/75-optimal-control-7|75 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]] (practice task)
+→ [[control-theory/56-state-space-1|56]] (part a) and [[control-theory/76-optimal-control-7|76 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]] (practice task)
 
 <details><summary>Check</summary>
 
@@ -177,7 +177,7 @@ $m\ddot{y} + ky = u$, state $x = [y\ \ \dot{y}]^T$. Move from rest to $y(T) = h$
 
 A source $u$ drives a 1 Ω resistor and a 1 H inductor in series (figure P3.2-1). (a) State equation. (b) Charge from $x(0) = 0$ to $x(1) = 2$ A minimising $\int_0^1u^2\,dt$: the optimal control. (c) The optimal trajectory.
 
-→ [[control-theory/75-optimal-control-7|75 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]] (worked in full)
+→ [[control-theory/76-optimal-control-7|76 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]] (worked in full)
 
 <details><summary>Check</summary>
 
@@ -189,7 +189,7 @@ A source $u$ drives a 1 Ω resistor and a 1 H inductor in series (figure P3.2-1)
 
 $\dot{x} = Ax + Dxu + bu$, $J = \tfrac12x^T(T)S(T)x(T) + \tfrac12\int_0^T(x^TQx + ru^2)\,dt$. Show the optimal control is a state-costate inner product, and eliminate $u$.
 
-→ [[control-theory/75-optimal-control-7|75 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]]
+→ [[control-theory/76-optimal-control-7|76 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]]
 
 <details><summary>Check</summary>
 
@@ -201,7 +201,7 @@ $u = -(Dx + b)^T\lambda/r$. $\dot{x} = Ax - (Dx + b)(Dx + b)^T\lambda/r$; $-\dot
 
 $\dot{x}_1 = x_1x_2 + u$, $\dot{x}_2 = x_1^2 + x_2^2$, $J = \tfrac12s_1x_1^2(T) + \tfrac12s_2x_2^2(T) + \tfrac12\int_0^T(q_1x_1^2 + q_2x_2^2 + ru^2)\,dt$, $T$ fixed. Derive the Euler equations and boundary conditions. (The sheet asks for Fortran subroutines for Lewis's `tpoint`; today, write the right-hand side and boundary function for `scipy.integrate.solve_bvp`.)
 
-→ [[control-theory/75-optimal-control-7|75 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]]
+→ [[control-theory/76-optimal-control-7|76 — Optimal Control 7: Continuous Time and the Euler–Lagrange Equations]]
 
 <details><summary>Check</summary>
 
@@ -214,7 +214,7 @@ $u = -\lambda_1/r$. $-\dot\lambda_1 = q_1x_1 + \lambda_1x_2 + 2\lambda_2x_1$; $-
 ## Related
 
 - [[control-theory/index|Control theory map]]
-- [[control-theory/77-lqr-1|77 — LQR 1: The Riccati Solution and Choosing Weights]]: the infinite-horizon continuous controller these problems lead to.
+- [[control-theory/78-lqr-1|78 — LQR 1: The Riccati Solution and Choosing Weights]]: the infinite-horizon continuous controller these problems lead to.
 
 ## About this bank
 

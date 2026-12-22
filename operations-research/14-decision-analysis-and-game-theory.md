@@ -325,7 +325,7 @@ You're ready when you can roll back a two-stage tree, compute EVPI and the value
 3. Expected value ignores risk; utility puts it back.
 4. Zero-sum games without a saddle point need mixed strategies, and solving one is an LP whose dual is the opponent's problem.
 
-**Next:** [[operations-research/17-queueing-theory|Queueing Theory]] — uncertainty in time: why waiting lines behave the way they do.
+**Next:** [[operations-research/15-payoff-tables-by-hand|Payoff Tables by Hand]] — the same decisions worked by hand: expected value, EVPI and the criteria for deciding under uncertainty.
 
 ## Related
 <!-- bite: e86a1b32-d576-4956-aefe-1976996ee2f5 -->
@@ -335,7 +335,7 @@ You're ready when you can roll back a two-stage tree, compute EVPI and the value
 - [[operations-research/08-dynamic-programming|Dynamic Programming]] — a decision tree with many stages is a stochastic dynamic program
 - [[data-science/index|Data science]] — where A/B tests are information you pay for
 - [[operations-research/index|Operations research map]]
-- [[operations-research/14a-payoff-tables-by-hand|Payoff Tables by Hand]]: payoff tables, EMV, risk and the uncertainty criteria worked by hand (GEG 413)
+- [[operations-research/15-payoff-tables-by-hand|Payoff Tables by Hand]]: payoff tables, EMV, risk and the uncertainty criteria worked by hand (GEG 413)
 
 ## About this lesson
 <!-- bite: 3acb03ce-afc1-458f-a198-d14043a6757a -->

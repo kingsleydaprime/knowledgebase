@@ -178,6 +178,6 @@ You can name the four selection skills, build a Pugh matrix, and calculate its w
 
 **Level:** Beginner. **Covers:** the four skills for selecting a concept (evaluation, comparison, decision-making, trade-off analysis), and the Pugh matrix with the lecture's student backpack example.
 
-**Where it sits:** lesson 11 of 36, in part 4 (choosing and shaping an idea).
+**Where it sits:** lesson 11 of 42, in part 4 (choosing and shaping an idea).
 
 **Source:** the author's own SSG 532 notes (lecture 3). The totals are checked by `scripts/diagrams/engineering_design.py`.
