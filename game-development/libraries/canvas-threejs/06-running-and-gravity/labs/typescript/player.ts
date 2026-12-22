@@ -1,4 +1,4 @@
-// Ada: running and jumping, with a flat floor for now (tiles come in lesson 08).
+// Ada: running and jumping, with a flat floor for now (tiles come in lesson 09).
 import type { Input } from "./input.ts";
 
 export const GRAVITY = 1800;      // px/s², pulling down

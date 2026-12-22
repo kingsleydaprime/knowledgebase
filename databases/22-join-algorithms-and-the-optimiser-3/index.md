@@ -106,6 +106,7 @@ The `OFFSET` query reads **100,020** rows through the primary-key index, about 8
 failures. Rows are (key, value) pairs; every join returns (outer value, inner value) pairs for matching keys."""
 from collections import defaultdict
 
+
 def nested_loop(outer: list, inner: list) -> tuple[list, int]:
     """For every outer row, look at every inner row: N × M comparisons."""
     out, comparisons = [], 0
@@ -115,6 +116,7 @@ def nested_loop(outer: list, inner: list) -> tuple[list, int]:
             if ok == ik:
                 out.append((ov, iv))
     return out, comparisons
+
 
 def index_nested_loop(outer: list, inner_sorted: list) -> tuple[list, int]:
     """The inner side has an index (here, a sorted list searched by bisection): about N × log₂ M steps."""
@@ -134,6 +136,7 @@ def index_nested_loop(outer: list, inner_sorted: list) -> tuple[list, int]:
             lo += 1
     return out, steps
 
+
 def hash_join(outer: list, inner: list) -> tuple[list, int]:
     """Build a hash table on the inner (smaller) side, then probe it once per outer row: N + M operations.
     Equality only: a hash table can't answer 'less than'."""
@@ -144,6 +147,7 @@ def hash_join(outer: list, inner: list) -> tuple[list, int]:
     for ok, ov in outer:  # probe
         out.extend((ov, iv) for iv in table.get(ok, []))
     return out, len(inner) + len(outer)
+
 
 def merge_join(outer_sorted: list, inner_sorted: list) -> tuple[list, int]:
     """Both sides sorted by key: walk them together like merging two sorted lists, about N + M steps."""
@@ -163,12 +167,14 @@ def merge_join(outer_sorted: list, inner_sorted: list) -> tuple[list, int]:
             i += 1  # the next outer row may have the same key, so j stays where the group starts
     return out, steps
 
+
 def independent_estimate(rows: int, *selectivities: float) -> float:
     """What a planner assumes for `a AND b` without extended statistics: the selectivities multiply."""
     estimate = rows
     for s in selectivities:
         estimate *= s
     return estimate
+
 
 def rows_read_for_page(offset: int, limit: int, keyset: bool) -> int:
     """OFFSET reads and discards every skipped row; keyset pagination (WHERE id > last_seen) starts at the right place."""
@@ -186,6 +192,7 @@ from joins import hash_join, index_nested_loop, independent_estimate, merge_join
 # 10,000 orders across 1,000 customers: the order's customer is its key.
 ORDERS = [(1 + i % 1_000, f"order {i}") for i in range(10_000)]
 CUSTOMERS = [(c, f"customer {c}") for c in range(1, 1_001)]
+
 
 class Joins(unittest.TestCase):
     def test_all_three_algorithms_give_the_same_answer(self):
@@ -214,6 +221,7 @@ class Joins(unittest.TestCase):
     def test_offset_pagination_reads_everything_it_skips(self):
         self.assertEqual(rows_read_for_page(100_000, 20, keyset=False), 100_020)
         self.assertEqual(rows_read_for_page(100_000, 20, keyset=True), 20)
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -247,10 +255,12 @@ VACUUM ANALYZE orders;
 ANALYZE addresses
 """
 
+
 def nodes(plan: dict):
     yield plan
     for child in plan.get("Plans", []):
         yield from nodes(child)
+
 
 class Postgres(unittest.TestCase):
     @classmethod
@@ -323,6 +333,7 @@ class Postgres(unittest.TestCase):
         self.assertEqual((offset[1]["Actual Rows"], keyset[1]["Actual Rows"]), (100020, 20))  # the scans under each Limit
         self.assertGreater(offset[0]["Shared Hit Blocks"] + offset[0]["Shared Read Blocks"], 800)
         self.assertLess(keyset[0]["Shared Hit Blocks"] + keyset[0]["Shared Read Blocks"], 10)
+
 
 if __name__ == "__main__":
     unittest.main()

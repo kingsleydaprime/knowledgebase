@@ -122,11 +122,14 @@ import unittest
 import psycopg
 from psycopg import errors
 
+
 def connect() -> psycopg.Connection:
     return psycopg.connect(autocommit=True)  # every BEGIN and COMMIT below is explicit
 
+
 def value(conn: psycopg.Connection, sql: str, params=()) -> object:
     return conn.execute(sql, params).fetchone()[0]
+
 
 def wait_until_blocked(watcher: psycopg.Connection, pid: int) -> None:
     """Waits until the session with this backend pid is waiting for a lock: the moment to take the next step."""
@@ -135,6 +138,7 @@ def wait_until_blocked(watcher: psycopg.Connection, pid: int) -> None:
             return
         time.sleep(0.01)
     raise AssertionError(f"session {pid} never waited for a lock")
+
 
 class Mvcc(unittest.TestCase):
     def setUp(self):
@@ -281,6 +285,7 @@ class Mvcc(unittest.TestCase):
         self.assertEqual(value(c, "SELECT count(*) FROM accounts"), 1000)  # nothing queued: reads carry on
         self.a.execute("COMMIT")
         c.close()
+
 
 if __name__ == "__main__":
     unittest.main()
