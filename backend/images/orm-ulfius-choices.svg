@@ -1,0 +1,57 @@
+<svg role="img" width="575pt" height="223pt"
+ viewBox="0.00 0.00 575.00 223.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two ways to reach Postgres from Ulfius: Hoel, which writes simple SQL from JSON, and libpq.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 204.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-204.58 557.23,-204.58 557.23,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M319.48,-186.58C319.48,-186.58 235.62,-186.58 235.62,-186.58 229.62,-186.58 223.62,-180.58 223.62,-174.58 223.62,-174.58 223.62,-162.58 223.62,-162.58 223.62,-156.58 229.62,-150.58 235.62,-150.58 235.62,-150.58 319.48,-150.58 319.48,-150.58 325.48,-150.58 331.48,-156.58 331.48,-162.58 331.48,-162.58 331.48,-174.58 331.48,-174.58 331.48,-180.58 325.48,-186.58 319.48,-186.58"/>
+<text xml:space="preserve" text-anchor="middle" x="277.55" y="-162.98" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ulfius callback</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M161.1,-118.58C161.1,-118.58 12,-118.58 12,-118.58 6,-118.58 0,-112.58 0,-106.58 0,-106.58 0,-80 0,-80 0,-74 6,-68 12,-68 12,-68 161.1,-68 161.1,-68 167.1,-68 173.1,-74 173.1,-80 173.1,-80 173.1,-106.58 173.1,-106.58 173.1,-112.58 167.1,-118.58 161.1,-118.58"/>
+<text xml:space="preserve" text-anchor="middle" x="86.55" y="-101.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Hoel, JSON form</text>
+<text xml:space="preserve" text-anchor="middle" x="86.55" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">it writes simple SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="86.55" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">rows come back as JSON</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M231.8,-150.03C210.37,-141.8 184.31,-131.8 160.21,-122.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="161.31,-119.98 152.84,-119.73 159.31,-125.21 161.31,-119.98"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M344.98,-118.58C344.98,-118.58 210.12,-118.58 210.12,-118.58 204.12,-118.58 198.12,-112.58 198.12,-106.58 198.12,-106.58 198.12,-80 198.12,-80 198.12,-74 204.12,-68 210.12,-68 210.12,-68 344.98,-68 344.98,-68 350.98,-68 356.98,-74 356.98,-80 356.98,-80 356.98,-106.58 356.98,-106.58 356.98,-112.58 350.98,-118.58 344.98,-118.58"/>
+<text xml:space="preserve" text-anchor="middle" x="277.55" y="-101.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Hoel, h_execute_query</text>
+<text xml:space="preserve" text-anchor="middle" x="277.55" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write the SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="277.55" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">it reads the types</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M277.55,-150.21C277.55,-143.66 277.55,-135.97 277.55,-128.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.35,-128.54 277.55,-120.54 274.75,-128.54 280.35,-128.54"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M527.23,-118.58C527.23,-118.58 393.88,-118.58 393.88,-118.58 387.88,-118.58 381.88,-112.58 381.88,-106.58 381.88,-106.58 381.88,-80 381.88,-80 381.88,-74 387.88,-68 393.88,-68 393.88,-68 527.23,-68 527.23,-68 533.23,-68 539.23,-74 539.23,-80 539.23,-80 539.23,-106.58 539.23,-106.58 539.23,-112.58 533.23,-118.58 527.23,-118.58"/>
+<text xml:space="preserve" text-anchor="middle" x="460.55" y="-101.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">libpq</text>
+<text xml:space="preserve" text-anchor="middle" x="460.55" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write the SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="460.55" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you convert each value</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M321.38,-150.03C341.82,-141.84 366.67,-131.89 389.67,-122.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="390.6,-125.32 396.98,-119.75 388.52,-120.12 390.6,-125.32"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M302.6,-36C302.6,-36 252.5,-36 252.5,-36 246.5,-36 240.5,-30 240.5,-24 240.5,-24 240.5,-12 240.5,-12 240.5,-6 246.5,0 252.5,0 252.5,0 302.6,0 302.6,0 308.6,0 314.6,-6 314.6,-12 314.6,-12 314.6,-24 314.6,-24 314.6,-30 308.6,-36 302.6,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="277.55" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M151.48,-67.38C177.66,-57.33 207.27,-45.97 231.21,-36.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="232.21,-39.4 238.67,-33.92 230.2,-34.17 232.21,-39.4"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M277.55,-67.48C277.55,-60.51 277.55,-52.91 277.55,-45.83"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.35,-46.13 277.55,-38.13 274.75,-46.13 280.35,-46.13"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M398.34,-67.38C373.92,-57.59 346.38,-46.57 323.77,-37.51"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="324.92,-34.96 316.45,-34.58 322.84,-40.15 324.92,-34.96"/>
+</g>
+</g>
+</svg>

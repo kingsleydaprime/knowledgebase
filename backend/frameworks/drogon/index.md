@@ -42,7 +42,7 @@ This subject builds **one production backend** from the first lesson to the last
 - [[backend/frameworks/drogon/02-the-core-backend/013-data-with-postgres-1|013 — Data with PostgreSQL 1: Tables and Migrations]]: Postgres in a container, `.env`, tables with constraints, and a migration runner.
 - [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|014 — Data with PostgreSQL 2: The Pool and a Real Repository]]: a connection pool, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection. *Coming soon.*
 - [[backend/frameworks/drogon/02-the-core-backend/015-data-with-postgres-3|015 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction, and one line in the composition root. *Coming soon.*
-- [[backend/frameworks/drogon/02-the-core-backend/016-do-you-need-an-orm|016 — Do You Need an ORM?]]: hand-written SQL, a query builder or an ORM — the spectrum, when teams switch, and the hybrid pattern production actually runs. *Coming soon.*
+- [[backend/frameworks/drogon/02-the-core-backend/016-do-you-need-an-orm|016 — Do You Need an ORM?]]: hand-written SQL, a query builder or an ORM — the spectrum, when teams switch, and the hybrid pattern production actually runs.
 - [[backend/frameworks/drogon/02-the-core-backend/017-database-and-production|017 — Database and Production]]
 - [[backend/frameworks/drogon/02-the-core-backend/018-transactions-and-isolation-1|018 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot. *Coming soon.*
 - [[backend/frameworks/drogon/02-the-core-backend/019-transactions-and-isolation-2|019 — Transactions and Isolation 2: Write Skew, Serializable and Deadlocks]]: the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order. *Coming soon.*
@@ -183,4 +183,4 @@ This subject builds **one production backend** from the first lesson to the last
 
 ## About this subject
 
-- **Not covered yet:** 86 lessons are still Coming soon.
+- **Not covered yet:** 85 lessons are still Coming soon.

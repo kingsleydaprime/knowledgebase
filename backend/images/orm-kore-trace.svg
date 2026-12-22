@@ -1,0 +1,47 @@
+<svg role="img" width="539pt" height="87pt"
+ viewBox="0.00 0.00 539.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two orders against 4 portions: 3 passes the guard and leaves 1, then 2 fails it and still leaves 1.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 521.45,-68.58 521.45,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M42,-43.29C42,-43.29 12,-43.29 12,-43.29 6,-43.29 0,-37.29 0,-31.29 0,-31.29 0,-19.29 0,-19.29 0,-13.29 6,-7.29 12,-7.29 12,-7.29 42,-7.29 42,-7.29 48,-7.29 54,-13.29 54,-19.29 54,-19.29 54,-31.29 54,-31.29 54,-37.29 48,-43.29 42,-43.29"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4 left</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M175.85,-50.58C175.85,-50.58 98,-50.58 98,-50.58 92,-50.58 86,-44.58 86,-38.58 86,-38.58 86,-12 86,-12 86,-6 92,0 98,0 98,0 175.85,0 175.85,0 181.85,0 187.85,-6 187.85,-12 187.85,-12 187.85,-38.58 187.85,-38.58 187.85,-44.58 181.85,-50.58 175.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="136.93" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Chidi wants 3</text>
+<text xml:space="preserve" text-anchor="middle" x="136.93" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4 ≥ 3 is true</text>
+<text xml:space="preserve" text-anchor="middle" x="136.93" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 row</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.4,-25.29C61.14,-25.29 68.67,-25.29 76.36,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="76.25,-28.09 84.25,-25.29 76.25,-22.49 76.25,-28.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M261.85,-43.29C261.85,-43.29 231.85,-43.29 231.85,-43.29 225.85,-43.29 219.85,-37.29 219.85,-31.29 219.85,-31.29 219.85,-19.29 219.85,-19.29 219.85,-13.29 225.85,-7.29 231.85,-7.29 231.85,-7.29 261.85,-7.29 261.85,-7.29 267.85,-7.29 273.85,-13.29 273.85,-19.29 273.85,-19.29 273.85,-31.29 273.85,-31.29 273.85,-37.29 267.85,-43.29 261.85,-43.29"/>
+<text xml:space="preserve" text-anchor="middle" x="246.85" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 left</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M188.41,-25.29C195.73,-25.29 203.13,-25.29 210.08,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="209.7,-28.09 217.7,-25.29 209.7,-22.49 209.7,-28.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M405.45,-50.58C405.45,-50.58 317.85,-50.58 317.85,-50.58 311.85,-50.58 305.85,-44.58 305.85,-38.58 305.85,-38.58 305.85,-12 305.85,-12 305.85,-6 311.85,0 317.85,0 317.85,0 405.45,0 405.45,0 411.45,0 417.45,-6 417.45,-12 417.45,-12 417.45,-38.58 417.45,-38.58 417.45,-44.58 411.45,-50.58 405.45,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="361.65" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Halima wants 2</text>
+<text xml:space="preserve" text-anchor="middle" x="361.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 ≥ 2 is false</text>
+<text xml:space="preserve" text-anchor="middle" x="361.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0 rows</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M274.3,-25.29C280.96,-25.29 288.42,-25.29 296.07,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="295.97,-28.09 303.97,-25.29 295.97,-22.49 295.97,-28.09"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M491.45,-43.29C491.45,-43.29 461.45,-43.29 461.45,-43.29 455.45,-43.29 449.45,-37.29 449.45,-31.29 449.45,-31.29 449.45,-19.29 449.45,-19.29 449.45,-13.29 455.45,-7.29 461.45,-7.29 461.45,-7.29 491.45,-7.29 491.45,-7.29 497.45,-7.29 503.45,-13.29 503.45,-19.29 503.45,-19.29 503.45,-31.29 503.45,-31.29 503.45,-37.29 497.45,-43.29 491.45,-43.29"/>
+<text xml:space="preserve" text-anchor="middle" x="476.45" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 left</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M418.06,-25.29C425.49,-25.29 432.94,-25.29 439.9,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="439.53,-28.09 447.53,-25.29 439.53,-22.49 439.53,-28.09"/>
+</g>
+</g>
+</svg>

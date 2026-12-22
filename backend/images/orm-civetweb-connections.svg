@@ -1,0 +1,48 @@
+<svg role="img" width="481pt" height="135pt"
+ viewBox="0.00 0.00 481.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Each server opens 10 connections: 9 servers fit in the 97 available, a tenth would need 100.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 462.8,-117.08 462.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M100.35,-73.83C100.35,-73.83 12,-73.83 12,-73.83 6,-73.83 0,-67.83 0,-61.83 0,-61.83 0,-35.25 0,-35.25 0,-29.25 6,-23.25 12,-23.25 12,-23.25 100.35,-23.25 100.35,-23.25 106.35,-23.25 112.35,-29.25 112.35,-35.25 112.35,-35.25 112.35,-61.83 112.35,-61.83 112.35,-67.83 106.35,-73.83 100.35,-73.83"/>
+<text xml:space="preserve" text-anchor="middle" x="56.18" y="-56.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 server</text>
+<text xml:space="preserve" text-anchor="middle" x="56.18" y="-42.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 workers</text>
+<text xml:space="preserve" text-anchor="middle" x="56.18" y="-29.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 connections</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M249.45,-99.08C249.45,-99.08 161.1,-99.08 161.1,-99.08 155.1,-99.08 149.1,-93.08 149.1,-87.08 149.1,-87.08 149.1,-74 149.1,-74 149.1,-68 155.1,-62 161.1,-62 161.1,-62 249.45,-62 249.45,-62 255.45,-62 261.45,-68 261.45,-74 261.45,-74 261.45,-87.08 261.45,-87.08 261.45,-93.08 255.45,-99.08 249.45,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="205.28" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">9 servers</text>
+<text xml:space="preserve" text-anchor="middle" x="205.28" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">90 connections</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M112.79,-60.64C121.48,-62.53 130.53,-64.5 139.41,-66.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="138.69,-69.14 147.11,-68.1 139.88,-63.67 138.69,-69.14"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M253.2,-37.08C253.2,-37.08 157.35,-37.08 157.35,-37.08 151.35,-37.08 145.35,-31.08 145.35,-25.08 145.35,-25.08 145.35,-12 145.35,-12 145.35,-6 151.35,0 157.35,0 157.35,0 253.2,0 253.2,0 259.2,0 265.2,-6 265.2,-12 265.2,-12 265.2,-25.08 265.2,-25.08 265.2,-31.08 259.2,-37.08 253.2,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="205.28" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 servers</text>
+<text xml:space="preserve" text-anchor="middle" x="205.28" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">100 connections</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M112.79,-37.2C120.39,-35.65 128.26,-34.04 136.06,-32.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="136.39,-35.24 143.67,-30.9 135.27,-29.76 136.39,-35.24"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M432.8,-67.08C432.8,-67.08 364.7,-67.08 364.7,-67.08 358.7,-67.08 352.7,-61.08 352.7,-55.08 352.7,-55.08 352.7,-42 352.7,-42 352.7,-36 358.7,-30 364.7,-30 364.7,-30 432.8,-30 432.8,-30 438.8,-30 444.8,-36 444.8,-42 444.8,-42 444.8,-55.08 444.8,-55.08 444.8,-61.08 438.8,-67.08 432.8,-67.08"/>
+<text xml:space="preserve" text-anchor="middle" x="398.75" y="-49.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres</text>
+<text xml:space="preserve" text-anchor="middle" x="398.75" y="-36.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">97 available</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M261.91,-71.24C287.48,-66.97 317.71,-61.92 343.15,-57.67"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="343.37,-60.47 350.79,-56.39 342.44,-54.94 343.37,-60.47"/>
+<text xml:space="preserve" text-anchor="middle" x="308.95" y="-79.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">fits, 7 spare</text>
+<text xml:space="preserve" text-anchor="middle" x="308.95" y="-68.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M265.57,-16.82C288.06,-17.26 313.77,-19.11 336.7,-24.04 339.87,-24.72 343.08,-25.55 346.29,-26.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="345.39,-29.14 353.86,-28.93 347.1,-23.81 345.39,-29.14"/>
+<text xml:space="preserve" text-anchor="middle" x="308.95" y="-36.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">3 refused</text>
+<text xml:space="preserve" text-anchor="middle" x="308.95" y="-24.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+</g>
+</svg>

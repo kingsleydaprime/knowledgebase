@@ -1,0 +1,37 @@
+<svg role="img" width="220pt" height="278pt"
+ viewBox="0.00 0.00 220.00 278.00" xmlns="http://www.w3.org/2000/svg">
+<title>Kore's pgsql layer between your handler and libpq, with the jobs it does and the jobs left to you.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 260.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-260.16 201.6,-260.16 201.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M167.1,-242.16C167.1,-242.16 16.5,-242.16 16.5,-242.16 10.5,-242.16 4.5,-236.16 4.5,-230.16 4.5,-230.16 4.5,-217.08 4.5,-217.08 4.5,-211.08 10.5,-205.08 16.5,-205.08 16.5,-205.08 167.1,-205.08 167.1,-205.08 173.1,-205.08 179.1,-211.08 179.1,-217.08 179.1,-217.08 179.1,-230.16 179.1,-230.16 179.1,-236.16 173.1,-242.16 167.1,-242.16"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-224.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">your handler</text>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-211.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the SQL, each conversion</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M171.6,-173.08C171.6,-173.08 12,-173.08 12,-173.08 6,-173.08 0,-167.08 0,-161.08 0,-161.08 0,-148 0,-148 0,-142 6,-136 12,-136 12,-136 171.6,-136 171.6,-136 177.6,-136 183.6,-142 183.6,-148 183.6,-148 183.6,-161.08 183.6,-161.08 183.6,-167.08 177.6,-173.08 171.6,-173.08"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-155.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kore_pgsql</text>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-142.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">connections, waiting, errors</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M91.8,-204.64C91.8,-197.88 91.8,-190.02 91.8,-182.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="94.6,-183.08 91.8,-175.08 89,-183.08 94.6,-183.08"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M106.8,-104C106.8,-104 76.8,-104 76.8,-104 70.8,-104 64.8,-98 64.8,-92 64.8,-92 64.8,-80 64.8,-80 64.8,-74 70.8,-68 76.8,-68 76.8,-68 106.8,-68 106.8,-68 112.8,-68 118.8,-74 118.8,-80 118.8,-80 118.8,-92 118.8,-92 118.8,-98 112.8,-104 106.8,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">libpq</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M91.8,-135.36C91.8,-128.69 91.8,-121 91.8,-113.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="94.6,-113.76 91.8,-105.76 89,-113.76 94.6,-113.76"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M116.85,-36C116.85,-36 66.75,-36 66.75,-36 60.75,-36 54.75,-30 54.75,-24 54.75,-24 54.75,-12 54.75,-12 54.75,-6 60.75,0 66.75,0 66.75,0 116.85,0 116.85,0 122.85,0 128.85,-6 128.85,-12 128.85,-12 128.85,-24 128.85,-24 128.85,-30 122.85,-36 116.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M91.8,-67.66C91.8,-60.89 91.8,-52.98 91.8,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="94.6,-45.97 91.8,-37.97 89,-45.97 94.6,-45.97"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,61 @@
+<svg role="img" width="373pt" height="373pt"
+ viewBox="0.00 0.00 373.00 373.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two ways to reach Postgres in Drogon through one set of connections: DbClient and CoroMapper.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 354.83)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-354.83 355.23,-354.83 355.23,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M179.85,-336.83C179.85,-336.83 126.75,-336.83 126.75,-336.83 120.75,-336.83 114.75,-330.83 114.75,-324.83 114.75,-324.83 114.75,-312.83 114.75,-312.83 114.75,-306.83 120.75,-300.83 126.75,-300.83 126.75,-300.83 179.85,-300.83 179.85,-300.83 185.85,-300.83 191.85,-306.83 191.85,-312.83 191.85,-312.83 191.85,-324.83 191.85,-324.83 191.85,-330.83 185.85,-336.83 179.85,-336.83"/>
+<text xml:space="preserve" text-anchor="middle" x="153.3" y="-313.23" font-family="Helvetica,Arial,sans-serif" font-size="13.00">controller</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M198.98,-267.83C198.98,-267.83 107.63,-267.83 107.63,-267.83 101.63,-267.83 95.63,-261.83 95.63,-255.83 95.63,-255.83 95.63,-243.83 95.63,-243.83 95.63,-237.83 101.63,-231.83 107.63,-231.83 107.63,-231.83 198.98,-231.83 198.98,-231.83 204.98,-231.83 210.98,-237.83 210.98,-243.83 210.98,-243.83 210.98,-255.83 210.98,-255.83 210.98,-261.83 204.98,-267.83 198.98,-267.83"/>
+<text xml:space="preserve" text-anchor="middle" x="153.3" y="-244.23" font-family="Helvetica,Arial,sans-serif" font-size="13.00">your store class</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.3,-300.23C153.3,-293.25 153.3,-285.07 153.3,-277.4"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="156.1,-277.6 153.3,-269.6 150.5,-277.6 156.1,-277.6"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M114.6,-188.58C114.6,-188.58 12,-188.58 12,-188.58 6,-188.58 0,-182.58 0,-176.58 0,-176.58 0,-150 0,-150 0,-144 6,-138 12,-138 12,-138 114.6,-138 114.6,-138 120.6,-138 126.6,-144 126.6,-150 126.6,-150 126.6,-176.58 126.6,-176.58 126.6,-182.58 120.6,-188.58 114.6,-188.58"/>
+<text xml:space="preserve" text-anchor="middle" x="63.3" y="-171.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DbClient</text>
+<text xml:space="preserve" text-anchor="middle" x="63.3" y="-157.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write the SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="63.3" y="-144.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you get rows</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M134.65,-231.31C123.6,-220.93 109.28,-207.48 96.37,-195.36"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="98.63,-193.63 90.88,-190.19 94.79,-197.71 98.63,-193.63"/>
+<text xml:space="preserve" text-anchor="middle" x="135.86" y="-205.38" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;special</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M325.23,-188.58C325.23,-188.58 163.38,-188.58 163.38,-188.58 157.38,-188.58 151.38,-182.58 151.38,-176.58 151.38,-176.58 151.38,-150 151.38,-150 151.38,-144 157.38,-138 163.38,-138 163.38,-138 325.23,-138 325.23,-138 331.23,-138 337.23,-144 337.23,-150 337.23,-150 337.23,-176.58 337.23,-176.58 337.23,-182.58 331.23,-188.58 325.23,-188.58"/>
+<text xml:space="preserve" text-anchor="middle" x="244.3" y="-171.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CoroMapper</text>
+<text xml:space="preserve" text-anchor="middle" x="244.3" y="-157.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you call methods on models</text>
+<text xml:space="preserve" text-anchor="middle" x="244.3" y="-144.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">it writes the SQL</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M172.16,-231.31C183.33,-220.93 197.81,-207.48 210.86,-195.36"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="212.47,-197.68 216.42,-190.19 208.66,-193.58 212.47,-197.68"/>
+<text xml:space="preserve" text-anchor="middle" x="213.05" y="-205.38" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;plain</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M217.35,-105C217.35,-105 89.25,-105 89.25,-105 83.25,-105 77.25,-99 77.25,-93 77.25,-93 77.25,-81 77.25,-81 77.25,-75 83.25,-69 89.25,-69 89.25,-69 217.35,-69 217.35,-69 223.35,-69 229.35,-75 229.35,-81 229.35,-81 229.35,-93 229.35,-93 229.35,-99 223.35,-105 217.35,-105"/>
+<text xml:space="preserve" text-anchor="middle" x="153.3" y="-81.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the same connections</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M93.27,-137.55C103.47,-129.13 114.84,-119.74 124.92,-111.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="126.44,-113.8 130.83,-106.55 122.87,-109.48 126.44,-113.8"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M214,-137.55C203.68,-129.13 192.18,-119.74 182,-111.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="183.98,-109.44 176.02,-106.55 180.44,-113.77 183.98,-109.44"/>
+</g>
+<g id="node6" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M178.35,-36C178.35,-36 128.25,-36 128.25,-36 122.25,-36 116.25,-30 116.25,-24 116.25,-24 116.25,-12 116.25,-12 116.25,-6 122.25,0 128.25,0 128.25,0 178.35,0 178.35,0 184.35,0 190.35,-6 190.35,-12 190.35,-12 190.35,-24 190.35,-24 190.35,-30 184.35,-36 178.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="153.3" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M153.3,-68.4C153.3,-61.42 153.3,-53.24 153.3,-45.57"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="156.1,-45.77 153.3,-37.77 150.5,-45.77 156.1,-45.77"/>
+</g>
+</g>
+</svg>

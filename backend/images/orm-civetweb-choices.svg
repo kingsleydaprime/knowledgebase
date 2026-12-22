@@ -1,0 +1,52 @@
+<svg role="img" width="577pt" height="223pt"
+ viewBox="0.00 0.00 577.00 223.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two ways to reach Postgres from civetweb, both with SQL you write, and no mainstream ORM beside them.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 204.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-204.58 559.48,-204.58 559.48,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M314.1,-186.58C314.1,-186.58 217.5,-186.58 217.5,-186.58 211.5,-186.58 205.5,-180.58 205.5,-174.58 205.5,-174.58 205.5,-162.58 205.5,-162.58 205.5,-156.58 211.5,-150.58 217.5,-150.58 217.5,-150.58 314.1,-150.58 314.1,-150.58 320.1,-150.58 326.1,-156.58 326.1,-162.58 326.1,-162.58 326.1,-174.58 326.1,-174.58 326.1,-180.58 320.1,-186.58 314.1,-186.58"/>
+<text xml:space="preserve" text-anchor="middle" x="265.8" y="-162.98" font-family="Helvetica,Arial,sans-serif" font-size="13.00">civetweb handler</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M141.6,-118.58C141.6,-118.58 12,-118.58 12,-118.58 6,-118.58 0,-112.58 0,-106.58 0,-106.58 0,-80 0,-80 0,-74 6,-68 12,-68 12,-68 141.6,-68 141.6,-68 147.6,-68 153.6,-74 153.6,-80 153.6,-80 153.6,-106.58 153.6,-106.58 153.6,-112.58 147.6,-118.58 141.6,-118.58"/>
+<text xml:space="preserve" text-anchor="middle" x="76.8" y="-101.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">libpq: Mama Put today</text>
+<text xml:space="preserve" text-anchor="middle" x="76.8" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write the SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="76.8" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">values travel as text</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M220.53,-150.03C199.33,-141.8 173.54,-131.8 149.69,-122.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="150.88,-120.01 142.41,-119.73 148.86,-125.24 150.88,-120.01"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M340.73,-118.58C340.73,-118.58 190.88,-118.58 190.88,-118.58 184.88,-118.58 178.88,-112.58 178.88,-106.58 178.88,-106.58 178.88,-80 178.88,-80 178.88,-74 184.88,-68 190.88,-68 190.88,-68 340.73,-68 340.73,-68 346.73,-68 352.73,-74 352.73,-80 352.73,-80 352.73,-106.58 352.73,-106.58 352.73,-112.58 346.73,-118.58 340.73,-118.58"/>
+<text xml:space="preserve" text-anchor="middle" x="265.8" y="-101.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ecpg</text>
+<text xml:space="preserve" text-anchor="middle" x="265.8" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write the SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="265.8" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">values land in C variables</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M265.8,-150.21C265.8,-143.66 265.8,-135.97 265.8,-128.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="268.6,-128.54 265.8,-120.54 263,-128.54 268.6,-128.54"/>
+</g>
+<g id="node4" class="node">
+<path fill="none" stroke="#1f2933" stroke-width="1.3" stroke-dasharray="5,2" d="M529.48,-111.83C529.48,-111.83 390.12,-111.83 390.12,-111.83 384.12,-111.83 378.12,-105.83 378.12,-99.83 378.12,-99.83 378.12,-86.75 378.12,-86.75 378.12,-80.75 384.12,-74.75 390.12,-74.75 390.12,-74.75 529.48,-74.75 529.48,-74.75 535.48,-74.75 541.48,-80.75 541.48,-86.75 541.48,-86.75 541.48,-99.83 541.48,-99.83 541.48,-105.83 535.48,-111.83 529.48,-111.83"/>
+<text xml:space="preserve" text-anchor="middle" x="459.8" y="-94.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">an ORM</text>
+<text xml:space="preserve" text-anchor="middle" x="459.8" y="-80.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no mainstream one in C</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M312.27,-150.03C339.49,-139.74 374.09,-126.67 402.93,-115.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="403.78,-118.45 410.27,-113 401.8,-113.21 403.78,-118.45"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M195.85,-36C195.85,-36 145.75,-36 145.75,-36 139.75,-36 133.75,-30 133.75,-24 133.75,-24 133.75,-12 133.75,-12 133.75,-6 139.75,0 145.75,0 145.75,0 195.85,0 195.85,0 201.85,0 207.85,-6 207.85,-12 207.85,-12 207.85,-24 207.85,-24 207.85,-30 201.85,-36 195.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="170.8" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M108.62,-67.48C119.08,-59.32 130.66,-50.29 140.97,-42.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="142.43,-44.67 147.02,-37.54 138.99,-40.25 142.43,-44.67"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M233.64,-67.48C223.07,-59.32 211.36,-50.29 200.95,-42.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="202.87,-40.21 194.83,-37.54 199.45,-44.64 202.87,-40.21"/>
+</g>
+</g>
+</svg>

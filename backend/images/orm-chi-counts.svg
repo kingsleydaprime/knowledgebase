@@ -1,0 +1,42 @@
+<svg role="img" width="413pt" height="156pt"
+ viewBox="0.00 0.00 413.00 156.00" xmlns="http://www.w3.org/2000/svg">
+<title>Queries sent to list 24 orders with their dish names: 25 in a loop, 2 with Preload, 1 with a join.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 137.66)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-137.66 395.1,-137.66 395.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M246.6,-119.66C246.6,-119.66 172.5,-119.66 172.5,-119.66 166.5,-119.66 160.5,-113.66 160.5,-107.66 160.5,-107.66 160.5,-94.58 160.5,-94.58 160.5,-88.58 166.5,-82.58 172.5,-82.58 172.5,-82.58 246.6,-82.58 246.6,-82.58 252.6,-82.58 258.6,-88.58 258.6,-94.58 258.6,-94.58 258.6,-107.66 258.6,-107.66 258.6,-113.66 252.6,-119.66 246.6,-119.66"/>
+<text xml:space="preserve" text-anchor="middle" x="209.55" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen page</text>
+<text xml:space="preserve" text-anchor="middle" x="209.55" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">24 orders</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M125.1,-50.58C125.1,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 125.1,0 125.1,0 131.1,0 137.1,-6 137.1,-12 137.1,-12 137.1,-38.58 137.1,-38.58 137.1,-44.58 131.1,-50.58 125.1,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="68.55" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a query in the loop</text>
+<text xml:space="preserve" text-anchor="middle" x="68.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 + 24 = 25 queries</text>
+<text xml:space="preserve" text-anchor="middle" x="68.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">75 ms waiting</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M175.06,-82.06C159.78,-74.06 141.43,-64.45 124.29,-55.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="125.72,-53.06 117.33,-51.83 123.12,-58.03 125.72,-53.06"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M245.1,-50.58C245.1,-50.58 174,-50.58 174,-50.58 168,-50.58 162,-44.58 162,-38.58 162,-38.58 162,-12 162,-12 162,-6 168,0 174,0 174,0 245.1,0 245.1,0 251.1,0 257.1,-6 257.1,-12 257.1,-12 257.1,-38.58 257.1,-38.58 257.1,-44.58 251.1,-50.58 245.1,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="209.55" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Preload</text>
+<text xml:space="preserve" text-anchor="middle" x="209.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 queries</text>
+<text xml:space="preserve" text-anchor="middle" x="209.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6 ms waiting</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M209.55,-82.25C209.55,-75.65 209.55,-67.93 209.55,-60.37"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="212.35,-60.48 209.55,-52.48 206.75,-60.48 212.35,-60.48"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M365.1,-50.58C365.1,-50.58 294,-50.58 294,-50.58 288,-50.58 282,-44.58 282,-38.58 282,-38.58 282,-12 282,-12 282,-6 288,0 294,0 294,0 365.1,0 365.1,0 371.1,0 377.1,-6 377.1,-12 377.1,-12 377.1,-38.58 377.1,-38.58 377.1,-44.58 371.1,-50.58 365.1,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="329.55" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a join</text>
+<text xml:space="preserve" text-anchor="middle" x="329.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 query</text>
+<text xml:space="preserve" text-anchor="middle" x="329.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 ms waiting</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M238.91,-82.06C251.67,-74.21 266.96,-64.8 281.32,-55.97"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="282.54,-58.5 287.88,-51.93 279.6,-53.73 282.54,-58.5"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<svg role="img" width="596pt" height="135pt"
+ viewBox="0.00 0.00 596.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two Actix workers and a 40 millisecond query: 50 orders a second when blocked, 250 when the wait moves.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 577.55,-117.08 577.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M90.6,-67.08C90.6,-67.08 12,-67.08 12,-67.08 6,-67.08 0,-61.08 0,-55.08 0,-55.08 0,-42 0,-42 0,-36 6,-30 12,-30 12,-30 90.6,-30 90.6,-30 96.6,-30 102.6,-36 102.6,-42 102.6,-42 102.6,-55.08 102.6,-55.08 102.6,-61.08 96.6,-67.08 90.6,-67.08"/>
+<text xml:space="preserve" text-anchor="middle" x="51.3" y="-49.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders, 40 ms</text>
+<text xml:space="preserve" text-anchor="middle" x="51.3" y="-36.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">per query</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M323.45,-99.08C323.45,-99.08 232.1,-99.08 232.1,-99.08 226.1,-99.08 220.1,-93.08 220.1,-87.08 220.1,-87.08 220.1,-74 220.1,-74 220.1,-68 226.1,-62 232.1,-62 232.1,-62 323.45,-62 323.45,-62 329.45,-62 335.45,-68 335.45,-74 335.45,-74 335.45,-87.08 335.45,-87.08 335.45,-93.08 329.45,-99.08 323.45,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="277.77" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 workers</text>
+<text xml:space="preserve" text-anchor="middle" x="277.77" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wait themselves</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M103.24,-55.8C135.06,-60.34 176.37,-66.23 210.7,-71.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="209.91,-73.84 218.22,-72.19 210.7,-68.29 209.91,-73.84"/>
+<text xml:space="preserve" text-anchor="middle" x="147.1" y="-77.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">blocking</text>
+<text xml:space="preserve" text-anchor="middle" x="147.1" y="-66.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M351.95,-37.08C351.95,-37.08 203.6,-37.08 203.6,-37.08 197.6,-37.08 191.6,-31.08 191.6,-25.08 191.6,-25.08 191.6,-12 191.6,-12 191.6,-6 197.6,0 203.6,0 203.6,0 351.95,0 351.95,0 357.95,0 363.95,-6 363.95,-12 363.95,-12 363.95,-25.08 363.95,-25.08 363.95,-31.08 357.95,-37.08 351.95,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="277.77" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 workers stay free</text>
+<text xml:space="preserve" text-anchor="middle" x="277.77" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">web::block or async waits</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M98.49,-29.36C105.14,-27.22 111.98,-25.34 118.6,-24.04 138.91,-20.04 160.97,-17.92 181.99,-16.92"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="181.85,-19.73 189.73,-16.6 181.62,-14.13 181.85,-19.73"/>
+<text xml:space="preserve" text-anchor="middle" x="147.1" y="-36.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">not blocking</text>
+<text xml:space="preserve" text-anchor="middle" x="147.1" y="-24.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M540.05,-99.08C540.05,-99.08 416.45,-99.08 416.45,-99.08 410.45,-99.08 404.45,-93.08 404.45,-87.08 404.45,-87.08 404.45,-74 404.45,-74 404.45,-68 410.45,-62 416.45,-62 416.45,-62 540.05,-62 540.05,-62 546.05,-62 552.05,-68 552.05,-74 552.05,-74 552.05,-87.08 552.05,-87.08 552.05,-93.08 546.05,-99.08 540.05,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="478.25" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">at most</text>
+<text xml:space="preserve" text-anchor="middle" x="478.25" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 × 25 = 50 a second</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M335.92,-80.54C354.21,-80.54 374.84,-80.54 394.57,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="394.35,-83.34 402.35,-80.54 394.35,-77.74 394.35,-83.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M547.55,-37.08C547.55,-37.08 408.95,-37.08 408.95,-37.08 402.95,-37.08 396.95,-31.08 396.95,-25.08 396.95,-25.08 396.95,-12 396.95,-12 396.95,-6 402.95,0 408.95,0 408.95,0 547.55,0 547.55,0 553.55,0 559.55,-6 559.55,-12 559.55,-12 559.55,-25.08 559.55,-25.08 559.55,-31.08 553.55,-37.08 547.55,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="478.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 connections</text>
+<text xml:space="preserve" text-anchor="middle" x="478.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 × 25 = 250 a second</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M364.39,-18.54C371.84,-18.54 379.39,-18.54 386.88,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="386.8,-21.34 394.8,-18.54 386.8,-15.74 386.8,-21.34"/>
+</g>
+</g>
+</svg>
