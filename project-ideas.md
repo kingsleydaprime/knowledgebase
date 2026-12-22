@@ -101,11 +101,11 @@ Pair each with a short write-up of what you learned; these are portfolio-grade s
   - **A code runner.** JS/TS in a Web Worker and Python via Pyodide both run in the browser. Go, Rust, C, Java and C# need a sandboxed server that runs untrusted code (Judge0-style), which is its own security project.
   - **Grading:** the learner's code runs against the lesson's lab tests, and the pass/fail result is stored.
   - Later, maybe: certificates, payments, authoring tools for other teachers.
-  - *Who it's for (decided 2026-11-14):* a junior developer (0–2 years) who can ship apps but stalls on the fundamentals underneath them, and wants to become a genuinely strong engineer and get to mid-level. Students are the second audience: a CS student becomes this person a year later. Launch for the junior, because they can pay, they already know what they're missing, and I am one.
-  - *Why they'd pick it:* the real competitors are boot.dev, Frontend Masters, Educative, ByteByteGo, roadmap.sh, Exercism, YouTube and AI. Draft pitch: **"The CS degree you didn't get, taught through the systems you use at work, with labs that run on real tools, in your language."**
-    - **University depth for practitioners** is the headline. Depth alone isn't unique; what's unique is that every theory is tied back to a system the learner uses at work.
-    - **Labs verified with real tools** are the proof. They're also the most expensive feature, because real tools mostly need servers.
-    - **Eight languages**, sold as "in your language" (learn it in the stack you use at work) rather than as a comparison of languages.
+  - *Who it's for (changed 2026-12-22):* **high school students and lay men.** Anyone who can read, understand and do basic maths (JSS3 maths and English), with nothing technical assumed. The aim is to turn "a lay man" into "an erudite". They should really understand technical things, be able to pass university and post-university exams, and enjoy it because it's practical. Until 2026-12-22 this was for junior developers with 0–2 years. They can still use it, since a lesson a beginner can follow works for them too.
+  - *Why they'd pick it:* the real competitors are boot.dev, Frontend Masters, Educative, ByteByteGo, roadmap.sh, Exercism, YouTube and AI. Most of them are made for people who already code. Pitch (his, decided 2026-12-01 in EruditeMe's `SPEC.md`): **"Hard subjects, made small enough to learn every day."** It sells the method, not one field, so it fits the new audience as it is.
+    - **Plain words up to university depth** is the headline. Each new idea starts in everyday language, then gives the standard definition an exam would accept, then explains every hard word in it.
+    - **Practice you can really do** is the proof: labs checked with real tools. They're also the most expensive feature, because real tools mostly need servers.
+    - **Eight programming languages** are there for learners who reach the coding subjects. They no longer lead the pitch.
   - *Languages at launch:* code you can **read** is shown in every language from day one, since it's already in the vault and is just static text. Code you can **run and get graded** is JS/TS and Python only at launch, since both run in the browser for free. Go, Java and the rest become runnable later, on a server. Label the read-only samples clearly ("Go: read-only for now"). SQL may be runnable early through PGlite.
   - *Plans (decided 2026-11-14):* the content is free, because the vault is already public and nobody pays to read. Free users get a taste of graded exercises, so they feel the difference before being asked to pay.
 
@@ -119,7 +119,8 @@ Pair each with a short write-up of what you learned; these are portfolio-grade s
     | AI tutor | — | Limited | ✅ |
     | Human review of projects | — | — | ✅ |
 
-  - *Testing before payments:* no payment gateway yet. A plan switch in settings lets coursemates try every tier. The plan is stored on the server, and the server checks it before anything paid runs, so the gateway later only changes how the plan gets set. The switch shows the price it would cost, every click is logged, and testers are asked "would you have paid this?" Coursemates are students (the second audience), so read their price feedback with that in mind.
+  - *To review (2026-12-22):* the plans above were made for juniors with a salary. High school students often can't pay for themselves, so decide who pays (the student, a parent or a school) and whether the graded exercises should go beyond code.
+  - *Testing before payments:* no payment gateway yet. A plan switch in settings lets coursemates try every tier. The plan is stored on the server, and the server checks it before anything paid runs, so the gateway later only changes how the plan gets set. The switch shows the price it would cost, every click is logged, and testers are asked "would you have paid this?" Coursemates are university students, a step ahead of the main audience, so read their feedback with that in mind.
   - *Content architecture (decided 2026-11-14):*
 
     | Where | What |
