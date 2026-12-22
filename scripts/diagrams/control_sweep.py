@@ -4110,36 +4110,36 @@ def limit_cycle():
     pp = plane(s, 50, 310, 330, 260, (-3, 4), (-3.5, 3.5))
     path_xy(pp, xa[:4000], PURPLE, 1.8, arrow_at=0.2)
     path_xy(pp, xb[:3000], ORANGE, 1.8, arrow_at=0.05)
-    path_xy(pp, xa[7000:], GREEN, 3.2)
-    label(s, pp.X(2.2), pp.Y(-2.6), 'the limit cycle', GREEN, 12, 'start')
-    pl = Plot(s, 450, 250, 300, 180, (0, 40), (-2.5, 2.5))
+    path_xy(pp, xa[6500:], GREEN, 3.2)                   # 7.5 s: a bit more than one full turn
+    label(s, pp.X(1.4), pp.Y(-2.6), 'the limit cycle', GREEN, 12, 'start')
+    label(s, pp.X(1.4), pp.Y(-3.1), 'both starts end on it', INK, 12, 'start', 'normal')
+    pl = Plot(s, 450, 250, 300, 180, (0, 40), (-3.4, 2.5))
     pl.axes(xt=(0, 10, 20, 30, 40), yt=(-2, 0, 2), xl='time (s)', yl='x₁')
     s.line(pl.X(0), pl.Y(0), pl.X(40), pl.Y(0), GREY, 1)
     poly(pl, ts, [x[0] for x in xa], PURPLE, 2)
-    s.line(pl.X(u[-2]), pl.Y(-2.3), pl.X(u[-1]), pl.Y(-2.3), BLUE, 2)
-    label(s, pl.X((u[-2] + u[-1]) / 2), pl.Y(-2.3) + 16, f'T = {T:.2f} s', BLUE, 11.5)
+    s.line(pl.X(u[-2]), pl.Y(-2.4), pl.X(u[-1]), pl.Y(-2.4), BLUE, 2)
+    label(s, pl.X((u[-2] + u[-1]) / 2), pl.Y(-2.4) + 16, f'T = {T:.2f} s', BLUE, 11.5)
     s.save('sweep-limit-cycle.svg', OUT)
 
 
 def fragile_centre():
-    s = Svg(780, 320, 'Why a linear oscillator is fragile. Left: the centre x1 dot = x2, x2 dot = -x1, with orbits of radius '
-                      '0.5, 1 and 1.5: every amplitude is a closed orbit, and which one you get depends only on the start. '
-                      'Right: change the damping by just 0.05 either way and every orbit is gone: with -0.05 the state '
-                      'spirals out (red), with +0.05 it spirals in (blue). No orbit survives')
-    pa = plane(s, 60, 290, 300, 240, (-2, 2), (-2, 2))
+    s = Svg(780, 300, 'Why a linear oscillator is fragile. Left: the centre x1 dot = x2, x2 dot = -x1 has a closed orbit '
+                      'for every size. Middle: change the friction by -0.05 and the state slowly spirals out. Right: '
+                      'change it by +0.05 and the state slowly spirals in. Either way, no closed orbit is left')
+    pa = plane(s, 20, 280, 230, 230, (-2, 2), (-2, 2))
     for r in (0.5, 1.0, 1.5):
         ts, xs = sim(lambda x: [x[1], -x[0]], [r, 0.0], 2 * math.pi, 600)
         assert close(xs[-1][0], r, 1e-6) and abs(xs[-1][1]) < 1e-6
         path_xy(pa, xs, PURPLE, 2.2, arrow_at=0.3)
-    label(s, 210, 40, 'centre: a closed orbit for every size', PURPLE, 12.5)
-    pb = plane(s, 440, 290, 300, 240, (-2, 2), (-2, 2))
-    _, xo = sim(lambda x: [x[1], -x[0] + 0.05 * x[1]], [0.5, 0.0], 40.0, 4000)
-    _, xi = sim(lambda x: [x[1], -x[0] - 0.05 * x[1]], [1.6, 0.0], 40.0, 4000)
-    ro, ri = math.hypot(*xo[-1]), math.hypot(*xi[-1])
-    assert close(ro, 0.5 * math.e, 0.05) and close(ri, 1.6 / math.e, 0.05)
-    path_xy(pb, xo, RED, 1.6, arrow_at=0.5)
-    path_xy(pb, xi, BLUE, 1.6, arrow_at=0.5)
-    label(s, 590, 40, 'damping nudged by ±0.05: no orbits left', INK, 12.5)
+    label(s, 135, 28, 'no friction: a loop for every size', PURPLE, 12.5)
+    for ox, c, r0, col, text in ((275, 0.05, 0.5, RED, 'friction −0.05: spirals out'),
+                                 (530, -0.05, 1.7, BLUE, 'friction +0.05: spirals in')):
+        pb = plane(s, ox, 280, 230, 230, (-2, 2), (-2, 2))
+        _, xs = sim(lambda x: [x[1], -x[0] + c * x[1]], [r0, 0.0], 40.0, 4000)
+        assert close(math.hypot(*xs[-1]), r0 * math.exp(c / 2 * 40), 0.08)
+        path_xy(pb, xs, col, 1.8, arrow_at=0.55)
+        pb.dot(r0, 0, INK, 4)
+        label(s, ox + 115, 28, text, col, 12.5)
     s.save('sweep-fragile-centre.svg', OUT)
 
 
@@ -4179,8 +4179,8 @@ def divergence_area():
     c2 = [sum(p[i] for p in shapes[2.0]) / len(sq) for i in range(2)]
     label(s, pp.X(c1[0]) + 44, pp.Y(c1[1]) + 6, f't = 1 s: {a1:.3f}', GREEN, 12, 'start')
     label(s, pp.X(c2[0]), pp.Y(c2[1]) + 34, f't = 2 s: {a2:.3f}', ORANGE, 12)
-    label(s, 510, 100, 'divergence = trace = −1', INK, 12.5, 'start')
-    label(s, 510, 122, 'area shrinks by e⁻ᵗ', INK, 12.5, 'start')
+    label(s, 510, 100, 'divergence = −1 everywhere', INK, 12.5, 'start')
+    label(s, 510, 122, 'each second, 0.37 of it is left', INK, 12, 'start', 'normal')
     label(s, 510, 165, 'a closed orbit would bring', GREY, 12, 'start', 'normal')
     label(s, 510, 183, 'its inside back unchanged:', GREY, 12, 'start', 'normal')
     label(s, 510, 201, 'impossible if the area', GREY, 12, 'start', 'normal')
@@ -4192,7 +4192,7 @@ def bendixson_examples():
     s = Svg(780, 330, 'Bendixson on two examples. Left: linear systems. With trace 0 (x2 dot = -x1) the orbits close '
                       '(purple); with trace -0.4 (x2 dot = -x1 - 0.4 x2) the divergence is -0.4 everywhere and the same '
                       'start spirals in (orange): no periodic solution. Right: the divergence 4x1² + 4x2² of the '
-                      'nonlinear example, shaded: zero only at the origin, positive everywhere else, so no closed orbit '
+                      'nonlinear example, darker where it is bigger: zero only at the origin, positive everywhere else, so no closed orbit '
                       'can exist anywhere')
     pa = plane(s, 60, 300, 300, 240, (-1.5, 1.5), (-1.5, 1.5))
     _, xc = sim(lambda x: [x[1], -x[0]], [1.2, 0.0], 2 * math.pi, 600)
@@ -4200,16 +4200,20 @@ def bendixson_examples():
     assert close(xc[-1][0], 1.2, 1e-6) and math.hypot(*xd[-1]) < 0.06
     path_xy(pa, xc, PURPLE, 2.4, arrow_at=0.3)
     path_xy(pa, xd, ORANGE, 1.8, arrow_at=0.6)
-    label(s, 210, 40, 'trace 0: closes   trace −0.4: spirals in', INK, 12.5)
+    label(s, 210, 22, 'a + d = 0: it closes', PURPLE, 12.5)
+    label(s, 210, 40, 'a + d = −0.4: it spirals in', ORANGE, 12.5)
     pb = plane(s, 450, 300, 280, 240, (-1.5, 1.5), (-1.5, 1.5))
-    for r in (1.4, 1.1, 0.8, 0.5, 0.25):
-        rr = (pb.X(r) - pb.X(0))
-        s.add(f'<ellipse cx="{pb.X(0):.1f}" cy="{pb.Y(0):.1f}" rx="{rr:.1f}" ry="{pb.Y(0) - pb.Y(r):.1f}" '
-              f'fill="{RED}" fill-opacity="0.12" stroke="{RED}" stroke-width="0.8"/>')
-    for r in (0.5, 1.1):
-        label(s, pb.X(r * 0.7071) + 4, pb.Y(r * 0.7071) - 4, f'{4 * r * r:.2f}', RED, 11, 'start')
+    n = 24
+    for i in range(n):
+        for j in range(n):
+            a, b = -1.5 + (i + 0.5) * 3 / n, -1.5 + (j + 0.5) * 3 / n
+            s.rect(pb.X(a) - 5.9, pb.Y(b) - 5.05, 11.8, 10.1, RED, opacity=round(0.6 * (4 * a * a + 4 * b * b) / 18, 3))
+    for a, b in ((1, 0), (1, 1), (-0.5, 0.5), (-1, -1)):
+        pb.dot(a, b, INK, 3)
+        label(s, pb.X(a) + 7, pb.Y(b) - 7, f'{4 * a * a + 4 * b * b:g}', INK, 12.5, 'start')
     pb.dot(0, 0, INK, 4)
-    label(s, 590, 40, '∇·f = 4x₁² + 4x₂² > 0', RED, 12.5)
+    label(s, pb.X(0) + 7, pb.Y(0) + 16, '0', INK, 12.5, 'start')
+    label(s, 590, 40, 'divergence = 4x₁² + 4x₂²', RED, 12.5)
     s.save('sweep-bendixson-examples.svg', OUT)
 
 
@@ -4459,19 +4463,19 @@ def lyap_bowl():
     V = [quad(P, x) for x in xs]
     assert all(b < a for a, b in zip(V, V[1:]))
     s = Svg(760, 340, 'A quadratic Lyapunov function for x dot = Ax with A = [0 1; -1 -1]. Solving PA + A^T P = -I gives '
-                      'P = [1.5 0.5; 0.5 1]. Its level curves x^T P x = c are ellipses (blue). The trajectory from (2, 0) '
-                      'crosses every ellipse inwards, because V dot = -x^T x is negative everywhere except the origin')
+                      'V = 1.5 x1² + x1 x2 + x2². The blue ellipses join points of equal energy. The path from (2, 0) crosses '
+                      'every ellipse inwards, because V dot = -(x1² + x2²) is negative everywhere except the origin')
     pp = plane(s, 60, 310, 420, 270, (-2.5, 2.5), (-2.2, 2.2))
     for c in (0.5, 1.5, 3, 6):
         contour(pp, lambda a, b: quad(P, [a, b]), c, BLUE, 1.4)
     path_xy(pp, xs, PURPLE, 2.6, arrow_at=0.05)
     pp.dot(2, 0, RED, 5)
-    label(s, 510, 100, 'V = xᵀPx', BLUE, 13, 'start')
-    label(s, 510, 120, 'P = [1.5 0.5; 0.5 1]', BLUE, 12, 'start', 'normal')
-    label(s, 510, 160, 'V̇ = xᵀ(AᵀP + PA)x', INK, 12.5, 'start')
-    label(s, 510, 180, '   = −xᵀx < 0', INK, 12.5, 'start')
-    label(s, 510, 220, 'every ellipse is crossed', PURPLE, 12, 'start', 'normal')
-    label(s, 510, 238, 'inwards: V only falls', PURPLE, 12, 'start', 'normal')
+    label(s, 510, 100, 'blue: equal energy', BLUE, 13, 'start')
+    label(s, 510, 120, 'V = 1.5x₁² + x₁x₂ + x₂²', BLUE, 12, 'start', 'normal')
+    label(s, 510, 160, 'purple: the real path', PURPLE, 13, 'start')
+    label(s, 510, 180, 'it crosses every ellipse', PURPLE, 12, 'start', 'normal')
+    label(s, 510, 198, 'inwards, so V only falls', PURPLE, 12, 'start', 'normal')
+    label(s, 510, 238, 'V̇ = −(x₁² + x₂²)', INK, 12.5, 'start')
     s.save('sweep-lyap-bowl.svg', OUT)
 
 
@@ -4494,14 +4498,14 @@ def lyap_integral():
                       'entry of the running integral rises and levels off as e^(At) dies away: p11 at 1.5, p12 at 0.5, '
                       'p22 at 1.0. Those are exactly the numbers the Lyapunov equation gives, found without solving it')
     pl = Plot(s, 70, 260, 480, 210, (0, 15), (0, 1.8))
-    pl.axes(xt=(0, 5, 10, 15), yt=(0, 0.5, 1, 1.5), xl='upper limit of the integral, t', yl='running integral')
+    pl.axes(xt=(0, 5, 10, 15), yt=(0, 0.5, 1, 1.5), xl='time added up so far (s)', yl='running total')
     for key, col, name in (((0, 0), PURPLE, 'p₁₁ → 1.5'), ((0, 1), ORANGE, 'p₁₂ → 0.5'), ((1, 1), GREEN, 'p₂₂ → 1.0')):
         poly(pl, ts, run[key], col, 2.6)
         label(s, pl.X(14.8), pl.Y(run[key][-1]) - 8, name, col, 12, 'end')
-    label(s, 575, 100, 'P = ∫₀^∞ e^(Aᵀt) Q e^(At) dt', INK, 12.5, 'start')
-    label(s, 575, 140, 'converges because', GREY, 12, 'start', 'normal')
-    label(s, 575, 158, 'e^(At) dies away:', GREY, 12, 'start', 'normal')
-    label(s, 575, 176, 'A is stable', GREY, 12, 'start', 'normal')
+    label(s, 575, 100, 'the totals level off', INK, 12.5, 'start')
+    label(s, 575, 125, 'because the system', GREY, 12, 'start', 'normal')
+    label(s, 575, 143, 'settles: after a while,', GREY, 12, 'start', 'normal')
+    label(s, 575, 161, 'nothing is left to add', GREY, 12, 'start', 'normal')
     s.save('sweep-lyap-integral.svg', OUT)
 
 
@@ -4526,8 +4530,9 @@ def lyap_hand_check():
     poly(pl, ts[1:-1], form, GREY, 1.6)
     for i in range(0, len(slope), 200):
         pl.dot(ts[i + 1], slope[i], ORANGE, 3.5)
-    label(s, pl.X(0.3), pl.Y(2.05), 'V = xᵀPx, from 2', PURPLE, 12, 'start')
-    label(s, pl.X(1.2), pl.Y(-1.4), 'slope of V (dots) = −xᵀx (line)', ORANGE, 12, 'start')
+    label(s, pl.X(0.3), pl.Y(2.05), 'the energy V, starting at 2', PURPLE, 12, 'start')
+    label(s, pl.X(1.3), pl.Y(-1.2), 'dots: the slope of V, measured from the curve', ORANGE, 12, 'start')
+    label(s, pl.X(1.3), pl.Y(-1.55), 'grey line: −(x₁² + x₂²)', GREY, 12, 'start')
     s.save('sweep-lyap-hand-check.svg', OUT)
 
 
@@ -4548,11 +4553,11 @@ def dt_lyap_scalar():
     for k in range(3):
         x = pl.X(k + 0.38)
         s.line(x, pl.Y(V[k]), x, pl.Y(V[k + 1]), RED, 2)
-        label(s, x + 4, (pl.Y(V[k]) + pl.Y(V[k + 1])) / 2 + 4, f'−{xs[k] ** 2:g}', RED, 11.5, 'start')
-    label(s, 575, 100, 'AᵀPA − P = −Q', INK, 12.5, 'start')
-    label(s, 575, 120, '0.25P − P = −1', INK, 12.5, 'start')
-    label(s, 575, 140, 'P = 4/3', INK, 12.5, 'start')
-    label(s, 575, 180, 'ΔV = −x(k)² each step', RED, 12, 'start')
+        label(s, x + 4, (pl.Y(V[k]) + pl.Y(V[k + 1])) / 2 + (4 if k < 2 else -6), f'−{xs[k] ** 2:g}', RED, 11.5, 'start')
+    label(s, 575, 100, 'blue: the energy V', BLUE, 12.5, 'start')
+    label(s, 575, 120, 'at each step', BLUE, 12, 'start', 'normal')
+    label(s, 575, 155, 'red: how much it drops,', RED, 12.5, 'start')
+    label(s, 575, 175, 'exactly −x(k)²', RED, 12, 'start', 'normal')
     s.save('sweep-dt-lyap-scalar.svg', OUT)
 
 
@@ -4587,12 +4592,12 @@ def indirect_disc():
         _, xs = sim(f, x0, 8.0, 1600)
         assert math.hypot(*xs[-1]) < 1e-2
         path_xy(pp, xs, PURPLE, 1.6)
-    label(s, 510, 100, 'blue: V̇ < 0', BLUE, 12.5, 'start')
+    label(s, 510, 100, 'blue: V really falls here', BLUE, 12.5, 'start')
     label(s, 510, 125, 'green disc, radius 0.38:', GREEN, 12.5, 'start')
     label(s, 510, 143, 'guaranteed by the proof', GREEN, 12, 'start', 'normal')
-    label(s, 510, 183, 'the higher-order term x₁²', INK, 12, 'start', 'normal')
-    label(s, 510, 201, 'is too small there to', INK, 12, 'start', 'normal')
-    label(s, 510, 219, 'spoil V̇ < 0', INK, 12, 'start', 'normal')
+    label(s, 510, 183, 'purple: real paths from', PURPLE, 12, 'start', 'normal')
+    label(s, 510, 201, 'the edge of the disc,', PURPLE, 12, 'start', 'normal')
+    label(s, 510, 219, 'all settling at the origin', PURPLE, 12, 'start', 'normal')
     s.save('sweep-indirect-disc.svg', OUT)
 
 
@@ -4623,7 +4628,7 @@ def gd_steps():
     label(s, 530, 100, 'α = 0.05: × 0.5 per step', GREEN, 12.5, 'start')
     label(s, 530, 125, 'α = 0.18: × −0.8, zig-zag', ORANGE, 12.5, 'start')
     label(s, 530, 150, 'α = 0.21: × −1.1, diverges', RED, 12.5, 'start')
-    label(s, 530, 195, 'limit: α < 2/λ_max = 0.2', INK, 12.5, 'start')
+    label(s, 530, 195, 'limit: α < 2/10 = 0.2', INK, 12.5, 'start')
     s.save('sweep-gd-steps.svg', OUT)
 
 

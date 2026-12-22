@@ -54,6 +54,7 @@
 <circle cx="492.5" cy="155.1" r="3.5" fill="#f59e0b" stroke="none"/>
 <circle cx="511.7" cy="155.1" r="3.5" fill="#f59e0b" stroke="none"/>
 <circle cx="530.9" cy="155.1" r="3.5" fill="#f59e0b" stroke="none"/>
-<text x="98.8" y="57.2" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">V = xᵀPx, from 2</text>
-<text x="185.2" y="221.8" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">slope of V (dots) = −xᵀx (line)</text>
+<text x="98.8" y="57.2" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">the energy V, starting at 2</text>
+<text x="194.8" y="212.3" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">dots: the slope of V, measured from the curve</text>
+<text x="194.8" y="229.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">grey line: −(x₁² + x₂²)</text>
 </svg>

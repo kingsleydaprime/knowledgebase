@@ -1898,13 +1898,13 @@ def lc_panel(svg, ox, title, g, starts, t1):
     p.X = (lambda X0: (lambda x: X0(x) + ox))(p.X)
     svg.rect(ox + 8, 28, S - 16, S - 26, 'none', GRID, 1)
     th = [2 * math.pi * i / 120 for i in range(121)]
-    p.curve([math.cos(t) for t in th], [math.sin(t) for t in th], ORANGE, 2.6)
     f = polar_sys(g)
     for s0 in starts:
         xs = rk4_box(f, s0, 0.01, int(t1 / 0.01), (-R * 1.02, R * 1.02, -R * 1.02, R * 1.02))
         p.curve([x[0] for x in xs], [x[1] for x in xs], BLUE, 1.3, maxpts=200)
         q0, q1 = xs[min(60, len(xs) - 2)], xs[min(63, len(xs) - 1)]
         p.arrow(q0[0], q0[1], q1[0] - q0[0], q1[1] - q0[1], BLUE, 6)
+    p.curve([math.cos(t) for t in th], [math.sin(t) for t in th], ORANGE, 3)
     svg.circle(p.X(0), p.Y(0), 3, INK)
     svg.text(ox + S / 2, 20, title, 13, INK, 'middle', 'bold')
 
@@ -1949,7 +1949,7 @@ def check_34():
 
 def fig_34():
     p = Plot(460, 440, (-1.6, 1.6), (-1.6, 1.6), 'A Poincare-Bendixson trapping region', ml=40, mb=36)
-    p.axes([-1.5, -1, -0.5, 0, 0.5, 1, 1.5], [-1.5, -1, -0.5, 0, 0.5, 1, 1.5], 'x1', 'x2')
+    p.axes([-1.5, -1, -0.5, 0, 0.5, 1, 1.5], [-1.5, -1, -0.5, 0, 0.5, 1, 1.5], 'x₁', 'x₂')
     th = [2 * math.pi * i / 200 for i in range(201)]
     R = math.sqrt(1.5)
     p.curve([R * math.cos(t) for t in th], [R * math.sin(t) for t in th], ORANGE, 2, '7,5')
@@ -1962,8 +1962,9 @@ def fig_34():
     tail = xs[-3000:]
     p.curve([x[0] for x in tail], [x[1] for x in tail], INK, 2.6, maxpts=600)
     p.dot(0, 0, TRUE, 4)
-    p.label(0.05, -0.15, 'unstable focus', TRUE, 11)
-    p.label(0.75, 1.42, 'x1² + x2² = 1.5', ORANGE, 12)
+    p.label(0.08, 0.07, 'unstable focus', TRUE, 11)
+    p.label(0.55, 1.42, 'the fence: x₁² + x₂² = 1.5', ORANGE, 12)
+    p.label(-0.6, -0.45, 'the closed orbit', INK, 12)
     p.save('ct-lc-poincare-bendixson.svg')
 
 

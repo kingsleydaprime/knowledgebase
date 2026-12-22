@@ -60,16 +60,25 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/105-lyapunov-stability-7#What the indirect method says, in full|The indirect method in full]]
 3. **[[control-theory/93-limit-cycles-1|Limit cycles]]**
    - [[control-theory/93-limit-cycles-1#What a limit cycle is|What a limit cycle is]]
+   - [[control-theory/93-limit-cycles-1#The definition, and what it means|The definition, and what it means]]
    - [[control-theory/93-limit-cycles-1#The trouble with linear oscillators|The trouble with linear oscillators]]
    - [[control-theory/93-limit-cycles-1#Limit cycles and their three types|The three types]]
-   - [[control-theory/93-limit-cycles-1#Example 1a: a stable limit cycle|Worked examples]] (2)
+   - [[control-theory/93-limit-cycles-1#Describing a point by distance and angle|Describing a point by distance and angle]]
+   - [[control-theory/93-limit-cycles-1#How fast the distance and the angle change|How fast the distance and the angle change]]
+   - [[control-theory/93-limit-cycles-1#Example 1a: a stable limit cycle|Worked examples]] (3)
    - [[control-theory/93-limit-cycles-1#The recipe for polar systems|The recipe for polar systems]]
+   - [[control-theory/95-limit-cycles-3#Divergence: is the flow spreading or squeezing?|Divergence]]
    - [[control-theory/95-limit-cycles-3#Bendixson's criterion: no limit cycles|Bendixson's criterion]]
+   - [[control-theory/95-limit-cycles-3#Bendixson's criterion: why it works|Bendixson's criterion: why it works]]
    - [[control-theory/95-limit-cycles-3#Bendixson: two examples|Bendixson: two examples]]
    - [[control-theory/95-limit-cycles-3#Poincaré–Bendixson: a limit cycle exists|Poincaré–Bendixson]]
+   - [[control-theory/95-limit-cycles-3#Poincaré–Bendixson: why it is true|Poincaré–Bendixson: why it is true]]
    - [[control-theory/95-limit-cycles-3#Checking that trajectories stay inside|Checking that trajectories stay inside]]
+   - [[control-theory/95-limit-cycles-3#Checking a disc and a ring|Checking a disc and a ring]]
    - [[control-theory/95-limit-cycles-3#Poincaré–Bendixson: worked|Poincaré–Bendixson: worked]]
    - [[control-theory/95-limit-cycles-3#The index theorem|The index theorem]]
+   - [[control-theory/95-limit-cycles-3#The index theorem: what a closed orbit must surround|The index theorem: what a closed orbit must surround]]
+   - [[control-theory/95-limit-cycles-3#Using the index count|Using the index count]]
 4. **[[control-theory/97-lienards-equation-1|Relaxation oscillations]]**
    - Taught together with Liénard's equation: [[control-theory/97-lienards-equation-1|read the same lesson]]
 5. **[[control-theory/97-lienards-equation-1|Liénard's equation]]**
@@ -86,10 +95,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/107-gradient-system-decomposition#Worked example 2: splitting a 2×2 matrix|Worked examples]] (6)
    - [[control-theory/107-gradient-system-decomposition#Limits: finding the split is the hard part|Limits: finding the split is the hard part]]
    - [[control-theory/105-lyapunov-stability-7#What the Lyapunov equation is|The Lyapunov equation]]
+   - [[control-theory/105-lyapunov-stability-7#Energy that only falls|Energy that only falls]]
+   - [[control-theory/105-lyapunov-stability-7#The definition, and what it means|The definition, and what it means]]
+   - [[control-theory/105-lyapunov-stability-7#Where the equation comes from|Where the equation comes from]]
    - [[control-theory/105-lyapunov-stability-7#The theorem, both ways|The theorem, both ways]]
    - [[control-theory/105-lyapunov-stability-7#Solving one by hand|Solving one by hand]]
    - [[control-theory/105-lyapunov-stability-7#The discrete version|The discrete version]]
    - [[control-theory/105-lyapunov-stability-7#The indirect method|The indirect method]]
+   - [[control-theory/105-lyapunov-stability-7#The indirect method: why it works|The indirect method: why it works]]
    - [[control-theory/105-lyapunov-stability-7#Gradient systems and gradient descent|Gradient systems]]
 7. **[[control-theory/108-absolute-stability-1|The circle criterion]]**
    - [[control-theory/108-absolute-stability-1#What absolute stability is|What absolute stability is]]

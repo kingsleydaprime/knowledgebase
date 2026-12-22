@@ -47,9 +47,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/91-phase-plane-5#When linearisation fails: what really happens|When linearisation fails: what really happens]]
 3. **[[control-theory/93-limit-cycles-1|Limit cycles]]**
    - [[control-theory/93-limit-cycles-1#What a limit cycle is|What a limit cycle is]]
+   - [[control-theory/93-limit-cycles-1#The definition, and what it means|The definition, and what it means]]
    - [[control-theory/93-limit-cycles-1#The trouble with linear oscillators|The trouble with linear oscillators]]
    - [[control-theory/93-limit-cycles-1#Limit cycles and their three types|Limit cycles and their three types]]
-   - [[control-theory/93-limit-cycles-1#Example 1a: a stable limit cycle|Worked examples]] (2)
+   - [[control-theory/93-limit-cycles-1#Describing a point by distance and angle|Describing a point by distance and angle]]
+   - [[control-theory/93-limit-cycles-1#How fast the distance and the angle change|How fast the distance and the angle change]]
+   - [[control-theory/93-limit-cycles-1#Example 1a: a stable limit cycle|Worked examples]] (3)
    - [[control-theory/93-limit-cycles-1#The recipe for polar systems|The recipe for polar systems]]
 4. **[[nonlinear-dynamics-and-chaos/03-bifurcations-1|Bifurcations]]**
 5. **[[nonlinear-dynamics-and-chaos/08-strange-attractors|Strange attractors, Poincaré maps and Lorenz maps]]**

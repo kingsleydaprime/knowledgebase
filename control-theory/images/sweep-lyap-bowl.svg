@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img">
-<title>A quadratic Lyapunov function for x dot = Ax with A = [0 1; -1 -1]. Solving PA + A^T P = -I gives P = [1.5 0.5; 0.5 1]. Its level curves x^T P x = c are ellipses (blue). The trajectory from (2, 0) crosses every ellipse inwards, because V dot = -x^T x is negative everywhere except the origin</title>
+<title>A quadratic Lyapunov function for x dot = Ax with A = [0 1; -1 -1]. Solving PA + A^T P = -I gives V = 1.5 x1² + x1 x2 + x2². The blue ellipses join points of equal energy. The path from (2, 0) crosses every ellipse inwards, because V dot = -(x1² + x2²) is negative everywhere except the origin</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <line x1="60.0" y1="175.0" x2="480.0" y2="175.0" stroke="#1f2933" stroke-width="1.2"/>
 <line x1="270.0" y1="310.0" x2="270.0" y2="40.0" stroke="#1f2933" stroke-width="1.2"/>
@@ -14,10 +14,10 @@
 <line x1="418.8" y1="222.9" x2="427.4" y2="220.1" stroke="#7c3aed" stroke-width="2"/>
 <line x1="418.8" y1="222.9" x2="422.0" y2="214.4" stroke="#7c3aed" stroke-width="2"/>
 <circle cx="438.0" cy="175.0" r="5" fill="#dc2626" stroke="none"/>
-<text x="510.0" y="100.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">V = xᵀPx</text>
-<text x="510.0" y="120.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">P = [1.5 0.5; 0.5 1]</text>
-<text x="510.0" y="160.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">V̇ = xᵀ(AᵀP + PA)x</text>
-<text x="510.0" y="180.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">   = −xᵀx &lt; 0</text>
-<text x="510.0" y="220.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">every ellipse is crossed</text>
-<text x="510.0" y="238.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">inwards: V only falls</text>
+<text x="510.0" y="100.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">blue: equal energy</text>
+<text x="510.0" y="120.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">V = 1.5x₁² + x₁x₂ + x₂²</text>
+<text x="510.0" y="160.0" font-size="13" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">purple: the real path</text>
+<text x="510.0" y="180.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">it crosses every ellipse</text>
+<text x="510.0" y="198.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">inwards, so V only falls</text>
+<text x="510.0" y="238.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">V̇ = −(x₁² + x₂²)</text>
 </svg>

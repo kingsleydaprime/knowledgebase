@@ -774,6 +774,7 @@ SUBTOPICS.update({
     "Limit cycles": dict(subs=[
       S("What a limit cycle is", CT + "93-limit-cycles-1#What a limit cycle is", "A limit cycle is an isolated closed path that nearby trajectories spiral toward or away from."),
       S("The three types", CT + "93-limit-cycles-1#Limit cycles and their three types", "Stable, unstable and semi-stable limit cycles."),
+      S("Divergence", CT + "95-limit-cycles-3#Divergence: is the flow spreading or squeezing?", "A number at each point that says whether the flow spreads out or squeezes together."),
       S("Bendixson's criterion", CT + "95-limit-cycles-3#Bendixson's criterion: no limit cycles", "If the divergence keeps one sign in a region, there is no limit cycle there."),
       S("Poincaré–Bendixson", CT + "95-limit-cycles-3#Poincaré–Bendixson: a limit cycle exists", "A region that trajectories can't leave and that has no equilibrium must hold a limit cycle."),
       S("The index theorem", CT + "95-limit-cycles-3#The index theorem", "Any limit cycle must circle equilibria whose indices add up to +1."),
