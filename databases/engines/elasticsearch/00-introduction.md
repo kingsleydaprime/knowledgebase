@@ -4,67 +4,118 @@ id: 6ec09060-945b-4b42-9974-ef50f715ea30
 
 # Introduction to Elasticsearch
 
-**Elasticsearch is a distributed search and analytics engine (built on Lucene) that stores JSON documents in inverted indexes, so text questions are answered by relevance ranking instead of table scans.**
+**Elasticsearch is a search engine for your own data: you type a few words, and it brings back the best matches first.**
 
 ## Before you start
 <!-- bite: 631f048b-cec4-4c93-adbb-d7e840e62bff -->
 
-Before lesson 01, you will need:
+You need:
 
-- a terminal you can type commands into, with Docker and curl available;
-- the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files and names Elasticsearch as the relevance-ranking answer, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns document and search models as ideas. This subject teaches what Elasticsearch does with those ideas, and links back instead of repeating them.
+- a terminal you can type commands into, with Docker and curl installed;
+- to know what a database is and why we use one: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]];
+- to have met databases that store documents: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
 
-You do not need a programming language for lesson 01.
+You don't need a programming language yet.
 
 By the end of this lesson you can:
 
 1. say what Elasticsearch is for, in your own words;
-2. name the route through lessons 01 to 16;
-3. say what you will have built by the end of the subject;
-4. know what to have ready before lesson 01.
+2. explain what an inverted index is;
+3. say why Mama Put still needs PostgreSQL;
+4. say what you will build in this subject.
 
 ## What Elasticsearch is
 <!-- bite: c58df166-1776-42a7-a3e9-8120f5b2c47c -->
 
-The databases subject showed how any database works underneath. But what if the question is "which dishes match *spicy rice*", ranked by how well they match?
+You already know a database can find order number 52 for you. But what if a customer types "spicy rice"? No dish has exactly that name. The customer still expects to see Jollof Rice, and they expect the closest match at the top.
 
-Elasticsearch exists to answer text questions by relevance ranking rather than by scanning rows one by one. In this vault every engine subject builds the same project, the data layer for Mama Put, a food-ordering business with a menu, customers, orders, payments and evening reports, so Elasticsearch's job here is the searchable copy: a dish index first, then customer search, with everything held here a rebuildable copy of a PostgreSQL row.
+That is the job Elasticsearch does. It looks at the words the person typed, finds the dishes that contain them, and gives each dish a score. The dish with the highest score comes first.
 
-The [[databases/index|databases subject]] stays the theory that is true of every engine, and its model lessons own the document and search ideas. This subject is narrower: it teaches what Elasticsearch specifically does with those ideas. Reach for a search engine when the question is "find the text most like this, best matches first" and a rebuilt copy is acceptable. Reach for a relational engine instead as the home of the records themselves, where orders and payments must agree, which is why PostgreSQL stays the system of record throughout this subject. This subject is written-not-run, so it claims no live server behaviour; its replies are modelled shapes to verify when you run them.
+You have used this kind of search many times. When you type something into the search box of an online shop, the best matches come up first. A program like Elasticsearch is often doing the work behind that box.
+
+## What the big definition means
+<!-- bite: 45b6430c-0f35-4074-b6b0-3723b1fe4856 -->
+
+Search for Elasticsearch online and you will meet something like this:
+
+> Elasticsearch is a distributed search and analytics engine, built on Lucene, that stores JSON documents in inverted indexes.
+
+Wait, don't arrest me! It's not as complicated as it looks. Let's take it one piece at a time.
+
+1. **Distributed**: This means it can share the work between many computers. On your laptop, it will use only one.
+2. **Search and analytics engine**: This means it finds things, and it can also count and add them up, like "how many dishes are in each category?"
+3. **Lucene**: This is a free search tool that other programs can use inside them. Elasticsearch uses it to do the actual searching. You won't touch it yourself.
+4. **JSON document**: This is one record written as names and values, like `{"name": "Jollof Rice", "price": 1500}`.
+5. **Inverted index**: This is a list of words, and beside each word, the records that contain it.
+
+The last one is the secret behind the whole thing, so let's look at it properly.
+
+## What an inverted index is
+<!-- bite: 52621c3b-8719-40bc-8187-7b12075e2586 -->
+
+Why is it called "inverted"? Because it turns things the other way round. Normally you start with a dish and read its words. Here you start with a word and get its dishes.
+
+Say Mama Put has three dishes:
+
+| Dish | Name |
+|---|---|
+| 1 | Jollof Rice |
+| 2 | Fried Rice |
+| 3 | Fried Plantain |
+
+Turn it round, and you get this:
+
+| Word | Found in dishes |
+|---|---|
+| fried | 2, 3 |
+| jollof | 1 |
+| plantain | 3 |
+| rice | 1, 2 |
+
+Now a customer types "rice". Elasticsearch goes straight to the word "rice" and sees 1 and 2. It never had to read all the dishes. With three dishes that saves nothing, but with a million dishes it saves a lot of time.
 
 ## Think of it like this
 <!-- bite: 334ba4b8-3fc1-4a97-ac61-637488d314aa -->
 
-Picture the index at the back of a fat cookbook. The recipes themselves sit in page order, but at the back every ingredient and keyword lists the pages where it appears, so finding everything with jollof or chicken takes seconds. The index cards are even sorted into likely usefulness, so the best matches are promised first instead of every page being read in order.
+Think of the back of a big cookbook. There is a list of words there, and beside each word are the pages where you'll find it. You want plantain? You check "plantain" at the back, see page 14 and page 60, and open them. You don't read the whole book.
 
-**Where the analogy stops working:** a printed index never changes, while menus change daily and must be re-indexed, kept in step with the kitchen's real order book, and copied across machines. Here PostgreSQL stays that order book, and Elasticsearch is a rebuildable search copy beside it — a habit this subject teaches from the first index to keeping the copy in sync.
+**Where the picture stops working:** the list at the back of a book never changes after printing, and it doesn't tell you which page is best. Elasticsearch updates its list when the menu changes, and it puts the best match first.
+
+## Why Mama Put still needs PostgreSQL
+<!-- bite: 32369803-e9da-474d-addc-9c01a16b5bee -->
+
+So if Elasticsearch is this good at finding things, why not keep everything in it?
+
+Because finding a dish and looking after money are different jobs. When a customer pays, the order and the payment must be saved together, or not at all. PostgreSQL can promise that. Elasticsearch can't.
+
+So Mama Put uses both. PostgreSQL keeps the real menu, orders and payments. Elasticsearch keeps a **copy** of the parts people search. If the copy ever gets lost or damaged, we just build it again from PostgreSQL.
 
 ## The key ideas, before you start
 <!-- bite: d672d06c-f747-494c-8717-6d5de390711e -->
 
-Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
+Five ideas carry the whole subject. You don't need to remember them now. Each one gets its own lesson.
 
-1. **It holds a search copy, not the main records.** Mama Put's orders stay in PostgreSQL; Elasticsearch keeps a copy built for searching, and can be rebuilt from it (lessons 02, 12 and 15).
-2. **An inverted index maps words to documents.** Like the index at the back of a book, it lists each word and where it appears, after text is split into words and lowercased so "Jollof Rice" matches "jollof" (lesson 06).
-3. **Results come ranked by relevance.** A text search does not just say yes or no; it puts the best match first (lesson 04).
-4. **New documents show up after a short pause.** A document becomes searchable at the next refresh, usually within a second, which is why it is called near real time (lessons 08 and 10).
-5. **An index is split into shards, each with copies.** Shards spread the data across machines, and copies keep it searchable when one machine fails (lesson 11).
+1. **It holds a copy, not the real records.** The real ones stay in PostgreSQL (lessons 02, 12 and 15).
+2. **It looks up words, not dishes.** That is the inverted index you just saw (lesson 06).
+3. **The best match comes first.** Every result gets a score (lesson 04).
+4. **A new dish takes about a second to show up in search.** It is saved at once, but search sees it a moment later (lessons 08 and 10).
+5. **Big data can be cut into pieces.** Each piece is called a shard. Shards can sit on different computers, with spare copies in case one computer fails (lesson 11).
 
 ## What you'll learn in this subject
 <!-- bite: f0170616-97e4-4481-8e83-c555b60723d8 -->
 
-By the end you will have built Mama Put's searchable copy beside PostgreSQL, growing from its first dish index to a version kept in step from a backend. The route is:
+You will build the search for Mama Put's menu, one step at a time:
 
-1. **Installing Elasticsearch and Connecting** — running a single node on your laptop and talking to it for the first time.
-2. **Modelling the Data** — indexes, documents and mappings; Mama Put as searchable documents beside PostgreSQL.
-3. **Querying** — text and exact questions, combined conditions, sorting and trimming the reply.
-4. **Indexes** — the inverted index, analysers and keyword sub-fields behind the searching.
-5. **Transactions and Concurrency** — near-real-time visibility, guarded updates, and the transactions it does not offer.
-6. **How It Stores Data** — segments, the transaction log, refresh and merges.
-7. **Replication and Scaling** — shards, copies and the roles of each node.
-8. **Backups and Recovery** — snapshots, restore, and rebuilding the whole index from PostgreSQL.
-9. **Operating It** — cluster health, shard placement and slow-question discipline.
-10. **From a Backend** — keeping the search copy in sync, and querying it from application code.
+1. **Installing it**: get Elasticsearch running on your laptop.
+2. **Modelling the data**: decide what a dish looks like in it.
+3. **Querying**: ask it questions and get the best dishes first.
+4. **Indexes**: see how it breaks text into words.
+5. **Many changes at once**: what happens when two people edit the same dish.
+6. **How it stores data**: what it writes on the disk.
+7. **Growing**: use more than one computer.
+8. **Backups**: get everything back after a disaster.
+9. **Looking after it**: spot problems and slow searches.
+10. **Using it from a backend**: keep the copy up to date from your own code.
 
 ## Check your understanding
 <!-- bite: da32e0bb-aef0-4cbb-aebe-3a30d8a75220 -->
@@ -72,41 +123,41 @@ By the end you will have built Mama Put's searchable copy beside PostgreSQL, gro
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="145923c1" -->
-   A customer types a few words and wants the best-matching dishes first, not rows read one by one in table order. Which engine in this group answers that shape of question?
-   - [ ] Elasticsearch, which ranks text matches by relevance
+   A customer types a few words and wants the best-matching dishes first. Which of these databases is made for that?
+   - [x] Elasticsearch, which puts the best text match first
    - [ ] SQLite, a whole database in one file with no server
    - [ ] Cassandra, a wide-column database with no single leader
 
    <details><summary>Answer</summary>
 
-   Elasticsearch. It stores documents in inverted indexes so text questions are answered by relevance ranking instead of table scans.
+   Elasticsearch. It looks up the words the customer typed, scores each dish that contains them, and puts the highest score first.
 
    </details>
 
 2. <!-- q: open id="655865c8" -->
-   In your own words, why does PostgreSQL stay the system of record in this subject while Elasticsearch holds a copy?
+   In your own words, why does Mama Put keep the real orders in PostgreSQL and only a copy of the menu in Elasticsearch?
    <details><summary>Answer</summary>
 
-   Model answer: Elasticsearch here is a search copy beside PostgreSQL, built for relevance-ranked text questions. Everything written to it is a rebuildable copy of a PostgreSQL row, so the relational database remains the agreed home of Mama Put's records.
+   Model answer: An order and its payment must be saved together or not at all. PostgreSQL can promise that and Elasticsearch can't. Elasticsearch is only there for searching, so a copy is enough, and we can build it again from PostgreSQL if it gets lost.
 
    </details>
 
-3. <!-- q: gap id="f18cf89d" answers="relevance" -->
-   Elasticsearch answers text questions by ___ ranking, instead of scanning rows one by one.
+3. <!-- q: gap id="f18cf89d" answers="inverted" -->
+   A list of words, with the records that contain each word beside it, is called an ___ index.
    <details><summary>Answer</summary>
 
-   Relevance. Best matches first is the promise that separates a search engine from a table scan.
+   Inverted. It goes from a word to its records, instead of from a record to its words.
 
    </details>
 
 ## Before moving on
 <!-- bite: 46888fcc-9478-4023-bcb1-cf8324b1a9ac -->
 
-Elasticsearch is the search engine this subject builds as a rebuildable copy beside Mama Put's PostgreSQL records, from a first connection through modelling, querying, the inverted index, guarded updates, storage, copies, recovery and operating it, to keeping the copy in sync from a backend.
+Elasticsearch finds things by their words and puts the best match first. It is fast because of the inverted index, which goes from a word to the dishes that contain it. For Mama Put it holds a copy, and the real records stay in PostgreSQL.
 
-Done when: you can summarise in your own words what Elasticsearch is for, name the route from lesson 01 to lesson 15, and say what you will have built.
+**Done when** you can explain to a friend what Elasticsearch does, what an inverted index is, and why PostgreSQL is still there.
 
-**Next:** [[databases/engines/elasticsearch/01-installing-elasticsearch-and-connecting|01 — Installing Elasticsearch and Connecting]], where you run a single node on your laptop for the first time.
+**Next:** [[databases/engines/elasticsearch/01-installing-elasticsearch-and-connecting|01 — Installing Elasticsearch and Connecting]], where you get it running on your laptop.
 
 ## Related
 <!-- bite: 83e4f3a5-270a-4f8e-94f7-7c2f986022b2 -->
@@ -117,4 +168,4 @@ Done when: you can summarise in your own words what Elasticsearch is for, name t
 ## About this lesson
 <!-- bite: f9d636b9-84fe-4085-82be-bda5a788b60c -->
 
-**Level:** Beginner. **Covers:** what Elasticsearch is, where it sits beside the databases core, and the route through this subject. Sources: this subject's index and lesson 01 of this subject.
+**Level:** Beginner. **Covers:** what Elasticsearch is, the inverted index, why it sits beside PostgreSQL, and the route through this subject.

@@ -4,62 +4,69 @@ id: a7aeae40-90ee-423d-954a-a48a9f1e092b
 
 # Installing Elasticsearch and Connecting
 
-**Elasticsearch is a distributed search and analytics engine built on Lucene that stores JSON documents in inverted indexes, so text questions are answered by relevance ranking instead of table scans.**
+**Elasticsearch runs quietly in the background on your computer, and you talk to it by sending it web requests.**
 
 ## Before you start
 <!-- bite: 9e2309b2-683a-4ea1-96da-3c3ce4df2c01 -->
 
 You need:
 
-- a terminal you can type commands into, with Docker and `curl` (the command-line HTTP client) available;
-- the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files and names Elasticsearch as the relevance-ranking answer, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns document and search models as ideas. This subject teaches what Elasticsearch does with those ideas, and links back instead of repeating them.
+- [[databases/engines/elasticsearch/00-introduction|00 — Introduction to Elasticsearch]], where you met the inverted index;
+- a terminal, with Docker and `curl` installed.
 
-You do not need a programming language for this lesson.
+You don't need a programming language.
 
 **After this lesson you will be able to:**
 
-1. start the pinned Elasticsearch 8 line in a single-node container with its data directory kept in a volume;
-2. say the laptop-only security spellings and why they must never reach production;
-3. read the `GET /` and `GET /_cluster/health` shapes and prove which server answered;
-4. index a first dish document and say honestly that every shape here is written, not run.
+1. start Elasticsearch on your laptop;
+2. check that it is running, and which version answered;
+3. save your first dish and read it back;
+4. say which settings are only safe on your own laptop.
 
-**How to study it:** type every command yourself. Before each modelled reply, predict what it will show, then check against your own node when you run it. Honesty first: when this subject was written, `docker images` on the author's machine listed many images but no Elasticsearch image at all, nothing was pulled, and no server was run. Every REST shape in all ten lessons is therefore labelled WRITTEN-NOT-RUN and modelled in Python, never quoted as observed `curl` output.
+**Not run yet:** the commands in this lesson haven't been tried on a live server, so your replies may look slightly different.
 
-## What Elasticsearch is
+## What we are installing
 <!-- bite: 165e8bc4-d5c7-4430-ab14-2328a7c5452c -->
 
-Elasticsearch answers text questions by relevance instead of scanning rows, so how do you start one node on your laptop, prove it is the version you asked for, and index a first dish without fooling yourself? A node is one running copy of the server; a cluster is the nodes working as one system; an index is a collection of JSON documents built for searching; a document is one JSON object, such as one dish. On a laptop it usually runs as one node inside a container, which is a sealed box with its own files and settings.
+In the last lesson we saw how Elasticsearch finds a dish by its words. But where does it live, and how do we talk to it?
 
-In this subject the search copy grows beside PostgreSQL, which stays the system of record: a searchable dish index first, then customer search, with every Elasticsearch document a rebuildable copy of a PostgreSQL row. Safely ignore any lesson phrasing that sounds like Elasticsearch owns Mama Put's orders, payments or money; it never does here.
+It isn't an app with a window and buttons. It is a **server**: a program that sits and waits for requests, then answers them. Your browser talks to websites the same way.
 
-This subject teaches the ideas of the [[databases/index|databases subject]] from Elasticsearch's side. The theory stays there; here you learn the commands, the mapping names, the traps and the exact words the REST API uses back at you.
+So there are two things to do here. First we start the server, using Docker so nothing gets scattered around your computer. Then we send it requests with `curl`, a small tool that sends web requests from the terminal.
 
 ## Think of it like this
 <!-- bite: 84133ec6-d9fa-4318-a46a-65771f5923cc -->
 
-Think of the inverted index as the index at the back of a cookery book. The book's pages are the dishes in order, but at the back every interesting word has its own entry — "rice" sends you to pages 1 and 5, "spicy" to page 4 — so you never read the whole book to answer a word question. Elasticsearch builds that back-of-book index for every word in every document, and ranks the hits instead of merely listing them.
+Think of a food seller working behind a small window. You can't see the kitchen. You go to the window, say what you want, and something comes back through it.
 
-**Where the picture stops working.** A printed book index is finished when the book is printed. A search index is live machinery: new documents are invisible until a refresh (lesson 08), old versions hide inside immutable segments until merges discard them (lesson 10), and the index is split into shard copies across nodes (lesson 11). The catalogue picture gets you the vocabulary; the worked examples price where it bends.
+Elasticsearch is the seller, and Docker is the shop it works in. The window has a number, called a **port**. Ours is 19200. Every `curl` command in this lesson is you walking up to window 19200 and asking for something.
 
-## 1. Why this lesson exists
+**Where the picture stops working:** a seller can guess what you mean when you say it badly. A server can't. If the request is wrong, you get an error.
+
+## 1. Why we check the version
 <!-- bite: ebc924e5-0b70-42c0-9a00-ce78c7c554df -->
 
-Every later lesson in this subject sends REST requests to a real server. If the connection is wrong, every result after it is a guess. Two version traps hide here. First, this vault pins `docker.elastic.co/elasticsearch/elasticsearch:8`, the floating 8 line, labelled unverified because no 8 image was present locally to run. Second, security is on by default in the 8 line, so the naive container start most tutorials copy either refuses anonymous laptop requests or demands a generated password and certificate dance. The single-node laptop spellings in Step 1 exist to teach that trap honestly, with the production warning attached in the same breath.
+Can't we just start it and move on? We could, but two things catch people out.
+
+1. **The wrong server may answer.** If an old Elasticsearch is already running on your computer, your requests may go to that one. So we always ask, "Who are you?"
+2. **Version 8 is locked by default.** It wants a password and a secure connection. On your own laptop we turn that off to keep learning simple. On a real server, you never do.
 
 ## Terms used in this lesson
 <!-- bite: f909093c-791e-434a-97d9-a79801c8a00d -->
 
-1. **Node**: This is one running Elasticsearch server process. Everything in lessons 01 to 10 runs on one node; lesson 11 adds more.
-2. **Cluster**: This is the set of nodes that act as one system and answer as one API. A one-node cluster is still a cluster, with cluster health to read.
-3. **Index**: This is a collection of JSON documents built for searching, roughly a search-optimised table. Lesson 02 defines it fully.
-4. **Document**: This is one JSON object stored in an index, such as one dish with name, price and tags fields.
-5. **JVM heap**: This is the Java virtual machine memory the server uses to hold its working structures, sized with `-Xms` (start) and `-Xmx` (maximum). This subject names the laptop sizing and does not deep-teach tuning.
-6. **Near-real-time**: This is the visibility promise: a document is searchable shortly after indexing, after the next refresh (default every $1$ second), not instantly and not never.
+1. **Node**: This is one running copy of Elasticsearch. We will have one.
+2. **Cluster**: This is a group of nodes working together. One node alone still counts as a cluster.
+3. **Document**: This is one record written in JSON, such as one dish.
+4. **Index**: This is a group of documents you can search, such as all the dishes. Lesson 02 explains it fully.
+5. **Container**: This is a sealed box that Docker runs a program in, with its own files and settings.
+6. **Volume**: This is a storage space that Docker keeps outside the container, so your data stays when the container is deleted.
+7. **Heap**: This is the part of the computer's memory that Elasticsearch works in.
+8. **Refresh**: This is the moment when newly saved documents become visible to search. It normally happens about every second.
 
-## Step 1: start one node, laptop spellings only
+## Step 1: start Elasticsearch
 <!-- bite: 80ab3978-c7f5-4795-9ff4-22372361a68d -->
 
-Run this once (WRITTEN-NOT-RUN shape; the first run pulls the pinned image, which this subject's author did not do):
+Run this in your terminal. The first time takes a while, because Docker has to download it.
 
 ```sh
 docker run --name mama-put-es -d \
@@ -71,35 +78,78 @@ docker run --name mama-put-es -d \
   docker.elastic.co/elasticsearch/elasticsearch:8
 ```
 
-Read it piece by piece. `-p 19200:9200` publishes the container's REST port $9200$ as host port $19200$, so a busy $9200$ on your machine never blocks the lesson server. The volume keeps the data directory outside the container. `discovery.type=single-node` tells the node it is the whole cluster, so it never waits for peers that do not exist. `xpack.security.enabled=false` turns the 8 line's default-on security off for this laptop container only, because a passwordless, certificate-free local node is the teaching shape. **Never carry that spelling to production:** a real cluster keeps security on, uses authenticated users or API keys over TLS (transport layer security), and lesson 13 returns to what that costs. The heap spelling sets start and maximum heap equal at $512m$, the small laptop size named in this subject; a busier machine raises both together, and nobody in this subject sizes production heaps from a lesson.
+## What each line of that command does
+<!-- bite: f915088c-c1d1-4f51-b767-10f04edcf5d7 -->
 
-On Linux hosts the container can also refuse to start over the host's virtual memory map count. The vault's DevOps reference names the host fix, `sudo sysctl -w vm.max_map_count=262144`, written here as a named trap, not a run performed for this subject.
+Yh, I know, it's a lot of dashes. But each line does one small job:
 
-## Step 2: prove who answered
+- `--name mama-put-es -d` names the container and runs it in the background.
+- `-p 19200:9200` opens window 19200 on your laptop. Inside the container, Elasticsearch listens on 9200.
+- `-v mama-put-es-data:…` keeps your data in a volume.
+- `discovery.type=single-node` says, "You are alone, don't wait for other nodes."
+- `xpack.security.enabled=false` turns off the password.
+- `ES_JAVA_OPTS="-Xms512m -Xmx512m"` gives it 512 MB of memory to work in.
+- The last line says what to download: Elasticsearch, version 8.
+
+**Never use `xpack.security.enabled=false` on a real server.** Anybody who can reach it could read or delete your data. Lesson 13 shows how to keep it locked.
+
+**On Linux**, if the container stops by itself, check `docker logs mama-put-es`. If it complains about `vm.max_map_count`, run `sudo sysctl -w vm.max_map_count=262144` and start it again.
+
+## Step 2: ask who is there
 <!-- bite: b128a654-130f-422d-8ac5-457415bb51ef -->
 
-**Predict first:** you expect the version probe to answer a `version.number` beginning `8.`, one node, and no error. The written shapes (modelled, not observed):
+Give it about a minute to wake up, then send two requests:
 
 ```sh
-curl http://localhost:19200/
-curl http://localhost:19200/_cluster/health?pretty
+curl "http://localhost:19200/"
+curl "http://localhost:19200/_cluster/health?pretty"
 ```
 
-Modelled answers, field by field: the root probe carries `cluster_name`, a `version` object whose `number` begins `8.`, and `tagline`; the health probe carries `status`, `number_of_nodes` $1$, `number_of_data_nodes` $1$, and unassigned-shard counts for the shards this subject creates. If your version number begins `7.`, you are talking to a different server than the one the command started, which is exactly the trap worked example 2 teaches you to catch.
+The first one asks, "Who are you?" Look for `version`, then `number`. It should start with `8.`. If it starts with `7.`, a different server answered you.
+
+The second one asks, "How are you?" Look for `status`, which is a colour, and `number_of_nodes`, which should be 1.
 
 ![The path from docker run to a first answer: start the container behind the curl probes and read the version reply.](images/es-01-connect-path.svg)
 
-## Step 3: the probes you will live in
+## Step 3: save your first dish
 <!-- bite: 263f56e8-199a-442f-a9fc-e5f428383cb9 -->
 
-Four checks cover most of this subject:
+Now let's give it something to keep. This saves Jollof Rice as dish number 1:
 
-- `GET /` reports cluster name and server version: who answered, in numbers;
-- `GET /_cluster/health` reports status colour, node counts and shard counts: how the cluster is doing;
-- `PUT /dishes/_doc/1` indexes one document under a known id, answering `result` and `_version`;
-- `GET /dishes/_doc/1` reads one document back by id (a real-time read; search visibility is lesson 08's near-real-time story).
+```sh
+curl -X PUT "http://localhost:19200/dishes/_doc/1?pretty" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Jollof Rice", "price": 1500}'
+```
 
-To stop the server without deleting anything: `docker stop mama-put-es`. To start it again: `docker start mama-put-es`. To remove it entirely, volume included only when you mean it: `docker rm mama-put-es`, then `docker volume rm mama-put-es-data`.
+Look for `"result": "created"` in the reply. Now read it back:
+
+```sh
+curl "http://localhost:19200/dishes/_doc/1?pretty"
+```
+
+Your dish is inside `_source`. This one is only for practice, so delete it. Lesson 02 builds the dishes properly:
+
+```sh
+curl -X DELETE "http://localhost:19200/dishes"
+```
+
+## Stopping and starting it again
+<!-- bite: a021e9ba-ab95-4a6a-876c-f2a770b5b485 -->
+
+Elasticsearch uses a lot of memory, so stop it when you finish for the day:
+
+```sh
+docker stop mama-put-es
+docker start mama-put-es
+```
+
+Your data is still there when you start it again. To remove everything, data included:
+
+```sh
+docker rm -f mama-put-es
+docker volume rm mama-put-es-data
+```
 
 ## Worked example 1: the fresh single-node health shape
 <!-- bite: f6d938fe-23ad-4167-bcb9-075a0ee5b43d -->
@@ -157,9 +207,6 @@ To stop the server without deleting anything: `docker stop mama-put-es`. To star
 **Knowns:** published $19200$, container $9200$; heap spellings `-Xms512m -Xmx512m`.
 
 **Want:** the port distance, and whether the heap pair matches $= ?$
-
-## Worked example 4 continued: the port door and the heap, in two subtractions
-<!-- bite: 1239ae8e-d30c-4bae-bde9-7176bb01da31 -->
 
 **Put in the values:** distance $= 19200 - 9200 = \mathbf{10000}$, one subtraction, everything else copied. Heap pair: start $512m$, maximum $512m$, and $512 = 512$ is true, so the pair matches the named laptop shape. Neither number was measured on a running server for this subject; both are the written spellings your own first run must confirm, heap behaviour included.
 
@@ -311,7 +358,7 @@ You are ready for the next note when you can, without looking:
 
 **Recap:** Elasticsearch runs here as one node of a one-node cluster, pinned to the `8` line and labelled unverified. `GET /` names the answering version, `GET /_cluster/health` names the assignment, security-off and single-node discovery are laptop-only spellings, and every shape in this subject is written-not-run until a live eight-line run confirms it.
 
-**Previous:** none in this subject; this lesson opens it. For the theory it builds on, read [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
+**Previous:** [[databases/engines/elasticsearch/00-introduction|00 — Introduction to Elasticsearch]].
 
 **Next:** [[databases/engines/elasticsearch/02-modelling-the-data-1|02 — Modelling the Data 1: Mappings, Text and Keyword]]. The empty index gets its mapping: fields declared before any document, text against keyword, and the dishes index beside PostgreSQL.
 

@@ -2,7 +2,7 @@
 
 ## What Elasticsearch is
 
-**Elasticsearch is a distributed search and analytics engine (built on Lucene) that stores JSON documents in inverted indexes, so text questions are answered by relevance ranking instead of table scans.**
+**Elasticsearch is a search engine for your own data: you type a few words, and it brings back the best matches first.**
 
 This subject teaches every idea in the [[databases/index|databases subject]] from Elasticsearch's side: how you model data in it, query it, index it, keep it correct when many people write at once, and run it in production. The databases subject stays the theory that is true of every engine; this one is what Elasticsearch actually does. Kind of database: search engine.
 
