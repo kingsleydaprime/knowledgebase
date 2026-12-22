@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 260" width="700" height="260" role="img">
+<title>From slopes to a disc, for the sector from 1 to 2. Slope 1 gives the point minus 1, slope 1.25 gives minus 0.8, slope 2 gives minus 0.5. The disc is the circle drawn with minus 1 and minus 0.5 as the two ends of its diameter. Its centre is minus 0.75 and its radius is 0.25</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="260.0" cy="135.0" r="100" fill="#fee2e2" stroke="#dc2626"/>
+<line x1="60.0" y1="135.0" x2="640.0" y2="135.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="560.0" y1="40.0" x2="560.0" y2="230.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="567.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<circle cx="160.0" cy="135.0" r="5.5" fill="#7c3aed" stroke="none"/>
+<text x="152.0" y="125.0" font-size="13.5" fill="#7c3aed" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">−1</text>
+<circle cx="240.0" cy="135.0" r="5.5" fill="#7c3aed" stroke="none"/>
+<text x="240.0" y="157.0" font-size="13.5" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−0.8</text>
+<circle cx="360.0" cy="135.0" r="5.5" fill="#7c3aed" stroke="none"/>
+<text x="368.0" y="125.0" font-size="13.5" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">−0.5</text>
+<text x="152.0" y="155.0" font-size="12" fill="#7c3aed" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">slope a = 1</text>
+<text x="368.0" y="155.0" font-size="12" fill="#7c3aed" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">slope b = 2</text>
+<text x="240.0" y="175.0" font-size="12" fill="#7c3aed" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">slope 1.25</text>
+<circle cx="260.0" cy="135.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="260.0" y="123.0" font-size="12.5" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">centre −0.75</text>
+<text x="260.0" y="77.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">keep out</text>
+</svg>

@@ -3,9 +3,10 @@ check every number their worked steps print.
 
     python3 scripts/diagrams/control_ssg531.py      # run from the vault root
 
-Lessons so far: 87, 89, 91, 105, 93, 95 (2026-12-22). Output: control-theory/images/ssg531-*.svg.
+Lessons so far: 87, 89, 91, 105, 93, 95, 97, 107, 108 (2026-12-22). Output: control-theory/images/ssg531-*.svg.
 The older pictures of these lessons are in control_theory.py (fig_30 to fig_34) and
-control_sweep.py (two_views to bendixson_examples, and lyap_bowl to gd_steps).
+control_sweep.py (two_views to bendixson_examples, and lyap_bowl to gd_steps); 97, 107 and 108's are in
+control_wave34.py (lesson56, lesson107_decomposition, lesson61).
 """
 import math
 import os
@@ -627,12 +628,428 @@ def trap_working():
     assert round(0.25 * math.exp(-2), 3) == 0.034
 
 
+# ---------------- lesson 97 ----------------
+
+def push_and_brake():
+    f = lambda x: x * x - 1                                       # mu = 1
+    assert f(0) == -1 and f(1) == f(-1) == 0 and f(2) == 3
+    s = Svg(700, 250, 'A ball swinging left and right. Between minus 1 and 1 the damping is negative, so the ball is pushed '
+                      'along and gains energy. Outside, the damping is positive, so the ball is braked and loses energy')
+    X = lambda x: 350 + 120 * x
+    y = 130
+    s.rect(X(-2.5), y - 45, 180, 90, RED, opacity=0.13)
+    s.rect(X(1), y - 45, 180, 90, RED, opacity=0.13)
+    s.rect(X(-1), y - 45, 240, 90, GREEN, opacity=0.15)
+    s.line(X(-2.5), y + 45, X(2.5), y + 45, INK, 2)
+    for t in (-2, -1, 0, 1, 2):
+        s.line(X(t), y + 45, X(t), y + 51)
+        label(s, X(t), y + 67, str(t).replace('-', '−'), GREY, 12, weight='normal')
+    label(s, X(0), y + 92, 'position x', INK, 12.5, weight='normal')
+    s.circle(X(0), y, 13, BLUE)
+    arrow(s, X(0) + 18, y, X(0) + 85, y, GREEN, 4)
+    s.circle(X(1.9), y, 13, BLUE)
+    arrow(s, X(1.9) - 18, y, X(1.9) - 72, y, RED, 4)
+    label(s, X(0), 62, 'middle: damping is negative', GREEN, 13)
+    label(s, X(0), 44, 'PUSH, gains energy', GREEN, 13)
+    for c in (-1.75, 1.75):
+        label(s, X(c), 44, 'BRAKE, loses energy', RED, 13)
+        label(s, X(c), 62, 'damping is positive', RED, 13)
+    s.save('ssg531-push-and-brake.svg', OUT)
+
+
+def adding_damping():
+    f = lambda x: 5 * (x * x - 1)
+    F = lambda x: 5 * (x ** 3 / 3 - x)
+    n = 20000
+    for b in (1, 2, math.sqrt(3)):
+        assert close(sum(f((i + 0.5) * b / n) * b / n for i in range(n)), F(b), 1e-6)
+    assert round(F(1), 2) == -3.33 and round(F(2), 2) == 3.33 and abs(F(math.sqrt(3))) < 1e-12 and round(math.sqrt(3), 2) == 1.73
+    s = Svg(720, 320, 'Left: the damping f for mu = 5. From 0 to 1 it is below the line, so the area counts as negative. After '
+                      '1 it is above the line. Right: the total F. It falls to minus 3.33 at x = 1, comes back to 0 at '
+                      'x = 1.73, and then keeps rising')
+    pl = Plot(s, 55, 265, 270, 215, (0, 2.1), (-6, 17.5))
+    for a, b, col in ((0, 1, GREEN), (1, 2, RED)):
+        pts = [(a + (b - a) * i / 60) for i in range(61)]
+        s.add('<path d="M ' + ' L '.join(f'{pl.X(x):.1f} {pl.Y(f(x)):.1f}' for x in pts) +
+              f' L {pl.X(b):.1f} {pl.Y(0):.1f} L {pl.X(a):.1f} {pl.Y(0):.1f} Z" fill="{col}" fill-opacity="0.2"/>')
+    pl.axes(yt=(-5, 0, 5, 10, 15))
+    s.line(pl.X(0), pl.Y(0), pl.X(2.1), pl.Y(0), INK, 1.3)
+    for t in (1, 2):
+        label(s, pl.X(t) + 9, pl.Y(0) + 16, str(t), GREY, 12, weight='normal')
+    pl.curve(f, BLUE, 0, 2.05)
+    label(s, 190, 28, 'the damping f(x) = 5(x² − 1)', BLUE, 13.5)
+    label(s, pl.X(0.47), pl.Y(0) - 8, 'below: area is −', GREEN, 12)
+    label(s, pl.X(1.75), pl.Y(0) - 22, 'above:', RED, 12)
+    label(s, pl.X(1.75), pl.Y(0) - 8, 'area +', RED, 12)
+    label(s, 190, 300, 'position x', INK, 12.5, weight='normal')
+    pl = Plot(s, 415, 265, 270, 215, (0, 2.3), (-4.5, 5.5))
+    pl.axes(yt=(-4, -2, 0, 2, 4))
+    s.line(pl.X(0), pl.Y(0), pl.X(2.3), pl.Y(0), INK, 1.3)
+    pl.curve(F, PURPLE, 0, 2.17)
+    label(s, 550, 28, 'the total so far, F(x)', PURPLE, 13.5)
+    pl.dot(1, F(1), INK, 5)
+    label(s, pl.X(1), pl.Y(F(1)) + 20, 'lowest: (1, −3.33)', INK, 12)
+    pl.dot(math.sqrt(3), 0, INK, 5)
+    label(s, pl.X(math.sqrt(3)) - 8, pl.Y(0) - 10, 'back to 0 at 1.73', INK, 12, 'end')
+    label(s, 550, 300, 'position x', INK, 12.5, weight='normal')
+    s.save('ssg531-adding-damping.svg', OUT)
+
+
+def folds():
+    F = lambda x: 5 * (x ** 3 / 3 - x)
+    r3 = math.sqrt(3)
+    assert round(F(-1), 2) == 3.33 and round(F(1), 2) == -3.33 and abs(F(r3)) < 1e-12 and abs(F(-r3)) < 1e-12
+    s = Svg(640, 290, 'The curve F for mu = 5. It rises to a fold at (minus 1, 3.33), falls to a fold at (1, minus 3.33), and '
+                      'rises again. It is 0 at minus 1.73, 0 and 1.73')
+    pl = Plot(s, 60, 250, 380, 215, (-2.2, 2.2), (-6.5, 6.5))
+    pl.axes(xt=(-2, -1, 0, 1, 2), yt=(-6, -3, 0, 3, 6), xl='position x')
+    s.line(pl.X(-2.2), pl.Y(0), pl.X(2.2), pl.Y(0), INK, 1.2)
+    pl.curve(F, PURPLE, -2.13, 2.13, w=3)
+    for x in (-1, 1):
+        s.line(pl.X(x) - 32, pl.Y(F(x)), pl.X(x) + 32, pl.Y(F(x)), RED, 2)
+        pl.dot(x, F(x), RED, 5.5)
+        label(s, pl.X(x), pl.Y(F(x)) + (22 if x > 0 else -12), 'fold', RED, 13)
+    for x in (-r3, r3):
+        pl.dot(x, 0, INK, 5)
+    label(s, 465, 90, 'purple: the curve F(x)', PURPLE, 13, 'start')
+    label(s, 465, 125, 'red: flat there, slope 0', RED, 13, 'start')
+    label(s, 465, 160, 'black: F is 0', INK, 13, 'start')
+    label(s, 465, 178, 'at −1.73 and 1.73', INK, 12.5, 'start', 'normal')
+    s.save('ssg531-folds.svg', OUT)
+
+
+def lienard_working():
+    """The Lienard transformation, the energy rule and the F = x^3 - 2x example."""
+    F = lambda x: 5 * (x ** 3 / 3 - x)
+    for x, v in ((0.4, 1.1), (1.7, -0.6), (-2.1, 0.3)):
+        a = 5 * (1 - x * x) * v - x                               # x double dot, from the equation
+        assert close(a + 5 * (x * x - 1) * v, -x, 1e-9)           # y dot = x double dot + f(x) x dot = -x
+        y = v + F(x)
+        assert close(x * (y - F(x)) + y * (-x), -x * F(x), 1e-9)  # E dot = -x F(x)
+    assert close(-1 * F(1), 3.333, 1e-3) and close(-2 * F(2), -6.667, 1e-3)
+    G = lambda x: x ** 3 - 2 * x
+    assert G(1) == -1 and G(2) == 4 and round(math.sqrt(2), 2) == 1.41 and abs(G(math.sqrt(2))) < 1e-12
+    ends = []
+    for x0 in ([0.1, 0.0], [3.0, 0.0]):
+        _, xs = sim(lambda p: [p[1] - G(p[0]), -p[0]], x0, 60.0, 12000)
+        ends.append(max(p[0] for p in xs[-4000:]))
+    assert close(ends[0], ends[1], 1e-3)                          # both starts reach the same loop
+    return ends[0]
+
+
+def energy_in_out():
+    F = lambda x: 5 * (x ** 3 / 3 - x)
+    g = lambda x: -x * F(x)
+    r3 = math.sqrt(3)
+    assert g(1) > 0 > g(2) and abs(g(r3)) < 1e-12
+    s = Svg(640, 300, 'The rate at which the energy changes, minus x times F of x, for mu = 5. Between minus 1.73 and 1.73 it '
+                      'is positive, so energy goes in. Outside it is negative, so energy goes out')
+    pl = Plot(s, 60, 255, 360, 215, (-2.15, 2.15), (-11.5, 5.5))
+    s.rect(pl.X(-r3), 40, pl.X(r3) - pl.X(-r3), 215, GREEN, opacity=0.12)
+    s.rect(pl.X(-2.15), 40, pl.X(-r3) - pl.X(-2.15), 215, RED, opacity=0.12)
+    s.rect(pl.X(r3), 40, pl.X(2.15) - pl.X(r3), 215, RED, opacity=0.12)
+    pl.axes(xt=(-1.73, -1, 0, 1, 1.73), yt=(-10, -5, 0, 5), xl='position x')
+    s.line(pl.X(-2.15), pl.Y(0), pl.X(2.15), pl.Y(0), INK, 1.3)
+    pl.curve(g, PURPLE, -2.13, 2.13)
+    label(s, pl.X(0), 28, 'how fast the energy changes, Ė = −xF(x)', PURPLE, 13)
+    label(s, 440, 110, 'green, small x:', GREEN, 13, 'start')
+    label(s, 440, 128, 'energy goes in', GREEN, 12.5, 'start', 'normal')
+    label(s, 440, 170, 'red, large x:', RED, 13, 'start')
+    label(s, 440, 188, 'energy goes out', RED, 12.5, 'start', 'normal')
+    s.save('ssg531-energy-in-out.svg', OUT)
+
+
+def mu_compare():
+    s = Svg(720, 400, 'Van der Pol, x against time. Top, mu = 1: a smooth wave, amplitude 2.01, period 6.66 seconds. Bottom, '
+                      'mu = 5: slow creeping, then a sudden jump, amplitude 2.02, period 11.61 seconds')
+    for k, (mu, col, amp, per, t) in enumerate(((1, BLUE, 2.01, 6.66, 'μ = 1: a smooth wave'),
+                                                (5, ORANGE, 2.02, 11.61, 'μ = 5: creep, jump, creep, jump'))):
+        ts, xs = sim(lambda x: [x[1], mu * (1 - x[0] ** 2) * x[1] - x[0]], [2.0, 0.0], 100.0, 20000)
+        v = [p[0] for p in xs]
+        up = [i for i in range(1, len(v)) if v[i - 1] < 0 <= v[i]]
+        zero = lambda i: ts[i - 1] - v[i - 1] / (v[i] - v[i - 1]) * (ts[i] - ts[i - 1])
+        assert round(zero(up[-1]) - zero(up[-2]), 2) == per and round(max(v[10000:]), 2) == amp
+        t0 = zero(up[-6])
+        pl = Plot(s, 60, 165 + 185 * k, 620, 120, (0, 30), (-2.5, 2.5))
+        pl.axes(xt=(0, 5, 10, 15, 20, 25, 30), yt=(-2, 0, 2), xl='time (s)' if k else '')
+        s.line(pl.X(0), pl.Y(0), pl.X(30), pl.Y(0), GREY, 1)
+        s.path('M ' + ' L '.join(f'{pl.X(a - t0):.1f} {pl.Y(b):.1f}' for a, b in list(zip(ts, v))[::4]
+                                 if 0 <= a - t0 <= 30), col, 2.6)
+        label(s, 60, 32 + 185 * k, t, col, 14, 'start')
+        label(s, 680, 32 + 185 * k, f'amplitude {amp}, period {per} s', col, 13, 'end')
+    s.save('ssg531-mu-compare.svg', OUT)
+
+
+def lienard_example():
+    amp = lienard_working()
+    F = lambda x: x ** 3 - 2 * x
+    s = Svg(700, 310, 'The worked example. Left: F = x cubed minus 2x. It is 0 at x = 0, negative up to x = 1.41, 0 again '
+                      'there, and then rises for ever. Right: a path starting near the middle and one starting far out both '
+                      'end on the same loop')
+    pl = Plot(s, 55, 265, 260, 215, (0, 2.1), (-1.8, 5))
+    pl.axes(xt=(0, 0.5, 1, 1.41, 2), yt=(-1, 0, 1, 2, 3, 4, 5), xl='position x')
+    s.line(pl.X(0), pl.Y(0), pl.X(2.1), pl.Y(0), INK, 1.3)
+    pl.curve(F, PURPLE, 0, 2.08)
+    pl.dot(math.sqrt(2), 0, INK, 5)
+    label(s, pl.X(1.38), pl.Y(0) - 12, 'p = 1.41', INK, 12.5, 'end')
+    label(s, 185, 28, 'F(x) = x³ − 2x', PURPLE, 13.5)
+    pp = plane(s, 390, 280, 270, 235, (-2.7, 2.7), (-3, 3), 'x', 'y')
+    g = lambda p: [p[1] - F(p[0]), -p[0]]
+    for x0, col in (([0.15, 0.0], BLUE), ([2.5, 2.6], ORANGE)):
+        _, xs = sim(g, x0, 40.0, 16000)
+        path_xy(pp, xs[:7000], col, 1.8, arrow_at=0.1)
+    _, xs = sim(g, [amp, F(amp)], 40.0, 16000)
+    path_xy(pp, xs[-4000:], INK, 3)
+    pp.dot(0, 0, RED, 4)
+    label(s, 525, 28, 'every start ends on the black loop', INK, 13)
+    s.save('ssg531-lienard-example.svg', OUT)
+
+
+# ---------------- lesson 107 ----------------
+
+def split_idea():
+    s = Svg(700, 300, 'One motion split into two. At a point on a hill, the green arrow points straight downhill and the orange '
+                      'arrow points along the slope. Put them end to end and you get the blue arrow, the real motion')
+    cx, cy = 190, 160
+    for r in (45, 80, 115):
+        s.circle(cx, cy, r, 'none', LIGHT if r != 80 else GREY)
+    s.circle(cx, cy, 4, RED)
+    label(s, cx, cy + 20, 'lowest point', RED, 12)
+    px, py = cx + 80 * math.cos(math.radians(40)), cy - 80 * math.sin(math.radians(40))
+    dn, tn = (-math.cos(math.radians(40)), math.sin(math.radians(40))), (-math.sin(math.radians(40)), -math.cos(math.radians(40)))
+    assert abs(dn[0] * tn[0] + dn[1] * tn[1]) < 1e-12             # a right angle
+    a, b = 42, 75
+    arrow(s, px, py, px + a * dn[0], py + a * dn[1], GREEN, 3.5)
+    arrow(s, px, py, px + b * tn[0], py + b * tn[1], ORANGE, 3.5)
+    ex, ey = px + a * dn[0] + b * tn[0], py + a * dn[1] + b * tn[1]
+    s.line(px + a * dn[0], py + a * dn[1], ex, ey, GREY, 1.3, '4 4')
+    s.line(px + b * tn[0], py + b * tn[1], ex, ey, GREY, 1.3, '4 4')
+    arrow(s, px, py, ex, ey, BLUE, 3.5)
+    s.circle(px, py, 6, INK)
+    label(s, 350, 90, 'grey: points of equal height', GREY, 13, 'start')
+    label(s, 350, 125, 'green: straight downhill, −∇P', GREEN, 13, 'start')
+    label(s, 350, 160, 'orange: the rest, h (here it only turns)', ORANGE, 13, 'start')
+    label(s, 350, 195, 'blue: the real motion, both together', BLUE, 13, 'start')
+    s.save('ssg531-split-idea.svg', OUT)
+
+
+def remainder_cases():
+    s = Svg(700, 280, 'The leftover, seen on the lines of equal height. Left: it runs along the line, so the height does not '
+                      'change because of it. Right: part of it points uphill, so it can push the height up')
+    for i, (t, col, ang) in enumerate((('∇P · h = 0: safe', GREEN, 90), ('∇P · h is positive: check', RED, 35))):
+        cx, cy = 175 + 350 * i, 185
+        for r in (40, 75, 110):
+            s.path(f'M {cx - r} {cy + 30} A {r} {r} 0 0 1 {cx + r} {cy + 30}', GREY if r == 75 else LIGHT, 1.8)
+        s.circle(cx, cy + 30, 4, RED)
+        label(s, cx, cy + 50, 'low', RED, 12)
+        x, y = cx, cy + 30 - 75
+        arrow(s, x, y, x, y - 55, PURPLE, 3)                       # uphill
+        a = math.radians(ang)
+        arrow(s, x, y, x + 72 * math.sin(a), y - 72 * math.cos(a), ORANGE, 3.5)
+        s.circle(x, y, 5, INK)
+        label(s, x - 10, y - 42, '∇P, uphill', PURPLE, 12.5, 'end')
+        label(s, x + 72 * math.sin(a) + 6, y - 72 * math.cos(a) + 4, 'h', ORANGE, 14, 'start')
+        label(s, cx, 28, t, col, 14)
+    s.save('ssg531-remainder-cases.svg', OUT)
+
+
+def gradient_or_not():
+    s = Svg(700, 330, 'Two systems. Left, the two slopes are equal, 0.5 and 0.5: a pure gradient system, whose paths run '
+                      'straight to the bottom. Right, the slopes are 1 and minus 1: not a gradient system, and its path '
+                      'spirals')
+    for i, (A, t, u, col) in enumerate((([[-1, 0.5], [0.5, -1]], 'slopes 0.5 and 0.5: equal', 'only downhill', GREEN),
+                                        ([[-0.3, 1], [-1, -0.3]], 'slopes 1 and −1: not equal', 'it turns as well', RED))):
+        z = eig2(*A[0], *A[1])
+        assert (abs(z[0].imag) < 1e-12) == (i == 0) and all(w.real < 0 for w in z)
+        pp = plane(s, 50 + 340 * i, 285, 250, 240, (-2.1, 2.1), (-2.02, 2.02))
+        for k in range(5 if i == 0 else 2):
+            th = 2 * math.pi * k / (5 if i == 0 else 2) + 0.35
+            _, xs = sim(lambda x: mv(A, x), [1.9 * math.cos(th), 1.9 * math.sin(th)], 14.0, 3000)
+            path_xy(pp, xs, BLUE, 2.2, arrow_at=0.05)
+        pp.dot(0, 0, INK, 5)
+        label(s, 175 + 340 * i, 28, t, col, 13.5)
+        label(s, 175 + 340 * i, 312, u, INK, 12.5, weight='normal')
+    s.save('ssg531-gradient-or-not.svg', OUT)
+
+
+def s_and_k():
+    S, K = [[-2, 1], [1, -4]], [[0, 2], [-2, 0]]
+    s = Svg(700, 320, 'The two parts of a matrix, drawn round a circle. Left: every arrow Kx runs along the circle, at a right '
+                      'angle to the line from the origin. Right: every arrow Sx points to the inside of the circle')
+    for i, (M, t, col) in enumerate(((K, 'Kx: runs along the circle', ORANGE), (S, 'Sx: points inside', GREEN))):
+        cx, cy, R = 175 + 350 * i, 170, 85
+        s.circle(cx, cy, R, 'none', GREY)
+        s.circle(cx, cy, 4, INK)
+        for k in range(8):
+            c, d = math.cos(k * math.pi / 4), math.sin(k * math.pi / 4)
+            u, v = mv(M, [c, d])
+            dot = c * u + d * v
+            assert abs(dot) < 1e-12 if i == 0 else dot < 0
+            m = 42 / math.hypot(u, v)
+            arrow(s, cx + R * c, cy - R * d, cx + R * c + m * u, cy - R * d - m * v, col, 3)
+            s.circle(cx + R * c, cy - R * d, 3.5, INK)
+        label(s, cx, 28, t, col, 14)
+    s.save('ssg531-s-and-k.svg', OUT)
+
+
+def split_working():
+    """Lesson 107's written steps and quiz answers."""
+    assert round(math.sqrt(20), 3) == 4.472 and round((-6 + 4.472) / 2, 3) == -0.764 and round((-6 - 4.472) / 2, 3) == -5.236
+    assert quad(-6, 4)[0] == 20 and quad(0, -2)[0] == 8 and round(math.sqrt(2), 3) == 1.414
+    assert quad(-6, 7)[0] == 8 and round(math.sqrt(8), 3) == 2.828
+    assert round((-6 + 2.828) / 2, 3) == -1.586 and round((-6 - 2.828) / 2, 3) == -4.414
+    assert quad(-3, -0.25)[0] == 10 and round((-3 + 3.162) / 2, 3) == 0.081 and round((-3 - 3.162) / 2, 3) == -3.081
+    assert quad(-3, 2)[1:] == (-1.0, -2.0)
+    assert close(-1 * -0.1 - 3 * 0.01, 0.07, 1e-12)
+    P = lambda a, b: a * a - a * b + 2 * b * b                    # example 2's potential: minus its slopes are Sx
+    for a, b in ((2, 1), (-1, 3)):
+        h = 1e-5
+        g = [-(P(a + h, b) - P(a - h, b)) / (2 * h), -(P(a, b + h) - P(a, b - h)) / (2 * h)]
+        assert all(close(x, y, 1e-6) for x, y in zip(g, mv([[-2, 1], [1, -4]], [a, b])))
+    for x in ((1.2, 0.7), (-2.0, 3.1)):                            # example 3 in polar form
+        q = 9 - x[0] ** 2 - x[1] ** 2
+        f = [x[0] * q - 2 * x[1], x[1] * q + 2 * x[0]]
+        r2 = x[0] ** 2 + x[1] ** 2
+        assert close(x[0] * f[0] + x[1] * f[1], r2 * (9 - r2), 1e-9) and close((x[0] * f[1] - x[1] * f[0]) / r2, 2, 1e-9)
+    assert 4.5 * 9 == 40.5 and 81 / 4 == 20.25 and round(math.pi, 2) == 3.14
+    _, xs = sim(lambda x: [x[1], -2 * x[0] - 3 * x[1]], [1.0, -0.1], 4.0, 4000)
+    half = [(a * a + b * b) / 2 for a, b in xs]
+    assert round(half[0], 3) == 0.505 and round(max(half), 3) == 0.515
+    assert 12.5 * 25 == 312.5 and 625 / 4 == 156.25
+
+
+# ---------------- lesson 108 ----------------
+
+def loop_and_wedge():
+    sat = lambda u: max(-1, min(1, u))
+    assert all(0 < sat(u) / u <= 1 for u in (0.2, 1, 1.5, 3, 50, -4))
+    s = Svg(740, 300, 'Left: the loop. The linear part G feeds the nonlinear part phi, and what phi gives is taken away at the '
+                      'start of the loop. Right: the wedge between two lines of slope a and slope b. The curve phi must '
+                      'stay inside it')
+    s.rect(125, 70, 110, 55, BLUE, opacity=0.14, stroke=BLUE, width=1.8)
+    label(s, 180, 95, 'G(s)', BLUE, 15)
+    label(s, 180, 114, 'linear, known', BLUE, 11.5, weight='normal')
+    s.rect(125, 185, 110, 55, ORANGE, opacity=0.14, stroke=ORANGE, width=1.8)
+    label(s, 180, 210, 'φ', ORANGE, 17)
+    label(s, 180, 230, 'a curve, not known', ORANGE, 11, weight='normal')
+    s.circle(65, 97, 13, '#ffffff', INK)
+    label(s, 65, 102, '−', INK, 16)
+    arrow(s, 78, 97, 125, 97, INK, 2)
+    s.line(235, 97, 300, 97, INK, 2)
+    s.line(300, 97, 300, 212, INK, 2)
+    arrow(s, 300, 212, 235, 212, INK, 2)
+    s.line(125, 212, 65, 212, INK, 2)
+    arrow(s, 65, 212, 65, 110, INK, 2)
+    label(s, 270, 88, 'u', INK, 14)
+    label(s, 95, 230, 'φ(u)', INK, 13)
+    label(s, 180, 35, 'the loop', INK, 14)
+    pl = Plot(s, 410, 265, 290, 215, (-3.2, 3.2), (-3.2, 3.2))
+    a, b = 0.35, 1.6
+    X, Y = pl.X, pl.Y
+    for sg in (1, -1):
+        s.add(f'<path d="M {X(0):.1f} {Y(0):.1f} L {X(sg * 3.2 / b):.1f} {Y(sg * 3.2):.1f} L {X(sg * 3.2):.1f} {Y(sg * 3.2):.1f} '
+              f'L {X(sg * 3.2):.1f} {Y(sg * 3.2 * a):.1f} Z" fill="{GREEN}" fill-opacity="0.13"/>')
+    s.line(X(-3.2), Y(0), X(3.2), Y(0), INK, 1.2)
+    s.line(X(0), Y(-3.2), X(0), Y(3.2), INK, 1.2)
+    s.line(X(-3.2), Y(-3.2 * a), X(3.2), Y(3.2 * a), GREEN, 2)
+    s.line(X(-3.2 / b), Y(-3.2), X(3.2 / b), Y(3.2), GREEN, 2)
+    phi = lambda u: 0.75 * u + 0.45 * math.sin(1.7 * u)
+    assert all(a < phi(u) / u < b for u in [k / 50 for k in range(1, 161)])
+    pl.curve(phi, ORANGE, -3.15, 3.15, w=3)
+    label(s, X(3.15), Y(3.2 * a) + 18, 'slope a', GREEN, 12.5, 'end')
+    label(s, X(1.45), Y(2.75), 'slope b', GREEN, 12.5, 'end')
+    label(s, X(2.5), Y(2.3) - 8, 'φ', ORANGE, 17)
+    label(s, 555, 35, 'the wedge from slope a to slope b', INK, 14)
+    label(s, X(3.2), Y(0) + 16, 'u', INK, 13)
+    s.save('ssg531-loop-and-wedge.svg', OUT)
+
+
+def lag(w, num, *poles):
+    d = 1 + 0j
+    for p in poles:
+        d *= p + 1j * w
+    return num / d
+
+
+def curve_of_points():
+    pts = {w: lag(w, 1, 1, 2) for w in (0, 0.5, 1, 2)}
+    assert pts[0] == 0.5 and abs(pts[1] - (0.1 - 0.3j)) < 1e-12 and abs(pts[2] - (-0.05 - 0.15j)) < 1e-12
+    s = Svg(700, 330, 'The curve of 1 over (s + 1)(s + 2). Each frequency gives one point: 0.5 when omega is 0, then 0.1 minus '
+                      '0.3j when omega is 1, then minus 0.05 minus 0.15j when omega is 2, and closer and closer to 0 after '
+                      'that. The dashed half is the mirror image')
+    pl = Plot(s, 50, 305, 420, 280, (-0.15, 0.55), (-0.38, 0.38))
+    X, Y = pl.X, pl.Y
+    s.line(X(-0.15), Y(0), X(0.55), Y(0), INK, 1.2)
+    s.line(X(0), Y(-0.38), X(0), Y(0.38), INK, 1.2)
+    ws = [0] + [10 ** (-2 + i * 5 / 500) for i in range(501)]
+    for sg in (1, -1):
+        s.path('M ' + ' L '.join(f'{X(z.real):.1f} {Y(sg * z.imag):.1f}' for z in (lag(w, 1, 1, 2) for w in ws)), BLUE,
+               2.8 if sg == 1 else 1.8, dash=None if sg == 1 else '6 5')
+    for w, dx, dy, an, t in ((0, -8, -10, 'end', 'ω = 0'), (1, 10, 20, 'start', 'ω = 1: 0.1 − 0.3j'),
+                             (2, -8, 16, 'end', 'ω = 2')):
+        z = pts[w]
+        s.circle(X(z.real), Y(z.imag), 5.5, RED)
+        label(s, X(z.real) + dx, Y(z.imag) + dy, t, RED, 13, an)
+    label(s, 495, 100, 'solid: ω from 0 upwards', BLUE, 13, 'start')
+    label(s, 495, 125, 'dashed: its mirror image', BLUE, 13, 'start', 'normal')
+    label(s, 495, 165, 'across: the plain part', INK, 12.5, 'start', 'normal')
+    label(s, 495, 185, 'up: the part with j', INK, 12.5, 'start', 'normal')
+    s.save('ssg531-curve-of-points.svg', OUT)
+
+
+def slopes_to_disc():
+    a, b = 1, 2
+    c, r = -(1 / a + 1 / b) / 2, (1 / a - 1 / b) / 2
+    assert (c, r) == (-0.75, 0.25) and close(-1 / 1.25, -0.8, 1e-12) and close(-1 / 1.6, -0.625, 1e-12)
+    s = Svg(700, 260, 'From slopes to a disc, for the sector from 1 to 2. Slope 1 gives the point minus 1, slope 1.25 gives '
+                      'minus 0.8, slope 2 gives minus 0.5. The disc is the circle drawn with minus 1 and minus 0.5 as the '
+                      'two ends of its diameter. Its centre is minus 0.75 and its radius is 0.25')
+    X = lambda x: 560 + 400 * x
+    y = 135
+    s.circle(X(c), y, 100, '#fee2e2', RED)
+    s.line(X(-1.25), y, X(0.2), y, INK, 1.4)
+    s.line(X(0), y - 95, X(0), y + 95, INK, 1.2)
+    label(s, X(0) + 7, y + 17, '0', INK, 13, 'start')
+    for k, dy, an, dx in ((1, -10, 'end', -8), (1.25, 22, 'middle', 0), (2, -10, 'start', 8)):
+        s.circle(X(-1 / k), y, 5.5, PURPLE)
+        label(s, X(-1 / k) + dx, y + dy, f'−{1 / k:g}', PURPLE, 13.5, an)
+    label(s, X(-1) - 8, y + 20, 'slope a = 1', PURPLE, 12, 'end', 'normal')
+    label(s, X(-0.5) + 8, y + 20, 'slope b = 2', PURPLE, 12, 'start', 'normal')
+    label(s, X(-0.8), y + 40, 'slope 1.25', PURPLE, 12, weight='normal')
+    s.circle(X(c), y, 4, RED)
+    label(s, X(c), y - 12, 'centre −0.75', RED, 12.5)
+    label(s, X(c), y - 58, 'keep out', RED, 14)
+    s.save('ssg531-slopes-to-disc.svg', OUT)
+
+
+def circle_working():
+    """Lesson 108's written steps and quiz answers."""
+    assert (1 + 1j) * (2 + 1j) == 1 + 3j and (1 + 2j) * (2 + 2j) == -2 + 6j and (-2) ** 2 + 6 ** 2 == 40
+    assert abs(lag(2, 6, 1, 2) - (-0.3 - 0.9j)) < 1e-12
+    r3 = math.sqrt(3)
+    assert abs((1 + r3 * 1j) ** 2 - (-2 + 2 * r3 * 1j)) < 1e-12 and abs((1 + r3 * 1j) ** 3 + 8) < 1e-12
+    ws = [10 ** (-2 + i * 5 / 20000) for i in range(20001)]
+    left = lambda *a: min((lag(w, *a).real, w) for w in ws)
+    assert round(left(1, 1, 2)[0], 3) == -0.057 and round(left(1, 1, 2)[1], 1) == 2.5 and round(left(6, 1, 2)[0], 3) == -0.343
+    assert round(left(1, 1, 1, 1)[0], 3) == -0.25 and round(left(1, 1, 1, 1)[1], 2) == 1.0
+    assert round(left(1, 1, 1)[0], 3) == -0.125                   # quiz: 1/(s + 1)^2
+    assert round(min(abs(lag(w, 1, 1, 1, 1) + 0.75) for w in ws), 3) == 0.536
+    assert -0.75 + 0.625 == -0.125 and (1 / 4 + 1 / 16) / 2 == 0.15625 and (1 / 4 - 1 / 16) / 2 == 0.09375
+    assert 0.15625 - 0.125 == 0.03125
+    # slope k turns the loop into (s + 1)^3 + k = 0: a wave that lasts at k = 8, growing at 16, dying at 4
+    grow = lambda k: k ** (1 / 3) * 0.5 - 1                       # real part of the pair of poles
+    assert abs(grow(8)) < 1e-12 and grow(16) > 0 > grow(4)
+    assert close((1 / 2 + 1 / 6) / 2, 1 / 3, 1e-12) and close((1 / 2 - 1 / 6) / 2, 1 / 6, 1e-12)
+
+
 if __name__ == '__main__':
     n = 0
     for fn in (pendulum_states, one_arrow, small_step, eigen_arrows, fast_and_slow, polar_spiral, repeated, zero_eigen,
                pendulum_working, pendulum_settles, tunnel_working, tunnel_circuit, centre_tips,
                lyapunov_working, energy_bowl, leftover_shrinks, downhill, polar_point, ring_rates, spread_squeeze,
-               in_or_out, index_turns, index_count, trap_working):
+               in_or_out, index_turns, index_count, trap_working,
+               push_and_brake, adding_damping, folds, energy_in_out, mu_compare, lienard_example, split_idea, remainder_cases,
+               gradient_or_not, s_and_k, split_working, loop_and_wedge, curve_of_points, slopes_to_disc, circle_working):
         fn()
         n += 1
     print(n, 'checks passed')

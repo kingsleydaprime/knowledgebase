@@ -31,7 +31,7 @@
 <circle cx="478.6" cy="172.4" r="5" fill="#f59e0b" stroke="none"/>
 <path d="M455.4,213.0 L462.4,209.5 L456.7,205.3 Z" fill="#f59e0b"/>
 <circle cx="373.0" cy="267.0" r="6" fill="#059669" stroke="none"/>
-<text x="373.0" y="287.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">floor at r = 3, P = -20.25</text>
+<text x="373.0" y="287.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">lowest at r = 3, P = −20.25</text>
 <circle cx="56.0" cy="110.7" r="5" fill="#dc2626" stroke="none"/>
 <text x="66.6" y="98.3" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">hilltop at r = 0</text>
 </svg>

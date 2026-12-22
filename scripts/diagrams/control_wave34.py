@@ -134,34 +134,40 @@ def lesson56():
     def dyn(t, y):
         return [y[1] - F(y[0]), -y[0]]
     _, ys = sim(dyn, [2.0, F(2.0)], 80, 0.005)
-    s = Svg(640, 400, 'Lienard plane for mu equals 5: cubic slow manifold and relaxation cycle')
+    s = Svg(660, 400, 'Lienard plane for mu equals 5: cubic slow manifold and relaxation cycle')
     pl = panel(s, 90, 320, 360, 320, (-2.6, 2.6), (-7, 7))
     grid_ticks(s, pl, [-2, -1, 0, 1, 2], [-6, -3, 0, 3, 6])
     cross_axes(s, pl)
-    cub = [(x / 50 - 2.6) for x in range(261)]
+    cub = [(x / 100 - 2.27) for x in range(455)]
     pts = 'M ' + ' L '.join(f'{pl.X(x):.1f} {pl.Y(F(x)):.1f}' for x in cub)
     s.path(pts, GREY, 2.5)
     cyc = 'M ' + ' L '.join(f'{pl.X(y[0]):.1f} {pl.Y(y[1]):.1f}' for y in ys[-3000:])
     s.path(cyc, PURPLE, 2.2)
     s.circle(pl.X(1), pl.Y(F(1)), 5, RED)
     s.circle(pl.X(-1), pl.Y(F(-1)), 5, RED)
-    s.text(pl.X(1) + 8, pl.Y(F(1)) + 4, 'fold (1, -3.33)', 12, RED, 'start', 'bold')
-    s.text(pl.X(-1) - 8, pl.Y(F(-1)) - 8, 'fold (-1, 3.33)', 12, RED, 'end', 'bold')
-    s.text(pl.X(-2.45), pl.Y(5.9), 'cubic y = F(x), mu = 5', 13, GREY, 'start', 'bold')
-    s.text(pl.X(-2.4), pl.Y(-5.6), 'slow drift along cubic, fast jump across', 12, PURPLE, 'start', 'bold')
-    s.text(270, 382, 'x horizontal, y vertical; purple is one steady cycle', 13, INK)
+    s.text(470, 255, 'red: the two folds,', 13, RED, 'start', 'bold')
+    s.text(470, 273, '(−1, 3.33) and (1, −3.33)', 12.5, RED, 'start')
+    s.text(470, 110, 'grey: the curve y = F(x)', 13, GREY, 'start', 'bold')
+    s.text(470, 145, 'purple: the limit cycle', 13, PURPLE, 'start', 'bold')
+    s.text(pl.X(0), pl.Y(5.2), 'fast jump', 12.5, PURPLE, 'middle', 'bold')
+    s.text(pl.X(0), pl.Y(-5.9), 'fast jump', 12.5, PURPLE, 'middle', 'bold')
+    s.text(470, 200, 'slow creep on the', 12.5, INK, 'start')
+    s.text(470, 218, 'two outer sides', 12.5, INK, 'start')
+    s.text(270, 382, 'across: x.  Up: y.  μ = 5', 13, INK)
     s.save('ct-w34-56-cubic-cycle.svg', OUT)
 
     # Picture 4: f(x) = 5(x^2 - 1) sign curve for the theorem check.
     s = Svg(640, 320, 'Damping curve f of x equals 5 times x squared minus 1')
-    pl = panel(s, 80, 240, 500, 200, (-2.4, 2.4), (-6, 16))
+    pl = panel(s, 80, 240, 500, 200, (-2.1, 2.1), (-6.5, 17.5))
     grid_ticks(s, pl, [-2, -1, 0, 1, 2], [-5, 0, 5, 10, 15])
     cross_axes(s, pl)
-    pts = 'M ' + ' L '.join(f'{pl.X(x):.1f} {pl.Y(5 * (x * x - 1)):.1f}' for x in [i / 50 - 2.4 for i in range(241)])
-    s.path(pts, BLUE, 2.4)
-    s.text(pl.X(0), pl.Y(-4.2), 'negative damping between -1 and 1', 12, BLUE, 'middle', 'bold')
-    s.text(pl.X(1.7), pl.Y(12), 'positive outside', 12, BLUE, 'middle', 'bold')
-    s.text(320, 302, 'f(x) = 5(x^2 - 1); zero at x = -1 and x = 1', 13, INK)
+    pts = 'M ' + ' L '.join(f'{pl.X(x):.1f} {pl.Y(5 * (x * x - 1)):.1f}' for x in [i / 50 - 2.1 for i in range(211)])
+    s.rect(pl.X(-1), 40, pl.X(1) - pl.X(-1), 200, GREEN, opacity=0.12)
+    s.path(pts, BLUE, 2.6)
+    s.text(pl.X(0), pl.Y(3), 'negative: it pushes', 13, GREEN, 'middle', 'bold')
+    s.text(pl.X(1.5), pl.Y(-3.4), 'positive: it brakes', 12.5, RED, 'middle', 'bold')
+    s.text(pl.X(-1.5), pl.Y(-3.4), 'positive: it brakes', 12.5, RED, 'middle', 'bold')
+    s.text(320, 302, 'position x.  The curve is f(x) = 5(x² − 1), which is 0 at x = −1 and x = 1', 13, INK)
     s.save('ct-w34-56-fcurve.svg', OUT)
     return res
 
@@ -478,57 +484,59 @@ def lesson61():
     close(abs(gp - (-0.15625)), 0.03125)
     assert abs(gp - (-0.15625)) < 0.09375
 
-    def halfplane(fname, num, boundary, title, note, markw, xr, yr):
-        s = Svg(640, 380, title)
+    def halfplane(fname, num, boundary, title, note, markw, xr, yr, xt, yt):
+        s = Svg(690, 380, title)
         pl = panel(s, 110, 310, 400, 300, xr, yr)
-        grid_ticks(s, pl, [-0.5, 0, 0.5], [-2, -1, 0, 1])
+        grid_ticks(s, pl, xt, yt)
         # forbidden half-plane shading (rect to left of boundary)
         bx = pl.X(boundary)
         s.rect(pl.X(pl.xr[0]), pl.Y(pl.yr[1]), bx - pl.X(pl.xr[0]), pl.Y(pl.yr[0]) - pl.Y(pl.yr[1]), RED, opacity=0.10)
         s.line(bx, pl.Y(pl.yr[0]), bx, pl.Y(pl.yr[1]), color=RED, width=2.2)
         cross_axes(s, pl)
-        pts = [Gval(w, num, [1, 2]) for w in ws]
+        pts = [Gval(w, num, [1, 2]) for w in [0] + ws]
         locus(s, pl, pts, BLUE)
-        ptsm = [Gval(w, num, [1, 2]).conjugate() for w in ws]
+        ptsm = [p.conjugate() for p in pts]
         locus(s, pl, ptsm, BLUE)
         gm = Gval(markw, num, [1, 2])
-        s.circle(pl.X(gm.real), pl.Y(gm.imag), 5, RED)
-        s.text(bx + 8, pl.Y(pl.yr[0]) + 18, note, 12, RED, 'start', 'bold')
-        s.text(pl.X(pl.xr[1]) - 8, pl.Y(pl.yr[0]) + 18, f'G(j{markw:g}) marked', 12, RED, 'end', 'bold')
+        s.circle(pl.X(gm.real), pl.Y(gm.imag), 5.5, PURPLE)
+        s.text(530, 60, 'pink: keep out', 13, RED, 'start', 'bold')
+        s.text(530, 82, note, 12.5, RED, 'start')
+        s.text(530, 120, f'dot: ω = {markw:g}', 13, PURPLE, 'start', 'bold')
         s.text(320, 362, title, 12, INK)
         s.save(fname, OUT)
 
     halfplane('ct-w34-61-halfplane-pass.svg', 1, -1.0,
-              'Sector [0, 1]: forbidden half-plane Re < -1, locus stays right of it (min Re -0.057)',
-              'boundary Re = -1', 2, (-1.35, 1.21), (-1.2, 1.2))
+              'Sector [0, 1]: the curve never goes further left than −0.057',
+              'left of −1', 2, (-1.35, 0.65), (-0.75, 0.75), [-1, -0.5, 0, 0.5], [-0.5, 0, 0.5])
     halfplane('ct-w34-61-halfplane-fail.svg', 6, -0.1,
-              'Sector [0, 10] with gain 6: locus crosses Re = -0.1; at w = 2 the point is (-0.3, -0.9)',
-              'boundary Re = -0.1', 2, (-1.3, 3.39), (-2.2, 2.2))
+              'Sector [0, 10]: the curve goes past −0.1; at ω = 2 it is at −0.3 − 0.9j',
+              'left of −0.1', 2, (-1.4, 3.4), (-2.1, 2.1), [-1, 0, 1, 2, 3], [-2, -1, 0, 1, 2])
 
-    def discpic(fname, c, r, title, note):
+    def discpic(fname, c, r, title, note, z, xt, yt):
         s = Svg(640, 380, title)
-        pl = panel(s, 110, 310, 400, 300, (-1.35, 1.05), (-0.9, 0.9))
-        grid_ticks(s, pl, [-1, -0.5, 0], [-0.5, 0, 0.5])
+        pl = panel(s, 110, 310, 400, 300, (z[0], z[1]), (-(z[1] - z[0]) * 3 / 8, (z[1] - z[0]) * 3 / 8))
+        grid_ticks(s, pl, xt, yt)
         # disc: equal-ish aspect needed; draw ellipse in data coords via many points
         pts = 'M ' + ' L '.join(f'{pl.X(c + r * math.cos(2 * math.pi * i / 120)):.1f} {pl.Y(r * math.sin(2 * math.pi * i / 120)):.1f}' for i in range(121))
-        s.path(pts, RED, 2.4)
+        s.path(pts, RED, 2.4, fill='#fee2e2')
         s.circle(pl.X(c), pl.Y(0), 4, RED)
         cross_axes(s, pl)
-        pts_l = [Gval(w, 1, [1, 1, 1]) for w in ws]
+        pts_l = [p for p in (Gval(w, 1, [1, 1, 1]) for w in [0] + ws)
+                 if pl.xr[0] <= p.real <= pl.xr[1] and abs(p.imag) <= pl.yr[1]]
         locus(s, pl, pts_l, BLUE)
         locus(s, pl, [p.conjugate() for p in pts_l], BLUE)
         s.circle(pl.X(-0.125), pl.Y(0), 5, PURPLE)
-        s.text(pl.X(-0.125) + 10, pl.Y(0.22), 'crossing -0.125 at w = 1.73', 12, PURPLE, 'start', 'bold')
-        s.text(pl.X(c) - 6, pl.Y(-r - 0.18), note, 12, RED, 'middle', 'bold')
+        s.text(pl.X(pl.xr[1]) - 6, 30, 'purple: crosses at −0.125 (ω = 1.73)', 12.5, PURPLE, 'end', 'bold')
+        s.text(pl.X(c), pl.Y(-r) + 20, note, 12.5, RED, 'middle', 'bold')
         s.text(320, 362, title, 12, INK)
         s.save(fname, OUT)
 
     discpic('ct-w34-61-disc-pass.svg', -0.75, 0.25,
-            'Sector [1, 2]: disc centre -0.75 radius 0.25; locus stays clear (nearest 0.54 away)',
-            'disc for sector [1, 2]')
+            'Sector [1, 2]: the disc has centre −0.75 and radius 0.25, and the curve stays away from it',
+            'keep out', (-1.3, 1.1), [-1, -0.5, 0, 0.5, 1], [-0.5, 0, 0.5])
     discpic('ct-w34-61-disc-fail.svg', -0.15625, 0.09375,
-            'Sector [4, 16]: crossing -0.125 lies inside the small disc',
-            'disc for sector [4, 16]')
+            'Sector [4, 16], seen close up: the curve goes through the disc',
+            'keep out', (-0.36, 0.12), [-0.3, -0.2, -0.1, 0, 0.1], [-0.1, 0, 0.1])
 
 
 # ---------------------------------------------------------------- 62
@@ -863,7 +871,7 @@ def lesson107_decomposition():
     close(e[0], -5.236); close(e[1], -0.764)
     e0 = sorted(z.real for z in eig(1, 1, 1, -1))
     close(e0[0], -1.414); close(e0[1], 1.414)
-    pl = TP(560, 400, (-2.6, 2.6), (-2.8, 2.8), 'Trajectories running downhill on P with two valleys')
+    pl = TP(500, 520, (-2.6, 2.6), (-2.8, 2.8), 'Trajectories running downhill on P with two valleys')
     pl.axes(xticks=(-2, -1, 0, 1, 2), yticks=(-2, -1, 0, 1, 2), xlabel='x1', ylabel='x2', cross=True)
     for c in (-0.8, -0.4, 0.0, 0.8, 2.0):
         for sg in (1, -1):
@@ -886,9 +894,10 @@ def lesson107_decomposition():
     for a in (r2, -r2):
         pl.dot(a, a, GREEN, 5)
     pl.dot(0, 0, RED, 5)
-    pl.label(0.12, -0.32, 'saddle, P = 0', RED, 11)
-    pl.label(1.5, 1.72, 'valley, P = -1', GREEN, 11)
-    pl.label(-1.5, -1.95, 'valley, P = -1', GREEN, 11, anchor='end')
+    pl.s.rect(pl.X(1.02), pl.Y(0.46), pl.X(2.55) - pl.X(1.02), 24, '#ffffff', opacity=0.9)
+    pl.s.rect(pl.X(0.08), pl.Y(-0.2), pl.X(1.0) - pl.X(0.08), 24, '#ffffff', opacity=0.9)
+    pl.label(0.12, -0.42, 'saddle, P = 0', RED, 13)
+    pl.label(2.5, 0.25, 'green: valleys, P = −1', GREEN, 13, anchor='end')
     pl.s.save('ct-decomp-valleys.svg', OUT)
 
     # WE2: A = [-2 3; -1 -4] = S + K
@@ -911,9 +920,9 @@ def lesson107_decomposition():
         pl.curve([2, 2 + v[0]], [1, 1 + v[1]], col, 2.6)
         pl.arrow(2 + v[0], 1 + v[1], v[0], v[1], col)
         pl.label(2 + v[0], 1 + v[1], name, col, 12, dx=dx, dy=dy)
-    vec([-3, -2], GREEN, 'Sx = (-3, -2)', 6, 18)
-    vec([2, -4], ORANGE, 'Kx = (2, -4)', -30, 20)
-    vec([-1, -6], BLUE, 'Ax = (-1, -6)', 8, 4)
+    vec([-3, -2], GREEN, 'Sx = (−3, −2)', -10, 22)
+    vec([2, -4], ORANGE, 'Kx = (2, −4)', -30, 20)
+    vec([-1, -6], BLUE, 'Ax = (−1, −6)', 8, 4)
     pl.dot(2, 1, INK, 5)
     pl.label(2, 1, 'x = (2, 1)', INK, 12, dx=8, dy=-6)
     pl.s.save('ct-decomp-linear.svg', OUT)
@@ -930,7 +939,7 @@ def lesson107_decomposition():
         pl.dot(r, P3(r), ORANGE, 5)
         pl.arrow(r + 0.22 * d, P3(r + 0.22 * d), 0.1 * d, P3(r + 0.32 * d) - P3(r + 0.22 * d), ORANGE)
     pl.dot(3, -20.25, GREEN, 6)
-    pl.label(3, -20.25, 'floor at r = 3, P = -20.25', GREEN, 12, anchor='middle', dy=20)
+    pl.label(3, -20.25, 'lowest at r = 3, P = −20.25', GREEN, 12, anchor='middle', dy=20)
     pl.dot(0, 0, RED, 5)
     pl.label(0.1, 1.6, 'hilltop at r = 0', RED, 12)
     pl.s.save('ct-decomp-ring.svg', OUT)
@@ -961,8 +970,8 @@ def lesson107_decomposition():
     pl.axes(xticks=(0, 1, 2, 3, 4), yticks=(0, 0.25, 0.5, 0.75, 1, 1.25), xlabel='t (s)', ylabel='energy')
     pl.curve(ts, half, RED, 2.4)
     pl.curve(ts, lyap, GREEN, 2.4)
-    pl.label(0.75, 0.62, 'x\u1d40Px with P from the Lyapunov equation: always falls', GREEN, 12)
-    pl.label(1.55, 0.3, 'half of |x| squared: rises at first', RED, 12)
+    pl.label(0.75, 0.62, 'the better energy: always falls', GREEN, 12)
+    pl.label(1.55, 0.3, 'half the distance squared: rises at first', RED, 12)
     pl.s.save('ct-decomp-fails.svg', OUT)
 
     # quiz

@@ -80,11 +80,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/95-limit-cycles-3#The index theorem: what a closed orbit must surround|The index theorem: what a closed orbit must surround]]
    - [[control-theory/95-limit-cycles-3#Using the index count|Using the index count]]
 4. **[[control-theory/97-lienards-equation-1|Relaxation oscillations]]**
-   - Taught together with Liénard's equation: [[control-theory/97-lienards-equation-1|read the same lesson]]
+   - [[control-theory/97-lienards-equation-1#Relaxation oscillations: what a big μ does|Relaxation oscillations: what a big μ does]]
+   - [[control-theory/97-lienards-equation-1#Why it creeps and then jumps|Why it creeps and then jumps]]
+   - [[control-theory/97-lienards-equation-1#When a limit cycle exists|When a limit cycle exists]]
+   - [[control-theory/97-lienards-equation-1#Why the theorem works: follow the energy|Why the theorem works: follow the energy]]
+   - [[control-theory/97-lienards-equation-1#Worked example: a new Liénard equation|Worked example: a new Liénard equation]]
 5. **[[control-theory/97-lienards-equation-1|Liénard's equation]]**
    - [[control-theory/97-lienards-equation-1#What Liénard's equation is|What Liénard's equation is]]
+   - [[control-theory/97-lienards-equation-1#The definition, and what it means|The definition, and what it means]]
+   - [[control-theory/97-lienards-equation-1#The Van der Pol oscillator in Liénard's form|The Van der Pol oscillator in Liénard's form]]
+   - [[control-theory/97-lienards-equation-1#Adding up the damping: F(x)|Adding up the damping: F(x)]]
+   - [[control-theory/97-lienards-equation-1#The formula for F(x)|The formula for F(x)]]
+   - [[control-theory/97-lienards-equation-1#Where F turns and where it crosses zero|Where F turns and where it crosses zero]]
    - [[control-theory/97-lienards-equation-1#The Liénard transformation|The Liénard transformation]]
-   - [[control-theory/97-lienards-equation-1#When a limit cycle exists|When a limit cycle exists]]
 6. **[[control-theory/107-gradient-system-decomposition|Gradient system decomposition]]**
    - [[control-theory/107-gradient-system-decomposition#What gradient system decomposition is|What it is]]
    - [[control-theory/107-gradient-system-decomposition#What the split tells you about P|What the split tells you about P]]
