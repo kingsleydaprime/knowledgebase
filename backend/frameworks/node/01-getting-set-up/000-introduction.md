@@ -45,7 +45,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **You build middleware yourself.** A middleware is just a function that wraps a handler, doing its work before or after it (lesson 004).
 3. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 007 and 008).
 4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code (lessons 009 to 011).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 016 and 017).
 
 ## What you'll learn in this subject
 <!-- bite: c220f398-238b-49a1-b2ff-60ec58250e4d -->

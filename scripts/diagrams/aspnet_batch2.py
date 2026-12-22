@@ -25,7 +25,7 @@ attributes describing the input records with one explicit validator helper (400 
 door failure, 422 only for business rules); ProblemDetails errors raised as business-word
 app errors and mapped by one framework exception handler with three doors; and underneath
 the data arc, hand-written numbered SQL migrations applied by a small runner with a Dapper
-menu repository over the Npgsql pool (EF Core comes later in this subject, in lesson 015).
+menu repository over the Npgsql pool (EF Core comes later in this subject, in lesson 016).
 """
 import os
 import sys

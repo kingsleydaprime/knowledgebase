@@ -1,4 +1,4 @@
-"""Draw the pictures for Flask batch 11b (lessons 087-096, the final batch).
+"""Draw the pictures for Flask batch 11b (lessons 088-097, the final batch).
 
     python3 scripts/diagrams/flask_batch11b.py      # run from the vault root
 
@@ -43,12 +43,12 @@ def svg(name, title, body, rankdir='LR'):
     graph(name, title, body, rankdir=rankdir)
 
 
-# The flasgger contract pin: 63 after lesson 082's trio, held through batch 11a,
-# and no lesson in 087-096 documents a new route, so it never moves here.
+# The flasgger contract pin: 63 after lesson 083's trio, held through batch 11a,
+# and no lesson in 088-097 documents a new route, so it never moves here.
 PIN = 63
 assert PIN == 63, PIN
 
-# ------------------------------------------------------------ 087 scaling out 1
+# ------------------------------------------------------------ 088 scaling out 1
 
 def simulate_sick_copy(policy, seed=42):
     """1,000 requests, ~10 ms apart; two healthy copies answering in 10-30 ms, one
@@ -113,7 +113,7 @@ def sick_copy():
       rr -> note; lf -> note;''', rankdir='TB')
 
 
-# ------------------------------------------------------------ 088 scaling out 2
+# ------------------------------------------------------------ 089 scaling out 2
 
 # Postgres default max_connections 100, minus the 3 reserved for the superuser.
 PG_USABLE = 97
@@ -164,7 +164,7 @@ def metrics_scrape():
       a -> s [label="the fix"];''', rankdir='TB')
 
 
-# ------------------------------------------------------------ 089 read replicas 1
+# ------------------------------------------------------------ 090 read replicas 1
 
 LAG_LIMIT_S = 5.0
 FRESH_S = 5.0
@@ -222,7 +222,7 @@ def replica_route():
       q -> f -> l -> r;''', rankdir='TB')
 
 
-# ------------------------------------------------------------ 090 partitioning 2
+# ------------------------------------------------------------ 091 partitioning 2
 
 TODAY = date(2027, 6, 10)
 
@@ -273,7 +273,7 @@ def partition_prune():
       d7 -> all_; d30 -> all_; d90 -> all_;''', rankdir='TB')
 
 
-# ------------------------------------------------------------ 091 CI 1
+# ------------------------------------------------------------ 092 CI 1
 
 SERVICES = ['api', 'notifications', 'gateway']   # the worker rides the api image (Production Config 2)
 assert len(SERVICES) == 3
@@ -293,7 +293,7 @@ def ci_pipeline():
       chk -> img -> dep;''', rankdir='TB')
 
 
-# ------------------------------------------------------------ 092 DNS and TLS
+# ------------------------------------------------------------ 093 DNS and TLS
 
 ISSUE = date(2026, 12, 14)
 EXPIRY = ISSUE + timedelta(days=90)
@@ -329,7 +329,7 @@ def cert_renewal():
       i -> r -> e;''', rankdir='TB')
 
 
-# ------------------------------------------------------------ 093 CI 2
+# ------------------------------------------------------------ 094 CI 2
 
 def production():
     svg('production',
@@ -361,7 +361,7 @@ def deploy_script():
       s1 -> s2 -> s3 -> s4;''', rankdir='TB')
 
 
-# ------------------------------------------------------------ 094 CI 3
+# ------------------------------------------------------------ 095 CI 3
 
 def expand_contract():
     svg('expand-contract',
@@ -376,7 +376,7 @@ def expand_contract():
       d1 -> d2 -> d3;''', rankdir='TB')
 
 
-# ------------------------------------------------------------ 095 Terraform 1
+# ------------------------------------------------------------ 096 Terraform 1
 
 TF_PARTS = {
     'ssh key': 1,
@@ -407,7 +407,7 @@ def tf_estate():
       k -> s; n -> s; n -> lb; f -> s; lb -> d;''', rankdir='TB')
 
 
-# ------------------------------------------------------------ 096 Terraform 2
+# ------------------------------------------------------------ 097 Terraform 2
 
 # Kubernetes connection budget: same pools, more replicas of the other services.
 WORKER_REPLICAS_K8S = 2

@@ -56,7 +56,7 @@ def stamp_response(response):
     return response
 ```
 
-Every response now carries `X-Request-Id`. The logger prints it too: change `log_finish`'s line to include `g.request_id` in brackets, so a log line and a customer's report share the same label. [[backend/frameworks/flask/08-production/074-observability-1|Observability 1]] takes this further, passing the same ID from service to service.
+Every response now carries `X-Request-Id`. The logger prints it too: change `log_finish`'s line to include `g.request_id` in brackets, so a log line and a customer's report share the same label. [[backend/frameworks/flask/08-production/075-observability-1|Observability 1]] takes this further, passing the same ID from service to service.
 
 (Why `g` is right *here*, after Wiring Dependencies warned you off anchoring services on it: a request ID is a per-request value by definition — born with the request, read by hooks and the handler during that same request, gone after. That is exactly `g`'s job. Services live on the app; per-request labels live on `g`.)
 

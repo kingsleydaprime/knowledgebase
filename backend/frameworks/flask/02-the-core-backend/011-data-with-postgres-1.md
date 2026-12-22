@@ -74,7 +74,7 @@ docker run --name mama-put-db -d \
   -p 5432:5432 postgres:17
 ```
 
-(With Podman, write `podman` instead of `docker`; everything else is the same.) That starts Postgres in the background, with a database called `mama_put`, listening on port 5432. In [[backend/frameworks/flask/08-production/086-production-config-and-docker-3|Production Config and Docker 3]] the whole system starts with one Docker Compose command. For now, one container is enough.
+(With Podman, write `podman` instead of `docker`; everything else is the same.) That starts Postgres in the background, with a database called `mama_put`, listening on port 5432. In [[backend/frameworks/flask/08-production/087-production-config-and-docker-3|Production Config and Docker 3]] the whole system starts with one Docker Compose command. For now, one container is enough.
 
 Install the driver and the `.env` reader:
 
@@ -101,7 +101,7 @@ Make sure `.env` is in `.gitignore` (uv's starter file may already have it; chec
 DATABASE_URL=postgres://user:password@localhost:5432/mama_put
 ```
 
-Scripts load the file explicitly — `from dotenv import load_dotenv; load_dotenv()` near the top of `scripts/migrate.py` and `scripts/seed.py` below, after which `os.environ["DATABASE_URL"]` holds the string. The app gets it the same way from part 2 on (and `flask run` loads `.env` itself, per the driver section). In [[backend/frameworks/flask/08-production/084-production-config-and-docker-1|Production Config and Docker 1]] every setting gets checked properly when the app starts.
+Scripts load the file explicitly — `from dotenv import load_dotenv; load_dotenv()` near the top of `scripts/migrate.py` and `scripts/seed.py` below, after which `os.environ["DATABASE_URL"]` holds the string. The app gets it the same way from part 2 on (and `flask run` loads `.env` itself, per the driver section). In [[backend/frameworks/flask/08-production/085-production-config-and-docker-1|Production Config and Docker 1]] every setting gets checked properly when the app starts.
 
 ## Step 3: the tables, as migrations
 <!-- bite: 7057aeb7-6152-4c51-a94c-4b625b5a9ad3 -->

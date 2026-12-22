@@ -167,7 +167,7 @@ export function createPgOrdersRepository(pool: pg.Pool): OrdersRepository {
 }
 ```
 
-(Add `createdAt: string` to the `Order` type. The database fills it in, and we'll need it for sorting and paging in [[backend/frameworks/express/03-designing-the-api-properly/017-listing-2|Pagination, Filtering, Searching, Sorting and Field Selection 2]].)
+(Add `createdAt: string` to the `Order` type. The database fills it in, and we'll need it for sorting and paging in [[backend/frameworks/express/03-designing-the-api-properly/018-listing-2|Pagination, Filtering, Searching, Sorting and Field Selection 2]].)
 
 Notice the price comes from the `UPDATE ... RETURNING price_naira`, the price **at the moment of ordering**, read inside the transaction. If Mama changes the price a second later, this order keeps the price the customer saw.
 
@@ -230,7 +230,7 @@ createApp({ menuService, ordersService, kitchenOnly }).listen(3000, () =>
 
 Compare it with Wiring Dependencies. `createInMemoryMenuRepository` became `createPgMenuRepository(pool)`. Nothing in `menu.service.ts`, `menu.routes.ts` or `app.ts` changed for the menu. Structuring an Express App and Wiring Dependencies were paying for this moment.
 
-(The in-memory repositories stay. Tests use them in [[backend/frameworks/express/04-who-can-do-what/033-testing-1|Testing 1]], so update `createInMemoryOrdersRepository` to match the new type: it takes the in-memory menu repository and does the same check-and-take in plain code.)
+(The in-memory repositories stay. Tests use them in [[backend/frameworks/express/04-who-can-do-what/034-testing-1|Testing 1]], so update `createInMemoryOrdersRepository` to match the new type: it takes the in-memory menu repository and does the same check-and-take in plain code.)
 
 ## Trying the last plate
 <!-- bite: edea349a-4531-43c5-aace-0f71eab9fad0 -->
@@ -256,7 +256,7 @@ Then stop the app, start it again, and `curl http://localhost:3000/orders/1`. Th
 ## Do you need an ORM?
 <!-- bite: ae1a3424-20bc-4a93-ac84-2be1c10635ce -->
 
-Express gives you a router and nothing else — no database layer, no ORM. Everything you just built by hand (the pool, the repositories, the row mapping, the guarded `UPDATE`) is machinery a library could do for you: an **ORM** writes the SQL from your types and maps rows to objects. Production Express apps very often add one — Prisma is the best known, Drizzle the lighter SQL-shaped alternative — and just as often keep hand-written SQL for the queries that matter, behind the same repository interfaces you built in Structuring an Express App. The main track of this subject stays on `pg`, because you should feel both sides. But there are **optional lessons right after this one** that build both roads — Prisma (013b–013c) and Drizzle (013d–013e) — behind the same `MenuRepository` and `OrdersRepository` types, last plate and all. [[backend/frameworks/express/02-the-core-backend/013a-do-you-need-an-orm|Optional 013a: Do You Need an ORM?]] is the choosing lesson; the main track continues at 014 with `pg` whenever you're ready (or never, if a detour convinces you).
+Express gives you a router and nothing else — no database layer, no ORM. Everything you just built by hand (the pool, the repositories, the row mapping, the guarded `UPDATE`) is machinery a library could do for you: an **ORM** writes the SQL from your types and maps rows to objects. Production Express apps very often add one — Prisma is the best known, Drizzle the lighter SQL-shaped alternative — and just as often keep hand-written SQL for the queries that matter, behind the same repository interfaces you built in Structuring an Express App. The main track of this subject stays on `pg`, because you should feel both sides. But there are **optional lessons after the next one** that build both roads — Prisma (014a–014b) and Drizzle (014c–014d) — behind the same `MenuRepository` and `OrdersRepository` types, last plate and all. [[backend/frameworks/express/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]] comes next and makes the choice; after it, the main track continues at 015 with `pg`.
 
 ## The TypeScript in this lesson
 <!-- bite: 9df71d69-f997-4f74-81c1-45f295bc4c92 -->
@@ -395,7 +395,7 @@ Mama Put API now keeps everything in Postgres. Data survives restarts, two copie
 
 But the last plate was one race, on one row, fixed by one `UPDATE`. Staff restocking the same pot, customers changing an order, and the kitchen reading several numbers at once are races too, and they need more than one statement.
 
-**Next:** [[backend/frameworks/express/02-the-core-backend/014-transactions-and-isolation-1|Transactions and Isolation 1: Lost Updates and Consistent Reads]]. Restocks that never get lost, a lock before deciding, and a summary whose numbers agree.
+**Next:** [[backend/frameworks/express/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]]. The choice between SQL you write and SQL a library writes, the signals for switching, and the hybrid most production teams run.
 
 ## Related
 <!-- bite: eabce692-a667-4de6-b0e7-b3128a87b309 -->

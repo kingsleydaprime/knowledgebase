@@ -70,7 +70,7 @@ docker run --name mama-put-db -d \
   -p 5432:5432 postgres:17
 ```
 
-(With Podman, write `podman` instead of `docker`.) That starts Postgres in the background with a database called `mama_put` on port 5432. [[backend/frameworks/net-http/08-production/085-production-config-and-docker-1|Production Config and Docker 1]] starts the whole system with one Docker Compose command; for now one container is enough. Next time, start it again with `docker start mama-put-db`.
+(With Podman, write `podman` instead of `docker`.) That starts Postgres in the background with a database called `mama_put` on port 5432. [[backend/frameworks/net-http/08-production/086-production-config-and-docker-1|Production Config and Docker 1]] starts the whole system with one Docker Compose command; for now one container is enough. Next time, start it again with `docker start mama-put-db`.
 
 **The driver**, from the project folder:
 
@@ -101,7 +101,7 @@ DATABASE_URL=postgres://user:password@localhost:5432/mama_put
 STAFF_KEY=change-me
 ```
 
-Go doesn't read `.env` files by itself, and the app shouldn't: in production, settings come from the real environment ([[backend/frameworks/net-http/08-production/085-production-config-and-docker-1|Production Config and Docker 1]]). For running on your laptop, a **Makefile** loads the file and runs the commands. Create `Makefile` in the project root:
+Go doesn't read `.env` files by itself, and the app shouldn't: in production, settings come from the real environment ([[backend/frameworks/net-http/08-production/086-production-config-and-docker-1|Production Config and Docker 1]]). For running on your laptop, a **Makefile** loads the file and runs the commands. Create `Makefile` in the project root:
 
 ```makefile
 -include .env
@@ -168,7 +168,7 @@ A few choices worth seeing:
 
 1. **`GENERATED ALWAYS AS IDENTITY`** makes Postgres choose each new `id`, counting up. No more `nextID` and mutex.
 2. **`CHECK` constraints** repeat Mama's rules in the database itself: a price above 0, no negative portions, only three statuses. If a bug in our Go code ever tries to break them, Postgres refuses. The database is the last line of defence, and the only one that holds for every program that ever touches it.
-3. **`REFERENCES dishes (id)`** is a **foreign key**: an order can't point at a dish that doesn't exist, and a dish with orders can't be deleted. (The practice in [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Listing 1]] deals with what "removing" a dish should then mean.)
+3. **`REFERENCES dishes (id)`** is a **foreign key**: an order can't point at a dish that doesn't exist, and a dish with orders can't be deleted. (The practice in [[backend/frameworks/net-http/03-designing-the-api-properly/017-listing-1|Listing 1]] deals with what "removing" a dish should then mean.)
 4. **`timestamptz`** stores a moment in time, with the time zone handled properly. Always use it, not `timestamp`.
 5. **The index on `dish_id`** makes "orders for this dish" fast. Postgres doesn't create indexes for foreign keys by itself.
 
@@ -361,7 +361,7 @@ func Seed(ctx context.Context, pool *pgxpool.Pool) error {
 }
 ```
 
-The `WHERE NOT EXISTS` makes it safe to run twice: the second time, the menu isn't empty, so nothing is added. Something you can run again without harm is called **idempotent**, a word that gets a whole lesson in [[backend/frameworks/net-http/04-who-can-do-what/032-idempotency-1|Idempotency 1]].
+The `WHERE NOT EXISTS` makes it safe to run twice: the second time, the menu isn't empty, so nothing is added. Something you can run again without harm is called **idempotent**, a word that gets a whole lesson in [[backend/frameworks/net-http/04-who-can-do-what/033-idempotency-1|Idempotency 1]].
 
 ## The Go in this lesson
 <!-- bite: 99afdb98-ff8e-4bb6-a714-c947d8f296c1 -->

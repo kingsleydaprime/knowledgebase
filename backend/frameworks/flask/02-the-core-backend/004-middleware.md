@@ -209,9 +209,9 @@ def change_dish(dish_id):
 
 Decorators apply bottom-up ( `load_dish` wraps the view first), so execution runs top-down: `kitchen_only` checks the header first and answers 401, and only then does `load_dish` look for the dish and possibly answer 404. A wrong key on a missing dish gets 401 — the guard outside, the lookup inside, on purpose.
 
-(A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/flask/04-who-can-do-what/024-authentication-1|Authentication 1]].)
+(A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/flask/04-who-can-do-what/025-authentication-1|Authentication 1]].)
 
-Most real apps also use middleware written by other people — a CORS middleware for browser access and security headers arrive in [[backend/frameworks/flask/04-who-can-do-what/029-security-1|Security 1]]. In Flask those are usually extensions that register hooks or wrap `wsgi_app`: the same three homes, other people's code in them.
+Most real apps also use middleware written by other people — a CORS middleware for browser access and security headers arrive in [[backend/frameworks/flask/04-who-can-do-what/030-security-1|Security 1]]. In Flask those are usually extensions that register hooks or wrap `wsgi_app`: the same three homes, other people's code in them.
 
 ## The app's own 404 and 500
 <!-- bite: 0ec48270-2025-4393-b457-bb955b2b873b -->

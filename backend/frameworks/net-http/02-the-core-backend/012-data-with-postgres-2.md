@@ -105,7 +105,7 @@ make seed
 
 Before writing the store, one change to every store method, service method and interface: they all take a `context.Context` first, and they all return an `error`.
 
-Why the context? Look at what happens without it. A customer opens the menu on a bad connection and gives up after 3 seconds. Your handler is still waiting on the database, and will be for as long as the query takes, holding a connection the next customer needs. With the context, the moment the client goes away, `r.Context()` is **cancelled**, pgx notices, tells Postgres to stop the query, and the connection goes back to the pool. [[backend/frameworks/net-http/04-who-can-do-what/031-security-2|Security 2]] adds a deadline to every request, and the same context carries it into every query, with no extra code.
+Why the context? Look at what happens without it. A customer opens the menu on a bad connection and gives up after 3 seconds. Your handler is still waiting on the database, and will be for as long as the query takes, holding a connection the next customer needs. With the context, the moment the client goes away, `r.Context()` is **cancelled**, pgx notices, tells Postgres to stop the query, and the connection goes back to the pool. [[backend/frameworks/net-http/04-who-can-do-what/032-security-2|Security 2]] adds a deadline to every request, and the same context carries it into every query, with no extra code.
 
 Why the error? Because a database can fail in ways memory couldn't: the network drops, Postgres restarts, a query times out. Every call to it can fail, so every call returns an error.
 
@@ -289,7 +289,7 @@ func (s *PostgresStore) Remove(ctx context.Context, id int64) error {
 
 **The PATCH trick, `COALESCE`.** `COALESCE($2, name)` means "use `$2`, unless it's NULL, then keep `name`". pgx sends a nil pointer as NULL. So a field the client didn't send stays as it was, and one they did send is changed, in one statement. The pointer fields from [[backend/frameworks/net-http/02-the-core-backend/003-routing|Routing]] pay off again.
 
-**Filtering in SQL.** `($1 = false OR available)` means "if the filter is off, every row passes; if it's on, only available ones". The database does the filtering, so we never load dishes only to throw them away. [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Listing 1]] builds a lot more on this.
+**Filtering in SQL.** `($1 = false OR available)` means "if the filter is off, every row passes; if it's on, only available ones". The database does the filtering, so we never load dishes only to throw them away. [[backend/frameworks/net-http/03-designing-the-api-properly/017-listing-1|Listing 1]] builds a lot more on this.
 
 ## The service passes it through
 <!-- bite: 8961e6a8-8dc6-4254-9886-bda6813748f5 -->
@@ -332,7 +332,7 @@ With a placeholder, the SQL text and the value travel **separately**. Postgres r
 
 ![The same search for the name x' OR '1'='1: glued into the SQL with fmt.Sprintf it becomes WHERE name = 'x' OR '1'='1', true for every row, and all 3 dishes come back; sent as a placeholder, the SQL WHERE name = $1 and the value travel apart, no dish has that name, and 0 rows come back](../../../images/nh-placeholders.svg)
 
-The rule: **values always go in placeholders.** The only things you may ever join into SQL text are things **you** wrote in the code, like `dishColumns`. [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Listing 1]] needs a column name chosen by the client (`?sort=price`), and shows the safe way: an allow-list that maps what the client sent to text you wrote.
+The rule: **values always go in placeholders.** The only things you may ever join into SQL text are things **you** wrote in the code, like `dishColumns`. [[backend/frameworks/net-http/03-designing-the-api-properly/017-listing-1|Listing 1]] needs a column name chosen by the client (`?sort=price`), and shows the safe way: an allow-list that maps what the client sent to text you wrote.
 
 ## The Go in this lesson
 <!-- bite: 4bbfa3fd-4a88-4104-82bf-ddf3d1dd9f5b -->

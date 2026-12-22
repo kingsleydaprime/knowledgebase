@@ -660,7 +660,7 @@ def last_plate_picture():
         ga -> ra; ga -> gb [label=" lock released"]; gb -> rb; }}''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 014–015 transactions and isolation
+# ---------------------------------------------------------------- 015–016 transactions and isolation
 # The race models are shared with the Express pictures, so both subjects make the same claims.
 
 from backend_express import (restock_totals, restock_changes, edit_portions, summary_reads,  # noqa: E402
@@ -685,7 +685,7 @@ def lost_restock_picture():
 def order_edit_lock_picture():
     assert edit_portions(2, [3, 4], locked=False) == (3, 4)
     assert edit_portions(2, [3, 4], locked=True) == (2, 4)
-    assert edit_portions(1, [3, 4], locked=False) == (5, 4)          # 014 quiz 4: five taken
+    assert edit_portions(1, [3, 4], locked=False) == (5, 4)          # 015 quiz 4: five taken
     graph('order-edit-lock', 'An order for 2 plates edited to 3 and to 4 at once: without a lock both read 2 and take 1 and 2, '
           '3 portions, though the order ends at 4 and needed 2; with SELECT ... FOR UPDATE through tx the second waits, '
           'reads 3, takes 1: 2 in all', f"""
@@ -717,7 +717,7 @@ def snapshot_picture():
 def write_skew_picture():
     assert place_both(28, [2, 2], serializable=False) == (32, ['placed', 'placed'])
     assert place_both(28, [2, 2], serializable=True) == (30, ['placed', 'kitchen-full'])
-    assert place_both(27, [3, 2], serializable=False)[0] == 32                     # 015 quiz 1
+    assert place_both(27, [3, 2], serializable=False)[0] == 32                     # 016 quiz 1
     graph('write-skew', '28 plates waiting, limit 30: at Read Committed Ada and Bayo each count 28, add 2 to different rows, '
           'and 32 are waiting; at Serializable Bayo is refused with 40001, his retry counts 30, and he gets kitchen-full',
           f"""
@@ -750,7 +750,7 @@ def run_tries(refusals, tries=3):
 
 
 def serializable_retry_picture():
-    assert retry_waits(1) == (40, 20, 60) and retry_waits(2) == (80, 40, 120)       # 015 quiz 5
+    assert retry_waits(1) == (40, 20, 60) and retry_waits(2) == (80, 40, 120)       # 016 quiz 5
     assert run_tries(['40001', 'kitchen-full']) == (2, '422 kitchen-full')
     assert run_tries(['40001', 'ok']) == (2, '201')
     assert run_tries(['40001', '40001', '40001', 'ok']) == (3, '409 busy-try-again')
@@ -786,7 +786,7 @@ def deadlock_picture():
         T2 -> J2 [label="holds"]; K2 -> J2 [label="waits"]; }}""")
 
 
-# ---------------------------------------------------------------- 016–017 lists
+# ---------------------------------------------------------------- 017–018 lists
 
 SORTABLE = {'id': 'id', 'name': 'name', 'priceNaira': 'price_naira', 'createdAt': 'created_at'}
 
@@ -805,7 +805,7 @@ def read_sort(raw):
 
 def sort_allow_list_picture():
     assert read_sort('-priceNaira') == (200, 'ORDER BY price_naira DESC, id')
-    assert read_sort('-price_naira') == (400, 'price_naira is not a field you can sort by')       # 016 quiz 1
+    assert read_sort('-price_naira') == (400, 'price_naira is not a field you can sort by')       # 017 quiz 1
     assert read_sort('1;DROP TABLE dishes')[0] == 400
     ok = read_sort('-priceNaira')[1]
     graph('sort-allow-list', 'Sort requests go through the SortableFields map: -priceNaira is found and becomes '
@@ -833,7 +833,7 @@ def offset_pages_picture():
     pages = [menu_page(3000, 2, o) for o in (0, 2, 4)]
     assert [len(p) for p, _ in pages] == [2, 2, 1] and all(t == 5 for _, t in pages)
     assert [d[0] for d in pages[0][0] + pages[1][0]] == [2, 1, 3, 5]                     # ties settled by id
-    assert len(range(0, 7, 3)) == 3                                                       # 016 quiz 4
+    assert len(range(0, 7, 3)) == 3                                                       # 017 quiz 4
     cells = []
     for i, (rows, total) in enumerate(pages):
         label = '\\n'.join(f'{n} ₦{p:,} (id {d})' for d, n, p in rows)
@@ -861,7 +861,7 @@ def offset_skip_picture():
     assert page1 == list(range(1, 21))
     assert offset_page(later, 20, 20)[0] == 23                                            # 21 and 22 never shown
     assert after_cursor(later, 20, page1[-1])[0] == 21
-    q1 = [o for o in start if o not in (5, 9, 12)]                                        # 017 quiz 1
+    q1 = [o for o in start if o not in (5, 9, 12)]                                        # 018 quiz 1
     assert offset_page(q1, 20, 20)[0] == 24
     graph('offset-skip', 'Pending orders 1 to 40, 20 to a page; after page 1, orders 3 and 7 are marked ready. With '
           'offset=20, page 2 starts at order 23 and orders 21 and 22 are never shown; with a cursor at order 20, page 2 '
@@ -1368,7 +1368,7 @@ def store_contract_picture():
 
 
 
-# ---------------------------------------------------------------- 036-051 batch 5 (section 05)
+# ---------------------------------------------------------------- 037-052 batch 5 (section 05)
 # Models shared with Express (backoff, fees, lagos days, reconcile, base62,
 # hot-link reads, click flush, chat sequencing) are imported, so both
 # subjects make the same numeric claims. Pictures are drawn Go-shaped.
@@ -1701,7 +1701,7 @@ def backpressure_picture():
       s -> b -> c -> p;""")
 
 
-# ---------------------------------------------------------------- 052-053 GraphQL
+# ---------------------------------------------------------------- 053-054 GraphQL
 
 def graphql_doors_picture():
     doors = {'REST': ['menuService', 'orderService', 'userService'],
@@ -1782,7 +1782,7 @@ def graphql_errors_picture():
       e -> a; e -> g; e -> o;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 054-055 gRPC
+# ---------------------------------------------------------------- 055-056 gRPC
 
 def proto_call_picture():
     proto = 'proto/mamaput/menu/v1/menu.proto'
@@ -1847,7 +1847,7 @@ def watch_picture():
       sub -> sel; sel -> send; sel -> gone; sel -> slow [style=dashed];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 056-057 MCP server
+# ---------------------------------------------------------------- 057-058 MCP server
 
 def mcp_roles_picture():
     tools = ['search_menu', 'get_dish']
@@ -1904,7 +1904,7 @@ def rebinding_picture():
       page -> g -> no; real -> g [style=dashed, label="passes"];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 058-060 MCP in production
+# ---------------------------------------------------------------- 059-061 MCP in production
 
 def mcp_login_picture():
     checks = ['signature (JWKS)', 'alg pinned', 'issuer', 'audience = /mcp', 'expiry required', 'known user']
@@ -2003,7 +2003,7 @@ def daily_cap_picture():
       day -> five -> six; five -> down [style=dashed];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- batch 7: more than one service (061-074)
+# ---------------------------------------------------------------- batch 7: more than one service (062-075)
 
 from backend_express import (assign, board_apply, drain_partition, failures_counted,  # noqa: E402
                              naive_apply, retry_times, retry_waits as ex_retry_waits, route, run_breaker,
@@ -2434,7 +2434,7 @@ def board_swap_picture():
       old -> sw [label="serving until the swap"]; v2 -> lv -> rp -> ck -> sw -> old2;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- batch 8a: observability (075-077)
+# ---------------------------------------------------------------- batch 8a: observability (076-078)
 
 from backend_express import minute_waits, p95_of, series, heap_series, TRACE  # noqa: E402
 
@@ -2509,7 +2509,7 @@ def obs_trace_picture():
       w -> r -> h; h -> c; h -> d; h -> e;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- batch 8a: profiling (078)
+# ---------------------------------------------------------------- batch 8a: profiling (079)
 
 def cpu_hog_picture():
     w = minute_waits(3, 3)
@@ -2596,7 +2596,7 @@ def heap_nh_picture():
     sv.save('nh-heap-leak.svg', OUT)
 
 
-# ---------------------------------------------------------------- batch 8a: load testing (079-080)
+# ---------------------------------------------------------------- batch 8a: load testing (080-081)
 
 from backend_express import LUNCH, lunch_total, closed_rate, spike  # noqa: E402
 
@@ -2698,7 +2698,7 @@ def soak_nh_picture():
                              'all 10 lost: pool empty'])
 
 
-# ---------------------------------------------------------------- batch 8a: SLOs and chaos (081-082)
+# ---------------------------------------------------------------- batch 8a: SLOs and chaos (082-083)
 
 from backend_express import PERIOD_H, budget_used  # noqa: E402
 
@@ -2777,7 +2777,7 @@ def chaos_backlog_nh_picture():
       d -> b -> u;""")
 
 
-# ---------------------------------------------------------------- batch 8a: breaking it (083-084)
+# ---------------------------------------------------------------- batch 8a: breaking it (084-085)
 
 from backend_express import SCENARIOS, OPS, reset_model, token_ok  # noqa: E402
 
@@ -2863,7 +2863,7 @@ def scenario_results_nh_picture():
       a -> b [style=invis];""")
 
 
-# ---------------------------------------------------------------- batch 8a: production config (085-086)
+# ---------------------------------------------------------------- batch 8a: production config (086-087)
 
 
 def config_check_nh_picture():
@@ -2971,7 +2971,7 @@ def docker_cache_nh_picture():
       s4 -> code [style=dashed]; s2 -> pkg [style=dashed];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- batch 8b (087-097)
+# ---------------------------------------------------------------- batch 8b (088-098)
 # The scaling, replica, partitioning, DNS and Kubernetes models are shared with the Express
 # pictures, so both subjects make the same claims; the drawings are net/http's own (nh-).
 
@@ -3317,7 +3317,7 @@ def tf_flow_nh_picture():
       pr -> ap; ap -> dr [style=dashed];""")
 
 
-# ---------------------------------------------------------------- optional ORM lessons (013a-013e)
+# ---------------------------------------------------------------- optional ORM lessons (014-014d)
 
 def orm_spectrum_nh_picture():
     graph('orm-spectrum', 'Six ways to reach Postgres from Go, from writing every query and Scan yourself with pgx, through the '

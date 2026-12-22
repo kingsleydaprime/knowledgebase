@@ -439,7 +439,7 @@ def docs_honest():
       serve [label="served: /v1/openapi.json,\\n/v2/openapi.json, /docs"];
       files [label="npm run openapi\\nopenapi/v1.json, v2.json (committed)", fillcolor="{FILL['db']}"];
       diff [label="git diff shows every\\nfield added or removed", fillcolor="{FILL['cache']}"];
-      lint [label="npx @redocly/cli lint"]; tests [label="tests: real responses\\nmatch the document (lesson 16)"];
+      lint [label="npx @redocly/cli lint"]; tests [label="tests: real responses\\nmatch the document (lesson 035)"];
       build -> serve; build -> files; files -> diff; files -> lint; files -> tests;""", rankdir='TB')
 
 
@@ -917,7 +917,7 @@ def quote_confirm():
       place [label="place_order(quoteId)\\ntakes the quote with GETDEL"];
       ask [label="elicitation: Bayo confirms\\nin the host's own dialog", fillcolor="{FILL['client']}"];
       ord [label="order placed exactly as quoted\\nunpaid, placed_via = mcp", fillcolor="{FILL['ok']}"];
-      pay [label="Bayo opens the payment link\\nhimself (lesson 17)", fillcolor="{FILL['ok']}"];
+      pay [label="Bayo opens the payment link\\nhimself (lesson 036)", fillcolor="{FILL['ok']}"];
       cancel [label="unpaid after 30 min:\\ncancelled, portions back", fillcolor="{FILL['bad']}"];
       prep -> q -> place -> ask -> ord -> pay; ord -> cancel [style=dashed];""", rankdir='TB')
 
@@ -2814,7 +2814,7 @@ def loop_block():
     delayed = sum(1 for x in w if x > 0.002 + 1e-9)
     assert delayed == 450                                   # 3 blocks x 3 s x 50 a second
     assert round(p95_of(w, 0.5), 3) == 0.002                # half the customers: fine
-    assert round(p95_of(w), 2) == 2.0                       # the p95: 2 s, so lesson 27's "p95 over 1 s" alert fires
+    assert round(p95_of(w), 2) == 2.0                       # the p95: 2 s, so lesson 077's "p95 over 1 s" alert fires
     assert round(p95_of(w, 0.99), 1) == 2.8
     once = minute_waits(3, 1)
     assert round(p95_of(once), 3) == 0.002                  # one run a minute: 150 of 3,000 = 5%, the p95 just escapes
@@ -3322,7 +3322,7 @@ ONE_COPY = {   # what assumed one copy, and what happened with three
     'changed': ['metrics: scraping the name api hit a random copy', 'connections: 3 pools of 10, counted against Postgres',
                 'photos: a volume works on one server only (MinIO next)', 'the gateway: now one door for three copies'],
     'fine as it is': ['caches: each copy\'s LocalCache, 30 s at most', 'breakers: each copy decides for itself',
-                      'rate limits: in Redis since lesson 19', 'kitchen stream and chat: Redis pub/sub since lesson 20',
+                      'rate limits: in Redis since lesson 045', 'kitchen stream and chat: Redis pub/sub since lesson 049',
                       'idempotency, schedules, outbox: in Postgres'],
 }
 
@@ -3616,7 +3616,7 @@ def pod_stop():
     assert 10 + 25 > K8S_GRACE_S                                     # quiz: preStop 10 s + 25 s deadline is killed at 30 s
     assert PRESTOP_S >= 5                                       # the gateway re-reads the headless Service every 5 s
     graph('pod-stop', 'When Kubernetes stops an API pod: it leaves the headless Service at once; the preStop hook sleeps 5 s, '
-          'long enough for the gateway\'s next 5-second lookup; then SIGTERM starts lesson 28\'s shutdown with its own 20-s '
+          'long enough for the gateway\'s next 5-second lookup; then SIGTERM starts lesson 085\'s shutdown with its own 20-s '
           'deadline; 5 + 20 = 25 s fits inside the 30-s grace period, after which Kubernetes would kill it', f"""
       a [label="0 s: pod terminating\\nremoved from Service DNS", fillcolor="{FILL['cache']}"];
       b [label="preStop: sleep 5 s\\n(gateway's next lookup)"];
@@ -3656,7 +3656,7 @@ def tf_flow():
       pr -> ap; ap -> dr [style=dashed];""")
 
 
-# ---------------------------------------------------------------- optional ORM lessons (013a-013e)
+# ---------------------------------------------------------------- optional ORM lessons (014-014d)
 
 def orm_spectrum_ex():
     graph('orm-spectrum', 'Four ways to reach Postgres from Express: pg, where you write every query and map every row; '

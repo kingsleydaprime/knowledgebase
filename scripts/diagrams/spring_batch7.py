@@ -1,4 +1,4 @@
-"""Draw the pictures for Spring Boot batch 7 (backend/frameworks/spring-boot, lessons 037-042).
+"""Draw the pictures for Spring Boot batch 7 (backend/frameworks/spring-boot, lessons 038-043).
 
     python3 scripts/diagrams/spring_batch7.py      # run from the vault root
 
@@ -46,19 +46,19 @@ def graph(name, title, body, rankdir='LR', extra=''):
 # ---------------------------------------------------------------- pin and migrations
 
 def pin_model():
-    """39 = 13 public + 5 login + 21 permission at lesson 036, then each batch-7 addition."""
+    """39 = 13 public + 5 login + 21 permission at lesson 037, then each batch-7 addition."""
     public, login, permission = 13, 5, 21
     assert public + login + permission == 39
-    login += 1                                             # 037 checkout route
+    login += 1                                             # 038 checkout route
     assert (public, login, permission) == (13, 6, 21) and public + login + permission == 40
-    public += 1                                            # 038 webhook receiver, signature-gated
-    login += 1                                             # 038 verify route
+    public += 1                                            # 039 webhook receiver, signature-gated
+    login += 1                                             # 039 verify route
     assert (public, login, permission) == (14, 7, 21) and public + login + permission == 42
-    assert public + login + permission == 42               # 039 adds no route
     assert public + login + permission == 42               # 040 adds no route
-    permission += 1                                        # 041 GET /admin/queues
+    assert public + login + permission == 42               # 041 adds no route
+    permission += 1                                        # 042 GET /admin/queues
     assert public + login + permission == 43
-    permission += 1                                        # 042 GET /admin/schedules
+    permission += 1                                        # 043 GET /admin/schedules
     assert (public, login, permission) == (14, 7, 23) and public + login + permission == 44
     return public, login, permission
 
@@ -66,13 +66,13 @@ def pin_model():
 def migration_model():
     """Flyway continues this subject's sequence: V009 was batch 6's last number."""
     migrations = ['V010 payments', 'V011 webhook_events_received', 'V012 webhook_deliveries',
-                  'V013 jobs', None, 'V014 scheduled_runs']   # 041 needs no migration
+                  'V013 jobs', None, 'V014 scheduled_runs']   # 042 needs no migration
     numbers = [int(m.split()[0][1:]) for m in migrations if m]
     assert numbers == [10, 11, 12, 13, 14], numbers
     assert 9 + 5 == 14                                       # five migrations across six lessons
 
 
-# ---------------------------------------------------------------- 037 checkout amounts
+# ---------------------------------------------------------------- 038 checkout amounts
 
 def checkout_model():
     assert 1500 * 2 == 3000                                  # stored naira for the lesson order
@@ -81,7 +81,7 @@ def checkout_model():
     assert 2500 * 100 == 250000
 
 
-# ---------------------------------------------------------------- 038 signatures and settle-once
+# ---------------------------------------------------------------- 039 signatures and settle-once
 
 SECRET = 'sk_test_4eC39HqLyjWDarjtT1zdp7dc'
 BODY = (b'{"event":"charge.success","data":{"id":4099260516,'
@@ -145,7 +145,7 @@ def settle_model():
     assert p2.mark_succeeded() == 'paid' and p2.paid_orders == 1      # a later true success still settles
 
 
-# ---------------------------------------------------------------- 039 backoff
+# ---------------------------------------------------------------- 040 backoff
 
 def backoff_base(attempts):
     base = 30
@@ -175,7 +175,7 @@ def backoff_model():
     assert sum(bases) == 30 + 60 + 120 + 240 + 480 + 960 + 1920 + 3840 + 7680 + 15360 + 5 * 21600
 
 
-# ---------------------------------------------------------------- 040-041 jobs
+# ---------------------------------------------------------------- 041-042 jobs
 
 def job_retry_delay(attempts):
     """The worker's job-layer retry: 10 times 2 to the attempts, capped at 300 seconds."""
@@ -221,7 +221,7 @@ def sweeper_model():
     assert len(enqueued) == 1
 
 
-# ---------------------------------------------------------------- 042 slots and Lagos time
+# ---------------------------------------------------------------- 043 slots and Lagos time
 
 LAGOS = ZoneInfo('Africa/Lagos')
 

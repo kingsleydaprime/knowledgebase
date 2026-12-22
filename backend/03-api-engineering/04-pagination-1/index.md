@@ -263,7 +263,7 @@ Both problems come from the same place: an offset is a **position** in the list,
 ## Related
 <!-- bite: 4a03768c-8334-4775-a06c-ca07745d1c36 -->
 
-- [[backend/frameworks/express/03-designing-the-api-properly/016-listing-1|Express: listing]] · [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|net/http: listing]]: pagination with filtering, sorting and field selection on the full Mama Put API.
+- [[backend/frameworks/express/03-designing-the-api-properly/017-listing-1|Express: listing]] · [[backend/frameworks/net-http/03-designing-the-api-properly/017-listing-1|net/http: listing]]: pagination with filtering, sorting and field selection on the full Mama Put API.
 - [[databases/12-b-trees-and-indexes-1/index|B-trees and indexes]]: what the database walks when it counts past an offset.
 
 ## About this lesson

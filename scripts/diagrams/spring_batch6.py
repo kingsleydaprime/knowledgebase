@@ -1,4 +1,4 @@
-"""Draw the pictures for Spring Boot batch 6 (backend/frameworks/spring-boot, lessons 031-036).
+"""Draw the pictures for Spring Boot batch 6 (backend/frameworks/spring-boot, lessons 032-037).
 
     python3 scripts/diagrams/spring_batch6.py      # run from the vault root
 
@@ -45,7 +45,7 @@ ORDERS_OPS = ['POST place', 'GET list', 'GET summary', 'GET one',
               'PATCH status', 'PATCH quantity']
 AUTH_OPS = ['POST signup', 'POST login', 'POST refresh', 'POST logout', 'GET me']
 ADMIN_OPS = ['PATCH role']
-PHOTO_OPS = ['POST photo']                                              # per menu mount, from 032
+PHOTO_OPS = ['POST photo']                                              # per menu mount, from 033
 
 
 def inventory(stage):
@@ -54,7 +54,7 @@ def inventory(stage):
     assert len(ORDERS_OPS) == 6 and len(AUTH_OPS) == 5 and len(ADMIN_OPS) == 1
     menu = (len(MENU_READS) + len(MENU_WRITES)) * 3                     # legacy + v1 + v2 mounts
     assert menu == 24
-    total = menu + len(ORDERS_OPS) + len(AUTH_OPS) + len(ADMIN_OPS)     # state after lesson 030
+    total = menu + len(ORDERS_OPS) + len(AUTH_OPS) + len(ADMIN_OPS)     # state after lesson 031
     assert total == 36, total
     if stage in ('security1', 'docs-start'):
         return total                                                    # headers/CORS/limits add no routes
@@ -66,7 +66,7 @@ def inventory(stage):
 
 
 def classification():
-    """The audit's three sets at the end of lesson 032, derived from the annotations."""
+    """The audit's three sets at the end of lesson 033, derived from the annotations."""
     public = set()
     for mount in ('/menu', '/v1/menu', '/v2/menu'):
         for suffix in ('', '/specials', '/{dishId}'):
@@ -85,13 +85,13 @@ def classification():
             permission.add((method, mount + suffix))
     permission |= {('GET', '/orders/summary'), ('PATCH', '/orders/{orderId}/status'),
                    ('PATCH', '/admin/users/{userId}/role')}
-    assert len(permission) == 21, len(permission)          # 18 from 030 + 3 photo mappings
+    assert len(permission) == 21, len(permission)          # 18 from 031 + 3 photo mappings
     assert len(public) + len(login) + len(permission) == 39
     assert inventory('security2') == 39
     return public, login, permission
 
 
-# ---------------------------------------------------------------- 031 rate limits
+# ---------------------------------------------------------------- 032 rate limits
 
 GENERAL_CAPACITY, GENERAL_WINDOW_S = 600, 900
 LOGIN_CAPACITY, LOGIN_WINDOW_S = 5, 900
@@ -144,7 +144,7 @@ def bucket_model():
     assert guesses_per_day == 480                            # refill alone, burst of 5 aside
 
 
-# ---------------------------------------------------------------- 032 uploads
+# ---------------------------------------------------------------- 033 uploads
 
 PHOTO_LIMIT_BYTES = 2 * 1024 * 1024
 
@@ -170,7 +170,7 @@ def upload_model():
     assert sniff(b'') is None
 
 
-# ---------------------------------------------------------------- 033-034 idempotency
+# ---------------------------------------------------------------- 034-035 idempotency
 
 KEY_RE = r'^[A-Za-z0-9_-]{8,128}$'
 
@@ -196,7 +196,7 @@ def idempotency_model():
     assert fingerprint('POST', '/orders', body) != fingerprint('GET', '/orders', body)
 
 
-# ---------------------------------------------------------------- 035-036 testing
+# ---------------------------------------------------------------- 036-037 testing
 
 ACTIONS = ['menu:write', 'order:place', 'order:read', 'order:list', 'order:list-all',
            'order:update-status', 'user:change-role']
@@ -204,7 +204,7 @@ ROLES = ['customer', 'staff', 'admin']
 
 
 def policy_cells():
-    """Lesson 029's 21 cells, re-derived: batch 6 adds gates, never actions."""
+    """Lesson 030's 21 cells, re-derived: batch 6 adds gates, never actions."""
     def is_staff(role):
         return role in ('staff', 'admin')
 
@@ -228,7 +228,7 @@ def policy_cells():
     return cells
 
 
-# (actor, method, path, expected status) — the exact table lesson 036 prints.
+# (actor, method, path, expected status) — the exact table lesson 037 prints.
 PERMISSION_CASES = [
     ('anonymous', 'GET', '/v2/menu', 200),
     ('anonymous', 'POST', '/orders', 401),
@@ -261,7 +261,7 @@ def testing_model():
     for actor, *_ in PERMISSION_CASES:
         actors[actor] = actors.get(actor, 0) + 1
     assert actors == {'anonymous': 4, 'customer': 9, 'staff': 5, 'admin': 2}, actors
-    # Lesson 016's race, carried into 036: 28 pending + 2 + 2 breaks the 30-plate limit,
+    # Lesson 017's race, carried into 037: 28 pending + 2 + 2 breaks the 30-plate limit,
     # so exactly one of the two serializable transactions is refused (SQLSTATE 40001).
     assert 28 + 2 + 2 == 32 > 30
 

@@ -1,4 +1,4 @@
-"""Draw the pictures for ASP.NET Core batch 6 (backend/frameworks/aspnet-core, lessons 026-028).
+"""Draw the pictures for ASP.NET Core batch 6 (backend/frameworks/aspnet-core, lessons 027-029).
 
     python3 scripts/diagrams/aspnet_batch6.py      # run from the vault root
 
@@ -39,7 +39,7 @@ def graph(name, title, body, rankdir='LR', extra=''):
     save_dot(src, 'aspnet6-' + name + '.svg', title, OUT)
 
 
-# ---------------------------------------------------------------- 026 passwords
+# ---------------------------------------------------------------- 027 passwords
 
 def password_model():
     m_kib = 65536
@@ -52,7 +52,7 @@ def password_model():
     return mib
 
 
-# ---------------------------------------------------------------- 027 tokens
+# ---------------------------------------------------------------- 028 tokens
 
 def b64url_chars(nbytes):
     return math.ceil(8 * nbytes / 6)
@@ -72,7 +72,7 @@ def token_model():
     return accepted
 
 
-# ---------------------------------------------------------------- 028 the pin
+# ---------------------------------------------------------------- 029 the pin
 
 AUTH = [('POST', '/auth/signup', 201, 'write'), ('POST', '/auth/login', 200, 'write'),
         ('POST', '/auth/refresh', 200, 'write'), ('POST', '/auth/logout', 204, 'write'),
@@ -92,7 +92,7 @@ def pin_model():
     v1, v2 = 16 + shared, 8 + shared
     assert (shared, v1, v2) == (13, 29, 21) and v1 + v2 - shared == 37
     assert 25 + 23 - 9 == 20 + 18 - 4 + 5 == 39            # worked problem 2
-    # files: 026 +3 migrations +Passwords.cs +User.cs; 027 +6; 028 +3
+    # files: 027 +3 migrations +Passwords.cs +User.cs; 028 +6; 029 +3
     files = [38, 38 + 5, 43 + 6, 49 + 3]
     assert files == [38, 43, 49, 52]
     migrations = [5, 5 + 3, 8, 8]
@@ -153,12 +153,12 @@ def current_user():
 
 def pin_counts():
     pin_model()
-    graph('pin-counts', 'The pin across authentication: 026 and 027 hold 32 while tables and services arrive; '
-                        '028 adds 5 auth operations to make 37, and the documents become v1 29 and v2 21 '
+    graph('pin-counts', 'The pin across authentication: 027 and 028 hold 32 while tables and services arrive; '
+                        '029 adds 5 auth operations to make 37, and the documents become v1 29 and v2 21 '
                         'sharing 13',
           f'''
-      p32 [label="026 and 027\\n32 operations held\\nfiles 43 then 49, migrations 8"];
-      p37 [label="028 /auth: 1 read + 4 writes\\n37 operations, 15 reads + 22 writes\\n200 x 28, 201 x 5, 204 x 4", fillcolor="{FILL['ok']}"];
+      p32 [label="027 and 028\\n32 operations held\\nfiles 43 then 49, migrations 8"];
+      p37 [label="029 /auth: 1 read + 4 writes\\n37 operations, 15 reads + 22 writes\\n200 x 28, 201 x 5, 204 x 4", fillcolor="{FILL['ok']}"];
       docs [label="documents\\nv1 29, 16 deprecated; v2 21\\n29 + 21 - 13 = 37"];
       p32 -> p37 -> docs;''', rankdir='TB')
 

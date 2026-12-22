@@ -44,7 +44,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Route groups share middleware.** All the routes under one prefix, such as the kitchen's, can share the same checks (lessons 003 and 004).
 3. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 007 and 008).
 4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 014 and 015).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
 
 ## What you'll learn in this subject
 <!-- bite: d05a2c15-9109-4eac-9ba1-75db843e93c6 -->

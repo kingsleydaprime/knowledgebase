@@ -1,6 +1,6 @@
 <svg role="img" width="964pt" height="73pt"
  viewBox="0.00 0.00 964.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>When Kubernetes stops an API pod: it leaves the headless Service at once; the preStop hook sleeps 5 s, long enough for the gateway's next 5-second lookup; then SIGTERM starts lesson 28's shutdown with its own 20-s deadline; 5 + 20 = 25 s fits inside the 30-s grace period, after which Kubernetes would kill it</title>
+<title>When Kubernetes stops an API pod: it leaves the headless Service at once; the preStop hook sleeps 5 s, long enough for the gateway's next 5-second lookup; then SIGTERM starts lesson 085's shutdown with its own 20-s deadline; 5 + 20 = 25 s fits inside the 30-s grace period, after which Kubernetes would kill it</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
 <polygon fill="white" stroke="none" points="-18,18 -18,-55.08 946.25,-55.08 946.25,18 -18,18"/>
 <g id="node1" class="node">

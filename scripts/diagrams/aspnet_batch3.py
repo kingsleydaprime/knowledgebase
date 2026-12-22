@@ -1,4 +1,4 @@
-"""Draw the pictures for ASP.NET Core batch 3 (backend/frameworks/aspnet-core, lessons 014-017).
+"""Draw the pictures for ASP.NET Core batch 3 (backend/frameworks/aspnet-core, lessons 014-018).
 
     python3 scripts/diagrams/aspnet_batch3.py      # run from the vault root
 
@@ -18,8 +18,8 @@ index and lessons 001-013 already name, and package commands name the package on
 are check-and-record items on LIVE 170). The shape choices are stated aloud in the lessons:
 the orders feature joins the main track on Postgres in 014 (pin 8 -> 11, the routing
 practice's three operations promoted, classified the same way); hand-written SQL and Dapper
-stay the main track in 015, with an EF Core repository built behind the same IMenuRepository
-interface and deliberately not registered; transactions in 016-017 ride on one borrowed
+stay the main track in 016, with an EF Core repository built behind the same IMenuRepository
+interface and deliberately not registered; transactions in 017-018 ride on one borrowed
 Npgsql connection whose BEGIN text comes from a fixed list of three isolation levels, with
 expected refusals returned as result kinds and only unexpected failures thrown. The SQL
 traces themselves (the conditional UPDATE blocking then updating 0 rows, the relative
@@ -66,12 +66,12 @@ ORDERS_OPS = [  # 003's practice trio, promoted to the main track in 014
     ('GET', '/orders/{orderId:int}', 200, 'read'),
     ('PATCH', '/orders/{orderId:int}/status', 200, 'write'),
 ]
-TX1_OPS = [  # 016: restock, change quantity, summary
+TX1_OPS = [  # 017: restock, change quantity, summary
     ('POST', '/menu/{dishId:int}/restock', 200, 'write'),
     ('PATCH', '/orders/{orderId:int}', 200, 'write'),
     ('GET', '/orders/summary', 200, 'read'),
 ]
-TX2_OPS = [  # 017: batch restock
+TX2_OPS = [  # 018: batch restock
     ('POST', '/menu/restock', 200, 'write'),
 ]
 
@@ -93,20 +93,20 @@ def pin_model():
     after_014 = MAIN_OPS + ORDERS_OPS
     assert len(after_014) == 11 and classify(after_014)[:2] == (6, 5)
     assert classify(after_014)[2] == {200: 8, 201: 2, 204: 1}
-    after_015 = after_014                       # EF Core behind the seam: 0 new operations
-    assert after_015 == after_014 and len(after_015) == 11
-    after_016 = after_015 + TX1_OPS
-    assert len(after_016) == 14 and classify(after_016)[:2] == (7, 7)
-    assert classify(after_016)[2] == {200: 11, 201: 2, 204: 1}
-    after_017 = after_016 + TX2_OPS
-    assert len(after_017) == 15 and classify(after_017)[:2] == (7, 8)
-    assert classify(after_017)[2] == {200: 12, 201: 2, 204: 1}
-    # Files: 014 adds the orders feature (4) and the transaction helper (1); 015 adds the EF
-    # pair (2, built behind the seam, registered nowhere); 016 changes files only; 017 adds
+    after_016 = after_014                       # EF Core behind the seam: 0 new operations
+    assert after_016 == after_014 and len(after_016) == 11
+    after_017 = after_016 + TX1_OPS
+    assert len(after_017) == 14 and classify(after_017)[:2] == (7, 7)
+    assert classify(after_017)[2] == {200: 11, 201: 2, 204: 1}
+    after_018 = after_017 + TX2_OPS
+    assert len(after_018) == 15 and classify(after_018)[:2] == (7, 8)
+    assert classify(after_018)[2] == {200: 12, 201: 2, 204: 1}
+    # Files: 014 adds the orders feature (4) and the transaction helper (1); 016 adds the EF
+    # pair (2, built behind the seam, registered nowhere); 017 changes files only; 018 adds
     # the race test (1). No migration is added in any of the four lessons.
     assert FILES_AT_013 + 5 == 19 and FILES_AT_013 + 5 + 2 == 21
     assert 21 + 0 == 21 and 21 + 1 == 22
-    return after_017
+    return after_018
 
 
 # ---------------------------------------------------------------- 014 the last plate
@@ -137,7 +137,7 @@ def last_plate_model():
     return placed5
 
 
-# ---------------------------------------------------------------- 015 data access counts
+# ---------------------------------------------------------------- 016 data access counts
 
 def nplus1_model():
     pin_model()
@@ -151,7 +151,7 @@ def nplus1_model():
     return lazy_queries
 
 
-# ---------------------------------------------------------------- 016 transactions 1
+# ---------------------------------------------------------------- 017 transactions 1
 
 def lost_restock_model():
     pin_model()
@@ -185,7 +185,7 @@ def snapshot_model():
     assert rr_orders_shown == 12 and not rr_takings_includes_13    # one snapshot, agreeing
 
 
-# ---------------------------------------------------------------- 017 transactions 2
+# ---------------------------------------------------------------- 018 transactions 2
 
 def write_skew_model():
     pin_model()
@@ -311,13 +311,13 @@ def pin_counts():
     pin_model()
     graph('pin-counts', 'The operation pin across batch 3: the main track stands at 8 operations '
                         'through lesson 013, the orders trio promoted in 014 takes it to 11, '
-                        '015 changes only files behind the seam, transactions 1 adds 3 operations '
+                        '016 changes only files behind the seam, transactions 1 adds 3 operations '
                         'for 14, and the batch restock in transactions 2 makes 15',
           f'''
       p8 [label="through 013\\n8 operations, 5 reads + 3 writes"];
       p11 [label="014 orders\\n11 operations, 6 reads + 5 writes"];
-      p14 [label="016 transactions 1\\n14 operations, 7 reads + 7 writes"];
-      p15 [label="017 transactions 2\\n15 operations, 7 reads + 8 writes", fillcolor="{FILL['ok']}"];
+      p14 [label="017 transactions 1\\n14 operations, 7 reads + 7 writes"];
+      p15 [label="018 transactions 2\\n15 operations, 7 reads + 8 writes", fillcolor="{FILL['ok']}"];
       p8 -> p11 -> p14 -> p15;''', rankdir='TB')
 
 
@@ -348,8 +348,48 @@ def deadlock_order():
       circ -> fix; sor -> fix;''', rankdir='TB')
 
 
+# ---------------------------------------------------------------- 015 do you need an ORM
+
+MENU_METHODS = {'list': 'plain', 'get': 'plain', 'create': 'plain', 'replace': 'plain', 'delete': 'plain'}
+ORDER_METHODS = {'place': 'special', 'get': 'plain', 'update status': 'special'}
+
+
+def orm_audit_model():
+    """Lesson 015 sorts the 5 menu and 3 order repository methods: special means the safety
+    lives inside the SQL statement (the last-plate guard, the pending-only status change)."""
+    kinds = list(MENU_METHODS.values()) + list(ORDER_METHODS.values())
+    assert (len(MENU_METHODS), len(ORDER_METHODS), len(kinds)) == (5, 3, 8)
+    plain, special = kinds.count('plain'), kinds.count('special')
+    assert (plain, special) == (6, 2)
+    assert 3 * 4 - 5 == 7                 # quiz 2: plain methods in the delivery app
+    return plain, special
+
+
+def orm_choices():
+    graph('orm-choices', 'Three ways to reach Postgres from ASP.NET Core, from most SQL written by hand to '
+                         'least: raw Npgsql, Dapper, which Mama Put uses, and EF Core, which writes the SQL',
+          f'''
+      raw [label="raw Npgsql\\nyou write the SQL\\nyou copy every column"];
+      dap [label="Dapper: Mama Put today\\nyou write the SQL\\nit fills the record", fillcolor="{FILL['ok']}"];
+      ef [label="EF Core\\nyou write LINQ\\nit writes the SQL"];
+      raw -> dap [label="  less copying"]; dap -> ef [label="  less SQL, less of it seen"];''', rankdir='TB')
+
+
+def orm_audit():
+    plain, special = orm_audit_model()
+    graph('orm-audit', f'The {plain + special} repository methods sorted: {plain} plain ones an ORM does well '
+                       f'and {special} special ones whose safety lives in the SQL',
+          f'''
+      all [label="{plain + special} repository methods\\n5 menu + 3 orders"];
+      p [label="{plain} plain\\nmenu: list, get, create, replace, delete\\norders: get", fillcolor="{FILL['ok']}"];
+      s [label="{special} special\\nplace an order: guard and price together\\nupdate status: only from pending", fillcolor="#fee2e2"];
+      all -> p [label="  hand to an ORM"]; all -> s [label="  keep the SQL"];''', rankdir='TB')
+
+
 if __name__ == '__main__':
     all_models()
+    orm_choices()
+    orm_audit()
     last_plate()
     ef_or_dapper()
     nplus1_counts()

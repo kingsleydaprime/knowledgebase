@@ -133,7 +133,7 @@ Move `app.use(express.json())` *below* your routes and send a POST. Predict firs
 This is the most important habit in Express: **when something "isn't running", check the order first.** A rough order that works for most apps:
 
 1. Things that must see every request: logging, request IDs.
-2. Security headers and CORS ([[backend/frameworks/express/04-who-can-do-what/029-security-1|Security 1]]).
+2. Security headers and CORS ([[backend/frameworks/express/04-who-can-do-what/030-security-1|Security 1]]).
 3. Body parsers like `express.json()`.
 4. Your routers.
 5. A catch-all 404.
@@ -206,7 +206,7 @@ Most real apps use a few middleware written by other people. You've met the buil
 2. `express.urlencoded()` reads HTML form bodies.
 3. `express.static("public")` serves files, like images, from a folder.
 
-And you'll add some from npm later: `helmet` for security headers and `cors` for browser access ([[backend/frameworks/express/04-who-can-do-what/029-security-1|Security 1]]), and `pino-http` for proper logs ([[backend/frameworks/express/08-production/074-observability-1|Observability 1]]). They're all the same shape, `(req, res, next)`, which is why they plug straight in with `app.use`.
+And you'll add some from npm later: `helmet` for security headers and `cors` for browser access ([[backend/frameworks/express/04-who-can-do-what/030-security-1|Security 1]]), and `pino-http` for proper logs ([[backend/frameworks/express/08-production/075-observability-1|Observability 1]]). They're all the same shape, `(req, res, next)`, which is why they plug straight in with `app.use`.
 
 ## The two special ones at the end
 <!-- bite: 3f2f2e72-1cf0-4874-8ae6-c0a95a449e59 -->
@@ -323,7 +323,7 @@ Try each one before you open the answer.
 2. Attach it to `POST`, `PATCH` and `DELETE` on the menu, but **not** to the two GETs, so customers can still read the menu.
 3. Write a `loadOrder` middleware for your orders router from the Routing practice, and use it the same way as `loadDish`.
 
-(A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/express/04-who-can-do-what/024-authentication-1|Authentication 1]].)
+(A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/express/04-who-can-do-what/025-authentication-1|Authentication 1]].)
 
 **Done when** `curl -X DELETE /menu/1` without the header gets 401, the same with `-H "X-Staff-Key: jollof123"` gets 204, and `GET /menu` works with no header at all.
 

@@ -239,7 +239,7 @@ You met `Depends()` in Your First FastAPI Server as DI with no container, and th
 1. **Per-request pieces are `Depends()` functions.** `load_dish` and `kitchen_only` run fresh for each request that needs them (and FastAPI caches each one's result within that one request). A dependency that opens a database session per request belongs here — that is the `get_db` shape from the overview.
 2. **Long-lived pieces are built once and handed over.** A service is one object for the whole process. Building it inside a `Depends` provider would give every request a *new* service (the cache is per-request, not app-wide), so we build them in `main.py` and hand them to router factories, as above. An equally FastAPI way is a provider that reads the services back off `app.state`, where `create_app` could store them; factories keep the wiring in one readable function, which is why this subject uses them.
 
-And the test superpower from the overview still applies to the `Depends` pieces: `app.dependency_overrides[load_dish] = fake_load_dish` replaces a dependency for HTTP tests without touching app code. [[backend/frameworks/fastapi/04-who-can-do-what/033-testing-1|Testing 1]] uses it.
+And the test superpower from the overview still applies to the `Depends` pieces: `app.dependency_overrides[load_dish] = fake_load_dish` replaces a dependency for HTTP tests without touching app code. [[backend/frameworks/fastapi/04-who-can-do-what/034-testing-1|Testing 1]] uses it.
 
 ## What this buys you: a test with a fake
 <!-- bite: 3a8771f3-6391-4864-be4e-8f3291d16679 -->
@@ -282,7 +282,7 @@ uv run python -m tests.test_orders_service
 # orders service test: ok (a finished dish cannot be ordered)
 ```
 
-The fake menu does one thing: say "this dish exists, but it's finished". The test is about the orders rule and nothing else. `assert` is Python's built-in check: if the result is wrong, the script exits with an error instead of printing `ok`. In [[backend/frameworks/fastapi/04-who-can-do-what/033-testing-1|Testing 1]] this grows into a proper pytest suite with HTTP tests; today, plain asserts are enough to prove the wiring pays.
+The fake menu does one thing: say "this dish exists, but it's finished". The test is about the orders rule and nothing else. `assert` is Python's built-in check: if the result is wrong, the script exits with an error instead of printing `ok`. In [[backend/frameworks/fastapi/04-who-can-do-what/034-testing-1|Testing 1]] this grows into a proper pytest suite with HTTP tests; today, plain asserts are enough to prove the wiring pays.
 
 ## Why not a container?
 <!-- bite: 2df58d27-5114-4b65-b04e-cfeeadf3974b -->

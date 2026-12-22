@@ -118,7 +118,7 @@ When one of the three passing facts *is* yours — the process, the libraries, o
 3. **Coroutines over callbacks** — the whole dangling-capture bug class from lesson 002 mostly disappears. → [[languages/05-cpp/14-concurrency|Concurrency]]
 4. **A battle-tested HTTP layer** — Drogon or its peers, never a parser you wrote over the weekend. Untrusted input is where memory bugs become security bugs.
 5. **Fuzz anything that parses untrusted input** — feed it garbage mechanically until it breaks, then fix zero.
-6. **A reverse proxy in front** for TLS termination and malformed-request rejection, so the C++ process never meets raw internet bytes first. → [[backend/frameworks/drogon/02-the-core-backend/016-database-and-production|Database and Production]] takes the production shape up properly.
+6. **A reverse proxy in front** for TLS termination and malformed-request rejection, so the C++ process never meets raw internet bytes first. → [[backend/frameworks/drogon/02-the-core-backend/017-database-and-production|Database and Production]] takes the production shape up properly.
 
 **Done when** your notes list all six, in order, with the one-line reason each belongs on the list.
 

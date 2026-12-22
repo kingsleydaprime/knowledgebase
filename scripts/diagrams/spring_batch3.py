@@ -1,4 +1,4 @@
-"""Draw the pictures for Spring Boot batch 3 (backend/frameworks/spring-boot, lessons 013a-017).
+"""Draw the pictures for Spring Boot batch 3 (backend/frameworks/spring-boot, lessons 015-018).
 
     python3 scripts/diagrams/spring_batch3.py      # run from the vault root
 
@@ -35,7 +35,7 @@ def graph(name, title, body, rankdir='LR', extra=''):
     save_dot(src, 'sb3-' + name + '.svg', title, OUT)
 
 
-# ---------------------------------------------------------------- 013a spectrum
+# ---------------------------------------------------------------- 015 spectrum
 
 def spectrum():
     graph('orm-spectrum', 'Four ways to reach the same Postgres from Spring Boot: Spring JDBC with '
@@ -62,7 +62,7 @@ def spectrum():
       req -> out;''')
 
 
-# ---------------------------------------------------------------- 013b JPA menu
+# ---------------------------------------------------------------- 015a JPA menu
 
 def jpa_map():
     graph('jpa-map', 'Spring Data JPA in Mama Put: DishEntity, written by hand against the Flyway '
@@ -76,7 +76,7 @@ def jpa_map():
       ent -> repo -> ours -> svc;''')
 
 
-# ---------------------------------------------------------------- 013c counted queries
+# ---------------------------------------------------------------- 015b counted queries
 
 ORDERS_N = 50
 DISTINCT_DISHES = 50
@@ -100,7 +100,7 @@ def counted():
       caveat [label="caveat: 50 orders, one dish\\nlazy = 2 (identity map)"];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 013d/013e jOOQ
+# ---------------------------------------------------------------- 015c/015d jOOQ
 
 def jooq_map():
     graph('jooq-map', 'jOOQ in Mama Put: Flyway migrates the schema first, the code generator reads '
@@ -159,7 +159,7 @@ def last_plate():
       cond -> ada -> bayo;''')
 
 
-# ---------------------------------------------------------------- 015 restock + snapshot
+# ---------------------------------------------------------------- 016 restock + snapshot
 
 def lost_restock():
     start, tunde, kemi = 3, 10, 5
@@ -194,7 +194,7 @@ def snapshot():
       rr -> nxt;''')
 
 
-# ---------------------------------------------------------------- 015 order edit lock
+# ---------------------------------------------------------------- 016 order edit lock
 
 def order_edit():
     start, to3, to4 = 2, 3, 4
@@ -213,7 +213,7 @@ def order_edit():
       books [label="the pot matches the order either way it should:\\n2 portions taken for 2 -> 4"];''')
 
 
-# ---------------------------------------------------------------- 016 write skew + deadlock
+# ---------------------------------------------------------------- 017 write skew + deadlock
 
 def write_skew():
     limit, waiting = 30, 28
@@ -241,7 +241,7 @@ def deadlock():
       kemi -> sortedb [style=dashed, label="  sorted"];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 017 offset pages
+# ---------------------------------------------------------------- 018 offset pages
 
 def offset_page():
     dishes, limit = 37, 20

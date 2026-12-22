@@ -102,7 +102,7 @@ class KitchenOnlyMiddleware:
         return self.get_response(request)
 ```
 
-Honest labelling first: `mama-kitchen` is a **placeholder**, written in the open in the code so nobody mistakes it for security. Real caller identity arrives in Authentication 1 (lesson 024) and the permission check in Authorization 1; this guard exists so the short-circuit journey can be watched in this lesson, and it will be replaced, not hardened. A string constant in source is not a secret and must never become one — pitfalls return to this.
+Honest labelling first: `mama-kitchen` is a **placeholder**, written in the open in the code so nobody mistakes it for security. Real caller identity arrives in Authentication 1 (lesson 025) and the permission check in Authorization 1; this guard exists so the short-circuit journey can be watched in this lesson, and it will be replaced, not hardened. A string constant in source is not a secret and must never become one — pitfalls return to this.
 
 The guard's two exits are the whole lesson in miniature. Refused: it returns a `JsonResponse` with status 401 **without calling `get_response`**, so no view, and not even the resolver's item patterns, run for that request. Accepted: it calls `get_response(request)` and returns whatever comes back, untouched.
 

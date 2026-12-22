@@ -172,9 +172,9 @@ async def change_dish(patch: DishPatch, dish: Dish = Depends(load_dish)):
     ...
 ```
 
-(A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/fastapi/04-who-can-do-what/024-authentication-1|Authentication 1]].)
+(A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/fastapi/04-who-can-do-what/025-authentication-1|Authentication 1]].)
 
-Most real apps also use middleware written by other people — a CORS middleware for browser access and security headers arrive in [[backend/frameworks/fastapi/04-who-can-do-what/029-security-1|Security 1]]. It is the same shape: registered on the app, wrapping everything, outermost first as you add them.
+Most real apps also use middleware written by other people — a CORS middleware for browser access and security headers arrive in [[backend/frameworks/fastapi/04-who-can-do-what/030-security-1|Security 1]]. It is the same shape: registered on the app, wrapping everything, outermost first as you add them.
 
 ## The app's own 404 and 500
 <!-- bite: 514ba0e4-2151-4dc0-8547-3c18fe6edfaa -->

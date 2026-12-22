@@ -44,7 +44,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **A project is made of apps.** Each app is one part, such as the menu or orders, with its own models and views (lesson 005).
 3. **Models are Python classes that become tables.** You describe a dish as a class, and Django's ORM creates the table and writes the SQL (lessons 011 to 013).
 4. **Middleware wraps every request.** Logging, timing and checking who is calling are written once and run around all the handlers (lesson 004).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 014 and 015).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
 
 ## What you'll learn in this subject
 <!-- bite: 838e5e7e-b2dc-45cb-a50d-f50f5f44d03c -->

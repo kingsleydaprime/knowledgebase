@@ -44,7 +44,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Middleware wraps every request.** Logging, timing and checking who is calling are written once and run around all the handlers (lesson 004).
 3. **Shared state is handed to handlers.** The database pool and settings are set up once and shared with every worker (lesson 006).
 4. **Errors are values.** A handler returns either a reply or an error, and each error type knows which reply it becomes (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 014 and 015).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
 
 ## What you'll learn in this subject
 <!-- bite: ca555dcf-4ed2-49b2-b236-ff2928717c7f -->

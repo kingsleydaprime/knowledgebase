@@ -1,0 +1,38 @@
+<svg role="img" width="561pt" height="141pt"
+ viewBox="0.00 0.00 561.00 141.00" xmlns="http://www.w3.org/2000/svg">
+<title>Queries sent to list 12 orders with their dish names: 13 when each dish is loaded lazily, 2 with prefetch_related and 1 with select_related.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 123.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-123.08 542.6,-123.08 542.6,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M370.85,-105.08C370.85,-105.08 170,-105.08 170,-105.08 164,-105.08 158,-99.08 158,-93.08 158,-93.08 158,-81.08 158,-81.08 158,-75.08 164,-69.08 170,-69.08 170,-69.08 370.85,-69.08 370.85,-69.08 376.85,-69.08 382.85,-75.08 382.85,-81.08 382.85,-81.08 382.85,-93.08 382.85,-93.08 382.85,-99.08 376.85,-105.08 370.85,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="270.43" y="-81.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">12 orders, each with its dish name</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M134.85,-37.08C134.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 134.85,0 134.85,0 140.85,0 146.85,-6 146.85,-12 146.85,-12 146.85,-25.08 146.85,-25.08 146.85,-31.08 140.85,-37.08 134.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="73.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order.dish in the loop</text>
+<text xml:space="preserve" text-anchor="middle" x="73.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 + 12 = 13 queries</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M218.41,-68.51C193.11,-59.97 162.51,-49.63 135.95,-40.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="137.02,-38.06 128.54,-38.16 135.23,-43.37 137.02,-38.06"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M357.35,-37.08C357.35,-37.08 183.5,-37.08 183.5,-37.08 177.5,-37.08 171.5,-31.08 171.5,-25.08 171.5,-25.08 171.5,-12 171.5,-12 171.5,-6 177.5,0 183.5,0 183.5,0 357.35,0 357.35,0 363.35,0 369.35,-6 369.35,-12 369.35,-12 369.35,-25.08 369.35,-25.08 369.35,-31.08 363.35,-37.08 357.35,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="270.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">prefetch_related</text>
+<text xml:space="preserve" text-anchor="middle" x="270.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 queries: orders, then dishes</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M270.43,-68.6C270.43,-61.88 270.43,-54.05 270.43,-46.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="273.23,-47.12 270.43,-39.12 267.63,-47.12 273.23,-47.12"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M512.6,-37.08C512.6,-37.08 406.25,-37.08 406.25,-37.08 400.25,-37.08 394.25,-31.08 394.25,-25.08 394.25,-25.08 394.25,-12 394.25,-12 394.25,-6 400.25,0 406.25,0 406.25,0 512.6,0 512.6,0 518.6,0 524.6,-6 524.6,-12 524.6,-12 524.6,-25.08 524.6,-25.08 524.6,-31.08 518.6,-37.08 512.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="459.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">select_related</text>
+<text xml:space="preserve" text-anchor="middle" x="459.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 query with a join</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M320.08,-68.6C344.25,-60.09 373.51,-49.79 398.96,-40.83"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="399.75,-43.52 406.36,-38.22 397.89,-38.24 399.75,-43.52"/>
+</g>
+</g>
+</svg>

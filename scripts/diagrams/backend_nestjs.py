@@ -121,7 +121,7 @@ def last_plate():
         u1 -> r1; u1 -> u2 [style=dashed, label="then"]; u2 -> u3 -> r2; }}""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- optional ORM lessons (014a-014e)
+# ---------------------------------------------------------------- optional ORM lessons (015-015d)
 
 def orm_spectrum_ns():
     spectrum = ['pg', 'Kysely', 'Drizzle', 'Prisma']   # from "you write every query" to "a generated client writes it"

@@ -65,7 +65,7 @@ The same rule for the API: one polite shape for the client, the full details in 
 ## Terms used in error handling
 <!-- bite: 90a714ec-45cb-4c6b-bc61-988f78f44118 -->
 
-1. **Response envelope**: This is a fixed outer shape that wraps every successful answer, like `{ "data": ... }`. The real content always sits in the same place, and there's room next to it for extras such as paging information (`meta`), which we need in [[backend/frameworks/fastapi/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1]].
+1. **Response envelope**: This is a fixed outer shape that wraps every successful answer, like `{ "data": ... }`. The real content always sits in the same place, and there's room next to it for extras such as paging information (`meta`), which we need in [[backend/frameworks/fastapi/03-designing-the-api-properly/017-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1]].
 2. **Problem details**: This is a standard shape for error answers, written down in an internet standard called RFC 9457. It has fields like `type`, `title`, `status` and `detail`, and its own content type, `application/problem+json`. Using a standard means clients and tools already know how to read it. (Input Validation 2 already used it for the door.)
 3. **Operational error**: This is a failure you expected could happen: bad input, a missing dish, a finished pot. It's part of normal life, and the client should be told clearly.
 4. **Programmer error**: This is also called a **bug**. It's a failure you didn't expect: a typo, a `None` you forgot about, a database that's down. The client gets a plain 500; you get the full details in the log.

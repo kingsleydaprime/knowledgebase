@@ -46,7 +46,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Know when not to use C.** C gives speed and control, but most backends are safer and faster to build in another language (lesson 004).
 3. **A route sends each request to one handler.** The address and method, such as asking for the menu, decide which function runs, and that function sends back the reply (lesson 005).
 4. **In C, every byte is yours to check.** Nothing stops a request from being longer than you expected, so every length is checked before it is copied, and parsing HTTP is where most C server bugs live (lesson 006).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 017 and 018).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 018 and 019).
 
 ## What you'll learn in this subject
 <!-- bite: d336e8fb-2ad9-428f-af93-a5411c28fae1 -->

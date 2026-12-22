@@ -44,7 +44,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Routes are checked when you compile.** Parameters in an address, such as a dish id, have types, and a mismatch is caught before the program runs (lesson 003).
 3. **Middleware is a type with before and after steps.** Each one runs before the handler and again after it (lesson 004).
 4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 014 and 015).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
 
 ## What you'll learn in this subject
 <!-- bite: b44bbc47-b213-419c-8ac6-78519f952a3c -->

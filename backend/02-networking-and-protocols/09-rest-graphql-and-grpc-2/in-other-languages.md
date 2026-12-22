@@ -765,5 +765,5 @@ You can count an N+1 in your language, collapse it with a loader shaped to your 
 ## Related
 - [[backend/02-networking-and-protocols/09-rest-graphql-and-grpc-2/index|REST, GraphQL and gRPC 2]] — the main lesson
 - [[backend/02-networking-and-protocols/08-rest-graphql-and-grpc-1/in-other-languages|REST, GraphQL and gRPC 1 in Other Languages]] — the three shapes these costs belong to
-- [[backend/frameworks/express/06-other-ways-to-talk/051-graphql-1|Express: GraphQL]] — a full GraphQL API for Mama Put, with DataLoader
-- [[backend/frameworks/express/06-other-ways-to-talk/053-grpc-1|Express: gRPC]] — the kitchen service over gRPC
+- [[backend/frameworks/express/06-other-ways-to-talk/052-graphql-1|Express: GraphQL]] — a full GraphQL API for Mama Put, with DataLoader
+- [[backend/frameworks/express/06-other-ways-to-talk/054-grpc-1|Express: gRPC]] — the kitchen service over gRPC

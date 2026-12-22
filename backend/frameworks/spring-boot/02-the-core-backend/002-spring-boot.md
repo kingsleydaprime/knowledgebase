@@ -562,7 +562,7 @@ Right now the menu is two records written straight into a method, and a client c
 - [[languages/01-java/03-tooling/02-dependency-injection|Dependency Injection]] — the container concept, pulled out from under the framework
 - [[languages/01-java/03-tooling/03-lombok-and-builders|Lombok & the Builder Pattern]] — `@RequiredArgsConstructor` and DI
 - [[languages/01-java/02-jvm-and-concurrency/02-concurrency|Concurrency]] — the thread pool sizing behind `@Async`
-- [[backend/frameworks/spring-boot/03-designing-the-api-properly/025-api-design-and-documentation|API Design & Documentation]] — config-resolution and validation patterns that build on this layering
+- [[backend/frameworks/spring-boot/03-designing-the-api-properly/026-api-design-and-documentation|API Design & Documentation]] — config-resolution and validation patterns that build on this layering
 
 ## Seen in the wild
 <!-- bite: 01df8e5b-0a5e-4129-b172-d0166e1b9db4 -->

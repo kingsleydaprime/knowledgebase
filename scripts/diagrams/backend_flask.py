@@ -449,7 +449,7 @@ def last_plate():
         g1 -> g2; }}''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 013a ORM spectrum
+# ---------------------------------------------------------------- 014 ORM spectrum
 
 def orm_spectrum():
     spectrum = ['psycopg raw SQL', 'SQLAlchemy Core', 'Flask-SQLAlchemy ORM', 'Peewee models']
@@ -466,7 +466,7 @@ def orm_spectrum():
       raw -> core -> orm; orm -> mig; pw -> mig;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 013b model check
+# ---------------------------------------------------------------- 014a model check
 
 def model_check():
     migration_cols = ['id', 'name', 'price_naira', 'available', 'portions_left', 'created_at']
@@ -482,7 +482,7 @@ def model_check():
       mig -> cmp; model -> throw -> cmp;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 013c counted queries
+# ---------------------------------------------------------------- 014b counted queries
 
 def counted_queries():
     n = 50
@@ -500,7 +500,7 @@ def counted_queries():
       app -> lazy; app -> sel; app -> join;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 013d peewee bind
+# ---------------------------------------------------------------- 014c peewee bind
 
 def peewee_bind():
     graph('peewee-bind', 'Peewee in a Flask factory: a DatabaseProxy is created unbound, models point at the '
@@ -513,7 +513,7 @@ def peewee_bind():
       proxy -> models -> bind -> query;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 013e peewee atomic
+# ---------------------------------------------------------------- 014d peewee atomic
 
 def peewee_atomic():
     graph('peewee-atomic', 'Peewee restores the last-plate guarantee inside db.atomic(): one raw guarded '
@@ -527,7 +527,7 @@ def peewee_atomic():
       tx -> upd -> ins; upd -> miss [style=dashed, color="{RED}", fontcolor="{RED}", label="miss"];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 014 lost restock / lock / snapshot
+# ---------------------------------------------------------------- 015 lost restock / lock / snapshot
 
 def lost_restock():
     # totals: both read 3; Tunde writes 13, Kemi writes 8 -> final 8 (5 lost)
@@ -582,7 +582,7 @@ def snapshot():
       q -> rc; q -> rr;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 015 write skew / deadlock
+# ---------------------------------------------------------------- 016 write skew / deadlock
 
 def write_skew():
     limit = 30
@@ -615,7 +615,7 @@ def deadlock():
       bad -> fix; good -> fix;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 016 listing 1
+# ---------------------------------------------------------------- 017 listing 1
 
 SORT_FIELDS = {'name': 'name', 'price_naira': 'price_naira', 'created_at': 'created_at'}
 
@@ -648,7 +648,7 @@ def offset_page():
       p1 -> p2 -> meta;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 017 listing 2
+# ---------------------------------------------------------------- 018 listing 2
 
 def cursor_skip():
     pending = list(range(1, 46))
@@ -667,7 +667,7 @@ def cursor_skip():
       seen -> off; seen -> cur;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 018 indexes 1
+# ---------------------------------------------------------------- 019 indexes 1
 
 def kitchen_plan():
     total, pending = 500_000, 500
@@ -702,7 +702,7 @@ def index_order():
       idx -> p; idx -> anyq; new -> anyq [style=dashed, color="{RED}", fontcolor="{RED}", label="fixes it"];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 019 indexes 2
+# ---------------------------------------------------------------- 020 indexes 2
 
 def concurrently():
     graph('concurrently', 'Adding an index at lunchtime: a plain CREATE INDEX locks the orders table '
@@ -751,7 +751,7 @@ def trigram():
       pat -> dish; pat -> false; dish -> recheck; false -> recheck;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 020 versioning 1
+# ---------------------------------------------------------------- 021 versioning 1
 
 def presenters():
     v1 = {'id', 'name', 'price_naira', 'available', 'portions_left'}
@@ -766,7 +766,7 @@ def presenters():
       svc -> v1; svc -> v2;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 021 versioning 2
+# ---------------------------------------------------------------- 022 versioning 2
 
 def deprecation():
     from datetime import date
@@ -781,7 +781,7 @@ def deprecation():
       dep -> win -> gone;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 022 docs 1
+# ---------------------------------------------------------------- 023 docs 1
 
 def schema_to_docs():
     graph('schema-to-docs', 'Docs printed from the code: flasgger @swag_from dicts on the views plus '
@@ -795,7 +795,7 @@ def schema_to_docs():
       views -> gen -> ui; drift -> gen [style=dashed, color="{RED}", fontcolor="{RED}"];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 023 docs 2
+# ---------------------------------------------------------------- 024 docs 2
 
 def docs_honest():
     # route table at this stage: menu 8 ops x 3 mounts (legacy, v1, v2) + orders 6 ops = 30
@@ -811,7 +811,7 @@ def docs_honest():
       spec -> file -> test;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 024 authentication 1
+# ---------------------------------------------------------------- 025 authentication 1
 
 def password_hash():
     phc = "$argon2id$v=19$m=65536,t=3,p=4$c2FsdHNhbHQ$SGFzaA"
@@ -827,7 +827,7 @@ def password_hash():
       signup -> phc -> login;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 025 authentication 2
+# ---------------------------------------------------------------- 026 authentication 2
 
 def token_refresh():
     # family model: tokens t1 used->t2; replay t1 -> all revoked
@@ -848,7 +848,7 @@ def token_refresh():
       login -> use -> rot; rot -> reuse [style=dashed, color="{RED}", fontcolor="{RED}", label="theft path"];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 026 authentication 3
+# ---------------------------------------------------------------- 027 authentication 3
 
 def current_user():
     graph('current-user', 'Finding the current user: a before-request hook verifies the Bearer token when '
@@ -862,7 +862,7 @@ def current_user():
       hook -> guest; hook -> guard; guard -> audit;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 027 authorization 1
+# ---------------------------------------------------------------- 028 authorization 1
 
 PERMISSIONS = {
     'customer': {'order:place', 'order:read', 'order:list'},
@@ -892,7 +892,7 @@ def policy_matrix():
       tbl -> can; can -> door; can -> svc;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 028 authorization 2
+# ---------------------------------------------------------------- 029 authorization 2
 
 def ownership():
     cases = [('owner reads own order', 200), ("other customer reads it", 404), ('staff reads it', 200),
@@ -908,7 +908,7 @@ def ownership():
       staff [label="staff reads any order\\n200", fillcolor="{FILL['ok']}"];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 029 security 1
+# ---------------------------------------------------------------- 030 security 1
 
 def cors():
     graph('cors', 'What CORS does and does not do: a page on evil.example can send a request in Ada browser '
@@ -936,7 +936,7 @@ def login_limit():
       gen -> r429; loginb -> r429; ci -> gen; ci -> loginb;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 030 security 2
+# ---------------------------------------------------------------- 031 security 2
 
 def upload():
     steps = ['permission first', 'size limits', 'magic bytes', 'random name']
@@ -952,7 +952,7 @@ def upload():
       perm -> size -> magic -> name;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 031 idempotency 1
+# ---------------------------------------------------------------- 032 idempotency 1
 
 def claim_states():
     transitions = [('no row', 'INSERT wins', 'in_progress'), ('in_progress fresh', 'retry arrives', '409 wait'),
@@ -974,7 +974,7 @@ def claim_states():
       new -> prog; prog -> stale; prog -> rel; new -> done;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 032 idempotency 2
+# ---------------------------------------------------------------- 033 idempotency 2
 
 def replay_sequence():
     answers = [('first request', 201, 'order 41 created'), ('retry same key+bytes', 201, 'replayed, same id'),
@@ -994,7 +994,7 @@ def replay_sequence():
       first -> retry; first -> diff; first -> par; first -> rel;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 033 testing 1
+# ---------------------------------------------------------------- 034 testing 1
 
 def test_kinds():
     kinds = {'unit': 1, 'http': 5, 'contract': 5, 'integration': 50}
@@ -1026,7 +1026,7 @@ def fake_clock():
       exp -> bucket -> refresh;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 034 testing 2
+# ---------------------------------------------------------------- 035 testing 2
 
 def permission_mutation():
     expected = {('customer', 'POST', '/menu'): 403, ('staff', 'POST', '/menu'): 201,
@@ -1644,7 +1644,7 @@ def service_split():
       notif [label="notifications (Flask)\\nowns mama_put_notifications", fillcolor="{FILL['cache']}"];
       stream [label="Redis Stream\\nevents:orders", fillcolor="{FILL['db']}"];
       api -> stream [label="outbox relay"];
-      stream -> notif [label="consumer groups (062)"];
+      stream -> notif [label="consumer groups (063)"];
       notif -> api [label="gRPC GetDish etc."];''', rankdir='TB')
 
 

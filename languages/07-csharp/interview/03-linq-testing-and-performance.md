@@ -62,7 +62,7 @@ var inMemory = db.Orders.ToList().Where(o => o.Status == "Ready");  // every row
 
 **Follow-up:** The query works and returns correct results. Why is it still wrong?
 
-**Detail worth adding:** Correctness hides the cost: the `ToList()`-first version returns the same $7$ rows after moving $1000$. The fix is composing before materialising — and reading the generated SQL or query count to prove the filter stayed in the database, as [[backend/frameworks/aspnet-core/02-the-core-backend/015-data-access|ASP.NET Core 015 — Data Access]] counts it live ([[languages/07-csharp/04-collections-and-linq|note 04]]).
+**Detail worth adding:** Correctness hides the cost: the `ToList()`-first version returns the same $7$ rows after moving $1000$. The fix is composing before materialising — and reading the generated SQL or query count to prove the filter stayed in the database, as [[backend/frameworks/aspnet-core/02-the-core-backend/016-data-access|ASP.NET Core 016 — Data Access]] counts it live ([[languages/07-csharp/04-collections-and-linq|note 04]]).
 
 **Revise:** [[languages/07-csharp/04-collections-and-linq|Collections and LINQ]].
 
@@ -316,6 +316,6 @@ Your method clocks terribly on its first runs and fine later. Is the method fast
 - [[languages/07-csharp/index|the C# course]]
 - [[languages/07-csharp/interview/01-types-and-values|types and values]] — the language round
 - [[languages/07-csharp/interview/02-async-memory-and-errors|async, memory and errors]] — the runtime round
-- [[backend/frameworks/aspnet-core/02-the-core-backend/015-data-access|ASP.NET Core 015 — Data Access]] — the `IQueryable` boundary lived
+- [[backend/frameworks/aspnet-core/02-the-core-backend/016-data-access|ASP.NET Core 016 — Data Access]] — the `IQueryable` boundary lived
 
 *Source: [reference] — assembled Dec 2026; counts modelled in the course's diagram script, EF shapes modelled, xUnit and BenchmarkDotNet spellings fragments, no .NET SDK or benchmark run on the authoring machine.*

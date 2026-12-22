@@ -277,7 +277,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 (the rest of `main` is as before; `sample_dishes` is gone, replaced by `seed.sql`).
 
 1. **`dotenvy::dotenv().ok()`** loads `.env` if there is one. `.ok()` throws away the error, because "no `.env` file" is normal in production.
-2. **`sqlx::migrate!()`** copies every file in `migrations/` **into the program**, at compile time. `.run(&pool)` runs any that haven't run on this database. So the program can never be started against a database that's missing a table it needs. ([[backend/frameworks/axum/08-production/098-ci-and-deployment-1|CI and Deployment 1]] moves this to a separate step of the deploy, so two copies starting at once don't race.)
+2. **`sqlx::migrate!()`** copies every file in `migrations/` **into the program**, at compile time. `.run(&pool)` runs any that haven't run on this database. So the program can never be started against a database that's missing a table it needs. ([[backend/frameworks/axum/08-production/099-ci-and-deployment-1|CI and Deployment 1]] moves this to a separate step of the deploy, so two copies starting at once don't race.)
 3. **Two lines changed in the wiring**, exactly as [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] promised: `PgMenuStore` and `PgOrderStore` instead of the memory stores. Nothing above the stores knew.
 
 ## Step 8: trying the last plate
@@ -421,7 +421,7 @@ Seven with [[backend/frameworks/axum/02-the-core-backend/007-validation-1|Input 
 
 Rust has ORMs: **Diesel** (types generated from your schema, queries written in Rust) and **SeaORM** (async, closer to the ORMs of other languages). They're good. Many Rust teams still choose sqlx, for the same reason as Go teams choose plain SQL: the queries that matter most (the guarded `UPDATE`, a careful `JOIN`, a query that must use an index) are the ones an ORM makes harder to see and to write. sqlx gives you most of an ORM's safety, the types checked against the real schema, without hiding the SQL.
 
-The five optional lessons after this one build that argument instead of making it: [[backend/frameworks/axum/02-the-core-backend/013a-do-you-need-an-orm|Optional 013a: Do You Need an ORM?]] through [[backend/frameworks/axum/02-the-core-backend/013e-diesel-2-orders-joins-and-raw-sql|Optional 013e: Diesel 2]] swap SeaORM, then Diesel, behind these same store traits — each forced to face the last plate, and each handing the price guarantee back through its raw-SQL escape hatch. The main track continues at 014 with sqlx either way.
+The next lesson, [[backend/frameworks/axum/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]], makes that choice properly. The four optional lessons after it, ending at [[backend/frameworks/axum/02-the-core-backend/014d-diesel-2-orders-joins-and-raw-sql|Optional 014d: Diesel 2]], swap SeaORM, then Diesel, behind these same store traits — each forced to face the last plate, and each handing the price guarantee back through its raw-SQL escape hatch. The main track continues at 015 with sqlx either way.
 
 ## The Rust in this lesson
 <!-- bite: d059abd9-3d3c-4135-a74f-a298e3b4af24 -->
@@ -536,7 +536,7 @@ Try each one before you open the answer.
 <!-- bite: 46d60e5c-80a8-4c0e-98e2-7c7807d8d720 -->
 
 1. Add a migration, `0003_dish_description.sql`, adding an optional `description text` column. Run it, then try to build: which queries does the compiler now want you to change, and why only those?
-2. Make `GET /menu?available=true` filter in SQL instead of in Rust. ([[backend/frameworks/axum/03-designing-the-api-properly/018-listing-1|Listing 1]] does this properly; try it yourself first.)
+2. Make `GET /menu?available=true` filter in SQL instead of in Rust. ([[backend/frameworks/axum/03-designing-the-api-properly/019-listing-1|Listing 1]] does this properly; try it yourself first.)
 3. Write a `#[sqlx::test]` for `MenuService::remove`: a dish with an order gives `HasOrders`, one without is removed.
 4. Set `max_connections(1)` in `db::connect`, start the server, and fire twenty orders at once with a `for` loop of `curl ... &`. They all still get an answer. Why, and what would that feel like for customers at lunchtime? (The tests don't use `db::connect`; `#[sqlx::test]` makes its own pool.)
 5. Make `PATCH /menu/{id}` with `{"portionsLeft": -1}` get past the door (remove the `validate` rule for a moment) and see what Postgres's `CHECK` does. What does the client get, and is that the right answer?
@@ -550,14 +550,14 @@ Mama Put remembers now. The menu and orders live in PostgreSQL, the compiler che
 
 But there are bigger races still open — restocks sent as totals, edits that must read before they decide — and `GET /menu` still sends every dish, in one go, filtered in Rust after loading them all. With three dishes, that's fine. With the kitchen's order history, it isn't.
 
-**Next:** [[backend/frameworks/axum/02-the-core-backend/014-transactions-and-isolation-1|Transactions and Isolation 1: Lost Updates and Consistent Reads]] — restocks sent as changes, rows locked before deciding, and a summary from one snapshot. **Next (optional detour, anytime):** [[backend/frameworks/axum/02-the-core-backend/013a-do-you-need-an-orm|Optional 013a: Do You Need an ORM?]] — SeaORM and Diesel behind these same store traits, before or after Transactions.
+**Next:** [[backend/frameworks/axum/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]]. The choice between SQL you write and SQL a library writes, the signals for switching, and the hybrid most production teams run.
 
 ## Related
 <!-- bite: a386159d-8d89-47c3-8872-86f1954dd1aa -->
 
 - [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Previous: Data with PostgreSQL 2: The Pool and a Real Repository]]
-- [[backend/frameworks/axum/02-the-core-backend/014-transactions-and-isolation-1|Next: Transactions and Isolation 1]]
-- [[backend/frameworks/axum/02-the-core-backend/013a-do-you-need-an-orm|Optional: Do You Need an ORM? (013a–013e)]] — SeaORM and Diesel behind these stores
+- [[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-1|Next: Transactions and Isolation 1]]
+- [[backend/frameworks/axum/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]] — SeaORM and Diesel behind these stores
 - [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|The same lesson in net/http]] — pgx, a migration runner by hand, and `BeginFunc`
 - [[databases/index|Databases]] — SQL, indexes and transactions from zero
 - [[backend/frameworks/axum/02-the-core-backend/006-state-and-dependency-injection|State and Dependency Injection]] — the store traits this lesson fills in

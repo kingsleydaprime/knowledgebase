@@ -51,7 +51,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Extractors pull typed data out of the request.** A handler asks for an order body or a dish id, and Axum parses it or refuses the request before your code runs (lesson 003).
 3. **Middleware comes as layers.** Logging, timeouts and checks are layers wrapped around the routes, borrowed from the Tower library (lesson 004).
 4. **Errors are values.** A handler returns either a reply or an error, and each error type knows which reply it becomes (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 014 to 017).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 to 018).
 
 ## What you will learn in this subject
 <!-- bite: a5910964-675b-497f-bb6f-415f52c989b7 -->

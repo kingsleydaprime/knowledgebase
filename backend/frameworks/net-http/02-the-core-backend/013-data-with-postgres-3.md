@@ -162,7 +162,7 @@ Inside `BeginFunc`, every query uses `tx`, **not** `s.pool`. That's the trap. A 
 
 The total is worked out from `price_naira` as the database returned it, inside the transaction, so even if the kitchen changes the price at that exact moment, the order is charged the price the plate was taken at.
 
-You may notice the orders store writes to the `dishes` table, which "belongs" to the menu. That's a deliberate trade-off: one transaction can only span one database, and taking the plate and writing the order must be one transaction. Inside one service sharing one database, that's fine. [[backend/frameworks/net-http/07-more-than-one-service/061-splitting-out-a-microservice-1|Splitting Out a Microservice 1]], where the app becomes two services, is where table ownership gets strict.
+You may notice the orders store writes to the `dishes` table, which "belongs" to the menu. That's a deliberate trade-off: one transaction can only span one database, and taking the plate and writing the order must be one transaction. Inside one service sharing one database, that's fine. [[backend/frameworks/net-http/07-more-than-one-service/062-splitting-out-a-microservice-1|Splitting Out a Microservice 1]], where the app becomes two services, is where table ownership gets strict.
 
 ## `Place` keeps its friendly checks
 <!-- bite: e6636e33-9b60-4816-bfcf-6f2cde33f926 -->
@@ -251,7 +251,7 @@ Then stop the server, start it again, and `curl localhost:8080/orders/1`. The or
 
 In many languages, the next step would be an **ORM**, a library that writes SQL for you from your types. Go has them (GORM is the best known), and many experienced Go teams avoid them *for their core queries* — the SQL an ORM writes is SQL you didn't write and can't easily see, and the moments it matters most (the guarded `UPDATE` above, a careful `JOIN`, a query that must use an index) are exactly where it gets in the way.
 
-What Go teams reach for instead, once there are many queries, is **sqlc**: you write the SQL in `.sql` files, and sqlc **generates** the Go functions and structs for each query, checked against your migrations. You keep plain SQL and lose the hand-written `Scan` lines. It's a good next step for Mama Put API, and nothing in this lesson's design would change: sqlc's code would sit inside `PostgresStore`, behind the same `Store` interfaces. There are **optional lessons right after this one** that build both roads — GORM (013b–013c) and sqlc (013d–013e) — behind these same `Store` interfaces, traps, `Raw` escapes and all. [[backend/frameworks/net-http/02-the-core-backend/013a-do-you-need-an-orm|Optional 013a: Do You Need an ORM?]] is the choosing lesson; the main track continues at 014 with pgx whenever you're ready (or never, if a detour convinces you).
+What Go teams reach for instead, once there are many queries, is **sqlc**: you write the SQL in `.sql` files, and sqlc **generates** the Go functions and structs for each query, checked against your migrations. You keep plain SQL and lose the hand-written `Scan` lines. It's a good next step for Mama Put API, and nothing in this lesson's design would change: sqlc's code would sit inside `PostgresStore`, behind the same `Store` interfaces. There are **optional lessons after the next one** that build both roads — GORM (014a–014b) and sqlc (014c–014d) — behind these same `Store` interfaces, traps, `Raw` escapes and all. [[backend/frameworks/net-http/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]] comes next and makes the choice; after it, the main track continues at 015 with pgx.
 
 You'll also see `database/sql` in older code and tutorials. It's the standard library's interface for every SQL database, and pgx can be used through it. We use pgx directly because Mama Put API only ever talks to Postgres, and pgx's own API is faster and gives us things `database/sql` can't, like `BeginFunc` and Postgres's own types.
 
@@ -311,7 +311,7 @@ mama-put/
         └── handlers.go
 ```
 
-The orders `MemoryStore` is gone. A store that takes portions from a menu it can't see wasn't worth keeping; the service tests use a small fake store in the test file instead (see the practice), and [[backend/frameworks/net-http/04-who-can-do-what/034-testing-1|Testing 1]] tests the real transaction against a real Postgres.
+The orders `MemoryStore` is gone. A store that takes portions from a menu it can't see wasn't worth keeping; the service tests use a small fake store in the test file instead (see the practice), and [[backend/frameworks/net-http/04-who-can-do-what/035-testing-1|Testing 1]] tests the real transaction against a real Postgres.
 
 ## Common mistakes
 <!-- bite: 27e76dc5-5805-4add-9c9c-ea8a575c95a1 -->
@@ -409,7 +409,7 @@ Mama Put API now keeps everything in Postgres. Data survives restarts, two copie
 
 The last plate needed one guarded statement. Not every race is that tidy. Two kitchen staff editing the same dish can still overwrite each other, and a long report can see the menu change halfway through.
 
-**Next:** [[backend/frameworks/net-http/02-the-core-backend/014-transactions-and-isolation-1|Transactions and Isolation 1: Lost Updates and Consistent Reads]]. What other requests see while a transaction is open, and how to stop one update quietly wiping out another.
+**Next:** [[backend/frameworks/net-http/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]]. The choice between SQL you write and SQL a library writes, the signals for switching, and the hybrid most production teams run.
 
 ## Related
 <!-- bite: e58f0fdd-1b2c-4ac6-98d9-38e9b4bfa94e -->

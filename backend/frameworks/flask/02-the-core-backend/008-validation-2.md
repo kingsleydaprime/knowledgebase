@@ -172,7 +172,7 @@ Notice what's **not** there: "no more than 20 plates". That rule lives in `order
 1. **Validation asks: is this a sensible request?** Is `quantity` a whole number? Is `dish_id` there? Anyone could answer that by looking at the request alone.
 2. **Business rules ask: can we do this, right now?** Is the dish available? Is 20 plates our limit? Answering needs knowledge of the business, and sometimes the database.
 
-Rules change for business reasons. When Mama says "for owambe season, 50 plates", that's one line in the service, not a hunt through models. And the rule still holds if orders ever come from somewhere other than this route, like a background job or the GraphQL API in [[backend/frameworks/flask/06-other-ways-to-talk/051-graphql-1|GraphQL 1]].
+Rules change for business reasons. When Mama says "for owambe season, 50 plates", that's one line in the service, not a hunt through models. And the rule still holds if orders ever come from somewhere other than this route, like a background job or the GraphQL API in [[backend/frameworks/flask/06-other-ways-to-talk/052-graphql-1|GraphQL 1]].
 
 That's also why the answers differ:
 

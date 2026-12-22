@@ -1,4 +1,4 @@
-"""Draw the pictures for ASP.NET Core batch 4 (backend/frameworks/aspnet-core, lessons 018-021).
+"""Draw the pictures for ASP.NET Core batch 4 (backend/frameworks/aspnet-core, lessons 019-022).
 
     python3 scripts/diagrams/aspnet_batch4.py      # run from the vault root
 
@@ -14,9 +14,9 @@ behaviour: they assert the arithmetic and the traces the lessons teach.
 Authoring note (2026-12-15): no .NET SDK was available on the authoring machine
 (`dotnet --version` answered "command not found", and nothing was installed, pulled or
 restored), so batch 4 keeps batches 1-3's written-not-run labelling: every C# spelling,
-package name and HTTP answer is this subject's chosen shape, built from what lessons 001-017
+package name and HTTP answer is this subject's chosen shape, built from what lessons 001-018
 already print, and the listing queries run over the registered Dapper repository (EF Core
-stays built behind the seam and registered nowhere, lesson 015's decision). The shape choices
+stays built behind the seam and registered nowhere, lesson 016's decision). The shape choices
 are stated aloud in the lessons: the menu's offset contract and the kitchen's id-keyset cursor
 (because the Dish and Order records carry no created time yet, the cursor key is the identity
 id, and its limit is stated), migration 004 carrying the two listing indexes, and migration
@@ -53,7 +53,7 @@ def graph(name, title, body, rankdir='LR', extra=''):
 
 # ---------------------------------------------------------------- the pin, the files, the migrations
 
-OPS_AT_017 = [  # (method, template, success status, effect) — the pin of 15 after batch 3
+OPS_AT_018 = [  # (method, template, success status, effect) — the pin of 15 after batch 3
     ('GET', '/', 200, 'read'),
     ('GET', '/health', 200, 'read'),
     ('GET', '/menu', 200, 'read'),
@@ -70,10 +70,10 @@ OPS_AT_017 = [  # (method, template, success status, effect) — the pin of 15 a
     ('GET', '/orders/summary', 200, 'read'),
     ('POST', '/menu/restock', 200, 'write'),
 ]
-KITCHEN_LIST_OP = ('GET', '/orders', 200, 'read')   # genuinely new in 019: no list route existed
+KITCHEN_LIST_OP = ('GET', '/orders', 200, 'read')   # genuinely new in 020: no list route existed
 
-FILES_AT_017 = 22     # counted the 006/013 way: the test project excluded
-MIGRATIONS_AT_017 = 3  # 001 dishes, 002 orders, 003 portions_left
+FILES_AT_018 = 22     # counted the 006/013 way: the test project excluded
+MIGRATIONS_AT_018 = 3  # 001 dishes, 002 orders, 003 portions_left
 
 
 def classify(ops):
@@ -86,25 +86,25 @@ def classify(ops):
 
 
 def pin_model():
-    assert len(OPS_AT_017) == 15 and classify(OPS_AT_017)[:2] == (7, 8)
-    assert classify(OPS_AT_017)[2] == {200: 12, 201: 2, 204: 1}
-    after_018 = OPS_AT_017                       # the menu contract rewrites GET /menu in place
-    assert after_018 == OPS_AT_017 and len(after_018) == 15
-    after_019 = after_018 + [KITCHEN_LIST_OP]    # GET /orders is a new operation, counted aloud
-    assert len(after_019) == 16 and classify(after_019)[:2] == (8, 8)
-    assert classify(after_019)[2] == {200: 13, 201: 2, 204: 1}
-    after_020 = after_019                        # plans are read in psql; nothing is added
-    after_021 = after_020                        # a drop and a runner marker declare no routes
-    assert after_020 == after_021 == after_019 and len(after_021) == 16
+    assert len(OPS_AT_018) == 15 and classify(OPS_AT_018)[:2] == (7, 8)
+    assert classify(OPS_AT_018)[2] == {200: 12, 201: 2, 204: 1}
+    after_019 = OPS_AT_018                       # the menu contract rewrites GET /menu in place
+    assert after_019 == OPS_AT_018 and len(after_019) == 15
+    after_020 = after_019 + [KITCHEN_LIST_OP]    # GET /orders is a new operation, counted aloud
+    assert len(after_020) == 16 and classify(after_020)[:2] == (8, 8)
+    assert classify(after_020)[2] == {200: 13, 201: 2, 204: 1}
+    after_021 = after_020                        # plans are read in psql; nothing is added
+    after_022 = after_021                        # a drop and a runner marker declare no routes
+    assert after_021 == after_022 == after_020 and len(after_022) == 16
     # Files, counted the 006/013 way (test project excluded, migration files counted):
-    # 018 adds ListMenuQuery.cs and Shared/Page.cs; 019 adds ListOrdersQuery.cs and migration
-    # 004; 020 adds scripts/seed-orders.sql; 021 adds migration 005.
-    assert FILES_AT_017 + 2 == 24 and 24 + 2 == 26 and 26 + 1 == 27 and 27 + 1 == 28
-    assert MIGRATIONS_AT_017 == 3 and MIGRATIONS_AT_017 + 1 == 4 and 4 + 1 == 5
-    return after_021
+    # 019 adds ListMenuQuery.cs and Shared/Page.cs; 020 adds ListOrdersQuery.cs and migration
+    # 004; 021 adds scripts/seed-orders.sql; 022 adds migration 005.
+    assert FILES_AT_018 + 2 == 24 and 24 + 2 == 26 and 26 + 1 == 27 and 27 + 1 == 28
+    assert MIGRATIONS_AT_018 == 3 and MIGRATIONS_AT_018 + 1 == 4 and 4 + 1 == 5
+    return after_022
 
 
-# ---------------------------------------------------------------- 018 the offset contract
+# ---------------------------------------------------------------- 019 the offset contract
 
 def offset_model():
     pin_model()
@@ -133,7 +133,7 @@ def escape_like_model():
     return pattern
 
 
-# ---------------------------------------------------------------- 019 offset breaks, the cursor walks
+# ---------------------------------------------------------------- 020 offset breaks, the cursor walks
 
 def kitchen_model():
     pin_model()
@@ -166,7 +166,7 @@ def kitchen_model():
     return fetches
 
 
-# ---------------------------------------------------------------- 020 plans on the seeded scratch table
+# ---------------------------------------------------------------- 021 plans on the seeded scratch table
 # Row counts below are the scratch run's actuals (labelled postgres:16-alpine, 500,000 orders
 # seeded by generate_series in scratch only). Buffer counts are that machine's, quoted in the
 # lessons as labelled scratch numbers; the models assert the row arithmetic behind them.
@@ -189,7 +189,7 @@ def plan_model():
     return quantity3
 
 
-# ---------------------------------------------------------------- 021 what an index costs, counting uses
+# ---------------------------------------------------------------- 022 what an index costs, counting uses
 
 def index_cost_model():
     pin_model()
@@ -290,9 +290,9 @@ def pin_counts():
                         'holds at 15, the kitchen list route is one new read taking it to 16, and reading plans '
                         'and dropping an index declare no operations',
           f'''
-      p15 [label="through 017 and 018\\n15 operations, 7 reads + 8 writes"];
-      p16 [label="019 kitchen list joins\\n16 operations, 8 reads + 8 writes", fillcolor="{FILL['ok']}"];
-      hold [label="020 plans and 021 drop\\n16 held, no routes declared"];
+      p15 [label="through 018 and 019\\n15 operations, 7 reads + 8 writes"];
+      p16 [label="020 kitchen list joins\\n16 operations, 8 reads + 8 writes", fillcolor="{FILL['ok']}"];
+      hold [label="021 plans and 022 drop\\n16 held, no routes declared"];
       p15 -> p16 -> hold;''', rankdir='TB')
 
 

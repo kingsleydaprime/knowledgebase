@@ -1,4 +1,4 @@
-"""Draw the pictures for Spring Boot batch 9 (backend/frameworks/spring-boot, lessons 049-054).
+"""Draw the pictures for Spring Boot batch 9 (backend/frameworks/spring-boot, lessons 050-055).
 
     python3 scripts/diagrams/spring_batch9.py      # run from the vault root
 
@@ -40,30 +40,30 @@ def graph(name, title, body, rankdir='LR', extra=''):
 # ---------------------------------------------------------------- pin and migrations
 
 def pin_model():
-    """52 = 15 public + 7 login + 30 permission at lesson 048, then each batch-9 addition."""
+    """52 = 15 public + 7 login + 30 permission at lesson 049, then each batch-9 addition."""
     public, login, permission = 15, 7, 30
     assert public + login + permission == 52
-    permission += 1                                             # 049 GET /kitchen/orders/stream
+    permission += 1                                             # 050 GET /kitchen/orders/stream
     assert (public, login, permission) == (15, 7, 31) and public + login + permission == 53
-    permission += 1                                             # 050 POST /kitchen/stream-tickets
-    login += 2                                                  # 050 POST + GET /orders/{orderId}/stream-tickets|stream
+    permission += 1                                             # 051 POST /kitchen/stream-tickets
+    login += 2                                                  # 051 POST + GET /orders/{orderId}/stream-tickets|stream
     assert (public, login, permission) == (15, 9, 32) and public + login + permission == 56
-    permission += 1                                             # 051 POST /orders/{id}/rider
-    login += 1                                                  # 051 POST /chat-tickets
+    permission += 1                                             # 052 POST /orders/{id}/rider
+    login += 1                                                  # 052 POST /chat-tickets
     assert (public, login, permission) == (15, 10, 33) and public + login + permission == 58
-    assert public + login + permission == 58                    # 052 adds no route
-    assert public + login + permission == 58                    # 053: /graphql is framework-held, +0 API ops
-    assert public + login + permission == 58                    # 054 adds no route
+    assert public + login + permission == 58                    # 053 adds no route
+    assert public + login + permission == 58                    # 054: /graphql is framework-held, +0 API ops
+    assert public + login + permission == 58                    # 055 adds no route
     # The WebSocket handshake at /chat is not an MVC handler, so it adds no operation either.
     assert 58 + 0 == 58
     return public, login, permission
 
 
 def cells_model():
-    """Ten actions at lesson 048 (3 roles x 10 = 30 cells); KITCHEN_WATCH makes eleven."""
+    """Ten actions at lesson 049 (3 roles x 10 = 30 cells); KITCHEN_WATCH makes eleven."""
     actions = 10
     assert 3 * actions == 30
-    actions += 1                                                # kitchen:watch, lesson 049
+    actions += 1                                                # kitchen:watch, lesson 050
     assert actions == 11 and 3 * actions == 33
 
 
@@ -75,14 +75,14 @@ def framework_handler_model():
 
 
 def migration_model():
-    """Flyway continues this subject's sequence: V017 was lesson 047's number."""
+    """Flyway continues this subject's sequence: V017 was lesson 048's number."""
     migrations = [None, None, 'V018 riders_and_chat', None, None, None]
     numbers = [int(m.split()[0][1:]) for m in migrations if m]
     assert numbers == [18], numbers
-    assert 17 + 1 == 18                                         # 048-050 and 052-054 need none
+    assert 17 + 1 == 18                                         # 049-051 and 053-055 need none
 
 
-# ---------------------------------------------------------------- 049 polling, SSE, snapshot
+# ---------------------------------------------------------------- 050 polling, SSE, snapshot
 
 def polling_model():
     per_minute = 60 // 2
@@ -116,7 +116,7 @@ def snapshot_model():
     assert len(reconnect_snapshot) == 4 and 45 in reconnect_snapshot and 46 in reconnect_snapshot
 
 
-# ---------------------------------------------------------------- 050 tickets and pub/sub
+# ---------------------------------------------------------------- 051 tickets and pub/sub
 
 def ticket_model():
     store = {'t-1': ('ada-staff', 0)}                           # issued at t=0 with a 30 s TTL
@@ -143,7 +143,7 @@ def thread_model():
     assert per_server == 84 and per_server < tomcat_threads
 
 
-# ---------------------------------------------------------------- 051 WebSocket chat on one server
+# ---------------------------------------------------------------- 052 WebSocket chat on one server
 
 def chat_seq_model():
     last_seq = 6
@@ -179,7 +179,7 @@ def payload_model():
     assert 1000 < max_frame                                     # a longest legal body fits with room
 
 
-# ---------------------------------------------------------------- 052 many servers, gaps, slow phones
+# ---------------------------------------------------------------- 053 many servers, gaps, slow phones
 
 def bus_model():
     server1 = {42, 43}
@@ -249,7 +249,7 @@ def jitter_model():
     assert in_first_100ms == 600 and in_first_100ms < phones
 
 
-# ---------------------------------------------------------------- 053 GraphQL schema and resolvers
+# ---------------------------------------------------------------- 054 GraphQL schema and resolvers
 
 def rest_calls_model():
     calls = {'order': 1, 'itsDish': 1, 'me': 1, 'myOrders': 1, 'dishPerRecentOrder': 3}
@@ -269,7 +269,7 @@ def money_model():
     assert price_naira * 100 == 150000                          # kobo in the GraphQL Money type
 
 
-# ---------------------------------------------------------------- 054 N+1, depth and cost
+# ---------------------------------------------------------------- 055 N+1, depth and cost
 
 def dataloader_model():
     orders = 20

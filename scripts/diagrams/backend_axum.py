@@ -509,7 +509,7 @@ def last_plate_pic():
       ada -> upd; bayo -> upd; upd -> win; upd -> lose;''')
 
 
-# ---------------------------------------------------------------- 013a–013e optional ORM arc
+# ---------------------------------------------------------------- 014–014d optional ORM arc
 
 def guarded_decrement(left, qty, available=True):
     """The last-plate guard, however a library spells it: one statement, check and change together."""
@@ -575,7 +575,7 @@ def orm_spectrum():
       raw -> upd [style=dashed, color="{ORANGE_EDGE}", label="price from the same statement"];''')
 
 
-# ---------------------------------------------------------------- 014 transactions 1
+# ---------------------------------------------------------------- 015 transactions 1
 
 def lost_restock():
     # Sent as totals: both tablets read 3, Tunde writes 13, Kemi writes 8. Last write wins.
@@ -631,7 +631,7 @@ def snapshot_model():
       q1 -> mid -> rc; mid -> rr;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 015 transactions 2
+# ---------------------------------------------------------------- 016 transactions 2
 
 def write_skew():
     # Read Committed: both count 28, both add 2 to different rows, 32 waiting.
@@ -677,7 +677,7 @@ def deadlock_pic():
       t -> circ; k -> circ; t -> sorted_; k -> sorted_;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 016–017 listing
+# ---------------------------------------------------------------- 017–018 listing
 
 def escape_like(text):
     return text.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
@@ -741,7 +741,7 @@ def cursor_skip():
       p1 -> shift -> off; shift -> cur;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 018 indexes 1
+# ---------------------------------------------------------------- 019 indexes 1
 
 def seed_statuses(n=500000):
     return [g for g in range(1, n + 1) if g % 1000 == 0]
@@ -780,7 +780,7 @@ def index_order():
       sec -> pend; sec -> anyv -> newidx;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 019 indexes 2
+# ---------------------------------------------------------------- 020 indexes 2
 
 def concurrently():
     waiting = [1, 2, 3]                      # orders placed during a plain build
@@ -849,7 +849,7 @@ def trigram():
       pat -> hit -> out; pat -> fake -> out;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 020 versioning 1
+# ---------------------------------------------------------------- 021 versioning 1
 
 def version_trait():
     forms = {'V1': ('/v1', 'priceNaira', 'DishV1'), 'V2': ('/v2', 'price', 'DishV2')}
@@ -883,7 +883,7 @@ def presenters():
       dish -> v1; dish -> v2;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 021 versioning 2
+# ---------------------------------------------------------------- 022 versioning 2
 
 DOCUMENTED_OPS = [('GET', '/v2/menu'), ('GET', '/v2/menu/{id}'), ('POST', '/v2/menu'),
                   ('PATCH', '/v2/menu/{id}'), ('DELETE', '/v2/menu/{id}'), ('POST', '/v2/orders'),
@@ -920,7 +920,7 @@ def sunset():
       dep -> warn -> gone; dep -> v2ok;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 022 api docs 1
+# ---------------------------------------------------------------- 023 api docs 1
 
 def utoipa_schemas():
     fields = ['id', 'name', 'price', 'available', 'special', 'portionsLeft']   # DishV2, camelCase
@@ -938,7 +938,7 @@ def utoipa_schemas():
       ty -> sch; lim1 -> lim2;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 023 api docs 2
+# ---------------------------------------------------------------- 024 api docs 2
 
 def openapi_docs():
     assert len(DOCUMENTED_OPS) == 9
@@ -956,7 +956,7 @@ def openapi_docs():
       types -> doc; paths -> doc; doc -> test;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 029 authentication 1
+# ---------------------------------------------------------------- 030 authentication 1
 
 def password_hashing():
     settings = (19456, 2, 1)                                        # m=19 MiB, t=2 passes, p=1 lane (OWASP minimum)
@@ -976,7 +976,7 @@ def password_hashing():
       pw -> hash -> phc; block -> hash; dummy -> phc;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 030 authentication 2
+# ---------------------------------------------------------------- 031 authentication 2
 
 def refresh_rotation():
     # the store, modelled: token_hash -> {user, used, revoked}
@@ -1009,7 +1009,7 @@ def refresh_rotation():
       login -> use -> pair; use -> reused [label="replay"];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 031 authentication 3
+# ---------------------------------------------------------------- 032 authentication 3
 
 def auth_extractor():
     def place(version, token):
@@ -1034,7 +1034,7 @@ def auth_extractor():
       req -> ex; ex -> no; ex -> handler; handler -> v1; handler -> v2;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 032 authorization 1
+# ---------------------------------------------------------------- 033 authorization 1
 
 def policy_table():
     def allows(role, action, owner, uid):
@@ -1065,7 +1065,7 @@ def policy_table():
       table -> allows -> can -> handler; handler -> v1; handler -> v2;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 033 authorization 2
+# ---------------------------------------------------------------- 034 authorization 2
 
 def order_ownership():
     def get_order(who_role, who_id, owner):
@@ -1098,7 +1098,7 @@ def order_ownership():
       get -> ada; get -> bayo; get -> cook; list -> ada; role -> cook;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 034 security 1
+# ---------------------------------------------------------------- 035 security 1
 
 def security_edge():
     # the token bucket, modelled at one instant: burst 10, one token every 6 seconds
@@ -1130,7 +1130,7 @@ def security_edge():
       resp -> docs; pre -> evil; bucket -> addr;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 035 security 2
+# ---------------------------------------------------------------- 036 security 2
 
 def photo_upload():
     def sniff(b):
@@ -1160,7 +1160,7 @@ def photo_upload():
       up -> sniff -> save -> serve; sniff -> no;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 036 idempotency 1
+# ---------------------------------------------------------------- 037 idempotency 1
 
 def idempotency_claim():
     rows = {}                                                      # (user, key) -> {hash, status, at}
@@ -1196,7 +1196,7 @@ def idempotency_claim():
       two -> win; two -> lose; win -> done; lose -> stale;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 037 idempotency 2
+# ---------------------------------------------------------------- 038 idempotency 2
 
 def idempotency_replay():
     saved, orders, plates = {}, {}, [5]                             # saved answers, the unique index, portions left
@@ -1236,7 +1236,7 @@ def idempotency_replay():
       claim -> new; claim -> done; claim -> diff; claim -> prog; back -> new;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 038 testing 1
+# ---------------------------------------------------------------- 039 testing 1
 
 def test_app():
     def lagos_hour(utc_hour):
@@ -1260,7 +1260,7 @@ def test_app():
       new -> clock; new -> token; new -> send -> reply;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 039 testing 2
+# ---------------------------------------------------------------- 040 testing 2
 
 def route_permissions():
     table = {'POST /v2/menu': [401, 403, 201, 201],
@@ -1287,7 +1287,7 @@ def route_permissions():
       table -> loop -> mut; loop -> race; loop -> sun;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 040 payments 1
+# ---------------------------------------------------------------- 041 payments 1
 
 def checkout_settle():
     payments, paid_orders = {}, set()                              # reference -> status, orders paid
@@ -1319,7 +1319,7 @@ def checkout_settle():
       ada -> news -> settle -> once; settle -> twice;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 041 payments 2
+# ---------------------------------------------------------------- 042 payments 2
 
 def webhook_bytes():
     import hashlib, hmac as hmac_mod
@@ -1346,7 +1346,7 @@ def webhook_bytes():
       bytes -> sig -> parse -> work -> dup;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 042 payments 3
+# ---------------------------------------------------------------- 043 payments 3
 
 def sender_lease():
     queue = [f'w{i}' for i in range(5)]
@@ -1378,7 +1378,7 @@ def sender_lease():
       due -> claim -> lease -> send -> giveup;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 043 background jobs 1
+# ---------------------------------------------------------------- 044 background jobs 1
 
 def job_transaction():
     state = {'payment': None, 'jobs': []}
@@ -1406,7 +1406,7 @@ def job_transaction():
       tx -> key -> save -> both;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 044 background jobs 2
+# ---------------------------------------------------------------- 045 background jobs 2
 
 def worker_retries():
     rows = [('fails twice, then works', 3, 'Done'),
@@ -1427,7 +1427,7 @@ def worker_retries():
       flaky -> always -> own -> abort;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 045 background jobs 3
+# ---------------------------------------------------------------- 046 background jobs 3
 
 def timetable_key():
     from datetime import datetime, timedelta, timezone
@@ -1458,7 +1458,7 @@ def timetable_key():
       tick -> add -> once -> work;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 046 payments 4
+# ---------------------------------------------------------------- 047 payments 4
 
 def ledger():
     def capture(amount, fee):
@@ -1502,7 +1502,7 @@ def refund_states():
       req -> sending -> pending -> done; sending -> done;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 047 payments 5
+# ---------------------------------------------------------------- 048 payments 5
 
 def day_window():
     from datetime import datetime, timedelta, timezone
@@ -1553,7 +1553,7 @@ def reconcile_kinds():
       day -> match; day -> missed; day -> bad;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 048 caching 1
+# ---------------------------------------------------------------- 049 caching 1
 
 def cache_aside():
     misses, queries_without_line, queries_with_line = 200, 200, 1
@@ -1590,7 +1590,7 @@ def cache_line():
       miss -> line -> first -> rest; line -> gone [style=dashed]; gone -> first [style=dashed];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 049 caching 2
+# ---------------------------------------------------------------- 050 caching 2
 
 def cache_generation():
     gen = 7
@@ -1630,7 +1630,7 @@ def cache_etag():
       ph -> build -> same; build -> diff; priv -> build [style=dashed];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 050 short links 1
+# ---------------------------------------------------------------- 051 short links 1
 
 def base62():
     alphabet = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -1681,7 +1681,7 @@ def redirect_codes():
       req -> ok [label="live"];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 051 short links 2
+# ---------------------------------------------------------------- 052 short links 2
 
 def hot_link():
     redirects = 300 * 60
@@ -1714,7 +1714,7 @@ def click_flush():
       s1 -> flush; s2 -> flush; s3 -> flush; s1 -> crash [style=dashed];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 052 real-time 1
+# ---------------------------------------------------------------- 053 real-time 1
 
 def sse_stream():
     retry_ms, heartbeat_s, proxy_close_s = 3000, 25, 60
@@ -1747,7 +1747,7 @@ def hub_lag():
       hub -> fast; hub -> slow -> end -> snap; snap -> hub [style=dashed];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 053 real-time 2
+# ---------------------------------------------------------------- 054 real-time 2
 
 def notify_servers():
     sent = []
@@ -1787,7 +1787,7 @@ def stream_ticket():
       page -> store -> open -> use; open -> again [style=dashed];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 054 websockets 1
+# ---------------------------------------------------------------- 055 websockets 1
 
 def ws_upgrade():
     ticket_unused = True
@@ -1834,7 +1834,7 @@ def chat_seq():
       a1 -> a2 -> t1; lock -> a1 [style=dashed];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 055 websockets 2
+# ---------------------------------------------------------------- 056 websockets 2
 
 def ws_servers():
     subscriptions = {1: {42, 43}, 2: {42, 44}}
@@ -1894,7 +1894,7 @@ def backpressure():
       wr -> q -> drop -> close;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 056-066 other ways to talk
+# ---------------------------------------------------------------- 057-067 other ways to talk
 # Shared claims (N+1 counts, the MCP caps) come from backend_express.py, the same models Express and
 # net/http import, so the three subjects cannot drift apart on numbers they teach together.
 
@@ -2109,7 +2109,7 @@ def test_hosts():
 """, rankdir='TB')
 
 
-# ---------------------------------------------------------------- 067 splitting out 1: the crate boundary
+# ---------------------------------------------------------------- 068 splitting out 1: the crate boundary
 
 def workspace_boundary():
     deps = {'mama-put': ['contracts'], 'notifications': ['contracts', 'async-nats', 'sqlx', 'tonic'],
@@ -2134,7 +2134,7 @@ def workspace_boundary():
       notif -> api [style=dashed, color="{RED}", label="never: does not compile\\nand the boundary test refuses it"];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 068 events and the outbox: one copy in the stream
+# ---------------------------------------------------------------- 069 events and the outbox: one copy in the stream
 
 def relay_once():
     def copies(publishes, within_window=True):
@@ -2157,7 +2157,7 @@ def relay_once():
       tx -> r1 -> crash -> r2 -> js;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 069 streams and readers: durable consumers share
+# ---------------------------------------------------------------- 070 streams and readers: durable consumers share
 
 def durable_consumers():
     msgs = [('order.paid', 42), ('order.ready', 42), ('order.paid', 43),
@@ -2179,7 +2179,7 @@ def durable_consumers():
       stream -> n; stream -> p;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 070 the notifications service: stopped, then caught up
+# ---------------------------------------------------------------- 071 the notifications service: stopped, then caught up
 
 def notifications_catchup():
     sent = set()
@@ -2202,7 +2202,7 @@ def notifications_catchup():
       down -> up -> one -> dup;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 071 message brokers 1: RabbitMQ layout and retries (shared models from Express)
+# ---------------------------------------------------------------- 072 message brokers 1: RabbitMQ layout and retries (shared models from Express)
 
 from backend_express import retry_times, RETRY_DELAYS, assign, toy_partition, drain_partition  # noqa: E402
 from backend_express import saga_decide, run_saga, saga_simulation, check_service_token  # noqa: E402
@@ -2256,7 +2256,7 @@ def rabbit_retries():
       a1 -> a2 [label="10 s"]; a2 -> a3 [label="60 s"]; a3 -> a4 [label="300 s"]; a4 -> d [style=dashed];""")
 
 
-# ---------------------------------------------------------------- 072 message brokers 2: Kafka partitions and blocking
+# ---------------------------------------------------------------- 073 message brokers 2: Kafka partitions and blocking
 
 def kafka_partitions():
     assert assign(6, 2) == [3, 3] and assign(6, 4) == [2, 2, 1, 1]
@@ -2291,7 +2291,7 @@ def kafka_blocking():
       p -> f -> w -> dl -> go; p -> o [style=dashed];""")
 
 
-# ---------------------------------------------------------------- 073 deadlines: slow is worse than down
+# ---------------------------------------------------------------- 074 deadlines: slow is worse than down
 
 def inflight_calls():
     fast = 100 * 0.005
@@ -2307,7 +2307,7 @@ def inflight_calls():
       t -> f; t -> sl; sl -> x;""")
 
 
-# ---------------------------------------------------------------- 074 the breaker: five in a row, 15 s, one trial
+# ---------------------------------------------------------------- 075 the breaker: five in a row, 15 s, one trial
 
 def breaker_timeline():
     def run(calls):
@@ -2343,7 +2343,7 @@ def breaker_timeline():
       c -> o [label="5 in a row"]; o -> h [label="15 s"]; h -> c2;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 075 service tokens: five outcomes
+# ---------------------------------------------------------------- 076 service tokens: five outcomes
 
 def service_tokens():
     good = {'key': 'notifications', 'expired': False, 'aud': 'mama-put-api',
@@ -2367,7 +2367,7 @@ def service_tokens():
       rows -> note;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 076 API gateway: routes and one request through
+# ---------------------------------------------------------------- 077 API gateway: routes and one request through
 
 GW_ROUTES = [('/notifications/preferences', 'notifications', '/preferences', 'user'),
              ('/providers/', 'notifications', 'keep', 'none'),
@@ -2426,7 +2426,7 @@ def gateway_request():
       ph -> rid -> ed -> tok -> px -> n;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 077-078 sagas: styles, happy path, timeout, late, simulation
+# ---------------------------------------------------------------- 078-079 sagas: styles, happy path, timeout, late, simulation
 
 def saga_styles():
     gallery = run_saga([{'type': 'booking-accepted', 'attempt': 1, 'booking': 'ok-881'}])
@@ -2552,7 +2552,7 @@ def saga_sim():
       gen -> dec; dec -> r1; dec -> r2; dec -> r3; dec -> r4;""")
 
 
-# ---------------------------------------------------------------- 079-080 CQRS: sides, versions, gap, swap
+# ---------------------------------------------------------------- 080-081 CQRS: sides, versions, gap, swap
 
 def cqrs_sides():
     b = {}
@@ -2657,7 +2657,7 @@ def dish_contributions():
       rows -> panel; twice -> rows [style=dashed];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 081 observability 1: a Debug that cannot leak
+# ---------------------------------------------------------------- 082 observability 1: a Debug that cannot leak
 
 def log_redaction():
     email, phone = 'ada@example.com', '+2348012345678'
@@ -2675,7 +2675,7 @@ def log_redaction():
       """.replace('Ada email', 'Ada' + chr(39) + 's email'), rankdir='TB')
 
 
-# ---------------------------------------------------------------- 082 observability 2: one trace, six hops
+# ---------------------------------------------------------------- 083 observability 2: one trace, six hops
 
 def trace_payment():
     spans = [('api', 'request /webhooks/paystack', 0.0, 16.3, None),
@@ -2695,7 +2695,7 @@ def trace_payment():
       req -> ev [label="via outbox + NATS"]; ev -> gc; ev -> gd;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 083 observability 3: route labels, not paths
+# ---------------------------------------------------------------- 084 observability 3: route labels, not paths
 
 def route_cardinality():
     requests = [('/v2/menu/1', 200), ('/v2/menu/1', 200), ('/v2/menu/999', 404), ('/wp-admin.php', 404)]
@@ -2717,7 +2717,7 @@ def route_cardinality():
       req -> route; req -> path;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 084 async pitfalls: blocking starves the workers
+# ---------------------------------------------------------------- 085 async pitfalls: blocking starves the workers
 
 def blocking_workers():
     workers = 8
@@ -2734,7 +2734,7 @@ def blocking_workers():
       bad -> good [style=invis];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 085-086 load testing: lunch shape, open vs closed, cliff, spike, soak
+# ---------------------------------------------------------------- 086-087 load testing: lunch shape, open vs closed, cliff, spike, soak
 
 from backend_express import LUNCH, lunch_total, closed_rate, spike, queue_after  # noqa: E402
 from svgkit import Svg, PIX  # noqa: E402
@@ -2826,7 +2826,7 @@ def soak_pool():
                              'all 10 lost: pool empty'])
 
 
-# ---------------------------------------------------------------- 087-088 SLOs and chaos: budget, burn alerts, toxiproxy, pool, backlog
+# ---------------------------------------------------------------- 088-089 SLOs and chaos: budget, burn alerts, toxiproxy, pool, backlog
 
 from backend_express import PERIOD_H, budget_used  # noqa: E402
 
@@ -2907,7 +2907,7 @@ def chaos_backlog():
       d -> b -> u;""")
 
 
-# ---------------------------------------------------------------- 089-090 breaking it on purpose: map, reset, session, walk, results
+# ---------------------------------------------------------------- 090-091 breaking it on purpose: map, reset, session, walk, results
 
 from backend_express import SCENARIOS, reset_model, token_ok  # noqa: E402
 
@@ -3008,7 +3008,7 @@ def scenario_results():
       a -> b [style=invis];""")
 
 
-# ---------------------------------------------------------------- 091 config: drain inside the grace period
+# ---------------------------------------------------------------- 092 config: drain inside the grace period
 
 def shutdown_drain():
     drain_s, grace_s = 5, 20
@@ -3024,7 +3024,7 @@ def shutdown_drain():
       sig -> drain -> grace; sig -> old [style=dashed];""")
 
 
-# ---------------------------------------------------------------- 092 Docker: cargo-chef layers
+# ---------------------------------------------------------------- 093 Docker: cargo-chef layers
 
 def docker_cache():
     def cook_reused(lock_changed, code_changed):
@@ -3041,7 +3041,7 @@ def docker_cache():
       planner -> cook -> code -> final;""")
 
 
-# ---------------------------------------------------------------- 093 Compose: two networks, one door
+# ---------------------------------------------------------------- 094 Compose: two networks, one door
 
 def compose_networks():
     services = {
@@ -3072,7 +3072,7 @@ def compose_networks():
       caddy -> gw; gw -> api; gw -> notif; api -> pg; api -> redis; worker -> nats;""")
 
 
-# ---------------------------------------------------------------- 094 scaling out 1: copies, sick copy, drain
+# ---------------------------------------------------------------- 095 scaling out 1: copies, sick copy, drain
 
 from backend_express import lb_pick  # noqa: E402
 
@@ -3113,7 +3113,7 @@ def rolling_drain():
       t0 -> t2 -> t5 -> new;""")
 
 
-# ---------------------------------------------------------------- 095 scaling out 2: scrape-random, connection budget, one-copy audit
+# ---------------------------------------------------------------- 096 scaling out 2: scrape-random, connection budget, one-copy audit
 
 def scrape_random():
     # three copies each gain 60 between scrapes (180 total); scraping the shared name hits A(1000), B(430), C(760)
@@ -3155,7 +3155,7 @@ def one_copy_audit():
       ch -> ok [style=invis];""")
 
 
-# ---------------------------------------------------------------- 096-097 replicas and partitioning
+# ---------------------------------------------------------------- 097-098 replicas and partitioning
 
 def replica_route(primary_only, fresh_age_s, lag_s):
     """Step 3-6 of Read Replicas 1, as one honest function (fresh is checked before lag)."""
@@ -3257,7 +3257,7 @@ def partition_prune():
       w7 -> w30 [style=invis];""")
 
 
-# ---------------------------------------------------------------- 099 DNS and TLS: records, TTL move, renewal
+# ---------------------------------------------------------------- 100 DNS and TLS: records, TTL move, renewal
 
 def dns_records():
     records = [('api', 'A', 'server IPv4'), ('api', 'AAAA', 'server IPv6'),
@@ -3421,7 +3421,7 @@ def pod_stop():
       term -> sleep -> sig -> kill;""")
 
 
-# ---------------------------------------------------------------- 098 CI 1: the pipeline stages
+# ---------------------------------------------------------------- 099 CI 1: the pipeline stages
 
 def ci_pipeline():
     graph('ci-pipeline', 'The pipeline in CI and Deployment 1: check and test run in parallel on every push and '

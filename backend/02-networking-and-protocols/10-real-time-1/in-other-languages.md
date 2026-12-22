@@ -810,5 +810,5 @@ You can push one-way news over one open HTTP connection in your language, keep i
 ## Related
 - [[backend/02-networking-and-protocols/10-real-time-1/index|Real-time 1]] — the main lesson
 - [[backend/02-networking-and-protocols/11-real-time-2/index|Real-time 2]] — building the WebSocket switch by hand
-- [[backend/frameworks/express/05-what-real-products-need/047-real-time-1|Express: Real-time Updates]] — SSE for the Mama Put kitchen screen, with Redis
+- [[backend/frameworks/express/05-what-real-products-need/048-real-time-1|Express: Real-time Updates]] — SSE for the Mama Put kitchen screen, with Redis
 - [[architecture/index|Architecture]] — real-time systems at the scale of whole designs

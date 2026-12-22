@@ -1,0 +1,44 @@
+<svg role="img" width="227pt" height="344pt"
+ viewBox="0.00 0.00 227.00 344.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three ways to reach Postgres from Django: the ORM, which migrations, the admin and login all use, raw on a model, and a cursor.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 326.32)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-326.32 208.8,-326.32 208.8,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M146.1,-238.24C146.1,-238.24 15,-238.24 15,-238.24 9,-238.24 3,-232.24 3,-226.24 3,-226.24 3,-199.66 3,-199.66 3,-193.66 9,-187.66 15,-187.66 15,-187.66 146.1,-187.66 146.1,-187.66 152.1,-187.66 158.1,-193.66 158.1,-199.66 158.1,-199.66 158.1,-226.24 158.1,-226.24 158.1,-232.24 152.1,-238.24 146.1,-238.24"/>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-220.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the ORM</text>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-207.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Django writes the SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-193.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you get model objects</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M143.85,-144.41C143.85,-144.41 17.25,-144.41 17.25,-144.41 11.25,-144.41 5.25,-138.41 5.25,-132.41 5.25,-132.41 5.25,-105.83 5.25,-105.83 5.25,-99.83 11.25,-93.83 17.25,-93.83 17.25,-93.83 143.85,-93.83 143.85,-93.83 149.85,-93.83 155.85,-99.83 155.85,-105.83 155.85,-105.83 155.85,-132.41 155.85,-132.41 155.85,-138.41 149.85,-144.41 143.85,-144.41"/>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-127.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Dish.objects.raw</text>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-113.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write a SELECT</text>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you get model objects</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M80.55,-187.34C80.55,-177.15 80.55,-165.16 80.55,-154.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="83.35,-154.31 80.55,-146.31 77.75,-154.31 83.35,-154.31"/>
+<text xml:space="preserve" text-anchor="middle" x="135.68" y="-161.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;a SELECT it can&#39;t say</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M132.97,-50.58C132.97,-50.58 28.12,-50.58 28.12,-50.58 22.12,-50.58 16.12,-44.58 16.12,-38.58 16.12,-38.58 16.12,-12 16.12,-12 16.12,-6 22.12,0 28.12,0 28.12,0 132.97,0 132.97,0 138.97,0 144.97,-6 144.97,-12 144.97,-12 144.97,-38.58 144.97,-38.58 144.97,-44.58 138.97,-50.58 132.97,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">connection.cursor</text>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you write any SQL</text>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you get plain rows</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M80.55,-93.51C80.55,-83.32 80.55,-71.33 80.55,-60.32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="83.35,-60.48 80.55,-52.48 77.75,-60.48 83.35,-60.48"/>
+<text xml:space="preserve" text-anchor="middle" x="118.05" y="-67.38" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;not a SELECT</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M149.1,-308.32C149.1,-308.32 12,-308.32 12,-308.32 6,-308.32 0,-302.32 0,-296.32 0,-296.32 0,-283.24 0,-283.24 0,-277.24 6,-271.24 12,-271.24 12,-271.24 149.1,-271.24 149.1,-271.24 155.1,-271.24 161.1,-277.24 161.1,-283.24 161.1,-283.24 161.1,-296.32 161.1,-296.32 161.1,-302.32 155.1,-308.32 149.1,-308.32"/>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-290.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">migrations, admin, login</text>
+<text xml:space="preserve" text-anchor="middle" x="80.55" y="-277.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">all stand on the ORM</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M80.55,-270.67C80.55,-263.84 80.55,-255.83 80.55,-248.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="83.35,-248.2 80.55,-240.2 77.75,-248.2 83.35,-248.2"/>
+</g>
+</g>
+</svg>

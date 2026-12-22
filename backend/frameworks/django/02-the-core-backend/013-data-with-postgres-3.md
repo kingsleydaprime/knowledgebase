@@ -543,7 +543,7 @@ Pin moved: 8 operations, 8 public + 0 login + 0 permission — POST /orders born
 
 **Done when** ten last-plate races produced ten winners and no negative pot, a quantity-21 order answered 422 while a text quantity answered 400, the composition-root diff for orders was one line, and you can re-derive the pin's whole batch story — 7 held through six lessons, 8 at the orders route — without looking.
 
-**Next:** [[backend/frameworks/django/02-the-core-backend/014-transactions-and-isolation-1|014 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]. Restocks sent as changes instead of absolutes, `SELECT ... FOR UPDATE` before deciding, and a kitchen summary read from one snapshot.
+**Next:** [[backend/frameworks/django/02-the-core-backend/014-do-you-need-an-orm|014 — Do You Need an ORM?]]. What the ORM behind these two repositories has been doing for you, how many queries it sends, and when to write one yourself.
 
 ## Related
 <!-- bite: 50cdd6d0-c3d3-42cb-b91d-064e11742092 -->

@@ -1,10 +1,10 @@
-"""Draw the pictures for Django batch 3 (backend/frameworks/django, lessons 014-015).
+"""Draw the pictures for Django batch 3 (backend/frameworks/django, lessons 015-016).
 
     python3 scripts/diagrams/django_batch3.py      # run from the vault root
 
 Output: backend/images/django3-*.svg. Where a picture makes a claim the lessons also make
-(the operation pin re-derived at 8 after lesson 013, moved to 11 by three new pairs in 014
-and to 12 by one new pair in 015; the lost restock's 3 + 10 + 5 = 18 portions; the locked
+(the operation pin re-derived at 8 after lesson 013, moved to 11 by three new pairs in 015
+and to 12 by one new pair in 016; the lost restock's 3 + 10 + 5 = 18 portions; the locked
 order edit taking 2 portions in all where the unlocked pair took 3; the kitchen summary's
 12 pending orders and 26 plates held in one Repeatable Read snapshot while order 13 lands
 outside it; the 30-plate kitchen limit broken as 28 + 2 + 2 = 32 at Read Committed and
@@ -54,17 +54,17 @@ def graph(name, title, body, rankdir='LR', extra=''):
 # ---------------------------------------------------------------- pin across the batch
 
 def pin_model():
-    """Lesson 013 ended at 8 public + 0 login + 0 permission. Lesson 014 adds three
+    """Lesson 013 ended at 8 public + 0 login + 0 permission. Lesson 015 adds three
     public pairs — POST /menu/<id>/restock, PATCH /orders/<id> and GET /orders/summary —
-    so the pin moves to 11 there. Lesson 015 adds one public pair, POST /menu/restock,
+    so the pin moves to 11 there. Lesson 016 adds one public pair, POST /menu/restock,
     and changes only existing pairs otherwise, so the pin moves to 12 there. The kitchen
     key is still the placeholder hatch check, public by the counting rule lesson 013 states,
     until Authentication 1 builds the real gate."""
     public, login, permission = 8, 0, 0
     assert public + login + permission == 8
-    public += 3  # restock, change quantity, summary in lesson 014
+    public += 3  # restock, change quantity, summary in lesson 015
     assert public == 11 and public + login + permission == 11
-    public += 1  # batch restock in lesson 015
+    public += 1  # batch restock in lesson 016
     assert public == 12 and public + login + permission == 12
     return public, login, permission
 
@@ -81,14 +81,14 @@ FILES_AFTER_013 = [
     'orders/urls.py', 'orders/views.py', 'orders/services.py', 'orders/models.py', 'orders/repositories.py',
 ]
 
-FILES_ADDED_014 = ['mama_put_api/transactions.py']
-FILES_CHANGED_014 = [
+FILES_ADDED_015 = ['mama_put_api/transactions.py']
+FILES_CHANGED_015 = [
     'mama_put_api/validation.py', 'mama_put_api/middleware.py',
     'menu/repositories.py', 'menu/services.py', 'menu/views.py', 'menu/urls.py',
     'orders/repositories.py', 'orders/services.py', 'orders/views.py', 'orders/urls.py',
 ]
-FILES_ADDED_015 = ['tests/test_kitchen_limit_race.py']
-FILES_CHANGED_015 = [
+FILES_ADDED_016 = ['tests/test_kitchen_limit_race.py']
+FILES_CHANGED_016 = [
     'mama_put_api/transactions.py', 'mama_put_api/validation.py',
     'menu/repositories.py', 'menu/services.py', 'menu/views.py', 'menu/urls.py',
     'orders/repositories.py', 'orders/services.py',
@@ -96,25 +96,25 @@ FILES_CHANGED_015 = [
 
 
 def files_model():
-    """The file counts lessons 014 and 015 state in their project trees: 23 files after
-    013, one new file (the transactions helper) in 014, one new file (the race probe) in 015.
+    """The file counts lessons 015 and 016 state in their project trees: 23 files after
+    013, one new file (the transactions helper) in 015, one new file (the race probe) in 016.
     Changed files already exist and add nothing to the count."""
     assert len(FILES_AFTER_013) == 23 and len(set(FILES_AFTER_013)) == 23
-    after_014 = FILES_AFTER_013 + FILES_ADDED_014
-    assert len(after_014) == 24
-    assert set(FILES_CHANGED_014) <= set(after_014)
-    assert not set(FILES_ADDED_014) & set(FILES_AFTER_013)
-    after_015 = after_014 + FILES_ADDED_015
-    assert len(after_015) == 25
+    after_015 = FILES_AFTER_013 + FILES_ADDED_015
+    assert len(after_015) == 24
     assert set(FILES_CHANGED_015) <= set(after_015)
-    assert FILES_ADDED_015[0] not in after_014
-    return len(FILES_AFTER_013), len(after_014), len(after_015)
+    assert not set(FILES_ADDED_015) & set(FILES_AFTER_013)
+    after_016 = after_015 + FILES_ADDED_016
+    assert len(after_016) == 25
+    assert set(FILES_CHANGED_016) <= set(after_016)
+    assert FILES_ADDED_016[0] not in after_015
+    return len(FILES_AFTER_013), len(after_015), len(after_016)
 
 
-# ---------------------------------------------------------------- 014 the lost restock
+# ---------------------------------------------------------------- 015 the lost restock
 
 def lost_restock_model():
-    """Lesson 014's restock arithmetic. The pot holds 3 portions. Sent as totals, both
+    """Lesson 015's restock arithmetic. The pot holds 3 portions. Sent as totals, both
     tablets read 3: Tunde writes 3 + 10 = 13, Kemi writes 3 + 5 = 8, and the stored number
     is one of those two, never the 18 the pot holds. Sent as changes, each update adds to
     the stored value under its row lock: 3 + 10 = 13, then 13 + 5 = 18."""
@@ -147,10 +147,10 @@ def lost_restock():
       changes -> end [label="  13, then 18"];''')
 
 
-# ---------------------------------------------------------------- 014 the locked order edit
+# ---------------------------------------------------------------- 015 the locked order edit
 
 def order_edit_model():
-    """Lesson 014's order edit. An order stands at 2 plates and is edited to 3 and to 4 at
+    """Lesson 015's order edit. An order stands at 2 plates and is edited to 3 and to 4 at
     the same moment. Unlocked, both edits read 2, take 3 - 2 = 1 and 4 - 2 = 2 portions,
     3 in all, while the order ends at 4 plates, which needed only 4 - 2 = 2 more. Locked
     with select_for_update, the second edit waits, reads 3, and takes 4 - 3 = 1 more, so
@@ -185,10 +185,10 @@ def order_edit_lock():
       start -> locked -> end;''')
 
 
-# ---------------------------------------------------------------- 014 one snapshot
+# ---------------------------------------------------------------- 015 one snapshot
 
 def snapshot_model():
-    """Lesson 014's summary numbers, one set used in the worked example, the picture and
+    """Lesson 015's summary numbers, one set used in the worked example, the picture and
     the quiz. Before order 13: 12 pending orders, 26 pending plates, takings today of
     22500 naira. Order 13, for 2 plates totalling 3000 naira and taking 2 portions from
     its dish, commits between the first and second summary queries. At Read Committed the
@@ -230,13 +230,13 @@ def snapshot():
       q3 -> rr;''')
 
 
-# ---------------------------------------------------------------- 015 write skew
+# ---------------------------------------------------------------- 016 write skew
 
 KITCHEN_LIMIT = 30
 
 
 def write_skew_model():
-    """Lesson 015's arithmetic. 28 plates are pending against a limit of 30. Ada adds 2
+    """Lesson 016's arithmetic. 28 plates are pending against a limit of 30. Ada adds 2
     jollof and Bayo adds 2 rice at the same moment. At Read Committed both sums read 28,
     both 28 + 2 checks pass, and 32 plates end up pending. At Serializable Ada commits
     first, Bayo is refused with sqlstate 40001, and his whole-transaction retry recounts
@@ -268,10 +268,10 @@ def write_skew():
       seed -> ser -> full;''')
 
 
-# ---------------------------------------------------------------- 015 the deadlock
+# ---------------------------------------------------------------- 016 the deadlock
 
 def deadlock_model():
-    """Lesson 015's lock orders. Tunde's batch touches dishes 1 then 2, Kemi's touches 2
+    """Lesson 016's lock orders. Tunde's batch touches dishes 1 then 2, Kemi's touches 2
     then 1: each holds the row the other waits for, a circle, and Postgres stops one
     transaction with sqlstate 40P01 after its deadlock timeout. Sorted by dish id, both
     batches take dish 1 first: Kemi waits before holding anything, Tunde finishes, and no
@@ -315,12 +315,71 @@ def all_models():
     deadlock_model()
 
 
+# ---------------------------------------------------------------- 014 do you need an ORM
+
+def orm_counts_model():
+    """Lesson 014: 12 orders with their dish names. Lazy is 1 + N, prefetch_related 2, select_related 1."""
+    n = 12
+    lazy, prefetch, joined = 1 + n, 2, 1
+    assert (lazy, prefetch, joined) == (13, 2, 1)
+    assert 1 + 1000 == 1001 and 1 + 25 == 26 and 1 + 3 == 4      # the 1,000 orders, quiz 1, the practice
+    return lazy, prefetch, joined
+
+
+def orm_returning_model():
+    """Lesson 014: the price moves from 1,500 to 1,800 between the read and the take of 2 plates."""
+    early, taken = 1500 * 2, 1800 * 2
+    assert (early, taken, taken - early) == (3000, 3600, 600)
+    assert 1050 * 3 - 900 * 3 == 450                              # quiz 4
+    return early, taken
+
+
+def orm_choices():
+    graph('orm-choices', 'Three ways to reach Postgres from Django: the ORM, which migrations, the admin and '
+                         'login all use, raw on a model, and a cursor',
+          f'''
+      orm [label="the ORM\\nDjango writes the SQL\\nyou get model objects", fillcolor="{FILL['ok']}"];
+      raw [label="Dish.objects.raw\\nyou write a SELECT\\nyou get model objects"];
+      cur [label="connection.cursor\\nyou write any SQL\\nyou get plain rows"];
+      dj [label="migrations, admin, login\\nall stand on the ORM"];
+      dj -> orm; orm -> raw [label="  a SELECT it can't say"]; raw -> cur [label="  not a SELECT"];''', rankdir='TB')
+
+
+def orm_counts():
+    lazy, prefetch, joined = orm_counts_model()
+    graph('orm-counts', f'Queries sent to list 12 orders with their dish names: {lazy} when each dish is loaded '
+                        f'lazily, {prefetch} with prefetch_related and {joined} with select_related',
+          f'''
+      list [label="12 orders, each with its dish name"];
+      a [label="order.dish in the loop\\n1 + 12 = {lazy} queries", fillcolor="#fee2e2"];
+      b [label="prefetch_related\\n{prefetch} queries: orders, then dishes"];
+      c [label="select_related\\n{joined} query with a join", fillcolor="{FILL['ok']}"];
+      list -> a; list -> b; list -> c;''', rankdir='TB')
+
+
+def orm_returning():
+    early, taken = orm_returning_model()
+    graph('orm-returning', f'Two moments in one order: the price is read as 1,500 naira, Mama raises it to 1,800, '
+                           f'then 2 plates are taken, so the early price totals {early:,} and the price returned '
+                           f'by the UPDATE totals {taken:,}',
+          f'''
+      r [label="1. read the price\\n1,500 naira"];
+      m [label="2. Mama raises it\\n1,800 naira"];
+      t [label="3. UPDATE takes 2 plates\\nRETURNING gives 1,800"];
+      e [label="early price\\n2 x 1,500 = {early:,}", fillcolor="#fee2e2"];
+      g [label="price when taken\\n2 x 1,800 = {taken:,}", fillcolor="{FILL['ok']}"];
+      r -> m -> t; r -> e; t -> g;''', rankdir='TB')
+
+
 if __name__ == '__main__':
     all_models()
+    orm_choices()
+    orm_counts()
+    orm_returning()
     pin_model()
     lost_restock()
     order_edit_lock()
     snapshot()
     write_skew()
     deadlock()
-    print('django3 pin 8 -> 11 at 014 -> 12 at 015;', pin_model(), '; files', files_model(), '; models passed')
+    print('django3 pin 8 -> 11 at 015 -> 12 at 016;', pin_model(), '; files', files_model(), '; models passed')

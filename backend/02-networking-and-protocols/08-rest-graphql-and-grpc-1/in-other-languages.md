@@ -1165,4 +1165,4 @@ You have put the same menu request into three shapes in your language, and encod
 - [[backend/02-networking-and-protocols/08-rest-graphql-and-grpc-1/index|REST, GraphQL and gRPC 1]] — the main lesson
 - [[backend/02-networking-and-protocols/09-rest-graphql-and-grpc-2/in-other-languages|REST, GraphQL and gRPC 2 in Other Languages]] — what each shape costs, counted
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — designing REST resources and status codes well
-- [[backend/frameworks/express/06-other-ways-to-talk/051-graphql-1|Express: GraphQL]] and [[backend/frameworks/express/06-other-ways-to-talk/053-grpc-1|Express: gRPC]] — building both for the Mama Put API
+- [[backend/frameworks/express/06-other-ways-to-talk/052-graphql-1|Express: GraphQL]] and [[backend/frameworks/express/06-other-ways-to-talk/054-grpc-1|Express: gRPC]] — building both for the Mama Put API

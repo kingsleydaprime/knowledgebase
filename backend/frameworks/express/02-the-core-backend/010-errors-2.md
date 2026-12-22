@@ -51,7 +51,7 @@ export function requestId(req: Request, res: Response, next: NextFunction) {
 }
 ```
 
-Every response now carries an `X-Request-Id` header. Put it first in `createApp`, before the logger, and make the logger print it too. [[backend/frameworks/express/08-production/074-observability-1|Observability 1]] takes this further, passing the same ID from service to service.
+Every response now carries an `X-Request-Id` header. Put it first in `createApp`, before the logger, and make the logger print it too. [[backend/frameworks/express/08-production/075-observability-1|Observability 1]] takes this further, passing the same ID from service to service.
 
 ## Step 2: one error handler for everything
 <!-- bite: ecbad8b6-0eec-4b2a-8038-fc0bd587bff8 -->
@@ -140,7 +140,7 @@ The handler is long, so here it is as a picture first. Every error enters at the
 Read it as three doors, in order:
 
 1. **Our own `AppError`s.** We look up the status from the kind, and send the code, message and any details (like validation issues) in the problem shape.
-2. **Body parser errors.** If a client sends `{"name": "Jollof"` (missing `}`), `express.json()` fails before any route runs. Until now Express answered that with an HTML page. Now it's a proper 400 problem. A body over the size limit is 413, which matters in [[backend/frameworks/express/04-who-can-do-what/030-security-2|Security 2]].
+2. **Body parser errors.** If a client sends `{"name": "Jollof"` (missing `}`), `express.json()` fails before any route runs. Until now Express answered that with an HTML page. Now it's a proper 400 problem. A body over the size limit is 413, which matters in [[backend/frameworks/express/04-who-can-do-what/031-security-2|Security 2]].
 3. **Everything else is a bug.** We log the whole thing (the error with its stack trace, the request ID, the method and URL) and the client gets a polite 500 with only the request ID. They can't see your code; you can find the exact log line.
 
 And the `res.headersSent` check at the top? If a response had already started going out when the error happened, we can't change its status any more. Handing the error to Express's own handler with `next(err)` closes the connection properly.

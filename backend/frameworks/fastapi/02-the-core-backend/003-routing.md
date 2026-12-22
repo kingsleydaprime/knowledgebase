@@ -214,7 +214,7 @@ You've now used both, so here's the rule for choosing.
 
 So `GET /orders?customer=ada&status=pending` is the orders list, filtered. And `GET /customers/ada/orders` is "Ada's orders" as its own resource. Both are fine REST. Pick one and use it everywhere.
 
-Query parameters get a whole lesson later, [[backend/frameworks/fastapi/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1]], because once the menu has 500 dishes, "give me everything" stops working.
+Query parameters get a whole lesson later, [[backend/frameworks/fastapi/03-designing-the-api-properly/017-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1]], because once the menu has 500 dishes, "give me everything" stops working.
 
 One more thing you may have noticed: success answers are a bare list, a dish, or a 204, and failures are `{"detail": ...}`. A client has to guess what it'll get. In [[backend/frameworks/fastapi/02-the-core-backend/009-errors-1|Errors and Structured Responses 1]] every response, good or bad, gets one predictable shape.
 

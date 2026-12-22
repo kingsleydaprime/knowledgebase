@@ -44,7 +44,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Asio runs the waiting.** You start an operation, such as reading a request, and say what should happen when it finishes (lesson 003).
 3. **You write the routing.** Matching an address to a handler is your own code (lesson 004).
 4. **You write the middleware too.** Shared steps like logging are functions you wrap around your handlers (lesson 005).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 016 and 017).
 
 ## What you'll learn in this subject
 <!-- bite: fa60f238-7254-4b11-9e00-a9c329025885 -->

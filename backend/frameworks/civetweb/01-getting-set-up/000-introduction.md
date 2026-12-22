@@ -44,7 +44,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Handlers are callbacks.** You register a C function for an address, and civetweb calls it when a request arrives (lesson 003).
 3. **Requests run on several threads.** Two requests can be in your code at once, so anything they share needs a lock (lesson 002).
 4. **In C, every byte is yours to check.** Nothing stops a request from being longer than you expected, so every length is checked before it is copied (lessons 007 and 008).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 014 and 015).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
 
 ## What you'll learn in this subject
 <!-- bite: a85295d8-4c34-4378-95b4-f9ff694f5461 -->

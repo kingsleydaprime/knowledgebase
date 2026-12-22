@@ -1,6 +1,6 @@
 <svg role="img" width="842pt" height="100pt"
  viewBox="0.00 0.00 842.00 100.00" xmlns="http://www.w3.org/2000/svg">
-<title>Every pull request and push to main runs the check job with read-only permissions (ruff, compileall, both services' test scripts against real Postgres/Redis service containers, OpenAPI diff, uv audit); only on main after check passes do images build in parallel (api, notifications, gateway) tagged by commit sha, never latest; the deploy job (093) runs only from the production environment</title>
+<title>Every pull request and push to main runs the check job with read-only permissions (ruff, compileall, both services' test scripts against real Postgres/Redis service containers, OpenAPI diff, uv audit); only on main after check passes do images build in parallel (api, notifications, gateway) tagged by commit sha, never latest; the deploy job (094) runs only from the production environment</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 82.08)">
 <polygon fill="white" stroke="none" points="-18,18 -18,-82.08 823.65,-82.08 823.65,18 -18,18"/>
 <g id="node1" class="node">
@@ -30,7 +30,7 @@
 </g>
 <g id="node4" class="node">
 <path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M793.65,-50.58C793.65,-50.58 656.55,-50.58 656.55,-50.58 650.55,-50.58 644.55,-44.58 644.55,-38.58 644.55,-38.58 644.55,-25.5 644.55,-25.5 644.55,-19.5 650.55,-13.5 656.55,-13.5 656.55,-13.5 793.65,-13.5 793.65,-13.5 799.65,-13.5 805.65,-19.5 805.65,-25.5 805.65,-25.5 805.65,-38.58 805.65,-38.58 805.65,-44.58 799.65,-50.58 793.65,-50.58"/>
-<text xml:space="preserve" text-anchor="middle" x="725.1" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">deploy job (093)</text>
+<text xml:space="preserve" text-anchor="middle" x="725.1" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">deploy job (094)</text>
 <text xml:space="preserve" text-anchor="middle" x="725.1" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">production environment</text>
 </g>
 <g id="edge3" class="edge">

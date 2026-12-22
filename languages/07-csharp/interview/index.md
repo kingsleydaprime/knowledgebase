@@ -26,7 +26,7 @@ If you prepare nothing else:
 
 The bank stops where the subjects begin, and each boundary is a real neighbour worth naming in the room:
 
-- **Entity Framework shapes** (03 Q2) live in [[backend/frameworks/aspnet-core/02-the-core-backend/015-data-access|ASP.NET Core 015 — Data Access]] — the `IQueryable` boundary and the $5$-against-$1$ query counts run there, in the framework subject where they belong.
+- **Entity Framework shapes** (03 Q2) live in [[backend/frameworks/aspnet-core/02-the-core-backend/016-data-access|ASP.NET Core 016 — Data Access]] — the `IQueryable` boundary and the $5$-against-$1$ query counts run there, in the framework subject where they belong.
 - **The game track** is [[game-development/engines/unity/index|Unity in game-development/engines/]] — C#'s allocation and span discipline repriced by Unity's older runtime.
 - **The capstones** ([[languages/07-csharp/14-capstone-1-logwatch-cs-parse-and-aggregate|14]], [[languages/07-csharp/15-capstone-2-logwatch-cs-fetch-and-reporting|15]], [[languages/07-csharp/16-capstone-3-logwatch-cs-testing-and-pricing|16]]) are the build-it-yourself form of this bank: parse, aggregate, fetch, report, test shapes and pricing.
 - **Projects** that would turn this into real experience — an async pipeline, a Unity jam, zero-allocation parsing under a profiler — are listed in [[languages/projects|the languages projects list]].

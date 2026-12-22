@@ -305,7 +305,7 @@ uv run uvicorn app.main:app --reload                          # dev
 uv run uvicorn app.main:app --workers 4                       # more processes, one event loop each
 ```
 
-**uvicorn** is the ASGI server; **Gunicorn** supervises N worker processes in production, each running uvicorn. Workers give you multiple event loops and sidestep the GIL for CPU work → one per core is the usual starting point. `--reload` is dev-only. Production configuration is [[backend/frameworks/fastapi/08-production/084-production-config-and-docker-1|Production Config and Docker 1]]'s job, later.
+**uvicorn** is the ASGI server; **Gunicorn** supervises N worker processes in production, each running uvicorn. Workers give you multiple event loops and sidestep the GIL for CPU work → one per core is the usual starting point. `--reload` is dev-only. Production configuration is [[backend/frameworks/fastapi/08-production/085-production-config-and-docker-1|Production Config and Docker 1]]'s job, later.
 
 ## What it does badly, honestly
 <!-- bite: c8f5d9ce-3ce7-44f4-865f-f5b74a74576c -->

@@ -1,4 +1,4 @@
-"""Draw the pictures for Flask batch 10 (lessons 062-073) as small SVG files.
+"""Draw the pictures for Flask batch 10 (lessons 063-074) as small SVG files.
 
     python3 scripts/diagrams/flask_batch10.py      # run from the vault root
 
@@ -35,7 +35,7 @@ def graph(name, title, body, rankdir='LR', extra=''):
     save_dot(src, 'fl10-' + name + '.svg', title, OUT)
 
 
-# ---------------------------------------------------------------- 062 consumers
+# ---------------------------------------------------------------- 063 consumers
 
 def consumer_groups():
     groups = {'notifications': ['copy 1', 'copy 2'], 'partner-webhooks': ['api worker']}
@@ -78,7 +78,7 @@ def pending_life():
       m -> ok; m -> bad -> dead1 -> claim; m -> parse; bad -> deadl; claim -> deadl;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 063 platform
+# ---------------------------------------------------------------- 064 platform
 
 def quiet_hours():
     def send_after(category, now_lagos):
@@ -167,7 +167,7 @@ def channel_fallback():
       plan -> wa -> rcpt -> fb -> sms; rcpt -> dup;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 064 RabbitMQ
+# ---------------------------------------------------------------- 065 RabbitMQ
 
 def rabbit_retries():
     delays = [10, 60, 300]
@@ -209,7 +209,7 @@ def rabbit_layout():
       ex -> q1; ex -> q2; q1 -> r -> q1; q1 -> d;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 065 Kafka
+# ---------------------------------------------------------------- 066 Kafka
 
 def partitions_for(copies, parts=6):
     base, extra = divmod(parts, copies)
@@ -252,7 +252,7 @@ def kafka_blocking():
       head -> wait -> dead -> flow;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 066 deadlines
+# ---------------------------------------------------------------- 067 deadlines
 
 def inflight():
     healthy = 100 * 0.005
@@ -290,7 +290,7 @@ def retry_layers():
       bad -> layer; layer -> a -> w1 -> a2 -> w2 -> a3;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 067 breaker
+# ---------------------------------------------------------------- 068 breaker
 
 class Breaker:
     """The lesson's breaker, with an injected clock (seconds)."""
@@ -365,7 +365,7 @@ def call_layers():
       cache -> brk -> ret -> call -> fb;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 068 service tokens
+# ---------------------------------------------------------------- 069 service tokens
 
 def service_token():
     graph('service-token',
@@ -385,7 +385,7 @@ def service_token():
       sign -> send -> chk; chk -> no; chk -> scope; chk -> ok;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 069 gateway
+# ---------------------------------------------------------------- 070 gateway
 
 ROUTES = [
     ('/notifications', 'notifications', True, 'user', None),
@@ -455,7 +455,7 @@ def gateway_request():
       phone -> ejobs -> auth -> px -> svc -> back;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 070/071 sagas
+# ---------------------------------------------------------------- 071/072 sagas
 
 def saga_styles():
     graph('saga-styles',
@@ -551,7 +551,7 @@ def saga_late():
       rule -> r1; rule -> r2; rule -> r3;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 072/073 CQRS
+# ---------------------------------------------------------------- 073/074 CQRS
 
 def board_apply(state, version, column, rider=None):
     """The lesson's upsert rule, as a dict model. state: (version, column, rider)."""

@@ -240,7 +240,7 @@ mux.HandleFunc("GET /menu", func(w http.ResponseWriter, r *http.Request) {
 })
 ```
 
-`r.URL.Query()` reads everything after the `?` into a map of names to values, and `.Get` gives you the first value for a name, or `""` if it isn't there. Like path values, query values are always strings. `?available=yes` is simply not `"true"`, so the filter is off. Input Validation 1 makes bad values a 400 instead of quietly ignoring them, and [[backend/frameworks/net-http/03-designing-the-api-properly/016-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1]] builds full filtering, sorting and pages.
+`r.URL.Query()` reads everything after the `?` into a map of names to values, and `.Get` gives you the first value for a name, or `""` if it isn't there. Like path values, query values are always strings. `?available=yes` is simply not `"true"`, so the filter is off. Input Validation 1 makes bad values a 400 instead of quietly ignoring them, and [[backend/frameworks/net-http/03-designing-the-api-properly/017-listing-1|Pagination, Filtering, Searching, Sorting and Field Selection 1]] builds full filtering, sorting and pages.
 
 We could filter like this because `list` returned a copy. `slices.DeleteFunc` changes the slice it's given, and changing the store's own slice would have deleted dishes from the menu for everyone.
 

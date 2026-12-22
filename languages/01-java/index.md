@@ -52,7 +52,7 @@ Building, wiring, testing, and observing.
 `languages/` teaches the language; `backend/frameworks/` teaches the frameworks built on it. [[languages/01-java/05-web-and-api|Signpost page]].
 1. [[backend/frameworks/spring-boot/02-the-core-backend/002-spring-boot|Spring Boot]] — DI, the controller/service layering, validation, `@Async`, `@Scheduled`
 2. [[backend/frameworks/spring-boot/02-the-core-backend/003-web-frameworks|Web Frameworks]] — the Spring/Quarkus/Javalin/Play landscape
-3. [[backend/frameworks/spring-boot/03-designing-the-api-properly/025-api-design-and-documentation|API Design & Documentation]] — RestTemplate, config-resolution patterns, OpenAPI/springdoc
+3. [[backend/frameworks/spring-boot/03-designing-the-api-properly/026-api-design-and-documentation|API Design & Documentation]] — RestTemplate, config-resolution patterns, OpenAPI/springdoc
 
 ### [[languages/01-java/06-applied-systems/index|06 — Applied Systems]]
 High-throughput work from the two SIWES projects, ending in a three-lesson capstone.

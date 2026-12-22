@@ -51,7 +51,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Blueprints split the app into parts.** Menu, orders and accounts each get their own group of routes, joined into one app (lesson 005).
 3. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 007 and 008).
 4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 014 and 015).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
 
 ## What you will learn in this subject
 <!-- bite: 879aacf9-7e3f-4214-a42d-f12b332f06a6 -->

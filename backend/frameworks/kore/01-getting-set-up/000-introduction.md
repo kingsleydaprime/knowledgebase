@@ -47,7 +47,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Routes live in a config file.** The config lists each address and the C function that handles it (lesson 003).
 3. **Input is checked by validators.** Rules in the config check each parameter before your handler sees it (lessons 007 and 008).
 4. **PostgreSQL support is built in.** Kore talks to the database without blocking the worker while it waits (lessons 011 to 013).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 014 and 015).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
 
 ## What you'll learn in this subject
 <!-- bite: 9fb03344-3b68-46eb-afdb-2f867b0c31f3 -->

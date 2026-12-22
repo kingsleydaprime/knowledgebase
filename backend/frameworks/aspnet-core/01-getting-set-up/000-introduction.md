@@ -44,7 +44,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Two ways to write endpoints.** Minimal APIs map an address straight to a function; MVC controllers group endpoints into classes (lesson 004).
 3. **Dependency injection is built in.** Services are registered once at startup and handed to every endpoint that asks for them (lesson 007).
 4. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 008 and 009).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 016 and 017).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 017 and 018).
 
 ## What you'll learn in this subject
 <!-- bite: c0b8bd1e-9d18-41fd-882b-feee07b870e4 -->

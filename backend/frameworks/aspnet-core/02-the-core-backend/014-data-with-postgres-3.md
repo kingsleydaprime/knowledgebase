@@ -285,7 +285,7 @@ The classified counts are the same sentence as routing's practice answer — $8 
 
 The pin's road across the batch, with this lesson's step highlighted by its neighbours: $8$ through 013, $11$ here.
 
-![The operation pin across batch 3: the main track stands at 8 operations through lesson 013, the orders trio promoted in 014 takes it to 11, 015 changes only files behind the seam, transactions 1 adds 3 operations for 14, and the batch restock in transactions 2 makes 15](../../../images/aspnet3-pin-counts.svg)
+![The operation pin across batch 3: the main track stands at 8 operations through lesson 013, the orders trio promoted in 014 takes it to 11, 016 changes only files behind the seam, transactions 1 adds 3 operations for 14, and the batch restock in transactions 2 makes 15](../../../images/aspnet3-pin-counts.svg)
 
 ## Worked example 2: five portions, twenty buyers
 <!-- bite: c038f29d-975e-4a46-a056-64c9307903e2 -->
@@ -463,7 +463,7 @@ The orders repository owning a dishes-table update was chosen over a service-hel
 
 Mama Put can now take an order that survives a restart, and the last plate goes to exactly one customer — but only because one statement carried its own check. Staff restocking the same pot by sending new totals, customers editing a pending order, and the kitchen reading several numbers at once are races of the wider kind, where the decision needs values read moments earlier. Those are Transactions 1's subject.
 
-**Next:** [[backend/frameworks/aspnet-core/02-the-core-backend/015-data-access|015 — Data Access]]. EF Core against the hand-written SQL this arc runs on: the same repository seam, the three expensive mistakes, and why the main track stays on Dapper with its eyes open.
+**Next:** [[backend/frameworks/aspnet-core/02-the-core-backend/015-do-you-need-an-orm|015 — Do You Need an ORM?]]. Raw Npgsql, Dapper or EF Core, and which of these two repositories' methods you would hand to a library that writes the SQL.
 
 ## Related
 <!-- bite: 44a0411b-93d2-4f40-a12a-43bdc42a2fbf -->

@@ -62,7 +62,7 @@ docker run --name mama-put-db -d \
   -p 5432:5432 postgres:17
 ```
 
-(With Podman, write `podman` instead of `docker`; everything else is the same.) That starts Postgres in the background, with a database called `mama_put`, listening on port 5432. In [[backend/frameworks/express/08-production/086-production-config-and-docker-3|Production Config and Docker 3]] the whole system starts with one Docker Compose command. For now, one container is enough.
+(With Podman, write `podman` instead of `docker`; everything else is the same.) That starts Postgres in the background, with a database called `mama_put`, listening on port 5432. In [[backend/frameworks/express/08-production/087-production-config-and-docker-3|Production Config and Docker 3]] the whole system starts with one Docker Compose command. For now, one container is enough.
 
 Install the Postgres client library for Node, and its types:
 
@@ -101,7 +101,7 @@ Node can read `.env` files itself. Update the scripts in `package.json`:
 }
 ```
 
-`--env-file=.env` loads the file into `process.env` before your code runs, so `process.env.DATABASE_URL` holds the string. In [[backend/frameworks/express/08-production/084-production-config-and-docker-1|Production Config and Docker 1]] we check every setting properly when the app starts.
+`--env-file=.env` loads the file into `process.env` before your code runs, so `process.env.DATABASE_URL` holds the string. In [[backend/frameworks/express/08-production/085-production-config-and-docker-1|Production Config and Docker 1]] we check every setting properly when the app starts.
 
 ## Step 3: the tables, as migrations
 <!-- bite: 0d3cd574-d14f-462f-ba4a-afbade31bfca -->

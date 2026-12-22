@@ -1,4 +1,4 @@
-"""Draw the pictures for ASP.NET Core batch 5 (backend/frameworks/aspnet-core, lessons 022-025).
+"""Draw the pictures for ASP.NET Core batch 5 (backend/frameworks/aspnet-core, lessons 023-026).
 
     python3 scripts/diagrams/aspnet_batch5.py      # run from the vault root
 
@@ -68,21 +68,21 @@ def classify(ops):
 
 
 def pin_model():
-    at_021 = ROOT + mounted(['/menu']) + ORDERS
-    assert len(at_021) == 16 and classify(at_021) == (8, 8, {200: 13, 201: 2, 204: 1})
-    at_022 = at_021                                   # presenters change bodies, not routes
-    at_023 = ROOT + mounted(['/menu', '/v1/menu', '/v2/menu']) + ORDERS
-    assert len(at_023) == 8 * 3 + 6 + 2 == 32
-    assert classify(at_023) == (14, 18, {200: 25, 201: 4, 204: 3})
-    assert len({(m, p) for (m, p, _, _) in at_023}) == 32   # no path repeats across mounts
-    # files: 022 +DishViews.cs +NewDishV2.cs; 023 +MenuV2Endpoints.cs +ApiVersionHeader.cs
-    # +V1Deprecation.cs; 024 +OpenApiDocs.cs +Envelope.cs; 025 +two spec files +.spectral.yaml
+    at_022 = ROOT + mounted(['/menu']) + ORDERS
+    assert len(at_022) == 16 and classify(at_022) == (8, 8, {200: 13, 201: 2, 204: 1})
+    at_023 = at_022                                   # presenters change bodies, not routes
+    at_024 = ROOT + mounted(['/menu', '/v1/menu', '/v2/menu']) + ORDERS
+    assert len(at_024) == 8 * 3 + 6 + 2 == 32
+    assert classify(at_024) == (14, 18, {200: 25, 201: 4, 204: 3})
+    assert len({(m, p) for (m, p, _, _) in at_024}) == 32   # no path repeats across mounts
+    # files: 023 +DishViews.cs +NewDishV2.cs; 024 +MenuV2Endpoints.cs +ApiVersionHeader.cs
+    # +V1Deprecation.cs; 025 +OpenApiDocs.cs +Envelope.cs; 026 +two spec files +.spectral.yaml
     files = [28, 28 + 2, 30 + 3, 33 + 2, 35 + 3]
     assert files == [28, 30, 33, 35, 38]
-    return at_023
+    return at_024
 
 
-# ---------------------------------------------------------------- 022 what breaks, and money
+# ---------------------------------------------------------------- 023 what breaks, and money
 
 CHANGES = [  # (change, breaking?)
     ('add GET /menu/popular', False),
@@ -126,7 +126,7 @@ def money_model():
     return True
 
 
-# ---------------------------------------------------------------- 023 kobo filters, retiring v1
+# ---------------------------------------------------------------- 024 kobo filters, retiring v1
 
 def kobo_filter_model():
     def min_naira(kobo):   # ceil: a dish must cost at least this many kobo
@@ -157,7 +157,7 @@ def retirement_model():
     return shares
 
 
-# ---------------------------------------------------------------- 024 docs from types
+# ---------------------------------------------------------------- 025 docs from types
 
 def schema_model():
     # NewDish: [Required] -> required; [StringLength(80, MinimumLength = 1)] -> minLength, maxLength;
@@ -171,7 +171,7 @@ def schema_model():
     return after
 
 
-# ---------------------------------------------------------------- 025 two documents
+# ---------------------------------------------------------------- 026 two documents
 
 def documents_model():
     ops = pin_model()
@@ -276,9 +276,9 @@ def pin_counts():
     graph('pin-counts', 'The operation pin across batch 5: presenters hold it at 16, three menu mounts take it to 32, '
                         'and the documentation lessons describe those 32 without adding any',
           f'''
-      p16 [label="021 and 022\\n16 operations, 8 reads + 8 writes\\nfiles 28 then 30"];
-      p32 [label="023 three menu mounts\\n32 operations, 14 reads + 18 writes\\nfiles 33", fillcolor="{FILL['ok']}"];
-      hold [label="024 and 025 documents\\n32 held, machinery excluded\\nfiles 35 then 38"];
+      p16 [label="022 and 023\\n16 operations, 8 reads + 8 writes\\nfiles 28 then 30"];
+      p32 [label="024 three menu mounts\\n32 operations, 14 reads + 18 writes\\nfiles 33", fillcolor="{FILL['ok']}"];
+      hold [label="025 and 026 documents\\n32 held, machinery excluded\\nfiles 35 then 38"];
       p16 -> p32 -> hold;''', rankdir='TB')
 
 

@@ -1,4 +1,4 @@
-"""Draw the pictures for Spring Boot batch 4 (backend/frameworks/spring-boot, lessons 018-024).
+"""Draw the pictures for Spring Boot batch 4 (backend/frameworks/spring-boot, lessons 019-025).
 
     python3 scripts/diagrams/spring_batch4.py      # run from the vault root
 
@@ -38,7 +38,7 @@ def graph(name, title, body, rankdir='LR', extra=''):
     save_dot(src, 'sb4-' + name + '.svg', title, OUT)
 
 
-# ---------------------------------------------------------------- 018 Listing 2
+# ---------------------------------------------------------------- 019 Listing 2
 
 def offset_skip():
     pending = list(range(1, 46))          # 45 pending orders, oldest first
@@ -96,7 +96,7 @@ def cursor_pages():
       p3 -> note;''')
 
 
-# ---------------------------------------------------------------- 019 Indexes 1
+# ---------------------------------------------------------------- 020 Indexes 1
 
 SEED_TOTAL = 500_000
 PENDING = SEED_TOTAL // 1000            # g % 1000 == 0
@@ -145,7 +145,7 @@ def index_sections():
       q2 -> alt;''')
 
 
-# ---------------------------------------------------------------- 020 Indexes 2
+# ---------------------------------------------------------------- 021 Indexes 2
 
 def concurrently():
     plain_ms, concurrent_ms = 300, 640   # scratch postgres:16-alpine timings, labelled
@@ -199,7 +199,7 @@ def trigram():
       idx -> chk;''')
 
 
-# ---------------------------------------------------------------- 021 Versioning 1
+# ---------------------------------------------------------------- 022 Versioning 1
 
 def presenters():
     naira = 1500
@@ -215,7 +215,7 @@ def presenters():
       svc -> v2;''')
 
 
-# ---------------------------------------------------------------- 022 Versioning 2
+# ---------------------------------------------------------------- 023 Versioning 2
 
 DEPRECATED_AT = datetime.date(2026, 12, 1)
 SUNSET_AT = datetime.date(2027, 6, 1)
@@ -253,7 +253,7 @@ def version_mounts():
       v2 -> svc;''')
 
 
-# ---------------------------------------------------------------- 023/024 API Docs
+# ---------------------------------------------------------------- 024/025 API Docs
 
 MENU_OPS = ['GET /menu', 'GET /menu/specials', 'GET /menu/{dishId}', 'POST /menu',
             'POST /menu/restock', 'POST /menu/{dishId}/restock', 'PATCH /menu/{dishId}',

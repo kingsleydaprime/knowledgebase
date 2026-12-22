@@ -139,7 +139,7 @@ Trace each one operation at a time. For `POST /menu`: the resolver matches paths
 
 Every subject in this vault that grows operations also grows a count of them, so that later additions can be checked instead of remembered. Django's count starts here, derived rather than asserted. The formula, in words first: the pin is the number of our (method, path) pairs, split by gate — public plus login-gated plus permission-gated. In symbols: $\text{pin} = \text{public} + \text{login} + \text{permission}$.
 
-**What we know.** Our URLconf answers two pairs: `GET /` and `GET /menu`. No login exists anywhere in this subject yet — Authentication 1 is lesson 024 — so nothing can be login-gated or permission-gated today. **What we want:** $\text{pin} = ?$.
+**What we know.** Our URLconf answers two pairs: `GET /` and `GET /menu`. No login exists anywhere in this subject yet — Authentication 1 is lesson 025 — so nothing can be login-gated or permission-gated today. **What we want:** $\text{pin} = ?$.
 
 One line at a time: $\text{public} = 2$ (two pairs, both ungated). $\text{login} = 0$ (no accounts exist yet). $\text{permission} = 0$ (no permissions exist yet). $\text{pin} = 2 + 0 + 0$ (put the values in). $\text{pin} = 2$ (add).
 

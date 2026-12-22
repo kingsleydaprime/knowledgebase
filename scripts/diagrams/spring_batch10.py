@@ -1,4 +1,4 @@
-"""Draw the pictures for Spring Boot batch 10 (backend/frameworks/spring-boot, lessons 055-060).
+"""Draw the pictures for Spring Boot batch 10 (backend/frameworks/spring-boot, lessons 056-061).
 
     python3 scripts/diagrams/spring_batch10.py      # run from the vault root
 
@@ -42,37 +42,37 @@ def graph(name, title, body, rankdir='LR', extra=''):
 # ---------------------------------------------------------------- pin, cells, migrations
 
 def pin_model():
-    """58 = 15 public + 10 login + 33 permission at lesson 054; inventory 59 incl POST /graphql."""
+    """58 = 15 public + 10 login + 33 permission at lesson 055; inventory 59 incl POST /graphql."""
     public, login, permission = 15, 10, 33
     assert public + login + permission == 58
     inventory = 58 + 1                                              # framework-held POST /graphql
     assert inventory == 59
-    # 055-056: the gRPC listener on 50051 is not an MVC handler mapping and emits no
+    # 056-057: the gRPC listener on 50051 is not an MVC handler mapping and emits no
     # springdoc operation, so both numbers stay exactly where they were.
-    assert public + login + permission == 58 and inventory == 59    # after 055
     assert public + login + permission == 58 and inventory == 59    # after 056
-    # 057: POST /mcp is one framework-held MVC handler, like POST /graphql: +0 operations.
+    assert public + login + permission == 58 and inventory == 59    # after 057
+    # 058: POST /mcp is one framework-held MVC handler, like POST /graphql: +0 operations.
     inventory += 1
-    assert public + login + permission == 58 and inventory == 60    # after 057
-    assert public + login + permission == 58 and inventory == 60    # after 058 (config only)
-    # 059: our own metadata controller is a real MVC operation springdoc can describe.
+    assert public + login + permission == 58 and inventory == 60    # after 058
+    assert public + login + permission == 58 and inventory == 60    # after 059 (config only)
+    # 060: our own metadata controller is a real MVC operation springdoc can describe.
     public += 1
     inventory += 1
     assert (public, login, permission) == (16, 10, 33) and public + login + permission == 59
     assert inventory == 61                                          # 59 pin + /graphql + /mcp
-    assert public + login + permission == 59 and inventory == 61    # after 060
+    assert public + login + permission == 59 and inventory == 61    # after 061
     return public, login, permission, inventory
 
 
 def cells_model():
-    """Eleven actions since lesson 049; MCP scopes are not policy actions, so cells stay 33."""
+    """Eleven actions since lesson 050; MCP scopes are not policy actions, so cells stay 33."""
     actions = 11
     assert 3 * actions == 33
-    assert 3 * actions == 33                                        # 055-060 add no Action
+    assert 3 * actions == 33                                        # 056-061 add no Action
 
 
 def migration_model():
-    """V018 was lesson 051's migration; V019 arrives in 059 and V020 in 060, each derived aloud."""
+    """V018 was lesson 052's migration; V019 arrives in 060 and V020 in 061, each derived aloud."""
     migrations = [None, None, None, None, 'V019 mcp_identity', 'V020 cancelled_orders']
     numbers = [int(m.split()[0][1:]) for m in migrations if m]
     assert numbers == [19, 20], numbers
@@ -80,7 +80,7 @@ def migration_model():
     assert 18 + 2 == 20                                             # two migrations in the batch
 
 
-# ---------------------------------------------------------------- 055 proto wire and batch cap
+# ---------------------------------------------------------------- 056 proto wire and batch cap
 
 def varint_len(n):
     length = 1
@@ -120,7 +120,7 @@ def id_check_model():
     assert not pattern.match('abc') and not pattern.match('') and not pattern.match('1' * 19)
 
 
-# ---------------------------------------------------------------- 056 errors, deadlines, streams
+# ---------------------------------------------------------------- 057 errors, deadlines, streams
 
 ERROR_KINDS = ['INVALID', 'UNAUTHENTICATED', 'FORBIDDEN', 'NOT_FOUND', 'CONFLICT',
                'RULE_BROKEN', 'TOO_MANY_REQUESTS', 'PAYLOAD_TOO_LARGE', 'UPSTREAM']
@@ -176,7 +176,7 @@ def reserved_model():
     assert 7 not in reserved
 
 
-# ---------------------------------------------------------------- 057 MCP tools
+# ---------------------------------------------------------------- 058 MCP tools
 
 def naira_model():
     price_naira = 1500
@@ -203,7 +203,7 @@ def tool_error_model():
     assert 'search_menu' in message and '99' in message
 
 
-# ---------------------------------------------------------------- 058 stateless endpoint
+# ---------------------------------------------------------------- 059 stateless endpoint
 
 def stateless_model():
     posts = ['initialize', 'tools/list', 'tools/call search_menu']
@@ -228,7 +228,7 @@ def budget_parse_model():
     assert int('3000') <= 999999
 
 
-# ---------------------------------------------------------------- 059 OAuth checks and scopes
+# ---------------------------------------------------------------- 060 OAuth checks and scopes
 
 def token_walk_model():
     """One row per check layer; every failure path ends in the same 401 challenge."""
@@ -268,7 +268,7 @@ def external_subject_model():
     assert users[1][1] == 'ext-ada'
 
 
-# ---------------------------------------------------------------- 060 quotes, confirmation, cancel
+# ---------------------------------------------------------------- 061 quotes, confirmation, cancel
 
 def quote_arithmetic_model():
     price_naira, quantity = 1500, 2

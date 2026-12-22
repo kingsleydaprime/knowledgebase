@@ -1,4 +1,4 @@
-"""Draw the pictures for Flask batch 11a (lessons 074-086) as small SVG files.
+"""Draw the pictures for Flask batch 11a (lessons 075-087) as small SVG files.
 
     python3 scripts/diagrams/flask_batch11a.py      # run from the vault root
 
@@ -36,7 +36,7 @@ def graph(name, title, body, rankdir='LR', extra=''):
 # The flasgger contract pin, asserted lesson by lesson (documented operations
 # only; undocumented routes like the metrics view and the health probes cost 0).
 PIN = 60
-assert PIN == 60, PIN  # after 073 (CQRS 2), dishes-today took it 59 -> 60
+assert PIN == 60, PIN  # after 074 (CQRS 2), dishes-today took it 59 -> 60
 
 
 def pin(*deltas):
@@ -46,7 +46,7 @@ def pin(*deltas):
     return PIN
 
 
-# ---------------------------------------------------------------- 074 logs
+# ---------------------------------------------------------------- 075 logs
 
 def redacted_log():
     # fields the hand formatter emits: allow-listed extras only; the filter
@@ -83,7 +83,7 @@ def one_id():
       a -> b -> cc -> d -> e;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 075 metrics
+# ---------------------------------------------------------------- 076 metrics
 
 def cardinality():
     vals_ms = [40] * 940 + [2000] * 60
@@ -106,7 +106,7 @@ def cardinality():
       pat -> avg; url -> p95b;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 076 traces
+# ---------------------------------------------------------------- 077 traces
 
 def trace():
     webhook_ms, pg_ms, redis_ms = 48, 12, 1
@@ -127,7 +127,7 @@ def trace():
       h -> p -> r -> n -> em; n -> em [label=" 6 ms contact + 3 ms dish + 5 ms own code "];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 077 profiling
+# ---------------------------------------------------------------- 078 profiling
 
 WORKERS, THREADS = 4, 4
 FLEET_THREADS = WORKERS * THREADS
@@ -166,7 +166,7 @@ def heap_floor():
       ok -> leak -> die;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 078 load 1
+# ---------------------------------------------------------------- 079 load 1
 
 def lunch_shape():
     import math
@@ -192,7 +192,7 @@ def lunch_shape():
       r1 -> r2 -> r3 -> tot;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 079 load 2
+# ---------------------------------------------------------------- 080 load 2
 
 def cliff():
     # login cliff example: capacity 160 hashes/s, arrival 200 hashes/s, 2-min step
@@ -223,7 +223,7 @@ def cliff():
       c1 -> c2 -> q; c2 -> s;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 080 SLO 1
+# ---------------------------------------------------------------- 081 SLO 1
 
 def error_budget():
     monthly_hours = 720
@@ -251,7 +251,7 @@ def error_budget():
       b -> burn -> a1; burn -> a2; burn -> a3;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 081 chaos 2
+# ---------------------------------------------------------------- 082 chaos 2
 
 def toxiproxy():
     conns, trips = 10, 5
@@ -275,7 +275,7 @@ def toxiproxy():
       gen -> api; api -> pg; api -> cache; api -> pay; ctl -> pg [label=" control "]; ctl -> cache; ctl -> pay;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 082 breaking 1
+# ---------------------------------------------------------------- 083 breaking 1
 
 def reset_rules():
     # Ada asks 12:00, 12:05, 12:10, 12:15; 3/hour cap; 30-min expiry; newest-only
@@ -311,7 +311,7 @@ def session_end():
       l -> o -> nocheck; o -> check;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 083 breaking 2
+# ---------------------------------------------------------------- 084 breaking 2
 
 def scenario_results():
     held, gaps = 11, 3
@@ -327,7 +327,7 @@ def scenario_results():
       heldb -> g1; heldb -> g2; heldb -> g3;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 084 config 1
+# ---------------------------------------------------------------- 085 config 1
 
 def config_refusal():
     problems = ["jwt_secret: Field required",
@@ -367,7 +367,7 @@ def health():
       up -> pg; pg -> qr; qr -> cr; cr -> sd;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 085 docker 2
+# ---------------------------------------------------------------- 086 docker 2
 
 def db_users():
     roles = {
@@ -403,7 +403,7 @@ def build_cache():
       d -> c -> f;''', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 086 compose 3
+# ---------------------------------------------------------------- 087 compose 3
 
 def compose():
     services = ["postgres", "queue-redis", "cache-redis", "migrate", "api",

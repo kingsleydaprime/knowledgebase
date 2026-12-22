@@ -311,7 +311,7 @@ Then stop the app, start it again under the profile, and `GET /orders/1`: the or
 ## Do you need an ORM?
 <!-- bite: 00067b25-9909-45f9-87f0-b711541ed9a6 -->
 
-Boot's most famous answer to "your repositories write SQL by hand" is sitting one starter away: **Spring Data JPA** (Jakarta Persistence API), with Hibernate writing most of the SQL from entity classes. This subject's main track stays on Spring JDBC — deliberately, the same driver-first rule as the sibling subjects — because the operators you just used (the guarded update, the transaction boundary, the named binds) are the things every higher layer eventually has to confess to. But there is an optional detour arc right after this lesson, lessons 013a to 013e, that argues the question properly and builds both other roads behind these same repository interfaces: Spring Data JPA first, then jOOQ, a typed SQL builder generated from this schema. [[backend/frameworks/spring-boot/02-the-core-backend/013a-do-you-need-an-orm|Optional 013a: Do You Need an ORM?]] is the choosing lesson; the main track continues at Transactions and Isolation 1 whenever you are ready, on the JDBC repositories you have now.
+Boot's most famous answer to "your repositories write SQL by hand" is sitting one starter away: **Spring Data JPA** (Jakarta Persistence API), with Hibernate writing most of the SQL from entity classes. This subject's main track stays on Spring JDBC — deliberately, the same driver-first rule as the sibling subjects — because the operators you just used (the guarded update, the transaction boundary, the named binds) are the things every higher layer eventually has to confess to. But the next lesson argues the question properly, and the optional lessons after it, 015a to 015d, build both other roads behind these same repository interfaces: Spring Data JPA first, then jOOQ, a typed SQL builder generated from this schema. [[backend/frameworks/spring-boot/02-the-core-backend/015-do-you-need-an-orm|Do You Need an ORM?]] makes the choice; after it, the main track continues at Transactions and Isolation 1, on the JDBC repositories you have now.
 
 ## The Java in this lesson
 <!-- bite: cfc18f38-bfd3-44c9-8680-724ccf94bd11 -->
@@ -455,7 +455,7 @@ The whole app now runs on Postgres under one environment variable, portions are 
 
 Mama Put's data now survives restarts, two copies of the app agree, and the last plate goes to exactly one customer. But the last plate was one race on one row, fixed by one `UPDATE`. Staff restocking the same pot by sending totals, customers editing an order quantity from a stale read, and the kitchen reading several numbers at once are races too — and they need transactions drawn around *decisions*, not single statements.
 
-**Next:** [[backend/frameworks/spring-boot/02-the-core-backend/015-transactions-and-isolation-1|Transactions and Isolation 1: Lost Updates and Consistent Reads]]. Restocks sent as changes, a lock before deciding, and a summary whose numbers agree. **Optional detour, anytime:** [[backend/frameworks/spring-boot/02-the-core-backend/013a-do-you-need-an-orm|Optional 013a: Do You Need an ORM?]] argues whether these hand-written repositories should exist at all — the main track carries on without it.
+**Next:** [[backend/frameworks/spring-boot/02-the-core-backend/015-do-you-need-an-orm|Do You Need an ORM?]]. The choice between SQL you write and SQL a library writes, the signals for switching, and the hybrid most production teams run.
 
 ## Related
 <!-- bite: e96e5871-70a2-49da-b3f2-82817ac9ac6c -->

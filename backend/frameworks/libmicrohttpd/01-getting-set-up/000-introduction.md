@@ -47,7 +47,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **You do the routing.** Inside that callback, you read the address and method and choose what runs (lesson 003).
 3. **Middleware wraps every request.** Logging, timing and checking who is calling are written once and run around all the handlers (lesson 004).
 4. **In C, every byte is yours to check.** Nothing stops a request from being longer than you expected, so every length is checked before it is copied (lessons 007 and 008).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 014 and 015).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
 
 ## What you'll learn in this subject
 <!-- bite: 99429ca4-def8-4a9b-8c36-0ed8f4843864 -->

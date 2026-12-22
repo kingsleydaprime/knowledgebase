@@ -49,7 +49,7 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 2. **Spring creates your objects and hands them out.** Controllers, services and repositories are beans, made once and passed to whatever needs them (lesson 007).
 3. **Annotations say what a class is for.** Marking a class as a controller or a service tells Spring how to use it (lesson 004).
 4. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 008 and 009).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 016 and 017).
 
 ## What you will learn in this subject
 <!-- bite: ee9bd1d2-c2f6-4f91-b1f2-c07cf80e13f6 -->

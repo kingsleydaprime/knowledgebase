@@ -1,4 +1,4 @@
-"""Draw the pictures for ASP.NET Core batch 7 (backend/frameworks/aspnet-core, lessons 029-032).
+"""Draw the pictures for ASP.NET Core batch 7 (backend/frameworks/aspnet-core, lessons 030-033).
 
     python3 scripts/diagrams/aspnet_batch7.py      # run from the vault root
 
@@ -45,7 +45,7 @@ ADMIN = [('PATCH', '/admin/users/{userId:long}/role', 200, 'write')]
 PHOTO = [('POST', '/v2/menu/{dishId:int}/photo', 200, 'write')]
 
 
-# ---------------------------------------------------------------- 029 policy
+# ---------------------------------------------------------------- 030 policy
 
 ROLES = ['customer', 'staff', 'admin']
 TABLE = {  # permission -> answer per role: 'yes', 'own', 'no'
@@ -80,7 +80,7 @@ def policy_model():
     assert 5 * 4 - 12 - 2 == 6                                       # worked problem 2
 
 
-def gates_029():
+def gates_030():
     ops = ROOT + mounted(MOUNTS) + ORDERS + AUTH
     open_ = [o for o in ops if o[3] == 'read' and not o[1].startswith('/orders')
              and o[1] != '/auth/me'] + [o for o in AUTH if o[0] == 'POST']
@@ -92,7 +92,7 @@ def gates_029():
     return gated, open_
 
 
-# ---------------------------------------------------------------- 030 / 032 the pin
+# ---------------------------------------------------------------- 031 / 033 the pin
 
 def pin_model():
     p37 = ROOT + mounted(MOUNTS) + ORDERS + AUTH
@@ -107,11 +107,11 @@ def pin_model():
     v1, v2 = 2 * len(MENU) + shared, len(MENU) + shared
     assert (shared, v1, v2) == (14, 30, 22) and v1 + v2 - shared == 38
     assert v1 + (v2 + 1) - shared == 39
-    # route audit (all, gated): 029 (37, 22), 030 (38, 23), 032 (39, 24)
-    gated, _ = gates_029()
+    # route audit (all, gated): 030 (37, 22), 031 (38, 23), 033 (39, 24)
+    gated, _ = gates_030()
     assert (37, len(gated)) == (37, 22) and (38, 22 + 1) == (38, 23) and (39, 23 + 1) == (39, 24)
-    assert 16 + 24 + 1 == 41 and 21 + 16 - 8 == 20 + 15 - 7 + 1 == 29   # 030 worked problems
-    assert 17 + 26 + 1 == 44                                             # 032 worked problem 3
+    assert 16 + 24 + 1 == 41 and 21 + 16 - 8 == 20 + 15 - 7 + 1 == 29   # 031 worked problems
+    assert 17 + 26 + 1 == 44                                             # 033 worked problem 3
     files = [52, 52 + 3, 55 + 2, 57 + 3, 60 + 3]
     assert files == [52, 55, 57, 60, 63]
     migrations = [8, 8, 8, 8, 9]
@@ -125,7 +125,7 @@ def window_model():
     return lifetime + skew
 
 
-# ---------------------------------------------------------------- 031 limits
+# ---------------------------------------------------------------- 032 limits
 
 def limits_model():
     login_start, minutes_per_token = 5, 3
@@ -138,7 +138,7 @@ def limits_model():
     return general, refill, login_start, minutes_per_token * 60
 
 
-# ---------------------------------------------------------------- 032 uploads
+# ---------------------------------------------------------------- 033 uploads
 
 def upload_model():
     mib = 1024 * 1024
@@ -154,7 +154,7 @@ def upload_model():
 
 def all_models():
     policy_model()
-    gates_029()
+    gates_030()
     pin_model()
     window_model()
     limits_model()
@@ -181,7 +181,7 @@ def policy():
 
 
 def gated_open():
-    gated, open_ = gates_029()
+    gated, open_ = gates_030()
     graph('gated-open', f'The pin held at 37 through Authorization 1: {len(gated)} gated routes and '
                         f'{len(open_)} open, the staff key gone, and the route audit checking all 37',
           f'''
@@ -288,10 +288,10 @@ def pin_counts():
     graph('pin-counts', 'The pin across authorization and security: 37 labelled, 38 with the admin route, '
                         '39 with the v2 photo route; documents v1 30 and v2 23 sharing 14',
           f'''
-      a [label="029: 37 held\\n22 gated + 15 open\\nfiles {files[1]}"];
-      b [label="030: 38\\n+ PATCH /admin/users/.../role\\nfiles {files[2]}"];
-      c [label="031: 38 held\\nheaders, CORS, limits\\nfiles {files[3]}"];
-      d [label="032: 39, 15 reads + 24 writes\\n+ POST /v2/menu/.../photo\\nfiles {files[4]}, migrations {migrations[4]}", fillcolor="{FILL['ok']}"];
+      a [label="030: 37 held\\n22 gated + 15 open\\nfiles {files[1]}"];
+      b [label="031: 38\\n+ PATCH /admin/users/.../role\\nfiles {files[2]}"];
+      c [label="032: 38 held\\nheaders, CORS, limits\\nfiles {files[3]}"];
+      d [label="033: 39, 15 reads + 24 writes\\n+ POST /v2/menu/.../photo\\nfiles {files[4]}, migrations {migrations[4]}", fillcolor="{FILL['ok']}"];
       e [label="documents\\nv1 30, 16 deprecated; v2 23\\n30 + 23 - 14 = 39"];
       a -> b -> c -> d -> e;''', rankdir='TB')
 

@@ -59,7 +59,7 @@ async def request_id(request: Request, call_next):
 print(f"{request.method} {request.url.path} -> {response.status_code} ({elapsed_ms:.0f} ms) [{getattr(request.state, 'request_id', '-')}]")
 ```
 
-Every response that flows back out through middleware carries an `X-Request-Id` header, and — more importantly — every problem body from Step 2 carries the same ID in its `requestId` field, read from `request.state`. That body field is the reliable carrier: even a bug-door 500, answered by the outermost Starlette layer, includes it. [[backend/frameworks/fastapi/08-production/074-observability-1|Observability 1]] takes this further, passing the same ID from service to service.
+Every response that flows back out through middleware carries an `X-Request-Id` header, and — more importantly — every problem body from Step 2 carries the same ID in its `requestId` field, read from `request.state`. That body field is the reliable carrier: even a bug-door 500, answered by the outermost Starlette layer, includes it. [[backend/frameworks/fastapi/08-production/075-observability-1|Observability 1]] takes this further, passing the same ID from service to service.
 
 ## Step 2: the handlers, as three doors
 <!-- bite: 0a2d76c6-7cc8-420d-baeb-33b54acc6063 -->

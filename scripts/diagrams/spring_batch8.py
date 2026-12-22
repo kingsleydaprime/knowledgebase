@@ -1,4 +1,4 @@
-"""Draw the pictures for Spring Boot batch 8 (backend/frameworks/spring-boot, lessons 043-048).
+"""Draw the pictures for Spring Boot batch 8 (backend/frameworks/spring-boot, lessons 044-049).
 
     python3 scripts/diagrams/spring_batch8.py      # run from the vault root
 
@@ -46,33 +46,33 @@ def graph(name, title, body, rankdir='LR', extra=''):
 # ---------------------------------------------------------------- pin and migrations
 
 def pin_model():
-    """44 = 14 public + 7 login + 23 permission at lesson 042, then each batch-8 addition."""
+    """44 = 14 public + 7 login + 23 permission at lesson 043, then each batch-8 addition."""
     public, login, permission = 14, 7, 23
     assert public + login + permission == 44
-    permission += 1                                             # 043 POST /payments/{reference}/refunds
+    permission += 1                                             # 044 POST /payments/{reference}/refunds
     assert (public, login, permission) == (14, 7, 24) and public + login + permission == 45
-    permission += 2                                             # 044 GET + POST /admin/reconciliations/{day}
+    permission += 2                                             # 045 GET + POST /admin/reconciliations/{day}
     assert (public, login, permission) == (14, 7, 26) and public + login + permission == 47
-    assert public + login + permission == 47                    # 045 adds no route
     assert public + login + permission == 47                    # 046 adds no route
-    permission += 3                                             # 047 POST+GET /links, POST /links/{code}/disable
-    public += 1                                                 # 047 GET /l/{code}, counted like the webhook
+    assert public + login + permission == 47                    # 047 adds no route
+    permission += 3                                             # 048 POST+GET /links, POST /links/{code}/disable
+    public += 1                                                 # 048 GET /l/{code}, counted like the webhook
     assert (public, login, permission) == (15, 7, 29) and public + login + permission == 51
-    permission += 1                                             # 048 GET /links/{code}/stats
+    permission += 1                                             # 049 GET /links/{code}/stats
     assert (public, login, permission) == (15, 7, 30) and public + login + permission == 52
     return public, login, permission
 
 
 def migration_model():
-    """Flyway continues this subject's sequence: V014 was lesson 042's number."""
+    """Flyway continues this subject's sequence: V014 was lesson 043's number."""
     migrations = ['V015 ledger_and_refunds', 'V016 reconciliation_reports', None, None,
-                  'V017 links', None]                            # 045, 046 and 048 need none
+                  'V017 links', None]                            # 046, 047 and 049 need none
     numbers = [int(m.split()[0][1:]) for m in migrations if m]
     assert numbers == [15, 16, 17], numbers
     assert 14 + 3 == 17                                           # three migrations across six lessons
 
 
-# ---------------------------------------------------------------- 043 ledger and refunds
+# ---------------------------------------------------------------- 044 ledger and refunds
 
 def capture_entries(amount_kobo, fees_kobo):
     """The capture movement: customers out, mama_put and paystack_fees in; always sums to zero."""
@@ -94,7 +94,7 @@ def ledger_model():
     # The worked-problem case, fresh numbers: N2,000 paid, fee 3,000 kobo.
     assert capture_entries(200000, 3000)['mama_put'] == 197000
     assert capture_entries(200000, 3000)['paystack_fees'] == 3000
-    # What is left to refund: failed refunds do not count (043 worked example 2).
+    # What is left to refund: failed refunds do not count (044 worked example 2).
     paid, processed, failed, asked = 300000, 100000, 50000, 250000
     taken = processed                                             # status <> 'failed'
     assert taken + asked > paid and paid - taken == 200000
@@ -111,7 +111,7 @@ def refund_states_model():
     assert 'sending' not in states['sending']                     # no self-loop: a timeout is not a retry
 
 
-# ---------------------------------------------------------------- 044 reconciliation
+# ---------------------------------------------------------------- 045 reconciliation
 
 LAGOS = ZoneInfo('Africa/Lagos')
 
@@ -164,7 +164,7 @@ def paging_model():
     assert [min(per_page, total - per_page * (p - 1)) for p in range(1, pages + 1)] == [100, 100, 50]
 
 
-# ---------------------------------------------------------------- 045 cache-aside
+# ---------------------------------------------------------------- 046 cache-aside
 
 def jitter_seconds(ttl_seconds, draw):
     """Jitter is a whole second drawn from 0 up to a tenth of the TTL, at least 1."""
@@ -187,7 +187,7 @@ def cache_model():
     assert len(hashlib.sha256(b'Page[items=3]').hexdigest()[:16]) == 16
 
 
-# ---------------------------------------------------------------- 046 generations, ETag, shared bucket
+# ---------------------------------------------------------------- 047 generations, ETag, shared bucket
 
 def generation_model():
     """Bumping gen:menu from 7 to 8 orphans every menu:7 key; the next read builds menu:8."""
@@ -210,7 +210,7 @@ def etag_model():
 
 
 class TokenBucketModel:
-    """Lesson 031's continuous-refill arithmetic, replayed: capacity over window, refilling always."""
+    """Lesson 032's continuous-refill arithmetic, replayed: capacity over window, refilling always."""
 
     def __init__(self, capacity, window_seconds, now=0.0):
         self.capacity = float(capacity)
@@ -256,7 +256,7 @@ def bucket_model():
     assert guard.take()[0] is False and burst_fixed_window > 5
 
 
-# ---------------------------------------------------------------- 047 base 62 and destinations
+# ---------------------------------------------------------------- 048 base 62 and destinations
 
 ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
@@ -334,7 +334,7 @@ def redirect_model():
     assert answer(True, False, False) == 302
 
 
-# ---------------------------------------------------------------- 048 hot links and click flushes
+# ---------------------------------------------------------------- 049 hot links and click flushes
 
 def hot_link_model():
     rate, seconds, copies = 300, 60, 3

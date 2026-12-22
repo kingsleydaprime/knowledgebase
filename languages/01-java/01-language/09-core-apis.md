@@ -394,7 +394,7 @@ HttpResponse<String> resp = client.send(
         HttpResponse.BodyHandlers.ofString());
 ```
 
-In a Spring app you'd typically use `RestTemplate`/`WebClient` instead ([[backend/frameworks/spring-boot/03-designing-the-api-properly/025-api-design-and-documentation|API Design]]) — the payment sandbox fires callbacks with `RestTemplate`. Raw sockets matter mostly for low-level/latency-sensitive work, which is where the JVM-internals and concurrency material earns its keep. Worked example 4 runs both shapes — a raw `Socket`/`ServerSocket` exchange and an `HttpClient` request — against **loopback only** (`127.0.0.1`, ephemeral ports, $5$-second timeouts everywhere): nothing in this lesson touches an external network.
+In a Spring app you'd typically use `RestTemplate`/`WebClient` instead ([[backend/frameworks/spring-boot/03-designing-the-api-properly/026-api-design-and-documentation|API Design]]) — the payment sandbox fires callbacks with `RestTemplate`. Raw sockets matter mostly for low-level/latency-sensitive work, which is where the JVM-internals and concurrency material earns its keep. Worked example 4 runs both shapes — a raw `Socket`/`ServerSocket` exchange and an `HttpClient` request — against **loopback only** (`127.0.0.1`, ephemeral ports, $5$-second timeouts everywhere): nothing in this lesson touches an external network.
 
 ## Worked example 4: a loopback socket exchange and a loopback HTTP request
 <!-- bite: 109052ec-5702-437a-b914-d9a159fd2f22 -->
@@ -519,7 +519,7 @@ Metadata attached to code, readable at compile time or runtime. You *consume* th
 public @interface RateLimited { int perSecond() default 10; }
 ```
 
-`@Retention` controls whether the annotation survives to runtime (`RUNTIME`) or is discarded (`SOURCE`/`CLASS`); `@Target` restricts where it can be applied. Frameworks read runtime-retained annotations via **reflection** to wire behavior — how Spring finds `@Service` beans and springdoc builds the OpenAPI spec ([[backend/frameworks/spring-boot/03-designing-the-api-properly/025-api-design-and-documentation|API Design]]). Reflection also underlies Lombok's compile-time processing and mocking libraries ([[languages/01-java/03-tooling/04-testing|Testing]]). Worked example 5 defines this annotation shape and reads `perSecond` back by reflection, run complete.
+`@Retention` controls whether the annotation survives to runtime (`RUNTIME`) or is discarded (`SOURCE`/`CLASS`); `@Target` restricts where it can be applied. Frameworks read runtime-retained annotations via **reflection** to wire behavior — how Spring finds `@Service` beans and springdoc builds the OpenAPI spec ([[backend/frameworks/spring-boot/03-designing-the-api-properly/026-api-design-and-documentation|API Design]]). Reflection also underlies Lombok's compile-time processing and mocking libraries ([[languages/01-java/03-tooling/04-testing|Testing]]). Worked example 5 defines this annotation shape and reads `perSecond` back by reflection, run complete.
 
 ## Worked example 5: annotation reflection, SHA-256, and secure randomness
 <!-- bite: 0526308e-85c5-4d15-a4bc-262628e2eb35 -->

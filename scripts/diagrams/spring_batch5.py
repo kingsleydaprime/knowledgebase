@@ -1,4 +1,4 @@
-"""Draw the pictures for Spring Boot batch 5 (backend/frameworks/spring-boot, lessons 025-030).
+"""Draw the pictures for Spring Boot batch 5 (backend/frameworks/spring-boot, lessons 026-031).
 
     python3 scripts/diagrams/spring_batch5.py      # run from the vault root
 
@@ -34,7 +34,7 @@ def graph(name, title, body, rankdir='LR', extra=''):
     save_dot(src, 'sb5-' + name + '.svg', title, OUT)
 
 
-# ---------------------------------------------------------------- route inventory (025, 028-030)
+# ---------------------------------------------------------------- route inventory (026, 029-031)
 
 MENU_PATHS = ['GET list', 'GET specials', 'GET one', 'POST add', 'POST restock batch',
               'POST restock one', 'PATCH change', 'DELETE remove']
@@ -60,28 +60,28 @@ def inventory(stage):
 
 
 def gated_sets():
-    """The audit's expected sets, stage by stage (lesson 028 then 029 then 030)."""
-    login_028 = {('GET', '/auth/me'), ('POST', '/orders')}
-    assert len(login_028) == 2
+    """The audit's expected sets, stage by stage (lesson 029 then 030 then 031)."""
+    login_029 = {('GET', '/auth/me'), ('POST', '/orders')}
+    assert len(login_029) == 2
     menu_writes = [('POST', ''), ('POST', '/restock'), ('POST', '/{dishId}/restock'),
                    ('PATCH', '/{dishId}'), ('DELETE', '/{dishId}')]
-    permission_029 = set()
+    permission_030 = set()
     for mount in ('/menu', '/v1/menu', '/v2/menu'):
         for method, suffix in menu_writes:
-            permission_029.add((method, mount + suffix))
-    assert len(permission_029) == 15       # 5 write operations x 3 mounts, all MENU_WRITE
-    orders_login_030 = {('POST', '/orders'), ('GET', '/orders'), ('GET', '/orders/{orderId}'),
+            permission_030.add((method, mount + suffix))
+    assert len(permission_030) == 15       # 5 write operations x 3 mounts, all MENU_WRITE
+    orders_login_031 = {('POST', '/orders'), ('GET', '/orders'), ('GET', '/orders/{orderId}'),
                         ('PATCH', '/orders/{orderId}')}
-    staff_030 = {('GET', '/orders/summary'), ('PATCH', '/orders/{orderId}/status'),
+    staff_031 = {('GET', '/orders/summary'), ('PATCH', '/orders/{orderId}/status'),
                  ('PATCH', '/admin/users/{userId}/role')}
-    assert len(orders_login_030) == 4 and len(staff_030) == 3
-    return login_028, permission_029, orders_login_030, staff_030
+    assert len(orders_login_031) == 4 and len(staff_031) == 3
+    return login_029, permission_030, orders_login_031, staff_031
 
 
-# ---------------------------------------------------------------- 025 overview note
+# ---------------------------------------------------------------- 026 overview note
 
 def overview_patterns():
-    assert inventory('base') == 30         # the pin 023-024 derived; 025 links it, never re-derives
+    assert inventory('base') == 30         # the pin 024-025 derived; 026 links it, never re-derives
     graph('overview-patterns', 'The overview note as a map: seven kept sections, each naming where '
           'this subject already uses the pattern, from the outbound RestTemplate bean and the runtime '
           'error catalogue through config fallback, enum validation shims and business codes, to '
@@ -110,7 +110,7 @@ def spec_consumers():
       doc -> gen;''')
 
 
-# ---------------------------------------------------------------- 026 passwords
+# ---------------------------------------------------------------- 027 passwords
 
 def password_hash():
     # Modelled, labelled as settings: the siblings' published m/t/p values travel inside the
@@ -136,7 +136,7 @@ def password_hash():
       su -> db -> li -> up;''')
 
 
-# ---------------------------------------------------------------- 027 tokens
+# ---------------------------------------------------------------- 028 tokens
 
 ACCESS_SECONDS = 15 * 60
 REFRESH_DAYS = 30
@@ -168,12 +168,12 @@ def token_refresh():
       login -> use -> ref -> reuse;''')
 
 
-# ---------------------------------------------------------------- 028 current user + audit
+# ---------------------------------------------------------------- 029 current user + audit
 
 def current_user():
-    login_028, _, _, _ = gated_sets()
+    login_029, _, _, _ = gated_sets()
     assert inventory('auth') == 35
-    assert len(login_028) == 2             # GET /auth/me and POST /orders at this stage
+    assert len(login_029) == 2             # GET /auth/me and POST /orders at this stage
     graph('current-user', 'Finding the current user and proving no route forgot: the authenticate '
           'filter verifies a Bearer token when one is sent, attaches the AuthUser (role re-read from '
           'the database) as a request attribute, and stashes a bad-token marker; the gate interceptor '
@@ -189,7 +189,7 @@ def current_user():
       aud -> gate;''')
 
 
-# ---------------------------------------------------------------- 029 policy
+# ---------------------------------------------------------------- 030 policy
 
 ACTIONS = ['menu:write', 'order:place', 'order:read', 'order:list', 'order:list-all',
            'order:update-status', 'user:change-role']
@@ -223,8 +223,8 @@ def policy_model():
     assert can('customer', 'order:read', owns=True) is True
     assert can('staff', 'user:change-role') is False
     assert can('admin', 'user:change-role') is True
-    permission_029 = gated_sets()[1]
-    assert len(permission_029) == 15
+    permission_030 = gated_sets()[1]
+    assert len(permission_030) == 15
     return cells
 
 
@@ -242,10 +242,10 @@ def policy():
       tbl -> sw -> gate -> svc;''')
 
 
-# ---------------------------------------------------------------- 030 ownership
+# ---------------------------------------------------------------- 031 ownership
 
 def refusal_model():
-    # (actor, target) -> status, exactly as lesson 030 teaches it.
+    # (actor, target) -> status, exactly as lesson 031 teaches it.
     cases = {
         ('anonymous', 'order'): 401,
         ('customer', 'own order'): 200,

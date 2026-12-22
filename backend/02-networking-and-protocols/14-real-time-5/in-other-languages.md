@@ -937,5 +937,5 @@ You can explain the broken broadcast, fix it with a shared channel, and size the
 
 - [[backend/02-networking-and-protocols/14-real-time-5/index|Real-time 5]] — the main lesson
 - [[backend/02-networking-and-protocols/13-real-time-4/in-other-languages|Real-time 4 in Other Languages]] — the catch-up these servers rely on when a channel message is missed
-- [[backend/frameworks/express/05-what-real-products-need/048-real-time-2|Express: Real-time Updates]] — the Mama Put kitchen screen with Redis pub/sub
+- [[backend/frameworks/express/05-what-real-products-need/049-real-time-2|Express: Real-time Updates]] — the Mama Put kitchen screen with Redis pub/sub
 - [[backend/15-testing-and-hardening/03-load-and-performance-testing/index|Load and Performance Testing]] — testing all of this under load

@@ -423,7 +423,7 @@ def last_plate():
       ada -> pot -> bayo;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 013a ORM spectrum
+# ---------------------------------------------------------------- 014 ORM spectrum
 
 def orm_spectrum():
     spectrum = ['asyncpg raw (now)', 'SQLAlchemy Core', 'SQLAlchemy ORM / Tortoise']
@@ -437,7 +437,7 @@ def orm_spectrum():
       raw -> core -> orm;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 013b SQLAlchemy menu boundary
+# ---------------------------------------------------------------- 014a SQLAlchemy menu boundary
 
 def sa_boundary():
     build_order = ['async engine (sqlalchemy[asyncio])', 'SaMenuRepository(sessionmaker)',
@@ -455,7 +455,7 @@ def sa_boundary():
 
 
 def _counted_queries(n_orders, eager):
-    """Model of the counted claims in 013c/013e: eager = 2 statements, lazy loop = 1 + n."""
+    """Model of the counted claims in 014b/014d: eager = 2 statements, lazy loop = 1 + n."""
     return 2 if eager else 1 + n_orders
 
 
@@ -471,7 +471,7 @@ def sa_counted():
       eager -> trap [style=dashed, color="#9ca3af", label="never lazy in async"]; lazy -> trap;''')
 
 
-# ---------------------------------------------------------------- 013d Tortoise menu boundary
+# ---------------------------------------------------------------- 014c Tortoise menu boundary
 
 def tortoise_boundary():
     assert _counted_queries(50, eager=True) == 2 and _counted_queries(50, eager=False) == 51
@@ -481,7 +481,7 @@ def tortoise_boundary():
       init [label="Tortoise.init(db_url=..., modules=...)\\nmodels checked vs migrations/001"];
       repo [label="TortoiseMenuRepository()\\nMenuRepository protocol, Dish querysets", fillcolor="{FILL['ok']}"];
       svc [label="MenuService (unchanged)"];
-      ords [label="OrdersService (unchanged)\\nstill on asyncpg until 013e", fillcolor="{FILL['client']}", fontcolor="#6b7280"];
+      ords [label="OrdersService (unchanged)\\nstill on asyncpg until 014d", fillcolor="{FILL['client']}", fontcolor="#6b7280"];
       init -> repo -> svc -> ords;''')
 
 
@@ -495,7 +495,7 @@ def tortoise_counted():
       eager -> lazy [style=dashed, color="#9ca3af", label="same data"];''')
 
 
-# ---------------------------------------------------------------- 014 transactions 1
+# ---------------------------------------------------------------- 015 transactions 1
 
 def lost_restock():
     start = 3
@@ -542,7 +542,7 @@ def snapshot():
       q -> rc; q -> rr;''')
 
 
-# ---------------------------------------------------------------- 015 transactions 2
+# ---------------------------------------------------------------- 016 transactions 2
 
 def write_skew():
     limit, waiting = 30, 28
@@ -569,7 +569,7 @@ def deadlock():
       b -> opp; b -> srt;''')
 
 
-# ---------------------------------------------------------------- 016-017 listing
+# ---------------------------------------------------------------- 017-018 listing
 
 def offset_page():
     import math
@@ -602,7 +602,7 @@ def offset_vs_cursor():
       s -> off; s -> cur;''')
 
 
-# ---------------------------------------------------------------- 018 indexes 1
+# ---------------------------------------------------------------- 019 indexes 1
 
 def _seed_counts(n=500000):
     pending = sum(1 for g in range(1, n + 1) if g % 1000 == 0)
@@ -635,7 +635,7 @@ def index_order():
       sec -> one; sec -> all_; sec -> new;''')
 
 
-# ---------------------------------------------------------------- 019 indexes 2
+# ---------------------------------------------------------------- 020 indexes 2
 
 def concurrently():
     steps = ['read table, build index (pass 1)', 'read again for rows written meanwhile', 'wait for older transactions', 'mark index valid']
@@ -681,7 +681,7 @@ def trigram():
       pat -> hit; pat -> miss;''')
 
 
-# ---------------------------------------------------------------- 020-021 versioning
+# ---------------------------------------------------------------- 021-022 versioning
 
 def presenters():
     v1 = {'id', 'name', 'price_naira', 'available', 'portions_left'}
@@ -713,7 +713,7 @@ def deprecation():
       dep -> win -> gone;''')
 
 
-# ---------------------------------------------------------------- 022-023 API docs
+# ---------------------------------------------------------------- 023-024 API docs
 
 def openapi_schema():
     v2_fields = {'id', 'name', 'price', 'available', 'portions_left'}
@@ -742,7 +742,7 @@ def contract_ops():
       mount -> spec -> test;''')
 
 
-# ---------------------------------------------------------------- 024 authentication 1
+# ---------------------------------------------------------------- 025 authentication 1
 
 def password_hash():
     h1 = "$argon2id$v=19$m=65536,t=3,p=4$c2FsdDEyMzQ1Njc4OTA$hashvalueAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
@@ -760,7 +760,7 @@ def password_hash():
       su -> li -> same;''')
 
 
-# ---------------------------------------------------------------- 025 authentication 2
+# ---------------------------------------------------------------- 026 authentication 2
 
 def token_refresh():
     assert 15 * 60 == 900
@@ -778,7 +778,7 @@ def token_refresh():
       login -> use -> rot -> reuse;''')
 
 
-# ---------------------------------------------------------------- 026 authentication 3
+# ---------------------------------------------------------------- 027 authentication 3
 
 def current_user_chain():
     cases = [('no header', None), ('bad/expired token', '401 invalid-token'),
@@ -794,7 +794,7 @@ def current_user_chain():
       scheme -> cur -> req -> h;''')
 
 
-# ---------------------------------------------------------------- 027 authorization 1
+# ---------------------------------------------------------------- 028 authorization 1
 
 def policy_matrix():
     roles = ['customer', 'staff', 'admin']
@@ -833,7 +833,7 @@ def policy_matrix():
       tbl -> cust -> staff -> admin;''')
 
 
-# ---------------------------------------------------------------- 028 authorization 2
+# ---------------------------------------------------------------- 029 authorization 2
 
 def ownership():
     cases = [('ada reads own order', 200), ('ada reads bayo order', 404), ('staff reads bayo order', 200),
@@ -849,7 +849,7 @@ def ownership():
       a401 -> a403 -> a404 -> ok;''')
 
 
-# ---------------------------------------------------------------- 029 security 1
+# ---------------------------------------------------------------- 030 security 1
 
 def cors():
     callers = [('evil.example page', False, True), ('kitchen.mamaput.example page', True, True),
@@ -904,7 +904,7 @@ def client_ip():
       peer -> h0; xff -> h0; xff -> h1;''')
 
 
-# ---------------------------------------------------------------- 030 security 2
+# ---------------------------------------------------------------- 031 security 2
 
 def upload():
     def sniff(b: bytes):
@@ -927,7 +927,7 @@ def upload():
       perm -> size -> sniff -> name;''')
 
 
-# ---------------------------------------------------------------- 031-032 idempotency
+# ---------------------------------------------------------------- 032-033 idempotency
 
 def claim_states():
     transitions = {
@@ -978,7 +978,7 @@ def replay_sequence():
       f -> r; r -> bad; r -> par; r -> rel; rel -> crash;''')
 
 
-# ---------------------------------------------------------------- 033-034 testing
+# ---------------------------------------------------------------- 034-035 testing
 
 def testapp_clock():
     from datetime import datetime, timedelta, timezone
@@ -1010,7 +1010,7 @@ def permission_mutation():
       tbl -> mut -> fail;''')
 
 
-# ---------------------------------------------------------------- 035 payments 1
+# ---------------------------------------------------------------- 036 payments 1
 
 def payment_flow():
     steps = ['ask us to pay', 'we record started payment + reference', 'ask Paystack for checkout link',
@@ -1029,7 +1029,7 @@ def payment_flow():
       ask -> link -> pay -> redir; pay -> settle;''')
 
 
-# ---------------------------------------------------------------- 036 payments 2
+# ---------------------------------------------------------------- 037 payments 2
 
 def settle_once():
     def mark(status):
@@ -1064,7 +1064,7 @@ def hmac_bytes():
       raw -> sig -> ok; sig -> bad;''')
 
 
-# ---------------------------------------------------------------- 037-038 sender/jobs
+# ---------------------------------------------------------------- 038-039 sender/jobs
 
 def skip_locked():
     due = list(range(1, 11))
@@ -1104,7 +1104,7 @@ def payment_job_tx():
       tx -> job;''')
 
 
-# ---------------------------------------------------------------- 039 jobs 2
+# ---------------------------------------------------------------- 040 jobs 2
 
 def sweeper():
     paid_without_receipt = [('payment 17', 17), ('payment 23', 23)]
@@ -1119,7 +1119,7 @@ def sweeper():
       crash -> sweep -> job;''')
 
 
-# ---------------------------------------------------------------- 040 scheduler
+# ---------------------------------------------------------------- 041 scheduler
 
 def timetable():
     def claim(slots, task, slot, holder, lease_ended=False):
@@ -1147,7 +1147,7 @@ def timetable():
       a -> b -> dead -> done;''')
 
 
-# ---------------------------------------------------------------- 041 ledger/refunds
+# ---------------------------------------------------------------- 042 ledger/refunds
 
 def ledger_sum():
     from backend_express import capture_entries, paystack_fee_kobo, refund_entries
@@ -1184,7 +1184,7 @@ def refund_states():
       req -> send -> pend -> proc; send -> fail; pend -> fail; send -> stuck [style=dashed];''')
 
 
-# ---------------------------------------------------------------- 042 reconciliation
+# ---------------------------------------------------------------- 043 reconciliation
 
 def lagos_window():
     from datetime import datetime, timezone
@@ -1224,7 +1224,7 @@ def reconcile_kinds():
       src -> m; src -> w; src -> x; src -> y;''')
 
 
-# ---------------------------------------------------------------- 043 caching 1
+# ---------------------------------------------------------------- 044 caching 1
 
 def cache_aside():
     from backend_express import postgres_loads
@@ -1244,7 +1244,7 @@ def cache_aside():
       get -> down [style=dashed]; down -> pg [style=dashed];''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 044 caching 2
+# ---------------------------------------------------------------- 045 caching 2
 
 def generations():
     gen = 7
@@ -1279,7 +1279,7 @@ def etag_check():
       p1 -> build -> p2; p2 -> ok; p2 -> no;''')
 
 
-# ---------------------------------------------------------------- 045 short links 1
+# ---------------------------------------------------------------- 046 short links 1
 
 def base62_codes():
     from backend_express import b62, unb62
@@ -1313,7 +1313,7 @@ def redirect_codes():
       r -> a; r -> b; r -> c; c -> d [style=dotted, label="not 301"];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 046 short links 2
+# ---------------------------------------------------------------- 047 short links 2
 
 def hot_link():
     from backend_express import hot_link_reads
@@ -1344,7 +1344,7 @@ def click_flush():
       c -> s -> f -> p; s -> x [style=dashed];""")
 
 
-# ---------------------------------------------------------------- 047 real-time 1
+# ---------------------------------------------------------------- 048 real-time 1
 
 def sse_stream():
     per_day = 30 * 60 * 24
@@ -1362,7 +1362,7 @@ def sse_stream():
       t -> snap -> live; live -> ping; live -> disc [style=dashed]; disc -> rec [style=dashed];''')
 
 
-# ---------------------------------------------------------------- 048 real-time 2
+# ---------------------------------------------------------------- 049 real-time 2
 
 def ticket_once():
     graph('ticket-once', 'A one-use stream ticket: the kitchen screen asks POST /stream-tickets with its normal Bearer '
@@ -1405,7 +1405,7 @@ def hub_lag():
       disc -> lost -> snap -> live;''', rankdir='TB')
 
 
-# ---------------------------------------------------------------- 049 websockets 1
+# ---------------------------------------------------------------- 050 websockets 1
 
 def ws_upgrade():
     graph('ws-upgrade', 'A chat connection in FastAPI: the phone opens GET /v2/chat with a one-use ticket; the route '
@@ -1438,7 +1438,7 @@ def chat_seq():
       a -> s -> r -> k -> t;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 050 websockets 2
+# ---------------------------------------------------------------- 051 websockets 2
 
 def chat_bus():
     subs = {1: set(), 2: set()}
@@ -1500,7 +1500,7 @@ def backpressure():
       s -> b -> c -> p;""")
 
 
-# ---------------------------------------------------------------- 051 graphql 1
+# ---------------------------------------------------------------- 052 graphql 1
 
 def graphql_doors():
     graph('graphql-doors', 'Two doors, one kitchen: REST routes and Strawberry GraphQL resolvers are both thin, and '
@@ -1513,7 +1513,7 @@ def graphql_doors():
       rest -> svc; gql -> svc; svc -> repo;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 052 graphql 2
+# ---------------------------------------------------------------- 053 graphql 2
 
 def dataloader_pic():
     from backend_express import n_plus_one
@@ -1534,7 +1534,7 @@ def dataloader_pic():
       q -> o; o -> n; o -> l -> b; q -> c [style=dashed];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 053 grpc 1
+# ---------------------------------------------------------------- 054 grpc 1
 
 def grpc_call():
     graph('grpc-call', 'One gRPC call in FastAPI: both sides build from menu.proto (protoc generates the Python '
@@ -1549,7 +1549,7 @@ def grpc_call():
       client -> server [label="binary, field numbers"]; server -> svc; svc -> server [style=dashed]; server -> client [style=dashed, label="Dish"];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 054 grpc 2
+# ---------------------------------------------------------------- 055 grpc 2
 
 def grpc_status():
     from backend_express import GRPC
@@ -1565,7 +1565,7 @@ def grpc_status():
           f'm [label="our code, like dish-not-found,\\ngoes in metadata error-code", shape=note, fillcolor="{FILL["cache"]}"];', rankdir='LR')
 
 
-# ---------------------------------------------------------------- 055 mcp server 1
+# ---------------------------------------------------------------- 056 mcp server 1
 
 def mcp_roles():
     graph('mcp-roles', 'Who\'s who in MCP: Bayo talks to the host, an AI app; its MCP client sends JSON-RPC to Mama '
@@ -1579,7 +1579,7 @@ def mcp_roles():
       bayo -> host -> client; client -> server [label="JSON-RPC: tools/list, tools/call"]; server -> svc;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 056 mcp server 2
+# ---------------------------------------------------------------- 057 mcp server 2
 
 def mcp_stateless():
     graph('mcp-stateless', 'A stateless MCP endpoint in FastAPI: FastMCP\'s streamable-HTTP app is mounted at /mcp '
@@ -1594,7 +1594,7 @@ def mcp_stateless():
       p1 -> a; p2 -> b;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 057 mcp in production 1
+# ---------------------------------------------------------------- 058 mcp in production 1
 
 def mcp_login():
     graph('mcp-login', 'How an assistant logs in as Bayo in FastAPI: a call with no token gets 401 with '
@@ -1612,7 +1612,7 @@ def mcp_login():
       call -> e401 -> meta -> as_ -> tok -> chk -> actor;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 058 mcp in production 2
+# ---------------------------------------------------------------- 059 mcp in production 2
 
 def quote_confirm():
     from backend_express import MCP_QTY_MAX, APP_QTY_MAX
@@ -1631,7 +1631,7 @@ def quote_confirm():
       prep -> q -> place -> ask -> ord -> pay; ord -> cancel [style=dashed];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 059 mcp in production 3
+# ---------------------------------------------------------------- 060 mcp in production 3
 
 def blast_radius():
     from backend_express import MCP_QTY_MAX, APP_QTY_MAX, CAP_ORDERS, CAP_NAIRA
@@ -1649,7 +1649,7 @@ def blast_radius():
       inj -> l1 -> l2 -> l3 -> l4 -> ok;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 060 splitting 1
+# ---------------------------------------------------------------- 061 splitting 1
 
 def service_split():
     graph('service-split', 'The API owns orders, payments, customers and the menu in the mama_put database; '
@@ -1664,7 +1664,7 @@ def service_split():
       api -> db1; notif -> db2; api -> ev [label="publish"]; ev -> notif [label="consume"]; notif -> api [label="gRPC: contact details", style=dashed];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 061 splitting 2
+# ---------------------------------------------------------------- 062 splitting 2
 
 def outbox_pic():
     graph('outbox', 'The payment, the order and the outbox row commit in one transaction; the relay takes '
@@ -1680,7 +1680,7 @@ def outbox_pic():
       tx -> relay -> stream -> mark; stream -> twice [style=dashed]; twice -> cons [style=dashed];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 062 consumers
+# ---------------------------------------------------------------- 063 consumers
 
 def consumer_groups():
     graph('consumer-groups', 'One stream, two groups, each message pending until acked: events:orders feeds the '
@@ -1697,7 +1697,7 @@ def consumer_groups():
       s -> g1; s -> g2; g1 -> pend; pend -> ack; pend -> claim [style=dashed]; pend -> dead [style=dashed];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 063 notification platform
+# ---------------------------------------------------------------- 064 notification platform
 
 def quiet_hours_pic():
     from backend_express import marketing_ok, send_after
@@ -1722,7 +1722,7 @@ def quiet_hours_pic():
       rule -> a; rule -> b; rule -> c; rule -> d; rule -> e;""")
 
 
-# ---------------------------------------------------------------- 064 brokers 1
+# ---------------------------------------------------------------- 065 brokers 1
 
 def rabbit_retries():
     from backend_express import retry_times
@@ -1745,7 +1745,7 @@ def rabbit_retries():
       a1 -> a2 [label="10 s"]; a2 -> a3 [label="60 s"]; a3 -> a4 [label="300 s"]; a4 -> d [style=dashed]; a1 -> nf [style=dashed];""")
 
 
-# ---------------------------------------------------------------- 065 brokers 2
+# ---------------------------------------------------------------- 066 brokers 2
 
 def kafka_partitions():
     from backend_express import assign, drain_partition, toy_partition
@@ -1766,7 +1766,7 @@ def kafka_partitions():
       t -> k; t -> c2; t -> c4; t -> c7; k -> blk [style=dashed];""")
 
 
-# ---------------------------------------------------------------- 066 calling safely 1
+# ---------------------------------------------------------------- 067 calling safely 1
 
 def in_flight_pic():
     from backend_express import in_flight, retry_waits
@@ -1785,7 +1785,7 @@ def in_flight_pic():
       t -> f; t -> sl; sl -> x;""")
 
 
-# ---------------------------------------------------------------- 067 calling safely 2
+# ---------------------------------------------------------------- 068 calling safely 2
 
 def breaker_pic():
     assert True  # timeline model asserted in lessons; graph states the rule
@@ -1800,7 +1800,7 @@ def breaker_pic():
       c -> o [label="5 in 10 s"]; o -> h [label="15 s"]; h -> c [label="ok: closed"]; h -> o [label="fail: reopen"];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 068 calling safely 3
+# ---------------------------------------------------------------- 069 calling safely 3
 
 def service_token():
     graph('service-token', 'A service token checked: notifications signs a 2-minute ES256 JWT with its own private '
@@ -1817,7 +1817,7 @@ def service_token():
       sign -> pick -> ver; ver -> deny [style=dashed]; ver -> ok;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 069 gateway
+# ---------------------------------------------------------------- 070 gateway
 
 def gateway_routes():
     graph('gateway-routes', 'One front door (a second FastAPI app): first matching route wins — GET /notifications/'
@@ -1834,7 +1834,7 @@ def gateway_routes():
       gw -> n1; gw -> n2; gw -> n3; gw -> api;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 070 sagas 1
+# ---------------------------------------------------------------- 071 sagas 1
 
 def saga_states():
     graph('saga-states', 'The delivery saga\'s six states: booking (attempt 1 or 2; a matching booking-accepted sets '
@@ -1852,7 +1852,7 @@ def saga_states():
       b -> comp [label="attempt 2 failed / cancel"]; comp -> can [label="compensated"];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 071 sagas 2
+# ---------------------------------------------------------------- 072 sagas 2
 
 def saga_late():
     from backend_express import saga_simulation
@@ -1869,7 +1869,7 @@ def saga_late():
       rule [label="above every state:\\nunused booking? cancel it", shape=note, fillcolor="{FILL['lb']}"]""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 072 cqrs 1
+# ---------------------------------------------------------------- 073 cqrs 1
 
 def board_versions():
     from backend_express import board_apply
@@ -1892,7 +1892,7 @@ def board_versions():
       e1 -> e2 -> e3 -> end -> rep;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 073 cqrs 2
+# ---------------------------------------------------------------- 074 cqrs 2
 
 def board_gap():
     graph('board-gap', 'Live first, then replay, never a gap: the new projector starts live at the end of the stream '
@@ -1908,7 +1908,7 @@ def board_gap():
       old -> miss; live -> both -> swap;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 074 observability 1
+# ---------------------------------------------------------------- 075 observability 1
 
 def one_id_pic():
     from backend_express import redact_fields
@@ -1926,7 +1926,7 @@ def one_id_pic():
           f'h{len(hops) - 1} -> search [style=dashed];')
 
 
-# ---------------------------------------------------------------- 075 observability 2
+# ---------------------------------------------------------------- 076 observability 2
 
 def cardinality_pic():
     from backend_express import p95_of, series
@@ -1947,7 +1947,7 @@ def cardinality_pic():
       r -> good; r -> bad;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 076 observability 3
+# ---------------------------------------------------------------- 077 observability 3
 
 def trace_pic():
     from backend_express import TRACE
@@ -1966,7 +1966,7 @@ def trace_pic():
       w -> r -> h -> e;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 077 profiling
+# ---------------------------------------------------------------- 078 profiling
 
 def loop_block_pic():
     from backend_express import minute_waits, p95_of
@@ -2002,7 +2002,7 @@ def heap_leak_pic():
       h -> l [style=invis]; l -> die;""")
 
 
-# ---------------------------------------------------------------- 078 load testing 1
+# ---------------------------------------------------------------- 079 load testing 1
 
 def lunch_shape_pic():
     from backend_express import LUNCH, lunch_total
@@ -2019,7 +2019,7 @@ def lunch_shape_pic():
       rise -> hold -> fall -> tot;""")
 
 
-# ---------------------------------------------------------------- 079 load testing 2
+# ---------------------------------------------------------------- 080 load testing 2
 
 def spike_pic():
     from backend_express import queue_after, spike
@@ -2036,7 +2036,7 @@ def spike_pic():
       sp -> qd; sp -> sh;""")
 
 
-# ---------------------------------------------------------------- 080 SLOs 1
+# ---------------------------------------------------------------- 081 SLOs 1
 
 def error_budget_pic():
     from backend_express import PERIOD_H, budget_used
@@ -2056,7 +2056,7 @@ def error_budget_pic():
       o -> b -> r; r -> a;""")
 
 
-# ---------------------------------------------------------------- 081 chaos 2
+# ---------------------------------------------------------------- 082 chaos 2
 
 def toxiproxy_pic():
     cap = lambda trips, ms: round(10 / (trips * ms / 1000), 2)
@@ -2075,7 +2075,7 @@ def toxiproxy_pic():
       api -> px; px -> pg; px -> ps; px -> cr;""")
 
 
-# ---------------------------------------------------------------- 082 breaking it 1
+# ---------------------------------------------------------------- 083 breaking it 1
 
 def reset_rules_pic():
     from backend_express import reset_model
@@ -2109,7 +2109,7 @@ def session_end_pic():
       l -> o; o -> w; o -> c; o -> n;""")
 
 
-# ---------------------------------------------------------------- 083 breaking it 2
+# ---------------------------------------------------------------- 084 breaking it 2
 
 def scenario_results_pic():
     from backend_express import RESULTS_2, SCENARIOS
@@ -2131,7 +2131,7 @@ def scenario_results_pic():
       a -> b [style=invis];""")
 
 
-# ---------------------------------------------------------------- 084 prod config 1
+# ---------------------------------------------------------------- 085 prod config 1
 
 def health_pic():
     from backend_express import SHUTDOWN_WAIT_S, health_answers, load_config
@@ -2153,7 +2153,7 @@ def health_pic():
         <tr><td colspan="3">live fails: restart it. ready fails: no traffic. shutdown waits {SHUTDOWN_WAIT_S} s.</td></tr></table>>];""")
 
 
-# ---------------------------------------------------------------- 085 prod config 2
+# ---------------------------------------------------------------- 086 prod config 2
 
 def db_users_pic():
     from backend_express import ROLES, docker_cache, rebuilt
@@ -2175,7 +2175,7 @@ def db_users_pic():
       n -> d1 [label="cannot connect", style=dotted, color="#dc2626", fontcolor="#dc2626"];""")
 
 
-# ---------------------------------------------------------------- 086 prod config 3
+# ---------------------------------------------------------------- 087 prod config 3
 
 def compose_pic():
     graph('compose', 'The whole system in Compose: postgres healthy, then one-shot migrate (as migrator) exits 0, '
@@ -2207,7 +2207,7 @@ def redact_pic():
       call -> lg -> line -> out;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 087 scaling out 1
+# ---------------------------------------------------------------- 088 scaling out 1
 
 def lb_sick_pic():
     from backend_express import lb_pick
@@ -2224,7 +2224,7 @@ def lb_sick_pic():
       rr_ -> note; lif -> note;""")
 
 
-# ---------------------------------------------------------------- 088 scaling out 2
+# ---------------------------------------------------------------- 089 scaling out 2
 
 def pg_budget_pic():
     from backend_express import OTHER_POOLS, PG_MAX, PG_RESERVED, POOL, pg_budget
@@ -2242,7 +2242,7 @@ def pg_budget_pic():
       a -> b -> c;""")
 
 
-# ---------------------------------------------------------------- 089 replicas 1
+# ---------------------------------------------------------------- 090 replicas 1
 
 def replica_route_pic():
     from backend_express import FRESH_S, LAG_LIMIT_S, read_from
@@ -2263,7 +2263,7 @@ def replica_route_pic():
       w -> r [style=invis]; f -> r [style=dotted]; lag -> r [style=dotted];""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 090 partitioning 2
+# ---------------------------------------------------------------- 091 partitioning 2
 
 def partition_prune_pic():
     from backend_express import months_touched
@@ -2283,22 +2283,22 @@ def partition_prune_pic():
       a -> j [style=invis]; b -> j [style=invis]; c -> j [style=invis];""")
 
 
-# ---------------------------------------------------------------- 091 CI 1
+# ---------------------------------------------------------------- 092 CI 1
 
 def ci_pipeline_pic():
     graph('ci-pipeline', 'Every pull request and push to main runs the check job with read-only permissions (ruff, '
           'compileall, both services\' test scripts against real Postgres/Redis service containers, OpenAPI diff, '
           'uv audit); only on main after check passes do images build in parallel (api, notifications, gateway) '
-          'tagged by commit sha, never latest; the deploy job (093) runs only from the production environment',
+          'tagged by commit sha, never latest; the deploy job (094) runs only from the production environment',
           f"""
       pr [label="pull request / push to main", fillcolor="{FILL['client']}"];
       chk [label="check job (read-only)\\nruff + compileall, fast tests,\\nintegration vs real PG/Redis,\\nOpenAPI diff, uv audit"];
       img [label="images job (main only)\\nmatrix build, tagged by sha\\npackages: write"];
-      dep [label="deploy job (093)\\nproduction environment"];
+      dep [label="deploy job (094)\\nproduction environment"];
       pr -> chk -> img -> dep;""")
 
 
-# ---------------------------------------------------------------- 092 DNS/TLS
+# ---------------------------------------------------------------- 093 DNS/TLS
 
 def ttl_move_pic():
     from datetime import date, timedelta
@@ -2321,7 +2321,7 @@ def ttl_move_pic():
       a -> b -> c -> d; d -> cert [style=dashed];""")
 
 
-# ---------------------------------------------------------------- 093 CI 2
+# ---------------------------------------------------------------- 094 CI 2
 
 def production_server_pic():
     graph('production', 'The production server: firewall admits 22/80/443; Caddy (443, cert-manager-free ACME HTTP-01) '
@@ -2336,7 +2336,7 @@ def production_server_pic():
       net_ -> cad -> gw -> api -> db;""")
 
 
-# ---------------------------------------------------------------- 094 CI 3
+# ---------------------------------------------------------------- 095 CI 3
 
 def expand_contract_pic():
     graph('expand-contract', 'Renaming dishes.name to dishes.title in three deploys: expand (add title, copy, new '
@@ -2350,7 +2350,7 @@ def expand_contract_pic():
       d1 -> d2 -> d3;""", rankdir='TB')
 
 
-# ---------------------------------------------------------------- 095 K8s/Terraform 1
+# ---------------------------------------------------------------- 096 K8s/Terraform 1
 
 def tf_plan_pic():
     from backend_express import TF_RESOURCES
@@ -2368,7 +2368,7 @@ def tf_plan_pic():
       dns -> lb -> k -> d [label="10.0.1.0/24"];""")
 
 
-# ---------------------------------------------------------------- 096 K8s/Terraform 2
+# ---------------------------------------------------------------- 097 K8s/Terraform 2
 
 def k8s_rolling_pic():
     from backend_express import PRESTOP_S, APP_DEADLINE_S, K8S_GRACE_S, rolling_steps

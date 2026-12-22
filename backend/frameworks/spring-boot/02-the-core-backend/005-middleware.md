@@ -239,7 +239,7 @@ public class WebConfig implements WebMvcConfigurer {
 }
 ```
 
-The patterns are PathPattern syntax (Boot 3.x's parser): `/menu/**` covers `/menu` and everything under it, which is why no bare-path twin is needed. (A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/spring-boot/04-who-can-do-what/026-authentication-1|Authentication 1]].)
+The patterns are PathPattern syntax (Boot 3.x's parser): `/menu/**` covers `/menu` and everything under it, which is why no bare-path twin is needed. (A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/spring-boot/04-who-can-do-what/027-authentication-1|Authentication 1]].)
 
 ## The app's own 404 and 500: one advice class
 <!-- bite: 5b7bda45-e67a-4bc7-94a4-5f6a8bb22541 -->

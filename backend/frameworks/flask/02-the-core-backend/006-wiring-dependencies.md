@@ -293,7 +293,7 @@ uv run python -m tests.test_orders_service
 # orders service test: ok (a finished dish cannot be ordered)
 ```
 
-The fake menu does one thing: say "this dish exists, but it's finished". The test is about the orders rule and nothing else. `assert` is Python's built-in check: if the result is wrong, the script exits with an error instead of printing `ok`. In [[backend/frameworks/flask/04-who-can-do-what/033-testing-1|Testing 1]] this grows into a proper pytest suite with HTTP tests through `create_app(...)`; today, plain asserts are enough to prove the wiring pays. And notice there is no event loop to run: Flask's world is sync, so the test script is straight-line code, top to bottom.
+The fake menu does one thing: say "this dish exists, but it's finished". The test is about the orders rule and nothing else. `assert` is Python's built-in check: if the result is wrong, the script exits with an error instead of printing `ok`. In [[backend/frameworks/flask/04-who-can-do-what/034-testing-1|Testing 1]] this grows into a proper pytest suite with HTTP tests through `create_app(...)`; today, plain asserts are enough to prove the wiring pays. And notice there is no event loop to run: Flask's world is sync, so the test script is straight-line code, top to bottom.
 
 ## Why not a container?
 <!-- bite: cc91ee6c-54d0-4a06-a382-ea4dd577ef54 -->

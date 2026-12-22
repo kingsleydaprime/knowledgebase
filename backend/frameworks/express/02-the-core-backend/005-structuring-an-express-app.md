@@ -355,7 +355,7 @@ createApp().listen(port, () => {
 });
 ```
 
-Why two files? Because `createApp()` *builds* the app without *starting* it. A test can call `createApp()` and send fake requests to it, with no port, no network, and no "port already in use". [[backend/frameworks/express/04-who-can-do-what/033-testing-1|Testing 1]] does exactly that. `server.ts` stays tiny on purpose: it's the only file that touches the real network.
+Why two files? Because `createApp()` *builds* the app without *starting* it. A test can call `createApp()` and send fake requests to it, with no port, no network, and no "port already in use". [[backend/frameworks/express/04-who-can-do-what/034-testing-1|Testing 1]] does exactly that. `server.ts` stays tiny on purpose: it's the only file that touches the real network.
 
 And `app.ts` now reads like a table of contents. A new teammate can open it and see the whole app's order in ten lines.
 

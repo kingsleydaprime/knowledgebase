@@ -83,7 +83,7 @@ docker run --name mama-put-db -d \
   -p 5432:5432 postgres:17
 ```
 
-(With Podman, write `podman` instead of `docker`; everything else is the same.) That starts Postgres in the background, with a database called `mama_put`, listening on port 5432. In [[backend/frameworks/fastapi/08-production/086-production-config-and-docker-3|Production Config and Docker 3]] the whole system starts with one Docker Compose command. For now, one container is enough.
+(With Podman, write `podman` instead of `docker`; everything else is the same.) That starts Postgres in the background, with a database called `mama_put`, listening on port 5432. In [[backend/frameworks/fastapi/08-production/087-production-config-and-docker-3|Production Config and Docker 3]] the whole system starts with one Docker Compose command. For now, one container is enough.
 
 ## Step 2: keep the password out of the code
 <!-- bite: 06993c3b-8f9a-4c4d-bf80-989d981dc345 -->
@@ -104,7 +104,7 @@ DATABASE_URL=postgres://user:password@localhost:5432/mama_put
 STAFF_KEY=change-me
 ```
 
-`python-dotenv` loads `.env` into `os.environ` with one call, `load_dotenv()`, which the scripts below (and `app/main.py` at startup, for the staff key) make before reading any setting. A missing `DATABASE_URL` then fails loudly with a `KeyError` on `os.environ["DATABASE_URL"]` — the right kind of failure at startup. In [[backend/frameworks/fastapi/08-production/084-production-config-and-docker-1|Production Config and Docker 1]] we check every setting properly when the app starts.
+`python-dotenv` loads `.env` into `os.environ` with one call, `load_dotenv()`, which the scripts below (and `app/main.py` at startup, for the staff key) make before reading any setting. A missing `DATABASE_URL` then fails loudly with a `KeyError` on `os.environ["DATABASE_URL"]` — the right kind of failure at startup. In [[backend/frameworks/fastapi/08-production/085-production-config-and-docker-1|Production Config and Docker 1]] we check every setting properly when the app starts.
 
 ## Step 3: the tables, as migrations
 <!-- bite: 4fe63497-2589-4147-9e3c-4ffcb00e3db4 -->
