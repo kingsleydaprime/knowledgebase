@@ -26,7 +26,7 @@ You need:
 
 You've searched for "rice" many times now, and the answer came back at once. But what did Elasticsearch look at? It didn't read the six dishes.
 
-It looked at the list of words it made when you *saved* them. We met that list in lesson 00: each word, and beside it the dishes that have it. That's the inverted index, and in this lesson we open it up.
+It looked at the list of words it made when you *saved* them. We met that list in [[databases/engines/elasticsearch/00-introduction|lesson 00]]: each word, and beside it the dishes that have it. That's the inverted index, and in this lesson we open it up.
 
 ## What the standard definition says
 <!-- bite: 7325ff6c-3fe4-4e14-a93a-8aea7195e7bd -->

@@ -57,7 +57,7 @@ Can't we just start it and move on? We could, but two things catch people out.
 1. **Node**: This is one running copy of Elasticsearch. We will have one.
 2. **Cluster**: This is a group of nodes working together. One node alone still counts as a cluster.
 3. **Document**: This is one record written in JSON, such as one dish.
-4. **Index**: This is a group of documents you can search, such as all the dishes. Lesson 02 explains it fully.
+4. **Index**: This is a group of documents you can search, such as all the dishes. [[databases/engines/elasticsearch/02-modelling-the-data-1|Lesson 02]] explains it fully.
 5. **Container**: This is a sealed box that Docker runs a program in, with its own files and settings.
 6. **Volume**: This is a storage space that Docker keeps outside the container, so your data stays when the container is deleted.
 7. **Heap**: This is the part of the computer's memory that Elasticsearch works in.
@@ -128,7 +128,7 @@ Look for `"result": "created"` in the reply. Now read it back:
 curl "http://localhost:19200/dishes/_doc/1?pretty"
 ```
 
-Your dish is inside `_source`. This one is only for practice, so delete it. Lesson 02 builds the dishes properly:
+Your dish is inside `_source`. This one is only for practice, so delete it. [[databases/engines/elasticsearch/02-modelling-the-data-1|Lesson 02]] builds the dishes properly:
 
 ```sh
 curl -X DELETE "http://localhost:19200/dishes"
@@ -178,7 +178,7 @@ What do the colours mean?
 ## Why yours may be yellow
 <!-- bite: a048c961-0e82-47fb-aced-3701759ce174 -->
 
-You may see yellow while your practice dish is there. Elasticsearch wants to keep a spare copy on a *second* node, and you have only one. Nothing is broken. In lesson 03 we tell it not to make spares.
+You may see yellow while your practice dish is there. Elasticsearch wants to keep a spare copy on a *second* node, and you have only one. Nothing is broken. In [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]] we tell it not to make spares.
 
 ## When the wrong server answers
 <!-- bite: 68a8877a-ebcf-455d-a905-2308c9222eeb -->

@@ -27,7 +27,7 @@ By the end of this lesson you can:
 ## What phase plane analysis is
 <!-- bite: 73dfd3cb-55fe-4e71-804f-3a08301ce38b -->
 
-Lesson 86 left us with a question. A pendulum can settle from one starting point and go over the top from another. So how do we see what happens from *every* starting point, without solving a hard equation each time?
+[[control-theory/86-nonlinear-systems|Lesson 86]] left us with a question. A pendulum can settle from one starting point and go over the top from another. So how do we see what happens from *every* starting point, without solving a hard equation each time?
 
 We draw it. At any moment, a pendulum has just two numbers we care about: its angle, and how fast the angle is changing. Two numbers make one point on a graph. As the pendulum moves, the two numbers change, so the point moves too, and it leaves a curve behind it.
 
@@ -98,7 +98,7 @@ It is worth learning for four reasons:
 
 1. **You can see the behaviour.** With two states, every motion is a curve on paper.
 2. **You don't have to solve the equations.** The pendulum's equations are hard to solve, but its picture is easy to draw.
-3. **It works even when the rules have sharp corners.** Lesson 86 called these hard nonlinearities, like a motor that reaches its limit, or dry friction.
+3. **It works even when the rules have sharp corners.** [[control-theory/86-nonlinear-systems|Lesson 86]] called these hard nonlinearities, like a motor that reaches its limit, or dry friction.
 4. **Many real systems behave almost like two-state ones.**
 
 It has one big limit: **it only works for two states.** Three states would need a drawing in space, and it quickly becomes a mess.
@@ -340,7 +340,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   A closed loop means the motion repeats for ever. It never settles at the origin and never runs away, so the origin is marginally stable. (A limit cycle is different. It is one loop standing alone, with no other loops next to it. Lesson 93 teaches it.)
+   A closed loop means the motion repeats for ever. It never settles at the origin and never runs away, so the origin is marginally stable. (A limit cycle is different. It is one loop standing alone, with no other loops next to it. [[control-theory/93-limit-cycles-1|Lesson 93]] teaches it.)
 
    </details>
 

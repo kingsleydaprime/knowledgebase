@@ -112,7 +112,7 @@ Is that a problem? No. It saves dish 1 with the same id and the same price, so n
 ## Doing it twice is better than forgetting
 <!-- bite: d3888604-4c08-4c35-9ff3-1b5986bf3fb8 -->
 
-You met this idea in lesson 09: an action you can safely repeat is **idempotent**. And a system that may do a thing twice, but never forgets it, is called **at-least-once delivery**.
+You met this idea in [[databases/engines/elasticsearch/09-transactions-and-concurrency-2|lesson 09]]: an action you can safely repeat is **idempotent**. And a system that may do a thing twice, but never forgets it, is called **at-least-once delivery**.
 
 ![The change and the note are saved together. The relay crashes, does the same work again, and there are still six dishes.](images/es-10-outbox.svg)
 

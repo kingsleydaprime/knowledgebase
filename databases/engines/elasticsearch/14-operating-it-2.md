@@ -189,7 +189,7 @@ Starting a new index when the old one is big or old enough is called **rollover*
 
 Why not keep all the logs in one big index, and delete the old lines?
 
-Think back to lesson 10. Deleting documents only *marks* them, and the space comes back later, after a lot of merging. But deleting a whole index just removes its files. It's quick, and the space is free at once.
+Think back to [[databases/engines/elasticsearch/10-how-it-stores-data|lesson 10]]. Deleting documents only *marks* them, and the space comes back later, after a lot of merging. But deleting a whole index just removes its files. It's quick, and the space is free at once.
 
 So one index for each day, and you throw away the full day.
 
@@ -211,7 +211,7 @@ This policy isn't attached to anything yet, so it won't touch your dishes. Remov
 
 A real server needs more care than this. You'd also want:
 
-- passwords and a secure connection, which we turned off in lesson 01;
+- passwords and a secure connection, which we turned off in [[databases/engines/elasticsearch/01-installing-elasticsearch-and-connecting|lesson 01]];
 - a tool that watches the health and sends you a message, so that you don't have to look;
 - enough memory, chosen by measuring your own searches.
 

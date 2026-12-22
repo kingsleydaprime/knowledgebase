@@ -100,7 +100,7 @@ async function rebuild() {
 }
 ```
 
-It's lesson 03 in code: delete, create with a mapping, then bulk. And it checks `errors`, as you learnt in lesson 09.
+It's [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]] in code: delete, create with a mapping, then bulk. And it checks `errors`, as you learnt in [[databases/engines/elasticsearch/09-transactions-and-concurrency-2|lesson 09]].
 
 ## Why bulk, and not six saves?
 <!-- bite: e7db3e3b-d3cf-4209-9620-f9bc6770b852 -->
@@ -359,9 +359,9 @@ This is the last piece of Mama Put's search. Build a small search program:
 
 You wrote a program that fills a search copy, survives crashes, and finds its own mistakes. That's not a toy idea. It's what teams do in real companies.
 
-Look at how far you've come. In lesson 00, "inverted index" was a strange phrase. Now you've built one with a pen, scored a search with a calculator, crashed a server, brought back a deleted index, and connected it to a program.
+Look at how far you've come. In [[databases/engines/elasticsearch/00-introduction|lesson 00]], "inverted index" was a strange phrase. Now you've built one with a pen, scored a search with a calculator, crashed a server, brought back a deleted index, and connected it to a program.
 
-**Can you say it now?** Close this page and explain to somebody at home what Elasticsearch is, in simple words. Then say the big definition from lesson 00, and explain each word in it. If you can do both, you've finished this subject properly.
+**Can you say it now?** Close this page and explain to somebody at home what Elasticsearch is, in simple words. Then say the big definition from [[databases/engines/elasticsearch/00-introduction|lesson 00]], and explain each word in it. If you can do both, you've finished this subject properly.
 
 **Previous:** [[databases/engines/elasticsearch/15-from-a-backend-1|15 — From a Backend 1: Dual Write, CDC and Reconciling]].
 

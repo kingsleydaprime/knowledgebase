@@ -136,7 +136,7 @@ es GET /dishes/_search '{"query":{"term":{"name.keyword":"Jollof rice"}}}'
 es GET /dishes/_search '{"query":{"term":{"name.keyword":"jollof rice"}}}'
 ```
 
-`match` searches inside words, and `term` looks for the exact value. Lesson 04 explains both properly.
+`match` searches inside words, and `term` looks for the exact value. [[databases/engines/elasticsearch/04-querying-1|Lesson 04]] explains both properly.
 
 ## What the three searches show
 <!-- bite: 49eee534-adf1-48b0-a373-a50c6e813cfa -->

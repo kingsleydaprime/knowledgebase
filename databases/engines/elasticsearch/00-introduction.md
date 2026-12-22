@@ -98,11 +98,11 @@ So Mama Put uses both. PostgreSQL keeps the real menu, orders and payments. Elas
 
 Five ideas carry the whole subject. You don't need to remember them now. Each one gets its own lesson.
 
-1. **It holds a copy, not the real records.** The real ones stay in PostgreSQL (lessons 02, 12 and 15).
-2. **It looks up words, not dishes.** That is the inverted index you just saw (lesson 06).
-3. **The best match comes first.** Every result gets a score (lesson 04).
-4. **A new dish takes about a second to show up in search.** It is saved at once, but search sees it a moment later (lessons 08 and 10).
-5. **Big data can be cut into pieces.** Each piece is called a shard. Shards can sit on different computers, with spare copies in case one computer fails (lesson 11).
+1. **It holds a copy, not the real records.** The real ones stay in PostgreSQL ([[databases/engines/elasticsearch/02-modelling-the-data-1|lesson 02]], [[databases/engines/elasticsearch/12-backups-and-recovery|lesson 12]] and [[databases/engines/elasticsearch/15-from-a-backend-1|lesson 15]]).
+2. **It looks up words, not dishes.** That is the inverted index you just saw ([[databases/engines/elasticsearch/06-indexes-1|lesson 06]]).
+3. **The best match comes first.** Every result gets a score ([[databases/engines/elasticsearch/04-querying-1|lesson 04]]).
+4. **A new dish takes about a second to show up in search.** It is saved at once, but search sees it a moment later ([[databases/engines/elasticsearch/08-transactions-and-concurrency-1|lesson 08]] and [[databases/engines/elasticsearch/10-how-it-stores-data|lesson 10]]).
+5. **Big data can be cut into pieces.** Each piece is called a shard. Shards can sit on different computers, with spare copies in case one computer fails ([[databases/engines/elasticsearch/11-replication-and-scaling|lesson 11]]).
 
 ## What you'll learn in this subject
 <!-- bite: f0170616-97e4-4481-8e83-c555b60723d8 -->

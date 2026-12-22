@@ -13,7 +13,7 @@ You need:
 
 - [[databases/engines/elasticsearch/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: Refresh, Versions and Bulk]];
 - Elasticsearch running, and the `es` shortcut from [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]];
-- a fresh `dishes` index, so that your numbers match the ones here. Delete it, then run Step 2 and Step 3 of lesson 03 again.
+- a fresh `dishes` index, so that your numbers match the ones here. Delete it, then run Step 2 and Step 3 of [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]] again.
 
 **After this lesson you will be able to:**
 

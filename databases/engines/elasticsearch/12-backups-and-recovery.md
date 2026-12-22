@@ -163,9 +163,9 @@ es DELETE /dishes
 
 What do you still have? PostgreSQL, with the real menu. So you rebuild:
 
-1. Create the index again, with its mapping (Step 2 of lesson 03).
+1. Create the index again, with its mapping (Step 2 of [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]]).
 2. Read the dishes from PostgreSQL.
-3. Put them in with a bulk request (Step 3 of lesson 03).
+3. Put them in with a bulk request (Step 3 of [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]]).
 4. Check the result.
 
 Do it now.

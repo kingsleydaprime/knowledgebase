@@ -27,9 +27,9 @@ By the end of this lesson you can:
 ## What linearising around an equilibrium means
 <!-- bite: b92d9eab-97ff-4955-8bb3-b66c643a93dd -->
 
-Lesson 89 gave us six shapes, but only for linear systems. The pendulum has $\sin x_1$ in it, so it isn't linear, and it has two resting places. Are the six shapes now useless?
+[[control-theory/89-phase-plane-3|Lesson 89]] gave us six shapes, but only for linear systems. The pendulum has $\sin x_1$ in it, so it isn't linear, and it has two resting places. Are the six shapes now useless?
 
-No. Take one resting point and zoom in on it, closer and closer. The curves in the rules begin to look like straight lines. So close to that point, we replace the real system with a linear one. That is **linearising**. Then we find its eigenvalues and read the name from lesson 89.
+No. Take one resting point and zoom in on it, closer and closer. The curves in the rules begin to look like straight lines. So close to that point, we replace the real system with a linear one. That is **linearising**. Then we find its eigenvalues and read the name from [[control-theory/89-phase-plane-3|lesson 89]].
 
 There are two ways to study a nonlinear two-state system:
 
@@ -132,7 +132,7 @@ It rests at the bottom, $(0, 0)$, and upright, $(\pi, 0)$. Before you go on, gue
 ## Worked example 1: the pendulum hanging down
 <!-- bite: 20e6d894-d662-47fb-b0f4-6e2bea41f8f5 -->
 
-**The formula** (lesson 89). $\lambda^2 - (a + d)\lambda + (ad - bc) = 0$
+**The formula** ([[control-theory/89-phase-plane-3|lesson 89]]). $\lambda^2 - (a + d)\lambda + (ad - bc) = 0$
 
 **What we know:** at $(0, 0)$, $\cos 0 = 1$, so $A = \begin{bmatrix}0 & 1 \\ -10 & -0.5\end{bmatrix}$. **What we want:** $\lambda = \ ?$
 
@@ -313,12 +313,12 @@ $$\dot{x}_1 = -x_2 - \mu x_1(x_1^2 + x_2^2), \qquad \dot{x}_2 = x_1 - \mu x_2(x_
 
 At the origin, the $\mu$ terms add nothing to the slopes, so $A = \begin{bmatrix}0 & -1 \\ 1 & 0\end{bmatrix}$ for *every* $\mu$. Its equation is $\lambda^2 + 1 = 0$, so $\lambda = \pm j$: a centre.
 
-**When a real part is 0 and none is positive, linearisation tells you nothing about stability.** Lesson 105 meets this rule again.
+**When a real part is 0 and none is positive, linearisation tells you nothing about stability.** [[control-theory/105-lyapunov-stability-7|Lesson 105]] meets this rule again.
 
 ## When linearisation fails: what really happens
 <!-- bite: c1159085-0af7-43ba-a3d5-698bb818d0ca -->
 
-Use the distance $r$ from lesson 89, with $r^2 = x_1^2 + x_2^2$ and $r\dot{r} = x_1\dot{x}_1 + x_2\dot{x}_2$. The rules become $\dot{x}_1 = -x_2 - \mu x_1r^2$ and $\dot{x}_2 = x_1 - \mu x_2r^2$.
+Use the distance $r$ from [[control-theory/89-phase-plane-3|lesson 89]], with $r^2 = x_1^2 + x_2^2$ and $r\dot{r} = x_1\dot{x}_1 + x_2\dot{x}_2$. The rules become $\dot{x}_1 = -x_2 - \mu x_1r^2$ and $\dot{x}_2 = x_1 - \mu x_2r^2$.
 
 $$\begin{aligned}
 r\dot{r} &= x_1(-x_2 - \mu x_1r^2) + x_2(x_1 - \mu x_2r^2) &&\text{put the rules in} \\

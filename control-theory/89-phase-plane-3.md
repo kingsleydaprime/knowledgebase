@@ -29,7 +29,7 @@ By the end of this lesson you can:
 ## What classifying linear equilibria is
 <!-- bite: 9dfaa8c1-1a21-46a0-8bd3-64defe0ffe80 -->
 
-In lesson 87, we drew the curves arrow by arrow. The pendulum made loops, then a spiral. What other shapes are there? And can we know the shape *before* drawing anything?
+In [[control-theory/87-phase-plane-1|lesson 87]], we drew the curves arrow by arrow. The pendulum made loops, then a spiral. What other shapes are there? And can we know the shape *before* drawing anything?
 
 For a linear system, yes. A **linear** system is one whose rules only multiply the states by numbers and add them up, like $\dot{x}_1 = -3x_1 + 2x_2$. No squares, no sines.
 

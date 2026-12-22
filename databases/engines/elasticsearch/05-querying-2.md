@@ -290,7 +290,7 @@ Write each query yourself. Guess first, then run it.
 
 You guessed, you ran, and you even worked out a score by hand. Many people who use Elasticsearch at work have never done that last one.
 
-But how does it find "rice" so quickly, without reading every dish? In lesson 00 we said it uses an inverted index. Next, we open it and look inside.
+But how does it find "rice" so quickly, without reading every dish? In [[databases/engines/elasticsearch/00-introduction|lesson 00]] we said it uses an inverted index. Next, we open it and look inside.
 
 **Previous:** [[databases/engines/elasticsearch/04-querying-1|04 — Querying 1: Match, Term, Bool and Aggregations]].
 

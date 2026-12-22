@@ -11,7 +11,7 @@ id: ed84c30e-a7fe-4523-9367-359b8ac794d4
 
 You need:
 
-- to be able to save, read and search dishes, from lessons 01 to 07;
+- to be able to save, read and search dishes, from [[databases/engines/elasticsearch/01-installing-elasticsearch-and-connecting|lesson 01]] to [[databases/engines/elasticsearch/07-indexes-2|lesson 07]];
 - to have heard of a transaction: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]].
 
 **After this lesson you will be able to:**
@@ -147,7 +147,7 @@ So use `_update` for a small change. Use `PUT` only when you're sending the full
 ## Bulk: many changes in one trip
 <!-- bite: a307ed4e-2c16-4340-91f5-cada3c83d44c -->
 
-You used `_bulk` in lesson 03 to save six dishes at once. It saves time, because it's one trip instead of six.
+You used `_bulk` in [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]] to save six dishes at once. It saves time, because it's one trip instead of six.
 
 But here's something important: the changes in a bulk request **don't depend on each other**. If the third one fails, the first two stay, and the fourth still goes ahead.
 
