@@ -58,9 +58,9 @@ This subject builds **one production backend** from the first lesson to the last
 - [[backend/frameworks/drogon/03-designing-the-api-properly/027-api-docs-2|027 — API Docs with OpenAPI 2: Building, Serving and Checking the Document]]: the document, Swagger UI for both versions, committed spec files, linting, and client types.
 
 ### Part 3: who can do what
-- [[backend/frameworks/drogon/04-who-can-do-what/028-authentication-1|028 — Authentication 1: Passwords, Sessions and Tokens]]: argon2id password hashing, sessions versus tokens, and the tables. *Coming soon.*
-- [[backend/frameworks/drogon/04-who-can-do-what/029-authentication-2|029 — Authentication 2: Access and Refresh Tokens]]: signed JWTs, refresh tokens with rotation and reuse detection, and the auth service. *Coming soon.*
-- [[backend/frameworks/drogon/04-who-can-do-what/030-authentication-3|030 — Authentication 3: The Current User and the Routes]]: finding the current user on every request, the routes that need one, and attacking your own login. *Coming soon.*
+- [[backend/frameworks/drogon/04-who-can-do-what/028-authentication-1|028 — Authentication 1: Passwords, Sessions and Tokens]]: argon2id password hashing on its own threads, sessions versus tokens, and the tables.
+- [[backend/frameworks/drogon/04-who-can-do-what/029-authentication-2|029 — Authentication 2: Access and Refresh Tokens]]: signed JWTs, refresh tokens with rotation and reuse detection, and the auth service.
+- [[backend/frameworks/drogon/04-who-can-do-what/030-authentication-3|030 — Authentication 3: The Current User and the Routes]]: finding the current user on every request, the routes that need one, roles instead of the shared staff key, and attacking your own login.
 - [[backend/frameworks/drogon/04-who-can-do-what/031-authorization-1|031 — Authorization 1: One Policy, Checked at the Door]]: roles and permissions, a typed policy with no gaps, and permission checks on routes. *Coming soon.*
 - [[backend/frameworks/drogon/04-who-can-do-what/032-authorization-2|032 — Authorization 2: Whose Order Is It?]]: ownership checks in services that demand the actor, scoped lists, 401 versus 403 versus 404, and safe role changes. *Coming soon.*
 - [[backend/frameworks/drogon/04-who-can-do-what/033-security-1|033 — Security 1: Headers, CORS and Rate Limits]]: security headers, what CORS is and isn't, general and login rate limits, and trusting the proxy. *Coming soon.*
@@ -183,4 +183,4 @@ This subject builds **one production backend** from the first lesson to the last
 
 ## About this subject
 
-- **Not covered yet:** 73 lessons are still Coming soon.
+- **Not covered yet:** 70 lessons are still Coming soon.

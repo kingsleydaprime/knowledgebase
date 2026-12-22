@@ -1,0 +1,47 @@
+<svg role="img" width="293pt" height="211pt"
+ viewBox="0.00 0.00 293.00 211.00" xmlns="http://www.w3.org/2000/svg">
+<title>Trying a million passwords on one account takes 1 second with SHA-256 and 25 hours with argon2id.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 193.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-193.24 275.1,-193.24 275.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M203.35,-175.24C203.35,-175.24 78.25,-175.24 78.25,-175.24 72.25,-175.24 66.25,-169.24 66.25,-163.24 66.25,-163.24 66.25,-150.16 66.25,-150.16 66.25,-144.16 72.25,-138.16 78.25,-138.16 78.25,-138.16 203.35,-138.16 203.35,-138.16 209.35,-138.16 215.35,-144.16 215.35,-150.16 215.35,-150.16 215.35,-163.24 215.35,-163.24 215.35,-169.24 209.35,-175.24 203.35,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="140.8" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a list of</text>
+<text xml:space="preserve" text-anchor="middle" x="140.8" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1,000,000 passwords</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M129.6,-106.16C129.6,-106.16 12,-106.16 12,-106.16 6,-106.16 0,-100.16 0,-94.16 0,-94.16 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 129.6,-69.08 129.6,-69.08 135.6,-69.08 141.6,-75.08 141.6,-81.08 141.6,-81.08 141.6,-94.16 141.6,-94.16 141.6,-100.16 135.6,-106.16 129.6,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="70.8" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SHA&#45;256</text>
+<text xml:space="preserve" text-anchor="middle" x="70.8" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 microsecond each</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M122.04,-137.72C114.12,-130.13 104.76,-121.17 96.23,-112.99"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="98.42,-111.21 90.7,-107.69 94.54,-115.25 98.42,-111.21"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M245.1,-106.16C245.1,-106.16 178.5,-106.16 178.5,-106.16 172.5,-106.16 166.5,-100.16 166.5,-94.16 166.5,-94.16 166.5,-81.08 166.5,-81.08 166.5,-75.08 172.5,-69.08 178.5,-69.08 178.5,-69.08 245.1,-69.08 245.1,-69.08 251.1,-69.08 257.1,-75.08 257.1,-81.08 257.1,-81.08 257.1,-94.16 257.1,-94.16 257.1,-100.16 251.1,-106.16 245.1,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="211.8" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">argon2id</text>
+<text xml:space="preserve" text-anchor="middle" x="211.8" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">90 ms each</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M159.83,-137.72C167.86,-130.13 177.35,-121.17 186,-112.99"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="187.73,-115.21 191.62,-107.69 183.88,-111.14 187.73,-115.21"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M96.97,-36.54C96.97,-36.54 44.62,-36.54 44.62,-36.54 38.62,-36.54 32.62,-30.54 32.62,-24.54 32.62,-24.54 32.62,-12.54 32.62,-12.54 32.62,-6.54 38.62,-0.54 44.62,-0.54 44.62,-0.54 96.97,-0.54 96.97,-0.54 102.97,-0.54 108.97,-6.54 108.97,-12.54 108.97,-12.54 108.97,-24.54 108.97,-24.54 108.97,-30.54 102.97,-36.54 96.97,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="70.8" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 second</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M70.8,-68.64C70.8,-61.84 70.8,-53.95 70.8,-46.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="73.6,-46.62 70.8,-38.62 68,-46.62 73.6,-46.62"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M236.85,-37.08C236.85,-37.08 186.75,-37.08 186.75,-37.08 180.75,-37.08 174.75,-31.08 174.75,-25.08 174.75,-25.08 174.75,-12 174.75,-12 174.75,-6 180.75,0 186.75,0 186.75,0 236.85,0 236.85,0 242.85,0 248.85,-6 248.85,-12 248.85,-12 248.85,-25.08 248.85,-25.08 248.85,-31.08 242.85,-37.08 236.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="211.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">90,000 s</text>
+<text xml:space="preserve" text-anchor="middle" x="211.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">25 hours</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M211.8,-68.64C211.8,-61.88 211.8,-54.02 211.8,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="214.6,-47.08 211.8,-39.08 209,-47.08 214.6,-47.08"/>
+</g>
+</g>
+</svg>

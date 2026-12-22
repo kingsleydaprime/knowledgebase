@@ -1,0 +1,41 @@
+<svg role="img" width="417pt" height="87pt"
+ viewBox="0.00 0.00 417.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>40 logins on 4 threads take 10 rounds of 90 ms, so the last finishes at 900 ms.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 398.55,-68.58 398.55,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M59.85,-50.58C59.85,-50.58 12,-50.58 12,-50.58 6,-50.58 0,-44.58 0,-38.58 0,-38.58 0,-12 0,-12 0,-6 6,0 12,0 12,0 59.85,0 59.85,0 65.85,0 71.85,-6 71.85,-12 71.85,-12 71.85,-38.58 71.85,-38.58 71.85,-44.58 65.85,-50.58 59.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="35.93" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">round 1</text>
+<text xml:space="preserve" text-anchor="middle" x="35.93" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4 logins</text>
+<text xml:space="preserve" text-anchor="middle" x="35.93" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">at 90 ms</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M171.2,-50.58C171.2,-50.58 115.85,-50.58 115.85,-50.58 109.85,-50.58 103.85,-44.58 103.85,-38.58 103.85,-38.58 103.85,-12 103.85,-12 103.85,-6 109.85,0 115.85,0 115.85,0 171.2,0 171.2,0 177.2,0 183.2,-6 183.2,-12 183.2,-12 183.2,-38.58 183.2,-38.58 183.2,-44.58 177.2,-50.58 171.2,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="143.53" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">round 2</text>
+<text xml:space="preserve" text-anchor="middle" x="143.53" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 done</text>
+<text xml:space="preserve" text-anchor="middle" x="143.53" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">at 180 ms</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M72.38,-25.29C79.38,-25.29 86.83,-25.29 94.16,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="93.83,-28.09 101.83,-25.29 93.83,-22.49 93.83,-28.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M257.2,-43.29C257.2,-43.29 227.2,-43.29 227.2,-43.29 221.2,-43.29 215.2,-37.29 215.2,-31.29 215.2,-31.29 215.2,-19.29 215.2,-19.29 215.2,-13.29 221.2,-7.29 227.2,-7.29 227.2,-7.29 257.2,-7.29 257.2,-7.29 263.2,-7.29 269.2,-13.29 269.2,-19.29 269.2,-19.29 269.2,-31.29 269.2,-31.29 269.2,-37.29 263.2,-43.29 257.2,-43.29"/>
+<text xml:space="preserve" text-anchor="middle" x="242.2" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">...</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M183.85,-25.29C190.96,-25.29 198.35,-25.29 205.36,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="205.11,-28.09 213.11,-25.29 205.11,-22.49 205.11,-28.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M368.55,-50.58C368.55,-50.58 313.2,-50.58 313.2,-50.58 307.2,-50.58 301.2,-44.58 301.2,-38.58 301.2,-38.58 301.2,-12 301.2,-12 301.2,-6 307.2,0 313.2,0 313.2,0 368.55,0 368.55,0 374.55,0 380.55,-6 380.55,-12 380.55,-12 380.55,-38.58 380.55,-38.58 380.55,-44.58 374.55,-50.58 368.55,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="340.88" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">round 10</text>
+<text xml:space="preserve" text-anchor="middle" x="340.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">40 done</text>
+<text xml:space="preserve" text-anchor="middle" x="340.88" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">at 900 ms</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M269.62,-25.29C276.38,-25.29 283.86,-25.29 291.36,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="291.28,-28.09 299.28,-25.29 291.28,-22.49 291.28,-28.09"/>
+</g>
+</g>
+</svg>

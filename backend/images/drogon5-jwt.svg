@@ -1,0 +1,55 @@
+<svg role="img" width="410pt" height="223pt"
+ viewBox="0.00 0.00 410.00 223.00" xmlns="http://www.w3.org/2000/svg">
+<title>A token has three pieces: a header with the algorithm, a payload with the claims, and a signature made from the first two and the secret.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 204.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-204.58 391.73,-204.58 391.73,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M51.6,-179.83C51.6,-179.83 12,-179.83 12,-179.83 6,-179.83 0,-173.83 0,-167.83 0,-167.83 0,-154.75 0,-154.75 0,-148.75 6,-142.75 12,-142.75 12,-142.75 51.6,-142.75 51.6,-142.75 57.6,-142.75 63.6,-148.75 63.6,-154.75 63.6,-154.75 63.6,-167.83 63.6,-167.83 63.6,-173.83 57.6,-179.83 51.6,-179.83"/>
+<text xml:space="preserve" text-anchor="middle" x="31.8" y="-162.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">header</text>
+<text xml:space="preserve" text-anchor="middle" x="31.8" y="-148.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">HS256</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M178.98,-104C178.98,-104 126.63,-104 126.63,-104 120.63,-104 114.63,-98 114.63,-92 114.63,-92 114.63,-80 114.63,-80 114.63,-74 120.63,-68 126.63,-68 126.63,-68 178.98,-68 178.98,-68 184.98,-68 190.98,-74 190.98,-80 190.98,-80 190.98,-92 190.98,-92 190.98,-98 184.98,-104 178.98,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="152.8" y="-80.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">signature</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M61.71,-142.17C78.22,-132.17 98.85,-119.68 116.3,-109.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="117.38,-111.73 122.77,-105.19 114.48,-106.94 117.38,-111.73"/>
+</g>
+<g id="node5" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M226.23,-36C226.23,-36 79.38,-36 79.38,-36 73.38,-36 67.38,-30 67.38,-24 67.38,-24 67.38,-12 67.38,-12 67.38,-6 73.38,0 79.38,0 79.38,0 226.23,0 226.23,0 232.23,0 238.23,-6 238.23,-12 238.23,-12 238.23,-24 238.23,-24 238.23,-30 232.23,-36 226.23,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="152.8" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">header.payload.signature</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M44.18,-142.3C57.59,-123.21 80.01,-92.49 101.8,-68 109.45,-59.4 118.34,-50.53 126.53,-42.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="128.18,-45.03 132.1,-37.51 124.35,-40.94 128.18,-45.03"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M361.73,-186.58C361.73,-186.58 253.88,-186.58 253.88,-186.58 247.88,-186.58 241.88,-180.58 241.88,-174.58 241.88,-174.58 241.88,-148 241.88,-148 241.88,-142 247.88,-136 253.88,-136 253.88,-136 361.73,-136 361.73,-136 367.73,-136 373.73,-142 373.73,-148 373.73,-148 373.73,-174.58 373.73,-174.58 373.73,-180.58 367.73,-186.58 361.73,-186.58"/>
+<text xml:space="preserve" text-anchor="middle" x="307.8" y="-169.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payload</text>
+<text xml:space="preserve" text-anchor="middle" x="307.8" y="-155.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">user 42, customer,</text>
+<text xml:space="preserve" text-anchor="middle" x="307.8" y="-142.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ends 15:05</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M255.32,-135.48C236.91,-126.77 216.38,-117.06 198.56,-108.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="199.85,-106.15 191.42,-105.26 197.45,-111.21 199.85,-106.15"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M280.45,-135.36C251.76,-109.21 207.02,-68.43 178.84,-42.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="180.97,-40.89 173.17,-37.57 177.2,-45.03 180.97,-40.89"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M204.85,-179.83C204.85,-179.83 100.75,-179.83 100.75,-179.83 94.75,-179.83 88.75,-173.83 88.75,-167.83 88.75,-167.83 88.75,-154.75 88.75,-154.75 88.75,-148.75 94.75,-142.75 100.75,-142.75 100.75,-142.75 204.85,-142.75 204.85,-142.75 210.85,-142.75 216.85,-148.75 216.85,-154.75 216.85,-154.75 216.85,-167.83 216.85,-167.83 216.85,-173.83 210.85,-179.83 204.85,-179.83"/>
+<text xml:space="preserve" text-anchor="middle" x="152.8" y="-162.44" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the secret</text>
+<text xml:space="preserve" text-anchor="middle" x="152.8" y="-148.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">only on the server</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M152.8,-142.17C152.8,-133.62 152.8,-123.23 152.8,-113.79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="155.6,-113.92 152.8,-105.92 150,-113.92 155.6,-113.92"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M152.8,-67.66C152.8,-60.89 152.8,-52.98 152.8,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="155.6,-45.97 152.8,-37.97 150,-45.97 155.6,-45.97"/>
+</g>
+</g>
+</svg>

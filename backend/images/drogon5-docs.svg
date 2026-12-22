@@ -1,0 +1,46 @@
+<svg role="img" width="386pt" height="142pt"
+ viewBox="0.00 0.00 386.00 142.00" xmlns="http://www.w3.org/2000/svg">
+<title>Each document has 19 operations, and 27 different ones are described, which with the 10 left out makes 37.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 124.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-124.16 368.35,-124.16 368.35,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M94.35,-105.62C94.35,-105.62 12,-105.62 12,-105.62 6,-105.62 0,-99.62 0,-93.62 0,-93.62 0,-81.62 0,-81.62 0,-75.62 6,-69.62 12,-69.62 12,-69.62 94.35,-69.62 94.35,-69.62 100.35,-69.62 106.35,-75.62 106.35,-81.62 106.35,-81.62 106.35,-93.62 106.35,-93.62 106.35,-99.62 100.35,-105.62 94.35,-105.62"/>
+<text xml:space="preserve" text-anchor="middle" x="53.18" y="-82.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 on /v1/menu</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M150.48,-37.08C150.48,-37.08 71.88,-37.08 71.88,-37.08 65.88,-37.08 59.88,-31.08 59.88,-25.08 59.88,-25.08 59.88,-12 59.88,-12 59.88,-6 65.88,0 71.88,0 71.88,0 150.48,0 150.48,0 156.48,0 162.48,-6 162.48,-12 162.48,-12 162.48,-25.08 162.48,-25.08 162.48,-31.08 156.48,-37.08 150.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="111.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">v1.json</text>
+<text xml:space="preserve" text-anchor="middle" x="111.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">19 operations</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M68.41,-69C75.02,-61.35 82.87,-52.28 90.03,-44"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="91.73,-46.31 94.85,-38.42 87.5,-42.64 91.73,-46.31"/>
+</g>
+<g id="node2" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M206.6,-106.16C206.6,-106.16 143.75,-106.16 143.75,-106.16 137.75,-106.16 131.75,-100.16 131.75,-94.16 131.75,-94.16 131.75,-81.08 131.75,-81.08 131.75,-75.08 137.75,-69.08 143.75,-69.08 143.75,-69.08 206.6,-69.08 206.6,-69.08 212.6,-69.08 218.6,-75.08 218.6,-81.08 218.6,-81.08 218.6,-94.16 218.6,-94.16 218.6,-100.16 212.6,-106.16 206.6,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="175.18" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6 orders</text>
+<text xml:space="preserve" text-anchor="middle" x="175.18" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 accounts</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M158.02,-68.64C150.85,-61.12 142.4,-52.26 134.66,-44.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="136.97,-42.52 129.42,-38.66 132.91,-46.38 136.97,-42.52"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M307.48,-37.08C307.48,-37.08 228.88,-37.08 228.88,-37.08 222.88,-37.08 216.88,-31.08 216.88,-25.08 216.88,-25.08 216.88,-12 216.88,-12 216.88,-6 222.88,0 228.88,0 228.88,0 307.48,0 307.48,0 313.48,0 319.48,-6 319.48,-12 319.48,-12 319.48,-25.08 319.48,-25.08 319.48,-31.08 313.48,-37.08 307.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="268.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">v2.json</text>
+<text xml:space="preserve" text-anchor="middle" x="268.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">19 operations</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M200.1,-68.64C211.04,-60.75 224.04,-51.38 235.73,-42.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="237.11,-45.4 241.96,-38.45 233.83,-40.86 237.11,-45.4"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M338.35,-105.62C338.35,-105.62 256,-105.62 256,-105.62 250,-105.62 244,-99.62 244,-93.62 244,-93.62 244,-81.62 244,-81.62 244,-75.62 250,-69.62 256,-69.62 256,-69.62 338.35,-69.62 338.35,-69.62 344.35,-69.62 350.35,-75.62 350.35,-81.62 350.35,-81.62 350.35,-93.62 350.35,-93.62 350.35,-99.62 344.35,-105.62 338.35,-105.62"/>
+<text xml:space="preserve" text-anchor="middle" x="297.18" y="-82.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 on /v2/menu</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M289.56,-69C286.52,-61.96 282.95,-53.72 279.61,-46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="282.19,-44.9 276.44,-38.67 277.05,-47.12 282.19,-44.9"/>
+</g>
+</g>
+</svg>
