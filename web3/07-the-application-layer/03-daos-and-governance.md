@@ -42,7 +42,7 @@ Governance token  (ERC20Votes — balances are checkpointed per block)
 
 **Snapshot voting.** Voting power is read at the block a proposal was created, so **you cannot flash-loan tokens, vote, and repay** — the exploit this defends against, and it's not hypothetical: **Beanstalk lost ~$182M in April 2022** to exactly that, via a proposal that passed with borrowed voting power and transferred everything to the attacker.
 
-**The timelock.** Nothing executes immediately. It's the same protection as in [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|upgradeability]]: it converts a silent capture into a public one, and gives users time to exit.
+**The timelock.** Nothing executes immediately. It's the same protection as in [[web3/03-smart-contracts/03-upgradeability-and-proxies|upgradeability]]: it converts a silent capture into a public one, and gives users time to exit.
 
 **Off-chain signalling** (Snapshot) is used for most votes — gasless, signature-based, non-binding. The binding on-chain vote follows for things that actually move funds.
 
@@ -90,7 +90,7 @@ Governance token  (ERC20Votes — balances are checkpointed per block)
 
 ## Related
 <!-- bite: a9ea28c2-7f4b-43b8-8aea-10a6d5ec8c4f -->
-- [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|upgradeability]] — timelocks, and who holds the keys
+- [[web3/03-smart-contracts/03-upgradeability-and-proxies|upgradeability]] — timelocks, and who holds the keys
 - [[web3/07-the-application-layer/04-identity-and-naming|identity]] — the Sybil problem underneath all of it
 - [[web3/08-the-honest-assessment/03-regulation-and-the-legal-layer|regulation]]
 - [[web3/04-smart-contract-security/08-case-studies|case studies]] — Beanstalk

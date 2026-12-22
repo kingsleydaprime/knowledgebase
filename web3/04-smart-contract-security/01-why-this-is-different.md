@@ -14,7 +14,7 @@ Why can't you just patch the bug? It is different from keeping a normal website 
 ## The five differences
 <!-- bite: 599f4539-2b68-4479-a28e-4ef6baf2a219 -->
 
-**1. No patching.** Web security assumes a patch cycle: find, fix, deploy, done. Here the vulnerable code stays vulnerable forever unless you built an upgrade path — which is [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|its own risk]]. **Detection without remediation is nearly worthless**, which inverts the usual value of monitoring.
+**1. No patching.** Web security assumes a patch cycle: find, fix, deploy, done. Here the vulnerable code stays vulnerable forever unless you built an upgrade path — which is [[web3/03-smart-contracts/03-upgradeability-and-proxies|its own risk]]. **Detection without remediation is nearly worthless**, which inverts the usual value of monitoring.
 
 **2. The attacker is funded, automated and instant.** Bots watch every deployment and every mempool transaction. A vulnerability in a contract holding $10M has a $10M bounty attached, payable immediately, to an anonymous party. **Exploitation happens in seconds, not in the weeks a normal disclosure cycle assumes.**
 
@@ -64,7 +64,7 @@ Roughly where the money has actually gone, across the field's history:
 
 **Minimise.** Every line is permanent attack surface. The most reliable security property is code that isn't there.
 
-**Reason about invariants, not about flows.** "What must always be true?" is answerable and testable; "did I handle every path?" is not → [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|invariant testing]].
+**Reason about invariants, not about flows.** "What must always be true?" is answerable and testable; "did I handle every path?" is not → [[languages/15-solidity/10-testing-and-tooling|invariant testing]].
 
 ## What actually reduces risk, ranked
 <!-- bite: d2952d21-8a22-49da-b7f1-2c73d3a73b4a -->
@@ -89,7 +89,7 @@ Roughly where the money has actually gone, across the field's history:
 <!-- bite: 231828e0-444d-442c-bba4-3a974a78b0b5 -->
 - [[cybersecurity/index|cybersecurity]] — the general discipline this departs from
 - [[web3/04-smart-contract-security/08-case-studies|case studies]] — where the money actually went
-- [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing and tooling]]
+- [[languages/15-solidity/10-testing-and-tooling|testing and tooling]]
 - [[web3/04-smart-contract-security/07-the-audit-process|the audit process]]
 
 ## About this lesson

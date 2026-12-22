@@ -5,7 +5,7 @@ kind: interview-bank
 
 # C Interview Questions: Memory Layout and Undefined Behaviour
 
-The second round: what allocation promises, how a struct really lies in memory, and where the standard stops promising anything at all. Every programme below was compiled and run under gcc 16.2.1 with `-std=c17 -Wall -Wextra` on the recording machine; the one place behaviour is genuinely modelled rather than measured says so in the answer, carrying lesson 10's labelling discipline. Deliberate crashes ran under `timeout` with exits stated, and no sanitizer output is quoted: sanitizer builds do not link on this machine.
+The second round: what allocation promises, how a struct really lies in memory, and where the standard stops promising anything at all. Every programme below was compiled and run under gcc 16.2.1 with `-std=c17 -Wall -Wextra` on the recording machine; the one place behaviour is genuinely modelled rather than measured says so in the answer, carrying lesson 11's labelling discipline. Deliberate crashes ran under `timeout` with exits stated, and no sanitizer output is quoted: sanitizer builds do not link on this machine.
 
 ## Allocation contracts
 
@@ -48,9 +48,9 @@ after free p is NULL: 1
 
 **Follow-up:** `malloc` returned non-`NULL`. Is the storage guaranteed usable for the full $n$ bytes?
 
-**Detail worth adding:** Yes — a non-null result is a block of at least the requested size, suitably aligned for any object type, until you free it. The failures live at the edges: requesting zero bytes (implementation-defined result, still freeable), believing uninitialised bytes are zero (they are not; that is `calloc`'s job), and writing one past the end, which corrupts allocator metadata the next allocation trips over ([[languages/04-c/07-memory-management|Memory Management]]).
+**Detail worth adding:** Yes — a non-null result is a block of at least the requested size, suitably aligned for any object type, until you free it. The failures live at the edges: requesting zero bytes (implementation-defined result, still freeable), believing uninitialised bytes are zero (they are not; that is `calloc`'s job), and writing one past the end, which corrupts allocator metadata the next allocation trips over ([[languages/04-c/08-memory-management|Memory Management]]).
 
-**Revise:** [[languages/04-c/07-memory-management|Memory Management]].
+**Revise:** [[languages/04-c/08-memory-management|Memory Management]].
 
 </details>
 
@@ -97,9 +97,9 @@ original still valid: beans
 
 **Follow-up:** `realloc` succeeded and moved the block. A cache elsewhere holds the old address. What breaks, and how does the type system not save you?
 
-**Detail worth adding:** The cached pointer dangles: reading through it is use-after-free undefined behaviour even though the contents exist at the new address. Nothing in C tracks aliases, which is why growable-buffer APIs take a pointer to the pointer (`char **`) so the owner updates the one canonical copy ([[languages/04-c/07-memory-management|Memory Management]]).
+**Detail worth adding:** The cached pointer dangles: reading through it is use-after-free undefined behaviour even though the contents exist at the new address. Nothing in C tracks aliases, which is why growable-buffer APIs take a pointer to the pointer (`char **`) so the owner updates the one canonical copy ([[languages/04-c/08-memory-management|Memory Management]]).
 
-**Revise:** [[languages/04-c/07-memory-management|Memory Management]].
+**Revise:** [[languages/04-c/08-memory-management|Memory Management]].
 
 </details>
 
@@ -141,9 +141,9 @@ Order offsets dish=0 cents=8 spice=12
 
 **Follow-up:** We `fwrite` the struct to disk and read it back in another programme. Safe?
 
-**Detail worth adding:** Only if both programmes are the same build on the same platform — padding bytes have indeterminate values, member order and tail padding are implementation choices, and endianness is not in `sizeof` at all. A file format serialises field by field at stated widths and offsets; a raw struct dump is a snapshot of one build, not a format ([[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]]).
+**Detail worth adding:** Only if both programmes are the same build on the same platform — padding bytes have indeterminate values, member order and tail padding are implementation choices, and endianness is not in `sizeof` at all. A file format serialises field by field at stated widths and offsets; a raw struct dump is a snapshot of one build, not a format ([[languages/04-c/09-structs-unions-and-layout|Structs, Unions and Layout]]).
 
-**Revise:** [[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]].
+**Revise:** [[languages/04-c/09-structs-unions-and-layout|Structs, Unions and Layout]].
 
 </details>
 
@@ -176,9 +176,9 @@ with_nul sizeof=6 strlen=2
 
 **Follow-up:** `malloc(strlen(s))` then `strcpy`. Walk the failure.
 
-**Detail worth adding:** The copy writes the terminator one byte past the allocation — a heap overflow by a single byte, the classic off-by-one that corrupts the next block's metadata and surfaces far away. `malloc(strlen(s) + 1)` is the allocation the convention actually requires ([[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]]).
+**Detail worth adding:** The copy writes the terminator one byte past the allocation — a heap overflow by a single byte, the classic off-by-one that corrupts the next block's metadata and surfaces far away. `malloc(strlen(s) + 1)` is the allocation the convention actually requires ([[languages/04-c/07-arrays-strings-and-decay|Arrays, Strings and Decay]]).
 
-**Revise:** [[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]].
+**Revise:** [[languages/04-c/07-arrays-strings-and-decay|Arrays, Strings and Decay]].
 
 </details>
 
@@ -217,9 +217,9 @@ sizeof Buffer=8 offsetof data=8 len=5 data=beans
 
 **Follow-up:** Why not just store a `char *data` and allocate twice — simpler, surely?
 
-**Detail worth adding:** Two allocations, two failure checks, two frees, and the payload lands wherever the allocator puts it, a cache miss away from its header. The flexible member trades that flexibility (resizable, replaceable payload) for one contiguous block; when records never change size after creation, the trade is the point ([[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]]).
+**Detail worth adding:** Two allocations, two failure checks, two frees, and the payload lands wherever the allocator puts it, a cache miss away from its header. The flexible member trades that flexibility (resizable, replaceable payload) for one contiguous block; when records never change size after creation, the trade is the point ([[languages/04-c/09-structs-unions-and-layout|Structs, Unions and Layout]]).
 
-**Revise:** [[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]].
+**Revise:** [[languages/04-c/09-structs-unions-and-layout|Structs, Unions and Layout]].
 
 </details>
 
@@ -258,9 +258,9 @@ return_local.c:5:12: warning: function returns address of local variable [-Wretu
 
 **Follow-up:** The returned pointer "works" in the demo — value $42$ prints. Ship it?
 
-**Detail worth adding:** No: the stack slot may still hold $42$ at the instant of the demo, but the next call overwrites it, and the standard licenses the compiler to assume the read never happens. This is use-after-return, in the same family as use-after-free: legal-looking bytes, undefined read ([[languages/04-c/07-memory-management|Memory Management]]).
+**Detail worth adding:** No: the stack slot may still hold $42$ at the instant of the demo, but the next call overwrites it, and the standard licenses the compiler to assume the read never happens. This is use-after-return, in the same family as use-after-free: legal-looking bytes, undefined read ([[languages/04-c/08-memory-management|Memory Management]]).
 
-**Revise:** [[languages/04-c/07-memory-management|Memory Management]].
+**Revise:** [[languages/04-c/08-memory-management|Memory Management]].
 
 </details>
 
@@ -310,9 +310,9 @@ float 1.5 bits via memcpy=3fc00000
 
 **Follow-up:** Write `v.as.price` and then read `v.as.cents`. The bits are some integer — is that legal?
 
-**Detail worth adding:** Reading a union member other than the one last written is implementation-defined territory (the representation bytes are read as the other type), not undefined behaviour — which is precisely what separate `memcpy` punning avoids by never asking the question. Name which of the two you are doing; they have different guarantees ([[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]]).
+**Detail worth adding:** Reading a union member other than the one last written is implementation-defined territory (the representation bytes are read as the other type), not undefined behaviour — which is precisely what separate `memcpy` punning avoids by never asking the question. Name which of the two you are doing; they have different guarantees ([[languages/04-c/09-structs-unions-and-layout|Structs, Unions and Layout]]).
 
-**Revise:** [[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]].
+**Revise:** [[languages/04-c/09-structs-unions-and-layout|Structs, Unions and Layout]].
 
 </details>
 
@@ -329,7 +329,7 @@ A colleague pun-reads a `float` through a `uint32_t` cast and calls it fine beca
 
 - The rule: an object may be accessed only through its own type (or a short list of exceptions: `char`, compatible types, aggregates containing them); reading a `float` through `uint32_t *` steps outside it, and the compiler may assume it never happens.
 - The evidence on this build is genuinely boring: the cast printed the same bits as the `memcpy` version at both optimisation levels in the run below — no divergence observed, on this code, at these levels.
-- Boring evidence is not a licence: lesson 10 labels this shape modelled, because the divergence strict aliasing permits needs a larger programme (a store the optimiser reorders or deletes) to appear, and a five-line pun does not exercise it.
+- Boring evidence is not a licence: lesson 11 labels this shape modelled, because the divergence strict aliasing permits needs a larger programme (a store the optimiser reorders or deletes) to appear, and a five-line pun does not exercise it.
 - gcc itself only warns at `-O2` here (`-Wstrict-aliasing`, quoted trimmed) — the warning is the standard's position arriving early, not a measurement.
 - The portable shape is `memcpy` between the objects: bytes are bytes, no type is violated, and the optimiser sees straight through it.
 
@@ -349,9 +349,9 @@ alias_check.c:9: warning: dereferencing type-punned pointer will break strict-al
 
 **Follow-up:** So when the cast version and the `memcpy` version disagree at `-O2` in a bigger programme, which one is "the bug"?
 
-**Detail worth adding:** The cast. The compiler is entitled to assume the `float` is never read as a `uint32_t`, so it may keep the float's value in a register while answering the integer read from stale storage — the classic divergence. The `memcpy` version defines the bytes; there is nothing left to assume away ([[languages/04-c/10-undefined-behaviour|Undefined Behaviour]]).
+**Detail worth adding:** The cast. The compiler is entitled to assume the `float` is never read as a `uint32_t`, so it may keep the float's value in a register while answering the integer read from stale storage — the classic divergence. The `memcpy` version defines the bytes; there is nothing left to assume away ([[languages/04-c/11-undefined-behaviour|Undefined Behaviour]]).
 
-**Revise:** [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]].
+**Revise:** [[languages/04-c/11-undefined-behaviour|Undefined Behaviour]].
 
 </details>
 
@@ -365,7 +365,7 @@ alias_check.c:9: warning: dereferencing type-punned pointer will break strict-al
 **Strong answer covers:**
 
 - Nothing is guaranteed for the one-liner: two unsequenced modifications of `i` in one full expression is undefined behaviour, and gcc says so at compile time (`-Wsequence-point`, quoted below).
-- The recorded run on this build printed `2 1 3` with `i` ending at $3$ — the same triple lesson 10 recorded — but a recorded answer to undefined behaviour is a photograph, not a contract; another compiler, or the same one at another optimisation level, may print anything, including nothing recognisable.
+- The recorded run on this build printed `2 1 3` with `i` ending at $3$ — the same triple lesson 11 recorded — but a recorded answer to undefined behaviour is a photograph, not a contract; another compiler, or the same one at another optimisation level, may print anything, including nothing recognisable.
 - Modern wording replaces "sequence point" with the sequenced-before relation: evaluations are unsequenced, indeterminately sequenced, or sequenced-before (statement boundaries sequence everything before them).
 - Argument evaluation order is likewise unspecified even where the operations themselves are legal, which is why `f(next_id(), next_id())` may print in either order and the fix is separate statements.
 - The sequenced version below is fully determined: separate statements run in order, `first` is $1$, `second` is $2$, `j` ends at $3$.
@@ -389,9 +389,9 @@ sequenced: 1 2 j=3
 
 **Follow-up:** "But it printed deterministically every run." What is wrong with that defence?
 
-**Detail worth adding:** Determinism of one build's code generation is not a semantic guarantee; the optimiser is explicitly licensed to treat the undefined case as unreachable, so the next compiler version may reorder, cache, or delete around it. The defence also fails socially: the next reader cannot tell the intentional from the accidental. Separate statements cost nothing ([[languages/04-c/10-undefined-behaviour|Undefined Behaviour]]).
+**Detail worth adding:** Determinism of one build's code generation is not a semantic guarantee; the optimiser is explicitly licensed to treat the undefined case as unreachable, so the next compiler version may reorder, cache, or delete around it. The defence also fails socially: the next reader cannot tell the intentional from the accidental. Separate statements cost nothing ([[languages/04-c/11-undefined-behaviour|Undefined Behaviour]]).
 
-**Revise:** [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]].
+**Revise:** [[languages/04-c/11-undefined-behaviour|Undefined Behaviour]].
 
 </details>
 
@@ -408,7 +408,7 @@ sequenced: 1 2 j=3
 - Unsigned overflow, by contrast, wraps modulo $2^n$ by definition; the two rules are different and conflating them is the original sin of the folklore check.
 - The check must come before the operation: `a > INT_MAX - b` tests with arithmetic that cannot itself overflow, and the run below refuses the addition on exactly that test.
 - `__builtin_add_overflow(a, b, &sum)` performs the check as one operation and reports whether it fired; it is a compiler builtin, not standard C, and the lesson names it as such.
-- Lesson 10 recorded the after-the-fact check answering wrongly ($0$) where the pre-check answered rightly ($1$) for (`INT_MAX`, $1$) at both optimisation levels on this build; the shape is therefore left as a labelled fragment here and below, never executed as evidence.
+- Lesson 11 recorded the after-the-fact check answering wrongly ($0$) where the pre-check answered rightly ($1$) for (`INT_MAX`, $1$) at both optimisation levels on this build; the shape is therefore left as a labelled fragment here and below, never executed as evidence.
 
 ```c
 int a = INT_MAX;
@@ -431,9 +431,9 @@ builtin check: overflow, addition refused
 
 **Follow-up:** The folklore check `x + 1 < x` worked in your old build. What entitles the new compiler to break it?
 
-**Detail worth adding:** The assumption licence: having assumed no signed overflow occurs anywhere in the programme, the compiler may reason that `x + 1 < x` is always false (for `x` an `int`) and delete the check outright — lesson 10's recorded $0$ against the pre-check's $1$ is that reasoning made visible. A check written before the operation cannot be assumed away, because nothing undefined has happened yet ([[languages/04-c/10-undefined-behaviour|Undefined Behaviour]]).
+**Detail worth adding:** The assumption licence: having assumed no signed overflow occurs anywhere in the programme, the compiler may reason that `x + 1 < x` is always false (for `x` an `int`) and delete the check outright — lesson 11's recorded $0$ against the pre-check's $1$ is that reasoning made visible. A check written before the operation cannot be assumed away, because nothing undefined has happened yet ([[languages/04-c/11-undefined-behaviour|Undefined Behaviour]]).
 
-**Revise:** [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]].
+**Revise:** [[languages/04-c/11-undefined-behaviour|Undefined Behaviour]].
 
 </details>
 

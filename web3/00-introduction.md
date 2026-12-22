@@ -43,12 +43,13 @@ The core lessons, in order:
 1. **Foundations** — how blockchains reach agreement, the cryptography they use, blocks, and what a token really is.
 2. **What Blockchains Are Actually Good For** — read next, before going further: its four-question test rules out most blockchain ideas in seconds.
 3. **Ethereum and the EVM** — how Ethereum runs programs, why every operation costs a fee, and how a contract's data is stored.
-4. **Smart Contracts with Solidity** — writing contracts, tokens, upgrading contracts, saving fees, and testing, with the security section read alongside this one rather than after it.
+4. **Smart Contracts** — what a contract is, token standards and how real tokens break them, and upgradeable contracts, taught without code. The [[languages/15-solidity/index|Solidity]] subject then writes them, with the security section read alongside it rather than after it.
 5. **Smart Contract Security** — the mistakes that have cost billions, and real case studies.
 6. **Beyond Ethereum** — the trade between speed, cost, and security, networks built on top of Ethereum, zero-knowledge proofs, other chains, and bridges between chains.
 7. **Building Dapps** — what belongs on the chain and what belongs in a normal database, wallets, and why a chain cannot simply be searched.
 8. **The Application Layer** — finance on the chain, tokens for unique items, groups run by token votes, and other uses, with a test for new proposals.
 9. **The Honest Assessment** — what survives the question of whether a database would do, how people actually lose money, regulation, and energy use.
+10. **Capstone: The Till Dapp** — MamaTill from the honest test to a deployed contract with a web front end, an indexed payment history, and a security and trust review.
 
 Separate framework subjects, organised by language, come after the core.
 

@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 What is the language under the languages? C is a small language from 1972 that maps almost directly onto how a machine stores and moves data. Operating system kernels, the runtimes of Python and Java, databases and firmware are written in it.
 
-C is a **compiled** language: you never run your `.c` file. A program called the **compiler** reads it and writes a separate, runnable program, and you run that. So the one thing to install is a compiler. On Linux and Windows that is usually **GCC** (the command `gcc`); on macOS it is **Clang**, which answers to the same `gcc` command and takes the same flags. This lesson starts the `menu/` program that lessons 01 to 05 change one step at a time.
+C is a **compiled** language: you never run your `.c` file. A program called the **compiler** reads it and writes a separate, runnable program, and you run that. So the one thing to install is a compiler. On Linux and Windows that is usually **GCC** (the command `gcc`); on macOS it is **Clang**, which answers to the same `gcc` command and takes the same flags. This lesson starts the `menu/` program that lessons 01 to 06 change one step at a time.
 
 ## Think of it like this
 <!-- bite: b7ecba15-d4ef-4d49-92ee-c41c689b7d81 -->
@@ -61,7 +61,7 @@ sudo apt install build-essential gdb      # Debian, Ubuntu, Mint, WSL
 sudo dnf install gcc gdb                  # Fedora
 ```
 
-`gdb` is the debugger lesson 13 uses; installing it now saves a trip. Open a **new** terminal afterwards and run `gcc --version` again.
+`gdb` is the debugger lesson 14 uses; installing it now saves a trip. Open a **new** terminal afterwards and run `gcc --version` again.
 
 **Done when** a new terminal prints a version for `gcc --version`.
 
@@ -113,7 +113,7 @@ mkdir -p menu
 cd menu
 ```
 
-Then open it in VS Code (step 3). This folder carries lessons 01 to 05: the greeting below becomes a multi-file program with macros, sized types and a bill walked with pointers.
+Then open it in VS Code (step 3). This folder carries lessons 01 to 06: the greeting below becomes a multi-file program with macros, sized types and a bill walked with pointers.
 
 **Done when** you are standing in an empty `menu/` folder and VS Code has it open.
 
@@ -170,11 +170,11 @@ gcc -std=c17 -Wall -Wextra -Wpedantic -g -O2 main.c -o menu
 | `-Werror` | warnings become errors; correct for CI |
 | `-g` | debug symbols, for `gdb` |
 | `-O0 / -O2 / -O3` | optimisation level; `-O0` for debugging |
-| `-fsanitize=address,undefined` | runtime bug detection → [[languages/04-c/13-debugging-and-tooling\|Debugging and Tooling]] |
+| `-fsanitize=address,undefined` | runtime bug detection → [[languages/04-c/14-debugging-and-tooling\|Debugging and Tooling]] |
 | `-I dir` | where to look for headers |
 | `-L dir -lfoo` | link `libfoo` from `dir` |
 
-You don't need them all yet. `-std=c17 -Wall -Wextra` goes on every build in this subject; the rest arrive with the lessons that need them. A build system that writes these for you is lesson 12; until then the plain `gcc` command is the whole machinery.
+You don't need them all yet. `-std=c17 -Wall -Wextra` goes on every build in this subject; the rest arrive with the lessons that need them. A build system that writes these for you is lesson 13; until then the plain `gcc` command is the whole machinery.
 
 ## Worked example 1: a compiler error, missing semicolon
 <!-- bite: 52c1d9bf-2bc4-4ea2-8863-91f470724f38 -->
@@ -232,7 +232,7 @@ total.c:5:5: warning: ‘total’ is used uninitialized [-Wuninitialized]
 total.c:4:9: note: ‘total’ was declared here
 ```
 
-Same code, same compiler: the only difference is whether you asked. Lesson 05 shows the same pattern for use-after-free and returning a local's address.
+Same code, same compiler: the only difference is whether you asked. Lesson 06 shows the same pattern for use-after-free and returning a local's address.
 
 ## Worked example 3: which standard did I just compile?
 <!-- bite: cceca5a9-27f1-41b9-9879-83c797329b7b -->
@@ -370,14 +370,14 @@ So: **learn C to understand the machine and read the world's infrastructure. Rea
 
 Your compiler is installed and recorded, `menu/` is open in an editor that checks it as you type, and one `gcc` command builds the greeting with a named standard and every useful warning on. But what did that one command actually do? It ran four separate stages, and knowing them is what makes the next errors readable.
 
-**Next:** [[languages/04-c/01a-the-compilation-model|01a — The Compilation Model]]. Stop the build after each of its four stages, read what each leaves behind, and tell a compiler error from a linker error.
+**Next:** [[languages/04-c/02-the-compilation-model|02 — The Compilation Model]]. Stop the build after each of its four stages, read what each leaves behind, and tell a compiler error from a linker error.
 
 ## Related
 <!-- bite: c177b82c-914f-4d5e-a688-d33953cbd5cd -->
 
 - [[languages/04-c/00-introduction|Introduction to C]] — what C is for, and the route through this subject
-- [[languages/04-c/01a-the-compilation-model|The Compilation Model]] — what the one `gcc` command does, stage by stage
-- [[languages/04-c/13-debugging-and-tooling|Debugging and Tooling]] — `gdb` and the sanitizers
+- [[languages/04-c/02-the-compilation-model|The Compilation Model]] — what the one `gcc` command does, stage by stage
+- [[languages/04-c/14-debugging-and-tooling|Debugging and Tooling]] — `gdb` and the sanitizers
 - [[languages/03-rust/index|Rust]] — the language built to replace this one
 - [[languages/04-c/index|C course map]]
 

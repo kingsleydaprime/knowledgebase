@@ -60,7 +60,7 @@ Serialise a row to bytes and back.
 
 **Watch for:** start **fixed-width** — it's much simpler and you can add variable-length later. When you do, you need a length prefix per field and a slot directory in the page (an array of offsets at one end, data growing from the other), which is how real databases do it.
 
-Decide byte order and stick to it. Don't `memcpy` a struct to disk — [[languages/04-c/08-structs-unions-and-layout|padding]] makes that non-portable and it will bite you.
+Decide byte order and stick to it. Don't `memcpy` a struct to disk — [[languages/04-c/09-structs-unions-and-layout|padding]] makes that non-portable and it will bite you.
 
 ### 3. Append-only table, and a REPL
 
@@ -236,7 +236,7 @@ An LSM is arguably **easier to build**: writes go to an in-memory sorted map plu
 
 **Off-by-one in page arithmetic.** Page N starts at `N * PAGE_SIZE`. Getting this wrong corrupts the file in ways that look like B-tree bugs — write a tree validator that checks structural invariants after every operation.
 
-**Cursor invalidation.** A page split moves rows, so an iterator holding a position must handle it — the same class of bug as [[languages/05-cpp/09-the-stl-containers|iterator invalidation]].
+**Cursor invalidation.** A page split moves rows, so an iterator holding a position must handle it — the same class of bug as [[languages/05-cpp/10-the-stl-containers|iterator invalidation]].
 
 **Endianness**, if the file should be portable.
 

@@ -112,16 +112,16 @@ contract Vault is ReentrancyGuardTransient {
 }
 ```
 
-The transient-storage version costs ~200 gas instead of ~20,000 → [[web3/03-smart-contracts-with-solidity/03-storage-memory-calldata|transient storage]].
+The transient-storage version costs ~200 gas instead of ~20,000 → [[languages/15-solidity/03-storage-memory-calldata|transient storage]].
 
 **Use both.** CEI is the real fix; the guard catches what you missed, and covers the cross-function case if applied consistently.
 
-**3. Pull over push.** Don't send funds inside complex logic — let users withdraw in a separate, minimal transaction. Removes the reentrancy point entirely → [[web3/03-smart-contracts-with-solidity/09-gas-optimisation|pull over push]].
+**3. Pull over push.** Don't send funds inside complex logic — let users withdraw in a separate, minimal transaction. Removes the reentrancy point entirely → [[languages/15-solidity/09-gas-optimisation|pull over push]].
 
 ## What does *not* work
 <!-- bite: fd919e71-a1c7-4765-a281-73439b405a8b -->
 
-**`.transfer()` and its 2300-gas stipend.** For years this was the recommended defence — 2300 gas isn't enough to re-enter. It's obsolete: gas costs are repriced in network upgrades, and the stipend **breaks smart-contract wallets that legitimately need more than 2300 gas to receive**. Use `.call` plus a guard. Any tutorial recommending `.transfer()` for reentrancy protection predates 2019 → [[web3/03-smart-contracts-with-solidity/04-functions-modifiers-visibility|sending ETH]].
+**`.transfer()` and its 2300-gas stipend.** For years this was the recommended defence — 2300 gas isn't enough to re-enter. It's obsolete: gas costs are repriced in network upgrades, and the stipend **breaks smart-contract wallets that legitimately need more than 2300 gas to receive**. Use `.call` plus a guard. Any tutorial recommending `.transfer()` for reentrancy protection predates 2019 → [[languages/15-solidity/04-functions-modifiers-visibility|sending ETH]].
 
 **A boolean flag you wrote yourself** — usually right, occasionally missing a path. Use OpenZeppelin's.
 
@@ -131,7 +131,7 @@ The transient-storage version costs ~200 gas instead of ~20,000 → [[web3/03-sm
 <!-- bite: 565b950c-d86c-4c39-85b6-488b118559fc -->
 
 - **Slither** flags the basic pattern reliably. Run it in CI
-- **Invariant tests** catch cross-function and cross-contract variants that static analysis misses, because they explore call sequences → [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing]]
+- **Invariant tests** catch cross-function and cross-contract variants that static analysis misses, because they explore call sequences → [[languages/15-solidity/10-testing-and-tooling|testing]]
 - **In review, grep for external calls** and check what state changes come after them. It's a mechanical, high-yield review pass
 
 ## Key insight
@@ -143,7 +143,7 @@ The transient-storage version costs ~200 gas instead of ~20,000 → [[web3/03-sm
 <!-- bite: 78e07a45-17ed-4163-ab62-93242be362f8 -->
 - [[web3/04-smart-contract-security/01-why-this-is-different|why security is different here]]
 - [[web3/04-smart-contract-security/08-case-studies|case studies]] — The DAO, Curve
-- [[web3/03-smart-contracts-with-solidity/07-token-standards|token standards]] — the callback hooks
+- [[web3/03-smart-contracts/02-token-standards|token standards]] — the callback hooks
 - [[os/03-scheduling|concurrency and interleaving]] — the same shape of bug, different substrate
 
 ## About this lesson

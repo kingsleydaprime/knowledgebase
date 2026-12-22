@@ -2,7 +2,7 @@
 
 **The Solidity toolchain is the set of tools around the language: Foundry, Hardhat, OpenZeppelin and the security scanners.**
 
-The language itself is taught in [[web3/03-smart-contracts-with-solidity/index|Smart Contracts with Solidity]].
+The language itself is taught in the [[languages/15-solidity/index|Solidity]] subject, starting with [[languages/15-solidity/01-installing-and-setting-up-foundry|01 — Installing and Setting Up Foundry]]; this page is the reference for the tools around it.
 
 ## What you'll be able to do
 
@@ -96,7 +96,7 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
 import {ReentrancyGuardTransient} from "@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol";
 ```
 
-**Use it rather than reimplementing primitives** → [[web3/03-smart-contracts-with-solidity/06-inheritance-and-libraries|inheritance and libraries]]. Two notes: **v5 has breaking changes** from v4 (`Ownable` takes an explicit owner; `_beforeTokenTransfer` became `_update`), and **use `contracts-upgradeable` for proxies**.
+**Use it rather than reimplementing primitives** → [[languages/15-solidity/06-inheritance-and-libraries|inheritance and libraries]]. Two notes: **v5 has breaking changes** from v4 (`Ownable` takes an explicit owner; `_beforeTokenTransfer` became `_update`), and **use `contracts-upgradeable` for proxies**.
 
 **Solady** is the gas-optimised alternative — assembly-heavy, less readable, meaningfully cheaper. Reasonable when gas dominates.
 
@@ -107,7 +107,7 @@ pip install slither-analyzer && slither .      # run this in CI
 cargo install aderyn && aderyn .
 ```
 
-Beyond static analysis: **Echidna** and Foundry's built-in invariant testing for fuzzing; **Halmos** and **Certora** for formal verification; **Tenderly** for simulating and debugging live transactions → [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing and tooling]].
+Beyond static analysis: **Echidna** and Foundry's built-in invariant testing for fuzzing; **Halmos** and **Certora** for formal verification; **Tenderly** for simulating and debugging live transactions → [[languages/15-solidity/10-testing-and-tooling|testing and tooling]].
 
 ## Vyper — the alternative EVM language
 
@@ -127,8 +127,9 @@ Etherscan verification              on every deployment, always
 ```
 
 ## Related
-- [[web3/03-smart-contracts-with-solidity/index|smart contracts with Solidity]] — the language
-- [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing and tooling]] — the techniques
+- [[languages/15-solidity/index|Solidity]] — the language
+- [[web3/03-smart-contracts/index|Smart Contracts]] — what a contract is, tokens and proxies, without code
+- [[languages/15-solidity/10-testing-and-tooling|testing and tooling]] — the techniques
 - [[web3/frameworks/index|Web3 Frameworks]]
 
 ## About this page

@@ -29,7 +29,7 @@ eth_getStorageAt          read ANY storage slot — including `private` ones
 
 **`eth_call` is the workhorse.** Every `balanceOf`, every `view` function, every price check is a simulation against current state that never touches the network's consensus. Free, instant, and unlimited.
 
-**`eth_getStorageAt` is the reminder that `private` isn't private** → [[web3/03-smart-contracts-with-solidity/04-functions-modifiers-visibility|visibility]].
+**`eth_getStorageAt` is the reminder that `private` isn't private** → [[languages/15-solidity/04-functions-modifiers-visibility|visibility]].
 
 ## Reading, in practice
 <!-- bite: 8db9aed9-f03a-4e83-ab99-803a51852ec7 -->
@@ -121,7 +121,7 @@ try {
 }
 ```
 
-**Custom errors give you typed, structured failures** — you can map `InsufficientBalance(1000, 500)` to a real message showing both numbers. This is a concrete argument for custom errors over string reverts → [[web3/03-smart-contracts-with-solidity/02-solidity-fundamentals|errors]].
+**Custom errors give you typed, structured failures** — you can map `InsufficientBalance(1000, 500)` to a real message showing both numbers. This is a concrete argument for custom errors over string reverts → [[languages/15-solidity/02-solidity-fundamentals|errors]].
 
 ## Watching for changes
 <!-- bite: e639598b-dce1-4e2f-841a-361b16bc068d -->

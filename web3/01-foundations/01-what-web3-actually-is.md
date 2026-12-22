@@ -92,7 +92,7 @@ This folder is about **public chains**, because that's where the interesting eng
    Data           Blocks, hashes, Merkle trees, signatures
 ```
 
-The rest of this course walks up that stack: [[web3/01-foundations/index|01-foundations]] covers data through consensus, [[web3/02-ethereum-and-the-evm/index|02]] covers execution, [[web3/03-smart-contracts-with-solidity/index|03]] the contract layer, [[web3/07-the-application-layer/index|07]] the top.
+The rest of this course walks up that stack: [[web3/01-foundations/index|01-foundations]] covers data through consensus, [[web3/02-ethereum-and-the-evm/index|02]] covers execution, [[web3/03-smart-contracts/index|03]] the contract layer, [[web3/07-the-application-layer/index|07]] the top.
 
 ## Key insight
 <!-- bite: 0f6f9e61-9c65-405f-bcca-222ee05b26ab -->

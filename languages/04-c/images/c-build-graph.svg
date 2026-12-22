@@ -1,6 +1,6 @@
 <svg role="img" width="930pt" height="280pt"
  viewBox="0.00 0.00 930.00 280.00" xmlns="http://www.w3.org/2000/svg">
-<title>The menu build graph from the actual make run in lesson 12: three parallel compiles with the dependency flags produce main prices and stack objects, the link joins them into menu, a header change rebuilds only its dependents such as prices h rebuilding main and prices objects while stack object stays, and the cmake targets prices stack menu and test stack rebuild the same sets out of source.</title>
+<title>The menu build graph from the actual make run in lesson 13: three parallel compiles with the dependency flags produce main prices and stack objects, the link joins them into menu, a header change rebuilds only its dependents such as prices h rebuilding main and prices objects while stack object stays, and the cmake targets prices stack menu and test stack rebuild the same sets out of source.</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 262.32)">
 <polygon fill="white" stroke="none" points="-18,18 -18,-262.32 911.6,-262.32 911.6,18 -18,18"/>
 <g id="node1" class="node">

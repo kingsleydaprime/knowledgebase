@@ -32,7 +32,7 @@ By the end of this section you will be able to:
 - [[web3/index|Web3]] — the whole subject
 - [[web3/frameworks/javascript/index|JavaScript/TypeScript for Web3]] — viem, wagmi, the code
 - [[frontend/index|Frontend]] — the 90% of a dapp that's ordinary web development
-- [[web3/03-smart-contracts-with-solidity/index|Smart Contracts with Solidity]] — the other side of the wire
+- [[web3/03-smart-contracts/index|Smart Contracts]] and [[languages/15-solidity/index|Solidity]] — the other side of the wire
 
 ## About this section
 

@@ -101,7 +101,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 ## 3. What you need to know, in order
 <!-- bite: 0fd4ed00-d4d9-4286-b44a-43c7eacb4847 -->
 
-1. [[programming-fundamentals/index|Programming Fundamentals]], then C: [[languages/04-c/01-installing-and-setting-up-c|why C]], [[languages/04-c/05-pointers|pointers]] and [[languages/04-c/07-memory-management|memory]].
+1. [[programming-fundamentals/index|Programming Fundamentals]], then C: [[languages/04-c/01-installing-and-setting-up-c|why C]], [[languages/04-c/06-pointers|pointers]] and [[languages/04-c/08-memory-management|memory]].
 2. [[hardware/01-electricity|Electricity]], [[hardware/02-digital-and-analog|digital and analogue]] and [[hardware/03-embedded-systems|embedded systems]].
 3. [[hardware/04-microcontrollers|Microcontrollers]], [[hardware/05-communication-protocols|communication protocols]] and [[hardware/08-iot-architecture|IoT architecture]].
 4. [[mechatronics/index|Mechatronics]]: [[mechatronics/05-sensors-and-transducers|sensors]], [[mechatronics/24-solenoids-and-relays|actuators]] and [[mechatronics/15-transfer-functions|system models]].

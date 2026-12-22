@@ -1,8 +1,10 @@
-"""Draw the pictures for Solidity lessons 01-05 (web3/03-smart-contracts-with-solidity).
+"""Draw the pictures for the Solidity subject (languages/15-solidity) and the
+language-neutral smart-contract lessons in web3/03-smart-contracts.
 
     python3 scripts/diagrams/solidity_course.py      # run from the vault root
 
-Output: web3/03-smart-contracts-with-solidity/images/sol-*.svg.
+Output: languages/15-solidity/images/sol-*.svg, and for the pictures in WEB3_PICTURES
+web3/03-smart-contracts/images/sol-*.svg (token-breaks and proxy-storage go to both).
 
 Toolchain verdict for this batch (bold path b): neither `solc` nor `forge`
 is installed on the authoring machine, and a bounded search of neighbouring
@@ -33,7 +35,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import FONT, INK, save_dot  # noqa: E402
 from backend_networking import FILL  # noqa: E402
 
-OUT = os.path.join('web3', '03-smart-contracts-with-solidity', 'images')
+OUT = os.path.join('languages', '15-solidity', 'images')
+WEB3_OUT = os.path.join('web3', '03-smart-contracts', 'images')
+# picture name -> folders it is saved to (default: the Solidity subject only)
+WEB3_PICTURES = {'contract-anatomy': (WEB3_OUT,), 'token-breaks': (OUT, WEB3_OUT), 'proxy-storage': (OUT, WEB3_OUT)}
 
 
 def graph(name, title, body, rankdir='LR', extra=''):
@@ -45,7 +50,8 @@ def graph(name, title, body, rankdir='LR', extra=''):
            f'color="{INK}", penwidth=1.3, margin="0.15,0.07"];\n'
            f'edge [fontname="{FONT}", fontsize=11, color="{INK}", fontcolor="#374151", arrowsize=0.8];\n'
            f'{body}\n}}')
-    save_dot(src, 'sol-' + name + '.svg', title, OUT)
+    for out in WEB3_PICTURES.get(name, (OUT,)):
+        save_dot(src, 'sol-' + name + '.svg', title, out)
 
 
 # ------------------------------------------------------------------ Keccak-256
@@ -370,6 +376,32 @@ def contract_anatomy():
       src -> compile -> deploy -> live -> call;''', rankdir='TB')
 
 
+
+# Foundry set-up (lesson 01): the wei arithmetic its worked examples use, then
+# the project picture. 1 ether is 10**18 wei by definition.
+WEI_PER_ETHER = 10 ** 18
+
+
+def foundry_setup_model():
+    assert WEI_PER_ETHER == 1_000_000_000_000_000_000
+    assert WEI_PER_ETHER // 4 == 250_000_000_000_000_000          # 0.25 ether
+    assert (WEI_PER_ETHER * 3) // 2 == 1_500_000_000_000_000_000  # 1.5 ether
+    assert WEI_PER_ETHER - WEI_PER_ETHER // 4 == 750_000_000_000_000_000  # what Ada keeps
+
+
+def foundry_setup_picture():
+    foundry_setup_model()
+    graph('foundry-setup', 'Setting up Foundry for the MamaTill project: foundryup installs forge, cast, anvil and chisel, '
+          'forge init turns the mama-till folder into a project with src, test, lib and foundry.toml, forge build '
+          'compiles src with the pinned solc, and forge test runs the test contract against a fresh local chain, '
+          'drawn as a plan and not run on this machine', f'''
+      up [label="foundryup\\ninstalls forge, cast, anvil, chisel"];
+      init [label="forge init --force\\nin mama-till/"];
+      tree [label="mama-till/\\nsrc/MamaTill.sol\\ntest/MamaTill.t.sol\\nlib/forge-std\\nfoundry.toml (solc 0.8.24)", shape=note];
+      build [label="forge build\\nsolc compiles src/ to bytecode"];
+      test [label="forge test\\nsetUp deploys, each test_ function runs", fillcolor="{FILL['ok']}"];
+      up -> init -> tree -> build -> test;''', rankdir='TB')
+
 def value_and_reference():
     graph('value-and-reference', 'Value types copy on assignment while reference types must name a location: '
           'numbers addresses booleans and bytes32 are stored by value, arrays strings structs and mappings live in '
@@ -461,6 +493,7 @@ def all_models():
 if __name__ == '__main__':
     all_models()
     contract_anatomy()
+    foundry_setup_picture()
     value_and_reference()
     storage_packing()
     data_locations()
@@ -836,10 +869,57 @@ def test_pyramid_picture():
       unit -> fuzz -> inv -> fork;''', rankdir='TB')
 
 
+
+# Lesson 07 (Token Standards in Solidity): the donation attack on an ERC-4626
+# vault, without protection and with OpenZeppelin's virtual offset. Share maths
+# as OpenZeppelin v5 writes it, rounding down:
+#   shares = assets * (supply + 10**offset) // (totalAssets + 1)
+#   assets = shares * (totalAssets + 1) // (supply + 10**offset)
+# The naive vault uses shares = assets * supply // totalAssets after a 1:1 first deposit.
+def oz_deposit(assets, supply, total, offset):
+    return assets * (supply + 10 ** offset) // (total + 1)
+
+
+def oz_redeem(shares, supply, total, offset):
+    return shares * (total + 1) // (supply + 10 ** offset)
+
+
+def vault_offset_model():
+    # naive: attacker deposits 1 (1 share), donates 20000, victim deposits 20000
+    supply, total = 1, 1 + 20000
+    victim = 20000 * supply // total
+    assert victim == 0 and total + 20000 == 40001
+    # OpenZeppelin, offset 3
+    supply, total = 0, 0
+    attacker = oz_deposit(1, supply, total, 3)
+    supply, total = supply + attacker, total + 1 + 20000
+    victim = oz_deposit(20000, supply, total, 3)
+    supply, total = supply + victim, total + 20000
+    assert (attacker, victim, supply, total) == (1000, 1999, 2999, 40001)
+    assert oz_redeem(victim, supply, total, 3) == 19995
+    assert oz_redeem(attacker, supply, total, 3) == 10003
+    assert 20000 - 19995 == 5 and 20001 - 10003 == 9998
+    assert oz_deposit(10000, 1000, 10001, 3) == 1999   # worked problem 2
+    return victim, attacker
+
+
+def vault_offset_picture():
+    vault_offset_model()
+    graph('vault-offset', 'The ERC-4626 donation attack computed for lesson 07: the attacker deposits 1 and donates 20000, '
+          'then a victim deposits 20000; with no protection the victim gets 0 shares and the attacker takes 40001, while '
+          'with a virtual offset of 3 the victim gets 1999 shares worth 19995 and the attacker can redeem only 10003 '
+          'of the 20001 spent, computed in Python and not run on a chain', f'''
+      start [label="ATTACKER\\ndeposits 1, donates 20000\\nvault holds 20001"];
+      naive [label="NO PROTECTION\\nvictim deposits 20000\\n20000 x 1 / 20001 = 0 shares\\nattacker owns all 40001", fillcolor="{FILL['bad']}"];
+      oz [label="VIRTUAL OFFSET 3\\nattacker got 1000 shares\\nvictim gets 1999 shares\\nworth 19995 of 20000", fillcolor="{FILL['ok']}"];
+      loss [label="ATTACK NOW LOSES\\nattacker redeems 10003\\nof the 20001 spent"];
+      start -> naive; start -> oz -> loss;''', rankdir='TB')
+
 if __name__ == '__main__':
     batch2_all_models()
     c3_linearisation_picture()
     token_breaks_picture()
+    vault_offset_picture()
     proxy_storage_picture()
     gas_ranking_picture()
     test_pyramid_picture()

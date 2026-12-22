@@ -11,7 +11,7 @@ This bank draws on the [[web3/index|Web3 subject]].
 
 ## Files
 1. [[web3/interview/01-the-web3-round|01 — The Web3 Round]] — fundamentals, the EVM, Solidity and security, building dapps, and the judgement questions. 🔥 marks what comes up constantly
-2. [[web3/03-smart-contracts-with-solidity/interview/index|Solidity interview prep]] — the Solidity section's own bank: language and storage, tokens, proxies and gas
+2. [[languages/15-solidity/interview/index|Solidity interview prep]] — the Solidity section's own bank: language and storage, tokens, proxies and gas
 
 ## What actually prepares you
 

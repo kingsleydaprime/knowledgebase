@@ -113,9 +113,9 @@ The step 2 arithmetic as a picture. The numbers are the chosen ones from the ste
 
 When one of the three passing facts *is* yours — the process, the libraries, or the team — C++ is a rational choice with a price list attached. In order of value, from the earlier note this lesson re-derives:
 
-1. **Modern C++ only** — RAII, `unique_ptr`, containers, no raw `new`/`delete`, enforced by the linter in your build, not by hope. → [[languages/05-cpp/14-modern-cpp-and-modules|the subset to write]]
+1. **Modern C++ only** — RAII, `unique_ptr`, containers, no raw `new`/`delete`, enforced by the linter in your build, not by hope. → [[languages/05-cpp/15-modern-cpp-and-modules|the subset to write]]
 2. **Sanitizers in test builds** — runtime checkers that turn the silent memory mistakes (use-after-free, races, undefined behaviour) into loud failures while testing. They are the closest thing C++ has to the guarantees other languages give by construction.
-3. **Coroutines over callbacks** — the whole dangling-capture bug class from lesson 002 mostly disappears. → [[languages/05-cpp/13-concurrency|Concurrency]]
+3. **Coroutines over callbacks** — the whole dangling-capture bug class from lesson 002 mostly disappears. → [[languages/05-cpp/14-concurrency|Concurrency]]
 4. **A battle-tested HTTP layer** — Drogon or its peers, never a parser you wrote over the weekend. Untrusted input is where memory bugs become security bugs.
 5. **Fuzz anything that parses untrusted input** — feed it garbage mechanically until it breaks, then fix zero.
 6. **A reverse proxy in front** for TLS termination and malformed-request rejection, so the C++ process never meets raw internet bytes first. → [[backend/frameworks/drogon/02-the-core-backend/016-database-and-production|Database and Production]] takes the production shape up properly.

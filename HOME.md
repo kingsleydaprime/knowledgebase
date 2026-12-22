@@ -36,7 +36,7 @@ Docs already exist. This is the layer underneath them: the mental models, the fa
 | 💻 **Software** | [[backend/index\|Backend]] · [[dsa/index\|DSA]] · [[architecture/index\|Architecture]] · [[languages/01-java/index\|Java]] · [[ai-engineering/index\|AI Engineering]] | backends, systems, algorithms, building on pre-trained models |
 | ☁️ **Infrastructure** | [[devops/index\|DevOps]] · [[networking/index\|Networking]] · [[databases/index\|Databases]] · [[data-engineering/index\|Data Engineering]] | Linux → containers → orchestration → CI/CD → observability → pipelines |
 | 🔐 **Security** | [[cybersecurity/index\|Cybersecurity]] | offence _and_ defence — you cannot do one well without the other |
-| ⛓️ **Web3** | [[web3/index\|Web3 & Blockchain]] | the chain, the EVM, Solidity, security — **and an honest assessment of where it does not apply** |
+| ⛓️ **Web3** | [[web3/index\|Web3 & Blockchain]] · [[languages/15-solidity/index\|Solidity]] | the chain, the EVM, Solidity, security — **and an honest assessment of where it does not apply** |
 | 🔌 **Hardware** | [[hardware/index\|Hardware & Embedded]] · [[embedded/index\|Embedded Systems]] · [[assembly/index\|Assembly]] · [[machine-code/index\|Machine Code]] · [[control-theory/index\|Control Theory]] · [[continuum-mechanics/index\|Continuum Mechanics]] | electricity → embedded → RF → a board that physically exists, and the physical systems around it |
 | 🧠 **ML & Data** | [[machine-learning/index\|Machine Learning]] · [[data-science/index\|Data Science]] · [[data-analysis/index\|Data Analysis]] · [[data-engineering/index\|Data Engineering]] · [[operations-research/index\|Operations Research]] | training models, and turning data into decisions and pipelines |
 

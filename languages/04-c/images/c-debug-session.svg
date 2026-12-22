@@ -1,6 +1,6 @@
 <svg role="img" width="1504pt" height="225pt"
  viewBox="0.00 0.00 1504.00 225.00" xmlns="http://www.w3.org/2000/svg">
-<title>Crash diagnosis flow from lesson 13 runs: a missing semicolon is a compile error naming the line, a link without stack object is undefined references to the stack functions, an empty stack pop segfaults with exit 139 and gdb shows the length wrapping from 0 to the largest size t value in the pop buggy frame, and a wrong total reaching 4300 with one bill left is traced on stderr and caught by an assert abort before the fix reaches 7300.</title>
+<title>Crash diagnosis flow from lesson 14 runs: a missing semicolon is a compile error naming the line, a link without stack object is undefined references to the stack functions, an empty stack pop segfaults with exit 139 and gdb shows the length wrapping from 0 to the largest size t value in the pop buggy frame, and a wrong total reaching 4300 with one bill left is traced on stderr and caught by an assert abort before the fix reaches 7300.</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 206.74)">
 <polygon fill="white" stroke="none" points="-18,18 -18,-206.74 1485.6,-206.74 1485.6,18 -18,18"/>
 <g id="node1" class="node">

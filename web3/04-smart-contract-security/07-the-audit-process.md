@@ -110,7 +110,7 @@ In rough order of frequency:
 
 ## Related
 <!-- bite: f952de2a-fc61-468f-ac46-fe68df782fb9 -->
-- [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing and tooling]] — what to do before
+- [[languages/15-solidity/10-testing-and-tooling|testing and tooling]] — what to do before
 - [[web3/04-smart-contract-security/08-case-studies|case studies]] — audited protocols that were exploited anyway
 - [[cybersecurity/08-governance-risk-and-compliance/index|governance, risk and compliance]] — the general discipline
 - [[web3/04-smart-contract-security/01-why-this-is-different|why security is different here]]

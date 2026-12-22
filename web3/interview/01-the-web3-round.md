@@ -117,7 +117,7 @@ Walk me through storage, memory and calldata in the EVM.
 
 **Detail worth adding:** Nothing. The function changed a copy in memory, which disappears when the call ends. It compiles, runs and silently does nothing, which is why this is the real question behind the definitions. Declare the local as `storage` to change the stored struct.
 
-**Revise:** [[web3/03-smart-contracts-with-solidity/03-storage-memory-calldata|Storage, Memory and Calldata]].
+**Revise:** [[languages/15-solidity/03-storage-memory-calldata|Storage, Memory and Calldata]].
 
 </details>
 
@@ -161,7 +161,7 @@ What does `DELEGATECALL` do, and why is it dangerous?
 
 **Detail worth adding:** Only delegate to code you control and have audited, at an address users can't choose, and treat changing that address as a governance action (a timelock, a multisig). Never delegate to an address passed in by a caller, which is a one-line total compromise.
 
-**Revise:** [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|Upgradeability and Proxies]].
+**Revise:** [[web3/03-smart-contracts/03-upgradeability-and-proxies|Upgradeability and Proxies]].
 
 </details>
 
@@ -273,7 +273,7 @@ What breaks when you upgrade a proxy contract?
 
 **Detail worth adding:** Otherwise anyone can call `initialize` on the implementation contract itself, become its owner, and use that to destroy it or misuse it, which breaks every proxy pointing at it. That's the Parity freeze. One line in the constructor prevents it.
 
-**Revise:** [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|Upgradeability and Proxies]].
+**Revise:** [[web3/03-smart-contracts/03-upgradeability-and-proxies|Upgradeability and Proxies]].
 
 </details>
 
@@ -296,7 +296,7 @@ How do you test a smart contract?
 
 **Detail worth adding:** Multi-step exploits, where every call on its own is fine and only a particular combination breaks the system. Unit tests check the sequences you thought of; an invariant fuzzer explores sequences you didn't, which is exactly where real exploits live.
 
-**Revise:** [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|Testing and Tooling]].
+**Revise:** [[languages/15-solidity/10-testing-and-tooling|Testing and Tooling]].
 
 </details>
 

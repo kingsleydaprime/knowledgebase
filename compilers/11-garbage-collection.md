@@ -23,7 +23,7 @@ function makeCounter() {
 }
 ```
 
-Someone must decide when that's freeable. Options: the programmer ([[languages/04-c/07-memory-management|C]] — error-prone), the type system ([[languages/03-rust/03-ownership|Rust]] — restrictive), or the runtime (GC — costs performance and predictability).
+Someone must decide when that's freeable. Options: the programmer ([[languages/04-c/08-memory-management|C]] — error-prone), the type system ([[languages/03-rust/03-ownership|Rust]] — restrictive), or the runtime (GC — costs performance and predictability).
 
 **"Garbage" means unreachable**, not unused. A collector can't know you'll never look at something again; it can only prove nothing points at it.
 

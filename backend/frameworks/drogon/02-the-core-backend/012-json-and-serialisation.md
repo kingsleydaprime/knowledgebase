@@ -152,7 +152,7 @@ if (!parsed.contains("email") || !parsed["email"].is_string()) {
 
 Three things that bite:
 
-- **`operator[]` on a missing key default-constructs it** (on a non-const object), like [[languages/05-cpp/09-the-stl-containers|`std::map`]]. Use `.at()` or `.contains()` for lookups
+- **`operator[]` on a missing key default-constructs it** (on a non-const object), like [[languages/05-cpp/10-the-stl-containers|`std::map`]]. Use `.at()` or `.contains()` for lookups
 - **`.get<int>()` throws** if the type doesn't match. Wrap or use `allow_exceptions=false`
 - **Deep nesting is a DoS vector** — `json::parse` recurses. Cap input size *and* depth
 
@@ -316,7 +316,7 @@ The factory stands shown; its virtue, deliberately kept, is translated to this p
 
 That's worth doing deliberately. The alternative — a plain struct filled in by the parser, validated somewhere later, maybe — is how validation gets skipped on the endpoint nobody reviewed. This project's `Parsed<NewDish>` spends the same virtue differently: the value member stays empty beside any issue, so an invalid shape cannot be *obtained* from the parse even though the struct type itself remains constructible — the guarantee lives in the door, stated here so nobody credits the struct with more than it carries.
 
-`std::expected` is C++23. Before it, `tl::expected` or a `std::variant<T, Error>` — and, in this project, the C++20 `Parsed<T>` of lesson 008. → [[languages/05-cpp/11-exceptions-and-error-handling|Exceptions and Error Handling]]
+`std::expected` is C++23. Before it, `tl::expected` or a `std::variant<T, Error>` — and, in this project, the C++20 `Parsed<T>` of lesson 008. → [[languages/05-cpp/12-exceptions-and-error-handling|Exceptions and Error Handling]]
 
 ## Seeing safe parsing
 <!-- bite: 6368badf-d398-4999-915f-fd9c499a70ad -->
@@ -332,7 +332,7 @@ The safe-read order as one picture — presence and type before trust, caps befo
 void handle(std::string_view body);           // no copy, no allocation
 ```
 
-`std::string_view` and `std::span` are ideal for request parsing — a pointer and a length into the buffer that already exists. That's the C++ answer to [[languages/04-c/06-arrays-strings-and-decay|C's array decay]], and it removes a real cost on every request.
+`std::string_view` and `std::span` are ideal for request parsing — a pointer and a length into the buffer that already exists. That's the C++ answer to [[languages/04-c/07-arrays-strings-and-decay|C's array decay]], and it removes a real cost on every request.
 
 ## Strings and zero-copy: the two hazards
 <!-- bite: d733590e-9055-4410-8aa1-32b7fc0ab975 -->
@@ -591,8 +591,8 @@ But every value those mappings write still lives in a list that dies with the pr
 <!-- bite: f1d4d8fc-c9a9-433c-87fc-d2593c21d8d9 -->
 
 - [[backend/frameworks/drogon/02-the-core-backend/002-drogon|Drogon and the Landscape]] — where responses get built
-- [[languages/05-cpp/12-constexpr-and-compile-time|C++: constexpr]] — type traits, and the reflection that isn't there yet
-- [[languages/05-cpp/11-exceptions-and-error-handling|C++: Exceptions]] — `std::expected`
+- [[languages/05-cpp/13-constexpr-and-compile-time|C++: constexpr]] — type traits, and the reflection that isn't there yet
+- [[languages/05-cpp/12-exceptions-and-error-handling|C++: Exceptions]] — `std::expected`
 - [[backend/03-api-engineering/01-rest-resources-1/index|APIs and REST]] — what you're serialising
 - [[backend/frameworks/drogon/index|Drogon]]
 

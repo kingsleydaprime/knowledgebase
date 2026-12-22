@@ -59,7 +59,7 @@ Consequences that matter:
 ## Why this destroys upgrades
 <!-- bite: 74788866-f7d2-4430-b37d-7aadd4701dfb -->
 
-A [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|proxy]] uses `DELEGATECALL`: the proxy holds the storage, the implementation supplies the code. **The implementation's variable declarations decide which slots it reads — but it reads the proxy's storage.**
+A [[web3/03-smart-contracts/03-upgradeability-and-proxies|proxy]] uses `DELEGATECALL`: the proxy holds the storage, the implementation supplies the code. **The implementation's variable declarations decide which slots it reads — but it reads the proxy's storage.**
 
 ```text
 V1:  address owner;   // slot 0
@@ -113,8 +113,8 @@ Reading the layout of a contract you wrote is a five-minute exercise that makes 
 ## Related
 <!-- bite: 7350760d-b52b-4108-aa4a-3a414a64031c -->
 - [[web3/02-ethereum-and-the-evm/02-the-evm|the EVM]] — the cost of touching storage
-- [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|upgradeability and proxies]] — where this becomes dangerous
-- [[web3/03-smart-contracts-with-solidity/09-gas-optimisation|gas optimisation]]
+- [[web3/03-smart-contracts/03-upgradeability-and-proxies|upgradeability and proxies]] — where this becomes dangerous
+- [[languages/15-solidity/09-gas-optimisation|gas optimisation]]
 - [[dsa/02-data-structures/06-trees/01-trees|trees and tries]]
 
 ## About this lesson

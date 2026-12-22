@@ -84,7 +84,7 @@ For a typical transaction, the split is unintuitive:
 ~3            per arithmetic op
 ```
 
-**Arithmetic is essentially free; state is everything.** A loop doing ten thousand additions costs less than one `SSTORE`. This is exactly backwards from ordinary performance intuition, and it's why gas optimisation is almost entirely about *touching storage less* rather than *computing less* → [[web3/03-smart-contracts-with-solidity/09-gas-optimisation|gas optimisation]].
+**Arithmetic is essentially free; state is everything.** A loop doing ten thousand additions costs less than one `SSTORE`. This is exactly backwards from ordinary performance intuition, and it's why gas optimisation is almost entirely about *touching storage less* rather than *computing less* → [[languages/15-solidity/09-gas-optimisation|gas optimisation]].
 
 Since **EIP-4844** (Dencun, March 2024) there is a **second, separate fee market for blobs** — large data attachments used by rollups, priced independently and deleted after ~18 days. It cut L2 costs by an order of magnitude, and it's the reason L2 fees fell off a cliff in 2024 → [[web3/05-beyond-ethereum/02-layer-2s-and-rollups|rollups]].
 
@@ -107,7 +107,7 @@ Since **EIP-4844** (Dencun, March 2024) there is a **second, separate fee market
 ## Related
 <!-- bite: 353a5c04-e604-4d25-be10-31a26db2ad59 -->
 - [[web3/02-ethereum-and-the-evm/02-the-evm|the EVM]] — what's being metered
-- [[web3/03-smart-contracts-with-solidity/09-gas-optimisation|gas optimisation]] — acting on this
+- [[languages/15-solidity/09-gas-optimisation|gas optimisation]] — acting on this
 - [[theory-of-computation/06-decidability|decidability]] — the halting problem this prices around
 - [[web3/05-beyond-ethereum/02-layer-2s-and-rollups|rollups]] — the actual answer to high fees
 

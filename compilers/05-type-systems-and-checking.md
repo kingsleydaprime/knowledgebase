@@ -215,7 +215,7 @@ Function types are **contravariant in parameters, covariant in the return type**
 ## Beyond the basics
 <!-- bite: 9fb08171-57de-47db-9000-4a5f743ec920 -->
 
-**Generics / parametric polymorphism** — implemented by [[languages/05-cpp/08-templates-and-concepts|monomorphisation]] (a copy per type: C++, Rust) or **erasure** (one copy, boxed: Java) or a [[languages/02-go/09-generics|hybrid]] (Go's GC-shape stenciling).
+**Generics / parametric polymorphism** — implemented by [[languages/05-cpp/09-templates-and-concepts|monomorphisation]] (a copy per type: C++, Rust) or **erasure** (one copy, boxed: Java) or a [[languages/02-go/09-generics|hybrid]] (Go's GC-shape stenciling).
 
 **Algebraic data types** — sums (`enum`) and products (`struct`), with exhaustive matching. → [[languages/03-rust/06-structs-enums-and-pattern-matching|Rust: Enums]]
 
@@ -246,7 +246,7 @@ For a language you're building:
 <!-- bite: 8a38d0c0-de98-4378-8bb0-23fd84626579 -->
 - [[compilers/04-asts-and-semantic-analysis|ASTs and Semantic Analysis]] — the pass before this
 - [[compilers/06-intermediate-representations|Intermediate Representations]] — what comes after
-- [[languages/03-rust/09-traits|Rust: Traits]] · [[languages/05-cpp/08-templates-and-concepts|C++: Concepts]] — constrained polymorphism in practice
+- [[languages/03-rust/09-traits|Rust: Traits]] · [[languages/05-cpp/09-templates-and-concepts|C++: Concepts]] — constrained polymorphism in practice
 - [[dsa/02-data-structures/10-union-find|Union-Find]] — the structure unification uses
 - [[compilers/index|Compilers course map]]
 

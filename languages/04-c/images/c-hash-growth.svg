@@ -1,6 +1,6 @@
 <svg role="img" width="458pt" height="390pt"
  viewBox="0.00 0.00 458.00 390.00" xmlns="http://www.w3.org/2000/svg">
-<title>Measured hash table growth and collisions for sequential item keys from lesson 15 runs: 40 keys from 4 or 16 starting buckets both end at 64 buckets with 14 collisions and max chain 2, 200 keys end at 512 buckets with 96 collisions and max chain 2, and 1024 keys end at 2048 buckets with 338 collisions and max chain 3, doubling whenever a new key would pass a three quarter load.</title>
+<title>Measured hash table growth and collisions for sequential item keys from lesson 16 runs: 40 keys from 4 or 16 starting buckets both end at 64 buckets with 14 collisions and max chain 2, 200 keys end at 512 buckets with 96 collisions and max chain 2, and 1024 keys end at 2048 buckets with 338 collisions and max chain 3, doubling whenever a new key would pass a three quarter load.</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 371.9)">
 <polygon fill="white" stroke="none" points="-18,18 -18,-371.9 440.1,-371.9 440.1,18 -18,18"/>
 <g id="node1" class="node">

@@ -30,7 +30,7 @@ An **NFT** is the same table where each row is one distinct numbered item instea
 | Used to pay gas | Yes — this is its structural role | No (barring [[web3/06-building-dapps/07-account-abstraction\|account abstraction]]) |
 | If the code is broken | The chain is broken | That token is broken; the chain is fine |
 
-**The second row is the one people miss.** A token's properties are whatever its contract says. It can be pausable, freezable, mintable without limit, or upgradeable to entirely different code tomorrow. **USDC can and does freeze addresses** — Circle has done it, on request from law enforcement. That's not a flaw in the token; it's what the contract was written to do. "Decentralised" is not a property tokens have by default. It's a property specific code either has or doesn't → [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|upgradeability]].
+**The second row is the one people miss.** A token's properties are whatever its contract says. It can be pausable, freezable, mintable without limit, or upgradeable to entirely different code tomorrow. **USDC can and does freeze addresses** — Circle has done it, on request from law enforcement. That's not a flaw in the token; it's what the contract was written to do. "Decentralised" is not a property tokens have by default. It's a property specific code either has or doesn't → [[web3/03-smart-contracts/03-upgradeability-and-proxies|upgradeability]].
 
 ## What an ERC-20 actually is
 <!-- bite: 629183e3-1bbd-4152-9a66-7d00339209b2 -->
@@ -106,7 +106,7 @@ If the URL is plain HTTPS, the project's host going down or its domain lapsing m
 
 ## Related
 <!-- bite: 25655426-36ff-43c4-996d-766d54ab4281 -->
-- [[web3/03-smart-contracts-with-solidity/07-token-standards|token standards]] — implementing these properly
+- [[web3/03-smart-contracts/02-token-standards|token standards]] — implementing these properly
 - [[web3/07-the-application-layer/02-nfts-in-practice|NFTs in practice]]
 - [[web3/08-the-honest-assessment/02-scams-rugs-and-the-fraud-surface|scams and rugs]]
 - [[build-your-own-shit/16-your-own-token-and-wallet|build your own token and wallet]]

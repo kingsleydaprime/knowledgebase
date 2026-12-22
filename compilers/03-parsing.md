@@ -218,7 +218,7 @@ Nearly every language resolves it as "bind to the nearest `if`" — a special ca
 Widget w();          // a FUNCTION declaration, not a variable
 ```
 
-C++ resolves ambiguity toward declarations. → [[languages/05-cpp/03-classes-and-raii|C++: Classes]]
+C++ resolves ambiguity toward declarations. → [[languages/05-cpp/04-classes-and-raii|C++: Classes]]
 
 The lesson for a language designer: **ambiguity you resolve by rule is ambiguity your users will get wrong.** Prefer a syntax where it can't arise.
 

@@ -9,7 +9,7 @@ id: 0257da20-5bda-4e27-809f-5d27c6132e7f
 ## Before you start
 <!-- bite: ef2d789f-cc83-44bd-833d-9ec2e3080a89 -->
 
-You need [[languages/05-cpp/00-introduction|00 — Introduction to C++]] read, and C first: this subject builds on [[languages/04-c/01-installing-and-setting-up-c|C's set-up]] and [[languages/04-c/01a-the-compilation-model|C's compilation model]]. If you did the C subject on this machine, you already have most of what this lesson installs, and step 1 will say so.
+You need [[languages/05-cpp/00-introduction|00 — Introduction to C++]] read, and C first: this subject builds on [[languages/04-c/01-installing-and-setting-up-c|C's set-up]] and [[languages/04-c/02-the-compilation-model|C's compilation model]]. If you did the C subject on this machine, you already have most of what this lesson installs, and step 1 will say so.
 
 After this lesson you will be able to:
 
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 What if C could organise a big program without getting any slower? C++ is that language: C, plus classes, templates and a large standard library, built so that what you don't use costs you nothing. Game engines, web browsers and trading systems are written in it.
 
-Like C, it is compiled: a **compiler** turns your `.cpp` file into a runnable program, and you run that. The compilers are the same families as C — **GCC** (command `g++`) and **Clang** (`clang++`) — so if you set up C, you mostly have C++ already. What differs is the command: C++ programs need the C++ standard library linked in, and `g++` does that while `gcc` does not. Lesson 01a explains what C++ added to C, after you have it running.
+Like C, it is compiled: a **compiler** turns your `.cpp` file into a runnable program, and you run that. The compilers are the same families as C — **GCC** (command `g++`) and **Clang** (`clang++`) — so if you set up C, you mostly have C++ already. What differs is the command: C++ programs need the C++ standard library linked in, and `g++` does that while `gcc` does not. Lesson 02 explains what C++ added to C, after you have it running.
 
 ## Think of it like this
 <!-- bite: 480615b1-eb59-497d-bf70-9ec08a94efc5 -->
@@ -173,7 +173,7 @@ main.cpp:(.text+0x31): undefined reference to `std::cout'
 /usr/bin/ld.bfd: main.cpp:(.text+0x36): undefined reference to `std::basic_ostream<…>& std::operator<< …'
 ```
 
-Read the species, as in C's lesson 01a: `undefined reference` is a **linker** error, not a compiler error. `gcc` compiled the C++ code fine (it recognises `.cpp`), then linked without the C++ standard library, so `std::cout` and the `<<` operators have no definition. `g++` adds that library to the link. The long names with `<char, std::char_traits<char> …>` are C++'s templates showing through — lesson 08.
+Read the species, as in C's lesson 02: `undefined reference` is a **linker** error, not a compiler error. `gcc` compiled the C++ code fine (it recognises `.cpp`), then linked without the C++ standard library, so `std::cout` and the `<<` operators have no definition. `g++` adds that library to the link. The long names with `<char, std::char_traits<char> …>` are C++'s templates showing through — lesson 09.
 
 ## Worked example 2: which standard did I just compile?
 <!-- bite: 5bab2555-b422-4f5b-98b6-3212c83b902d -->
@@ -300,22 +300,22 @@ The `menu` binary and the scratch files (`menu2`, `version_check.cpp`) are not p
 ## Tradeoffs, limits and extensions
 <!-- bite: a740583e-16bb-4443-818a-2fafda63220f -->
 
-The toolchain C++ inherits from C is the simplest there is — one compiler command — and also the reason big C++ projects need more: plain `g++` commands don't scale past a handful of files, which is why CMake and package managers arrive in [[languages/05-cpp/15-build-tooling-and-ecosystem|Build Tooling and Ecosystem]]. C++ builds are slower than C's, mostly because templates are compiled again for every type they are used with. And the compiler's warnings are a guard, not a guarantee: C++ inherits all of C's ways to corrupt memory, which [[languages/05-cpp/01a-what-cpp-added|lesson 01a]] faces head on.
+The toolchain C++ inherits from C is the simplest there is — one compiler command — and also the reason big C++ projects need more: plain `g++` commands don't scale past a handful of files, which is why CMake and package managers arrive in [[languages/05-cpp/16-build-tooling-and-ecosystem|Build Tooling and Ecosystem]]. C++ builds are slower than C's, mostly because templates are compiled again for every type they are used with. And the compiler's warnings are a guard, not a guarantee: C++ inherits all of C's ways to corrupt memory, which [[languages/05-cpp/02-what-cpp-added|lesson 02]] faces head on.
 
 ## Before moving on
 <!-- bite: 26937c34-f306-4930-bc2e-80ae7c2af22f -->
 
 Your compiler is installed and recorded, `menu/` is open in an editor that checks it, and one `g++` command builds the greeting with a named standard and warnings on. You also saw that C++ is C's build model plus its own library. What exactly did it add to C, and what did it keep — including the bad parts?
 
-**Next:** [[languages/05-cpp/01a-what-cpp-added|01a — What C++ Added]]. The zero-cost premise, what C++ added to C, what it kept, and why it is really several languages.
+**Next:** [[languages/05-cpp/02-what-cpp-added|02 — What C++ Added]]. The zero-cost premise, what C++ added to C, what it kept, and why it is really several languages.
 
 ## Related
 <!-- bite: 08d6c5f3-e4f8-424d-81f1-3777d788c5c8 -->
 
 - [[languages/05-cpp/00-introduction|Introduction to C++]] — what C++ is for, and the route through this subject
-- [[languages/05-cpp/01a-what-cpp-added|What C++ Added]] — the premise, and the subset to write
+- [[languages/05-cpp/02-what-cpp-added|What C++ Added]] — the premise, and the subset to write
 - [[languages/04-c/01-installing-and-setting-up-c|Installing and Setting Up C]] — the same compilers, set up for C
-- [[languages/05-cpp/15-build-tooling-and-ecosystem|Build Tooling and Ecosystem]] — CMake, when one command is not enough
+- [[languages/05-cpp/16-build-tooling-and-ecosystem|Build Tooling and Ecosystem]] — CMake, when one command is not enough
 - [[languages/05-cpp/index|C++ course map]]
 
 ## About this lesson

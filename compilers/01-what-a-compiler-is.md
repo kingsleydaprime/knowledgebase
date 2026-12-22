@@ -140,7 +140,7 @@ Also: **recover from errors and keep going.** Reporting one error per compile is
 
 The whole discipline is about moving work from dynamic to static: type checking, dispatch resolution, bounds checks, memory layout. Every check you can do at compile time is one you don't pay for on every execution.
 
-That's the same argument [[languages/03-rust/index|Rust]] makes about ownership, and it's why [[languages/05-cpp/12-constexpr-and-compile-time|`constexpr`]] exists.
+That's the same argument [[languages/03-rust/index|Rust]] makes about ownership, and it's why [[languages/05-cpp/13-constexpr-and-compile-time|`constexpr`]] exists.
 
 ## What you'll actually build
 <!-- bite: 25917921-a0c0-4a58-8707-52a4b8168405 -->
@@ -169,7 +169,7 @@ Step 3 is the milestone. A tree-walking interpreter for a small language is a we
 <!-- bite: 964cc771-aefe-4223-8946-93ff766842f6 -->
 - [[compilers/02-lexical-analysis|Lexical Analysis]] — the first phase
 - [[compilers/06-intermediate-representations|Intermediate Representations]] — the front/back-end boundary
-- [[languages/04-c/01a-the-compilation-model|C: The Compilation Model]] — preprocess/compile/assemble/link, concretely
+- [[languages/04-c/02-the-compilation-model|C: The Compilation Model]] — preprocess/compile/assemble/link, concretely
 - [[compilers/index|Compilers course map]]
 
 ## About this lesson

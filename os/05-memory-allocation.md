@@ -135,7 +135,7 @@ Allocation is a pointer bump. There's no individual `free`, so **no fragmentatio
 
 **Object pooling** — reuse instead of reallocating. `sync.Pool` in Go, `ObjectPool` in Java.
 
-**Stack allocation** — free, automatic, and bounded. Prefer it when the size is known and modest. → [[languages/04-c/07-memory-management|C: Memory Management]]
+**Stack allocation** — free, automatic, and bounded. Prefer it when the size is known and modest. → [[languages/04-c/08-memory-management|C: Memory Management]]
 
 ## Managed runtimes
 <!-- bite: aa708452-3a42-4764-b570-dbbebcf59438 -->
@@ -262,7 +262,7 @@ Try each one before you open the answer.
 ## Related
 <!-- bite: 34ba49b3-8e24-42d9-a3dc-1dd69ed9942c -->
 - [[os/04-virtual-memory|Virtual Memory]] — where the pages come from
-- [[languages/04-c/07-memory-management|C: Memory Management]] — the user-space view, and arenas
+- [[languages/04-c/08-memory-management|C: Memory Management]] — the user-space view, and arenas
 - [[languages/02-go/13-performance-and-runtime|Go: Performance]] — escape analysis and the GC
 - [[os/index|OS course map]]
 

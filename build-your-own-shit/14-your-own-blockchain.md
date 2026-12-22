@@ -133,7 +133,7 @@ Replace the block's flat transaction list with a Merkle root, then implement a p
 1. **Tamper detection** — modify an old block, validation fails at the next one
 2. **A double-spend is rejected** — the same UTXO in two transactions
 3. **A forged signature is rejected**
-4. **Balances are conserved** — total supply equals block rewards issued, always. **Assert this after every block; it's the invariant that catches accounting bugs** → [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|invariant testing]]
+4. **Balances are conserved** — total supply equals block rewards issued, always. **Assert this after every block; it's the invariant that catches accounting bugs** → [[languages/15-solidity/10-testing-and-tooling|invariant testing]]
 5. **Partition and heal** — the step-8 test, and the one that matters
 6. **Three nodes, sustained** — run 3 miners for 10 minutes and confirm all three chains are identical at the end
 

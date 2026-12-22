@@ -141,7 +141,7 @@ void bad() {
 }                                                      // data is GONE; asio writes into freed memory
 ```
 
-**An async operation's buffer must remain valid until the completion handler runs.** `asio::buffer` does not copy or own — it's a pointer and a length, exactly like [[languages/05-cpp/09-the-stl-containers|`std::span`]].
+**An async operation's buffer must remain valid until the completion handler runs.** `asio::buffer` does not copy or own — it's a pointer and a length, exactly like [[languages/05-cpp/10-the-stl-containers|`std::span`]].
 
 The standard fix is the `shared_from_this` pattern, keeping the object that owns the buffer alive:
 
@@ -218,7 +218,7 @@ Or `asio::post` to a separate pool with a completion handler. The rule from [[ba
 <!-- bite: 92351488-d127-4f85-82ea-a6626230b6f7 -->
 - [[backend/frameworks/drogon/02-the-core-backend/002-drogon|Drogon and the Landscape]] — what's built on this
 - [[backend/frameworks/c-sockets/02-the-core-backend/002-the-accept-loop-and-event-loops|C: The Accept Loop]] — the same loop, unwrapped
-- [[languages/05-cpp/13-concurrency|C++: Concurrency]] — coroutines, threads, the memory model
+- [[languages/05-cpp/14-concurrency|C++: Concurrency]] — coroutines, threads, the memory model
 - [[backend/frameworks/axum/08-production/084-async-pitfalls-in-production|Rust: Async Pitfalls]] — the same failure modes
 - [[backend/frameworks/drogon/index|Drogon]]
 

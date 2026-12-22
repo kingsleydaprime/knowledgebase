@@ -19,8 +19,8 @@ An HTTP parser is the most exposed code you will ever write. Before authenticati
 In [[languages/04-c/index|C]] that means:
 
 - **No bounds checking** — an unchecked index is a buffer overflow
-- **No length on a string** — `char *` carries no size ([[languages/04-c/06-arrays-strings-and-decay|array decay]])
-- **Integer overflow is [[languages/04-c/10-undefined-behaviour|undefined]]** — and a `Content-Length` you multiply is attacker-controlled
+- **No length on a string** — `char *` carries no size ([[languages/04-c/07-arrays-strings-and-decay|array decay]])
+- **Integer overflow is [[languages/04-c/11-undefined-behaviour|undefined]]** — and a `Content-Length` you multiply is attacker-controlled
 - **A stack buffer overflow can overwrite the return address**, which is arbitrary code execution → [[cybersecurity/06-attacks-and-threats/04-password-malware-and-exploits|Exploits]]
 
 Every one of these has a CVE history in real servers.
@@ -70,7 +70,7 @@ memcpy(buf, request_path, path_len);
 buf[path_len] = '\0';
 ```
 
-Or `snprintf`, which always terminates. **Never `strncpy`** — it doesn't NUL-terminate on truncation, which converts a bounded copy into an unbounded read. → [[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]]
+Or `snprintf`, which always terminates. **Never `strncpy`** — it doesn't NUL-terminate on truncation, which converts a bounded copy into an unbounded read. → [[languages/04-c/07-arrays-strings-and-decay|Arrays, Strings and Decay]]
 
 ### 3. Work with pointer + length, not NUL-terminated strings
 
@@ -96,7 +96,7 @@ if (end == value || *end != '\0' || errno == ERANGE || len > MAX_BODY_SIZE) {
 
 Checks that matter: **digits were consumed**, **nothing trailing** (`"42abc"` must not parse as 42), **no overflow**, and **within your limit**.
 
-`atoi` cannot report any of these — it returns 0 for `"banana"`. → [[languages/04-c/09-the-standard-library|The Standard Library]]
+`atoi` cannot report any of these — it returns 0 for `"banana"`. → [[languages/04-c/10-the-standard-library|The Standard Library]]
 
 Reject a negative `Content-Length`, a duplicated `Content-Length` header, and any `Content-Length` alongside `Transfer-Encoding: chunked`. All three are smuggling vectors.
 
@@ -113,7 +113,7 @@ if (body_len > SIZE_MAX - header_len) { respond_400(c); return; }
 size_t total = header_len + body_len;
 ```
 
-The integer-overflow-into-heap-overflow pattern is one of the most productive CVE shapes in existence. `calloc` checks its own multiplication; addition you must check yourself. → [[languages/04-c/04-types-and-integers|Types and Integers]]
+The integer-overflow-into-heap-overflow pattern is one of the most productive CVE shapes in existence. `calloc` checks its own multiplication; addition you must check yourself. → [[languages/04-c/05-types-and-integers|Types and Integers]]
 
 ### 6. Validate the path before it touches a filesystem
 
@@ -195,7 +195,7 @@ clang -fsanitize=fuzzer,address,undefined fuzz_target.c parser.c -o fuzzer
 ./fuzzer corpus/ -max_total_time=300
 ```
 
-**Fuzzing plus sanitizers finds the bugs that testing doesn't.** It's how OpenSSL, curl and SQLite stay alive, and OSS-Fuzz runs it continuously against hundreds of projects. A parser that hasn't been fuzzed has bugs — the only question is who finds them. → [[languages/04-c/13-debugging-and-tooling|Debugging and Tooling]]
+**Fuzzing plus sanitizers finds the bugs that testing doesn't.** It's how OpenSSL, curl and SQLite stay alive, and OSS-Fuzz runs it continuously against hundreds of projects. A parser that hasn't been fuzzed has bugs — the only question is who finds them. → [[languages/04-c/14-debugging-and-tooling|Debugging and Tooling]]
 
 ## Hardening the process
 <!-- bite: accaf843-a003-4842-90f3-3f5a5f325768 -->
@@ -227,7 +227,7 @@ That list is the price of writing HTTP in C, and it's the reason the [[backend/f
 <!-- bite: 8358784f-f717-469e-bc38-bee5be88ca1e -->
 - [[backend/frameworks/c-sockets/02-the-core-backend/002-the-accept-loop-and-event-loops|The Accept Loop and Event Loops]] — where bytes arrive
 - [[backend/frameworks/c-sockets/02-the-core-backend/003-choosing-a-c-framework|The C Frameworks]] — libraries that solved this already
-- [[languages/04-c/06-arrays-strings-and-decay|C: Arrays, Strings and Decay]] · [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]]
+- [[languages/04-c/07-arrays-strings-and-decay|C: Arrays, Strings and Decay]] · [[languages/04-c/11-undefined-behaviour|Undefined Behaviour]]
 - [[cybersecurity/04-web-security/index|Web Security]] · [[cybersecurity/06-attacks-and-threats/04-password-malware-and-exploits|Exploits]]
 - [[backend/frameworks/c-sockets/index|Sockets and epoll]]
 

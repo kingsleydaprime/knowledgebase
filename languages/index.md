@@ -25,6 +25,7 @@ These courses teach the language itself and its core tools. Web frameworks built
 - **Dart:** apps for phones and the web with Flutter.
 - **JavaScript:** the language of the web and of Node backends. Learn this before TypeScript.
 - **TypeScript:** JavaScript with types checked before it runs — the default for serious web apps. Learn JavaScript first.
+- **Solidity:** smart contracts on Ethereum and other EVM blockchains. Learn the web3 basics first.
 
 If you're unsure, start with Python, and learn a second language once you're comfortable. The second one is much faster to learn than the first.
 
@@ -46,6 +47,7 @@ Every course goes from beginner to advanced.
 12. [[languages/12-r/index|R]]: 4 lessons, all coming soon. The R lab for engineering statistics: basics, sampling, probability by simulation and modelling real data, from the GEG 222 outline.
 13. [[languages/13-javascript/index|JavaScript]]: 24 lessons (00–23). Values, coercion, closures, prototypes and classes — and the event loop, promises and the runtime underneath, with the caveats taught as first-class content and every example run on Node. The language of the web and of half the backends in this vault.
 14. [[languages/14-typescript/index|TypeScript]]: 17 lessons. A typed layer over JavaScript that vanishes at compile time — structural typing, narrowing, generics, conditional types — with every claim compiled and checked before it was printed. Assumes the JavaScript course.
+15. [[languages/15-solidity/index|Solidity]]: 14 lessons (00–13). Installing Foundry, then the language for the EVM: types and checked arithmetic, storage versus memory, visibility and modifiers, events, inheritance, tokens and proxies written in Solidity, gas, and fuzz and invariant testing, with a three-part MamaTill capstone. Builds on [[web3/index|web3]], whose core lessons teach the ideas without code.
 
 ## Practice
 

@@ -195,7 +195,7 @@ using var file = File.OpenRead(path);      // disposed at end of scope
 await using var conn = new SqlConnection(cs);
 ```
 
-**`using` is C#'s RAII** → [[languages/05-cpp/03-classes-and-raii|C++ RAII]] and [[languages/06-python/07-decorators-and-context-managers|Python's `with`]] — same problem, same shape of solution.
+**`using` is C#'s RAII** → [[languages/05-cpp/04-classes-and-raii|C++ RAII]] and [[languages/06-python/07-decorators-and-context-managers|Python's `with`]] — same problem, same shape of solution.
 
 **Finalizers (`~MyClass()`) are a last-resort backstop**, not a cleanup mechanism: they run non-deterministically, they promote the object to the next generation (making collection *more* expensive), and you generally shouldn't write one. **If you hold an unmanaged resource, implement `IDisposable` and let the caller `using` it.**
 

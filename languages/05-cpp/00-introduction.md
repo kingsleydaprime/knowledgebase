@@ -23,7 +23,7 @@ By the end of this lesson you can:
 
 Games, web browsers and trading systems are written in it.
 
-C++ began with a clear premise, stated in lesson 01a as a principle it has never compromised: what you do not use, you do not pay for, and what you do use, you could not hand-code any better. There is no garbage collector and no runtime doing work for you. Instead, abstraction is built into types, so a container or a string manages its own memory, and a resource is acquired when an object is created and released when that object ends. Putting the clean-up in the type, rather than at every place the resource is used, is the central idea of this subject, and everything else is in service of it or in reaction to it.
+C++ began with a clear premise, stated in lesson 02 as a principle it has never compromised: what you do not use, you do not pay for, and what you do use, you could not hand-code any better. There is no garbage collector and no runtime doing work for you. Instead, abstraction is built into types, so a container or a string manages its own memory, and a resource is acquired when an object is created and released when that object ends. Putting the clean-up in the type, rather than at every place the resource is used, is the central idea of this subject, and everything else is in service of it or in reaction to it.
 
 Just as important is what C++ kept. It is almost a superset of C, so raw pointers, manual memory handling and the hazards they bring are all still there. C++ is safer than C when used well, and it is not safe: nothing checks you. It is also, in effect, several languages accumulated over decades, which is why learning C++ is mostly learning which subset to write. It suits game engines, browsers, trading systems, databases and any large existing codebase where speed and abstraction are both needed. It is a poor fit where building speed and easy onboarding matter more.
 
@@ -39,11 +39,11 @@ The analogy stops at safety. Tools on a wall do not quietly become dangerous whe
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **C plus tools, at the same speed.** C++ adds classes, templates and a standard library, and you pay nothing for the parts you don't use (lesson 01a).
-2. **Objects clean up after themselves.** An object releases its memory, files or locks when it goes out of scope; this is called RAII (lesson 03).
-3. **Moving hands over, copying duplicates.** A move passes an object's insides to another without copying them, which keeps big objects cheap (lesson 04).
-4. **Smart pointers say who owns memory.** One owner or shared owners, written in the type, so memory is freed at the right time (lesson 05).
-5. **Templates write code once for many types.** The standard containers and algorithms are built this way (lessons 08 to 10).
+1. **C plus tools, at the same speed.** C++ adds classes, templates and a standard library, and you pay nothing for the parts you don't use (lesson 02).
+2. **Objects clean up after themselves.** An object releases its memory, files or locks when it goes out of scope; this is called RAII (lesson 04).
+3. **Moving hands over, copying duplicates.** A move passes an object's insides to another without copying them, which keeps big objects cheap (lesson 05).
+4. **Smart pointers say who owns memory.** One owner or shared owners, written in the type, so memory is freed at the right time (lesson 06).
+5. **Templates write code once for many types.** The standard containers and algorithms are built this way (lessons 09 to 11).
 
 ## What you'll learn in this subject
 <!-- bite: aca2b86a-fada-4b70-a8d4-6dc61b5a62bb -->
@@ -51,12 +51,12 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 The route starts from C, builds the central idea of resource management in types, and then works through the rest of the language in widening circles:
 
 - **Set up:** [[languages/05-cpp/01-installing-and-setting-up-cpp|Installing and Setting Up C++]].
-- **Getting oriented:** [[languages/05-cpp/01a-what-cpp-added|What C++ Added]]; [[languages/05-cpp/02-references-and-const|References and const]].
-- **The core:** [[languages/05-cpp/03-classes-and-raii|Classes and RAII]]; [[languages/05-cpp/04-copy-move-and-the-rule-of-five|Copy, Move and the Rule of Five]]; [[languages/05-cpp/05-smart-pointers-and-ownership|Smart Pointers and Ownership]].
-- **Polymorphism:** [[languages/05-cpp/06-inheritance-and-virtual-dispatch|Inheritance and Virtual Dispatch]]; [[languages/05-cpp/07-operator-overloading|Operator Overloading]]; [[languages/05-cpp/08-templates-and-concepts|Templates and Concepts]].
-- **The standard library:** [[languages/05-cpp/09-the-stl-containers|The STL Containers]]; [[languages/05-cpp/10-iterators-and-algorithms|Iterators and Algorithms]].
-- **The hard parts:** [[languages/05-cpp/11-exceptions-and-error-handling|Exceptions and Error Handling]]; [[languages/05-cpp/12-constexpr-and-compile-time|constexpr and Compile-Time Computation]]; [[languages/05-cpp/13-concurrency|Concurrency]].
-- **Practice:** [[languages/05-cpp/14-modern-cpp-and-modules|Modern C++ and Modules]]; [[languages/05-cpp/15-build-tooling-and-ecosystem|Build Tooling and Ecosystem]].
+- **Getting oriented:** [[languages/05-cpp/02-what-cpp-added|What C++ Added]]; [[languages/05-cpp/03-references-and-const|References and const]].
+- **The core:** [[languages/05-cpp/04-classes-and-raii|Classes and RAII]]; [[languages/05-cpp/05-copy-move-and-the-rule-of-five|Copy, Move and the Rule of Five]]; [[languages/05-cpp/06-smart-pointers-and-ownership|Smart Pointers and Ownership]].
+- **Polymorphism:** [[languages/05-cpp/07-inheritance-and-virtual-dispatch|Inheritance and Virtual Dispatch]]; [[languages/05-cpp/08-operator-overloading|Operator Overloading]]; [[languages/05-cpp/09-templates-and-concepts|Templates and Concepts]].
+- **The standard library:** [[languages/05-cpp/10-the-stl-containers|The STL Containers]]; [[languages/05-cpp/11-iterators-and-algorithms|Iterators and Algorithms]].
+- **The hard parts:** [[languages/05-cpp/12-exceptions-and-error-handling|Exceptions and Error Handling]]; [[languages/05-cpp/13-constexpr-and-compile-time|constexpr and Compile-Time Computation]]; [[languages/05-cpp/14-concurrency|Concurrency]].
+- **Practice:** [[languages/05-cpp/15-modern-cpp-and-modules|Modern C++ and Modules]]; [[languages/05-cpp/16-build-tooling-and-ecosystem|Build Tooling and Ecosystem]].
 
 By the end, the programs in view are large, fast systems built from types that clean up after themselves, using the modern subset of the language rather than everything it permits.
 
@@ -80,7 +80,7 @@ Try each one before you open the answer.
    </details>
 
 2. <!-- q: open id="30820d48" -->
-   Lesson 01 says C++ is several languages in one. What does that mean for how you should learn it?
+   Lesson 02 says C++ is several languages in one. What does that mean for how you should learn it?
 
    <details><summary>Answer</summary>
 

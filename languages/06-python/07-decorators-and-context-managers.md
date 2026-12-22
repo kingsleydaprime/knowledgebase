@@ -233,7 +233,7 @@ with ExitStack() as stack:             # a variable number, not known upfront
 
 Beyond files: `threading.Lock`, database transactions and sessions, `tempfile.TemporaryDirectory`, `unittest.mock.patch`, `torch.no_grad()`, changing directory, and any "set something, guarantee it's put back" pattern. `nullcontext` is the do-nothing manager you use when the code path sometimes needs a manager and sometimes doesn't, so both branches share one shape.
 
-**The rule of thumb: if a resource must be released, or a global must be restored, it wants a context manager.** It's the Python answer to what [[languages/05-cpp/03-classes-and-raii|C++ calls RAII]] — with the scope stated explicitly rather than tied to an object's lifetime. Lesson 09 picks up what `__exit__` receives when the body raises.
+**The rule of thumb: if a resource must be released, or a global must be restored, it wants a context manager.** It's the Python answer to what [[languages/05-cpp/04-classes-and-raii|C++ calls RAII]] — with the scope stated explicitly rather than tied to an object's lifetime. Lesson 09 picks up what `__exit__` receives when the body raises.
 
 **Done when** you can choose between `suppress`, one `with` naming several managers, and an `ExitStack` for a list of paths whose length you don't know yet.
 
@@ -643,7 +643,7 @@ A wrapper that returns its result under the real name, a factory that retries th
 - [[languages/06-python/04-functions-and-scope|functions and scope]] — the closures decorators are built from
 - [[languages/06-python/09-errors-and-exceptions|errors and exceptions]] — what `__exit__` receives
 - [[languages/06-python/05-classes-and-the-object-model|classes]] — `@property` and the dunder protocols
-- [[languages/05-cpp/03-classes-and-raii|RAII in C++]] — the same problem, solved by scope
+- [[languages/05-cpp/04-classes-and-raii|RAII in C++]] — the same problem, solved by scope
 
 ## About this lesson
 <!-- bite: e855878e-7cad-493e-9a90-332086a8b7ba -->

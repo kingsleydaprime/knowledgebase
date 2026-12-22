@@ -33,7 +33,7 @@ Think of a car's engine and its dashboard. The engine (R) does all the work; the
 ## Where we stopped
 <!-- bite: a257decd-2a28-415b-900f-748365d94b69 -->
 
-Nothing exists yet, and maybe no R either. By the end of this lesson, an RStudio project called `r-course/` will hold `hello.R`, a first script, run from RStudio and from a terminal. Lesson 01a adds `first_script.R` beside it, and later lessons keep adding scripts to the same project.
+Nothing exists yet, and maybe no R either. By the end of this lesson, an RStudio project called `r-course/` will hold `hello.R`, a first script, run from RStudio and from a terminal. Lesson 02 adds `first_script.R` beside it, and later lessons keep adding scripts to the same project.
 
 ## Terms used in this lesson
 <!-- bite: 6054dd06-c3c5-484a-b804-d7d4a66b9f3d -->
@@ -354,7 +354,7 @@ RStudio also adds a hidden `.Rproj.user/` folder of its own settings; R may writ
 
 R and RStudio are installed and the version recorded, `r-course` is a project, the console prints bare lines and stays quiet on assignment, `hello.R` runs three ways, and packages install once and load each session. The `scores` vector in `hello.R` is the first of many: what R can do with a whole vector at once is the next lesson.
 
-**Next:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]] — indexing from 1, recycling, and taking a table apart by column, row and test.
+**Next:** [[languages/12-r/02-vectors-and-data-frames|02 — Vectors and Data Frames]] — indexing from 1, recycling, and taking a table apart by column, row and test.
 
 ## Related
 <!-- bite: 0ef63c32-fb5c-4c5c-96e3-33770cb0a3ca -->

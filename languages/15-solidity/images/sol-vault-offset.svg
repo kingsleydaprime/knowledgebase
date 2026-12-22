@@ -1,0 +1,45 @@
+<svg role="img" width="425pt" height="265pt"
+ viewBox="0.00 0.00 425.00 265.00" xmlns="http://www.w3.org/2000/svg">
+<title>The ERC-4626 donation attack computed for lesson 07: the attacker deposits 1 and donates 20000, then a victim deposits 20000; with no protection the victim gets 0 shares and the attacker takes 40001, while with a virtual offset of 3 the victim gets 1999 shares worth 19995 and the attacker can redeem only 10003 of the 20001 spent, computed in Python and not run on a chain.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 247.24)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-247.24 407.1,-247.24 407.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M278.73,-229.24C278.73,-229.24 123.62,-229.24 123.62,-229.24 117.62,-229.24 111.63,-223.24 111.63,-217.24 111.63,-217.24 111.63,-190.66 111.63,-190.66 111.63,-184.66 117.63,-178.66 123.63,-178.66 123.63,-178.66 278.73,-178.66 278.73,-178.66 284.73,-178.66 290.73,-184.66 290.73,-190.66 290.73,-190.66 290.73,-217.24 290.73,-217.24 290.73,-223.24 284.73,-229.24 278.73,-229.24"/>
+<text xml:space="preserve" text-anchor="middle" x="201.18" y="-211.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ATTACKER</text>
+<text xml:space="preserve" text-anchor="middle" x="201.18" y="-198.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">deposits 1, donates 20000</text>
+<text xml:space="preserve" text-anchor="middle" x="201.18" y="-184.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">vault holds 20001</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M184.35,-146.66C184.35,-146.66 12,-146.66 12,-146.66 6,-146.66 0,-140.66 0,-134.66 0,-134.66 0,-94.58 0,-94.58 0,-88.58 6,-82.58 12,-82.58 12,-82.58 184.35,-82.58 184.35,-82.58 190.35,-82.58 196.35,-88.58 196.35,-94.58 196.35,-94.58 196.35,-134.66 196.35,-134.66 196.35,-140.66 190.35,-146.66 184.35,-146.66"/>
+<text xml:space="preserve" text-anchor="middle" x="98.17" y="-129.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">NO PROTECTION</text>
+<text xml:space="preserve" text-anchor="middle" x="98.17" y="-115.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">victim deposits 20000</text>
+<text xml:space="preserve" text-anchor="middle" x="98.17" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">20000 x 1 / 20001 = 0 shares</text>
+<text xml:space="preserve" text-anchor="middle" x="98.17" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attacker owns all 40001</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M171.93,-178.16C162.75,-170.37 152.39,-161.58 142.4,-153.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="144.28,-151.04 136.37,-148 140.66,-155.31 144.28,-151.04"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M377.1,-146.66C377.1,-146.66 233.25,-146.66 233.25,-146.66 227.25,-146.66 221.25,-140.66 221.25,-134.66 221.25,-134.66 221.25,-94.58 221.25,-94.58 221.25,-88.58 227.25,-82.58 233.25,-82.58 233.25,-82.58 377.1,-82.58 377.1,-82.58 383.1,-82.58 389.1,-88.58 389.1,-94.58 389.1,-94.58 389.1,-134.66 389.1,-134.66 389.1,-140.66 383.1,-146.66 377.1,-146.66"/>
+<text xml:space="preserve" text-anchor="middle" x="305.18" y="-129.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">VIRTUAL OFFSET 3</text>
+<text xml:space="preserve" text-anchor="middle" x="305.18" y="-115.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attacker got 1000 shares</text>
+<text xml:space="preserve" text-anchor="middle" x="305.18" y="-102.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">victim gets 1999 shares</text>
+<text xml:space="preserve" text-anchor="middle" x="305.18" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worth 19995 of 20000</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M230.7,-178.16C239.98,-170.37 250.44,-161.58 260.52,-153.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="262.29,-155.29 266.62,-148 258.69,-151 262.29,-155.29"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M375.6,-50.58C375.6,-50.58 234.75,-50.58 234.75,-50.58 228.75,-50.58 222.75,-44.58 222.75,-38.58 222.75,-38.58 222.75,-12 222.75,-12 222.75,-6 228.75,0 234.75,0 234.75,0 375.6,0 375.6,0 381.6,0 387.6,-6 387.6,-12 387.6,-12 387.6,-38.58 387.6,-38.58 387.6,-44.58 381.6,-50.58 375.6,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="305.18" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ATTACK NOW LOSES</text>
+<text xml:space="preserve" text-anchor="middle" x="305.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attacker redeems 10003</text>
+<text xml:space="preserve" text-anchor="middle" x="305.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">of the 20001 spent</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M305.18,-82.09C305.18,-75.11 305.18,-67.67 305.18,-60.58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="307.98,-60.71 305.18,-52.71 302.38,-60.71 307.98,-60.71"/>
+</g>
+</g>
+</svg>

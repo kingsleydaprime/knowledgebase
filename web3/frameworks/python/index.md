@@ -58,7 +58,7 @@ slither . --print human-summary
 slither . --print inheritance-graph
 ```
 
-**Run it in CI.** It catches reentrancy, uninitialised storage, unchecked returns and shadowed variables essentially for free → [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing]].
+**Run it in CI.** It catches reentrancy, uninitialised storage, unchecked returns and shadowed variables essentially for free → [[languages/15-solidity/10-testing-and-tooling|testing]].
 
 The rest of the Trail of Bits toolkit is also Python:
 
@@ -113,7 +113,7 @@ df = pd.DataFrame([dict(l['args'], block=l['blockNumber']) for l in logs])
 
 ## Related
 - [[languages/06-python/index|Python]] — the language
-- [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing and tooling]] — where Slither fits
+- [[languages/15-solidity/10-testing-and-tooling|testing and tooling]] — where Slither fits
 - [[web3/frameworks/index|Web3 Frameworks]]
 - [[cybersecurity/02-ethical-hacking/index|ethical hacking]] — the adjacent tooling mindset
 

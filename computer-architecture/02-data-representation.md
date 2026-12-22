@@ -46,7 +46,7 @@ abs(x)   // still INT_MIN — undefined behaviour
 if (x + 1 < x)   // optimised to `false` — signed overflow can't happen
 ```
 
-**The check is deleted.** → [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]]
+**The check is deleted.** → [[languages/04-c/11-undefined-behaviour|Undefined Behaviour]]
 
 **Other languages choose differently:** Rust panics in debug and wraps in release (with explicit `wrapping_*`, `checked_*`, `saturating_*` methods); Java wraps, defined; Python has arbitrary precision integers and doesn't overflow at all.
 
@@ -196,13 +196,13 @@ struct Good { int b; char a; char c; };  // 8 bytes
 
 **Reorder struct fields** largest-first. Free memory savings.
 
-**Sanitizers find these.** `-fsanitize=undefined` catches signed overflow, misaligned access and more at runtime. **Run your tests under it** — it's the cheapest bug-finding available. → [[languages/04-c/13-debugging-and-tooling|Debugging and Tooling]]
+**Sanitizers find these.** `-fsanitize=undefined` catches signed overflow, misaligned access and more at runtime. **Run your tests under it** — it's the cheapest bug-finding available. → [[languages/04-c/14-debugging-and-tooling|Debugging and Tooling]]
 
 ---
 
 ## Related
 <!-- bite: fbb97785-f6f2-4946-a13b-ecbe39d69d88 -->
-- [[languages/04-c/04-types-and-integers|C: Types and Integers]] — the language-level view
+- [[languages/04-c/05-types-and-integers|C: Types and Integers]] — the language-level view
 - [[computer-architecture/09-the-memory-hierarchy|The Memory Hierarchy]] — why layout matters so much
 - [[computer-architecture/03-instruction-sets|Instruction Sets]] — what operates on this data
 - [[computer-architecture/index|Architecture map]]

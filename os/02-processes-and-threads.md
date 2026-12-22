@@ -56,7 +56,7 @@ high  ┌─────────────────┐
 low   └─────────────────┘
 ```
 
-Same picture as [[languages/04-c/07-memory-management|C's memory model]], seen from the kernel's side. `cat /proc/<pid>/maps` shows the real thing for any running process.
+Same picture as [[languages/04-c/08-memory-management|C's memory model]], seen from the kernel's side. `cat /proc/<pid>/maps` shows the real thing for any running process.
 
 ## `fork()`
 <!-- bite: 252688a4-07fa-4332-9ee4-6d6387d0c56f -->

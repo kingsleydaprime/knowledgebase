@@ -10,7 +10,7 @@ Question bank from the [[languages/04-c/index|C course]], built for the way C is
 Format: the question, what a **strong answer covers**, and the **detail worth adding** that separates memorised from understood.
 
 ## Files
-1. [[languages/04-c/interview/01-the-language-and-pointers|01 — The Language and Pointers]] — the compilation pipeline from `nm` evidence, headers and link errors read live, the signed/`sizeof` guard (lesson 04's corrected shape), decay exceptions, `const` placement, pointer arithmetic units, dangling/use-after-free/double-free shapes, struct versus parallel arrays, measured sizes, promotion, string literal mutability, and the three meanings of `static`
+1. [[languages/04-c/interview/01-the-language-and-pointers|01 — The Language and Pointers]] — the compilation pipeline from `nm` evidence, headers and link errors read live, the signed/`sizeof` guard (lesson 05's corrected shape), decay exceptions, `const` placement, pointer arithmetic units, dangling/use-after-free/double-free shapes, struct versus parallel arrays, measured sizes, promotion, string literal mutability, and the three meanings of `static`
 2. [[languages/04-c/interview/02-memory-layout-and-ub|02 — Memory Layout and Undefined Behaviour]] — `malloc` contracts and failure handling, the checked `realloc` grow, measured padding and offsets, strict aliasing with modelled-versus-measured labelling, sequencing, signed overflow pre-checks, `sizeof` versus `strlen`, flexible array members, lifetimes, and tagged unions
 3. [[languages/04-c/interview/03-stdlib-build-and-debugging|03 — Stdlib, Build and Debugging]] — `qsort` comparator contracts, `strtok_r` and its POSIX status, stdio buffering and encodings, Make header-touch rebuild sets, CMake targets out-of-source, reading the first diagnostic (clang absent, labelled), a real `gdb` batch session, the `NDEBUG` assert trap, counting-harness leak evidence, and warnings that ran
 
@@ -38,5 +38,5 @@ If you prepare nothing else:
 
 ## Related
 - [[languages/04-c/index|C course map]]
-- [[languages/04-c/14-capstone-1-the-logwatch-c-pipeline|Capstone 14 — Logwatch-c pipeline]] — the build these questions rehearse
+- [[languages/04-c/15-capstone-1-the-logwatch-c-pipeline|Capstone 14 — Logwatch-c pipeline]] — the build these questions rehearse
 - [[languages/01-java/interview/index|Java interview prep]] — the contrast: a hosted runtime versus inspecting the machine yourself

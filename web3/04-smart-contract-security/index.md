@@ -2,7 +2,7 @@
 
 **Smart contract security is keeping code that holds real money, cannot be patched, and can be called by anyone, from being drained.**
 
-**Read this alongside [[web3/03-smart-contracts-with-solidity/index|Smart Contracts with Solidity]], not after it.** In this domain security isn't an advanced topic bolted onto the language — it's the reason the language is used the way it is.
+**Read this alongside the [[languages/15-solidity/index|Solidity]] subject, not after it.** In this domain security isn't an advanced topic bolted onto the language — it's the reason the language is used the way it is.
 
 **If you read one lesson here, read [[web3/04-smart-contract-security/08-case-studies|Case Studies]].** It's the fastest way to understand why everything else in this section is written the way it is — and its table shows that the money went somewhere different from where the field's attention goes.
 
@@ -30,7 +30,7 @@ By the end of this section you will be able to:
 ## Related
 - [[web3/index|Web3]] — the whole subject
 - [[cybersecurity/index|Cybersecurity]] — the parent discipline, and what doesn't transfer
-- [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|10 — Testing and Tooling]] — fuzzing and invariants
+- [[languages/15-solidity/10-testing-and-tooling|10 — Testing and Tooling]] — fuzzing and invariants
 - [[cybersecurity/06-attacks-and-threats/index|Attacks and Threats]] — the web equivalents
 
 ## About this section

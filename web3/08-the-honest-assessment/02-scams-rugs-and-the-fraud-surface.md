@@ -43,7 +43,7 @@ Defences: **never sign anything you can't read** → [[web3/06-building-dapps/02
 
 **Address poisoning.** The attacker sends a zero-value transfer from an address whose first and last characters match one you use. Later you copy the address from your transaction history — and send to theirs. **Always verify the middle characters, and use an address book or ENS.**
 
-**Rug pulls.** The team takes the money. Variants: the liquidity pool is drained (**"soft rug"**); a hidden mint function creates unlimited tokens; a `blacklist` prevents everyone but the deployer from selling (**"honeypot"** — you can buy and never sell); or the contract is upgraded into something that drains it → [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|upgradeability]].
+**Rug pulls.** The team takes the money. Variants: the liquidity pool is drained (**"soft rug"**); a hidden mint function creates unlimited tokens; a `blacklist` prevents everyone but the deployer from selling (**"honeypot"** — you can buy and never sell); or the contract is upgraded into something that drains it → [[web3/03-smart-contracts/03-upgradeability-and-proxies|upgradeability]].
 
 **Deploying a token costs a few dollars and requires nobody's permission**, so this is manufactured at industrial scale → [[web3/01-foundations/07-tokens-coins-and-nfts|tokens]].
 

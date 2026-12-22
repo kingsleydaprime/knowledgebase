@@ -97,11 +97,11 @@ if (__atomic_load_n(&ready, __ATOMIC_ACQUIRE)) { // ...and visible after this
 }
 ```
 
-This is exactly the model exposed by [[languages/03-rust/13-concurrency|Rust's `Ordering`]], [[languages/05-cpp/13-concurrency|C++'s `std::memory_order`]], and Java's `volatile` — all four descend from the C++11 memory model, which is why the vocabulary is shared.
+This is exactly the model exposed by [[languages/03-rust/13-concurrency|Rust's `Ordering`]], [[languages/05-cpp/14-concurrency|C++'s `std::memory_order`]], and Java's `volatile` — all four descend from the C++11 memory model, which is why the vocabulary is shared.
 
 > **Use sequential consistency unless you can prove you need weaker.** The orderings are hard, the performance difference is usually irrelevant, and a mistake produces bugs that appear only on ARM, only under load, only in production. x86 is strongly ordered enough to hide most acquire/release mistakes; ARM is not, which is why "it worked on my laptop, it breaks on the server" is a real memory-ordering story now.
 
-**`volatile` is not a memory barrier.** In C and C++ it prevents the *compiler* caching a value in a register — nothing more. No atomicity, no ordering guarantee, no cross-core visibility. It's correct for memory-mapped hardware registers and signal handlers, and wrong for threading. (Java's `volatile` is different, and does imply barriers.) → [[languages/04-c/04-types-and-integers|C: volatile]]
+**`volatile` is not a memory barrier.** In C and C++ it prevents the *compiler* caching a value in a register — nothing more. No atomicity, no ordering guarantee, no cross-core visibility. It's correct for memory-mapped hardware registers and signal handlers, and wrong for threading. (Java's `volatile` is different, and does imply barriers.) → [[languages/04-c/05-types-and-integers|C: volatile]]
 
 ## Futexes
 <!-- bite: fa9727ac-182b-4de0-b603-58bfda00809f -->
@@ -200,7 +200,7 @@ Break any one and deadlock is impossible. **Breaking circular wait is the practi
 if (&a < &b) { lock(&a); lock(&b); } else { lock(&b); lock(&a); }
 ```
 
-C++'s `std::scoped_lock` does this for you across multiple mutexes, which is why it's preferred over nesting `lock_guard`s. → [[languages/05-cpp/13-concurrency|C++: Concurrency]]
+C++'s `std::scoped_lock` does this for you across multiple mutexes, which is why it's preferred over nesting `lock_guard`s. → [[languages/05-cpp/14-concurrency|C++: Concurrency]]
 
 ```bash
 gdb -p <pid>  →  thread apply all bt        # where is every thread stuck?

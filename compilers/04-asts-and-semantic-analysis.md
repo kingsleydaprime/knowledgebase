@@ -68,7 +68,7 @@ Everything in one `Vec`, referenced by index. The benefits are substantial:
 - **Cycles are trivial** — an index can point anywhere, so parent pointers and cross-references don't need `Rc<RefCell<>>`
 - **Cheap serialisation** — dump the `Vec`
 
-The cost is losing type safety at the index level (an `ExprId` could index the wrong arena) and slightly noisier code. **Every serious compiler does this** — rustc, Clang, Zig, and Roslyn all use arenas or index-based ASTs. → [[languages/04-c/07-memory-management|arenas]]
+The cost is losing type safety at the index level (an `ExprId` could index the wrong arena) and slightly noisier code. **Every serious compiler does this** — rustc, Clang, Zig, and Roslyn all use arenas or index-based ASTs. → [[languages/04-c/08-memory-management|arenas]]
 
 ## Walking the tree
 <!-- bite: f60c46b4-240b-49f5-b492-8c7bf0c7e6c6 -->
@@ -171,7 +171,7 @@ fn is_even(n: u32) -> bool { n == 0 || is_odd(n - 1) }     // is_odd not yet dec
 fn is_odd(n: u32) -> bool { n != 0 && is_even(n - 1) }
 ```
 
-Most languages hoist *items* (functions, types) and require sequential declaration of *locals*. C's forward declarations are the manual version of hoisting, and the reason [[languages/04-c/02-headers-and-the-translation-unit|headers exist]].
+Most languages hoist *items* (functions, types) and require sequential declaration of *locals*. C's forward declarations are the manual version of hoisting, and the reason [[languages/04-c/03-headers-and-the-translation-unit|headers exist]].
 
 JavaScript's `var` hoisting — the declaration moves but not the initialisation — is a well-known wart that `let` and `const` fixed with the temporal dead zone.
 

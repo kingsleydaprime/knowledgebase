@@ -271,7 +271,7 @@ def timer(label):
 
 Remove `try/finally` and an exception in the body propagates **through the `yield`**, so the code after it never runs and nothing prints — exactly when you most wanted the timing.
 
-**That's the entire value of `with`:** teardown that happens on the failure path, not only the happy one. Same reason `open()` is used this way, and the same reason [[languages/05-cpp/03-classes-and-raii|RAII]] exists.
+**That's the entire value of `with`:** teardown that happens on the failure path, not only the happy one. Same reason `open()` is used this way, and the same reason [[languages/05-cpp/04-classes-and-raii|RAII]] exists.
 
 **Re-run:** reproduced both ways — with `finally` the timing printed even though the body raised; without it, nothing printed on the raising path (and the timing printed on a clean exit).
 

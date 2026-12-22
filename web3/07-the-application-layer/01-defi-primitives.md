@@ -111,7 +111,7 @@ It is also **leverage stacked on unaudited assumptions**. Every layer inherits e
 ## Related
 <!-- bite: 95152b8e-4205-4193-84f1-e71393b8be43 -->
 - [[web3/04-smart-contract-security/05-oracle-and-price-manipulation|price manipulation]] — how these get attacked
-- [[web3/03-smart-contracts-with-solidity/07-token-standards|token standards]] — ERC-4626 vaults
+- [[web3/03-smart-contracts/02-token-standards|token standards]] — ERC-4626 vaults
 - [[web3/08-the-honest-assessment/01-what-blockchains-are-actually-good-for|what blockchains are good for]]
 - [[web3/04-smart-contract-security/06-mev-front-running-and-ordering|MEV]] — liquidations and sandwiching
 

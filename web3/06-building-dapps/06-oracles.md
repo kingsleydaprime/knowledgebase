@@ -130,7 +130,7 @@ uint256 alsoBad = uint256(blockhash(block.number - 1));
 <!-- bite: fc6b9c45-82ec-4b49-95e8-ab631d5c3487 -->
 - [[web3/04-smart-contract-security/05-oracle-and-price-manipulation|price manipulation]] — what goes wrong
 - [[web3/07-the-application-layer/01-defi-primitives|DeFi primitives]] — the main consumer
-- [[web3/03-smart-contracts-with-solidity/01-what-a-smart-contract-is|what contracts can't do]]
+- [[web3/03-smart-contracts/01-what-a-smart-contract-is|what contracts can't do]]
 - [[web3/06-building-dapps/01-the-dapp-architecture|the dapp architecture]]
 
 ## About this lesson

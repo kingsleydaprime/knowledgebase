@@ -159,7 +159,7 @@ merge:
 
 Properties worth noting: **SSA**, **typed** (every value has a type, which catches bugs in your own code generator), **infinite virtual registers** (`%0`, `%1`, … — real allocation happens later), and **three forms** — human-readable `.ll`, compact bitcode `.bc`, and an in-memory API.
 
-`nsw` = "no signed wrap", i.e. signed overflow is [[languages/04-c/10-undefined-behaviour|undefined]] and the optimiser may assume it can't happen. That's how a C-level UB rule becomes an optimisation licence, made explicit in the IR.
+`nsw` = "no signed wrap", i.e. signed overflow is [[languages/04-c/11-undefined-behaviour|undefined]] and the optimiser may assume it can't happen. That's how a C-level UB rule becomes an optimisation licence, made explicit in the IR.
 
 ```bash
 clang -S -emit-llvm foo.c -o foo.ll      # see the IR for any C program

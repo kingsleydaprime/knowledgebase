@@ -16,7 +16,7 @@ Can a compiler make your code faster than you wrote it? It is why the same code 
 
 An optimisation must **preserve observable behaviour** while improving some metric — usually speed, sometimes size.
 
-"Observable" is doing a lot of work in that sentence. It's defined by the language standard, and it's exactly why [[languages/04-c/10-undefined-behaviour|undefined behaviour]] matters: UB isn't observable, so the compiler may assume it doesn't happen and optimise accordingly. That's how a null check gets deleted because you dereferenced the pointer two lines earlier.
+"Observable" is doing a lot of work in that sentence. It's defined by the language standard, and it's exactly why [[languages/04-c/11-undefined-behaviour|undefined behaviour]] matters: UB isn't observable, so the compiler may assume it doesn't happen and optimise accordingly. That's how a null check gets deleted because you dereferenced the pointer two lines earlier.
 
 ## The classic passes
 <!-- bite: ea673947-31de-455f-9df0-1a9105c776ce -->
@@ -112,7 +112,7 @@ void f(int *a, int *b) {
 
 **Function calls to unknown code.** An opaque call might modify any global or any memory reachable through a pointer, so everything must be reloaded across it. `pure`/`const` attributes and inlining both help.
 
-**Volatile.** `volatile` explicitly forbids optimising accesses away — that's its entire purpose for hardware registers. → [[languages/04-c/04-types-and-integers|C: volatile]]
+**Volatile.** `volatile` explicitly forbids optimising accesses away — that's its entire purpose for hardware registers. → [[languages/04-c/05-types-and-integers|C: volatile]]
 
 **Exceptions and unwinding.** Every call is potentially a branch out, which constrains reordering. Part of why `-fno-exceptions` codebases are marginally faster.
 
@@ -131,7 +131,7 @@ gcc -flto -O2 ...
 lto = "fat"            # or "thin" — nearly as good, much faster to build
 ```
 
-**Devirtualisation** — prove a virtual call has one possible target and make it direct, then inline it. Critical for [[languages/05-cpp/06-inheritance-and-virtual-dispatch|C++]] and Java, where dynamic dispatch is everywhere. `final` helps enormously by telling the compiler no override exists.
+**Devirtualisation** — prove a virtual call has one possible target and make it direct, then inline it. Critical for [[languages/05-cpp/07-inheritance-and-virtual-dispatch|C++]] and Java, where dynamic dispatch is everywhere. `final` helps enormously by telling the compiler no override exists.
 
 **PGO** (profile-guided optimisation) — build instrumented, run a representative workload, rebuild using the profile:
 

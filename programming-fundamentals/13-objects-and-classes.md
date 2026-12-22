@@ -247,7 +247,7 @@ Try each one before you open the answer.
 <!-- bite: 6a415e21-ed91-4b44-ab8d-73da51bd62f7 -->
 - [[programming-fundamentals/14-programming-paradigms|programming paradigms]] — where OOP fits among the alternatives
 - [[languages/01-java/01-language/03-oop|OOP in Java]] — the same ideas with enforcement and full syntax
-- [[languages/05-cpp/03-classes-and-raii|classes and RAII in C++]] — objects tied to resource lifetime
+- [[languages/05-cpp/04-classes-and-raii|classes and RAII in C++]] — objects tied to resource lifetime
 - [[concepts/02-design-patterns/index|design patterns]] — the catalogue built on top of this
 - [[concepts/01-best-practices/07-solid-principles/index|SOLID]] — five rules for not making the mess described above
 

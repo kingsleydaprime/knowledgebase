@@ -150,7 +150,7 @@ And [[computer-architecture/13-performance|performance]] will discuss the power 
 **Read:**
 
 - [[compilers/08-code-generation|compilers/code generation]] — covers assembly output, object files, symbols and relocation
-- [[languages/04-c/01a-the-compilation-model|languages/c/the compilation model]] — the four stages, and why headers exist
+- [[languages/04-c/02-the-compilation-model|languages/c/the compilation model]] — the four stages, and why headers exist
 - [[os/11-syscalls-interrupts-and-the-abi|os/syscalls, interrupts and the ABI]] — the calling convention and how a program talks to the kernel
 
 > [!NOTE]

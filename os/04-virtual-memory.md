@@ -308,7 +308,7 @@ Try each one before you open the answer.
 - [[os/05-memory-allocation|Memory Allocation]] — what `malloc` does with this
 - [[os/07-filesystems-and-storage|Filesystems and Storage]] — the page cache from the other side
 - [[os/13-isolation-and-containers|Isolation and Containers]] — cgroup memory limits
-- [[languages/04-c/07-memory-management|C: Memory Management]] — the same picture from user space
+- [[languages/04-c/08-memory-management|C: Memory Management]] — the same picture from user space
 - [[os/index|OS course map]]
 
 ## About this lesson

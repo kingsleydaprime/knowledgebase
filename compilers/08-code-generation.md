@@ -160,7 +160,7 @@ Small, cheap, and it cleans up the debris that instruction selection and registe
 ## Assembling and linking
 <!-- bite: 47b608af-1df7-4017-8e70-7abed1caf967 -->
 
-Code generation emits assembly or object code; two more stages follow. → [[languages/04-c/01a-the-compilation-model|C: The Compilation Model]]
+Code generation emits assembly or object code; two more stages follow. → [[languages/04-c/02-the-compilation-model|C: The Compilation Model]]
 
 **The assembler** turns mnemonics into bytes and produces an object file with a symbol table and **relocations** — placeholders for addresses not yet known.
 
@@ -170,7 +170,7 @@ Code generation emits assembly or object code; two more stages follow. → [[lan
 
 That indirection is what makes `LD_PRELOAD` work: the dynamic linker resolves a symbol to whichever library comes first, so you can interpose your own `malloc`. It's also a small performance cost, and why `-static` binaries are marginally faster.
 
-**Lazy binding** resolves a function's address on first call, via a PLT stub. `LD_BIND_NOW` disables it, which is what `-Wl,-z,now` sets — required for full RELRO hardening. → [[languages/04-c/12-build-systems|Build Systems]]
+**Lazy binding** resolves a function's address on first call, via a PLT stub. `LD_BIND_NOW` disables it, which is what `-Wl,-z,now` sets — required for full RELRO hardening. → [[languages/04-c/13-build-systems|Build Systems]]
 
 ## Debug information
 <!-- bite: 417b4b68-7e27-4163-a47a-1ac251f4ee66 -->
@@ -203,7 +203,7 @@ For a JIT specifically, Cranelift or a hand-rolled assembler over a small instru
 - [[compilers/06-intermediate-representations|Intermediate Representations]] — the input
 - [[compilers/07-optimisation|Optimisation]] — what runs before this
 - [[os/11-syscalls-interrupts-and-the-abi|Syscalls and the ABI]] — the calling convention as a contract
-- [[languages/04-c/12-build-systems|C: Build Systems]] — assembling and linking, practically
+- [[languages/04-c/13-build-systems|C: Build Systems]] — assembling and linking, practically
 - [[compilers/index|Compilers course map]]
 
 ## About this lesson

@@ -16,7 +16,7 @@ Why write meaning down at all? When a language is described only in everyday Eng
 
 **A language specified in English is ambiguous.** Real consequences:
 
-**C's undefined behaviour** — the spec says a construct has no defined meaning, and compilers exploit that to delete your null checks. **A formal semantics makes exactly what's guaranteed unambiguous.** → [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]]
+**C's undefined behaviour** — the spec says a construct has no defined meaning, and compilers exploit that to delete your null checks. **A formal semantics makes exactly what's guaranteed unambiguous.** → [[languages/04-c/11-undefined-behaviour|Undefined Behaviour]]
 
 **JavaScript's `==`** — the coercion rules are famously surprising *because* they were specified operationally without a guiding principle.
 
@@ -128,7 +128,7 @@ $$\frac{\{I \wedge B\}\ C\ \{I\}}{\{I\}\ \text{while } B \text{ do } C\ \{I \wed
 
 **Why it matters:** **every compiler optimisation is a claim of equivalence.** Constant folding, dead code elimination, inlining, loop transformations — **each must preserve observable behaviour**, and "observable" needs defining.
 
-> **This is where UB does its work.** If a behaviour is *undefined*, the compiler is licensed to assume it never occurs — **so far more transformations become "equivalent"**, because programs exhibiting UB are outside what the semantics constrains. **UB is not a bug in the spec; it's a deliberate widening of the equivalence relation to enable optimisation.** → [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]]
+> **This is where UB does its work.** If a behaviour is *undefined*, the compiler is licensed to assume it never occurs — **so far more transformations become "equivalent"**, because programs exhibiting UB are outside what the semantics constrains. **UB is not a bug in the spec; it's a deliberate widening of the equivalence relation to enable optimisation.** → [[languages/04-c/11-undefined-behaviour|Undefined Behaviour]]
 
 ## Concurrency
 <!-- bite: 82b5cd93-1f51-4080-ae36-b205b76bcb19 -->
@@ -162,7 +162,7 @@ $$\frac{\{I \wedge B\}\ C\ \{I\}}{\{I\}\ \text{while } B \text{ do } C\ \{I \wed
 <!-- bite: a0b32889-7872-4cfa-a934-d5242a5fc948 -->
 - [[programming-language-theory/04-type-systems-formally|Type Systems Formally]] — soundness, proved against these semantics
 - [[mathematics/02-discrete-math/03-proof-techniques|Proof Techniques]] — loop invariants as induction
-- [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]] — semantics deliberately left open
+- [[languages/04-c/11-undefined-behaviour|Undefined Behaviour]] — semantics deliberately left open
 - [[programming-language-theory/index|PL theory map]]
 
 ## About this lesson

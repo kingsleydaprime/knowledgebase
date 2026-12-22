@@ -22,7 +22,7 @@ id: ff83737a-cab8-4e68-a3e1-6b156eb4c543
 ## What you need first
 <!-- bite: 2cfad9a4-5e72-4d2c-86f0-fe59447829ce -->
 
-- **Solidity basics** → [[web3/03-smart-contracts-with-solidity/02-solidity-fundamentals|Solidity fundamentals]]
+- **Solidity basics** → [[languages/15-solidity/02-solidity-fundamentals|Solidity fundamentals]]
 - **What a token actually is** → [[web3/01-foundations/07-tokens-coins-and-nfts|tokens, coins and NFTs]]
 - **Key derivation** → [[web3/01-foundations/03-cryptographic-primitives|cryptographic primitives]]
 - **Foundry** → [[web3/frameworks/solidity/index|the Solidity toolchain]]
@@ -84,7 +84,7 @@ function invariant_SupplyEqualsSumOfBalances() public view {
     // sum tracked actors' balances; must equal totalSupply
 }
 ```
-*Works when:* Foundry's invariant fuzzer runs thousands of random call sequences and it holds → [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|invariant testing]].
+*Works when:* Foundry's invariant fuzzer runs thousands of random call sequences and it holds → [[languages/15-solidity/10-testing-and-tooling|invariant testing]].
 
 **4. Deploy to a testnet, and verify.**
 
@@ -100,7 +100,7 @@ forge create src/MyToken.sol:MyToken \
 **Send some to a friend.** That's a real transfer on a real chain, of a thing you wrote.
 
 **5. Compare against OpenZeppelin.**
-Read `OpenZeppelin/contracts/token/ERC20/ERC20.sol` and diff it against yours mentally. **Every difference is a lesson** — the `_update` hook, the zero-address checks, the `unchecked` blocks and why each is provably safe → [[web3/03-smart-contracts-with-solidity/06-inheritance-and-libraries|OpenZeppelin]].
+Read `OpenZeppelin/contracts/token/ERC20/ERC20.sol` and diff it against yours mentally. **Every difference is a lesson** — the `_update` hook, the zero-address checks, the `unchecked` blocks and why each is provably safe → [[languages/15-solidity/06-inheritance-and-libraries|OpenZeppelin]].
 
 **Then use OpenZeppelin from now on.** Having written it yourself is exactly what earns you the right to stop.
 
@@ -215,7 +215,7 @@ function tokenURI(uint256 id) public pure returns (string memory) {
 
 ## Related
 <!-- bite: a45cdeb8-9c55-49e8-b9ea-34167400d5a6 -->
-- [[web3/03-smart-contracts-with-solidity/07-token-standards|token standards]] — what you just implemented, properly
+- [[web3/03-smart-contracts/02-token-standards|token standards]] — what you just implemented, properly
 - [[web3/01-foundations/07-tokens-coins-and-nfts|tokens, coins and NFTs]] — the theory
 - [[web3/frameworks/solidity/index|the Solidity toolchain]] — Foundry, in detail
 - [[build-your-own-shit/15-your-own-smart-contract-vm|your own smart contract VM]] — the machine this runs on

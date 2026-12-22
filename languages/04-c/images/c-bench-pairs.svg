@@ -1,6 +1,6 @@
 <svg role="img" width="629pt" height="211pt"
  viewBox="0.00 0.00 629.00 211.00" xmlns="http://www.w3.org/2000/svg">
-<title>Measured bench pairs from lesson 16 over one stated workload of 300000 records and 1024 keys, best of 3 rounds each: the hash aggregate best round is 0.0099 seconds against the list scan best round of 0.5873 seconds, an inequality claimed for this workload and this machine only.</title>
+<title>Measured bench pairs from lesson 17 over one stated workload of 300000 records and 1024 keys, best of 3 rounds each: the hash aggregate best round is 0.0099 seconds against the list scan best round of 0.5873 seconds, an inequality claimed for this workload and this machine only.</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 193.24)">
 <polygon fill="white" stroke="none" points="-18,18 -18,-193.24 611.1,-193.24 611.1,18 -18,18"/>
 <g id="node1" class="node">

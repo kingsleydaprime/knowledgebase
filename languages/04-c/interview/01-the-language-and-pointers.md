@@ -34,9 +34,9 @@ gcc pipe_main.o pipe_greet.o -o pipe_menu && ./pipe_menu   # greet=42
 
 **Follow-up:** The compile succeeds but the link fails with an undefined reference. Which stage's information is missing, and what do you check first?
 
-**Detail worth adding:** `nm` on the object that failed to satisfy the link. Here `pipe_main.o` lists `U greet` while `pipe_greet.o` lists `T greet`: the linker had a declaration by way of the header but no definition among the objects it was given. The fix is to put the defining object on the link line, not to edit the caller ([[languages/04-c/01a-the-compilation-model|The Compilation Model]]).
+**Detail worth adding:** `nm` on the object that failed to satisfy the link. Here `pipe_main.o` lists `U greet` while `pipe_greet.o` lists `T greet`: the linker had a declaration by way of the header but no definition among the objects it was given. The fix is to put the defining object on the link line, not to edit the caller ([[languages/04-c/02-the-compilation-model|The Compilation Model]]).
 
-**Revise:** [[languages/04-c/01a-the-compilation-model|The Compilation Model]].
+**Revise:** [[languages/04-c/02-the-compilation-model|The Compilation Model]].
 
 </details>
 
@@ -79,9 +79,9 @@ collect2: error: ld returned 1 exit status
 
 **Follow-up:** Why does including the header in both files not cause a multiple-definition error for an ordinary function declaration?
 
-**Detail worth adding:** A declaration promises a function exists; only a definition creates a symbol the linker must place exactly once. Including declarations in many translation units is the normal, intended use of a header — the error comes from repeating a definition, which is why shared globals belong in a header as `extern` declarations with one definition in a single `.c` file ([[languages/04-c/02-headers-and-the-translation-unit|Headers and the Translation Unit]]).
+**Detail worth adding:** A declaration promises a function exists; only a definition creates a symbol the linker must place exactly once. Including declarations in many translation units is the normal, intended use of a header — the error comes from repeating a definition, which is why shared globals belong in a header as `extern` declarations with one definition in a single `.c` file ([[languages/04-c/03-headers-and-the-translation-unit|Headers and the Translation Unit]]).
 
-**Revise:** [[languages/04-c/02-headers-and-the-translation-unit|Headers and the Translation Unit]].
+**Revise:** [[languages/04-c/03-headers-and-the-translation-unit|Headers and the Translation Unit]].
 
 </details>
 
@@ -117,9 +117,9 @@ size_t=8 void*=8 int32_t=4 uint64_t=8
 
 **Follow-up:** Our struct is written to disk with `fwrite` and read back by another program. Does `sizeof` settle that?
 
-**Detail worth adding:** No, because it contains padding between members whose placement is implementation-defined (measured in the layout round), so the file format must name each field's width and offset itself, usually by serialising field by field ([[languages/04-c/04-types-and-integers|Types and Integers]]).
+**Detail worth adding:** No, because it contains padding between members whose placement is implementation-defined (measured in the layout round), so the file format must name each field's width and offset itself, usually by serialising field by field ([[languages/04-c/05-types-and-integers|Types and Integers]]).
 
-**Revise:** [[languages/04-c/04-types-and-integers|Types and Integers]].
+**Revise:** [[languages/04-c/05-types-and-integers|Types and Integers]].
 
 </details>
 
@@ -160,9 +160,9 @@ assigned back to uint8_t wraps to=44
 
 **Follow-up:** A colleague writes `uint8_t total = price1 + price2 + price3;` for three menu items and tests with small prices. What breaks, and where?
 
-**Detail worth adding:** Nothing breaks until the running total crosses $255$: every intermediate addition is promoted, and only the final assignment truncates. Small-price tests pass while the stored total quietly wraps — the failure is deferred to real data, which is why totals belong in `int` or a wider exact type and narrow only at a stated boundary ([[languages/04-c/04-types-and-integers|Types and Integers]]).
+**Detail worth adding:** Nothing breaks until the running total crosses $255$: every intermediate addition is promoted, and only the final assignment truncates. Small-price tests pass while the stored total quietly wraps — the failure is deferred to real data, which is why totals belong in `int` or a wider exact type and narrow only at a stated boundary ([[languages/04-c/05-types-and-integers|Types and Integers]]).
 
-**Revise:** [[languages/04-c/04-types-and-integers|Types and Integers]].
+**Revise:** [[languages/04-c/05-types-and-integers|Types and Integers]].
 
 </details>
 
@@ -211,9 +211,9 @@ signed check passes; as size_t len is 18446744073709551615 bytes - copy NOT done
 
 **Follow-up:** The guard blocked the copy. So is the raw `len < sizeof(buf)` shape safe to keep?
 
-**Detail worth adding:** No — it is correct by accident: it refuses the negative length only because the conversion overshoots every bound. Anyone who later casts to silence `-Wsign-compare`, or switches the bound to a signed variable, flips it permissive. The signed-range test first (`len < 0`, then an unsigned comparison) is correct by construction ([[languages/04-c/04-types-and-integers|Types and Integers]]).
+**Detail worth adding:** No — it is correct by accident: it refuses the negative length only because the conversion overshoots every bound. Anyone who later casts to silence `-Wsign-compare`, or switches the bound to a signed variable, flips it permissive. The signed-range test first (`len < 0`, then an unsigned comparison) is correct by construction ([[languages/04-c/05-types-and-integers|Types and Integers]]).
 
-**Revise:** [[languages/04-c/04-types-and-integers|Types and Integers]].
+**Revise:** [[languages/04-c/05-types-and-integers|Types and Integers]].
 
 </details>
 
@@ -256,9 +256,9 @@ a[2]=30 *(a+2)=30 whole[2]=30
 
 **Follow-up:** `char s[] = "hello"` has `sizeof s` $6$ but `strlen(s)` $5$. Which exception is at work, and what would a parameter change?
 
-**Detail worth adding:** Initialising a char array from a literal copies the literal including its terminator into real storage, an exception to decay. Inside a function taking `char s[]`, only the pointer survives, `sizeof` becomes $8$, and length must come from `strlen` or a passed count — the single most common source of "my size check stopped working after I factored the function out" bugs ([[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]]).
+**Detail worth adding:** Initialising a char array from a literal copies the literal including its terminator into real storage, an exception to decay. Inside a function taking `char s[]`, only the pointer survives, `sizeof` becomes $8$, and length must come from `strlen` or a passed count — the single most common source of "my size check stopped working after I factored the function out" bugs ([[languages/04-c/07-arrays-strings-and-decay|Arrays, Strings and Decay]]).
 
-**Revise:** [[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]].
+**Revise:** [[languages/04-c/07-arrays-strings-and-decay|Arrays, Strings and Decay]].
 
 </details>
 
@@ -303,9 +303,9 @@ const_write.c:5:13: error: assignment of read-only location '*view'
 
 **Follow-up:** A function takes `const char *`. A caller passes its mutable buffer. Who is protected from what?
 
-**Detail worth adding:** The callee is protected from accidental writes through its parameter, and the caller accepts no constraint: passing `char *` where `const char *` is expected is always allowed, the qualifier being added, never removed. `const` in a parameter position is a promise the function makes about itself, which is why library signatures are full of it ([[languages/04-c/05-pointers|Pointers]]).
+**Detail worth adding:** The callee is protected from accidental writes through its parameter, and the caller accepts no constraint: passing `char *` where `const char *` is expected is always allowed, the qualifier being added, never removed. `const` in a parameter position is a promise the function makes about itself, which is why library signatures are full of it ([[languages/04-c/06-pointers|Pointers]]).
 
-**Revise:** [[languages/04-c/05-pointers|Pointers]].
+**Revise:** [[languages/04-c/06-pointers|Pointers]].
 
 </details>
 
@@ -345,9 +345,9 @@ one past end formed: 1
 
 **Follow-up:** Why does `(p + 4) - p` come back as $4$ and not $16$ — and which answer does a `memcpy` length need?
 
-**Detail worth adding:** Subtraction is defined in elements so that the two operations are inverses: add $n$ elements, subtract, get $n$ back. A byte count for `memcpy` therefore multiplies the element difference by `sizeof *p`, exactly as the second format above computes $16$ ([[languages/04-c/05-pointers|Pointers]]).
+**Detail worth adding:** Subtraction is defined in elements so that the two operations are inverses: add $n$ elements, subtract, get $n$ back. A byte count for `memcpy` therefore multiplies the element difference by `sizeof *p`, exactly as the second format above computes $16$ ([[languages/04-c/06-pointers|Pointers]]).
 
-**Revise:** [[languages/04-c/05-pointers|Pointers]].
+**Revise:** [[languages/04-c/06-pointers|Pointers]].
 
 </details>
 
@@ -384,9 +384,9 @@ exit:134
 
 **Follow-up:** We freed it and the test passed three runs in a row. Are we safe?
 
-**Detail worth adding:** No. A use-after-free that prints the old bytes and exits $0$ was recorded on this build in the memory lesson and is the expected shape until the block is recycled — the undefined behaviour is committed at the read, not at the crash. `free` then `p = NULL` turns the second free into a safe no-op and the read into a null dereference that faults loudly (signal $11$, exit $139$) instead of silently ([[languages/04-c/07-memory-management|Memory Management]]).
+**Detail worth adding:** No. A use-after-free that prints the old bytes and exits $0$ was recorded on this build in the memory lesson and is the expected shape until the block is recycled — the undefined behaviour is committed at the read, not at the crash. `free` then `p = NULL` turns the second free into a safe no-op and the read into a null dereference that faults loudly (signal $11$, exit $139$) instead of silently ([[languages/04-c/08-memory-management|Memory Management]]).
 
-**Revise:** [[languages/04-c/07-memory-management|Memory Management]].
+**Revise:** [[languages/04-c/08-memory-management|Memory Management]].
 
 </details>
 
@@ -430,9 +430,9 @@ sizeof Order=16 one allocation for 2 records
 
 **Follow-up:** We need every price, in order, forty times a second, and nothing else. Does the struct still win?
 
-**Detail worth adding:** That is the one case parallel arrays earn their keep: scanning a single contiguous `cents` array touches no dish bytes and no padding gaps. The honest answer names the access pattern first — whole-record operations favour the struct, single-field scans may favour column storage — and measures before optimising either ([[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]]).
+**Detail worth adding:** That is the one case parallel arrays earn their keep: scanning a single contiguous `cents` array touches no dish bytes and no padding gaps. The honest answer names the access pattern first — whole-record operations favour the struct, single-field scans may favour column storage — and measures before optimising either ([[languages/04-c/09-structs-unions-and-layout|Structs, Unions and Layout]]).
 
-**Revise:** [[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]].
+**Revise:** [[languages/04-c/09-structs-unions-and-layout|Structs, Unions and Layout]].
 
 </details>
 
@@ -468,9 +468,9 @@ array copy is mutable: Beans
 
 **Follow-up:** `strcpy` into the literal pointer "worked" in a colleague's demo on their machine. What did they actually demonstrate?
 
-**Detail worth adding:** Only that their build placed the literal in writable memory or never touched the page it faulted on — the write is undefined behaviour in every case, and the same code segfaults on this build. A demo that runs is not evidence the operation is legal; the const type is the evidence ([[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]]).
+**Detail worth adding:** Only that their build placed the literal in writable memory or never touched the page it faulted on — the write is undefined behaviour in every case, and the same code segfaults on this build. A demo that runs is not evidence the operation is legal; the const type is the evidence ([[languages/04-c/07-arrays-strings-and-decay|Arrays, Strings and Decay]]).
 
-**Revise:** [[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]].
+**Revise:** [[languages/04-c/07-arrays-strings-and-decay|Arrays, Strings and Decay]].
 
 </details>
 
@@ -484,7 +484,7 @@ The word `static` appears before a local variable, before a function, and inside
 **Strong answer covers:**
 
 - A local `static` keeps its storage for the programme's whole run: initialised once before `main`, it survives between calls, which the run below shows — $1$, then $2$, then $3$ across separate `printf` statements.
-- A file-scope `static` (variable or function) has internal linkage: visible only inside its translation unit, `t` not `T` in the symbol table — lesson 11's `grow` helper is exactly this.
+- A file-scope `static` (variable or function) has internal linkage: visible only inside its translation unit, `t` not `T` in the symbol table — lesson 12's `grow` helper is exactly this.
 - Neither changes a variable's type or a function's signature; both restrict visibility or lifetime, in different directions.
 - The unspecified-evaluation trap sits next door: printing `next_id(), next_id(), next_id()` in one call may come out $3, 2, 1$, because argument evaluation order is unspecified — separate statements are the fix.
 - `static` on a member of a struct does not exist; the word there belongs to storage-class discussion about the struct's own file placement.
@@ -512,9 +512,9 @@ int main(void) {
 
 **Follow-up:** Why is the file-scope `static` function preferable to a plain function for a helper like `grow`?
 
-**Detail worth adding:** It cannot collide with another translation unit's `grow` at link time and cannot be called from outside its file, so the header stays an honest list of the module's promises. The symbol table proves it: lesson 11's `nm` showed `grow` as local `t` in its own object and absent from every other object's undefined list ([[languages/04-c/02-headers-and-the-translation-unit|Headers and the Translation Unit]]).
+**Detail worth adding:** It cannot collide with another translation unit's `grow` at link time and cannot be called from outside its file, so the header stays an honest list of the module's promises. The symbol table proves it: lesson 12's `nm` showed `grow` as local `t` in its own object and absent from every other object's undefined list ([[languages/04-c/03-headers-and-the-translation-unit|Headers and the Translation Unit]]).
 
-**Revise:** [[languages/04-c/02-headers-and-the-translation-unit|Headers and the Translation Unit]].
+**Revise:** [[languages/04-c/03-headers-and-the-translation-unit|Headers and the Translation Unit]].
 
 </details>
 

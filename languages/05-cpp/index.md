@@ -31,36 +31,36 @@ If you take one idea from C++ into other languages, take that one. [[languages/0
 
 0. [[languages/05-cpp/00-introduction|00 — Introduction to C++]] — what C++ is, what it is for, and the route through this subject
 1. [[languages/05-cpp/01-installing-and-setting-up-cpp|01 — Installing and Setting Up C++]] — install a C++ compiler on any system, record your version, set up VS Code, build the `menu/` greeting with `g++`, and see why `gcc` can't link it
-    - [[languages/05-cpp/01a-what-cpp-added|01a — What C++ Added]] — the zero-overhead principle, what it added to C, what it kept, and the "several languages in one" problem
-2. [[languages/05-cpp/02-references-and-const|02 — References and `const`]] — references vs pointers, `const` correctness, `auto`, and the argument-passing rules
+2. [[languages/05-cpp/02-what-cpp-added|02 — What C++ Added]] — the zero-overhead principle, what it added to C, what it kept, and the "several languages in one" problem
+3. [[languages/05-cpp/03-references-and-const|03 — References and `const`]] — references vs pointers, `const` correctness, `auto`, and the argument-passing rules
 
 **The core**
 
-3. [[languages/05-cpp/03-classes-and-raii|03 — Classes and RAII]] — **the central note.** Constructors, destructors, and why RAII beats every other cleanup mechanism
-4. [[languages/05-cpp/04-copy-move-and-the-rule-of-five|04 — Copy, Move and the Rule of Five]] — what happens when your class owns something; move semantics; the Rule of Zero you should actually follow
-5. [[languages/05-cpp/05-smart-pointers-and-ownership|05 — Smart Pointers and Ownership]] — `unique_ptr`, `shared_ptr`, `weak_ptr`, and expressing ownership in a signature
+4. [[languages/05-cpp/04-classes-and-raii|04 — Classes and RAII]] — **the central note.** Constructors, destructors, and why RAII beats every other cleanup mechanism
+5. [[languages/05-cpp/05-copy-move-and-the-rule-of-five|05 — Copy, Move and the Rule of Five]] — what happens when your class owns something; move semantics; the Rule of Zero you should actually follow
+6. [[languages/05-cpp/06-smart-pointers-and-ownership|06 — Smart Pointers and Ownership]] — `unique_ptr`, `shared_ptr`, `weak_ptr`, and expressing ownership in a signature
 
 **Polymorphism**
 
-6. [[languages/05-cpp/06-inheritance-and-virtual-dispatch|06 — Inheritance and Virtual Dispatch]] — vtables, slicing, the diamond, and why modern C++ uses far less inheritance
-7. [[languages/05-cpp/07-operator-overloading|07 — Operator Overloading]] — making your types behave like built-ins, and the rules that stop it becoming a problem
-8. [[languages/05-cpp/08-templates-and-concepts|08 — Templates and Concepts]] — monomorphisation, the notorious error messages, and the C++20 feature that fixed them
+7. [[languages/05-cpp/07-inheritance-and-virtual-dispatch|07 — Inheritance and Virtual Dispatch]] — vtables, slicing, the diamond, and why modern C++ uses far less inheritance
+8. [[languages/05-cpp/08-operator-overloading|08 — Operator Overloading]] — making your types behave like built-ins, and the rules that stop it becoming a problem
+9. [[languages/05-cpp/09-templates-and-concepts|09 — Templates and Concepts]] — monomorphisation, the notorious error messages, and the C++20 feature that fixed them
 
 **The standard library**
 
-9. [[languages/05-cpp/09-the-stl-containers|09 — The STL Containers]] — what to reach for, what each costs, and the invalidation rules
-10. [[languages/05-cpp/10-iterators-and-algorithms|10 — Iterators and Algorithms]] — the design that made the STL famous, plus C++20 ranges
+10. [[languages/05-cpp/10-the-stl-containers|10 — The STL Containers]] — what to reach for, what each costs, and the invalidation rules
+11. [[languages/05-cpp/11-iterators-and-algorithms|11 — Iterators and Algorithms]] — the design that made the STL famous, plus C++20 ranges
 
 **The hard parts**
 
-11. [[languages/05-cpp/11-exceptions-and-error-handling|11 — Exceptions and Error Handling]] — safety guarantees, `noexcept`, and why a large slice of the industry disables exceptions
-12. [[languages/05-cpp/12-constexpr-and-compile-time|12 — `constexpr` and Compile-Time Computation]] — running your code during compilation
-13. [[languages/05-cpp/13-concurrency|13 — Concurrency]] — threads, the memory model, and the fact that none of it is checked
+12. [[languages/05-cpp/12-exceptions-and-error-handling|12 — Exceptions and Error Handling]] — safety guarantees, `noexcept`, and why a large slice of the industry disables exceptions
+13. [[languages/05-cpp/13-constexpr-and-compile-time|13 — `constexpr` and Compile-Time Computation]] — running your code during compilation
+14. [[languages/05-cpp/14-concurrency|14 — Concurrency]] — threads, the memory model, and the fact that none of it is checked
 
 **Practice**
 
-14. [[languages/05-cpp/14-modern-cpp-and-modules|14 — Modern C++ and Modules]] — what each standard changed, **the subset to write**, and why headers persist despite modules
-15. [[languages/05-cpp/15-build-tooling-and-ecosystem|15 — Build Tooling and Ecosystem]] — CMake, the package-manager situation, and the tools that catch what the compiler won't
+15. [[languages/05-cpp/15-modern-cpp-and-modules|15 — Modern C++ and Modules]] — what each standard changed, **the subset to write**, and why headers persist despite modules
+16. [[languages/05-cpp/16-build-tooling-and-ecosystem|16 — Build Tooling and Ecosystem]] — CMake, the package-manager situation, and the tools that catch what the compiler won't
 
 ## The subset to write
 
@@ -70,7 +70,7 @@ C++ will happily let you write 1998 C++, and a real codebase usually contains th
 
 **Don't:** `new`/`delete` · raw owning pointers · C arrays and `char*` · `using namespace std;` · `#define` constants · deep inheritance hierarchies · C-style casts
 
-`clang-tidy` with `modernize-*` and `cppcoreguidelines-*` enforces most of that automatically — which is the practical answer to a language too large to hold in your head. → lesson 15.
+`clang-tidy` with `modernize-*` and `cppcoreguidelines-*` enforces most of that automatically — which is the practical answer to a language too large to hold in your head. → lesson 16.
 
 ## How safe C++ is
 

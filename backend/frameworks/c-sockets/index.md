@@ -165,8 +165,8 @@ If the reason is an existing native codebase, look at [[backend/frameworks/drogo
 ## The things to know
 
 - **You are writing the accept loop.** `socket` → `bind` → `listen` → `accept`, then `epoll` (Linux) or `kqueue` (BSD) for readiness → note 01
-- **Parsing is where the bugs are.** Use `llhttp` or `picohttpparser` rather than writing one for production, and [[languages/04-c/13-debugging-and-tooling|fuzz it]] if you do → note 02
-- **No string type** means every buffer needs an explicit length and bound → [[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]]
+- **Parsing is where the bugs are.** Use `llhttp` or `picohttpparser` rather than writing one for production, and [[languages/04-c/14-debugging-and-tooling|fuzz it]] if you do → note 02
+- **No string type** means every buffer needs an explicit length and bound → [[languages/04-c/07-arrays-strings-and-decay|Arrays, Strings and Decay]]
 - **Lifetimes across an event loop are the hard part** — a connection's buffers must outlive the callback that queued them, and there's no ownership system to help
 - **`SIGPIPE` will kill your process** when a client disconnects mid-write, unless you ignore it
 

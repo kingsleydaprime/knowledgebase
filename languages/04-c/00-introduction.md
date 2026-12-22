@@ -39,11 +39,11 @@ The analogy stops at the machine's obedience. A machine part does only what the 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **C is compiled to machine code.** Each file is compiled on its own, then linked into one program (lessons 01 and 02).
-2. **A pointer is an address.** It says where a value lives in memory, and most of C's power and danger come from it (lesson 05).
-3. **You manage memory yourself.** You ask for memory and give it back; forget, and it leaks; give it back twice, and the program breaks (lesson 07).
-4. **Arrays and strings are just memory.** A string ends at a zero byte, and nothing checks that you stay inside the array (lesson 06).
-5. **Some mistakes have no defined result.** Undefined behaviour can seem to work today and fail tomorrow, so you learn which mistakes cause it (lesson 10).
+1. **C is compiled to machine code.** Each file is compiled on its own, then linked into one program (lessons 02 and 03).
+2. **A pointer is an address.** It says where a value lives in memory, and most of C's power and danger come from it (lesson 06).
+3. **You manage memory yourself.** You ask for memory and give it back; forget, and it leaks; give it back twice, and the program breaks (lesson 08).
+4. **Arrays and strings are just memory.** A string ends at a zero byte, and nothing checks that you stay inside the array (lesson 07).
+5. **Some mistakes have no defined result.** Undefined behaviour can seem to work today and fail tomorrow, so you learn which mistakes cause it (lesson 11).
 
 ## What you'll learn in this subject
 <!-- bite: 7fcc4ba3-8f7e-40bc-b828-d33e9ab72625 -->
@@ -51,17 +51,17 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 The route follows how a program is built, then types and pointers, then memory managed by hand, and finally the tooling that stands in for a safety net:
 
 - **Set up:** [[languages/04-c/01-installing-and-setting-up-c|Installing and Setting Up C]].
-- **The model:** [[languages/04-c/01a-the-compilation-model|The Compilation Model]]; [[languages/04-c/02-headers-and-the-translation-unit|Headers and the Translation Unit]]; [[languages/04-c/03-the-preprocessor|The Preprocessor]].
-- **Types and arrays:** [[languages/04-c/04-types-and-integers|Types and Integers]]; [[languages/04-c/05-pointers|Pointers]]; [[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]].
-- **Managing memory yourself:** [[languages/04-c/07-memory-management|Memory Management]]; [[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]].
-- **Using it:** [[languages/04-c/09-the-standard-library|The Standard Library]]; [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]]; [[languages/04-c/11-modular-c-and-project-structure|Modular C and Project Structure]].
-- **Tooling:** [[languages/04-c/12-build-systems|Build Systems]]; [[languages/04-c/13-debugging-and-tooling|Debugging and Tooling]].
-- **Capstone, assembled yourself:** [[languages/04-c/14-capstone-1-the-logwatch-c-pipeline|Capstone 1]]; [[languages/04-c/15-capstone-2-the-hash-table|Capstone 2]]; [[languages/04-c/16-capstone-3-the-report-tests-and-benchmark|Capstone 3]].
+- **The model:** [[languages/04-c/02-the-compilation-model|The Compilation Model]]; [[languages/04-c/03-headers-and-the-translation-unit|Headers and the Translation Unit]]; [[languages/04-c/04-the-preprocessor|The Preprocessor]].
+- **Types and arrays:** [[languages/04-c/05-types-and-integers|Types and Integers]]; [[languages/04-c/06-pointers|Pointers]]; [[languages/04-c/07-arrays-strings-and-decay|Arrays, Strings and Decay]].
+- **Managing memory yourself:** [[languages/04-c/08-memory-management|Memory Management]]; [[languages/04-c/09-structs-unions-and-layout|Structs, Unions and Layout]].
+- **Using it:** [[languages/04-c/10-the-standard-library|The Standard Library]]; [[languages/04-c/11-undefined-behaviour|Undefined Behaviour]]; [[languages/04-c/12-modular-c-and-project-structure|Modular C and Project Structure]].
+- **Tooling:** [[languages/04-c/13-build-systems|Build Systems]]; [[languages/04-c/14-debugging-and-tooling|Debugging and Tooling]].
+- **Capstone, assembled yourself:** [[languages/04-c/15-capstone-1-the-logwatch-c-pipeline|Capstone 1]]; [[languages/04-c/16-capstone-2-the-hash-table|Capstone 2]]; [[languages/04-c/17-capstone-3-the-report-tests-and-benchmark|Capstone 3]].
 - **Interview bank:** [[languages/04-c/interview/index|C — Interview Prep]], for when you can build and want to explain it under questions.
 
 By the end, the programs in view are the ones underneath everything else: kernels, runtimes, databases, libraries other languages call into, and small systems built close to the hardware.
 
-Lessons 01 to 05 grow one small program, `menu/`, a step at a time. By the end you will have built `logwatch-c`, a standard-library-only program that reads log lines, counts them by path in a hash table you write yourself, and writes a sorted report, with its own tests and a benchmark.
+Lessons 01 to 06 grow one small program, `menu/`, a step at a time. By the end you will have built `logwatch-c`, a standard-library-only program that reads log lines, counts them by path in a hash table you write yourself, and writes a sorted report, with its own tests and a benchmark.
 
 **Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. On Windows, lesson 01 sets up WSL, which needs a restart. Lesson 01 installs the compiler and VS Code; nothing needs installing before it.
 

@@ -52,7 +52,7 @@ SLOAD   subsequent            100 gas     ("warm")
 MSTORE  memory write              3 gas
 ```
 
-**Storage is roughly 1000× the cost of memory.** That single ratio explains most of what looks like weird Solidity: packing variables into shared slots, caching a storage value in a local before a loop, emitting an event instead of storing data, and using `calldata` rather than `memory` for function arguments → [[web3/03-smart-contracts-with-solidity/09-gas-optimisation|gas optimisation]].
+**Storage is roughly 1000× the cost of memory.** That single ratio explains most of what looks like weird Solidity: packing variables into shared slots, caching a storage value in a local before a loop, emitting an event instead of storing data, and using `calldata` rather than `memory` for function arguments → [[languages/15-solidity/09-gas-optimisation|gas optimisation]].
 
 The cold/warm distinction is **EIP-2929**, introduced to price DoS-shaped access patterns correctly. It's why the *first* read of an address or slot in a transaction is much more expensive than the second.
 
@@ -63,7 +63,7 @@ You will not write bytecode, but these appear in every stack trace, gas report a
 
 - **`CALL`** — call another contract. Passes value, **gives it a fresh memory and its own storage context**
 - **`STATICCALL`** — call, but revert if the callee attempts any state change. This is what `view` compiles to, and it's a genuine safety boundary
-- **`DELEGATECALL`** — **run another contract's code in *your* storage, with *your* `msg.sender`.** Powers libraries and every proxy upgrade pattern, and is the single most dangerous opcode in the machine → [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|proxies]]
+- **`DELEGATECALL`** — **run another contract's code in *your* storage, with *your* `msg.sender`.** Powers libraries and every proxy upgrade pattern, and is the single most dangerous opcode in the machine → [[web3/03-smart-contracts/03-upgradeability-and-proxies|proxies]]
 - **`CREATE` / `CREATE2`** — deploy. `CREATE2` derives the address from a salt instead of the nonce, so **the address is known before deployment** — the basis of counterfactual wallets
 - **`SELFDESTRUCT`** — largely neutered by EIP-6780 (Dencun, 2024); it no longer deletes code except in the same transaction that created it. Old tutorials are wrong about this
 - **`LOG0`–`LOG4`** — emit an event. Written to the receipt, **not readable from any contract**, and far cheaper than storage

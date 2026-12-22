@@ -13,7 +13,7 @@ id: a3ec7db0-4b05-4d10-a075-b94b83149f3d
 
 **And what you're deliberately not:** implementing all 140 EVM opcodes, writing a Solidity compiler, or being fast. **The goal is that gas, storage costs, reverts and delegatecall stop being rules you follow and become mechanisms you built.**
 
-**This is the deepest of the three web3 guides**, and it's the one that makes [[web3/03-smart-contracts-with-solidity/index|Solidity]] stop feeling arbitrary.
+**This is the deepest of the three web3 guides**, and it's the one that makes [[web3/03-smart-contracts/index|Solidity]] stop feeling arbitrary.
 
 ## What you need first
 <!-- bite: ac158266-ac1e-4f13-895c-003480ac5306 -->
@@ -99,7 +99,7 @@ A dict per contract address, surviving between calls. Charge 20,000 for zero→n
 
 _Works when:_ two separate executions against the same contract see each other's writes, **and the gas report shows storage dominating everything else.**
 
-**Print total gas broken down by opcode.** Seeing `SSTORE` account for 95% of a program's cost is the single most useful output this project produces → [[web3/03-smart-contracts-with-solidity/09-gas-optimisation|gas optimisation]].
+**Print total gas broken down by opcode.** Seeing `SSTORE` account for 95% of a program's cost is the single most useful output this project produces → [[languages/15-solidity/09-gas-optimisation|gas optimisation]].
 
 **7. A world state, and deployment.**
 `{address: {balance, code, storage}}`. Deployment runs **init code** whose _return value_ becomes the stored code.
@@ -133,10 +133,10 @@ _Works when:_ A delegatecalls B, B's code writes to slot 0, and **A's slot 0 cha
 
 **Now build a proxy:** contract A holds data and a pointer to B; every call to A delegatecalls B. **Then swap the pointer to C and watch A's behaviour change while its data persists.** You have just implemented upgradeable contracts in about 15 lines.
 
-**And you'll immediately see the danger:** B's code writes whatever slot _it_ thinks it's writing, into A's storage. **Change B's variable ordering and A's data is reinterpreted.** That's the storage-collision bug that has bricked real protocols, and it will be obvious → [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|proxies]].
+**And you'll immediately see the danger:** B's code writes whatever slot _it_ thinks it's writing, into A's storage. **Change B's variable ordering and A's data is reinterpreted.** That's the storage-collision bug that has bricked real protocols, and it will be obvious → [[web3/03-smart-contracts/03-upgradeability-and-proxies|proxies]].
 
 **11. Optional: `LOG`, and a tiny assembler.**
-`LOG` appends to a receipt list — **and note there's no opcode to read it back.** That asymmetry is the whole of [[web3/03-smart-contracts-with-solidity/05-events-and-logs|events]].
+`LOG` appends to a receipt list — **and note there's no opcode to read it back.** That asymmetry is the whole of [[languages/15-solidity/05-events-and-logs|events]].
 
 A text assembler (`PUSH1 5 / PUSH1 3 / ADD`) makes writing test programs far less painful, and it's ~50 lines.
 
@@ -175,14 +175,14 @@ A text assembler (`PUSH1 5 / PUSH1 3 / ADD`) makes writing test programs far les
 
 **You will have learned:** why gas exists and why it's charged the way it is; why storage costs 1000× memory and what that does to how contracts are written; what a revert actually rolls back; why `DELEGATECALL` powers every upgrade pattern and why storage layout is then load-bearing; and why determinism forces out floats, randomness and I/O.
 
-**Solidity will stop feeling arbitrary.** Nearly every rule in [[web3/03-smart-contracts-with-solidity/index|section 03]] is a consequence of something you implemented here.
+**Solidity will stop feeling arbitrary.** Nearly every rule in [[web3/03-smart-contracts/index|section 03]] is a consequence of something you implemented here.
 
 ## Related
 <!-- bite: af4e9b70-58d2-4187-9103-25d0f5bc69a8 -->
 
 - [[compilers/10-bytecode-and-virtual-machines|bytecode VMs]] — the direct prerequisite
 - [[web3/02-ethereum-and-the-evm/02-the-evm|the EVM]] — what you're building a toy of
-- [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|proxies]] — step 10, in production
+- [[web3/03-smart-contracts/03-upgradeability-and-proxies|proxies]] — step 10, in production
 - [[build-your-own-shit/04-your-own-language|your own language]] — the compiler front-end to this back-end
 
 _Source: [reference] — build guide, Aug 2026._

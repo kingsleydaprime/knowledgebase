@@ -1,4 +1,4 @@
-"""Draw the pictures for C lessons 01-05 (languages/04-c).
+"""Draw the pictures for C lessons 02-06 (languages/04-c).
 
     python3 scripts/diagrams/c_course.py      # run from the vault root
 
@@ -19,7 +19,7 @@ that machine's measured values, not a language promise: the lessons say so.
 Sanitizer builds were attempted once and failed on that machine (the static
 ASan/UBSan runtime libraries are not installed), so no picture claims any
 sanitizer output; memory-error demos that need sanitizers are labelled
-fragments in lesson 05.
+fragments in lesson 06.
 """
 import os
 import sys
@@ -54,7 +54,7 @@ PIPELINE = [
 
 
 def pipeline_model():
-    """Lesson 01's four stages, run exactly as printed on the recording
+    """Lesson 02's four stages, run exactly as printed on the recording
     machine: gcc -E expanded main.c (the tail of the .i file carried the
     preprocessed main), gcc -S emitted assembly naming main and calling
     printf, gcc -c produced an object with T main and U printf, and the
@@ -84,7 +84,7 @@ def pipeline():
 # ------------------------------------------------------- 02 translation units
 
 def translation_units_model():
-    """Lesson 02's separate compilation, run exactly as printed. Two
+    """Lesson 03's separate compilation, run exactly as printed. Two
     translation units: prices.c including prices.h defines jollof, rice and
     beans prices and menu_total_cents, and main.c including prices.h only
     declares them. Each compiles alone to its own .o (nm showed the two
@@ -124,7 +124,7 @@ def translation_units():
 # ---------------------------------------------------------------- 03 macros
 
 def macro_expansion_model():
-    """Lesson 03's expansions, copied from the real gcc -E run printed there.
+    """Lesson 04's expansions, copied from the real gcc -E run printed there.
     The unparenthesised SQUARE_BAD(2+3) expands to 2+3 * 2+3, which the
     compiler reads as 2 + (3 * 2) + 3 = 11. The parenthesised SQUARE(2+3)
     expands to ((2+3) * (2+3)) = 25. DOUBLE_BAD(3+1) expands to (3+1 * 2),
@@ -158,7 +158,7 @@ def macro_expansion():
 # ---------------------------------------------------------------- 04 sizes
 
 # Measured on the recording machine (gcc 16.2.1, linux/amd64) by the sizeof
-# program printed in lesson 04. These are that machine's answers, not
+# program printed in lesson 05. These are that machine's answers, not
 # guarantees: the lesson's table says exactly that.
 MEASURED_SIZES = {
     'char': 1, 'signed char': 1, 'unsigned char': 1,
@@ -169,7 +169,7 @@ MEASURED_SIZES = {
 
 
 def type_sizes_model():
-    """Lesson 04's measured sizeof table. The standard guarantees only
+    """Lesson 05's measured sizeof table. The standard guarantees only
     minimums (char at least 1 byte, short and int at least 2, long at least
     4, long long at least 8), which the model asserts as floors; the exact
     numbers drawn are the recording machine's measured answers."""
@@ -201,13 +201,13 @@ def type_sizes():
 # ------------------------------------------------------------- 05 pointer walk
 
 BILLS = [10, 20, 30, 40, 50]
-INT_SIZE_MEASURED = 4  # sizeof(int) measured in lesson 04 on the recording machine
+INT_SIZE_MEASURED = 4  # sizeof(int) measured in lesson 05 on the recording machine
 
 
 def pointer_walk_model():
-    """Lesson 05's pointer arithmetic walk over int bills[5] = {10, 20, 30,
+    """Lesson 06's pointer arithmetic walk over int bills[5] = {10, 20, 30,
     40, 50}. Pointer arithmetic scales by the pointed-to type: with a
-    4-byte int (measured in lesson 04), p + i sits i * 4 bytes along, so the
+    4-byte int (measured in lesson 05), p + i sits i * 4 bytes along, so the
     byte offsets are 0, 4, 8, 12, 16, and the element difference between the
     first and last elements is ptrdiff_t 4, not 16. The one-past-the-end
     pointer sits at offset 5 elements and may be formed and compared but
@@ -257,14 +257,14 @@ if __name__ == '__main__':
 
 # ---------------------------------------------------------- batch 2: 06 decay
 # Measured on the recording machine (gcc 16.2.1, -std=c17 -Wall -Wextra) by
-# the decay_check.c programme printed in lesson 06: sizeof int[5] is 20,
+# the decay_check.c programme printed in lesson 07: sizeof int[5] is 20,
 # sizeof a pointer is 8, a parameter's sizeof is 8, sizeof *ptr-to-array is
 # 20, a 3x4 int grid is 48 bytes with grid[0] 16, grid[1][2] sits 6 elements
 # along, char s[] = "hello" is 6 bytes against strlen 5. Sanitizer/valgrind
 # output is claimed nowhere below; valgrind is absent on that machine.
 
 def array_decay_model():
-    """Lesson 06's decay measurements, asserted from the run it prints."""
+    """Lesson 07's decay measurements, asserted from the run it prints."""
     int_sz = MEASURED_SIZES['int']
     ptr_sz = MEASURED_SIZES['void *']
     assert int_sz == 4 and ptr_sz == 8
@@ -298,7 +298,7 @@ def array_decay():
 # ------------------------------------------------------- batch 2: 07 heap states
 
 def heap_lifecycle_model():
-    """Lesson 07's counting-harness trace, asserted from heap_count_check.c:
+    """Lesson 08's counting-harness trace, asserted from heap_count_check.c:
     1 block 6 bytes, grow to 1 block 64 bytes, failed grow keeps contents,
     a leaked 100-byte block reads as 2 blocks 164 bytes, then 0 and 0."""
     blocks, byts = 0, 0
@@ -352,7 +352,7 @@ def _place(members):
 
 
 def struct_padding_model():
-    """Lesson 08's measured layout, recomputed from alignments and asserted
+    """Lesson 09's measured layout, recomputed from alignments and asserted
     against the offsetof/sizeof run printed there: Bad 12 at 0/4/8, Good 8
     at 0/4/5, menu Order 16 at 0/8/12, packed Bad 6 at 0/1/5, tagged Value
     16 with as at 8, flexible Buffer header 8 with data at 8."""
@@ -389,7 +389,7 @@ def struct_padding():
 # ----------------------------------------------------- batch 2: 09 stdlib map
 
 def stdlib_map_model():
-    """Lesson 09's run numbers: qsort order, strtol wrapper codes, the
+    """Lesson 10's run numbers: qsort order, strtol wrapper codes, the
     snprintf wanted-length, the strtok_r tokens, and the seeded rand triple
     recorded on this libc (implementation values, asserted only as recorded)."""
     bills = [3000, 1800, 2500, 3000]
@@ -422,7 +422,7 @@ def stdlib_map():
 # ------------------------------------------------- batch 2: 10 UB kinds/licence
 
 def ub_rules_model():
-    """Lesson 10's recorded outcomes, asserted as recorded (none promised):
+    """Lesson 11's recorded outcomes, asserted as recorded (none promised):
     the after-the-fact overflow check answered 0 where the pre-check
     answered 1 (INT_MAX, 1) at both -O0 and -O2 on this build; the constant
     1<<32 printed 1 at -O0 and 0 at -O2; division by zero faulted SIGFPE
@@ -481,7 +481,7 @@ if __name__ == '__main__':
 
 
 # ------------------------------------------------- batch 3: 11 project layout
-# Asserted from the menu11 run printed in lesson 11: six kept files (two
+# Asserted from the menu11 run printed in lesson 12: six kept files (two
 # public headers under include/menu, three sources under src, one test),
 # module pairs prices and stack (.h + .c each), nm showing the five stack
 # symbols defined T in stack.o and undefined U in main.o with the static
@@ -497,7 +497,7 @@ STACK_SYMBOLS = ['stack_create', 'stack_destroy', 'stack_push', 'stack_pop', 'st
 
 
 def project_layout_model():
-    """Lesson 11's layout and nm evidence, asserted from its run."""
+    """Lesson 12's layout and nm evidence, asserted from its run."""
     assert len(MENU11_FILES) == 6
     assert [f for f in MENU11_FILES if f.startswith('include/')] == [
         'include/menu/prices.h', 'include/menu/stack.h']
@@ -517,7 +517,7 @@ def project_layout_model():
 
 def project_layout():
     project_layout_model()
-    graph('project-layout', 'The menu project layout after lesson 11 from the run it prints: two public '
+    graph('project-layout', 'The menu project layout after lesson 12 from the run it prints: two public '
           'headers prices h and stack h under include menu, the matching prices c and stack c plus main c '
           'under src, one test file test stack c under tests, the five stack symbols defined in stack '
           'object and undefined in main object at link time with the static helper grow local to stack c '
@@ -540,7 +540,7 @@ def project_layout():
 
 
 # ------------------------------------------------------- batch 3: 12 build graph
-# Asserted from the actual make and cmake runs printed in lesson 12 on this
+# Asserted from the actual make and cmake runs printed in lesson 13 on this
 # machine (GNU Make 4.4.1, CMake 4.3.0): the four make commands of a parallel
 # build, the .d dependencies build/main.d names, and the incremental rebuild
 # sets after touching each header under both tools. Touching prices.h
@@ -557,7 +557,7 @@ MAKE_PARALLEL_COMMANDS = [
 
 
 def build_graph_model():
-    """Lesson 12's make graph and incremental sets, from the runs printed."""
+    """Lesson 13's make graph and incremental sets, from the runs printed."""
     cmds = MAKE_PARALLEL_COMMANDS
     assert len(cmds) == 4 and all('-MMD -MP' in c for c in cmds[:3])
     assert cmds[3].endswith('-o menu -lm') and '$^' not in cmds[3]
@@ -581,7 +581,7 @@ def build_graph_model():
 
 def build_graph():
     build_graph_model()
-    graph('build-graph', 'The menu build graph from the actual make run in lesson 12: three parallel '
+    graph('build-graph', 'The menu build graph from the actual make run in lesson 13: three parallel '
           'compiles with the dependency flags produce main prices and stack objects, the link joins them '
           'into menu, a header change rebuilds only its dependents such as prices h rebuilding main and '
           'prices objects while stack object stays, and the cmake targets prices stack menu and test stack '
@@ -608,7 +608,7 @@ def build_graph():
 
 
 # --------------------------------------------------- batch 3: 13 debug session
-# Asserted from lesson 13's runs: the missing-semicolon compile error and
+# Asserted from lesson 14's runs: the missing-semicolon compile error and
 # the omitted-object link error (both exit 1), the empty-pop segfault under
 # timeout (exit 139, signal 11) diagnosed in a gdb batch session (len 0 at
 # the breakpoint, SIZE_MAX after the decrement, frames pop_buggy line 13
@@ -617,7 +617,7 @@ def build_graph():
 # and valgrind reports are claimed nowhere: both fail or are absent here.
 
 def debug_session_model():
-    """Lesson 13's four breakages and the gdb facts, asserted as recorded."""
+    """Lesson 14's four breakages and the gdb facts, asserted as recorded."""
     assert 128 + 11 == 139 and 128 + 6 == 134       # SIGSEGV and SIGABRT exits
     len_before, len_after = 0, (1 << 64) - 1
     assert len_after == 18446744073709551615
@@ -634,7 +634,7 @@ def debug_session_model():
 
 def debug_session():
     debug_session_model()
-    graph('debug-session', 'Crash diagnosis flow from lesson 13 runs: a missing semicolon is a compile '
+    graph('debug-session', 'Crash diagnosis flow from lesson 14 runs: a missing semicolon is a compile '
           'error naming the line, a link without stack object is undefined references to the stack '
           'functions, an empty stack pop segfaults with exit 139 and gdb shows the length wrapping from '
           '0 to the largest size t value in the pop buggy frame, and a wrong total reaching 4300 with '
@@ -668,8 +668,8 @@ if __name__ == '__main__':
           '; gdb len wrap', (0 - 1) % (1 << 64), '; wrong total', 1800 + 2500)
 
 
-# ------------------------------------------------- beast: capstone lessons 14-16
-# Asserted from the logwatch-c runs printed in lessons 14-16 (built for real
+# ------------------------------------------------- beast: capstone lessons 15-17
+# Asserted from the logwatch-c runs printed in lessons 15-17 (built for real
 # in scratch with gcc 16.2.1 -std=c17 -Wall -Wextra -Wpedantic, Make and
 # CMake both used): the two stub fetch files (7 counted lines, 1 malformed,
 # report totals over 3 paths), the hash-table growth and collision counts
@@ -697,7 +697,7 @@ BENCH_WORKLOAD = (300000, 1024, 3)  # records, keys, rounds
 
 
 def capstone_pipeline_model():
-    """Lesson 14-16 pipeline and report totals, from the two-stub run."""
+    """Lesson 15-17 pipeline and report totals, from the two-stub run."""
     assert len(CAPSTONE_STAGES) == 5
     assert CAPSTONE_STAGES[0] == 'fetch stub files sequentially'
     assert 'rename' in CAPSTONE_STAGES[-1]
@@ -719,7 +719,7 @@ def _hash_path(s):
 
 
 def hash_growth_model():
-    """Lesson 15's measured rows, re-simulated with the C table's own
+    """Lesson 16's measured rows, re-simulated with the C table's own
     hash constants, growth rule (double before a new key would pass a
     3/4 load) and collision definition (new key lands in a busy bucket,
     counted after any growth that insert triggered)."""
@@ -753,7 +753,7 @@ def hash_growth_model():
 
 
 def bench_pairs_model():
-    """Lesson 16's bench pairs over the stated workload, as recorded."""
+    """Lesson 17's bench pairs over the stated workload, as recorded."""
     records, keys, rounds = BENCH_WORKLOAD
     assert records == 300000 and keys == 1024 and rounds == 3
     assert len(BENCH_HASH_ROUNDS) == rounds and len(BENCH_LIST_ROUNDS) == rounds
@@ -765,7 +765,7 @@ def bench_pairs_model():
 
 def capstone_pipeline():
     capstone_pipeline_model()
-    graph('capstone-pipeline', 'The logwatch-c capstone pipeline from the runs in lessons 14 to 16: stub '
+    graph('capstone-pipeline', 'The logwatch-c capstone pipeline from the runs in lessons 15 to 17: stub '
           'log files are fetched sequentially with no threads and no network, each line is parsed in the '
           'common log shape, hits are aggregated by path in a hash table this project implements, the '
           'paths are sorted for the report, and the report is written to a temp file then renamed over '
@@ -782,7 +782,7 @@ def capstone_pipeline():
 def hash_growth():
     hash_growth_model()
     graph('hash-growth', 'Measured hash table growth and collisions for sequential item keys from lesson '
-          '15 runs: 40 keys from 4 or 16 starting buckets both end at 64 buckets with 14 collisions and '
+          '16 runs: 40 keys from 4 or 16 starting buckets both end at 64 buckets with 14 collisions and '
           'max chain 2, 200 keys end at 512 buckets with 96 collisions and max chain 2, and 1024 keys end '
           'at 2048 buckets with 338 collisions and max chain 3, doubling whenever a new key would pass '
           'a three quarter load', f'''
@@ -799,7 +799,7 @@ def hash_growth():
 
 def bench_pairs():
     bench_pairs_model()
-    graph('bench-pairs', 'Measured bench pairs from lesson 16 over one stated workload of 300000 records '
+    graph('bench-pairs', 'Measured bench pairs from lesson 17 over one stated workload of 300000 records '
           'and 1024 keys, best of 3 rounds each: the hash aggregate best round is 0.0099 seconds '
           'against the list scan best round of 0.5873 seconds, an inequality claimed for this workload '
           'and this machine only', f'''

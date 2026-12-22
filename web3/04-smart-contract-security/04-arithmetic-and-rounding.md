@@ -68,7 +68,7 @@ borrow   → round debt    UP    (user owes slightly more)
 repay    → round debt    UP    (user pays slightly more)
 ```
 
-The unifying rule: **when in doubt, the user gets less and owes more.** ERC-4626 specifies this normatively because so many implementations got it backwards → [[web3/03-smart-contracts-with-solidity/07-token-standards|ERC-4626]].
+The unifying rule: **when in doubt, the user gets less and owes more.** ERC-4626 specifies this normatively because so many implementations got it backwards → [[web3/03-smart-contracts/02-token-standards|ERC-4626]].
 
 ## The vault inflation attack
 <!-- bite: 052448b8-ca8e-4638-820b-133922c241f1 -->
@@ -127,7 +127,7 @@ Legitimate where overflow is **provably** impossible, and worth ~30–40 gas per
 - **Every `unchecked`: is the premise stated and still true?**
 - **Every share/asset conversion: what happens when total supply is zero?**
 
-Fuzz tests catch most of these almost for free, because the fuzzer will try zero and `type(uint256).max` immediately → [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|testing]].
+Fuzz tests catch most of these almost for free, because the fuzzer will try zero and `type(uint256).max` immediately → [[languages/15-solidity/10-testing-and-tooling|testing]].
 
 ## Key insight
 <!-- bite: b030c34b-d121-4d98-91cd-8c8892ff6798 -->
@@ -136,10 +136,10 @@ Fuzz tests catch most of these almost for free, because the fuzzer will try zero
 
 ## Related
 <!-- bite: 73f548b0-6bf0-488f-a263-ae186aec8bfe -->
-- [[web3/03-smart-contracts-with-solidity/07-token-standards|ERC-4626]] — where rounding is normative
+- [[web3/03-smart-contracts/02-token-standards|ERC-4626]] — where rounding is normative
 - [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|floating point and error]] — the same problems, different representation
 - [[web3/07-the-application-layer/01-defi-primitives|DeFi primitives]] — where this maths lives
-- [[web3/03-smart-contracts-with-solidity/10-testing-and-tooling|fuzz testing]]
+- [[languages/15-solidity/10-testing-and-tooling|fuzz testing]]
 
 ## About this lesson
 <!-- bite: 1a43f23c-2fe6-4a7c-9253-62266bb55644 -->

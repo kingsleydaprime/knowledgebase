@@ -68,7 +68,7 @@ tx.commit();                            // destructor rolls back if this isn't r
 auto rows = db(select(users.id, users.email).from(users).where(users.id == id));
 ```
 
-The cost is a heavyweight DSL, a codegen step for the schema headers, and error messages of the kind [[languages/05-cpp/08-templates-and-concepts|templates are famous for]].
+The cost is a heavyweight DSL, a codegen step for the schema headers, and error messages of the kind [[languages/05-cpp/09-templates-and-concepts|templates are famous for]].
 
 ## Connection pooling
 <!-- bite: 0d666b75-998f-4a27-903e-6e677b1fae8f -->
@@ -167,7 +167,7 @@ Static linking is possible and awkward:
 
 Fully static needs musl and a rebuilt toolchain. Most teams accept `debian-slim` or `distroless/cc` and move on.
 
-**Build times are the other cost.** Use `ccache`, `ninja`, and a Docker layer that caches dependency builds — otherwise every image build recompiles everything. → [[languages/05-cpp/15-build-tooling-and-ecosystem|Build Tooling]]
+**Build times are the other cost.** Use `ccache`, `ninja`, and a Docker layer that caches dependency builds — otherwise every image build recompiles everything. → [[languages/05-cpp/16-build-tooling-and-ecosystem|Build Tooling]]
 
 ## Graceful shutdown
 <!-- bite: f6ccf7c1-3db0-490b-878d-664d7295af33 -->
@@ -200,7 +200,7 @@ cmake --build build-asan && ctest --test-dir build-asan
 cmake -B build-tsan -DCMAKE_CXX_FLAGS="-fsanitize=thread -g"     # separate — incompatible with ASan
 ```
 
-`-D_GLIBCXX_DEBUG` as well, for [[languages/05-cpp/09-the-stl-containers|iterator invalidation]] — the C++-specific bug ASan often misses, and one that async handlers holding references across suspension points hit readily.
+`-D_GLIBCXX_DEBUG` as well, for [[languages/05-cpp/10-the-stl-containers|iterator invalidation]] — the C++-specific bug ASan often misses, and one that async handlers holding references across suspension points hit readily.
 
 **Run your test suite under ASan+UBSan and separately under TSan.** In a memory-unsafe language handling untrusted input, this is where the guarantees come from.
 
@@ -224,7 +224,7 @@ cmake -B build-tsan -DCMAKE_CXX_FLAGS="-fsanitize=thread -g"     # separate — 
 <!-- bite: fd18472a-7947-47e2-9c1f-4d741de57614 -->
 - [[backend/frameworks/boost-beast/02-the-core-backend/003-async-models-and-asio|Async Models and asio]] — why sync database drivers stall the loop
 - [[backend/frameworks/drogon/02-the-core-backend/003-when-to-choose-cpp|When to Choose C++]] — the decision
-- [[languages/05-cpp/15-build-tooling-and-ecosystem|C++: Build Tooling]] — CMake, sanitizers, clang-tidy
+- [[languages/05-cpp/16-build-tooling-and-ecosystem|C++: Build Tooling]] — CMake, sanitizers, clang-tidy
 - [[backend/05-database-internals/index|Data and Persistence]] · [[devops/07-observability/index|Observability]]
 - [[backend/frameworks/drogon/index|Drogon]]
 

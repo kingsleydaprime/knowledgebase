@@ -49,7 +49,7 @@ The JSON gap is the one that bites hardest. Turning a struct into JSON is ~5 lin
 - **Learning.** Writing one from `socket()` up teaches you more about HTTP and about every runtime you use than any framework will → [[BUILD-PLAN|build-your-own-shit]]
 
 **No:**
-- **A new web service.** You're taking [[languages/04-c/07-memory-management|manual memory management]] onto the most attacker-exposed surface you own, for performance [[languages/02-go/index|Go]] or [[backend/frameworks/axum/index|Rust]] would also give you
+- **A new web service.** You're taking [[languages/04-c/08-memory-management|manual memory management]] onto the most attacker-exposed surface you own, for performance [[languages/02-go/index|Go]] or [[backend/frameworks/axum/index|Rust]] would also give you
 - **Anything with a rich domain model.** No generics, no collections, no serialisation — you'll write thousands of lines the other stacks generate
 - **A team.** C web code requires discipline that doesn't survive a deadline
 

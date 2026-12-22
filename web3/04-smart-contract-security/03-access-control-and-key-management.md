@@ -118,7 +118,7 @@ Off-chain signatures (EIP-712 permits, meta-transactions, allowlists) need all f
 
 ## Related
 <!-- bite: f7622ad7-44d9-4247-a080-e56cbbc18fb4 -->
-- [[web3/03-smart-contracts-with-solidity/08-upgradeability-and-proxies|proxies]] — where the initialiser trap lives
+- [[web3/03-smart-contracts/03-upgradeability-and-proxies|proxies]] — where the initialiser trap lives
 - [[web3/04-smart-contract-security/08-case-studies|case studies]] — Ronin, Parity
 - [[cybersecurity/05-cryptography/05-digital-signatures-and-pki|signatures]]
 - [[cybersecurity/04-web-security/02-secure-authentication|authentication]] — the ordinary version

@@ -29,7 +29,7 @@ This surprises people badly and late. **The chain is a write-optimised append-on
 You can, up to a point, and then you can't:
 
 - **Providers cap the block range** (commonly 2,000–10,000 blocks — hours, not months)
-- **Bloom filters produce false positives**, so the node opens and scans candidate blocks anyway → [[web3/03-smart-contracts-with-solidity/05-events-and-logs|the bloom filter]]
+- **Bloom filters produce false positives**, so the node opens and scans candidate blocks anyway → [[languages/15-solidity/05-events-and-logs|the bloom filter]]
 - **No aggregation, no joins, no sorting, no pagination.** You get raw logs
 - **No historical state.** "What was this balance in March?" needs an archive node and a call per block
 
@@ -127,7 +127,7 @@ entities:  User, Position, Trade, DailyStats
 
 ## Related
 <!-- bite: 6d17f51e-e721-45f8-a8c1-ff4a7b39d987 -->
-- [[web3/03-smart-contracts-with-solidity/05-events-and-logs|events and logs]] — the producer side
+- [[languages/15-solidity/05-events-and-logs|events and logs]] — the producer side
 - [[web3/06-building-dapps/01-the-dapp-architecture|the dapp architecture]]
 - [[architecture/03-architectural-patterns/index|architectural patterns]] — CQRS and event sourcing
 - [[databases/index|databases]] — where the read model lives

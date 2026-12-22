@@ -29,7 +29,7 @@ By the end of this section you will be able to:
 ## Related
 
 - [[web3/index|Web3]] — the whole subject
-- [[web3/03-smart-contracts-with-solidity/index|Smart Contracts with Solidity]] — writing for this machine
+- [[web3/03-smart-contracts/index|Smart Contracts]] and [[languages/15-solidity/index|Solidity]] — writing for this machine
 - [[compilers/10-bytecode-and-virtual-machines|Bytecode and Virtual Machines]] — the general category the EVM belongs to
 - [[build-your-own-shit/15-your-own-smart-contract-vm|Your Own Smart Contract VM]] — the fastest way to make this section concrete
 

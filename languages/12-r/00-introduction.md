@@ -32,18 +32,18 @@ R is used in universities, medicine, banks and government statistics offices. It
 
 Think of a lab bench already stocked for one kind of experiment. The scales, the measuring cylinders and the record book are on the bench before you arrive, so you start measuring at once instead of building the equipment. R is that bench for statistics: the tools for summarising, sampling and fitting are already laid out.
 
-**Where the analogy stops working.** A bench is only good for its one experiment. R is a full programming language too, with loops, functions and files, so you can build your own tools on the bench when the stocked ones are not enough. Lesson 01b teaches that part.
+**Where the analogy stops working.** A bench is only good for its one experiment. R is a full programming language too, with loops, functions and files, so you can build your own tools on the bench when the stocked ones are not enough. Lesson 03 teaches that part.
 
 ## The key ideas, before you start
 <!-- bite: 57fe7dff-cd3f-452e-92b0-ddf44dcfbbfa -->
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Everything is a vector.** A single number is a vector of length one, and vectors count from 1 (lesson 01a).
-2. **A data frame holds a table.** Columns are reached by name and rows by position, like a spreadsheet (lesson 01a).
-3. **Work on whole vectors at once.** Adding two vectors adds them item by item, and the apply family runs a function across a whole collection without a loop (lessons 01a and 01b).
-4. **Randomness can be simulated.** R draws samples from distributions, so you can test an idea many times over (lessons 02 and 03).
-5. **Models are fitted to real data.** You describe a relationship, R fits it, and you read how well it fits (lesson 04).
+1. **Everything is a vector.** A single number is a vector of length one, and vectors count from 1 (lesson 02).
+2. **A data frame holds a table.** Columns are reached by name and rows by position, like a spreadsheet (lesson 02).
+3. **Work on whole vectors at once.** Adding two vectors adds them item by item, and the apply family runs a function across a whole collection without a loop (lessons 02 and 03).
+4. **Randomness can be simulated.** R draws samples from distributions, so you can test an idea many times over (lessons 04 and 05).
+5. **Models are fitted to real data.** You describe a relationship, R fits it, and you read how well it fits (lesson 06).
 
 ## What you'll learn in this subject
 <!-- bite: 08c8ab3e-f2ba-46e7-bf91-7c8b500dbe7a -->
@@ -51,13 +51,13 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 This subject has six lessons and a three-part capstone. Read them in order: the set-up and the vector lessons are the ground every later lesson stands on.
 
 1. Installing R and RStudio, recording the version, and running a first script from an `r-course` project.
-2. Vectors and data frames (01a): the console, indexing from 1, recycling, and taking a table apart by column, row and test.
-3. Control structures, functions and the apply family (01b): `if`, loops, your own functions, and `sapply`.
+2. Vectors and data frames: the console, indexing from 1, recycling, and taking a table apart by column, row and test.
+3. Control structures, functions and the apply family: `if`, loops, your own functions, and `sapply`.
 4. Sampling from distributions: Bernoulli, geometric, Poisson, Gaussian and gamma draws.
 5. Probability ideas in R: conditioning, sums of random values and the law of large numbers, seen by simulation.
 6. Modelling real data: fitting a line, checking its residuals, and knowing when not to extrapolate.
 
-Then a three-part capstone, [[languages/12-r/05-capstone-1-parsing-and-aggregating-logwatch|Capstone 1]], [[languages/12-r/06-capstone-2-simulating-the-success-rate|2]] and [[languages/12-r/07-capstone-3-fitting-and-reporting-logwatch|3]], where you build Logwatch, a program that parses a web server's log into a data frame, totals it, simulates its success rate, fits a trend and writes a report; and an [[languages/12-r/interview/index|interview bank]] for when you can build and want to explain it under questions.
+Then a three-part capstone, [[languages/12-r/07-capstone-1-parsing-and-aggregating-logwatch|Capstone 1]], [[languages/12-r/08-capstone-2-simulating-the-success-rate|2]] and [[languages/12-r/09-capstone-3-fitting-and-reporting-logwatch|3]], where you build Logwatch, a program that parses a web server's log into a data frame, totals it, simulates its success rate, fits a trend and writes a report; and an [[languages/12-r/interview/index|interview bank]] for when you can build and want to explain it under questions.
 
 By the end you should be able to take a table of numbers, say what it shows, test an idea about it by simulation, and fit and check a simple model.
 

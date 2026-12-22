@@ -161,9 +161,9 @@ Windows uses a different convention (`rcx, rdx, r8, r9`, 32-byte shadow space), 
 
 **FFI depends on it.** [[languages/03-rust/15-unsafe-and-ffi|Rust calling C]], Go's cgo, Python's ctypes and the JNI all work because everyone agrees on the C ABI. It's the lingua franca.
 
-**`extern "C"` disables C++ name mangling**, so the symbol is findable. → [[languages/05-cpp/01a-what-cpp-added|C++]]
+**`extern "C"` disables C++ name mangling**, so the symbol is findable. → [[languages/05-cpp/02-what-cpp-added|C++]]
 
-**Struct layout is part of the contract.** Padding and alignment must match on both sides, which is why `#[repr(C)]` exists in Rust. → [[languages/04-c/08-structs-unions-and-layout|C: Struct Layout]]
+**Struct layout is part of the contract.** Padding and alignment must match on both sides, which is why `#[repr(C)]` exists in Rust. → [[languages/04-c/09-structs-unions-and-layout|C: Struct Layout]]
 
 **Linux's userspace ABI is famously stable.** "We do not break userspace" is the kernel's hardest rule — syscall numbers and semantics are permanent. The *internal* kernel ABI is explicitly unstable, which is why out-of-tree modules break on every kernel upgrade and why vendors want their drivers upstreamed.
 

@@ -1,0 +1,67 @@
+<svg role="img" width="398pt" height="504pt"
+ viewBox="0.00 0.00 398.00 504.00" xmlns="http://www.w3.org/2000/svg">
+<title>Storage slot layout for the upgradeable MamaTill computed slot by slot in Python for this lesson: slot zero packs paused and collectionCount, slots one and two hold the totals, slots three to five reserve mappings and length, the guard flag sits at slot six and an appended version takes slot seven, while the ERC-1967 implementation slot sits far away and collides with nothing sequential.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 485.81)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-485.81 380.1,-485.81 380.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M318.6,-467.81C318.6,-467.81 43.5,-467.81 43.5,-467.81 37.5,-467.81 31.5,-461.81 31.5,-455.81 31.5,-455.81 31.5,-442.73 31.5,-442.73 31.5,-436.73 37.5,-430.73 43.5,-430.73 43.5,-430.73 318.6,-430.73 318.6,-430.73 324.6,-430.73 330.6,-436.73 330.6,-442.73 330.6,-442.73 330.6,-455.81 330.6,-455.81 330.6,-461.81 324.6,-467.81 318.6,-467.81"/>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-450.42" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SLOT 0</text>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-436.92" font-family="Helvetica,Arial,sans-serif" font-size="13.00">paused 1 byte, collectionCount 8 bytes, 23 free</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M350.1,-397.73C350.1,-397.73 12,-397.73 12,-397.73 6,-397.73 0,-391.73 0,-385.73 0,-385.73 0,-372.65 0,-372.65 0,-366.65 6,-360.65 12,-360.65 12,-360.65 350.1,-360.65 350.1,-360.65 356.1,-360.65 362.1,-366.65 362.1,-372.65 362.1,-372.65 362.1,-385.73 362.1,-385.73 362.1,-391.73 356.1,-397.73 350.1,-397.73"/>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-380.34" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SLOT 1</text>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-366.84" font-family="Helvetica,Arial,sans-serif" font-size="13.00">totalCollected, moved only if a variable is inserted above it</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M181.05,-430.38C181.05,-423.4 181.05,-415.24 181.05,-407.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="183.85,-407.71 181.05,-399.71 178.25,-407.71 183.85,-407.71"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M223.35,-327.65C223.35,-327.65 138.75,-327.65 138.75,-327.65 132.75,-327.65 126.75,-321.65 126.75,-315.65 126.75,-315.65 126.75,-302.57 126.75,-302.57 126.75,-296.57 132.75,-290.57 138.75,-290.57 138.75,-290.57 223.35,-290.57 223.35,-290.57 229.35,-290.57 235.35,-296.57 235.35,-302.57 235.35,-302.57 235.35,-315.65 235.35,-315.65 235.35,-321.65 229.35,-327.65 223.35,-327.65"/>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-310.26" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SLOT 2</text>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-296.76" font-family="Helvetica,Arial,sans-serif" font-size="13.00">totalWithdrawn</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M181.05,-360.3C181.05,-353.32 181.05,-345.16 181.05,-337.47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="183.85,-337.63 181.05,-329.63 178.25,-337.63 183.85,-337.63"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M284.48,-257.57C284.48,-257.57 77.63,-257.57 77.63,-257.57 71.63,-257.57 65.63,-251.57 65.63,-245.57 65.63,-245.57 65.63,-232.49 65.63,-232.49 65.63,-226.49 71.63,-220.49 77.63,-220.49 77.63,-220.49 284.48,-220.49 284.48,-220.49 290.48,-220.49 296.48,-226.49 296.48,-232.49 296.48,-232.49 296.48,-245.57 296.48,-245.57 296.48,-251.57 290.48,-257.57 284.48,-257.57"/>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-240.18" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SLOTS 3 TO 5 RESERVED</text>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-226.68" font-family="Helvetica,Arial,sans-serif" font-size="13.00">balances, customers, history length</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M181.05,-290.22C181.05,-283.24 181.05,-275.08 181.05,-267.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="183.85,-267.55 181.05,-259.55 178.25,-267.55 183.85,-267.55"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M279.6,-187.49C279.6,-187.49 82.5,-187.49 82.5,-187.49 76.5,-187.49 70.5,-181.49 70.5,-175.49 70.5,-175.49 70.5,-162.41 70.5,-162.41 70.5,-156.41 76.5,-150.41 82.5,-150.41 82.5,-150.41 279.6,-150.41 279.6,-150.41 285.6,-150.41 291.6,-156.41 291.6,-162.41 291.6,-162.41 291.6,-175.49 291.6,-175.49 291.6,-181.49 285.6,-187.49 279.6,-187.49"/>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SLOT 6</text>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-156.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">guard flag appended in lesson 04</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M181.05,-220.14C181.05,-213.16 181.05,-205 181.05,-197.31"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="183.85,-197.47 181.05,-189.47 178.25,-197.47 183.85,-197.47"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M343.35,-117.41C343.35,-117.41 18.75,-117.41 18.75,-117.41 12.75,-117.41 6.75,-111.41 6.75,-105.41 6.75,-105.41 6.75,-92.33 6.75,-92.33 6.75,-86.33 12.75,-80.33 18.75,-80.33 18.75,-80.33 343.35,-80.33 343.35,-80.33 349.35,-80.33 355.35,-86.33 355.35,-92.33 355.35,-92.33 355.35,-105.41 355.35,-105.41 355.35,-111.41 349.35,-117.41 343.35,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SLOT 7</text>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">upgradeVersion appended by V2, nothing above moves</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M181.05,-150.06C181.05,-143.08 181.05,-134.92 181.05,-127.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="183.85,-127.39 181.05,-119.39 178.25,-127.39 183.85,-127.39"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M335.1,-37.08C335.1,-37.08 27,-37.08 27,-37.08 21,-37.08 15,-31.08 15,-25.08 15,-25.08 15,-12 15,-12 15,-6 21,0 27,0 27,0 335.1,0 335.1,0 341.1,0 347.1,-6 347.1,-12 347.1,-12 347.1,-25.08 347.1,-25.08 347.1,-31.08 341.1,-37.08 335.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ERC&#45;1967 SLOT</text>
+<text xml:space="preserve" text-anchor="middle" x="181.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">keccak of the label minus 1, far from sequential slots</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M181.05,-79.7C181.05,-70.01 181.05,-57.89 181.05,-47.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="183.85,-47.12 181.05,-39.12 178.25,-47.12 183.85,-47.12"/>
+<text xml:space="preserve" text-anchor="middle" x="210.3" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;no collision</text>
+</g>
+</g>
+</svg>

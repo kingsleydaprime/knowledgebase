@@ -211,7 +211,7 @@ fn unterminated_string_reports_at_open_quote() {
 }
 ```
 
-**And fuzz it.** A lexer is a parser of untrusted input; feeding it random bytes finds panics on malformed UTF-8, integer overflow in literals, and unbounded lookahead. → [[languages/04-c/13-debugging-and-tooling|fuzzing]]
+**And fuzz it.** A lexer is a parser of untrusted input; feeding it random bytes finds panics on malformed UTF-8, integer overflow in literals, and unbounded lookahead. → [[languages/04-c/14-debugging-and-tooling|fuzzing]]
 
 ---
 
@@ -219,7 +219,7 @@ fn unterminated_string_reports_at_open_quote() {
 <!-- bite: e2f6f4a7-2448-453f-9af0-65038950b3c4 -->
 - [[compilers/03-parsing|Parsing]] — what consumes these tokens
 - [[compilers/01-what-a-compiler-is|What a Compiler Is]] — where this sits
-- [[languages/04-c/03-the-preprocessor|C: The Preprocessor]] — a separate token-level pass before the real lexer
+- [[languages/04-c/04-the-preprocessor|C: The Preprocessor]] — a separate token-level pass before the real lexer
 - [[compilers/index|Compilers course map]]
 
 ## About this lesson
