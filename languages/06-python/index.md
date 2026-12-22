@@ -24,7 +24,7 @@ The language and its core ecosystem. **Not the data stack** — that lives in [[
 Follow the prerequisites in each lesson's Before you start, and do each lesson's practice before moving on; you do not need to wait for lesson 18 to start practising.
 
 0. [[languages/06-python/00-introduction|00 — Introduction to Python]] — what Python is, what it is for, and the route through this subject
-1. [[languages/06-python/01-why-python-and-the-toolchain|01 — Why Python, and the Toolchain]] — what it's for, versions, and **virtual environments, which is where beginners lose days**
+1. [[languages/06-python/01-installing-and-setting-up-python|01 — Installing and Setting Up Python]] — installing Python on Windows, macOS or Linux, versions, VS Code, and **virtual environments, which is where beginners lose days**
 2. [[languages/06-python/02-the-data-model|02 — The Data Model]] — names bind to objects; `is` vs `==`, copying, truthiness, and **the mutable default argument**
 3. [[languages/06-python/03-built-in-types-and-collections|03 — Built-in Types and Collections]] — str/list/dict/set costs, comprehensions, and **the `collections` types that are usually the better answer**
 4. [[languages/06-python/04-functions-and-scope|04 — Functions and Scope]] — `*args`/`**kwargs`, LEGB, closures, and **the late-binding trap**

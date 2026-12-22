@@ -57,7 +57,7 @@ The foundation first: environments, identity, defaults, copying and scope — th
 
 In one venv, `pip install "requests==2.28.0"`. In a second venv, install `requests==2.31.0`. Show both installed simultaneously and independently. Then run `pip list` in each and outside both.
 
-**Done when:** you can explain what `activate` actually changed (hint: `which python`, `echo $PATH`) → [[languages/06-python/01-why-python-and-the-toolchain|note 01]].
+**Done when:** you can explain what `activate` actually changed (hint: `which python`, `echo $PATH`) → [[languages/06-python/01-installing-and-setting-up-python|lesson 01]].
 
 ## Exercise 2: Make `is` lie to you
 <!-- bite: c17110f3-c2d6-44d7-a385-ef00a7bfa3d0 -->

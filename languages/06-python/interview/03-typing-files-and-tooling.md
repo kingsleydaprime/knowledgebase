@@ -337,9 +337,9 @@ print(manifest["project"]["name"], manifest["project"]["version"])
 
 **Follow-up:** Two installs from the same `pyproject.toml` a month apart differ. Which file was missing?
 
-**Detail worth adding:** The lockfile. Ranges permit drift by design (that is their purpose — security fixes flow in); the lock records the exact resolved set that was tested. Shipping ranges without a lock makes "works on my machine" a scheduled event, while *library* publishing deliberately ships ranges and lets applications lock ([[languages/06-python/01-why-python-and-the-toolchain|note 01]]).
+**Detail worth adding:** The lockfile. Ranges permit drift by design (that is their purpose — security fixes flow in); the lock records the exact resolved set that was tested. Shipping ranges without a lock makes "works on my machine" a scheduled event, while *library* publishing deliberately ships ranges and lets applications lock ([[languages/06-python/01-installing-and-setting-up-python|lesson 01]]).
 
-**Revise:** [[languages/06-python/01-why-python-and-the-toolchain|Why Python, and the Toolchain]].
+**Revise:** [[languages/06-python/01-installing-and-setting-up-python|Installing and Setting Up Python]].
 
 </details>
 

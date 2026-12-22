@@ -9,7 +9,7 @@ id: 2939dd00-913b-4987-8246-8218dbf6341a
 ## Before you start
 <!-- bite: f7d4c104-67b4-4c92-aa39-bf7db43adb1c -->
 
-You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` statements and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You do not need to know Python well yet; each lesson explains the Python it uses, and [[languages/06-python/01-why-python-and-the-toolchain|Why Python, and the Toolchain]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
+You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` statements and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You do not need to know Python well yet; each lesson explains the Python it uses, and [[languages/06-python/01-installing-and-setting-up-python|Installing and Setting Up Python]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
 
 By the end of this lesson you can:
 

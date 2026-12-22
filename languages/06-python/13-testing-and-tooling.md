@@ -9,7 +9,7 @@ id: 522c5f19-9273-4d40-8aa7-8a6216ec9ff6
 ## Before you start
 <!-- bite: eb752716-5ace-4759-96f0-ff88e9ffcfc7 -->
 
-You should be able to activate the `python-course/` environment and install its declared dev packages from [[languages/06-python/01-why-python-and-the-toolchain|01 — Why Python, and the Toolchain]], where `pyproject.toml` already declares a `dev` group holding pytest, ruff and mypy. You should also know what a type hint does not check from [[languages/06-python/08-typing-and-type-hints|08 — Typing and Type Hints]], and have met `with` blocks and exceptions from lessons 07 and 09.
+You should be able to activate the `python-course/` environment and install its declared dev packages from [[languages/06-python/01-installing-and-setting-up-python|01 — Installing and Setting Up Python]], where `pyproject.toml` already declares a `dev` group holding pytest, ruff and mypy. You should also know what a type hint does not check from [[languages/06-python/08-typing-and-type-hints|08 — Typing and Type Hints]], and have met `with` blocks and exceptions from lessons 07 and 09.
 
 After this lesson you will be able to:
 
@@ -763,7 +763,7 @@ Thirteen tests pass in your folder, a fixture proves its own isolation, a mock w
 - [[languages/06-python/08-typing-and-type-hints|typing]] — the other half of the safety net
 - [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]] — the concepts
 - [[devops/05-ci-cd/index|CI/CD]] — where this runs automatically
-- [[languages/06-python/01-why-python-and-the-toolchain|the toolchain]] — venvs and pyproject.toml
+- [[languages/06-python/01-installing-and-setting-up-python|the toolchain]] — venvs and pyproject.toml
 
 ## About this lesson
 <!-- bite: f5967004-250e-425f-a532-06bf25926829 -->

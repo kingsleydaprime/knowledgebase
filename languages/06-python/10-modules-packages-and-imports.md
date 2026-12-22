@@ -9,7 +9,7 @@ id: f5969b3a-1620-444d-b9f8-228f9e1f111a
 ## Before you start
 <!-- bite: 811662ba-c16c-457b-809f-89faa571cda9 -->
 
-You should be able to create a virtual environment and know what `site-packages` holds from [[languages/06-python/01-why-python-and-the-toolchain|01 — Why Python, and the Toolchain]], and write classes and functions in single files from lessons 04 and 05. `if TYPE_CHECKING:` in this lesson needs the annotations from [[languages/06-python/08-typing-and-type-hints|08 — Typing and Type Hints]].
+You should be able to create a virtual environment and know what `site-packages` holds from [[languages/06-python/01-installing-and-setting-up-python|01 — Installing and Setting Up Python]], and write classes and functions in single files from lessons 04 and 05. `if TYPE_CHECKING:` in this lesson needs the annotations from [[languages/06-python/08-typing-and-type-hints|08 — Typing and Type Hints]].
 
 After this lesson you will be able to:
 
@@ -610,7 +610,7 @@ The search order predicts your shadow, the cache predicts your stale REPL, the g
 
 ## Related
 <!-- bite: a7a9a325-f071-44b7-823c-fae64a6bd416 -->
-- [[languages/06-python/01-why-python-and-the-toolchain|the toolchain]] — venvs and `pyproject.toml`
+- [[languages/06-python/01-installing-and-setting-up-python|the toolchain]] — venvs and `pyproject.toml`
 - [[languages/06-python/13-testing-and-tooling|testing]] — why layout and test imports interact
 - [[languages/06-python/08-typing-and-type-hints|typing]] — `TYPE_CHECKING`
 - [[backend/04-structuring-a-backend/index|structuring a backend]] — layout at application scale

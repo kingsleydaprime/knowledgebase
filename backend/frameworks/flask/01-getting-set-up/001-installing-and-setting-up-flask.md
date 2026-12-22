@@ -9,7 +9,7 @@ id: 908b8fc1-9734-46ac-acaf-b01544d85cde
 ## Before you start
 <!-- bite: 1367a08c-d9e5-4d5c-917c-2b104de31494 -->
 
-You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You don't need to know Python well yet; each lesson explains the Python it uses, and [[languages/06-python/01-why-python-and-the-toolchain|Why Python, and the Toolchain]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
+You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You don't need to know Python well yet; each lesson explains the Python it uses, and [[languages/06-python/01-installing-and-setting-up-python|Installing and Setting Up Python]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
 
 After this lesson you will be able to:
 
@@ -254,7 +254,7 @@ You're done when `uv --version` printed a version, `uv run python main.py` and `
 ## Related
 <!-- bite: 205ac108-27c4-4034-84d8-08d2a1ef761e -->
 
-- [[languages/06-python/01-why-python-and-the-toolchain|Why Python, and the Toolchain]]: the Python course's own start, on uv, environments and `pyproject.toml`
+- [[languages/06-python/01-installing-and-setting-up-python|Installing and Setting Up Python]]: the Python course's own start, on uv, environments and `pyproject.toml`
 - [[backend/01-foundations/02-http-servers/index|HTTP Servers]]: what's underneath every framework
 - [[backend/frameworks/fastapi/01-getting-set-up/001-installing-and-setting-up-fastapi|The same lesson in FastAPI]]: compare how much the other Python framework needs installed
 - [[backend/frameworks/express/01-getting-set-up/001-installing-and-setting-up-express|The same lesson in Express]]: compare how much Node needs installed
@@ -264,4 +264,4 @@ You're done when `uv --version` printed a version, `uv run python main.py` and `
 
 - **Not run yet:** written from the install steps of uv, VS Code's Python extension, Docker Desktop and Docker Engine, and not run on a fresh machine, so menu names, the starter greeting and printed versions may differ a little. The uv commands here (`uv python install`, `uv init`, `uv run`) are on the live-check list for this batch.
 - **Level:** Beginner. Lesson 01 of [[backend/frameworks/flask/index|Flask]]: installing and setting up, before the project is built from Your First Flask Server.
-- **Written:** 2026-12-13. Planned as a stub from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10. The project folder stays `mama-put`, as every later lesson uses it, and the PostgreSQL image is `postgres:17`, as Data with PostgreSQL 1 uses. Python 3.11 or newer matches the range in [[languages/06-python/01-why-python-and-the-toolchain|Why Python, and the Toolchain]]. There was no toolchain pinned in the existing Flask notes, so this subject follows the FastAPI subject's pins: uv, Python 3.11 or newer, `postgres:17`.
+- **Written:** 2026-12-13. Planned as a stub from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10. The project folder stays `mama-put`, as every later lesson uses it, and the PostgreSQL image is `postgres:17`, as Data with PostgreSQL 1 uses. Python 3.11 or newer matches the range in [[languages/06-python/01-installing-and-setting-up-python|Installing and Setting Up Python]]. There was no toolchain pinned in the existing Flask notes, so this subject follows the FastAPI subject's pins: uv, Python 3.11 or newer, `postgres:17`.

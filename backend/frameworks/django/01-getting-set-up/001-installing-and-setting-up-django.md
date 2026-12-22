@@ -9,7 +9,7 @@ id: 8bcce746-d977-4372-aeb6-d1a978fef060
 ## Before you start
 <!-- bite: 25fb6607-f538-42aa-a9a3-22d04c9c55ec -->
 
-You should be able to open a terminal, type a command, and read a short Python file (variables, a function, an `if`). [[backend/frameworks/django/01-getting-set-up/000-introduction|000 — Introduction to Django]] is the orientation for this subject; if you have not read it, its one paragraph is the whole prerequisite here: Django provides a lot, and in return you build things the Django way. For Python itself, [[languages/06-python/01-why-python-and-the-toolchain|Why Python, and the Toolchain]] goes deeper.
+You should be able to open a terminal, type a command, and read a short Python file (variables, a function, an `if`). [[backend/frameworks/django/01-getting-set-up/000-introduction|000 — Introduction to Django]] is the orientation for this subject; if you have not read it, its one paragraph is the whole prerequisite here: Django provides a lot, and in return you build things the Django way. For Python itself, [[languages/06-python/01-installing-and-setting-up-python|Installing and Setting Up Python]] goes deeper.
 
 After this lesson you will be able to:
 
@@ -348,7 +348,7 @@ Two limits to know. `pip install django` with no version argument is a starting 
 
 - [[backend/frameworks/django/01-getting-set-up/000-introduction|000 — Introduction to Django]] — what Django is and the planned route
 - [[backend/frameworks/flask/01-getting-set-up/001-installing-and-setting-up-flask|Installing and Setting Up Flask]] — the same setup lesson in the minimalist Python framework, with uv where this subject uses venv and pip
-- [[languages/06-python/01-why-python-and-the-toolchain|Why Python, and the Toolchain]] — the Python course's own start, on environments and packages
+- [[languages/06-python/01-installing-and-setting-up-python|Installing and Setting Up Python]] — the Python course's own start, on environments and packages
 
 ## About this lesson
 <!-- bite: 0a2984db-067a-44e8-97a5-07dac67f3c55 -->

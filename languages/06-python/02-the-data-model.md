@@ -9,7 +9,7 @@ id: 0a75b192-5f2c-4c4b-afa0-7188a00a3c40
 ## Before you start
 <!-- bite: 1aedb254-6e9d-4da8-922b-dff85550603d -->
 
-You should have the `python-course/` folder from [[languages/06-python/01-why-python-and-the-toolchain|01 — Why Python, and the Toolchain]]: environment active-able, `hello.py` runnable, and lists and strings from [[programming-fundamentals/05-variables-and-types|variables and types]] familiar enough to write `[1, 2, 3]` and `"hello"` without help.
+You should have the `python-course/` folder from [[languages/06-python/01-installing-and-setting-up-python|01 — Installing and Setting Up Python]]: environment active-able, `hello.py` runnable, and lists and strings from [[programming-fundamentals/05-variables-and-types|variables and types]] familiar enough to write `[1, 2, 3]` and `"hello"` without help.
 
 After this lesson you will be able to:
 
@@ -518,4 +518,4 @@ Two names on one list, an int that rebuilds instead of mutating, a default that 
 - **Run-verified:** every complete program printed here was run with this machine's `python3` using only the standard library — the step snippets and worked examples 1–4, including the small-int cache pair (separately built `1000`s come out non-identical, literal `1000`s in one file identical, exactly as the lesson now states) and the mutable-default accumulation visible in `__defaults__`. The `copy.deepcopy` behaviour on open files/sockets is stated, not exercised.
 - **Level:** Beginner → Intermediate. Names, objects and references — the model that explains mutable defaults, surprise aliasing, and why `is` is not `==`.
 
-*Source: [reference] — from the Python language reference and the community's accumulated list of ways to be surprised.*
+*Sources: the Python language reference, and the surprises Python programmers most often report.*
