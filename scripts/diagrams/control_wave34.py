@@ -571,64 +571,78 @@ def lesson62():
     close(gf.real, -1 / 12, 0.001); assert abs(gf.imag) < 1e-9
     close(-1 / 12 + 1 / 20, -0.0333, 0.001)
 
-    def popovpic(fname, f, b, q, title, markw, note):
-        s = Svg(640, 380, title)
-        pl = panel(s, 110, 310, 400, 300, (-0.55, 0.55), (-1.6, 1.6))
-        grid_ticks(s, pl, [-0.5, 0, 0.5], [-1, 0, 1])
+    # q = 0.5 makes both curves simple: 3/(1 + jw) and 1/(1 + w^2)^2 for the real part.
+    for w in ws:
+        assert abs((1 + 0.5j * w) * f6(w) - 3 / (1 + 1j * w)) < 1e-12
+        assert abs(((1 + 0.5j * w) * Gval(w, 1, [1, 1])).real - 1 / (1 + w * w) ** 2) < 1e-12
+
+    def keepout(pl, s, b):
         bx = pl.X(-1 / b)
         s.rect(pl.X(pl.xr[0]), pl.Y(pl.yr[1]), bx - pl.X(pl.xr[0]), pl.Y(pl.yr[0]) - pl.Y(pl.yr[1]), RED, opacity=0.10)
         s.line(bx, pl.Y(pl.yr[0]), bx, pl.Y(pl.yr[1]), color=RED, width=2.2)
+
+    def side(s, lines):
+        y = 60
+        for text, col, gap in lines:
+            s.text(530, y, text, 12.5, col, 'start', 'bold')
+            y += gap
+
+    def popovpic(fname, f, b, q, title, markw, xr, yr, xt, yt, wtext, end):
+        s = Svg(730, 380, title)
+        pl = panel(s, 90, 310, 420, 300, xr, yr)
+        grid_ticks(s, pl, xt, yt)
+        keepout(pl, s, b)
         cross_axes(s, pl)
-        pts = [(1 + 1j * w * q) * f(w) for w in ws]
-        locus(s, pl, pts, PURPLE)
-        locus(s, pl, [p.conjugate() for p in pts], PURPLE)
-        gm = (1 + 1j * markw * q) * f(markw)
-        s.circle(pl.X(gm.real), pl.Y(gm.imag), 5, RED)
-        s.text(bx - 8, pl.Y(1.35), f'line Re = {-1 / b:.2f}'.rstrip('0').rstrip('.'), 12, RED, 'end', 'bold')
-        s.text(pl.X(0.5), pl.Y(-1.45), note, 12, PURPLE, 'end', 'bold')
-        s.text(320, 362, title, 12, INK)
+        w0 = [0] + ws
+        locus(s, pl, [f(w) for w in w0], GREY, 1.8)
+        locus(s, pl, [(1 + 1j * w * q) * f(w) for w in w0], PURPLE, 2.8)
+        g, gm = f(markw), (1 + 1j * markw * q) * f(markw)
+        assert g.real < -1 / b < gm.real
+        s.circle(pl.X(g.real), pl.Y(g.imag), 5, GREY)
+        s.circle(pl.X(gm.real), pl.Y(gm.imag), 5.5, PURPLE)
+        side(s, [('pink: keep out', RED, 20), (f'left of −{1 / b:g}', RED, 40), ('grey: G alone', GREY, 20),
+                 ('(q = 0), it goes in', GREY, 40), ('purple: q = 0.5,', PURPLE, 20), ('it stays out', PURPLE, 40),
+                 (f'dots: ω = {wtext}', INK, 20)])
+        s.text(365, 362, end, 12.5, INK)
         s.save(fname, OUT)
 
     popovpic('ct-w34-62-popov-rescue.svg', f6, 10, 0.5,
-             'Popov plot with q = 0.5 for gain 6, sector [0, 10]: curve stays right of Re = -0.1',
-             3, 'marked point at w = 3')
+             'The Popov plot of 6 over (s + 1)(s + 2) for the sector 0 to 10. With q = 0 the curve goes left of minus 0.1. '
+             'With q = 0.5 it stays to the right', 3, (-0.75, 3.25), (-2.1, 0.75), [0, 1, 2, 3], [-2, -1, 0], '3',
+             'Sector [0, 10]: with q = 0.5 the whole curve stays right of −0.1')
     popovpic('ct-w34-62-popov-second.svg', lambda w: Gval(w, 1, [1, 1]), 20, 0.5,
-             'Popov plot with q = 0.5 for 1/(s+1)^2, sector [0, 20]: stays right of Re = -0.05',
-             math.sqrt(3), 'marked point at w = 1.73')
+             'The Popov plot of 1 over (s + 1) squared for the sector 0 to 20. With q = 0 the curve goes left of minus 0.05. '
+             'With q = 0.5 it stays to the right', math.sqrt(3), (-0.25, 1.1), (-0.75, 0.2), [0, 0.5, 1], [-0.5, 0], '1.73',
+             'Sector [0, 20]: with q = 0.5 the whole curve stays right of −0.05')
 
-    # Transform picture: Ga locus vs half-plane Re=-0.5.
-    s = Svg(640, 340, 'Transformed loop Ga locus staying right of Re equals minus 0.5')
-    pl = panel(s, 110, 270, 400, 240, (-0.6, 0.5), (-0.35, 0.35))
-    grid_ticks(s, pl, [-0.5, 0, 0.25], [-0.25, 0, 0.25])
-    bx = pl.X(-0.5)
-    s.rect(pl.X(pl.xr[0]), pl.Y(pl.yr[1]), bx - pl.X(pl.xr[0]), pl.Y(pl.yr[0]) - pl.Y(pl.yr[1]), RED, opacity=0.10)
-    s.line(bx, pl.Y(pl.yr[0]), bx, pl.Y(pl.yr[1]), color=RED, width=2.2)
-    cross_axes(s, pl)
     def ga(w):
         return 1 / ((1j * w) ** 2 + 3j * w + 3)
-    locus(s, pl, [ga(w) for w in ws], BLUE)
-    locus(s, pl, [ga(w).conjugate() for w in ws], BLUE)
-    g2 = ga(2)
-    s.circle(pl.X(g2.real), pl.Y(g2.imag), 5, RED)
-    s.text(pl.X(g2.real) + 10, pl.Y(g2.imag) + 34, 'w = 2 point (-0.027, -0.162)', 12, RED, 'end', 'bold')
-    s.text(bx + 8, pl.Y(0.3), 'Re = -0.5', 12, RED, 'start', 'bold')
-    s.text(320, 322, 'transformed plant Ga with sector [0, 2]; q = 0 already passes', 12, INK)
-    s.save('ct-w34-62-transform.svg', OUT)
 
-    # Fail picture: plain locus crosses line at sqrt11.
-    s = Svg(640, 380, 'Popov fails: locus crosses Re equals minus 0.05 at minus 0.0833')
-    pl = panel(s, 110, 310, 400, 300, (-0.55, 1.45), (-0.75, 0.75))
-    grid_ticks(s, pl, [-0.3, 0, 0.3], [-0.5, 0, 0.5])
-    bx = pl.X(-0.05)
-    s.rect(pl.X(pl.xr[0]), pl.Y(pl.yr[1]), bx - pl.X(pl.xr[0]), pl.Y(pl.yr[0]) - pl.Y(pl.yr[1]), RED, opacity=0.10)
-    s.line(bx, pl.Y(pl.yr[0]), bx, pl.Y(pl.yr[1]), color=RED, width=2.2)
-    cross_axes(s, pl)
-    locus(s, pl, [Gval(w, 5, [1, 2, 3]) for w in ws], BLUE)
-    locus(s, pl, [Gval(w, 5, [1, 2, 3]).conjugate() for w in ws], BLUE)
-    s.circle(pl.X(-1 / 12), pl.Y(0), 5, RED)
-    s.text(pl.X(-1 / 12) + 10, pl.Y(0.18), 'w = 3.32 crossing -0.0833', 12, RED, 'start', 'bold')
-    s.text(320, 362, 'gain 5 over three lags, sector [0, 20]: Popov value -0.033 at the crossing', 12, INK)
-    s.save('ct-w34-62-popov-fail.svg', OUT)
+    def plainpic(fname, f, b, title, end, xr, yr, xt, yt, mark, notes):
+        s = Svg(730, 380, title)
+        pl = panel(s, 90, 310, 420, 300, xr, yr)
+        grid_ticks(s, pl, xt, yt)
+        keepout(pl, s, b)
+        cross_axes(s, pl)
+        locus(s, pl, [p for p in (f(w) for w in [0] + ws) if xr[0] <= p.real <= xr[1] and p.imag >= yr[0]], BLUE, 2.8)
+        s.circle(pl.X(mark.real), pl.Y(mark.imag), 5.5, PURPLE)
+        side(s, notes)
+        s.text(365, 362, end, 12.5, INK)
+        s.save(fname, OUT)
+
+    plainpic('ct-w34-62-transform.svg', ga, 2,
+             'The curve of the new linear part, 1 over (s squared + 3s + 3), for the sector 0 to 2. It stays far to the right of '
+             'minus 0.5', 'The shifted loop, sector [0, 2]: q = 0 is already enough',
+             (-0.62, 0.42), (-0.4, 0.15), [-0.5, 0, 0.25], [-0.25, 0], ga(2),
+             [('pink: keep out', RED, 20), ('left of −0.5', RED, 40), ('blue: the new curve', BLUE, 40),
+              ('dot: ω = 2, at', PURPLE, 20), ('−0.027 − 0.162j', PURPLE, 20)])
+    fz = lambda w: Gval(w, 5, [1, 2, 3])  # noqa: E731
+    plainpic('ct-w34-62-popov-fail.svg', fz, 20,
+             'The curve of 5 over (s + 1)(s + 2)(s + 3), seen close up. It crosses the real axis at minus 0.083, which is left of '
+             'the line at minus 0.05', 'Sector [0, 20], seen close up: the crossing is stuck inside the pink part',
+             (-0.2, 0.2), (-0.2, 0.09), [-0.2, -0.1, 0, 0.1], [-0.1, 0], complex(-1 / 12, 0),
+             [('pink: keep out', RED, 20), ('left of −0.05', RED, 40), ('blue: G', BLUE, 40),
+              ('dot: ω = 3.32,', PURPLE, 20), ('at −0.083', PURPLE, 20), ('no q can move it', PURPLE, 20)])
 
 
 # ---------------------------------------------------------------- 63
@@ -686,55 +700,70 @@ def lesson63():
     # WE4 no-cycle: K=6 max gain at crossover = 6/8 = 0.75 < 1.
     close(6 / 8, 0.75)
 
-    # Picture 1: relay waveform.
-    s = Svg(640, 320, 'Simulated relay loop waveform amplitude 0.88 period 4.55 seconds')
-    pl = panel(s, 70, 250, 520, 200, (40, 70), (-1.2, 1.2))
-    grid_ticks(s, pl, [40, 50, 60, 70], [-1, 0, 1])
-    cross_axes(s, pl)
-    pts = 'M ' + ' L '.join(f'{pl.X(t):.1f} {pl.Y(x[0]):.1f}' for t, x in zip(ts[::10], xs[::10]))
-    s.path(pts, PURPLE, 2.2)
-    s.text(pl.X(41), pl.Y(1.05), 'measured amplitude 0.88, period 4.55 s (predicted 0.85, 4.44 s)', 12, PURPLE, 'start', 'bold')
-    s.text(320, 302, 'output against time, relay M = 2, K = 2', 13, INK)
-    s.save('ct-w34-63-relay-wave.svg', OUT)
+    def wave(fname, ts, xs, top, pred, title, l1, l2, yt):
+        s = Svg(700, 330, title)
+        pl = panel(s, 60, 270, 610, 200, (40, 60), (-top, top))
+        grid_ticks(s, pl, [40, 45, 50, 55, 60], yt)
+        s.line(pl.X(40), pl.Y(0), pl.X(60), pl.Y(0), INK, 1.2)
+        for sg in (1, -1):
+            s.line(pl.X(40), pl.Y(sg * pred), pl.X(60), pl.Y(sg * pred), RED, 1.8, '7 5')
+        s.path('M ' + ' L '.join(f'{pl.X(t):.1f} {pl.Y(x[0]):.1f}' for t, x in list(zip(ts, xs))[::10] if 40 <= t <= 60),
+               PURPLE, 2.4)
+        s.text(60, 28, l1, 13, PURPLE, 'start', 'bold')
+        s.text(60, 48, l2, 13, RED, 'start', 'bold')
+        s.text(365, 318, 'time in seconds', 12.5, INK)
+        s.save(fname, OUT)
+
+    wave('ct-w34-63-relay-wave.svg', ts, xs, 1.2, A_pred,
+         'The relay loop simulated, from 40 to 60 seconds. It swings between 0.88 and minus 0.88, just past the dashed lines at '
+         'the predicted size, 0.85', 'solid: the real loop, size 0.88, one trip in 4.55 s',
+         'dashed: the predicted size, 0.85 (one trip in 4.44 s)', [-1, 0, 1])
+    wave('ct-w34-63-sat-wave.svg', ts3, xs3, 1.9, 1.456,
+         'The saturation loop simulated, from 40 to 60 seconds. Its peaks touch the dashed lines at the predicted size, 1.46',
+         'solid: the real loop, size 1.462, one trip in 3.64 s', 'dashed: the predicted size, 1.46 (one trip in 3.63 s)', [-1, 0, 1])
 
     # Picture 2: envelope balance curves.
-    s = Svg(640, 340, 'Envelope balance: loop gain against amplitude crossing 1 at A equals 1.46')
-    pl = panel(s, 80, 270, 500, 220, (0.8, 4), (0, 1.4))
-    grid_ticks(s, pl, [1, 2, 3, 4], [0, 0.5, 1])
-    s.line(pl.X(0.8), pl.Y(1), pl.X(4), pl.Y(1), color=RED, width=1.8, dash='6 4')
-    s.text(pl.X(3.2), pl.Y(1.08), 'balance = 1', 12, RED, 'start', 'bold')
-    pts = 'M ' + ' L '.join(f"{pl.X(A / 100 + 0.8):.1f} {pl.Y(1.25 * n_sat(A / 100 + 0.8)):.1f}" for A in range(321))
-    s.path(pts, PURPLE, 2.4)
-    pts = 'M ' + ' L '.join(f"{pl.X(A / 100 + 0.8):.1f} {pl.Y(0.75 * n_sat(A / 100 + 0.8)):.1f}" for A in range(321))
-    s.path(pts, GREY, 2.2)
-    s.circle(pl.X(1.456), pl.Y(1), 5, RED)
-    s.text(pl.X(1.456) + 10, pl.Y(1.18), 'K = 10 crosses at A = 1.46', 12, PURPLE, 'start', 'bold')
-    s.text(pl.X(2.2), pl.Y(0.35), 'K = 6 stays below 1: no balance', 12, GREY, 'start', 'bold')
-    s.text(320, 322, 'gain at the crossover frequency against amplitude A', 13, INK)
+    s = Svg(700, 350, 'Balance curves. For K = 10 the curve starts at 1.25 and falls through 1 at size 1.46: smaller waves grow '
+                      'and bigger ones shrink. For K = 6 it starts at 0.75 and never reaches 1')
+    pl = panel(s, 70, 280, 590, 240, (0, 4), (0, 1.5))
+    grid_ticks(s, pl, [0, 1, 2, 3, 4], [0, 0.5, 1, 1.5])
+    s.line(pl.X(0), pl.Y(0), pl.X(4), pl.Y(0), INK, 1.4)
+    s.line(pl.X(0), pl.Y(0), pl.X(0), pl.Y(1.5), INK, 1.4)
+    s.line(pl.X(0), pl.Y(1), pl.X(4), pl.Y(1), color=RED, width=1.8, dash='6 4')
+    s.text(pl.X(3.95), pl.Y(1) - 8, 'balance: 1', 13, RED, 'end', 'bold')
+    for g, col in ((1.25, PURPLE), (0.75, GREY)):
+        s.path('M ' + ' L '.join(f'{pl.X(A / 100):.1f} {pl.Y(g * n_sat(A / 100)):.1f}' for A in range(1, 401)), col, 2.8)
+    s.circle(pl.X(1.456), pl.Y(1), 5.5, RED)
+    s.text(pl.X(1.52), pl.Y(1.08), 'K = 10: balances at A = 1.46', 13, PURPLE, 'start', 'bold')
+    s.text(pl.X(0.1), pl.Y(0.62), 'K = 6: never reaches 1', 13, GREY, 'start', 'bold')
+    y = pl.Y(0.14)
+    for x1, x2, text in ((0.45, 1.36, 'smaller: grows'), (2.5, 1.56, 'bigger: shrinks')):
+        s.line(pl.X(x1), y, pl.X(x2), y, GREEN, 2.5)
+        d = -9 if x2 > x1 else 9
+        for e in (4.5, -4.5):
+            s.line(pl.X(x2), y, pl.X(x2) + d, y + e, GREEN, 2.5)
+        s.text((pl.X(x1) + pl.X(x2)) / 2, y - 9, text, 12.5, GREEN, 'middle', 'bold')
+    s.line(pl.X(1.456), pl.Y(0), pl.X(1.456), pl.Y(1), RED, 1.4, '4 4')
+    s.text(365, 336, 'across: the size A of the wave      up: the gain once round the loop', 12.5, INK)
     s.save('ct-w34-63-sat-balance.svg', OUT)
 
-    # Picture 3: saturation waveform.
-    s = Svg(640, 320, 'Simulated saturation loop waveform amplitude 1.462 period 3.64 seconds')
-    pl = panel(s, 70, 250, 520, 200, (40, 70), (-1.9, 1.9))
-    grid_ticks(s, pl, [40, 50, 60, 70], [-1, 0, 1])
-    cross_axes(s, pl)
-    pts = 'M ' + ' L '.join(f'{pl.X(t):.1f} {pl.Y(x[0]):.1f}' for t, x in zip(ts3[::10], xs3[::10]))
-    s.path(pts, PURPLE, 2.2)
-    s.text(pl.X(41), pl.Y(1.65), 'measured 1.462, 3.64 s (predicted 1.46, 3.63 s)', 12, PURPLE, 'start', 'bold')
-    s.text(320, 302, 'output against time, saturation limit 1, K = 10', 13, INK)
-    s.save('ct-w34-63-sat-wave.svg', OUT)
-
-    # Picture 4: Nyquist crossing for saturation case.
+    # Picture 4: the crossing for the saturation loop.
     ws = wsweep(400)
-    s = Svg(640, 380, 'Nyquist locus of 10 over s plus 1 cubed crossing minus 1.25')
-    pl = panel(s, 110, 310, 400, 300, (-1.6, 0.4), (-1.6, 1.6))
-    grid_ticks(s, pl, [-1.5, -1, -0.5, 0], [-1, 0, 1])
+    s = Svg(730, 380, 'The curve of 10 over (s + 1) cubed crosses the real axis at minus 1.25, the danger point of a saturation '
+                      'when the wave has size 1.46')
+    pl = panel(s, 80, 310, 420, 300, (-3, 1.2), (-2, 1))
+    grid_ticks(s, pl, [-3, -2, -1, 0, 1], [-2, -1, 0, 1])
     cross_axes(s, pl)
-    locus(s, pl, [Gval(w, 10, [1, 1, 1]) for w in ws], BLUE)
-    locus(s, pl, [Gval(w, 10, [1, 1, 1]).conjugate() for w in ws], BLUE)
-    s.circle(pl.X(-1.25), pl.Y(0), 5, RED)
-    s.text(pl.X(-1.25) + 12, pl.Y(0.35), '-1/N = -1.25 at A = 1.46', 12, RED, 'start', 'bold')
-    s.text(320, 362, 'locus of 10/(s+1)^3; crossing where the phase is -180 degrees', 12, INK)
+    locus(s, pl, [p for p in (Gval(w, 10, [1, 1, 1]) for w in ws) if pl.xr[0] < p.real < pl.xr[1] and p.imag > pl.yr[0]
+                  and abs(p) < 9 and p.real < 0], BLUE, 2.8)
+    locus(s, pl, [p for p in (Gval(w, 10, [1, 1, 1]) for w in ws) if 0 <= p.real < 0.05 and p.imag > 0], BLUE, 2.8)
+    s.line(pl.X(-3), pl.Y(0), pl.X(-1), pl.Y(0), ORANGE, 5)
+    s.circle(pl.X(-1.25), pl.Y(0), 6, RED)
+    for k, (text, col) in enumerate((('blue: L, crossing the', BLUE), ('axis at −1.25', BLUE), ('', INK), ('orange: −1/N(A).', ORANGE),
+                                     ('It starts at −1 and', ORANGE), ('moves left as A grows', ORANGE), ('', INK),
+                                     ('red: they meet, at', RED), ('A = 1.46, ω = 1.73', RED))):
+        s.text(520, 60 + 21 * k, text, 12.5, col, 'start', 'bold')
+    s.text(365, 362, 'Where the two meet, the wave neither grows nor shrinks', 12.5, INK)
     s.save('ct-w34-63-nyquist-sat.svg', OUT)
 
 

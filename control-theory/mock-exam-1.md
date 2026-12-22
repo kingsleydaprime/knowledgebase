@@ -307,7 +307,7 @@ A nonlinearity lies in sector $[0.5, 2]$. Find the centre and radius of the disc
 
 <details><summary>Solution</summary>
 
-The disc joins $-1/0.5 = -2$ and $-1/2 = -0.5$: centre $\mathbf{-1.25}$, radius $\mathbf{0.75}$ (3 marks). Test: the locus of $G(j\omega)$ must stay outside this disc (with the linear part stable) for absolute stability for every nonlinearity in the sector (2 marks).
+The disc joins $-1/0.5 = -2$ and $-1/2 = -0.5$: centre $\mathbf{-1.25}$, radius $\mathbf{0.75}$ (3 marks). Test: the locus of $G(j\omega)$ must stay outside this disc and not go round it (with the linear part stable) for absolute stability for every nonlinearity in the sector (2 marks).
 
 **Revise:** [[control-theory/108-absolute-stability-1|108 — Absolute Stability 1: The Circle Criterion]].
 

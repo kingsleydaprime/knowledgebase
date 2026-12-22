@@ -3,10 +3,10 @@ check every number their worked steps print.
 
     python3 scripts/diagrams/control_ssg531.py      # run from the vault root
 
-Lessons so far: 87, 89, 91, 105, 93, 95, 97, 107, 108 (2026-12-22). Output: control-theory/images/ssg531-*.svg.
+Lessons so far: 87, 89, 91, 105, 93, 95, 97, 107, 108, 109, 110 (2026-12-22). Output: control-theory/images/ssg531-*.svg.
 The older pictures of these lessons are in control_theory.py (fig_30 to fig_34) and
-control_sweep.py (two_views to bendixson_examples, and lyap_bowl to gd_steps); 97, 107 and 108's are in
-control_wave34.py (lesson56, lesson107_decomposition, lesson61).
+control_sweep.py (two_views to bendixson_examples, and lyap_bowl to gd_steps); 97 and 107 to 110's are in
+control_wave34.py (lesson56, lesson107_decomposition, lesson61, lesson62, lesson63).
 """
 import math
 import os
@@ -1042,6 +1042,339 @@ def circle_working():
     assert close((1 / 2 + 1 / 6) / 2, 1 / 3, 1e-12) and close((1 / 2 - 1 / 6) / 2, 1 / 6, 1e-12)
 
 
+# ---------------- lesson 109 ----------------
+
+WS = [0] + [10 ** (-2 + i * 5 / 1000) for i in range(1001)]
+
+
+def cpath(s, pl, pts, col, w=2.8, dash=None):
+    s.path('M ' + ' L '.join(f'{pl.X(z.real):.1f} {pl.Y(z.imag):.1f}' for z in pts), col, w, dash=dash)
+
+
+def axes0(s, pl):
+    s.line(pl.X(pl.xr[0]), pl.Y(0), pl.X(pl.xr[1]), pl.Y(0), INK, 1.2)
+    s.line(pl.X(0), pl.Y(pl.yr[0]), pl.X(0), pl.Y(pl.yr[1]), INK, 1.2)
+
+
+def tilted_line():
+    """The textbook Popov plot: Re G across, omega Im G up, and a line of slope 1/q through -1/b."""
+    f = lambda w: complex(lag(w, 6, 1, 2).real, w * lag(w, 6, 1, 2).imag)
+    pts = [f(w) for w in WS]
+    q, c = 0.5, -0.1
+    assert all(z.real - q * z.imag + 0.1 > 0 for z in pts) and min(z.real for z in pts) < c
+    s = Svg(740, 340, 'The textbook Popov plot, with the real part of G across and omega times the imaginary part up. The upright '
+                      'line at minus 0.1, for q = 0, cuts the curve. The tilted line, for q = 0.5, goes through the same point '
+                      'and misses it')
+    pl = Plot(s, 50, 305, 440, 270, (-1.3, 3.2), (-2.3, 0.5))
+    X, Y = pl.X, pl.Y
+    axes0(s, pl)
+    s.line(X(c), Y(-2.3), X(c), Y(0.5), GREY, 2, '6 5')
+    s.line(X(c - 2.3 * q), Y(-2.3), X(c + 0.5 * q), Y(0.5), GREEN, 3)
+    cpath(s, pl, pts, BLUE)
+    s.circle(X(c), Y(0), 5.5, RED)
+    label(s, X(c) - 10, Y(0) - 10, '−1/b = −0.1', RED, 12.5, 'end')
+    label(s, 510, 80, 'blue: the curve', BLUE, 13, 'start')
+    label(s, 510, 115, 'dashed: upright, q = 0.', GREY, 13, 'start')
+    label(s, 510, 135, 'It cuts the curve.', GREY, 13, 'start')
+    label(s, 510, 170, 'green: tilted, q = 0.5.', GREEN, 13, 'start')
+    label(s, 510, 190, 'The curve stays on one side.', GREEN, 13, 'start')
+    label(s, 510, 235, 'across: Re G', INK, 12.5, 'start', 'normal')
+    label(s, 510, 255, 'up: ω × Im G', INK, 12.5, 'start', 'normal')
+    s.save('ssg531-tilted-line.svg', OUT)
+
+
+def popov_push():
+    s = Svg(740, 340, 'How the multiplier helps. For 6 over (s + 1)(s + 2) and q = 0.5, each point of the curve is pushed to the '
+                      'right by omega times q times the depth of the point below the axis. The points for omega = 2, 3 and 5 '
+                      'all end up right of the line at minus 0.1')
+    pl = Plot(s, 50, 305, 440, 270, (-0.6, 0.85), (-1.05, 0.12))
+    X, Y = pl.X, pl.Y
+    s.rect(X(-0.6), Y(0.12), X(-0.1) - X(-0.6), Y(-1.05) - Y(0.12), RED, opacity=0.10)
+    s.line(X(-0.1), Y(-1.05), X(-0.1), Y(0.12), RED, 2.2)
+    axes0(s, pl)
+    cpath(s, pl, [z for z in (lag(w, 6, 1, 2) for w in WS) if z.imag > -1.05 and z.real < 0.6 and abs(z) < 1.2], BLUE)
+    push = {}
+    for w in (2, 3, 5):
+        g = lag(w, 6, 1, 2)
+        push[w] = -w * 0.5 * g.imag
+        assert g.real < -0.1 < g.real + push[w]
+        s.circle(X(g.real), Y(g.imag), 5, BLUE)
+        arrow(s, X(g.real) + 7, Y(g.imag), X(g.real + push[w]) - 3, Y(g.imag), PURPLE, 2.6)
+        label(s, X(g.real + push[w]) + 9, Y(g.imag) + 5, f'ω = {w}', PURPLE, 13, 'start')
+    assert round(push[3], 3) == 0.623 and abs(push[2] - 0.9) < 1e-12
+    label(s, 510, 80, 'pink: left of −0.1', RED, 13, 'start')
+    label(s, 510, 115, 'blue: G alone', BLUE, 13, 'start')
+    label(s, 510, 150, 'purple: the push,', PURPLE, 13, 'start')
+    label(s, 510, 170, 'ω × q × depth', PURPLE, 13, 'start')
+    label(s, 510, 205, 'Deeper points get', INK, 12.5, 'start', 'normal')
+    label(s, 510, 225, 'a bigger push.', INK, 12.5, 'start', 'normal')
+    s.save('ssg531-popov-push.svg', OUT)
+
+
+def q_bounds():
+    need = lambda w: (-lag(w, 6, 1, 2).real - 0.1) / (-w * lag(w, 6, 1, 2).imag)
+    assert round(need(2), 3) == 0.111 and round(need(3), 3) == 0.179
+    ws = [0.5 + k / 1000 for k in range(20000)]
+    top = max((need(w), w) for w in ws)
+    assert round(top[0], 3) == 0.182 and round(top[1], 1) == 3.3
+    s = Svg(720, 310, 'The smallest q that each frequency asks for. Omega = 2 asks for 0.111, omega = 3 asks for 0.179, and the '
+                      'highest anywhere is 0.182, near omega = 3.3. The choice q = 0.5 is above them all')
+    pl = Plot(s, 70, 255, 440, 220, (0, 9), (-0.1, 0.6))
+    X, Y = pl.X, pl.Y
+    s.rect(X(0), Y(0.6), 440, Y(top[0]) - Y(0.6), GREEN, opacity=0.10)
+    pl.axes((0, 2, 4, 6, 8), (0, 0.2, 0.4, 0.6), 'frequency ω')
+    pl.curve(need, BLUE, 1.33, 8.4)
+    s.line(X(0), Y(0.5), X(9), Y(0.5), PURPLE, 2.6)
+    for w in (2, 3):
+        s.circle(X(w), Y(need(w)), 5.5, RED)
+    label(s, X(2) + 6, Y(need(2)) + 20, '0.111', RED, 13, 'start')
+    label(s, X(3), Y(need(3)) - 11, '0.179', RED, 13)
+    label(s, 525, Y(0.5) + 5, 'our choice: q = 0.5', PURPLE, 13, 'start')
+    label(s, 525, Y(0.3), 'green: q big enough', GREEN, 13, 'start')
+    label(s, 525, Y(0.3) + 20, 'for every frequency', GREEN, 13, 'start')
+    label(s, 525, Y(0.07), 'blue: the q that each', BLUE, 13, 'start')
+    label(s, 525, Y(0.07) + 20, 'frequency asks for', BLUE, 13, 'start')
+    s.save('ssg531-q-bounds.svg', OUT)
+
+
+def sector_shift():
+    phi = lambda u: 2 * u + 0.55 * math.sin(1.5 * u)
+    us = [k / 50 for k in range(1, 151)]
+    assert all(1 < phi(u) / u < 3 for u in us) and all(0 < (phi(u) - u) / u < 2 for u in us)
+    s = Svg(720, 320, 'Shifting a sector. Left: phi lies between the lines of slope 1 and slope 3. Right: after taking away the line '
+                      'of slope 1, what is left lies between slope 0 and slope 2')
+    for x0, lo, hi, g, col, t1, t2 in ((40, 1, 3, phi, ORANGE, 'before: φ in [1, 3]', 'φ'),
+                                       (400, 0, 2, lambda u: phi(u) - u, PURPLE, 'after: φ₁ = φ − u in [0, 2]', 'φ₁')):
+        pl = Plot(s, x0, 280, 280, 225, (0, 3), (-0.6, 6.6))
+        X, Y = pl.X, pl.Y
+        top = min(3, 6.6 / hi)
+        s.add(f'<path d="M {X(0):.1f} {Y(0):.1f} L {X(top):.1f} {Y(hi * top):.1f} L {X(3):.1f} {Y(min(6.6, 3 * hi)):.1f} '
+              f'L {X(3):.1f} {Y(3 * lo):.1f} Z" fill="{GREEN}" fill-opacity="0.13"/>')
+        s.line(X(0), Y(0), X(3), Y(0), INK, 1.3)
+        s.line(X(0), Y(-0.3), X(0), Y(6.6), INK, 1.3)
+        s.line(X(0), Y(0), X(3), Y(3 * lo), GREEN, 2.4)
+        s.line(X(0), Y(0), X(top), Y(hi * top), GREEN, 2.4)
+        pl.curve(g, col, 0, 2.95, w=3)
+        label(s, x0 + 140, 30, t1, INK, 14)
+        label(s, X(2.95), Y(3 * lo) + (32 if lo else 18), f'slope {lo}', GREEN, 12.5, 'end')
+        label(s, X(1.55), Y(1.62 * hi) - 6, f'slope {hi}', GREEN, 12.5, 'end')
+        label(s, X(2.8), Y(g(2.8)) - 12, t2, col, 17)
+    arrow(s, 335, 160, 385, 160, INK, 2.5)
+    s.save('ssg531-sector-shift.svg', OUT)
+
+
+def popov_working():
+    """Lesson 109's written steps and quiz answers."""
+    assert (1 + 3j) * (2 + 3j) == -7 + 9j and 49 + 81 == 130
+    g = 6 / (-7 + 9j)
+    assert abs(g - (-42 - 54j) / 130) < 1e-12 and round(g.real, 3) == -0.323 and round(g.imag, 3) == -0.415
+    assert round(3 * 0.415, 3) == 1.245 and round(0.223 / 1.245, 3) == 0.179 and round(-0.323 + 0.6225 + 0.1, 2) == 0.4
+    r3 = math.sqrt(3)
+    assert abs((1 + r3 * 1j) ** 2 - (-2 + 2 * r3 * 1j)) < 1e-12 and close(4 + 12, 16)
+    g = lag(r3, 1, 1, 1)
+    assert abs(g - (-2 - 2 * r3 * 1j) / 16) < 1e-12 and round(g.imag, 3) == -0.217
+    assert abs(-r3 * g.imag - 0.375) < 1e-12 and abs(0.075 / 0.375 - 0.2) < 1e-12
+    for w in WS:                                               # both hand proofs, q = 0.5
+        assert abs((1 + 0.5j * w) * lag(w, 6, 1, 2) - (3 - 3j * w) / (1 + w * w)) < 1e-12
+        assert abs((1 + 1j * w) ** 2 - ((1 - w * w) + 2j * w)) < 1e-6
+        assert abs(((1 + 0.5j * w) * lag(w, 1, 1, 1)).real - 1 / (1 + w * w) ** 2) < 1e-12
+    ga = lambda s: 1 / (s * s + 3 * s + 3)
+    p = (-3 + r3 * 1j) / 2
+    assert abs(p * p + 3 * p + 3) < 1e-12 and round(r3 / 2, 3) == 0.866 and 9 - 12 == -3
+    assert abs(ga(2j) - (-1 - 6j) / 37) < 1e-12 and round(-1 / 37, 3) == -0.027 and round(6 / 37, 3) == 0.162
+    low = min((ga(1j * w).real + 0.5, w) for w in WS)
+    assert round(low[0], 3) == 0.448 and round(low[1], 1) == 2.9
+    # example 4: the crossing, and the straight line in the sector that keeps a wave going
+    w = math.sqrt(11)
+    assert abs((1 + 1j * w) * (2 + 1j * w) * (3 + 1j * w) + 60) < 1e-9 and round(w, 2) == 3.32
+    assert round(-5 / 60 + 1 / 20, 3) == -0.033 and abs(1 + 12 * lag(w, 5, 1, 2, 3)) < 1e-9 and 0 < 12 < 20
+    # quiz
+    assert abs(((1 + 0.5j) * lag(1, 1, 1, 1)).real + 0.05 - 0.3) < 1e-12 and lag(1, 1, 1, 1) == -0.5j
+    assert round(0.2 / 1.8, 3) == 0.111 and 5 - 2 == 3
+
+
+# ---------------- lesson 110 ----------------
+
+def n_sat(A):
+    return 1 if A <= 1 else 2 / math.pi * (math.asin(1 / A) + math.sqrt(1 - 1 / A ** 2) / A)
+
+
+def main_sine(g, k=1, n=20000):
+    """Height of the k-th sine inside the wave g(sin)."""
+    return 2 / n * sum(g(math.sin(2 * math.pi * i / n)) * math.sin(2 * math.pi * k * i / n) for i in range(n))
+
+
+def sat_run(h=0.005, end=70):
+    f = lambda x: (x[1], x[2], -3 * x[2] - 3 * x[1] - x[0] + 10 * max(-1, min(1, -x[0])))
+    x, t, out = (0.1, 0.0, 0.0), 0.0, []
+    while t < end:
+        out.append((t, x[0]))
+        k1 = f(x)
+        k2 = f([a + h / 2 * b for a, b in zip(x, k1)])
+        k3 = f([a + h / 2 * b for a, b in zip(x, k2)])
+        k4 = f([a + h * b for a, b in zip(x, k3)])
+        x = tuple(a + h / 6 * (p + 2 * q + 2 * r + u) for a, p, q, r, u in zip(x, k1, k2, k3, k4))
+        t += h
+    return out
+
+
+def tops(run):
+    return [run[i] for i in range(1, len(run) - 1) if run[i - 1][1] < run[i][1] >= run[i + 1][1]]
+
+
+def wave_envelope():
+    run = sat_run()
+    pk = tops(run)
+    end = [p for p in pk if p[0] > 45]
+    assert round(max(y for _, y in end), 3) == 1.462 and round(end[-1][0] - end[-2][0], 2) in (3.63, 3.64)
+    pts = [(0, 0.1)] + [p for p in pk if p[1] > 0.09 and p[0] > 1 and p[0] < 46]
+    assert all(a[1] < b[1] + 1e-3 for a, b in zip(pts[1:], pts[2:]))
+    s = Svg(720, 310, 'A wave that starts small and grows until it settles at size 1.46. The orange line drawn over its peaks is '
+                      'the envelope. It climbs, then goes flat')
+    pl = Plot(s, 60, 265, 630, 230, (0, 45), (-1.8, 1.8))
+    X, Y = pl.X, pl.Y
+    s.line(X(0), Y(0), X(45), Y(0), INK, 1.2)
+    s.line(X(0), Y(-1.8), X(0), Y(1.8), INK, 1.2)
+    for v in (-1, 1):
+        label(s, X(0) - 8, Y(v) + 4, f'{v}'.replace('-', '−'), GREY, 12, 'end', 'normal')
+    s.path('M ' + ' L '.join(f'{X(t):.1f} {Y(y):.1f}' for t, y in run[::8] if t <= 45), PURPLE, 2)
+    pts = [p for p in pts if p[0] <= 45] + [(45, 1.462)]
+    for sg in (1, -1):
+        s.path('M ' + ' L '.join(f'{X(t):.1f} {Y(sg * y):.1f}' for t, y in pts), ORANGE, 3.2 if sg == 1 else 1.8,
+               dash=None if sg == 1 else '6 5')
+    label(s, X(1), Y(1.35), 'the envelope A(t): the size of the wave', ORANGE, 13.5, 'start')
+    label(s, 375, 298, 'time in seconds', INK, 12.5, weight='normal')
+    s.save('ssg531-wave-envelope.svg', OUT)
+
+
+def relay_sine():
+    M = 2
+    sq = lambda v: M if v > 0 else -M if v < 0 else 0
+    H = 4 * M / math.pi
+    assert abs(main_sine(sq) - H) < 1e-3 and round(H, 2) == 2.55 and abs(main_sine(sq, 3) / H - 1 / 3) < 1e-3
+    s = Svg(740, 300, 'A relay with M = 2. The input is a sine of size A. The output is a square wave of height 2. The biggest sine '
+                      'inside that square wave has height 4M over pi, which is 2.55')
+    for x0, name in ((40, 'in: a sine of size A'), (400, 'out: a square wave of height M')):
+        pl = Plot(s, x0, 265, 300, 200, (0, 4 * math.pi), (-3, 3))
+        X, Y = pl.X, pl.Y
+        s.line(X(0), Y(0), X(4 * math.pi), Y(0), INK, 1.2)
+        label(s, x0 + 150, 35, name, INK, 14)
+        if x0 == 40:
+            pl.curve(lambda t: 1.5 * math.sin(t), BLUE, 0, 4 * math.pi, w=3)
+            s.line(X(math.pi / 2), Y(0), X(math.pi / 2), Y(1.5), BLUE, 1.6, '4 4')
+            label(s, X(math.pi / 2) + 8, Y(0.6), 'A', BLUE, 15, 'start')
+        else:
+            d = f'M {X(0):.1f} {Y(0):.1f} '
+            for k in range(4):
+                v = M if k % 2 == 0 else -M
+                d += f'L {X(k * math.pi):.1f} {Y(v):.1f} L {X((k + 1) * math.pi):.1f} {Y(v):.1f} '
+            s.path(d + f'L {X(4 * math.pi):.1f} {Y(0):.1f}', ORANGE, 3)
+            pl.curve(lambda t: H * math.sin(t), GREEN, 0, 4 * math.pi, w=2.6)
+            label(s, x0 + 5, 288, 'orange: out, M = 2', ORANGE, 13, 'start')
+            label(s, x0 + 150, 288, 'green: main sine, 4M/π', GREEN, 13, 'start')
+    s.save('ssg531-relay-sine.svg', OUT)
+
+
+def back_in_step():
+    s = Svg(740, 230, 'Why the crossover frequency matters. A sine goes into L. At this frequency it comes out half a turn late, '
+                      'which is upside down. The minus sign of the feedback turns it over again, so it arrives in step with '
+                      'the wave that started')
+    for i, (name, sg, col) in enumerate((('1. the wave starts', 1, BLUE), ('2. after L: upside down', -1, ORANGE),
+                                         ('3. after the minus sign', 1, GREEN))):
+        x0 = 25 + 245 * i
+        pl = Plot(s, x0, 185, 200, 120, (0, 4 * math.pi), (-1.25, 1.25))
+        assert abs(math.sin(0.7 - math.pi) + math.sin(0.7)) < 1e-12
+        s.line(pl.X(0), pl.Y(0), pl.X(4 * math.pi), pl.Y(0), INK, 1.2)
+        pl.curve(lambda t, g=sg: g * math.sin(t), col, 0, 4 * math.pi, w=3)
+        label(s, x0 + 100, 40, name, col, 13.5)
+        if i < 2:
+            arrow(s, x0 + 207, 125, x0 + 238, 125, INK, 2.2)
+    label(s, 370, 215, 'Wave 3 is in step with wave 1, so the loop can push itself', INK, 12.5, weight='normal')
+    s.save('ssg531-back-in-step.svg', OUT)
+
+
+def relay_crossing():
+    L = lambda w: 2 / (1j * w * (1j * w + 1) * (1j * w + 2))
+    r2 = math.sqrt(2)
+    assert abs(L(r2) + 1 / 3) < 1e-12
+    s = Svg(720, 310, 'The curve of 2 over s(s + 1)(s + 2), seen close up. It crosses the real axis at minus one third, when omega is '
+                      '1.41. So its distance from 0 there is one third')
+    pl = Plot(s, 50, 275, 440, 240, (-1.1, 0.3), (-0.65, 0.2))
+    X, Y = pl.X, pl.Y
+    axes0(s, pl)
+    cpath(s, pl, [z for z in (L(w) for w in WS[1:]) if z.real > -1.1 and z.imag > -0.65], BLUE)
+    s.line(X(-1 / 3), Y(0), X(0), Y(0), RED, 5)
+    s.circle(X(-1 / 3), Y(0), 6, RED)
+    label(s, X(-1 / 3) - 8, Y(0) - 12, '−1/3', RED, 14, 'end')
+    label(s, X(0) + 7, Y(0) + 18, '0', INK, 13, 'start')
+    label(s, 510, 90, 'blue: L, for ω from', BLUE, 13, 'start')
+    label(s, 510, 110, 'slow to fast', BLUE, 13, 'start')
+    label(s, 510, 150, 'red: the crossing,', RED, 13, 'start')
+    label(s, 510, 170, 'at ω = 1.41', RED, 13, 'start')
+    label(s, 510, 205, 'length |L| = 1/3', RED, 13, 'start')
+    s.save('ssg531-relay-crossing.svg', OUT)
+
+
+def saturation_gain():
+    clip = lambda v: max(-1, min(1, 1.5 * v))
+    assert abs(main_sine(clip) / 1.5 - n_sat(1.5)) < 1e-3 and round(n_sat(1.5), 3) == 0.781
+    lo, hi = 1, 3
+    for _ in range(60):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if n_sat(m) > 0.8 else (lo, m)
+    assert round(lo, 3) == 1.456
+    s = Svg(740, 320, 'Left: a sine of size 1.5 with its tops cut flat at 1. The main sine inside it is 1.17 high, which is 0.781 of '
+                      '1.5. Right: the gain N(A) stays at 1 up to size 1, then falls. It is 0.8 at size 1.46')
+    pl = Plot(s, 30, 270, 310, 215, (0, 4 * math.pi), (-1.8, 1.8))
+    X, Y = pl.X, pl.Y
+    s.line(X(0), Y(0), X(4 * math.pi), Y(0), INK, 1.2)
+    pl.curve(lambda t: 1.5 * math.sin(t), GREY, 0, 4 * math.pi, w=1.8)
+    pl.curve(lambda t: clip(math.sin(t)), ORANGE, 0, 4 * math.pi, w=3.2)
+    pl.curve(lambda t: 1.5 * n_sat(1.5) * math.sin(t), GREEN, 0, 4 * math.pi, w=2.2)
+    assert round(1.5 * n_sat(1.5), 2) == 1.17
+    label(s, 185, 30, 'a wave of size 1.5, cut at 1', INK, 14)
+    label(s, 40, 290, 'grey: in', GREY, 12.5, 'start')
+    label(s, 110, 290, 'orange: out', ORANGE, 12.5, 'start')
+    label(s, 200, 290, 'green: main sine', GREEN, 12.5, 'start')
+    pl = Plot(s, 420, 265, 290, 205, (0, 4), (0, 1.15))
+    X, Y = pl.X, pl.Y
+    pl.axes((0, 1, 2, 3, 4), (0, 0.5, 1), 'size A of the wave')
+    pl.curve(n_sat, PURPLE, 0.01, 4, w=3)
+    s.line(X(0), Y(0.8), X(lo), Y(0.8), RED, 1.6, '5 4')
+    s.line(X(lo), Y(0.8), X(lo), Y(0), RED, 1.6, '5 4')
+    s.circle(X(lo), Y(0.8), 5.5, RED)
+    label(s, X(lo) + 10, Y(0.8) - 4, 'N = 0.8 at A = 1.46', RED, 13, 'start')
+    label(s, 565, 30, 'the gain N(A)', INK, 14)
+    s.save('ssg531-saturation-gain.svg', OUT)
+
+
+def envelope_working():
+    """Lesson 110's written steps and quiz answers."""
+    r2, r3 = math.sqrt(2), math.sqrt(3)
+    bottom = lambda s: s * (s + 1) * (s + 2)
+    assert abs(bottom(1j * r2) + 6) < 1e-12 and round(3 * math.pi, 3) == 9.425 and round(8 / 9.425, 3) == 0.849
+    assert round(r2, 3) == 1.414 and round(2 * math.pi / r2, 2) == 4.44 and round(6.283 / 1.414, 2) == 4.44
+    assert round(0.88 / 0.849 - 1, 2) == 0.04 and round(4.55 / 4.44 - 1, 2) == 0.02
+    # saturation: the hand steps for N(1.5), then the table
+    assert round(1 / 1.5, 4) == 0.6667 and round(0.6667 ** 2, 4) == 0.4445 and round(math.sqrt(0.5555), 4) == 0.7453
+    assert round(math.asin(1 / 1.5), 4) == 0.7297 and round(0.6667 * 0.7453, 4) == 0.4969
+    assert round(0.7297 + 0.4969, 4) == 1.2266 and round(2 / math.pi, 4) == 0.6366 and round(0.6366 * 1.2266, 3) == 0.781
+    assert [round(n_sat(a), 3) for a in (1, 1.4, 1.45, 1.456, 1.46, 1.5)] == [1, 0.825, 0.802, 0.8, 0.798, 0.781]
+    assert abs(lag(r3, 10, 1, 1, 1) + 1.25) < 1e-12 and round(2 * math.pi / r3, 2) == 3.63
+    assert [round(1.25 * n_sat(a), 2) for a in (1, 1.456, 2, 3)] == [1.25, 1.0, 0.76, 0.52]
+    assert [round(0.75 * n_sat(a), 2) for a in (1, 1.456, 2, 3)] == [0.75, 0.6, 0.46, 0.31]
+    assert round(100 * (1.462 / 1.456 - 1), 1) == 0.4 and round(100 * (3.64 / 3.63 - 1), 1) == 0.3
+    # how much weaker the second-biggest sine is, coming out of the nonlinear part and then out of L
+    clip = lambda v: max(-1, min(1, 1.456 * v))
+    L1, L2 = lambda w: abs(2 / bottom(1j * w)), lambda w: abs(lag(w, 10, 1, 1, 1))
+    assert round(main_sine(clip, 3) / main_sine(clip), 2) == 0.14
+    assert round(L1(3 * r2) / L1(r2) / 3, 3) == 0.023 and round(0.14 * L2(3 * r3) / L2(r3), 3) == 0.008
+    # quiz
+    assert round(4 / (3 * math.pi), 3) == 0.424 and round(n_sat(4), 3) == 0.315 and 1 / 1.25 == 0.8
+    assert round(math.asin(0.25), 4) == 0.2527 and round(math.sqrt(0.9375), 4) == 0.9682 and round(0.25 * 0.9682, 4) in (0.242, 0.2421)
+    assert round(0.6366 * 0.4948, 3) == 0.315
+
+
 if __name__ == '__main__':
     n = 0
     for fn in (pendulum_states, one_arrow, small_step, eigen_arrows, fast_and_slow, polar_spiral, repeated, zero_eigen,
@@ -1049,7 +1382,9 @@ if __name__ == '__main__':
                lyapunov_working, energy_bowl, leftover_shrinks, downhill, polar_point, ring_rates, spread_squeeze,
                in_or_out, index_turns, index_count, trap_working,
                push_and_brake, adding_damping, folds, energy_in_out, mu_compare, lienard_example, split_idea, remainder_cases,
-               gradient_or_not, s_and_k, split_working, loop_and_wedge, curve_of_points, slopes_to_disc, circle_working):
+               gradient_or_not, s_and_k, split_working, loop_and_wedge, curve_of_points, slopes_to_disc, circle_working,
+               tilted_line, popov_push, q_bounds, sector_shift, popov_working, wave_envelope, relay_sine, back_in_step,
+               relay_crossing, saturation_gain, envelope_working):
         fn()
         n += 1
     print(n, 'checks passed')

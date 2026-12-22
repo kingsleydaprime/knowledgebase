@@ -29006,6 +29006,7 @@
     "36280b96-bcac-4b3c-a430-2d74680704ef": "control-theory/110-envelope-methods.md#Runnable check: simulate the relay loop",
     "f5315234-f050-427a-8134-74ee5391621c": "control-theory/110-envelope-methods.md#Seeing a balance curve",
     "349be629-b1af-46c2-bccf-8e3dab731017": "control-theory/110-envelope-methods.md#Terms used in envelope methods",
+    "e9052459-f1a4-47ad-9bc6-9210600f9d17": "control-theory/110-envelope-methods.md#The equivalent gain: a gain that depends on the size",
     "c56fc0bc-0e09-446e-afc1-b64424df9bcf": "control-theory/110-envelope-methods.md#Think of it like this",
     "9d271818-9c84-45e0-95a2-5b8e71c593d2": "control-theory/110-envelope-methods.md#What envelope balance is",
     "687cf2dd-334a-4479-ad60-91a8111238cf": "control-theory/110-envelope-methods.md#Worked example 1 continued: predicted 0.85, measured 0.88",

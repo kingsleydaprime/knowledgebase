@@ -130,6 +130,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/109-absolute-stability-2#Runnable check continued: what you should see|Runnable check continued: what you should see]]
 9. **[[control-theory/110-envelope-methods|Envelope methods]]**
    - [[control-theory/110-envelope-methods#What envelope balance is|What envelope balance is]]
+   - [[control-theory/110-envelope-methods#The equivalent gain: a gain that depends on the size|The equivalent gain: a gain that depends on the size]]
    - [[control-theory/110-envelope-methods#Worked example 1: a relay loop balances at A = 0.85|Worked examples]] (8)
    - [[control-theory/110-envelope-methods#Runnable check: simulate the relay loop|Runnable check: simulate the relay loop]]
    - [[control-theory/110-envelope-methods#Runnable check continued: the program|Runnable check continued: the program]]
