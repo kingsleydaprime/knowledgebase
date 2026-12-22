@@ -2,25 +2,22 @@
 id: 604c814b-cf60-4e98-8f48-f9d0f0f116ab
 ---
 
-# Introduction to R
+# Vectors and Data Frames
 
-**R is a programming language made for statistics: you load data into vectors and data frames, work on them whole, and save the working as a script you can run again.**
+**A vector is R's basic value, an ordered list of values of one type counted from 1, and a data frame is a table built from equal-length vectors, one per column.**
 
 ## Before you start
 <!-- bite: a984fad4-8891-4055-9056-2587a6b33786 -->
 
-You should be comfortable reading a small table of numbers and saying what a row and a column are. Nothing from another programming language is assumed.
+You should have R and RStudio running and the `r-course` project from [[languages/12-r/01-installing-and-setting-up-r|01 — Installing and Setting Up R]], where `hello.R` ran and you saw that assignment prints nothing while a bare line prints.
 
 After this lesson you will be able to:
 
-1. Say what gets installed and why, check the version that landed, and write the version down.
-2. Use the console: assign with `<-`, print with a bare name, and predict what a short typed line should show.
-3. Build vectors of numbers, text and TRUE/FALSE values, index them from $1$, and apply the recycling rule when lengths differ.
-4. Build a small data frame, take out one column, one row, and the rows passing a test — and save the lines as an `.R` script.
+1. Use the console: assign with `<-`, print with a bare name, and predict what a short typed line should show.
+2. Build vectors of numbers, text and TRUE/FALSE values, index them from $1$, and apply the recycling rule when lengths differ.
+3. Build a small data frame, take out one column, one row, and the rows passing a test, and save the lines as `first_script.R`.
 
-Nothing here was run on the authoring machine: there is no R there (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so every R line below is written-not-run — what it *should* print or return, modelled in pure Python with R's rules stated out loud in `scripts/diagrams/r_course.py`.
-
-## What introduction to R is
+## What vectors and data frames are
 <!-- bite: 79d9373f-0ecb-4b4f-b848-a0a3f14d1056 -->
 
 How does a statistician actually get a column of numbers and start asking questions of it? In R the data usually arrives as **one column per variable** — names in one column, scores in another — and the questions are asked whole-column at a time: add $10$ to every score, keep only the passing rows, average the column. The console is where you ask, one line at a time. A script is where the same lines live so the asking can be repeated, checked and changed.
@@ -32,21 +29,10 @@ Think of a class register where each column is a separate list taped to the wall
 
 **Where the analogy stops working.** A wall list keeps its own type — marks are numbers, names are words. R does the same, but with a twist: ask it to mix numbers and words into one vector and it quietly turns everything into words. That coercion gets its own warning below.
 
-## The key ideas, before you start
-<!-- bite: 57fe7dff-cd3f-452e-92b0-ddf44dcfbbfa -->
-
-Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
-
-1. **Everything is a vector.** A single number is a vector of length one, and vectors count from 1 (lesson 01).
-2. **A data frame holds a table.** Columns are reached by name and rows by position, like a spreadsheet (lesson 01).
-3. **Work on whole vectors at once.** Adding two vectors adds them item by item, and the apply family runs a function across a whole collection without a loop (lessons 01 and 01a).
-4. **Randomness can be simulated.** R draws samples from distributions, so you can test an idea many times over (lessons 02 and 03).
-5. **Models are fitted to real data.** You describe a relationship, R fits it, and you read how well it fits (lesson 04).
-
 ## Where we stopped
 <!-- bite: f3fcbdb1-34af-44b7-aac5-c97af72f111c -->
 
-There is no project folder to carry yet, and none is claimed: the thread runs by name from here — `scores` typed in the console in this lesson, the data frame `class_frame`, and one saved script `first_script.R` holding the same lines. Later lessons pick those names up: sampling adds draws to `scores`, and modelling fits a line to a frame built the same way.
+Lesson 01 left the `r-course` project with `hello.R`. This lesson types `scores` and the data frame `class_frame` in the console, then keeps the same lines in a second script, `first_script.R`, in the same project. Later lessons pick those names up: sampling adds draws to `scores`, and modelling fits a line to a frame built the same way.
 
 ## Terms used in this lesson
 <!-- bite: f885047d-6ac8-4dd3-bfbc-957d00b2e2c8 -->
@@ -54,41 +40,15 @@ There is no project folder to carry yet, and none is claimed: the thread runs by
 1. **Console**: The part of R that reads one typed line, runs it, and shows the result before you type the next. The prompt `>` is it asking for a line.
 2. **Vector**: An ordered list of values of one type: `c(12, 18, 15, 9)` is a numeric vector of length $4$. A single number is a vector of length $1$.
 3. **Element**: One value inside a vector. Element $2$ of the vector above is $18$ — counting starts at $1$, so there is no element $0$.
-4. **Script**: A plain text file of R lines, saved with an `.R` ending, that R runs top to bottom when asked. Typing in the console leaves nothing behind; a script is the record.
 
 ## Terms used in this lesson: data frames and types
 <!-- bite: 5f34a9dd-d4eb-4b5c-9f1b-afe5016a6d47 -->
 
-5. **Data frame**: A table built from equal-length vectors used as columns: a name column, a score column, a pass column, all of length $3$ for a class of three. One row is one case.
-6. **Type**: What kind of values a vector holds: numeric (`12`, `2.5`), character (`"Ada"`), or logical (`TRUE`, `FALSE`). One vector holds one type; mixing types coerces the lot to character.
-7. **Recycling**: When two vectors of different lengths meet in an operation, the shorter one repeats from its start until it covers the longer: `c(1, 2, 3, 4) + c(10, 20)` pairs $1$ with $10$, $2$ with $20$, $3$ with $10$ again, $4$ with $20$ again.
-8. **IDE**: Short for integrated development environment. RStudio is the usual one: an editor beside a console, so the script and the asking sit on one screen.
+4. **Data frame**: A table built from equal-length vectors used as columns: a name column, a score column, a pass column, all of length $3$ for a class of three. One row is one case.
+5. **Type**: What kind of values a vector holds: numeric (`12`, `2.5`), character (`"Ada"`), or logical (`TRUE`, `FALSE`). One vector holds one type; mixing types coerces the lot to character.
+6. **Recycling**: When two vectors of different lengths meet in an operation, the shorter one repeats from its start until it covers the longer: `c(1, 2, 3, 4) + c(10, 20)` pairs $1$ with $10$, $2$ with $20$, $3$ with $10$ again, $4$ with $20$ again.
 
-## Step 1: installing R and RStudio — and writing down what landed
-<!-- bite: 506acb41-0483-410a-8aed-d90263c10a08 -->
-
-Two separate installs, in this order, because the second needs the first:
-
-1. **R itself**, downloaded from CRAN, the Comprehensive R Archive Network — the official archive. Pick the build for your system (Windows, macOS or Linux installs differ in installer, not in what R then does), accept the defaults, and finish. R alone already gives you a console.
-2. **RStudio** (optional, but the usual working home), downloaded from Posit. It is an IDE, not an alternative to R: opening it starts an R session for you in its console pane. Install R first, or RStudio has nothing to start.
-
-**Done when** you can say which two installs happen and why R must come first — or, with no machine to hand, say the same from the list above.
-
-## Step 1: installing: checking and recording the version
-<!-- bite: 09c7225a-2e88-4c6e-a90d-4f6c1ae6e308 -->
-
-No version is pinned here, on purpose: archives move, and a lesson that demands one exact build ages badly. What does not move is the habit — after installing, check what you got and write it down. In the console pane, these fragments should report the running version:
-
-```r
-R.version.string   # fragment: should print the version string, e.g. "R version ..."
-version            # fragment: should list the version details
-```
-
-Copy the first line into a comment at the top of your first script (Step 6). A result you cannot tie to a version is a result you cannot reproduce.
-
-**Done when** `R.version.string` runs in your console and the version string sits in your notes — or, with no machine to hand, when you can say which two installs happen and why R must come first.
-
-## Step 2: the console — assignment is silent, a bare name speaks
+## Step 1: the console — assignment is silent, a bare name speaks
 <!-- bite: 89dadaa0-b586-4ead-ac07-05334cc61810 -->
 
 Three console rules cover most of what the next lessons lean on, all fragments here (written-not-run, so "should" throughout):
@@ -99,7 +59,7 @@ Three console rules cover most of what the next lessons lean on, all fragments h
 
 **Done when** you can say, for `scores <- c(12)` and for `scores`, which lines should print something and which should stay silent.
 
-## Step 3: vectors — one type, counted from 1
+## Step 2: vectors — one type, counted from 1
 <!-- bite: aeb57096-5e31-45d5-88dd-3ffb49965387 -->
 
 `c(...)` joins values into one vector. The type is decided by the contents: numbers make a numeric vector, quoted words a character vector, `TRUE`/`FALSE` a logical one. (An `L` after a number, as in `1L`, marks an integer — a fragment worth recognising, one line below.)
@@ -115,7 +75,7 @@ The vector, the recycling pairing and the data frame with concrete values (every
 
 ![Vectors and a data frame modelled from computed values, not R output: the vector 12 18 15 9 indexed from 1 so index 3 is 15, the pairing 1 plus 10, 2 plus 20, 3 plus 10, 4 plus 20 giving 11 22 13 24, and a three-row frame with name score passed columns where row 2 column 2 is 18](images/r-vectors.svg)
 
-## Step 4: recycling — the short vector repeats, and warns when it must
+## Step 3: recycling — the short vector repeats, and warns when it must
 <!-- bite: befec287-aae1-4c2a-b14a-30512f7ccf61 -->
 
 Operations act element by element, pairing positions. When lengths differ, the shorter vector repeats from its start until it covers the longer — that repeating is recycling:
@@ -130,7 +90,7 @@ The middle row is the case that bites: the arithmetic still completes, but a war
 
 **Done when** you can write the pairings for `c(1, 2, 3, 4) + c(10, 20)` and say which of the table's rows should come with a warning.
 
-## Step 5: data frames — columns by name, rows by position
+## Step 4: data frames — columns by name, rows by position
 <!-- bite: 72e07def-8d91-49a9-9117-d766ca8bc5da -->
 
 A data frame is built from named, equal-length vectors. This fragment, written-not-run, should build the frame in the picture:
@@ -150,15 +110,6 @@ Three ways of taking parts out, each modelled in Worked example 3:
 - `class_frame[class_frame$score >= 15, ]` — the rows whose score passes the test, in their stored order.
 
 **Done when** you can predict `class_frame[2, 2]` ($18$, the green cell in the picture) and say how many rows the `>= 15` subset should keep ($2$).
-
-## Step 6: scripts — the same lines, saved
-<!-- bite: baf7e47c-ab2b-45b9-8de1-dafc2636158a -->
-
-A script is just the console lines kept. Save them in a file ending `.R` — here `first_script.R` — and R can run the whole file at once (in RStudio, the Run button; at a terminal, an `Rscript first_script.R` call — both named as fragments). Nothing about the lines changes: assignment is still silent, bare names still print.
-
-One working habit worth more than any single function: the first lines of a script should say what produced its results. Version string (Step 1), a one-line description of the data, and what each later block is for, as `#` comments.
-
-**Done when** you can say where the console and the script differ (the script persists, the console does not) and what belongs at the top of the file.
 
 ## Worked example 1: recycling, paired step by step
 <!-- bite: d4a0463b-ea83-4291-a6b8-03397db992b0 -->
@@ -232,7 +183,6 @@ The third line's pairings: $12 + 10 = 22$, $18 + 20 = 38$, $15 + 10 = 25$, $9 + 
 1. **Counting from zero.** `scores[0]` names nothing; $1$ is the first element. Ported instincts from $0$-based languages misfire here on purpose.
 2. **Ignoring the recycling warning.** The values in Worked example 2 are still computed — the warning is the only sign the pairing cut a repeat short. Silencing it hides a length you likely got wrong.
 3. **Mixing types in one vector.** `c(1, "two")` should come back as character values — the number quietly becomes text, and later arithmetic on it fails. One vector, one type.
-4. **Installing RStudio instead of R.** RStudio is an IDE that starts R; without R underneath it has nothing to run. R first, then the IDE.
 5. **Losing the console work.** Typed lines vanish with the session. Anything you would want to defend, save as a script with its version noted.
 6. **Expecting assignment to print.** `scores <- c(12)` shows nothing by design. A bare `scores` is the print.
 
@@ -345,7 +295,7 @@ Try each one before you open the answer.
 ## Practice — independent task
 <!-- bite: 82caf9a9-9cf2-4b5e-bfa4-b1111b46f24f -->
 
-1. With a machine to hand: install R, then RStudio if you want it, run `R.version.string`, and paste the result as the first comment of `first_script.R`. Type Worked example 4's script exactly as printed, predicting each printed line before you run it.
+1. In `r-course`, paste your `R.version.string` as the first comment of `first_script.R`. Type Worked example 4's script exactly as printed, predicting each printed line before you run it.
 2. Then change one thing at a time and re-predict: set `scores <- c(12, 18, 15)` (the recycling line now owes a warning, and its values change), and subset the frame to rows with `score >= 18` (one row survives). No machine? Do the same predictions on paper against the model values.
 
 **Done when** your predictions match — $22\ 38\ 25\ 29$, $15$, `FALSE TRUE TRUE` — and the changed script's new values (warnings included) land where you predicted.
@@ -358,7 +308,7 @@ The console is the fast path for asking one question and the worst place to keep
 ## Before moving on
 <!-- bite: 28c76d69-1c62-4e19-b40d-d2437190d04e -->
 
-R and (optionally) its IDE are installed with the version recorded, the console assigns silently and prints bare names, vectors count from $1$ and recycle the short ones, frames hold one column per variable, and the whole asking sits saved in `first_script.R`.
+The console assigns silently and prints bare names, vectors count from $1$ and recycle the short ones, frames hold one column per variable, and the whole asking sits saved in `first_script.R`.
 
 **Next:** [[languages/12-r/02-sampling-from-distributions|02 — Sampling from Distributions]] — because a column of scores you typed by hand is only useful once R can draw its own columns from a stated distribution: Bernoulli, geometric, Poisson, Gaussian and gamma draws.
 
@@ -373,5 +323,5 @@ R and (optionally) its IDE are installed with the version recorded, the console 
 <!-- bite: ce37afdd-87b7-4afd-9a80-5bed86998b89 -->
 
 - **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `first_script.R` and every console result above are what they should print, modelled in pure Python with R's rules explicit in `scripts/diagrams/r_course.py` — `scores[3]` $15$, recycling $11, 22, 13, 24$ silent and $11, 22, 13$ flagged as the warning shape, `class_frame[2, 2]` $18$, the `>= 15` subset $2$ rows — asserted there before drawing, not observed R behaviour. Warning and version wordings are fragments, not recorded messages. A LIVE-style queue entry for this subject puts the first real R run of this script first among lessons 01–04's risks: install R, record `Rscript --version`, run everything.
-- **Level:** Beginner. Lesson 01 of [[languages/12-r/index|R]]: installing, the console, vectors, data frames and scripts.
+- **Level:** Beginner. Lesson 01a of [[languages/12-r/index|R]]: the console, vectors, recycling, data frames and a script that keeps them.
 - **Sources:** planned from the GEG 222 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.

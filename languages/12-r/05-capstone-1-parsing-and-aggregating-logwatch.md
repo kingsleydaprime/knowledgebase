@@ -9,7 +9,7 @@ id: 1de89b9e-6a05-4934-b34b-59eaede7efb8
 ## Before you start
 <!-- bite: 6c8de632-4958-4548-b001-9e0fa1a740f7 -->
 
-You should be able to build and subset a data frame from [[languages/12-r/01-introduction-to-r|01 — Introduction to R]], and condition on a group from [[languages/12-r/03-probability-ideas-in-r|03 — Probability Ideas in R]]. The capstone assembles those threads by name: no project file is claimed to exist yet.
+You should be able to build and subset a data frame from [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]], and condition on a group from [[languages/12-r/03-probability-ideas-in-r|03 — Probability Ideas in R]]. The capstone assembles those threads by name: no project file is claimed to exist yet.
 
 After this lesson you will be able to:
 
@@ -324,7 +324,7 @@ The fixture's $24$ lines parse into three length-$24$ vectors and one frame; agg
 ## Related
 <!-- bite: ba00cb45-51fb-49d7-8799-2307cfdb4d5b -->
 
-- [[languages/12-r/01-introduction-to-r|01 — Introduction to R]] — the vectors and frames parsed here
+- [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]] — the vectors and frames parsed here
 - [[languages/12-r/03-probability-ideas-in-r|03 — Probability Ideas in R]] — conditioning, reused on host rows
 - [[languages/index|Languages]] — the other language subjects, R among them
 

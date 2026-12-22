@@ -81,19 +81,25 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Testing the slope|Testing the slope]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Worked example 3: is the slope real?|Worked example 3: is the slope real?]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis#Your turn: a small fit|Your turn: a small fit]]
-19. **[[languages/12-r/01-introduction-to-r|Lab: introduction to R]]**
-   - [[languages/12-r/01-introduction-to-r#What introduction to R is|What introduction to R is]]
-   - [[languages/12-r/01-introduction-to-r#The key ideas, before you start|The key ideas, before you start]]
-   - [[languages/12-r/01-introduction-to-r#Where we stopped|Where we stopped]]
-   - [[languages/12-r/01-introduction-to-r#Step 1: installing R and RStudio — and writing down what landed|Step 1: installing R and RStudio — and writing down what landed]]
-   - [[languages/12-r/01-introduction-to-r#Step 1: installing: checking and recording the version|Step 1: installing: checking and recording the version]]
-   - [[languages/12-r/01-introduction-to-r#Step 2: the console — assignment is silent, a bare name speaks|Step 2: the console — assignment is silent, a bare name speaks]]
-   - [[languages/12-r/01-introduction-to-r#Step 3: vectors — one type, counted from 1|Step 3: vectors — one type, counted from 1]]
-   - [[languages/12-r/01-introduction-to-r#Step 4: recycling — the short vector repeats, and warns when it must|Step 4: recycling — the short vector repeats, and warns when it must]]
-   - [[languages/12-r/01-introduction-to-r#Step 5: data frames — columns by name, rows by position|Step 5: data frames — columns by name, rows by position]]
-   - [[languages/12-r/01-introduction-to-r#Step 6: scripts — the same lines, saved|Step 6: scripts — the same lines, saved]]
-   - [[languages/12-r/01-introduction-to-r#Worked example 1: recycling, paired step by step|Worked examples]] (4)
-   - [[languages/12-r/01-introduction-to-r#The R in this lesson|The R in this lesson]]
+19. **[[languages/12-r/01-installing-and-setting-up-r|Lab: introduction to R]]**
+   - [[languages/12-r/01-installing-and-setting-up-r#What R is|What R is]]
+   - [[languages/12-r/01-installing-and-setting-up-r#Where we stopped|Where we stopped]]
+   - [[languages/12-r/01-installing-and-setting-up-r#Step 1: Install R, then RStudio|Step 1: Install R, then RStudio]]
+   - [[languages/12-r/01-installing-and-setting-up-r#Step 2: Record your version, and what each version brought|Step 2: Record your version, and what each version brought]]
+   - [[languages/12-r/01-installing-and-setting-up-r#Step 3: Set up your editor: RStudio|Step 3: Set up your editor: RStudio]]
+   - [[languages/12-r/01-installing-and-setting-up-r#Step 4: Make an `r-course` project|Step 4: Make an `r-course` project]]
+   - [[languages/12-r/01-installing-and-setting-up-r#Step 5: The console: a bare line prints, assignment does not|Step 5: The console: a bare line prints, assignment does not]]
+   - [[languages/12-r/01-installing-and-setting-up-r#Step 6: Save and run a first script|Step 6: Save and run a first script]]
+   - [[languages/12-r/01-installing-and-setting-up-r#Worked example 1: will this tutorial run on my R?|Worked examples]] (3)
+   - [[languages/12-r/01-installing-and-setting-up-r#The R in this lesson|The R in this lesson]]
+   - [[languages/12-r/01a-vectors-and-data-frames#What vectors and data frames are|What vectors and data frames are]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Where we stopped|Where we stopped]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Step 1: the console — assignment is silent, a bare name speaks|Step 1: the console — assignment is silent, a bare name speaks]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Step 2: vectors — one type, counted from 1|Step 2: vectors — one type, counted from 1]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Step 3: recycling — the short vector repeats, and warns when it must|Step 3: recycling — the short vector repeats, and warns when it must]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Step 4: data frames — columns by name, rows by position|Step 4: data frames — columns by name, rows by position]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Worked example 1: recycling, paired step by step|Worked examples]] (4)
+   - [[languages/12-r/01a-vectors-and-data-frames#The R in this lesson|The R in this lesson]]
 20. **[[data-science/04-exploratory-data-analysis|Lab: exploratory data analysis, visualisation and summary statistics]]**
    - [[data-science/04-exploratory-data-analysis#What EDA is and why it's non-negotiable|What EDA is and why it's non-negotiable]]
    - [[data-science/04-exploratory-data-analysis#The EDA checklist|The EDA checklist]]

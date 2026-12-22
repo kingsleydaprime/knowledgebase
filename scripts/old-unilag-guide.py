@@ -261,7 +261,7 @@ COURSES = [
     ("The De Moivre–Laplace limit theorem", ["mathematics/05-probability-statistics/05-inference-and-estimation/01-inference"]),
     ("Estimating variance and correlation", ["mathematics/05-probability-statistics/05-inference-and-estimation/01-inference"]),
     ("Linear regression", ["mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis"]),
-    ("Lab: introduction to R", ["languages/12-r/01-introduction-to-r"]),
+    ("Lab: introduction to R", ["languages/12-r/01-installing-and-setting-up-r", "languages/12-r/01a-vectors-and-data-frames"]),
     ("Lab: exploratory data analysis, visualisation and summary statistics", ["data-science/04-exploratory-data-analysis"]),
     ("Lab: sampling from standard distributions (Bernoulli, geometric, Poisson, Gaussian, gamma)", ["languages/12-r/02-sampling-from-distributions"]),
     ("Lab: conditioning, convolutions and the law of large numbers in R", ["languages/12-r/03-probability-ideas-in-r"]),

@@ -9,7 +9,7 @@ id: ee2457dc-c0c8-4d27-83c2-aff349711012
 ## Before you start
 <!-- bite: 7ead5f58-f8b4-484c-9999-8b6a7bdff7b4 -->
 
-You should be able to build and index a vector from [[languages/12-r/01-introduction-to-r|01 — Introduction to R]]: `c(12, 18, 15, 9)`, `scores[3]`, and recycling. Comfort with a probability as a number between $0$ and $1$ is enough for the rest.
+You should be able to build and index a vector from [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]]: `c(12, 18, 15, 9)`, `scores[3]`, and recycling. Comfort with a probability as a number between $0$ and $1$ is enough for the rest.
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ Think of each distribution as a loaded bag of tickets. Bernoulli is a bag with t
 ## Where we stopped
 <!-- bite: 73d9b9a2-b7df-42c8-ad8a-e092e542a11d -->
 
-In lesson 01's thread, `scores` was typed by hand and `class_frame` held three students. This lesson does not grow a project folder: the thread continues by name — `draws` for the sampled vectors, filled by each distribution in turn, ready for lesson 03 to ask what long runs of draws do.
+Lesson 01 made the `r-course` project with `hello.R`, and lesson 01a added `first_script.R`, where `scores` was typed by hand and `class_frame` held three students. This lesson adds its sampling lines to the same project, under one name, `draws`, filled by each distribution in turn and ready for lesson 03 to ask what long runs of draws do.
 
 ## Terms used in this lesson
 <!-- bite: 3b932b02-05c6-4bc2-8152-a7739a082476 -->
@@ -549,7 +549,7 @@ Five distributions drawn and computed: Bernoulli/binomial successes, geometric f
 ## Related
 <!-- bite: 8f14b3ad-0a29-44d0-84b7-b7824c2adede -->
 
-- [[languages/12-r/01-introduction-to-r|01 — Introduction to R]] — the vectors these draws fill
+- [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]] — the vectors these draws fill
 - [[languages/12-r/03-probability-ideas-in-r|03 — Probability Ideas in R]] — conditioning, convolutions and the settle-down of averages
 - [[languages/index|Languages]] — the other language subjects, R among them
 

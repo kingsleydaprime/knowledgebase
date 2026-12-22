@@ -31,7 +31,7 @@ c(7, 8, 9, 10, 11, 12) + c(100, 200, 300)
 
 **Detail worth adding:** Five is not a multiple of three, so the pairing still completes but a warning should accompany it — the short vector stopped in the middle of a repeat. That warning shape is modelled as a flag here, never as recorded warning text.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 
@@ -59,7 +59,7 @@ c(7, 8, 9, 10) + c(100, 200, 300)
 
 **Detail worth adding:** Silencing hides the one signal that a length was probably not the one meant. In the lessons the warning is treated as the lesson, not as noise: check the two lengths before trusting the pairing.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 
@@ -86,7 +86,7 @@ c(40, 30, 20, 10) + 5
 
 **Detail worth adding:** No. It is the same recycling rule with the shortest possible short vector, stated and asserted in the model exactly like the longer cases.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 
@@ -116,7 +116,7 @@ v[2]   # fragment: should give 30
 
 **Detail worth adding:** The indexing itself: position $0$ selects nothing, so every later position is shifted in their reading. Saying the counting rule out loud — first element is position $1$ — is the fix the lessons drill.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 
@@ -143,7 +143,7 @@ c(40, 30, 20, 10)[-1]
 
 **Detail worth adding:** A negative subscript says "everything except this position" by place. A logical test says "keep where this condition holds", which depends on the values, not their places — both shapes appear in lesson 01, and confusing them changes which elements survive.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 
@@ -170,7 +170,7 @@ seq(3, 15, by = 4)   # fragment: should give 3 7 11 15
 
 **Detail worth adding:** Because $15 - 3 = 12$ is divisible by $4$. When the end is not landed on, the sequence stops at the last value not past the stop — worth predicting before running anything.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 
@@ -200,7 +200,7 @@ frame[2, 2]       # fragment: should give 30
 
 **Detail worth adding:** Length is the contract that makes rows line up: every column must cover the same cases. Lesson 01 states that rule as how frames are built, and the subsetting shapes above all lean on it.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 
@@ -227,7 +227,7 @@ frame[frame$ok, ]           # fragment: should give ada and chidi rows
 
 **Detail worth adding:** Only ada: she passes both tests. Chaining row tests is just applying the same keep-where-true rule to the survivors, and the stored order is preserved at each step.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 
@@ -254,7 +254,7 @@ c(40, 30, 20, 10) >= 25
 
 **Detail worth adding:** Both are whole-vector operations with a recycled length-one partner. The test returns logicals instead of numbers, and those logicals are what row subsetting consumes.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 
@@ -281,7 +281,7 @@ c(1, "two")
 
 **Detail worth adding:** Keep one vector to one type, as lesson 01 states. The coercion is silent, so the discipline is in how you build the vector, not in any error you can rely on afterwards.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 
@@ -308,7 +308,7 @@ host <- c("ada", "bola", "chidi")
 
 **Detail worth adding:** Say plainly that the subject's four lessons hold categories as character columns and do not teach factors, then answer at that depth: equal-length character columns, subset by test, in stored order. Naming the boundary of what you have actually practised beats bluffing a type you never ran.
 
-**Revise:** [[languages/12-r/01-introduction-to-r|01 — Introduction to R]].
+**Revise:** [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]].
 
 </details>
 

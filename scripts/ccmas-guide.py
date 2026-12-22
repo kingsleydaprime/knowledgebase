@@ -450,8 +450,8 @@ COURSES = [
     ("Statistical inference: intervals, hypothesis tests and significance", ["mathematics/05-probability-statistics/05-inference-and-estimation/01-inference"]),
     ("Regression and correlation", ["mathematics/05-probability-statistics/05-inference-and-estimation/02-regression-analysis"]),
     ("Big data analytics and cloud computing", ["data-engineering/01-what-data-engineering-is"]),
-    ("The R language: R as a calculator, vectors, matrices, factors and data frames", ["languages/12-r/01-introduction-to-r"]),
-    ("R control structures, functions and the apply family", ['languages/12-r/01a-control-structures-functions-and-the-apply-family']),
+    ("The R language: R as a calculator, vectors, matrices, factors and data frames", ["languages/12-r/01a-vectors-and-data-frames"]),
+    ("R control structures, functions and the apply family", ['languages/12-r/01b-control-structures-functions-and-the-apply-family']),
     ("Statistical modelling and inference in R", ["languages/12-r/04-modelling-real-data"]),
   ]),
   C(300, 1, "GET 307", "Introduction to Artificial Intelligence, Machine Learning and Convergent Technologies", "3", "C", topics=[

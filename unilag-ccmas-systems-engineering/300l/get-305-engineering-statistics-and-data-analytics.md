@@ -71,20 +71,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[data-engineering/01-what-data-engineering-is#Where it sits between databases and ML|Where it sits between databases and ML]]
    - [[data-engineering/01-what-data-engineering-is#Why it's a distinct role|Why it's a distinct role]]
    - [[data-engineering/01-what-data-engineering-is#Key insight|Key insight]]
-8. **[[languages/12-r/01-introduction-to-r|The R language: R as a calculator, vectors, matrices, factors and data frames]]**
-   - [[languages/12-r/01-introduction-to-r#What introduction to R is|What introduction to R is]]
-   - [[languages/12-r/01-introduction-to-r#The key ideas, before you start|The key ideas, before you start]]
-   - [[languages/12-r/01-introduction-to-r#Where we stopped|Where we stopped]]
-   - [[languages/12-r/01-introduction-to-r#Step 1: installing R and RStudio — and writing down what landed|Step 1: installing R and RStudio — and writing down what landed]]
-   - [[languages/12-r/01-introduction-to-r#Step 1: installing: checking and recording the version|Step 1: installing: checking and recording the version]]
-   - [[languages/12-r/01-introduction-to-r#Step 2: the console — assignment is silent, a bare name speaks|Step 2: the console — assignment is silent, a bare name speaks]]
-   - [[languages/12-r/01-introduction-to-r#Step 3: vectors — one type, counted from 1|Step 3: vectors — one type, counted from 1]]
-   - [[languages/12-r/01-introduction-to-r#Step 4: recycling — the short vector repeats, and warns when it must|Step 4: recycling — the short vector repeats, and warns when it must]]
-   - [[languages/12-r/01-introduction-to-r#Step 5: data frames — columns by name, rows by position|Step 5: data frames — columns by name, rows by position]]
-   - [[languages/12-r/01-introduction-to-r#Step 6: scripts — the same lines, saved|Step 6: scripts — the same lines, saved]]
-   - [[languages/12-r/01-introduction-to-r#Worked example 1: recycling, paired step by step|Worked examples]] (4)
-   - [[languages/12-r/01-introduction-to-r#The R in this lesson|The R in this lesson]]
-9. **[[languages/12-r/01a-control-structures-functions-and-the-apply-family|R control structures, functions and the apply family]]**
+8. **[[languages/12-r/01a-vectors-and-data-frames|The R language: R as a calculator, vectors, matrices, factors and data frames]]**
+   - [[languages/12-r/01a-vectors-and-data-frames#What vectors and data frames are|What vectors and data frames are]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Where we stopped|Where we stopped]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Step 1: the console — assignment is silent, a bare name speaks|Step 1: the console — assignment is silent, a bare name speaks]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Step 2: vectors — one type, counted from 1|Step 2: vectors — one type, counted from 1]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Step 3: recycling — the short vector repeats, and warns when it must|Step 3: recycling — the short vector repeats, and warns when it must]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Step 4: data frames — columns by name, rows by position|Step 4: data frames — columns by name, rows by position]]
+   - [[languages/12-r/01a-vectors-and-data-frames#Worked example 1: recycling, paired step by step|Worked examples]] (4)
+   - [[languages/12-r/01a-vectors-and-data-frames#The R in this lesson|The R in this lesson]]
+9. **[[languages/12-r/01b-control-structures-functions-and-the-apply-family|R control structures, functions and the apply family]]**
 10. **[[languages/12-r/04-modelling-real-data|Statistical modelling and inference in R]]**
    - [[languages/12-r/04-modelling-real-data#What modelling real data is|What modelling real data is]]
    - [[languages/12-r/04-modelling-real-data#Where we stopped|Where we stopped]]

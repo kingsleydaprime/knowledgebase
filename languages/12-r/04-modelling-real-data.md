@@ -9,7 +9,7 @@ id: b1443c15-58e6-4e75-bd69-193430de5dba
 ## Before you start
 <!-- bite: e34f76ab-b32c-40aa-915d-77192325877d -->
 
-You should be able to build a data frame and subset it from [[languages/12-r/01-introduction-to-r|01 — Introduction to R]], draw values from [[languages/12-r/02-sampling-from-distributions|02 — Sampling from Distributions]], and read a running mean from [[languages/12-r/03-probability-ideas-in-r|03 — Probability Ideas in R]]. One new idea of arithmetic — sums like $\sum x$ and $\sum x^2$ — is taught in Step 2 before it is used.
+You should be able to build a data frame and subset it from [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]], draw values from [[languages/12-r/02-sampling-from-distributions|02 — Sampling from Distributions]], and read a running mean from [[languages/12-r/03-probability-ideas-in-r|03 — Probability Ideas in R]]. One new idea of arithmetic — sums like $\sum x$ and $\sum x^2$ — is taught in Step 2 before it is used.
 
 After this lesson you will be able to:
 
@@ -521,7 +521,7 @@ The generating rule was stated, the line fitted by closed form (slope $\frac{64}
 <!-- bite: d7e4d738-4573-4a67-8e61-1e7c7dda7e05 -->
 
 - [[languages/12-r/03-probability-ideas-in-r|03 — Probability Ideas in R]] — the simulation scepticism this fit-checking reuses
-- [[languages/12-r/01-introduction-to-r|01 — Introduction to R]] — the data frames `lm` fits here
+- [[languages/12-r/01a-vectors-and-data-frames|01a — Vectors and Data Frames]] — the data frames `lm` fits here
 - [[languages/projects|Projects]] — the languages project shelf, where a future R capstone would live
 
 ## About this lesson
