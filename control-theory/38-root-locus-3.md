@@ -4,7 +4,7 @@ id: 008ab218-7fbf-4ba3-9194-d4a3acc41add
 
 # Root Locus 3: Test Points, Departure Angles and Positive Feedback
 
-Lesson 36 sketched a locus from its marked points. Can you test any point you like, read off the gain that puts a pole there, and say which way a branch leaves a complex pole?
+[[control-theory/36-root-locus-1|Lesson 36]] sketched a locus from its marked points. Can you test any point you like, read off the gain that puts a pole there, and say which way a branch leaves a complex pole?
 
 ## Before you start
 <!-- bite: 6de525a1-a43f-4a81-bb36-7095452eb142 -->

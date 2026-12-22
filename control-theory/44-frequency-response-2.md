@@ -76,7 +76,7 @@ Frequency Response 1 gave you decibels, corner frequencies and the straight-line
 ## Worked example 4 continued: what a delay does at one frequency
 <!-- bite: fd7614b2-b491-4540-8e37-48177aca1b24 -->
 
-**Put in the values:** magnitude is $|1/(1 + 2j)| = 1/\sqrt{5} = \mathbf{0.447}$ ($\mathbf{-6.99}$ dB) — the delay changed nothing there. The phase is $-\tan^{-1}(2) - \omega T$ in degrees $= -63.43° - 229.18° = \mathbf{-292.62°}$ unwrapped. A wrapped plot would show $+67.38°$ and hide the damage: delay phase must be accumulated, not folded, which is why lesson 45 treats delay as a direct tax on stability margin.
+**Put in the values:** magnitude is $|1/(1 + 2j)| = 1/\sqrt{5} = \mathbf{0.447}$ ($\mathbf{-6.99}$ dB) — the delay changed nothing there. The phase is $-\tan^{-1}(2) - \omega T$ in degrees $= -63.43° - 229.18° = \mathbf{-292.62°}$ unwrapped. A wrapped plot would show $+67.38°$ and hide the damage: delay phase must be accumulated, not folded, which is why [[control-theory/45-frequency-response-3|lesson 45]] treats delay as a direct tax on stability margin.
 
 ![Phase of e^{-0.2s} over (1+s/10) falling without limit as frequency rises, reaching -292.6 degrees at 20 rad/s unwrapped, while the magnitude panel is exactly the delay-free pole plot.](images/ct-w31-26-we4-delay.svg)
 
@@ -118,7 +118,7 @@ The corner row is the one to memorise: at $\omega = \omega_c$ the phase is $-45�
 ## Limits: what a Bode plot assumes
 <!-- bite: 56f504fc-c903-4a53-994d-089ebfd7145b -->
 
-- **Steady sine only.** A frequency response describes the settled wiggle; it says nothing about the first swing after a sudden change, which is the time domain's job (lessons 19-22).
+- **Steady sine only.** A frequency response describes the settled wiggle; it says nothing about the first swing after a sudden change, which is the time domain's job ([[control-theory/19-time-response-1|lesson 19]]-[[control-theory/22-time-response-4|lesson 22]]).
 - **Linear systems only.** The size-and-phase answer holds for a linear (or linearised) loop; saturation and dead zones change the effective gain with amplitude, so the plot moves.
 - **Straight lines are sketches.** The asymptote at a corner is $3$ dB off the true curve, and phase corners are spread over about a decade. Use the sketch to design, the computed curve to check.
 

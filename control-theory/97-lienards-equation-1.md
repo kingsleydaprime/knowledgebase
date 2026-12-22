@@ -4,12 +4,12 @@ id: fc2aa663-0e86-4492-9423-16d3508221a3
 
 # Liénard's Equation 1: The Transformation and When a Cycle Exists
 
-Lessons 93 and 95 asked whether a limit cycle exists. What does that cycle actually look like, and what happens when the middle of the swing actively feeds energy in? Liénard's equation is the standard second-order oscillator with a position-dependent damping term, and the Van der Pol circuit is its famous example: gentle settings give a near-sine wave, strong settings give a slow drift punctuated by sudden jumps.
+[[control-theory/93-limit-cycles-1|Lesson 93]] and [[control-theory/95-limit-cycles-3|lesson 95]] asked whether a limit cycle exists. What does that cycle actually look like, and what happens when the middle of the swing actively feeds energy in? Liénard's equation is the standard second-order oscillator with a position-dependent damping term, and the Van der Pol circuit is its famous example: gentle settings give a near-sine wave, strong settings give a slow drift punctuated by sudden jumps.
 
 ## Before you start
 <!-- bite: 9571abb3-8e78-4d1f-8e4d-bb0d0fec410e -->
 
-You should have read [[control-theory/93-limit-cycles-1|93 — Limit Cycles 1: Stable, Unstable and Semi-Stable]] (what a limit cycle is) and [[control-theory/95-limit-cycles-3|95 — Limit Cycles 3: Proving They Exist or Don't]] (Bendixson's and Poincaré–Bendixson's tests), and be comfortable with phase-plane trajectories from lesson 87.
+You should have read [[control-theory/93-limit-cycles-1|93 — Limit Cycles 1: Stable, Unstable and Semi-Stable]] (what a limit cycle is) and [[control-theory/95-limit-cycles-3|95 — Limit Cycles 3: Proving They Exist or Don't]] (Bendixson's and Poincaré–Bendixson's tests), and be comfortable with phase-plane trajectories from [[control-theory/87-phase-plane-1|lesson 87]].
 
 After this lesson you will be able to:
 
@@ -25,7 +25,7 @@ In words first: a mass on a spring whose friction depends on where the mass is. 
 
 $$\ddot{x} + f(x)\dot{x} + g(x) = 0$$
 
-Here $x$ is the displacement, $f(x)$ is the damping function, and $g(x)$ is the restoring term (for a spring, $g(x) = x$). The Van der Pol oscillator of lesson 93 is
+Here $x$ is the displacement, $f(x)$ is the damping function, and $g(x)$ is the restoring term (for a spring, $g(x) = x$). The Van der Pol oscillator of [[control-theory/93-limit-cycles-1|lesson 93]] is
 
 $$\ddot{x} - \mu(1 - x^2)\dot{x} + x = 0, \qquad \mu > 0$$
 
@@ -71,7 +71,7 @@ For Van der Pol with $g(x) = x$ this is $\dot{x} = y - \mu(x^3/3 - x)$, $\dot{y}
 
 Liénard's theorem, in the form this lesson uses: suppose $f$ is even, $g(x) = x$, and $F(x) = \int_0^x f$ is odd, negative just right of the origin, and eventually increasing without bound, crossing the axis exactly once for $x > 0$. Then the equation has a limit cycle, and for the Van der Pol-shaped $F$ it is the unique one — every starting point except the origin is drawn to it.
 
-Read the conditions physically: negative $F$ near the middle means energy is fed in there; $F$ growing without bound far out means energy is wasted there. Small swings grow, large swings shrink, so a self-sustained swing sits in between. Lesson 95's Poincaré–Bendixson test would also apply here, but it only promises *a* cycle somewhere in a trap; Liénard's shape conditions pin down the Van der Pol case completely.
+Read the conditions physically: negative $F$ near the middle means energy is fed in there; $F$ growing without bound far out means energy is wasted there. Small swings grow, large swings shrink, so a self-sustained swing sits in between. [[control-theory/95-limit-cycles-3|Lesson 95]]'s Poincaré–Bendixson test would also apply here, but it only promises *a* cycle somewhere in a trap; Liénard's shape conditions pin down the Van der Pol case completely.
 
 ## Check your understanding
 <!-- bite: 61e45664-2e1c-4108-ae3a-3737f05b00d6 -->

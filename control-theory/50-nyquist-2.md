@@ -115,7 +115,7 @@ The contour matters: joining the two ends of a frequency sweep with a straight l
 
 - **The full curve, or nothing.** Encirclements are counted on the closed curve for $\omega$ from $-\infty$ to $+\infty$ including detours around poles on the contour. A positive-frequency sweep alone cannot be counted.
 - **Poles on the contour need care.** The criterion as stated handles poles at the origin through the small detour; a pole exactly at a test point of the curve (for example exactly on $-1$) is marginal stability, not a count.
-- **$M_s$ targets are guidance.** $M_s < 2$ guarantees the classical margins of lesson 49, but the right target depends on how wrong the model can be, which is lesson 52's subject.
+- **$M_s$ targets are guidance.** $M_s < 2$ guarantees the classical margins of [[control-theory/49-nyquist-1|lesson 49]], but the right target depends on how wrong the model can be, which is [[control-theory/52-nyquist-4|lesson 52]]'s subject.
 
 ## Check your understanding: worked problems
 <!-- bite: dd2b8441-17bd-4073-ad4c-ff675fb44964 -->

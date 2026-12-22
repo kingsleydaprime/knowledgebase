@@ -78,9 +78,9 @@ Optimal Control 1 built the Hamiltonian recipe and solved one problem. Can you s
 ## Limits: the discrete recipe
 <!-- bite: 9e374650-e8c5-4a28-bdad-bca8abd0d39f -->
 
-- **Stationarity finds candidates, not always the optimum.** Check every candidate's cost, as lesson 70's bilinear table does.
+- **Stationarity finds candidates, not always the optimum.** Check every candidate's cost, as [[control-theory/70-optimal-control-1|lesson 70]]'s bilinear table does.
 - **Linear-in-input costs have no stationary input.** They need input bounds and bang-bang structure instead.
-- **Two-point boundary problem.** State runs forwards, costate backwards; guessing $\lambda_k = S_kx_k$ (lesson 74) is the linear-quadratic escape.
+- **Two-point boundary problem.** State runs forwards, costate backwards; guessing $\lambda_k = S_kx_k$ ([[control-theory/74-optimal-control-5|lesson 74]]) is the linear-quadratic escape.
 - **The cost is a modelling choice.** Different weights give different optima; $J$ encodes what you value, not a fact of nature.
 
 ## Check your understanding: worked problems

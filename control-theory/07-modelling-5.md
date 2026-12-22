@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: d6c5efcd-066b-44c9-95d1-7a7ceeb1399c -->
 
-Lesson 20 met the suspension as one mass on a spring and damper. Real machines have several masses joined by springs and dampers: a car body and its wheels, a train of carriages, a building's floors. This lesson gives the method that handles all of them: write Newton's law at every point that can move, transform, and solve, the same way mesh analysis handled loops.
+[[control-theory/20-time-response-2|Lesson 20]] met the suspension as one mass on a spring and damper. Real machines have several masses joined by springs and dampers: a car body and its wheels, a train of carriages, a building's floors. This lesson gives the method that handles all of them: write Newton's law at every point that can move, transform, and solve, the same way mesh analysis handled loops.
 
 ## Think of it like this
 <!-- bite: 13e06b46-2a2a-4fe4-9a0f-5d6d3baa749e -->
@@ -116,7 +116,7 @@ That's why the textbook can show (its example 13) a mechanical system and an ele
 ## From the equations to state space
 <!-- bite: a04ab873-ca42-4cca-8322-c4bbf799e24a -->
 
-The same node equations give a state-space model (lesson 56) with each mass's position and speed as states. The textbook's example 5 does this for two masses, with $x_2$ as the output, giving a 4-state model. That's the bridge from this lesson to the modern methods.
+The same node equations give a state-space model ([[control-theory/56-state-space-1|lesson 56]]) with each mass's position and speed as states. The textbook's example 5 does this for two masses, with $x_2$ as the output, giving a 4-state model. That's the bridge from this lesson to the modern methods.
 
 ## Worked example 1: one mass, spring and damper, with numbers
 <!-- bite: 19fc3a1f-4421-4eb6-9360-4e65e8521a6e -->
@@ -246,9 +246,9 @@ Try each one before you open the answer.
 ## Limits: linear springs and dampers only
 <!-- bite: 72f902a1-2415-42c5-a2ba-60adffc07678 -->
 
-- **Springs stiffen or soften with stretch** in real machines, and dampers are often quadratic in speed (lesson 10). The node equations are exact only for the linear laws in the table.
+- **Springs stiffen or soften with stretch** in real machines, and dampers are often quadratic in speed ([[control-theory/10-modelling-8|lesson 10]]). The node equations are exact only for the linear laws in the table.
 - **The ground is assumed fixed.** A moving base changes every spring and damper force from a position to a _difference_ — the picture in worked example 3 has both ends of $k_2$ moving, which is precisely why differences, not absolutes, go in the equations.
-- **Cramer's rule scales badly.** Fine for two masses; a twenty-floor building wants the state-space form of lesson 56, not a 20×20 determinant by hand.
+- **Cramer's rule scales badly.** Fine for two masses; a twenty-floor building wants the state-space form of [[control-theory/56-state-space-1|lesson 56]], not a 20×20 determinant by hand.
 
 ## Check your understanding: worked problems
 <!-- bite: 4b735d4c-7ac8-4654-975a-8b337693547e -->

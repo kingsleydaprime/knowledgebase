@@ -44,7 +44,7 @@ Frequency Response 3 gave you sensitivity, bandwidth and the two margins. What d
 ## Worked example 2 continued: sensitivity at two frequencies
 <!-- bite: 733610eb-4805-4637-b4bc-7b75d0653ff1 -->
 
-**Put in the values:** at $\omega = 0$, $L = 2$ (real), so $T = 2/3 = \mathbf{0.667}$ and $S = 1/3 = \mathbf{0.333}$: the loop follows references and rejects disturbances. At $\omega = 6$, $L = 0.2 - 0.6j$ with $|L| = 0.632$, and the formulas give $|T| = \mathbf{0.471}$ and $|S| = \mathbf{0.745}$. Note the magnitudes do not add to $1$ ($0.471 + 0.745 > 1$); the **complex numbers** $S$ and $T$ do. That is the trap of lesson 49 in miniature.
+**Put in the values:** at $\omega = 0$, $L = 2$ (real), so $T = 2/3 = \mathbf{0.667}$ and $S = 1/3 = \mathbf{0.333}$: the loop follows references and rejects disturbances. At $\omega = 6$, $L = 0.2 - 0.6j$ with $|L| = 0.632$, and the formulas give $|T| = \mathbf{0.471}$ and $|S| = \mathbf{0.745}$. Note the magnitudes do not add to $1$ ($0.471 + 0.745 > 1$); the **complex numbers** $S$ and $T$ do. That is the trap of [[control-theory/49-nyquist-1|lesson 49]] in miniature.
 
 ![Sensitivity magnitudes for L = 4/(s+2): |T| falls from 0.667 at low frequency while |S| rises from 0.333 towards 1, crossing near 1 rad/s; at w = 6, |T| = 0.471 and |S| = 0.745.](images/ct-w31-27-we2-st.svg)
 
@@ -67,7 +67,7 @@ Frequency Response 3 gave you sensitivity, bandwidth and the two margins. What d
 ## Worked example 4: checking the hard limits before tuning
 <!-- bite: d56ffb6c-9d09-4f10-b846-c4af1b74d348 -->
 
-**Formula.** The caps of lesson 45's table: an unstable pole at $p$ needs $\omega_c > 2p$; a right-half-plane zero at $z$ needs $\omega_c < z/2$; a delay $T$ needs $\omega_c < 1/T$.
+**Formula.** The caps of [[control-theory/45-frequency-response-3|lesson 45]]'s table: an unstable pole at $p$ needs $\omega_c > 2p$; a right-half-plane zero at $z$ needs $\omega_c < z/2$; a delay $T$ needs $\omega_c < 1/T$.
 
 **Knowns:** a plant with an unstable pole at $p = 1.2$, a right-half-plane zero at $z = 8$, and a delay of $T = 0.2$ s. Then change only the zero, to $z = 3$.
 
@@ -109,13 +109,13 @@ crossover wc = 0.569 rad/s, PM = 49.6 deg
 at w = sqrt(3): |L| = 0.167, GM = 6.00
 ```
 
-The bisection needs $|L|$ falling through $1$ once, as it does for this loop; a loop whose magnitude crosses $0$ dB several times needs each crossing examined, which is lesson 49's warning about classical margins.
+The bisection needs $|L|$ falling through $1$ once, as it does for this loop; a loop whose magnitude crosses $0$ dB several times needs each crossing examined, which is [[control-theory/49-nyquist-1|lesson 49]]'s warning about classical margins.
 
 ## Common pitfalls
 <!-- bite: e4cb19bf-a4d3-4aaa-ba70-0931c1ada76f -->
 
 1. **Reading phase margin at the wrong frequency.** It's at crossover ($|L| = 1$), not where the phase is −180°.
-2. **Trusting PM alone.** A loop can have good PM and GM and still be fragile, as lesson 49 shows.
+2. **Trusting PM alone.** A loop can have good PM and GM and still be fragile, as [[control-theory/49-nyquist-1|lesson 49]] shows.
 3. **Pushing bandwidth past the hard limits.** No tuning beats a delay or a right-half-plane zero.
 4. **Forgetting delay costs more at higher crossover.** The lag is $\omega_c T$, so a faster loop loses more margin to the same delay.
 5. **Adding magnitudes that only add as complex numbers.** Worked example 2: at $\omega = 6$, $|S| + |T| = 0.745 + 0.471 > 1$, while $S + T = 1$ exactly. Quote $S$ and $T$ as complex numbers, or quote magnitudes separately.
@@ -124,8 +124,8 @@ The bisection needs $|L|$ falling through $1$ once, as it does for this loop; a 
 ## Limits: margins are a local promise
 <!-- bite: 231a1135-de44-4199-9268-373b59a095fe -->
 
-- **Classical margins guard two directions only.** Gain margin looks along the negative real axis, phase margin at crossover; a curve that swings close to $-1$ elsewhere (lesson 49) can have fine margins and still be fragile.
-- **The caps are rules of thumb with teeth.** The $z/2$, $1/T$ and $2p$ bounds of worked example 4 are approximate, but exceeding them badly fails in practice for every controller, as lesson 52 shows.
+- **Classical margins guard two directions only.** Gain margin looks along the negative real axis, phase margin at crossover; a curve that swings close to $-1$ elsewhere ([[control-theory/49-nyquist-1|lesson 49]]) can have fine margins and still be fragile.
+- **The caps are rules of thumb with teeth.** The $z/2$, $1/T$ and $2p$ bounds of worked example 4 are approximate, but exceeding them badly fails in practice for every controller, as [[control-theory/52-nyquist-4|lesson 52]] shows.
 - **A measured Bode plot is only as good as its sweep.** Margins read from hardware are trustworthy only over the frequencies actually measured, with the loop in its real operating condition.
 
 ## Check your understanding: worked problems

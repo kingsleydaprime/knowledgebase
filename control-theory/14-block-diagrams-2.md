@@ -240,9 +240,9 @@ Try each one before you open the answer.
 ## Limits: reduction assumes the diagram is the system
 <!-- bite: b9ff8fe2-91ec-488c-a0ae-0b9b9d7e5f86 -->
 
-- **Linear, unloaded blocks.** Every move and combination here is exact for linear transfer-function blocks whose outputs do not load what they drive (lessons 05 and 13). A diagram that hides a loading connection reduces beautifully and wrongly.
+- **Linear, unloaded blocks.** Every move and combination here is exact for linear transfer-function blocks whose outputs do not load what they drive ([[control-theory/05-modelling-3|lesson 05]] and [[control-theory/13-block-diagrams-1|lesson 13]]). A diagram that hides a loading connection reduces beautifully and wrongly.
 - **Internal signals vanish.** The single equivalent block knows $C/R$ and nothing about saturation or sensor limits _inside_ the original diagram; keep the unreduced drawing for hardware questions.
-- **Signal flow graphs do it without redrawing.** Lesson 17's Mason formula gets worked example 2's denominator by listing loops — same answer, no moves. Reduction is worth learning anyway: it shows _why_ the denominator has that shape.
+- **Signal flow graphs do it without redrawing.** [[control-theory/17-signal-flow-graphs-2|Lesson 17]]'s Mason formula gets worked example 2's denominator by listing loops — same answer, no moves. Reduction is worth learning anyway: it shows _why_ the denominator has that shape.
 
 ## Check your understanding: worked problems
 <!-- bite: 2fe1a684-952f-4a8f-8535-4e0bee8243e5 -->

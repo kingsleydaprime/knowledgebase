@@ -4,7 +4,7 @@ id: 71c2bf7e-d9d5-42d1-807e-642be6436718
 
 # Nyquist 4: Uncertainty and Fundamental Limits
 
-Lessons 49 and 51 tested one model at a time. A real plant differs from its model everywhere — how much difference can the loop survive, and which limits survive every controller?
+[[control-theory/49-nyquist-1|Lesson 49]] and [[control-theory/51-nyquist-3|lesson 51]] tested one model at a time. A real plant differs from its model everywhere — how much difference can the loop survive, and which limits survive every controller?
 
 ## Before you start
 <!-- bite: 00b4ea0e-ca97-4585-af24-22b6a276cff2 -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 No model is exact. The car gets heavier with passengers, the drag changes with the wind, the motor warms up. **Robustness** is a loop's ability to keep working, stable and performing, across all the plants it might really be.
 
-That only means something once you say *how* wrong the model might be. Lesson 49 measured the closest approach to −1. This lesson asks how big the model error can get before the curve is pushed onto −1, and what limits exist whatever you do.
+That only means something once you say *how* wrong the model might be. [[control-theory/49-nyquist-1|Lesson 49]] measured the closest approach to −1. This lesson asks how big the model error can get before the curve is pushed onto −1, and what limits exist whatever you do.
 
 ## Terms used in robustness
 <!-- bite: 375b311c-9891-4953-bafe-7cb6c9787688 -->
@@ -33,7 +33,7 @@ That only means something once you say *how* wrong the model might be. Lesson 49
 3. **Uncertainty weight $W$**: This is the size of error you allow for at each frequency, written $W(\omega)$. It is small where the model is trusted and large where it is not.
 4. **Waterbed effect**: This is the law that pushing $|S|$ down somewhere pushes it up somewhere else, because the area under $\ln|S|$ is fixed.
 5. **Delay margin**: This is how much extra delay the loop can tolerate before instability, equal to the phase margin in radians divided by the crossover frequency.
-6. **Sensitivity peak $M_s$**: This is the largest value of $|S|$ over all frequencies, the single most informative robustness number from lesson 49.
+6. **Sensitivity peak $M_s$**: This is the largest value of $|S|$ over all frequencies, the single most informative robustness number from [[control-theory/49-nyquist-1|lesson 49]].
 
 ## Think of it like this
 <!-- bite: f49600d9-4a30-43fa-8f10-a422b73d559b -->
@@ -82,7 +82,7 @@ The fixed area is now *positive*: an unstable plant forces the loop to amplify d
 ## The impossible plant
 <!-- bite: 0e0a9bbb-9805-486f-a658-6110738e4277 -->
 
-Lesson 45 listed the bandwidth caps: $\omega_c \lesssim z/2$ for a right-half-plane zero at $z$, and $\omega_c \lesssim 1/T$ for a delay $T$. They're not tuning advice; exceed them and the loop is unstable whatever the controller.
+[[control-theory/45-frequency-response-3|Lesson 45]] listed the bandwidth caps: $\omega_c \lesssim z/2$ for a right-half-plane zero at $z$, and $\omega_c \lesssim 1/T$ for a delay $T$. They're not tuning advice; exceed them and the loop is unstable whatever the controller.
 
 Now put the caps together. A plant with an unstable pole at $p$ needs $\omega_c \gtrsim 2p$. If it also has a right-half-plane zero at $z$, it needs $\omega_c \lesssim z/2$. When $z < 4p$ or so, those can't both hold: **no controller stabilises it with reasonable margins.**
 
@@ -113,7 +113,7 @@ What to actually check, in order:
 ## The checks on our loop
 <!-- bite: 5044f833-355a-428f-b78d-84af6a6a59a7 -->
 
-Our loop $L = 1/(s(s+1)(s+2))$ has $M_s = 1.57$, PM = 53.4° and GM = 6. Its delay margin is $0.932 \text{ rad}/0.446 \text{ rad/s} = 2.09$ s: a sensor that suddenly lags by two seconds would make it oscillate. Doubling the gain to 2 keeps it stable (lesson 23's limit is 6).
+Our loop $L = 1/(s(s+1)(s+2))$ has $M_s = 1.57$, PM = 53.4° and GM = 6. Its delay margin is $0.932 \text{ rad}/0.446 \text{ rad/s} = 2.09$ s: a sensor that suddenly lags by two seconds would make it oscillate. Doubling the gain to 2 keeps it stable ([[control-theory/23-stability-1|lesson 23]]'s limit is 6).
 
 Remember this one: **a controller tuned perfectly for the nominal plant and marginal everywhere else is a bad design.** Detune on purpose. The best real-world controller is usually noticeably slower than the fastest stable one, and that gap is the price of it still working next year.
 
@@ -194,6 +194,6 @@ You can describe uncertainty, explain the waterbed, spot an impossible plant and
 
 **Level:** Advanced. **Covers:** How wrong a model can be, the waterbed effect, and the limits no controller can beat.
 
-**Where it sits:** lesson 52 of 122, part 4 of 5 on nyquist, before the inverse plots of lesson 55.
+**Where it sits:** lesson 52 of 122, part 4 of 5 on nyquist, before the inverse plots of [[control-theory/54-inverse-nyquist-plots-1|lesson 54]].
 
 **Source:** `[reference]`, assembled from standard control texts. The waterbed plot and the margins come from `scripts/diagrams/control_theory.py`.

@@ -82,7 +82,7 @@ Lyapunov Stability 7 found $V$ automatically from the Lyapunov equation. Can you
 <!-- bite: c4dea6fb-11dc-49e6-a9e8-723161cf720f -->
 
 - **The equation is a linear-systems tool.** For $\dot{x} = Ax$ the test is exact (both directions); for nonlinear systems the same $P$ certifies only a neighbourhood, via the indirect method's bound.
-- **Centres stay undecided.** Eigenvalues on the imaginary axis give no indirect verdict, however clean the linear $P$ looks; higher-order terms decide (lesson 91).
+- **Centres stay undecided.** Eigenvalues on the imaginary axis give no indirect verdict, however clean the linear $P$ looks; higher-order terms decide ([[control-theory/91-phase-plane-5|lesson 91]]).
 - **Conditioning is a practical limit.** For large or stiff $A$, hand and even numerical solutions of $PA + A^TP = -Q$ can lose the positive-definiteness accuracy the verdict rests on; the 2x2 hand method of worked example 1 does not scale by hand.
 
 ## Check your understanding: worked problems

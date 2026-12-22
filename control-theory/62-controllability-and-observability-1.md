@@ -4,7 +4,7 @@ id: f99e4727-dcd0-4766-8429-72e431bba1c3
 
 # Controllability and Observability 1: The Rank Tests
 
-Lessons 57 to 60 could solve and convert any model — but before you design feedback in lesson 64, how do you know the inputs can reach everything and the sensors can see everything?
+[[control-theory/57-state-space-2|Lesson 57]] to [[control-theory/60-state-space-5|lesson 60]] could solve and convert any model — but before you design feedback in [[control-theory/64-pole-placement-1|lesson 64]], how do you know the inputs can reach everything and the sensors can see everything?
 
 ## Before you start
 <!-- bite: d1080cff-18c2-49e4-8533-e88f92b97082 -->
@@ -21,12 +21,12 @@ After this lesson you will be able to:
 ## What controllability and observability are
 <!-- bite: e800a7e9-6efe-4190-a1d6-df0e110b04d7 -->
 
-Lesson 36 warned that cancelling an unstable pole hides it without removing it. State space lets us say exactly what "hidden" means, with two questions:
+[[control-theory/36-root-locus-1|Lesson 36]] warned that cancelling an unstable pole hides it without removing it. State space lets us say exactly what "hidden" means, with two questions:
 
 1. **Controllability**: can the inputs drive the state from *any* starting value to *any* other value, in finite time?
 2. **Observability**: can you work out the starting state from watching the outputs for a finite time?
 
-Before designing any controller in lesson 64, you check both. If either fails on an unstable part of the system, no controller in the world will save it.
+Before designing any controller in [[control-theory/64-pole-placement-1|lesson 64]], you check both. If either fails on an unstable part of the system, no controller in the world will save it.
 
 ## Think of it like this
 <!-- bite: 8a145203-226a-4f68-97d9-2935a4fb0c16 -->
@@ -113,7 +113,7 @@ $$\mathcal{O} = \begin{bmatrix} C \\ CA \\ CA^2 \\ \vdots \\ CA^{n-1} \end{bmatr
 
 The system is **observable exactly when $\mathcal{O}$ has rank $n$**. $C$ is what you see directly, $CA$ what you see of the state's motion, and so on. Full rank means nothing is hidden.
 
-**Detectable** is the weaker condition that matters: every *unstable* mode is observable. An unobservable stable mode decays harmlessly. **An unobservable unstable mode grows with no sign at the output** until something breaks. That's the formal version of lesson 36's warning: cancelling an unstable pole with a controller zero makes it unobservable.
+**Detectable** is the weaker condition that matters: every *unstable* mode is observable. An unobservable stable mode decays harmlessly. **An unobservable unstable mode grows with no sign at the output** until something breaks. That's the formal version of [[control-theory/36-root-locus-1|lesson 36]]'s warning: cancelling an unstable pole with a controller zero makes it unobservable.
 
 ## Seeing a sensor tell starts apart
 <!-- bite: 973c7d1e-68be-4ff9-8c7e-246421dbfc34 -->
@@ -149,7 +149,7 @@ The two tests are mirror images:
 
 $$(A, B) \text{ controllable} \iff (A^T, B^T) \text{ observable}$$
 
-Every controllability result has an observability twin. It's no coincidence: lesson 66 designs an observer by running the controller design on the transposed system, so learning one gives you the other free.
+Every controllability result has an observability twin. It's no coincidence: [[control-theory/66-observers-1|lesson 66]] designs an observer by running the controller design on the transposed system, so learning one gives you the other free.
 
 | Control | Estimation |
 | --- | --- |

@@ -4,7 +4,7 @@ id: 7bbcd8c8-dc27-4e45-b98c-6378b0cd71c0
 
 # Signal Flow Graphs 1: Nodes, Branches and Loops
 
-Lesson 15 reduced block diagrams by moving points around. What if one drawing could list every route and every loop at once, with no moving at all?
+[[control-theory/15-block-diagrams-3|Lesson 15]] reduced block diagrams by moving points around. What if one drawing could list every route and every loop at once, with no moving at all?
 
 ## Before you start
 <!-- bite: 5505348d-0783-4021-8334-2d0b9b22b62e -->
@@ -157,9 +157,9 @@ Before reading on, list the forward paths and the loops.
 
 - **Graphs here are linear.** Every branch gain is a constant (or a transfer function), so superposition is built in. A saturating valve or a square-root orifice has no single branch gain.
 
-- **A self-loop must stay a self-loop.** Folding $x_2$ terms across the equals sign before drawing changes the graph, and with it every loop gain in lesson 17.
+- **A self-loop must stay a self-loop.** Folding $x_2$ terms across the equals sign before drawing changes the graph, and with it every loop gain in [[control-theory/17-signal-flow-graphs-2|lesson 17]].
 
-- **Listing is not solving.** Finding the paths and loops is only half the job; the transfer function comes from lesson 17's formula.
+- **Listing is not solving.** Finding the paths and loops is only half the job; the transfer function comes from [[control-theory/17-signal-flow-graphs-2|lesson 17]]'s formula.
 
 ## Check your understanding
 <!-- bite: 73e51c0a-038d-4532-9030-609f21120694 -->
@@ -277,7 +277,7 @@ You can draw a signal flow graph and list its paths and loops. **Next:** [[contr
 <!-- bite: 6af4be2d-20df-4e49-b274-85735beca729 -->
 - Previous: [[control-theory/15-block-diagrams-3|15 — Block Diagrams 3: Multiple Inputs and Disturbances]] — the block diagrams this lesson redraws as graphs.
 
-Lesson 15 reduced block diagrams by moving points around. What if one drawing could list every route and every loop at once, with no moving at all?
+[[control-theory/15-block-diagrams-3|Lesson 15]] reduced block diagrams by moving points around. What if one drawing could list every route and every loop at once, with no moving at all?
 
 ## About this lesson
 <!-- bite: 963e6e6b-3e0f-4a2c-a5b9-5d001cf70f68 -->

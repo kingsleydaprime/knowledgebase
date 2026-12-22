@@ -44,7 +44,7 @@ Nonlinear Design 1 predicted limit cycles with describing functions and introduc
 ## Worked example 2 continued: amplitude 0.637, ultimate gain 6
 <!-- bite: 73bb2706-bfc4-40c4-8506-10ce802d08d9 -->
 
-**Put in the values:** $1/N(A) = \pi A/(4M) = 1/6$ gives $A = 4M/(6\pi) = 12/(6\pi) = \mathbf{0.637}$, at period $2\pi/\sqrt{2} = \mathbf{4.44}$ **s**. Relay auto-tuning reads the same experiment backwards: $K_u = 4M/(\pi A) = \mathbf{6}$, $T_u = 4.44$ s — exactly lesson 23's Routh result for this loop, measured here without pushing the loop unstable.
+**Put in the values:** $1/N(A) = \pi A/(4M) = 1/6$ gives $A = 4M/(6\pi) = 12/(6\pi) = \mathbf{0.637}$, at period $2\pi/\sqrt{2} = \mathbf{4.44}$ **s**. Relay auto-tuning reads the same experiment backwards: $K_u = 4M/(\pi A) = \mathbf{6}$, $T_u = 4.44$ s — exactly [[control-theory/23-stability-1|lesson 23]]'s Routh result for this loop, measured here without pushing the loop unstable.
 
 ![The Nyquist locus of 1 over s(s plus 1)(s plus 2) crossing the negative real axis at -1/6, where a relay of height 3 predicts amplitude 0.637.](images/ct-w34-64-relay-m3.svg)
 

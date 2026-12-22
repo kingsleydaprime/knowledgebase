@@ -4,7 +4,7 @@ id: 0f642ee7-2cb1-4465-992e-b8ff77839e57
 
 # Pole Placement 1: State Feedback and Choosing Poles
 
-Lesson 62 told you which modes you can move — so if you can move them, how do you put the closed-loop poles exactly where a specification wants them?
+[[control-theory/62-controllability-and-observability-1|Lesson 62]] told you which modes you can move — so if you can move them, how do you put the closed-loop poles exactly where a specification wants them?
 
 ## Before you start
 <!-- bite: 4e5e9c59-091d-4ec1-bf71-03a676ef4005 -->
@@ -38,7 +38,7 @@ So the closed-loop poles are the eigenvalues of $A - BK$. And the remarkable res
 
 ![State feedback. The plant is lesson 56's loop: u through B, the state moved by A. Each state is tapped and fed back through the gain -K to make the input, u = -Kx. Around the whole loop ẋ = Ax - BKx = (A - BK)x, so the closed-loop poles are the eigenvalues of A - BK.](images/sweep-state-feedback.svg)
 
-Lesson 56's loop with one wire added. The whole state is tapped at $\mathbf{x}$, passed through $-K$, and used as the input. There's no reference yet: the controller only tries to bring every state back to zero.
+[[control-theory/56-state-space-1|Lesson 56]]'s loop with one wire added. The whole state is tapped at $\mathbf{x}$, passed through $-K$, and used as the input. There's no reference yet: the controller only tries to bring every state back to zero.
 
 Follow the signal round and the input disappears: $B\mathbf{u}$ becomes $-BK\mathbf{x}$, which joins $A\mathbf{x}$ at the sum. So the loop behaves like a new $A$, equal to $A - BK$, and choosing $K$ means choosing that matrix's eigenvalues.
 
@@ -112,7 +112,7 @@ Three ways:
 
 Placing is mechanical; choosing *where* is the design.
 
-1. **Start from the specification**: $\zeta$ from the overshoot, $\zeta\omega_n$ from the settling time, as we just did. Put the dominant pair there and the rest 5 to 10 times further left (lesson 21).
+1. **Start from the specification**: $\zeta$ from the overshoot, $\zeta\omega_n$ from the settling time, as we just did. Put the dominant pair there and the rest 5 to 10 times further left ([[control-theory/21-time-response-3|lesson 21]]).
 2. **Butterworth**: poles evenly spaced on a semicircle. A good all-round response with no single dominant mode.
 3. **Bessel**: chosen for the least overshoot. Good when overshoot is the binding limit.
 4. **ITAE**: tabulated poles that minimise the time-weighted error, a good compromise.
@@ -124,7 +124,7 @@ Where beginners come unstuck:
 
 1. **Fast poles cost effort.** Effort grows with how far you move a pole. Ask for ten times the natural speed and you'll demand force the motor doesn't have, and once it saturates, all your careful placement is gone.
 2. **Fast poles amplify noise.** High gain on a noisy measurement gives a jittery actuator that wears out and can excite modes you didn't model.
-3. **Pole placement says nothing about robustness.** You can place poles beautifully and still have terrible margins, because margins aren't part of the calculation. This is the main criticism of the method, and why LQR (lesson 78) is usually preferred: same structure, but the gains come from an optimisation with guaranteed margins.
+3. **Pole placement says nothing about robustness.** You can place poles beautifully and still have terrible margins, because margins aren't part of the calculation. This is the main criticism of the method, and why LQR ([[control-theory/78-lqr-1|lesson 78]]) is usually preferred: same structure, but the gains come from an optimisation with guaranteed margins.
 
 ## Integral action
 <!-- bite: b752d5a6-6de8-4b0e-aef6-65c6de117131 -->
@@ -139,7 +139,7 @@ Stack it onto the system:
 
 $$\begin{bmatrix}\dot{\mathbf{x}} \\ \dot{x}_I\end{bmatrix} = \begin{bmatrix}A & 0 \\ -C & 0\end{bmatrix}\begin{bmatrix}\mathbf{x} \\ x_I\end{bmatrix} + \begin{bmatrix}B \\ 0\end{bmatrix}\mathbf{u} + \begin{bmatrix}0 \\ 1\end{bmatrix}r$$
 
-then place all $n + 1$ poles of this bigger system. The result has zero steady-state error and shrugs off constant disturbances and gain errors. And it needs anti-windup, for exactly the reason PID does (lesson 32).
+then place all $n + 1$ poles of this bigger system. The result has zero steady-state error and shrugs off constant disturbances and gain errors. And it needs anti-windup, for exactly the reason PID does ([[control-theory/32-pid-control-1|lesson 32]]).
 
 ## Seeing integral action
 <!-- bite: f7bad27f-b0dd-41d4-847e-348372327958 -->

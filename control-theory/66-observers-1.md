@@ -4,7 +4,7 @@ id: b488b50b-f013-4639-a58c-132446715e4d
 
 # Observers 1: The Luenberger Observer
 
-Lesson 64 needed every state, but real sensors give you only a few numbers — how do you estimate the states you cannot measure?
+[[control-theory/64-pole-placement-1|Lesson 64]] needed every state, but real sensors give you only a few numbers — how do you estimate the states you cannot measure?
 
 ## Before you start
 <!-- bite: 553073c8-aa07-41e1-a1e2-5fd8f1b42797 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What an observer is
 <!-- bite: 44f117ec-5453-4e77-bdda-578ab233cf49 -->
 
-Lesson 64 ended with a catch: state feedback $\mathbf{u} = -K\mathbf{x}$ needs every state, but you only measure $\mathbf{y} = C\mathbf{x}$, fewer numbers than states. The active suspension needs position *and* speed, and suppose it only has a position sensor.
+[[control-theory/64-pole-placement-1|Lesson 64]] ended with a catch: state feedback $\mathbf{u} = -K\mathbf{x}$ needs every state, but you only measure $\mathbf{y} = C\mathbf{x}$, fewer numbers than states. The active suspension needs position *and* speed, and suppose it only has a position sensor.
 
 The idea: **build a copy of the model in software, run it alongside the real system, and keep nudging it back towards reality using the measurements.** The copy's states are your estimate $\hat{\mathbf{x}}$ (read "x-hat"), and you feed the estimate to the controller.
 
@@ -48,7 +48,7 @@ The naive version runs the model with the same input:
 
 $$\dot{\hat{\mathbf{x}}} = A\hat{\mathbf{x}} + B\mathbf{u}$$
 
-This doesn't work. If the starting estimate is wrong, the error never shrinks faster than the plant's own natural decay, and if $A$ is unstable the estimate drifts away from reality exponentially. It's open-loop estimation, with all the failings of open-loop control from lesson 01.
+This doesn't work. If the starting estimate is wrong, the error never shrinks faster than the plant's own natural decay, and if $A$ is unstable the estimate drifts away from reality exponentially. It's open-loop estimation, with all the failings of open-loop control from [[control-theory/01-what-control-theory-is-1|lesson 01]].
 
 ## The Luenberger observer
 <!-- bite: 1a84c3f2-6ad4-4916-aab6-f09516a5c10a -->
@@ -72,9 +72,9 @@ In words: **the error has its own dynamics, set by $A - LC$, and they don't depe
 
 $$\boxed{\text{Choose } L \text{ so that } A - LC \text{ is stable} \implies \hat{\mathbf{x}} \to \mathbf{x}}$$
 
-And by duality (lesson 62): **if $(A, C)$ is observable, you can put the eigenvalues of $A - LC$ anywhere.** It's the same pole-placement algorithm, run on $(A^T, C^T)$.
+And by duality ([[control-theory/62-controllability-and-observability-1|lesson 62]]): **if $(A, C)$ is observable, you can put the eigenvalues of $A - LC$ anywhere.** It's the same pole-placement algorithm, run on $(A^T, C^T)$.
 
-How fast? Rule of thumb: **observer poles 2 to 5 times faster than the controller poles**, so the estimate is ready before the controller needs it. Faster than that and the observer amplifies measurement noise, the trade-off the Kalman filter (lesson 68) settles optimally.
+How fast? Rule of thumb: **observer poles 2 to 5 times faster than the controller poles**, so the estimate is ready before the controller needs it. Faster than that and the observer amplifies measurement noise, the trade-off the Kalman filter ([[control-theory/68-kalman-filter-1|lesson 68]]) settles optimally.
 
 ## An observer for the suspension
 <!-- bite: fec1d1bc-0446-491a-abb5-b26ed961551f -->

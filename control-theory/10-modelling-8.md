@@ -55,15 +55,15 @@ Three things to keep in mind:
 
 1. **A linearised model is local.** It holds near the operating point and nowhere else. A drone model linearised at hover doesn't describe a fast dive.
 2. **Gain scheduling** is the practical answer: linearise at several points, design a controller for each, and switch between them. → [[control-theory/111-nonlinear-design-1|111 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]
-3. **Some nonlinearities can't be linearised away**: actuator limits, gear play, friction that sticks. Those need the nonlinear methods from lesson 86 on.
+3. **Some nonlinearities can't be linearised away**: actuator limits, gear play, friction that sticks. Those need the nonlinear methods from [[control-theory/86-nonlinear-systems|lesson 86]] on.
 
 ## System identification
 <!-- bite: 43aee48c-de52-4235-934a-26f970280bc1 -->
 
 Often you can't derive a model: the plant is too complicated or its numbers are unknown. So you measure one. This is **system identification**.
 
-1. **Step test.** Apply a sudden change, record the output, fit a model. A first-order model with a dead time, $G(s) = Ke^{-\theta s}/(\tau s + 1)$, describes a surprising number of industrial processes with three numbers. Lesson 22 shows how to read them off.
-2. **Frequency sweep.** Inject sine waves of many frequencies and measure how much each is amplified and delayed. This gives the Bode plot directly (lesson 43). Most informative, but slow.
+1. **Step test.** Apply a sudden change, record the output, fit a model. A first-order model with a dead time, $G(s) = Ke^{-\theta s}/(\tau s + 1)$, describes a surprising number of industrial processes with three numbers. [[control-theory/22-time-response-4|Lesson 22]] shows how to read them off.
+2. **Frequency sweep.** Inject sine waves of many frequencies and measure how much each is amplified and delayed. This gives the Bode plot directly ([[control-theory/43-frequency-response-1|lesson 43]]). Most informative, but slow.
 3. **Least-squares fitting.** Apply a rich, random-looking input, then fit a model numerically. This is what identification software does.
 
 ## Identification: the traps
@@ -103,7 +103,7 @@ First order: the car, $K = 0.02$ and $\tau = 20$ s, after a 1000 N step. $K$ set
 
 ![Step responses of a second-order system with the same natural frequency and damping ratios 0.2, 0.5, 0.7, 1 and 2: 0.2 rings for a long time, 0.5 overshoots by 16 percent, 0.7 overshoots by under 5 percent, 1 has no overshoot, and 2 is sluggish.](images/ct-second-order-zetas.svg)
 
-Second order: one $\omega_n$, five values of $\zeta$. Small $\zeta$ wobbles, $\zeta = 1$ just doesn't, and big $\zeta$ is slow. Lesson 20 reads these curves properly.
+Second order: one $\omega_n$, five values of $\zeta$. Small $\zeta$ wobbles, $\zeta = 1$ just doesn't, and big $\zeta$ is slow. [[control-theory/20-time-response-2|Lesson 20]] reads these curves properly.
 
 ## Worked example 1: linearising drag at a different operating point
 <!-- bite: 54bb3752-0a2c-4fed-aca5-4960016126c0 -->
@@ -118,7 +118,7 @@ Second order: one $\omega_n$, five values of $\zeta$. Small $\zeta$ wobbles, $\z
 <!-- bite: 283fce01-b7cb-490c-b81c-0f96637649e2 -->
 
 
-**Put in the values:** $F_{d0} = 0.8 \times 225 = \mathbf{180}$ N. Slope $= 2 \times 0.8 \times 15 = \mathbf{24}$ N per m/s — near 15 m/s the fan behaves like a linear drag of 24, with the mass term from lesson 03 giving a pole that moves if the operating point moves. At 20 m/s the tangent predicts $180 + 24 \times 5 = \mathbf{300}$ N against the true $0.8 \times 400 = 320$ N: 6% low, five metres per second away. That gap is the model going stale, measured.
+**Put in the values:** $F_{d0} = 0.8 \times 225 = \mathbf{180}$ N. Slope $= 2 \times 0.8 \times 15 = \mathbf{24}$ N per m/s — near 15 m/s the fan behaves like a linear drag of 24, with the mass term from [[control-theory/03-modelling-1|lesson 03]] giving a pole that moves if the operating point moves. At 20 m/s the tangent predicts $180 + 24 \times 5 = \mathbf{300}$ N against the true $0.8 \times 400 = 320$ N: 6% low, five metres per second away. That gap is the model going stale, measured.
 
 ![Drag force 0.8 v squared against speed, tangent at 15 metres per second where drag is 180 newtons and the slope is 24 newtons per metre per second. The tangent predicts 300 newtons at 20 metres per second against a true 320, close in the neighbourhood and worse further away.](images/sweep-w29-07-linearise.svg)
 
@@ -152,7 +152,7 @@ Second order: one $\omega_n$, five values of $\zeta$. Small $\zeta$ wobbles, $\z
 <!-- bite: f04d3e75-81ed-4fd4-91eb-098e90cf1136 -->
 
 
-**Put in the values:** divide by 2: $G = 10/(s^2 + 3s + 12.5)$, so $\omega_n^2 = 12.5$, $\omega_n = \mathbf{3.54}$, and $2\zeta\omega_n = 3$ gives $\zeta = 3/(2 \times 3.54) = \mathbf{0.42}$. DC gain $= 20/25 = \mathbf{0.8}$. Poles: $-1.5 \pm \sqrt{12.5 - 2.25}j = \mathbf{-1.5 \pm 3.19j}$. The picture's overshoot to about 0.98 (23% over the 0.8 settle) is what $\zeta = 0.42$ looks like — lesson 20 reads these curves in detail.
+**Put in the values:** divide by 2: $G = 10/(s^2 + 3s + 12.5)$, so $\omega_n^2 = 12.5$, $\omega_n = \mathbf{3.54}$, and $2\zeta\omega_n = 3$ gives $\zeta = 3/(2 \times 3.54) = \mathbf{0.42}$. DC gain $= 20/25 = \mathbf{0.8}$. Poles: $-1.5 \pm \sqrt{12.5 - 2.25}j = \mathbf{-1.5 \pm 3.19j}$. The picture's overshoot to about 0.98 (23% over the 0.8 settle) is what $\zeta = 0.42$ looks like — [[control-theory/20-time-response-2|lesson 20]] reads these curves in detail.
 
 ![Step response of 20 over (2 s squared plus 6 s plus 25). In standard form the DC gain is 0.8, natural frequency 3.54 and damping ratio 0.42, with poles at minus 1.5 plus or minus 3.19j. The step overshoots to about 0.98 before settling at 0.8.](images/sweep-w29-07-standard-form.svg)
 
@@ -215,9 +215,9 @@ Try each one before you open the answer.
 ## Limits: local models, measured honestly
 <!-- bite: e8956654-3000-47a0-8bdc-ce6d897c3d49 -->
 
-- **Linearisation is a neighbourhood, not a plant.** Worked example 1's tangent is 6% low five units away and worse beyond; gain scheduling (several linear models, switched) is the practical answer lesson 111 develops.
+- **Linearisation is a neighbourhood, not a plant.** Worked example 1's tangent is 6% low five units away and worse beyond; gain scheduling (several linear models, switched) is the practical answer [[control-theory/111-nonlinear-design-1|lesson 111]] develops.
 - **Identification sees only what the test excited.** A slow step says nothing about fast behaviour, and saturated data fits the limit, not the plant — the traps above are not optional extras.
-- **Standard forms assume the plant really is first or second order.** Lesson 21 shows when dominant poles let a big plant pretend, and what delay does to that pretence.
+- **Standard forms assume the plant really is first or second order.** [[control-theory/21-time-response-3|Lesson 21]] shows when dominant poles let a big plant pretend, and what delay does to that pretence.
 
 ## Check your understanding: worked problems
 <!-- bite: 4b8a717c-c5d4-4a76-9cea-71e79b845641 -->

@@ -4,7 +4,7 @@ id: e7024ec0-e2e3-4e67-b864-f98b7e41e4ec
 
 # Optimal Control 7: Continuous Time and the Euler–Lagrange Equations
 
-Lesson 74 stepped the Riccati equation backwards in discrete time — what changes when the steps melt into continuous time?
+[[control-theory/74-optimal-control-5|Lesson 74]] stepped the Riccati equation backwards in discrete time — what changes when the steps melt into continuous time?
 
 ## Before you start
 <!-- bite: 6db92618-1fcd-4c52-88f6-a19264640b79 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What continuous-time optimal control is
 <!-- bite: 398c4cea-302a-47cf-a2d2-25faf1c09a4f -->
 
-Lessons 70 to 75 stepped from $k$ to $k+1$. Most physical plants are continuous: the suspension, the circuit, the car. The problem becomes
+[[control-theory/70-optimal-control-1|Lesson 70]] to [[control-theory/75-optimal-control-6|lesson 75]] stepped from $k$ to $k+1$. Most physical plants are continuous: the suspension, the circuit, the car. The problem becomes
 
 $$\dot{x} = f(x, u, t), \qquad J = \phi(x(T), T) + \int_0^T L(x, u, t)\,dt$$
 
@@ -34,12 +34,12 @@ The idea is identical: attach a multiplier $\lambda(t)$ to the dynamics at every
 
 One running cost, $L(t) = e^{-2t}$ over 2 seconds, charged three ways. Every 0.5 s, the bars add to 0.777. Every 0.1 s, they add to 0.542. Charged at every instant, the total is the area under the curve, $\int_0^2 e^{-2t}\,dt = 0.491$.
 
-That's the whole change from lesson 70: the $\sum$ of bars becomes the $\int$ of an area. Everything else in the recipe carries over.
+That's the whole change from [[control-theory/70-optimal-control-1|lesson 70]]: the $\sum$ of bars becomes the $\int$ of an area. Everything else in the recipe carries over.
 
 ## Think of it like this
 <!-- bite: f95aa0b5-8fd4-4b85-a005-0d874d42d7dc -->
 
-Lesson 70's driver checked prices at every junction. Now the road has no junctions: you can adjust the pedal at every instant. The price tags still exist, but they slide smoothly along the road, and they still have to be worked out backwards from where you're going.
+[[control-theory/70-optimal-control-1|Lesson 70]]'s driver checked prices at every junction. Now the road has no junctions: you can adjust the pedal at every instant. The price tags still exist, but they slide smoothly along the road, and they still have to be worked out backwards from where you're going.
 
 **Where the analogy stops working.** With smooth time you can't list the prices in a table any more; you have to solve an equation for them. That's why most continuous problems beyond the simplest end up on a computer.
 
@@ -136,7 +136,7 @@ Both examples were linear, so the state and costate equations could be solved by
 1. **Nonlinear plants** give nonlinear state and costate equations. Lewis problem 3.2-5 (a bilinear plant) shows the optimal control is $u = -(Dx + b)^T\lambda/r$, a product of state and costate, and the resulting cubic equations are "very hard to solve".
 2. **Even when solvable, it's a two-point problem**: $x$ known at the start, $\lambda$ (or $x$) at the end.
 
-Numerical **boundary-value solvers** handle it. Lewis's book used a Fortran routine; today `scipy.integrate.solve_bvp` takes the Euler–Lagrange equations and the boundary conditions directly (problem 3.2-6). And for linear plants with quadratic costs, the continuous Riccati equation does the job, which is lesson 78.
+Numerical **boundary-value solvers** handle it. Lewis's book used a Fortran routine; today `scipy.integrate.solve_bvp` takes the Euler–Lagrange equations and the boundary conditions directly (problem 3.2-6). And for linear plants with quadratic costs, the continuous Riccati equation does the job, which is [[control-theory/78-lqr-1|lesson 78]].
 
 Sometimes an approximation works instead. Lewis problem 3.2-2 has $\dot{x} = -x^3 + u$, where for small $x$ the costate is approximately $\lambda = x - x^3$, giving the simple closed loop $\dot{x} = -x$. The [[control-theory/optimal-control-problem-bank|problem bank]] walks through it.
 
@@ -207,7 +207,7 @@ You can write and solve the continuous Euler–Lagrange equations for linear pla
 
 ## Related
 <!-- bite: f25928ad-ea42-415f-b59c-e2cdaa79547a -->
-- Previous: [[control-theory/75-optimal-control-6|75 — Optimal Control 6: The Riccati Equation, Worked]] — lesson 75 swept prices step by step; this lesson lets the steps melt into continuous time.
+- Previous: [[control-theory/75-optimal-control-6|75 — Optimal Control 6: The Riccati Equation, Worked]] — [[control-theory/75-optimal-control-6|lesson 75]] swept prices step by step; this lesson lets the steps melt into continuous time.
 
 
 - [[control-theory/optimal-control-problem-bank|Optimal control problem bank]]: problems 3.2-2 to 3.2-6.

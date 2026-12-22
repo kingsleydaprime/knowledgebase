@@ -4,7 +4,7 @@ id: d63874a7-a227-4921-b293-16bb047b27b0
 
 # Adaptive Control: MRAC and Self-Tuning Regulators
 
-Lesson 113 named adaptive control in one bite. How does a controller actually retune itself while it runs, and why does it need to estimate the plant to do it?
+[[control-theory/113-nonlinear-design-3|Lesson 113]] named adaptive control in one bite. How does a controller actually retune itself while it runs, and why does it need to estimate the plant to do it?
 
 ## Before you start
 <!-- bite: 47be307f-649e-41e0-977e-2bfa609c2b2c -->
@@ -30,12 +30,12 @@ After this lesson you will be able to:
 
 You drive a car you know, then borrow a heavy van. For the first minute you brake too late and turn too little. Then you notice how the van responds and adjust how hard you press. You're estimating the van's "gain" from what you see, and retuning yourself.
 
-**Where the picture stops matching.** You adapt with judgement. An adaptive controller follows a fixed formula, and if the signals are dull (a long, straight, empty road) it has nothing to learn from and its estimates can wander. That is the "persistent excitation" caveat in lesson 66.
+**Where the picture stops matching.** You adapt with judgement. An adaptive controller follows a fixed formula, and if the signals are dull (a long, straight, empty road) it has nothing to learn from and its estimates can wander. That is the "persistent excitation" caveat in [[control-theory/113-nonlinear-design-3|lesson 113]].
 
 ## Terms used in adaptive control
 <!-- bite: 1f9a46f0-e05d-4cc4-8bbb-5a9a3e9313ea -->
 
-1. **Gain scheduling**: switching or blending pre-tuned controllers by a measured variable (lesson 111). It adapts, but only to changes you can measure in advance.
+1. **Gain scheduling**: switching or blending pre-tuned controllers by a measured variable ([[control-theory/111-nonlinear-design-1|lesson 111]]). It adapts, but only to changes you can measure in advance.
 2. **Reference model**: a model of how you *want* the closed loop to behave, run alongside the plant.
 3. **MRAC (model reference adaptive control)**: adjusting controller gains until the plant's output follows the reference model's output.
 4. **Adaptation gain $\gamma$**: how fast the gains change. Bigger is faster, and riskier.
@@ -173,14 +173,14 @@ $\sum uy = 3.2 + 11.6 = 14.8$ and $\sum u^2 = 5$, so $\hat b = \mathbf{2.96}$. T
 2. **MRAC** when you can say how the loop *should* behave (a reference model) but not what the plant is. It adapts the gains directly.
 3. **Self-tuning regulator** when you want an explicit model of the plant, for monitoring or for a design method that needs one. It estimates, then redesigns.
 
-All three need the same honesty: check the loop at the edges of the plant range (lesson 42's idea), and don't adapt faster than the estimates can be trusted.
+All three need the same honesty: check the loop at the edges of the plant range ([[control-theory/42-robust-design-with-the-root-locus|lesson 42]]'s idea), and don't adapt faster than the estimates can be trusted.
 
 ## Common pitfalls
 <!-- bite: 51b1c776-9eac-4e53-814a-f76d8da34aac -->
 
 1. **Getting the sign of the update wrong.** Output too big ($e > 0$) must lower the gain. Check with worked example 2.
 2. **Turning up $\gamma$ for speed.** Past a point the MIT rule goes unstable. Speed comes from a good reference model, not a huge $\gamma$.
-3. **Adapting on a quiet signal.** With a constant command and no disturbance there is little to learn, and estimates can drift (persistent excitation, lesson 113).
+3. **Adapting on a quiet signal.** With a constant command and no disturbance there is little to learn, and estimates can drift (persistent excitation, [[control-theory/113-nonlinear-design-3|lesson 113]]).
 4. **Forgetting that the plant sets the adaptation rate.** In worked example 3 the rate was $\gamma k k_0$: a weaker plant adapts more slowly.
 5. **Treating the estimate as the truth.** Certainty equivalence is a working assumption; a bad early estimate gives a bad early controller.
 

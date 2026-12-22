@@ -31,9 +31,9 @@ From that picture, read off three numbers:
 1. **Dead time $\theta$**: the flat bit before anything happens. Here 3 s.
 2. **Time constant $\tau$**: draw the steepest tangent; from where it leaves the start level to where it meets the final value is $\tau$. Here $13 - 3 = 10$ s.
 3. **Gain $K$**: final change divided by step size. Here 2.
-4. For an oscillating response, overshoot gives $\zeta$ (lesson 20's table) and the wobble period gives $\omega_d$.
+4. For an oscillating response, overshoot gives $\zeta$ ([[control-theory/20-time-response-2|lesson 20]]'s table) and the wobble period gives $\omega_d$.
 
-That gives $G(s) = 2e^{-3s}/(10s + 1)$, enough to design a controller. This is what Ziegler–Nichols tuning does (lesson 34).
+That gives $G(s) = 2e^{-3s}/(10s + 1)$, enough to design a controller. This is what Ziegler–Nichols tuning does ([[control-theory/34-pid-control-3|lesson 34]]).
 
 **The ratio $\theta/\tau$ is the most useful number** from the test: below about 0.2 the loop is easy; above about 1 it's genuinely hard, and no PID tuning will make it fast. Here it is 0.3.
 
@@ -94,7 +94,7 @@ At $t = 2 + 7 = 9$ s it has covered 63% of 12, about 7.6 — the tangent constru
 ## Worked example 4 continued: zeta and omega_n from an oscillating trace
 <!-- bite: 94cf46d7-93b5-47eb-b60d-cc1761fe0de7 -->
 
-**Put in the values.** $\ln 0.25 = -1.386$, so $\zeta = 1.386/\sqrt{9.870 + 1.922} = 1.386/3.433 = \mathbf{0.404}$. $\omega_d = \pi/1.2 = \mathbf{2.62}$ rad/s. $\omega_n = 2.62/\sqrt{1 - 0.404^2} = 2.62/0.915 = \mathbf{2.86}$ rad/s. The slip is to read $\omega_d$ off as $\omega_n$: lesson 20's table separates them by that square root.
+**Put in the values.** $\ln 0.25 = -1.386$, so $\zeta = 1.386/\sqrt{9.870 + 1.922} = 1.386/3.433 = \mathbf{0.404}$. $\omega_d = \pi/1.2 = \mathbf{2.62}$ rad/s. $\omega_n = 2.62/\sqrt{1 - 0.404^2} = 2.62/0.915 = \mathbf{2.86}$ rad/s. The slip is to read $\omega_d$ off as $\omega_n$: [[control-theory/20-time-response-2|lesson 20]]'s table separates them by that square root.
 
 ![Oscillating step response peaking at 1.25 at 1.2 seconds, giving damping ratio 0.404 and natural frequency 2.86 radians per second.](images/ct-w30-15-we4-osc.svg)
 

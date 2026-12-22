@@ -4,7 +4,7 @@ id: df292e0f-0d02-420a-997d-be82ec7a94a0
 
 # PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda
 
-Lesson 32 said what each PID term does, but not what numbers to put in. How do you choose the three gains — and turn the law into code that survives real hardware?
+[[control-theory/32-pid-control-1|Lesson 32]] said what each PID term does, but not what numbers to put in. How do you choose the three gains — and turn the law into code that survives real hardware?
 
 ## Before you start
 <!-- bite: 5439fe56-c042-458e-912c-bce4841418c1 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What PID tuning and implementation are
 <!-- bite: 1237d04b-046d-4596-b528-88bacb86c089 -->
 
-Lesson 32 said what each term does. Now the two practical questions: what numbers to put in, and how to write the code. Both matter equally. A well-tuned PID with no anti-windup still overshoots wildly, and perfect code with bad gains still oscillates. We'll finish by running the car's controller as a real program.
+[[control-theory/32-pid-control-1|Lesson 32]] said what each term does. Now the two practical questions: what numbers to put in, and how to write the code. Both matter equally. A well-tuned PID with no anti-windup still overshoots wildly, and perfect code with bad gains still oscillates. We'll finish by running the car's controller as a real program.
 
 ## Think of it like this
 <!-- bite: 6aca066c-3b3e-4ab7-bdb7-a4e02ca469ef -->
@@ -87,7 +87,7 @@ The classic recipes, from 1942. Here $T_i$ and $T_d$ are times, with $K_i = K_p/
 ## Ziegler–Nichols: worked, and its warning
 <!-- bite: 2f690431-216f-4263-ace8-8cef312985d5 -->
 
-Take lesson 22's step test: $K = 2$, $\theta = 3$ s, $\tau = 10$ s. Predict the PID gains before reading on.
+Take [[control-theory/22-time-response-4|lesson 22]]'s step test: $K = 2$, $\theta = 3$ s, $\tau = 10$ s. Predict the PID gains before reading on.
 
 $K_p = 1.2 \times 10/(2 \times 3) = 2$, $T_i = 2 \times 3 = 6$ s, $T_d = 0.5 \times 3 = 1.5$ s. So $K_i = 2/6 = 0.33$ and $K_d = 2 \times 1.5 = 3$.
 
@@ -259,5 +259,5 @@ You can tune a PID by hand, by Ziegler–Nichols from a step test or the ultimat
 
 **Where it sits:** lesson 34 of 122, part 3 of 4 on PID control.
 
-**Source:** `[reference]`, assembled from standard control texts. The program was run as shown; its output and lesson 32's figures come from the same controller in `scripts/diagrams/control_theory.py`.
+**Source:** `[reference]`, assembled from standard control texts. The program was run as shown; its output and [[control-theory/32-pid-control-1|lesson 32]]'s figures come from the same controller in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-22-` images from `scripts/diagrams/control_wave30.py`, which asserts every Ziegler-Nichols, lambda and weighting number before drawing.

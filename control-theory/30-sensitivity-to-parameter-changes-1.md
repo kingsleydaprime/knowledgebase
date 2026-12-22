@@ -4,7 +4,7 @@ id: 390a15db-d395-4e1f-a15e-ec7d89bc6773
 
 # Sensitivity to Parameter Changes 1: How Feedback Shrinks Drift
 
-Lesson 28 showed a sensor or load can leave a loop settling in the wrong place. What if the plant itself changes?
+[[control-theory/28-steady-state-error-3|Lesson 28]] showed a sensor or load can leave a loop settling in the wrong place. What if the plant itself changes?
 
 ## Before you start
 <!-- bite: ddf592ef-f9f5-4516-9368-b72143fa1d75 -->

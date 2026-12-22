@@ -4,7 +4,7 @@ id: c9e40556-b632-49c4-81f0-398ef1cc7cf3
 
 # PID Control 1: Proportional and Integral
 
-Lesson 30 showed feedback hides plant changes only where the loop gain is large. How do you shape that loop gain — deliberately, with three terms?
+[[control-theory/30-sensitivity-to-parameter-changes-1|Lesson 30]] showed feedback hides plant changes only where the loop gain is large. How do you shape that loop gain — deliberately, with three terms?
 
 ## Before you start
 <!-- bite: a9e5f682-ece4-46e3-86c1-b28a6adda023 -->
@@ -18,7 +18,7 @@ After this lesson you will be able to:
 3. describe integral windup, recognise its symptoms, and name three fixes;
 4. explain why D is filtered and taken from the measurement, and when to leave it out.
 
-Lesson 30's sensitivity picture is the reason the gains below are worth choosing well: loop gain is protection, and PID is how you place it.
+[[control-theory/30-sensitivity-to-parameter-changes-1|Lesson 30]]'s sensitivity picture is the reason the gains below are worth choosing well: loop gain is protection, and PID is how you place it.
 
 ## What PID control is
 <!-- bite: 4c9a58b5-1862-458a-a7ab-a405e1377892 -->
@@ -82,9 +82,9 @@ You're filling a bucket to a line with a hose. **P**: the further below the line
 
 $u = K_p e$: the bigger the error, the harder the push. Raising $K_p$ raises the loop gain, so the response is faster and the offset smaller. It has two failures.
 
-**It leaves an offset.** This is our cruise control. If the error were zero, P would push zero, but the car needs 1000 N to hold 20 m/s against drag. So the error settles wherever $K_p e$ gives the force needed: 1.82 m/s with $K_p = 500$. Raising $K_p$ shrinks it but never removes it (lesson 26).
+**It leaves an offset.** This is our cruise control. If the error were zero, P would push zero, but the car needs 1000 N to hold 20 m/s against drag. So the error settles wherever $K_p e$ gives the force needed: 1.82 m/s with $K_p = 500$. Raising $K_p$ shrinks it but never removes it ([[control-theory/26-steady-state-error-1|lesson 26]]).
 
-**It goes unstable at high gain.** On most real plants, keep raising $K_p$ and the loop starts to oscillate, then diverge. The gain where steady oscillation starts is the **ultimate gain** $K_u$, the basis of Ziegler–Nichols tuning (lesson 34).
+**It goes unstable at high gain.** On most real plants, keep raising $K_p$ and the loop starts to oscillate, then diverge. The gain where steady oscillation starts is the **ultimate gain** $K_u$, the basis of Ziegler–Nichols tuning ([[control-theory/34-pid-control-3|lesson 34]]).
 
 Process engineers often quote the **proportional band**, $PB = 100/K_p$ percent instead. It is the same knob, turned upside down.
 
@@ -100,14 +100,14 @@ Process engineers often quote the **proportional band**, $PB = 100/K_p$ percent 
 ## Worked example 2 continued: proportional offset: smaller, never zero
 <!-- bite: c65e5dd2-3222-4ab8-acaa-abba1b57e866 -->
 
-**Put in the values.** $K_p = 16$: $80/16 = \mathbf{5}$. $K_p = 80$: $\mathbf{1}$. $K_p = 800$: $\mathbf{0.1}$. Fivefold gains shrink the offset fivefold and never remove it — only the integrator, which keeps pushing at zero error, earns the zero (lesson 26's type-1 row).
+**Put in the values.** $K_p = 16$: $80/16 = \mathbf{5}$. $K_p = 80$: $\mathbf{1}$. $K_p = 800$: $\mathbf{0.1}$. Fivefold gains shrink the offset fivefold and never remove it — only the integrator, which keeps pushing at zero error, earns the zero ([[control-theory/26-steady-state-error-1|lesson 26]]'s type-1 row).
 
 ![Bar chart of steady error against proportional gain for a plant needing a push of 80, showing errors 5, 1 and 0.1 at gains 16, 80 and 800.](images/ct-w30-21-we2-offset.svg)
 
 ## Integral
 <!-- bite: 64e95800-e082-4d24-a458-3abed63b7f22 -->
 
-$u = K_i \int e\,dt$: **it accumulates.** As long as any error is left, the integral keeps growing, so the push keeps rising until the error is gone. That's what kills the car's offset: the $1/s$ adds an integrator, making the loop type 1 (lesson 26).
+$u = K_i \int e\,dt$: **it accumulates.** As long as any error is left, the integral keeps growing, so the push keeps rising until the error is gone. That's what kills the car's offset: the $1/s$ adds an integrator, making the loop type 1 ([[control-theory/26-steady-state-error-1|lesson 26]]).
 
 ![The cruise control from rest to 20 metres per second: proportional control alone settles at 18.18, while adding integral action brings the speed to exactly 20.](images/ct-car-p-vs-pi.svg)
 
@@ -250,5 +250,5 @@ You can explain what P and I each do, why P alone leaves an offset, and how to s
 
 **Where it sits:** lesson 32 of 122, part 1 of 4 on PID control.
 
-**Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`, which simulates the same controller as lesson 35's program.
+**Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`, which simulates the same controller as [[control-theory/35-pid-control-4|lesson 35]]'s program.
 The new worked examples are pictured with `ct-w30-21-` images from `scripts/diagrams/control_wave30.py`, which asserts every term, offset, windup excess and filter gain before drawing.

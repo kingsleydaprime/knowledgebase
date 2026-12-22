@@ -4,7 +4,7 @@ id: 2831bc93-97f7-4240-af2a-f85224686dcd
 
 # State Space 2: Solution, Eigenvalues and Conversions
 
-Lesson 56 wrote a system as matrices — but how do you actually solve those equations, and where do the poles you already know hide inside $A$?
+[[control-theory/56-state-space-1|Lesson 56]] wrote a system as matrices — but how do you actually solve those equations, and where do the poles you already know hide inside $A$?
 
 ## Before you start
 <!-- bite: 2d26ce12-7745-459e-804b-eab58f5bd417 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What solving the state equation is
 <!-- bite: 98bcdf5e-0931-45d7-8e07-3a1f267c79e2 -->
 
-Lesson 56 wrote the suspension as matrices. Now we solve those equations, and find the bridge back to everything in lessons 03 to 50: the eigenvalues of $A$ are the poles. Once that's clear, every classical idea (stability, damping, dominant poles) carries straight over to matrices.
+[[control-theory/56-state-space-1|Lesson 56]] wrote the suspension as matrices. Now we solve those equations, and find the bridge back to everything in [[control-theory/03-modelling-1|lesson 03]] to [[control-theory/55-inverse-nyquist-plots-2|lesson 55]]: the eigenvalues of $A$ are the poles. Once that's clear, every classical idea (stability, damping, dominant poles) carries straight over to matrices.
 
 ## Think of it like this
 <!-- bite: 88178609-96df-4764-b8dd-2aec8430fad3 -->
@@ -77,7 +77,7 @@ Check it on the suspension. With $A = \begin{bmatrix}0 & 1 \\ -64 & -8\end{bmatr
 
 $$\det(sI - A) = s(s + 8) + 64 = s^2 + 8s + 64 = 0 \quad\Rightarrow\quad s = -4 \pm 6.93j$$
 
-Compare with lesson 20: $\omega_n = \sqrt{64} = 8$, $\zeta = 8/16 = 0.5$, and poles at $-\zeta\omega_n \pm j\omega_d = -4 \pm 6.93j$. The same numbers, found with matrices.
+Compare with [[control-theory/20-time-response-2|lesson 20]]: $\omega_n = \sqrt{64} = 8$, $\zeta = 8/16 = 0.5$, and poles at $-\zeta\omega_n \pm j\omega_d = -4 \pm 6.93j$. The same numbers, found with matrices.
 
 ## Seeing eigenvalues as poles
 <!-- bite: 6887d28d-6184-42ca-92e5-3d0019b688c0 -->
@@ -122,7 +122,7 @@ Both settle at $1000/16000 = 6.25$ cm. That is the push divided by the spring st
 
 From transfer function to state space there are **infinitely many** correct answers, called **realisations**. Three standard ones:
 
-1. **Controllable canonical form**: the denominator's coefficients sit in the bottom row of $A$. It's always controllable, which makes pole placement easy (lesson 64).
+1. **Controllable canonical form**: the denominator's coefficients sit in the bottom row of $A$. It's always controllable, which makes pole placement easy ([[control-theory/64-pole-placement-1|lesson 64]]).
 2. **Observable canonical form**: its mirror image. Always observable.
 3. **Modal form**: $A$ diagonal. Best numerically and clearest physically.
 

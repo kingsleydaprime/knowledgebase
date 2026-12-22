@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Hold a microphone too close to its speaker and it squeals, louder and louder. The sound from the speaker goes into the microphone, gets amplified, comes out louder, goes back in... That's an unstable loop: a small disturbance grows by itself.
 
-The formal idea is **BIBO stability**, which stands for bounded input, bounded output: no input that stays within limits can ever make the output grow without limit. For a linear system that's the same as the pole rule from lesson 04:
+The formal idea is **BIBO stability**, which stands for bounded input, bounded output: no input that stays within limits can ever make the output grow without limit. For a linear system that's the same as the pole rule from [[control-theory/04-modelling-2|lesson 04]]:
 
 $$\boxed{\text{Stable} \iff \text{every closed-loop pole has a negative real part}}$$
 

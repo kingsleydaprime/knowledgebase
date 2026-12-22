@@ -4,7 +4,7 @@ id: 36d16115-f222-49c9-b6be-97ccbe8853f2
 
 # Frequency Response 5: Reading Bode Plots and Design by Gain Adjustment
 
-Lesson 45 read margins off a loop someone else designed. Given only a measured Bode plot, what was the system — and can the gain alone set the margins you want?
+[[control-theory/45-frequency-response-3|Lesson 45]] read margins off a loop someone else designed. Given only a measured Bode plot, what was the system — and can the gain alone set the margins you want?
 
 ## Before you start
 <!-- bite: 7f9c97fa-d47c-4a2a-b7ea-b54373e0bc82 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What reading a Bode plot backwards is
 <!-- bite: 9442b8dd-d436-4dd6-b060-1756c63d866f -->
 
-Lessons 43 and 45 went from a transfer function to its Bode plot and margins. You can also go the other way: given a *measured* Bode plot, what's the system? And it uses the simplest design tool there is, the gain, to set the margins. Finally it looks at the *closed* loop's frequency response, which connects back to overshoot.
+[[control-theory/43-frequency-response-1|Lesson 43]] and [[control-theory/45-frequency-response-3|lesson 45]] went from a transfer function to its Bode plot and margins. You can also go the other way: given a *measured* Bode plot, what's the system? And it uses the simplest design tool there is, the gain, to set the margins. Finally it looks at the *closed* loop's frequency response, which connects back to overshoot.
 
 ## Think of it like this
 <!-- bite: da751023-beb4-438a-ba83-7f6809a6f8b1 -->
@@ -81,7 +81,7 @@ Our loop $K/(s(s+1)(s+2))$: what $K$ gives a phase margin of 45°? Predict: more
 2. There $|L|$ with $K = 1$ is $1/(0.562 \times \sqrt{1.316} \times \sqrt{4.316}) = 0.747$, so $K = 1/0.747 = 1.34$.
 3. The gain margin is then $6/1.34 = 4.48$, or 13.0 dB.
 
-For 60° the crossover moves down to 0.36 rad/s and $K = 0.78$. More margin, less gain, slower loop: the trade from lesson 45, now with numbers.
+For 60° the crossover moves down to 0.36 rad/s and $K = 0.78$. More margin, less gain, slower loop: the trade from [[control-theory/45-frequency-response-3|lesson 45]], now with numbers.
 
 ## Seeing the gain set the margin
 <!-- bite: 59f3192a-ee4c-4a4d-8c8b-a5668ac77469 -->

@@ -6,7 +6,7 @@ minutes: 60
 
 # Control Theory Checkpoint 1: Feedback, Modelling, Diagrams and Time Response
 
-A 1-hour test on lessons 01 to 24: the feedback loop, modelling physical systems, block diagrams and signal flow graphs, time response, and stability. Take it when you have finished lesson 23, before lesson 25.
+A 1-hour test on [[control-theory/01-what-control-theory-is-1|lesson 01]] to [[control-theory/24-stability-2|lesson 24]]: the feedback loop, modelling physical systems, block diagrams and signal flow graphs, time response, and stability. Take it when you have finished [[control-theory/24-stability-2|lesson 24]], before [[control-theory/25-stability-3|lesson 25]].
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -292,4 +292,4 @@ A requirements sheet demands step overshoot below $10\%$. A candidate second-ord
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–24, with at least one question on every lesson in that range (Q1–Q16 map one-to-one onto lessons 01–24; Q17–Q20 reinforce lessons 02, 14, 19 and 21). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the step-response picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.
+Where the questions came from: fresh examples written from [[control-theory/01-what-control-theory-is-1|lesson 01]]–[[control-theory/24-stability-2|lesson 24]], with at least one question on every lesson in that range (Q1–Q16 map one-to-one onto [[control-theory/01-what-control-theory-is-1|lesson 01]]–[[control-theory/24-stability-2|lesson 24]]; Q17–Q20 reinforce [[control-theory/02-what-control-theory-is-2|lesson 02]], [[control-theory/14-block-diagrams-2|lesson 14]], [[control-theory/19-time-response-1|lesson 19]] and [[control-theory/21-time-response-3|lesson 21]]). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the step-response picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.

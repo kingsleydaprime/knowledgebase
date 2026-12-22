@@ -60,14 +60,14 @@ Nyquist 4 described model error, the waterbed and the impossible plant. What do 
 ## Worked example 3 continued: feasible and impossible windows
 <!-- bite: b9d367cc-b84d-42c4-817f-dfd5f7f315f8 -->
 
-**Put in the values:** with $z = 8$ the bounds are $\omega_c > \mathbf{2.4}$, $\omega_c < \mathbf{4}$ and $\omega_c < 5$, giving the window $\mathbf{2.4 < \omega_c < 4}$ rad/s: narrow, but real — design near $3$ rad/s. With $z = 3$ the zero caps crossover at $\omega_c < 1.5$, below the $2.4$ lower bound: **no window**, and lesson 52's verdict applies — change the plant, sensor or actuator, do not reach for a cleverer controller.
+**Put in the values:** with $z = 8$ the bounds are $\omega_c > \mathbf{2.4}$, $\omega_c < \mathbf{4}$ and $\omega_c < 5$, giving the window $\mathbf{2.4 < \omega_c < 4}$ rad/s: narrow, but real — design near $3$ rad/s. With $z = 3$ the zero caps crossover at $\omega_c < 1.5$, below the $2.4$ lower bound: **no window**, and [[control-theory/52-nyquist-4|lesson 52]]'s verdict applies — change the plant, sensor or actuator, do not reach for a cleverer controller.
 
 ![Crossover window bars for p = 1.2, z = 8, T = 0.2 s: lower bound 2.4, zero bound 4, delay bound 5, with the note that z = 3 caps crossover at 1.5 and closes the window.](images/ct-w31-31-we3-window.svg)
 
 ## Worked example 4: the six checks on a loop that fails them
 <!-- bite: 0675a22d-d594-4109-95d6-f75a1159c6e4 -->
 
-**Formula.** $M_s < 2$; $PM \geq 45°$ and $GM \geq 6$ dB; delay margin $= PM_{\text{rad}}/\omega_c$; then gain changes and actuator effort (lesson 52's list).
+**Formula.** $M_s < 2$; $PM \geq 45°$ and $GM \geq 6$ dB; delay margin $= PM_{\text{rad}}/\omega_c$; then gain changes and actuator effort ([[control-theory/52-nyquist-4|lesson 52]]'s list).
 
 **Knowns:** our loop at higher gain, $L = 3/(s(s+1)(s+2))$. The ultimate gain is still $K_u = 6$.
 
@@ -107,7 +107,7 @@ Bode integral with p=1.5: pi x 1.5 = 4.712
 delay margin example: 0.350 rad / 0.969 rad/s = 0.361 s
 ```
 
-Compare each $|T|$ with its bound from worked example 1: the middle frequency is the only failure, and it is the resonance bulge that lesson 49's $M_s$ already warned about.
+Compare each $|T|$ with its bound from worked example 1: the middle frequency is the only failure, and it is the resonance bulge that [[control-theory/49-nyquist-1|lesson 49]]'s $M_s$ already warned about.
 
 ## Common pitfalls
 <!-- bite: 53245ec1-d1bd-459a-a5cc-d250eeb43842 -->
@@ -189,6 +189,6 @@ You can describe uncertainty, explain the waterbed, spot an impossible plant and
 
 **Level:** Advanced. **Covers:** The robust stability test run, the waterbed bill for an unstable pole, feasible and impossible windows, and a loop that fails the checks.
 
-**Where it sits:** lesson 53 of 122, part 5 of 5 on nyquist, before the inverse plots of lesson 55.
+**Where it sits:** lesson 53 of 122, part 5 of 5 on nyquist, before the inverse plots of [[control-theory/54-inverse-nyquist-plots-1|lesson 54]].
 
 **Source:** `[reference]`, assembled from standard control texts. The waterbed plot and the margins come from `scripts/diagrams/control_theory.py`.

@@ -4,7 +4,7 @@ id: e10703ee-2de1-4556-9c1d-287b346c5259
 
 # LQG and MPC 1: Lost Margins and Receding Horizons
 
-Lesson 78 assumed the full state is known and the actuator unlimited — what breaks when you must estimate the state and respect limits?
+[[control-theory/78-lqr-1|Lesson 78]] assumed the full state is known and the actuator unlimited — what breaks when you must estimate the state and respect limits?
 
 ## Before you start
 <!-- bite: 41161cc2-5db6-49dc-b773-b58cab4b0157 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What LQG and MPC are
 <!-- bite: 8e7ff2d9-9d34-457c-8064-6d480f029aac -->
 
-LQR needs the full state, and lesson 66 showed how to estimate it. Put the best controller and the best estimator together and you'd expect the best of both. You get something subtler, and the story of finding that out launched a whole field. Then we meet the modern workhorse, model predictive control, which does what LQR can't: respect the actuator's limits on purpose.
+LQR needs the full state, and [[control-theory/66-observers-1|lesson 66]] showed how to estimate it. Put the best controller and the best estimator together and you'd expect the best of both. You get something subtler, and the story of finding that out launched a whole field. Then we meet the modern workhorse, model predictive control, which does what LQR can't: respect the actuator's limits on purpose.
 
 ## Think of it like this
 <!-- bite: 5a058d00-a517-429f-bb57-780e8896a203 -->
@@ -42,11 +42,11 @@ Planning a long walk by phone map: you plan the next kilometre, take *one* step,
 ## LQG and the loss of margins
 <!-- bite: 44e65512-e784-44b5-af27-5bddeb691663 -->
 
-Combine LQR with a Kalman filter and you get **LQG**, linear quadratic Gaussian: optimal control with optimal estimation, the classic modern-control package. The separation principle (lesson 66) lets you design the two gains independently.
+Combine LQR with a Kalman filter and you get **LQG**, linear quadratic Gaussian: optimal control with optimal estimation, the classic modern-control package. The separation principle ([[control-theory/66-observers-1|lesson 66]]) lets you design the two gains independently.
 
 But here's the shock. **LQG has no guaranteed stability margins.** In 1978 John Doyle published a paper titled *"Guaranteed Margins for LQG Regulators"*. Its abstract is three words: **"There are none."**
 
-LQR's beautiful margins (lesson 78) **do not survive adding the observer.** An LQG design can be arbitrarily fragile. That result started robust control as a field (lesson 52).
+LQR's beautiful margins ([[control-theory/78-lqr-1|lesson 78]]) **do not survive adding the observer.** An LQG design can be arbitrarily fragile. That result started robust control as a field ([[control-theory/52-nyquist-4|lesson 52]]).
 
 ## What to do about LQG
 <!-- bite: 8a09edf0-8be5-4158-a1d1-ab56a4d9d289 -->
@@ -59,10 +59,10 @@ Remember this one: **never assume LQG is robust because LQR is.** It's the singl
 ## LQR variants
 <!-- bite: f377c4a7-75e6-47b5-9664-ddc10dc8856e -->
 
-1. **LQR with integral action.** Add $\dot{x}_I = r - y$ as an extra state and run LQR on the bigger system: zero steady-state error, and the integrator gets its own weight (lesson 64).
-2. **Finite-horizon LQR.** Cost over $[0, T]$ instead of forever. $P$ varies in time and solves a differential Riccati equation backwards from the end, exactly lesson 74's sweep in continuous time. Used when the task genuinely ends, like tracking a trajectory.
+1. **LQR with integral action.** Add $\dot{x}_I = r - y$ as an extra state and run LQR on the bigger system: zero steady-state error, and the integrator gets its own weight ([[control-theory/64-pole-placement-1|lesson 64]]).
+2. **Finite-horizon LQR.** Cost over $[0, T]$ instead of forever. $P$ varies in time and solves a differential Riccati equation backwards from the end, exactly [[control-theory/74-optimal-control-5|lesson 74]]'s sweep in continuous time. Used when the task genuinely ends, like tracking a trajectory.
 3. **LQR tracking.** To follow a reference instead of regulating to zero, add a feedforward term so the steady state is right.
-4. **Discrete LQR.** The same thing for $\mathbf{x}_{k+1} = A_d\mathbf{x}_k + B_d\mathbf{u}_k$, and what you actually run on a computer (lessons 74 and 82).
+4. **Discrete LQR.** The same thing for $\mathbf{x}_{k+1} = A_d\mathbf{x}_k + B_d\mathbf{u}_k$, and what you actually run on a computer ([[control-theory/74-optimal-control-5|lesson 74]] and [[control-theory/82-digital-control-1|lesson 82]]).
 
 ## Model predictive control
 <!-- bite: b91bccce-de59-4490-9554-2f9756069200 -->
@@ -89,12 +89,12 @@ $$\mathbf{u}_{min} \le \mathbf{u}_k \le \mathbf{u}_{max}, \qquad \mathbf{x}_{min
 
 A small MPC: the model is $x_{k+1} = x_k + u_k$ from 10, pushes are limited to $|u| \le 2$, and each plan looks 5 steps ahead. The real plant also drifts up 0.3 a step, which the model doesn't know.
 
-Each dashed plan stays inside the limit and expects to reach about 0, but only its first push is used. The real state (solid) falls more slowly than planned, and re-planning from each measurement absorbs the difference. The pushes sit on $-2$ for five steps, then ease to $-0.3$, cancelling the drift. The state settles at 0.33, not 0: with no integral state, an unknown constant leaves an offset, as in lesson 64.
+Each dashed plan stays inside the limit and expects to reach about 0, but only its first push is used. The real state (solid) falls more slowly than planned, and re-planning from each measurement absorbs the difference. The pushes sit on $-2$ for five steps, then ease to $-0.3$, cancelling the drift. The state settles at 0.33, not 0: with no integral state, an unknown constant leaves an offset, as in [[control-theory/64-pole-placement-1|lesson 64]].
 
 ## Constraints are the whole point
 <!-- bite: 9daabf90-98cd-44e7-b4a5-5b846683c28b -->
 
-No other method handles hard limits on states and inputs properly. LQR pretends the actuator is unlimited, then you saturate and hope; lesson 35's car overshot to 27.8 m/s for exactly that reason. MPC knows the engine stops at 3000 N and plans around it from the start.
+No other method handles hard limits on states and inputs properly. LQR pretends the actuator is unlimited, then you saturate and hope; [[control-theory/35-pid-control-4|lesson 35]]'s car overshot to 27.8 m/s for exactly that reason. MPC knows the engine stops at 3000 N and plans around it from the start.
 
 What MPC buys:
 
@@ -122,7 +122,7 @@ The unifying idea: **LQR is MPC with an infinite horizon and no constraints. MPC
 2. **Check the control signal.** Every time.
 3. **Check the margins**, especially with an observer in the loop.
 4. **Reach for MPC when constraints bind.** If the design keeps saturating, or you have state limits you must respect, that's the signal, not "MPC is more advanced".
-5. **Don't skip the model.** Both methods are model-based and fail quietly when the model is wrong. A well-tuned PID on a plant you understand beats an LQR on a plant you don't (lesson 34).
+5. **Don't skip the model.** Both methods are model-based and fail quietly when the model is wrong. A well-tuned PID on a plant you understand beats an LQR on a plant you don't ([[control-theory/34-pid-control-3|lesson 34]]).
 
 ## Check your understanding
 <!-- bite: 86245f6a-264a-41c4-a966-373a6cc24701 -->

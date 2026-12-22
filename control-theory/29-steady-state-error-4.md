@@ -100,9 +100,9 @@ The three controllers from the worked example, each hit by the same unit-step lo
 
 - **$G_e$ equivalence is exact, but only for the loop drawn.** Move the disturbance entry point and every "$\lim G_1$" conclusion moves with it.
 
-- **A sensor with dynamics shapes the transient too.** $H(s)$ is not just a DC gain; lesson 45's frequency view is where that bites.
+- **A sensor with dynamics shapes the transient too.** $H(s)$ is not just a DC gain; [[control-theory/45-frequency-response-3|lesson 45]]'s frequency view is where that bites.
 
-- **Disturbance rejection bought with controller gain spends stability margin,** exactly as lesson 34's tuning trades warn. There is no free steady-state accuracy.
+- **Disturbance rejection bought with controller gain spends stability margin,** exactly as [[control-theory/34-pid-control-3|lesson 34]]'s tuning trades warn. There is no free steady-state accuracy.
 
 ## Check your understanding
 <!-- bite: e433b0bf-2b9d-403d-abc2-bee0a6648505 -->

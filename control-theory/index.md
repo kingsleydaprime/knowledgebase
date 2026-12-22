@@ -26,7 +26,7 @@ By the end you will be able to:
 
 **Before you start:** [[mathematics/06-calculus/02-calculus-1/01-preview/01-preview|calculus]], including derivatives, and complex numbers. From lesson 56 on you also need [[mathematics/04-linear-algebra/index|linear algebra]] (matrices and eigenvalues).
 
-**Start with 01** and read in order. One example runs through most of the subject: a car's cruise control, then its suspension, then a pendulum for the nonlinear part. Parts 2 to 7 (lessons 03 to 50) are classical control and build on each other; parts 8 to 10 are modern control; part 11 is nonlinear systems.
+**Start with 01** and read in order. One example runs through most of the subject: a car's cruise control, then its suspension, then a pendulum for the nonlinear part. Parts 2 to 7 (lessons 03 to 55) are classical control and build on each other; parts 8 to 10 are modern control; part 11 is nonlinear systems.
 
 If you're studying for a university control course, parts 2 to 7 follow the usual first-course syllabus: modelling, block diagrams, signal flow graphs, time response, steady-state error, Routh, root locus, Bode and Nyquist. The [[control-theory/optimal-control-problem-bank|optimal control problem bank]] has every problem from the author's optimal-control sheets, each pointing to its lesson.
 

@@ -4,7 +4,7 @@ id: 9926ea2b-d439-4a76-ac6e-130162ef0113
 
 # State Space 5: Solving the State Equation with Laplace
 
-Lesson 59 built $A$ by hand — now how do you solve $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$ with the Laplace tools you already trust, initial state included?
+[[control-theory/59-state-space-4|Lesson 59]] built $A$ by hand — now how do you solve $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$ with the Laplace tools you already trust, initial state included?
 
 ## Before you start
 <!-- bite: 5d4c936f-716f-4b44-b05d-f4f6cfd32406 -->
@@ -57,7 +57,7 @@ The output is $y = Cx + Du$, as always.
 
 ![The state equation in the s domain. Around the integrator 1/s, X = (1/s)(AX + BU + x(0)): the starting state x(0) enters at the same sum as the input. Solving the loop gives X = (sI - A)^-1 x(0) + (sI - A)^-1 BU, so the same resolvent acts on both the zero-input part and the zero-state part.](images/sweep-s-block.svg)
 
-Lesson 56's loop, now in the $s$ domain, with the integrator written as $1/s$. The new part is the red arrow. The starting state $\mathbf{x}(0)$ goes in at the same sum as the input, like a sudden kick given to the integrator at $t = 0$.
+[[control-theory/56-state-space-1|Lesson 56]]'s loop, now in the $s$ domain, with the integrator written as $1/s$. The new part is the red arrow. The starting state $\mathbf{x}(0)$ goes in at the same sum as the input, like a sudden kick given to the integrator at $t = 0$.
 
 So the start and the input travel round the same loop, and both come out through the same $(sI - A)^{-1}$. That is why the solution has two terms with the same matrix in front.
 
@@ -114,7 +114,7 @@ and with new states $z = P^{-1}x$ the system splits into $n$ separate first-orde
 
 For our $A$: $\lambda = -1$ has eigenvector $[1,\ -1]^T$ and $\lambda = -2$ has $[1,\ -2]^T$. So $P = \begin{bmatrix}1 & 1 \\ -1 & -2\end{bmatrix}$ and $P^{-1}AP = \begin{bmatrix}-1 & 0 \\ 0 & -2\end{bmatrix}$. In those coordinates, $\Phi$ is simply $\text{diag}(e^{-t}, e^{-2t})$.
 
-You can also go the other way: transforming a given $A$ into phase-variable form, with a transformation built from the controllability matrix of lesson 62. Both are the same idea: change coordinates, keep the eigenvalues.
+You can also go the other way: transforming a given $A$ into phase-variable form, with a transformation built from the controllability matrix of [[control-theory/62-controllability-and-observability-1|lesson 62]]. Both are the same idea: change coordinates, keep the eigenvalues.
 
 ## Seeing the modes
 <!-- bite: 4351ede3-bbb6-4781-bd5e-c55e0e74a43b -->
@@ -137,7 +137,7 @@ Start anywhere else (purple) and the path curves. Every start is a mix of the tw
 ## Worked example 1 continued: a diagonal system needs no matrix inversion
 <!-- bite: a05f8795-4462-44e6-9fff-716b375523a1 -->
 
-**Put in the values:** $x_1(0.5) = 2e^{-0.5} = \mathbf{1.213}$ and $x_2(0.5) = e^{-2} = \mathbf{0.135}$. Each state decays at its own rate and neither affects the other — this is the modal form lesson 57 promised, with the coupling already removed.
+**Put in the values:** $x_1(0.5) = 2e^{-0.5} = \mathbf{1.213}$ and $x_2(0.5) = e^{-2} = \mathbf{0.135}$. Each state decays at its own rate and neither affects the other — this is the modal form [[control-theory/57-state-space-2|lesson 57]] promised, with the coupling already removed.
 
 ![Two independent decays for a diagonal A with entries minus 1 and minus 4: x1 starts at 2 and reaches 1.213 at half a second, x2 starts at 1 and reaches 0.135.](images/ct-w32-36-diagonal.svg)
 

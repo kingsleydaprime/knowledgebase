@@ -4,7 +4,7 @@ id: dfe59854-4dfd-43ec-a2de-beeed1978784
 
 # Nonlinear Systems
 
-Lesson 84 finished the linear, sampled story — what happens when doubling the input no longer doubles the output?
+[[control-theory/84-digital-control-3|Lesson 84]] finished the linear, sampled story — what happens when doubling the input no longer doubles the output?
 
 ## Before you start
 <!-- bite: 37d9f3f6-26a4-4400-96ef-e0f59cfe330e -->
@@ -21,9 +21,9 @@ After this lesson you will be able to:
 ## What a nonlinear system is
 <!-- bite: b8974bce-52f1-4fa1-8f56-400b9763dc70 -->
 
-Everything from lesson 03 to 77 assumed linearity: double the input, double the output; add two inputs, add their outputs. That's called **superposition**, and every tool so far (transfer functions, Bode plots, eigenvalues) depends on it.
+Everything from [[control-theory/03-modelling-1|lesson 03]] to [[control-theory/85-digital-control-4|lesson 85]] assumed linearity: double the input, double the output; add two inputs, add their outputs. That's called **superposition**, and every tool so far (transfer functions, Bode plots, eigenvalues) depends on it.
 
-Real systems aren't linear. Lesson 10 already met the fix for *smooth* curves: linearise around an operating point, $\sin\theta \approx \theta$ for small angles. This part of the subject is about what that fix misses: nonlinearities you can't linearise away, and behaviours that only nonlinear systems have.
+Real systems aren't linear. [[control-theory/10-modelling-8|Lesson 10]] already met the fix for *smooth* curves: linearise around an operating point, $\sin\theta \approx \theta$ for small angles. This part of the subject is about what that fix misses: nonlinearities you can't linearise away, and behaviours that only nonlinear systems have.
 
 The running example from here on is the **pendulum**: with angle $x_1$ and angular speed $x_2$,
 
@@ -60,7 +60,7 @@ Push a child on a swing gently and they swing back and forth, a little further f
 
 Some nonlinearities are sharp corners that no Taylor series can smooth away:
 
-1. **Saturation**: every actuator has a limit. Lesson 32's windup came from this.
+1. **Saturation**: every actuator has a limit. [[control-theory/32-pid-control-1|Lesson 32]]'s windup came from this.
 2. **Dead zone**: a valve that doesn't move for the first 5% of its command.
 3. **Backlash**: play in a gearbox; the output doesn't move until the slack is taken up, and it depends on which way you were going.
 4. **Coulomb friction**: a constant force opposing motion that flips sign at zero speed. It's why a position loop can hunt around its setpoint for ever.
@@ -75,15 +75,15 @@ An **equilibrium point** is a state where, once there, the system stays for ever
 
 For the pendulum: $x_2 = 0$ and $-10\sin x_1 = 0$, so $x_1 = 0, \pm\pi, \pm2\pi, \ldots$ Physically there are just two: **hanging straight down** ($x_1 = 0$) and **balanced straight up** ($x_1 = \pi$). Before reading on: which is stable?
 
-Hanging down: nudge it and it swings back. Balanced up: nudge it and it falls. A linear system has exactly one equilibrium (or a whole line of them); **a nonlinear system can have several isolated ones, with different stability.** Lesson 91 shows how to classify each from its linearisation.
+Hanging down: nudge it and it swings back. Balanced up: nudge it and it falls. A linear system has exactly one equilibrium (or a whole line of them); **a nonlinear system can have several isolated ones, with different stability.** [[control-theory/91-phase-plane-5|Lesson 91]] shows how to classify each from its linearisation.
 
 ## Behaviours with no linear equivalent
 <!-- bite: d7d5f0ec-869e-4f67-bea1-d80cf86e2c79 -->
 
-1. **Multiple equilibria**: the pendulum's two, a switch with two stable states (lesson 91's tunnel-diode circuit).
-2. **Limit cycles**: a self-sustaining oscillation at a fixed size, whatever the starting point. A linear oscillator's size depends on how you started it; a limit cycle's doesn't (lessons 93 and 95).
+1. **Multiple equilibria**: the pendulum's two, a switch with two stable states ([[control-theory/91-phase-plane-5|lesson 91]]'s tunnel-diode circuit).
+2. **Limit cycles**: a self-sustaining oscillation at a fixed size, whatever the starting point. A linear oscillator's size depends on how you started it; a limit cycle's doesn't ([[control-theory/93-limit-cycles-1|lesson 93]] and [[control-theory/95-limit-cycles-3|lesson 95]]).
 3. **Finite escape time**: blowing up to infinity in a *finite* time, not just growing exponentially. $\dot{x} = x^2$ from $x(0) = 1$ has solution $x = 1/(1 - t)$, which reaches infinity at $t = 1$.
-4. **Chaos**: bounded, perfectly deterministic, yet unpredictable in practice, as in the Lorenz weather model (lesson 103).
+4. **Chaos**: bounded, perfectly deterministic, yet unpredictable in practice, as in the Lorenz weather model ([[control-theory/103-lyapunov-stability-5|lesson 103]]).
 5. **Amplitude-dependent behaviour**: small and large inputs give different *kinds* of response, like the swing going over the top.
 
 ## Stability becomes local
@@ -93,14 +93,14 @@ That last behaviour breaks the mental model most. For a linear system, stability
 
 The pendulum shows it: from hanging down, a small nudge just swings and settles (with friction), but a big enough shove sends it over the top. So stability becomes a property of an equilibrium **plus a region around it**: the **region of attraction**, the set of starting states that end up there.
 
-Remember this one: for nonlinear systems, "is it stable?" becomes "**stable for which starting states?**" The next nine lessons give the tools: the phase plane, which draws the answer for two-state systems (lessons 87 to 92), and Lyapunov's method, which proves it for any number of states (lessons 99 to 106).
+Remember this one: for nonlinear systems, "is it stable?" becomes "**stable for which starting states?**" The next nine lessons give the tools: the phase plane, which draws the answer for two-state systems ([[control-theory/87-phase-plane-1|lesson 87]] to [[control-theory/92-phase-plane-6|lesson 92]]), and Lyapunov's method, which proves it for any number of states ([[control-theory/99-lyapunov-stability-1|lesson 99]] to [[control-theory/106-lyapunov-stability-8|lesson 106]]).
 
 ## Worked example 1: three equilibria, classified
 <!-- bite: bac5b44f-5bf6-4f0a-90b2-5021700fcaa0 -->
 
 In words first: a cubic restoring term creates three resting states — the middle one throws you off, the outer two hold you.
 
-**Formula.** Equilibria from $f(\mathbf{x}) = 0$; types from the Jacobian eigenvalues at each (lesson 91's recipe, previewed here): all real parts negative is stable, any positive is unstable.
+**Formula.** Equilibria from $f(\mathbf{x}) = 0$; types from the Jacobian eigenvalues at each ([[control-theory/91-phase-plane-5|lesson 91]]'s recipe, previewed here): all real parts negative is stable, any positive is unstable.
 
 **Knowns:** $\dot{x}_1 = x_2$, $\dot{x}_2 = 2x_1 - x_1^3 - 0.5x_2$.
 
@@ -187,7 +187,7 @@ Two stable foci ($\pm1.41$) and one saddle (origin), matching the picture — an
 <!-- bite: b339ee99-8d9b-42ca-a0a9-db97b35d5748 -->
 
 5. **Linearising away from an equilibrium.** A Jacobian evaluated mid-flight describes no rest state and classifies nothing. Solve $f(\mathbf{x}) = 0$ first, then differentiate there.
-6. **Reading a centre from the Jacobian alone.** Eigenvalues on the imaginary axis decide nothing by themselves (lesson 91); the cubic terms you dropped are the tie-breakers.
+6. **Reading a centre from the Jacobian alone.** Eigenvalues on the imaginary axis decide nothing by themselves ([[control-theory/91-phase-plane-5|lesson 91]]); the cubic terms you dropped are the tie-breakers.
 
 ## Limits: local truth, global surprises
 <!-- bite: decd6586-45a3-4517-90b7-5926c2d3777e -->
@@ -328,6 +328,6 @@ You can find equilibria, name hard nonlinearities and say why stability is local
 
 It carries three formula-first worked examples (three equilibria classified, finite escape times, and a failed superposition test), each pictured, plus a runnable equilibrium-classification check.
 
-**Where it sits:** lesson 86 of 122, the opening of the nonlinear part (lessons 86 to 115).
+**Where it sits:** lesson 86 of 122, the opening of the nonlinear part ([[control-theory/86-nonlinear-systems|lesson 86]] to [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators|lesson 115]]).
 
 **Source:** `[reference]`, assembled from standard control texts, with the pendulum example from the author's nonlinear-control lecture notes (F. Abdollahi, *Nonlinear Control*, lecture 2, Amirkabir University of Technology). Diagram from `scripts/diagrams/control_theory.py`.

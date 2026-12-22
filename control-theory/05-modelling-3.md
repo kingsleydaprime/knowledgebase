@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: c9e10d86-c978-43af-abd1-932a81e5f416 -->
 
-Lesson 03 built the car's transfer function from a differential equation. For circuits there's a quicker road: write each component as an **impedance** in $s$, and treat it like a resistor. Then voltage dividers, loop equations and op-amp formulas give the transfer function directly, with no differential equation in sight.
+[[control-theory/03-modelling-1|Lesson 03]] built the car's transfer function from a differential equation. For circuits there's a quicker road: write each component as an **impedance** in $s$, and treat it like a resistor. Then voltage dividers, loop equations and op-amp formulas give the transfer function directly, with no differential equation in sight.
 
 ## Think of it like this
 <!-- bite: 1fc4b386-1400-4d6d-a77c-e24efc67e36d -->
@@ -50,9 +50,9 @@ A source $V$ drives $R$, $L$ and $C$ in series; the output is the capacitor volt
 
 $$\frac{V_C(s)}{V(s)} = \frac{1/(Cs)}{Ls + R + 1/(Cs)} = \frac{1}{LCs^2 + RCs + 1}$$
 
-That's the voltage divider rule, $V_{out}/V_{in} = Z_{out}/Z_{total}$, and it matches lesson 03's differential equation.
+That's the voltage divider rule, $V_{out}/V_{in} = Z_{out}/Z_{total}$, and it matches [[control-theory/03-modelling-1|lesson 03]]'s differential equation.
 
-With $L = 1$ H, $C = 0.25$ F and $R = 1$ Ω: $\dfrac{1}{0.25s^2 + 0.25s + 1} = \dfrac{4}{s^2 + s + 4}$. So $\omega_n = 2$ rad/s and $\zeta = 1/(2 \times 2) = 0.25$: a wobbly circuit, 44% overshoot (lesson 20).
+With $L = 1$ H, $C = 0.25$ F and $R = 1$ Ω: $\dfrac{1}{0.25s^2 + 0.25s + 1} = \dfrac{4}{s^2 + s + 4}$. So $\omega_n = 2$ rad/s and $\zeta = 1/(2 \times 2) = 0.25$: a wobbly circuit, 44% overshoot ([[control-theory/20-time-response-2|lesson 20]]).
 
 ## Seeing the RLC circuit ring
 <!-- bite: aaabe349-2693-4145-84d5-907f976e5606 -->
@@ -105,7 +105,7 @@ Op-amps are how analogue controllers are built. Put a resistor $R_2$ in series w
 
 $$\frac{V_o}{V_i} = -\frac{R_2 + 1/(Cs)}{R_1} = -\left(\frac{R_2}{R_1} + \frac{1}{R_1Cs}\right)$$
 
-A **PI controller** (lesson 32), with $K_p = R_2/R_1$ and $K_i = 1/(R_1C)$, and a sign flip a second inverter removes.
+A **PI controller** ([[control-theory/32-pid-control-1|lesson 32]]), with $K_p = R_2/R_1$ and $K_i = 1/(R_1C)$, and a sign flip a second inverter removes.
 
 ## Seeing the op-amp PI controller
 <!-- bite: 517fe0cf-4e0f-43b1-a7ab-6fa79f5c11ee -->

@@ -4,7 +4,7 @@ id: 60a864b5-4539-4f46-b20c-1ffe964d8758
 
 # Nyquist 3: Sketching Polar and Nyquist Plots
 
-Lesson 49 counted wraps on computer-drawn curves. With a pencil and five exact points, can you sketch the curve yourself — and trust the count?
+[[control-theory/49-nyquist-1|Lesson 49]] counted wraps on computer-drawn curves. With a pencil and five exact points, can you sketch the curve yourself — and trust the count?
 
 ## Before you start
 <!-- bite: 1664b466-a99e-461a-8ae5-ac28150c4e9f -->
@@ -99,7 +99,7 @@ On that detour $L \approx \dfrac{1}{2\epsilon e^{j\phi}}$: a huge magnitude, wit
 
 ![The Nyquist plot of 1 over s(s+1)(s+2): the positive-frequency branch comes down from minus j infinity along the asymptote x = minus 0.75, crosses the negative real axis at minus 1/6, and curls into the origin; its mirror image is dashed; a large clockwise arc, drawn schematically, joins the two branches through the right half plane. The point minus 1 is outside the closed curve.](images/ct-nyq-sketch-type1.svg)
 
-With the large arc swinging through the right half plane, the curve doesn't enclose $-1$: $N = 0$, $P = 0$, so the loop is stable, and stays so until the gain reaches 6 (when $-1/6$ becomes $-1$). Lesson 24's Routh result, from a sketch.
+With the large arc swinging through the right half plane, the curve doesn't enclose $-1$: $N = 0$, $P = 0$, so the loop is stable, and stays so until the gain reaches 6 (when $-1/6$ becomes $-1$). [[control-theory/24-stability-2|Lesson 24]]'s Routh result, from a sketch.
 
 ## Worked example 1: a type-0 second-order sketch
 <!-- bite: ed4a5919-3b85-4a98-abb8-6398d4e41faf -->

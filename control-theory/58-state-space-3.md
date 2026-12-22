@@ -97,7 +97,7 @@ State Space 2 solved the state equation and read the poles as eigenvalues. What 
 - **Eigenvalues are exact for the model, not the machine.** They inherit every modelling error in $A$; a pole computed at $-3$ is only as good as $A$.
 - **The series is a definition, not a method.** It converges, but slowly when $|At|$ is large; production code uses scaling-and-squaring or eigen-decomposition.
 - **Discretisation is exact only at sample times** and only while the input really is held flat. Between samples, or with a varying input, the discrete model is an approximation.
-- **Repeated and defective cases need care.** A repeated eigenvalue with too few eigenvectors cannot be diagonalised; Jordan form takes over (lesson 60).
+- **Repeated and defective cases need care.** A repeated eigenvalue with too few eigenvectors cannot be diagonalised; Jordan form takes over ([[control-theory/60-state-space-5|lesson 60]]).
 
 ## Check your understanding: worked problems
 <!-- bite: d45fce3e-df76-4ce9-84c1-80c464351734 -->

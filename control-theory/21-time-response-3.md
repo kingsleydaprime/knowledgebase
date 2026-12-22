@@ -4,7 +4,7 @@ id: 57b35b19-1574-48d1-a572-56c1be2e24e6
 
 # Time Response 3: Dominant Poles and Time Delay
 
-Lesson 20's formulas were exact for perfect first- and second-order systems. When can they still be trusted on a real plant with more poles — and what ruins them completely?
+[[control-theory/20-time-response-2|Lesson 20]]'s formulas were exact for perfect first- and second-order systems. When can they still be trusted on a real plant with more poles — and what ruins them completely?
 
 ## Before you start
 <!-- bite: 78a404c3-ac10-4229-ab28-4be176c3291d -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What dominant poles, delay and step tests are
 <!-- bite: 53e463dc-4034-4c89-9db0-82f09ad75821 -->
 
-Lesson 20's formulas are for perfect first- and second-order systems. Real plants have more poles than that, so the first question is when the formulas still work. The second is the enemy hiding in every real loop: delay. And the third is practical: how to get a model from a measured response when you can't derive one.
+[[control-theory/20-time-response-2|Lesson 20]]'s formulas are for perfect first- and second-order systems. Real plants have more poles than that, so the first question is when the formulas still work. The second is the enemy hiding in every real loop: delay. And the third is practical: how to get a model from a measured response when you can't derive one.
 
 ## Think of it like this
 <!-- bite: 6bbaf73e-2e7e-47cc-8852-079bb47ec343 -->
@@ -42,7 +42,7 @@ You're in a shower with a slow tap. You turn it hotter and nothing happens, so y
 
 Here is the approximation that makes classical design work: **poles far to the left die out fast and barely matter; the response is dominated by the poles closest to the imaginary axis.**
 
-Rule of thumb: if the other poles are at least **five times further left** than the dominant pair, treat the system as second order and use lesson 20's formulas.
+Rule of thumb: if the other poles are at least **five times further left** than the dominant pair, treat the system as second order and use [[control-theory/20-time-response-2|lesson 20]]'s formulas.
 
 ## Dominant poles: an example
 <!-- bite: 98db8c31-9255-47d7-abbc-bd0fba85e9e1 -->
@@ -76,13 +76,13 @@ A pure delay of $T$ seconds has transfer function
 
 $$G_{delay}(s) = e^{-sT}$$
 
-It doesn't change how big a signal is at any frequency, but it shifts it later, and the faster the signal wobbles, the bigger that shift is as a fraction of a wobble. Lesson 45 shows this is exactly what eats a loop's safety margin, while giving nothing back.
+It doesn't change how big a signal is at any frequency, but it shifts it later, and the faster the signal wobbles, the bigger that shift is as a fraction of a wobble. [[control-theory/45-frequency-response-3|Lesson 45]] shows this is exactly what eats a loop's safety margin, while giving nothing back.
 
 For analysis, $e^{-sT}$ is often replaced by a ratio of polynomials, the **Padé approximation**:
 
 $$e^{-sT} \approx \frac{1 - sT/2}{1 + sT/2}$$
 
-Look at the numerator: a zero at $s = +2/T$, in the right half plane. So delay behaves like the wrong-way plants of lesson 03, with the same speed limit.
+Look at the numerator: a zero at $s = +2/T$, in the right half plane. So delay behaves like the wrong-way plants of [[control-theory/04-modelling-2|lesson 04]], with the same speed limit.
 
 ## Worked example 2: the Padé zero of a delay
 <!-- bite: 3068b6e1-6620-47fa-b40f-2b385f3f8f52 -->
@@ -96,7 +96,7 @@ Look at the numerator: a zero at $s = +2/T$, in the right half plane. So delay b
 ## Worked example 2 continued: the Padé zero of a delay
 <!-- bite: 53bf5130-1fd3-4f9f-b50c-095c7c5f16c1 -->
 
-**Put in the values.** Pole $-2/0.4 = \mathbf{-5}$, zero $+2/0.4 = \mathbf{+5}$ — in the right half plane, like the wrong-way plants of lesson 03. Phase at $\omega = 2.5$: true delay $-\omega T = -1.0$ rad $= \mathbf{-57.3°}$; Padé $-2\tan^{-1}(\omega T/2) = -2\tan^{-1}(0.5) = \mathbf{-53.1°}$. Close at this frequency, which is the point of the approximation; the slip is to place the zero on the left by habit.
+**Put in the values.** Pole $-2/0.4 = \mathbf{-5}$, zero $+2/0.4 = \mathbf{+5}$ — in the right half plane, like the wrong-way plants of [[control-theory/04-modelling-2|lesson 04]]. Phase at $\omega = 2.5$: true delay $-\omega T = -1.0$ rad $= \mathbf{-57.3°}$; Padé $-2\tan^{-1}(\omega T/2) = -2\tan^{-1}(0.5) = \mathbf{-53.1°}$. Close at this frequency, which is the point of the approximation; the slip is to place the zero on the left by habit.
 
 ![Phase against frequency for a true 0.4 second delay falling linearly and its Pade form flattening away, marked minus 57.3 degrees and minus 53.1 degrees at 2.5 radians per second.](images/ct-w30-15-we2-pade.svg)
 

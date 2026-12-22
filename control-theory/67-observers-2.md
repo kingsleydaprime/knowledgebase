@@ -35,7 +35,7 @@ Observers 1 built the Luenberger observer and its error dynamics. Can you choose
 ## Worked example 2: placing a two-state observer gain
 <!-- bite: 105c6b48-783a-4f3c-8e1f-4d92e27ead78 -->
 
-**Formula.** Match $\det(sI - A + LC)$ to the target observer polynomial, the dual of coefficient matching in lesson 64.
+**Formula.** Match $\det(sI - A + LC)$ to the target observer polynomial, the dual of coefficient matching in [[control-theory/64-pole-placement-1|lesson 64]].
 
 **Knowns:** $A = \begin{bmatrix}0 & 1 \\ -4 & -2\end{bmatrix}$, $C = \begin{bmatrix}1 & 0\end{bmatrix}$, observer polynomial is $s^2 + (2 + l_1)s + (4 + 2l_1 + l_2)$, target $s^2 + 12s + 40$.
 
@@ -96,8 +96,8 @@ Observers 1 built the Luenberger observer and its error dynamics. Can you choose
 
 - **Exact only for the exact linear model.** Model error and saturation couple controller and observer in ways separation does not predict.
 - **Faster is not free.** Observer poles far left amplify measurement noise straight into the estimate and thence the control.
-- **Observability is the entry ticket.** An unobservable unstable mode cannot be estimated by any gain (lesson 62).
-- **The Kalman filter replaces placement-by-feel** when noise levels are known (lesson 68).
+- **Observability is the entry ticket.** An unobservable unstable mode cannot be estimated by any gain ([[control-theory/62-controllability-and-observability-1|lesson 62]]).
+- **The Kalman filter replaces placement-by-feel** when noise levels are known ([[control-theory/68-kalman-filter-1|lesson 68]]).
 
 ## Check your understanding: worked problems
 <!-- bite: b5b6089d-e9af-47d8-85fb-f48fdbc0f471 -->

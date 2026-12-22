@@ -4,7 +4,7 @@ id: 4c873cbb-b810-433f-ab55-351f2d4d86f0
 
 # Signal Flow Graphs 2: Mason's Gain Formula
 
-Lesson 16 listed every path and loop of a graph, but gave no number for the system as a whole. How do those lists combine into one transfer function?
+[[control-theory/16-signal-flow-graphs-1|Lesson 16]] listed every path and loop of a graph, but gave no number for the system as a whole. How do those lists combine into one transfer function?
 
 ## Before you start
 <!-- bite: fbe8e174-368d-432c-bf84-fddd42ef664d -->
@@ -186,7 +186,7 @@ You can find $\Delta$ and each path's cofactor and put them into Mason's formula
 <!-- bite: 8e1a3daa-d42c-4fbb-a3c5-af925589b205 -->
 - Previous: [[control-theory/16-signal-flow-graphs-1|16 — Signal Flow Graphs 1: Nodes, Branches and Loops]] — the path and loop lists this formula consumes.
 
-Lesson 16 listed every path and loop of a graph, but gave no number for the system as a whole. How do those lists combine into one transfer function?
+[[control-theory/16-signal-flow-graphs-1|Lesson 16]] listed every path and loop of a graph, but gave no number for the system as a whole. How do those lists combine into one transfer function?
 
 ## About this lesson
 <!-- bite: 3b00a321-d198-4e0d-bda5-df2f7dfbaa5d -->

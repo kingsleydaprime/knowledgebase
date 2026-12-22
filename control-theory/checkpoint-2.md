@@ -6,7 +6,7 @@ minutes: 60
 
 # Control Theory Checkpoint 2: Stability Design, PID, Root Locus and Frequency Response
 
-A 1-hour test on lessons 01 to 56, leaning on the newest stretch: Routh's special cases, steady-state error, sensitivity, PID control, the root locus, frequency response, Nyquist, and the first state-space lesson. Take it when you have finished lesson 56, before lesson 57.
+A 1-hour test on [[control-theory/01-what-control-theory-is-1|lesson 01]] to [[control-theory/56-state-space-1|lesson 56]], leaning on the newest stretch: Routh's special cases, steady-state error, sensitivity, PID control, the root locus, frequency response, Nyquist, and the first state-space lesson. Take it when you have finished [[control-theory/56-state-space-1|lesson 56]], before [[control-theory/57-state-space-2|lesson 57]].
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -43,7 +43,7 @@ A unity-feedback type 0 loop has position constant $K_p = 9$. An output disturba
 
 <details><summary>Solution</summary>
 
-Disturbance error $= D/(1+K_p) = 20/10 = \mathbf{2}$ units — the loop gain divides the disturbance just as in lesson 01.
+Disturbance error $= D/(1+K_p) = 20/10 = \mathbf{2}$ units — the loop gain divides the disturbance just as in [[control-theory/01-what-control-theory-is-1|lesson 01]].
 
 **Revise:** [[control-theory/28-steady-state-error-3|28 — Steady-State Error 3: Non-Unity Feedback]].
 
@@ -282,4 +282,4 @@ A loop's forward gain at steady state is $15$ and its sensor gain is $H = 0.4$. 
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–56, leaning on the newest stretch with at least one question on every lesson from 17 to 33 (Q1–Q17 map one-to-one onto lessons 25–56; Q18–Q20 reinforce lessons 28, 30, 36 and 45). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the root-locus picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.
+Where the questions came from: fresh examples written from [[control-theory/01-what-control-theory-is-1|lesson 01]]–[[control-theory/56-state-space-1|lesson 56]], leaning on the newest stretch with at least one question on every lesson from 17 to 33 (Q1–Q17 map one-to-one onto [[control-theory/25-stability-3|lesson 25]]–[[control-theory/56-state-space-1|lesson 56]]; Q18–Q20 reinforce [[control-theory/28-steady-state-error-3|lesson 28]], [[control-theory/30-sensitivity-to-parameter-changes-1|lesson 30]], [[control-theory/36-root-locus-1|lesson 36]] and [[control-theory/45-frequency-response-3|lesson 45]]). Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_cp`) before use; the root-locus picture comes from the same script run on the sketch question's own data. No real SSG 531, SSG 435 or SSG 522 paper is held in this vault, so this is a standard-format checkpoint written from the lessons, and says so.

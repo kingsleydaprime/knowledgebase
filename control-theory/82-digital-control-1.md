@@ -4,7 +4,7 @@ id: 42538166-f9ab-4340-abeb-3cd45b49ceac
 
 # Digital Control 1: Sampling and the z-Transform
 
-Lessons 78 and 80 designed controllers as if they run continuously — what changes when a computer only updates every sample?
+[[control-theory/78-lqr-1|Lesson 78]] and [[control-theory/80-lqg-and-mpc-1|lesson 80]] designed controllers as if they run continuously — what changes when a computer only updates every sample?
 
 ## Before you start
 <!-- bite: 8b200c49-fe8d-4cd2-b26e-e12b1d90d190 -->
@@ -50,9 +50,9 @@ The output is held for a whole sample period $T$, so on average it's half a samp
 
 $$\text{effective delay} \approx \frac{T}{2} \quad\Longrightarrow\quad \text{phase lag} \approx \frac{\omega T}{2} \text{ rad}$$
 
-This eats phase margin, exactly like lesson 45's sensor delay, and it's the single most common reason a controller that simulated beautifully oscillates on hardware.
+This eats phase margin, exactly like [[control-theory/45-frequency-response-3|lesson 45]]'s sensor delay, and it's the single most common reason a controller that simulated beautifully oscillates on hardware.
 
-Take lesson 45's loop, crossing over at $\omega_c = 0.446$ rad/s with 53.4° of margin. Sampled every $T = 0.5$ s, the hold costs $0.446 \times 0.25 = 0.11$ rad, which is 6.4°: margin down to 47°. Sampled every 2 s, it costs 25.6°, leaving 28°: a wobbly loop.
+Take [[control-theory/45-frequency-response-3|lesson 45]]'s loop, crossing over at $\omega_c = 0.446$ rad/s with 53.4° of margin. Sampled every $T = 0.5$ s, the hold costs $0.446 \times 0.25 = 0.11$ rad, which is 6.4°: margin down to 47°. Sampled every 2 s, it costs 25.6°, leaving 28°: a wobbly loop.
 
 ## Effect 2: aliasing
 <!-- bite: 8841206a-e5e0-409a-bfd5-0094b8ebdbe4 -->
@@ -75,7 +75,7 @@ Shannon's theorem says $f_s > 2f_{max}$, but that's the floor for *rebuilding* a
 
 $$f_s \approx 20 \text{ to } 40 \times f_b \qquad \text{(}f_b\text{ is the closed-loop bandwidth)}$$
 
-or, the same thing, **10 to 20 samples per rise time**. Our PID car (lesson 34) rises from 10% to 90% in about 7 s and runs at 10 Hz: about 70 samples per rise time, comfortably fast.
+or, the same thing, **10 to 20 samples per rise time**. Our PID car ([[control-theory/34-pid-control-3|lesson 34]]) rises from 10% to 90% in about 7 s and runs at 10 Hz: about 70 samples per rise time, comfortably fast.
 
 | Application | Typical rate |
 | --- | --- |
@@ -130,10 +130,10 @@ In symbols, the picture says:
 
 $$\boxed{\text{Discrete stability} \iff |z_i| < 1 \text{ for every pole}}$$
 
-This is the same test as lesson 57's $|\lambda| < 1$ for $A_d$. Three consequences:
+This is the same test as [[control-theory/57-state-space-2|lesson 57]]'s $|\lambda| < 1$ for $A_d$. Three consequences:
 
 1. $s = 0$ maps to $z = 1$, so a **discrete integrator**, $1/(z-1)$, has its pole on the boundary, just as $1/s$ sits on the imaginary axis.
-2. **Poles near $z = 1$ are slow; poles near $z = 0$ are fast.** At $z = 0$ the response finishes in a few samples: deadbeat (lesson 72).
+2. **Poles near $z = 1$ are slow; poles near $z = 0$ are fast.** At $z = 0$ the response finishes in a few samples: deadbeat ([[control-theory/72-optimal-control-3|lesson 72]]).
 3. A continuous pair maps to $|z| = e^{-\zeta\omega_nT}$ and $\angle z = \omega_dT$. The car's pole at $-0.05$, sampled every 0.1 s, lands at $e^{-0.005} = 0.995$: just inside, and slow.
 
 ## Check your understanding

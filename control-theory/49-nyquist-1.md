@@ -4,7 +4,7 @@ id: a3945129-5c7d-4bd6-98b9-9b6325f9a6bf
 
 # Nyquist 1: The Nyquist Criterion
 
-Lesson 45's margins assumed a stable plant and one phase crossing. What decides stability when the plant itself is unstable — and how do you count it on a fresh contour?
+[[control-theory/45-frequency-response-3|Lesson 45]]'s margins assumed a stable plant and one phase crossing. What decides stability when the plant itself is unstable — and how do you count it on a fresh contour?
 
 ## Before you start
 <!-- bite: 4049ab25-9cfd-4505-9c2a-53d191b1c030 -->
@@ -76,7 +76,7 @@ Our loop has no unstable poles of its own, so $P = 0$ and stability needs $N = 0
 
 **A stable plant ($P = 0$).** Stable exactly when the curve **doesn't go around −1 at all**. This is the case you meet most often, and it's a glance at the picture.
 
-**An unstable plant ($P > 0$).** You *need* anticlockwise wraps. And that means an unstable plant needs **enough** gain: too little and the curve doesn't reach far enough to go around −1. This is the formal version of "you must be quick enough to catch a falling pole", and it's why lesson 45 gave unstable plants a *lower* limit on bandwidth.
+**An unstable plant ($P > 0$).** You *need* anticlockwise wraps. And that means an unstable plant needs **enough** gain: too little and the curve doesn't reach far enough to go around −1. This is the formal version of "you must be quick enough to catch a falling pole", and it's why [[control-theory/45-frequency-response-3|lesson 45]] gave unstable plants a *lower* limit on bandwidth.
 
 ## Our loop on a Nyquist plot
 <!-- bite: 8d2ec373-da58-4d1f-bba7-690736a09910 -->
@@ -85,7 +85,7 @@ Take $L = K/(s(s+1)(s+2))$ once more, at $K = 1$. The plant has no right-half-pl
 
 ![The Nyquist plot of 1 over s times s plus 1 times s plus 2 for positive frequencies, with the unit circle and the point minus 1 marked. The curve comes up from far below, crosses the unit circle at an angle of 53 degrees from the negative real axis, and crosses the negative real axis at minus 0.167, a sixth of the way to minus 1. The closest approach to minus 1 is 0.64, marked with a circle.](images/ct-nyquist.svg)
 
-The curve crosses the negative real axis at $-1/6$. Multiply $K$ by 6 and that crossing lands on −1; multiply by more and the curve wraps around it, $N = 2$, so $Z = 2$: two unstable closed-loop poles. Exactly lesson 23's result, from a third direction.
+The curve crosses the negative real axis at $-1/6$. Multiply $K$ by 6 and that crossing lands on −1; multiply by more and the curve wraps around it, $N = 2$, so $Z = 2$: two unstable closed-loop poles. Exactly [[control-theory/23-stability-1|lesson 23]]'s result, from a third direction.
 
 ## Reading margins off the plot
 <!-- bite: d9ead66d-998d-4622-ba11-e7196ac0e6f9 -->

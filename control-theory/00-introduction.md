@@ -9,7 +9,7 @@ id: 2a5a2b6e-79d6-466c-a143-aeaddd43c392
 ## Before you start
 <!-- bite: f62a988f-51ed-4fd5-8b53-928d2f939787 -->
 
-For lesson 01 you need nothing beyond school algebra. For the subject as a whole you need [[mathematics/06-calculus/02-calculus-1/01-preview/01-preview|calculus]], including derivatives and complex numbers. From the state-space part onward you will also need [[mathematics/04-linear-algebra/index|linear algebra]], especially matrices and eigenvalues.
+For [[control-theory/01-what-control-theory-is-1|lesson 01]] you need nothing beyond school algebra. For the subject as a whole you need [[mathematics/06-calculus/02-calculus-1/01-preview/01-preview|calculus]], including derivatives and complex numbers. From the state-space part onward you will also need [[mathematics/04-linear-algebra/index|linear algebra]], especially matrices and eigenvalues.
 
 By the end of this lesson you can:
 
@@ -100,10 +100,10 @@ Done when you can summarise this subject in your own words: what control theory 
 <!-- bite: ba00afdb-0e61-42e4-8e7a-6da56f498ed6 -->
 
 - [[control-theory/index|Control Theory]] — the subject index, with the full lesson order, checkpoints, banks and exams.
-- [[control-theory/01-what-control-theory-is-1|01 — What Control Theory Is 1: The Feedback Loop]] — lesson 01, where the subject proper begins.
+- [[control-theory/01-what-control-theory-is-1|01 — What Control Theory Is 1: The Feedback Loop]] — [[control-theory/01-what-control-theory-is-1|lesson 01]], where the subject proper begins.
 
 ## About this lesson
 <!-- bite: 83c74d8c-3a01-4cf1-956b-2ba9be08d8d5 -->
 
 - **Level:** Beginner. It covers what control theory is, the broad route, and the mathematics to have ready.
-- **Sources:** the [[control-theory/index|subject index]] and lesson 01. Read this first, then lesson 01.
+- **Sources:** the [[control-theory/index|subject index]] and [[control-theory/01-what-control-theory-is-1|lesson 01]]. Read this first, then [[control-theory/01-what-control-theory-is-1|lesson 01]].

@@ -4,7 +4,7 @@ id: a176f59b-0648-4e5e-a9e5-3c28cdcc2eeb
 
 # Stability 3: Routh's Special Cases and Stability Design
 
-Lesson 23's Routh array assumed it never breaks. What happens when a zero lands in its first column — or a whole row vanishes?
+[[control-theory/23-stability-1|Lesson 23]]'s Routh array assumed it never breaks. What happens when a zero lands in its first column — or a whole row vanishes?
 
 ## Before you start
 <!-- bite: 71fa73a0-e8f0-4cec-9076-3235f279f472 -->
@@ -41,7 +41,7 @@ You're building a tower of blocks where each layer is cut to fit the one below. 
 1. **Epsilon method**: This is also called an **epsilon perturbation**. It replaces a zero first-column entry with a tiny positive $\epsilon$, finishes the array, then reads the signs as $\epsilon \to 0^+$.
 2. **Auxiliary polynomial**: This is the polynomial built from the row *above* a zero row. Its roots are exactly the roots symmetric about the origin.
 3. **Symmetric roots**: These are root pairs placed symmetrically about the origin, such as $\pm a$ or $\pm j\omega$. They are what make a whole Routh row vanish.
-4. **Marginal stability**: This is poles on the imaginary axis and none to their right. It is treated as unstable in practice, for the reasons in lesson 23.
+4. **Marginal stability**: This is poles on the imaginary axis and none to their right. It is treated as unstable in practice, for the reasons in [[control-theory/23-stability-1|lesson 23]].
 
 ## Case 1: a zero in the first column
 <!-- bite: 92eefc65-10d5-46ad-9c0b-ff642275ee8d -->
@@ -97,7 +97,7 @@ $s^5 + 7s^4 + 6s^3 + 42s^2 + 8s + 56 = 0$. The $s^4$ row is $7, 42, 56$, which d
 3. Continue: $s^2$ row $3, 8$; $s^1$ row $1/3$; $s^0$ row $8$. **No sign changes**: no right-half-plane poles.
 4. But $P(s) = (s^2 + 2)(s^2 + 4)$, so there are poles at $\pm j\sqrt2$ and $\pm 2j$, on the imaginary axis.
 
-So the system is **marginally stable**, with oscillations at 1.414 and 2 rad/s. The fifth root is $-7$. That's exactly what happened at $K = 6$ in lesson 24.
+So the system is **marginally stable**, with oscillations at 1.414 and 2 rad/s. The fifth root is $-7$. That's exactly what happened at $K = 6$ in [[control-theory/24-stability-2|lesson 24]].
 
 ## Worked example 2: a zero row, and its oscillation frequency
 <!-- bite: 19438564-b380-4043-9746-d8e1ef9bc28d -->
@@ -125,7 +125,7 @@ Both worked polynomials, with their roots found numerically. Left, case 1: the t
 ## Stability design with a parameter
 <!-- bite: 89c0aca7-4624-452a-b14f-59a81a3b4584 -->
 
-Leave the design parameter as a letter, build the array, and require every first-column entry to be positive. Lesson 23 did it for a gain $K$. The same works for any parameter.
+Leave the design parameter as a letter, build the array, and require every first-column entry to be positive. [[control-theory/23-stability-1|Lesson 23]] did it for a gain $K$. The same works for any parameter.
 
 Back to Block Diagrams 2's nested-loop example, whose characteristic equation was $s^3 + (17 + T)s^2 + (17T + 9)s + 153 = 0$. For which $T$ is it stable? For a cubic, all coefficients must be positive and $a_2a_1 > a_0$:
 
@@ -300,7 +300,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: cdf35ad9-ef42-4b68-a2b5-1c2dc1ec8982 -->
 
-You can handle both special cases and design a parameter for stability. **Next:** [[control-theory/26-steady-state-error-1|26 — Steady-State Error 1: Test Inputs and Error Constants]]. A stable loop settles, but where? It answers the question we've carried since lesson 01: why did the cruise control settle at 18.18 m/s instead of 20?
+You can handle both special cases and design a parameter for stability. **Next:** [[control-theory/26-steady-state-error-1|26 — Steady-State Error 1: Test Inputs and Error Constants]]. A stable loop settles, but where? It answers the question we've carried since [[control-theory/01-what-control-theory-is-1|lesson 01]]: why did the cruise control settle at 18.18 m/s instead of 20?
 
 ## Related
 <!-- bite: 3cffb58b-ad7c-4261-afdf-598c4fc6c188 -->

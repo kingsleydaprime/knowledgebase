@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What describing functions and gain scheduling are
 <!-- bite: 6e1d2a32-a396-4635-a675-b5255b33ed13 -->
 
-Lessons 93–96 could prove a limit cycle exists. When a loop with a relay or saturation does oscillate, what size will it be?
+[[control-theory/93-limit-cycles-1|Lesson 93]]–[[control-theory/96-limit-cycles-4|lesson 96]] could prove a limit cycle exists. When a loop with a relay or saturation does oscillate, what size will it be?
 
 ## Terms used in nonlinear design 1
 <!-- bite: 7dff3a61-2d33-4a0c-a0ac-c3fc778a07cc -->
@@ -39,7 +39,7 @@ Lessons 93–96 could prove a limit cycle exists. When a loop with a relay or sa
 ## What this lesson covers
 <!-- bite: d61e538c-bae1-4722-b62c-a48750fd2d55 -->
 
-Lessons 86 to 96 *analysed* nonlinear systems. Now we design for them, starting with the two tools engineers reach for most. The first predicts when a loop with a hard nonlinearity, like saturation or a relay, will oscillate on its own. The second is by far the most common way real nonlinear plants are controlled.
+[[control-theory/86-nonlinear-systems|Lesson 86]] to [[control-theory/96-limit-cycles-4|lesson 96]] *analysed* nonlinear systems. Now we design for them, starting with the two tools engineers reach for most. The first predicts when a loop with a hard nonlinearity, like saturation or a relay, will oscillate on its own. The second is by far the most common way real nonlinear plants are controlled.
 
 ## Think of it like this
 <!-- bite: 5d77277b-fe7b-43ce-92d3-15a84ffbb541 -->
@@ -77,9 +77,9 @@ With the nonlinearity replaced by $N(A)$, the loop's characteristic equation is 
 
 $$L(j\omega) = -\frac{1}{N(A)}$$
 
-Plot $L(j\omega)$ (a Nyquist plot, lesson 49) and the curve $-1/N(A)$ on the same diagram: **each intersection is a predicted limit cycle**, giving its frequency from $L$ and its amplitude from $N$.
+Plot $L(j\omega)$ (a Nyquist plot, [[control-theory/49-nyquist-1|lesson 49]]) and the curve $-1/N(A)$ on the same diagram: **each intersection is a predicted limit cycle**, giving its frequency from $L$ and its amplitude from $N$.
 
-Worked: put an ideal relay with $M = 1$ in front of our loop $L = 1/(s(s+1)(s+2))$. For a relay, $-1/N(A) = -\pi A/4$, which runs along the negative real axis. $L(j\omega)$ crosses that axis at $-1/6$ when $\omega = \sqrt2$ (lesson 49). Setting $\pi A/4 = 1/6$:
+Worked: put an ideal relay with $M = 1$ in front of our loop $L = 1/(s(s+1)(s+2))$. For a relay, $-1/N(A) = -\pi A/4$, which runs along the negative real axis. $L(j\omega)$ crosses that axis at $-1/6$ when $\omega = \sqrt2$ ([[control-theory/49-nyquist-1|lesson 49]]). Setting $\pi A/4 = 1/6$:
 
 $$A = \frac{4}{6\pi} = 0.212, \qquad \omega = 1.414 \text{ rad/s}$$
 
@@ -97,11 +97,11 @@ The prediction was 0.21 and 4.44 s: within about 5%. The gap is the harmonics th
 ## Relay auto-tuning
 <!-- bite: 179bf88a-ebe8-4168-9538-af635593380d -->
 
-Look at what just happened. The relay made the loop oscillate at exactly the frequency where $L$'s phase is −180°, and the amplitude told us $|L|$ there: $|L| = 1/N(A) = \pi A/(4M)$. Those are the two numbers Ziegler–Nichols needs (lesson 34): the ultimate gain is $K_u = 1/|L| = 4M/(\pi A)$, and the period is $T_u$.
+Look at what just happened. The relay made the loop oscillate at exactly the frequency where $L$'s phase is −180°, and the amplitude told us $|L|$ there: $|L| = 1/N(A) = \pi A/(4M)$. Those are the two numbers Ziegler–Nichols needs ([[control-theory/34-pid-control-3|lesson 34]]): the ultimate gain is $K_u = 1/|L| = 4M/(\pi A)$, and the period is $T_u$.
 
 So instead of turning a P controller up until the loop nearly goes unstable, **swap the controller for a relay for a minute, measure the oscillation, and compute the gains.** That's **relay auto-tuning** (Åström and Hägglund), and it's the "autotune" button on most industrial PID controllers. It's safe because the relay keeps the oscillation small and controlled.
 
-Here: $K_u = 4/(\pi \times 0.212) = 6$ and $T_u = 4.44$ s, matching lesson 23's Routh result exactly.
+Here: $K_u = 4/(\pi \times 0.212) = 6$ and $T_u = 4.44$ s, matching [[control-theory/23-stability-1|lesson 23]]'s Routh result exactly.
 
 ## Other describing functions
 <!-- bite: 98ba5a64-5a74-430d-b598-37a1257dc795 -->
@@ -118,7 +118,7 @@ Now the most-used nonlinear technique of all. **Linearise the plant at several o
 
 It's standard in aircraft (scheduled on speed and altitude, because a plane handles completely differently at 200 km/h and 900 km/h), in engine control (on speed and load), and in process plants. It's simple, it works, and it reuses everything from the linear lessons.
 
-Back to lesson 10's car with real drag, $2.5v^2$: its linear drag is 50 N per m/s at 10 m/s but 100 at 20 m/s, so its time constant halves. A gain-scheduled cruise control keeps a table of PI gains against speed, so the loop behaves the same in town and on the motorway.
+Back to [[control-theory/10-modelling-8|lesson 10]]'s car with real drag, $2.5v^2$: its linear drag is 50 N per m/s at 10 m/s but 100 at 20 m/s, so its time constant halves. A gain-scheduled cruise control keeps a table of PI gains against speed, so the loop behaves the same in town and on the motorway.
 
 ## Gain scheduling: the caveats
 <!-- bite: 0a5b175b-181c-421b-a5dd-d1d3199ebaa0 -->
@@ -126,7 +126,7 @@ Back to lesson 10's car with real drag, $2.5v^2$: its linear drag is 50 N per m/
 1. **Stability between the design points isn't guaranteed** by the designs at the points. Check in between, by simulation or analysis.
 2. **The scheduling variable must change slowly** compared with the loop's dynamics. Schedule too fast and the switching itself can destabilise the loop.
 
-Despite both, gain scheduling handles most real nonlinearity, and it should be the first thing you try. Lesson 113 covers the methods for when it isn't enough.
+Despite both, gain scheduling handles most real nonlinearity, and it should be the first thing you try. [[control-theory/113-nonlinear-design-3|Lesson 113]] covers the methods for when it isn't enough.
 
 ## Check your understanding
 <!-- bite: 8ca9bb3b-8fac-41b4-9137-57510169b858 -->

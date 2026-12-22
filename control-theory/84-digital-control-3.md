@@ -4,7 +4,7 @@ id: 6496423e-cfac-459b-913d-9faef2cf17a9
 
 # Digital Control 3: Discretising and Implementing a Controller
 
-Lesson 82 priced sampling but did not convert a design — how do you turn a continuous controller into code that stays stable?
+[[control-theory/82-digital-control-1|Lesson 82]] priced sampling but did not convert a design — how do you turn a continuous controller into code that stays stable?
 
 ## Before you start
 <!-- bite: f5e5f644-2e65-44a3-ae92-8ccabba4e4d7 -->
@@ -45,7 +45,7 @@ Translating a recipe from cups to grams: there's more than one way to convert, a
 1. **Forward Euler**: $s \to \dfrac{z-1}{T}$. Simplest. **It can turn a stable controller unstable**, because it maps part of the stable left half plane outside the unit circle. Only acceptable at very high sample rates.
 2. **Backward Euler**: $s \to \dfrac{z-1}{Tz}$. Always maps stable to stable. Slightly distorts the response; a safe default for simple controllers.
 3. **Tustin** (bilinear): $s \to \dfrac{2}{T}\cdot\dfrac{z-1}{z+1}$. **The one to use.** It maps the whole left half plane exactly onto the unit disc, so stability is kept both ways, and it's accurate. Its one flaw is **frequency warping** near the Nyquist frequency, fixed at one chosen frequency by **prewarping**: replace $2/T$ with $\omega_0/\tan(\omega_0T/2)$.
-4. **Zero-order hold** (`c2d`): the exact conversion for a *plant* driven through a hold (lesson 57). Use ZOH for the plant, Tustin for the controller.
+4. **Zero-order hold** (`c2d`): the exact conversion for a *plant* driven through a hold ([[control-theory/57-state-space-2|lesson 57]]). Use ZOH for the plant, Tustin for the controller.
 
 ## The methods compared on one pole
 <!-- bite: 773d99c1-dc8c-4bc5-a820-4ef21369a699 -->
@@ -83,13 +83,13 @@ In code, the boxes are just variables you shift along at the end of each step.
 ## The car's PI controller as code
 <!-- bite: f55e89ac-3117-431e-b773-5a502ac8ddc9 -->
 
-Lesson 34's car used $C(s) = K_p + K_i/s$ with $K_p = 500$, $K_i = 100$, at $T = 0.1$ s. Apply Tustin to the integral part: $K_i/s \to K_i\tfrac{T}{2}\cdot\tfrac{z+1}{z-1}$. Multiply out and read off the delays:
+[[control-theory/34-pid-control-3|Lesson 34]]'s car used $C(s) = K_p + K_i/s$ with $K_p = 500$, $K_i = 100$, at $T = 0.1$ s. Apply Tustin to the integral part: $K_i/s \to K_i\tfrac{T}{2}\cdot\tfrac{z+1}{z-1}$. Multiply out and read off the delays:
 
 $$u[k] = u[k-1] + \Big(K_p + \tfrac{K_iT}{2}\Big)e[k] + \Big(-K_p + \tfrac{K_iT}{2}\Big)e[k-1]$$
 
 $$u[k] = u[k-1] + 505\,e[k] - 495\,e[k-1]$$
 
-This is the **velocity form** from lesson 34: it computes the *change* in output, so there is no separate integral state to wind up, and clamping $u[k]$ itself gives anti-windup for free.
+This is the **velocity form** from [[control-theory/34-pid-control-3|lesson 34]]: it computes the *change* in output, so there is no separate integral state to wind up, and clamping $u[k]$ itself gives anti-windup for free.
 
 ## Seeing the code drive the car
 <!-- bite: f106e3e0-efb5-49d5-a2a1-2a4bbe7a8c39 -->
@@ -131,7 +131,7 @@ timer interrupt at a fixed rate:
 
 The failures, roughly in the order you'll meet them:
 
-1. **Sampling too slowly.** Fine in simulation, oscillating on hardware. Check the hold's $\omega_cT/2$ (lesson 82).
+1. **Sampling too slowly.** Fine in simulation, oscillating on hardware. Check the hold's $\omega_cT/2$ ([[control-theory/82-digital-control-1|lesson 82]]).
 2. **No anti-aliasing filter.** A mysterious slow oscillation with no source. Look for a real vibration near a multiple of $f_s$.
 3. **Timing jitter.** A loop without a real-time schedule, a `delay()` call, an interrupt that sometimes runs long. Symptom: behaviour that changes when unrelated code changes.
 4. **Integral windup.** As common as ever in digital form. → [[control-theory/32-pid-control-1|32 — PID Control 1: Proportional and Integral]]
@@ -146,7 +146,7 @@ More and more loops close over a network, which breaks assumptions: the delay va
 
 1. **Timestamp everything**, and use the timestamp, not the arrival order.
 2. **Design for the worst-case delay**, not the average.
-3. **A Kalman filter handles missing readings naturally**: skip the update, keep predicting (lesson 68).
+3. **A Kalman filter handles missing readings naturally**: skip the update, keep predicting ([[control-theory/68-kalman-filter-1|lesson 68]]).
 4. **Event-triggered control**: send only when the error crosses a threshold, not on a fixed schedule. It cuts traffic a lot, with provable stability.
 5. **Fail safe on loss of signal.** Decide in advance what the actuator does when the network drops; "hold the last value forever" should be a choice, not an accident.
 

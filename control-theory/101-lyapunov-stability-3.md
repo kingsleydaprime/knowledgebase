@@ -21,11 +21,11 @@ After this lesson you will be able to:
 ## What the direct method is
 <!-- bite: 2858065f-2d07-4dc8-947a-246bd52dff9f -->
 
-For a nonlinear system $\dot{x} = f(x)$ with an equilibrium at the origin, there's usually no formula for the trajectories, so we can't check the definitions of lesson 99 directly. Lyapunov's idea: **don't follow the trajectories; watch one number change along them.**
+For a nonlinear system $\dot{x} = f(x)$ with an equilibrium at the origin, there's usually no formula for the trajectories, so we can't check the definitions of [[control-theory/99-lyapunov-stability-1|lesson 99]] directly. Lyapunov's idea: **don't follow the trajectories; watch one number change along them.**
 
 Take a scalar function $V(x)$ that's zero at the origin and positive everywhere else nearby: think of it as an **energy**. Work out how fast $V$ changes as the state moves. If it always decreases, the energy is draining away, and since it can't go below zero, it must drain to zero: the state goes to the origin.
 
-It's called the **direct** method to contrast it with Lyapunov's **indirect** method, which looks at the linearisation instead (lesson 105).
+It's called the **direct** method to contrast it with Lyapunov's **indirect** method, which looks at the linearisation instead ([[control-theory/105-lyapunov-stability-7|lesson 105]]).
 
 ## Think of it like this
 <!-- bite: 3f0bd99a-dd63-43e6-84d9-cb062a601b5c -->
@@ -111,7 +111,7 @@ It's zero at the bottom and positive nearby, so lpd. Its derivative:
 
 $$\dot{V} = MgR\sin x_1 \cdot x_2 + MR^2x_2 \cdot \left(-\frac{g}{R}\sin x_1\right) = 0$$
 
-Energy is conserved, so $\dot{V} = 0$, which is lnsd. Conclusion: **stable i.s.L.**, but we can't conclude asymptotic stability. That's right: without friction it swings for ever (lesson 87). Lesson 103 adds friction.
+Energy is conserved, so $\dot{V} = 0$, which is lnsd. Conclusion: **stable i.s.L.**, but we can't conclude asymptotic stability. That's right: without friction it swings for ever ([[control-theory/87-phase-plane-1|lesson 87]]). [[control-theory/103-lyapunov-stability-5|Lesson 103]] adds friction.
 
 ## Seeing energy conserved
 <!-- bite: 4721d811-2bc2-4e08-9e78-dc0e52ad7b14 -->
@@ -127,7 +127,7 @@ On the right, $V$ stays at 9.29 to within a millionth for the whole run. $\dot{V
 
 1. **It needs no solution.** For nonlinear systems, where closed-form solutions rarely exist, that's the whole value.
 2. **It's sufficient, not necessary.** Failing to find a $V$ proves nothing: the system may be stable and you just haven't found the right function. Finding $V$ is an art. For mechanical systems, energy is the first thing to try. For polynomial systems, **sum-of-squares programming** now searches for $V$ automatically.
-3. **It gives regions, not just yes or no.** A level set of $V$ inside the region where $\dot{V} < 0$ is a proven estimate of the region of attraction (lesson 103).
+3. **It gives regions, not just yes or no.** A level set of $V$ inside the region where $\dot{V} < 0$ is a proven estimate of the region of attraction ([[control-theory/103-lyapunov-stability-5|lesson 103]]).
 
 ## Check your understanding
 <!-- bite: 043a5537-366a-4f8d-85f8-33d261608c7f -->
@@ -167,7 +167,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $\dot{V} = -2x_2^4$ is only negative semidefinite (zero on the $x_1$ axis), so the theorem gives stability i.s.L. (LaSalle's principle, in lesson 103, upgrades it to asymptotic stability.)
+   $\dot{V} = -2x_2^4$ is only negative semidefinite (zero on the $x_1$ axis), so the theorem gives stability i.s.L. (LaSalle's principle, in [[control-theory/103-lyapunov-stability-5|lesson 103]], upgrades it to asymptotic stability.)
 
    </details>
 

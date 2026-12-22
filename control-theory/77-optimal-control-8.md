@@ -23,7 +23,7 @@ In words first: current pushed in early leaks away, so the cheapest voltage wait
 
 **Formula.** For $\dot{x} = ax + u$ with $J = \int_0^T u^2\,dt$ and both ends fixed, stationarity gives $u = Ce^{-at}$ with one unknown constant $C$.
 
-**Knowns:** $a = -2$ (a leak twice as fast as lesson 76's inductor), $x(0) = 0$, $x(1) = 3$ A, $T = 1$ s.
+**Knowns:** $a = -2$ (a leak twice as fast as [[control-theory/76-optimal-control-7|lesson 76]]'s inductor), $x(0) = 0$, $x(1) = 3$ A, $T = 1$ s.
 
 **Want:** $C$, $u(0)$, $u(1)$ and $J = ?$
 

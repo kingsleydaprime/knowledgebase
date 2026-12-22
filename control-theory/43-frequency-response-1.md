@@ -4,7 +4,7 @@ id: 4bd534f7-7c37-454e-81be-528e4769ee25
 
 # Frequency Response 1: Bode Plots
 
-Lesson 40 bent a root locus until the poles behaved. What does the same loop do to a wiggle instead of a step — how much of each speed gets through, and how late?
+[[control-theory/40-root-locus-design-1|Lesson 40]] bent a root locus until the poles behaved. What does the same loop do to a wiggle instead of a step — how much of each speed gets through, and how late?
 
 ## Before you start
 <!-- bite: 3916b73f-67a0-4200-a6e0-9ffed001e7bb -->
@@ -101,7 +101,7 @@ The car's shape, a single pole with corner frequency $\omega_c = 1/\tau$, is the
 
 **At the corner the magnitude is −3 dB and the phase is −45°.** The straight-line sketch misses by 3 dB there, which is close enough for design.
 
-Now stare at the delay row of the table. A pure delay costs *nothing* in magnitude and *unlimited* phase. It gives no benefit and takes away the very thing that keeps a loop stable, as lesson 45 will show.
+Now stare at the delay row of the table. A pure delay costs *nothing* in magnitude and *unlimited* phase. It gives no benefit and takes away the very thing that keeps a loop stable, as [[control-theory/45-frequency-response-3|lesson 45]] will show.
 
 ## Sketching by hand
 <!-- bite: e74c7fcb-f553-407a-b39b-01168838c0f0 -->
@@ -118,7 +118,7 @@ At high frequency the slope ends at $-20(n - m)$ dB per decade, where $n - m$ is
 ## Sketching our loop
 <!-- bite: 343d6fc5-de33-4fd3-852f-a40fcda55335 -->
 
-Take lesson 23's loop at $K = 1$: $L(s) = 1/(s(s+1)(s+2))$. Write it in corner form: $L = 0.5/(s(1 + s)(1 + s/2))$. Predict the slopes before looking.
+Take [[control-theory/23-stability-1|lesson 23]]'s loop at $K = 1$: $L(s) = 1/(s(s+1)(s+2))$. Write it in corner form: $L = 0.5/(s(1 + s)(1 + s/2))$. Predict the slopes before looking.
 
 1. Low frequency: gain 0.5 and one integrator, so −20 dB per decade, passing through $-6$ dB at $\omega = 1$.
 2. Corner at 1: slope becomes −40.
@@ -132,7 +132,7 @@ Here is the plot those slopes describe.
 
 ![The Bode plot of 1 over s times s plus 1 times s plus 2: the magnitude falls at 20 decibels per decade, then 40 after 1 radian per second, then 60 after 2; the phase starts near minus 90 degrees and falls towards minus 270, crossing minus 180 at 1.414 radians per second.](images/ct-bode-loop.svg)
 
-The phase crosses −180° at $\omega = 1.414$ rad/s, the same frequency Routh found in lesson 23. That's no coincidence, and lesson 45 explains why.
+The phase crosses −180° at $\omega = 1.414$ rad/s, the same frequency Routh found in [[control-theory/23-stability-1|lesson 23]]. That's no coincidence, and [[control-theory/45-frequency-response-3|lesson 45]] explains why.
 
 ## Second-order resonance
 <!-- bite: 8b72069d-b8e9-48e9-bc7c-4b91fa16781e -->

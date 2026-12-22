@@ -28,7 +28,7 @@ Liénard's Equation 1 gave you Liénard's equation and when it has a limit cycle
 ## Worked example 1 continued: the gentle oscillator
 <!-- bite: 211628cf-6072-4891-9940-d0d433d51153 -->
 
-**Put in the values:** the computed trace settles to amplitude **2.01** with period **6.66 s**. Lesson 93's preview quoted exactly these numbers (amplitude 2.01, period 6.66 s) for the same equation — here you can see where they came from. The waveform is already slightly non-sinusoidal: $\mu = 1$ is not yet relaxation, but it is not a pure sine either (a pure sine would have period $2\pi \approx 6.28$ s).
+**Put in the values:** the computed trace settles to amplitude **2.01** with period **6.66 s**. [[control-theory/93-limit-cycles-1|Lesson 93]]'s preview quoted exactly these numbers (amplitude 2.01, period 6.66 s) for the same equation — here you can see where they came from. The waveform is already slightly non-sinusoidal: $\mu = 1$ is not yet relaxation, but it is not a pure sine either (a pure sine would have period $2\pi \approx 6.28$ s).
 
 ![A near-sinusoidal waveform of displacement against time for mu equals 1 after transients, settling to amplitude 2.01 with period 6.66 seconds.](images/ct-w34-56-time-mu1.svg)
 
@@ -141,8 +141,8 @@ Those are worked examples 1 and 2, computed here by the code in the lesson rathe
 ## Limits: a two-state, picture-shaped theory
 <!-- bite: a43199de-174a-405a-afa1-5a745004b91b -->
 
-- **Two states only.** The cubic picture, the fold reading and Liénard's theorem are plane results. Lesson 95's warning applies: in three or more states, trajectories need not settle onto a simple cycle at all.
-- **The theorem's shape conditions are restrictive.** Even $f$, odd $F$, one crossing — plenty of real damping curves fail these, and then existence must be shown another way (lesson 95's trapping region, or simulation).
+- **Two states only.** The cubic picture, the fold reading and Liénard's theorem are plane results. [[control-theory/95-limit-cycles-3|Lesson 95]]'s warning applies: in three or more states, trajectories need not settle onto a simple cycle at all.
+- **The theorem's shape conditions are restrictive.** Even $f$, odd $F$, one crossing — plenty of real damping curves fail these, and then existence must be shown another way ([[control-theory/95-limit-cycles-3|lesson 95]]'s trapping region, or simulation).
 - **Large $\mu$ is stiff.** The slow-fast split that makes the picture readable also makes the equations hard to integrate accurately; the runnable check's step-halving note is not optional decoration.
 - **Ideal circuit, ideal components.** A real Van der Pol circuit has parasitic losses that shift the amplitude from the idealised 2.02; the numbers here are the equation's, not a bench measurement.
 
@@ -192,7 +192,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 2af84e9c-a42f-41c7-b69c-c807cf378dca -->
 
-You can write Liénard's equation, check its theorem conditions, and read a relaxation cycle off the cubic. **Next:** [[control-theory/99-lyapunov-stability-1|99 — Lyapunov Stability 1: What Stable Means]], which proves stability in any number of states — the plane pictures of lessons 87 to 98 stop working there.
+You can write Liénard's equation, check its theorem conditions, and read a relaxation cycle off the cubic. **Next:** [[control-theory/99-lyapunov-stability-1|99 — Lyapunov Stability 1: What Stable Means]], which proves stability in any number of states — the plane pictures of [[control-theory/87-phase-plane-1|lesson 87]] to [[control-theory/98-lienards-equation-2|lesson 98]] stop working there.
 
 ## Related
 <!-- bite: eecc8da3-66f2-48a1-8020-47179177450c -->

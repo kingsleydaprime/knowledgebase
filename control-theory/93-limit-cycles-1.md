@@ -4,7 +4,7 @@ id: 9f9684a5-b2c3-40c4-9d75-c2e84a2267af
 
 # Limit Cycles 1: Stable, Unstable and Semi-Stable
 
-Lesson 91 classified equilibria, including centres that linearisation cannot decide — what closed orbits can a nonlinear system sustain on its own?
+[[control-theory/91-phase-plane-5|Lesson 91]] classified equilibria, including centres that linearisation cannot decide — what closed orbits can a nonlinear system sustain on its own?
 
 ## Before you start
 <!-- bite: 9251514e-03ca-444d-a8b8-5de3a985def9 -->
@@ -27,7 +27,7 @@ $$x(t + T) = x(t) \quad \text{for all } t \ge 0, \text{ for some } T > 0$$
 
 "Nontrivial" rules out an equilibrium, which trivially repeats. In the phase plane a periodic solution draws a **closed orbit**: the state goes round and comes back to exactly where it started.
 
-We've met closed orbits already: the frictionless pendulum (lesson 87) and the linear centre (lesson 89) are full of them. This lesson shows why those are fragile, and what a limit cycle does differently.
+We've met closed orbits already: the frictionless pendulum ([[control-theory/87-phase-plane-1|lesson 87]]) and the linear centre ([[control-theory/89-phase-plane-3|lesson 89]]) are full of them. This lesson shows why those are fragile, and what a limit cycle does differently.
 
 ## Seeing a limit cycle
 <!-- bite: 138203ef-3d1f-4755-8e3b-0ca811c15eec -->
@@ -65,7 +65,7 @@ with amplitude $r_0 = \sqrt{z_{10}^2 + z_{20}^2}$. There's a whole continuum of 
 
 But it's a bad oscillator, for two reasons:
 
-1. **It's not robust.** Lesson 91 showed that any small change can turn a centre into a focus, destroying the oscillation. The linear oscillator is **not structurally stable**.
+1. **It's not robust.** [[control-theory/91-phase-plane-5|Lesson 91]] showed that any small change can turn a centre into a focus, destroying the oscillation. The linear oscillator is **not structurally stable**.
 2. **Its amplitude depends on how you started it.** There's nothing pulling it to a particular size.
 
 A well-built **nonlinear** oscillator fixes both: it's structurally stable, and its steady amplitude doesn't depend on the starting state. That's what every electronic oscillator and every clock relies on.

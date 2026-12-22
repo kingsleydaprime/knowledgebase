@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What a model is
 <!-- bite: ed34020a-a000-4660-82df-e0ad726e773b -->
 
-In lesson 01 we worked out the car's steady speeds by balancing forces. That told us where the car ends up, but not how it gets there: how fast it speeds up, whether it overshoots. For that we need a **model**: an equation that describes how the system changes over time.
+In [[control-theory/01-what-control-theory-is-1|lesson 01]] we worked out the car's steady speeds by balancing forces. That told us where the car ends up, but not how it gets there: how fast it speeds up, whether it overshoots. For that we need a **model**: an equation that describes how the system changes over time.
 
 Every model starts with a balance law. For the car it is Newton's second law: mass times acceleration equals the net force. The engine pushes with force $u$, drag pushes back with $b$ times the speed $v$, so
 
@@ -65,7 +65,7 @@ Look closely: these are the same equation. Mass matches inductance, damping matc
 
 Give the suspension $m = 1$ kg, $c = 1$ N·s/m and $k = 4$ N/m, and the circuit $L = 1$ H, $R = 1$ Ω and $C = 0.25$ F. The colours show the matches: mass with inductance (blue), damping with resistance (orange), and the spring with $1/C$ (green: $1/0.25 = 4$, the same as $k$).
 
-Now push the mass with a steady 4 N, and switch the circuit onto 1 V. The two responses are one curve: up to 1.44 at 1.62 s, then wobbling down to 1. Same equation, same numbers, same motion. Lesson 05 finds this circuit's transfer function, $4/(s^2 + s + 4)$.
+Now push the mass with a steady 4 N, and switch the circuit onto 1 V. The two responses are one curve: up to 1.44 at 1.62 s, then wobbling down to 1. Same equation, same numbers, same motion. [[control-theory/05-modelling-3|Lesson 05]] finds this circuit's transfer function, $4/(s^2 + s + 4)$.
 
 ## Why Laplace
 <!-- bite: 16045761-4e09-47bf-aae5-f7593c807388 -->
@@ -99,7 +99,7 @@ You'll use these few again and again, so this table is one to memorise:
 | $\sin\omega t$ | $\omega/(s^2+\omega^2)$ |
 | $f(t-T)$, a delay | $e^{-sT}F(s)$ |
 
-Look at the last row. A pure time delay becomes $e^{-sT}$, which is not a ratio of polynomials like everything else, and lesson 21 shows why that makes delay so dangerous.
+Look at the last row. A pure time delay becomes $e^{-sT}$, which is not a ratio of polynomials like everything else, and [[control-theory/21-time-response-3|lesson 21]] shows why that makes delay so dangerous.
 
 ## Terms used in transfer functions
 <!-- bite: 38e876a5-4cf9-4d51-af4d-e54c8e523c70 -->
@@ -121,7 +121,7 @@ Now divide the output by the input:
 
 $$G(s) = \frac{V(s)}{U(s)} = \frac{1}{ms + b} = \frac{1}{1000s + 50} = \frac{0.02}{20s + 1}$$
 
-Read it off: the DC gain is $G(0) = 0.02$ m/s per newton, so 1000 N gives 20 m/s, matching lesson 01. The denominator is zero at $s = -0.05$, so the car has one pole at $-0.05$.
+Read it off: the DC gain is $G(0) = 0.02$ m/s per newton, so 1000 N gives 20 m/s, matching [[control-theory/01-what-control-theory-is-1|lesson 01]]. The denominator is zero at $s = -0.05$, so the car has one pole at $-0.05$.
 
 In general a transfer function is a ratio of polynomials, and factoring it shows the poles $p_i$ and zeros $z_i$:
 

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What global stability and LaSalle's principle are
 <!-- bite: b6f6bf7e-7cf0-400f-82ab-2eb8cdd65627 -->
 
-Lesson 101 proved stability near the origin. What extra condition on $V$ stretches that to every starting point — and what if $V$ only stops falling instead of always falling?
+[[control-theory/101-lyapunov-stability-3|Lesson 101]] proved stability near the origin. What extra condition on $V$ stretches that to every starting point — and what if $V$ only stops falling instead of always falling?
 
 ## Terms used in global stability
 <!-- bite: b6f3b942-b7d4-42e8-a12b-b899320f3dda -->
@@ -38,12 +38,12 @@ Lesson 101 proved stability near the origin. What extra condition on $V$ stretch
 ## From local to global
 <!-- bite: 37f4841c-3fe0-45c2-a612-4dc0bc563ad9 -->
 
-Lesson 101's theorem was **local**: it held near the origin, wherever $V$ worked as a Lyapunov function. Often we want more: does *every* starting state end at the equilibrium? The set of starting states that do is the **basin of attraction** (or region of attraction), and an equilibrium is **globally asymptotically stable** when its basin is the whole state space.
+[[control-theory/101-lyapunov-stability-3|Lesson 101]]'s theorem was **local**: it held near the origin, wherever $V$ worked as a Lyapunov function. Often we want more: does *every* starting state end at the equilibrium? The set of starting states that do is the **basin of attraction** (or region of attraction), and an equilibrium is **globally asymptotically stable** when its basin is the whole state space.
 
 ## Think of it like this
 <!-- bite: 8d3fc306-b2e6-4d6c-9daa-fd6f5b6699a9 -->
 
-Lesson 101 said a ball in a bowl rolls to the bottom. But a bowl has a rim: start beyond it and the ball rolls off. To be sure the ball reaches the bottom from *anywhere*, the bowl must keep rising for ever in every direction, with no rim to spill over.
+[[control-theory/101-lyapunov-stability-3|Lesson 101]] said a ball in a bowl rolls to the bottom. But a bowl has a rim: start beyond it and the ball rolls off. To be sure the ball reaches the bottom from *anywhere*, the bowl must keep rising for ever in every direction, with no rim to spill over.
 
 **Where the analogy stops working.** A real bowl's sides rise forever only in a drawing. Here "rising forever" is a precise condition on $V$, called radially unbounded, and some innocent-looking functions fail it.
 
@@ -107,7 +107,7 @@ For $0 < r < 1$, $(1+r)/2 < 1$, so every bracket term is non-negative and the su
 ## The damped pendulum and LaSalle
 <!-- bite: 9c653fcf-85bb-44d0-882f-8e0098e47014 -->
 
-Add friction to lesson 101's pendulum: $\dot{x}_2 = -Dx_2 - (g/R)\sin x_1$. With the same energy $V$:
+Add friction to [[control-theory/101-lyapunov-stability-3|lesson 101]]'s pendulum: $\dot{x}_2 = -Dx_2 - (g/R)\sin x_1$. With the same energy $V$:
 
 $$\dot{V} = -DMR^2x_2^2 \le 0$$
 

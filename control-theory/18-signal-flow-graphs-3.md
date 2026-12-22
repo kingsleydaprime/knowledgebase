@@ -160,7 +160,7 @@ You can find any transfer function from a signal flow graph with Mason's formula
 <!-- bite: 42e0fba6-e535-4451-8932-ce7cccc3639c -->
 - Previous: [[control-theory/17-signal-flow-graphs-2|17 — Signal Flow Graphs 2: Mason's Gain Formula]] — Mason's formula: the determinant, the cofactors, and the transfer function in one step from a signal flow graph.
 
-Lesson 16 listed every path and loop of a graph, but gave no number for the system as a whole. How do those lists combine into one transfer function?
+[[control-theory/16-signal-flow-graphs-1|Lesson 16]] listed every path and loop of a graph, but gave no number for the system as a whole. How do those lists combine into one transfer function?
 
 ## About this lesson
 <!-- bite: f44f36a1-8d46-4cb7-a0eb-42381ec90d46 -->

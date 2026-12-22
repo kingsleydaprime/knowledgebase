@@ -4,7 +4,7 @@ id: e9e7b949-a299-418d-96ca-5e30cf136031
 
 # Analogue Computer Simulation
 
-Lesson 60 solved $A = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}$ with Laplace transforms — what happens when voltages on a patched machine do the integrating instead, and how do you read the answer off?
+[[control-theory/60-state-space-5|Lesson 60]] solved $A = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}$ with Laplace transforms — what happens when voltages on a patched machine do the integrating instead, and how do you read the answer off?
 
 ## Before you start
 <!-- bite: 0ee5375c-0ffd-462b-8c53-fa797d106c5d -->
@@ -14,7 +14,7 @@ You should have read [[control-theory/60-state-space-5|60 — State Space 5: Sol
 After this lesson you will be able to:
 
 1. say what each block of a historical analogue computer does: integrator, summer and coefficient pot;
-2. patch a first-order and a second-order ordinary differential equation (ODE) from lessons 56 to 60 and set its initial conditions;
+2. patch a first-order and a second-order ordinary differential equation (ODE) from [[control-theory/56-state-space-1|lesson 56]] to [[control-theory/60-state-space-5|lesson 60]] and set its initial conditions;
 3. rescale time and amplitude so a run fits the machine, and convert the readings back;
 4. reproduce the same run with a small pure-Python integrator and compare the numbers.
 
@@ -88,14 +88,14 @@ The run the patch produces: a fast climb that flattens onto the steady value, wi
 
 **Formula.** Two integrators in a chain: the first makes $x_2$, the second integrates it into $x_1$ since $\dot{x}_1 = x_2$; a summer with pots of 2 and 3 forms $\dot{x}_2 = -2x_1 - 3x_2$.
 
-**Knowns:** $A = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}$ from lesson 60, $\mathbf{x}(0) = [1,\ 0]^T$, no input ($u = 0$).
+**Knowns:** $A = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}$ from [[control-theory/60-state-space-5|lesson 60]], $\mathbf{x}(0) = [1,\ 0]^T$, no input ($u = 0$).
 
-**Want:** $x_1(1)$ and $x_2(1)$, from lesson 60's transition matrix $= ?$
+**Want:** $x_1(1)$ and $x_2(1)$, from [[control-theory/60-state-space-5|lesson 60]]'s transition matrix $= ?$
 
 ## Worked example 2 continued: patching lesson 60's second-order system
 <!-- bite: 51f2ceb8-4d48-4eca-b833-ed18207ec659 -->
 
-**Put in the values:** lesson 60 gave $x_1(t) = 2e^{-t} - e^{-2t}$ and $x_2(t) = -2e^{-t} + 2e^{-2t}$ for this start. At $t = 1$ s: $x_1(1) = 2e^{-1} - e^{-2} = \mathbf{0.600}$ and $x_2(1) = -2e^{-1} + 2e^{-2} = \mathbf{-0.465}$. On the patch: set integrator 1 to 1 and integrator 2 to 0, run with $u = 0$, and read the same two traces falling and returning towards zero — the decaying spiral of lesson 60, produced by voltages instead of transforms.
+**Put in the values:** [[control-theory/60-state-space-5|lesson 60]] gave $x_1(t) = 2e^{-t} - e^{-2t}$ and $x_2(t) = -2e^{-t} + 2e^{-2t}$ for this start. At $t = 1$ s: $x_1(1) = 2e^{-1} - e^{-2} = \mathbf{0.600}$ and $x_2(1) = -2e^{-1} + 2e^{-2} = \mathbf{-0.465}$. On the patch: set integrator 1 to 1 and integrator 2 to 0, run with $u = 0$, and read the same two traces falling and returning towards zero — the decaying spiral of [[control-theory/60-state-space-5|lesson 60]], produced by voltages instead of transforms.
 
 ![Labelled schematic, not a photograph, of the patch for lesson 60's matrix with rows 0 1 and minus 2 minus 3: a summer forms minus 2x1 minus 3x2 through coefficient pots of 2 and 3, integrator 2 outputs x2 feeding integrator 1 which outputs x1 starting at 1.](images/ct-w32-37-second-patch.svg)
 
@@ -109,7 +109,7 @@ The run the patch produces: a fast climb that flattens onto the steady value, wi
 
 ![The two traces of the patched second-order system from x0 equals [1, 0]: x1 falls smoothly from 1 through 0.600 at 1 second, and x2 dips to about minus 0.48 near half a second before returning towards zero.](images/ct-w32-37-second-run.svg)
 
-Every value matches lesson 60's $\Phi(t)\mathbf{x}(0)$ column. That agreement is the point of the exercise: patch, transform and simulation are three routes to the same solution, and where they disagree, the wiring or the algebra has a slip.
+Every value matches [[control-theory/60-state-space-5|lesson 60]]'s $\Phi(t)\mathbf{x}(0)$ column. That agreement is the point of the exercise: patch, transform and simulation are three routes to the same solution, and where they disagree, the wiring or the algebra has a slip.
 
 ## Worked example 3: time scaling
 <!-- bite: e389317c-1e15-41fb-8391-e3c2548a594c -->
@@ -331,7 +331,7 @@ You can patch first- and second-order equations, set initial conditions, and con
 ## About this lesson
 <!-- bite: 65eb045e-8f52-4ab6-a491-aeb8e2373635 -->
 
-**Level:** Advanced. **Covers:** the analogue-computer paradigm — integrators, summers and coefficient pots as the historical machine — patching first- and second-order equations from lessons 56 to 60 with initial conditions set on the integrators, traced numeric runs checked against Laplace solutions, time scaling and amplitude scaling with saturation, and a runnable pure-Python integrator simulation of the same equations. No analogue computer is in this vault or in hand; every picture is a labelled schematic, and no machine, menu or version is claimed.
+**Level:** Advanced. **Covers:** the analogue-computer paradigm — integrators, summers and coefficient pots as the historical machine — patching first- and second-order equations from [[control-theory/56-state-space-1|lesson 56]] to [[control-theory/60-state-space-5|lesson 60]] with initial conditions set on the integrators, traced numeric runs checked against Laplace solutions, time scaling and amplitude scaling with saturation, and a runnable pure-Python integrator simulation of the same equations. No analogue computer is in this vault or in hand; every picture is a labelled schematic, and no machine, menu or version is claimed.
 
 **Where it sits:** lesson 61 of 122, between solving the state equation with Laplace (36) and controllability and observability (38).
 

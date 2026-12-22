@@ -38,7 +38,7 @@ $$\boxed{\text{Stable} \iff \text{every pole has a negative real part}}$$
 
 That is, every pole sits in the **left half** of the s-plane. → [[control-theory/23-stability-1|23 — Stability 1: What Stability Means and the Routh Array]]
 
-Distance from the imaginary axis sets the speed. A pole at $-10$ decays ten times faster than one at $-1$. Our car's pole at $-0.05$ is very close to the axis, which is why the car takes about 80 seconds to settle. The poles nearest the axis are the slowest, so they dominate the response, and lesson 21 uses that.
+Distance from the imaginary axis sets the speed. A pole at $-10$ decays ten times faster than one at $-1$. Our car's pole at $-0.05$ is very close to the axis, which is why the car takes about 80 seconds to settle. The poles nearest the axis are the slowest, so they dominate the response, and [[control-theory/21-time-response-3|lesson 21]] uses that.
 
 ## What zeros mean
 <!-- bite: 135ddc9d-0732-4db9-8953-54f4a1a83a52 -->
@@ -141,8 +141,8 @@ Try each one before you open the answer.
 ## Limits: where a transfer function stops applying
 <!-- bite: 8f9b9b04-50f4-49f5-a6da-30bb133db941 -->
 
-- **Small signals around one operating point.** The transform and the algebra assume a linear plant; push a real machine far from where the model was taken and the poles move. Lesson 10 linearises honestly about a point.
-- **Starting from rest.** $G(s)$ says nothing about a plant already moving; initial conditions need their own terms (lesson 57).
+- **Small signals around one operating point.** The transform and the algebra assume a linear plant; push a real machine far from where the model was taken and the poles move. [[control-theory/10-modelling-8|Lesson 10]] linearises honestly about a point.
+- **Starting from rest.** $G(s)$ says nothing about a plant already moving; initial conditions need their own terms ([[control-theory/57-state-space-2|lesson 57]]).
 - **Delay is not a polynomial.** $e^{-sT}$ breaks the poles-and-zeros picture — there is no finite pole list — which is exactly why delay gets its own lesson (15).
 
 ## Check your understanding: worked problems

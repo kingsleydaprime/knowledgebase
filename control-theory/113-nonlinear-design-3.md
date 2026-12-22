@@ -39,7 +39,7 @@ Gain scheduling works around a nonlinearity. What if you could cancel it, overpo
 ## What this lesson covers
 <!-- bite: d10664a4-6e4d-45b2-b8f5-4ba6a32af4c7 -->
 
-Lesson 111's tools work around the nonlinearity: approximate it, or switch between linear designs. This lesson's tools face it head-on. Each comes with a proof of stability built on lessons 99 to 106, and each has a practical price. Keep the pendulum in mind, now with a motor torque $u$ at the pivot:
+[[control-theory/111-nonlinear-design-1|Lesson 111]]'s tools work around the nonlinearity: approximate it, or switch between linear designs. This lesson's tools face it head-on. Each comes with a proof of stability built on [[control-theory/99-lyapunov-stability-1|lesson 99]] to [[control-theory/106-lyapunov-stability-8|lesson 106]], and each has a practical price. Keep the pendulum in mind, now with a motor torque $u$ at the pivot:
 
 $$\dot{x}_1 = x_2, \qquad \dot{x}_2 = -10\sin x_1 + u$$
 
@@ -84,7 +84,7 @@ The orange one, $u = -6x_1 - 8x_2$, puts the poles at $-4$ on the linearised mod
 
 1. **It needs an exact model.** You're cancelling terms; any cancellation error goes straight into the response. If the real pendulum's $g/L$ is 11, not 10, a $\sin x_1$ term survives.
 2. **It can demand large effort**, and it may cancel *helpful* natural behaviour (like damping), wasting effort fighting it.
-3. **Watch the hidden dynamics.** When only some states are linearised, the remaining **zero dynamics** must be stable by themselves: the nonlinear cousin of lesson 04's right-half-plane zero.
+3. **Watch the hidden dynamics.** When only some states are linearised, the remaining **zero dynamics** must be stable by themselves: the nonlinear cousin of [[control-theory/04-modelling-2|lesson 04]]'s right-half-plane zero.
 
 ## Sliding mode control
 <!-- bite: 82236548-ffb4-46f0-b7c4-633e1e0c1bfc -->
@@ -122,7 +122,7 @@ A recursive design for plants in a chain, where each state drives the next (**st
 2. Define the error between $x_2$ and that desired value, add its square to get $V_2$, and choose $u$ to make $\dot{V}_2$ negative.
 3. Repeat for longer chains.
 
-It's systematic and comes with a Lyapunov proof (lessons 101 and 103), but the control laws grow complicated fast, and it depends on the model's structure.
+It's systematic and comes with a Lyapunov proof ([[control-theory/101-lyapunov-stability-3|lesson 101]] and [[control-theory/103-lyapunov-stability-5|lesson 103]]), but the control laws grow complicated fast, and it depends on the model's structure.
 
 ## Adaptive control
 <!-- bite: 48f5d2cd-df57-4aba-9b88-13b1f9409c11 -->
@@ -130,7 +130,7 @@ It's systematic and comes with a Lyapunov proof (lessons 101 and 103), but the c
 When the plant's numbers are unknown or drift, **estimate them online and update the controller as you go**:
 
 1. **Model reference adaptive control (MRAC)**: adjust the gains so the plant behaves like a chosen reference model.
-2. **Self-tuning regulators**: identify the plant model continuously (lesson 10), and redesign the controller from it.
+2. **Self-tuning regulators**: identify the plant model continuously ([[control-theory/10-modelling-8|lesson 10]]), and redesign the controller from it.
 
 ## Adaptive control: the caveats
 <!-- bite: 97077a35-ec6d-45bb-8468-e0a1321ae58e -->
@@ -146,12 +146,12 @@ Use it where parameters genuinely change a lot and you can't schedule on a measu
 ## Choosing a method
 <!-- bite: 7e7134c3-3b4f-46e1-8117-1c95f2139de9 -->
 
-1. **Smooth nonlinearity, measurable operating point**: gain scheduling first (lesson 111).
+1. **Smooth nonlinearity, measurable operating point**: gain scheduling first ([[control-theory/111-nonlinear-design-1|lesson 111]]).
 2. **Accurate model, like a rigid robot**: feedback linearisation (computed torque).
 3. **Uncertain model or strong disturbances, actuator that tolerates switching**: sliding mode with a boundary layer.
 4. **A chain structure and a need for a proof**: backstepping.
 5. **Parameters that change a lot and can't be scheduled**: adaptive, carefully.
-6. **Constraints that bind**: MPC (lesson 80), not nonlinear theory.
+6. **Constraints that bind**: MPC ([[control-theory/80-lqg-and-mpc-1|lesson 80]]), not nonlinear theory.
 
 ## Check your understanding
 <!-- bite: bfc6a169-5175-4d86-a108-592c116a1883 -->

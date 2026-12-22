@@ -26,7 +26,7 @@ $$G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
 1. **Natural frequency $\omega_n$**: This says how *fast*. Double it and the whole response happens in half the time.
 2. **Damping ratio $\zeta$**: This says what *shape*: how much it overshoots and wobbles.
 
-Back to the suspension from lesson 04, $m\ddot{x} + c\dot{x} + kx = F$. Divide by $m$ and match the form: $\omega_n = \sqrt{k/m}$ and $\zeta = c/(2\sqrt{km})$. With $m = 250$ kg, $k = 16000$ N/m and $c = 2000$ N·s/m:
+Back to the suspension from [[control-theory/04-modelling-2|lesson 04]], $m\ddot{x} + c\dot{x} + kx = F$. Divide by $m$ and match the form: $\omega_n = \sqrt{k/m}$ and $\zeta = c/(2\sqrt{km})$. With $m = 250$ kg, $k = 16000$ N/m and $c = 2000$ N·s/m:
 
 $$\omega_n = \sqrt{16000/250} = 8 \text{ rad/s}, \qquad \zeta = \frac{2000}{2\sqrt{16000 \times 250}} = 0.5$$
 
@@ -59,7 +59,7 @@ Remember this one: **$\zeta \approx 0.7$ is the classic design target**: about 5
 ## Reading the poles
 <!-- bite: 6a4bf68b-f8ad-4672-8976-2123a832db14 -->
 
-A pole's position in the s-plane carries both numbers, and once you can read it, pole placement (lesson 64) becomes intuitive.
+A pole's position in the s-plane carries both numbers, and once you can read it, pole placement ([[control-theory/64-pole-placement-1|lesson 64]]) becomes intuitive.
 
 ![A complex pole drawn in the s-plane: its distance from the origin is the natural frequency, the angle theta from the negative real axis has cosine equal to the damping ratio, its horizontal distance from the imaginary axis is zeta times omega n, which sets the decay rate, and its height is the damped frequency.](images/ct-pole-geometry.svg)
 

@@ -4,7 +4,7 @@ id: 1cdb9566-ae05-482f-9374-f7aa944933fe
 
 # Optimal Control 5: The Discrete Riccati Equation
 
-Lesson 72 planned inputs in advance, open loop — how do you turn that plan into feedback that still works when the state is knocked off course?
+[[control-theory/72-optimal-control-3|Lesson 72]] planned inputs in advance, open loop — how do you turn that plan into feedback that still works when the state is knocked off course?
 
 ## Before you start
 <!-- bite: ef6d0e42-fa87-4429-896d-8a8ac2ec09f3 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the Riccati equation does
 <!-- bite: 7a9cbc7d-15eb-4231-babb-c3bd05f25179 -->
 
-Lesson 72 produced an **open-loop** plan: a list of inputs worked out in advance. If a gust of wind knocks the state off course at step 2, the plan doesn't notice. We want **feedback**: the best input as a function of where the state actually is.
+[[control-theory/72-optimal-control-3|Lesson 72]] produced an **open-loop** plan: a list of inputs worked out in advance. If a gust of wind knocks the state off course at step 2, the plan doesn't notice. We want **feedback**: the best input as a function of where the state actually is.
 
 The problem is the **linear quadratic regulator** over a finite horizon:
 
@@ -34,7 +34,7 @@ The final state is free, but penalised by $S_N$. The recipe gives the costate eq
 
 ![The runaway plant from 3, with a gust adding 1 to the state at step 3. Grey dashed: the undisturbed plan reaching 0. Red: lesson 72's list of inputs played back after the gust, ending at 4. Green: the best input worked out from wherever the state actually is, absorbing the gust and ending at exactly 0.](images/sweep-plan-vs-feedback.svg)
 
-Lesson 72's plant and plan, with a gust that adds 1 to the state at step 3. In red, the original list of inputs is played back as planned. They don't know about the gust, so the extra 1 doubles twice and the state ends at 4 instead of 0.
+[[control-theory/72-optimal-control-3|Lesson 72]]'s plant and plan, with a gust that adds 1 to the state at step 3. In red, the original list of inputs is played back as planned. They don't know about the gust, so the extra 1 doubles twice and the state ends at 4 instead of 0.
 
 In green, the input is worked out fresh at each step from where the state really is. With no gust it gives exactly the same inputs as the plan. With the gust it absorbs the extra 1 and still finishes at 0. That's what feedback buys, and the Riccati equation is how to get it cheaply.
 
@@ -101,7 +101,7 @@ The dots check it. Start at $x = 2$, play the gains to the end and add up what y
 ## The worked problem: the setup
 <!-- bite: ca31efa4-e57b-4ab6-9d10-8eaaf40dfde1 -->
 
-Lewis problem 2.2-4c, on the same runaway plant as lesson 72:
+Lewis problem 2.2-4c, on the same runaway plant as [[control-theory/72-optimal-control-3|lesson 72]]:
 
 $$x_{k+1} = 2x_k + u_k, \qquad J_0 = 5x_5^2 + \tfrac12\sum_{k=0}^{4}\big(x_k^2 + u_k^2\big)$$
 
@@ -156,7 +156,7 @@ If $S$ stops changing, then $S = 4S/(S+1) + 1$, which rearranges to $S^2 - 4S - 
 
 $$S = 2 + \sqrt5 = 4.236, \qquad K = \frac{2S}{S+1} = \frac{1 + \sqrt5}{2} = 1.618$$
 
-The steady gain is the **golden ratio**. It's a coincidence of these particular numbers, but a memorable one. The closed-loop pole is $2 - 1.618 = 0.382$, well inside the unit circle: the feedback has tamed a plant that doubled every step. This steady equation is the **algebraic Riccati equation**, and it gives the infinite-horizon LQR of lesson 78.
+The steady gain is the **golden ratio**. It's a coincidence of these particular numbers, but a memorable one. The closed-loop pole is $2 - 1.618 = 0.382$, well inside the unit circle: the feedback has tamed a plant that doubled every step. This steady equation is the **algebraic Riccati equation**, and it gives the infinite-horizon LQR of [[control-theory/78-lqr-1|lesson 78]].
 
 ## Pricing a fixed gain: the Lyapunov equation
 <!-- bite: be17d99d-29a0-48c6-94ec-3a367f497831 -->
@@ -165,9 +165,9 @@ Sometimes the gain is fixed, say a constant $K$ you already chose, and you just 
 
 $$S_k = A_c^TS_{k+1}A_c + Q + K^TRK$$
 
-That's the discrete **Lyapunov equation**: the Riccati equation with no optimisation in it. Its steady version, $S = A_c^TSA_c + Q'$, has a unique solution exactly when $A_c$ is stable. Lesson 105 meets its continuous-time twin as a stability test. Lewis problem 2.2-2 asks you to solve one by hand; see the [[control-theory/optimal-control-problem-bank|problem bank]].
+That's the discrete **Lyapunov equation**: the Riccati equation with no optimisation in it. Its steady version, $S = A_c^TSA_c + Q'$, has a unique solution exactly when $A_c$ is stable. [[control-theory/105-lyapunov-stability-7|Lesson 105]] meets its continuous-time twin as a stability test. Lewis problem 2.2-2 asks you to solve one by hand; see the [[control-theory/optimal-control-problem-bank|problem bank]].
 
-The Riccati update can also be written in the **Joseph-stabilised** form, which keeps $S$ symmetric and positive despite rounding (Lewis problem 2.2-3). The same trick appears in the Kalman filter (lesson 68), because the filter's covariance obeys the dual Riccati equation.
+The Riccati update can also be written in the **Joseph-stabilised** form, which keeps $S$ symmetric and positive despite rounding (Lewis problem 2.2-3). The same trick appears in the Kalman filter ([[control-theory/68-kalman-filter-1|lesson 68]]), because the filter's covariance obeys the dual Riccati equation.
 
 ## Seeing fixed gains priced
 <!-- bite: 8e5d1cea-037e-41f8-b863-954ca0ff58e6 -->

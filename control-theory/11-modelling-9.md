@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: f46551cf-9543-44b4-8d44-f8658d2367e2 -->
 
-Lessons 03 to 10 modelled cars, circuits, suspensions and motors. Two big families of plant are still missing: things that heat up and cool down, and things that fill and drain. They matter because process control — the chemical plant, the air conditioner, the water tank — is mostly thermal and fluid, and because their equations are the first-order lag of lesson 10 wearing different units. Nothing new needs inventing: a balance law, a storage term, a resistance, and the same transform as lesson 03.
+[[control-theory/03-modelling-1|Lesson 03]] to [[control-theory/10-modelling-8|lesson 10]] modelled cars, circuits, suspensions and motors. Two big families of plant are still missing: things that heat up and cool down, and things that fill and drain. They matter because process control — the chemical plant, the air conditioner, the water tank — is mostly thermal and fluid, and because their equations are the first-order lag of [[control-theory/10-modelling-8|lesson 10]] wearing different units. Nothing new needs inventing: a balance law, a storage term, a resistance, and the same transform as [[control-theory/03-modelling-1|lesson 03]].
 
 ## Think of it like this
 <!-- bite: 1a4033dc-5d3b-40cf-9e55-207eca0f80cc -->
@@ -43,7 +43,7 @@ Fill a bucket from a tap with the plug hole open. At first the level rises fast;
 Three more terms the balances below use:
 
 4. **Fluid resistance $R_f$**: This is how many units of level one unit of volume flow needs, in s/m² for metres and cubic metres per second. A narrow outlet pipe has a large one.
-5. **Operating point**: This is the steady level, temperature or flow around which a nonlinear plant is linearised (lesson 10). Small-signal models live there and nowhere else.
+5. **Operating point**: This is the steady level, temperature or flow around which a nonlinear plant is linearised ([[control-theory/10-modelling-8|lesson 10]]). Small-signal models live there and nowhere else.
 6. **Lumped model**: This is a model that treats a body as having _one_ temperature (or a tank as having _one_ level). It is a deliberate simplification, good when the body conducts heat well enough to stay nearly uniform.
 
 ## One lag, three domains
@@ -68,7 +68,7 @@ The mapping, term by term:
 3. **Resistance**: $R$ ↔ $R_{th}$ ↔ $R_f$.
 4. **Storage**: capacitance $C$ ↔ thermal capacitance $C_{th}$ ↔ tank area $A$ (a wide tank needs more volume per metre of level, exactly as a big capacitor needs more charge per volt).
 
-So each one transforms to the standard first-order form of lesson 10, with time constant the product of storage and resistance: $\tau = RC = R_{th}C_{th} = AR_f$.
+So each one transforms to the standard first-order form of [[control-theory/10-modelling-8|lesson 10]], with time constant the product of storage and resistance: $\tau = RC = R_{th}C_{th} = AR_f$.
 
 ## Thermal systems: the energy balance
 <!-- bite: c57a2727-1e1e-42c5-a3ea-64f67c7ad3c3 -->
@@ -81,7 +81,7 @@ Write the temperature _rise_ above ambient, $\Delta T = T - T_a$, and the balanc
 
 $$\frac{\Delta T(s)}{P(s)} = \frac{R_{th}}{\tau s + 1}, \qquad \tau = R_{th}C_{th}$$
 
-Steady rise is $P \times R_{th}$ (the $s = 0$ value), reached with the familiar 63%-in-one-$\tau$ approach of lesson 10. Odd as it sounds, this is a _low-pass filter_: slow power changes pass through to temperature, fast ripples are absorbed by $C_{th}$.
+Steady rise is $P \times R_{th}$ (the $s = 0$ value), reached with the familiar 63%-in-one-$\tau$ approach of [[control-theory/10-modelling-8|lesson 10]]. Odd as it sounds, this is a _low-pass filter_: slow power changes pass through to temperature, fast ripples are absorbed by $C_{th}$.
 
 ## Seeing the thermal balance
 <!-- bite: 7b8b9f9a-4c0e-4c6c-8e32-819f5d13fc09 -->
@@ -101,7 +101,7 @@ Steady rise is $P \times R_{th}$ (the $s = 0$ value), reached with the familiar 
 <!-- bite: 78f791f7-9c62-41ac-bdc4-b7c4903fd4ec -->
 
 
-**Put in the values:** $\tau = 0.4 \times 250 = \mathbf{100}$ s. Steady rise $= 200 \times 0.4 = \mathbf{80}$ K, i.e. 105 °C absolute. At 100 s: $80(1 - e^{-1}) = \mathbf{50.6}$ K. At 300 s: $80(1 - e^{-3}) = \mathbf{76.0}$ K. The transfer function is $\Delta T/P = 0.4/(100s + 1)$ K/W — lesson 05's RC low-pass with the units swapped.
+**Put in the values:** $\tau = 0.4 \times 250 = \mathbf{100}$ s. Steady rise $= 200 \times 0.4 = \mathbf{80}$ K, i.e. 105 °C absolute. At 100 s: $80(1 - e^{-1}) = \mathbf{50.6}$ K. At 300 s: $80(1 - e^{-3}) = \mathbf{76.0}$ K. The transfer function is $\Delta T/P = 0.4/(100s + 1)$ K/W — [[control-theory/05-modelling-3|lesson 05]]'s RC low-pass with the units swapped.
 
 ![A heated block: 200 watts in, thermal capacitance 250 joules per kelvin, leaking to 25 degree ambient through 0.4 kelvin per watt. The temperature rise follows 80 times (1 minus exp(-t/100)): 50.6 degrees at 100 seconds, 76.0 degrees at 300 seconds, heading for 80 degrees, 105 degrees absolute.](images/sweep-w29-08-thermal-step.svg)
 
@@ -118,7 +118,7 @@ Steady rise is $P \times R_{th}$ (the $s = 0$ value), reached with the familiar 
 <!-- bite: 1e4ebc84-be4b-4853-b2eb-734d8d56ca9b -->
 
 
-**Put in the values:** $R_{eq} = (0.5 \times 1.5)/(0.5 + 1.5) = 0.75/2 = \mathbf{0.375}$ K/W — less than either path alone, because the heat has two doors out. $\tau = 0.375 \times 250 = \mathbf{93.8}$ s, and the steady rise falls to $200 \times 0.375 = \mathbf{75}$ K. The slip to avoid is the series rule: adding $0.5 + 1.5 = 2.0$ K/W would predict a 400 K rise. Series paths (heat crossing insulation _then_ a wall, in turn) genuinely add; parallel paths combine by reciprocals, here just as in lesson 05.
+**Put in the values:** $R_{eq} = (0.5 \times 1.5)/(0.5 + 1.5) = 0.75/2 = \mathbf{0.375}$ K/W — less than either path alone, because the heat has two doors out. $\tau = 0.375 \times 250 = \mathbf{93.8}$ s, and the steady rise falls to $200 \times 0.375 = \mathbf{75}$ K. The slip to avoid is the series rule: adding $0.5 + 1.5 = 2.0$ K/W would predict a 400 K rise. Series paths (heat crossing insulation _then_ a wall, in turn) genuinely add; parallel paths combine by reciprocals, here just as in [[control-theory/05-modelling-3|lesson 05]].
 
 ![One heated node losing heat to ambient through two parallel paths, R1 equals 0.5 and R2 equals 1.5 kelvin per watt. Parallel resistances combine as Req equals R1 R2 over (R1 plus R2), 0.375 kelvin per watt. With Cth equals 250 the time constant is 93.8 seconds, and a 200 watt heater settles 75 degrees above ambient.](images/sweep-w29-08-thermal-parallel.svg)
 

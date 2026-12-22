@@ -94,10 +94,10 @@ Optimal Control 5 swept the Riccati equation and priced fixed gains. Can you run
 ## Limits: Riccati sweeps
 <!-- bite: 623766c3-5cfc-4dd9-8dbf-86d4459b51df -->
 
-- **The sweep is for linear plants with quadratic costs.** Nonlinear or non-quadratic problems need other methods (dynamic programming, lesson 74's relatives).
-- **Steady gains need a long horizon.** Near the end, gains change each step (lesson 72's tables show this).
+- **The sweep is for linear plants with quadratic costs.** Nonlinear or non-quadratic problems need other methods (dynamic programming, [[control-theory/74-optimal-control-5|lesson 74]]'s relatives).
+- **Steady gains need a long horizon.** Near the end, gains change each step ([[control-theory/72-optimal-control-3|lesson 72]]'s tables show this).
 - **Pricing is not tuning.** Lyapunov prices a gain you chose; Riccati chooses the best one for the given weights — weights remain your judgement.
-- **Continuous time has its own Riccati equation**, lesson 76, with different algebra.
+- **Continuous time has its own Riccati equation**, [[control-theory/76-optimal-control-7|lesson 76]], with different algebra.
 
 ## Check your understanding: worked problems
 <!-- bite: ba09a93e-5189-46bf-b179-4f0c68c64834 -->

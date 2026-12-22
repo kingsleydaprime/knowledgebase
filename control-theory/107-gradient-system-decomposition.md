@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What gradient system decomposition is
 <!-- bite: 071d2634-ccf7-43ae-8424-5754ddae2fad -->
 
-Lesson 105's gradient system, $\dot{x} = -\nabla P$, was the easy one: it always runs downhill, so $P$ is its Lyapunov function for free. But a pendulum swings and an oscillator goes round and round. Neither runs straight downhill. Is there still a hill hidden inside their motion?
+[[control-theory/105-lyapunov-stability-7|Lesson 105]]'s gradient system, $\dot{x} = -\nabla P$, was the easy one: it always runs downhill, so $P$ is its Lyapunov function for free. But a pendulum swings and an oscillator goes round and round. Neither runs straight downhill. Is there still a hill hidden inside their motion?
 
 Often there is. We pull the downhill part out and look at what remains:
 
@@ -218,7 +218,7 @@ So the split gives **no verdict**. It's a sufficient test, not a necessary one.
 
 ![Two energies along the motion from (1, -0.1). The red one, half the squared distance, rises from 0.505 to 0.515 before falling. The green one, x-transposed P x with P from the Lyapunov equation, falls from 1.20 all the way](images/ct-decomp-fails.svg)
 
-The red curve is $\tfrac12\|x\|^2$. It rises a little, from $0.505$ to $0.515$, before it falls. The green curve is $x^TPx$ with lesson 105's $P = \begin{bmatrix}1.25 & 0.25 \\ 0.25 & 0.25\end{bmatrix}$ for this same $A$. It falls all the way.
+The red curve is $\tfrac12\|x\|^2$. It rises a little, from $0.505$ to $0.515$, before it falls. The green curve is $x^TPx$ with [[control-theory/105-lyapunov-stability-7|lesson 105]]'s $P = \begin{bmatrix}1.25 & 0.25 \\ 0.25 & 0.25\end{bmatrix}$ for this same $A$. It falls all the way.
 
 So when $S$ fails, don't conclude "unstable". Solve the Lyapunov equation instead. It finds the tilted bowl that plain distance misses.
 

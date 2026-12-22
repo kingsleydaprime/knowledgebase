@@ -105,7 +105,7 @@ Look at the denominator: **there is no constant term**, so $s = 0$ is a pole. Th
 <!-- bite: 205d01df-b27c-4f7b-b803-135181d8458c -->
 
 - **Ideal gears transmit all the power.** Real backlash, friction and tooth compliance add dead zones and extra poles the reflection formulas ignore.
-- **Armature inductance was neglected.** It matters for fast current changes (high electrical bandwidth); lesson 33's filtered derivative is one place it returns.
+- **Armature inductance was neglected.** It matters for fast current changes (high electrical bandwidth); [[control-theory/33-pid-control-2|lesson 33]]'s filtered derivative is one place it returns.
 - **$K_t = K_b$ is an ideal-motor identity.** Saturation, brush drops and heating move the real constants, and stall is a brief condition, not an operating point — a stalled motor at full voltage overheats.
 
 ## Check your understanding: worked problems

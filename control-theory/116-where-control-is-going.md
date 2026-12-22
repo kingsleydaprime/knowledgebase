@@ -26,7 +26,7 @@ After 65 lessons of loops, proofs and designs, what should you actually reach fo
 ## Terms used in where control is going
 <!-- bite: b71ec413-3036-4afd-b957-ec7e7391e2c1 -->
 
-1. **Model predictive control (MPC)**: This is also known as **predictive control**. It optimises the input over a future horizon at every step, subject to explicit constraints, using a plant model — lesson 80's method, now the dominant modern one.
+1. **Model predictive control (MPC)**: This is also known as **predictive control**. It optimises the input over a future horizon at every step, subject to explicit constraints, using a plant model — [[control-theory/80-lqg-and-mpc-1|lesson 80]]'s method, now the dominant modern one.
 2. **Reinforcement learning (RL)**: This is also known as **trial-and-error optimal control**. It learns a policy (a controller) from interaction and reward, without an explicit plant model and, by itself, without stability guarantees.
 3. **Learning-based control**: This learns the _model_ from data (or from simulation), then applies classical design methods to it — keeping the guarantees where they matter.
 
@@ -51,7 +51,7 @@ Two ways to learn to ride a bike: read the physics and work out exactly how to b
 ## Model predictive control everywhere
 <!-- bite: d588b5de-f80c-4d86-8b1e-e28a8d7ad455 -->
 
-MPC (lesson 80) is the dominant modern method, for good reason: constraints, many inputs, preview. Fast solvers now make **nonlinear MPC** feasible in real time for many systems, from car driver-assistance to rocket landing. If one modern method is worth getting good at, it's this.
+MPC ([[control-theory/80-lqg-and-mpc-1|lesson 80]]) is the dominant modern method, for good reason: constraints, many inputs, preview. Fast solvers now make **nonlinear MPC** feasible in real time for many systems, from car driver-assistance to rocket landing. If one modern method is worth getting good at, it's this.
 
 ## Reinforcement learning
 <!-- bite: 56387027-ef1e-44d4-86f7-9676a102216e -->
@@ -93,7 +93,7 @@ Unfiltered (red), the car hits the wall at 22.4 m/s. With the filter (purple), t
 ## What to take away
 <!-- bite: 6a3f8f3c-d421-48b1-b2ac-e4651693cf9b -->
 
-1. **Classical control isn't obsolete.** Most working loops are PID, and much of the value in this subject is in lessons 03 to 50.
+1. **Classical control isn't obsolete.** Most working loops are PID, and much of the value in this subject is in [[control-theory/03-modelling-1|lesson 03]] to [[control-theory/55-inverse-nyquist-plots-2|lesson 55]].
 2. **Reach for nonlinear methods when linear ones demonstrably fail**: when the operating range is too wide for one linearisation, a hard nonlinearity dominates, or the performance asked for is beyond a linear design. Not because they're more sophisticated.
 3. **Gain scheduling handles most real nonlinearity**, so try it first.
 4. **Constraints are the usual reason to leave PID**, and they point to MPC rather than to nonlinear theory.
@@ -116,7 +116,7 @@ Unfiltered (red), the car hits the wall at 22.4 m/s. With the filter (purple), t
 ## Limits: a map of the frontier, not a set of guarantees
 <!-- bite: a23251a4-484e-496d-b1e6-3d60dbff64bc -->
 
-- **Frontier claims are directional.** "MPC everywhere" and "learning from data" describe where the field is moving; per-plant choices still run through lessons 03–50 (PID), 47 (MPC) and 64–65 (nonlinear), constraints and model quality first.
+- **Frontier claims are directional.** "MPC everywhere" and "learning from data" describe where the field is moving; per-plant choices still run through [[control-theory/03-modelling-1|lesson 03]]–[[control-theory/55-inverse-nyquist-plots-2|lesson 55]] (classical control, with PID), [[control-theory/80-lqg-and-mpc-1|lesson 80]] (MPC) and [[control-theory/111-nonlinear-design-1|lesson 111]]–[[control-theory/114-nonlinear-design-4|lesson 114]] (nonlinear), constraints and model quality first.
 - **Pure RL carries no stability certificate.** Its policies can be excellent and uncertified at once; the honest deployments pair it with a classical inner loop or a safety filter, as the body describes.
 - **Every guarantee has a model inside it.** CBF safety, MPC predictions and Lyapunov proofs alike are exactly as true as the model and safe-set assumptions they were proved from — the subject's recurring lesson, stated plainly at the close.
 
@@ -181,7 +181,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Any of several: feedback linearisation leaves every model error in the response (lesson 113); MPC is only as good as its predictions (lesson 80); a well-tuned PID on a plant you understand beats an LQR on a plant you don't (lesson 34). In each case the controller faithfully acts on the model, so a wrong model gives a wrong controller, however sophisticated.
+   Any of several: feedback linearisation leaves every model error in the response ([[control-theory/113-nonlinear-design-3|lesson 113]]); MPC is only as good as its predictions ([[control-theory/80-lqg-and-mpc-1|lesson 80]]); a well-tuned PID on a plant you understand beats an LQR on a plant you don't ([[control-theory/34-pid-control-3|lesson 34]]). In each case the controller faithfully acts on the model, so a wrong model gives a wrong controller, however sophisticated.
 
    </details>
 

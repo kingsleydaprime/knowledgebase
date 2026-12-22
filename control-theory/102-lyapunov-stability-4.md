@@ -61,7 +61,7 @@ e 0$: **asymptotically stable** for this saturation — and, by the same integra
 ## Worked example 3 continued: zero, then negative semidefinite
 <!-- bite: 1f0962bd-71e5-4887-83f0-aead87d202b3 -->
 
-**Put in the values:** $V(1,2) = \tfrac12(4) + 10(1-\cos 1) = 2 + 4.597 = \mathbf{6.60}$. Frictionless, $\dot{V} = 0$ at _every_ point (the terms cancel exactly): stable i.s.L. only, and a simulated trajectory from $(1,2)$ keeps $V = 6.60$ throughout. With $D = 0.5$, $\dot{V} = -0.5x_2^2 = \mathbf{-2}$ at $(1,2)$ — but $\dot{V} = 0$ whenever $x_2 = 0$, so the theorem alone still gives only stability i.s.L. Lesson 103's LaSalle argument finishes that case.
+**Put in the values:** $V(1,2) = \tfrac12(4) + 10(1-\cos 1) = 2 + 4.597 = \mathbf{6.60}$. Frictionless, $\dot{V} = 0$ at _every_ point (the terms cancel exactly): stable i.s.L. only, and a simulated trajectory from $(1,2)$ keeps $V = 6.60$ throughout. With $D = 0.5$, $\dot{V} = -0.5x_2^2 = \mathbf{-2}$ at $(1,2)$ — but $\dot{V} = 0$ whenever $x_2 = 0$, so the theorem alone still gives only stability i.s.L. [[control-theory/103-lyapunov-stability-5|Lesson 103]]'s LaSalle argument finishes that case.
 
 ![Energy against time for the frictionless pendulum from (1, 2): the trace stays flat at 6.60, so V dot equals 0 and the motion never settles.](images/ct-w34-58-pendulum-energy.svg)
 
@@ -83,8 +83,8 @@ e 0$: **asymptotically stable** for this saturation — and, by the same integra
 <!-- bite: d3dcfabc-bd02-4d10-891d-66a2248a5a2e -->
 
 - **Sufficient, never necessary.** A failed candidate $V$ proves nothing about the system (quiz question 5); instability needs its own argument. What the theorem _does_ give, when it works, is a proof with no trajectory solved.
-- **Where the signs hold is where the verdict lives.** $V$ lpd and $\dot{V}$ negative definite only need to hold in the region you claim; outside it, nothing is promised (lesson 103 estimates that region).
-- **Semidefinite $\dot{V}$ is a beginning, not an end.** Mechanical damping often gives $\dot{V} \le 0$ only; LaSalle's principle (lesson 103) is the standard upgrade.
+- **Where the signs hold is where the verdict lives.** $V$ lpd and $\dot{V}$ negative definite only need to hold in the region you claim; outside it, nothing is promised ([[control-theory/103-lyapunov-stability-5|lesson 103]] estimates that region).
+- **Semidefinite $\dot{V}$ is a beginning, not an end.** Mechanical damping often gives $\dot{V} \le 0$ only; LaSalle's principle ([[control-theory/103-lyapunov-stability-5|lesson 103]]) is the standard upgrade.
 - **Smoothness is assumed.** The chain-rule computation needs $V$ differentiable (or the argument redone piecewise, as with saturations).
 
 ## Check your understanding: worked problems
@@ -129,7 +129,7 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   $\dot{V} \le 0$ with zeros away from the origin gives stability i.s.L.; asymptotic stability needs LaSalle's argument (lesson 103) or a better $V$.
+   $\dot{V} \le 0$ with zeros away from the origin gives stability i.s.L.; asymptotic stability needs LaSalle's argument ([[control-theory/103-lyapunov-stability-5|lesson 103]]) or a better $V$.
 
    </details>
 

@@ -4,7 +4,7 @@ id: f5052a3e-497e-428a-9923-c4dc34277e66
 
 # Time Response 1: First-Order Systems
 
-Lesson 17 can now hand you any transfer function from a graph. What does that transfer function actually do over time when its input steps?
+[[control-theory/17-signal-flow-graphs-2|Lesson 17]] can now hand you any transfer function from a graph. What does that transfer function actually do over time when its input steps?
 
 ## Before you start
 <!-- bite: 3a9da9d1-04fa-4064-a60c-52ae1d136eb3 -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 When you set the air conditioner to a new temperature, how fast the room gets there, and whether it overshoots, is the room's **time response**. Engineers test it with a **step**: change the input suddenly from one value to another and hold it, then watch the output.
 
-Lesson 10 showed that most plants are first order (like the car's speed) or second order (like its suspension). This lesson shows what each one's step response looks like, and gives the handful of numbers engineers write in a specification.
+[[control-theory/10-modelling-8|Lesson 10]] showed that most plants are first order (like the car's speed) or second order (like its suspension). This lesson shows what each one's step response looks like, and gives the handful of numbers engineers write in a specification.
 
 ## Think of it like this
 <!-- bite: 4a42caf5-1be7-43ed-99fc-1f3a3996b0cf -->
@@ -119,7 +119,7 @@ The test: a first-order system $K/(Ts + 1)$ is stepped, and its output settles a
 ## Worked example 3 continued: reading a model off a first-order plot
 <!-- bite: 382f82b8-cd7c-4f53-84cf-362c6d533bc0 -->
 
-**Put in the values.** $K = \mathbf{6}$. That 63.2% point is one time constant in, so $\tau = \mathbf{2.5}$ s. Hence $G(s) = 6/(2.5s + 1) = \mathbf{2.4/(s + 0.4)}$, and settling time $4\tau = \mathbf{10}$ s. Reading the 63% point *from the start of the rise* matters here only because there is no dead time; lesson 22 adds one.
+**Put in the values.** $K = \mathbf{6}$. That 63.2% point is one time constant in, so $\tau = \mathbf{2.5}$ s. Hence $G(s) = 6/(2.5s + 1) = \mathbf{2.4/(s + 0.4)}$, and settling time $4\tau = \mathbf{10}$ s. Reading the 63% point *from the start of the rise* matters here only because there is no dead time; [[control-theory/22-time-response-4|lesson 22]] adds one.
 
 ![A first-order step response settling at 6, passing 3.79 at 2.5 seconds, which reads off a time constant of 2.5 seconds.](images/ct-w30-14-we5-read.svg)
 

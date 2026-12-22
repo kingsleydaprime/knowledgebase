@@ -97,7 +97,7 @@ The same controller twice, on the plant $1/(s+1)^2$, computed every 0.01 s like 
 4. **Adding D to a noisy or delay-heavy loop.** It makes things worse; use PI.
 5. **Treating the terms as independent.** Adding I costs stability, which may force a lower $K_p$.
 
-6. **Tuning the terms one at a time and stopping.** Adding I costs phase margin and may force $K_p$ down; the knobs interact, which is why lesson 34 tunes them as a set.
+6. **Tuning the terms one at a time and stopping.** Adding I costs phase margin and may force $K_p$ down; the knobs interact, which is why [[control-theory/34-pid-control-3|lesson 34]] tunes them as a set.
 
 ## Limits: three terms, three jobs, one loop
 <!-- bite: a40a045d-2d1c-49f1-867c-bae5d7dcaef3 -->
@@ -180,5 +180,5 @@ You can say what each term does, explain windup and its fixes, and say when to d
 
 **Where it sits:** lesson 33 of 122, part 2 of 4 on PID control.
 
-**Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`, which simulates the same controller as lesson 35's program.
+**Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`, which simulates the same controller as [[control-theory/35-pid-control-4|lesson 35]]'s program.
 The new worked examples are pictured with `ct-w30-21-` images from `scripts/diagrams/control_wave30.py`, which asserts every term, offset, windup excess and filter gain before drawing.

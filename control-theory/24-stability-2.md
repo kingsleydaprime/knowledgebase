@@ -46,9 +46,9 @@ The first column is $1,\ 3,\ (6-K)/3,\ K$. All positive needs $K > 0$ and $6 - K
 
 $$0 < K < 6$$
 
-At $K = 6$ the $s^1$ row is all zero: the poles sit on the imaginary axis and the loop oscillates steadily. That gain is called the **ultimate gain** $K_u$. Remember it: Ziegler–Nichols tuning in lesson 34 starts from exactly this number. The row above gives the **auxiliary equation** $3s^2 + K = 0$, so $3s^2 + 6 = 0$ and $s = \pm j\sqrt{2}$. The loop oscillates at $\omega = 1.414$ rad/s, a period $T_u = 2\pi/1.414 = 4.44$ s.
+At $K = 6$ the $s^1$ row is all zero: the poles sit on the imaginary axis and the loop oscillates steadily. That gain is called the **ultimate gain** $K_u$. Remember it: Ziegler–Nichols tuning in [[control-theory/34-pid-control-3|lesson 34]] starts from exactly this number. The row above gives the **auxiliary equation** $3s^2 + K = 0$, so $3s^2 + 6 = 0$ and $s = \pm j\sqrt{2}$. The loop oscillates at $\omega = 1.414$ rad/s, a period $T_u = 2\pi/1.414 = 4.44$ s.
 
-So Routh gives these numbers on paper, without having to drive a real plant into oscillation. In lesson 34 you'll see that this is exactly what a PID tuning recipe needs.
+So Routh gives these numbers on paper, without having to drive a real plant into oscillation. In [[control-theory/34-pid-control-3|lesson 34]] you'll see that this is exactly what a PID tuning recipe needs.
 
 ## Seeing the three gains
 <!-- bite: 057ee994-4d9f-4193-8d03-6e4f79b22ee4 -->
@@ -80,7 +80,7 @@ Knowing a loop is stable tells you surprisingly little. A pole at $-0.001$ is st
 
 What you need is a **margin**: how much can the plant change before stability is lost? With the loop above, running at $K = 2$ leaves a factor of 3 before $K_u = 6$. That factor is called the **gain margin**.
 
-Lesson 36 shows the poles moving as $K$ grows, which lets you see how close the loop is to the edge. The systematic answer, gain and phase margin read off a frequency plot, comes in lessons 45 and 49, and that's what working engineers design against.
+[[control-theory/36-root-locus-1|Lesson 36]] shows the poles moving as $K$ grows, which lets you see how close the loop is to the edge. The systematic answer, gain and phase margin read off a frequency plot, comes in [[control-theory/45-frequency-response-3|lesson 45]] and [[control-theory/49-nyquist-1|lesson 49]], and that's what working engineers design against.
 
 ## Runnable check: the first column as K grows
 <!-- bite: de73294a-b207-40fd-a77e-e772fc8687ba -->
@@ -135,7 +135,7 @@ No sign changes at 24 (stable), a zero row at 48 (the ultimate gain), one sign c
 ## Limits: Routh counts, it does not locate (except at the edge)
 <!-- bite: 386f6aee-9fc8-47da-919f-7024713811fc -->
 
-- **Sign changes count roots, but do not locate them.** For root *positions* you still need the auxiliary polynomial (only at a zero row) or another method entirely, such as the root locus in lesson 36.
+- **Sign changes count roots, but do not locate them.** For root *positions* you still need the auxiliary polynomial (only at a zero row) or another method entirely, such as the root locus in [[control-theory/36-root-locus-1|lesson 36]].
 
 - **All-positive coefficients are necessary, not sufficient,** from degree 3 up — worked example 1's polynomial B passes that check and is unstable.
 

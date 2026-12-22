@@ -4,7 +4,7 @@ id: 12f681af-d4ee-4fa9-95b6-ea44451e8b05
 
 # Steady-State Error 1: Test Inputs and Error Constants
 
-Lesson 25 could design a loop that stays stable. But a stable loop can still settle in the wrong place — where exactly, and what decides it?
+[[control-theory/25-stability-3|Lesson 25]] could design a loop that stays stable. But a stable loop can still settle in the wrong place — where exactly, and what decides it?
 
 ## Before you start
 <!-- bite: bfa7513f-f81f-4ea6-9551-5e4615ece7c7 -->
@@ -58,7 +58,7 @@ Real inputs are messy, so systems are judged on simple **test signals**:
 1. **Step**, $r(t) = 1$, $R(s) = 1/s$: a sudden change of setpoint.
 2. **Ramp**, $r(t) = t$, $R(s) = 1/s^2$: a steadily moving target, like tracking a satellite.
 3. **Parabola**, $r(t) = \tfrac12t^2$, $R(s) = 1/s^3$: a steadily accelerating target.
-4. **Impulse**, $R(s) = 1$: a sudden shock. **Sinusoid**: used in frequency response (lesson 43).
+4. **Impulse**, $R(s) = 1$: a sudden shock. **Sinusoid**: used in frequency response ([[control-theory/43-frequency-response-1|lesson 43]]).
 
 The response to any of them has two parts: the **natural (transient)** part, which dies away if the system is stable, and the **forced (steady-state)** part, which remains. This lesson is about the forced part.
 
@@ -69,7 +69,7 @@ Now the cruise control. The loop gain is the controller times the plant: $L(s) =
 
 $$K_p = L(0) = 500/50 = 10, \qquad e_{ss} = \frac{1}{1 + 10} = \frac{1}{11}$$
 
-For a 20 m/s reference that's $20/11 = 1.82$ m/s short: exactly the 18.18 m/s from lesson 01.
+For a 20 m/s reference that's $20/11 = 1.82$ m/s short: exactly the 18.18 m/s from [[control-theory/01-what-control-theory-is-1|lesson 01]].
 
 ![The cruise control under proportional control, rising from rest towards 18.18 metres per second and staying there, 1.82 metres per second below the 20 metre per second reference.](images/ct-car-offset.svg)
 

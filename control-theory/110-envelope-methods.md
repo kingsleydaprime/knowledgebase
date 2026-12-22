@@ -4,7 +4,7 @@ id: 3fbc3200-03d6-4175-846e-d43a63087867
 
 # Envelope Methods
 
-Lessons 108 and 109 asked only whether a loop with a bounded nonlinearity stays stable. But relays and saturations do oscillate, honestly and predictably. How big is the oscillation, and how fast? Envelope balance answers by tracking one slowly-changing quantity — the amplitude envelope — until the loop's gain around it balances.
+[[control-theory/108-absolute-stability-1|Lesson 108]] and [[control-theory/109-absolute-stability-2|lesson 109]] asked only whether a loop with a bounded nonlinearity stays stable. But relays and saturations do oscillate, honestly and predictably. How big is the oscillation, and how fast? Envelope balance answers by tracking one slowly-changing quantity — the amplitude envelope — until the loop's gain around it balances.
 
 ## Before you start
 <!-- bite: 94e6074d-17ba-41be-987c-7318b266669d -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 In words first: pretend the oscillation is a pure sine wave whose size $A$ changes only slowly. The nonlinearity, fed that sine, behaves — for its fundamental component — like a linear gain $N(A)$ that depends on the size. If around the loop the gain is bigger than 1, the envelope grows; smaller than 1, it shrinks. Where the envelope stops is the balance point, and that is the predicted oscillation size.
 
-Formally, with linear part $L(s)$ and nonlinearity replaced by $N(A)$ (lesson 111 gives this device its full name, the describing function), a self-sustained oscillation needs
+Formally, with linear part $L(s)$ and nonlinearity replaced by $N(A)$ ([[control-theory/111-nonlinear-design-1|lesson 111]] gives this device its full name, the describing function), a self-sustained oscillation needs
 
 $$N(A)\,|L(j\omega)| = 1 \quad\text{at the frequency where } \angle L(j\omega) = -180^\circ$$
 
@@ -45,7 +45,7 @@ Pumping a swing: push in time with it and the arc grows; mistime the pushes and 
 <!-- bite: 349be629-b1af-46c2-bccf-8e3dab731017 -->
 
 1. **Amplitude envelope**: This is also known as the **slowly varying amplitude**. It is the size $A(t)$ of the near-sinusoidal oscillation, imagined as changing slowly compared with one period. The steady oscillation size is where this envelope stops moving.
-2. **Equivalent gain $N(A)$**: This is also known as the **describing function** (lesson 111's term). For an ideal relay switching at $\pm M$, $N(A) = 4M/(\pi A)$; for a saturation, $N$ falls from its small-signal slope towards 0 as $A$ grows past the limit.
+2. **Equivalent gain $N(A)$**: This is also known as the **describing function** ([[control-theory/111-nonlinear-design-1|lesson 111]]'s term). For an ideal relay switching at $\pm M$, $N(A) = 4M/(\pi A)$; for a saturation, $N$ falls from its small-signal slope towards 0 as $A$ grows past the limit.
 3. **Envelope balance**: This is the condition $N(A)|L(j\omega_c)| = 1$ at the phase-crossover frequency $\omega_c$. Amplitudes with balance gain above 1 grow; below 1, they shrink.
 4. **Crossover frequency $\omega_c$**: This is the frequency where $\angle L(j\omega_c) = -180^\circ$. Envelope predictions are made there first, because that is where a self-sustained oscillation can live.
 
@@ -174,7 +174,7 @@ Against the envelope prediction of 0.85 and 4.44 s from worked example 1: close,
 ## Limits: an approximation with a sine inside
 <!-- bite: acf00017-e850-4163-9482-f1742e69646f -->
 
-- **The sine-wave assumption is the method.** Everything rests on the linear part filtering harmonics so the oscillation is nearly sinusoidal. Plants with insufficient roll-off violate it, and lesson 111's pitfalls revisit exactly this.
+- **The sine-wave assumption is the method.** Everything rests on the linear part filtering harmonics so the oscillation is nearly sinusoidal. Plants with insufficient roll-off violate it, and [[control-theory/111-nonlinear-design-1|lesson 111]]'s pitfalls revisit exactly this.
 - **Crossings can be unstable cycles.** Envelope balance finds amplitudes whose envelope is momentarily still; only downward crossings attract. Upward crossings exist in the same arithmetic and must be read as repellers.
 - **Multiple frequencies.** A locus can cross the −180° axis more than once; each crossing is a candidate oscillation, and the balance curve must be drawn per candidate.
 - **Ideal nonlinearities.** Real relays have dead time and hysteresis; real saturations soften. The predicted amplitude inherits those modelling errors on top of the harmonic error.

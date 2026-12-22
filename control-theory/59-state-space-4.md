@@ -4,7 +4,7 @@ id: 4ca2ea53-ff87-4f08-94ee-7bf12097890c
 
 # State Space 4: From Transfer Function to State Space
 
-Lesson 57 turned matrices into transfer functions — so how do you go the other way and build matrices from a transfer function you were handed?
+[[control-theory/57-state-space-2|Lesson 57]] turned matrices into transfer functions — so how do you go the other way and build matrices from a transfer function you were handed?
 
 ## Before you start
 <!-- bite: 4760d6a9-9a02-467f-b64f-24b8727e9515 -->
@@ -97,7 +97,7 @@ Worked: $\dfrac{s^2 + 7s + 2}{s^3 + 9s^2 + 26s + 24}$ has the same $A$ as before
 ## An electrical network
 <!-- bite: f8ad0e7c-c9ce-438b-b927-3d742438d86b -->
 
-For a circuit, use the energy-storage variables (capacitor voltages, inductor currents) as states, as lesson 56 said. Write each component law so that the derivative of a state is alone on the left:
+For a circuit, use the energy-storage variables (capacitor voltages, inductor currents) as states, as [[control-theory/56-state-space-1|lesson 56]] said. Write each component law so that the derivative of a state is alone on the left:
 
 1. Inductor: $L\,\dfrac{di_L}{dt} = v_L$, so $\dfrac{di_L}{dt} = \dfrac{v_L}{L}$.
 2. Capacitor: $C\,\dfrac{dv_C}{dt} = i_C$, so $\dfrac{dv_C}{dt} = \dfrac{i_C}{C}$.
@@ -111,9 +111,9 @@ $$\dot{x}_1 = \frac{1}{C}x_2, \qquad \dot{x}_2 = \frac{1}{L}\big(v - x_1 - Rx_2\
 
 ![The series RLC circuit of lesson 05, R = 1 ohm, L = 1 H, C = 0.25 F, with states x1 = the capacitor voltage and x2 = the current. With a 1 V step the current surges to 0.36 A at 0.68 s and rings down to 0, while the capacitor voltage overshoots to 1.44 V at 1.62 s and settles at 1 V.](images/sweep-rlc-states.svg)
 
-The series RLC circuit from lesson 05, with $R = 1$ Ω, $L = 1$ H and $C = 0.25$ F. The state equations become $\dot{x}_1 = 4x_2$ and $\dot{x}_2 = v - x_1 - x_2$.
+The series RLC circuit from [[control-theory/05-modelling-3|lesson 05]], with $R = 1$ Ω, $L = 1$ H and $C = 0.25$ F. The state equations become $\dot{x}_1 = 4x_2$ and $\dot{x}_2 = v - x_1 - x_2$.
 
-Switch on 1 V. The current (orange) surges first, to 0.36 A at 0.68 s, and then rings down to zero as the capacitor fills. The capacitor voltage (purple) follows behind, overshoots to 1.44 V, and settles at 1 V. Lesson 05 only showed the purple curve. State space gives you both energy stores at once.
+Switch on 1 V. The current (orange) surges first, to 0.36 A at 0.68 s, and then rings down to zero as the capacitor fills. The capacitor voltage (purple) follows behind, overshoots to 1.44 V, and settles at 1 V. [[control-theory/05-modelling-3|Lesson 05]] only showed the purple curve. State space gives you both energy stores at once.
 
 ## Characteristic equations agree
 <!-- bite: bc0a8796-96e8-406d-9bd3-46eb91fc0a18 -->
@@ -187,10 +187,10 @@ For the phase-variable $A$ above, expanding $\det(sI - A)$ along its last row gi
 ## Limits: decomposition choices
 <!-- bite: 27692ecb-d756-4c8f-8e7b-dc94f1a6d67a -->
 
-- **Phase variables can be badly scaled.** If $y$ is metres, $\ddot{y}$ may be orders larger; badly balanced states degrade later numerics (lesson 57).
+- **Phase variables can be badly scaled.** If $y$ is metres, $\ddot{y}$ may be orders larger; badly balanced states degrade later numerics ([[control-theory/57-state-space-2|lesson 57]]).
 - **A numerator zero at $s = 0$ hides steady output.** $C$ then has a zero constant entry and the DC gain is zero, however lively the transient looks.
 - **Decomposition is not unique.** Modal and observable forms give the same transfer function; phase-variable form is chosen for hand work, not physical meaning.
-- **Cancellations shrink the model.** A factor common to numerator and denominator disappears from the smallest realisation while the mode stays in the plant (lesson 57).
+- **Cancellations shrink the model.** A factor common to numerator and denominator disappears from the smallest realisation while the mode stays in the plant ([[control-theory/57-state-space-2|lesson 57]]).
 
 ## Check your understanding
 <!-- bite: 4e0e00cb-5dab-4fd6-bb6a-9776d9b6a839 -->
@@ -307,7 +307,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: ff9028a0-2eab-43c4-8730-7bd4ad16667f -->
 
-You can turn a transfer function or differential equation into state space. **Next:** [[control-theory/60-state-space-5|60 — State Space 5: Solving the State Equation with Laplace]], because lesson 60 solves the model you just built by hand.
+You can turn a transfer function or differential equation into state space. **Next:** [[control-theory/60-state-space-5|60 — State Space 5: Solving the State Equation with Laplace]], because [[control-theory/60-state-space-5|lesson 60]] solves the model you just built by hand.
 
 ## Related
 <!-- bite: 15403219-7475-4cc4-97a4-2b13603eccf0 -->

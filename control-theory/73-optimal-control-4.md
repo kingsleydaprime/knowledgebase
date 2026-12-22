@@ -73,15 +73,15 @@ Optimal Control 3 solved minimum-energy control on a runaway plant and met deadb
 4. **Using the Gramian formula on an uncontrollable plant.** $G$ is singular, and some targets can't be reached.
 
 5. **Assuming minimum-energy always pushes early.** Worked example 2 pushes late on a stable plant; direction follows the plant's amplification, not a rule of thumb.
-6. **Calling deadbeat cheap.** Worked example 3 is fast, not cheap: compare its first push 5 with the minimum-energy plan's gentler start on the same plant in lesson 70.
+6. **Calling deadbeat cheap.** Worked example 3 is fast, not cheap: compare its first push 5 with the minimum-energy plan's gentler start on the same plant in [[control-theory/70-optimal-control-1|lesson 70]].
 
 ## Limits: minimum energy and deadbeat
 <!-- bite: 4b50ab23-6023-4e74-802e-94297a6b86fd -->
 
-- **Gramian singular means unreachable.** Minimum-energy formulas need controllability on the horizon (lesson 62).
+- **Gramian singular means unreachable.** Minimum-energy formulas need controllability on the horizon ([[control-theory/62-controllability-and-observability-1|lesson 62]]).
 - **Deadbeat is discrete-time only.** Continuous poles cannot sit at the origin in finite time the same way.
 - **Speed costs effort and noise.** Deadbeat's first push is usually the largest demand in the comparison.
-- **Fixed-end plans are open loop.** A disturbance after planning invalidates them — lesson 74's feedback fix.
+- **Fixed-end plans are open loop.** A disturbance after planning invalidates them — [[control-theory/74-optimal-control-5|lesson 74]]'s feedback fix.
 
 ## Check your understanding: worked problems
 <!-- bite: 593a0836-5a92-45ea-92c9-2415524a36a3 -->

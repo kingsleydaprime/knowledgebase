@@ -4,7 +4,7 @@ id: 337ed242-6f2b-4ae2-b355-481ba4e11818
 
 # Lyapunov Stability 7: The Lyapunov Equation and the Indirect Method
 
-Finding $V$ by trial was the hard part of lessons 101–104. For linear systems a machine builds it from one matrix equation — and that machine proves why linearisation works.
+Finding $V$ by trial was the hard part of [[control-theory/101-lyapunov-stability-3|lesson 101]]–[[control-theory/104-lyapunov-stability-6|lesson 104]]. For linear systems a machine builds it from one matrix equation — and that machine proves why linearisation works.
 
 ## Before you start
 <!-- bite: 6f4b8320-42ee-4148-98ac-135fcf65a6c7 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the Lyapunov equation is
 <!-- bite: 8f9498d1-4654-4e5f-a253-a8cbaee477cf -->
 
-Finding $V$ was the hard part of lessons 101 and 103. For a **linear** system $\dot{x} = Ax$ it isn't hard at all. Try a quadratic, $V(x) = x^TPx$ with $P$ symmetric. Then
+Finding $V$ was the hard part of [[control-theory/101-lyapunov-stability-3|lesson 101]] and [[control-theory/103-lyapunov-stability-5|lesson 103]]. For a **linear** system $\dot{x} = Ax$ it isn't hard at all. Try a quadratic, $V(x) = x^TPx$ with $P$ symmetric. Then
 
 $$\dot{V} = \dot{x}^TPx + x^TP\dot{x} = x^T(A^TP + PA)x$$
 
@@ -43,7 +43,7 @@ The trajectory from $(2, 0)$ crosses every ellipse inwards. That's $\dot{V} = -x
 ## Think of it like this
 <!-- bite: 66d7527c-b01e-4341-86af-aa10ee585001 -->
 
-Lessons 101 and 103 were like searching for a bowl that fits a ball's motion by trial and error. For linear systems there's a machine that *makes* the bowl for you: you feed in the system and the rate you want the energy to drain, and it returns the bowl's exact shape, or tells you no bowl exists.
+[[control-theory/101-lyapunov-stability-3|Lesson 101]] and [[control-theory/103-lyapunov-stability-5|lesson 103]] were like searching for a bowl that fits a ball's motion by trial and error. For linear systems there's a machine that *makes* the bowl for you: you feed in the system and the rate you want the energy to drain, and it returns the bowl's exact shape, or tells you no bowl exists.
 
 **Where the analogy stops working.** The machine only works for linear systems. For nonlinear ones you can still use the bowl it makes, but only close to the equilibrium, which is the indirect method.
 
@@ -111,7 +111,7 @@ For $x(k+1) = Ax(k)$ and $V = x^TPx$, the one-step change is $\Delta V = x^T(A^T
 
 $$A^TPA - P = -Q$$
 
-and a positive definite solution exists exactly when every eigenvalue of $A$ has size less than 1 (MIT exercise 13.8). It's the same equation lesson 74 used to price a fixed feedback gain, and the one in Lewis problem 2.2-2.
+and a positive definite solution exists exactly when every eigenvalue of $A$ has size less than 1 (MIT exercise 13.8). It's the same equation [[control-theory/74-optimal-control-5|lesson 74]] used to price a fixed feedback gain, and the one in Lewis problem 2.2-2.
 
 For a scalar $x(k+1) = 0.5x(k)$ with $Q = 1$: $0.25P - P = -1$, so $P = 4/3 > 0$: stable.
 
@@ -153,9 +153,9 @@ The blue shading is where $\dot{V} < 0$ really holds. It is much bigger than the
 
 1. **All eigenvalues of the Jacobian in the open left half plane**: locally asymptotically stable.
 2. **Any eigenvalue in the open right half plane**: unstable.
-3. **Eigenvalues on the imaginary axis, none on the right**: **no conclusion**. This is lesson 91's centre: $\dot{r} = -\mu r^3$ could go either way. Use the direct method instead.
+3. **Eigenvalues on the imaginary axis, none on the right**: **no conclusion**. This is [[control-theory/91-phase-plane-5|lesson 91]]'s centre: $\dot{r} = -\mu r^3$ could go either way. Use the direct method instead.
 
-So the indirect method justifies everything we did with linearisation in lessons 10 and 59, and also marks its limit.
+So the indirect method justifies everything we did with linearisation in [[control-theory/10-modelling-8|lesson 10]] and [[control-theory/91-phase-plane-5|lesson 91]], and also marks its limit.
 
 ## Gradient systems and gradient descent
 <!-- bite: 4b5afdf5-d4ee-4c9b-8d4f-b75963f6a1a3 -->
@@ -168,7 +168,7 @@ If $x^*$ is an isolated local minimum of $P$, take $V(x) = P(x) - P(x^*)$, which
 
 That's why continuous **gradient descent** converges to a local minimum from nearby. The discrete version, $x(k+1) = x(k) - \alpha\nabla f(x(k))$, needs a step size $\alpha$ that's not too big. For $f = \tfrac12x^TQx$, the step is $x(k+1) = (I - \alpha Q)x(k)$, which converges exactly when $0 < \alpha < 2/\lambda_{max}(Q)$ (MIT exercise 13.4). → [[machine-learning/index|Machine learning]]
 
-Lesson 107 comes back to gradient systems and finds one hidden inside systems that also turn.
+[[control-theory/107-gradient-system-decomposition|Lesson 107]] comes back to gradient systems and finds one hidden inside systems that also turn.
 
 ## Seeing the step-size limit
 <!-- bite: b39fc8c2-d6f7-467a-bbb1-36a3671a230d -->

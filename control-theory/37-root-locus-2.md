@@ -19,7 +19,7 @@ Root Locus 1 drew one locus rule by rule. Can you sketch fresh ones, and predict
 ## Worked example 1: sketching a fresh locus by the six rules
 <!-- bite: a2aa574d-5660-4ac7-9922-18f66e10548d -->
 
-**Formula.** Centroid $\sigma_a = (\sum\text{poles} - \sum\text{zeros})/(n-m)$; asymptote angles $180°(2k+1)/(n-m)$; breakaway from $dK/ds = 0$ with $K$ written from the characteristic equation; crossing from Routh (lesson 23).
+**Formula.** Centroid $\sigma_a = (\sum\text{poles} - \sum\text{zeros})/(n-m)$; asymptote angles $180°(2k+1)/(n-m)$; breakaway from $dK/ds = 0$ with $K$ written from the characteristic equation; crossing from Routh ([[control-theory/23-stability-1|lesson 23]]).
 
 **Knowns:** $G(s) = K/(s(s+2)(s+5))$, unity feedback, so poles at $0, -2, -5$ and no zeros ($n = 3$, $m = 0$).
 
@@ -51,7 +51,7 @@ Root Locus 1 drew one locus rule by rule. Can you sketch fresh ones, and predict
 ## Worked example 3: adding a zero pulls the locus left
 <!-- bite: c9cd5638-e56c-4977-9403-4718d5449e86 -->
 
-**Formula.** Adding a zero changes $n - m$, so it moves the centroid and the asymptote angles; a branch now ends at the zero. Stability for all gains can be checked with Routh (lesson 24).
+**Formula.** Adding a zero changes $n - m$, so it moves the centroid and the asymptote angles; a branch now ends at the zero. Stability for all gains can be checked with Routh ([[control-theory/24-stability-2|lesson 24]]).
 
 **Knowns:** our loop $K/(s(s+1)(s+2))$, now with a compensator zero added: $K(s+3)/(s(s+1)(s+2))$. Poles at $0, -1, -2$, one zero at $-3$, so $n - m = 2$.
 
@@ -122,8 +122,8 @@ The second root, $s = -3.786$ at $K = -8.21$, is the slip case in numbers: the d
 <!-- bite: 23157438-8c6a-41ac-906e-f61a323f0bb5 -->
 
 - **The sketch is exact at its marked points, approximate between them.** The centroid, asymptotes, breakaway and crossings are computed exactly; the curve joining them is drawn smoothly and can be a little off in between. Compute a locus with a script, as the pictures here do, when the in-between shape matters.
-- **The rules assume a rational loop.** A pure delay has no poles and zeros to count, so its locus cannot be sketched this way; lesson 45 handles delay in the frequency domain instead.
-- **Positive feedback flips the rules.** Everything here is for the usual negative feedback; the complementary locus of lesson 38 uses an even count and different asymptote angles.
+- **The rules assume a rational loop.** A pure delay has no poles and zeros to count, so its locus cannot be sketched this way; [[control-theory/45-frequency-response-3|lesson 45]] handles delay in the frequency domain instead.
+- **Positive feedback flips the rules.** Everything here is for the usual negative feedback; the complementary locus of [[control-theory/38-root-locus-3|lesson 38]] uses an even count and different asymptote angles.
 
 ## Check your understanding
 <!-- bite: 98dc790b-8a68-4e01-accd-ac4377d27b29 -->

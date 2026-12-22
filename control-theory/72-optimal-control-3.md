@@ -4,7 +4,7 @@ id: ace6889c-23c6-41cd-8300-e46d1a15bc2f
 
 # Optimal Control 3: Minimum-Energy Control and Deadbeat
 
-Lesson 70 wrote the recipe for the best inputs — what does it actually give when the goal is least effort to a fixed target, and how does that differ from getting there fastest?
+[[control-theory/70-optimal-control-1|Lesson 70]] wrote the recipe for the best inputs — what does it actually give when the goal is least effort to a fixed target, and how does that differ from getting there fastest?
 
 ## Before you start
 <!-- bite: 1b64e95f-4ddb-4eb0-b99e-a433df3b1db1 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What minimum-energy control is
 <!-- bite: c2a9c7e3-bda5-4d8c-bbf9-c3b84dd73a28 -->
 
-Lesson 70's recipe works for any plant, but a nonlinear one left us with a quartic. For a **linear** plant with an effort cost, the recipe solves in closed form, and the answer is worth knowing because it shows the costate doing exactly the "price tag" job the everyday picture promised.
+[[control-theory/70-optimal-control-1|Lesson 70]]'s recipe works for any plant, but a nonlinear one left us with a quartic. For a **linear** plant with an effort cost, the recipe solves in closed form, and the answer is worth knowing because it shows the costate doing exactly the "price tag" job the everyday picture promised.
 
 The problem, in words: **get from where you are to exactly where you want to be in $N$ steps, using as little total effort as possible.**
 
@@ -120,7 +120,7 @@ $$u_k = R^{-1}B^T(A^T)^{N-k-1}G^{-1}(r_N - A^Nx_0), \qquad G = \sum_{i=0}^{N-1}A
 
 $G$ is the **reachability Gramian**. In words, it measures how easily the inputs can move the state, summed over the horizon. For our plant $G = 1 + 4 + 16 + 64 + 256 = 341$, and $r_N - A^Nx_0 = 0 - 96$.
 
-$G$ must be invertible, which is exactly controllability (lesson 62). And the minimum cost is $\tfrac12(r_N - A^Nx_0)^TG^{-1}(r_N - A^Nx_0)$: directions that are hard to reach (small $G$) are expensive.
+$G$ must be invertible, which is exactly controllability ([[control-theory/62-controllability-and-observability-1|lesson 62]]). And the minimum cost is $\tfrac12(r_N - A^Nx_0)^TG^{-1}(r_N - A^Nx_0)$: directions that are hard to reach (small $G$) are expensive.
 
 ## Seeing the cost against the horizon
 <!-- bite: e0307ee5-f39a-415b-8f92-a70aade4c222 -->

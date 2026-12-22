@@ -51,7 +51,7 @@ Design by Root Locus 1 designed a lead and a lag on one loop. Can you do both ag
 ## Worked example 3: what one added pole costs
 <!-- bite: c6d969e3-bacc-46b3-8adb-33ca9af65c0f -->
 
-**Formula.** Routh (lesson 23) on each characteristic equation; asymptotes from the centroid rule of lesson 36.
+**Formula.** Routh ([[control-theory/23-stability-1|lesson 23]]) on each characteristic equation; asymptotes from the centroid rule of [[control-theory/36-root-locus-1|lesson 36]].
 
 **Knowns:** a first-order loop $K/(s(s+2))$, which is stable for every $K > 0$ (its characteristic equation is $s^2 + 2s + K$). Now add one pole: $K/(s(s+2)(s+6))$, characteristic equation $s^3 + 8s^2 + 12s + K$.
 
@@ -60,7 +60,7 @@ Design by Root Locus 1 designed a lead and a lag on one loop. Can you do both ag
 ## Worked example 3 continued: what one added pole costs
 <!-- bite: 9589a21f-1244-406a-b380-0a317def521c -->
 
-**Put in the values:** the centroid moves from $-1$ (two vertical asymptotes) to $(0 - 2 - 6)/3 = \mathbf{-2.67}$ with three asymptotes at $60°$, $180°$ and $300°$. Routh needs $8 \times 12 > K$, so the loop now goes unstable at $\mathbf{K = 96}$, crossing at $\omega = \sqrt{12} = \mathbf{3.464}$ rad/s. A loop that could not be made unstable by gain alone now can: that is the cost side of adding a pole, balanced against the steady-state benefit of an integrator in lesson 36's warning.
+**Put in the values:** the centroid moves from $-1$ (two vertical asymptotes) to $(0 - 2 - 6)/3 = \mathbf{-2.67}$ with three asymptotes at $60°$, $180°$ and $300°$. Routh needs $8 \times 12 > K$, so the loop now goes unstable at $\mathbf{K = 96}$, crossing at $\omega = \sqrt{12} = \mathbf{3.464}$ rad/s. A loop that could not be made unstable by gain alone now can: that is the cost side of adding a pole, balanced against the steady-state benefit of an integrator in [[control-theory/36-root-locus-1|lesson 36]]'s warning.
 
 ![Adding a pole at -6 to K/(s(s+2)): the two-pole locus in grey has vertical asymptotes, the three-pole locus in blue has asymptotes at 60, 180 and 300 degrees from -2.67 and crosses the imaginary axis at 3.464j when K is 96.](images/ct-w31-25-we3-pole.svg)
 

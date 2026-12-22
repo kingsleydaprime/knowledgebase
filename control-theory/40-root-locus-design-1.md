@@ -4,7 +4,7 @@ id: a42eea37-3fdd-40b2-87bc-dfe5cabe098c
 
 # Design by Root Locus 1: Lead and Lag Compensators
 
-Lesson 38 let you test any point and name its gain. But what if the pole your specification needs is not on any locus at all — can a compensator bend the locus to reach it?
+[[control-theory/38-root-locus-3|Lesson 38]] let you test any point and name its gain. But what if the pole your specification needs is not on any locus at all — can a compensator bend the locus to reach it?
 
 ## Before you start
 <!-- bite: 435d2d2c-bf73-4997-bbdd-0ee0a4ad3605 -->
@@ -40,11 +40,11 @@ The root locus is a set of railway tracks the poles must ride. If the station yo
 <!-- bite: 0abc0528-5ef1-46e7-b092-9a3b99ad38ad -->
 
 1. **Compensator**: This is an extra transfer function $G_c(s)$ put in the loop whose own poles and zeros reshape the root locus.
-2. **Desired pole**: This is the closed-loop pole the specification asks for, found from the overshoot and settling time (lesson 20). It is also called the design point.
+2. **Desired pole**: This is the closed-loop pole the specification asks for, found from the overshoot and settling time ([[control-theory/20-time-response-2|lesson 20]]). It is also called the design point.
 3. **Angle deficiency**: This is how many degrees of extra angle a compensator must add at the desired pole so that the total reaches $180°$.
 4. **Lead compensator**: This is a compensator whose zero is nearer the origin than its pole. It adds positive angle at the design point and pulls the locus left.
 5. **Lag compensator**: This is a compensator whose pole and zero sit close together near the origin. It hardly moves the locus at the dominant poles but multiplies the low-frequency gain.
-6. **Velocity error constant $K_v$**: This is the number that sets the steady error to a ramp input (lesson 27). A lag compensator raises it by its zero-to-pole ratio.
+6. **Velocity error constant $K_v$**: This is the number that sets the steady error to a ramp input ([[control-theory/27-steady-state-error-2|lesson 27]]). A lag compensator raises it by its zero-to-pole ratio.
 
 ## What adding poles and zeros does
 <!-- bite: 19810acd-8d95-49e8-ac6d-3439099917f1 -->

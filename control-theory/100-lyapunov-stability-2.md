@@ -97,10 +97,10 @@ Lyapunov Stability 1 pinned down stable, asymptotically stable and unstable. Can
 ## Limits: definitions are local and norm-aware
 <!-- bite: c392462b-af10-47e4-b040-fd5409f6eaeb -->
 
-- **Undriven, equilibrium-centred.** The definitions here are for $\dot{x} = f(x, 0, t)$ about an equilibrium (shifted to the origin). Forced responses are a different question (bounded-input stability, lesson 23).
+- **Undriven, equilibrium-centred.** The definitions here are for $\dot{x} = f(x, 0, t)$ about an equilibrium (shifted to the origin). Forced responses are a different question (bounded-input stability, [[control-theory/23-stability-1|lesson 23]]).
 - **Norms change numbers, not verdicts.** The $\epsilon$–$\delta$ balls depend on the norm chosen, but stability itself does not: equivalent norms give equivalent smallness. Report the norm when quoting a $\delta$.
-- **Local by default.** "Asymptotically stable" here means _some_ $\delta_2 > 0$ of starts converge. How large that basin is belongs to lesson 103.
-- **Linear tests are exact only for linear systems.** Eigenvalue and Jordan conditions classify $\dot{x} = Ax$ completely; for nonlinear systems they feed lesson 105's indirect method, with a centre case it cannot decide.
+- **Local by default.** "Asymptotically stable" here means _some_ $\delta_2 > 0$ of starts converge. How large that basin is belongs to [[control-theory/103-lyapunov-stability-5|lesson 103]].
+- **Linear tests are exact only for linear systems.** Eigenvalue and Jordan conditions classify $\dot{x} = Ax$ completely; for nonlinear systems they feed [[control-theory/105-lyapunov-stability-7|lesson 105]]'s indirect method, with a centre case it cannot decide.
 
 ## Check your understanding: worked problems
 <!-- bite: e8e827de-2c61-47bf-8d8c-e7b21ac4c253 -->

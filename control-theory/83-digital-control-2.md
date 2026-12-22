@@ -125,7 +125,7 @@ The magnitudes match the picture (0.607 and 0.819, both inside the unit circle),
 <!-- bite: 31c641fa-07a3-4cfe-8874-f7945dc9fe49 -->
 
 5. **Jitter treated as delay.** A fixed 2 ms latency can be designed around; a delay wandering between 1 and 3 ms changes effective gains every sample. Timer interrupts, not sleeps.
-6. **Differencing a quantised signal.** The derivative of a staircase is spikes, amplified by $1/T$: filter the derivative, or estimate speed with an observer (lesson 66) instead of differencing.
+6. **Differencing a quantised signal.** The derivative of a staircase is spikes, amplified by $1/T$: filter the derivative, or estimate speed with an observer ([[control-theory/66-observers-1|lesson 66]]) instead of differencing.
 
 ## Limits: sampling is part of the loop
 <!-- bite: c5e84246-c95f-432d-a9f9-e8585a354f35 -->

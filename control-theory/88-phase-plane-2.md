@@ -119,7 +119,7 @@ The peaks decay exactly as the portrait shows: $-1.27$, $+0.72$, $-0.17$, $\ldot
 ## Limits: two states, no time
 <!-- bite: ca13706f-c8e3-4ca4-9051-579e3d78ae84 -->
 
-- **Two states only.** A third state needs a volume, not a plane, and the portrait intuition (spirals, separatrices) does not carry over — Lyapunov's method (lessons 99–106) is the higher-dimensional tool.
+- **Two states only.** A third state needs a volume, not a plane, and the portrait intuition (spirals, separatrices) does not carry over — Lyapunov's method ([[control-theory/99-lyapunov-stability-1|lesson 99]]–[[control-theory/106-lyapunov-stability-8|lesson 106]]) is the higher-dimensional tool.
 - **Time is eliminated.** Isoclines and portraits give shapes and stability, never $x_1(t)$: periods and settling times need the equations or a simulation (worked example 3).
 - **Hand portraits are sketches.** Isocline spacing trades accuracy for effort; near saddles and separatrices, small errors flip which side of a divide you land on — verify numerically there.
 

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: 33e1e539-e153-4f8d-a60f-29ae1c2118c6 -->
 
-Lesson 01's car met a hill: a **disturbance**, a second input that nobody chose. Every real loop has some: wind on a drone, load torque on a motor, an open door on a heated room. Block diagrams show them as a second arrow into a summing point. This lesson finds the output when both the reference and the disturbance act at once.
+[[control-theory/01-what-control-theory-is-1|Lesson 01]]'s car met a hill: a **disturbance**, a second input that nobody chose. Every real loop has some: wind on a drone, load torque on a motor, an open door on a heated room. Block diagrams show them as a second arrow into a summing point. This lesson finds the output when both the reference and the disturbance act at once.
 
 ## Think of it like this
 <!-- bite: 7c65e4f6-48d8-4258-ba94-f10713f6d35d -->
@@ -54,7 +54,7 @@ The textbook's example 10: reference $R$ through a summing point (minus the outp
 
 $$C(s) = \frac{G_2}{1 + G_1G_2}\big(G_1R + D\big)$$
 
-Both share the denominator $1 + G_1G_2$: one loop, one characteristic equation, whichever input you look from. The controller $G_1$ appears in the disturbance's numerator only through the denominator, so **a big controller gain shrinks the disturbance's effect**, which is lesson 01's hill, as a formula.
+Both share the denominator $1 + G_1G_2$: one loop, one characteristic equation, whichever input you look from. The controller $G_1$ appears in the disturbance's numerator only through the denominator, so **a big controller gain shrinks the disturbance's effect**, which is [[control-theory/01-what-control-theory-is-1|lesson 01]]'s hill, as a formula.
 
 ## Worked: a disturbance on a motor
 <!-- bite: cc8bf9ff-7474-4aa3-bd5d-04648390e6a8 -->
@@ -72,14 +72,14 @@ So $Y = \dfrac{2KR + 2(s+3)D}{s(s+3) + 2K(s+1)}$.
 ## How much the disturbance moves the output
 <!-- bite: 5f3d029c-2570-4043-a3dd-a3a0acbddc95 -->
 
-Take $K = 10$ and unit steps on both inputs. The steady-state values are the transfer functions at $s = 0$ (lesson 26):
+Take $K = 10$ and unit steps on both inputs. The steady-state values are the transfer functions at $s = 0$ ([[control-theory/26-steady-state-error-1|lesson 26]]):
 
 1. From the reference: $\dfrac{2K}{2K} = 1$. The output follows the reference exactly.
 2. From the disturbance: $\dfrac{2 \times 3}{2K} = \dfrac{3}{K} = 0.3$.
 
 Predict before reading on: what gain $K$ would cut the disturbance's effect to 0.1?
 
-$3/K = 0.1$, so $K = 30$. Raising the controller gain rejects the disturbance better, but lesson 24's Routh test is what tells you whether $K = 30$ is still stable.
+$3/K = 0.1$, so $K = 30$. Raising the controller gain rejects the disturbance better, but [[control-theory/24-stability-2|lesson 24]]'s Routh test is what tells you whether $K = 30$ is still stable.
 
 ## Many inputs, many outputs
 <!-- bite: 1abc2942-0a00-4805-8ddd-419629d5f079 -->
@@ -88,7 +88,7 @@ A system with several inputs and several outputs (MIMO) is handled the same way,
 
 $$C_1 = T_{11}R_1 + T_{12}R_2, \qquad C_2 = T_{21}R_1 + T_{22}R_2$$
 
-where $T_{ij}$ is the transfer function from input $j$ to output $i$, found with every other input set to zero. Arranged in a matrix, $\mathbf{C} = T(s)\mathbf{R}$: the **transfer function matrix**. The off-diagonal terms are the **coupling** that makes MIMO hard (lesson 02), and state space (lesson 56) is the cleaner way to handle them.
+where $T_{ij}$ is the transfer function from input $j$ to output $i$, found with every other input set to zero. Arranged in a matrix, $\mathbf{C} = T(s)\mathbf{R}$: the **transfer function matrix**. The off-diagonal terms are the **coupling** that makes MIMO hard ([[control-theory/02-what-control-theory-is-2|lesson 02]]), and state space ([[control-theory/56-state-space-1|lesson 56]]) is the cleaner way to handle them.
 
 ## Seeing coupling
 <!-- bite: 7d16b8c6-1d01-4c94-b2a7-600554e85fc2 -->
@@ -129,7 +129,7 @@ A shower has all four. Open the hot tap and the water gets hotter and there's mo
 <!-- bite: d26168d1-49d2-4311-ac0b-bb7d305e6c80 -->
 
 
-**Put in the values:** denominator $s^2 + 33s + 30$. From $R$ alone: $2 \times 1 = \mathbf{2}$. From $D$ alone: $-1 \times 3/15 = \mathbf{-0.2}$. Total $\mathbf{1.8}$, which is what the simulated step response settles at — superposition verified in the time domain, not just at DC. Raising $K$ to 30 would halve the disturbance's $-0.2$ to $-0.1$ (the textbook's question above), at a stability price lesson 23 audits.
+**Put in the values:** denominator $s^2 + 33s + 30$. From $R$ alone: $2 \times 1 = \mathbf{2}$. From $D$ alone: $-1 \times 3/15 = \mathbf{-0.2}$. Total $\mathbf{1.8}$, which is what the simulated step response settles at — superposition verified in the time domain, not just at DC. Raising $K$ to 30 would halve the disturbance's $-0.2$ to $-0.1$ (the textbook's question above), at a stability price [[control-theory/23-stability-1|lesson 23]] audits.
 
 ![The motor disturbance loop with K equals 15, a reference step of 2 and a disturbance step of minus 1 applied together. From the reference alone the output would settle at 2, from the opposing disturbance alone at minus 0.2. Superposition adds them: the output settles at 1.8.](images/sweep-w29-11-motor.svg)
 
@@ -158,7 +158,7 @@ A shower has all four. Open the hot tap and the water gets hotter and there's mo
 3. **Expecting different characteristic equations** for different inputs. A single loop has one denominator.
 4. **Forgetting to check stability** after raising a gain to reject disturbances.
 5. **Losing a disturbance's sign.** Worked example 1: $D = -2$ with DC gain $\tfrac13$ contributes $-\tfrac23$. Superposition adds _signed_ contributions; magnitudes alone give the wrong total whenever inputs oppose.
-6. **Reading a MIMO diagonal as the whole story.** Worked example 3: tuning $C_2$ from $T_{22}$ alone misses the $-0.8$ arriving through $T_{21}$. Off-diagonal terms are the coupling lesson 02 warned about, with numbers on.
+6. **Reading a MIMO diagonal as the whole story.** Worked example 3: tuning $C_2$ from $T_{22}$ alone misses the $-0.8$ arriving through $T_{21}$. Off-diagonal terms are the coupling [[control-theory/02-what-control-theory-is-2|lesson 02]] warned about, with numbers on.
 
 ## Check your understanding
 <!-- bite: b8f438f2-8ade-44b4-b2f7-66e4b149137c -->
@@ -220,7 +220,7 @@ Try each one before you open the answer.
 
 - **Linear systems only.** A saturating actuator or a sticking valve makes effects non-additive; superposition then fails exactly when the loop is working hardest (pitfall 1).
 - **One denominator per loop, not per input.** All inputs share the characteristic equation, so a loop unstable from one input is unstable from every input — checking one transfer function checks the poles of all.
-- **The transfer matrix grows fast.** A $2 \times 2$ is readable; a $10 \times 10$ plant wants state space (lesson 56), where coupling lives in the $A$ matrix instead of forty-five separate transfer functions.
+- **The transfer matrix grows fast.** A $2 \times 2$ is readable; a $10 \times 10$ plant wants state space ([[control-theory/56-state-space-1|lesson 56]]), where coupling lives in the $A$ matrix instead of forty-five separate transfer functions.
 
 ## Check your understanding: worked problems
 <!-- bite: 9d94b270-8758-4b28-b020-b2a9c3a784a9 -->

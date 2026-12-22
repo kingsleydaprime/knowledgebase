@@ -197,9 +197,9 @@ For $K > 16$, $\zeta = \dfrac{4}{\sqrt{K}} \ge 0.6$ needs $K \le 44.4$. For $K <
 ## Limits: one parameter at a time
 <!-- bite: e5e6dfbf-57f0-4f05-b16b-0ea967bc777f -->
 
-- **Several parameters together.** The root locus handles one uncertain number at a time. When many drift at once, engineers use frequency-domain tools: the gain and phase margins of lessons 45–48 and, for guaranteed bounds, $H_\infty$ control (lesson 69).
+- **Several parameters together.** The root locus handles one uncertain number at a time. When many drift at once, engineers use frequency-domain tools: the gain and phase margins of [[control-theory/45-frequency-response-3|lesson 45]]–[[control-theory/48-frequency-response-6|lesson 48]] and, for guaranteed bounds, $H_\infty$ control ([[control-theory/118-h2-and-h-infinity-control|lesson 118]]).
 - **Unmodelled dynamics.** A pole the model left out (a fast sensor, a flexible shaft) can't be covered by any range of the parameters you did model. Keep some margin for it.
-- **Adapting instead of tolerating.** When the range is too wide for any fixed controller, the controller can retune itself as the plant changes: gain scheduling and adaptive control (lessons 111–114).
+- **Adapting instead of tolerating.** When the range is too wide for any fixed controller, the controller can retune itself as the plant changes: gain scheduling and adaptive control ([[control-theory/111-nonlinear-design-1|lesson 111]]–[[control-theory/114-nonlinear-design-4|lesson 114]]).
 
 ## Check your understanding
 <!-- bite: 152101de-2f8c-4c90-9d44-f1b79e68bcd6 -->

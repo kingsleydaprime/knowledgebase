@@ -4,7 +4,7 @@ id: 44592aa0-6c0a-47ed-9aec-525107421eb4
 
 # Root Locus 1: Sketching the Locus
 
-Lesson 34 showed that raising the gain eventually makes a loop oscillate. Before you raise it, can you see where every closed-loop pole will travel — and which gain sends it over the edge?
+[[control-theory/34-pid-control-3|Lesson 34]] showed that raising the gain eventually makes a loop oscillate. Before you raise it, can you see where every closed-loop pole will travel — and which gain sends it over the edge?
 
 ## Before you start
 <!-- bite: cfb43218-2a85-4691-9de8-37e7b996acba -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the root locus is
 <!-- bite: 1237faa4-0817-426d-a97e-654ac98ed29b -->
 
-Lesson 24 found that the loop $L(s) = K/(s(s+1)(s+2))$ is stable for $0 < K < 6$. But it said nothing about *how* the response changes on the way: is $K = 1$ sluggish? Is $K = 4$ wobbly? The root locus answers that with one picture: the path of every closed-loop pole as $K$ goes from 0 to infinity.
+[[control-theory/24-stability-2|Lesson 24]] found that the loop $L(s) = K/(s(s+1)(s+2))$ is stable for $0 < K < 6$. But it said nothing about *how* the response changes on the way: is $K = 1$ sluggish? Is $K = 4$ wobbly? The root locus answers that with one picture: the path of every closed-loop pole as $K$ goes from 0 to infinity.
 
 The closed-loop poles are the roots of $1 + KG(s)H(s) = 0$, which is the same as $KG(s)H(s) = -1$. A complex number equals $-1$ when its size is 1 and its angle is 180°, so that one equation splits in two:
 
@@ -34,7 +34,7 @@ The angle condition alone decides the *shape* of the locus, because it doesn't i
 
 ![For L = K/(s(s + 1)(s + 2)) at the point s = j1.414: arrows from the poles at 0, -1 and -2 have angles 90, 54.7 and 35.3 degrees, adding to 180, so the point is on the locus; their lengths 1.414, 1.732 and 2.449 multiply to 6, so K = 6 puts a pole there.](images/sweep-rl-conditions.svg)
 
-Both conditions checked at one point, $s = j1.414$, where lesson 23 said the loop starts to oscillate. Each factor $s - p$ is an arrow from a pole to the point. The angle condition: the three angles add to exactly 180°, so the point is on the locus. The magnitude condition: the three lengths multiply to 6, so $K = 6$ puts a closed-loop pole there. That's the ultimate gain $K_u = 6$ from Routh, found a second way.
+Both conditions checked at one point, $s = j1.414$, where [[control-theory/23-stability-1|lesson 23]] said the loop starts to oscillate. Each factor $s - p$ is an arrow from a pole to the point. The angle condition: the three angles add to exactly 180°, so the point is on the locus. The magnitude condition: the three lengths multiply to 6, so $K = 6$ puts a closed-loop pole there. That's the ultimate gain $K_u = 6$ from Routh, found a second way.
 
 ## Think of it like this
 <!-- bite: 3e85af48-495f-4220-b912-96b960a2a759 -->
@@ -117,7 +117,7 @@ That gives $s = -0.423$ and $s = -1.577$. Only $-0.423$ is on a locus segment, s
 ## Drawing the locus: crossing the imaginary axis
 <!-- bite: 977a8852-4331-449b-ae69-835aee5270e8 -->
 
-**Step 5.** Where do the branches cross into the right half plane? Lesson 23's Routh test found it: at $K = 6$, at $s = \pm j1.414$. Those two points pin down where the loop goes unstable.
+**Step 5.** Where do the branches cross into the right half plane? [[control-theory/23-stability-1|Lesson 23]]'s Routh test found it: at $K = 6$, at $s = \pm j1.414$. Those two points pin down where the loop goes unstable.
 
 ![Step 5: the imaginary-axis crossings at plus and minus 1.414j, marked as orange dots, which the branches reach at K = 6.](images/ct-rl-step-5.svg)
 
@@ -140,7 +140,7 @@ Follow the two branches that start at 0 and $-1$, and you have the typical story
 
 That one picture explains the whole $K_p$ row of the PID tuning table: higher gain is faster, overshoots more, and is less stable. The locus is *why*.
 
-Compare our car from lesson 13. It has one pole, so its locus is a single branch running left from $-0.05$ forever: a first-order loop can't go unstable from gain alone. Real cars can, because of delay, which lesson 45 handles.
+Compare our car from [[control-theory/13-block-diagrams-1|lesson 13]]. It has one pole, so its locus is a single branch running left from $-0.05$ forever: a first-order loop can't go unstable from gain alone. Real cars can, because of delay, which [[control-theory/45-frequency-response-3|lesson 45]] handles.
 
 ## Pole–zero cancellation: a warning
 <!-- bite: bb070c77-a36e-43ac-a6e4-05f0ce9910e2 -->
@@ -148,7 +148,7 @@ Compare our car from lesson 13. It has one pole, so its locus is a single branch
 The locus offers a tempting move: put a controller zero exactly on a bad plant pole to cancel it. Don't rely on it.
 
 1. **It never cancels exactly.** Your model of the pole is approximate, so a tiny pole–zero pair survives where the real pole is.
-2. **If the cancelled pole is unstable, the system is still unstable.** The pole is still there; you've only hidden it from the output. Inside, a state grows without limit while the output looks perfect, until something saturates or breaks. This is the most dangerous mistake in classical design, and lesson 62 gives it a name: the mode has become unobservable.
+2. **If the cancelled pole is unstable, the system is still unstable.** The pole is still there; you've only hidden it from the output. Inside, a state grows without limit while the output looks perfect, until something saturates or breaks. This is the most dangerous mistake in classical design, and [[control-theory/62-controllability-and-observability-1|lesson 62]] gives it a name: the mode has become unobservable.
 3. **Cancelling a stable, well-damped, well-known pole is fine.** Lag design does it on purpose. Cancelling anything near the imaginary axis or in the right half plane is not.
 
 ## Check your understanding

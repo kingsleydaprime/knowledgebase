@@ -159,7 +159,7 @@ PID is remarkable value for three numbers, but it has limits:
 2. **Strongly coupled inputs and outputs**: loops fight each other. → [[control-theory/56-state-space-1|56 — State Space 1: States and the State Equation]] and LQR
 3. **Hard limits on states**, not just inputs: model predictive control. → [[control-theory/80-lqg-and-mpc-1|80 — LQG and MPC 1: Lost Margins and Receding Horizons]]
 4. **Strong nonlinearity** across the operating range: gain scheduling.
-5. **A right-half-plane zero**: it caps the speed no matter how you tune (lesson 04).
+5. **A right-half-plane zero**: it caps the speed no matter how you tune ([[control-theory/04-modelling-2|lesson 04]]).
 
 But start with PID. The usual failure isn't that PID was too weak; it's that it was tuned badly, written without anti-windup, or differentiating a noisy signal.
 
@@ -230,7 +230,7 @@ Work each one out on paper first, then type your answer.
 
 Using the program above, with anti-windup on:
 
-1. Set `ki=0` and find, by trial, the smallest `kp` that gets within 0.5 m/s of 20 at $t = 40$ s. (Predict first from lesson 26: you need $1/(1 + K_p/50) \times 20 < 0.5$.)
+1. Set `ki=0` and find, by trial, the smallest `kp` that gets within 0.5 m/s of 20 at $t = 40$ s. (Predict first from [[control-theory/26-steady-state-error-1|lesson 26]]: you need $1/(1 + K_p/50) \times 20 < 0.5$.)
 2. Restore `ki=100` and try `kd=200` with `beta=1`, then `beta=0`. Watch the peak.
 3. Change the engine limit to 1500 N. Does anti-windup still matter more or less?
 
@@ -256,5 +256,5 @@ You can tune a PID by hand and by recipe, and you've run one with every practica
 
 **Where it sits:** lesson 35 of 122, part 4 of 4 on PID control.
 
-**Source:** `[reference]`, assembled from standard control texts. The program was run as shown; its output and lesson 32's figures come from the same controller in `scripts/diagrams/control_theory.py`.
+**Source:** `[reference]`, assembled from standard control texts. The program was run as shown; its output and [[control-theory/32-pid-control-1|lesson 32]]'s figures come from the same controller in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-22-` images from `scripts/diagrams/control_wave30.py`, which asserts every Ziegler-Nichols, lambda and weighting number before drawing.

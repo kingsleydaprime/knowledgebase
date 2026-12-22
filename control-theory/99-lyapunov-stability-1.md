@@ -40,7 +40,7 @@ What does it mean, precisely, for a start near an equilibrium to stay near it â€
 ## Why we need a careful definition
 <!-- bite: 24d8926b-4b50-4bab-8cdc-050c7d7ee9b1 -->
 
-The phase plane (lessons 87 to 92) drew stability. That works for two states. For three or more, and to *prove* stability rather than eyeball it, we need a precise definition, and that's what the Russian mathematician Aleksandr Lyapunov gave in 1892. This lesson and the next three follow the MIT course notes on Lyapunov stability that the author studied.
+The phase plane ([[control-theory/87-phase-plane-1|lesson 87]] to [[control-theory/92-phase-plane-6|lesson 92]]) drew stability. That works for two states. For three or more, and to *prove* stability rather than eyeball it, we need a precise definition, and that's what the Russian mathematician Aleksandr Lyapunov gave in 1892. This lesson and the next three follow the MIT course notes on Lyapunov stability that the author studied.
 
 Consider an undriven system, in continuous time (CT) or discrete time (DT):
 
@@ -80,7 +80,7 @@ Three more definitions build on the first.
 
 **Asymptotically stable**: stable i.s.L., **and** there's a $\delta_2 > 0$ such that starting within $\delta_2$ makes $x(t) \to 0$.
 
-**Marginally stable**: stable i.s.L. but not asymptotically stable. The frictionless pendulum (lesson 87) is one: small swings stay small, but never die.
+**Marginally stable**: stable i.s.L. but not asymptotically stable. The frictionless pendulum ([[control-theory/87-phase-plane-1|lesson 87]]) is one: small swings stay small, but never die.
 
 **Unstable**: not stable i.s.L.
 

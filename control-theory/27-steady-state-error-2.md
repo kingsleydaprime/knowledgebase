@@ -68,7 +68,7 @@ Turn it round: choose the gain to meet a required error. For $G(s) = \dfrac{K(s 
 
 $$K_v = \lim_{s\to0}sG(s) = \frac{5K}{6 \times 7 \times 8} = \frac{5K}{336}, \qquad e_{ss} = \frac{1}{K_v} = 0.1 \;\Rightarrow\; K_v = 10 \;\Rightarrow\; K = 672$$
 
-Then check that $K = 672$ keeps the closed loop stable (Routh, lesson 24), since a high gain bought for accuracy may cost stability.
+Then check that $K = 672$ keeps the closed loop stable (Routh, [[control-theory/24-stability-2|lesson 24]]), since a high gain bought for accuracy may cost stability.
 
 ## Seeing the designed gain
 <!-- bite: 62374be2-b39d-40d3-92de-2a351d332a5a -->
@@ -80,7 +80,7 @@ The design, simulated: ramp in, and the gap between ramp and output. It swings a
 ## Worked example 4: designing a gain for a ramp specification
 <!-- bite: 52defdab-1333-4b53-9f2d-55045fe4be58 -->
 
-**Formula.** Work backwards: required lag gives required $K_v$, and $K_v$ gives $K$. Then check stability (lesson 23) before believing it.
+**Formula.** Work backwards: required lag gives required $K_v$, and $K_v$ gives $K$. Then check stability ([[control-theory/23-stability-1|lesson 23]]) before believing it.
 
 **Knowns:** $G(s) = K(s + 2)/[s(s + 3)(s + 5)]$ (type 1); required ramp lag $e_{ss} = 0.2$ for a unit ramp.
 

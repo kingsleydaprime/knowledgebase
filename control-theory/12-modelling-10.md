@@ -23,7 +23,7 @@ In words first: volume in the tank changes by inflow minus outflow. With tank cr
 
 $$A\frac{dh}{dt} = q_i - q_o$$
 
-Two outflow laws cover most tanks. A **linear resistance** (a long narrow pipe, laminar flow) gives $q_o = h/R_f$, and the balance becomes lesson 10's first-order lag with $\tau = AR_f$ and $H/Q_i = R_f/(AR_fs + 1)$. An **orifice** (a hole in the tank) gives $q_o = k\sqrt{h}$ by Torricelli's law — nonlinear, and linearised at the operating level in worked example 4.
+Two outflow laws cover most tanks. A **linear resistance** (a long narrow pipe, laminar flow) gives $q_o = h/R_f$, and the balance becomes [[control-theory/10-modelling-8|lesson 10]]'s first-order lag with $\tau = AR_f$ and $H/Q_i = R_f/(AR_fs + 1)$. An **orifice** (a hole in the tank) gives $q_o = k\sqrt{h}$ by Torricelli's law — nonlinear, and linearised at the operating level in worked example 4.
 
 ## Worked example 3: a tank with a linear outlet
 <!-- bite: b69dd52a-c552-4f5c-a53d-77aed52ea433 -->
@@ -45,7 +45,7 @@ Two outflow laws cover most tanks. A **linear resistance** (a long narrow pipe, 
 ## Worked example 4: linearising an orifice tank
 <!-- bite: 9adbeabd-079f-4550-a7b6-f48fa3849e6d -->
 
-**Formula.** Linearise $q_o = k\sqrt{h}$ at $h_0$: $\left.\dfrac{dq_o}{dh}\right|_{h_0} = \dfrac{k}{2\sqrt{h_0}}$, so the small-signal resistance is $R_f = \dfrac{2\sqrt{h_0}}{k}$, and $\Delta H/\Delta Q_i = R_f/(AR_fs + 1)$ for _small_ changes about $h_0$ (lesson 10's recipe).
+**Formula.** Linearise $q_o = k\sqrt{h}$ at $h_0$: $\left.\dfrac{dq_o}{dh}\right|_{h_0} = \dfrac{k}{2\sqrt{h_0}}$, so the small-signal resistance is $R_f = \dfrac{2\sqrt{h_0}}{k}$, and $\Delta H/\Delta Q_i = R_f/(AR_fs + 1)$ for _small_ changes about $h_0$ ([[control-theory/10-modelling-8|lesson 10]]'s recipe).
 
 **Knowns:** $A = 2$ m², orifice $q_o = 0.4\sqrt{h}$ m³/s, operating at $h_0 = 4$ m (so $q_{o0} = 0.4 \times 2 = 0.8$ m³/s in, steady). Inflow is then stepped up by $\Delta q_i = 0.2$ m³/s.
 
@@ -91,7 +91,7 @@ The Euler values sit a hair above the exact ones (75.7 °C against the exact 75.
 ## Common pitfalls
 <!-- bite: 32323938-1469-4240-8410-09ab27c8b745 -->
 
-1. **Adding parallel thermal resistances.** Worked example 2: two leak paths combine as $R_1R_2/(R_1 + R_2) = 0.375$ K/W, never as a sum. Series paths add; parallel paths reciprocal-add, exactly as in lesson 05.
+1. **Adding parallel thermal resistances.** Worked example 2: two leak paths combine as $R_1R_2/(R_1 + R_2) = 0.375$ K/W, never as a sum. Series paths add; parallel paths reciprocal-add, exactly as in [[control-theory/05-modelling-3|lesson 05]].
 2. **Unit slips in $\tau = R_{th}C_{th}$.** K/W times J/K is seconds. Mixing kilowatts with joules, or minutes with seconds, moves $\tau$ by sixty or a thousand — worked example 1's 100 s becomes nonsense before any dynamics go wrong.
 3. **Steady-state versus transient confusion.** $PR_{th}$ is where the temperature _ends_, not where it is at $t = \tau$ (there it has covered only 63% of the rise). Half the wrong answers in this topic are settled values quoted mid-transient.
 
@@ -106,7 +106,7 @@ The Euler values sit a hair above the exact ones (75.7 °C against the exact 75.
 <!-- bite: 6843ddee-d9a5-4932-a448-a580bff393bb -->
 
 - **One temperature is an idealisation.** A block heated at one face has a gradient; the lumped model is good when conduction inside is fast compared with leaking out, and poor for long thin rods or badly stirred tanks. Two-node models (worked example 2's spirit, extended) are the usual fix.
-- **Resistances drift.** $R_{th}$ depends on temperature and airflow; $R_f$ on viscosity and fouling. The time constants above are operating-point numbers, exactly as in lesson 10.
+- **Resistances drift.** $R_{th}$ depends on temperature and airflow; $R_f$ on viscosity and fouling. The time constants above are operating-point numbers, exactly as in [[control-theory/10-modelling-8|lesson 10]].
 - **Orifice flow is not always $k\sqrt{h}$.** At very low heads surface tension and viscosity take over (laminar, nearly linear), and a draining tank's $k$ changes if the hole fouls. Check the regime before linearising.
 - **Consistent time units are part of the model.** $C_{th}$ in J/K forces seconds and watts; a per-hour capacitance with a per-second power is a factor of 3600 waiting to happen (pitfall 2).
 
@@ -138,7 +138,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The linearised resistance belongs to the neighbourhood of 4 m; near empty the true $dq/dh$ is much larger (the square-root curve steepens), so both gain and time constant are wrong there. Re-linearise at the new operating level, use several local models (gain scheduling, lesson 10), or simulate the nonlinear balance directly as in the runnable check.
+   The linearised resistance belongs to the neighbourhood of 4 m; near empty the true $dq/dh$ is much larger (the square-root curve steepens), so both gain and time constant are wrong there. Re-linearise at the new operating level, use several local models (gain scheduling, [[control-theory/10-modelling-8|lesson 10]]), or simulate the nonlinear balance directly as in the runnable check.
 
    </details>
 

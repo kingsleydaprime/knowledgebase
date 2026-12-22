@@ -4,7 +4,7 @@ id: 14950c35-cfd5-48d0-aa57-944b7ae6f92d
 
 # Frequency Response 3: Loop Shaping, Bandwidth and Margins
 
-Lesson 43 drew Bode plots of loops you already had. How do you shape one on purpose — and read off, in numbers, how close it sits to instability?
+[[control-theory/43-frequency-response-1|Lesson 43]] drew Bode plots of loops you already had. How do you shape one on purpose — and read off, in numbers, how close it sits to instability?
 
 ## Before you start
 <!-- bite: c58cbefb-f9fc-4e3f-b8e6-3eeeffa60ed9 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What loop shaping is
 <!-- bite: f7152c4e-70de-445d-a8ee-88276d1f74ae -->
 
-Lesson 43 drew Bode plots. Now we use them. The big idea: you don't design the closed loop directly. You shape the **open-loop** gain $L(j\omega)$, because it's what you can see and what the controller directly changes. Then you read off two numbers that say how far the loop is from going unstable, and lesson 24's "stability needs a margin" finally gets measured.
+[[control-theory/43-frequency-response-1|Lesson 43]] drew Bode plots. Now we use them. The big idea: you don't design the closed loop directly. You shape the **open-loop** gain $L(j\omega)$, because it's what you can see and what the controller directly changes. Then you read off two numbers that say how far the loop is from going unstable, and [[control-theory/24-stability-2|lesson 24]]'s "stability needs a margin" finally gets measured.
 
 ## Think of it like this
 <!-- bite: ee9ffd60-e5f5-4de6-8454-08e62f7abdd4 -->
@@ -44,7 +44,7 @@ Think of the loop as a guard who listens for trouble and shoves back. You want t
 ## Sensitivity and its partner
 <!-- bite: 8c51230a-314c-4245-a88d-84d8b4a9abdb -->
 
-Two closed-loop transfer functions matter, both built from $L$ (lesson 13):
+Two closed-loop transfer functions matter, both built from $L$ ([[control-theory/13-block-diagrams-1|lesson 13]]):
 
 $$T = \frac{L}{1+L} \qquad\qquad S = \frac{1}{1+L} \qquad\qquad S + T = 1$$
 
@@ -60,7 +60,7 @@ And $S + T = 1$ is the trap you can't escape: **you cannot make both small at th
 
 ![S and T for our loop L = 1/(s(s + 1)(s + 2)) against frequency. At low frequency T is near 1 and S near 0; at high frequency the other way round. In between S peaks at M_s = 1.57 near 0.73 rad/s.](images/sweep-s-and-t.svg)
 
-Our loop's $|S|$ and $|T|$ across frequency. On the left, where $|L|$ is big, $T \approx 1$ and $S \approx 0$: references are followed, disturbances crushed. On the right it flips. In the middle is the price: $|S|$ climbs to 1.57 near 0.73 rad/s, so disturbances at that frequency come out 57% bigger than with no control at all. Lesson 49 meets this number again.
+Our loop's $|S|$ and $|T|$ across frequency. On the left, where $|L|$ is big, $T \approx 1$ and $S \approx 0$: references are followed, disturbances crushed. On the right it flips. In the middle is the price: $|S|$ climbs to 1.57 near 0.73 rad/s, so disturbances at that frequency come out 57% bigger than with no control at all. [[control-theory/49-nyquist-1|Lesson 49]] meets this number again.
 
 ## The shape to aim for
 <!-- bite: 46fb3066-4dd0-422d-8fbd-d77005ca55ab -->
@@ -121,11 +121,11 @@ Targets: **PM of at least 45°, GM of at least 6 dB** (a factor of 2). Below abo
 ## Margins on our loop
 <!-- bite: 69f4a2df-f8a6-43f6-a3fa-cd02180c62dc -->
 
-Back to $L = K/(s(s+1)(s+2))$ with $K = 1$, whose Bode plot you saw in lesson 43.
+Back to $L = K/(s(s+1)(s+2))$ with $K = 1$, whose Bode plot you saw in [[control-theory/43-frequency-response-1|lesson 43]].
 
 ![The Bode plot of 1 over s times s plus 1 times s plus 2 with its margins marked: at crossover, 0.446 radians per second, the phase is minus 126.6 degrees, so the phase margin is 53.4 degrees; at 1.414 radians per second, where the phase is minus 180 degrees, the magnitude is minus 15.6 decibels, which is the gain margin.](images/ct-margins.svg)
 
-1. **Gain margin.** The phase is −180° at 1.414 rad/s, where $|L| = 1/6$, or −15.6 dB. So GM = 6, matching lesson 23: the loop goes unstable at $K = 6$.
+1. **Gain margin.** The phase is −180° at 1.414 rad/s, where $|L| = 1/6$, or −15.6 dB. So GM = 6, matching [[control-theory/23-stability-1|lesson 23]]: the loop goes unstable at $K = 6$.
 2. **Phase margin.** $|L| = 1$ at $\omega_c = 0.446$ rad/s, where the phase is $-90° - \tan^{-1}0.446 - \tan^{-1}0.223 = -126.6°$. So PM = 53.4°.
 
 ## From phase margin to damping
@@ -135,7 +135,7 @@ Here's the rule of thumb that bridges the frequency plot and the step response:
 
 $$\zeta \approx \frac{PM}{100}$$
 
-with PM in degrees. So our 53° of phase margin means $\zeta \approx 0.53$: about 14% overshoot (lesson 20's table). And the classic 70° gives $\zeta \approx 0.7$. This is why an engineer can tune on a Bode plot while thinking about overshoot.
+with PM in degrees. So our 53° of phase margin means $\zeta \approx 0.53$: about 14% overshoot ([[control-theory/20-time-response-2|lesson 20]]'s table). And the classic 70° gives $\zeta \approx 0.7$. This is why an engineer can tune on a Bode plot while thinking about overshoot.
 
 Now add a delay of 0.5 s to the loop, from a slow sensor. It doesn't change $|L|$, so crossover stays at 0.446 rad/s, but it adds $-\omega T = -0.446 \times 0.5 = -0.223$ rad, which is −12.8°. Phase margin drops to 40.6°, and the overshoot rises to about 25%. That's delay "taking away the thing keeping you stable", in numbers.
 

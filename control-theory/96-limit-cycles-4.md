@@ -114,7 +114,7 @@ The bound turns negative at $c = 2$ — inside that circle the flow can only poi
 ## Limits: two dimensions, one-way implications
 <!-- bite: 86444ead-0eef-4b04-87c7-cdcd9a4fb0e4 -->
 
-- **Two states only.** In three dimensions a bounded trajectory can wander for ever without repeating (chaos, lesson 103) — neither theorem survives.
+- **Two states only.** In three dimensions a bounded trajectory can wander for ever without repeating (chaos, [[control-theory/103-lyapunov-stability-5|lesson 103]]) — neither theorem survives.
 - **Sufficient, not necessary.** Bendixson ruling nothing out, or divergence changing sign, says nothing about existence. Non-existence proofs need the sign to hold; existence needs the trap *and* condition 1.
 - **Existence is not location or stability.** Poincaré–Bendixson promises at least one periodic orbit inside the trap — worked example 2 then finds it at $r = 1.41$ by polar form, but the theorem alone gives neither its size nor its type.
 

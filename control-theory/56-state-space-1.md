@@ -4,7 +4,7 @@ id: 2e4bc6b0-6c02-48a3-b93e-2a498a56a7dd
 
 # State Space 1: States and the State Equation
 
-Lessons 36 to 55 judged one loop at a time through one transfer function. What if a system has four motors and six ways to move — how do you write a model that holds all of it at once?
+[[control-theory/36-root-locus-1|Lesson 36]] to [[control-theory/55-inverse-nyquist-plots-2|lesson 55]] judged one loop at a time through one transfer function. What if a system has four motors and six ways to move — how do you write a model that holds all of it at once?
 
 ## Before you start
 <!-- bite: 6e4bf2b0-52c4-4bc3-a25f-fe9fb8c7e4e4 -->
@@ -94,7 +94,7 @@ Because the state is a point $(x_1, x_2)$, you can draw it moving. Push the susp
 
 ![The suspension's state plotted as position against speed after being released from 5 centimetres below rest: the point spirals clockwise into the origin; on the first swing the speed peaks at 0.22 metres per second and the body overshoots rest by 8 millimetres, and each turn is smaller.](images/ct-suspension-state.svg)
 
-That picture is a **trajectory** in the **state plane**. Lesson 87 turns this one picture into a whole method for nonlinear systems.
+That picture is a **trajectory** in the **state plane**. [[control-theory/87-phase-plane-1|Lesson 87]] turns this one picture into a whole method for nonlinear systems.
 
 ## Many coordinate choices, one system
 <!-- bite: 7cf0f4bf-e8a4-4e7d-925d-af72fe5ac259 -->
@@ -103,7 +103,7 @@ State representations aren't unique. We could have used position and *momentum*,
 
 $$\bar{A} = TAT^{-1}, \quad \bar{B} = TB, \quad \bar{C} = CT^{-1}$$
 
-Different coordinates, same system. The **eigenvalues of $A$ don't change** under this swap, which is the first hint that they, not the matrix entries, carry the physical meaning. Lesson 57 shows they are exactly the poles.
+Different coordinates, same system. The **eigenvalues of $A$ don't change** under this swap, which is the first hint that they, not the matrix entries, carry the physical meaning. [[control-theory/57-state-space-2|Lesson 57]] shows they are exactly the poles.
 
 ## Why bother
 <!-- bite: 9bd60953-9255-4697-aeb9-fc344914f1a1 -->
@@ -111,7 +111,7 @@ Different coordinates, same system. The **eigenvalues of $A$ don't change** unde
 Transfer functions work fine for one input and one output. The case for state space:
 
 1. **Many inputs and outputs are natural.** $B$ just gets wider and $C$ taller.
-2. **Hidden behaviour is visible.** A transfer function only sees input to output. State space shows states that run away inside while the output looks fine: lesson 36's cancellation trap, now something you can write down.
+2. **Hidden behaviour is visible.** A transfer function only sees input to output. State space shows states that run away inside while the output looks fine: [[control-theory/36-root-locus-1|lesson 36]]'s cancellation trap, now something you can write down.
 3. **Time-varying and nonlinear systems fit.** $A(t)$ is no harder to write, and $\dot{\mathbf{x}} = f(\mathbf{x}, \mathbf{u})$ covers nonlinear plants.
 4. **Starting conditions are built in.** Transfer functions assume everything starts at rest.
 5. **Better numbers.** Matrix calculations are far more reliable than finding roots of high-order polynomials. Beyond about ten states, transfer-function methods become numerically untrustworthy.
@@ -215,7 +215,7 @@ The state starts at $(0.1, -0.2)$, accelerates as worked example 1's derivative 
 ## Limits: states are a modelling choice
 <!-- bite: 606de645-42ce-4e98-a7b5-b62a88cf1170 -->
 
-- **Realizations are not unique, and some are fragile.** Worked example 3's mixed coordinates are correct but harder to read; a badly chosen pair can hide a mode (lesson 62's unobservable trap) even in a correct-looking model.
+- **Realizations are not unique, and some are fragile.** Worked example 3's mixed coordinates are correct but harder to read; a badly chosen pair can hide a mode ([[control-theory/62-controllability-and-observability-1|lesson 62]]'s unobservable trap) even in a correct-looking model.
 - **Numerical trust has a size limit.** The lesson's claim that roots of high-order polynomials go unreliable beyond about ten states is why the matrix form is preferred for large systems; the state form itself is exact only for the linear model written down.
 - **Initial conditions are part of the model.** A state-space model must be given $\mathbf{x}(0)$; left at zero by default, every simulation starts from rest whether the machine did or not.
 
@@ -289,7 +289,7 @@ Work each one on paper first, then check.
    </details>
 
 2. <!-- q: exact id="b5015c26-faa8-43e8-8f45-88a09013b198" answer="-0.0833" sigfigs="2" accept="-0.0833|-1/12" -->
-   A tank has area $A = 3$ m² and linear outlet resistance $R_f = 4$ s/m² (lesson 12), with state $h$ and inflow $q_i$. In $\dot{h} = ah + bq_i$, what is $a$?
+   A tank has area $A = 3$ m² and linear outlet resistance $R_f = 4$ s/m² ([[control-theory/12-modelling-10|lesson 12]]), with state $h$ and inflow $q_i$. In $\dot{h} = ah + bq_i$, what is $a$?
 
    <details><summary>Answer</summary>
 
@@ -316,7 +316,7 @@ Work each one on paper first, then check.
 
    <details><summary>Answer</summary>
 
-   Energy stores (continuous, summarising the past); eigenvalues, which are the poles of lesson 57.
+   Energy stores (continuous, summarising the past); eigenvalues, which are the poles of [[control-theory/57-state-space-2|lesson 57]].
 
    </details>
 

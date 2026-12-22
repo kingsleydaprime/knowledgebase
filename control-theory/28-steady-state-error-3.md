@@ -4,7 +4,7 @@ id: 5898cbf7-cf77-4aff-b6c9-1b0ed8304001
 
 # Steady-State Error 3: Non-Unity Feedback
 
-Lesson 26 assumed the sensor feeds the output back perfectly and nothing else pushes the plant. What changes when the sensor lies a little — or a load pushes back?
+[[control-theory/26-steady-state-error-1|Lesson 26]] assumed the sensor feeds the output back perfectly and nothing else pushes the plant. What changes when the sensor lies a little — or a load pushes back?
 
 ## Before you start
 <!-- bite: b5d70650-79bf-4dbd-a15a-2c8f810c3684 -->
@@ -34,7 +34,7 @@ You're steering a boat towards a buoy using a compass that reads a few degrees o
 <!-- bite: 25e7aaf0-0785-49cb-94d1-785f823e54c4 -->
 
 1. **True error**: This is $E = R - C$, reference minus actual output. It is what you care about, and it is not always the signal fed into the comparison.
-2. **Actuating signal**: This is $R - HC$, reference minus what the sensor reports. The error constants of lesson 26 are defined for loops where this equals the true error, which needs $H = 1$.
+2. **Actuating signal**: This is $R - HC$, reference minus what the sensor reports. The error constants of [[control-theory/26-steady-state-error-1|lesson 26]] are defined for loops where this equals the true error, which needs $H = 1$.
 3. **Equivalent unity-feedback path $G_e$**: This is a made-up forward path $G/(1 + GH - G)$ whose unity-feedback loop has the same closed-loop response as yours. Its error constants give the true error.
 4. **Disturbance error $e_D$**: This is the steady offset a step disturbance leaves. To shrink it you grow the controller's steady gain, $\lim_{s\to0} G_1(s)$, before the disturbance entry point.
 

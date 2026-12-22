@@ -4,7 +4,7 @@ id: 909e05ae-c113-45a1-af13-d5e2e8dce176
 
 # Inverse Nyquist Plots 1: Reading the Inverse Plot
 
-Lesson 52 priced how wrong a model can be using the curve of $L$. What if you draw $1/L$ instead — what do the margins, the sensitivity circles and the encirclement count become?
+[[control-theory/52-nyquist-4|Lesson 52]] priced how wrong a model can be using the curve of $L$. What if you draw $1/L$ instead — what do the margins, the sensitivity circles and the encirclement count become?
 
 ## Before you start
 <!-- bite: 2cf24ebb-e89f-4ad0-82bd-4b8ed55d2990 -->
@@ -23,14 +23,14 @@ After this lesson you will be able to:
 
 The ordinary Nyquist plot draws $L(j\omega)$: one point per frequency, with size $|L|$ and angle $\angle L$. The **inverse Nyquist plot** draws the reciprocal, $1/L(j\omega)$, point for point at the same frequencies. Nothing is added and nothing is lost: every point is turned into its reciprocal, which keeps the size as $1/|L|$ and flips the angle's sign.
 
-Why draw it? Three reasons, all visible in the pictures below. A loop with an integrator sends $L$ to infinity at low frequency, but sends $1/L$ to the origin, so the awkward infinite arc of lesson 51 becomes a small arc near the origin. The margins become distances and angles measured from the origin of the inverse plane. And the encirclement count on the inverse plot hands you $Z$, the number of unstable closed-loop poles, directly.
+Why draw it? Three reasons, all visible in the pictures below. A loop with an integrator sends $L$ to infinity at low frequency, but sends $1/L$ to the origin, so the awkward infinite arc of [[control-theory/51-nyquist-3|lesson 51]] becomes a small arc near the origin. The margins become distances and angles measured from the origin of the inverse plane. And the encirclement count on the inverse plot hands you $Z$, the number of unstable closed-loop poles, directly.
 
 ## Seeing the loop in the L plane
 <!-- bite: 63a2a118-001f-48e4-b0a0-905f98870b0f -->
 
 ![Nyquist plot of 1/(s(s+1)(s+2)) in the L plane: the curve crosses the negative real axis at -0.167, right of the marked point -1, and curls into the origin; with P = 0 and no encirclement the loop is stable.](images/ct-w31-32-mapping-l.svg)
 
-Our running loop at $K = 1$, drawn the usual way. The crossing at $-1/6$ is the gain margin $6$ of lesson 49, read as "how far the crossing sits from $-1$".
+Our running loop at $K = 1$, drawn the usual way. The crossing at $-1/6$ is the gain margin $6$ of [[control-theory/49-nyquist-1|lesson 49]], read as "how far the crossing sits from $-1$".
 
 ## Seeing the same loop inverted
 <!-- bite: d5b1c794-119b-47ce-b65c-2377780624da -->
@@ -52,7 +52,7 @@ Stand at the origin and look at a lamppost some distance away. Its reciprocal pl
 1. **Inverse Nyquist plot**: This is the curve of $1/L(j\omega)$ as $\omega$ runs from $-\infty$ to $+\infty$. It carries exactly the same information as the Nyquist plot, reciprocated point by point.
 2. **Constant-gain circle**: This is a circle $|L| = M$ in the $L$ plane. In the inverse plane it is the circle $|1/L| = 1/M$, same centre, reciprocal radius.
 3. **Constant-phase ray**: This is a half-line from the origin at a fixed angle, such as the negative real axis. Inversion mirrors it across the real axis, so $-180°$ stays $-180°$ and $-126.6°$ becomes $+126.6°$.
-4. **Sensitivity circle**: This is the forbidden disc $|1 + L| < 1/M_s$ around $-1$ in the $L$ plane (lesson 49). Under inversion it becomes a disc centred on the negative real axis, but not centred at $-1$.
+4. **Sensitivity circle**: This is the forbidden disc $|1 + L| < 1/M_s$ around $-1$ in the $L$ plane ([[control-theory/49-nyquist-1|lesson 49]]). Under inversion it becomes a disc centred on the negative real axis, but not centred at $-1$.
 5. **Inverse encirclement count**: This is the number of clockwise wraps of the inverse curve around $-1$, written $N_{\text{inv}}$. With no right-half-plane zeros it equals $Z$ itself.
 6. **Right-half-plane zeros $P_z$**: This is the count of zeros of $L$ in the right half plane. Each one shifts the inverse count by one, as the criterion below states.
 
@@ -64,7 +64,7 @@ Four rules cover every read-off in this lesson. In words first: reciprocation sw
 1. **Sizes reciprocate.** $|1/L| = 1/|L|$, so a circle of radius $M$ about the origin becomes a circle of radius $1/M$.
 2. **Angles flip sign.** $\angle(1/L) = -\angle L$, a mirror image in the real axis. The negative real axis maps to itself, reversed.
 3. **The point $-1$ is fixed.** $1/(-1) = -1$, so encirclements are still judged around the same point.
-4. **Zero and infinity swap.** Where $L \to \infty$ (an integrator at $\omega \to 0$), $1/L \to 0$; where $L \to 0$ (high frequency), $1/L \to \infty$. The closing arcs of lesson 51 invert with everything else.
+4. **Zero and infinity swap.** Where $L \to \infty$ (an integrator at $\omega \to 0$), $1/L \to 0$; where $L \to 0$ (high frequency), $1/L \to \infty$. The closing arcs of [[control-theory/51-nyquist-3|lesson 51]] invert with everything else.
 
 ## Reading the margins off the inverse plot
 <!-- bite: 6391e812-eddd-444f-af32-ecccadef4cd0 -->
@@ -77,7 +77,7 @@ The two classical margins become origin measurements:
 ## Counting encirclements on the inverse plot
 <!-- bite: 0c745cb0-5d55-41a0-867f-d03b106c41ef -->
 
-The count can be derived from lesson 49's in three lines. Winding numbers add and subtract under products and quotients, and $1/L + 1 = (1 + L)/L$, so the inverse curve's winding about $-1$ is the $L$ curve's winding about $-1$ minus its winding about the origin. That second winding is $P - P_z$: unstable poles of $L$ minus its right-half-plane zeros. Putting lesson 49's $N = Z - P$ together with it gives the criterion in its inverse form:
+The count can be derived from [[control-theory/49-nyquist-1|lesson 49]]'s in three lines. Winding numbers add and subtract under products and quotients, and $1/L + 1 = (1 + L)/L$, so the inverse curve's winding about $-1$ is the $L$ curve's winding about $-1$ minus its winding about the origin. That second winding is $P - P_z$: unstable poles of $L$ minus its right-half-plane zeros. Putting [[control-theory/49-nyquist-1|lesson 49]]'s $N = Z - P$ together with it gives the criterion in its inverse form:
 
 $$\boxed{Z = P_z + N_{\text{inv}}}$$
 
@@ -93,7 +93,7 @@ The criterion at work (worked example 2 below reuses this picture): two clockwis
 ## The sensitivity circle, inverted
 <!-- bite: 3440d603-e87f-4d4d-b6ca-369fb99d6296 -->
 
-In the $L$ plane, $M_s$ forbids the disc $|L + 1| < 1/M_s$: centre $-1$, radius $1/M_s$ (lesson 49). Inversion sends a disc not centred at the origin to another disc, with centre on the negative real axis at
+In the $L$ plane, $M_s$ forbids the disc $|L + 1| < 1/M_s$: centre $-1$, radius $1/M_s$ ([[control-theory/49-nyquist-1|lesson 49]]). Inversion sends a disc not centred at the origin to another disc, with centre on the negative real axis at
 
 $$\text{centre} = \frac{-1}{1 - 1/M_s^2}, \qquad \text{radius} = \frac{1/M_s}{1 - 1/M_s^2}$$
 

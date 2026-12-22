@@ -4,7 +4,7 @@ id: ed16d6bc-dbd4-4664-8802-99d5f9d2d7a7
 
 # Optimal Control 1: The Performance Index and the Discrete Recipe
 
-Pole placement (lesson 64) put poles where you told it — but who chooses where they should go, and what does moving them cost?
+Pole placement ([[control-theory/64-pole-placement-1|lesson 64]]) put poles where you told it — but who chooses where they should go, and what does moving them cost?
 
 ## Before you start
 <!-- bite: 2f179a0d-1c09-42a6-8642-236cd4027be3 -->
@@ -115,7 +115,7 @@ Three equations need starting values at both ends:
 2. **At the end, if the final state is fixed** ($x_N = r_N$): that is the condition, and $\lambda_N$ is whatever it needs to be.
 3. **At the end, if the final state is free**: $\lambda_N = \dfrac{\partial \phi}{\partial x_N}$. The price of the final state is the slope of the terminal cost.
 
-So the state is pinned at the start and the costate (or state) at the end. This is a **two-point boundary-value problem**: you can't just step forwards, because $\lambda$ runs backwards. That's what makes optimal control hard, and lesson 74 shows the trick that solves it for the LQ case.
+So the state is pinned at the start and the costate (or state) at the end. This is a **two-point boundary-value problem**: you can't just step forwards, because $\lambda$ runs backwards. That's what makes optimal control hard, and [[control-theory/74-optimal-control-5|lesson 74]] shows the trick that solves it for the LQ case.
 
 ## A worked problem: the setup
 <!-- bite: ab87cc9b-fb8c-4b3d-8dbb-a911f47ae4fd -->

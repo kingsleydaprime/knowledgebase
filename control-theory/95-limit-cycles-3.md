@@ -4,7 +4,7 @@ id: 9579eacf-5a2f-44ca-a6b9-42888b9671b0
 
 # Limit Cycles 3: Proving They Exist or Don't
 
-Lesson 93 built limit cycles in polar coordinates — how do you prove a cycle exists, or cannot exist, without that special form?
+[[control-theory/93-limit-cycles-1|Lesson 93]] built limit cycles in polar coordinates — how do you prove a cycle exists, or cannot exist, without that special form?
 
 ## Before you start
 <!-- bite: 084d4790-7157-4fc9-a61c-f71dfb89c02f -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What deciding limit cycles without solving is
 <!-- bite: 488b77b3-6c11-4f17-9823-4f5c9fbd4ba9 -->
 
-Lesson 93's examples were built to separate neatly in polar coordinates. Real systems rarely do. Is there an oscillation hiding in a circuit model, or isn't there? You'd like an answer without simulating every starting point. These three results give it. All three are **two-dimensional only**: in three or more states, trajectories can wander in bounded regions for ever without settling or repeating (chaos).
+[[control-theory/93-limit-cycles-1|Lesson 93]]'s examples were built to separate neatly in polar coordinates. Real systems rarely do. Is there an oscillation hiding in a circuit model, or isn't there? You'd like an answer without simulating every starting point. These three results give it. All three are **two-dimensional only**: in three or more states, trajectories can wander in bounded regions for ever without settling or repeating (chaos).
 
 ## Think of it like this
 <!-- bite: ac9eafb7-7378-4165-ac77-9a548f920910 -->
@@ -61,7 +61,7 @@ A closed orbit would carry the region inside it round and back to itself, with t
 ## Bendixson: two examples
 <!-- bite: e7bb7588-0bf3-4652-8050-c2d83438c907 -->
 
-**Linear systems.** For $\dot{x} = Ax$, $\nabla \cdot f = a_{11} + a_{22}$, the trace of $A$. If the trace isn't zero, there's no periodic solution. That agrees with lesson 89: a centre needs eigenvalues $\pm j\beta$, which needs trace zero and positive determinant.
+**Linear systems.** For $\dot{x} = Ax$, $\nabla \cdot f = a_{11} + a_{22}$, the trace of $A$. If the trace isn't zero, there's no periodic solution. That agrees with [[control-theory/89-phase-plane-3|lesson 89]]: a centre needs eigenvalues $\pm j\beta$, which needs trace zero and positive determinant.
 
 **A nonlinear one:**
 

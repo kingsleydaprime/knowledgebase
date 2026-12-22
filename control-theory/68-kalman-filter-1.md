@@ -4,7 +4,7 @@ id: a17cd60c-b67e-455e-adc3-deb25db5d6fa
 
 # The Kalman Filter 1: Predict, Update and Tuning
 
-Lesson 66 placed observer poles by feel — how do you choose the correction gain when both the model and the sensors are noisy, and how much should each be trusted?
+[[control-theory/66-observers-1|Lesson 66]] placed observer poles by feel — how do you choose the correction gain when both the model and the sensors are noisy, and how much should each be trusted?
 
 ## Before you start
 <!-- bite: e0476544-7f4e-490c-8ee5-edcfcc100a2d -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the Kalman filter is
 <!-- bite: 1942dbeb-e1e3-43b4-826e-77d9ac098e20 -->
 
-Lesson 66's observer chose $L$ by placing poles, by feel. But real sensors are noisy and real models are imperfect, and the right $L$ depends on *how* noisy and *how* imperfect. The Kalman filter puts both into the model:
+[[control-theory/66-observers-1|Lesson 66]]'s observer chose $L$ by placing poles, by feel. But real sensors are noisy and real models are imperfect, and the right $L$ depends on *how* noisy and *how* imperfect. The Kalman filter puts both into the model:
 
 $$\mathbf{x}_{k+1} = A\mathbf{x}_k + B\mathbf{u}_k + \mathbf{w}_k, \qquad \mathbf{y}_k = C\mathbf{x}_k + \mathbf{v}_k$$
 
@@ -125,7 +125,7 @@ The symptoms: an estimate that **lags the truth and is too smooth** needs more $
 
 For a correctly tuned filter, the innovation sequence $\mathbf{y}_k - C\hat{\mathbf{x}}^-_k$ should be **zero on average, uncorrelated from step to step**, with covariance $CP^-C^T + R$. If it's biased, correlated or the wrong size, your model or tuning is wrong. It's a free self-check, and most implementations never look at it.
 
-For a system that doesn't change over time, $P$ and $K$ settle to constants. You can compute the settled gain offline (by solving a Riccati equation, lesson 74) and run a fixed-gain filter: much cheaper, and standard on small processors. The changing gain only matters at start-up.
+For a system that doesn't change over time, $P$ and $K$ settle to constants. You can compute the settled gain offline (by solving a Riccati equation, [[control-theory/74-optimal-control-5|lesson 74]]) and run a fixed-gain filter: much cheaper, and standard on small processors. The changing gain only matters at start-up.
 
 ## Nonlinear versions
 <!-- bite: a839d395-6c8f-4eb6-8c72-b198c416e1a7 -->

@@ -80,8 +80,8 @@ Pole Placement 1 showed state feedback moving every pole. Can you find the gains
 
 - **Placement is model-exact.** Gains computed from $A$ place the poles of that $A$; model error moves them, with no margin guarantee.
 - **Effort and noise grow with distance moved.** Saturation voids the placement entirely.
-- **Margins are not part of the method.** Check them separately, which is why LQR (lesson 78) is usually preferred.
-- **Full state is required.** Without every state measured, an observer must supply estimates (lesson 66).
+- **Margins are not part of the method.** Check them separately, which is why LQR ([[control-theory/78-lqr-1|lesson 78]]) is usually preferred.
+- **Full state is required.** Without every state measured, an observer must supply estimates ([[control-theory/66-observers-1|lesson 66]]).
 
 ## Check your understanding: worked problems
 <!-- bite: 68199d0e-e6b4-4ba4-83fb-146ea7eca1e2 -->

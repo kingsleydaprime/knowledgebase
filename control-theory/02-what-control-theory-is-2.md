@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: 9f2a209b-4036-45ab-b6fb-f9a656065f5b -->
 
-Remember the cruise control from lesson 01? Closing the loop made the car shrug off a hill and a wrong drag figure. That makes feedback sound like magic. This lesson is the honest other half: what feedback costs, what to add when feedback alone is too slow, and how engineers write down what "good control" means, so you can tell a good loop from a bad one with numbers.
+Remember the cruise control from [[control-theory/01-what-control-theory-is-1|lesson 01]]? Closing the loop made the car shrug off a hill and a wrong drag figure. That makes feedback sound like magic. This lesson is the honest other half: what feedback costs, what to add when feedback alone is too slow, and how engineers write down what "good control" means, so you can tell a good loop from a bad one with numbers.
 
 ## Think of it like this
 <!-- bite: c2da3898-c964-4f4e-a7f6-fef1d8404d18 -->
@@ -84,7 +84,7 @@ The field looks like two subjects because it grew up twice.
 
 **Modern control (1960s on)** uses state space and matrices. It was built for aerospace, where many inputs and best-possible answers mattered. It handles MIMO, nonlinearity and optimisation, and is less intuitive. The Kalman filter and LQR come from here, and the Apollo guidance computer is its famous user.
 
-Neither replaced the other. This subject teaches modelling and classical control first (lessons 03 to 50), because its intuition carries over, then modern control (30 to 45), then nonlinear systems (46 to 58).
+Neither replaced the other. This subject teaches modelling and classical control first ([[control-theory/03-modelling-1|lesson 03]] to [[control-theory/55-inverse-nyquist-plots-2|lesson 55]]), because its intuition carries over, then modern control ([[control-theory/56-state-space-1|lesson 56]] to [[control-theory/85-digital-control-4|lesson 85]]), then nonlinear systems ([[control-theory/86-nonlinear-systems|lesson 86]] to [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators|lesson 115]]).
 
 ## Where control shows up
 <!-- bite: 1f4bd7d6-8c72-4b6a-80d4-51932f6257c9 -->
@@ -224,7 +224,7 @@ Try each one before you open the answer.
 ## Limits: the requirements fight each other
 <!-- bite: 141e0d6d-4796-4899-af33-c360e32904ec -->
 
-- **Speed against robustness is a law, not a tuning gap.** The waterbed effect above means error pushed down at one frequency reappears at another; a faster loop tolerates less model error. Lesson 52 makes this precise.
+- **Speed against robustness is a law, not a tuning gap.** The waterbed effect above means error pushed down at one frequency reappears at another; a faster loop tolerates less model error. [[control-theory/52-nyquist-4|Lesson 52]] makes this precise.
 - **Every number here assumed the sensor and actuator are as specified.** A saturating actuator or a lagging sensor quietly rewrites the design — which is why the requirements list includes them as lines to check, not footnotes.
 - **Feedforward has no error signal to hide behind.** It is exactly as good as its model and its measurement of the disturbance. Where neither exists, feedback is the only option.
 

@@ -92,7 +92,7 @@ $$1 + G(s)H(s) = 0$$
 
 This is the **characteristic equation**. Routh's test, the root locus and the Nyquist criterion are all, in the end, ways of studying the roots of this one equation.
 
-The insensitivity result from lesson 01 drops straight out: when $|L| \gg 1$, the 1 in the denominator hardly matters, so $C/R \approx G/(GH) = 1/H$. With $H = 1$, $C/R \approx 1$ whatever $G$ is. The output depends on the sensor, not on the plant.
+The insensitivity result from [[control-theory/01-what-control-theory-is-1|lesson 01]] drops straight out: when $|L| \gg 1$, the 1 in the denominator hardly matters, so $C/R \approx G/(GH) = 1/H$. With $H = 1$, $C/R \approx 1$ whatever $G$ is. The output depends on the sensor, not on the plant.
 
 ## The cruise control as a loop
 <!-- bite: 67d382b0-77dd-4392-b54d-ab1c11fe790a -->
@@ -103,7 +103,7 @@ $$\frac{C}{R} = \frac{500/(1000s + 50)}{1 + 500/(1000s + 50)} = \frac{500}{1000s
 
 Before reading on, predict the steady speed for a 20 m/s reference, and the closed-loop pole.
 
-The DC gain is $500/550 = 0.909$, so the car settles at $0.909 \times 20 = 18.18$ m/s, the same as lesson 01's force balance. The pole has moved from $-0.05$ to $-0.55$: eleven times further from the axis, so eleven times faster. One formula gave us both lesson 01 results.
+The DC gain is $500/550 = 0.909$, so the car settles at $0.909 \times 20 = 18.18$ m/s, the same as [[control-theory/01-what-control-theory-is-1|lesson 01]]'s force balance. The pole has moved from $-0.05$ to $-0.55$: eleven times further from the axis, so eleven times faster. One formula gave us both [[control-theory/01-what-control-theory-is-1|lesson 01]] results.
 
 ## Seeing the cruise loop
 <!-- bite: 3e58e9f0-733a-4b09-95ab-b2204287d1ff -->
@@ -127,7 +127,7 @@ Bottom right: why it got faster. Feedback moved the pole from $-0.05$ to $-0.55$
 <!-- bite: 3e3d07d6-9165-4f43-b905-2c75707c49a2 -->
 
 
-**Put in the values.** Series: $\dfrac{3 \times 1 \times 2}{(s+2)(s+5)} = \mathbf{\dfrac{6}{s^2 + 7s + 10}}$, DC gain $6/10 = \mathbf{0.6}$. Parallel: $2 + \dfrac{3}{s+1} - \dfrac{1}{s+4} = \dfrac{2s^2 + 12s + 19}{s^2 + 5s + 4}$ over the common denominator $(s+1)(s+4)$, DC gain $2 + 3 - \tfrac14 = \mathbf{4.75}$. The two rules are the whole game at this level; lesson 14 is about rearranging diagrams until they can be applied.
+**Put in the values.** Series: $\dfrac{3 \times 1 \times 2}{(s+2)(s+5)} = \mathbf{\dfrac{6}{s^2 + 7s + 10}}$, DC gain $6/10 = \mathbf{0.6}$. Parallel: $2 + \dfrac{3}{s+1} - \dfrac{1}{s+4} = \dfrac{2s^2 + 12s + 19}{s^2 + 5s + 4}$ over the common denominator $(s+1)(s+4)$, DC gain $2 + 3 - \tfrac14 = \mathbf{4.75}$. The two rules are the whole game at this level; [[control-theory/14-block-diagrams-2|lesson 14]] is about rearranging diagrams until they can be applied.
 
 ![Series blocks 3, 1 over (s plus 2), 2 over (s plus 5) multiply to 6 over ((s plus 2)(s plus 5)) with DC gain 0.6. Parallel blocks 2, 3 over (s plus 1) and minus 1 over (s plus 4) add to a transfer function with DC gain 4.75.](images/ct-w29-09-series-parallel.svg)
 
@@ -144,7 +144,7 @@ Bottom right: why it got faster. Feedback moved the pole from $-0.05$ to $-0.55$
 <!-- bite: 07e713a5-4cbf-4cdc-abd8-9600da502ea8 -->
 
 
-**Put in the values:** $C/R = \dfrac{40}{s + 4 + 40 \times 0.5} = \mathbf{\dfrac{40}{s + 24}}$, DC gain $40/24 = \mathbf{1.67}$. The output settles at $1.67\times$ the reference, because the controller drives the _measured_ value ($0.5C$) to the reference — the sensor's halving is compensated by the output doubling-ish. Forget $H$ (treat it as 1) and you predict $40/(s + 44)$, DC gain $0.91$: not a rounding error but a different loop. Non-unity feedback is lesson 28's whole topic; the habit to form now is writing $GH$, never just $G$, in the denominator.
+**Put in the values:** $C/R = \dfrac{40}{s + 4 + 40 \times 0.5} = \mathbf{\dfrac{40}{s + 24}}$, DC gain $40/24 = \mathbf{1.67}$. The output settles at $1.67\times$ the reference, because the controller drives the _measured_ value ($0.5C$) to the reference — the sensor's halving is compensated by the output doubling-ish. Forget $H$ (treat it as 1) and you predict $40/(s + 44)$, DC gain $0.91$: not a rounding error but a different loop. Non-unity feedback is [[control-theory/28-steady-state-error-3|lesson 28]]'s whole topic; the habit to form now is writing $GH$, never just $G$, in the denominator.
 
 ![A negative feedback loop with forward path 40 over (s plus 4) and sensor gain H equals 0.5. Closed loop is 40 over (s plus 24), DC gain 1.67. Forgetting H would give DC gain 0.91.](images/ct-w29-09-nonunity.svg)
 
@@ -238,9 +238,9 @@ Try each one before you open the answer.
 ## Limits: algebra assumes the blocks behave
 <!-- bite: e5a5123d-e2ce-47cc-960b-fd88d9c409cd -->
 
-- **Series means unloaded.** The multiplication rule needs each block's output unaffected by the next block (lesson 05's loading). Diagram algebra cannot see a 2 Ω stage dragging on a 1 Ω stage.
+- **Series means unloaded.** The multiplication rule needs each block's output unaffected by the next block ([[control-theory/05-modelling-3|lesson 05]]'s loading). Diagram algebra cannot see a 2 Ω stage dragging on a 1 Ω stage.
 - **Linear blocks only.** Saturation, dead zone and backlash break every rule here; the algebra describes the unsaturated neighbourhood of a loop.
-- **Canonical form is a destination, not the plant.** Reducing to $G/(1 + GH)$ is exact for linear diagrams (lesson 14), but internal signals — what saturates, what the sensor really sees — live in the unreduced diagram.
+- **Canonical form is a destination, not the plant.** Reducing to $G/(1 + GH)$ is exact for linear diagrams ([[control-theory/14-block-diagrams-2|lesson 14]]), but internal signals — what saturates, what the sensor really sees — live in the unreduced diagram.
 
 ## Check your understanding: worked problems
 <!-- bite: c861b6d1-f230-4903-b94e-397062d91963 -->
@@ -293,7 +293,7 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   10 V. Every branch of a take-off point carries the full signal (think of it like this, above, and lesson 05's loading caveat for when the copy is _not_ free).
+   10 V. Every branch of a take-off point carries the full signal (think of it like this, above, and [[control-theory/05-modelling-3|lesson 05]]'s loading caveat for when the copy is _not_ free).
 
    </details>
 

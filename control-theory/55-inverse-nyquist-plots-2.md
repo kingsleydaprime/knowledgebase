@@ -21,14 +21,14 @@ Inverse Nyquist Plots 1 turned every Nyquist rule into its inverse form. Can you
 
 **Formula.** $GM = |\text{inverse negative-real crossing}|$; $PM = 180° - (\text{angle of the inverse unit-circle point})$.
 
-**Knowns:** $L(s) = 1/(s(s+1)(s+2))$. In the $L$ plane: negative-real crossing at $-1/6$ (lesson 49), unit-circle crossing at angle $-126.6°$ (crossover $0.446$ rad/s).
+**Knowns:** $L(s) = 1/(s(s+1)(s+2))$. In the $L$ plane: negative-real crossing at $-1/6$ ([[control-theory/49-nyquist-1|lesson 49]]), unit-circle crossing at angle $-126.6°$ (crossover $0.446$ rad/s).
 
 **Want:** $GM$ and $PM$ read from the inverse plot $= ?$
 
 ## Worked example 1 continued: reading both margins from the inverse plot
 <!-- bite: 836efb70-5ca0-44c2-ad3a-c18f0751b1e5 -->
 
-**Put in the values:** the reciprocal of $-1/6$ is $\mathbf{-6}$, so $GM = \mathbf{6}$. The reciprocal of the unit point at $-126.6°$ is the unit point at $+126.6°$, namely $-0.596 + 0.803j$, so $PM = 180 - 126.6 = \mathbf{53.4°}$. Both agree with lesson 49's reading, as they must: same loop, reciprocal picture.
+**Put in the values:** the reciprocal of $-1/6$ is $\mathbf{-6}$, so $GM = \mathbf{6}$. The reciprocal of the unit point at $-126.6°$ is the unit point at $+126.6°$, namely $-0.596 + 0.803j$, so $PM = 180 - 126.6 = \mathbf{53.4°}$. Both agree with [[control-theory/49-nyquist-1|lesson 49]]'s reading, as they must: same loop, reciprocal picture.
 
 ![Inverse Nyquist plot of 1/(s(s+1)(s+2)) with unit circle dashed: negative-real crossing at -6 gives gain margin 6, and the unit-circle point at 126.6 degrees gives phase margin 53.4 degrees.](images/ct-w31-32-we1-read.svg)
 
@@ -37,30 +37,30 @@ Inverse Nyquist Plots 1 turned every Nyquist rule into its inverse form. Can you
 
 **Formula.** $Z = P_z + N_{\text{inv}}$; here the plant $K/(s(s+1)(s+4))$ has no zeros at all, so $P_z = 0$ and $Z$ is just the clockwise wrap count. $GM$ is the inverse crossing distance, as in worked example 1.
 
-**Knowns:** $L(s) = 30/(s(s+1)(s+4))$. In the $L$ plane (worked example 1 of lesson 50) it crosses the negative real axis at $-1.5$ and wraps $-1$ twice clockwise.
+**Knowns:** $L(s) = 30/(s(s+1)(s+4))$. In the $L$ plane (worked example 1 of [[control-theory/50-nyquist-2|lesson 50]]) it crosses the negative real axis at $-1.5$ and wraps $-1$ twice clockwise.
 
 **Want:** the inverse crossing, $GM$, and $Z$ from the inverse plot $= ?$
 
 ## Worked example 2 continued: two clockwise wraps, read on the inverse plot
 <!-- bite: 4aec7524-a2b7-42a2-b9c4-054c1fd89331 -->
 
-**Put in the values:** the reciprocal crossing is $1/(-1.5) = \mathbf{-0.667}$, so $GM = \mathbf{0.667}$: the gain must fall, by a factor of $0.667$, just to reach the edge. The inverse curve wraps $-1$ **twice clockwise**, so $N_{\text{inv}} = 2$ and $Z = 0 + 2 = \mathbf{2}$, unstable — the same verdict lesson 49 reached by counting $N = 2$ with $P = 0$, now read off the reciprocal picture with no $P$ needed.
+**Put in the values:** the reciprocal crossing is $1/(-1.5) = \mathbf{-0.667}$, so $GM = \mathbf{0.667}$: the gain must fall, by a factor of $0.667$, just to reach the edge. The inverse curve wraps $-1$ **twice clockwise**, so $N_{\text{inv}} = 2$ and $Z = 0 + 2 = \mathbf{2}$, unstable — the same verdict [[control-theory/49-nyquist-1|lesson 49]] reached by counting $N = 2$ with $P = 0$, now read off the reciprocal picture with no $P$ needed.
 
 ![Inverse Nyquist plot for 30/(s(s+1)(s+4)): crosses the negative real axis at -0.667 and encircles -1 twice clockwise; with no right-half-plane zeros, Z = 2 directly from the inverse count.](images/ct-w31-32-we2-two-cw.svg)
 
 ## Worked example 3: an unstable plant, judged without counting P
 <!-- bite: a739566a-9107-41e6-a4ad-d0df032953cc -->
 
-**Formula.** $Z = P_z + N_{\text{inv}}$ again — $P$, the unstable-pole count of the plant, does not appear. Compare with lesson 49's $Z = N + P$ on the $L$ plane.
+**Formula.** $Z = P_z + N_{\text{inv}}$ again — $P$, the unstable-pole count of the plant, does not appear. Compare with [[control-theory/49-nyquist-1|lesson 49]]'s $Z = N + P$ on the $L$ plane.
 
-**Knowns:** $L(s) = K/((s-1)(s+2))$, one unstable pole ($P = 1$), no zeros ($P_z = 0$). In the $L$ plane, $K = 4$ encircles $-1$ once anticlockwise ($Z = 0$) and $K = 1$ never encircles it ($Z = 1$) — lesson 49, worked example 2.
+**Knowns:** $L(s) = K/((s-1)(s+2))$, one unstable pole ($P = 1$), no zeros ($P_z = 0$). In the $L$ plane, $K = 4$ encircles $-1$ once anticlockwise ($Z = 0$) and $K = 1$ never encircles it ($Z = 1$) — [[control-theory/49-nyquist-1|lesson 49]], worked example 2.
 
 **Want:** the inverse verdicts at $K = 4$ and $K = 1$ $= ?$
 
 ## Worked example 3 continued: an unstable plant, judged without counting P
 <!-- bite: d484a015-666a-4c6a-9fba-8e9e5351d768 -->
 
-**Put in the values:** at $K = 4$ the inverse curve does **not** encircle $-1$ at all: $N_{\text{inv}} = 0$, so $Z = \mathbf{0}$, stable. At $K = 1$ the inverse curve wraps $-1$ once **clockwise**: $N_{\text{inv}} = 1$, so $Z = \mathbf{1}$, unstable. The plant's unstable pole, which forced lesson 49 to demand an anticlockwise wrap, has been absorbed into the reciprocal picture: the inverse count already knows about it. That is the practical payoff of this lesson's criterion.
+**Put in the values:** at $K = 4$ the inverse curve does **not** encircle $-1$ at all: $N_{\text{inv}} = 0$, so $Z = \mathbf{0}$, stable. At $K = 1$ the inverse curve wraps $-1$ once **clockwise**: $N_{\text{inv}} = 1$, so $Z = \mathbf{1}$, unstable. The plant's unstable pole, which forced [[control-theory/49-nyquist-1|lesson 49]] to demand an anticlockwise wrap, has been absorbed into the reciprocal picture: the inverse count already knows about it. That is the practical payoff of this lesson's criterion.
 
 ![Inverse Nyquist plots for K/((s-1)(s+2)): K = 4 in blue does not encircle -1, so Z = 0; K = 1 in grey encircles it once clockwise, so Z = 1, with no separate count of the plant pole needed.](images/ct-w31-32-we3-unstable-plant.svg)
 
@@ -69,7 +69,7 @@ Inverse Nyquist Plots 1 turned every Nyquist rule into its inverse form. Can you
 
 **Formula.** For a chosen $M_s$, centre $= -1/(1 - 1/M_s^2)$ and radius $= (1/M_s)/(1 - 1/M_s^2)$ in the inverse plane; the inverse curve must stay outside.
 
-**Knowns:** our loop $L = 1/(s(s+1)(s+2))$, whose $M_s$ is $1.57$ (lesson 49). Test it against $M_s = 2$ and against $M_s = 1.5$.
+**Knowns:** our loop $L = 1/(s(s+1)(s+2))$, whose $M_s$ is $1.57$ ([[control-theory/49-nyquist-1|lesson 49]]). Test it against $M_s = 2$ and against $M_s = 1.5$.
 
 **Want:** both discs, and the verdicts $= ?$
 
@@ -126,16 +126,16 @@ Set the gain in `L` to $1$ instead of $4$ and the first line becomes one clockwi
 <!-- bite: 6dba042d-e0e1-479b-ae22-61e402dcca7f -->
 
 3. **Forgetting the right-half-plane zeros.** The clean count $Z = N_{\text{inv}}$ holds only when $P_z = 0$. Each right-half-plane zero adds one: a loop with one such zero and an anticlockwise inverse wrap ($N_{\text{inv}} = -1$) has $Z = 0$, not $-1$.
-4. **Counting wraps on an open sweep.** The inverse curve still needs its closing arcs: for a type-1 loop the origin detour maps to a small arc through the origin, and the high-frequency ends join through infinity. Straight-line joins miscount, exactly as in lesson 49.
+4. **Counting wraps on an open sweep.** The inverse curve still needs its closing arcs: for a type-1 loop the origin detour maps to a small arc through the origin, and the high-frequency ends join through infinity. Straight-line joins miscount, exactly as in [[control-theory/49-nyquist-1|lesson 49]].
 5. **Centring the sensitivity disc at $-1$.** Inversion moves the centre: for $M_s = 2$ it is $-4/3$, radius $2/3$ (worked example 4). Testing against a disc centred at $-1$ in the inverse plane tests a different, wrong condition.
 6. **Copying the $L$-plane count onto the inverse plot.** For an unstable plant the counts differ by $P$: worked example 3's $K = 4$ loop wraps $-1$ once anticlockwise in the $L$ plane and not at all in the inverse plane. Count the curve you drew.
 
 ## Limits: where the reciprocal picture strains
 <!-- bite: e779a409-7482-4093-bd1f-0ffd6a151714 -->
 
-- **Right-half-plane zeros shift the count.** $Z = P_z + N_{\text{inv}}$ is exact, but the simple "$Z$ equals the wraps" needs $P_z$ counted separately; a plant with a right-half-plane zero (lesson 45's bandwidth cap) is exactly where this bites.
+- **Right-half-plane zeros shift the count.** $Z = P_z + N_{\text{inv}}$ is exact, but the simple "$Z$ equals the wraps" needs $P_z$ counted separately; a plant with a right-half-plane zero ([[control-theory/45-frequency-response-3|lesson 45]]'s bandwidth cap) is exactly where this bites.
 - **The curve passes through the origin and infinity.** Type-1 loops start the inverse plot at the origin and strictly proper loops end it at infinity, so any finite drawing is cropped, as in the pictures here. Encirclement counting on the cropped drawing must still imagine the closing arcs.
-- **Measurement noise blows up there.** Where $|L|$ is small, $1/L$ is huge and its errors are huger: a measured inverse plot is least trustworthy at high frequency, which is also where lesson 52's weights grow. Use it for structure and low-frequency margins, not for high-frequency fine print.
+- **Measurement noise blows up there.** Where $|L|$ is small, $1/L$ is huge and its errors are huger: a measured inverse plot is least trustworthy at high frequency, which is also where [[control-theory/52-nyquist-4|lesson 52]]'s weights grow. Use it for structure and low-frequency margins, not for high-frequency fine print.
 
 ## Check your understanding: worked problems
 <!-- bite: 59ea5719-b20e-4987-bc9b-ac656cbe204f -->
