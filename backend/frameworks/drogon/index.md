@@ -40,8 +40,8 @@ This subject builds **one production backend** from the first lesson to the last
 - [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|011 — Errors and Structured Responses 2: One Error Handler]]: request IDs, one error handler with three doors, and `{ data }` on every success.
 - [[backend/frameworks/drogon/02-the-core-backend/012-json-and-serialisation|012 — JSON and Serialisation]]
 - [[backend/frameworks/drogon/02-the-core-backend/013-data-with-postgres-1|013 — Data with PostgreSQL 1: Tables and Migrations]]: Postgres in a container, `.env`, tables with constraints, and a migration runner.
-- [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|014 — Data with PostgreSQL 2: The Pool and a Real Repository]]: a connection pool, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection. *Coming soon.*
-- [[backend/frameworks/drogon/02-the-core-backend/015-data-with-postgres-3|015 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction, and one line in the composition root. *Coming soon.*
+- [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|014 — Data with PostgreSQL 2: The Pool and a Real Repository]]: a connection pool, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection.
+- [[backend/frameworks/drogon/02-the-core-backend/015-data-with-postgres-3|015 — Data with PostgreSQL 3: The Last Plate]]: a race condition, a conditional `UPDATE`, a transaction that commits by itself, and the orders feature.
 - [[backend/frameworks/drogon/02-the-core-backend/016-do-you-need-an-orm|016 — Do You Need an ORM?]]: hand-written SQL, a query builder or an ORM — the spectrum, when teams switch, and the hybrid pattern production actually runs.
 - [[backend/frameworks/drogon/02-the-core-backend/017-database-and-production|017 — Database and Production]]
 - [[backend/frameworks/drogon/02-the-core-backend/018-transactions-and-isolation-1|018 — Transactions and Isolation 1: Lost Updates and Consistent Reads]]: restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot. *Coming soon.*
@@ -153,7 +153,7 @@ This subject builds **one production backend** from the first lesson to the last
 
 ## What's genuinely different here
 
-**RAII transactions.** An exception or early return destroys the transaction object, which rolls back. No `defer`, no `finally` — the same property Rust has, and one of the pleasant parts of C++ database work.
+**RAII transactions.** Destroying the transaction object ends the transaction, with no `defer` and no `finally`. Which way it ends depends on the library: libpqxx rolls back, and Drogon commits unless you called `rollback()`.
 
 **`std::string_view` and `std::span` for zero-copy parsing** — a pointer and a length into the buffer that already exists.
 
@@ -183,4 +183,4 @@ This subject builds **one production backend** from the first lesson to the last
 
 ## About this subject
 
-- **Not covered yet:** 85 lessons are still Coming soon.
+- **Not covered yet:** 83 lessons are still Coming soon.

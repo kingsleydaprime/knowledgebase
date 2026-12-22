@@ -1,0 +1,51 @@
+<svg role="img" width="673pt" height="87pt"
+ viewBox="0.00 0.00 673.00 87.00" xmlns="http://www.w3.org/2000/svg">
+<title>Five plates and orders for 2, 2, 2 and 1: the third is refused with 1 left, the fourth takes the last plate.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 68.58)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-68.58 655.4,-68.58 655.4,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M42,-43.29C42,-43.29 12,-43.29 12,-43.29 6,-43.29 0,-37.29 0,-31.29 0,-31.29 0,-19.29 0,-19.29 0,-13.29 6,-7.29 12,-7.29 12,-7.29 42,-7.29 42,-7.29 48,-7.29 54,-13.29 54,-19.29 54,-19.29 54,-31.29 54,-31.29 54,-37.29 48,-43.29 42,-43.29"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 left</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M187.85,-50.58C187.85,-50.58 98,-50.58 98,-50.58 92,-50.58 86,-44.58 86,-38.58 86,-38.58 86,-12 86,-12 86,-6 92,0 98,0 98,0 187.85,0 187.85,0 193.85,0 199.85,-6 199.85,-12 199.85,-12 199.85,-38.58 199.85,-38.58 199.85,-44.58 193.85,-50.58 187.85,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="142.92" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order 1 wants 2</text>
+<text xml:space="preserve" text-anchor="middle" x="142.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 ≥ 2: taken</text>
+<text xml:space="preserve" text-anchor="middle" x="142.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 left</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.42,-25.29C61.06,-25.29 68.48,-25.29 76.12,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="75.99,-28.09 83.99,-25.29 75.99,-22.49 75.99,-28.09"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M333.7,-50.58C333.7,-50.58 243.85,-50.58 243.85,-50.58 237.85,-50.58 231.85,-44.58 231.85,-38.58 231.85,-38.58 231.85,-12 231.85,-12 231.85,-6 237.85,0 243.85,0 243.85,0 333.7,0 333.7,0 339.7,0 345.7,-6 345.7,-12 345.7,-12 345.7,-38.58 345.7,-38.58 345.7,-44.58 339.7,-50.58 333.7,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="288.77" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order 2 wants 2</text>
+<text xml:space="preserve" text-anchor="middle" x="288.77" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 ≥ 2: taken</text>
+<text xml:space="preserve" text-anchor="middle" x="288.77" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 left</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M200.37,-25.29C207.56,-25.29 214.97,-25.29 222.29,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="221.98,-28.09 229.98,-25.29 221.98,-22.49 221.98,-28.09"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M479.55,-50.58C479.55,-50.58 389.7,-50.58 389.7,-50.58 383.7,-50.58 377.7,-44.58 377.7,-38.58 377.7,-38.58 377.7,-12 377.7,-12 377.7,-6 383.7,0 389.7,0 389.7,0 479.55,0 479.55,0 485.55,0 491.55,-6 491.55,-12 491.55,-12 491.55,-38.58 491.55,-38.58 491.55,-44.58 485.55,-50.58 479.55,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="434.62" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order 3 wants 2</text>
+<text xml:space="preserve" text-anchor="middle" x="434.62" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 &lt; 2: refused</text>
+<text xml:space="preserve" text-anchor="middle" x="434.62" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 left</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M346.22,-25.29C353.41,-25.29 360.82,-25.29 368.14,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="367.83,-28.09 375.83,-25.29 367.83,-22.49 367.83,-28.09"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M625.4,-50.58C625.4,-50.58 535.55,-50.58 535.55,-50.58 529.55,-50.58 523.55,-44.58 523.55,-38.58 523.55,-38.58 523.55,-12 523.55,-12 523.55,-6 529.55,0 535.55,0 535.55,0 625.4,0 625.4,0 631.4,0 637.4,-6 637.4,-12 637.4,-12 637.4,-38.58 637.4,-38.58 637.4,-44.58 631.4,-50.58 625.4,-50.58"/>
+<text xml:space="preserve" text-anchor="middle" x="580.48" y="-33.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order 4 wants 1</text>
+<text xml:space="preserve" text-anchor="middle" x="580.48" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 ≥ 1: taken</text>
+<text xml:space="preserve" text-anchor="middle" x="580.48" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0 left</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M492.07,-25.29C499.26,-25.29 506.67,-25.29 513.99,-25.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="513.68,-28.09 521.68,-25.29 513.68,-22.49 513.68,-28.09"/>
+</g>
+</g>
+</svg>

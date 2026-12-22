@@ -1,0 +1,51 @@
+<svg role="img" width="388pt" height="210pt"
+ viewBox="0.00 0.00 388.00 210.00" xmlns="http://www.w3.org/2000/svg">
+<title>A normal client opens 10 connections in total for 8 threads, a fast client opens 10 for each thread, 80 in all.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 192.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-192.16 370.1,-192.16 370.1,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M151.35,-174.16C151.35,-174.16 12,-174.16 12,-174.16 6,-174.16 0,-168.16 0,-162.16 0,-162.16 0,-149.08 0,-149.08 0,-143.08 6,-137.08 12,-137.08 12,-137.08 151.35,-137.08 151.35,-137.08 157.35,-137.08 163.35,-143.08 163.35,-149.08 163.35,-149.08 163.35,-162.16 163.35,-162.16 163.35,-168.16 157.35,-174.16 151.35,-174.16"/>
+<text xml:space="preserve" text-anchor="middle" x="81.67" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">isFast = false</text>
+<text xml:space="preserve" text-anchor="middle" x="81.67" y="-143.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">connectionNumber = 10</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M132.97,-105.08C132.97,-105.08 30.38,-105.08 30.38,-105.08 24.38,-105.08 18.38,-99.08 18.38,-93.08 18.38,-93.08 18.38,-80 18.38,-80 18.38,-74 24.38,-68 30.38,-68 30.38,-68 132.97,-68 132.97,-68 138.97,-68 144.97,-74 144.97,-80 144.97,-80 144.97,-93.08 144.97,-93.08 144.97,-99.08 138.97,-105.08 132.97,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="81.67" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 request threads</text>
+<text xml:space="preserve" text-anchor="middle" x="81.67" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">share one pool</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M81.67,-136.64C81.67,-129.88 81.67,-122.02 81.67,-114.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="84.48,-115.08 81.68,-107.08 78.88,-115.08 84.48,-115.08"/>
+</g>
+<g id="node3" class="node">
+<path fill="#e0e7ff" stroke="#1f2933" stroke-width="1.3" d="M125.85,-36C125.85,-36 37.5,-36 37.5,-36 31.5,-36 25.5,-30 25.5,-24 25.5,-24 25.5,-12 25.5,-12 25.5,-6 31.5,0 37.5,0 37.5,0 125.85,0 125.85,0 131.85,0 137.85,-6 137.85,-12 137.85,-12 137.85,-24 137.85,-24 137.85,-30 131.85,-36 125.85,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="81.67" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">10 connections</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M81.67,-67.36C81.67,-60.69 81.67,-53 81.67,-45.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="84.48,-45.76 81.68,-37.76 78.88,-45.76 84.48,-45.76"/>
+</g>
+<g id="node4" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M339.35,-174.16C339.35,-174.16 200,-174.16 200,-174.16 194,-174.16 188,-168.16 188,-162.16 188,-162.16 188,-149.08 188,-149.08 188,-143.08 194,-137.08 200,-137.08 200,-137.08 339.35,-137.08 339.35,-137.08 345.35,-137.08 351.35,-143.08 351.35,-149.08 351.35,-149.08 351.35,-162.16 351.35,-162.16 351.35,-168.16 345.35,-174.16 339.35,-174.16"/>
+<text xml:space="preserve" text-anchor="middle" x="269.68" y="-156.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">isFast = true</text>
+<text xml:space="preserve" text-anchor="middle" x="269.68" y="-143.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">connectionNumber = 10</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M327.73,-105.08C327.73,-105.08 211.62,-105.08 211.62,-105.08 205.62,-105.08 199.62,-99.08 199.62,-93.08 199.62,-93.08 199.62,-80 199.62,-80 199.62,-74 205.62,-68 211.62,-68 211.62,-68 327.73,-68 327.73,-68 333.73,-68 339.73,-74 339.73,-80 339.73,-80 339.73,-93.08 339.73,-93.08 339.73,-99.08 333.73,-105.08 327.73,-105.08"/>
+<text xml:space="preserve" text-anchor="middle" x="269.68" y="-87.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 request threads</text>
+<text xml:space="preserve" text-anchor="middle" x="269.68" y="-74.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each has its own 10</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M269.68,-136.64C269.68,-129.88 269.68,-122.02 269.68,-114.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="272.48,-115.08 269.68,-107.08 266.88,-115.08 272.48,-115.08"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M340.1,-36C340.1,-36 199.25,-36 199.25,-36 193.25,-36 187.25,-30 187.25,-24 187.25,-24 187.25,-12 187.25,-12 187.25,-6 193.25,0 199.25,0 199.25,0 340.1,0 340.1,0 346.1,0 352.1,-6 352.1,-12 352.1,-12 352.1,-24 352.1,-24 352.1,-30 346.1,-36 340.1,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="269.68" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 × 10 = 80 connections</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M269.68,-67.36C269.68,-60.69 269.68,-53 269.68,-45.74"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="272.48,-45.76 269.68,-37.76 266.88,-45.76 272.48,-45.76"/>
+</g>
+</g>
+</svg>

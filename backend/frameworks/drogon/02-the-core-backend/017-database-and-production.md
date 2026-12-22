@@ -74,14 +74,21 @@ The cost is a heavyweight DSL, a codegen step for the schema headers, and error 
 <!-- bite: 0d666b75-998f-4a27-903e-6e677b1fae8f -->
 
 ```cpp
-drogon::app().createDbClient(
-    "postgresql", "127.0.0.1", 5432, "myapp", "user", "password",
-    /*connectionNum=*/ 10);              // per event-loop thread, NOT total
+drogon::orm::PostgresConfig config{};
+config.host = "127.0.0.1";
+config.port = 5432;
+config.databaseName = "myapp";
+config.username = "user";
+config.password = "password";            // from the environment in real code
+config.name = "default";
+config.connectionNumber = 10;            // the total, because isFast is false
+config.isFast = false;
+drogon::app().addDbClient(config);
 ```
 
-> **Drogon's `connectionNum` is per thread.** With 8 event loops and 10 connections each you have opened **80** connections, not 10. Postgres's default `max_connections` is 100 total, so two replicas exhaust it.
+> **`connectionNumber` is the total for a normal client, and per event-loop thread for a fast one (`isFast = true`).** With 8 event loops, a fast client set to 10 opens **80** connections. Postgres's default `max_connections` is 100 total, so two replicas exhaust it.
 
-That multiplication is the single most common C++ database misconfiguration, and the arithmetic is the same as everywhere: `connections × threads × replicas` under the database limit, with headroom. → [[architecture/02-building-blocks/03-databases-at-scale|Databases at Scale]]
+That multiplication is the single most common C++ database misconfiguration, and the arithmetic is the same as everywhere: `connections × replicas` under the database limit, with headroom, and `× threads` as well for a fast client. → [[architecture/02-building-blocks/03-databases-at-scale|Databases at Scale]]
 
 ## Transactions
 <!-- bite: d5039766-0063-475d-94c6-e8283f681fcf -->
@@ -93,7 +100,7 @@ co_await tx->execSqlCoro("UPDATE accounts SET balance = balance + $1 WHERE id = 
 // commits when tx is destroyed without rollback() being called
 ```
 
-RAII again: **an exception or early return destroys the transaction object, which rolls back.** No `defer`, no `finally`. It's the same property as [[languages/03-rust/03-ownership|Rust's]] and it's one of the genuinely pleasant parts of C++ database work.
+RAII again: **destroying the transaction object ends the transaction.** But look at which way it ends. A failed statement makes Drogon roll back. An early return or an exception from your own code does not: the object is destroyed and the work is **committed**. Call `tx->rollback()` before you leave.
 
 Drogon's transaction commits on destruction by default (unless you called `rollback()`), which is the opposite of libpqxx and sqlx — **check which convention your library uses**, because getting it backwards means either silently committing failed work or silently discarding good work.
 
@@ -209,7 +216,7 @@ cmake -B build-tsan -DCMAKE_CXX_FLAGS="-fsanitize=thread -g"     # separate — 
 
 1. **Sanitizers in CI** — ASan+UBSan, plus TSan separately
 2. **`SIGPIPE` ignored, `SIGTERM` handled** with graceful shutdown
-3. **Connection count computed properly** — per thread × threads × replicas
+3. **Connection count computed properly** — connections × replicas, and × threads for a fast client
 4. **Structured logging** with a request ID
 5. **Request body size capped**, and JSON parse depth limited
 6. **Timeouts on everything** — they aren't defaults in asio

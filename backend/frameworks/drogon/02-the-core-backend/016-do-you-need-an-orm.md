@@ -9,7 +9,7 @@ id: f97c3acc-cb7c-47b8-8bff-f5c00c1d74e5
 ## Before you start
 <!-- bite: 1ee7e62e-37e4-49c9-9ae4-f074ec867f28 -->
 
-You should have Mama Put's tables from [[backend/frameworks/drogon/02-the-core-backend/013-data-with-postgres-1|013 — Data with PostgreSQL 1]], and be able to read a Drogon coroutine handler. The examples add one column to `dishes`: `portions_left`, a whole number that can't go below $0$.
+You should have the orders store and the guarded `UPDATE` from [[backend/frameworks/drogon/02-the-core-backend/015-data-with-postgres-3|015 — Data with PostgreSQL 3]], and the `portions_left` column its migration added to `dishes`: a whole number that can't go below $0$.
 
 After this lesson you will be able to:
 
