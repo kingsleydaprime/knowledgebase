@@ -7,7 +7,9 @@ and mock-exam-1/2/3.md is recomputed here and asserted BEFORE it is used in a
 paper. The six sketch answer pictures (prefix ct-test-) are drawn from the
 same asserted data: checkpoint step response, root locus and sampled signal;
 mock phase portrait, Nyquist sketch and root locus.
-Output: control-theory/images/ct-test-*.svg.
+The SSG 531 course mocks (old-unilag-systems-engineering/500l/ssg-531-mock-exam-N.md)
+are checked and drawn here too, prefix ct-531-.
+Output: control-theory/images/ct-test-*.svg and ct-531-*.svg.
 """
 import cmath
 import math
@@ -349,6 +351,146 @@ def sketch_m2_nyquist():
     pl.save('ct-test-m2-nyquist.svg')
 
 
+# ---------- SSG 531 course mocks (old-unilag-systems-engineering/500l/ssg-531-mock-exam-N.md) ----------
+
+GREEN = '#0b8f5a'
+
+
+def eigs(M):
+    return eig2(M[0][0], M[0][1], M[1][0], M[1][1])
+
+
+def checks_531_mock1():
+    # Q1: x1' = x2, x2' = -10 x1 - 2 x2; isocline x2 = -10 x1 / (m + 2)
+    assert [-10 / (m + 2) for m in (0, 3, -12)] == [-5, -2, 1]
+    a, b = eigs([[0, 1], [-10, -2]])
+    assert close(a.real, -1) and close(abs(a.imag), 3) and close(b.real, -1)
+    x1 = lambda t: math.exp(-t) * (math.cos(3 * t) + math.sin(3 * t) / 3)  # noqa: E731
+    x2 = lambda t: -10 / 3 * math.exp(-t) * math.sin(3 * t)  # noqa: E731
+    ts, xs = rk4(lambda t, x: [x[1], -10 * x[0] - 2 * x[1]], [1, 0], 0, 3, 3000)
+    assert max(abs(p[0] - x1(t)) + abs(p[1] - x2(t)) for t, p in zip(ts, xs)) < 1e-6
+    t0 = (math.pi - math.atan(3)) / 3
+    assert abs(x1(t0)) < 1e-12 and close(t0, 0.631, 1e-3) and close(x2(t0), -1.68, 3e-3)
+    assert close(x1(math.pi / 3), -0.351, 1e-3) and close(x1(2 * math.pi / 3), 0.123, 2e-3)
+    assert close(math.exp(-math.pi / 3), 0.351, 1e-3)
+    # Q2: x2' = -8 sin x1 - 2 x2
+    a, b = eigs([[0, 1], [-8, -2]])
+    assert close(a.real, -1) and close(abs(a.imag), 2.65, 2e-3)
+    a, b = eigs([[0, 1], [8, -2]])
+    assert close(a.real, 2) and close(b.real, -4)
+    a, b = eigs([[0, 1], [-8, 0]])
+    assert a.real == 0 and close(abs(a.imag), 2.83, 1e-3)
+    # Q3: r' = r(16 - r^2), theta' = 2
+    f = lambda t, x: [x[0] * (16 - x[0] ** 2 - x[1] ** 2) - 2 * x[1], 2 * x[0] + x[1] * (16 - x[0] ** 2 - x[1] ** 2)]  # noqa: E731
+    for x0 in ([0.5, 0], [5, 1]):
+        ts, xs = rk4(f, x0, 0, 2, 4000)
+        assert close(math.hypot(*xs[-1]), 4)
+    assert close(2 * math.pi / 2, 3.14, 1e-3) and 3 * (16 - 9) == 21 and 5 * (16 - 25) == -45
+    # Q4: f = 3(x^2 - 4), F = x^3 - 12x
+    F = lambda x: x ** 3 - 12 * x  # noqa: E731
+    assert close(math.sqrt(12), 3.46, 2e-3) and F(1) == -11 and F(2) == -16 and F(-2) == 16 and F(-4) == -16 and F(4) == 16
+    assert F(5) == 65
+    ts, xs = rk4(lambda t, x: [x[1] - F(x[0]), -x[0]], [4, 16], 0, 40, 40000)
+    assert abs(max(abs(p[0]) for p in xs[20000:]) - 4) < 0.1
+    # Q5a: Lyapunov, A = [0 1; -4 -5]
+    A, P = [[0, 1], [-4, -5]], [[1.125, 0.125], [0.125, 0.125]]
+    M = [[sum(A[k][i] * P[k][j] + P[i][k] * A[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+    assert M == [[-1, 0], [0, -1]] and P[0][0] * P[1][1] - P[0][1] ** 2 == 0.125
+    # Q5b: split A = [-3 5; -1 -2]
+    assert (5 - 1) / 2 == 2 and (5 + 1) / 2 == 3 and -3 * -2 - 2 * 2 == 2
+    a, b = eigs([[-3, 2], [2, -2]])
+    assert close(a.real, -0.438, 1e-3) and close(b.real, -4.562, 1e-3)
+    # Q6a: G = 12/(s+2)^2, Re G = 12(4 - w^2)/(4 + w^2)^2
+    G = lambda w: 12 / (2 + 1j * w) ** 2  # noqa: E731
+    for w in (0, 1, 2, 4, 9):
+        assert abs(G(w).real - 12 * (4 - w * w) / (4 + w * w) ** 2) < 1e-12
+    assert G(0) == 3 and abs(G(2) - (-1.5j)) < 1e-12 and close(G(4).real, -0.36) and close(G(4).imag, -0.48)
+    lo = min(G(i / 1000).real for i in range(1, 60000))
+    assert close(lo, -0.375, 1e-6) and close(G(math.sqrt(12)).real, -0.375, 1e-9) and close(math.sqrt(12), 3.46, 2e-3)
+    assert -1 / 2 < lo and -1 / 4 > lo and close(1 / 0.375, 2.67, 2e-3)
+    # Q6b: relay M = 2, L = 20/(s(s+2)(s+5))
+    wc = math.sqrt(10)
+    L = 20 / ((1j * wc) * (1j * wc + 2) * (1j * wc + 5))
+    assert abs(L.imag) < 1e-12 and close(L.real, -20 / 70, 1e-9) and close(20 / 70, 0.286, 1e-3)
+    assert close(8 / math.pi * 20 / 70, 0.728, 1e-3) and close(2 * math.pi / wc, 1.99, 2e-3)
+
+
+def sketch_531_m1():
+    # Q1c: focus
+    pl = Plot(560, 420, (-1.3, 1.3), (-2.6, 2.6), 'SSG 531 Mock 1 Question 1 answer')
+    pl.axes(xticks=(-1, -0.5, 0, 0.5, 1), yticks=(-2, -1, 0, 1, 2), xlabel='x1', ylabel='x2', cross=True)
+    for k, lab, lx, ly in ((-5, 'm = 0', -0.5, 2.35), (-2, 'm = 3', -1.12, 2.35)):
+        pl.curve([-1.3, 1.3], [-1.3 * k, 1.3 * k], GREY, 1.4, dash='5,4') if abs(1.3 * k) <= 2.6 else \
+            pl.curve([-2.6 / k, 2.6 / k], [-2.6, 2.6], GREY, 1.4, dash='5,4')
+        pl.label(lx, ly, lab, GREY, 12, anchor='end' if k == -5 else 'start', dx=-6 if k == -5 else 6)
+    ts, xs = rk4(lambda t, x: [x[1], -10 * x[0] - 2 * x[1]], [1, 0], 0, 5, 2000)
+    pl.curve([p[0] for p in xs], [p[1] for p in xs], BLUE, 2.4)
+    for i in (90, 330, 520):
+        pl.arrow(xs[i][0], xs[i][1], xs[i + 1][0] - xs[i][0], xs[i + 1][1] - xs[i][1], BLUE)
+    for x, y, t, an, dx, dy in ((1, 0, 'start (1, 0)', 'end', 24, -10), (0, -1.68, '-1.68', 'end', -8, 4),
+                                (-0.351, 0, '-0.35', 'end', -6, -6), (0.123, 0, '0.12', 'start', 6, -8)):
+        pl.dot(x, y, TRUE, 4)
+        pl.label(x, y, t, TRUE, 12, anchor=an, dx=dx, dy=dy)
+    pl.save('ct-531-m1-focus.svg')
+    # Q3c: three kinds of cycle
+    from svgkit import Svg
+    s = Svg(720, 270, 'Stable, unstable and semi-stable limit cycles')
+    kinds = [('Stable', lambda r: r * (1 - r)), ('Unstable', lambda r: -r * (1 - r)), ('Semi-stable', lambda r: -0.8 * r * (1 - r) ** 2)]
+    for k, (name, g) in enumerate(kinds):
+        cx, cy, R = 120 + 240 * k, 140, 58
+        for r0 in ((0.25, 1.75) if name == 'Stable' else (0.93, 1.07) if name == 'Unstable' else (0.8, 1.75)):
+            r, th, h, pts = r0, 0.4, 0.01, []
+            for _ in range(700 if name != 'Unstable' else 420):
+                if not 0.12 < r < 1.85:
+                    break
+                pts.append((cx + R * r * math.cos(th), cy - R * r * math.sin(th)))
+                r += h * g(r); th += h * 1.6
+            s.path('M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts), BLUE, 1.8)
+            i = len(pts) // 3
+            (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+            n = math.hypot(x1 - x0, y1 - y0); ux, uy = (x1 - x0) / n, (y1 - y0) / n
+            s.path(f'M{x0 + 7 * ux:.1f},{y0 + 7 * uy:.1f} L{x0 - 4 * uy:.1f},{y0 + 4 * ux:.1f} L{x0 + 4 * uy:.1f},{y0 - 4 * ux:.1f} Z', BLUE, 1, fill=BLUE)
+        d = f'M{cx + R},{cy} A{R},{R} 0 1 0 {cx - R},{cy} A{R},{R} 0 1 0 {cx + R},{cy}'
+        s.path(d, GREEN, 3)
+        s.text(cx, 20, name, 14, INK, 'middle', 'bold')
+    s.save('ct-531-m1-cycles.svg', OUT)
+    # Q4d: relaxation cycle on the cubic
+    F = lambda x: x ** 3 - 12 * x  # noqa: E731
+    pl = Plot(560, 380, (-5, 5), (-30, 30), 'SSG 531 Mock 1 Question 4 answer')
+    pl.axes(xticks=(-4, -2, 0, 2, 4), yticks=(-16, 0, 16), xlabel='x', ylabel='y', cross=True)
+    xs = [-5 + i / 50 for i in range(501)]
+    pl.curve(xs, [F(x) for x in xs], GREY, 1.6)
+    up = [2 + i / 50 for i in range(101)]
+    pl.curve(up, [F(x) for x in up], BLUE, 3)
+    pl.curve([-x for x in up], [-F(x) for x in up], BLUE, 3)
+    pl.curve([2, -4], [-16, -16], ORANGE, 3)
+    pl.curve([-2, 4], [16, 16], ORANGE, 3)
+    pl.arrow(-1, -16, -1, 0, ORANGE); pl.arrow(1, 16, 1, 0, ORANGE)
+    pl.arrow(3.3, F(3.3), -0.1, F(3.2) - F(3.3), BLUE); pl.arrow(-3.3, -F(3.3), 0.1, F(3.3) - F(3.2), BLUE)
+    for x, y, t, an, dx, dy in ((2, -16, 'fold (2, -16)', 'start', 8, 14), (-4, -16, 'lands (-4, -16)', 'start', 10, 18),
+                                (-2, 16, 'fold (-2, 16)', 'end', -8, -8), (4, 16, 'lands (4, 16)', 'end', -10, -10)):
+        pl.dot(x, y, TRUE, 4)
+        pl.label(x, y, t, TRUE, 12, anchor=an, dx=dx, dy=dy)
+    pl.label(3.6, -5, 'slow', BLUE, 12); pl.label(-3.35, 4, 'slow', BLUE, 12, anchor='end')
+    pl.label(-0.4, -19.5, 'fast jump', ORANGE, 12, anchor='middle', dy=6); pl.label(0.9, 18, 'fast jump', ORANGE, 12, anchor='middle')
+    pl.save('ct-531-m1-relaxation.svg')
+    # Q6a: circle criterion
+    pl = Plot(560, 360, (-0.8, 3.2), (-2.2, 0.6), 'SSG 531 Mock 1 Question 6 answer')
+    pl.axes(xticks=(0, 1, 2, 3), yticks=(-2, -1, 0), xlabel='Re G(jw)', ylabel='Im G(jw)', cross=True)
+    ws = [0.0] + [10 ** (-2 + i * 0.02) for i in range(201)]
+    g = [12 / (2 + 1j * w) ** 2 for w in ws]
+    pl.curve([z.real for z in g], [z.imag for z in g], BLUE, 2.4)
+    pl.vline(-0.5, GREEN, '6,4', 2)
+    pl.vline(-0.25, TRUE, '6,4', 2)
+    pl.label(-0.5, 0.45, '-1/2', GREEN, 12, anchor='end', dx=-4)
+    pl.label(-0.25, 0.45, '-1/4', TRUE, 12, dx=4)
+    pl.dot(-0.375, 12 * 0 + (12 / (2 + 1j * math.sqrt(12)) ** 2).imag, ORANGE, 5)
+    pl.label(0.08, -0.62, 'leftmost point, Re = -0.375', ORANGE, 12, dx=4)
+    pl.dot(0, -1.5, BLUE, 4); pl.label(0, -1.5, '-1.5j at w = 2', BLUE, 12, dx=12, dy=-4)
+    pl.dot(3, 0, BLUE, 4); pl.label(3, 0, '3 at w = 0', BLUE, 12, dx=-4, dy=-10, anchor='end')
+    pl.save('ct-531-m1-circle.svg')
+
+
 if __name__ == '__main__':
     checks_bank()
     print('bank numbers check out')
@@ -363,3 +505,6 @@ if __name__ == '__main__':
     sketch_m2_nyquist()
     sketch_m3_locus()
     print('all testing numbers check out; 6 ct-test- pictures drawn')
+    checks_531_mock1()
+    sketch_531_m1()
+    print('SSG 531 Mock 1 numbers check out; 4 pictures drawn')

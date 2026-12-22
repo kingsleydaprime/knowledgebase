@@ -51,7 +51,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/80-lqg-and-mpc-1#Constraints are the whole point|Constraints are the whole point]]
    - [[control-theory/80-lqg-and-mpc-1#What MPC costs|What MPC costs]]
    - [[control-theory/80-lqg-and-mpc-1#Practical guidance|Practical guidance]]
-5. **[[control-theory/117-h2-and-h-infinity-control|H-infinity and H2 optimisation and performance tests]]**
+5. **[[control-theory/118-h2-and-h-infinity-control|H-infinity and H2 optimisation and performance tests]]**
 6. **[[control-theory/30-sensitivity-to-parameter-changes-1|Sensitivity and robust stability]]**
    - [[control-theory/30-sensitivity-to-parameter-changes-1#What sensitivity to parameter changes is|What sensitivity to parameter changes is]]
    - [[control-theory/30-sensitivity-to-parameter-changes-1#The two functions, derived|The two functions, derived]]
@@ -75,7 +75,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/49-nyquist-1#Reading margins off the plot|Reading margins off the plot]]
    - [[control-theory/49-nyquist-1#Margins can lie|Margins can lie]]
    - [[control-theory/49-nyquist-1#What a good $M_s$ guarantees|What a good $M_s$ guarantees]]
-9. **[[control-theory/118-intelligent-controllers|Intelligent controllers]]**
+9. **[[control-theory/119-intelligent-controllers|Intelligent controllers]]**
 
 ## About this page
 

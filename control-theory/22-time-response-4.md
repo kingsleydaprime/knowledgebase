@@ -200,7 +200,7 @@ You can check the dominant-pole rule, cost a delay and fit a model to a step tes
 
 **Level:** Intermediate. **Covers:** Getting a model from a recorded step test: dead time, time constant and gain, and the damping from a trace that rings.
 
-**Where it sits:** lesson 22 of 121, part 4 of 4 on time response.
+**Where it sits:** lesson 22 of 122, part 4 of 4 on time response.
 
 **Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-15-` images from `scripts/diagrams/control_wave30.py`, which asserts every ratio, zero and step-test number before drawing.

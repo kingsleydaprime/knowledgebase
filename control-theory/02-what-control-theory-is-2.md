@@ -300,6 +300,6 @@ You can list feedback's costs, explain feedforward and name the six requirements
 
 **Level:** Beginner. **Covers:** what feedback costs, feedforward, the six requirements, SISO and MIMO, the classical and modern traditions, and where control shows up.
 
-**Where it sits:** lesson 2 of 121, part 2 of 2 on what control theory is.
+**Where it sits:** lesson 2 of 122, part 2 of 2 on what control theory is.
 
 **Source:** `[reference]`, assembled from standard control texts. The original diagram comes from `scripts/diagrams/control_theory.py`; the new worked-example pictures come from `scripts/diagrams/control_sweep.py`, which asserts their numbers.

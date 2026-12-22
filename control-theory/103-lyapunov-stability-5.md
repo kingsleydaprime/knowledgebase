@@ -263,6 +263,6 @@ You can prove global stability, use LaSalle, estimate a region of attraction, an
 
 **Level:** Advanced. **Covers:** Stability for every starting state, LaSalle's idea, and discrete time.
 
-**Where it sits:** lesson 103 of 121, part 5 of 8 on lyapunov stability.
+**Where it sits:** lesson 103 of 122, part 5 of 8 on lyapunov stability.
 
 **Source:** the author's notes from Dahleh, Dahleh and Verghese, *Lectures on Dynamic Systems and Control*, chapter 13 (examples 13.3 to 13.7), MIT OpenCourseWare 6.241J. Derivatives and the figure checked in `scripts/diagrams/control_theory.py`.

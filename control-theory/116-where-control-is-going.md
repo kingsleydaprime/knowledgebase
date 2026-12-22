@@ -9,7 +9,7 @@ id: 12727cd0-5759-4ccd-8971-0e2053dba0c4
 ## Before you start
 <!-- bite: d51865b5-fb71-4532-a499-85ffd6d5bd58 -->
 
-You should have read [[control-theory/80-lqg-and-mpc-1|80 — LQG and MPC 1: Lost Margins and Receding Horizons]] and [[control-theory/112-nonlinear-design-3|112 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]].
+You should have read [[control-theory/80-lqg-and-mpc-1|80 — LQG and MPC 1: Lost Margins and Receding Horizons]] and [[control-theory/113-nonlinear-design-3|113 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]].
 
 After this lesson you will be able to:
 
@@ -181,7 +181,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Any of several: feedback linearisation leaves every model error in the response (lesson 112); MPC is only as good as its predictions (lesson 80); a well-tuned PID on a plant you understand beats an LQR on a plant you don't (lesson 34). In each case the controller faithfully acts on the model, so a wrong model gives a wrong controller, however sophisticated.
+   Any of several: feedback linearisation leaves every model error in the response (lesson 113); MPC is only as good as its predictions (lesson 80); a well-tuned PID on a plant you understand beats an LQR on a plant you don't (lesson 34). In each case the controller faithfully acts on the model, so a wrong model gives a wrong controller, however sophisticated.
 
    </details>
 
@@ -193,7 +193,7 @@ That's the subject. To turn it into skill, build something: the [[control-theory
 ## Related
 <!-- bite: 0caeef97-8af8-4c7b-b794-545112cee981 -->
 
-- Previous: [[control-theory/113-nonlinear-design-4|113 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]] — the direct nonlinear methods whose limits this lesson maps.
+- Previous: [[control-theory/114-nonlinear-design-4|114 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]] — the direct nonlinear methods whose limits this lesson maps.
 - [[control-theory/index|Control theory map]]
 - [[robotics/index|Robotics]]: where most of this gets applied.
 
@@ -202,6 +202,6 @@ That's the subject. To turn it into skill, build something: the [[control-theory
 
 **Level:** Advanced. **Covers:** MPC, reinforcement learning against classical control, learning-based control, control barrier functions, networked and data-driven control, and the subject's main takeaways.
 
-**Where it sits:** lesson 115 of 121, the last lesson of the subject.
+**Where it sits:** lesson 116 of 122, the last lesson of the subject.
 
 **Source:** `[reference]`, assembled from standard control texts.

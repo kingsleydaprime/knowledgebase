@@ -186,6 +186,6 @@ You can shape a loop, read both margins, turn PM into a damping ratio, and cost 
 
 **Level:** Intermediate. **Covers:** Both margins on a fresh loop, sensitivity at two frequencies, the margin a delay costs, and the hard limits checked before tuning.
 
-**Where it sits:** lesson 46 of 121, part 4 of 6 on frequency response.
+**Where it sits:** lesson 46 of 122, part 4 of 6 on frequency response.
 
 **Source:** `[reference]`, assembled from standard control texts. Margins computed by `scripts/diagrams/control_theory.py`.

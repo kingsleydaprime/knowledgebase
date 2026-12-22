@@ -197,7 +197,7 @@ You can build a Routh array and count the right-half-plane roots from its first 
 
 **Level:** Intermediate. **Covers:** What makes a loop stable, and counting unstable poles with the Routh array without solving for them.
 
-**Where it sits:** lesson 23 of 121, part 1 of 3 on stability.
+**Where it sits:** lesson 23 of 122, part 1 of 3 on stability.
 
 **Source:** `[reference]`, assembled from standard control texts. The numbers are checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-16-` images from `scripts/diagrams/control_wave30.py`, which asserts every first column, gain range and oscillation frequency before drawing.

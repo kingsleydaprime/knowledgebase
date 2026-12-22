@@ -190,6 +190,6 @@ You can rule limit cycles out, prove one exists, and use the index theorem. That
 
 It carries three formula-first worked examples (Bendixson passing and failing, a trapping disc built from scratch, and trace/determinant plus the index count), each pictured, plus a runnable trapping-bound check and a pictured sketch question.
 
-**Where it sits:** lesson 96 of 121, part 4 of 4 on limit cycles, and the end of the phase-plane lessons.
+**Where it sits:** lesson 96 of 122, part 4 of 4 on limit cycles, and the end of the phase-plane lessons.
 
 **Source:** the author's nonlinear-control lecture notes, F. Abdollahi, *Nonlinear Control*, lecture 2, slides 42 to 52. The trapping bound and the portrait are checked in `scripts/diagrams/control_theory.py`.

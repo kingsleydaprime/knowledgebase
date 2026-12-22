@@ -249,6 +249,6 @@ You can solve the state equation, find poles as eigenvalues, convert to and from
 
 **Level:** Advanced. **Covers:** Solving the state equation, why the eigenvalues are the poles, converting to transfer functions, and discretising.
 
-**Where it sits:** lesson 57 of 121, part 2 of 5 on state space.
+**Where it sits:** lesson 57 of 122, part 2 of 5 on state space.
 
 **Source:** `[reference]`, assembled from standard control texts. Numbers checked in `scripts/diagrams/control_theory.py`.

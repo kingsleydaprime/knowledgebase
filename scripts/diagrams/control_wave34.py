@@ -840,9 +840,136 @@ def lesson65():
     return hit
 
 
+# ---------------------------------------------------------------- lesson 107: gradient system decomposition
+
+def lesson107_decomposition():
+    from control_theory import Plot as TP, eig2 as eig
+    # WE1: x1' = -x1^3 + x1 + x2, x2' = x1 - x2, P = x1^4/4 - x1^2/2 - x1 x2 + x2^2/2
+    f1 = lambda x: [-x[0] ** 3 + x[0] + x[1], x[0] - x[1]]  # noqa: E731
+    P1 = lambda a, b: a ** 4 / 4 - a * a / 2 - a * b + b * b / 2  # noqa: E731
+    for a, b in ((0.7, -1.1), (1.3, 0.4), (-2.0, 0.9)):
+        h = 1e-5
+        close(-(P1(a + h, b) - P1(a - h, b)) / (2 * h), f1([a, b])[0], 1e-5)
+        close(-(P1(a, b + h) - P1(a, b - h)) / (2 * h), f1([a, b])[1], 1e-5)
+    r2 = math.sqrt(2)
+    assert max(map(abs, f1([r2, r2]))) < 1e-12 and max(map(abs, f1([-r2, -r2]))) < 1e-12
+    close(P1(r2, r2), -1)
+    e = sorted(z.real for z in eig(-5, 1, 1, -1))
+    close(e[0], -5.236); close(e[1], -0.764)
+    e0 = sorted(z.real for z in eig(1, 1, 1, -1))
+    close(e0[0], -1.414); close(e0[1], 1.414)
+    pl = TP(560, 400, (-2.6, 2.6), (-2.8, 2.8), 'Trajectories running downhill on P with two valleys')
+    pl.axes(xticks=(-2, -1, 0, 1, 2), yticks=(-2, -1, 0, 1, 2), xlabel='x1', ylabel='x2', cross=True)
+    for c in (-0.8, -0.4, 0.0, 0.8, 2.0):
+        for sg in (1, -1):
+            xs, ys = [], []
+            for i in range(2001):
+                a = -2.6 + 5.2 * i / 2000
+                q = 2 * a * a - a ** 4 / 2 + 2 * c
+                if q >= 0:
+                    xs.append(a); ys.append(a + sg * math.sqrt(q))
+                elif xs:
+                    pl.curve(xs, ys, GREY, 1.1); xs, ys = [], []
+            if xs:
+                pl.curve(xs, ys, GREY, 1.1)
+    for x0 in ([0.3, 2.6], [2.4, -1.5], [-0.3, -2.6], [-2.4, 1.5], [-0.6, 2.4], [0.6, -2.4]):
+        ts, xs = rk4(lambda t, x: f1(x), x0, 0, 9, 1800)
+        vals = [P1(*p) for p in xs]
+        assert all(b <= a + 1e-9 for a, b in zip(vals, vals[1:]))
+        pl.curve([p[0] for p in xs], [p[1] for p in xs], BLUE, 2)
+        pl.arrow(xs[60][0], xs[60][1], *f1(xs[60]), BLUE)
+    for a in (r2, -r2):
+        pl.dot(a, a, GREEN, 5)
+    pl.dot(0, 0, RED, 5)
+    pl.label(0.12, -0.32, 'saddle, P = 0', RED, 11)
+    pl.label(1.5, 1.72, 'valley, P = -1', GREEN, 11)
+    pl.label(-1.5, -1.95, 'valley, P = -1', GREEN, 11, anchor='end')
+    pl.s.save('ct-decomp-valleys.svg', OUT)
+
+    # WE2: A = [-2 3; -1 -4] = S + K
+    A = [[-2, 3], [-1, -4]]
+    S = [[(A[i][j] + A[j][i]) / 2 for j in range(2)] for i in range(2)]
+    K = [[(A[i][j] - A[j][i]) / 2 for j in range(2)] for i in range(2)]
+    assert S == [[-2, 1], [1, -4]] and K == [[0, 2], [-2, 0]]
+    mv = lambda M, x: [M[0][0] * x[0] + M[0][1] * x[1], M[1][0] * x[0] + M[1][1] * x[1]]  # noqa: E731
+    x = [2, 1]
+    assert mv(A, x) == [-1, -6] and mv(S, x) == [-3, -2] and mv(K, x) == [2, -4]
+    assert x[0] * 2 + x[1] * -4 == 0 and x[0] * -3 + x[1] * -2 == -8 == x[0] * -1 + x[1] * -6
+    e = sorted(z.real for z in eig(-2, 1, 1, -4))
+    close(e[0], -4.414); close(e[1], -1.586)
+    pl = TP(434, 450, (-2.6, 4.9), (-5.6, 2.5), 'The motion at (2, 1) split into a downhill part and a turning part')
+    pl.axes(xticks=(-2, -1, 0, 1, 2, 3, 4), yticks=(-5, -4, -3, -2, -1, 0, 1, 2), xlabel='x1', ylabel='x2', cross=True)
+    R = math.sqrt(5)
+    pl.curve([R * math.cos(t / 100) for t in range(-315, 316)], [R * math.sin(t / 100) for t in range(-315, 316)], GREY, 1.3, dash='5,4')
+
+    def vec(v, col, name, dx, dy):
+        pl.curve([2, 2 + v[0]], [1, 1 + v[1]], col, 2.6)
+        pl.arrow(2 + v[0], 1 + v[1], v[0], v[1], col)
+        pl.label(2 + v[0], 1 + v[1], name, col, 12, dx=dx, dy=dy)
+    vec([-3, -2], GREEN, 'Sx = (-3, -2)', 6, 18)
+    vec([2, -4], ORANGE, 'Kx = (2, -4)', -30, 20)
+    vec([-1, -6], BLUE, 'Ax = (-1, -6)', 8, 4)
+    pl.dot(2, 1, INK, 5)
+    pl.label(2, 1, 'x = (2, 1)', INK, 12, dx=8, dy=-6)
+    pl.s.save('ct-decomp-linear.svg', OUT)
+
+    # WE3: r' = r(9 - r^2), turning at 2 rad/s. P = -9r^2/2 + r^4/4
+    P3 = lambda r: -9 * r * r / 2 + r ** 4 / 4  # noqa: E731
+    f3 = lambda x: [x[0] * (9 - x[0] ** 2 - x[1] ** 2) - 2 * x[1], 2 * x[0] + x[1] * (9 - x[0] ** 2 - x[1] ** 2)]  # noqa: E731
+    assert P3(0) == 0 and P3(3) == -20.25 and P3(2) == -14 and P3(4) == -8 and f3([2, 0]) == [10, 4]
+    pl = TP(560, 340, (0, 4.6), (-24, 12), 'P against radius with its lowest point at radius 3')
+    pl.axes(xticks=(0, 1, 2, 3, 4), yticks=(-20, -10, 0, 10), xlabel='distance from the origin, r', ylabel='P', cross=True)
+    rs = [4.6 * i / 400 for i in range(401)]
+    pl.curve(rs, [P3(r) for r in rs], BLUE, 2.6)
+    for r, d in ((1.5, 1), (2.2, 1), (4.0, -1)):
+        pl.dot(r, P3(r), ORANGE, 5)
+        pl.arrow(r + 0.22 * d, P3(r + 0.22 * d), 0.1 * d, P3(r + 0.32 * d) - P3(r + 0.22 * d), ORANGE)
+    pl.dot(3, -20.25, GREEN, 6)
+    pl.label(3, -20.25, 'floor at r = 3, P = -20.25', GREEN, 12, anchor='middle', dy=20)
+    pl.dot(0, 0, RED, 5)
+    pl.label(0.1, 1.6, 'hilltop at r = 0', RED, 12)
+    pl.s.save('ct-decomp-ring.svg', OUT)
+    pl = TP(440, 430, (-4.4, 4.4), (-4.4, 4.4), 'Trajectories circling onto radius 3')
+    pl.axes(xticks=(-4, -2, 0, 2, 4), yticks=(-4, -2, 0, 2, 4), xlabel='x1', ylabel='x2', cross=True)
+    pl.curve([3 * math.cos(t / 50) for t in range(316)], [3 * math.sin(t / 50) for t in range(316)], GREEN, 3)
+    for x0 in ([0.02, 0.0], [4.2, 0.0], [-0.02, 0.0], [-4.2, 0.0]):
+        ts, xs = rk4(lambda t, x: f3(x), x0, 0, 2.5, 2500)
+        close(math.hypot(*xs[-1]), 3, 1e-3)
+        pl.curve([p[0] for p in xs], [p[1] for p in xs], BLUE, 1.8)
+    pl.dot(0, 0, RED, 5)
+    pl.s.save('ct-decomp-cycle.svg', OUT)
+
+    # WE4: A = [0 1; -2 -3] is stable, but its S is indefinite
+    e = sorted(z.real for z in eig(0, -0.5, -0.5, -3))
+    close(e[0], -3.081); close(e[1], 0.081)
+    close(1 * -0.1 + -0.1 * (-2 + 0.3), 0.07)
+    f4 = lambda t, x: [x[1], -2 * x[0] - 3 * x[1]]  # noqa: E731
+    ts, xs = rk4(f4, [1.0, -0.1], 0, 4, 4000)
+    half = [(p[0] ** 2 + p[1] ** 2) / 2 for p in xs]
+    lyap = [1.25 * p[0] ** 2 + 0.5 * p[0] * p[1] + 0.25 * p[1] ** 2 for p in xs]
+    # start (-1, 2): the plain energy rises for a while when the sign of S allows it
+    assert half[1] > half[0] and all(b < a for a, b in zip(lyap, lyap[1:]))
+    close(half[0], 0.505); close(lyap[0], 1.2025)
+    pk = max(half); tp = ts[half.index(pk)]
+    print('   WE4 half-square peak', round(pk, 4), 'at', round(tp, 3))
+    pl = TP(560, 340, (0, 4), (0, 1.3), 'Two energies along the same motion')
+    pl.axes(xticks=(0, 1, 2, 3, 4), yticks=(0, 0.25, 0.5, 0.75, 1, 1.25), xlabel='t (s)', ylabel='energy')
+    pl.curve(ts, half, RED, 2.4)
+    pl.curve(ts, lyap, GREEN, 2.4)
+    pl.label(0.75, 0.62, 'x\u1d40Px with P from the Lyapunov equation: always falls', GREEN, 12)
+    pl.label(1.55, 0.3, 'half of |x| squared: rises at first', RED, 12)
+    pl.s.save('ct-decomp-fails.svg', OUT)
+
+    # quiz
+    assert (6 + 2) / 2 == 4 and (1 - 5) / 2 == -2                 # S off-diagonal; K top right
+    assert -25 * 25 / 2 + 5 ** 4 / 4 == -156.25                   # P at the ring r = 5
+    print('lesson 107 (gradient decomposition): numbers check out, 5 pictures drawn')
+
+
 if __name__ == '__main__':
     r56 = lesson56()
     print('56:', {k: (round(v[0], 3), round(v[1], 3)) for k, v in r56.items()})
     lesson57(); lesson58(); lesson59(); lesson60(); lesson61(); lesson62(); lesson63(); lesson64()
     print('65 hit time:', lesson65())
     print('wave34 ok')
+    lesson107_decomposition()

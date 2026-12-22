@@ -187,6 +187,6 @@ You can turn a physical balance into a transfer function and read its DC gain. *
 
 **Level:** Intermediate. **Covers:** Turning physics into a differential equation, then into a transfer function you can read the DC gain from.
 
-**Where it sits:** lesson 3 of 121, part 1 of 10 on modelling.
+**Where it sits:** lesson 3 of 122, part 1 of 10 on modelling.
 
 **Source:** `[reference]`, assembled from standard control texts. Original diagrams and numbers from `scripts/diagrams/control_theory.py`; new worked-example pictures from `scripts/diagrams/control_sweep.py`, which asserts their numbers.

@@ -304,7 +304,7 @@ An ideal relay of height $M = 5$ sits in a loop with $|L(j\omega_c)| = 0.2$ at p
 
 Balance $N(A)|L| = 1$ needs $N(A) = 5$ (2 marks). Relay describing function $N = 4M/(\pi A) = 20/(\pi A) = 5$, so $A = 20/(5\pi) = 4/\pi \approx \mathbf{1.27}$ (3 marks).
 
-**Revise:** [[control-theory/109-envelope-methods|109 — Envelope Methods]].
+**Revise:** [[control-theory/110-envelope-methods|110 — Envelope Methods]].
 
 </details>
 
@@ -317,7 +317,7 @@ Balance $N(A)|L| = 1$ needs $N(A) = 5$ (2 marks). Relay describing function $N =
 
 (a) $20 \times 0.1 = \mathbf{2.0\ s}$ of predicted future per optimisation (2 marks). (b) Benefit (1 mark): the model can capture behaviour the first-principles model missed, improving prediction where data is rich. Risk (2 marks): data that never excited a mode cannot certify it — the learned model needs the same stability and robustness checks (margins, sensitivity bounds) as any other model, and can fail silently outside its data range.
 
-**Revise:** [[control-theory/115-where-control-is-going|115 — Where Control Is Going]].
+**Revise:** [[control-theory/116-where-control-is-going|116 — Where Control Is Going]].
 
 </details>
 
@@ -354,4 +354,4 @@ Overshoot $= \exp(-\pi(0.8)/0.6) = \exp(-4.19) \approx \mathbf{1.5\%}$ (3 marks)
 
 ## About this mock exam
 
-Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 03, 08, 13, 16, 19, 21, 26, 32, 36, 38, 45, 51, 56, 60, 64, 70, 76, 82, 87, 93, 99, 105, 109 and 115. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the root-locus picture comes from the same script run on the sketch part's own plant.
+Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 03, 08, 13, 16, 19, 21, 26, 32, 36, 38, 45, 51, 56, 60, 64, 70, 76, 82, 87, 93, 99, 105, 110 and 116. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the root-locus picture comes from the same script run on the sketch part's own plant.

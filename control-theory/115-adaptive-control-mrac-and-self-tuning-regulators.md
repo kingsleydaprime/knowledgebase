@@ -4,12 +4,12 @@ id: d63874a7-a227-4921-b293-16bb047b27b0
 
 # Adaptive Control: MRAC and Self-Tuning Regulators
 
-Lesson 112 named adaptive control in one bite. How does a controller actually retune itself while it runs, and why does it need to estimate the plant to do it?
+Lesson 113 named adaptive control in one bite. How does a controller actually retune itself while it runs, and why does it need to estimate the plant to do it?
 
 ## Before you start
 <!-- bite: 47be307f-649e-41e0-977e-2bfa609c2b2c -->
 
-You should have read [[control-theory/112-nonlinear-design-3|112 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]], [[control-theory/113-nonlinear-design-4|113 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]] and [[control-theory/110-nonlinear-design-1|110 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]. Least squares fitting is recapped here; system identification is in [[control-theory/10-modelling-8|10 — Modelling 8: Linearisation and System Identification]].
+You should have read [[control-theory/113-nonlinear-design-3|113 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]], [[control-theory/114-nonlinear-design-4|114 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]] and [[control-theory/111-nonlinear-design-1|111 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]. Least squares fitting is recapped here; system identification is in [[control-theory/10-modelling-8|10 — Modelling 8: Linearisation and System Identification]].
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ You drive a car you know, then borrow a heavy van. For the first minute you brak
 ## Terms used in adaptive control
 <!-- bite: 1f9a46f0-e05d-4cc4-8bbb-5a9a3e9313ea -->
 
-1. **Gain scheduling**: switching or blending pre-tuned controllers by a measured variable (lesson 110). It adapts, but only to changes you can measure in advance.
+1. **Gain scheduling**: switching or blending pre-tuned controllers by a measured variable (lesson 111). It adapts, but only to changes you can measure in advance.
 2. **Reference model**: a model of how you *want* the closed loop to behave, run alongside the plant.
 3. **MRAC (model reference adaptive control)**: adjusting controller gains until the plant's output follows the reference model's output.
 4. **Adaptation gain $\gamma$**: how fast the gains change. Bigger is faster, and riskier.
@@ -180,7 +180,7 @@ All three need the same honesty: check the loop at the edges of the plant range 
 
 1. **Getting the sign of the update wrong.** Output too big ($e > 0$) must lower the gain. Check with worked example 2.
 2. **Turning up $\gamma$ for speed.** Past a point the MIT rule goes unstable. Speed comes from a good reference model, not a huge $\gamma$.
-3. **Adapting on a quiet signal.** With a constant command and no disturbance there is little to learn, and estimates can drift (persistent excitation, lesson 112).
+3. **Adapting on a quiet signal.** With a constant command and no disturbance there is little to learn, and estimates can drift (persistent excitation, lesson 113).
 4. **Forgetting that the plant sets the adaptation rate.** In worked example 3 the rate was $\gamma k k_0$: a weaker plant adapts more slowly.
 5. **Treating the estimate as the truth.** Certainty equivalence is a working assumption; a bad early estimate gives a bad early controller.
 
@@ -270,13 +270,13 @@ Work each one on paper first, then check.
 ## Before moving on
 <!-- bite: aadb042e-5ba4-4426-bd66-5d612122c2be -->
 
-You can explain why adaptive control needs estimation, update a gain by the MIT rule, run a least-squares estimate recursively, and choose between scheduling, MRAC and self-tuning. **Next:** [[control-theory/115-where-control-is-going|115 — Where Control Is Going]], the last lesson.
+You can explain why adaptive control needs estimation, update a gain by the MIT rule, run a least-squares estimate recursively, and choose between scheduling, MRAC and self-tuning. **Next:** [[control-theory/116-where-control-is-going|116 — Where Control Is Going]], the last lesson.
 
 ## Related
 <!-- bite: bcfb4939-77fa-4eda-bed9-a26eecf21503 -->
 
-- Previous: [[control-theory/113-nonlinear-design-4|113 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]], after [[control-theory/112-nonlinear-design-3|112 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]] — adaptive control's caveats.
-- [[control-theory/110-nonlinear-design-1|110 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]: the non-learning way to follow a changing plant.
+- Previous: [[control-theory/114-nonlinear-design-4|114 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]], after [[control-theory/113-nonlinear-design-3|113 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]] — adaptive control's caveats.
+- [[control-theory/111-nonlinear-design-1|111 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]: the non-learning way to follow a changing plant.
 - [[control-theory/42-robust-design-with-the-root-locus|42 — Robust Design with the Root Locus]]: tolerating a plant range instead of following it.
 - [[control-theory/index|Control theory map]]
 
@@ -285,6 +285,6 @@ You can explain why adaptive control needs estimation, update a gain by the MIT 
 
 **Level:** Advanced. **Covers:** why adaptive control needs parameter estimation, the MRAC loop, the MIT rule and its ideal gain, convergence of a gain under the MIT rule, recursive least squares, the self-tuning regulator and certainty equivalence, and choosing between gain scheduling, MRAC and self-tuning.
 
-**Where it sits:** lesson 114 of 121, after the four nonlinear design lessons.
+**Where it sits:** lesson 115 of 122, after the four nonlinear design lessons.
 
 **Source:** written for the SSG 435 (Control Systems Analysis) adaptive-control question, after K. J. Åström and B. Wittenmark, *Adaptive Control*, chapters 3 and 5 (the MIT rule and self-tuning regulators). Every number is checked in `scripts/diagrams/control_robust.py`.

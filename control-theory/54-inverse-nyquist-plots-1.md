@@ -173,6 +173,6 @@ You can draw $1/L$, read both margins, transform the sensitivity disc, and count
 
 **Level:** Advanced. **Covers:** Plotting 1/G, and reading margins, encirclements and the sensitivity disc from the inverse plot.
 
-**Where it sits:** lesson 54 of 121, part 1 of 2 on inverse nyquist plots, the last classical lesson before state space (33).
+**Where it sits:** lesson 54 of 122, part 1 of 2 on inverse nyquist plots, the last classical lesson before state space (33).
 
 Planned from the SSG 435 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave31.py`; the runnable check was extracted from this lesson and run with the output shown.

@@ -172,24 +172,25 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 104. [[control-theory/104-lyapunov-stability-6|104 — Lyapunov Stability 6: Global Stability and LaSalle, Worked]]: a constant chosen afresh, an exact region of attraction, and discrete Lyapunov steps.
 105. [[control-theory/105-lyapunov-stability-7|105 — Lyapunov Stability 7: The Lyapunov Equation and the Indirect Method]]: computing that function for linear systems, and why linearisation works.
 106. [[control-theory/106-lyapunov-stability-8|106 — Lyapunov Stability 8: The Lyapunov Equation, Worked]]: a 2x2 Lyapunov equation solved by hand, both scalar equations, and the indirect bound with numbers.
-107. [[control-theory/107-absolute-stability-1|107 — Absolute Stability 1: The Circle Criterion]]: a loop with a sector nonlinearity, and the circle criterion for its stability.
-108. [[control-theory/108-absolute-stability-2|108 — Absolute Stability 2: The Popov Criterion]]: the Popov criterion and the Popov plot.
-109. [[control-theory/109-envelope-methods|109 — Envelope Methods]]: bounding a nonlinear system's response with envelopes.
-110. [[control-theory/110-nonlinear-design-1|110 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]: predicting oscillations caused by hard nonlinearities, and gain scheduling.
-111. [[control-theory/111-nonlinear-design-2|111 — Nonlinear Design 2: Describing Functions and Scheduling, Worked]]: the saturation describing function at three amplitudes, a bigger relay, and an interpolated gain schedule.
-112. [[control-theory/112-nonlinear-design-3|112 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]]: cancelling, overpowering or learning a nonlinearity.
-113. [[control-theory/113-nonlinear-design-4|113 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]]: cancelling a pendulum coefficient, what a wrong coefficient leaves, and sliding-mode numbers with a boundary layer.
-114. [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators|114 — Adaptive Control: MRAC and Self-Tuning Regulators]]: why adaptation needs estimation, the MIT rule, recursive least squares and the self-tuning regulator.
-115. [[control-theory/115-where-control-is-going|115 — Where Control Is Going]]: where control is heading, and what to take away from the subject.
+107. [[control-theory/107-gradient-system-decomposition|107 — Gradient System Decomposition]]: splitting a system into a part that runs downhill on a potential and a part that only turns.
+108. [[control-theory/108-absolute-stability-1|108 — Absolute Stability 1: The Circle Criterion]]: a loop with a sector nonlinearity, and the circle criterion for its stability.
+109. [[control-theory/109-absolute-stability-2|109 — Absolute Stability 2: The Popov Criterion]]: the Popov criterion and the Popov plot.
+110. [[control-theory/110-envelope-methods|110 — Envelope Methods]]: bounding a nonlinear system's response with envelopes.
+111. [[control-theory/111-nonlinear-design-1|111 — Nonlinear Design 1: Describing Functions and Gain Scheduling]]: predicting oscillations caused by hard nonlinearities, and gain scheduling.
+112. [[control-theory/112-nonlinear-design-2|112 — Nonlinear Design 2: Describing Functions and Scheduling, Worked]]: the saturation describing function at three amplitudes, a bigger relay, and an interpolated gain schedule.
+113. [[control-theory/113-nonlinear-design-3|113 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]]: cancelling, overpowering or learning a nonlinearity.
+114. [[control-theory/114-nonlinear-design-4|114 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]]: cancelling a pendulum coefficient, what a wrong coefficient leaves, and sliding-mode numbers with a boundary layer.
+115. [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators|115 — Adaptive Control: MRAC and Self-Tuning Regulators]]: why adaptation needs estimation, the MIT rule, recursive least squares and the self-tuning regulator.
+116. [[control-theory/116-where-control-is-going|116 — Where Control Is Going]]: where control is heading, and what to take away from the subject.
 
 ### Further topics
 
-116. [[control-theory/116-compensator-design|116 — Compensator Design]]: lead, lag, lead-lag and lag-lead compensators designed step by step. *Coming soon.*
-117. [[control-theory/117-h2-and-h-infinity-control|117 — H2 and H-Infinity Control]]: H2 and H-infinity optimisation and performance tests. *Coming soon.*
-118. [[control-theory/118-intelligent-controllers|118 — Intelligent Controllers]]: fuzzy, neural and other intelligent controllers. *Coming soon.*
-119. [[control-theory/119-digital-control-algorithms|119 — Digital Control Algorithms]]: turning a controller into code that runs every sample. *Coming soon.*
-120. [[control-theory/120-optimising-and-simulating-control-systems|120 — Optimising and Simulating Control Systems]]: tuning a controller by optimisation and checking it in simulation. *Coming soon.*
-121. [[control-theory/121-networked-control-systems|121 — Networked Control Systems]]: control over a network with delays and lost messages. *Coming soon.*
+117. [[control-theory/117-compensator-design|117 — Compensator Design]]: lead, lag, lead-lag and lag-lead compensators designed step by step. *Coming soon.*
+118. [[control-theory/118-h2-and-h-infinity-control|118 — H2 and H-Infinity Control]]: H2 and H-infinity optimisation and performance tests. *Coming soon.*
+119. [[control-theory/119-intelligent-controllers|119 — Intelligent Controllers]]: fuzzy, neural and other intelligent controllers. *Coming soon.*
+120. [[control-theory/120-digital-control-algorithms|120 — Digital Control Algorithms]]: turning a controller into code that runs every sample. *Coming soon.*
+121. [[control-theory/121-optimising-and-simulating-control-systems|121 — Optimising and Simulating Control Systems]]: tuning a controller by optimisation and checking it in simulation. *Coming soon.*
+122. [[control-theory/122-networked-control-systems|122 — Networked Control Systems]]: control over a network with delays and lost messages. *Coming soon.*
 
 
 ## Practice
@@ -205,6 +206,7 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 - [[control-theory/mock-exam-3|Mock Exam 3]]: a third 3-hour whole-subject paper in the same format, with new questions.
 - [[control-theory/question-bank|Control Theory Question Bank]]: extra worked practice questions for every part, with fresh numbers. No timer, no points.
 - [[control-theory/ssg-435-question-bank|SSG 435 Question Bank]]: every question from the 2021/22, 2023/24 and 2024/25 SSG 435 papers, each pointing to its lesson, with final figures to check against.
+- [[old-unilag-systems-engineering/500l/ssg-531-control-theory-ii|SSG 531 mock exams]]: timed papers in the SSG 531 course's style, on nonlinear systems, listed on the course page.
 - **Checkpoint exams**: 1-hour papers after lessons 24, 56 and 86, each covering everything so far. Each sits in the lesson list above at its point: [[control-theory/checkpoint-1|Checkpoint 1]], [[control-theory/checkpoint-2|Checkpoint 2]] and [[control-theory/checkpoint-3|Checkpoint 3]].
 
 ## Key ideas to remember
@@ -215,7 +217,7 @@ If you're studying for a university control course, parts 2 to 7 follow the usua
 4. **Every real PID needs anti-windup, a filtered D, and D taken from the measurement.** → [[control-theory/33-pid-control-2|33]]
 5. **Cancelling an unstable part of a system hides it rather than fixing it.** → [[control-theory/62-controllability-and-observability-1|62]]
 6. **For nonlinear systems, stability belongs to a region, not the whole system.** → [[control-theory/86-nonlinear-systems|86]]
-7. **A good model beats a clever controller.** Most control failures are really modelling failures. → [[control-theory/115-where-control-is-going|115]]
+7. **A good model beats a clever controller.** Most control failures are really modelling failures. → [[control-theory/116-where-control-is-going|116]]
 
 ## Related
 

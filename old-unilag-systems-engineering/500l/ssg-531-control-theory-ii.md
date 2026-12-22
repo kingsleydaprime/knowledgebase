@@ -61,35 +61,49 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/97-lienards-equation-1#What Liénard's equation is|What Liénard's equation is]]
    - [[control-theory/97-lienards-equation-1#The Liénard transformation|The Liénard transformation]]
    - [[control-theory/97-lienards-equation-1#When a limit cycle exists|When a limit cycle exists]]
-6. **[[control-theory/105-lyapunov-stability-7|Gradient system decomposition]]**
+6. **[[control-theory/107-gradient-system-decomposition|Gradient system decomposition]]**
+   - [[control-theory/107-gradient-system-decomposition#What gradient system decomposition is|What it is]]
+   - [[control-theory/107-gradient-system-decomposition#What the split tells you about P|What the split tells you about P]]
+   - [[control-theory/107-gradient-system-decomposition#Testing for a pure gradient system|Testing for a pure gradient system]]
+   - [[control-theory/107-gradient-system-decomposition#What a pure gradient system can never do|What a pure gradient system can never do]]
+   - [[control-theory/107-gradient-system-decomposition#Worked example 1: is it a gradient system?|Worked examples]] (2)
+   - [[control-theory/107-gradient-system-decomposition#Splitting a linear system|Splitting a linear system]]
+   - [[control-theory/107-gradient-system-decomposition#Worked example 2: splitting a 2×2 matrix|Worked examples]] (6)
+   - [[control-theory/107-gradient-system-decomposition#Limits: finding the split is the hard part|Limits: finding the split is the hard part]]
    - [[control-theory/105-lyapunov-stability-7#What the Lyapunov equation is|The Lyapunov equation]]
    - [[control-theory/105-lyapunov-stability-7#The theorem, both ways|The theorem, both ways]]
    - [[control-theory/105-lyapunov-stability-7#Solving one by hand|Solving one by hand]]
    - [[control-theory/105-lyapunov-stability-7#The discrete version|The discrete version]]
    - [[control-theory/105-lyapunov-stability-7#The indirect method|The indirect method]]
    - [[control-theory/105-lyapunov-stability-7#Gradient systems and gradient descent|Gradient systems]]
-7. **[[control-theory/107-absolute-stability-1|The circle criterion]]**
-   - [[control-theory/107-absolute-stability-1#What absolute stability is|What absolute stability is]]
-   - [[control-theory/107-absolute-stability-1#The disc, stated before any test|The disc, stated before any test]]
-   - [[control-theory/107-absolute-stability-1#The circle criterion test|The circle criterion test]]
-   - [[control-theory/107-absolute-stability-1#Worked example 1: a half-plane pass, sector 0 to 1|Worked examples]] (8)
-   - [[control-theory/107-absolute-stability-1#Runnable check: compute the locus points|Runnable check: compute the locus points]]
-   - [[control-theory/107-absolute-stability-1#Runnable check continued: the program|Runnable check continued: the program]]
-   - [[control-theory/107-absolute-stability-1#Runnable check continued: what you should see|Runnable check continued: what you should see]]
-8. **[[control-theory/108-absolute-stability-2|The Popov criterion]]**
-   - [[control-theory/108-absolute-stability-2#What the Popov criterion is|What the Popov criterion is]]
-   - [[control-theory/108-absolute-stability-2#The Popov plot|The Popov plot]]
-   - [[control-theory/108-absolute-stability-2#Why the multiplier helps|Why the multiplier helps]]
-   - [[control-theory/108-absolute-stability-2#Worked example 1: rescuing lesson 107's failure, q = 0.5|Worked examples]] (8)
-   - [[control-theory/108-absolute-stability-2#Runnable check: scan the Popov values|Runnable check: scan the Popov values]]
-   - [[control-theory/108-absolute-stability-2#Runnable check continued: the program|Runnable check continued: the program]]
-   - [[control-theory/108-absolute-stability-2#Runnable check continued: what you should see|Runnable check continued: what you should see]]
-9. **[[control-theory/109-envelope-methods|Envelope methods]]**
-   - [[control-theory/109-envelope-methods#What envelope balance is|What envelope balance is]]
-   - [[control-theory/109-envelope-methods#Worked example 1: a relay loop balances at A = 0.85|Worked examples]] (8)
-   - [[control-theory/109-envelope-methods#Runnable check: simulate the relay loop|Runnable check: simulate the relay loop]]
-   - [[control-theory/109-envelope-methods#Runnable check continued: the program|Runnable check continued: the program]]
-   - [[control-theory/109-envelope-methods#Runnable check continued: what you should see|Runnable check continued: what you should see]]
+7. **[[control-theory/108-absolute-stability-1|The circle criterion]]**
+   - [[control-theory/108-absolute-stability-1#What absolute stability is|What absolute stability is]]
+   - [[control-theory/108-absolute-stability-1#The disc, stated before any test|The disc, stated before any test]]
+   - [[control-theory/108-absolute-stability-1#The circle criterion test|The circle criterion test]]
+   - [[control-theory/108-absolute-stability-1#Worked example 1: a half-plane pass, sector 0 to 1|Worked examples]] (8)
+   - [[control-theory/108-absolute-stability-1#Runnable check: compute the locus points|Runnable check: compute the locus points]]
+   - [[control-theory/108-absolute-stability-1#Runnable check continued: the program|Runnable check continued: the program]]
+   - [[control-theory/108-absolute-stability-1#Runnable check continued: what you should see|Runnable check continued: what you should see]]
+8. **[[control-theory/109-absolute-stability-2|The Popov criterion]]**
+   - [[control-theory/109-absolute-stability-2#What the Popov criterion is|What the Popov criterion is]]
+   - [[control-theory/109-absolute-stability-2#The Popov plot|The Popov plot]]
+   - [[control-theory/109-absolute-stability-2#Why the multiplier helps|Why the multiplier helps]]
+   - [[control-theory/109-absolute-stability-2#Worked example 1: rescuing lesson 108's failure, q = 0.5|Worked examples]] (8)
+   - [[control-theory/109-absolute-stability-2#Runnable check: scan the Popov values|Runnable check: scan the Popov values]]
+   - [[control-theory/109-absolute-stability-2#Runnable check continued: the program|Runnable check continued: the program]]
+   - [[control-theory/109-absolute-stability-2#Runnable check continued: what you should see|Runnable check continued: what you should see]]
+9. **[[control-theory/110-envelope-methods|Envelope methods]]**
+   - [[control-theory/110-envelope-methods#What envelope balance is|What envelope balance is]]
+   - [[control-theory/110-envelope-methods#Worked example 1: a relay loop balances at A = 0.85|Worked examples]] (8)
+   - [[control-theory/110-envelope-methods#Runnable check: simulate the relay loop|Runnable check: simulate the relay loop]]
+   - [[control-theory/110-envelope-methods#Runnable check continued: the program|Runnable check continued: the program]]
+   - [[control-theory/110-envelope-methods#Runnable check continued: what you should see|Runnable check continued: what you should see]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/ssg-531-mock-exam-1|Mock Exam 1]]
 
 ## About this page
 

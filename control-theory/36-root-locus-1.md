@@ -214,6 +214,6 @@ You can draw a root locus with the six rules and read stability and damping off 
 
 **Level:** Intermediate. **Covers:** The six rules for drawing where the closed-loop poles go as the gain rises, used on one loop from start to finish.
 
-**Where it sits:** lesson 36 of 121, part 1 of 4 on root locus.
+**Where it sits:** lesson 36 of 122, part 1 of 4 on root locus.
 
 **Source:** `[reference]`, assembled from standard control texts. The locus is computed and drawn by `scripts/diagrams/control_theory.py`, which also checks the breakaway and crossing points.

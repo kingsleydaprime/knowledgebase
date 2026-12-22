@@ -222,6 +222,6 @@ You can shape a loop, read both margins, turn PM into a damping ratio, and cost 
 
 **Level:** Intermediate. **Covers:** Shaping a loop by its Bode plot, bandwidth, and the gain and phase margins that say how safe it is.
 
-**Where it sits:** lesson 45 of 121, part 3 of 6 on frequency response.
+**Where it sits:** lesson 45 of 122, part 3 of 6 on frequency response.
 
 **Source:** `[reference]`, assembled from standard control texts. Margins computed by `scripts/diagrams/control_theory.py`.

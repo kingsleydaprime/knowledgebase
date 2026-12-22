@@ -224,6 +224,6 @@ You can draw a vector field, build isoclines and read a portrait. **Next:** [[co
 
 It carries three formula-first worked examples (one arrow read, isoclines built, a trajectory integrated from computed points), each pictured, plus a runnable RK4 check and a pictured sketch question.
 
-**Where it sits:** lesson 87 of 121, part 1 of 6 on phase plane.
+**Where it sits:** lesson 87 of 122, part 1 of 6 on phase plane.
 
 **Source:** the author's nonlinear-control lecture notes, F. Abdollahi, *Nonlinear Control*, lecture 2 ("Phase Plane Analysis"), slides 1 to 11. Portraits computed in `scripts/diagrams/control_theory.py`.

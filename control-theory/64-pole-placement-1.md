@@ -232,6 +232,6 @@ You can say what state feedback does, choose where to put the poles, and add int
 
 **Level:** Advanced. **Covers:** Feeding back every state to put the poles exactly where you choose, where to choose, and integral action.
 
-**Where it sits:** lesson 64 of 121, part 1 of 2 on pole placement, the second of two on what state feedback can do.
+**Where it sits:** lesson 64 of 122, part 1 of 2 on pole placement, the second of two on what state feedback can do.
 
 **Source:** `[reference]`, assembled from standard control texts. The simulation and gains are checked in `scripts/diagrams/control_theory.py`.

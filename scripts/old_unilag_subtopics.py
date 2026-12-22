@@ -779,6 +779,7 @@ SUBTOPICS.update({
       S("The index theorem", CT + "95-limit-cycles-3#The index theorem", "Any limit cycle must circle equilibria whose indices add up to +1."),
     ]),
     "Gradient system decomposition": dict(subs=[
+      S("What it is", CT + "107-gradient-system-decomposition#What gradient system decomposition is", "Splitting a system into a part that runs downhill on a potential and a remainder."),
       S("The Lyapunov equation", CT + "105-lyapunov-stability-7#What the Lyapunov equation is", "$A^T P + P A = -Q$ gives a Lyapunov function for a linear system."),
       S("Gradient systems", CT + "105-lyapunov-stability-7#Gradient systems and gradient descent", "A gradient system always moves downhill on a function, which then serves as its Lyapunov function."),
     ]),
@@ -1121,6 +1122,11 @@ PAPERS.update({
     ("The GEG 501 question bank: the 2025/2026 and 2017/2018 papers and the practice booklet", "engineering-economics/geg-501-question-bank"),
     ("Mock Exam 2", _G + "ecn-451-mock-exam-2"), ("Mock Exam 3", _G + "ecn-451-mock-exam-3"),
   ],
+})
+
+
+PAPERS.update({
+  "SSG 531": [("Mock Exam 1", _G + "ssg-531-mock-exam-1")],
 })
 
 

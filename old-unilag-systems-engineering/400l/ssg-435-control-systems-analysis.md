@@ -194,15 +194,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/78-lqr-1#Choosing Q and R|Choosing Q and R]]
    - [[control-theory/78-lqr-1#The tuning loop|The tuning loop]]
    - [[control-theory/78-lqr-1#Why it beats pole placement|Why it beats pole placement]]
-24. **[[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators|Adaptive control]]**
-   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#What adaptive control is|What adaptive control is]]
-   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#The MRAC loop|The MRAC loop]]
-   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#The MIT rule on one page|The MIT rule on one page]]
-   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#Worked example 1: the ideal gain for three plants|Worked examples]] (2)
-   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#Your turn: an MIT-rule step|Your turn: an MIT-rule step]]
-   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#Worked example 3: watching the gain converge|Worked examples]] (4)
-   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#Your turn: estimate and retune|Your turn: estimate and retune]]
-   - [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators#Choosing: scheduling, MRAC or self-tuning|Choosing: scheduling, MRAC or self-tuning]]
+24. **[[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators|Adaptive control]]**
+   - [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators#What adaptive control is|What adaptive control is]]
+   - [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators#The MRAC loop|The MRAC loop]]
+   - [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators#The MIT rule on one page|The MIT rule on one page]]
+   - [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators#Worked example 1: the ideal gain for three plants|Worked examples]] (2)
+   - [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators#Your turn: an MIT-rule step|Your turn: an MIT-rule step]]
+   - [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators#Worked example 3: watching the gain converge|Worked examples]] (4)
+   - [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators#Your turn: estimate and retune|Your turn: estimate and retune]]
+   - [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators#Choosing: scheduling, MRAC or self-tuning|Choosing: scheduling, MRAC or self-tuning]]
 
 ## Whole papers and mock exams
 

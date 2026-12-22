@@ -227,6 +227,6 @@ You can run a Kalman update by hand, tune $Q$ and $R$, check the innovation and 
 
 **Level:** Advanced. **Covers:** The best estimator when sensors and model are both noisy: the update, tuning and checking it.
 
-**Where it sits:** lesson 68 of 121, part 1 of 2 on the kalman filter.
+**Where it sits:** lesson 68 of 122, part 1 of 2 on the kalman filter.
 
 **Source:** `[reference]`, assembled from standard control texts. The simulated filter comes from `scripts/diagrams/control_theory.py`, using a fixed random seed so the picture is reproducible.

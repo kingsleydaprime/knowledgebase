@@ -309,7 +309,7 @@ At $\omega = 3$, $G(j\omega) = -0.4 - 0.5j$ for a loop whose nonlinearity lies i
 
 Value $= -0.4 - 3q(-0.5) + 0.2 = -0.2 + 1.5q > 0$ (3 marks), so $q > 0.2/1.5 \approx \mathbf{0.133}$ (2 marks). Positive $q$ helps here because $\mathrm{Im}\,G < 0$ at this (lag) frequency — the multiplier tilts the locus back toward the safe side.
 
-**Revise:** [[control-theory/108-absolute-stability-2|108 — Absolute Stability 2: The Popov Criterion]].
+**Revise:** [[control-theory/109-absolute-stability-2|109 — Absolute Stability 2: The Popov Criterion]].
 
 </details>
 
@@ -322,7 +322,7 @@ A pendulum-like plant obeys $\ddot{x} = -\sin x + u$. The control $u = \sin x + 
 
 Substituting: $\ddot{x} = -\sin x + \sin x + v = \mathbf{v}$ — a pure double integrator (3 marks). At $x = 0.5$ the cancelled term is $\sin(0.5) \approx \mathbf{0.479}$ (2 marks). The nonlinearity is not removed from the world; it is measured and subtracted, so model error in it reappears as disturbance.
 
-**Revise:** [[control-theory/112-nonlinear-design-3|112 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]].
+**Revise:** [[control-theory/113-nonlinear-design-3|113 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]].
 
 </details>
 
@@ -354,4 +354,4 @@ Newton: $m\dot{x}_2 = u - bx_2 - kx_1$, so $\dot{x}_2 = (20 - 4(0.5) - 50(0.1))/
 
 ## About this mock exam
 
-Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 01, 02, 07, 11, 15, 19, 25, 30, 36, 43, 49, 54, 56, 59, 62, 68, 74, 80, 86, 91, 97, 103, 108 and 112. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the Nyquist picture comes from the same script run on the sketch part's own plant.
+Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 01, 02, 07, 11, 15, 19, 25, 30, 36, 43, 49, 54, 56, 59, 62, 68, 74, 80, 86, 91, 97, 103, 109 and 113. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the Nyquist picture comes from the same script run on the sketch part's own plant.

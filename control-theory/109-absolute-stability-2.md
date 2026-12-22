@@ -4,12 +4,12 @@ id: cb9b9b7b-90de-47d9-ac5b-31dbdc2a79a7
 
 # Absolute Stability 2: The Popov Criterion
 
-Lesson 107's circle refused worked example 2 — the locus entered the disc, so no guarantee. Was the loop unsafe, or was the test crude? The Popov criterion adds one free number, a multiplier that tilts the test, and certifies loops the circle had to refuse.
+Lesson 108's circle refused worked example 2 — the locus entered the disc, so no guarantee. Was the loop unsafe, or was the test crude? The Popov criterion adds one free number, a multiplier that tilts the test, and certifies loops the circle had to refuse.
 
 ## Before you start
 <!-- bite: 36c00b7f-8a37-4bf5-a049-ba89431fa9e3 -->
 
-You should have read [[control-theory/107-absolute-stability-1|107 — Absolute Stability 1: The Circle Criterion]] (sectors, discs, and its worked example 2, which this lesson re-tests) and be comfortable computing $G(j\omega)$ points as in lesson 49.
+You should have read [[control-theory/108-absolute-stability-1|108 — Absolute Stability 1: The Circle Criterion]] (sectors, discs, and its worked example 2, which this lesson re-tests) and be comfortable computing $G(j\omega)$ points as in lesson 49.
 
 After this lesson you will be able to:
 
@@ -30,7 +30,7 @@ $$\mathrm{Re}\left[(1 + j\omega q)\,G(j\omega)\right] + \frac{1}{b} > 0$$
 ## The Popov plot
 <!-- bite: 2cc3c1c7-1007-4c37-a8c3-670698fcae9d -->
 
-Plot the curve $(1 + j\omega q)G(j\omega)$ as $\omega$ varies — the **Popov plot** for that $q$ — and the condition says the whole curve stays right of the line $\mathrm{Re}\,z = -1/b$. With $q = 0$ this is exactly lesson 107's half-plane test; $q \ne 0$ is the extra freedom.
+Plot the curve $(1 + j\omega q)G(j\omega)$ as $\omega$ varies — the **Popov plot** for that $q$ — and the condition says the whole curve stays right of the line $\mathrm{Re}\,z = -1/b$. With $q = 0$ this is exactly lesson 108's half-plane test; $q \ne 0$ is the extra freedom.
 
 ![The Popov plot with q equals 0.5 for gain 6 over (s plus 1)(s plus 2) staying right of the line Re equals -0.1 for sector 0 to 10.](images/ct-w34-62-popov-rescue.svg)
 
@@ -51,14 +51,14 @@ Checking a doorway with a rigid yardstick: if the stick is longer than the diago
 ## Why the multiplier helps
 <!-- bite: 7a96e861-5545-4e84-ae70-046219a792f4 -->
 
-Expand the Popov value: $\mathrm{Re}[(1+j\omega q)G(j\omega)] = \mathrm{Re}\,G(j\omega) - \omega q\,\mathrm{Im}\,G(j\omega)$. At most frequencies above the phase crossover, $\mathrm{Im}\,G(j\omega)$ is negative for $\omega > 0$, so the term $-\omega q\,\mathrm{Im}\,G$ is _positive_ when $q > 0$: it lifts exactly the part of the locus that dipped left in lesson 107. Each frequency imposes a simple bound on $q$ (an inequality linear in $q$), so a worked test is bookkeeping: compute a few binding frequencies, pick $q$ past their bounds, then scan all frequencies to confirm — the runnable check does the scan.
+Expand the Popov value: $\mathrm{Re}[(1+j\omega q)G(j\omega)] = \mathrm{Re}\,G(j\omega) - \omega q\,\mathrm{Im}\,G(j\omega)$. At most frequencies above the phase crossover, $\mathrm{Im}\,G(j\omega)$ is negative for $\omega > 0$, so the term $-\omega q\,\mathrm{Im}\,G$ is _positive_ when $q > 0$: it lifts exactly the part of the locus that dipped left in lesson 108. Each frequency imposes a simple bound on $q$ (an inequality linear in $q$), so a worked test is bookkeeping: compute a few binding frequencies, pick $q$ past their bounds, then scan all frequencies to confirm — the runnable check does the scan.
 
-## Worked example 1: rescuing lesson 107's failure, q = 0.5
+## Worked example 1: rescuing lesson 108's failure, q = 0.5
 <!-- bite: 02ca6d0c-7082-4010-8d3c-fdabf7369710 -->
 
 **Formula.** Popov value at frequency $\omega$: $\mathrm{Re}\,G(j\omega) - \omega q\,\mathrm{Im}\,G(j\omega) + 1/b > 0$, with $b = 10$.
 
-**Knowns:** $G(s) = 6/((s+1)(s+2))$, sector $[0, 10]$ — the loop lesson 107's circle criterion refused (smallest real part $-0.343 < -0.1$).
+**Knowns:** $G(s) = 6/((s+1)(s+2))$, sector $[0, 10]$ — the loop lesson 108's circle criterion refused (smallest real part $-0.343 < -0.1$).
 
 **Want:** the bound on $q$ from $\omega = 3$, a chosen $q$, and the verdict $= ?$
 
@@ -113,7 +113,7 @@ Expand the Popov value: $\mathrm{Re}[(1+j\omega q)G(j\omega)] = \mathrm{Re}\,G(j
 ## Worked example 4 continued: stuck at minus 0.033
 <!-- bite: d8b55abf-ad86-45bb-a655-52a01d73d840 -->
 
-**Put in the values:** $G(j\sqrt{11}) = 5/(-60) = \mathbf{-1/12} \approx -0.0833$, purely real. The Popov value is $-1/12 + 1/20 = \mathbf{-0.033} < 0$ — and since $\mathrm{Im}\,G = 0$ at this frequency, **no choice of $q$ changes it**. Popov fails outright. As ever, that is "not certified", not "unstable": the loop might still be absolutely stable by a proof this criterion cannot give, or a destabilising $\phi$ might exist — other methods (simulation, lesson 110's describing functions) would have to look.
+**Put in the values:** $G(j\sqrt{11}) = 5/(-60) = \mathbf{-1/12} \approx -0.0833$, purely real. The Popov value is $-1/12 + 1/20 = \mathbf{-0.033} < 0$ — and since $\mathrm{Im}\,G = 0$ at this frequency, **no choice of $q$ changes it**. Popov fails outright. As ever, that is "not certified", not "unstable": the loop might still be absolutely stable by a proof this criterion cannot give, or a destabilising $\phi$ might exist — other methods (simulation, lesson 111's describing functions) would have to look.
 
 ![The locus of 5 over three lags crossing the real axis at -0.0833, left of the red line Re equals -0.05, where the Popov value is -0.033 for every q.](images/ct-w34-62-popov-fail.svg)
 
@@ -153,7 +153,7 @@ q = 0:   smallest Popov value -0.243 (fails, must stay above 0)
 q = 0.5: smallest Popov value 0.100 (passes)
 ```
 
-The first line is lesson 107's failure (−0.343 + 0.1 = −0.243); the second is worked example 1's rescue. The scan's minimum for $q = 0.5$ sits at the high-frequency end, where the Popov value settles to $1/b = 0.1$ — comfortably positive, exactly as the theorem needs.
+The first line is lesson 108's failure (−0.343 + 0.1 = −0.243); the second is worked example 1's rescue. The scan's minimum for $q = 0.5$ sits at the high-frequency end, where the Popov value settles to $1/b = 0.1$ — comfortably positive, exactly as the theorem needs.
 
 ## Common pitfalls
 <!-- bite: 6a81cc97-24ff-41cd-bfb1-6dffa0e8a011 -->
@@ -174,7 +174,7 @@ The first line is lesson 107's failure (−0.343 + 0.1 = −0.243); the second i
 
 - **Still only sufficient.** Popov certifies strictly more loops than the circle (worked examples 1–2), but worked example 4 shows a loop it cannot certify either way, and genuinely absolutely stable loops can defeat both criteria.
 - **One multiplier, searched by hand or scan.** Feasibility in $q$ is an interval problem (each frequency bounds $q$ linearly); with the transformed loop or unstable $G$, the interval logic needs the encirclement-aware versions.
-- **Static, memoryless $\phi$.** Hysteresis and backlash remain outside, exactly as in lesson 107. The transformation shifts sector bounds; it does not add memory.
+- **Static, memoryless $\phi$.** Hysteresis and backlash remain outside, exactly as in lesson 108. The transformation shifts sector bounds; it does not add memory.
 - **Strictness at the boundary.** The condition is strict ($> 0$); a Popov value touching 0 at some frequency is the boundary case, where the guarantee (and usually the loop's margins) has vanished.
 
 ## Check your understanding
@@ -186,7 +186,7 @@ Try each one before you open the answer.
    What does $q = 0$ reduce the Popov criterion to?
 
    - [ ] The Routh test
-   - [x] Lesson 107's half-plane circle test for sector $[0, b]$
+   - [x] Lesson 108's half-plane circle test for sector $[0, b]$
    - [ ] A describing-function balance
    - [ ] The Lyapunov equation
 
@@ -291,12 +291,12 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 74011ef7-3ac9-4127-b5bc-908435f67209 -->
 
-You can state Popov's criterion, bound $q$ frequency by frequency, transform general sectors, and spot the failures no multiplier can fix. **Next:** [[control-theory/109-envelope-methods|109 — Envelope Methods]], which stops asking only "stable or not?" and instead predicts the size of the oscillation when one occurs.
+You can state Popov's criterion, bound $q$ frequency by frequency, transform general sectors, and spot the failures no multiplier can fix. **Next:** [[control-theory/110-envelope-methods|110 — Envelope Methods]], which stops asking only "stable or not?" and instead predicts the size of the oscillation when one occurs.
 
 ## Related
 <!-- bite: 6cd72a5b-b3f9-4dfd-88ba-d41a5f10c157 -->
 
-- Previous: [[control-theory/107-absolute-stability-1|107 — Absolute Stability 1: The Circle Criterion]] — Popov with $q = 0$ is its half-plane test; worked example 1 here re-tests its failure.
+- Previous: [[control-theory/108-absolute-stability-1|108 — Absolute Stability 1: The Circle Criterion]] — Popov with $q = 0$ is its half-plane test; worked example 1 here re-tests its failure.
 - [[control-theory/105-lyapunov-stability-7|105 — Lyapunov Stability 7: The Lyapunov Equation and the Indirect Method]]: the energy proof behind both criteria.
 - [[control-theory/index|Control theory map]]
 
@@ -305,6 +305,6 @@ You can state Popov's criterion, bound $q$ frequency by frequency, transform gen
 
 **Level:** Advanced. **Covers:** the Popov criterion and Popov plot, the multiplier as a per-frequency bound on $q$, the sector-shifting loop transformation, and worked verdicts in both directions — a circle-failure rescue, a squared-lag pass, a transformed-sector pass, and a multiplier-proof failure — each pictured, with a runnable Popov scan checked against them.
 
-**Where it sits:** lesson 108 of 121, part 2 of 2 on absolute stability.
+**Where it sits:** lesson 109 of 122, part 2 of 2 on absolute stability.
 
 Planned from the SSG 531 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave34.py`; the runnable check was extracted and run with the output shown.

@@ -309,7 +309,7 @@ A nonlinearity lies in sector $[0.5, 2]$. Find the centre and radius of the disc
 
 The disc joins $-1/0.5 = -2$ and $-1/2 = -0.5$: centre $\mathbf{-1.25}$, radius $\mathbf{0.75}$ (3 marks). Test: the locus of $G(j\omega)$ must stay outside this disc (with the linear part stable) for absolute stability for every nonlinearity in the sector (2 marks).
 
-**Revise:** [[control-theory/107-absolute-stability-1|107 — Absolute Stability 1: The Circle Criterion]].
+**Revise:** [[control-theory/108-absolute-stability-1|108 — Absolute Stability 1: The Circle Criterion]].
 
 </details>
 
@@ -322,7 +322,7 @@ An ideal relay of height $M = 4$ sits in a loop whose linear part has $|L(j\omeg
 
 Balance needs $N(A)|L| = 1$, so $N(A) = 1/0.4 = 2.5$ (2 marks). Relay: $N = 4M/(\pi A) = 16/(\pi A) = 2.5$, giving $A = 16/(2.5\pi) \approx \mathbf{2.04}$ (3 marks). Frequency comes from the linear side (the crossover); amplitude comes from this balance.
 
-**Revise:** [[control-theory/110-nonlinear-design-1|110 — Nonlinear Design 1: Describing Functions and Gain Scheduling]].
+**Revise:** [[control-theory/111-nonlinear-design-1|111 — Nonlinear Design 1: Describing Functions and Gain Scheduling]].
 
 </details>
 
@@ -354,4 +354,4 @@ $\dot{x}_1 = 2$ (1 mark). $\dot{x}_2 = -6(1) - 5(2) + 3 = -6 - 10 + 3 = \mathbf{
 
 ## About this mock exam
 
-Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 01, 05, 10, 14, 17, 19, 23, 28, 34, 40, 47, 52, 56, 57, 61, 66, 72, 78, 84, 89, 95, 101, 107 and 110. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the phase-portrait picture comes from the same script run on the sketch part's own system.
+Format chosen: no real SSG 531, SSG 435 or SSG 522 paper is held in this vault (`sources/` was checked — only course listings are held), so this is an honest standard university format, stated plainly: 3 hours, answer any four of six questions, 20 marks each (four 5-mark parts), out of 80. The compromise is sampling: with a choose-four format no single mock can test all 66 lessons, so each mock's six-question pool samples all eleven parts, and across the three mocks every lesson is the primary subject of at least one part. This mock's pool covers lessons 01, 05, 10, 14, 17, 19, 23, 28, 34, 40, 47, 52, 56, 57, 61, 66, 72, 78, 84, 89, 95, 101, 108 and 111. Every number is asserted in `scripts/diagrams/control_testing.py` (`checks_mocks`) before use; the phase-portrait picture comes from the same script run on the sketch part's own system.

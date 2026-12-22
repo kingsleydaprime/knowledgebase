@@ -254,7 +254,7 @@ You can tune a PID by hand and by recipe, and you've run one with every practica
 
 **Level:** Intermediate. **Covers:** Setpoint weighting, a working PID program with every practical fix, and cascade control.
 
-**Where it sits:** lesson 35 of 121, part 4 of 4 on PID control.
+**Where it sits:** lesson 35 of 122, part 4 of 4 on PID control.
 
 **Source:** `[reference]`, assembled from standard control texts. The program was run as shown; its output and lesson 32's figures come from the same controller in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-22-` images from `scripts/diagrams/control_wave30.py`, which asserts every Ziegler-Nichols, lambda and weighting number before drawing.

@@ -26,7 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/32-pid-control-1#Worked example 3: windup counted in units, before it is seen|Worked examples]] (2)
    - [[control-theory/32-pid-control-1#Windup in the car|Windup in the car]]
    - [[control-theory/32-pid-control-1#Three fixes for windup|Three fixes for windup]]
-2. **[[control-theory/116-compensator-design|Lead, lag, lead-lag and lag-lead compensators]]**
+2. **[[control-theory/117-compensator-design|Lead, lag, lead-lag and lag-lead compensators]]**
 3. **[[control-theory/40-root-locus-design-1|Designing compensators with root locus]]**
    - [[control-theory/40-root-locus-design-1#What design by root locus is|What design by root locus is]]
    - [[control-theory/40-root-locus-design-1#What adding poles and zeros does|What adding poles and zeros does]]

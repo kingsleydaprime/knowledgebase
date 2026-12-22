@@ -199,7 +199,7 @@ For $K > 16$, $\zeta = \dfrac{4}{\sqrt{K}} \ge 0.6$ needs $K \le 44.4$. For $K <
 
 - **Several parameters together.** The root locus handles one uncertain number at a time. When many drift at once, engineers use frequency-domain tools: the gain and phase margins of lessons 45–48 and, for guaranteed bounds, $H_\infty$ control (lesson 69).
 - **Unmodelled dynamics.** A pole the model left out (a fast sensor, a flexible shaft) can't be covered by any range of the parameters you did model. Keep some margin for it.
-- **Adapting instead of tolerating.** When the range is too wide for any fixed controller, the controller can retune itself as the plant changes: gain scheduling and adaptive control (lessons 110–113).
+- **Adapting instead of tolerating.** When the range is too wide for any fixed controller, the controller can retune itself as the plant changes: gain scheduling and adaptive control (lessons 111–114).
 
 ## Check your understanding
 <!-- bite: 152101de-2f8c-4c90-9d44-f1b79e68bcd6 -->
@@ -310,6 +310,6 @@ You can read a gain margin off the locus, draw a root contour for any uncertain 
 
 **Level:** Intermediate. **Covers:** robust stability and robust performance, gain margin from the root locus, root contours for parameters other than the gain, root sensitivity and its peak near breakaway points, and choosing a nominal gain that keeps the poles in the allowed region over a plant range.
 
-**Where it sits:** lesson 42 of 121, after the two root locus design lessons.
+**Where it sits:** lesson 42 of 122, after the two root locus design lessons.
 
 **Source:** written for the SSG 435 (Control Systems Analysis) robust-control question, with root sensitivity after N. S. Nise, *Control Systems Engineering*, chapter 8. Every pole, gain and sensitivity is checked in `scripts/diagrams/control_robust.py`.

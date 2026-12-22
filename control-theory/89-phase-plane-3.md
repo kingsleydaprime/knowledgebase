@@ -217,6 +217,6 @@ You can classify any linear equilibrium and sketch its portrait. **Next:** [[con
 
 It carries three formula-first worked examples (a stable node, a saddle and a stable focus tracked point by point), each pictured, plus a runnable check and a pictured sketch question.
 
-**Where it sits:** lesson 89 of 121, part 3 of 6 on phase plane.
+**Where it sits:** lesson 89 of 122, part 3 of 6 on phase plane.
 
 **Source:** the author's nonlinear-control lecture notes, F. Abdollahi, *Nonlinear Control*, lecture 2, slides 12 to 25. Portraits computed in `scripts/diagrams/control_theory.py`.

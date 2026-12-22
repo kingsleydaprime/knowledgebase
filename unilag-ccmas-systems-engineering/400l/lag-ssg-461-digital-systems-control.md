@@ -45,20 +45,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/84-digital-control-3#The control loop|The control loop]]
    - [[control-theory/84-digital-control-3#What actually goes wrong|What actually goes wrong]]
    - [[control-theory/84-digital-control-3#Networked and distributed control|Networked and distributed control]]
-4. **[[control-theory/119-digital-control-algorithms|Digital control algorithms]]**
+4. **[[control-theory/120-digital-control-algorithms|Digital control algorithms]]**
 5. **[[hardware/04-microcontrollers|Hardware for implementation: microcontrollers and PLCs]]**
    - [[hardware/04-microcontrollers#What a microcontroller is|What a microcontroller is]]
    - [[hardware/04-microcontrollers#The Big Players|The Big Players]]
    - [[hardware/04-microcontrollers#How You Program a Microcontroller|How You Program a Microcontroller]]
    - [[hardware/04-microcontrollers#Clocks and Timing|Clocks and Timing]]
-6. **[[control-theory/120-optimising-and-simulating-control-systems|Optimisation and simulation]]**
+6. **[[control-theory/121-optimising-and-simulating-control-systems|Optimisation and simulation]]**
 7. **[[control-theory/03-modelling-1|Modelling physical systems]]**
    - [[control-theory/03-modelling-1#What a model is|What a model is]]
    - [[control-theory/03-modelling-1#The same equation in different clothes|The same equation in different clothes]]
    - [[control-theory/03-modelling-1#Why Laplace|Why Laplace]]
    - [[control-theory/03-modelling-1#The transforms worth knowing|The transforms worth knowing]]
    - [[control-theory/03-modelling-1#The transfer function of the car|The transfer function of the car]]
-8. **[[control-theory/121-networked-control-systems|Networked control systems]]**
+8. **[[control-theory/122-networked-control-systems|Networked control systems]]**
 
 ## About this page
 

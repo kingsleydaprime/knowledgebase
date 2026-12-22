@@ -9,7 +9,7 @@ id: 310ac35b-8037-4f8f-adc0-dfe202a2985f
 ## Before you start
 <!-- bite: ec11a90c-741b-481d-84b3-b6b3ba3be3c0 -->
 
-You should have read [[control-theory/110-nonlinear-design-1|110 — Nonlinear Design 1: Describing Functions and Gain Scheduling]] and [[control-theory/101-lyapunov-stability-3|101 — Lyapunov Stability 3: The Direct Method]].
+You should have read [[control-theory/111-nonlinear-design-1|111 — Nonlinear Design 1: Describing Functions and Gain Scheduling]] and [[control-theory/101-lyapunov-stability-3|101 — Lyapunov Stability 3: The Direct Method]].
 
 After this lesson you will be able to:
 
@@ -39,7 +39,7 @@ Gain scheduling works around a nonlinearity. What if you could cancel it, overpo
 ## What this lesson covers
 <!-- bite: d10664a4-6e4d-45b2-b8f5-4ba6a32af4c7 -->
 
-Lesson 110's tools work around the nonlinearity: approximate it, or switch between linear designs. This lesson's tools face it head-on. Each comes with a proof of stability built on lessons 99 to 106, and each has a practical price. Keep the pendulum in mind, now with a motor torque $u$ at the pivot:
+Lesson 111's tools work around the nonlinearity: approximate it, or switch between linear designs. This lesson's tools face it head-on. Each comes with a proof of stability built on lessons 99 to 106, and each has a practical price. Keep the pendulum in mind, now with a motor torque $u$ at the pivot:
 
 $$\dot{x}_1 = x_2, \qquad \dot{x}_2 = -10\sin x_1 + u$$
 
@@ -146,7 +146,7 @@ Use it where parameters genuinely change a lot and you can't schedule on a measu
 ## Choosing a method
 <!-- bite: 7e7134c3-3b4f-46e1-8117-1c95f2139de9 -->
 
-1. **Smooth nonlinearity, measurable operating point**: gain scheduling first (lesson 110).
+1. **Smooth nonlinearity, measurable operating point**: gain scheduling first (lesson 111).
 2. **Accurate model, like a rigid robot**: feedback linearisation (computed torque).
 3. **Uncertain model or strong disturbances, actuator that tolerates switching**: sliding mode with a boundary layer.
 4. **A chain structure and a need for a proof**: backstepping.
@@ -216,12 +216,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: eb2afd3a-9726-4491-a5f6-66a0a3cb89f3 -->
 
-You can design feedback-linearising and sliding-mode controllers, and describe backstepping and adaptive control. **Next:** [[control-theory/113-nonlinear-design-4|113 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]], which puts numbers on cancellation, a wrong coefficient and a boundary layer.
+You can design feedback-linearising and sliding-mode controllers, and describe backstepping and adaptive control. **Next:** [[control-theory/114-nonlinear-design-4|114 — Nonlinear Design 4: Feedback Linearisation and Sliding Mode, Worked]], which puts numbers on cancellation, a wrong coefficient and a boundary layer.
 
 ## Related
 <!-- bite: 5fd84a3f-34bb-488b-80e8-b60fc597386f -->
 
-- Previous: [[control-theory/111-nonlinear-design-2|111 — Nonlinear Design 2: Describing Functions and Scheduling, Worked]] — the workaround-first methods this lesson goes beyond.
+- Previous: [[control-theory/112-nonlinear-design-2|112 — Nonlinear Design 2: Describing Functions and Scheduling, Worked]] — the workaround-first methods this lesson goes beyond.
 - [[robotics/11-robot-control|Robot control]]: computed torque in practice.
 - [[control-theory/index|Control theory map]]
 
@@ -230,6 +230,6 @@ You can design feedback-linearising and sliding-mode controllers, and describe b
 
 **Level:** Advanced. **Covers:** Cancelling, overpowering or learning a nonlinearity.
 
-**Where it sits:** lesson 112 of 121, part 3 of 4 on nonlinear design.
+**Where it sits:** lesson 113 of 122, part 3 of 4 on nonlinear design.
 
 **Source:** `[reference]`, assembled from standard control texts.

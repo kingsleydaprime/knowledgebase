@@ -126,7 +126,7 @@ Back to lesson 10's car with real drag, $2.5v^2$: its linear drag is 50 N per m/
 1. **Stability between the design points isn't guaranteed** by the designs at the points. Check in between, by simulation or analysis.
 2. **The scheduling variable must change slowly** compared with the loop's dynamics. Schedule too fast and the switching itself can destabilise the loop.
 
-Despite both, gain scheduling handles most real nonlinearity, and it should be the first thing you try. Lesson 112 covers the methods for when it isn't enough.
+Despite both, gain scheduling handles most real nonlinearity, and it should be the first thing you try. Lesson 113 covers the methods for when it isn't enough.
 
 ## Check your understanding
 <!-- bite: 8ca9bb3b-8fac-41b4-9137-57510169b858 -->
@@ -191,12 +191,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 117e9ff0-26ab-4954-a37e-af85082f92db -->
 
-You can predict a limit cycle with a describing function and explain gain scheduling. **Next:** [[control-theory/111-nonlinear-design-2|111 — Nonlinear Design 2: Describing Functions and Scheduling, Worked]], which works saturation, a relay and a gain schedule with numbers.
+You can predict a limit cycle with a describing function and explain gain scheduling. **Next:** [[control-theory/112-nonlinear-design-2|112 — Nonlinear Design 2: Describing Functions and Scheduling, Worked]], which works saturation, a relay and a gain schedule with numbers.
 
 ## Related
 <!-- bite: c7cfdf6c-9eec-42a9-95e4-e4ba6570c793 -->
 
-- Previous: [[control-theory/109-envelope-methods|109 — Envelope Methods]] — the same balance, first met as amplitude prediction.
+- Previous: [[control-theory/110-envelope-methods|110 — Envelope Methods]] — the same balance, first met as amplitude prediction.
 - [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]]: Ziegler–Nichols, which relay auto-tuning feeds.
 - [[control-theory/index|Control theory map]]
 
@@ -205,6 +205,6 @@ You can predict a limit cycle with a describing function and explain gain schedu
 
 **Level:** Advanced. **Covers:** Predicting oscillations caused by hard nonlinearities, and gain scheduling.
 
-**Where it sits:** lesson 110 of 121, part 1 of 4 on nonlinear design.
+**Where it sits:** lesson 111 of 122, part 1 of 4 on nonlinear design.
 
 **Source:** `[reference]`, assembled from standard control texts. Numbers checked in `scripts/diagrams/control_theory.py`.

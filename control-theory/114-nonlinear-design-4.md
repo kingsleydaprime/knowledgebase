@@ -9,7 +9,7 @@ id: 5d410172-8a75-4ba7-8436-172b91158f35
 ## Before you start
 <!-- bite: 670b24b2-18f4-492d-95a5-d2257b5a6ba1 -->
 
-You should have read [[control-theory/112-nonlinear-design-3|112 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]], which covered cancelling, overpowering or learning a nonlinearity. This lesson carries straight on from it.
+You should have read [[control-theory/113-nonlinear-design-3|113 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]], which covered cancelling, overpowering or learning a nonlinearity. This lesson carries straight on from it.
 
 ## What feedback linearisation and sliding mode are
 <!-- bite: 85f28945-68ec-44b6-8dbd-e52c93f61592 -->
@@ -135,12 +135,12 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 79e551bb-4412-44f8-8030-d05c748f2a08 -->
 
-You can design feedback-linearising and sliding-mode controllers, and describe backstepping and adaptive control. **Next:** [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators|114 — Adaptive Control: MRAC and Self-Tuning Regulators]] works MRAC and self-tuning regulators through with numbers.
+You can design feedback-linearising and sliding-mode controllers, and describe backstepping and adaptive control. **Next:** [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators|115 — Adaptive Control: MRAC and Self-Tuning Regulators]] works MRAC and self-tuning regulators through with numbers.
 
 ## Related
 <!-- bite: b536eb80-4199-468f-a816-2775e3024648 -->
 
-- Previous: [[control-theory/112-nonlinear-design-3|112 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]] — cancelling, overpowering or learning a nonlinearity.
+- Previous: [[control-theory/113-nonlinear-design-3|113 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]] — cancelling, overpowering or learning a nonlinearity.
 - [[robotics/11-robot-control|Robot control]]: computed torque in practice.
 - [[control-theory/index|Control theory map]]
 
@@ -149,6 +149,6 @@ You can design feedback-linearising and sliding-mode controllers, and describe b
 
 **Level:** Advanced. **Covers:** Cancelling a pendulum coefficient, what a wrong coefficient leaves, and sliding-mode numbers with a boundary layer.
 
-**Where it sits:** lesson 113 of 121, part 4 of 4 on nonlinear design.
+**Where it sits:** lesson 114 of 122, part 4 of 4 on nonlinear design.
 
 **Source:** `[reference]`, assembled from standard control texts.

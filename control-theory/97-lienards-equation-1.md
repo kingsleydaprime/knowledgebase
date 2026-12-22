@@ -150,6 +150,6 @@ You can write Liénard's equation, put it in Liénard form and state when a limi
 
 **Level:** Advanced. **Covers:** Liénard's equation, the Liénard transformation, and the theorem that says when it has a limit cycle.
 
-**Where it sits:** lesson 97 of 121, part 1 of 2 on liénard's equation, the last of the phase-plane lessons, before Lyapunov stability (57).
+**Where it sits:** lesson 97 of 122, part 1 of 2 on liénard's equation, the last of the phase-plane lessons, before Lyapunov stability (57).
 
 Planned from the SSG 531 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave34.py`; the runnable check was extracted and run with the output shown.

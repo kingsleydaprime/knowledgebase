@@ -206,6 +206,6 @@ You can write Liénard's equation, check its theorem conditions, and read a rela
 
 **Level:** Advanced. **Covers:** The Van der Pol oscillator gentle and slow-fast, a relaxation cycle read off the cubic, and Liénard's conditions checked by hand.
 
-**Where it sits:** lesson 98 of 121, part 2 of 2 on liénard's equation, the last of the phase-plane lessons, before Lyapunov stability (57).
+**Where it sits:** lesson 98 of 122, part 2 of 2 on liénard's equation, the last of the phase-plane lessons, before Lyapunov stability (57).
 
 Planned from the SSG 531 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave34.py`; the runnable check was extracted and run with the output shown.

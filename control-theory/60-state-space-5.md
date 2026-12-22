@@ -320,6 +320,6 @@ You can solve the state equation by Laplace and diagonalise a system. **Next:** 
 
 **Level:** Intermediate. **Covers:** the state equation in the $s$ domain, the resolvent and state transition matrix, zero-input and zero-state responses, a full worked solution, and diagonalisation.
 
-**Where it sits:** lesson 60 of 121, part 5 of 5 on state space.
+**Where it sits:** lesson 60 of 122, part 5 of 5 on state space.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 5 (sections 7 to 10, examples 21 to 25). The solution is checked against a simulation in `scripts/diagrams/control_theory.py`.

@@ -257,6 +257,6 @@ You can test controllability and observability and say why the stabilisable and 
 
 **Level:** Advanced. **Covers:** Whether the inputs can steer, and the sensors see, every part of a system, tested by rank.
 
-**Where it sits:** lesson 62 of 121, part 1 of 2 on controllability and observability, the first of two on what state feedback can do.
+**Where it sits:** lesson 62 of 122, part 1 of 2 on controllability and observability, the first of two on what state feedback can do.
 
 **Source:** `[reference]`, assembled from standard control texts. Matrices checked in `scripts/diagrams/control_theory.py`.

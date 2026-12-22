@@ -47,7 +47,7 @@ Some figures on the papers could not be read. Where that happens the question sa
 
 ### Question 2: robust adaptive control and stability ranges
 
-- **(a)** Explain robust adaptive control. → [[control-theory/42-robust-design-with-the-root-locus|42 — Robust Design with the Root Locus]] and [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators|114 — Adaptive Control: MRAC and Self-Tuning Regulators]]
+- **(a)** Explain robust adaptive control. → [[control-theory/42-robust-design-with-the-root-locus|42 — Robust Design with the Root Locus]] and [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators|115 — Adaptive Control: MRAC and Self-Tuning Regulators]]
 - **(b)** An aircraft autopilot has loop gain $GH = \dfrac{K(s + 1)}{s(s - 1)(s^2 + 4s + 16)}$. Sketch the root locus and find the range of $K$ for stability and the frequencies where the locus crosses the $j\omega$ axis. → [[control-theory/23-stability-1|23 — Stability 1: What Stability Means and the Routh Array]] and [[control-theory/38-root-locus-3|38 — Root Locus 3: Test Points, Departure Angles and Positive Feedback]]
 
   <details><summary>Check</summary>
@@ -119,7 +119,7 @@ Only some of this paper's numbering was kept. The questions below are the ones w
 
   </details>
 
-- **Adaptive control.** Explain why adaptive controllers estimate parameters, and describe model-reference adaptive control. → [[control-theory/114-adaptive-control-mrac-and-self-tuning-regulators|114 — Adaptive Control: MRAC and Self-Tuning Regulators]]
+- **Adaptive control.** Explain why adaptive controllers estimate parameters, and describe model-reference adaptive control. → [[control-theory/115-adaptive-control-mrac-and-self-tuning-regulators|115 — Adaptive Control: MRAC and Self-Tuning Regulators]]
 
 ### Question 3 (c): lead design
 

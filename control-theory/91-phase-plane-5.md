@@ -226,6 +226,6 @@ You can classify a nonlinear system's equilibria and know when the method fails.
 
 It carries three formula-first worked examples (a pendulum variant at both equilibria, a three-equilibrium cubic oscillator, and the inconclusive centre), each pictured, plus a runnable Jacobian check and a pictured sketch question.
 
-**Where it sits:** lesson 91 of 121, part 5 of 6 on phase plane.
+**Where it sits:** lesson 91 of 122, part 5 of 6 on phase plane.
 
 **Source:** the author's nonlinear-control lecture notes, F. Abdollahi, *Nonlinear Control*, lecture 2, slides 26 to 34. The sign of the Jacobian's first entry is corrected here. The portrait and eigenvalues are computed in `scripts/diagrams/control_theory.py`.

@@ -409,7 +409,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 (a) The disc joining $-1/1$ and $-1/2$ has centre $\mathbf{-0.75}$ and radius $\mathbf{0.25}$. (b) Balance needs $N(A)|L| = 1$, so $N = 2$; with $N = 4M/(\pi A) = 12/(\pi A)$, $A = 12/(2\pi) = \mathbf{6/\pi \approx 1.91}$. (c) Linear interpolation: $2 + 4 \times (1.25/2) = \mathbf{4.5}$. (d) $s = 2 + 3 = \mathbf{5 \ne 0}$: the state is off the surface, so the control drives it back toward $s = 0$ and holds it there by switching.
 
-**Revise:** [[control-theory/107-absolute-stability-1|107 — Absolute Stability 1: The Circle Criterion]], [[control-theory/109-envelope-methods|109 — Envelope Methods]], [[control-theory/110-nonlinear-design-1|110 — Nonlinear Design 1: Describing Functions and Gain Scheduling]] and [[control-theory/112-nonlinear-design-3|112 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]].
+**Revise:** [[control-theory/108-absolute-stability-1|108 — Absolute Stability 1: The Circle Criterion]], [[control-theory/110-envelope-methods|110 — Envelope Methods]], [[control-theory/111-nonlinear-design-1|111 — Nonlinear Design 1: Describing Functions and Gain Scheduling]] and [[control-theory/113-nonlinear-design-3|113 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]].
 
 </details>
 
@@ -421,7 +421,7 @@ Forward Euler: $z = 1 + sT = \mathbf{0.4}$. Tustin: $z = (1 + sT/2)/(1 - sT/2) =
 
 Model predictive control (MPC) is spreading from process plants into vehicles and buildings because it handles limits directly, at the price of solving an optimisation at every step. Learning-based tuning and estimation (learned models inside the loop) promise better models from data, at the price of guarantees: a learned model needs the same stability and robustness checks as any other model, and data that never excited a mode cannot certify it. The classical limits in Part 7 do not retire; they become the acceptance tests for the new designs.
 
-**Revise:** [[control-theory/115-where-control-is-going|115 — Where Control Is Going]].
+**Revise:** [[control-theory/116-where-control-is-going|116 — Where Control Is Going]].
 
 </details>
 

@@ -328,6 +328,6 @@ You can find equilibria, name hard nonlinearities and say why stability is local
 
 It carries three formula-first worked examples (three equilibria classified, finite escape times, and a failed superposition test), each pictured, plus a runnable equilibrium-classification check.
 
-**Where it sits:** lesson 86 of 121, the opening of the nonlinear part (lessons 86 to 115).
+**Where it sits:** lesson 86 of 122, the opening of the nonlinear part (lessons 86 to 115).
 
 **Source:** `[reference]`, assembled from standard control texts, with the pendulum example from the author's nonlinear-control lecture notes (F. Abdollahi, *Nonlinear Control*, lecture 2, Amirkabir University of Technology). Diagram from `scripts/diagrams/control_theory.py`.

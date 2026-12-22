@@ -267,7 +267,7 @@ You can derive second-order circuit and pendulum models, read $\omega_n$ and $\z
 
 - Previous: [[systems-simulation/05-modelling-2|05 — Modelling 2]]: balances, constitutive relations and first-order models.
 - [[control-theory/04-modelling-2|Control Theory 04 — Modelling 2]] and [[control-theory/05-modelling-3|05 — Modelling 3]]: more electrical and mechanical models, as transfer functions.
-- [[control-theory/14-time-response-1|Control Theory 14 — Time Response 1]]: overshoot and damping in detail.
+- [[control-theory/19-time-response-1|Control Theory 19 — Time Response 1]]: overshoot and damping in detail.
 - [[systems-simulation/index|Systems simulation map]]
 
 ## About this lesson

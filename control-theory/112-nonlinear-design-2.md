@@ -9,7 +9,7 @@ id: a2b34d8e-73d8-4d84-9ec2-d3ca79042ebe
 ## Before you start
 <!-- bite: 69290b12-4fdb-4688-8acf-5db47247d380 -->
 
-You should have read [[control-theory/110-nonlinear-design-1|110 — Nonlinear Design 1: Describing Functions and Gain Scheduling]], which covered predicting oscillations caused by hard nonlinearities, and gain scheduling. This lesson carries straight on from it.
+You should have read [[control-theory/111-nonlinear-design-1|111 — Nonlinear Design 1: Describing Functions and Gain Scheduling]], which covered predicting oscillations caused by hard nonlinearities, and gain scheduling. This lesson carries straight on from it.
 
 ## What a describing function predicts
 <!-- bite: 36ad69a8-f493-46d3-ba85-2d68a50419ec -->
@@ -133,12 +133,12 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 05bb3858-7a80-48e3-9968-3fcdc1a85e7c -->
 
-You can predict a limit cycle with a describing function and explain gain scheduling. **Next:** [[control-theory/112-nonlinear-design-3|112 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]].
+You can predict a limit cycle with a describing function and explain gain scheduling. **Next:** [[control-theory/113-nonlinear-design-3|113 — Nonlinear Design 3: Feedback Linearisation, Sliding Mode and Adaptive Control]].
 
 ## Related
 <!-- bite: 37a059f9-516f-4a63-a46e-88a8519115d5 -->
 
-- Previous: [[control-theory/110-nonlinear-design-1|110 — Nonlinear Design 1: Describing Functions and Gain Scheduling]] — predicting oscillations caused by hard nonlinearities, and gain scheduling.
+- Previous: [[control-theory/111-nonlinear-design-1|111 — Nonlinear Design 1: Describing Functions and Gain Scheduling]] — predicting oscillations caused by hard nonlinearities, and gain scheduling.
 - [[control-theory/34-pid-control-3|34 — PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda]]: Ziegler–Nichols, which relay auto-tuning feeds.
 - [[control-theory/index|Control theory map]]
 
@@ -147,6 +147,6 @@ You can predict a limit cycle with a describing function and explain gain schedu
 
 **Level:** Advanced. **Covers:** The saturation describing function at three amplitudes, a bigger relay, and an interpolated gain schedule.
 
-**Where it sits:** lesson 111 of 121, part 2 of 4 on nonlinear design.
+**Where it sits:** lesson 112 of 122, part 2 of 4 on nonlinear design.
 
 **Source:** `[reference]`, assembled from standard control texts. Numbers checked in `scripts/diagrams/control_theory.py`.

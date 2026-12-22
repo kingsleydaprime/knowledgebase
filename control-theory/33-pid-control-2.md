@@ -178,7 +178,7 @@ You can say what each term does, explain windup and its fixes, and say when to d
 
 **Level:** Intermediate. **Covers:** The derivative term: why it is filtered, derivative kick, and why it struggles with dead time.
 
-**Where it sits:** lesson 33 of 121, part 2 of 4 on PID control.
+**Where it sits:** lesson 33 of 122, part 2 of 4 on PID control.
 
 **Source:** `[reference]`, assembled from standard control texts. Diagrams and numbers from `scripts/diagrams/control_theory.py`, which simulates the same controller as lesson 35's program.
 The new worked examples are pictured with `ct-w30-21-` images from `scripts/diagrams/control_wave30.py`, which asserts every term, offset, windup excess and filter gain before drawing.

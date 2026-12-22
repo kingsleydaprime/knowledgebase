@@ -172,7 +172,7 @@ You can find the steady-state error of any linear loop, from any input. **Next:*
 
 **Level:** Intermediate. **Covers:** Error caused by a disturbance, and where an integrator must sit to remove it.
 
-**Where it sits:** lesson 29 of 121, part 4 of 4 on steady-state error.
+**Where it sits:** lesson 29 of 122, part 4 of 4 on steady-state error.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 8 (section 4 and the disturbance objective); worked examples after N. S. Nise. Numbers checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-19-` images from `scripts/diagrams/control_wave30.py`, which asserts every $G_e$, settled value and disturbance error before drawing.

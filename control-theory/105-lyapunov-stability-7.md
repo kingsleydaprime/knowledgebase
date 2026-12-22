@@ -168,6 +168,8 @@ If $x^*$ is an isolated local minimum of $P$, take $V(x) = P(x) - P(x^*)$, which
 
 That's why continuous **gradient descent** converges to a local minimum from nearby. The discrete version, $x(k+1) = x(k) - \alpha\nabla f(x(k))$, needs a step size $\alpha$ that's not too big. For $f = \tfrac12x^TQx$, the step is $x(k+1) = (I - \alpha Q)x(k)$, which converges exactly when $0 < \alpha < 2/\lambda_{max}(Q)$ (MIT exercise 13.4). → [[machine-learning/index|Machine learning]]
 
+Lesson 107 comes back to gradient systems and finds one hidden inside systems that also turn.
+
 ## Seeing the step-size limit
 <!-- bite: b39fc8c2-d6f7-467a-bbb1-36a3671a230d -->
 
@@ -250,6 +252,6 @@ You can solve the Lyapunov equation, use it as a stability test, and explain the
 
 **Level:** Advanced. **Covers:** Computing that function for linear systems, and why linearisation works.
 
-**Where it sits:** lesson 105 of 121, part 7 of 8 on lyapunov stability.
+**Where it sits:** lesson 105 of 122, part 7 of 8 on lyapunov stability.
 
 **Source:** the author's notes from Dahleh, Dahleh and Verghese, *Lectures on Dynamic Systems and Control*, chapter 13 (exercises 13.3, 13.4, 13.6, 13.7 and 13.8), MIT OpenCourseWare 6.241J. Numbers checked in `scripts/diagrams/control_theory.py`.

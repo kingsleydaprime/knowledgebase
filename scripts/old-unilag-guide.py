@@ -838,7 +838,7 @@ COURSES = [
     ("State-space description of control systems", ["control-theory/56-state-space-1"]),
     ("Analogue computer simulation of control systems", ["control-theory/61-analogue-computer-simulation"]),
     ("Optimal control and LQR", ["control-theory/76-optimal-control-7", "control-theory/78-lqr-1"]),
-    ("Adaptive control", ["control-theory/114-adaptive-control-mrac-and-self-tuning-regulators"]),
+    ("Adaptive control", ["control-theory/115-adaptive-control-mrac-and-self-tuning-regulators"]),
   ]),
   dict(level=400, sem=1, code="SSG 437", title="Emerging Concepts and Technologies", units="1", status="Compulsory", topics=[
     ("The history of technology", ["emerging-concepts-and-technologies/01-the-history-of-technology"]),
@@ -993,10 +993,10 @@ COURSES = [
     ("Limit cycles", ["control-theory/93-limit-cycles-1"]),
     ("Relaxation oscillations", ["control-theory/97-lienards-equation-1"]),
     ("Liénard's equation", ["control-theory/97-lienards-equation-1"]),
-    ("Gradient system decomposition", ["control-theory/105-lyapunov-stability-7"]),
-    ("The circle criterion", ["control-theory/107-absolute-stability-1"]),
-    ("The Popov criterion", ["control-theory/108-absolute-stability-2"]),
-    ("Envelope methods", ["control-theory/109-envelope-methods"]),
+    ("Gradient system decomposition", ["control-theory/107-gradient-system-decomposition"]),
+    ("The circle criterion", ["control-theory/108-absolute-stability-1"]),
+    ("The Popov criterion", ["control-theory/109-absolute-stability-2"]),
+    ("Envelope methods", ["control-theory/110-envelope-methods"]),
   ]),
   dict(level=500, sem=1, code="SSG 532", title="Engineering Design and Prototyping", units="2", status="Compulsory", topics=[
     ("A holistic view of engineering design", ["engineering-design-and-prototyping/01-introduction-to-engineering-design-and-prototyping"]),

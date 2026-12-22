@@ -163,6 +163,6 @@ You can sweep the Riccati equation, build the feedback, and price any gain. **Ne
 
 **Level:** Advanced. **Covers:** One Riccati step, a state priced by the cost-to-go, the steady sweep, and an over-aggressive gain priced with Lyapunov.
 
-**Where it sits:** lesson 75 of 121, part 6 of 8 on optimal control.
+**Where it sits:** lesson 75 of 122, part 6 of 8 on optimal control.
 
 **Source:** the author's optimal-control problem sheets, from F. L. Lewis, *Optimal Control*, section 2.2 (problems 2.2-2, 2.2-3 and 2.2-4c). Numbers checked in `scripts/diagrams/control_theory.py`.

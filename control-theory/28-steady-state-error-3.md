@@ -192,7 +192,7 @@ You can find the true error of a loop with a sensor in the feedback path, using 
 
 **Level:** Intermediate. **Covers:** Error with a sensor in the feedback path, and why it can come out negative.
 
-**Where it sits:** lesson 28 of 121, part 3 of 4 on steady-state error.
+**Where it sits:** lesson 28 of 122, part 3 of 4 on steady-state error.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 8 (section 4 and the disturbance objective); worked examples after N. S. Nise. Numbers checked in `scripts/diagrams/control_theory.py`.
 The new worked examples are pictured with `ct-w30-19-` images from `scripts/diagrams/control_wave30.py`, which asserts every $G_e$, settled value and disturbance error before drawing.

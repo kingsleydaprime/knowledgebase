@@ -225,6 +225,6 @@ You can design a lead compensator from an angle deficiency and a lag from an err
 
 **Level:** Intermediate. **Covers:** Reshaping the locus with lead and lag compensators to meet a specification.
 
-**Where it sits:** lesson 40 of 121, part 1 of 2 on design by root locus, the design lesson after the two root locus lessons.
+**Where it sits:** lesson 40 of 122, part 1 of 2 on design by root locus, the design lesson after the two root locus lessons.
 
 **Source:** the author's course notes, A. M. Hussein, *Control Engineering*, Benha University, chapter 11 (sections 1 to 4, examples 1 and 2), with the lead example after N. S. Nise and the lag example after K. Ogata. Every angle, pole and gain is checked in `scripts/diagrams/control_theory.py`.

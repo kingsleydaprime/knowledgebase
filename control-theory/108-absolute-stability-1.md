@@ -55,7 +55,7 @@ When $a = 0$ the endpoint $-1/a$ runs off to infinity and the disc becomes the h
 
 ![The locus of 1 over (s plus 1) cubed staying clear of the disc centred at -0.75 with radius 0.25 for sector 1 to 2.](images/ct-w34-61-disc-pass.svg)
 
-Two warnings before the examples. The test is **sufficient, not necessary**: entering the disc means "no guarantee from this test", not "unstable" — lesson 108 will rescue one such case. And "stable $G$" is a real hypothesis: with right-half-plane poles the count of required encirclements changes (see Limits).
+Two warnings before the examples. The test is **sufficient, not necessary**: entering the disc means "no guarantee from this test", not "unstable" — lesson 109 will rescue one such case. And "stable $G$" is a real hypothesis: with right-half-plane poles the count of required encirclements changes (see Limits).
 
 ## Worked example 1: a half-plane pass, sector 0 to 1
 <!-- bite: d92e2c88-8b19-4884-8e25-dbf38b1414b1 -->
@@ -85,7 +85,7 @@ Two warnings before the examples. The test is **sufficient, not necessary**: ent
 ## Worked example 2 continued: inside the forbidden region
 <!-- bite: 5af98cdb-bc3b-42fe-aa26-6aae39c5fa80 -->
 
-**Put in the values:** $G(2j) = 6/((1+2j)(2+2j)) = \mathbf{-0.3 - 0.9j}$. Its real part $-0.3$ is left of the boundary $-0.1$: the locus enters the forbidden half-plane, and the scan's smallest real part is $-0.343$. So the circle criterion **fails to guarantee** absolute stability here. Read that correctly: it does not prove the loop unstable for some $\phi$ in $[0,10]$; it proves only that this test cannot certify it. Lesson 108 re-tests this exact loop with a sharper criterion.
+**Put in the values:** $G(2j) = 6/((1+2j)(2+2j)) = \mathbf{-0.3 - 0.9j}$. Its real part $-0.3$ is left of the boundary $-0.1$: the locus enters the forbidden half-plane, and the scan's smallest real part is $-0.343$. So the circle criterion **fails to guarantee** absolute stability here. Read that correctly: it does not prove the loop unstable for some $\phi$ in $[0,10]$; it proves only that this test cannot certify it. Lesson 109 re-tests this exact loop with a sharper criterion.
 
 ![The locus of 6 over (s plus 1)(s plus 2) crossing the red boundary Re equals -0.1, with the point at omega 2 inside the forbidden half-plane for sector 0 to 10.](images/ct-w34-61-halfplane-fail.svg)
 
@@ -164,15 +164,15 @@ Those three lines are the whole verdict of worked examples 1 and 2: −0.057 sta
 
 4. **Skipping the "stable $G$" hypothesis.** With right-half-plane poles the required locus behaviour includes encirclements of the disc; the plain "stay out" test is for stable $G$ in this lesson's form.
 5. **Sector bounds that only hold locally.** $[a,b]$ must trap $\phi(u)/u$ for _every_ $u$, including huge ones. A saturation's ratio tends to 0, which is exactly why $[0,1]$ works.
-6. **Applying it to hysteresis.** The theorem's $\phi$ is a fixed memoryless curve. Backlash and relays with memory are outside it — lesson 110 predicts their oscillations by other means.
+6. **Applying it to hysteresis.** The theorem's $\phi$ is a fixed memoryless curve. Backlash and relays with memory are outside it — lesson 111 predicts their oscillations by other means.
 
 ## Limits: what the disc does not cover
 <!-- bite: e9f8c708-6571-419e-b7a5-433a82b1bc53 -->
 
-- **Sufficient, not necessary.** Worked example 2's loop may still be absolutely stable; this test simply cannot say so. Lesson 108's Popov criterion certifies more cases.
+- **Sufficient, not necessary.** Worked example 2's loop may still be absolutely stable; this test simply cannot say so. Lesson 109's Popov criterion certifies more cases.
 - **Stable linear part, in this form.** Unstable $G$ needs the encirclement-count version of the theorem; poles on the imaginary axis need care at the disc boundary.
 - **Static nonlinearity only.** No hysteresis, no dynamics, no time variation inside $\phi$. The sector trap must hold as a curve, for all inputs, all the time.
-- **Sector through the origin.** $\phi(0) = 0$ and the ratio condition are built in; a biased nonlinearity (nonzero at zero input) must be shifted first, as lesson 108's transformation shows for bounds.
+- **Sector through the origin.** $\phi(0) = 0$ and the ratio condition are built in; a biased nonlinearity (nonzero at zero input) must be shifted first, as lesson 109's transformation shows for bounds.
 
 ## Check your understanding
 <!-- bite: cd790353-5809-4ca0-bbad-6b8aed082f34 -->
@@ -230,7 +230,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Everything after the colon. The circle criterion is only sufficient: area inside the disc is where the _proof_ breaks down, not where an unstable $\phi$ lives. Exhibiting one stability-breaking curve requires separate work (or a sharper criterion, lesson 108).
+   Everything after the colon. The circle criterion is only sufficient: area inside the disc is where the _proof_ breaks down, not where an unstable $\phi$ lives. Exhibiting one stability-breaking curve requires separate work (or a sharper criterion, lesson 109).
 
    </details>
 
@@ -288,12 +288,13 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 5e53a591-c6d3-405c-a449-4323e5d8be85 -->
 
-You can state the circle criterion, compute its disc, and test a locus against it. **Next:** [[control-theory/108-absolute-stability-2|108 — Absolute Stability 2: The Popov Criterion]], which adds one free multiplier to the test and certifies loops — like worked example 2 here — that the disc had to refuse.
+You can state the circle criterion, compute its disc, and test a locus against it. **Next:** [[control-theory/109-absolute-stability-2|109 — Absolute Stability 2: The Popov Criterion]], which adds one free multiplier to the test and certifies loops — like worked example 2 here — that the disc had to refuse.
 
 ## Related
 <!-- bite: 019291e1-183d-4c81-b1ad-cf759fd11454 -->
 
-- Previous: [[control-theory/106-lyapunov-stability-8|106 — Lyapunov Stability 8: The Lyapunov Equation, Worked]] — its quadratic $V$ becomes the proof engine behind these frequency-domain tests.
+- Previous: [[control-theory/107-gradient-system-decomposition|107 — Gradient System Decomposition]]: finding the downhill part of a system you know exactly.
+- [[control-theory/106-lyapunov-stability-8|106 — Lyapunov Stability 8: The Lyapunov Equation, Worked]] — its quadratic $V$ becomes the proof engine behind these frequency-domain tests.
 - [[control-theory/49-nyquist-1|49 — Nyquist 1: The Nyquist Criterion]]: reading the loci tested here.
 - [[control-theory/index|Control theory map]]
 
@@ -302,6 +303,6 @@ You can state the circle criterion, compute its disc, and test a locus against i
 
 **Level:** Advanced. **Covers:** sector nonlinearities, absolute stability, the circle criterion's disc and half-plane forms, and testing Nyquist loci against them — four formula-first worked examples (pass and fail in both forms), each pictured, and a runnable locus scan checked against them.
 
-**Where it sits:** lesson 107 of 121, part 1 of 2 on absolute stability, after the Lyapunov lessons.
+**Where it sits:** lesson 108 of 122, part 1 of 2 on absolute stability, after the Lyapunov lessons.
 
 Planned from the SSG 531 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Numbers checked in `scripts/diagrams/control_wave34.py`; the runnable check was extracted and run with the output shown.
