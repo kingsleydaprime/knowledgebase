@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="720" height="170" role="img">
-<title>Dual write: PostgreSQL first, then the index; the crash window priced (modelled)</title>
+<title>A crash between the two saves</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="360.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Dual write: PostgreSQL first, then the index; the crash window priced (modelled)</text>
+<text x="360.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A crash between the two saves</text>
 <line x1="50.0" y1="95.0" x2="670.0" y2="95.0" stroke="#1f2933" stroke-width="2"/>
 <circle cx="99.6" cy="95.0" r="7" fill="#1f2933" stroke="#1f2933"/>
-<text x="99.6" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">write PostgreSQL</text>
-<text x="99.6" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">record committed</text>
+<text x="99.6" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">PostgreSQL</text>
+<text x="99.6" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">new price saved</text>
 <circle cx="360.0" cy="95.0" r="7" fill="#dc2626" stroke="#1f2933"/>
-<text x="360.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">crash here</text>
-<text x="360.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">search copy stale by 1</text>
+<text x="360.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">crash</text>
+<text x="360.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">search shows the old price</text>
 <circle cx="639.0" cy="95.0" r="7" fill="#059669" stroke="#1f2933"/>
-<text x="639.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">rebuild repairs</text>
-<text x="639.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">counts agree at 6</text>
+<text x="639.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">repair</text>
+<text x="639.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">both agree</text>
 </svg>

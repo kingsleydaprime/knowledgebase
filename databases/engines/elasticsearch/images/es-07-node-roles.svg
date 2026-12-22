@@ -1,21 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 212" width="680" height="212" role="img">
-<title>Node roles named, with the master majority counted (modelled)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 242" width="680" height="242" role="img">
+<title>The jobs that nodes do</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Node roles named, with the master majority counted (modelled)</text>
-<rect x="20.0" y="44.0" width="300.0" height="30.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
-<text x="170.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Role</text>
-<rect x="320.0" y="44.0" width="340.0" height="30.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
-<text x="490.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Job in one line</text>
-<rect x="20.0" y="74.0" width="300.0" height="30.0" fill="#fef3c7" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="170.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">master-eligible</text>
-<rect x="320.0" y="74.0" width="340.0" height="30.0" fill="#fef3c7" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="490.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cluster state, majority 2 of 3</text>
-<rect x="20.0" y="104.0" width="300.0" height="30.0" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="170.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">data</text>
-<rect x="320.0" y="104.0" width="340.0" height="30.0" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="490.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">stores shard copies</text>
-<rect x="20.0" y="134.0" width="300.0" height="30.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="170.0" y="154.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">coordinating / ingest</text>
-<rect x="320.0" y="134.0" width="340.0" height="30.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="490.0" y="154.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">fans out queries; parses on the way in</text>
+<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">The jobs that nodes do</text>
+<rect x="20.0" y="44.0" width="240.0" height="30.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="140.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Node</text>
+<rect x="260.0" y="44.0" width="400.0" height="30.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="460.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Job</text>
+<rect x="20.0" y="74.0" width="240.0" height="30.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="140.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">master</text>
+<rect x="260.0" y="74.0" width="400.0" height="30.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="460.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">makes the decisions</text>
+<rect x="20.0" y="104.0" width="240.0" height="30.0" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="140.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">data</text>
+<rect x="260.0" y="104.0" width="400.0" height="30.0" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="460.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">keeps the shards and searches them</text>
+<rect x="20.0" y="134.0" width="240.0" height="30.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="140.0" y="154.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">coordinating</text>
+<rect x="260.0" y="134.0" width="400.0" height="30.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="460.0" y="154.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">sends out searches, joins the answers</text>
+<rect x="20.0" y="164.0" width="240.0" height="30.0" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="140.0" y="184.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ingest</text>
+<rect x="260.0" y="164.0" width="400.0" height="30.0" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
+<text x="460.0" y="184.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">prepares documents before saving</text>
 </svg>

@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 212" width="680" height="212" role="img">
-<title>One bulk request, one answer per action (modelled counts)</title>
+<title>One bulk request, three answers</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">One bulk request, one answer per action (modelled counts)</text>
+<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">One bulk request, three answers</text>
 <rect x="20.0" y="44.0" width="340.0" height="30.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
-<text x="190.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Bulk item</text>
+<text x="190.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Change</text>
 <rect x="360.0" y="44.0" width="300.0" height="30.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
-<text x="510.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Outcome</text>
+<text x="510.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Answer</text>
 <rect x="20.0" y="74.0" width="340.0" height="30.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="190.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">index dish 6</text>
+<text x="190.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dish 6 to 950</text>
 <rect x="360.0" y="74.0" width="300.0" height="30.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="510.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ok</text>
+<text x="510.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200, saved</text>
 <rect x="20.0" y="104.0" width="340.0" height="30.0" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="190.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">update dish 1 price</text>
+<text x="190.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dish 2 to 1250</text>
 <rect x="360.0" y="104.0" width="300.0" height="30.0" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="510.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ok</text>
+<text x="510.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200, saved</text>
 <rect x="20.0" y="134.0" width="340.0" height="30.0" fill="#fef3c7" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="190.0" y="154.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">stale conditional index</text>
+<text x="190.0" y="154.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dish 1, with an old number</text>
 <rect x="360.0" y="134.0" width="300.0" height="30.0" fill="#fef3c7" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="510.0" y="154.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">version conflict item</text>
+<text x="510.0" y="154.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">409, refused</text>
 </svg>

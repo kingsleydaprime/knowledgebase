@@ -38,7 +38,7 @@ You have used this kind of search many times. When you type something into the s
 
 Search for Elasticsearch online and you will meet something like this:
 
-> Elasticsearch is a distributed search and analytics engine, built on Lucene, that stores JSON documents in inverted indexes.
+> **Elasticsearch is a distributed search and analytics engine, built on Lucene, that stores JSON documents in inverted indexes.**
 
 Wait, don't arrest me! It's not as complicated as it looks. Let's take it one piece at a time.
 
@@ -71,6 +71,9 @@ Turn it round, and you get this:
 | jollof | 1 |
 | plantain | 3 |
 | rice | 1, 2 |
+
+## How it answers a search
+<!-- bite: 44990d71-5ff9-4e77-a554-4fc8fc143a4b -->
 
 Now a customer types "rice". Elasticsearch goes straight to the word "rice" and sees 1 and 2. It never had to read all the dishes. With three dishes that saves nothing, but with a million dishes it saves a lot of time.
 

@@ -75,7 +75,7 @@ docker run --name mama-put-es -d \
   -e discovery.type=single-node \
   -e xpack.security.enabled=false \
   -e ES_JAVA_OPTS="-Xms512m -Xmx512m" \
-  docker.elastic.co/elasticsearch/elasticsearch:8
+  docker.elastic.co/elasticsearch/elasticsearch:8.19.27
 ```
 
 ## What each line of that command does
@@ -89,9 +89,9 @@ Yh, I know, it's a lot of dashes. But each line does one small job:
 - `discovery.type=single-node` says, "You are alone, don't wait for other nodes."
 - `xpack.security.enabled=false` turns off the password.
 - `ES_JAVA_OPTS="-Xms512m -Xmx512m"` gives it 512 MB of memory to work in.
-- The last line says what to download: Elasticsearch, version 8.
+- The last line says what to download: Elasticsearch, version 8.19.27. You must write the full number, because `8` alone isn't found.
 
-**Never use `xpack.security.enabled=false` on a real server.** Anybody who can reach it could read or delete your data. Lesson 13 shows how to keep it locked.
+**Never use `xpack.security.enabled=false` on a real server.** Anybody who can reach it could read or delete your data. There, the password and the secure connection stay on.
 
 **On Linux**, if the container stops by itself, check `docker logs mama-put-es`. If it complains about `vm.max_map_count`, run `sudo sysctl -w vm.max_map_count=262144` and start it again.
 
@@ -151,84 +151,70 @@ docker rm -f mama-put-es
 docker volume rm mama-put-es-data
 ```
 
-## Worked example 1: the fresh single-node health shape
+## Reading the health reply
 <!-- bite: f6d938fe-23ad-4167-bcb9-075a0ee5b43d -->
 
-**Formula.** Fresh single-node health is a set of named fields, not a feeling: nodes $= 1$, data nodes $= 1$, and status green only while nothing this subject created is unassigned. The laptop mapping therefore asks for $0$ replicas (lesson 02), because one node cannot hold a replica copy anywhere allowed.
+The health reply is long, but you only need three things from it:
 
-**Knowns:** one container, no user index yet, security off on the laptop only, replicas $0$ in the lesson mapping. The shape is WRITTEN-NOT-RUN and modelled in `scripts/diagrams/db_engines_elasticsearch.py`.
+- `number_of_nodes`: how many copies of Elasticsearch are running. You have 1.
+- `status`: a colour, like a traffic light.
+- `unassigned_shards`: pieces of data that have nowhere to live. You want 0.
 
-**Want:** the node counts and the status rule $= ?$
+What do the colours mean?
 
-## Worked example 1 continued: the fresh single-node health shape
-<!-- bite: ac744f3a-13a3-4bcf-b395-453a870ac407 -->
+- **Green**: everything has a place.
+- **Yellow**: your data is safe, but a spare copy has nowhere to go.
+- **Red**: some data can't be reached.
 
-**Put in the values:** nodes answer $\mathbf{1}$ and data nodes answer $\mathbf{1}$ in the model. Status reads green while the user's shards are all assigned, yellow the moment a replica is requested on this one node with nowhere to go (lesson 11 prices that), and red if a primary shard is lost. A live run may also count system-index shards in its totals; count the fields this subject created and do not panic at the difference, because the model here deliberately counts only the lesson's own shards.
+![What to look for in the health reply: one node, and green when no spare copies are asked for.](images/es-01-health-shape.svg)
 
-![Fresh single-node health as modelled fields: one node, one data node, green only with zero replicas requested.](images/es-01-health-shape.svg)
+## Why yours may be yellow
+<!-- bite: a048c961-0e82-47fb-aced-3701759ce174 -->
 
-## Worked example 2: the version trap, caught with one GET
+You may see yellow while your practice dish is there. Elasticsearch wants to keep a spare copy on a *second* node, and you have only one. Nothing is broken. In lesson 03 we tell it not to make spares.
+
+## When the wrong server answers
 <!-- bite: 68a8877a-ebcf-455d-a905-2308c9222eeb -->
 
-**Formula.** The pin is a string in the command, and `GET /` is the server's own answer; trust the second one. The answered version must begin with the pinned major number $8$.
+You asked Docker for version 8. But who really answered you? Only the server itself can tell you, and that is why we send the "Who are you?" request.
 
-**Knowns:** the lesson commands pin `docker.elastic.co/elasticsearch/elasticsearch:8`. No image was present locally at writing time, so no answer was observed; the model expects a number beginning `8.`.
+If the number starts with `7.`, another Elasticsearch is sitting at that window. Do this:
 
-**Want:** the first characters of the version answer $= ?$
+1. Run `docker ps` to see which containers are running.
+2. Check that `mama-put-es` is there, with `19200->9200` beside it.
+3. If it isn't, run `docker logs mama-put-es` to see why it stopped.
 
-## Worked example 2 continued: the version trap, caught with one GET
-<!-- bite: 9da38ba8-a796-406e-93a6-2214642206f6 -->
+![The version you asked for against the version that answered: it should begin with 8.](images/es-01-version-trap.svg)
 
-**Put in the values:** the wanted answer begins $\mathbf{8.}$. If yours begins with a different major version, the command behind your connection named the wrong image, or you reached a different server on the port (a leftover container, a system install, Kibana's neighbour). Stop, fix the container, and reconnect before doing lesson work; shapes later in this subject are labelled written-not-run for exactly this reason.
-
-![The image pin against the answering version: an eight-line pin must be answered by a version beginning eight, modelled trap.](images/es-01-version-trap.svg)
-
-## Worked example 3: index a first dish, then read it back
+## Reading the reply after you save
 <!-- bite: d264890e-e52e-4fa6-9c0d-e024d811086e -->
 
-**Formula.** One document under a known id costs one PUT and answers one modelled reply shape: index name, document id, `result` created, and `_version` $1$ for a first write. Reading back by id is real-time; finding it by search waits for refresh (lesson 08).
+When you saved Jollof Rice, the reply had these in it:
 
-**Knowns:** dish $1$, Jollof rice at $1500$ naira, with the six document fields lesson 02 declares.
+- `_index` is `dishes`: where it was saved.
+- `_id` is `1`: the number you gave it.
+- `result` is `created`: it's new. If you send the same command again, it says `updated`.
+- `_version` is `1`: how many times this dish has been written.
 
-**Want:** the modelled reply fields, and the read-back rule $= ?$
+![The reply to your first save: index dishes, id 1, created, version 1.](images/es-01-first-dish.svg)
 
-## Worked example 3 continued: index a first dish, then read it back
-<!-- bite: 106b6046-856e-40ff-9604-cb4c3546a4f3 -->
-
-**Put in the values:** the written request is `PUT http://localhost:19200/dishes/_doc/1` with a JSON body naming `name`, `description`, `tags`, `category`, `price` and `available` — $\mathbf{6}$ fields, counted one by one. The modelled reply names `_index` dishes, `_id` $1$, `result` created and `_version` $\mathbf{1}$. A following `GET /dishes/_doc/1` reads the document back at once, while a search for rice may still miss until the next refresh; that split is lesson 08's whole first example, taught there with numbers.
-
-![The first dish document replies with modelled fields: index dishes, id 1, created at version 1.](images/es-01-first-dish.svg)
-
-## Worked example 4: the port door and the heap, in two subtractions
+## The two port numbers
 <!-- bite: fbbbdcc1-985c-4019-9c07-5d210955c63d -->
 
-**Formula.** Host-port distance $=$ published $-$ container port. Heap equality is a pair check: start heap $=$ maximum heap on the laptop shape, so the JVM (Java virtual machine) never has to grow its heap mid-lesson.
+Why does the command have two ports, `19200:9200`? The first is the window on **your laptop**. The second is the window **inside the container**.
 
-**Knowns:** published $19200$, container $9200$; heap spellings `-Xms512m -Xmx512m`.
+You always use the first one. We picked 19200 because another program may already be using 9200. If 19200 is also taken, change only the first number, like `19300:9200`, and use 19300 in your `curl` commands.
 
-**Want:** the port distance, and whether the heap pair matches $= ?$
-
-**Put in the values:** distance $= 19200 - 9200 = \mathbf{10000}$, one subtraction, everything else copied. Heap pair: start $512m$, maximum $512m$, and $512 = 512$ is true, so the pair matches the named laptop shape. Neither number was measured on a running server for this subject; both are the written spellings your own first run must confirm, heap behaviour included.
-
-![Laptop run spellings side by side: host port 19200 to container 9200, and equal heap bounds of 512m.](images/es-01-port-heap.svg)
+![The settings in the run command: port 19200 on the laptop leads to 9200 inside, and the memory is fixed at 512 MB.](images/es-01-port-heap.svg)
 
 ## Common pitfalls
 <!-- bite: 9cf427e9-524e-476a-ada1-1b7a0782fe03 -->
 
-1. **Carrying the security-off spelling to production.** `xpack.security.enabled=false` exists so a laptop container answers anonymous requests while you learn. On any shared network it is an open door with your data behind it; production keeps security on (lesson 13).
-2. **Forgetting single-node discovery.** Without `discovery.type=single-node`, a lone node waits for master-eligible peers and the health probe stalls or reddens for a reason that is configuration, not data.
-3. **Trusting the image tag instead of the version answer.** Only `GET /` tells you who replied. A `7.` answer under an `8` pin means a different server answered.
-4. **Publishing on a busy host port.** If $9200$ is taken, the container fails for a host reason. The lesson publishes $19200$ so the door is free.
-5. **Deleting the container and blaming the lesson for lost data.** Without the volume at `/usr/share/elasticsearch/data`, documents live and die with the container. The lesson command mounts it on purpose.
-6. **Expecting search to see a just-indexed document instantly.** Read-back by id is real-time; search waits for refresh. Lesson 08 makes the miss visible with numbers.
-
-## Limits: where this setup bends
-<!-- bite: f3027e08-5e65-4ec7-9f77-6c9b169bd484 -->
-
-- **Nothing here was run.** No Elasticsearch image existed locally at writing time, so every REST shape, reply field and heap spelling is WRITTEN-NOT-RUN and modelled in Python. Your first live run confirms or corrects each shape; the queued checks in the build list name them one by one.
-- **The pin floats.** `elasticsearch:8` is the whole 8 line, not a patch version. A live run records the exact `version.number` it answered and this subject's shapes are re-checked against it.
-- **A laptop container is not a production setup.** No TLS (transport layer security), no authenticated users, no snapshot repository, no replicas worth the name. Lessons 11 to 14 name what production adds.
-- **Heap sizing is named, not taught.** Start equals maximum at $512m$ is the laptop shape. Production heap sizing against machine memory is an operational discipline this subject points at (lesson 13) and does not pretend to settle.
+1. **Asking too early.** Elasticsearch needs up to a minute to wake up. If `curl` says "connection refused" or "empty reply", wait and try again.
+2. **Using port 9200 in `curl`.** That's the window inside the container. Use 19200.
+3. **Leaving the password off on a real server.** Do that only on your laptop.
+4. **Forgetting the volume.** Without the `-v` line, deleting the container deletes your data too.
+5. **Leaving it running all day.** It holds on to your memory. Run `docker stop mama-put-es` when you finish.
 
 ## Check your understanding
 <!-- bite: 03fee6ef-9097-4cc3-a7f7-5a702f12c69c -->
@@ -236,59 +222,63 @@ docker volume rm mama-put-es-data
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="ecdba1b4" -->
-   You run the lesson command pinning the `8` line, connect, and the version probe begins `7.`. What is the likeliest story?
+   You asked Docker for Elasticsearch 8, but the server says its version starts with `7.`. What most likely happened?
 
-   - [ ] Elasticsearch 8 reports itself as 7 for compatibility
-   - [x] You connected to a different, older server than the one the command started
-   - [ ] `curl` lowers the version number by one
-   - [ ] The image tag is only a suggestion the server ignores
+   - [ ] Version 8 calls itself 7 so old programs keep working
+   - [x] Another, older Elasticsearch answered you
+   - [ ] `curl` changed the number
+   - [ ] Docker ignored the version you asked for
 
    <details><summary>Answer</summary>
 
-   The connection reached an older server. The tag chooses the image; the version probe answers from whatever actually accepted the connection. Fix the container and reconnect before trusting results.
+   Another server was already using that window. Run `docker ps`, find out what is running, and fix it before you continue.
+
    </details>
 
 2. <!-- q: mcq id="e7eec553" -->
-   A teammate copies the lesson command into a small production VPS, security spelling included. Verdict?
+   A friend copies your `docker run` command to a server on the internet, with `xpack.security.enabled=false` still in it. Is that okay?
 
-   - [ ] Fine; single-node mode is the production shape
-   - [x] Unsafe: security off on a reachable node exposes the cluster; production keeps security on with authentication over TLS
-   - [ ] Fine if the VPS password is long
-   - [ ] Required on every Elasticsearch 8 node
+   - [ ] Yes, that is the normal setting for a real server
+   - [x] No, anybody who reaches the server can read or delete the data
+   - [ ] Yes, if the server's own password is long
+   - [ ] Yes, because version 8 needs it
 
    <details><summary>Answer</summary>
 
-   Unsafe. The spelling exists for an anonymous laptop container only. Section Step 1 and the pitfalls name it as never-production, for exactly this copy-paste move.
+   That setting removes the password. It's only safe on your own laptop. A real server keeps its password and a secure connection.
+
    </details>
 
 3. <!-- q: mcq id="41387208" -->
-   Your health probe shows yellow on the one-node laptop after you index dishes with $1$ replica requested. Why?
+   You have one node. You save a dish, check the health, and it is yellow. Why?
 
-   - [ ] The node is broken and must be replaced
-   - [x] A replica shard is unassigned because one node cannot hold a second copy anywhere allowed
-   - [ ] Yellow always means lost documents
-   - [ ] The heap is too small
+   - [ ] The node is broken
+   - [x] Elasticsearch wants a spare copy on a second node, and there isn't one
+   - [ ] The dish was lost
+   - [ ] The memory is too small
 
    <details><summary>Answer</summary>
 
-   Yellow means copies unassigned, not data lost: the primary serves reads while its replica waits for a second node. The lesson mapping asks for $0$ replicas on the laptop so health can read green; lesson 11 prices real replicas.
+   A spare copy never sits on the same node as the original, because both would be lost together. With one node, the spare has nowhere to go. The dish itself is safe.
+
    </details>
 
 4. <!-- q: mcq id="74f3495b" -->
-   Which probe proves which server version answered?
+   Which request tells you the version of the server that answered?
 
-   - [ ] `GET /_cluster/health` alone, by its colour
-   - [x] `GET /`, by its `version.number` field
-   - [ ] The container name you chose
-   - [ ] The host port you published
+   - [ ] `GET /_cluster/health`
+   - [x] `GET /`
+   - [ ] `docker ps`
+   - [ ] `GET /dishes/_doc/1`
 
    <details><summary>Answer</summary>
 
-   `GET /` carries the answering server's own `version.number`, which must begin `8.` under the pin. Health reports cluster assignment, not version identity.
+   `GET /` asks, "Who are you?" and the reply has the version number. `docker ps` tells you what you *asked* for, not who answered.
+
    </details>
 
 5. <!-- q: mcq id="536677b7" -->
-   Which environment spelling tells a lone node it is the whole cluster?
+   Which setting tells Elasticsearch that it is alone and shouldn't wait for other nodes?
 
    - [ ] `xpack.security.enabled=false`
    - [ ] `ES_JAVA_OPTS="-Xms512m -Xmx512m"`
@@ -297,79 +287,77 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `discovery.type=single-node`. The security spelling disables authentication for the laptop, the heap spelling sizes JVM memory, and the port publishing is a Docker flag; only single-node discovery stops the node waiting for peers.
+   `discovery.type=single-node`. The others turn off the password, set the memory, and open the port.
+
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: 08def005-92a8-4a46-b235-dc528bfcc34e -->
 
-Fresh numbers, same methods as the worked examples. All shapes are written-not-run; the arithmetic is the quiz.
-
-1. <!-- q: exact id="59a67292" answer="10000" -->
-   Your command publishes `-p 19200:9200`. By how much does the host port differ from the container port?
+1. <!-- q: exact id="59a67292" answer="19300" -->
+   Port 19200 is already taken, so you start the container with `-p 19300:9200`. Which port do you use in your `curl` commands?
 
    <details><summary>Answer</summary>
 
-   10000. $19200 - 9200 = \mathbf{10000}$, worked example 4's subtraction with the lesson numbers.
+   19300. The first number is the one on your laptop. The 9200 is inside the container.
+
    </details>
 
-2. <!-- q: exact id="989512d8" answer="6" -->
-   The first-dish document names `name`, `description`, `tags`, `category`, `price` and `available`. How many fields does the document carry?
+2. <!-- q: exact id="989512d8" answer="3" -->
+   You send the same `PUT /dishes/_doc/7` command three times. What is `_version` in the last reply?
 
    <details><summary>Answer</summary>
 
-   6. Counted one by one in worked example 3: $\mathbf{6}$ fields, declared properly as a mapping in lesson 02.
+   3. The first write makes version 1, the second makes 2, and the third makes 3. The `result` says `created` the first time and `updated` after that.
+
    </details>
 
 3. <!-- q: open id="07ba6257" -->
-   Write the two probes that prove who answered and how the cluster is assigned, naming the field in each that carries the proof.
+   Write the two requests you send to check that Elasticsearch is well. For each one, say what you look for.
 
    <details><summary>Answer</summary>
 
-   Model answer: `GET /` proves identity through `version.number` (must begin `8.`), and `GET /_cluster/health` proves assignment through `status` with `number_of_nodes` and the unassigned-shard counts, as in worked examples 1 and 2.
+   Model answer: `GET /` tells me who answered, and I look for a version that starts with `8.`. `GET /_cluster/health` tells me how it is doing, and I look at `status` and `number_of_nodes`.
+
    </details>
 
 4. <!-- q: open id="0d7659eb" -->
-   A classmate starts the node with `-Xms512m -Xmx1g` and asks why the lesson sets the pair equal. Answer in this subject's terms, including what was not measured.
+   Your friend asks, "Why is there a `-v` line in the command? It works without it." What do you say?
 
    <details><summary>Answer</summary>
 
-   Model answer: the lesson shape sets start equal to maximum ($512m$ both, worked example 4) so the laptop JVM holds a fixed heap for the whole lesson and the sizing question stays named instead of deep-taught. No heap behaviour was measured here; both spellings are written-not-run until a live run confirms them.
+   Model answer: It works, but the data then lives inside the container. If you delete the container, the data goes with it. The `-v` line keeps the data in a volume outside, so a new container can pick it up again.
+
    </details>
 
-## Practice: prove your own connection
+## Practice: do it without looking
 <!-- bite: 34601ef7-c4ef-4fea-8f67-caeae24f7bbe -->
 
-1. Start the container with the lesson command, pinning the `8` line, and confirm from `docker images` which exact image your pull recorded.
-2. Run `GET /` and `GET /_cluster/health?pretty`; predict the version prefix and node count before reading the answers.
-3. Index dish $1$ under `PUT /dishes/_doc/1` with the six fields, read it back with `GET /dishes/_doc/1`, then search for rice and note whether refresh timing shows.
-4. Stop the container, start it again, and confirm the version probe still begins `8.` against the same volume.
+1. Stop and remove the container, but keep the volume.
+2. Start it again from the command in Step 1.
+3. Ask who is there, and how it is doing.
+4. Save a dish of your own, read it back, then delete it.
 
-**Done when** your version number begins `8.`, your node count reads $1$, dish $1$ reads back by id, and you can say which spellings were laptop-only and why.
+**Done when** the version starts with `8.`, the health shows 1 node, and your dish came back.
 
 ## Before moving on
 <!-- bite: 74e6fa32-60a6-4b6d-a777-74a2cbd8ca6f -->
 
-You are ready for the next note when you can, without looking:
+You now have a search engine running on your laptop, and you can talk to it. `GET /` asks who it is, `GET /_cluster/health` asks how it is, and `PUT` saves a document.
 
-- start the pinned single node with its laptop spellings and recite the production warning;
-- prove version and assignment in two probes;
-- index one dish document and explain the read-back against search-visibility split.
-
-**Recap:** Elasticsearch runs here as one node of a one-node cluster, pinned to the `8` line and labelled unverified. `GET /` names the answering version, `GET /_cluster/health` names the assignment, security-off and single-node discovery are laptop-only spellings, and every shape in this subject is written-not-run until a live eight-line run confirms it.
+But we let Elasticsearch decide for itself what a "price" is. Is it a number, or just some text? It guessed. Next, we stop letting it guess.
 
 **Previous:** [[databases/engines/elasticsearch/00-introduction|00 — Introduction to Elasticsearch]].
 
-**Next:** [[databases/engines/elasticsearch/02-modelling-the-data-1|02 — Modelling the Data 1: Mappings, Text and Keyword]]. The empty index gets its mapping: fields declared before any document, text against keyword, and the dishes index beside PostgreSQL.
+**Next:** [[databases/engines/elasticsearch/02-modelling-the-data-1|02 — Modelling the Data 1: Mappings, Text and Keyword]].
 
 ## Related
 <!-- bite: ddb2c983-0c97-453b-ba47-ed3da1ff20fe -->
 
-- Theory counterparts: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]].
-- System of record beside this search copy: [[databases/engines/postgresql/index|PostgreSQL]], whose six canonical dishes lesson 02 indexes.
-- Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
+- [[databases/engines/postgresql/index|PostgreSQL]], where Mama Put's real records live.
+- [[databases/engines/elasticsearch/index|Elasticsearch]], the subject home.
 
 ## About this lesson
 <!-- bite: 0475455b-3ef9-40e3-9134-3100d438d2c2 -->
 
-**Level:** Beginner. Lesson 01 of the Elasticsearch subject, after [[databases/00-what-a-database-is-1|What a Database Is]] in the databases subject. Covers the single-node pinned container, the laptop-only security and discovery spellings with the never-in-production warning, the version and health probes, heap naming, and indexing a first dish document. **WRITTEN-NOT-RUN throughout:** at writing time `docker images` on the author's machine listed no Elasticsearch image (many other images were present), nothing was pulled or installed, and no server was run, so the pin `docker.elastic.co/elasticsearch/elasticsearch:8` is labelled unverified and every reply field is a modelled shape asserted in `scripts/diagrams/db_engines_elasticsearch.py`, never observed `curl` output. The concepts fold in the former NoSQL reference §7.1 and §7.2 (what Elasticsearch is; index, document, shard and replica), adapted to Mama Put and credited here rather than copied, with ageing tutorial shapes corrected rather than carried: no typed-endpoint assumptions beyond the current `_doc` shape are relied on, and no reply is quoted as if seen.
+**Level:** Beginner. **Covers:** running one Elasticsearch 8 node in Docker, the laptop-only settings, checking the version and the health, and saving a first document. The commands haven't been run on a live server yet. The numbers in the pictures are checked in `scripts/diagrams/db_engines_elasticsearch.py`.

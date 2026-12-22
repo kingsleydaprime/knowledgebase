@@ -27,6 +27,16 @@ And should push me to attempt the hard problem first.
 
 This matters most for **DSA and technical fundamentals**, where the whole point is the reps. It matters least when I'm shipping something under time pressure and already know the material — that's a tool-use situation, not a learning situation.
 
+## How AI should explain things to me
+
+When it teaches me an idea, it goes in this order:
+
+1. **Simple terms first.** Everyday words and a small example, like a primary or secondary school teacher.
+2. **Then the standard definition, in bold.** The real one, even if it has jargon in it.
+3. **Then every hard word in it, explained.**
+
+This way I don't have only a washed definition. I have a good, standard one, and I can still explain it to a lay man by myself.
+
 ## The two modes, named
 
 | Mode | When | AI behaviour |

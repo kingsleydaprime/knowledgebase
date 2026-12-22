@@ -4,187 +4,305 @@ id: ac1ced38-a0ff-4bb8-9f3f-3890541eef08
 
 # Querying 2: Match, Term, Bool and Aggregations, Worked
 
-**Match, term and bool queries decide which documents an Elasticsearch search returns and in what order; aggregations count and group them.**
+**The best way to understand a search is to guess the answer before you run it.**
 
 ## Before you start
 <!-- bite: 26ec8bc6-613e-4608-892c-48e8faa74bbb -->
 
-You should have read [[databases/engines/elasticsearch/04-querying-1|04 — Querying 1: Match, Term, Bool and Aggregations]], which covered `match`, `term`, `multi_match`, `bool` and aggregations. This lesson carries straight on from it.
+You need:
 
-## What the queries return
+- [[databases/engines/elasticsearch/04-querying-1|04 — Querying 1: Match, Term, Bool and Aggregations]];
+- Elasticsearch running, with the six dishes in it;
+- the `es` shortcut from [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]] pasted in your terminal.
+
+**After this lesson you will be able to:**
+
+1. guess which dishes a search finds, and in what order;
+2. work out a score with a calculator;
+3. build a search with filters, one condition at a time;
+4. check a total by hand.
+
+**Not run yet:** these commands haven't been tried on a live server. If your scores are a little different, look at the order instead.
+
+## What we are doing
 <!-- bite: d7283f8d-2634-45ac-ae2a-6577bfac51e1 -->
 
-Querying 1 gave you the query types and aggregations. What do they return, and in what order?
+You've met `match`, `term`, `bool` and aggregations. But can you say what will come back *before* you press Enter?
 
-## Worked example 1: match OR ranks the two-token dish first
+That's the game in this lesson. Here is the menu. Keep it beside you:
+
+| Id | Name | Tags | Price | Available |
+|---|---|---|---|---|
+| 1 | Jollof rice | rice, party | 1500 | yes |
+| 2 | Beans and plantain | vegan, protein | 1200 | yes |
+| 3 | Pounded yam and egusi | swallow | 2500 | no |
+| 4 | Suya platter | grill, spicy | 2000 | yes |
+| 5 | Fried rice | rice | 1800 | yes |
+| 6 | Moi moi | vegan, steam | 900 | yes |
+
+## Think of it like this
+<!-- bite: ce41c69a-cb56-4cca-b54b-8ba6cd595aa8 -->
+
+Before a penalty kick, the goalkeeper picks a side. Even when he is wrong, he learns something about the striker. If he only watches, he learns nothing.
+
+So pick a side first. Write your guess, then run the command. A wrong guess here is the most useful thing that can happen to you.
+
+**Where the picture stops working:** the striker can change his mind. The same search on the same dishes always gives the same answer.
+
+## Step 1: search for "fried rice"
 <!-- bite: f5d25457-0573-489c-bf16-37ece12fa43b -->
 
-**Formula.** Match hits $=$ documents carrying at least one query token in the field (operator or). Modelled score $=$ sum over matched tokens of idf $\times$ term frequency, with rarer tokens weighing more; ordering, not the toy's decimals, is the lesson.
+```sh
+es GET /dishes/_search '{"query":{"match":{"name":"fried rice"}}}'
+```
 
-**Knowns:** query fried rice analyses to tokens fried and rice. Field `name`. Scores modelled in Python: Fried rice $\mathbf{2.57}$, Jollof rice $\mathbf{1.03}$.
+**Your guess:** how many dishes, and which one is first?
 
-**Want:** the hit list in order $= ?$
+**The answer:** 2 dishes. Fried rice is first, with a score of about 2.80. Jollof rice is second, with about 1.12. It has only one of the two words.
 
-## Worked example 1 continued: match OR ranks the two-token dish first
+![Scores for the search fried rice: Fried rice 2.80, Jollof rice 1.12.](images/es-03-match-or.svg)
+
+Where is Beans and plantain? Its *description* says "fried", but we searched only the name.
+
+## Where does 1.12 come from?
 <!-- bite: 2a5d99f9-7814-4d15-840b-c5a88102be8b -->
 
-**Put in the values:** Fried rice carries both tokens in `name`, so it hits and tops the list at model score $\mathbf{2.57}$. Jollof rice carries rice alone, hits under or, and follows at $\mathbf{1.03}$. The other four dish names carry neither token in `name` and stay out — $\mathbf{2}$ hits of $6$, exactly the pile picture from the everyday section. A live cluster's `_score` numbers will differ from the toy's; the order and the count are the claims this subject makes.
+Let's work it out. You need a calculator with an `ln` button. The score of one word is:
 
-![Match or on name: Fried rice carrying both tokens outranks Jollof rice carrying rice alone, modelled scores.](images/es-03-match-or.svg)
+$$\text{score} = 2.2 \times \text{rarity} \times \text{fit}$$
 
-## Worked example 2: term exact, match analysed, same words
+**Rarity** says how rare the word is. $N$ is the number of dishes and $n$ is how many have the word:
+
+$$\text{rarity} = \ln\left(1 + \frac{N - n + 0.5}{n + 0.5}\right)$$
+
+**Fit** is for a word that appears once. $L$ is the number of words in this name, and $A$ is the average number of words in a name:
+
+$$\text{fit} = \frac{1}{1 + 1.2\left(0.25 + 0.75 \times \frac{L}{A}\right)}$$
+
+The 2.2, 1.2, 0.25 and 0.75 are fixed numbers that come with BM25. You don't choose them here.
+
+## Working out the score for "rice"
+<!-- bite: e2033f85-5247-4d2f-8310-24ea894a7d8a -->
+
+**What we know:** there are 6 dishes, so $N = 6$. Two names have "rice", so $n = 2$. "Jollof rice" has 2 words, so $L = 2$. The six names have 2, 3, 4, 2, 2 and 2 words. That's 15 words, so $A = 15 \div 6 = 2.5$.
+
+**Rarity:**
+
+$$\ln\left(1 + \frac{6 - 2 + 0.5}{2 + 0.5}\right) = \ln(1 + 1.8) = \ln(2.8) = 1.030$$
+
+**Fit:**
+
+$$\frac{1}{1 + 1.2\left(0.25 + 0.75 \times \frac{2}{2.5}\right)} = \frac{1}{1 + 1.2 \times 0.85} = \frac{1}{2.02} = 0.495$$
+
+**Score:**
+
+$$2.2 \times 1.030 \times 0.495 = \mathbf{1.12}$$
+
+"Fried" is rarer, because only 1 name has it. The same steps give it 1.68. So Fried rice gets $1.12 + 1.68 = \mathbf{2.80}$.
+
+## Step 2: same words, three ways
 <!-- bite: bf8e6c1f-6e60-4010-9573-8042fe53e3ce -->
 
-**Formula.** Term hits $=$ documents storing the exact whole value. Match hits $=$ documents whose analysed tokens contain a query token, query side analysed too.
+Guess the number of dishes for each one:
 
-**Knowns:** stored `name.keyword` value Jollof rice on dish $1$; query forms Jollof rice exact, jollof rice lowercased, and match JOLLOF on the text field.
+```sh
+es GET /dishes/_search '{"query":{"term":{"name.keyword":"Jollof rice"}}}'
+es GET /dishes/_search '{"query":{"term":{"name.keyword":"jollof rice"}}}'
+es GET /dishes/_search '{"query":{"match":{"name":"JOLLOF"}}}'
+```
 
-**Want:** hits for the three forms $= ?$
+**The answers:** 1, 0 and 1.
 
-## Worked example 2 continued: term exact, match analysed, same words
-<!-- bite: 8a3665fd-559d-4091-a807-df7f0c50f1b1 -->
+The second fails because of one small letter. The third shouts in capital letters and still works, because `match` changes everything to small letters first.
 
-**Put in the values:** term exact case names $\mathbf{1}$ dish, dish $1$. Term lowercased names $\mathbf{0}$, because the stored keyword keeps its capital and term performs no analysis to fold the query. Match JOLLOF names $\mathbf{1}$ dish, because the analyser lowercases the query token and finds jollof in dish $1$'s name tokens. Three forms, two mechanisms, and the field choice — not the words — decides which mechanism you asked for.
+![The exact name finds one dish, the name in small letters finds none, and match with capital letters finds one.](images/es-03-term-keyword.svg)
 
-![Exact keyword terms against analysed match: case decides the term forms and not the match form, modelled counts.](images/es-03-term-keyword.svg)
-
-## Worked example 3: the name boost decides a three-way race
+## Step 3: search the name and the description
 <!-- bite: c147b3d4-e684-4359-a7a2-0f10020b8e28 -->
 
-**Formula.** Multi-match best-fields score $=$ the document's best field score, with field score $=$ boost $\times$ sum of idf $\times$ term frequency over matched tokens in that field. Name boost $= 3$, description boost $= 1$.
+```sh
+es GET /dishes/_search '{"query":{"multi_match":{
+  "query":"fried rice",
+  "fields":["name^3","description"]}}}'
+```
 
-**Knowns:** query fried rice over `name^3` and `description`. Modelled best-field scores: Fried rice $\mathbf{7.71}$ (name), Jollof rice $\mathbf{3.09}$ (name), Beans and plantain $\mathbf{1.03}$ (description).
+**Your guess:** which dish joins the list this time?
 
-**Want:** the hit order, and the order under a price sort $= ?$
+**The answer:** Beans and plantain. Its description says "sweet **fried** plantain".
 
-## Worked example 3 continued: the name boost decides a three-way race
+## Where the three scores come from
+<!-- bite: 56c5807c-6ecd-481a-8d0e-f301c2e632e5 -->
+
+| Dish | Best field | Score |
+|---|---|---|
+| Fried rice | name, times 3 | 8.40 |
+| Jollof rice | name, times 3 | 3.36 |
+| Beans and plantain | description | 0.92 |
+
+The first two are the scores from Step 1 multiplied by 3. That's the `^3` at work.
+
+![Scores with the name counting three times: Fried rice 8.40, Jollof rice 3.36, Beans and plantain 0.92.](images/es-03-multi-boost.svg)
+
+## Now sort by price
 <!-- bite: 7fa58157-7cf7-426b-8299-d623c2783242 -->
 
-**Put in the values:** Fried rice tops the list at $\mathbf{7.71}$ because its best field is the trebled name carrying both tokens; its description match adds nothing under best-fields, which is the shape's honesty, not a bug. Jollof rice follows at $\mathbf{3.09}$ on trebled name-rice alone. Beans and plantain trails at $\mathbf{1.03}$ on the single word fried inside its description ("sweet fried plantain") — $\mathbf{3}$ hits, the third arriving only because two fields were searched. Sort the same hits by `price` ascending instead and the top two swap: Jollof rice $1500$ before Fried rice $1800$, relevance deliberately overruled.
+Run the same search, but ask for the cheapest first:
 
-![Multi-match with the name field boosted threefold: model scores put Fried rice first, Jollof rice second, Beans third.](images/es-03-multi-boost.svg)
+```sh
+es GET /dishes/_search '{
+  "query":{"multi_match":{
+    "query":"fried rice",
+    "fields":["name^3","description"]}},
+  "sort":[{"price":"asc"}]}'
+```
 
-## Worked example 4: bool clauses each doing their own job
+**The answer:** Beans and plantain (1200), Jollof rice (1500), Fried rice (1800).
+
+The best match is now last! Nothing is wrong. You asked for price, so the score is ignored. This is why many shops sort by "best match" first and let the customer change it.
+
+## Step 4: add conditions one at a time
 <!-- bite: 248da150-6f64-4990-b910-f503ccb3879e -->
 
-**Formula.** Bool hits $=$ documents passing every `must` and `filter` clause and no `must_not` clause; `should` clauses only add score when required clauses already constrain the hit set. Reply fields $=$ the `_source` list.
+Our customer wants rice, available, at most 2000, nothing spicy, and likes jollof. Let's follow the dishes through:
 
-**Knowns:** `must` multi-match rice over name and description; `filter` available true and price at most $2000$; `must_not` term tags spicy; `should` match name jollof. `_source` names name and price only.
+| After this condition | Dishes left |
+|---|---|
+| `must`: name has "rice" | 1, 5 |
+| `filter`: available | 1, 5 |
+| `filter`: price at most 2000 | 1, 5 |
+| `must_not`: spicy | 1, 5 |
 
-**Want:** hits after each clause group, the final order, and the returned fields $= ?$
+All of them survived. So what does `should` do?
 
-## Worked example 4 continued: bool clauses each doing their own job
+![Each condition keeps dishes 1 and 5. The should part then puts dish 1 first.](images/es-03-bool-query.svg)
+
+## What should adds
 <!-- bite: aaf73864-765f-4da0-85d5-5cb5f6b8d9bd -->
 
-**Put in the values:** the `must` clause alone names dishes $1$ and $5$, the rice dishes. Both pass `available` true and price at most $2000$ ($1500$ and $1800$), so the filters keep $\mathbf{2}$ and change no score. Neither carries the spicy tag, so `must_not` removes $\mathbf{0}$ of the two. The `should` clause matches jollof in dish $1$'s name only, adding score there and putting **Jollof rice first, Fried rice second** — same hit set, promoted leader. Each hit returns only `name` and `price` through `_source`; the descriptions stay in the index and out of the reply.
+Without `should`, the two dishes are equal. Each matches only "rice", in a name of two words, so both score 1.12.
 
-![Bool composition on the rice search: must and filters fix the set, should promotes Jollof rice to first.](images/es-03-bool-query.svg)
+Now add `"should": [{"match": {"name": "jollof"}}]`. Jollof rice gets 1.68 extra and becomes 2.80. Fried rice stays at 1.12.
 
-## Worked example 5: buckets and an average, with no documents returned
+Same two dishes, but now there's a clear first. That's what `should` is for: it doesn't change *who* comes, it changes the *order*.
+
+Run the full query from [[databases/engines/elasticsearch/04-querying-1|lesson 04]] and check the order.
+
+## Step 5: the evening report
 <!-- bite: 9ed98d74-9480-421b-a345-200c645fba3c -->
 
-**Formula.** Terms buckets $=$ document counts per whole keyword value. Average price $=$ sum of prices $\div$ documents averaged, here over all $6$ dishes with `"size": 0$ suppressing hits.
+```sh
+es GET /dishes/_search '{
+  "size":0,
+  "aggs":{
+    "by_tag":{"terms":{"field":"tags"}},
+    "average_price":{"avg":{"field":"price"}}}}'
+```
 
-**Knowns:** the six price and tag sets: $1500, 1200, 2500, 2000, 1800, 900$; tags rice on $2$, vegan on $2$, six further tags on $1$ each.
+**Your guess:** which tags have more than one dish? What's the average price?
 
-**Want:** the top buckets, and the average price $= ?$
+**The answers:** `rice` has 2 and `vegan` has 2. Every other tag has 1. The average price is 1650.
 
-## Worked example 5 continued: buckets and an average, with no documents returned
+## Check the average by hand
+<!-- bite: d40e18dd-d36a-4507-a976-8da8e9c8c357 -->
+
+Check it by hand: 1500 + 1200 + 2500 + 2000 + 1800 + 900 = 9900, and 9900 ÷ 6 = **1650**.
+
+![Two dishes tagged rice, two tagged vegan, and an average price of 1650 naira.](images/es-03-aggregations.svg)
+
+## Add a query to the report
 <!-- bite: a80bc175-d004-4dce-b325-d53cdf1bdda3 -->
 
-**Put in the values:** sum the prices one addition at a time: $1500 + 1200 = 2700$; $2700 + 2500 = 5200$; $5200 + 2000 = 7200$; $7200 + 1800 = 9000$; $9000 + 900 = \mathbf{9900}$. Average $= 9900 \div 6 = \mathbf{1650}$ naira. Buckets: tags rice $\mathbf{2}$ dishes and tags vegan $\mathbf{2}$ dishes lead, then party, protein, swallow, grill, spicy and steam at $1$ each — $10$ tag assignments over $6$ documents. The reply carries those numbers and $\mathbf{0}$ hits, because size $0$ asked for analytics, not documents.
+That average includes Pounded yam and egusi, which isn't available today. What's the average of the dishes people can actually buy?
 
-![Terms buckets on tags and the average price over all six dishes, returned with no hits at size zero.](images/es-03-aggregations.svg)
+An aggregation works on whatever the query finds. So add a query:
+
+```sh
+es GET /dishes/_search '{
+  "size":0,
+  "query":{"term":{"available":true}},
+  "aggs":{"average_price":{"avg":{"field":"price"}}}}'
+```
+
+Work it out before you run it. The five prices are 1500, 1200, 2000, 1800 and 900. They add up to 7400, and 7400 ÷ 5 = **1480**.
 
 ## Common pitfalls
 <!-- bite: d55b87f8-9ee6-47fb-bf45-252493850826 -->
 
-1. **Expecting match to require every word.** Default operator or means one token is enough to hit; Fried rice outranks Jollof rice, but Jollof rice still appears (worked example 1). Tighten to and only when every word is truly required.
-2. **Sending analysed expectations to a term query.** Term on `name.keyword` with lowercased text matches nothing (worked example 2). Case is part of the value.
-3. **Summing field scores in your head for multi_match.** Best-fields takes the best field only; Fried rice's description match adds nothing once its boosted name wins (worked example 3). Read the type before predicting scores.
-4. **Putting must conditions in filter and blaming the ranking.** Filter clauses are unscored by design (worked example 4); a condition that should influence order belongs in `must` or `should`.
-5. **Forgetting _source and returning whole documents.** Replies carry every stored field by default; `_source` restricts the reply without touching the index (worked example 4).
-6. **Aggregating a text field for exact buckets.** Terms on analysed text buckets tokens and is the wrong tool; keyword fields exist for buckets (section 5).
-
-## Limits: where this querying bends
-<!-- bite: eec2ffd4-4fc9-4be7-9bf5-14de03766552 -->
-
-- **Scores are modelled, orderings are the claim.** No server ran for this subject, so every `_score`-shaped number is the Python toy's boost-times-idf arithmetic, asserted in the diagram script. Live BM25-flavoured scores, field-length norms and tie behaviour are queued checks; counts, hit sets and clause semantics are what the lessons assert.
-- **Match is not safe for every text.** Analysed match over codes, ids or phone-shaped strings tokenises them into pieces you did not intend; exact identifiers belong on keyword fields with term queries.
-- **Bool should needs a required clause to boost against.** With no `must` or `filter`, should-only queries behave as optional-or semantics; the promotion trick of worked example 4 depends on the required set existing.
-- **Deep paging and highlighting carry costs lesson 06 prices.** The `from`/`size` window and fragment generation are named here and priced there; neither is free at depth.
+1. **Expecting `match` to need every word.** One word is enough. Add `"operator": "and"` if you want them all.
+2. **Using `term` for what somebody typed.** People don't type perfect capital letters. Use `match`.
+3. **Putting yes-or-no conditions in `must`.** It works, but it disturbs the score. Use `filter`.
+4. **Comparing scores from two different searches.** A score only ranks the dishes inside *one* search. A 2.8 here and a 2.8 there don't mean the same thing.
+5. **Using a `text` field in an aggregation.** You get an error. Use a `keyword` field, like `tags`.
 
 ## Check your understanding: worked problems
 <!-- bite: 1c726953-11ca-4c23-9bab-b1779a1baef9 -->
 
-Fresh numbers, same methods. The first two answers are asserted in the diagram script's quiz checks.
-
-1. <!-- q: exact id="5aed98cf" answer="1480" -->
-   Over the five available canonical dishes (prices $1500, 1200, 2000, 1800, 900$), what is the average price to the nearest naira?
+1. <!-- q: exact id="5aed98cf" answer="450" -->
+   A `drinks` index has four drinks: Zobo 300, Kunu 400, Malt 600 and Palm wine 500. What does an `avg` aggregation on `price` return?
 
    <details><summary>Answer</summary>
 
-   1480. Sum $= 1500 + 1200 + 2000 + 1800 + 900 = 7400$; $7400 \div 5 = \mathbf{1480}$ naira, worked example 5's averaging over the available subset.
+   450. The prices add up to 1800, and 1800 ÷ 4 = 450.
+
    </details>
 
-2. <!-- q: exact id="67389a93" answer="1" -->
-   A modelled `match` on `description` for the single token vegan runs over the six canonical dish descriptions. How many documents hit?
+2. <!-- q: exact id="67389a93" answer="2" -->
+   Four songs have these titles in a `text` field: "Lagos nights", "Night bus", "Good night Lagos" and "Rainy day". How many does a `match` for "night" find?
 
    <details><summary>Answer</summary>
 
-   1. Only dish $6$'s description ("Steamed bean cake, a light vegan dish") carries the token: $\mathbf{1}$ hit. Dish $2$ is vegan by tag, not by description word — the field decides the hit set, as in worked example 1.
+   2: "Night bus" and "Good night Lagos". "Lagos nights" has "nights", which is a different word here, because nothing has cut off the "s".
+
    </details>
 
 3. <!-- q: open id="f89819b6" -->
-   A bool query has must rice, filter available true, and should match name suya. Which dishes hit, and does the should clause change the hit set or only the order?
+   A search has `must`: name has "rice", `filter`: available, and `should`: name has "suya". The rice dishes are Jollof rice and Fried rice, and both are available. Which dishes come back? Does the `should` change anything?
 
    <details><summary>Answer</summary>
 
-   Model answer: the must clause names dishes $1$ and $5$ and both pass the availability filter, so the hit set is those two rice dishes. The should clause matches neither name (suya is dish $4$, outside the must set), so it changes neither the set nor the order here; with jollof instead it would only promote dish $1$ — worked example 4's mechanism.
+   Model answer: Jollof rice and Fried rice come back. The `should` changes nothing, because neither of them has "suya" in its name. Suya platter doesn't come back either, because it fails the `must`.
+
    </details>
 
 4. <!-- q: open id="e10e4e6d" -->
-   The same fried-rice multi_match hits are re-sorted by `price` ascending instead of `_score`. State the top two in the new order and the prices that decide it.
+   A shop's search shows results by score. A customer clicks "Cheapest first", and now the best match is at the bottom. The customer says the search is broken. Explain what happened.
 
    <details><summary>Answer</summary>
 
-   Model answer: Jollof rice first at $1500$, then Fried rice at $1800$ — the relevance order of worked example 3 deliberately overruled by the field sort, exactly the swap section 3 names.
+   Model answer: The search is fine. When we sort by price, the score no longer decides the order. The same products came back, only arranged by price. The best match happens to be the most expensive one.
+
    </details>
 
-## Practice: ask the search box's questions
+## Practice: be the search box
 <!-- bite: 8058b978-9284-4f8b-ad61-52ccc89f3190 -->
 
-1. Run worked example 1's match and worked example 2's three forms; predict each hit list, then compare (your `_score` values will differ from the toy's; orders should not).
-2. Run the multi_match of section 3 in both sorts: `_score` desc, then `price` asc. Confirm the top-two swap.
-3. Compose worked example 4's bool query with `_source` limited to name and price; toggle should between jollof and suya and watch set against order.
-4. Run the size-zero aggregation request and read the tag buckets plus average without any hits.
+Write each query yourself. Guess first, then run it.
 
-**Done when** match names $2$ on `name`, the boosted multi-match names $3$ with Fried rice first by score and Jollof rice first by price, the bool set holds $2$ with Jollof rice promoted, and the aggregations return $1650$ with zero hits.
+1. Dishes with "plantain" in the name or the description.
+2. Available vegan dishes, cheapest first.
+3. Dishes between 1000 and 1900 naira. (`gte` means "greater than or equal to".)
+4. The number of dishes in each category, with no dishes shown.
+
+**Done when** you get 1 dish, then Moi moi and Beans and plantain, then 3 dishes, and `rice` and `vegan` with 2 each.
 
 ## Before moving on
 <!-- bite: 4a19634d-7b81-4e82-9446-f3243041d949 -->
 
-You are ready for the next note when you can, without looking:
+You guessed, you ran, and you even worked out a score by hand. Many people who use Elasticsearch at work have never done that last one.
 
-- separate analysed match, exact term, boosted multi-field search and bool clauses by the job each does;
-- predict hit sets and orders for the six canonical dishes before running them;
-- read a size-zero aggregation reply as buckets plus a metric, with no documents attached.
-
-**Recap:** match ranks partial word agreement, term demands exact whole values, multi_match boosts the name field through best-fields, bool splits scoring clauses from filtering clauses, `_source` and sort shape the reply, and aggregations count the menu without returning it — all scores here a named Python model, never an observed `_score`.
+But how does it find "rice" so quickly, without reading every dish? In lesson 00 we said it uses an inverted index. Next, we open it and look inside.
 
 **Previous:** [[databases/engines/elasticsearch/04-querying-1|04 — Querying 1: Match, Term, Bool and Aggregations]].
 
-**Next:** [[databases/engines/elasticsearch/06-indexes-1|06 — Indexes 1: Postings, Analysers and Paging]]. The postings under every query get opened up: the inverted index itself, analysers step by step, keyword sub-fields, and what deep pagination really costs.
+**Next:** [[databases/engines/elasticsearch/06-indexes-1|06 — Indexes 1: Postings, Analysers and Paging]].
 
 ## Related
 <!-- bite: 45d47cde-3da6-40f7-8b75-53b0d395dff4 -->
-- Previous: [[databases/engines/elasticsearch/04-querying-1|04 — Querying 1: Match, Term, Bool and Aggregations]] — `match`, `term`, `multi_match`, `bool` and aggregations.
 
-- Theory counterpart: [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]], predicates as the idea this lesson ranks instead of filters.
-- The same six dishes as tables and B-tree questions: [[databases/engines/postgresql/03-querying|PostgreSQL 03 — Querying]].
-- Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
+- [[databases/engines/postgresql/03-querying|PostgreSQL 03 — Querying]], the same dishes with SQL.
+- [[databases/engines/elasticsearch/index|Elasticsearch]], the subject home.
 
 ## About this lesson
 <!-- bite: c20679a4-8c7f-4cbe-826d-fb96af0e5221 -->
 
-**Level:** Beginner. Lesson 05 of the Elasticsearch subject, part 2 of 2 on querying. Covers analysed match with or semantics, exact term on keyword sub-fields, multi_match best-fields with the name boost, bool must/filter/must_not/should composition, `_source` filtering, `_score` against price sorting, highlighting as a named written shape, and size-zero terms-plus-avg aggregations over the canonical six dishes. Folded from the former NoSQL reference §7.3 query shapes (match, term, multi_match, bool, sort, `_source`, aggregations, highlighting), adapted to Mama Put dish search and credited here rather than copied; ageing payload details are corrected rather than carried — the reference's post-shaped examples, its date-range and date-histogram aggregations, and its draft-status must_not example are replaced by the dish fields and clauses above, and highlighting is taught as a written shape, not a run. **WRITTEN-NOT-RUN throughout:** no server was run, hit sets are modelled counts and scores are the diagram script's ordering toy (`scripts/diagrams/db_engines_elasticsearch.py`), never observed `_score` output.
+**Level:** Beginner, part 2 of 2. **Covers:** running `match`, `term`, `multi_match`, `bool`, sorting and aggregations on the six dishes, and working out a BM25 score by hand. The commands haven't been run on a live server yet. The counts, averages and scores are checked in `scripts/diagrams/db_engines_elasticsearch.py`.

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 166" width="680" height="166" role="img">
-<title>match fried rice on name: OR, and the two-token dish scores higher (modelled)</title>
+<title>Scores for the search "fried rice"</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">match fried rice on name: OR, and the two-token dish scores higher (modelled)</text>
-<text x="240.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Fried rice (both tokens)</text>
+<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Scores for the search "fried rice"</text>
+<text x="240.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Fried rice</text>
 <rect x="250.0" y="45.0" width="300.0" height="24.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
-<text x="558.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2.57</text>
-<text x="240.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Jollof rice (rice only)</text>
-<rect x="250.0" y="87.0" width="120.2" height="24.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
-<text x="378.2" y="104.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1.03</text>
+<text x="558.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2.80</text>
+<text x="240.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Jollof rice</text>
+<rect x="250.0" y="87.0" width="120.0" height="24.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="378.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1.12</text>
 </svg>

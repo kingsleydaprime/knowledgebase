@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 166" width="680" height="166" role="img">
-<title>Searches at or over a stated 100 ms threshold (modelled durations)</title>
+<title>Searches that took 100 ms or more</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Searches at or over a stated 100 ms threshold (modelled durations)</text>
-<text x="240.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">searches modelled</text>
+<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Searches that took 100 ms or more</text>
+<text x="240.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">all searches</text>
 <rect x="250.0" y="45.0" width="300.0" height="24.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
 <text x="558.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">8</text>
-<text x="240.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">slow over threshold</text>
+<text x="240.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">written down</text>
 <rect x="250.0" y="87.0" width="75.0" height="24.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
 <text x="333.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2</text>
 </svg>

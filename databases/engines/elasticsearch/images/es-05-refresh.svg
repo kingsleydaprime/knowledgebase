@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="720" height="170" role="img">
-<title>Indexed is not searchable until a refresh (modelled sequence)</title>
+<title>Saved first, searchable a moment later</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="360.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Indexed is not searchable until a refresh (modelled sequence)</text>
+<text x="360.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Saved first, searchable a moment later</text>
 <line x1="50.0" y1="95.0" x2="670.0" y2="95.0" stroke="#1f2933" stroke-width="2"/>
 <circle cx="99.6" cy="95.0" r="7" fill="#1f2933" stroke="#1f2933"/>
-<text x="99.6" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">index dish 1</text>
-<text x="99.6" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">pending, hits 0</text>
+<text x="99.6" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">you save a dish</text>
+<text x="99.6" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">it is safe</text>
 <circle cx="360.0" cy="95.0" r="7" fill="#dc2626" stroke="#1f2933"/>
-<text x="360.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">search rice</text>
-<text x="360.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">still 0 hits</text>
+<text x="360.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">you search</text>
+<text x="360.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 found</text>
 <circle cx="639.0" cy="95.0" r="7" fill="#059669" stroke="#1f2933"/>
-<text x="639.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">refresh</text>
-<text x="639.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">segment live, 1 hit</text>
+<text x="639.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">after the refresh</text>
+<text x="639.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 found</text>
 </svg>

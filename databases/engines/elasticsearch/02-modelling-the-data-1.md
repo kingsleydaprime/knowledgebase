@@ -4,96 +4,166 @@ id: 8dd2dd6f-bbe4-4ed2-a607-22448de1bc30
 
 # Modelling the Data 1: Mappings, Text and Keyword
 
-**Modelling data in Elasticsearch is declaring, per index, which fields exist, what type each field is, and how text fields are analysed, before any document arrives.**
+**Before you save anything in Elasticsearch, tell it what kind of thing each field is.**
 
 ## Before you start
 <!-- bite: 8dd5b912-1a09-4619-a587-eaccf47a95a1 -->
 
 You need:
 
-- the running node and probes from [[databases/engines/elasticsearch/01-installing-elasticsearch-and-connecting|01 — Installing Elasticsearch and Connecting]];
-- the home-subject theory first: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns documents as an idea, and its search slice came from the former NoSQL reference section 7. This lesson teaches Elasticsearch's own modelling — indexes, documents and mappings — for that same idea, and never re-teaches the survey. PostgreSQL stays the system of record throughout; the canonical seed is the one in [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL Lesson 02]]: five customers, six dishes with their names, prices and tags, eight orders and seven payments.
+- Elasticsearch running, from [[databases/engines/elasticsearch/01-installing-elasticsearch-and-connecting|01 — Installing Elasticsearch and Connecting]];
+- to know what a table and a column are.
 
 **After this lesson you will be able to:**
 
-1. declare the dishes mapping before indexing any document, with text, keyword, integer and boolean fields doing their own jobs;
-2. explain the dynamic-mapping trap and its repair (delete the copy, declare, reindex);
-3. keep exact filters on keyword fields and word search on text fields, quoting modelled counts;
-4. state plainly that everything in Elasticsearch here is a rebuildable copy beside PostgreSQL.
+1. say what a mapping is;
+2. choose between `text` and `keyword` for a field;
+3. explain what goes wrong when Elasticsearch guesses;
+4. say why we can delete everything in Elasticsearch and not panic.
 
-**How to study it:** read each field slowly, predict the modelled counts in the worked examples, and keep the PostgreSQL dish rows beside you. Every REST shape here is WRITTEN-NOT-RUN and every count is modelled in Python; no server was run for this subject.
-
-## What modelling data in Elasticsearch is
+## What modelling the data is
 <!-- bite: 9ca01bb5-43f1-48e1-afbc-9dbe8fe6d594 -->
 
-A menu page asks for words inside dish names, exact tags for filtering, and prices that sort numerically, so which Elasticsearch fields answer each question and which one is a trap? An index is the collection, a document is one JSON object in it, and the mapping is the declared field list with types: `text` for analysed word search, `keyword` for exact whole values, `integer` for whole numbers that sort and range correctly, `boolean` for true-or-false flags. Unlike a relational schema, the mapping declares search behaviour, not integrity rules: it does not promise that a price is positive, and PostgreSQL remains the record that does.
+In the last lesson we saved Jollof Rice with a price of 1500. But how did Elasticsearch know that 1500 is a number you can add up, and not just some text?
 
-This is the Mama Put data layer taking its search shape: one `dishes` index holding the six canonical dishes as documents, and a `customers` index used in this lesson only to show the second document shape. The short dish descriptions and one-word categories in the documents below are search-document content, flagged as such where they appear; names, prices, tags and counts are canonical.
+It didn't know. It looked at what we sent and guessed. This time the guess was right. One day it won't be, so it's better to tell it ourselves.
+
+Modelling the data means sitting down before you save anything and asking two questions. What will people search for? And what kind of thing must each field be, so that the search works?
+
+## What a mapping is
+<!-- bite: 5d88aa19-a0df-4adb-8f83-16a14fc8be76 -->
+
+The list you end up with has a name:
+
+> **A mapping is the definition of the fields in an index, including each field's data type and how it is indexed.**
+
+Okay, breathe. It's just a list. Let's open it up.
+
+1. **Index**: This is a group of documents you can search. Mama Put has one index for dishes.
+2. **Field**: This is one named part of a document, such as `price`.
+3. **Data type**: This is the kind of thing the field holds, such as a whole number.
+4. **How it is indexed**: This means how the value is prepared for searching. For example, is the name broken into words, or kept whole?
+
+So a mapping says, "`price` is a whole number, `available` is yes or no, and `name` should be broken into words."
+
+If you know SQL, it's a little like the columns in `CREATE TABLE`. The difference is the last part: a mapping also decides how you can *search* each field.
 
 ## Think of it like this
 <!-- bite: 2079c577-eb56-40b0-84ee-32fe5055dc7a -->
 
-Think of the mapping as the printed form at Mama Put's counter, revisited from the search side. The form has boxes: name written out in words for anyone to search inside, tags stamped as whole labels, price written as a number, available ticked or unticked. The cashier files the form where each box is findable in its own way: words in the back-of-book index, labels in the label file, numbers in the price list.
+Think of a form at a school office. It has a box for your name, a box for your age, and a box to tick if you live in the hostel. Because each box has one job, the office can later say, "Give me everybody above 15," or "Give me everybody in the hostel."
 
-**Where the picture stops working.** A paper form tolerates a box filled in the wrong shape and nobody notices until audit. An undeclared index guesses field types from the first documents it sees, and a price sent as quoted text becomes a word field forever in that index — ranges and averages silently have nothing numeric to work on. The worked examples price that guess before choosing the declaration.
+Now imagine they gave everybody a blank sheet instead. One person writes "15", another writes "fifteen", another writes "I'm 15 o". How will the office count them?
+
+The mapping is the form with the boxes.
+
+**Where the picture stops working:** you can correct a paper form with a pen. In Elasticsearch, once a field has a type, you can't change it. You have to make a new index.
 
 ## Where we stopped
 <!-- bite: c10024a8-410a-430b-af35-cd98e6ffe7a1 -->
 
-Lesson 01 ended with a proven one-node connection and one dish indexed ad hoc. Nothing is declared yet: no mapping, no deliberate field types. This lesson creates the `dishes` index properly, with its mapping, and indexes the six canonical dishes the later lessons query.
+Elasticsearch is running, and it's empty, because we deleted the practice dish. In this lesson we decide what a dish should look like. In the next one we create it and put in all six.
+
+## Text and keyword: two ways to keep words
+<!-- bite: b24acb22-023e-4c0b-b091-4cf60469d9c5 -->
+
+Now, the most important choice in this whole lesson. Words can be kept in two ways.
+
+**`text` breaks the words apart.** "Jollof rice" becomes `jollof` and `rice`. So a search for "rice" finds it, and a search for "RICE" finds it too. Use it for things people type into a search box.
+
+**`keyword` keeps the whole thing as it is.** "Jollof rice" stays "Jollof rice", capital J included. Only an exact match finds it. Use it for labels you filter, sort or count by, such as a city or a tag.
+
+## Text and keyword side by side
+<!-- bite: 004245ab-cb6a-4f41-8ef0-7915dc63c363 -->
+
+| You ask for | `text` field | `keyword` field |
+|---|---|---|
+| rice | finds Jollof rice and Fried rice | finds nothing |
+| Jollof rice | finds both, Jollof rice first | finds only Jollof rice |
+| jollof rice | finds both, Jollof rice first | finds nothing, small j |
+
+![Searching the six dishes: the word rice finds two, the exact name finds one, and the name in small letters finds none.](images/es-02-text-keyword.svg)
+
+## When you need both
+<!-- bite: ebb4edef-7b5b-42e7-b21f-61f75dd5c80c -->
+
+But what if we want people to search inside the dish name *and* we also want to sort the menu by name? One needs `text`, the other needs `keyword`.
+
+You can have both. You keep `name` as `text`, and hang a second version under it, called `name.keyword`:
+
+```json
+"name": {
+  "type": "text",
+  "fields": { "keyword": { "type": "keyword" } }
+}
+```
+
+You still send the name once. Elasticsearch keeps it in two ways. The second one is called a **sub-field**.
+
+## Choosing a type for each field
+<!-- bite: 86d1a8a4-ea52-43f4-8b1b-f84286e78a4d -->
+
+Let's go through a dish, field by field. For each one, ask: what will people do with it?
+
+| Field | What people do with it | Type |
+|---|---|---|
+| `name` | search for words in it, and sort by it | `text`, with a `keyword` sub-field |
+| `description` | search for words in it | `text` |
+| `tags` | tick a box: "vegan" | `keyword` |
+| `category` | tick a box: "grill" | `keyword` |
+| `price` | "below 2000", cheapest first, average | `integer` |
+| `available` | yes or no | `boolean` |
+
+## What integer and boolean mean
+<!-- bite: 115ba0f5-7924-4ce7-988e-59dd518e9d95 -->
+
+`integer` means a whole number. We keep prices in whole naira, the same way PostgreSQL does. `boolean` means true or false.
+
+![The six fields of a dish. Only name is kept in two ways.](images/es-02-dishes-mapping.svg)
+
+## What happens when Elasticsearch guesses
+<!-- bite: 197fd9e9-173d-4a6f-b31f-f0a05a8190e2 -->
+
+If you don't give it a mapping, Elasticsearch looks at the first document and decides the types by itself. This is called **dynamic mapping**.
+
+It sounds helpful, until somebody sends the price like this:
+
+```json
+{ "name": "Jollof rice", "price": "1500" }
+```
+
+See the quotes around 1500? To Elasticsearch, anything in quotes is words. So it makes `price` a `text` field. Now you can't get the average price or sort by price, because there are no numbers in there, only text.
+
+![With quotes, the price is guessed as text. Declared as an integer, it works as a number.](images/es-02-dynamic-trap.svg)
+
+## Can you fix a wrong guess?
+<!-- bite: 2ec64eb3-d303-4224-9e1d-38ede2bb5d5c -->
+
+And you can't fix it by editing, because a field's type can't change. You delete the index, make a new one with the right mapping, and put the dishes back.
+
+## A second index for customers
+<!-- bite: e6868a50-7c84-41de-ab37-ad80933c16a4 -->
+
+Mama Put also wants to look up customers. Should we put them in the same index as the dishes?
+
+No. A customer has a city, not a price. A dish has a price, not a city. They are different things, so they get different indexes:
+
+| Field | What people do with it | Type |
+|---|---|---|
+| `name` | search for "Ada" | `text`, with a `keyword` sub-field |
+| `city` | pick "Lagos" from a list | `keyword` |
+
+One index for one kind of thing. Remember this one.
 
 ## Terms used in this lesson
 <!-- bite: 18ab9a3e-4294-40ca-b5eb-6fa76329894a -->
 
-1. **Index**: This is a collection of JSON documents built for searching, roughly analogous to a table but optimised for word lookup and ranking rather than joins. One index holds one document shape here.
-2. **Document**: This is one JSON object in an index, addressed by the index name and a document id such as `dishes` and $1$. Re-indexing the same id replaces that document.
-3. **Mapping**: This is the declared list of fields and their types for an index, set at creation. Changing a field's type means a new index and a reindex (lesson 12), never an in-place edit.
-4. **Text field**: This is a field type analysed into tokens at index time so word search can find parts of it. The dish `name` and `description` are text.
-5. **Keyword field**: This is a field type stored as one exact whole value, case included, for term filters, sorting and aggregations. The dish `tags` and `category` are keyword.
-6. **Dynamic mapping**: This is the automatic guessing of field types from the first documents indexed into an undeclared index. Guesses are permanent for that index, which is the trap of worked example 2.
-
-## More terms used in this lesson
-<!-- bite: 88fef0ce-a792-4c81-9e1e-7cf58ae41b92 -->
-
-7. **Sub-field**: This is a second indexing of the same field under a dotted name. A text `name` commonly carries a `name.keyword` keyword sub-field, so one field serves word search and exact matching.
-8. **Analyser**: This is the machinery that turns text into tokens: a tokeniser that splits, plus filters such as lowercase. Lesson 06 builds it step by step; this lesson only needs that text fields are analysed and keyword fields are not.
-
-## 1. Declare before you index: the dishes mapping
-<!-- bite: 86d1a8a4-ea52-43f4-8b1b-f84286e78a4d -->
-
-Create the index with its mapping in one written request — `PUT /dishes` carrying `settings` (one primary shard, zero replicas for the laptop node; lesson 11 prices both) and `mappings`, with no document in the body yet:
-
-```json
-PUT /dishes
-{
-  "settings": { "number_of_shards": 1, "number_of_replicas": 0 },
-  "mappings": { "properties": {
-    "name":        { "type": "text", "fields": { "keyword": { "type": "keyword" } } },
-    "description": { "type": "text" },
-    "tags":        { "type": "keyword" },
-    "category":    { "type": "keyword" },
-    "price":       { "type": "integer" },
-    "available":   { "type": "boolean" }
-  } }
-}
-```
-
-Each field earns its type from a question. `name` and `description` answer word questions ("which dishes mention rice?"), so they are analysed text; `name` also carries the `name.keyword` sub-field so exact whole-name filters and sorts have an exact target. `tags` and `category` answer label questions ("tagged rice, category vegan"), so they are keyword. `price` must sort, range and average as a number, so it is `integer`, whole naira with no floating drift — the same discipline as the relational subject's whole-naira columns. `available` is a true-or-false filter target, so `boolean`. The canonical documents then index under ids $1$ to $6$: Jollof rice $1500$ with tags rice and party, Beans and plantain $1200$, Pounded yam and egusi $2500$ and unavailable, Suya platter $2000$, Fried rice $1800$, Moi moi $900$ — prices, tags and the one unavailable dish exactly as seeded in PostgreSQL.
-
-## 2. Text against keyword: two different questions
-<!-- bite: b24acb22-023e-4c0b-b091-4cf60469d9c5 -->
-
-A text field is broken into tokens, so a `match` query for rice finds the word inside "Jollof rice" and inside "Fried rice" alike. A keyword field is one whole value, so a `term` query compares the entire string, case included: `name.keyword` equal to Jollof rice matches dish $1$, and equal to the lowercased jollof rice matches nothing, because nobody stored that exact string. Neither answer is wrong; they are answers to different questions, and the modelling sin is asking a word question of a keyword field or an exact question of a text field. Lesson 04 queries both shapes in full; this lesson fixes which field owns which question.
-
-## 3. The second document shape: customers
-<!-- bite: e6868a50-7c84-41de-ab37-ad80933c16a4 -->
-
-The same discipline models customers as documents beside the record: `name` text with a `name.keyword` sub-field for searching people by name parts, and `city` keyword for exact city filters. Ada Okafor in Lagos, Tunde Bakare in Ibadan, Chioma Eze in Lagos, Musa Bello in Kano, Ngozi Obi in Enugu — five documents, ids $1$ to $5$, cities copied from PostgreSQL. Searching customers by a name fragment is exactly the shape the former reference used for user search by name; here it serves the Mama Put search box over people as well as dishes, and lesson 15 keeps both shapes in sync by the same patterns.
-
-## 4. Everything here is a rebuildable copy
-<!-- bite: 197fd9e9-173d-4a6f-b31f-f0a05a8190e2 -->
-
-Say it plainly, because every later lesson leans on it: PostgreSQL is the system of record for dishes, customers, orders and payments; Elasticsearch holds searching copies. Deleting the whole `dishes` index loses search, not the menu — lesson 12 rebuilds all six documents from PostgreSQL rows as its centrepiece drill. The converse is forbidden: a price edited only in search, a dish created only as a document, a customer known only to the customers index — each is a copy pretending to be a record, and on any disagreement the PostgreSQL row wins. Replication inside Elasticsearch (lesson 11) copies the copy; it never promotes it.
+1. **Mapping**: This is the list of an index's fields and their types.
+2. **Text**: This is a type for words people search inside. The value is broken into words.
+3. **Keyword**: This is a type for exact labels. The value is kept whole.
+4. **Sub-field**: This is a second version of the same field, kept in another way, like `name.keyword`.
+5. **Dynamic mapping**: This is when Elasticsearch guesses the types from the first document it sees.
+6. **Reindexing**: This means putting the documents into a new index, usually because the mapping has changed.
 
 ## Check your understanding
 <!-- bite: a4dc8c49-89e0-4976-84d8-048e6df36feb -->
@@ -101,83 +171,94 @@ Say it plainly, because every later lesson leans on it: PostgreSQL is the system
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="a7366cd7" -->
-   A search box must find dishes by a word inside the name and also filter by the exact whole name. Which modelling serves both?
+   People should be able to search for a word inside a dish's name, and the menu should also be sorted by name. How do you set up `name`?
 
-   - [ ] Keyword `name` only
-   - [x] Text `name` with a `name.keyword` keyword sub-field
-   - [ ] Integer `name`
-   - [ ] One text field per letter
+   - [ ] As `keyword` only
+   - [x] As `text`, with a `keyword` sub-field
+   - [ ] As `integer`
+   - [ ] As `boolean`
 
    <details><summary>Answer</summary>
 
-   Text with a keyword sub-field. The text side answers word matches (worked example 3) and `name.keyword` answers exact whole-value terms, sorts and aggregations.
+   The `text` version answers word searches. The `name.keyword` version keeps the whole name, so it can be sorted.
+
    </details>
 
 2. <!-- q: mcq id="92458262" -->
-   The first document into an auto-created index carries `"price": "1500"` in quotes. What went wrong, and where is the fix?
+   There is no mapping yet, and the first dish arrives with `"price": "1500"`, in quotes. What happens, and how do you fix it?
 
-   - [ ] Nothing; quotes are ignored
-   - [x] Dynamic mapping guessed a text field for price; delete the copy, declare `price` as integer, and reindex from PostgreSQL
-   - [ ] The cluster version is wrong
-   - [ ] Prices must be booleans in search indexes
+   - [ ] Nothing, Elasticsearch ignores the quotes
+   - [x] The price is guessed as text. Delete the index, set `price` to `integer`, and put the dishes back
+   - [ ] The dish is refused. Send it again
+   - [ ] The price is saved as true. Send a new price
 
    <details><summary>Answer</summary>
 
-   Dynamic mapping reads the quoted string as text (worked example 2), so numeric questions have no numeric field. Field types are fixed at creation, so the repair is a fresh declared mapping and a rebuild from the record.
+   Quotes mean words, so the guess is `text`. A type can't be changed later, so you start a new index with the right mapping.
+
    </details>
 
 3. <!-- q: mcq id="3aa6b81f" -->
-   A term query on `name.keyword` uses the lowercased value `jollof rice` and matches nothing, while the exact-case term matches dish $1$. Why?
+   A dish is saved as "Jollof rice". You look for exactly "jollof rice" in `name.keyword`, and nothing comes back. Why?
 
-   - [ ] Keyword fields are analysed to lowercase
-   - [x] Keyword terms are exact whole values, case included, and the stored value is Jollof rice
-   - [ ] Term queries ignore capital letters by rule
-   - [ ] The document was not refreshed yet
+   - [ ] Keyword fields change everything to small letters
+   - [x] A keyword must match exactly, capital letters included
+   - [ ] Keyword fields can't hold spaces
+   - [ ] The dish was deleted
 
    <details><summary>Answer</summary>
 
-   Keyword storage keeps the whole string as sent, so the lowercased term compares unequal (worked example 3). Match on the text field would lowercase through the analyser instead — different question, different field.
+   The saved value has a capital J and yours doesn't, so they are different. A word search on `name` would find it, because `text` ignores capital letters.
+
    </details>
 
 4. <!-- q: mcq id="fb61872a" -->
-   Which fact is stored only in PostgreSQL on purpose, whatever the search copy holds?
+   The price of Suya platter is 2000 in PostgreSQL and 1900 in Elasticsearch. Which one is right?
 
-   - [ ] The analyser used for dish names
-   - [ ] The number of replicas on the laptop
-   - [x] The dish price as the authoritative integer amount
-   - [ ] The keyword sub-field name
+   - [ ] 1900, because search is faster
+   - [ ] The newer one, whichever it is
+   - [x] 2000, because PostgreSQL holds the real record
+   - [ ] Neither, take the average
 
    <details><summary>Answer</summary>
 
-   The price record. Search holds an integer copy for sorting and averaging (section 1), but on any disagreement the PostgreSQL row wins and the copy is rebuilt from it (worked example 5).
+   Elasticsearch only holds a copy. When they disagree, PostgreSQL wins, and we update the copy.
+
    </details>
 
 5. <!-- q: mcq id="e2b84b4d" -->
-   A teammate proposes one blended index holding both dish and customer documents to save an index. Verdict?
+   A teammate wants to put dishes and customers in one index, "to save space". What do you tell them?
 
-   - [ ] Fine; one mapping can serve both shapes
-   - [x] Refused: two shapes, two mappings, two indexes — blending makes both field sets wrong
-   - [ ] Fine because documents are JSON
-   - [ ] Required by shard settings
+   - [ ] Good idea, documents are flexible
+   - [x] Use two indexes, because dishes and customers have different fields and different questions
+   - [ ] Good idea, if the ids don't clash
+   - [ ] Use one index for each dish
 
    <details><summary>Answer</summary>
 
-   Refused. Section 3 models customers with their own fields (name text, city keyword) against the dishes mapping of section 1; one blended index forces each shape to carry the other's fields and miss its own questions.
+   A dish has a price and a customer has a city. Mixed together, half the fields are empty in every document, and a search for "Ada" may bring back food.
+
    </details>
 
 ## Before moving on
 <!-- bite: ad8d0bd2-31d5-4cc5-9646-df3868fa20a0 -->
 
-You can declare a mapping, choose text or keyword and say why the index is a rebuildable copy. **Next:** [[databases/engines/elasticsearch/03-modelling-the-data-2|03 — Modelling the Data 2: Mappings, Text and Keyword, Worked]], which runs each choice on real documents, the dynamic-mapping trap included.
+A mapping tells Elasticsearch what each field is. `text` is for searching inside words, `keyword` is for exact labels, and numbers must be declared as numbers. If you leave it to guess, one pair of quotes can spoil your prices.
+
+And if it does get spoiled? We delete the index and fill it again, because the real menu is safe in PostgreSQL. In the next lesson, you'll do exactly that.
+
+**Previous:** [[databases/engines/elasticsearch/01-installing-elasticsearch-and-connecting|01 — Installing Elasticsearch and Connecting]].
+
+**Next:** [[databases/engines/elasticsearch/03-modelling-the-data-2|03 — Modelling the Data 2: Mappings, Text and Keyword, Worked]].
 
 ## Related
 <!-- bite: 0cde73e7-d77c-47f6-9378-237cf541cd68 -->
 
-- Home subject for the document idea: [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]], whose search slice this lesson turns into Elasticsearch mappings.
-- The canonical record this copy mirrors: [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 — Modelling the Data]].
-- Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
+- [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]], on storing records as documents.
+- [[databases/engines/postgresql/02-modelling-the-data|PostgreSQL 02 — Modelling the Data]], where the real dishes are.
+- [[databases/engines/elasticsearch/index|Elasticsearch]], the subject home.
 
 ## About this lesson
 <!-- bite: 0b1638d2-7e2d-4899-8bbd-7e39c5309b10 -->
 
-**Level:** Beginner. Lesson 02 of the Elasticsearch subject, part 1 of 2 on modelling the data. Covers declaring the mapping before indexing (the dynamic-mapping trap named and priced), text against keyword with the `name.keyword` sub-field, integer money fields, the customers second document shape, and the plain statement that Elasticsearch holds a rebuildable copy beside the PostgreSQL record. Folded from the former NoSQL reference §7.2, §7.4 and §8 search slices (index/document/shard concepts, mapping with keyword sub-fields, search as a re-indexable copy), adapted to Mama Put and credited here rather than copied; ageing shapes are corrected rather than carried — the reference's custom-analyser payload with stop and snowball filters is not carried as the dishes mapping (the declared standard-default text fields here are the lesson, with analysers built properly in lesson 06), and its example shard counts are replaced by the one-shard laptop arithmetic of worked example 1. **WRITTEN-NOT-RUN throughout:** no server was run at writing time, so the mapping payload, dynamic-mapping behaviour and every count are modelled in Python in `scripts/diagrams/db_engines_elasticsearch.py` over the canonical seed (dish descriptions and categories flagged in-lesson as search-document content over that seed) and labelled modelled where quoted.
+**Level:** Beginner, part 1 of 2. **Covers:** mappings, `text` against `keyword`, sub-fields, dynamic mapping, and one index per kind of thing. The search results are checked in `scripts/diagrams/db_engines_elasticsearch.py`.

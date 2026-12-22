@@ -1,21 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 212" width="680" height="212" role="img">
-<title>A partial update names only the field that changes (modelled)</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 182" width="680" height="182" role="img">
+<title>An _update that names only the price</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A partial update names only the field that changes (modelled)</text>
+<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">An _update that names only the price</text>
 <rect x="20.0" y="44.0" width="320.0" height="30.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
 <text x="180.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Field</text>
 <rect x="340.0" y="44.0" width="320.0" height="30.0" fill="#1f2933" stroke="none" stroke-width="1" fill-opacity="1"/>
-<text x="500.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Before and after</text>
+<text x="500.0" y="64.0" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">What happens</text>
 <rect x="20.0" y="74.0" width="320.0" height="30.0" fill="#fef3c7" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
 <text x="180.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">price</text>
 <rect x="340.0" y="74.0" width="320.0" height="30.0" fill="#fef3c7" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="500.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1500 to 1600 naira</text>
+<text x="500.0" y="94.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1500 becomes 1600</text>
 <rect x="20.0" y="104.0" width="320.0" height="30.0" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="180.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">seq_no</text>
+<text x="180.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the other five fields</text>
 <rect x="340.0" y="104.0" width="320.0" height="30.0" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="500.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12 to 13 per landed write</text>
-<rect x="20.0" y="134.0" width="320.0" height="30.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="180.0" y="154.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">other fields</text>
-<rect x="340.0" y="134.0" width="320.0" height="30.0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1" fill-opacity="1"/>
-<text x="500.0" y="154.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">unchanged</text>
+<text x="500.0" y="124.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">stay the same</text>
 </svg>

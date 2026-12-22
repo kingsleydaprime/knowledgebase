@@ -4,154 +4,235 @@ id: 3f2dcf7d-1c2f-4a5b-a6af-ec115425a85b
 
 # How It Stores Data
 
-**Storing data in Elasticsearch is appending each landed write to a shard's transaction log at once, then periodically cutting the buffered writes into a new immutable Lucene segment that search can read, with background merges folding segments together over time.**
+**Elasticsearch never edits a file it has finished writing. It writes a new one, and cleans up later.**
 
 ## Before you start
 <!-- bite: 730b3f31-0569-48af-822a-e8207f248feb -->
 
 You need:
 
-- the refresh and translog promises made in [[databases/engines/elasticsearch/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: Refresh, Versions and Bulk]];
-- the theory counterparts first: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] owns pages and on-disk layout as an idea, and the LSM kinship is credited where it belongs, to [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]]: buffered writes flushing into immutable sorted runs, background compaction folding runs together. This lesson teaches Elasticsearch's own machinery on that kinship — Lucene segments, the per-shard transaction log, refresh cuts and background merges — and links back instead of re-deriving it.
+- to know what a refresh is, from [[databases/engines/elasticsearch/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: Refresh, Versions and Bulk]];
+- Elasticsearch running, and the `es` shortcut from [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]].
 
 **After this lesson you will be able to:**
 
-1. count segments across refreshes and merges, and say why segments are immutable once written;
-2. separate refresh (visibility) from the translog (the durability bridge to the next segment) in a crash story;
-3. price replica copies on disk for the six-dish index and name what a shard's directory holds;
-4. place the one-second refresh window on a timeline with modelled hits at each instant.
+1. say what happens to a dish from the moment you save it;
+2. explain why a crash doesn't lose it;
+3. explain why deleting things doesn't free space at once;
+4. watch all of this on your own laptop.
 
-**How to study it:** segment and translog counts below are modelled in Python and asserted in `scripts/diagrams/db_engines_elasticsearch.py`; no server was run and no segment was inspected for this subject. Kinship to LSM trees is credited, mechanics taught are Elasticsearch's own.
+**Not run yet:** these commands haven't been tried on a live server, so your replies may look slightly different.
 
-## What storing data in Elasticsearch is
+## What happens when you save a dish
 <!-- bite: 4595802a-f071-478a-aa23-9ad0921b0b3c -->
 
-Search visibility arrives in one-second jumps and old versions linger on disk, so what does a shard actually write, when it writes it, and what survives a crash in between? A primary shard is itself one Lucene index: a directory of segments (each an immutable inverted index plus stored fields), its own transaction log, and the cluster-state bookkeeping that says which pieces exist. Refresh is the segment cut — visibility. The transaction log, drilled in the core durability lesson as a write-ahead log, is the bridge: writes replay from it after a crash until a segment holds them, so an unrefreshed-but-landed write is durable without yet being searchable, and a refreshed write is searchable from its segment with the log free to trim behind it.
+Last time, a dish was saved but search couldn't see it. So where was it?
 
-The LSM kinship is real and named: buffered memtable-style writes flushing into immutable sorted runs, compaction merging runs and discarding dead versions — core lesson 08's shape, here wearing Lucene's segment names. What is Elasticsearch's own: segments become searchable at refresh on a one-second rhythm, merges run in the background under indexing pressure (lesson 13), and each shard copy carries the whole apparatus per node disk.
+It was in two places. One was the computer's memory, waiting for the next refresh. The other was a notebook on the disk, in case the power goes off.
+
+After the refresh, the dish becomes part of a small file made for searching. As time goes on, small files are joined into bigger ones. That's the whole journey:
+
+1. Write it in the notebook, and keep it in memory.
+2. At the refresh, put it in a small search file.
+3. Later, join the small files together.
+
+## The proper names
+<!-- bite: d09c056e-b785-485a-ae9b-28d09ae352f3 -->
+
+Each of those things has a name, and exams and job interviews will use them:
+
+> **Elasticsearch writes each operation to a transaction log (translog) and an in-memory buffer; a refresh turns the buffer into an immutable Lucene segment, and segments are merged in the background.**
+
+If your eyes jumped over half of that, mine would too. Here it is, piece by piece:
+
+1. **Transaction log**, or **translog**: This is the notebook. Every change is written there first.
+2. **In-memory buffer**: This is the waiting area in the computer's memory. It's fast, but it's lost if the power goes off.
+3. **Immutable**: This means it can never be changed after it's made.
+4. **Segment**: This is one small search file, with its own inverted index inside.
+5. **Merged in the background**: This means that small files are joined into bigger ones while you carry on working.
 
 ## Think of it like this
 <!-- bite: e0e6ba02-3f14-4b17-8341-29525cfbfa74 -->
 
-Think of a shard as a stack of printed menu cards in a binder. Writing a dish change scribbles the new card and slips a copy of the slip into the day's logbook at once — that logbook is the translog, so a fire (a crash) can rebuild the slips. Every second the clerk collects the day's slips, prints them as one new sealed card-set (a segment), and slides it into the binder where customers can search it. Old card-sets are never edited; the clerk periodically rebinding several sets into one, throwing superseded cards away as the rebinding goes, is the background merge.
+Think of how Mama Put writes down her sales. As each customer pays, she quickly writes a line in a small notebook. That's the translog: quick, and safe if anything happens.
 
-**Where the picture stops working.** Real segments are searched in parallel and merges compete with fresh writes for disk and CPU, which is why indexing pressure (lesson 13) exists at all. And a logbook slip is not searchable until printed: durability and visibility are different events on different clocks, the whole subject of the worked examples.
+Later, she copies those lines neatly onto a fresh page and puts the page in a file. The page is easy to read and search. That's a segment.
+
+She never cleans or rewrites a page she has filed. If something changes, she writes it on a new page. At the end of the month there are too many pages, so she copies the ones that still matter onto one clean page and throws the old ones away. That's a merge.
+
+**Where the picture stops working:** she does this once a day or once a month. Elasticsearch makes a new page about every second, if there is something new.
 
 ## Where we stopped
 <!-- bite: 0ab81b8c-df3c-4fab-99af-2a78c8e6506e -->
 
-Lesson 08 ended with writes landing conditionally and bulk items answering individually, over an index whose disk story was promised but not told. This lesson tells it: segments cut at refresh, translog bridging durability, merges reclaiming, shards on disk.
+We made a dish invisible to search with `refresh_interval: -1`, then called `_refresh` to show it. Now we want to see the files behind that.
 
-## Terms used in this lesson
-<!-- bite: 0c7b504c-8a49-46aa-aa85-4a5da8cf0e9e -->
-
-1. **Segment**: This is an immutable Lucene index file set holding a batch of documents with their inverted indexes and stored fields. A refresh cuts a new segment; a merge rewrites several into fewer.
-2. **Transaction log (translog)**: This is the per-shard append-only record of landed operations not yet flushed into a segment. After a crash, unflushed operations replay from it.
-3. **Refresh**: This is the segment cut from lesson 08, revisited as storage: buffered writes become a searchable segment. It is not a flush and not a durability promise by itself.
-4. **Flush**: This is the operation that forces buffered writes into a segment and trims the translog behind them, the storage-side companion a refresh does not replace.
-5. **Merge**: This is the background rewriting of several segments into one, discarding deleted and superseded document versions as it goes. Merges are why segments can be immutable yet storage stays bounded.
-6. **Shard (on disk)**: This is one Lucene index per primary or replica copy: its segments, its translog and its state files on one node's disk. Lesson 11 distributes these copies.
-
-## 1. Segments: immutable batches, cut at refresh
+## Segments: small files that never change
 <!-- bite: a331c215-2cdf-414f-b4f1-50fd09207fb9 -->
 
-Documents indexed between refreshes accumulate in memory buffers; the refresh folds them into one new segment, searchable as a unit, and never edited afterwards. Update a document and the old version stays in its segment as a deleted-and-superseded entry while the new version lands in a later segment; searches resolve to the live version, and disk still pays for the dead one until a merge rewrites the segments together and drops it. Two documents refreshed, then one more refreshed, therefore hold two segments ($2$ and $1$ documents) until a merge folds them into one segment of $3$ — the modelled counts of worked example 1, and the reason a force-merge-style operation is a maintenance tool with a cost, never a refresh-day habit.
+Each refresh makes one new segment, if there's anything new to put in it. A search looks inside all the segments and joins the answers.
 
-## 2. The translog: durable before searchable
+But if a segment can never change, how do you change a price? Elasticsearch does two things:
+
+1. It writes the new version of the dish in a *new* segment.
+2. It marks the old version as deleted.
+
+The old version is still on the disk. Searches just skip it.
+
+Why go through all that trouble? Because a file that never changes is safe to read. A thousand people can search it at the same time, and nobody has to wait for anybody.
+
+## The translog: safe before searchable
 <!-- bite: 33819160-d723-4a44-94f8-7eabc80dac60 -->
 
-Each landed write appends to the shard's transaction log before the write is acknowledged as landed in the model's story, so $3$ documents indexed but not yet refreshed exist durable-without-searchable: a crash replays the log into a fresh segment on recovery and the $3$ documents return with the index. The log is trimmed by flushes once segments hold the operations, and its flush policy (interval triggers named, timings a queued live check) is the durability dial of this engine, answering to the core durability lesson's write-ahead-log family rather than to refresh at all. Conflating the two clocks is the beginner error this lesson exists to prevent: refresh moves visibility, the translog moves survival, and a flush advances both clocks at once.
+Memory is fast, but it forgets everything when the power goes off. So before Elasticsearch tells you "saved", it writes the change in the translog, on the disk.
 
-## 3. Merges: where deleted versions go to die
+After a crash, it opens the translog and does those changes again. That's called a **replay**.
+
+So these are two different questions, and people mix them up all the time:
+
+| Question | Who answers it |
+|---|---|
+| Will it survive a crash? | the translog, at once |
+| Can search see it? | the refresh, about a second later |
+
+From time to time, Elasticsearch makes sure that the segments are safely on the disk, then starts a clean translog. That's called a **flush**.
+
+## Merges: joining and throwing away
 <!-- bite: 0423f426-b355-465d-a3b8-78c6000b2731 -->
 
-Background merges continuously rewrite segment sets into larger ones, discarding deleted documents and old versions of updated ones, reclaiming the disk their immutability spent. Merge work competes with indexing and search for CPU and IO, which is why a burst of writes can trigger indexing-pressure backoff (lesson 13): the node protects its merges and translogs by slowing new writes. For Mama Put's six documents merges are beneath notice; the mechanism matters because it is the storage price of every update in lesson 08 — each landed conditional write eventually pays a merge-shaped rewrite of the versions it superseded.
+One segment a second means a lot of files. Search has to look in every one, so it gets slower.
 
-## 4. A shard on disk: copies counted
-<!-- bite: d017e833-1da0-4263-99c7-397c8cc2c06b -->
+In the background, Elasticsearch takes a few small segments and writes one bigger segment. While copying, it leaves out everything that was marked as deleted. Then it removes the small ones.
 
-On one node disk, a shard copy is a directory holding its segment files (the inverted indexes and stored document fields search reads), its translog file, and small state files. Six logical dish documents with zero replicas store $\mathbf{6}$ document copies in $1$ primary shard on $1$ node; adding one replica stores $12$ document copies across $2$ shard copies, each copy with its own segments and translog on its own node's disk (lesson 11 allocates them). Disk sizing arithmetic therefore counts logical documents times copies, plus segment overhead and dead versions awaiting merges — the modelled copy counts of worked example 4, with real bytes a live measurement this subject does not claim.
+This is the moment your disk space really comes back. If you delete a million documents and the disk is still full, don't worry. The space returns after the merges.
 
-## Worked example 1: two refreshes, two segments, one merge
+## Step 1: make two segments
 <!-- bite: 7919ecc5-3cb3-498a-bcb9-71d5affef3b4 -->
 
-**Formula.** Segments after $k$ refreshes with writes between $=$ segments cut, until a merge folds them: documents held $=$ sum of segment sizes. Merged segments $= 1$, documents unchanged.
+Make a test index where refreshes don't happen by themselves:
 
-**Knowns:** modelled writes — $2$ documents, refresh; $1$ document, refresh; then a background merge runs.
+```sh
+es PUT /test '{"settings":{
+  "number_of_shards":1,
+  "number_of_replicas":0,
+  "refresh_interval":"-1"}}'
+es POST /test/_bulk '{"index":{"_id":"1"}}
+{"name":"Akara"}
+{"index":{"_id":"2"}}
+{"name":"Boli"}
+'
+es POST /test/_refresh
+es PUT /test/_doc/3 '{"name":"Puff puff"}'
+es POST /test/_refresh
+```
 
-**Want:** segment count and sizes before the merge, and after $= ?$
+Now look at the files:
 
-## Worked example 1 continued: two refreshes, two segments, one merge
+```sh
+es GET '/_cat/segments/test?v'
+```
+
+**Your guess:** how many segments are there, and how many dishes in each?
+
+## Step 2: join them
 <!-- bite: c19876a2-d785-4805-a45d-d9b9acb57d52 -->
 
-**Put in the values:** before the merge the shard holds $\mathbf{2}$ segments sized $[2, 1]$, summing $2 + 1 = \mathbf{3}$ documents. The merge rewrites them into $\mathbf{1}$ segment holding $[3]$ — same $3$ documents, one file set, any deleted versions in between discarded in the rewrite. The arithmetic is a sum before and a single bracket after, and the modelled counts are asserted in the diagram script; on a live node a segments view would show the same shape with your own sizes.
+There are two rows. Under `docs.count`, one says 2 and the other says 1. Two refreshes, two segments.
 
-![Two refreshes cut segments of two and one documents, and a background merge folds them into one segment of three.](images/es-06-segments.svg)
+Now ask for a merge. You normally leave this to Elasticsearch, but we want to watch:
 
-## Worked example 2: three unrefreshed writes survive a crash
+```sh
+es POST '/test/_forcemerge?max_num_segments=1'
+es GET '/_cat/segments/test?v'
+```
+
+One row, with 3 dishes: 2 + 1 = 3. If you still see the old rows too, call `_refresh` and look again.
+
+![Two refreshes make a segment of 2 dishes and a segment of 1. A merge joins them into one segment of 3.](images/es-06-segments.svg)
+
+## Step 3: save three dishes and pull the plug
 <!-- bite: 10eb71b8-2cba-4373-a0fd-db3947561395 -->
 
-**Formula.** Durable-at-crash $=$ operations in segments $+$ operations replayed from the translog. Searchable-at-crash $=$ operations in segments only.
+Save three more, and don't refresh:
 
-**Knowns:** modelled state — $3$ documents indexed (landed, translog-held), refresh not yet run, then a crash and restart.
+```sh
+es POST /test/_bulk '{"index":{"_id":"4"}}
+{"name":"Suya"}
+{"index":{"_id":"5"}}
+{"name":"Kilishi"}
+{"index":{"_id":"6"}}
+{"name":"Asun"}
+'
+es GET /test/_count
+```
 
-**Want:** documents searchable before the crash, and documents recovered after replay $= ?$
+The count says 3, not 6, because the new ones aren't visible yet. Now crash it. `docker kill` stops it at once, with no time to say goodbye:
 
-## Worked example 2 continued: three unrefreshed writes survive a crash
+```sh
+docker kill mama-put-es
+docker start mama-put-es
+```
+
+Wait about a minute.
+
+**Your guess:** what will the count be now?
+
+## What came back
 <!-- bite: 09d314be-65da-4ebf-9ddb-f8d031f1b7cc -->
 
-**Put in the values:** searchable before the crash $= \mathbf{0}$ of the $3$, because no segment holds them yet — lesson 08's invisible window. After restart, translog replay rebuilds them into a segment: recovered $= \mathbf{3}$, every landed write back, now searchable. Refresh never entered the durability arithmetic; the log carried survival alone, which is why worked example 2 of lesson 09 could promise landed writes durable-before-searchable without contradiction.
+```sh
+es GET /test/_count
+```
 
-![Three landed but unrefreshed writes: invisible to search, replayed from the transaction log after a crash, modelled.](images/es-06-translog.svg)
+It says 6. The three dishes were never in a segment, and the memory was wiped. But they were in the translog, so Elasticsearch replayed them when it woke up.
 
-## Worked example 3: the one-second window on a timeline
+And why can search see them now, when we never refreshed? Because starting up puts the replayed dishes into a segment.
+
+![Three dishes are saved but can't be searched. After a crash, they come back from the translog.](images/es-06-translog.svg)
+
+Clean up with `es DELETE /test`.
+
+## The one-second wait, in slow motion
 <!-- bite: 319452b1-f692-4f08-8186-79dbe6ff21ae -->
 
-**Formula.** Searchable at time $t$ $=$ writes whose refresh boundary is at or before $t$. Default boundary $=$ $1$ second rhythm per index (written shape; explicit refresh forces the boundary in tests).
+Say a refresh happens at exactly 1.0 second. Three dishes are saved at 0.2, 0.5 and 0.8 seconds.
 
-**Knowns:** modelled writes landing at $t = 0.0$ to $0.8$ seconds; searches at $t = 0.9$ and $t = 1.1$ seconds.
+- You search at **0.9**. How many do you find?
+- You search again at **1.1**. How many now?
 
-**Want:** hits at each search instant $= ?$
-
-## Worked example 3 continued: the one-second window on a timeline
+## Why the two searches disagree
 <!-- bite: ba6e0cb2-e596-4ddf-90d9-1dd1fb01dcc1 -->
 
-**Put in the values:** at $t = 0.9$ the refresh boundary has not been crossed, so the search names $\mathbf{0}$ hits — the writes are landed and durable (translog) yet invisible. At $t = 1.0$ the segment is cut. At $t = 1.1$ the same search names $\mathbf{3}$ hits. Two searches $0.2$ seconds apart disagree completely, neither is lying, and the boundary between them is the refresh clock, not the durability clock of worked example 2.
+At 0.9 you find **0**. All three are saved and safe, but no refresh has happened yet.
 
-![Near-real-time on a timeline: search at 0.9 seconds misses, the one-second refresh cuts, search at 1.1 seconds hits.](images/es-06-refresh-timing.svg)
+At 1.1 you find **3**, because the refresh at 1.0 showed all of them at once.
 
-## Worked example 4: document copies across replica settings
+Only 0.2 seconds passed between the two searches. Neither one was wrong.
+
+![A search at 0.9 seconds finds nothing. The refresh comes at 1.0, and a search at 1.1 finds three dishes.](images/es-06-refresh-timing.svg)
+
+## How many copies are on the disk?
 <!-- bite: ce988cbf-a16d-45c6-814e-648ec2f59a62 -->
 
-**Formula.** Document copies on disk $=$ logical documents $\times$ $(1 + \text{replicas})$, counted per shard copy on its own node disk in lesson 11's allocation.
+In real life you'll keep spare copies on other nodes, in case one computer dies. A spare copy is called a **replica**. It takes as much space as the original:
 
-**Knowns:** $6$ logical dish documents; settings $0$ replicas (laptop) and $1$ replica (production shape).
+$$\text{copies on disk} = \text{documents} \times (1 + \text{replicas})$$
 
-**Want:** document copies under each setting $= ?$
+- Six dishes, no replica: $6 \times (1 + 0) = 6$.
+- Six dishes, 1 replica: $6 \times (1 + 1) = 12$.
+- Six dishes, 2 replicas: $6 \times (1 + 2) = 18$.
 
-## Worked example 4 continued: document copies across replica settings
-<!-- bite: b9e79247-3b1b-4e65-8f2b-5b132292889b -->
+Each copy has its own segments and its own translog, on its own computer.
 
-**Put in the values:** zero replicas: $6 \times 1 = \mathbf{6}$ document copies in the single primary shard. One replica: $6 \times 2 = \mathbf{12}$ document copies across $2$ shard copies. The multiplication is the disk arithmetic of section 4, one operation per line, and real bytes per copy (segments plus dead versions plus translog) are a live measurement queued, not claimed here.
-
-![Six logical dishes stored once with no replica, and twelve document copies with one replica, modelled counts.](images/es-06-disk-copies.svg)
+![Six dishes with no replica make 6 copies on disk. With one replica they make 12.](images/es-06-disk-copies.svg)
 
 ## Common pitfalls
 <!-- bite: 3ffe58a3-8d7a-4d2a-8cb6-7c7f53a957d6 -->
 
-1. **Calling refresh a durability operation.** Refresh makes writes searchable; the translog makes landed writes survive. A refresh with a trimmed log segment is durable from the segment, but the refresh itself promised nothing about power loss (worked example 2).
-2. **Expecting updates to edit segments in place.** Segments are immutable; updates write new versions elsewhere and merges discard the dead (section 1). Disk usage lags logical deletions by design.
-3. **Force-merging as a reflex.** Merges rewrite data and compete with writes (section 3). On a six-document teaching index they are beneath notice; on a grown one they are a deliberate maintenance act.
-4. **Blaming the refresh interval for crash losses.** Unrefreshed landed writes replay from the translog (worked example 2); losses, when they come, are translog-policy and replica stories (lessons 11 and 15), not refresh stories.
-5. **Sizing disk by logical documents alone.** Copies multiply by replicas, and dead versions ride along until merges (worked example 4). The bill is copies times bytes per copy, not documents times a guess.
-
-## Limits: where this storage story bends
-<!-- bite: 1e410bf5-93ab-4916-9eb4-8634cb9b55bd -->
-
-- **Segment internals are Lucene's.** This lesson teaches the segment lifecycle (cut, search, merge, discard) as Elasticsearch presents it; Lucene file formats and merge policies are named as the layer below, not deep-taught.
-- **Translog flush timings are named, not measured.** Interval and size triggers exist as policies; their live behaviour on the pinned 8 line is a queued check, and no durability window in milliseconds is claimed anywhere in this subject.
-- **Copy counts are modelled, bytes are not.** Six documents times copies is asserted arithmetic; bytes per segment on a live node depend on analysers, stored fields and dead-version load, measured only by running one.
-- **All shapes are WRITTEN-NOT-RUN.** Segment views, flush requests and log files are written shapes; the Python model asserts the counts and sequences over the canonical seed.
+1. **Thinking a refresh keeps your data safe.** It only makes it searchable. The translog is what keeps it safe.
+2. **Refreshing after every save "to be sure".** You get thousands of tiny segments and a slow index, and no extra safety.
+3. **Expecting space back right after deleting.** It comes back after a merge.
+4. **Running `_forcemerge` on an index that is still changing.** It's heavy work, and you'd have to do it again. Leave merging to Elasticsearch.
 
 ## Check your understanding
 <!-- bite: 5f0b4511-e332-4311-bade-4809de51f740 -->
@@ -159,140 +240,144 @@ On one node disk, a shard copy is a directory holding its segment files (the inv
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="3a42f7e5" -->
-   Three documents are indexed, no refresh runs, and the node crashes. After restart they are searchable again. What carried them?
+   You save a dish and Elasticsearch says it's saved. Half a second later, before any refresh, the power goes off. What happens to the dish?
 
-   - [ ] The refresh schedule
-   - [x] Translog replay rebuilding the landed writes into a segment
-   - [ ] The keyword sub-fields
-   - [ ] A snapshot repository
+   - [ ] It's lost, because it wasn't in a segment
+   - [x] It comes back when Elasticsearch starts, from the translog
+   - [ ] It comes back only if there was a replica
+   - [ ] Half of it is saved
 
    <details><summary>Answer</summary>
 
-   The per-shard transaction log held the landed writes independent of visibility (worked example 2). Refresh governs searchability; replay governs survival.
+   The change was written in the translog before you were told "saved". On startup, it's replayed.
+
    </details>
 
 2. <!-- q: mcq id="b78e878f" -->
-   Why do segments merge in the background at all, if each refresh already made writes searchable?
+   Why does Elasticsearch merge segments?
 
-   - [ ] To make writes searchable faster
-   - [x] To rewrite immutable segments into fewer files, discarding deleted and superseded versions
-   - [ ] To change field mappings in place
-   - [ ] To encrypt the index
+   - [ ] To make saved dishes appear in search
+   - [x] To have fewer files to search, and to really remove deleted documents
+   - [ ] To protect data from a crash
+   - [ ] To change the type of a field
 
    <details><summary>Answer</summary>
 
-   Immutability means updates and deletes leave dead versions behind; merges are the only garbage collection (section 3, worked example 1). Searchability was already handled by the refresh cut.
+   Fewer files means less to look through. And only a merge leaves the deleted versions behind.
+
    </details>
 
 3. <!-- q: mcq id="c9ac0e32" -->
-   A search at $0.9$ seconds names $0$ hits for writes landed at $0.0$ to $0.8$ seconds, and a search at $1.1$ seconds names $3$. The writes were durable throughout. Which clock explains the miss?
+   You delete 1 million old messages. The disk is still just as full. What's the most likely reason?
 
-   - [ ] The translog flush clock
-   - [x] The refresh boundary: no segment had been cut yet at $0.9$ seconds
-   - [ ] The snapshot schedule
-   - [ ] The merge policy
+   - [ ] The delete failed
+   - [x] They're only marked as deleted. The space comes back after a merge
+   - [ ] Elasticsearch never frees space
+   - [ ] The translog must be deleted by hand
 
    <details><summary>Answer</summary>
 
-   Visibility waited for the one-second refresh cut (worked example 3) while the translog held durability the whole time — two clocks, two jobs.
+   Segments can't be changed, so a delete is only a mark. When the segments are merged, the marked documents are left out.
+
    </details>
 
 4. <!-- q: mcq id="0e0fd259" -->
-   Six logical documents with $1$ replica store how many document copies on disk, in total?
+   Which of these can lose its contents when the power goes off?
 
-   - [ ] $6$
-   - [x] $12$
-   - [ ] $2$
-   - [ ] $36$
+   - [ ] A segment that has been flushed
+   - [ ] The translog
+   - [x] The in-memory buffer
+   - [ ] A snapshot
 
    <details><summary>Answer</summary>
 
-   $6 \times (1 + 1) = \mathbf{12}$ copies across $2$ shard copies (worked example 4). One operation, both lines shown there.
+   Memory forgets when there's no power. That's the reason the translog exists.
+
    </details>
 
 5. <!-- q: mcq id="f28317c6" -->
-   Which core lesson owns the buffered-writes-flush-and-compact kinship this lesson credited?
+   How does Elasticsearch change the price of a dish that's already in a segment?
 
-   - [ ] B-Trees and Indexes
-   - [ ] Transactions and ACID
-   - [x] LSM Trees
-   - [ ] Operating a Database
+   - [ ] It opens the segment and edits the number
+   - [x] It writes a new version in a new segment, and marks the old one as deleted
+   - [ ] It deletes the whole segment
+   - [ ] It can't, and gives an error
 
    <details><summary>Answer</summary>
 
-   [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]]: immutable runs from flushed buffers, background compaction discarding dead versions — the shape Lucene segments wear here (section 1).
+   A finished segment never changes. The same idea is used in other databases, in what's called an LSM tree.
+
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: 23906d9a-af72-4252-b7fb-9ea9961b53d7 -->
 
-Fresh numbers, same methods. The first two answers are asserted in the diagram script's quiz checks.
-
-1. <!-- q: exact id="94af44ed" answer="5" -->
-   Segments holding $4$ documents and $1$ document merge together. How many documents does the merged segment hold?
+1. <!-- q: exact id="94af44ed" answer="13" -->
+   Three segments have 8, 5 and 2 documents. Two of those documents are marked as deleted. All three are merged into one. How many documents does the new segment have?
 
    <details><summary>Answer</summary>
 
-   5. $4 + 1 = \mathbf{5}$ documents in $\mathbf{1}$ merged segment — worked example 1's sum at the quiz's sizes.
+   13. There are 8 + 5 + 2 = 15 in total, and the 2 deleted ones are left out: 15 − 2 = 13.
+
    </details>
 
-2. <!-- q: exact id="0b8a6889" answer="12" -->
-   Six logical dish documents are stored with $1$ replica. How many document copies sit on disk in total?
+2. <!-- q: exact id="0b8a6889" answer="1200" -->
+   An index has 400 documents and 2 replicas. How many document copies are on disk in total?
 
    <details><summary>Answer</summary>
 
-   12. $6 \times 2 = \mathbf{12}$ copies across primary and replica shard copies — worked example 4 unchanged, asserted in the diagram script.
+   1200. That's 400 × (1 + 2) = 400 × 3 = 1200.
+
    </details>
 
 3. <!-- q: open id="e447a20c" -->
-   A writer refreshes the index every write "for durability" and a crash still loses nothing, then a colleague asks why the refresh was never the saving part. Answer with the two clocks named.
+   Your teammate calls `_refresh` after every save, "so that we don't lose data in a crash". What do you tell them?
 
    <details><summary>Answer</summary>
 
-   Model answer: the translog clock carried survival — landed writes replay whatever the refresh state (worked example 2) — while refresh only cut segments for visibility, at segment-churn cost (section 2). Refresh-every-write buys predictable search, not extra durability.
+   Model answer: The refresh doesn't protect the data. The translog already does that, before Elasticsearch says "saved". Refreshing each time only makes lots of tiny segments, which slows everything down. If you just need to see the new document at once, read it by its id.
+
    </details>
 
 4. <!-- q: open id="3a607f1e" -->
-   Disk usage stays high weeks after many dish updates deleted old versions, though logical documents are few. Explain with the merge mechanism and name the maintenance lever.
+   Explain to a friend who doesn't write code why Elasticsearch writes a new page instead of correcting the old one.
 
    <details><summary>Answer</summary>
 
-   Model answer: segments are immutable, so superseded versions occupy their original segments until a background merge rewrites them away (sections 1 and 3). The lever is letting merges run (and, deliberately, a force-merge style maintenance act) rather than expecting in-place edits to reclaim space.
+   Model answer: If you correct a page while people are reading it, they may see half of the old and half of the new. If you write a new page and tell people to ignore the old one, nobody is disturbed. Later, when it's quiet, you throw the old pages away.
+
    </details>
 
-## Practice: watch the segment clocks
+## Practice: follow one dish
 <!-- bite: d01e6b92-2021-4122-84e3-2cba725da0bb -->
 
-1. Index two documents, refresh, list segments; index one more, refresh, list again — confirm $[2, 1]$ in some order, then watch a merge fold them.
-2. Index three documents without refreshing, search (predict $0$), restart the node, and search again after recovery (predict $3$ from translog replay).
-3. Time a search loop across a refresh boundary and record hits at $0.9$-style and $1.1$-style instants against your own node.
-4. Flip replicas $0 \rightarrow 1$ on a throwaway index and recount document copies in the shard view.
+1. Make a `test` index with no automatic refresh.
+2. Save two dishes and refresh. Then change the name of one, and refresh again.
+3. Look at `_cat/segments`, at `docs.count` and `docs.deleted`. Where is the old version?
+4. Force a merge and look again. Where is it now?
+5. Draw the journey of the dish you changed on paper: notebook, memory, segment, merge.
 
-**Done when** the segment counts read $[2, 1]$ then $[3]$, the crash drill recovers $3$ unrefreshed documents, the boundary searches disagree exactly as modelled, and the replica flip doubles the copy count to $12$ for six documents.
+**Done when** you've seen `docs.deleted` go from 1 to 0, and you can explain your drawing to somebody.
 
 ## Before moving on
 <!-- bite: 095f9a26-dd93-4c5d-960c-24663fbbc37b -->
 
-You are ready for the next note when you can, without looking:
+A save goes to the translog and to memory. A refresh turns the memory into a segment that search can read. Segments never change, and merges join them and throw away what's deleted. The translog keeps you safe, and the refresh makes you visible.
 
-- count segments across refreshes and a merge, dead versions included in the story;
-- separate the refresh clock from the translog clock in a crash narrative;
-- multiply logical documents by copies for a disk estimate.
-
-**Recap:** landed writes append to the translog at once, refresh cuts them into immutable searchable segments on a one-second beat, background merges fold segments and discard the dead — LSM kinship credited to the core lesson, Lucene segment mechanics taught here — and every shard copy carries segments plus log on its own disk.
+All of that is on one computer. What if that computer dies completely, disk and all?
 
 **Previous:** [[databases/engines/elasticsearch/09-transactions-and-concurrency-2|09 — Transactions and Concurrency 2: Refresh, Versions and Bulk, Worked]].
 
-**Next:** [[databases/engines/elasticsearch/11-replication-and-scaling|11 — Replication and Scaling]]. The single shard gets its copies and neighbours: primary and replica shards, allocation across nodes, node roles, and the sizing arithmetic that keeps Mama Put at one shard.
+**Next:** [[databases/engines/elasticsearch/11-replication-and-scaling|11 — Replication and Scaling]].
 
 ## Related
 <!-- bite: f806a70f-2927-4a74-94d9-5231cb649075 -->
 
-- Theory counterparts: [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]] for on-disk layout as an idea, [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] for the credited flush-and-compact kinship, and [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for log-before-acknowledgement thinking.
-- The visibility contract built on these segments: [[databases/engines/elasticsearch/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: Refresh, Versions and Bulk]].
-- Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
+- [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]], the same idea in other databases.
+- [[databases/09-storage-and-page-layout-1|09 — Storage and Page Layout 1: Pages and What Fits in Them]], how a database lays out its files.
+- [[databases/engines/elasticsearch/index|Elasticsearch]], the subject home.
 
 ## About this lesson
 <!-- bite: 71fd9e21-6202-4494-b7f7-4855254a4a6e -->
 
-**Level:** Intermediate. Lesson 10 of the Elasticsearch subject. Covers Lucene segments cut at refresh, the per-shard translog as durability bridge distinct from visibility, background merges discarding dead versions, and shard-copy disk arithmetic — with LSM kinship credited to core lesson 08 and Elasticsearch machinery taught in its own terms. Folded from the former NoSQL reference §7.2 shard phrasing (a shard as a Lucene index) adapted to Mama Put, and credited here rather than copied; no segment internals are claimed beyond the lifecycle this subject asserts. **WRITTEN-NOT-RUN throughout:** segment counts, translog replay outcomes and copy arithmetic are modelled in `scripts/diagrams/db_engines_elasticsearch.py` over the canonical seed; flush timings, merge behaviour under load and segment views are queued live checks on the pinned 8 line.
+**Level:** Beginner. **Covers:** the translog, the in-memory buffer, refresh, flush, segments, merges, a crash drill, and copies on disk. The commands haven't been run on a live server yet. The counts are checked in `scripts/diagrams/db_engines_elasticsearch.py`.

@@ -4,172 +4,257 @@ id: 9b5b365c-df27-4f61-9461-f0c365448173
 
 # Backups and Recovery
 
-**Recovery in Elasticsearch has two roads: restore a snapshot of the index from a repository, or rebuild the index from the source of truth — and for a search copy beside PostgreSQL, the second road is always open.**
+**A backup you have never restored is only a hope.**
 
 ## Before you start
 <!-- bite: 0d252701-1712-494e-9407-2b29fa5d3887 -->
 
 You need:
 
-- the shard copies and counts of [[databases/engines/elasticsearch/11-replication-and-scaling|11 — Replication and Scaling]], and the rebuildable-copy rule of lesson 02;
-- the theory counterpart first: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] owns recovery points and restore drills as ideas. This lesson teaches Elasticsearch's two roads back — snapshot repositories with restore-and-count, and the centrepiece rebuild from PostgreSQL — and links back instead of re-teaching the theory.
+- to know why a replica isn't a backup, from [[databases/engines/elasticsearch/11-replication-and-scaling|11 — Replication and Scaling]];
+- Docker, and the `es` shortcut from [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]].
 
 **After this lesson you will be able to:**
 
-1. register a snapshot repository (filesystem or S3 named), take a snapshot, and restore it under a new name with verification counts;
-2. execute the rebuild drill: delete the dishes index, bulk-reindex the six canonical rows from PostgreSQL in batches, and verify document and availability counts;
-3. choose between restore and rebuild by repository health and record freshness, with the counts that decide priced.
+1. take a backup of an index and bring it back;
+2. rebuild an index with no backup at all;
+3. check that what came back is really correct;
+4. choose the right way when something goes wrong.
 
-**How to study it:** no server was run for this subject, so every repository, snapshot and restore shape is WRITTEN-NOT-RUN and every count is modelled in Python, asserted in `scripts/diagrams/db_engines_elasticsearch.py`. The drill's steps are the lesson; your live node's replies are the queued confirmation.
+**Not run yet:** these commands haven't been tried on a live server, so your replies may look slightly different.
 
-## What backups and recovery in Elasticsearch is
+## What backup and recovery are
 <!-- bite: ed03f2fb-8a37-428b-910f-382a60678de7 -->
 
-The search index is only a copy, so why snapshot it at all — and when the copy is gone or wrong, which road back is faster: restore a snapshot, or rebuild from PostgreSQL? A snapshot repository is external storage the cluster writes snapshot files to: a filesystem repository backed by a shared directory, or an S3-style object repository mounted through its repository plugin, both named here as written shapes. A snapshot captures shard copies at a point in time; restoring lays them back down as a (renamed) index whose document count you then verify. Rebuilding skips the repository entirely: delete the suspect index, read the canonical rows from PostgreSQL, bulk-index them fresh under the lesson 02 mapping, and count to agreement.
+In the last lesson, one wrong `DELETE` reached every replica. Everything gone in one second! So how do we get it back?
 
-The centrepiece of this subject is the second road, because it is the one that can never be lost with the copy: PostgreSQL holds the record (lesson 02), so the worst search disaster is a scripted reindex and a verification count. Snapshots earn their place for speed and for indexes too large or too derived to rebuild cheaply — priced honestly in worked example 4, neither oversold nor dismissed.
+There are two ways:
+
+1. **Restore**: bring back a copy that you saved earlier, somewhere else.
+2. **Rebuild**: make the index again from the real records in PostgreSQL.
+
+Getting your data back like this is called **recovery**. And since Mama Put's index is only a copy of the menu, she always has the second way.
+
+## The word Elasticsearch uses
+<!-- bite: 088de39f-5d67-4ddb-afa1-009b36f0f312 -->
+
+Elasticsearch doesn't say "backup". It says **snapshot**:
+
+> **A snapshot is a backup of a running cluster's indices, taken at a point in time and stored in a snapshot repository.**
+
+Let's calm that sentence down:
+
+1. **Running cluster**: This means you don't have to stop Elasticsearch to do it.
+2. **Indices**: This is just the plural of index.
+3. **At a point in time**: This means it holds the data as it was at that moment. Anything you add later isn't in it.
+4. **Snapshot repository**: This is the place where snapshots are kept, such as a folder or online storage.
 
 ## Think of it like this
 <!-- bite: caa3b58d-b788-44fd-9ac7-835b90f12753 -->
 
-Think of the menu binder from lesson 10 again. A snapshot is photocopying the whole binder to a fireproof box kept by a neighbour (the repository): whole-binder insurance, taken in minutes, restored by carrying the box home. Rebuilding is retyping the menu from the kitchen's order book (PostgreSQL), which never leaves the kitchen: slower per dish, impossible to lose along with the binder, and the reason the binder is allowed to be mere paper.
+You're writing your project report on your laptop. Every evening you send a copy to your email.
 
-**Where the picture stops working.** Real snapshot repositories need registration plumbing (the cluster must be allowed the filesystem path, or hold object-store credentials), snapshots age against a moving record, and a restore lands an index whose counts must be verified before anyone trusts it — photocopies of a binder that was already wrong restore wrongness faithfully. The verification counts are the lesson; the copying is the easy half.
+One day the laptop falls into water. You open your email and download last night's copy. You lose only what you wrote today.
+
+The email is the repository, and each copy you sent is a snapshot. And notice that you didn't keep the copy on the same laptop. It would have drowned too!
+
+**Where the picture stops working:** each email holds the full report again. Elasticsearch is smarter. A new snapshot saves only the files that changed since the last one.
 
 ## Where we stopped
 <!-- bite: 738030da-2abb-454a-b8c7-aa5e1877a0ca -->
 
-Lesson 11 ended with copies counted and allocation modelled across nodes that do not exist on this laptop. Nothing has been lost yet, deliberately before the lesson that loses things on purpose. This lesson deletes, snapshots, restores and rebuilds — on the model, with counts asserted.
+We know how to survive a broken computer. Today we survive a mistake. We'll delete the dishes on purpose, twice, and bring them back in two different ways.
 
-## Terms used in this lesson
-<!-- bite: 97cabf79-eb82-48a6-a4d6-a6b51d686476 -->
-
-1. **Snapshot repository**: This is external storage registered with the cluster for snapshot files, here the filesystem type (`fs`) over a shared directory or the S3 type over object storage, both written shapes.
-2. **Snapshot**: This is a point-in-time capture of named indexes' shard copies written to a repository, restorable as new indexes.
-3. **Restore**: This is laying snapshot shard copies back down as an index, optionally under a renamed target (`rename_pattern`/`rename_replacement` in the written request shape), to be counted before trust.
-4. **Path repository trap**: This is the filesystem-repository requirement that the node configuration allow the repository location (`path.repo` setting naming the permitted parent); unallowed paths are refused at registration, a named trap of section 1.
-5. **Rebuild (reindex from source)**: This is deleting the copy and bulk-indexing it again from PostgreSQL rows under the declared mapping, lesson 02's copies made good.
-6. **Verification count**: This is the post-recovery document count (and spot aggregates) compared against the record before the index serves traffic again, the proof step of every worked example here.
-
-## 1. Repositories: where snapshots live
+## Step 1: make a place for snapshots
 <!-- bite: 5030243f-4229-4d0e-8b15-397b7f933e10 -->
 
-Registering a filesystem repository is a written two-part shape: the node must be started allowing the path (the `path.repo` configuration naming a parent directory the location lives under), and the cluster registration names type `fs` and the location inside it. The S3 repository type instead stores snapshot files in a bucket through the S3 repository plugin and its credentials settings — named here as the object-store road for clusters whose backups must leave the machine room, with its plugin and credential registration queued as live checks rather than taught spellings. Either way the lesson's point is placement: snapshots live outside the cluster's own disks, because a repository on the same disks as the shards is a second copy of the same disaster.
+Elasticsearch refuses to write to any folder that you didn't allow. So we start the container again with one more folder and one more setting. Your dishes are in the other volume, so they are safe:
 
 ```sh
-PUT /_snapshot/mama_put_fs
-{ "type": "fs", "settings": { "location": "/snapshots/mama-put" } }
-PUT /_snapshot/mama_put_fs/snap1/_create?wait_for_completion=true
-{ "indices": "dishes" }
+docker rm -f mama-put-es
+docker run --name mama-put-es -d \
+  -p 19200:9200 \
+  -v mama-put-es-data:/usr/share/elasticsearch/data \
+  -v mama-put-es-backups:/backups \
+  -e path.repo=/backups \
+  -e discovery.type=single-node \
+  -e xpack.security.enabled=false \
+  -e ES_JAVA_OPTS="-Xms512m -Xmx512m" \
+  docker.elastic.co/elasticsearch/elasticsearch:8.19.27
+docker exec -u root mama-put-es chown elasticsearch /backups
 ```
 
-## 2. Restore: lay it down, count it, then trust it
-<!-- bite: 6f804d72-a6c6-49e7-b793-95af2df01bcd -->
+`path.repo` means "you may write snapshots here." The last line makes Elasticsearch the owner of that folder. Without it, you get a "permission denied" error.
 
-Restoring writes the snapshot's shard copies back as an index — by default under its original name into a cluster where that name is free, or under a renamed target when the original must survive for comparison. The restore request is therefore a written shape with an explicit rename decision:
+## Step 2: tell Elasticsearch about it
+<!-- bite: 7cb139b6-aa2f-472c-9ae0-ae13ea22b13d -->
+
+Wait about a minute, then give the place a name:
 
 ```sh
-POST /_snapshot/mama_put_fs/snap1/_restore
-{
-  "indices": "dishes",
-  "rename_pattern": "dishes",
-  "rename_replacement": "dishes_restored"
-}
+es PUT /_snapshot/my_backup '{"type":"fs","settings":{"location":"/backups"}}'
 ```
 
-Whatever the name, the restore is not trusted until counted: document count from search or the count API against the snapshot-time expectation, spot-checked by the aggregates lesson 04 taught. A restore that counts $6$ where $6$ were snapshotted has proven the copying path; a restore counted at $5$ has proven only that verification was worth doing — the same count-after-restore discipline every engine subject in this vault drills.
+`fs` means file system, which is a normal folder. You should see `"acknowledged": true`.
 
-## 3. The rebuild drill: delete, bulk from the record, verify
-<!-- bite: 7290a1b8-1ec8-4b15-86a8-077e60a428ec -->
+In real life, you wouldn't keep it on the same computer. Remember the drowned laptop. Companies usually use online storage, such as Amazon S3.
 
-The centrepiece, step by numbered step: (1) confirm the PostgreSQL dish count and the mapping from lesson 02; (2) delete the `dishes` index — the copy, never the record; (3) recreate it with the declared mapping ($1$ shard, laptop replicas $0$); (4) read the six canonical rows from PostgreSQL and bulk-index them in batches (the bulk shape of lesson 08, batches of $2$ giving $3$ batches for $6$ documents); (5) refresh; (6) verify — document count $6$, available-true count $5$, available-false count $1$, price sum $9900$ — before the search box serves a single query again. A mismatch at any verification count restarts the drill; the copy is never hand-patched into agreement.
-
-## 4. Restore or rebuild: choosing by counts and clock
-<!-- bite: 4c09ffd8-d179-4035-8083-e0773f3b772c -->
-
-Choose by two questions. Is a snapshot newer than the last good state, in a repository this cluster can still reach? Then restore is the faster road — minutes of cluster work against a reindex of however many documents the copy holds. Is the repository lost, older than the record's last trusted state, or was the snapshot itself taken over a wrong index? Then rebuild: at Mama Put's six documents it is $3$ batches of scripted work from a record that cannot be lost with the index, and at any scale it bounds worst-case recovery by source-of-truth availability alone. The judgement is modelled in worked example 4; the discipline — PostgreSQL survives every Elasticsearch disaster in this subject — is not a judgement at all.
-
-## Worked example 1: snapshot six, restore six, count six
+## Step 3: take the snapshot
 <!-- bite: b9d7a324-8ea0-4fbc-aad2-13559fe9cf4e -->
 
-**Formula.** Restored documents $=$ snapshot documents, verified by counting after restore. Count before $=$ count after is the proof; the copy speed is not asserted.
+First count the dishes, so that you know what to expect later:
 
-**Knowns:** the `dishes` index holding $6$ canonical documents; a registered `fs` repository (written shape, section 1); a snapshot named snap1.
+```sh
+es GET /dishes/_count
+```
 
-**Want:** documents held by the snapshot, and counted after restore under a new name $= ?$
+Now take the snapshot:
 
-## Worked example 1 continued: snapshot six, restore six, count six
+```sh
+es PUT '/_snapshot/my_backup/monday?wait_for_completion=true' '{"indices":"dishes"}'
+```
+
+We called it `monday`. Look for `"state": "SUCCESS"`.
+
+## Step 4: bring it back under another name
+<!-- bite: 6f804d72-a6c6-49e7-b793-95af2df01bcd -->
+
+Don't delete anything yet! First check that the snapshot works. Restore it beside the original, with a different name:
+
+```sh
+es POST '/_snapshot/my_backup/monday/_restore?wait_for_completion=true' '{
+  "indices":"dishes",
+  "rename_pattern":"dishes",
+  "rename_replacement":"dishes_restored"}'
+es GET /dishes_restored/_count
+```
+
+**Your guess:** what will the count be?
+
+## Now lose the original
 <!-- bite: 0d8e418c-bdcc-483a-a7c7-990251ab5386 -->
 
-**Put in the values:** the snapshot holds $\mathbf{6}$ documents (the whole index, one shard). Restoring it as `dishes_restored` and then counting gives $\mathbf{6}$ again — model asserts both, equality is the claim, timings are not. Delete the original afterwards only after the restored count agrees; a restore you have not counted is a hope with a filename, and this subject's drills count before they celebrate.
+It should be 6, the same as before. Only now do we trust the snapshot. So let's have our accident:
 
-![A snapshot holds six documents, the index is deleted, and the restore into a fresh name counts six again, modelled.](images/es-08-snapshot-restore.svg)
+```sh
+es DELETE /dishes_restored
+es DELETE /dishes
+```
 
-## Worked example 2: the rebuild, in batches of two
+Now bring back the real one:
+
+```sh
+es POST '/_snapshot/my_backup/monday/_restore?wait_for_completion=true' '{"indices":"dishes"}'
+es GET /dishes/_count
+```
+
+Six dishes, back from the dead.
+
+![A snapshot holds six dishes. The index is deleted, then restored, and the count is six again.](images/es-08-snapshot-restore.svg)
+
+## Step 5: recover with no snapshot
+<!-- bite: 7290a1b8-1ec8-4b15-86a8-077e60a428ec -->
+
+Now a worse day. The index is gone, *and* the backups are gone too.
+
+```sh
+es DELETE /dishes
+```
+
+What do you still have? PostgreSQL, with the real menu. So you rebuild:
+
+1. Create the index again, with its mapping (Step 2 of lesson 03).
+2. Read the dishes from PostgreSQL.
+3. Put them in with a bulk request (Step 3 of lesson 03).
+4. Check the result.
+
+Do it now.
+
+## How big should each bulk request be?
 <!-- bite: d74a6180-afd9-49fe-a9aa-6901bf103be7 -->
 
-**Formula.** Batches $=$ ceiling(documents $\div$ batch size). Documents landed $=$ sum of batch sizes, verified against the record count before trust.
+With six dishes, one request is enough. With a million, one request would be too heavy, so you send them in groups called **batches**:
 
-**Knowns:** $6$ canonical dish rows in PostgreSQL; bulk batches of $2$ documents.
+$$\text{batches} = \left\lceil \frac{\text{documents}}{\text{batch size}} \right\rceil$$
 
-**Want:** batch count and sizes, and the landed total $= ?$
+The brackets mean "round up", because the last few still need a trip of their own.
 
-## Worked example 2 continued: the rebuild, in batches of two
+## Counting batches
 <!-- bite: e8c90ee7-76a4-43c3-a8b4-44324cb21391 -->
 
-**Put in the values:** batches $= 6 \div 2 = \mathbf{3}$ batches of sizes $(2, 2, 2)$; landed total $= 2 + 2 + 2 = \mathbf{6}$, asserted in the diagram model. The index was deleted and recreated under the lesson 02 mapping first, so every landed document carries the declared types — no dynamic-mapping guessing anywhere in the drill. PostgreSQL was read-only throughout: the record that cannot be lost with the copy just rebuilt the copy, which is the centrepiece claim of this subject made executable.
+- 6 dishes, 2 at a time: $6 \div 2 = 3$ batches.
+- 1000 products, 300 at a time: $1000 \div 300 = 3.33$, so 4 batches. The last one has only 100.
+- 1,000,000 songs, 5000 at a time: $1000000 \div 5000 = 200$ batches.
 
-![Rebuilding the deleted dishes index from PostgreSQL rows in three batches of two documents, modelled drill.](images/es-08-rebuild-batches.svg)
+![Six dishes put back in three batches of two.](images/es-08-rebuild-batches.svg)
 
-## Worked example 3: verification counts that catch a short rebuild
+## Step 6: check what came back
 <!-- bite: 72428a2d-0da9-457f-a9b3-3d5a6d3ea42f -->
 
-**Formula.** Verification $=$ independent counts over the rebuilt copy compared to the record: total documents, available-true, available-false, and a price sum. Any mismatch $=$ rebuild again, never patch by hand.
+The count says 6. Are we done? Not yet. Six *wrong* dishes also count as 6.
 
-**Knowns:** rebuilt index after worked example 2; canonical expectations — $6$ dishes, $5$ available, $1$ unavailable (Pounded yam and egusi), prices summing $9900$.
+So ask for more than the count:
 
-**Want:** the four verification answers $= ?$
+```sh
+es GET /dishes/_search '{
+  "size":0,
+  "aggs":{
+    "available":{"terms":{"field":"available"}},
+    "total_price":{"sum":{"field":"price"}}}}'
+```
 
-## Worked example 3 continued: verification counts that catch a short rebuild
+## What the numbers should be
 <!-- bite: ae0051e5-79a6-4b40-a198-9950753f4675 -->
 
-**Put in the values:** documents indexed $= \mathbf{6}$; available true $= \mathbf{5}$; available false $= \mathbf{1}$ ($5 + 1 = 6$, the two counts partition the total). Price sum $= 1500 + 1200 + 2500 + 2000 + 1800 + 900 = \mathbf{9900}$ naira, the addition chain of lesson 04 with its answer reused as a checksum. A rebuild landing short — say $5$ documents with available-true $4$ — fails verification on two counts at once and reruns from step (2) of section 3; hand-inserting the missing dish into the copy would pass the count and break the discipline, because the next rebuild would drop the hand patch silently.
+| Check | Should be |
+|---|---|
+| number of dishes | 6 |
+| available | 5 |
+| not available | 1 |
+| all prices added up | 9900 |
 
-![Verification after rebuild: total, available splits and the price sum all counted against the PostgreSQL record.](images/es-08-verify-counts.svg)
+![The four checks after a rebuild: 6 dishes, 5 available, 1 not available, and prices adding up to 9900.](images/es-08-verify-counts.svg)
 
-## Worked example 4: the repository is gone, the record is not
+Where do the right numbers come from? From PostgreSQL. You ask it the same questions and compare.
+
+If one number is wrong, don't correct that one dish by hand. Something went wrong in the rebuild, so find it, fix it, and rebuild again.
+
+## Restore or rebuild?
+<!-- bite: 4c09ffd8-d179-4035-8083-e0773f3b772c -->
+
+Both work. So which one do you choose?
+
+| | Restore | Rebuild |
+|---|---|---|
+| Needs | a good snapshot | PostgreSQL |
+| Speed | usually faster | slower when there's a lot of data |
+| How fresh | as old as the snapshot | as fresh as PostgreSQL is now |
+| If the mapping was wrong | brings the wrong mapping back | lets you fix it |
+
+## Two situations to think about
 <!-- bite: 14391314-b322-45b6-a332-f5fa36711f92 -->
 
-**Formula.** Recovery road $=$ restore if a reachable snapshot is at least as fresh as the last trusted state; else rebuild from PostgreSQL. Worst-case documents recovered $=$ record count either way in this subject.
+**Situation 1.** A disk died this morning. The index has 500 GB, and you have last night's snapshot. What do you do?
 
-**Knowns:** modelled disaster — index deleted, repository unreachable, PostgreSQL holding the $6$ canonical dishes intact.
+**Situation 2.** You found out that `price` was guessed as `text` from the first day. What do you do?
 
-**Want:** the road chosen, and the recovered count $= ?$
-
-## Worked example 4 continued: the repository is gone, the record is not
+## What I would do
 <!-- bite: 8f35680f-7f8b-48c3-9edf-28cbb2d32498 -->
 
-**Put in the values:** road $=$ $\mathbf{rebuild}$: no snapshot is reachable, so the restore half of the choice is empty, and section 3's drill runs from the record — $3$ batches, $6$ documents, verification counts of worked example 3. Recovered $= \mathbf{6}$, bounded by PostgreSQL's availability alone. Had the repository been healthy, restore would have been the faster road to the same $6$; the lesson is that this subject's worst case still ends at a full count, because the copy was never the only copy of anything that matters.
+**Situation 1:** restore. Rebuilding 500 GB could take many hours. After that, copy today's changes from PostgreSQL.
 
-![Two roads back from a deleted index: a healthy snapshot restores fast, a lost repository falls back to rebuilding from PostgreSQL.](images/es-08-restore-vs-rebuild.svg)
+**Situation 2:** rebuild. Every snapshot you have contains the same mistake, so restoring only brings it back.
+
+![If there is a good snapshot, restoring is quick. If there isn't, PostgreSQL can always rebuild the index.](images/es-08-restore-vs-rebuild.svg)
 
 ## Common pitfalls
 <!-- bite: 5439d0dc-9917-499f-aaae-eaf75a4437ad -->
 
-1. **Trusting a restore without counting it.** Restores copy faithfully, including wrongness snapshotted earlier (section 2). Verification counts decide trust; the completion reply alone does not.
-2. **Registering an fs repository whose path the nodes do not allow.** The `path.repo` allowance is part of the shape (section 1); skipping it earns a registration refusal on a live node, queued here as a written trap.
-3. **Keeping snapshots on the shards' own disks.** Same-disaster storage protects nothing (section 1). Repositories live outside the cluster's disks by placement, fs or S3 alike.
-4. **Hand-patching a short rebuild.** Inserting the missing document into the copy passes today's count and vanishes at the next rebuild (worked example 3). Rerun the drill from the record.
-5. **Deleting the original index before the restore counts agree.** Worked example 1's order — snapshot, restore, count, only then delete — keeps a working copy alive until its replacement is proven.
-6. **Treating snapshots as the record.** A snapshot is a copy of copies (section 4); rebuild-from-PostgreSQL is the road that survives losing everything Elasticsearch-side, repository included.
-
-## Limits: where this recovery story bends
-<!-- bite: 0e6be389-10f8-4725-8da9-cf6a54fa8934 -->
-
-- **Repository spellings are WRITTEN-NOT-RUN.** `path.repo` allowances, fs location rules, S3 plugin and credential registration, and restore rename semantics are named shapes; a live first run on the pinned 8 line confirms each, one by one, in the queued checks.
-- **Snapshot speed is not asserted.** Minutes-versus-batches in section 4 is a judgement shape for six documents; real snapshot and restore timings scale with shard bytes and repository throughput, measured only by running them.
-- **Rebuild cost grows with the copy.** At six documents the drill is $3$ batches by hand; at grown scale it is a scripted job with its own backpressure (lesson 15 is that job's home). The road stays open; its length is honesty-priced there.
-- **Freshness is the snapshot's weak axis.** A snapshot restores the index as of its taking, stale against a moved record; verification counts catch shortfalls, and lesson 15's sync keeps the live copy fresh between disasters.
+1. **Never testing a restore.** Many people discover that their backup is broken on the day they need it. Test it on a quiet day.
+2. **Keeping the backup on the same computer.** One accident takes both.
+3. **Copying Elasticsearch's data folder by hand.** The files change while you copy, so you may get a broken copy. Use snapshots.
+4. **Checking only the count.** Check a total or two as well.
+5. **Deleting the old index before the new one is ready.** On a live site, build the new one beside it, check it, and only then switch.
 
 ## Check your understanding
 <!-- bite: 7dcf1bc3-a2be-416e-8232-d8cc17222aee -->
@@ -177,140 +262,143 @@ Choose by two questions. Is a snapshot newer than the last good state, in a repo
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="44c8567e" -->
-   A restore completes and the team deletes the original index immediately, before counting. What is wrong with the order?
+   You took a snapshot on Monday. On Tuesday you added 2 dishes. On Wednesday you restored Monday's snapshot. What about the 2 dishes?
 
-   - [ ] Nothing; completion replies are proof enough
-   - [x] The replacement must be counted against the snapshot first — a restore can faithfully copy a wrong or short index
-   - [ ] Renamed indexes cannot be counted
-   - [ ] Deleting indexes requires a snapshot of the snapshot
+   - [ ] They are in the restored index
+   - [x] They are missing, because the snapshot is from Monday
+   - [ ] They are in the translog
+   - [ ] The restore fails
 
    <details><summary>Answer</summary>
 
-   Count-before-delete is the drill (worked example 1): snapshot, restore, verify the count, only then remove the original. Completion of copying is not verification of content.
+   A snapshot holds the data as it was at that moment. You must add the 2 dishes again, from PostgreSQL.
+
    </details>
 
 2. <!-- q: mcq id="e8787059" -->
-   The cluster is gone, its repository with it, but PostgreSQL holds all six canonical dishes. What is the recovery?
+   The index is deleted, and the folder with all the snapshots is lost too. Can Mama Put get her search back?
 
-   - [ ] Wait for the repository to be rebuilt by the vendor
-   - [x] Rebuild: recreate the mapping, bulk-index the PostgreSQL rows in batches, refresh, verify counts
-   - [ ] Accept search downtime permanently
-   - [ ] Restore the dishes from client browsers
+   - [ ] No, it's gone forever
+   - [x] Yes, by rebuilding it from PostgreSQL
+   - [ ] Yes, from the replicas
+   - [ ] Yes, by restarting Elasticsearch
 
    <details><summary>Answer</summary>
 
-   Section 3's drill, worked example 4: the record survives every copy-side disaster in this subject, so recovery is $3$ batches and a verification count, modelled here and scripted in lesson 15.
+   The index was only a copy. As long as PostgreSQL has the menu, it can always be made again.
+
    </details>
 
 3. <!-- q: mcq id="d919ebf2" -->
-   Which verification pair catches a rebuild that dropped the unavailable dish?
+   After a rebuild the count is right, but the prices add up to 9600 and not 9900. What does that tell you?
 
-   - [ ] Node count and heap size
-   - [x] Total documents ($5$ not $6$) and available-true ($5$ with available-false $0$, not $5$ and $1$)
-   - [ ] Cluster colour alone
-   - [ ] The snapshot name length
+   - [ ] Everything is fine, the count is what matters
+   - [x] At least one price is wrong, so look for the cause and rebuild
+   - [ ] One dish is missing
+   - [ ] Elasticsearch needs a refresh
 
    <details><summary>Answer</summary>
 
-   Worked example 3's counts: total $6$, true $5$, false $1$ partition the rebuild. Dropping Pounded yam and egusi breaks the false count and the total together.
+   The number of dishes is right, but their contents aren't. That's why we check more than the count.
+
    </details>
 
 4. <!-- q: mcq id="207e4a58" -->
-   Where must a snapshot repository live to protect against losing the cluster's disks?
+   Where is the best place to keep snapshots of a real server?
 
-   - [ ] On the same disks as the shards, for speed
-   - [x] Outside the cluster's own disks — a shared filesystem location or object storage such as S3, registered with the cluster
-   - [ ] Inside the dishes index as documents
-   - [ ] Only in the translog
+   - [ ] In the same folder as the data
+   - [ ] On another disk in the same computer
+   - [x] In storage somewhere else, such as online storage
+   - [ ] In the translog
 
    <details><summary>Answer</summary>
 
-   Section 1's placement rule: same-disaster storage is a second copy of the disaster. Fs locations allowed by `path.repo` and S3 buckets both place snapshots off the shard disks.
+   If the whole computer is stolen or burns, both of its disks go with it.
+
    </details>
 
 5. <!-- q: mcq id="f1f8544a" -->
-   A healthy snapshot from yesterday and a PostgreSQL record changed this morning both exist. Which road recovers fresher search data?
+   Every price in the index was saved as `text` by mistake. You have snapshots from every day. What should you do?
 
-   - [ ] The snapshot, always, because it is a real backup
-   - [x] Rebuild from PostgreSQL, or restore then resync — the snapshot is stale against this morning's record, and verification counts decide
-   - [ ] Neither; search stays down until they agree by luck
-   - [ ] Hand-edit the missing documents into the restored index
+   - [ ] Restore the oldest snapshot
+   - [ ] Restore the newest snapshot
+   - [x] Create a new index with the right mapping, and rebuild from PostgreSQL
+   - [ ] Add a replica
 
    <details><summary>Answer</summary>
 
-   Section 4's choice: freshness of the reachable road wins. Restore-then-resync or straight rebuild both end at the record's state; hand patches are worked example 3's named anti-pattern.
+   All the snapshots have the same wrong mapping. Only a rebuild lets you change it.
+
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: 303da517-cf12-4d7d-b552-4bf54abf5cda -->
 
-Fresh numbers, same methods. The first two answers are asserted in the diagram script's quiz checks.
-
-1. <!-- q: exact id="f506f2d1" answer="2" -->
-   Six dish documents are rebuilt in batches of $3$. How many batches run?
+1. <!-- q: exact id="f506f2d1" answer="9" -->
+   You must put 4200 products back, 500 at a time. How many batches is that?
 
    <details><summary>Answer</summary>
 
-   2. $6 \div 3 = \mathbf{2}$ batches — worked example 2's ceiling division at the quiz's batch size.
+   9. 4200 ÷ 500 = 8.4, and you round up. The last batch has 200 products.
+
    </details>
 
-2. <!-- q: exact id="0a2f5f23" answer="1650" -->
-   The rebuilt index's price sum is $9900$ over $6$ dishes. What average price does the verification aggregation expect?
+2. <!-- q: exact id="0a2f5f23" answer="7600" -->
+   PostgreSQL has four shoes at 1500, 2100, 1800 and 2200 naira. After a rebuild, what should a `sum` aggregation on `price` return?
 
    <details><summary>Answer</summary>
 
-   1650. $9900 \div 6 = \mathbf{1650}$ naira — lesson 04's average reused as worked example 3's checksum.
+   7600. That's 1500 + 2100 + 1800 + 2200.
+
    </details>
 
 3. <!-- q: open id="3a531a7e" -->
-   A rebuild lands $6$ documents but available-true counts $6$ and available-false counts $0$. The dish missing its flag is the unavailable one. State the verification verdict and the correct response.
+   Your friend says, "I don't need snapshots. I have 2 replicas." Explain the problem to them.
 
    <details><summary>Answer</summary>
 
-   Model answer: verification fails — the expected partition is $5$ true and $1$ false (worked example 3), so the copy disagrees with the record even at the right total. Rerun the rebuild drill from PostgreSQL to fix the landed copy; patching the one flag by hand would pass today and vanish at the next rebuild.
+   Model answer: Replicas save you when a computer breaks. But they copy every change, so if you delete something by mistake, it's deleted from the replicas too. A snapshot stays as it was, so you can go back to it.
+
    </details>
 
 4. <!-- q: open id="1ff97bd2" -->
-   The snapshot repository is healthy but its newest snapshot predates a mapping change you have since declared. Choose a road and justify it by freshness.
+   You have a snapshot from last night, but the index was corrupted by a wrong program three days ago. Should you restore it? What will you do?
 
    <details><summary>Answer</summary>
 
-   Model answer: rebuild from PostgreSQL under the current mapping (section 3), because the snapshot predates the declared mapping and restoring it would resurrect the old field types alongside the old data. Freshness of shape and data both favour the record road; restore-then-reindex under the new mapping is the same drill with extra steps.
+   Model answer: No. Last night's snapshot already contains the bad data. I'd either restore a snapshot from before the wrong program ran and then add the changes since, or rebuild the index from PostgreSQL.
+
    </details>
 
-## Practice: lose it on purpose, recover by count
+## Practice: your own fire drill
 <!-- bite: 3b9cf508-8d72-4553-b380-5e3688c5b5b7 -->
 
-1. Register the fs repository (path allowance included), snapshot `dishes`, restore it as `dishes_restored`, and count to agreement before touching the original.
-2. Run the full rebuild drill: delete `dishes`, recreate with the lesson 02 mapping, bulk the six PostgreSQL rows in batches of $2$, refresh.
-3. Verify all four counts of worked example 3 against the record; then deliberately rebuild short (five documents) on a throwaway index and watch verification fail it.
-4. Simulate repository loss: with snapshots unreachable, recover to full counts by rebuild alone and time your own drill honestly.
+1. Take a snapshot called `drill` of `dishes` and `customers` together. (`"indices":"dishes,customers"`)
+2. Delete both.
+3. Start a timer. Restore them, then check both counts.
+4. Stop the timer and write down how long it took.
+5. Delete `dishes` once more, and rebuild it without the snapshot. Which was faster?
 
-**Done when** a restore counts $6$ under its new name, the rebuild lands $6$ in $3$ batches with verification $6/5/1/9900$ green, the short rebuild is caught by the counts, and the repository-less recovery still ends at $6$.
+**Done when** you have 6 dishes and 5 customers, and two times written in your notebook.
 
 ## Before moving on
 <!-- bite: e131bf78-7fb0-496e-a31e-598058df9367 -->
 
-You are ready for the next note when you can, without looking:
+There are two ways back: restore a snapshot, or rebuild from the real records. Keep snapshots somewhere else, test them, and check more than the count.
 
-- register, snapshot, restore and count — in that order — with the path trap named;
-- run the delete-bulk-verify rebuild from PostgreSQL end to end;
-- choose restore against rebuild by repository health and freshness.
-
-**Recap:** snapshots to an off-disk repository (fs or S3 named) restore fast but must be counted before trust, while rebuilding from PostgreSQL — delete, declare, bulk in batches, refresh, verify $6/5/1/9900$ — survives losing the repository too; in this subject the copy is never the only copy of anything that matters.
+You can now fix a disaster. But wouldn't it be nicer to see trouble coming *before* it becomes one?
 
 **Previous:** [[databases/engines/elasticsearch/11-replication-and-scaling|11 — Replication and Scaling]].
 
-**Next:** [[databases/engines/elasticsearch/13-operating-it-1|13 — Operating It 1: Health, Allocation, Slow Log and ILM]]. The cluster gets operated: health colours read as shard counts, allocation failures explained by signal, slow searches logged by threshold, indexing pressure weathered, and lifecycle policies named for the indexes they actually fit.
+**Next:** [[databases/engines/elasticsearch/13-operating-it-1|13 — Operating It 1: Health, Allocation, Slow Log and ILM]].
 
 ## Related
 <!-- bite: 2a5f406a-a819-42eb-b097-5b3fc8fc6439 -->
 
-- Theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]], recovery points as the idea, snapshot-and-rebuild as this engine's answer.
-- The copy discipline that makes rebuild safe: [[databases/engines/elasticsearch/02-modelling-the-data-1|02 — Modelling the Data 1: Mappings, Text and Keyword]].
-- Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
+- [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]], recovery in any database.
+- [[databases/engines/elasticsearch/index|Elasticsearch]], the subject home.
 
 ## About this lesson
 <!-- bite: 5bc404a0-949a-460b-ab25-cda9f627b8e3 -->
 
-**Level:** Intermediate. Lesson 12 of the Elasticsearch subject. Covers snapshot repositories (filesystem and S3 named, with the `path.repo` allowance trap), snapshot-and-restore with rename and post-restore counting, the centrepiece rebuild-from-PostgreSQL drill (delete, declare, bulk batches, refresh, verify), and the restore-against-rebuild choice by repository health and freshness. Folded from the former NoSQL reference §7.2 shard concepts and §8.4 search-reindexability slice (search as a copy that can be re-indexed from source) adapted to Mama Put, and credited here rather than copied. **WRITTEN-NOT-RUN throughout:** no repository was registered and no snapshot taken for this subject; repository, snapshot and restore spellings are written shapes, and every count — $6$ restored, $3$ batches, verification $6/5/1/9900$ — is modelled in `scripts/diagrams/db_engines_elasticsearch.py`. Live verification (registration refusals, restore timings, S3 plugin behaviour) is queued on the pinned 8 line.
+**Level:** Beginner. **Covers:** snapshot repositories, taking and restoring a snapshot, rebuilding from PostgreSQL in batches, checking the result, and choosing between the two. The commands haven't been run on a live server yet. The counts and totals are checked in `scripts/diagrams/db_engines_elasticsearch.py`.

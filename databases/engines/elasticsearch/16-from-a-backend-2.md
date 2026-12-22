@@ -4,188 +4,376 @@ id: 909b61d3-d2a7-4685-ba3a-dbd46aa4053e
 
 # From a Backend 2: Dual Write, CDC and Reconciling, Worked
 
-**Dual write, change data capture (CDC) and reconciling are three ways of keeping an Elasticsearch copy in step with the main database, each with its own staleness.**
+**A good program expects to crash, and knows how to clean up after itself.**
 
 ## Before you start
 <!-- bite: 51df1907-e406-4464-be13-044506aadd0d -->
 
-You should have read [[databases/engines/elasticsearch/15-from-a-backend-1|15 — From a Backend 1: Dual Write, CDC and Reconciling]], which covered dual write, outbox events and CDC, reconciling by count, and calling it from code. This lesson carries straight on from it.
+You need:
 
-## What keeps the search copy in step
+- [[databases/engines/elasticsearch/15-from-a-backend-1|15 — From a Backend 1: Dual Write, CDC and Reconciling]];
+- Elasticsearch running;
+- Node.js 18 or newer. Check with `node --version`.
+
+**After this lesson you will be able to:**
+
+1. fill an index from code;
+2. show how a crash leaves an old price in search;
+3. find and repair every difference;
+4. explain why an outbox doesn't forget.
+
+**Not run yet:** this program hasn't been tried against a live Elasticsearch server.
+
+## What we are building
 <!-- bite: ed7ce875-0d15-4fcc-a838-5e385b93aef6 -->
 
-From a Backend 1 gave you dual write, CDC and the backstop. How stale can the copy get with each?
+You know that a crash between two saves leaves the copy wrong. But how wrong, and how do you find it among a thousand dishes?
 
-## Worked example 1: the dual-write window, priced at one stale dish
-<!-- bite: 87d23874-cf05-4b74-9960-4a9bf777e8d8 -->
+We'll write a small program, `sync.mjs`. It fills the search copy, breaks it in three ways, then finds and repairs every fault.
 
-**Formula.** Stale-in-search documents after a mid-sequence crash $=$ copies whose record write landed but whose index write never ran. Order PostgreSQL-first bounds the damage class to staleness, never to unrecorded facts served.
+To keep it short, a list inside the program will play the part of PostgreSQL. In a real app, you'd read the same dishes with a `SELECT`. We'll use a new index called `menu`, so your `dishes` index stays safe.
 
-**Knowns:** modelled change — dish $1$ price $1500 \rightarrow 1600$; record commit lands; the process crashes before the index write; search copy still holds $1500$.
+## Think of it like this
+<!-- bite: e41d0a73-433b-4848-a683-d682298c4e1b -->
 
-**Want:** stale document count, and the served-versus-recorded direction $= ?$
+At the end of the day, a cashier counts the money in the drawer and compares it with the receipts. If something doesn't match, they don't just write a new number. They look for the receipt that explains it.
 
-## Worked example 1 continued: the dual-write window, priced at one stale dish
-<!-- bite: 8e1b9295-ed40-4965-92b4-478436deedf4 -->
+Our program is that cashier. PostgreSQL has the receipts, and Elasticsearch is the drawer.
 
-**Put in the values:** stale $= \mathbf{1}$ of $6$ dish documents — search shows the old $1500$ while PostgreSQL holds $\mathbf{1600}$, subtraction $6$ total documents minus $5$ converged being the one-operation count. Direction check: no search result ever advertised the $1600$ before the record held it, because the order was record-first (section 1); the failure is lag, not invention. The retry of the index step (same id, idempotent upsert) or the section 3 reconciliation closes the window; until one of them runs, the count $1$ stands as the priced cost of the simplest pattern.
+**Where the picture stops working:** a cashier compares two totals. Our program compares every dish, one by one.
 
-![Dual write in safe order: PostgreSQL commits first, a crash before indexing leaves exactly one stale dish, modelled.](images/es-10-dual-write.svg)
+## Step 1: the menu and one helper
+<!-- bite: f151e456-e1f3-4fc7-88c3-16128fef6fdc -->
 
-## Worked example 2: redelivery without duplication
-<!-- bite: d23bbba7-a690-43da-8856-f3513e4c8ac9 -->
+Make a file called `sync.mjs` and put this in it:
 
-**Formula.** Deliveries $=$ publishes attempted $+$ redeliveries after a marking crash. Documents after redelivery $=$ documents before, because the consumer upserts by known id (idempotent).
+```js
+const ES = 'http://localhost:19200';
 
-**Knowns:** modelled sequence — dish row and outbox entry commit together; relay delivers and indexes; relay crashes before marking published; the entry is delivered again.
+// This list plays the part of PostgreSQL.
+const menu = [
+  { id: 1, name: 'Jollof rice', price: 1500 },
+  { id: 2, name: 'Beans and plantain', price: 1200 },
+  { id: 3, name: 'Pounded yam and egusi', price: 2500 },
+  { id: 4, name: 'Suya platter', price: 2000 },
+  { id: 5, name: 'Fried rice', price: 1800 },
+  { id: 6, name: 'Moi moi', price: 900 },
+];
 
-**Want:** delivery count, and document count after the replay $= ?$
+async function send(method, path, body) {
+  const res = await fetch(ES + path, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body,
+  });
+  if (!res.ok) throw new Error(`${res.status}: ${await res.text()}`);
+  return res.json();
+}
+```
 
-## Worked example 2 continued: redelivery without duplication
-<!-- bite: 778ad4b5-1041-43bd-880f-8c39f375bce0 -->
+## What the helper does
+<!-- bite: c67e6f3c-23eb-465d-9d3a-b027ec3f62df -->
 
-**Put in the values:** deliveries $= 1$ first $+ 1$ redelivery $= \mathbf{2}$. Documents $= \mathbf{6}$ before the replay and $\mathbf{6}$ after it, the second upsert rewriting dish $1$'s copy to the same state under the same id — asserted in the diagram model. The pattern traded dual write's stale-by-one window for a duplicate delivery the consumer is built to absorb. Exactly-once delivery is not claimed, here or anywhere in this subject; at-least-once plus idempotent upserts is the whole guard, and it is enough because the upsert's convergence is checkable by count.
+`send` is the JavaScript version of our `es` shortcut. The `if` line matters: `fetch` stays quiet when the server says no, so we check, and shout.
 
-![Outbox relay crashing after delivery but before marking: the event redelivers and the idempotent upsert still counts six.](images/es-10-outbox.svg)
-
-## Worked example 3: CDC lag is a subtraction, not a promise
-<!-- bite: 5111972b-4ce3-4539-84af-d0a62fc00823 -->
-
-**Formula.** Lag (events) $=$ events produced to the broker $-$ events consumed and indexed. Zero when caught up; growing by the production rate while the consumer is down.
-
-**Knowns:** modelled counts — $3$ change events produced from the WAL (say dish price, dish availability, dish tag changes); consumer caught up at measurement time. Fresh-number cousin for the quiz: $4$ events a minute for $90$ minutes is $360$ events produced.
-
-**Want:** lag at caught-up measurement, in events $= ?$
-
-## Worked example 3 continued: CDC lag is a subtraction, not a promise
-<!-- bite: 38df39f7-535d-4a51-bb09-c8db5046c15c -->
-
-**Put in the values:** lag $= 3 - 3 = \mathbf{0}$ events when the consumer has indexed everything produced — the caught-up snapshot. Take the consumer down and the subtraction does the talking: production continues at whatever rate the record changes, consumed stays frozen, and lag grows event by produced event until the consumer drains it. This replaces the folded reference's sub-second-typical phrasing with the modelled subtraction this subject asserts: lag is measured, monitored and alarmed, never promised by pattern name. Debezium, its broker and its consumer remain the honestly-heavy machinery of section 2, chosen when that measurement discipline is staffed.
-
-![Change events produced against consumed by a Debezium-style consumer: lag as the modelled difference between the bars.](images/es-10-cdc-lag.svg)
-
-## Worked example 4: the backstop catches what the patterns missed
-<!-- bite: ee152cd9-b792-4ade-b8c9-05eb74096d4d -->
-
-**Formula.** Mismatch $=$ record count $-$ copy count. Repair $=$ rebuild the drifted documents from PostgreSQL (lesson 12 drill), then recount to $\mathbf{0}$ mismatch.
-
-**Knowns:** modelled reconciliation — PostgreSQL counts $6$ dishes; the search index counts $5$ after a missed dual write; drifted document identified by id comparison.
-
-**Want:** mismatch, and the post-repair counts $= ?$
-
-## Worked example 4 continued: the backstop catches what the patterns missed
-<!-- bite: d70e43c8-1b11-4e1f-9763-b9f7dbc08241 -->
-
-**Put in the values:** mismatch $= 6 - 5 = \mathbf{1}$ dish document missing from search (one subtraction, everything else copied). The rebuild job reindexes that document from its PostgreSQL row under the same id; recount reads PostgreSQL $\mathbf{6}$, search $\mathbf{6}$, mismatch $6 - 6 = \mathbf{0}$. This is lesson 12's drill running as a standing job rather than a disaster ritual, and it is what licenses worked example 1's cheap pattern: the window dual write opens, reconciliation is scheduled to close. A mismatch that survives repair attempts is an alarm with counts attached, not a silent drift.
-
-![Reconciliation comparing PostgreSQL against the search index: a mismatch of one, repaired by rebuild to full agreement.](images/es-10-reconcile.svg)
-
-## Worked example 5: six dishes, one trip — and the client decision priced
+## Step 2: fill the copy
 <!-- bite: 9d8649ba-f260-4801-845f-47bc955fdaf9 -->
 
-**Formula.** Requests saved by bulk $=$ single-write requests $-$ bulk requests, for the same $n$ documents. Client choice changes the spelling of the trip, never its count, visibility or conflict rules (lessons 04 and 08).
+Add this below:
 
-**Knowns:** $6$ dish documents to index; shapes — six single PUTs, or one `_bulk` request with $6$ actions. Vault grep result (section 4): no client pin exists to inherit.
+```js
+async function rebuild() {
+  await send('DELETE', '/menu?ignore_unavailable=true');
+  await send('PUT', '/menu', JSON.stringify({
+    settings: { number_of_replicas: 0 },
+    mappings: { properties: {
+      name: { type: 'text' },
+      price: { type: 'integer' },
+    } },
+  }));
+  const lines = menu.flatMap((dish) => [
+    JSON.stringify({ index: { _id: String(dish.id) } }),
+    JSON.stringify(dish),
+  ]);
+  const reply = await send('POST', '/menu/_bulk?refresh=true', lines.join('\n') + '\n');
+  if (reply.errors) throw new Error('some dishes were not saved');
+}
+```
 
-**Want:** request counts both ways, saving, and the taught transport $= ?$
+It's lesson 03 in code: delete, create with a mapping, then bulk. And it checks `errors`, as you learnt in lesson 09.
 
-## Worked example 5 continued: six dishes, one trip — and the client decision priced
+## Why bulk, and not six saves?
 <!-- bite: e7db3e3b-d3cf-4209-9620-f9bc6770b852 -->
 
-**Put in the values:** singles $= \mathbf{6}$ requests; bulk $= \mathbf{1}$ request; saving $= 6 - 1 = \mathbf{5}$ trips per sync or rebuild pass, asserted in the model. The taught transport is REST through the vault fetch idiom (section 4's written shape), chosen aloud precisely because the grep found no pin to honour: the official client is named as the alternative to version-pin on a first live run, its helpers trading a dependency for bulk and error ergonomics. Neither transport was run for this subject; per-item bulk results, conflicts and refresh behaviour underneath are lessons 04–09's modelled contract either way.
+Six dishes, saved one by one, are 6 trips. One bulk request is 1 trip. You save $6 - 1 = 5$ trips.
 
-![Indexing six dishes as six single requests against one bulk request: the sync job's trip arithmetic, modelled.](images/es-10-rest-requests.svg)
+![Six dishes: six trips one by one, or one trip with bulk.](images/es-10-rest-requests.svg)
+
+That's nothing for six. But for 10,000 dishes in batches of 500, it's 20 trips and not 10,000.
+
+## Step 3: find the differences
+<!-- bite: ee152cd9-b792-4ade-b8c9-05eb74096d4d -->
+
+This is the cashier:
+
+```js
+async function check() {
+  const reply = await send('GET', '/menu/_search?size=1000');
+  const copy = new Map(reply.hits.hits.map((h) => [h._id, h._source]));
+  const problems = [];
+  for (const dish of menu) {
+    const found = copy.get(String(dish.id));
+    if (!found) problems.push({ id: dish.id, problem: 'missing' });
+    else if (found.name !== dish.name || found.price !== dish.price)
+      problems.push({ id: dish.id, problem: 'different' });
+    copy.delete(String(dish.id));
+  }
+  for (const id of copy.keys()) problems.push({ id: Number(id), problem: 'extra' });
+  return problems;
+}
+```
+
+It ticks each dish off the copy as it goes. Whatever is left at the end shouldn't be there, so it's `extra`.
+
+## Step 4: repair them
+<!-- bite: d70e43c8-1b11-4e1f-9763-b9f7dbc08241 -->
+
+```js
+async function repair(problems) {
+  for (const { id, problem } of problems) {
+    const path = `/menu/_doc/${id}?refresh=true`;
+    if (problem === 'extra') await send('DELETE', path);
+    else await send('PUT', path, JSON.stringify(menu.find((d) => d.id === id)));
+  }
+}
+```
+
+It always repairs *from* the menu, never the other way. The menu is the truth.
+
+![Search is compared with PostgreSQL. One dish is missing, one has an old price, and both are repaired.](images/es-10-reconcile.svg)
+
+## Step 5: break it in three ways
+<!-- bite: 87d23874-cf05-4b74-9960-4a9bf777e8d8 -->
+
+Now the fun part. Add this at the bottom:
+
+```js
+await rebuild();
+console.log('after rebuild:', await check());
+
+menu[0].price = 1600;                                   // 1. "crash" before the copy
+await send('DELETE', '/menu/_doc/4?refresh=true');      // 2. a dish goes missing
+await send('PUT', '/menu/_doc/99?refresh=true',         // 3. a dish that doesn't exist
+  JSON.stringify({ name: 'Pizza', price: 9000 }));
+
+const problems = await check();
+console.log('after trouble:', problems);
+const { count } = await send('GET', '/menu/_count');
+console.log('count:', count);
+
+await repair(problems);
+console.log('after repair:', await check());
+```
+
+The first one is the dual-write crash. PostgreSQL has the new price, and the program "died" before it told Elasticsearch.
+
+**Your guess:** what will `count` say?
+
+## Run it
+<!-- bite: 8e1b9295-ed40-4965-92b4-478436deedf4 -->
+
+```sh
+node sync.mjs
+```
+
+You should see this:
+
+```
+after rebuild: []
+after trouble: [
+  { id: 1, problem: 'different' },
+  { id: 4, problem: 'missing' },
+  { id: 99, problem: 'extra' }
+]
+count: 6
+after repair: []
+```
+
+## A perfect count with three faults
+<!-- bite: 5c621e35-709b-4651-9b98-5df008abbf56 -->
+
+Look at the count. It's **6**, a perfect number, with three things wrong! One went missing, one came in, and they cancelled out. If our program only counted, it would have gone to sleep happy.
+
+![PostgreSQL is saved first. A crash before the second save leaves one old dish in search, until it's repaired.](images/es-10-dual-write.svg)
+
+## Step 6: an outbox that doesn't forget
+<!-- bite: d23bbba7-a690-43da-8856-f3513e4c8ac9 -->
+
+The nightly check repairs things, but only at night. Let's stop forgetting in the first place. Make a second file, `outbox.mjs`. Copy Step 1 and Step 2 into it, then add:
+
+```js
+const outbox = [];
+
+function changePrice(id, price) {
+  // In PostgreSQL, these two lines are one transaction.
+  menu.find((d) => d.id === id).price = price;
+  outbox.push({ dishId: id, done: false });
+}
+
+async function relay({ crash = false } = {}) {
+  for (const note of outbox.filter((n) => !n.done)) {
+    const dish = menu.find((d) => d.id === note.dishId);
+    await send('PUT', `/menu/_doc/${dish.id}?refresh=true`, JSON.stringify(dish));
+    console.log('copied dish', dish.id);
+    if (crash) return console.log('crashed before marking it as done!');
+    note.done = true;
+  }
+}
+```
+
+The relay copies first, and marks as done after. What would happen if it marked first and then crashed? It would think the work was finished when it wasn't.
+
+## Crash the relay
+<!-- bite: 778ad4b5-1041-43bd-880f-8c39f375bce0 -->
+
+Add this, then run `node outbox.mjs`:
+
+```js
+await rebuild();
+changePrice(1, 1600);
+await relay({ crash: true });
+await relay();
+const { count } = await send('GET', '/menu/_count');
+console.log('count:', count, 'notes left:', outbox.filter((n) => !n.done).length);
+```
+
+You should see:
+
+```
+copied dish 1
+crashed before marking it as done!
+copied dish 1
+count: 6 notes left: 0
+```
+
+## Why copying twice is fine
+<!-- bite: dd7b336f-c515-479f-8c93-b0bc84572c0a -->
+
+It copied dish 1 **twice**, and there are still 6 dishes. Doing it again changed nothing, and forgetting would have cost us. That's at-least-once delivery, working.
+
+![The change and the note are saved together. The relay crashes, does the same work again, and there are still six dishes.](images/es-10-outbox.svg)
+
+## How far behind are we?
+<!-- bite: 5111972b-4ce3-4539-84af-d0a62fc00823 -->
+
+Now some arithmetic for the bigger systems. A shop makes 4 changes a minute, and the copier dies for 90 minutes. What's the lag when it wakes up?
+
+$$4 \times 90 = \mathbf{360} \text{ changes}$$
+
+## How long until it catches up?
+<!-- bite: 38df39f7-535d-4a51-bb09-c8db5046c15c -->
+
+The copier wakes up and can copy 10 changes a minute. But the shop hasn't stopped! It still makes 4 new ones each minute. So each minute, the lag goes down by only $10 - 4 = 6$:
+
+$$\frac{360}{6} = \mathbf{60} \text{ minutes}$$
+
+If the copier could do only 4 a minute, it would *never* catch up. It would be running just to stay in the same place. So a copier must be faster than the changes, not just as fast.
+
+![Changes made against changes copied. When the two are equal, the copy has caught up.](images/es-10-cdc-lag.svg)
 
 ## Common pitfalls
 <!-- bite: 14f20eae-941f-496a-8b1c-9dcef648bfbb -->
 
-1. **Indexing before committing the record.** Search-first dual write advertises unrecorded facts in its failure window (section 1). Record first always; lag is survivable, invention is not.
-2. **Assuming the outbox gives exactly-once.** It gives at-least-once plus idempotent upserts (worked example 2). Consumers that append instead of upserting by id duplicate on redelivery.
-3. **Quoting CDC lag as a pattern promise.** Lag is produced-minus-consumed under real rates and outages (worked example 3). Monitor the subtraction; staff the machinery you actually run.
-4. **Skipping the backstop because the pattern feels safe.** Dual write, outbox and CDC all drift eventually (section 3); reconciliation by count is the licence to run any of them. A pattern without its recount is a hope.
-5. **Inventing a client pin the vault does not have.** Section 4's grep found none; teaching an unpinned pseudocode client as if installed repeats the folded reference's ageing shape. REST shapes now, official client pinned by a live run later.
-6. **Hand-patching drifted documents in search.** Repairs come from PostgreSQL rows under known ids (worked example 4), the lesson 12 discipline at job scale. Hand patches vanish at the next rebuild and hide the sync bug that caused the drift.
+1. **Saving to Elasticsearch first.** Search may show a price that was never saved.
+2. **Not checking `res.ok`.** `fetch` won't tell you that the server refused.
+3. **Letting Elasticsearch choose the ids.** Then a repeated save makes a second dish. Use the id from PostgreSQL.
+4. **Marking the note as done before copying.** A crash then loses the change.
+5. **Only counting.** You've just seen a perfect count with three faults behind it.
 
-## Limits: where this backend story bends
+## What a real program would add
 <!-- bite: c7711811-36c1-41c5-b782-98daed7a71b6 -->
 
-- **No client and no server were run.** Every fetch shape, bulk payload and pseudocode line is WRITTEN-NOT-RUN; the official client's spellings, version behaviour and error objects, and all REST replies on the pinned 8 line, are queued live checks. Section 4's grep verdict (no pin in the vault) is itself re-checkable by the same search.
-- **Pattern costs are modelled counts.** Stale-by-one, two deliveries, zero caught-up lag and mismatch-one are Python-modelled arithmetic over the canonical six; production rates, lag distributions and redelivery frequencies are measured on a live stack, not asserted here.
-- **CDC prerequisites are named, not configured.** Logical WAL decoding on PostgreSQL, broker topics, connector schema care and consumer scaling are the machinery list; this lesson prices choosing it, and does not teach operating it.
-- **The record never moves.** Every pattern, backstop and client choice in this lesson converges a search copy toward PostgreSQL. Anything that must survive audit, money movement or atomic pairing stays in PostgreSQL transactions, lessons 12 of the core subject owning that contract.
+Ours is a small model, so that you can see the idea. A real one would also:
+
+- read the dishes from PostgreSQL, in batches;
+- wait and try again when it gets a 429;
+- keep the outbox in a PostgreSQL table, because our list disappears when the program stops;
+- send you a message when the lag keeps growing, or the check finds many problems.
+
+You've met every one of these ideas in this subject. You'd only be putting them together.
 
 ## Check your understanding: worked problems
 <!-- bite: 2bf819a3-54ea-4ffa-b7e7-0d8a634e4315 -->
 
-Fresh numbers, same methods. The first two answers are asserted in the diagram script's quiz checks.
-
-1. <!-- q: exact id="ae2bca11" answer="1" -->
-   PostgreSQL counts $6$ dishes and the search index counts $5$ at reconciliation. What is the mismatch?
+1. <!-- q: exact id="ae2bca11" answer="3" -->
+   PostgreSQL has books 1, 2, 3, 4 and 5. Search has books 1, 2, 4, 5 and 8, and the price of book 2 is old. How many problems should a check report?
 
    <details><summary>Answer</summary>
 
-   1. $6 - 5 = \mathbf{1}$ — worked example 4's subtraction, the backstop's trigger count.
+   3. Book 3 is missing, book 2 is different, and book 8 is extra. Both sides have 5 books, so a count would find nothing.
+
    </details>
 
-2. <!-- q: exact id="387d5362" answer="360" -->
-   A CDC source produces $4$ change events per minute for $90$ minutes while its consumer is down. How many events were produced in the outage?
+2. <!-- q: exact id="387d5362" answer="50" -->
+   A copier was down and the lag is 400. It can copy 15 changes a minute, while the app makes 7 new ones a minute. How many minutes until it catches up?
 
    <details><summary>Answer</summary>
 
-   360. $4 \times 90 = \mathbf{360}$ events produced, all of them lag by worked example 3's subtraction when consumption is frozen at $0$.
+   50. Each minute, the lag drops by 15 − 7 = 8, and 400 ÷ 8 = 50.
+
    </details>
 
 3. <!-- q: open id="518592fe" -->
-   A team proposes reversing dual write (index first, then PostgreSQL) so customers see new prices "instantly". Refuse it in this subject's terms, naming the failure direction.
+   A teammate says, "Let's save to Elasticsearch first, so that customers see the new price faster." What do you say?
 
    <details><summary>Answer</summary>
 
-   Model answer: reversed order makes the failure window serve unrecorded facts — search advertises a price the record may refuse or lose on crash (section 1). Record-first bounds every failure to staleness in a rebuildable copy, repaired by retry and reconciliation (worked examples 1 and 4); "instantly" buys the dangerous direction for a cosmetic gain.
+   Model answer: If the program crashes after that, or PostgreSQL refuses the change, search shows a price that doesn't exist. If we save to PostgreSQL first, the worst case is an old price for a short time, and our check can repair it. Late is better than false.
+
    </details>
 
 4. <!-- q: open id="8688d5c1" -->
-   An outbox consumer appends a new document per delivery instead of upserting by id, and the relay redelivers once. State the document-count consequence and the one-line fix.
+   A relay saves each change with `POST /menu/_doc`, which lets Elasticsearch choose a new id each time. The relay crashes and repeats one change. What do customers see, and how do you fix it?
 
    <details><summary>Answer</summary>
 
-   Model answer: deliveries $2$ (worked example 2) become documents $7$ for six dishes — the replay duplicated instead of converging. Fix: upsert under the dish's known document id so redelivery rewrites the same copy, restoring the $6$-document invariant the reconciliation count then verifies.
+   Model answer: They see the dish twice, because the second save made a new document with a new id. I'd use `PUT /menu/_doc/{id}` with the id from PostgreSQL. Then repeating it only replaces the same document.
+
    </details>
 
-## Practice: keep the copy honest, on paper first
+## Practice: finish the project
 <!-- bite: 6140a097-e155-4632-91bc-16eb4aeedf03 -->
 
-1. Price your own dual-write window: for one price change, write the record commit, the crash point, and the stale count in search before any repair runs.
-2. Walk the outbox sequence (commit together, deliver, crash, redeliver, upsert) and confirm deliveries $2$ with documents still $6$ under idempotent upserts.
-3. Compute CDC lag by hand for a modelled outage (your rate $\times$ your minutes), then state what monitoring number you would alarm on.
-4. Build the reconciliation pass: count PostgreSQL, count search, compute mismatch, and script the rebuild of exactly the drifted ids — batches of your choice, lessons 08 and 12 shapes.
+This is the last piece of Mama Put's search. Build a small search program:
 
-**Done when** the dual-write window reads stale-by-$1$ in the safe direction, the redelivery walk ends at $6$ documents, the lag arithmetic closes by subtraction, and the reconciliation pass repairs a mismatch of $1$ back to counts agreeing at $6$.
+1. Write `search.mjs`. It takes words from the command line, like `node search.mjs fried rice`.
+2. It searches the `menu` index and prints each name and price, best match first.
+3. If nothing is found, it says so kindly.
+4. Add an option to show only dishes below a price you give.
+5. Change a price in the menu, run the relay, and check that the search shows it.
+
+**Done when** a friend who knows nothing about Elasticsearch can find a dish with your program.
 
 ## Before moving on
 <!-- bite: 5cca5b8e-3eda-4d93-bdb7-ad0025b70e2c -->
 
-You are ready for the next note when you can, without looking:
+You wrote a program that fills a search copy, survives crashes, and finds its own mistakes. That's not a toy idea. It's what teams do in real companies.
 
-- order dual write record-first and price its stale window;
-- walk outbox redelivery into idempotent upserts and CDC lag as a subtraction;
-- run reconciliation by count with rebuild repair, and recite the client decision with its grep evidence.
+Look at how far you've come. In lesson 00, "inverted index" was a strange phrase. Now you've built one with a pen, scored a search with a calculator, crashed a server, brought back a deleted index, and connected it to a program.
 
-**Recap:** from a backend, Elasticsearch is a search copy converged toward PostgreSQL by owned, retrievable steps — PostgreSQL first, then idempotent index writes, outbox or CDC machinery bought knowingly when delivery must outlive crashes — with bulk trips, refresh honesty and conflict rules unchanged underneath, the rebuild job recounting everything on schedule, and every shape here written-not-run until a live pinned run confirms it. The subject closes here: mappings declared, queries ranked, indexes opened, visibility and conflicts made honest, storage and scaling counted, recovery drilled both roads, operations signalled, and sync patterns priced — beside a PostgreSQL record that never moved.
+**Can you say it now?** Close this page and explain to somebody at home what Elasticsearch is, in simple words. Then say the big definition from lesson 00, and explain each word in it. If you can do both, you've finished this subject properly.
 
 **Previous:** [[databases/engines/elasticsearch/15-from-a-backend-1|15 — From a Backend 1: Dual Write, CDC and Reconciling]].
 
-**Next:** none in this subject; the Elasticsearch subject closes here. For the theory each lesson linked, return to the [[databases/index|databases subject]]; for the record this copy serves, continue in [[databases/engines/postgresql/index|PostgreSQL]].
+**Next:** that's the end of Elasticsearch. To go deeper into the ideas behind every database, go to the [[databases/index|databases subject]]. To learn the database that keeps Mama Put's real records, go to [[databases/engines/postgresql/index|PostgreSQL]].
 
 ## Related
 <!-- bite: 69da5e5d-6245-4333-81b4-e03a8e573fa1 -->
-- Previous: [[databases/engines/elasticsearch/15-from-a-backend-1|15 — From a Backend 1: Dual Write, CDC and Reconciling]] — dual write, outbox events and CDC, reconciling by count, and calling it from code.
 
-- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], copy-keeping discipline spent on sync patterns here.
-- The rebuild drill this lesson schedules: [[databases/engines/elasticsearch/12-backups-and-recovery|12 — Backups and Recovery]].
-- System of record: [[databases/engines/postgresql/index|PostgreSQL]].
-- Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
+- [[databases/engines/postgresql/index|PostgreSQL]], where the real records live.
+- [[databases/engines/elasticsearch/index|Elasticsearch]], the subject home.
 
 ## About this lesson
 <!-- bite: fd990895-965d-4a20-a5b0-f8d7c85f0184 -->
 
-**Level:** Intermediate. Lesson 16 of the Elasticsearch subject, part 2 of 2 on using it from a backend, closing it. Covers keeping the search copy in sync — dual write in safe order (PostgreSQL first, then index) with its stale-by-one window priced, the outbox-adjacent pattern with at-least-once delivery into idempotent upserts, CDC/Debezium named with lag as a measured subtraction rather than a promise, the reconciliation rebuild as backstop, and bulk trip arithmetic — with the client choice decided aloud: REST shapes via the vault fetch idiom taught here, the official client named as the alternative, because a vault grep found no Elasticsearch client pin anywhere (only the former reference's unpinned pseudocode client and a compose image pin for a logging stack). Folded from the former NoSQL reference §7.5 (sync patterns: update-on-write and CDC options), §9.3 (dual write, event-driven sync, CDC) and §8 search slices, adapted to Mama Put and credited here rather than copied; ageing shapes are corrected rather than carried — the reference's bare await-without-retry dual write gains its idempotent-retry and reconciliation honesty, its sub-second CDC lag phrasing is replaced by the modelled subtraction, and its unpinned client pseudocode is named as such instead of taught as installed. **WRITTEN-NOT-RUN throughout:** no client was installed and no server run for this subject; every REST, fetch and pseudocode shape is labelled written-not-run, and every count (stale $1$, deliveries $2$, lag $0$ caught up, mismatch $1$, bulk saving $5$) is modelled in `scripts/diagrams/db_engines_elasticsearch.py`. Live verification — pinned 8 replies, official client version choice, WAL connector configuration — is queued in the build list (item 163).
+**Level:** Beginner, part 2 of 2. **Covers:** filling an index from JavaScript, comparing and repairing a copy, a relay that survives a crash, and working out lag. The program was tried against a small stand-in for Elasticsearch, not a live server. The counts are checked in `scripts/diagrams/db_engines_elasticsearch.py`.

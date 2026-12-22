@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="720" height="170" role="img">
-<title>Refreshes cut segments; a background merge folds them (modelled)</title>
+<title>Two refreshes, then a merge</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="360.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Refreshes cut segments; a background merge folds them (modelled)</text>
+<text x="360.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Two refreshes, then a merge</text>
 <line x1="50.0" y1="95.0" x2="670.0" y2="95.0" stroke="#1f2933" stroke-width="2"/>
 <circle cx="99.6" cy="95.0" r="7" fill="#1f2933" stroke="#1f2933"/>
-<text x="99.6" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">refresh 2 docs</text>
-<text x="99.6" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">segment A: 2</text>
+<text x="99.6" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">first refresh</text>
+<text x="99.6" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">segment of 2 dishes</text>
 <circle cx="360.0" cy="95.0" r="7" fill="#3b82f6" stroke="#1f2933"/>
-<text x="360.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">refresh 1 doc</text>
-<text x="360.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">segment B: 1</text>
+<text x="360.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">second refresh</text>
+<text x="360.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">segment of 1 dish</text>
 <circle cx="639.0" cy="95.0" r="7" fill="#059669" stroke="#1f2933"/>
-<text x="639.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">merge runs</text>
-<text x="639.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one segment: 3 docs</text>
+<text x="639.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">merge</text>
+<text x="639.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one segment of 3</text>
 </svg>

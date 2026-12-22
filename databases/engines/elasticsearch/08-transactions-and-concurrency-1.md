@@ -4,98 +4,190 @@ id: ed84c30e-a7fe-4523-9367-359b8ac794d4
 
 # Transactions and Concurrency 1: Refresh, Versions and Bulk
 
-**Elasticsearch concurrency is per-document and optimistic: each document carries a sequence number (`seq_no`) and a primary term that advance on every landed write to it, and a writer may condition its write on the values it read, receiving a version conflict instead of silently overwriting a rival.**
+**If two people change the same dish at the same time, one of them can wipe out the other's work without knowing.**
 
 ## Before you start
 <!-- bite: cb4f5331-252d-47b9-9b1e-dd804614c748 -->
 
 You need:
 
-- the indexed dishes and query shapes of lessons 02 to 07;
-- the theory counterparts first: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] owns atomicity as an idea, and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] owns versioned reads under concurrent writers. This lesson teaches Elasticsearch's own answers — near-real-time visibility, per-document optimistic concurrency, bulk shape — and states the missing multi-document transaction plainly, with application-level guards priced instead of implied promises.
+- to be able to save, read and search dishes, from lessons 01 to 07;
+- to have heard of a transaction: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]].
 
 **After this lesson you will be able to:**
 
-1. demonstrate refresh visibility: indexed-but-unrefreshed documents missing from search, then appearing after refresh;
-2. run an optimistic price update guarded by `if_seq_no` and `if_primary_term`, and read a version conflict correctly;
-3. send bulk actions and read per-item results without expecting all-or-nothing behaviour;
-4. name the application guards (idempotent retry, conditional writes, reconciliation rebuild) that replace multi-document transactions.
+1. say why a new dish doesn't show up in search at once;
+2. stop two people from overwriting each other;
+3. change one field without touching the others;
+4. say what Elasticsearch doesn't promise.
 
-**How to study it:** every trace below is a Python model asserted in `scripts/diagrams/db_engines_elasticsearch.py` — the refresh sequence, the seq_no race, the bulk items — because no server was run for this subject. Shapes are WRITTEN-NOT-RUN; the state transitions are the lesson.
-
-## What concurrency in Elasticsearch is
+## What concurrency is
 <!-- bite: 50ea2307-9870-4452-bcd2-588e8204a043 -->
 
-A dish is indexed and instantly searched for, two tills update one price, and a crash lands between two writes, so what does Elasticsearch actually promise here — and what does it plainly not offer? Visibility is near-real-time on top of that: writes land in the transaction log at once (lesson 10), but search sees them only when a refresh cuts a new searchable segment, by default every $1$ second; reads by document id are real-time and see landed writes immediately. There is no multi-document transaction: a bulk request is many independent single-document operations in one trip, each answering its own per-item result.
+Until now, you've been alone with your dishes. But Mama Put has two staff, Tunde and Ngozi, and both can change prices. What if they press "Save" on the same dish at the same moment?
 
-That is the honest contract. This lesson makes each clause visible with numbers, then prices the guards applications run in the space where a relational transaction would have stood.
+When two or more things happen at the same time like this, it's called **concurrency**. It's like two people talking at once. Sometimes it's fine, and sometimes a message gets lost.
+
+Elasticsearch has its own way of dealing with it, and it also has some things it openly doesn't do. You need to know both.
+
+## What the standard definition says
+<!-- bite: b06f330d-fdd6-44a5-81e7-d58346525d42 -->
+
+> **Elasticsearch uses optimistic concurrency control: each write to a document gets a sequence number, and a write can be made to succeed only if that number hasn't changed since the document was read.**
+
+Hmm, "optimistic"? Is the database happy? In a way, yes. Let's see:
+
+1. **Optimistic**: This means it assumes there will be no fight. It doesn't lock the dish while you're thinking. It only checks at the end.
+2. **Concurrency control**: This is a way of stopping people who work at the same time from spoiling each other's work.
+3. **Sequence number**: This is a number given to each change. The first change in an index is 0, the next is 1, and so on.
+
+So it says, "Work freely. When you save, I'll check whether somebody else got there before you."
 
 ## Think of it like this
 <!-- bite: 702ff62d-9d61-48d0-b865-066498189881 -->
 
-Think of each dish card in the shop's recipe box with a stamp number printed on it. Indexing a new card puts it in the clerk's in-tray: visible to anyone holding the card by its number, invisible to the catalogue search until the clerk files the tray at the next refresh, one second later. Two tills editing one card both read the stamp first; the first editor's new stamp invalidates the second editor's copy, whose write is refused with the stamp mismatch showing, to be retried against the fresh card.
+You and your brother share one shopping list on the fridge. You take a photo of it and go to your room to think. While you're there, he adds "bread".
 
-**Where the picture stops working.** Paper stamps never race a filing clerk mid-refresh, and no real clerk files one card while refusing another editor's whole stack of card edits at once. The bulk and crash examples below are where the picture ends: each item lands or conflicts on its own, and a crash between two cards leaves exactly one edited, with no undo stack anywhere in the shop.
+You come back and stick up a new list, made from your photo. The bread is gone! You didn't mean to remove it. You never even saw it.
+
+Now suppose the list had a number at the top that goes up with each change. Your photo says 4, but the fridge says 5. You'd stop and say, "Wait, something changed. Let me look again."
+
+**Where the picture stops working:** on a fridge, you must remember to check the number. Elasticsearch checks it for you, but only if you send the number along with your change.
 
 ## Where we stopped
 <!-- bite: 203183f7-11d9-4f12-b779-1df25bb66817 -->
 
-Lesson 06 ended with posting lists and pagination priced over a settled six-dish index. Nothing in that index has raced, conflicted or half-landed yet. This lesson writes to it under contention, visibility delay and failure.
+We know how dishes are found. Everything so far was done by one person, one step after another. Now more hands join in.
+
+## Refresh: saved, but not searchable yet
+<!-- bite: 95791827-194c-4425-aea6-c74ff5a75dde -->
+
+You save a dish and search for it at once. It isn't there! Did the save fail?
+
+No. The dish is safe. But search works from lists, and the new words haven't been added to them yet. Elasticsearch adds them in small batches, normally about once every second. That moment is called a **refresh**.
+
+Why not add each one immediately? Because small batches are much cheaper, the same way you don't go to the market for one pepper at a time.
+
+## Reading by id doesn't wait
+<!-- bite: ed4d076c-e9c4-4347-b882-f6db15418049 -->
+
+There's one exception. If you ask for the dish **by its id**, you get it at once, refresh or no refresh.
+
+| How you look for it | Do you see it at once? |
+|---|---|
+| `GET /dishes/_doc/1` | yes |
+| a search | after the next refresh |
+
+Because of that small wait, people say that search here is **near real time**.
+
+![You save a dish, a search misses it, then the refresh happens and the search finds it.](images/es-05-refresh.svg)
+
+## The lost update
+<!-- bite: 627a2df7-2bed-4398-a25e-cdf32f2f6658 -->
+
+Now Tunde and Ngozi. Jollof rice costs 1500.
+
+1. Both of them open it and see 1500.
+2. Ngozi saves 1600, because rice has gone up.
+3. Tunde saves 1700, still thinking it was 1500.
+
+The price is now 1700. Ngozi's change is gone, and nobody got a warning. Tunde never knew she was there. This is called a **lost update**.
+
+## The number that saves you
+<!-- bite: 54820553-2619-4fac-ad97-77a331fe1cd8 -->
+
+Every time you read a dish, the reply has two numbers in it:
+
+- `_seq_no`: the number of the last change to this dish;
+- `_primary_term`: a number that goes up when another copy of the data takes over, for example after a crash. Most of the time you just copy it.
+
+Send them back when you save:
+
+```sh
+es POST '/dishes/_update/1?if_seq_no=0&if_primary_term=1' '{"doc":{"price":1700}}'
+```
+
+In plain words: "Change the price to 1700, but **only if** the last change was still number 0."
+
+## Now Tunde is stopped
+<!-- bite: 649c8141-5668-4a22-a86a-4842cfa8a6e3 -->
+
+Ngozi saved first, so the number has moved. Tunde's save is refused with error 409, a **version conflict**. Nothing is lost. He reads the dish again, sees 1600, and decides again.
+
+![Both read number 0. Ngozi saves first, so the number moves to 6. Tunde's save is refused.](images/es-05-seq-conflict.svg)
+
+Elasticsearch doesn't do this check unless you send the numbers. That's the part people forget.
+
+## Changing one field
+<!-- bite: d7d46b43-fae4-4f82-ba82-3752e8cac3d2 -->
+
+There are two ways to change a dish, and mixing them up hurts.
+
+**`_update` changes only what you name.** Everything else stays.
+
+```sh
+es POST /dishes/_update/1 '{"doc":{"price":1600}}'
+```
+
+## PUT replaces the whole dish
+<!-- bite: 3640ef4f-ef01-4077-85f0-166113fbee51 -->
+
+**`PUT` replaces the whole dish.** Whatever you don't send is gone.
+
+```sh
+es PUT /dishes/_doc/1 '{"price":1600}'
+```
+
+After that `PUT`, dish 1 has a price and nothing else. No name, no description, no tags!
+
+So use `_update` for a small change. Use `PUT` only when you're sending the full dish.
+
+![Only the price changes, from 1500 to 1600. The other five fields stay the same.](images/es-05-partial-update.svg)
+
+## Bulk: many changes in one trip
+<!-- bite: a307ed4e-2c16-4340-91f5-cada3c83d44c -->
+
+You used `_bulk` in lesson 03 to save six dishes at once. It saves time, because it's one trip instead of six.
+
+But here's something important: the changes in a bulk request **don't depend on each other**. If the third one fails, the first two stay, and the fourth still goes ahead.
+
+It's like sending your cousin to the market with a list of five things. If there's no egusi, he still brings the other four.
+
+## Always read the bulk reply
+<!-- bite: d2aa4bf9-0f50-498b-af6b-b6c627dc0547 -->
+
+So always look at the reply. `"errors": true` means at least one of them failed, and the list below it tells you which one.
+
+![Three changes in one bulk request: two work, and one is refused by itself.](images/es-05-bulk-items.svg)
+
+## What Elasticsearch doesn't promise
+<!-- bite: e7af06da-4fc1-49cd-bab7-8b2a29fbb958 -->
+
+In PostgreSQL, you can say, "Do these two things together, or don't do any of them." That's a transaction. If the power goes off in the middle, it goes back to how it was.
+
+**Elasticsearch has no transaction across many documents.** Suppose one change must reach two documents, and your program crashes after the first. One is new, one is old, and nobody will fix it for you.
+
+![A crash between two saves: the first document is new, and the second stays old.](images/es-05-no-multidoc.svg)
+
+## What we do about it
+<!-- bite: cf796d3e-e88e-4a0e-88e4-df8482dfe61f -->
+
+So what do we do?
+
+1. **Keep what must agree in PostgreSQL.** Orders and payments live there.
+2. **Make it safe to try again.** If each dish keeps the same id, saving it twice does no harm.
+3. **Rebuild from time to time.** A fresh copy from PostgreSQL clears up any mistakes.
 
 ## Terms used in this lesson
 <!-- bite: 8d1449d3-4862-45d3-91ac-c8a50395c743 -->
 
-1. **Refresh**: This is the operation that cuts buffered writes into a new searchable segment. Default interval $1$ second per index; an explicit refresh request forces one. Refresh is visibility, not durability (lesson 10).
-2. **Near-real-time (NRT)**: This is the search visibility promise: landed writes become searchable at the next refresh, while get-by-id reads see them at once.
-3. **seq_no**: This is the per-shard sequence number stamped on each operation, and the per-document value advances with every landed write to that document. Conditional writes carry it back as `if_seq_no`.
-4. **Primary term**: This is the shard's leadership generation number, paired with `seq_no` as `if_primary_term` so a stale conditional write cannot land across a failover that renumbered operations.
-5. **Version conflict**: This is the refusal reply (HTTP $409$ in the written shape) when a conditional write's `if_seq_no`/`if_primary_term` no longer match: somebody else wrote first, and the document keeps their value.
-6. **Bulk API**: This is the NDJSON (newline-delimited JSON) batch endpoint carrying many index, update and delete actions in one HTTP request, one result per action, no all-or-nothing promise.
-
-## 1. Refresh: indexed is not yet searchable
-<!-- bite: 95791827-194c-4425-aea6-c74ff5a75dde -->
-
-Index dish $1$ and immediately search `name` for rice: the modelled search names $0$ dishes, because the write sits buffered ahead of the next segment cut. Issue a refresh (or wait out the $1$-second default interval) and the same search names $\mathbf{1}$: Jollof rice's segment is searchable now. A `GET /dishes/_doc/1` in between answers immediately in both states, because document reads are real-time against landed writes; only search waits for segments. Refresh frequency is therefore a visibility-versus-segment-churn dial (lesson 10 prices the segments): refresh-on-every-write makes a teaching lab predictable and a busy index churny, and explicit refreshes in tests are the honest way to make modelled traces above reproducible on a live node.
-
-```sh
-POST /dishes/_refresh
-GET /dishes/_doc/1
-```
-
-## 2. Optimistic concurrency: seq_no and primary_term
-<!-- bite: 627a2df7-2bed-4398-a25e-cdf32f2f6658 -->
-
-Every landed write to a document advances its `seq_no`; the shard's `primary_term` changes when primary leadership changes, so the pair (`if_seq_no`, `if_primary_term`) identifies the exact read state a writer based its decision on. A price update carries the pair it read as query parameters on the update request:
-
-```sh
-POST /dishes/_update/1?if_seq_no=12&if_primary_term=1
-{ "doc": { "price": 1700 } }
-```
-
-If a rival landed first, the stored pair has moved and the request answers version conflict without touching the document — the modelled trace in worked example 2 is the whole mechanism, including the retry against the fresh pair. Without the condition, the same update would silently overwrite the rival's price: optimistic concurrency is opt-in per write, exactly like a watched key in other engine subjects, and exactly as easy to forget.
-
-## 3. Partial updates and whole-document writes
-<!-- bite: d7d46b43-fae4-4f82-ba82-3752e8cac3d2 -->
-
-`POST /dishes/_update/1` with `{"doc": {...}}` merges the named fields into the stored document: price moves, every unnamed field keeps its value, and `seq_no` advances by one per landed write. A full `PUT /dishes/_doc/1` replaces the whole document, so omitted fields vanish — the replacement shape is correct for sync jobs writing complete copies from PostgreSQL (lesson 15) and dangerous for hand edits, because forgetting `tags` deletes them. Scripted updates exist beyond this lesson's entry path; the doc-merge form above is the partial-update shape every worked example here uses.
-
-## 4. Bulk: many operations, one trip, per-item honesty
-<!-- bite: a307ed4e-2c16-4340-91f5-cada3c83d44c -->
-
-The bulk endpoint accepts NDJSON lines in one request to the index: action lines naming index, update or delete with document ids, each followed by its document or partial-update body where the action needs one, every line newline-terminated including the last. The reply carries one item result per action, in order, with a per-item outcome, where a conflicted item reports its $409$ while its neighbours report success, and the request as a whole does not roll back. Bulk is a trip-saving and throughput shape — lesson 15 prices six single PUTs against one bulk request — never a transaction boundary.
-
-```ndjson
-POST /dishes/_bulk
-{ "index": { "_id": "6" } }
-{ "name": "Moi moi", "price": 900 }
-{ "update": { "_id": "1" } }
-{ "doc": { "price": 1600 } }
-```
-
-## 5. The missing transaction, stated plainly
-<!-- bite: e7af06da-4fc1-49cd-bab7-8b2a29fbb958 -->
-
-Elasticsearch offers no multi-document transaction: no atomic commit spanning a dish document and a customer document, no rollback of a bulk request that half-lands, no isolation level to dial. A crash between the price copy write and the availability copy write leaves exactly one of the two stale, permanently, until something repairs it. The application-level guards are therefore part of the contract, not optional hygiene: retry idempotently under the same document ids (a replayed upsert converges to the same copy), condition each write on its `seq_no` pair so stale writers lose loudly, and run a reconciliation rebuild from PostgreSQL (lessons 12 and 15) that recounts and repairs drift on a schedule. Systems needing atomic money movement keep those facts in PostgreSQL, whose transactions lesson 12 of the core subject owns; Elasticsearch here guards search copies, and only ever search copies.
+1. **Concurrency**: This is when many things happen at the same time.
+2. **Refresh**: This is when newly saved documents become visible to search.
+3. **Near real time**: This means "after a very short wait", about a second here.
+4. **Lost update**: This is when one person's change is wiped out by another's, and nobody notices.
+5. **Sequence number**: This is the number given to each change, written `_seq_no`.
+6. **Version conflict**: This is the refusal you get (error 409) when somebody changed the document before you.
+7. **Transaction**: This is a group of changes that all happen, or none of them do.
 
 ## Check your understanding
 <!-- bite: ed30b5ee-5fed-43a6-9eb8-a91b584d9a75 -->
@@ -103,83 +195,94 @@ Elasticsearch offers no multi-document transaction: no atomic commit spanning a 
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="acbf9944" -->
-   You index dish $1$, immediately search for rice, and miss. The next second the same search hits. What happened?
+   You save a new dish. A search doesn't find it, but two seconds later the same search does. What happened?
 
-   - [ ] The first search was malformed
-   - [x] Near-real-time visibility: the write became searchable at the refresh that cut its segment
-   - [ ] Search indexes documents only once a day
-   - [ ] The mapping was created late
+   - [ ] The first search had a mistake in it
+   - [x] The dish was saved at once, but search saw it only after a refresh
+   - [ ] The dish was saved twice
+   - [ ] Elasticsearch was restarting
 
    <details><summary>Answer</summary>
 
-   Buffered writes wait for the refresh boundary (default $1$ second) while get-by-id reads see them at once — worked example 1's modelled $0 \rightarrow 1$.
+   Search works from lists that are updated about once a second. The dish was safe the whole time.
+
    </details>
 
 2. <!-- q: mcq id="30022085" -->
-   Your conditional update answers version conflict. What is the correct next move?
+   You save a price with `if_seq_no`, and you get a version conflict. What should you do?
 
-   - [ ] Resend the identical request until it lands
-   - [x] Re-read the document's fresh seq_no pair, re-decide against the new state, then retry conditionally
-   - [ ] Delete the document and recreate it empty
-   - [ ] Disable optimistic concurrency cluster-wide
+   - [ ] Send the same request until it works
+   - [x] Read the dish again, look at the new price, then decide and save with the new number
+   - [ ] Delete the dish and save it again
+   - [ ] Save it without `if_seq_no`
 
    <details><summary>Answer</summary>
 
-   A rival landed first (worked example 2); the decision behind your write used stale state. Re-read and re-decide — blind resends recreate the silent overwrite the conflict prevented.
+   Somebody changed it after you read it. Look at what they did first. Saving without the number would wipe out their change, which is what we're trying to avoid.
+
    </details>
 
 3. <!-- q: mcq id="33a85028" -->
-   Which read sees a just-landed write before any refresh?
+   Which request sees a dish that was saved a moment ago, before any refresh?
 
-   - [ ] Search over `name`
-   - [x] Get-by-id (`GET /dishes/_doc/1`)
-   - [ ] A terms aggregation over tags
-   - [ ] None; all reads wait for refresh
+   - [ ] A search for its name
+   - [x] `GET /dishes/_doc/7`, using its id
+   - [ ] An average of all the prices
+   - [ ] A search sorted by price
 
    <details><summary>Answer</summary>
 
-   Document reads are real-time against landed writes; search and aggregations read segments and wait for refresh. Worked example 1 separates the two reads explicitly.
+   Reading by id doesn't use the search lists, so it doesn't have to wait. All the others are searches.
+
    </details>
 
 4. <!-- q: mcq id="a8da0444" -->
-   A bulk request of $5$ actions returns one item with a version conflict. What happened to the other $4$?
+   You send a bulk request with 5 changes. One of them gets a version conflict. What happens to the other 4?
 
-   - [ ] All rolled back with it
-   - [ ] The whole request failed and nothing landed
-   - [x] They landed; bulk answers per item with no rollback across items
-   - [ ] They were queued for the next refresh only
+   - [ ] They are undone
+   - [ ] They wait until the fifth is fixed
+   - [x] They are saved
+   - [ ] They are saved, but can't be searched
 
    <details><summary>Answer</summary>
 
-   Each item lands or conflicts on its own and the reply reports item by item — worked example 4's $2$ of $3$ at the quiz's sizes. Bulk is one trip, not one transaction.
+   Each change stands alone. Read the reply to see which one failed, and fix only that one.
+
    </details>
 
 5. <!-- q: mcq id="e2d32a28" -->
-   A workflow must update a dish copy and a customer copy atomically or not at all. Where does that guarantee live in this subject's design?
+   A customer pays for an order. The payment and the order must be saved together, or not at all. Where do you do that?
 
-   - [ ] In a bulk request to the dishes index
-   - [x] Not in Elasticsearch at all: atomic facts stay in PostgreSQL, and search copies converge by idempotent retry plus reconciliation rebuild
-   - [ ] In the refresh interval setting
-   - [ ] In `if_primary_term` alone
+   - [ ] In Elasticsearch, with one bulk request
+   - [ ] In Elasticsearch, with `if_seq_no`
+   - [x] In PostgreSQL, with a transaction
+   - [ ] In both, one after the other
 
    <details><summary>Answer</summary>
 
-   The engine offers no multi-document transaction (section 5, worked example 5). Atomic pairs belong to PostgreSQL's transactions; search copies are repaired by the named guards.
+   Only a transaction gives you "all or nothing" across many records, and Elasticsearch doesn't have one.
+
    </details>
 
 ## Before moving on
 <!-- bite: 4e26dd20-3ba1-4000-a70b-04ade12a071c -->
 
-You can explain refresh, guard a write with `seq_no`, use bulk and say what is missing without transactions. **Next:** [[databases/engines/elasticsearch/09-transactions-and-concurrency-2|09 — Transactions and Concurrency 2: Refresh, Versions and Bulk, Worked]], which runs a refresh, a losing write, a partial update, a bulk conflict and a crash between two writes.
+A saved dish is safe at once, but search sees it after a refresh. Sending `_seq_no` back stops you from wiping out somebody's work. `_update` changes one field, and `PUT` replaces everything. And Elasticsearch has no transaction across documents.
+
+Next, you'll be Tunde *and* Ngozi, and you'll cause the conflict yourself.
+
+**Previous:** [[databases/engines/elasticsearch/07-indexes-2|07 — Indexes 2: Postings, Analysers and Paging, Worked]].
+
+**Next:** [[databases/engines/elasticsearch/09-transactions-and-concurrency-2|09 — Transactions and Concurrency 2: Refresh, Versions and Bulk, Worked]].
 
 ## Related
 <!-- bite: ffc9dd24-ce1a-485c-8108-d9b87570dcc9 -->
 
-- Theory counterparts: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] — atomicity and versioned reads as ideas, per-document optimism as this engine's answer.
-- The segment machinery under refresh: [[databases/engines/elasticsearch/10-how-it-stores-data|10 — How It Stores Data]], next.
-- Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
+- [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]], what a full transaction gives you.
+- [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]], how PostgreSQL handles many people at once.
+- [[databases/engines/elasticsearch/index|Elasticsearch]], the subject home.
 
 ## About this lesson
 <!-- bite: 85697750-8f90-46f0-a505-8c93f56892b4 -->
 
-**Level:** Intermediate. Lesson 08 of the Elasticsearch subject, part 1 of 2 on transactions and concurrency. Covers near-real-time refresh visibility against real-time get-by-id, optimistic concurrency by `seq_no` with `primary_term` (the `if_seq_no`/`if_primary_term` request spellings and version-conflict refusal), partial doc-merge updates against whole-document replacement, the bulk API's per-item results, and the plain statement that no multi-document transaction exists — with idempotent retry, conditional writes and reconciliation rebuild as the priced application guards. Folded from the former NoSQL reference §7 query shapes and §9.3 sync honesty adapted to Mama Put dish copies, and credited here rather than copied; no transaction is implied anywhere the reference's dual-write sketch might suggest one. **WRITTEN-NOT-RUN throughout:** the refresh sequence, conflict race, bulk items and crash-stale counts are modelled state transitions in `scripts/diagrams/db_engines_elasticsearch.py`, asserted there; HTTP $409$ and reply-field spellings are written shapes queued for a live run.
+**Level:** Beginner, part 1 of 2. **Covers:** refresh, lost updates, `_seq_no` and `_primary_term`, partial updates, bulk replies, and the missing multi-document transaction. The conflict is checked in `scripts/diagrams/db_engines_elasticsearch.py`.

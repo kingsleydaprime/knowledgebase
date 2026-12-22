@@ -1,15 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="720" height="170" role="img">
-<title>Index lifecycle for log-shaped indexes, named not oversold (modelled)</title>
+<title>The life of a log index</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="360.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Index lifecycle for log-shaped indexes, named not oversold (modelled)</text>
+<text x="360.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">The life of a log index</text>
 <line x1="50.0" y1="95.0" x2="670.0" y2="95.0" stroke="#1f2933" stroke-width="2"/>
-<circle cx="99.6" cy="95.0" r="7" fill="#1f2933" stroke="#1f2933"/>
-<text x="99.6" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">hot phase</text>
-<text x="99.6" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">logs written and searched</text>
-<circle cx="360.0" cy="95.0" r="7" fill="#3b82f6" stroke="#1f2933"/>
-<text x="360.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">warm then cold</text>
-<text x="360.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">read-only, cheaper days</text>
-<circle cx="639.0" cy="95.0" r="7" fill="#f3f4f6" stroke="#1f2933"/>
-<text x="639.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">delete phase</text>
-<text x="639.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">age-out by policy</text>
+<circle cx="95.0" cy="95.0" r="7" fill="#f59e0b" stroke="#1f2933"/>
+<text x="95.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">hot</text>
+<text x="95.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">written, searched a lot</text>
+<circle cx="271.0" cy="95.0" r="7" fill="#3b82f6" stroke="#1f2933"/>
+<text x="271.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">warm</text>
+<text x="271.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">searched sometimes</text>
+<circle cx="447.0" cy="95.0" r="7" fill="#e5e7eb" stroke="#1f2933"/>
+<text x="447.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cold</text>
+<text x="447.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cheap, slow disks</text>
+<circle cx="623.0" cy="95.0" r="7" fill="#dc2626" stroke="#1f2933"/>
+<text x="623.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">delete</text>
+<text x="623.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">gone</text>
 </svg>

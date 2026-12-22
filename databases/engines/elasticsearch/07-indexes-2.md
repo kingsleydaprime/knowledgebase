@@ -4,187 +4,303 @@ id: 6334dd2f-9d49-4fd6-bbb7-f259b4752c1f
 
 # Indexes 2: Postings, Analysers and Paging, Worked
 
-**A posting is one entry in the inverted index, a document that contains a token; an analyser decides what the tokens are.**
+**When a search doesn't find what you expect, ask Elasticsearch to show you the words it saved.**
 
 ## Before you start
 <!-- bite: 39938843-3154-4640-86b9-f3389aa8c717 -->
 
-You should have read [[databases/engines/elasticsearch/06-indexes-1|06 — Indexes 1: Postings, Analysers and Paging]], which covered posting lists, analysers, keyword sub-fields and paging cost. This lesson carries straight on from it.
+You need:
 
-## What postings and analysers are
+- [[databases/engines/elasticsearch/06-indexes-1|06 — Indexes 1: Postings, Analysers and Paging]];
+- Elasticsearch running, with the six dishes in it;
+- the `es` shortcut from [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]].
+
+**After this lesson you will be able to:**
+
+1. see how Elasticsearch cuts up any text;
+2. build an inverted index by hand;
+3. find out why a search misses;
+4. go through results with a bookmark.
+
+**Not run yet:** these commands haven't been tried on a live server, so your replies may look slightly different.
+
+## What we are doing
 <!-- bite: e309fcfb-7d55-4daa-975f-0f9eb9264e22 -->
 
-Indexes 1 gave you postings, analysers and paging. What do they look like on real tokens and real pages?
+You know that text is cut into words, cleaned, and put in lists. But can you see it happen?
 
-## Worked example 1: one token, two posting lists
-<!-- bite: 6f908f74-0572-4ae7-947e-b05dbd444d52 -->
+Yes. Elasticsearch has a tool for that, called `_analyze`. You give it some text, and it shows you the words it would save. When somebody at work says, "The search is not finding my product," this is one of the first things to try.
 
-**Formula.** Posting list for token $t$ in field $f$ $=$ documents whose analysed $f$-tokens contain $t$, in document order. Search reads lists; it does not scan documents.
+## Think of it like this
+<!-- bite: d5ac5077-012a-4492-95b1-ccd011933c95 -->
 
-**Knowns:** token rice; fields `name` and `description`; six canonical documents modelled in Python.
+You put a yam in a blender and close the lid. You hear noise, but you can't see what's going on. `_analyze` takes the lid off. You pour something in and watch what comes out.
 
-**Want:** the rice posting list in each text field $= ?$
+**Where the picture stops working:** a blender really changes your yam. `_analyze` saves nothing and changes nothing. It only shows you.
 
-## Worked example 1 continued: one token, two posting lists
-<!-- bite: 255420c5-e525-4270-acf6-44f462629c49 -->
-
-**Put in the values:** `name` tokens containing rice sit in dishes $\mathbf{[1, 5]}$. `description` tokens containing rice also sit in dishes $\mathbf{[1, 5]}$ — Jollof rice's description says rice, Fried rice's description begins with it. The keyword `tags` entry for the whole label rice likewise points at $\{1, 5\}$, by exact-value machinery rather than tokens. Three structures, one answer set, and a search for rice reads two short lists instead of six documents: that reads-lists-not-documents property is the inverted index earning its write-time bill.
-
-![Token rice posting to dishes 1 and 5 in name, in description, and as a whole keyword tag, modelled lists.](images/es-04-postings-rice.svg)
-
-## Worked example 2: the analyser chain, both sides
+## Step 1: watch the text being cut
 <!-- bite: 936eb9be-81b7-4207-94ba-c7ccf51cbead -->
 
-**Formula.** Tokens out $=$ lowercase filter applied to tokeniser output, in that order, at index time and again at match-query time. Term queries skip the chain entirely.
+```sh
+es POST /_analyze '{"analyzer":"standard","text":"Jollof Rice!"}'
+```
 
-**Knowns:** document text Jollof Rice! with capital letters and an exclamation mark; query text JOLLOF.
+**Your guess:** what words come out?
 
-**Want:** the indexed tokens, and the query token $= ?$
+**The answer:** two tokens, `jollof` and `rice`. The capital letters and the exclamation mark are gone.
 
-## Worked example 2 continued: the analyser chain, both sides
+![Jollof Rice with an exclamation mark is cut into two words, then changed to small letters. The same is done to what you search for.](images/es-04-analyser-chain.svg)
+
+## Try some strange ones
 <!-- bite: 80760971-add6-4ce6-a043-c45c71a18874 -->
 
-**Put in the values:** the standard tokeniser splits Jollof Rice! into Jollof and Rice — the exclamation mark is a separator, not a token. The lowercase filter folds both: $\mathbf{jollof}$ and $\mathbf{rice}$ are the indexed tokens, in that order. The query JOLLOF walks the same chain and arrives as $\mathbf{jollof}$, so the match finds dish $1$'s posting list. A term query sending JOLLOF would compare the raw string against stored whole values and miss, because term never runs the chain — worked example 2 of lesson 05, now with its machinery showing.
+Guess each one first:
 
-![The standard analyser chain: tokenise Jollof Rice, lowercase both tokens, and run the same chain on the query.](images/es-04-analyser-chain.svg)
+```sh
+es POST /_analyze '{"analyzer":"standard","text":"JOLLOF"}'
+es POST /_analyze '{"analyzer":"keyword","text":"Jollof Rice!"}'
+es POST /_analyze '{"analyzer":"standard","text":"Lagos nights"}'
+es POST /_analyze '{"analyzer":"english","text":"Lagos nights"}'
+```
 
-## Worked example 3: union names four, intersection names none
+**What to look for:**
+
+1. "JOLLOF" becomes `jollof`. This is why capital letters don't matter to `match`.
+2. The `keyword` one gives back `Jollof Rice!` in one piece, untouched.
+3. `standard` keeps `nights`, with the s.
+4. `english` cuts it to `night`. It also cuts `lagos` to `lago`! It thinks that s is an ending too, which shows you it only knows English.
+
+## Step 2: build the index by hand
+<!-- bite: 6f908f74-0572-4ae7-947e-b05dbd444d52 -->
+
+Take a pen. Here are three new drinks:
+
+| Id | Name |
+|---|---|
+| 1 | Cold Zobo |
+| 2 | Zobo with Ginger |
+| 3 | Ginger beer |
+
+Cut each name into words, change them to small letters, and write each word once with its ids beside it. Do it before you look at the next part.
+
+## Your list should look like this
+<!-- bite: 255420c5-e525-4270-acf6-44f462629c49 -->
+
+| Word | Drinks |
+|---|---|
+| beer | 3 |
+| cold | 1 |
+| ginger | 2, 3 |
+| with | 2 |
+| zobo | 1, 2 |
+
+Did you remember `with`? The standard analyser keeps small words too.
+
+Now answer from your list, without looking at the names:
+
+- "zobo" **or** "ginger": 1, 2, 3
+- "zobo" **and** "ginger": only 2
+
+You've just done by hand what Elasticsearch does for you.
+
+## Step 3: join the lists
 <!-- bite: d16a4157-6a2d-4eb8-9bc6-b0d7bd1ccb30 -->
 
-**Formula.** Or hits $=$ union of posting sets. And hits $=$ intersection. Cost driver $=$ sizes of the lists read (whole-value sets here for the keyword tags).
+Back to the dishes. Search for dishes with the tag `rice` or `vegan`:
 
-**Knowns:** tags rice $= \{1, 5\}$; tags vegan $= \{2, 6\}$ over the six dishes.
+```sh
+es GET /dishes/_search '{"query":{"terms":{"tags":["rice","vegan"]}}}'
+```
 
-**Want:** union size, intersection size, and the members $= ?$
+`terms`, with an s, means "any of these values".
 
-## Worked example 3 continued: union names four, intersection names none
+**Your guess:** `rice` is on 1 and 5, and `vegan` is on 2 and 6. How many come back?
+
+**The answer:** 4 dishes, which are 1, 2, 5 and 6.
+
+## Now ask for both tags
 <!-- bite: 52e3b78a-0936-4fe2-a121-e81e6b4ad4bd -->
 
-**Put in the values:** union $= \{1, 5\} \cup \{2, 6\} = \mathbf{\{1, 2, 5, 6\}}$, $\mathbf{4}$ dishes — every dish tagged rice or vegan. Intersection $= \{1, 5\} \cap \{2, 6\} = \mathbf{\varnothing}$, $\mathbf{0}$ dishes, because no canonical dish carries both labels. The empty intersection is a correct answer, not a failure: the lists were read, priced by their sizes $2$ and $2$, and the merge proved disjointness without touching the other $2$ dishes' documents at all.
+```sh
+es GET /dishes/_search '{"query":{"bool":{"filter":[
+  {"term":{"tags":"rice"}},
+  {"term":{"tags":"vegan"}}]}}}'
+```
 
-![Tag posting sets sized two each: their union names four dishes and their intersection names none, modelled.](images/es-04-set-ops.svg)
+**The answer:** 0. No dish has both tags.
 
-## Worked example 4: exact machinery for whole-name questions
+An empty answer isn't an error. The question was understood, and the honest reply is "none".
+
+![Two tags with two dishes each: together they name four dishes, and no dish is in both.](images/es-04-set-ops.svg)
+
+## Step 4: sort from A to Z
 <!-- bite: 56934e72-983e-4d6e-ad7b-323d4d07025b -->
 
-**Formula.** Exact whole-value hits, sorts and buckets $=$ reads over the keyword sub-field's stored strings, one whole value per document. Text-token lists answer none of these without the fielddata escape hatch.
+Try to sort by the name:
 
-**Knowns:** six dish names stored whole under `name.keyword`; the exact term Fried rice; alphabetical whole-name order.
+```sh
+es GET /dishes/_search '{"sort":[{"name":"asc"}]}'
+```
 
-**Want:** exact-term hits, and the first name in whole-value order $= ?$
+You get an error. Read it. Somewhere in there it tells you to use a keyword field instead. So do that:
 
-## Worked example 4 continued: exact machinery for whole-name questions
+```sh
+es GET /dishes/_search '{"sort":[{"name.keyword":"asc"}],"_source":["name"]}'
+```
+
+## What the sorting shows
 <!-- bite: 658199d3-abad-4c05-b88f-55bf5c5b6e2e -->
 
-**Put in the values:** term on `name.keyword` for Fried rice names $\mathbf{1}$ dish, dish $5$, whole string compared whole. Sorting the six stored names as whole values puts Beans and plantain first alphabetically — one of $\mathbf{6}$ names ordered without reading a single token list. Ask either question of the analysed `name` field and you are asking tokens to behave as whole strings; the sub-field exists so you never have to.
+The first name is Beans and plantain, then Fried rice, Jollof rice, Moi moi, Pounded yam and egusi, and Suya platter.
 
-![Whole-value questions routed to the keyword sub-field: exact terms, sorts and tag buckets all read stored strings.](images/es-04-keyword-subfield.svg)
+Be careful with one thing. A `keyword` keeps capital letters, and capitals are sorted *before* small letters. If somebody saves "akara" with a small a, it lands at the very bottom, after Suya platter. So save your names in the same style.
 
-## Worked example 5: deep paging examines nine hundred times more
+![Exact names, sorting and counting all use the keyword version of a field.](images/es-04-keyword-subfield.svg)
+
+## Step 5: turn the pages
 <!-- bite: 49d1685e-aea1-458c-8912-b55dc7f94f0b -->
 
-**Formula.** Positions examined $=$ from $+$ size. The returned page is always `size` documents; the examined window grows with depth.
+Two dishes per page, cheapest first. This is page 2:
 
-**Knowns:** two modelled requests over a large hit set: from $0$, size $10$; from $9000$, size $10$. Mama Put's own six dishes page as $(0,2), (2,2), (4,2)$ — $3$ pages.
+```sh
+es GET /dishes/_search '{
+  "from":2, "size":2,
+  "sort":[{"price":"asc"}],
+  "_source":["name","price"]}'
+```
 
-**Want:** positions examined by each request, and their ratio $= ?$
+**Your guess:** the prices in order are 900, 1200, 1500, 1800, 2000 and 2500. Skip two and show two.
 
-## Worked example 5 continued: deep paging examines nine hundred times more
+**The answer:** Jollof rice (1500) and Fried rice (1800).
+
+## Go too deep on purpose
+<!-- bite: 1da4dff6-a30c-4a58-aaed-29923f85cdd4 -->
+
+Now go too deep and see what happens:
+
+```sh
+es GET /dishes/_search '{"from":10000,"size":10}'
+```
+
+You get an error, because 10000 + 10 is more than the 10,000 limit. And it doesn't matter that you have only six dishes. It refuses the *question*.
+
+![To show ten results: page 1 ranks 10, and page 901 ranks 9010.](images/es-04-pagination.svg)
+
+## Step 6: use a bookmark
 <!-- bite: ad99e459-e786-4537-b8d2-4fac55d70c46 -->
 
-**Put in the values:** shallow page examines $0 + 10 = \mathbf{10}$ positions. Deep page examines $9000 + 10 = \mathbf{9010}$ positions for the same $10$ documents handed back. Ratio $= 9010 \div 10 = \mathbf{901}$ times as many positions examined, one division after the two additions. On six dishes nobody feels this; on a grown menu the `from` a user can type becomes a bill the cluster pays per request, which is why deep paging moves to a `search_after` cursor over a tie-broken sort — named, priced, and left as the advanced path it is.
+Get the first page, sorted by price and then by name:
 
-![Positions examined for one ten-document page: ten from the top against nine thousand and ten from deep down, modelled.](images/es-04-pagination.svg)
+```sh
+es GET /dishes/_search '{
+  "size":2,
+  "sort":[{"price":"asc"},{"name.keyword":"asc"}],
+  "_source":["name"]}'
+```
+
+Look at the last dish in the reply. It has a `sort` part: `[1200, "Beans and plantain"]`. That's your bookmark. Put it in the next request:
+
+```sh
+es GET /dishes/_search '{
+  "size":2,
+  "sort":[{"price":"asc"},{"name.keyword":"asc"}],
+  "search_after":[1200,"Beans and plantain"],
+  "_source":["name"]}'
+```
+
+You get Jollof rice and Fried rice, and no counting from the top.
+
+Why do we sort by the name too? If two dishes both cost 1200, the price alone can't say which one you stopped at. The name settles it.
 
 ## Common pitfalls
 <!-- bite: f57e4342-1f59-4d45-95bc-a1c5f0b2a280 -->
 
-1. **Expecting term to analyse.** Term compares raw whole values; case and punctuation are part of the comparison (worked example 2). Folded questions belong to match.
-2. **Aggregating or sorting on the text field.** Tokens are not whole values. Route exact sorts, buckets and terms to keyword fields and sub-fields (worked example 4) instead of reaching for fielddata.
-3. **Assuming the standard analyser removes stop words.** It does not; and and with tokenise like any word in the declared standard chain (section 2). A custom analyser is a declared choice with its own lessons to verify, not a default to assume.
-4. **Typing deep pages with from.** Examined positions grow with `from` (worked example 5). User-typed offsets are a cost dial; cursors over sort keys are the deep path.
-5. **Believing the inverted index is free on writes.** Every analysed field pays posting maintenance per write — the theory lesson's secondary-structure bill, paid in segments (lesson 10).
-6. **Searching keyword fields for fragments.** Tags rice matches the whole label rice and never the fragment ric. Fragment questions belong to analysed text.
+1. **Using `term` with what somebody typed.** Their capital letters will ruin it. Use `match`.
+2. **Sorting or counting on a `text` field.** You get an error. Use the `keyword` version.
+3. **Thinking small words are removed.** The standard analyser keeps "and" and "with".
+4. **Letting people type any page number.** Deep pages are heavy. Give them a "Next" button and use `search_after`.
+5. **Making every field `text`.** Each one needs its own lists, and that's more work every time you save. Ask first, "Will anybody search inside this?"
 
-## Limits: where this index bends
+## When a search finds nothing
 <!-- bite: 2512883b-68e1-4651-be38-e8db13fc1592 -->
 
-- **One structure per field, priced per field.** Adding analysed fields multiplies posting maintenance on every write. Analyse what questions ask; store the rest as keywords or not at all.
-- **Token lists are per field and per shard.** Name postings and description postings are separate dictionaries, and lesson 11 splits them across shard copies; the merge picture holds, the lists just arrive from more places.
-- **Scores need the lists plus statistics.** Frequencies and document counts feed the ranking model of lesson 04; an empty intersection or a rare token changes scores, not just hit sets. Live scoring details remain queued checks.
-- **All lists here are modelled.** No server built these postings for this subject. The Python analyser in the diagram script asserts every list and count over the canonical six documents, and a live run's explain and profile outputs are the queued confirmation.
+Next time a search misses something you *know* is there, go through these in order:
+
+1. Is the document there? Get it by its id.
+2. What type is the field? Check with `es GET /dishes/_mapping`.
+3. What words were saved? Put the saved text in `_analyze`.
+4. What words are you searching? Put your search text in `_analyze` too.
+5. Do the two sets of words share anything? If they don't, you've found the problem.
 
 ## Check your understanding: worked problems
 <!-- bite: 8b5b1b16-372a-4899-8ded-6fade9439dc4 -->
 
-Fresh numbers, same methods. The first two answers are asserted in the diagram script's quiz checks.
-
-1. <!-- q: exact id="44528a57" answer="520" -->
-   A request asks from $500$ with size $20$. How many hit positions are examined to return the page?
+1. <!-- q: exact id="44528a57" answer="4040" -->
+   A shop shows 40 products on a page and uses `from` and `size`. A customer opens page 101, so `from` is 4000. How many products must be ranked to show that page?
 
    <details><summary>Answer</summary>
 
-   520. Examined $= 500 + 20 = \mathbf{520}$, worked example 5's addition at a shallower depth than the lesson's $9000$.
+   4040. It ranks the 4000 it skips and the 40 it shows: 4000 + 40 = 4040.
+
    </details>
 
-2. <!-- q: exact id="098d2994" answer="1" -->
-   Over the six canonical dishes, the keyword `tags` value spicy posts to how many dishes?
+2. <!-- q: exact id="098d2994" answer="3" -->
+   Four books are called "The Lagos Story", "Lagos by Night", "Night Market" and "A Lagos Night". The field is `text`. How many ids are in the posting list for `lagos`?
 
    <details><summary>Answer</summary>
 
-   1. Only dish $4$, Suya platter, carries the whole label spicy: $\mathbf{1}$, the posting-set size worked example 3's method reads directly.
+   3. The first, second and fourth titles have the word. "Night Market" doesn't.
+
    </details>
 
 3. <!-- q: open id="cee922c8" -->
-   Token fried posts to $[5]$ in `name` and $[2, 5]$ in `description`. A name-only match for fried rice hits which dishes, and why does dish $2$ miss?
+   A dish is called "Yam porridge" and its description says "Soft yam cooked in palm oil". A search for "palm" on `name` finds nothing. Why? How do you fix the search?
 
    <details><summary>Answer</summary>
 
-   Model answer: dishes $5$ and $1$ — name fried $[5]$ union name rice $[1, 5]$. Dish $2$ misses because its fried token lives only in its description, and a name-only query never reads that field's lists (worked example 1's per-field lists).
+   Model answer: Each field has its own list. "palm" is in the list for `description`, not in the one for `name`. I'd search both fields with `multi_match`, and give the name a boost if a match there should count more.
+
    </details>
 
 4. <!-- q: open id="c597c598" -->
-   A menu page offers page numbers a user can type, letting `from` grow without bound. Name the cost mechanism and the honest alternative.
+   A website has a box where people can type a page number. Somebody types 900 and the site becomes slow. Explain why, and say what you would do instead.
 
    <details><summary>Answer</summary>
 
-   Model answer: examined positions $=$ from $+$ size grow with the typed offset, so each deep page re-scores and re-collects every skipped hit (worked example 5). The alternative is a `search_after` cursor keyed on the sort values with a unique tie-breaker, paging forward from the last returned hit instead of counting from the top.
+   Model answer: To show page 900, Elasticsearch must rank every result before it and then throw them away. I'd replace the box with a "Next" button that uses `search_after`, so each page starts from the last result of the page before.
+
    </details>
 
-## Practice: open the lists yourself
+## Practice: solve a missing dish
 <!-- bite: 9e0e38c8-236b-4fcc-9847-e8d896534a41 -->
 
-1. Write the token lists for name and description over the six dishes by hand (analyser chain first), then check rice, fried and the description-only hits against worked examples 1 and 3.
-2. Run the tag unions and intersections for rice, vegan and spicy; confirm $4$ for the lesson 06 union and $0$ for rice-and-vegan.
-3. Page the six dishes by `from`/`size` in twos ($3$ pages), then compute the modelled deep-page bill for from $9000$, size $10$ by the formula.
-4. Sort by `name.keyword` and confirm Beans and plantain lands first.
+A customer says, "I searched for 'beans' and your Moi moi didn't come up. But it's made from beans!"
 
-**Done when** your hand-built lists match the modelled postings, the union and intersection counts are $4$ and $0$, the page walk covers $6$ dishes in $3$ pages, and the deep-page arithmetic reads $9010$ examined for $10$ returned.
+1. Look at the description of dish 6. What word does it have instead?
+2. Use `_analyze` with `standard` on "beans", then on that description. Do they share a word?
+3. Try both again with `english`. Do they share one now?
+4. Write one sentence explaining the problem to the customer.
+
+**Done when** you can say why `standard` misses it and `english` finds it.
 
 ## Before moving on
 <!-- bite: 7b28a067-d60d-4462-be3a-4d767e67fcfe -->
 
-You are ready for the next note when you can, without looking:
+You took the lid off. You saw text turned into tokens, built an index with a pen, joined lists, and turned pages with a bookmark. And when a search misses, you know how to find out why.
 
-- build posting lists for a token in two fields and merge them for or and and;
-- trace the standard analyser chain on a document and on a query;
-- price pagination by from $+$ size and name the cursor alternative.
-
-**Recap:** the inverted index stores tokens pointing at documents per field, the standard analyser (tokenise, lowercase) runs on both sides of a match, keyword sub-fields carry whole values for exact work, and offset paging bills by depth — all modelled lists over the canonical six, asserted in code.
+So far, only you have been using this index. What happens when two people change the price of Jollof rice at the same moment?
 
 **Previous:** [[databases/engines/elasticsearch/06-indexes-1|06 — Indexes 1: Postings, Analysers and Paging]].
 
-**Next:** [[databases/engines/elasticsearch/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: Refresh, Versions and Bulk]]. Visibility gets honest: refresh windows, optimistic writes by sequence number, bulk shape, and the multi-document transactions this engine plainly does not offer.
+**Next:** [[databases/engines/elasticsearch/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: Refresh, Versions and Bulk]].
 
 ## Related
 <!-- bite: 78b1db24-fcc6-414c-a877-82552329137d -->
-- Previous: [[databases/engines/elasticsearch/06-indexes-1|06 — Indexes 1: Postings, Analysers and Paging]] — posting lists, analysers, keyword sub-fields and paging cost.
 
-- Theory counterpart: [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]], secondary structures as the shared idea, B-tree there and inverted index here.
-- The documents these lists index: [[databases/engines/elasticsearch/02-modelling-the-data-1|02 — Modelling the Data 1: Mappings, Text and Keyword]].
-- Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
+- [[databases/12-b-trees-and-indexes-1/index|12 — B-Trees and Indexes 1: Why a B-Tree]], the kind of index PostgreSQL uses.
+- [[databases/engines/elasticsearch/index|Elasticsearch]], the subject home.
 
 ## About this lesson
 <!-- bite: d55a9507-55db-462f-accb-8be7bd137903 -->
 
-**Level:** Intermediate. Lesson 07 of the Elasticsearch subject, part 2 of 2 on indexes. Covers the inverted index and posting lists per field, union and intersection merging priced by list size, the standard analyser chain on document and query sides, keyword sub-fields for exact sorts and buckets, and `from`/`size` pagination cost with the `search_after` cursor named. Folded from the former NoSQL reference §7.4 (mapping with analysers and keyword sub-fields) adapted to Mama Put, and credited here rather than copied; the reference's custom analyser payload (stop and snowball filters) is corrected rather than carried — the declared standard chain used here keeps stop words as tokens, and a custom chain is presented as a declared choice to verify live, not as the dishes default. **WRITTEN-NOT-RUN throughout:** every posting list and count is modelled by the Python analyser in `scripts/diagrams/db_engines_elasticsearch.py` over the canonical six documents and asserted there; no server built an index for this subject.
+**Level:** Beginner, part 2 of 2. **Covers:** the `_analyze` tool, building an inverted index by hand, joining posting lists, sorting on a keyword, `from` and `size`, and `search_after`. The commands haven't been run on a live server yet. The lists, orders and counts are checked in `scripts/diagrams/db_engines_elasticsearch.py`.

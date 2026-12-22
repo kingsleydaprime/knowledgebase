@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="720" height="170" role="img">
-<title>Two writers, one seq_no: the stale conditional update loses (modelled)</title>
+<title>Two people change one price</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="360.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Two writers, one seq_no: the stale conditional update loses (modelled)</text>
+<text x="360.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Two people change one price</text>
 <line x1="50.0" y1="95.0" x2="670.0" y2="95.0" stroke="#1f2933" stroke-width="2"/>
 <circle cx="99.6" cy="95.0" r="7" fill="#1f2933" stroke="#1f2933"/>
-<text x="99.6" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">read seq_no 12</text>
-<text x="99.6" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">both writers see it</text>
-<circle cx="360.0" cy="95.0" r="7" fill="#dc2626" stroke="#1f2933"/>
-<text x="360.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">rival lands first</text>
-<text x="360.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">seq_no 13, price 1600</text>
-<circle cx="639.0" cy="95.0" r="7" fill="#059669" stroke="#1f2933"/>
-<text x="639.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">my write refused</text>
-<text x="639.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">409 conflict, retry at 13</text>
+<text x="99.6" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">both read</text>
+<text x="99.6" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">number 0, price 1500</text>
+<circle cx="360.0" cy="95.0" r="7" fill="#059669" stroke="#1f2933"/>
+<text x="360.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Ngozi saves</text>
+<text x="360.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">number 6, price 1600</text>
+<circle cx="639.0" cy="95.0" r="7" fill="#dc2626" stroke="#1f2933"/>
+<text x="639.0" y="77.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Tunde saves</text>
+<text x="639.0" y="133.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">refused: 409</text>
 </svg>

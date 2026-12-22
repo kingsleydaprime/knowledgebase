@@ -4,187 +4,286 @@ id: 63c8720a-fda5-4612-a590-988c0500de5f
 
 # Operating It 2: Health, Allocation, Slow Log and ILM, Worked
 
-**Cluster health, shard allocation, the slow log and index lifecycle management (ILM) are the readings that say what an Elasticsearch cluster is doing.**
+**Practise reading the warning lights on a quiet day, so that you're calm on a bad one.**
 
 ## Before you start
 <!-- bite: fd1fda06-48a3-45b5-b5e3-fcb1155d2d26 -->
 
-You should have read [[databases/engines/elasticsearch/13-operating-it-1|13 — Operating It 1: Health, Allocation, Slow Log and ILM]], which covered health colours, allocation explain, the slow log, indexing pressure and ILM. This lesson carries straight on from it.
+You need:
 
-## What the cluster readings say
+- [[databases/engines/elasticsearch/13-operating-it-1|13 — Operating It 1: Health, Allocation, Slow Log and ILM]];
+- Elasticsearch running with the six dishes, and the `es` shortcut from [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]].
+
+**After this lesson you will be able to:**
+
+1. turn a cluster yellow, find the reason, and fix it;
+2. catch a search in the slow log;
+3. decide which slow search to fix first;
+4. write a plan that deletes old data.
+
+**Not run yet:** these commands haven't been tried on a live server, so your replies may look slightly different.
+
+## What we are doing
 <!-- bite: f84a4c82-79d8-48ab-92a9-9e18398869c0 -->
 
-Operating It 1 gave you the health, allocation and slow-log readings. What do they say on a real cluster?
+You've learnt what the warning lights mean. But would you recognise one at two in the morning, with your phone ringing?
 
-## Worked example 1: three colours, counted
+Let's cause each problem ourselves, look at it closely, then fix it. We'll always go in the same order: **see the sign, ask why, fix, check again.**
+
+## Think of it like this
+<!-- bite: b549c37c-d798-4d0c-84a1-1872b0ea9d68 -->
+
+In school they do fire drills. The bell rings, everybody walks out, and there's no fire at all. It feels silly. But the day there's a real fire, nobody stands there asking where the door is.
+
+**Where the picture stops working:** in a fire drill nothing burns. Here we really do break something small, and really fix it.
+
+## Step 1: check that all is well
 <!-- bite: d4799944-2126-49e3-bc9d-930f5743d7cf -->
 
-**Formula.** Colour $=$ f(assigned primaries, assigned replicas, unassigned copies). Green $=$ zero unassigned; yellow $=$ a replica unassigned; red $=$ a primary unassigned or lost.
+```sh
+es GET /_cluster/health
+es GET '/_cat/indices?v'
+```
 
-**Knowns:** modelled states — laptop $1$ primary $0$ replicas assigned; same node with $1$ replica requested; a primary taken away in drill.
+The second one lists your indexes, one on each line, with the health of each. If you see yellow already, look at which index it is. It's probably one that you made without setting `number_of_replicas` to 0.
 
-**Want:** the colour in each state, and the document consequence $= ?$
-
-## Worked example 1 continued: three colours, counted
+## Step 2: turn it yellow
 <!-- bite: fa37d895-c283-48cf-817c-476bca888858 -->
 
-**Put in the values:** all copies assigned names $\mathbf{green}$, documents serving from the single primary. Replica requested on one node names $\mathbf{yellow}$: $\mathbf{1}$ replica unassigned, documents still serving — the lesson 11 placement refusal wearing its panel colour. Primary lost names $\mathbf{red}$: that shard's documents unavailable until promotion, restore or rebuild. Read the counts behind the colour first; the same yellow that is routine on a laptop is a capacity alarm on a grown cluster, and the counts, not the mood, tell you which.
+Ask for a spare copy that has nowhere to go:
 
-![Health colours as shard-assignment states: green assigned, yellow replica waiting, red primary lost, modelled panel.](images/es-09-health-colours.svg)
+```sh
+es PUT /dishes/_settings '{"number_of_replicas":1}'
+es GET /_cluster/health
+```
 
-## Worked example 2: the refusal, named by signal
+**Your guess:** can you still search the dishes?
+
+**The answer:** yes. It's yellow, not red. The primary is fine, so every search works.
+
+![Green: everything is in place. Yellow: a replica is waiting. Red: a primary is missing.](images/es-09-health-colours.svg)
+
+## Step 3: ask why
 <!-- bite: 8108c89f-3f03-4d12-802c-47b7aa377377 -->
 
-**Formula.** Placement verdict $=$ the first deciding signal in allocation order: same-node awareness, then capacity (disk watermark), then eligibility. The explain signal reports it by name per node considered.
+Pretend you don't know the reason. Ask:
 
-**Knowns:** modelled verdicts for the dishes replica shard $0$: one-node laptop; then a two-node cluster whose second node is past its flood-stage watermark.
+```sh
+es GET /_cluster/allocation/explain '{"index":"dishes","shard":0,"primary":false}'
+```
 
-**Want:** each verdict's named reason $= ?$
+The reply is long. Look for these two:
 
-## Worked example 2 continued: the refusal, named by signal
+- `can_allocate`: it says `no`.
+- `deciders`: this is the list of rules that said no. Look at the `decider` name and the `explanation` beside it.
+
+## Reading the reason
 <!-- bite: c240b57f-cb53-4005-a5c7-4b44f42028ee -->
 
-**Put in the values:** on the one-node laptop the verdict reads NO with deciding signal $\mathbf{same\ node\ awareness}$ — the only node already holds the primary copy, so the replica has nowhere allowed to go. On the two-node cluster with a flooded second node the verdict reads NO with signal $\mathbf{disk\ watermark}$: the eligible-by-awareness node refuses new copies past the line. The fixes follow the names — add a node for the first, free or add disk for the second — and neither fix is found by turning unrelated dials. A live allocation-explain reply is the queued confirmation of these modelled sentences.
+You should find `same_shard`, with an explanation saying that a copy of this shard is already on this node.
 
-![Allocation-explain verdicts naming their deciding signals: same-node awareness, then disk watermark, modelled sentences.](images/es-09-allocation-explain.svg)
+Now you know the fix. There are two choices: add a node, or stop asking for a spare. On a laptop, we do the second:
 
-## Worked example 3: two slow searches in eight
+```sh
+es PUT /dishes/_settings '{"number_of_replicas":0}'
+es GET /_cluster/health
+```
+
+Did it turn green? Then you've finished the full round: sign, reason, fix, check.
+
+![Two common reasons for no home: the node already has a copy, or its disk is too full.](images/es-09-allocation-explain.svg)
+
+## Step 4: catch a slow search
 <!-- bite: 627df41b-03f8-4f3b-befe-b147ebc02aed -->
 
-**Formula.** Slow count $=$ durations at or over the stated threshold. Slow total $=$ sum of those durations. Rank shapes across days by total time, not by single slowest call.
+Your searches are fast, because there are only six dishes. So we set the limit to 0, which means "write down everything":
 
-**Knowns:** modelled durations in milliseconds $[12, 45, 8, 130, 22, 250, 31, 60]$; threshold $100$ ms.
+```sh
+es PUT /dishes/_settings '{"index.search.slowlog.threshold.query.warn":"0ms"}'
+es GET /dishes/_search '{"query":{"match":{"name":"rice"}}}'
+docker logs --tail 5 mama-put-es
+```
 
-**Want:** slow count, slow total, and the ordinary count $= ?$
+Look for a line that mentions `slowlog`. It has the time it took, and the search itself.
 
-## Worked example 3 continued: two slow searches in eight
+Now turn it off again. `null` means "go back to normal":
+
+```sh
+es PUT /dishes/_settings '{"index.search.slowlog.threshold.query.warn":null}'
+```
+
+## Work through a real list
 <!-- bite: 5a0292ea-93bf-4fbc-bc5b-0919dfd513c9 -->
 
-**Put in the values:** durations at or over $100$ are $130$ and $250$: slow count $= \mathbf{2}$ of $8$. Slow total $= 130 + 250 = \mathbf{380}$ ms, one addition after the two comparisons ($12, 45, 8, 22, 31, 60$ all below the line, $\mathbf{6}$ ordinary searches). The slow log's job is exactly this reduction — a day's tail, named — and the threshold is a stated reporting line: set it at $200$ ms and the count becomes $1$ with total $250$, mechanically, which is why the team writes the line down before incidents argue about it.
+Eight searches took these times, in milliseconds: 12, 45, 8, 130, 22, 250, 31, 60. The limit is 100 ms.
 
-![Eight modelled searches against a stated 100 ms threshold: two slow, totalling 380 ms, the rest ordinary.](images/es-09-slow-log.svg)
+- Which ones are written down? 130 and 250. That's **2**.
+- How much time did those two take together? $130 + 250 = \mathbf{380}$ ms.
+- What if the limit were 50? Then 60 joins them, and you'd have 3.
 
-## Worked example 4: ten bursts in, two bounced politely
+![Of eight searches, two took 100 ms or more, so only those two are written down.](images/es-09-slow-log.svg)
+
+Choose the limit before there's trouble. If it's too low, the log is full of noise. If it's too high, you miss the problem.
+
+## Which one first?
+<!-- bite: 6c33529b-5375-4df0-9a19-63d3c07fbccd -->
+
+Three searches from one day:
+
+| Search | Time each | Times a day | Total |
+|---|---|---|---|
+| Menu page | 40 ms | 50,000 | 2,000,000 ms |
+| Evening report | 5,000 ms | 1 | 5,000 ms |
+| Name search | 300 ms | 2,000 | 600,000 ms |
+
+The report looks terrible, 5 whole seconds! But it runs once, and Mama Put can wait 5 seconds in the evening. The menu page is the one working your server hardest, even though it would never reach a 100 ms slow log.
+
+So the slow log is a good start, but it isn't the full story. Ask how often, too.
+
+## Step 5: when you're told to wait
 <!-- bite: d8854a93-5768-40a7-842c-8023cffd4f4a -->
 
-**Formula.** Burst outcome $=$ accepted $+$ rejected $=$ offered, with rejected work retried idempotently under the same document ids. Rejections protect translogs and merges; they are not dropped writes.
+You send 10 bulk requests at once. 8 are accepted and 2 come back with 429. What do you have?
 
-**Knowns:** modelled burst — $10$ bulk requests offered to one node under indexing pressure.
+$$8 + 2 = 10$$
 
-**Want:** accepted, rejected, and the retry obligation $= ?$
+Nothing is missing. You know exactly which 2 to send again. If your dishes keep the same ids, sending one twice does no harm either.
 
-## Worked example 4 continued: ten bursts in, two bounced politely
+![Ten bulk requests arrive together. Eight are accepted, and two are told to come back.](images/es-09-indexing-pressure.svg)
+
+## How long to wait
 <!-- bite: c8b6c550-94ac-4662-a0b9-ceabe50c7192 -->
 
-**Put in the values:** accepted $= \mathbf{8}$, rejected $= \mathbf{2}$, and $8 + 2 = \mathbf{10}$ offered — the sum closes, nothing vanished. The $2$ rejected requests carry the same document ids on retry (lesson 08's per-document honesty, lesson 15's sync design), so a retried landing converges to the same copy instead of duplicating it. The operator reads the $2$ as load evidence — burst size, merge backlog, node count — not as data loss, because the rejection named itself in the reply.
+A common way is to double the waiting time after each refusal:
 
-![A burst of ten bulk requests under indexing pressure: eight accepted, two rejected for idempotent retry, modelled.](images/es-09-indexing-pressure.svg)
+| Try | Wait before it |
+|---|---|
+| 1 | none |
+| 2 | 1 second |
+| 3 | 2 seconds |
+| 4 | 4 seconds |
+| 5 | 8 seconds |
 
-## Worked example 5: lifecycle phases, and the index they are not for
+By the fifth try, you've waited $1 + 2 + 4 + 8 = 15$ seconds in total. Why double it? If the node is really struggling, asking every second only makes it worse. Give it room to breathe.
+
+## Step 6: a plan for old logs
 <!-- bite: 601d712b-8f18-4bb0-8c9d-39f7ef2a5437 -->
 
-**Formula.** Phase order $=$ hot $\rightarrow$ warm $\rightarrow$ cold/frozen $\rightarrow$ delete, advanced by age or rollover size in a lifecycle policy. Applicability $=$ append-only, cooling, expirable data.
+This plan starts a new index each day, or when a shard reaches 30 GB. It deletes an index 30 days after it stops being the newest:
 
-**Knowns:** a log-shaped index (born writing, cools to read-only, ages out) versus the dishes index (six mutable documents, sync-updated, rebuildable per lesson 12).
+```sh
+es PUT /_ilm/policy/app_logs '{
+  "policy": { "phases": {
+    "hot": { "actions": {
+      "rollover": { "max_age": "1d", "max_primary_shard_size": "30gb" } } },
+    "delete": { "min_age": "30d", "actions": { "delete": {} } }
+  } }
+}'
+es GET /_ilm/policy/app_logs
+```
 
-**Want:** the phase count, and the dishes verdict $= ?$
+Starting a new index when the old one is big or old enough is called **rollover**. It's like starting a new notebook each term.
 
-## Worked example 5 continued: lifecycle phases, and the index they are not for
+## Why cut logs into days?
 <!-- bite: ba6d2446-1c6b-4949-b608-b06c112e1265 -->
 
-**Put in the values:** the modelled lifecycle walks $\mathbf{4}$ named phases in the timeline (hot, warm, cold, delete; frozen rides between cold and delete in fuller policies) — each transition a policy action on age or size, rollover cutting fresh hot indexes as receipts move down. The dishes verdict: $\mathbf{not\ applied}$. Six documents updated in place and rebuilt on doubt have no cooling curve and no expiry worth a policy; lesson 12's drill is their lifecycle. Naming ILM here, scoped to log shapes, keeps the next operator from either overselling it to the menu or dismissing it for the logs.
+Why not keep all the logs in one big index, and delete the old lines?
 
-![Lifecycle phases for a log-shaped index from hot writing to aged-out deletion, named and scoped, modelled timeline.](images/es-09-ilm-phases.svg)
+Think back to lesson 10. Deleting documents only *marks* them, and the space comes back later, after a lot of merging. But deleting a whole index just removes its files. It's quick, and the space is free at once.
+
+So one index for each day, and you throw away the full day.
+
+![The life of a log index: written while hot, kept cheaply while warm and cold, then deleted.](images/es-09-ilm-phases.svg)
+
+This policy isn't attached to anything yet, so it won't touch your dishes. Remove it with `es DELETE /_ilm/policy/app_logs`.
 
 ## Common pitfalls
 <!-- bite: 8723899a-a68b-4d65-a357-1f0133132351 -->
 
-1. **Reading yellow as data loss.** Yellow is an unassigned replica count (worked example 1); on one node it is routine. Read assigned/unassigned before reacting.
-2. **Guessing placement refusals.** Allocation explain names the deciding signal (worked example 2). Add nodes for awareness refusals, disk for watermark refusals — the fix follows the sentence.
-3. **Logging every search to find slow ones.** The slow log exists to record the tail over a stated threshold (worked example 3); everything-recorded is noise, nothing-recorded is blindness. Write the threshold down.
-4. **Ranking by the single slowest call.** Total time across calls ranks shapes; one $900$ ms outlier with three calls is a smaller day than $50$ ms $\times$ $10000$ (section 3's discipline, as in every engine subject).
-5. **Treating pressure rejections as lost writes.** Rejected-under-pressure work is named and retried idempotently (worked example 4); the failure mode is a client that ignores the rejection, not a cluster that sent it.
-6. **Selling ILM to the dish index.** Lifecycle phases fit cooling logs (worked example 5); mutable rebuildable copies get lesson 12 drills instead of phase theatre.
+1. **Fixing before asking why.** Read the reason first. The wrong fix wastes your night.
+2. **Setting the slow log to 0 and forgetting it.** On a busy server it writes a line for every search and fills the disk.
+3. **Fixing the slowest search first.** Multiply by how often it runs.
+4. **Trying again at once after a 429.** Wait, and wait longer each time.
+5. **Putting ILM on data you need.** A delete phase really deletes. Never put it on your dishes.
 
-## Limits: where this panel bends
+## Things this lesson leaves out
 <!-- bite: 354f7a23-725c-49a9-8e44-fd3c2a035a64 -->
 
-- **Every reading is modelled.** No cluster ran for this subject, so health transitions, explain verdicts, slow-log entries and pressure counters are Python-modelled sentences over named mechanisms; live replies on the pinned 8 line are queued checks, setting spellings included.
-- **Thresholds are team choices.** $100$ ms in worked example 3 is a stated teaching line, not a vendor default claimed here; production lines are agreed against user-visible budgets and written down.
-- **Security operations are named, not taught.** Lesson 01's laptop security-off spelling must never reach production; authenticated users, roles and TLS (transport layer security) are the production panel this lesson points at without deep-teaching.
-- **Heap and operating-system tuning stay named.** JVM heap sizing was named in lesson 01; watermarks are read as signals here. Sizing either against a real workload is measurement work beyond this subject's counted examples.
+A real server needs more care than this. You'd also want:
+
+- passwords and a secure connection, which we turned off in lesson 01;
+- a tool that watches the health and sends you a message, so that you don't have to look;
+- enough memory, chosen by measuring your own searches.
+
+Each of these is a big topic. For now, you know the signs and where to find them.
 
 ## Check your understanding: worked problems
 <!-- bite: a8b6825b-7e35-43e5-ac9d-f8eb033979de -->
 
-Fresh numbers, same methods. The first two answers are asserted in the diagram script's quiz checks.
-
-1. <!-- q: exact id="50b505cc" answer="2" -->
-   Durations $[40, 110, 90, 300]$ ms are tested against a $100$ ms threshold. How many searches meet or exceed it?
+1. <!-- q: exact id="50b505cc" answer="3" -->
+   The slow log limit is 80 ms. Six searches take 79, 80, 15, 210, 95 and 60 ms. How many are written in the log?
 
    <details><summary>Answer</summary>
 
-   2. $110$ and $300$ only: $\mathbf{2}$ of $4$ — worked example 3's threshold count at the quiz's durations.
+   3. That's 80, 210 and 95. The one that took 79 is just under the limit.
+
    </details>
 
-2. <!-- q: exact id="26db6d05" answer="20" -->
-   A modelled burst of $20$ bulk requests lands $18$ and is rejected for retry on the rest. How many were offered in total if $2$ were rejected?
+2. <!-- q: exact id="26db6d05" answer="7" -->
+   You send 25 bulk requests. The first time, 18 are accepted and the rest get a 429. How many must you send again?
 
    <details><summary>Answer</summary>
 
-   20. $18 + 2 = \mathbf{20}$ offered — worked example 4's closing sum at the quiz's burst size.
+   7, because 25 − 18 = 7. The other 18 are done.
+
    </details>
 
 3. <!-- q: open id="9a458106" -->
-   Health reads red after a drill removes a primary's node while its replica survives elsewhere. State the document consequence and the two named roads back.
+   At night you get a message that the cluster is red. Write down the first three things you would do, in order.
 
    <details><summary>Answer</summary>
 
-   Model answer: red means a primary is unassigned or lost, so that shard's documents are unavailable despite the surviving copy not yet promoted (worked example 1). Roads back: let allocation promote the survivor and assign a replacement copy, or restore/rebuild the index per lesson 12 — then verify by count.
+   Model answer: First, look at `/_cat/indices` to see which index is red, so I know what customers can't reach. Second, use allocation explain on its primary shard, to read the reason. Third, fix that reason, for example by bringing back a dead node. If the primary can't come back, I restore a snapshot or rebuild from PostgreSQL.
+
    </details>
 
 4. <!-- q: open id="c94ef6cd" -->
-   Allocation explain answers NO on every node with deciding signal same-node awareness, in a two-node cluster that already holds the primary and (somewhere) should hold the replica. What inconsistency does the signal expose, and what do you check first?
+   Search works, but nobody can save anything. The health is green. What do you check first, and why?
 
    <details><summary>Answer</summary>
 
-   Model answer: awareness NO everywhere on two nodes means the second node's candidacy is being refused for the awareness reason too — i.e. both nodes are considered to hold a copy (possibly a stale copy left from an earlier placement or a same-host grouping). Check first where copies currently sit (shard listing) against the awareness attributes, because the explain verdict says placement bookkeeping, not capacity, is the blocker — worked example 2's signal discipline.
+   Model answer: The disk. When it's 95% full, Elasticsearch makes the indexes read-only, so searching works and saving fails. I'd free some space or add more, then check that saving works again.
+
    </details>
 
-## Practice: read the panel nightly
+## Practice: be on duty
 <!-- bite: f08a992b-358a-4616-9a40-ebf6216a960a -->
 
-1. Record health colour with assigned/unassigned counts at replicas $0$ and $1$ on the laptop; name which state is routine and why.
-2. Trigger the one-node replica refusal and read its allocation-explain verdict sentence by sentence.
-3. Set a slow threshold on a throwaway index, run the eight modelled-duration shapes as real searches of your own design, and count the log entries over your line.
-4. Burst-write past comfort on the throwaway index and record rejections; confirm retried items converge under the same ids.
+1. Ask a friend to break your cluster while you look away. They may change the replicas of either index.
+2. Find which index it is, and why, using only the commands in this lesson.
+3. Fix it, and check that it's green.
+4. Write a short note about what happened: the sign, the reason, the fix.
 
-**Done when** yellow is explained as an unassigned-replica count, the refusal's deciding signal is quoted correctly, the slow count matches durations-over-threshold arithmetic, and rejected burst items land on retry with no duplicates.
+**Done when** the cluster is green and your note would make sense to somebody who wasn't there.
 
 ## Before moving on
 <!-- bite: f0e4b6c7-ae70-4d4f-b3a5-d4bcb7274b25 -->
 
-You are ready for the next note when you can, without looking:
+You turned the light on, read the reason, and turned it off. You caught a search in the slow log, and you wrote a plan that throws away old logs by itself.
 
-- read health colours as shard counts and name the routine laptop yellow;
-- follow an allocation refusal to its deciding signal;
-- count slow work over a stated threshold and treat pressure rejections as named protection.
-
-**Recap:** operate by signals — health as assignments, explain verdicts naming refusals, slow logs reducing days to their expensive tail over a written threshold, pressure rejections protecting translogs and merges for idempotent retry, and ILM scoped to the log-shaped indexes it fits — modelled panel readings throughout, live cluster replies queued.
+One thing is still missing. All this time, *you* have been putting the dishes into Elasticsearch by hand. In a real shop, the program must do that, every time the menu changes. How?
 
 **Previous:** [[databases/engines/elasticsearch/13-operating-it-1|13 — Operating It 1: Health, Allocation, Slow Log and ILM]].
 
-**Next:** [[databases/engines/elasticsearch/15-from-a-backend-1|15 — From a Backend 1: Dual Write, CDC and Reconciling]]. The search copy meets application code: keeping it in sync by dual write, outbox-adjacent relay and change-data-capture against the rebuild backstop, with REST shapes and the client choice decided aloud.
+**Next:** [[databases/engines/elasticsearch/15-from-a-backend-1|15 — From a Backend 1: Dual Write, CDC and Reconciling]].
 
 ## Related
 <!-- bite: 94b9171b-c835-4602-b7f8-13191ae6a081 -->
-- Previous: [[databases/engines/elasticsearch/13-operating-it-1|13 — Operating It 1: Health, Allocation, Slow Log and ILM]] — health colours, allocation explain, the slow log, indexing pressure and ILM.
 
-- Theory counterpart: [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], signals-before-dials discipline spent on this panel.
-- The recovery roads the panel points to: [[databases/engines/elasticsearch/12-backups-and-recovery|12 — Backups and Recovery]].
-- Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
+- [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]], looking after any database.
+- [[databases/engines/elasticsearch/index|Elasticsearch]], the subject home.
 
 ## About this lesson
 <!-- bite: 59fc0172-bb82-4e7d-befe-1c0af0421690 -->
 
-**Level:** Intermediate. Lesson 14 of the Elasticsearch subject, part 2 of 2 on operating it. Covers cluster health colours as shard-assignment counts, allocation-explain verdicts (same-node awareness and disk watermarks named), slow-log threshold discipline with total-time ranking, indexing-pressure rejections as protection with idempotent retry, and ILM phases scoped honestly to log-shaped indexes rather than Mama Put's dish copy. Folded from the former NoSQL reference §8.4–§8.5 slices (search as a re-indexable copy; reach for a specialised engine only with measured need and operational capacity) adapted to this panel, and credited here rather than copied. **Modelled throughout, WRITTEN-NOT-RUN for clusters:** health transitions, explain sentences, slow-log counts and pressure outcomes are asserted in `scripts/diagrams/db_engines_elasticsearch.py`; live setting spellings, watermark defaults and explain payloads are queued checks on the pinned 8 line.
+**Level:** Beginner, part 2 of 2. **Covers:** causing and fixing a yellow cluster, allocation explain, the slow log, choosing what to fix, backing off after a 429, and an ILM policy. The commands haven't been run on a live server yet. The counts are checked in `scripts/diagrams/db_engines_elasticsearch.py`.

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 208" width="680" height="208" role="img">
-<title>multi_match best_fields with name boosted threefold (modelled scores)</title>
+<title>Scores when the name counts three times</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
-<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">multi_match best_fields with name boosted threefold (modelled scores)</text>
+<text x="340.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Scores when the name counts three times</text>
 <text x="240.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Fried rice</text>
 <rect x="250.0" y="45.0" width="300.0" height="24.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
-<text x="558.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">7.71</text>
+<text x="558.0" y="62.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">8.40</text>
 <text x="240.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Jollof rice</text>
-<rect x="250.0" y="87.0" width="120.2" height="24.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
-<text x="378.2" y="104.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3.09</text>
+<rect x="250.0" y="87.0" width="120.0" height="24.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="378.0" y="104.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3.36</text>
 <text x="240.0" y="146.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">Beans and plantain</text>
-<rect x="250.0" y="129.0" width="40.1" height="24.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
-<text x="298.1" y="146.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1.03</text>
+<rect x="250.0" y="129.0" width="32.9" height="24.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="290.9" y="146.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.92</text>
 </svg>

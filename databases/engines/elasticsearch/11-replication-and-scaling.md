@@ -4,155 +4,209 @@ id: eec41c98-09db-4b8f-b249-b0c953e3521e
 
 # Replication and Scaling
 
-**Replication in Elasticsearch is copying whole shards: an index's primary shards each hold the index split into Lucene pieces (lesson 10), and replicas are full copies of those primary shards placed on other nodes, serving reads and surviving node loss.**
+**If your data lives on only one computer, one bad day is enough to lose it.**
 
 ## Before you start
 <!-- bite: 9b9e35d3-2502-44fe-ae10-90def8fcc96a -->
 
 You need:
 
-- the Lucene shard anatomy of [[databases/engines/elasticsearch/10-how-it-stores-data|10 — How It Stores Data]] (segments plus translog per shard copy);
-- the theory counterpart first: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]] owns copies, leaders and scaling-out as ideas. This lesson teaches Elasticsearch's own scaling unit — primary and replica shards across nodes — and its allocation and role machinery, linking back instead of re-teaching the theory.
+- to know what a segment and a translog are, from [[databases/engines/elasticsearch/10-how-it-stores-data|10 — How It Stores Data]];
+- Elasticsearch running with the six dishes, and the `es` shortcut from [[databases/engines/elasticsearch/03-modelling-the-data-2|lesson 03]].
 
 **After this lesson you will be able to:**
 
-1. count primary shards, replicas and document copies for the dishes index at laptop and production settings;
-2. explain allocation: why a replica refuses the primary's node, and what yellow health on one node means;
-3. size primary shards with ceiling arithmetic under a named rule of thumb, and say when Mama Put outgrows one shard;
-4. name node roles and the master majority, with counts.
+1. tell a shard from a replica;
+2. explain why your laptop goes yellow when you ask for a spare copy;
+3. work out how many shards an index needs;
+4. say how many computers must agree before a decision is made.
 
-**How to study it:** all behaviour here is modelled — no multi-node cluster was run for this subject, and the single-node laptop cannot even assign a replica. Counts are asserted in `scripts/diagrams/db_engines_elasticsearch.py`; allocation verdicts are modelled judgements a live `_cluster/allocation/explain` must confirm (lesson 13 reads that signal).
+**Not run yet:** these commands haven't been tried on a live server, so your replies may look slightly different.
 
-## What replication and scaling in Elasticsearch is
+## What replication and scaling are
 <!-- bite: 5d577bad-22ca-4ee0-b291-7edfa43b0f7e -->
 
-One shard holds the whole menu today, so what are replicas for, where are copies allowed to live, and how big must Mama Put grow before one shard stops being the right answer? Scaling out means more primary shards (chosen at index creation, immutable afterwards) spread over more data nodes, with the cluster coordinating searches across the pieces. Replica counts, by contrast, can change at any time. Allocation is the cluster's placement machinery deciding which node may hold which copy — a primary and its replica never share a node by default, so one node loss leaves a live copy to promote.
+In the last lesson, the translog saved us from a crash. But the translog is on the disk. What if the disk itself dies?
 
-Mama Put today needs the opposite of drama: $1$ primary shard and, in production shape, $1$ replica across two nodes; on the laptop, $0$ replicas so health stays green with nowhere unassigned. This lesson prices that smallness honestly and shows the arithmetic that ends it.
+Then you need another copy, on another computer. Making and keeping such copies is **replication**.
+
+And there's a second problem. What if Mama Put grows so big that one computer can't hold all the data? Then you cut the data into pieces and share them between many computers. Growing like this is **scaling**.
+
+So copies are for *safety*, and pieces are for *size*. Keep those two apart in your head, and this whole lesson becomes easy.
+
+## The proper names
+<!-- bite: 27d95348-84b7-417a-a1ac-367fffb5b6a8 -->
+
+> **An index is split into primary shards, and each primary shard can have replica shards, which are full copies kept on other nodes.**
+
+Not too bad this time, is it? Three words to unpack:
+
+1. **Primary shard**: This is one piece of the index. Each document lives in exactly one of them.
+2. **Replica shard**: This is a full copy of one primary shard.
+3. **Node**: You know this one. It's one running copy of Elasticsearch, usually on its own computer.
+
+Each shard, whether primary or replica, is a complete little search engine, with its own segments and its own translog.
 
 ## Think of it like this
 <!-- bite: 2aef66bc-45ec-4acf-a4ab-7fd55f2d49ac -->
 
-Think of the menu binder from lesson 10 split for a busy shop. The binder is divided into sections (primary shards), each section photocopied whole (a replica), and the photocopies shelved in a different shop (another node) so a fire in one shop leaves the menu readable in the other. Customers asking questions get routed to whichever shelf answers first; the owner asking "where is section two's copy?" gets a shelf answer, never "on top of the original".
+You have a very thick textbook, and it's too heavy for your bag. So you tear it into three parts and share them among three friends. Those parts are the primary shards. Together they make the whole book.
 
-**Where the picture stops working.** Photocopies do not update themselves and shelves do not choose themselves. Real replicas trail the primary's translog by replication lag, allocation weighs disk watermarks and awareness rules before shelving anything, and master-eligible nodes vote on cluster changes by majority. The worked examples count copies, placements and votes; the picture only names them.
+Now, what if one friend loses his part? The book is incomplete. So you photocopy each part, and give each photocopy to a *different* friend. Those are the replicas.
+
+Why a different friend? If Musa holds both Part 1 and the photocopy of Part 1, and he loses his bag, both are gone.
+
+**Where the picture stops working:** a photocopy doesn't change when the book changes. A replica does. Every change to the primary is sent to its replicas too.
 
 ## Where we stopped
 <!-- bite: 830dc0af-9ffc-4569-8018-b7bf0a4d9cae -->
 
-Lesson 10 ended with one primary shard's segments and translog on one laptop disk, six documents stored once. This lesson adds the copy, the second node it lives on, and the thresholds that would someday demand more shards.
+Mama Put's index is one primary shard with no replica, on one node. If your laptop's disk dies, it's gone. That's okay for learning, and because PostgreSQL has the real menu.
 
-## Terms used in this lesson
-<!-- bite: 0589f7fa-3bec-4574-8495-626359011daf -->
-
-1. **Primary shard**: This is one of the index's original Lucene pieces, created at index creation in the declared count. Documents are routed to exactly one primary shard; replicas copy primaries.
-2. **Replica shard**: This is a full copy of one primary shard on another node, kept in sync from the primary, serving reads and promoting itself if the primary's node is lost.
-3. **Node roles**: This is the job set a node carries: master-eligible (cluster state votes), data (stores shard copies), coordinating (fans out queries), ingest (parses documents on the way in), with combinations for small clusters.
-4. **Shard allocation**: This is the cluster's placement decision for every shard copy: which node holds it, under awareness, watermark and balancing rules, explained per shard by the allocation-explain signal of lesson 13.
-5. **Data node**: This is a node whose data role stores shard copies and serves their searches — the shelf the photocopies live on.
-6. **Cluster state**: This is the agreed metadata (indexes, mappings, routing, node membership) every master-eligible node votes to advance by majority.
-
-## 1. Copies: primaries split, replicas duplicate
-<!-- bite: 89a702ce-9aeb-4e42-bc2f-55b6b92b2f53 -->
-
-Set `number_of_shards` $1$ and `number_of_replicas` $1$ and the dishes index holds $2$ shard copies: one primary, one replica, each a full Lucene index of the same $6$ documents. Searches fan out to whichever copies answer; writes go to the primary and replicate. Change `number_of_shards` later and nothing happens — the setting is fixed at creation, so a wrong initial split is repaired by a new index and the lesson 12 rebuild, never by editing. Change `number_of_replicas` and allocation reacts at once, which is why the laptop lesson could set $0$ and production sets $1$ against the same index shape.
-
-## 2. Allocation: copies refuse to room together
+## Why a replica never sits beside its primary
 <!-- bite: 3d5c8581-6977-447f-beb8-4bce660a051b -->
 
-Default allocation awareness keeps a primary and its replicas off the same node, so any single node loss leaves at least one live copy of every shard. On the one-node laptop a requested replica therefore stays unassigned — yellow health, reads fine, copy waiting for a home that does not exist — which is awareness succeeding, not failing. Disk watermarks add the second refusal: a node past its flood-stage watermark stops accepting new shard copies (and starts relocating others), so a nearly-full node is refused even when it is the only candidate. Lesson 13 reads both refusals out of the allocation-explain signal; here the placement counts are modelled: two nodes, primary on one, replica on the other, one loss survivable with $1$ live copy per shard.
+Elasticsearch will never put a replica on the same node as its primary. If that node dies, both would die, so the copy would be useless.
 
-## 3. Sizing: when one shard stops being enough
-<!-- bite: f7189caf-6a5f-4d38-a30a-844f836fa538 -->
+- **One node:** the replica has nowhere to go. It waits, and the health is yellow.
+- **Two nodes:** the primary is on one and the replica is on the other. If either one dies, you still have a full copy.
 
-Shard count is a capacity decision made before the data arrives, priced here with a named rule of thumb: keep primary shards to a modelled $30$ GB each (guidance-shaped, labelled as the model it is, never measured on a live node for this subject). A projected $90$ GB index then needs ceiling$(90 / 30) = 3$ primary shards; Mama Put's six documents sit orders of magnitude below one shard's comfortable size, needing $1$ primary shard with $1$ replica in production shape and $0$ on the laptop. The thresholds that end one-shard contentment are shard size, per-shard document count and query fan-out latency under real load — all live measurements this lesson names and refuses to invent numbers for beyond the ceiling arithmetic asserted in its model.
+If the node with the primary dies, the replica is promoted: it becomes the new primary, and work goes on.
 
-## 4. Node roles: who votes, who stores, who asks
-<!-- bite: 287fa16e-ab58-482f-b14c-4337a240486f -->
+![On one node the replica has no home, so the health is yellow. On two nodes, one can die and the data survives.](images/es-07-allocation.svg)
 
-A node carries declared roles. Master-eligible nodes hold and vote on cluster state: three of them elect by majority of $2$, the arithmetic that keeps two partitions from both believing they lead. Data nodes store shard copies and answer their searches. Coordinating nodes receive client searches and fan them out across shards without necessarily holding copies. Ingest nodes run pipelines parsing documents on the way in. Small clusters combine roles on each node (the lesson 01 laptop node is all of them at once); separated roles are the production shape when data volume or job isolation demands it. This subject names the four roles and the majority count, and deep-teaches none of their tuning.
-
-## Worked example 1: one primary, one replica, twelve copies
-<!-- bite: 9152dc27-7a03-4a42-81a6-8b44a9ce8f1e -->
-
-**Formula.** Shard copies $= 1 \text{ primary} + \text{replicas}$ per primary shard. Document copies $=$ logical documents $\times$ shard copies.
-
-**Knowns:** $1$ primary shard (laptop creation setting), $1$ replica in production shape, $6$ logical dish documents.
-
-**Want:** shard copies and document copies $= ?$
-
-## Worked example 1 continued: one primary, one replica, twelve copies
-<!-- bite: af15c46d-11da-49cd-80a0-45c0d4ce0baf -->
-
-**Put in the values:** shard copies $= 1 + 1 = \mathbf{2}$. Document copies $= 6 \times 2 = \mathbf{12}$, asserted in the diagram model. The primary shard is a Lucene index of segments and translog (lesson 10); the replica is a second such index on another node's disk, replicating writes from the primary. Same six documents, twice the disk, one node loss of headroom — the entire trade in two multiplications.
-
-![One primary shard plus one replica makes two shard copies holding twelve document copies, modelled arithmetic.](images/es-07-shard-copies.svg)
-
-## Worked example 2: sizing shards that do not exist yet
-<!-- bite: c3da9a6d-0d9a-40e5-9d25-bf983f34047f -->
-
-**Formula.** Primary shards required $=$ ceiling(projected size $\div$ per-shard guidance), with guidance modelled at $30$ GB per shard. Shard count is fixed at creation; replicas are not.
-
-**Knowns:** a hypothetical grown index projected at $90$ GB; Mama Put today at $6$ documents.
-
-**Want:** primary shards for the projection, and for Mama Put $= ?$
-
-## Worked example 2 continued: sizing shards that do not exist yet
-<!-- bite: cc7cd72a-d4a9-407b-98e2-6af8f77816e4 -->
-
-**Put in the values:** $90 \div 30 = 3$, ceiling of an exact division is $\mathbf{3}$ primary shards. Mama Put: six documents need $\mathbf{1}$ primary shard under any plausible guidance — the ceiling of a rounding error is still $1$, and that $1$ is the lesson's laptop setting. The $30$ GB figure is the named rule of thumb the model asserts, labelled as guidance-shaped; a live sizing decision measures shard bytes and query latency on the pinned 8 line before splitting anything, and splits by creating a new index (lesson 12 rebuild), never by editing the shard count.
-
-![Primary shards by projected size under a modelled 30 GB rule: one for Mama Put, three at ninety gigabytes.](images/es-07-shard-sizing.svg)
-
-## Worked example 3: two nodes, one survivable loss
+## Step 1: ask for a replica you can't have
 <!-- bite: 8db2fae5-47f3-416f-8568-5fa1fcadf5fd -->
 
-**Formula.** Live copies after losing one node $=$ copies placed off that node. Allocation awareness forbids primary-plus-replica co-location, so a $1+1$ index on $2$ nodes keeps $1$ copy per shard live after either loss.
+Tell the dishes index that you want one spare copy:
 
-**Knowns:** modelled topology — laptop $1$ node with $1$ replica requested; then $2$ nodes accepting placement.
+```sh
+es PUT /dishes/_settings '{"number_of_replicas":1}'
+es GET '/_cat/shards/dishes?v'
+```
 
-**Want:** replica state on one node, and live copies per shard after one loss on two nodes $= ?$
+**Your guess:** you have one node. What will the second row say?
 
-## Worked example 3 continued: two nodes, one survivable loss
+## Reading the shard list
 <!-- bite: 465a4875-6708-49e8-a856-f2ef5da59447 -->
 
-**Put in the values:** on $\mathbf{1}$ node the replica is unassigned (yellow health, lesson 13): copies live $= 1$ primary, waiting copy $= 1$. On $\mathbf{2}$ nodes allocation places the replica on the other node: after losing either node, live copies per shard $= \mathbf{1}$ — the promotion candidate, reads continuing from the survivor. Awareness bought that survival by refusing the easy placement twice; lesson 13's allocation-explain reading shows the refusal reason by name when it happens on a live cluster.
+There are two rows now. Look at `prirep`, where `p` means primary and `r` means replica:
 
-![Allocation by topology: a replica homeless on one node, housed on another node so one loss leaves a live copy.](images/es-07-allocation.svg)
+- the `p` row says `STARTED`;
+- the `r` row says `UNASSIGNED`.
 
-## Worked example 4: roles and the majority of three
+Check `es GET /_cluster/health` and you'll see yellow. Your dishes still work, because the primary is fine. Only the spare is homeless.
+
+Put it back, and it turns green again:
+
+```sh
+es PUT /dishes/_settings '{"number_of_replicas":0}'
+```
+
+You can change the number of replicas at any time, like this.
+
+## Counting the copies
+<!-- bite: 9152dc27-7a03-4a42-81a6-8b44a9ce8f1e -->
+
+How many shards does an index have in total?
+
+$$\text{total shards} = \text{primaries} \times (1 + \text{replicas})$$
+
+**Example 1.** Mama Put on a real server has 1 primary and 1 replica: $1 \times (1 + 1) = 2$ shards. Six dishes, held twice, make 12 documents on disk.
+
+## Two more to try
+<!-- bite: af15c46d-11da-49cd-80a0-45c0d4ce0baf -->
+
+**Example 2.** 3 primaries and 1 replica each: $3 \times (1 + 1) = 6$ shards.
+
+**Example 3.** 5 primaries and 2 replicas each: $5 \times (1 + 2) = 15$ shards.
+
+![One primary and one replica make 2 shards, and six dishes become 12 documents on disk.](images/es-07-shard-copies.svg)
+
+In Example 3, how many nodes can die without losing data? Each piece exists 3 times on 3 different nodes, so any 2 can die.
+
+## You can't change the number of pieces
+<!-- bite: 89a702ce-9aeb-4e42-bc2f-55b6b92b2f53 -->
+
+Replicas can change at any time. But the number of **primary** shards is fixed on the day you create the index. Why?
+
+Because Elasticsearch uses that number to decide where each document lives. It turns the document's id into a big number, divides it by the number of shards, and takes the remainder:
+
+$$\text{shard} = \text{hash(id)} \bmod \text{number of primary shards}$$
+
+Say an id turns into 17. With 3 shards, $17 \bmod 3 = 2$, so it lives in shard 2. If you suddenly had 5 shards, $17 \bmod 5 = 2$ is still fine, but an id of 18 would move from shard 0 to shard 3. Elasticsearch would look in the wrong place.
+
+(**Hash** just means a fixed way to turn text into a number. **Mod** means the remainder after dividing.)
+
+So if you chose badly, you make a new index with the right number and fill it again.
+
+## How many shards do you need?
+<!-- bite: f7189caf-6a5f-4d38-a30a-844f836fa538 -->
+
+There's a simple rule that people start with: keep each shard between about 10 GB and 50 GB. We'll use 30 GB, the middle.
+
+$$\text{primary shards} = \left\lceil \frac{\text{expected size}}{30} \right\rceil$$
+
+Those strange brackets $\lceil\ \rceil$ mean "round up". You can't have half a shard.
+
+## Working out the number of shards
+<!-- bite: c3da9a6d-0d9a-40e5-9d25-bf983f34047f -->
+
+**Example 1.** You expect 90 GB: $90 \div 30 = 3$. You need **3**.
+
+**Example 2.** You expect 100 GB: $100 \div 30 = 3.33$. Round up, so you need **4**.
+
+## And Mama Put?
+<!-- bite: cc7cd72a-d4a9-407b-98e2-6af8f77816e4 -->
+
+**Example 3.** Mama Put has six dishes. That's a few kilobytes, so $\text{almost } 0 \div 30$ rounds up to **1**.
+
+![Mama Put needs 1 primary shard, 90 GB needs 3, and 100 GB needs 4.](images/es-07-shard-sizing.svg)
+
+Many beginners choose 5 or 10 shards "for the future". Don't. Every shard uses memory, even when it's nearly empty. Start with 1, and measure as you grow.
+
+## The jobs that nodes do
+<!-- bite: 287fa16e-ab58-482f-b14c-4337a240486f -->
+
+In a big cluster, nodes share the work. Each job is called a **role**:
+
+- **Data node**: keeps the shards and searches them.
+- **Master node**: makes decisions for the cluster, such as which node gets which shard.
+- **Coordinating node**: takes your search, sends it to the right shards, and joins the answers.
+- **Ingest node**: cleans or changes documents before they are saved.
+
+Your laptop does all four by itself. What a hard worker!
+
+![The four jobs of nodes: deciding, storing, joining answers, and preparing documents.](images/es-07-node-roles.svg)
+
+## How many must agree?
 <!-- bite: deffcb4b-772d-4904-9a10-649cbb59ca3a -->
 
-**Formula.** Majority of $n$ voting members $= \lfloor n/2 \rfloor + 1$. For $n = 3$: majority $= 2$.
+Only one node leads at a time. But suppose the network breaks, and the nodes can't see each other. Could two groups each choose their own leader?
 
-**Knowns:** $3$ master-eligible nodes in the modelled production shape; roles master-eligible, data, coordinating, ingest.
+That would be a disaster, with two leaders giving different orders. It's called **split brain**. To stop it, a leader needs **more than half** of the votes:
 
-**Want:** the majority count, and each role's one-line job $= ?$
+$$\text{votes needed} = \left\lfloor \frac{n}{2} \right\rfloor + 1$$
 
-## Worked example 4 continued: roles and the majority of three
+The brackets $\lfloor\ \rfloor$ mean "round down".
+
+## Counting votes
 <!-- bite: e3c75ee8-dc7c-4fcc-b3d0-c8ee56d5b8cd -->
 
-**Put in the values:** majority $= 3 \div 2$ floored $= 1$, then $1 + 1 = \mathbf{2}$ — two of three master-eligible nodes must agree to advance cluster state, so a lone partition cannot elect itself leader. Jobs: master-eligible nodes vote on cluster state; data nodes store shard copies; coordinating nodes fan searches out; ingest nodes parse documents on the way in. Combined on one laptop node (lesson 01) all four ride together; separated, they are the production shapes this subject names without tuning.
+- **3 nodes:** $3 \div 2 = 1.5$, round down to 1, add 1. You need **2** votes. One node can die.
+- **5 nodes:** $5 \div 2 = 2.5$, round down to 2, add 1. You need **3** votes. Two can die.
+- **2 nodes:** $2 \div 2 = 1$, add 1. You need **2** votes. None can die!
 
-![Node roles with the master-eligible majority counted: two of three votes advance cluster state, modelled.](images/es-07-node-roles.svg)
+That's why people run 3 nodes that can become leader, not 2. And two groups can never *both* have more than half.
 
 ## Common pitfalls
 <!-- bite: 20b8969b-14e0-459b-a54a-2a3a56fcb13e -->
 
-1. **Requesting replicas on a one-node laptop and panicking at yellow.** Awareness correctly refuses same-node copies (worked example 3); set $0$ replicas for the lab or add a node. Yellow here is placement honesty.
-2. **Expecting to raise shard count in place when data grows.** `number_of_shards` is fixed at creation (section 3); growth past one shard means a new index and a rebuild from PostgreSQL (lesson 12), planned before the wall.
-3. **Co-locating primary and replica by configuration pressure.** Awareness exists so one loss cannot take both copies; overriding it for convenience spends the survival the replica was bought for.
-4. **Sizing shards by document count alone.** Bytes per shard, per-shard search load and fan-out latency decide splits (worked example 2); six documents settles nothing about a grown menu.
-5. **Confusing replica lag with replica absence.** A replica trails the primary's writes by replication distance; stale reads there are lag (lesson 08's core counterpart territory), while an unassigned replica is placement (worked example 3). Different signals, different fixes.
-6. **Letting every node be master-eligible by default drift.** Voting members multiply state agreement cost; roles are declared on purpose (section 4), majority arithmetic included.
-
-## Limits: where this scaling story bends
-<!-- bite: 5e5cf0a0-1c16-44b8-bbd4-42d069f24a90 -->
-
-- **No multi-node run exists for this subject.** Allocation, promotion and lag behaviour are modelled counts and named mechanisms; a live two- and three-node drill on the pinned 8 line is queued, including timed node loss.
-- **The $30$ GB shard guidance is labelled model.** It prices the ceiling arithmetic honestly as a rule of thumb, not a measured threshold; live sizing measures bytes and latency first.
-- **Replicas copy shards, not records.** A promoted replica is still a search copy beside PostgreSQL (lesson 02); replication inside the cluster never promotes the copy to system of record.
-- **Shard-count changes are rebuilds.** The fix for a wrong initial split is lesson 12's delete-and-reindex from the record — cheap at Mama Put scale, a project at real scale, which is why section 3's arithmetic happens before creation.
+1. **Panicking at yellow on a laptop.** It means a spare copy has no home. Set replicas to 0.
+2. **Calling a replica a backup.** If you delete a dish, it's deleted from the replica too, at once. Backups come in the next lesson.
+3. **Making many shards for a small index.** They waste memory. Start with 1.
+4. **Expecting to change the number of primaries later.** Plan before you create the index.
+5. **Running two master nodes.** If one dies, the other can't make a majority. Use three.
 
 ## Check your understanding
 <!-- bite: 1a70e1d6-050a-4127-8bbc-c8ac1fb40c11 -->
@@ -160,140 +214,145 @@ A node carries declared roles. Master-eligible nodes hold and vote on cluster st
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="fe5bb706" -->
-   An index is created with $1$ primary shard and later needs $3$ primaries for growth. How does that change happen?
+   An index has 1 primary shard. It has grown, and now you want 3. What do you do?
 
-   - [ ] By updating `number_of_shards` in place
-   - [x] It cannot: create a new index with $3$ primaries and rebuild into it from PostgreSQL (lesson 12)
-   - [ ] By raising replicas to $3$
-   - [ ] By a refresh
+   - [ ] Change `number_of_shards` in the settings
+   - [x] Create a new index with 3 primaries, and fill it again
+   - [ ] Set the replicas to 3
+   - [ ] Restart Elasticsearch
 
    <details><summary>Answer</summary>
 
-   Primary shard count is fixed at creation (sections 1 and 3). Replica count changes freely; shard count changes only by rebuild into a new index.
+   The number of primaries decides where each document lives, so it can't just be changed. Replicas can.
+
    </details>
 
 2. <!-- q: mcq id="1fb46833" -->
-   On your one-node laptop, health is yellow with your replica unassigned. Diagnosis?
+   You have three nodes, and each index has 1 replica. One node burns. What happens to your data?
 
-   - [ ] Data is being lost
-   - [x] Allocation awareness refuses to place a primary and its replica on the same node, and no second node exists
-   - [ ] The heap is undersized
-   - [ ] Refresh is disabled
+   - [ ] Half of it is lost
+   - [x] Nothing is lost. The copies on the other nodes take over
+   - [ ] Search works, but you can't read by id
+   - [ ] It comes back only when the node is repaired
 
    <details><summary>Answer</summary>
 
-   Placement honesty, not loss (worked example 3): the primary serves reads while the copy waits for another node. The lab sets $0$ replicas so this state is a lesson, not a surprise.
+   A replica never sits with its primary, so each piece still has a copy on another node. The replica becomes the new primary.
+
    </details>
 
 3. <!-- q: mcq id="d0d5109c" -->
-   Under the modelled $30$ GB per-shard guidance, a projected $60$ GB index needs how many primary shards?
+   Your app must hold more data than one computer's disk can take. What helps?
 
-   - [ ] $1$
-   - [x] $2$
-   - [ ] $6$
-   - [ ] $60$
+   - [ ] More replicas
+   - [x] More primary shards, on more nodes
+   - [ ] A faster refresh
+   - [ ] More master nodes
 
    <details><summary>Answer</summary>
 
-   Ceiling$(60 / 30) = \mathbf{2}$ — worked example 2's division at the quiz's projection.
+   Replicas are full copies, so they need *more* space. Shards cut the data into pieces, and each computer holds only some of them.
+
    </details>
 
 4. <!-- q: mcq id="ea5223e0" -->
-   Three master-eligible nodes must advance cluster state. How many must agree?
+   There are 7 nodes that can become leader. How many votes does a leader need?
 
-   - [ ] $1$ of $3$
-   - [x] $2$ of $3$
-   - [ ] $3$ of $3$
-   - [ ] All data nodes
+   - [ ] 3
+   - [x] 4
+   - [ ] 6
+   - [ ] 7
 
    <details><summary>Answer</summary>
 
-   Majority $\lfloor 3/2 \rfloor + 1 = 2$ (worked example 4), so no lone partition can elect itself and advance state alone.
+   7 ÷ 2 = 3.5. Round down to 3 and add 1, which gives 4. Up to 3 of them can die.
+
    </details>
 
 5. <!-- q: mcq id="c8d7d2a7" -->
-   Which copies does a data node hold in this subject's production shape for dishes?
+   Somebody deletes the `dishes` index by mistake. You have 2 replicas. Are you safe?
 
-   - [ ] Only primaries, never replicas
-   - [x] Shard copies — primaries and replicas of the dishes index, as Lucene segment sets (lesson 10)
-   - [ ] The PostgreSQL record files
-   - [ ] Kafka topics
+   - [ ] Yes, the replicas still have it
+   - [x] No, the replicas are deleted too
+   - [ ] Yes, but only for one second
+   - [ ] Yes, if the health was green
 
    <details><summary>Answer</summary>
 
-   Data nodes store shard copies (section 4); the PostgreSQL record stays in PostgreSQL, and brokers are lesson 15's sync machinery, not shard storage.
+   A replica copies every change, and that includes a delete. Replicas protect you from broken computers, not from mistakes.
+
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: e96daf5d-45f9-4e6f-a542-2efe54f0547d -->
 
-Fresh numbers, same methods. The first two answers are asserted in the diagram script's quiz checks.
-
-1. <!-- q: exact id="fb5376e3" answer="2" -->
-   A projected $60$ GB index is sized at a modelled $30$ GB per primary shard. How many primary shards does the ceiling rule give?
+1. <!-- q: exact id="fb5376e3" answer="5" -->
+   You expect an index to reach 140 GB. With 30 GB for each shard, how many primary shards do you need?
 
    <details><summary>Answer</summary>
 
-   2. $60 \div 30 = 2$, ceiling unchanged at an exact division: $\mathbf{2}$ primary shards — worked example 2 at the quiz's projection.
+   5. 140 ÷ 30 = 4.67, and you round up.
+
    </details>
 
-2. <!-- q: exact id="13868b8f" answer="2" -->
-   Three master-eligible nodes vote on cluster state. What is the majority count?
+2. <!-- q: exact id="13868b8f" answer="12" -->
+   An index has 4 primary shards and 2 replicas. How many shards are there in total?
 
    <details><summary>Answer</summary>
 
-   2. $\lfloor 3/2 \rfloor + 1 = \mathbf{2}$ agreeing members required — worked example 4's arithmetic.
+   12. That's 4 × (1 + 2) = 4 × 3 = 12.
+
    </details>
 
 3. <!-- q: open id="7c110d46" -->
-   A two-node cluster loses the node holding a primary shard; its replica lives on the survivor. State the live-copy count per shard and the replica's next job.
+   Explain to a classmate the difference between a primary shard and a replica shard, using the textbook example or one of your own.
 
    <details><summary>Answer</summary>
 
-   Model answer: $1$ live copy per shard remains (worked example 3), and the surviving replica is promoted toward primary duty while allocation seeks a replacement copy on a remaining node — reads continue from the survivor meanwhile.
+   Model answer: Primary shards are the parts you get when you tear one book into pieces, so that no one person carries it all. Replicas are photocopies of those parts, kept by different people, so that nothing is lost if one person loses his bag. Pieces are for size, copies are for safety.
+
    </details>
 
 4. <!-- q: open id="627f6448" -->
-   Mama Put's menu grows to a projected $45$ GB index. Using the modelled guidance, how many primary shards, and how is the change actually made?
+   A company runs 2 master nodes "so that if one dies, the other continues". What's wrong with that plan?
 
    <details><summary>Answer</summary>
 
-   Model answer: ceiling$(45 / 30) = 2$ primary shards. The change is made by creating a new index with that shard count and rebuilding the documents from PostgreSQL (lesson 12), since the existing index's shard count is fixed at its creation (section 3).
+   Model answer: With 2 nodes, a leader needs 2 votes. If one dies, only 1 vote is left, so no leader can be chosen and the cluster stops making decisions. With 3 nodes you still need 2 votes, so one can die.
+
    </details>
 
-## Practice: count copies before you cluster
+## Practice: plan a cluster
 <!-- bite: 99eaadb8-ce5c-4703-ab5e-64342f0feaa8 -->
 
-1. On the laptop, flip `number_of_replicas` $0 \rightarrow 1$ on a throwaway index and record the yellow state and the unassigned copy name from health.
-2. Compute shard counts by hand for projections $30$, $60$ and $90$ GB under the modelled guidance; compare with worked example 2.
-3. Sketch the two-node placement for dishes (primary one side, replica other) and mark what survives each single-node loss.
-4. List the four node roles against lesson 01's single node and name which roles it combines.
+A music app expects 200 GB of songs' details. It wants to survive the loss of any one node.
 
-**Done when** the replica flip shows unassigned-on-one-node, the ceiling counts read $1$, $2$, $3$, the two-node sketch keeps $1$ live copy per shard after either loss, and the majority of three is recited as $2$.
+1. How many primary shards does it need, at 30 GB each?
+2. How many replicas?
+3. How many shards is that in total?
+4. How many GB will all the copies take?
+5. How many master nodes, and how many votes?
+
+**Done when** you have 7 primaries, 1 replica, 14 shards, 400 GB, and 3 master nodes with 2 votes.
 
 ## Before moving on
 <!-- bite: f0014d82-fc3b-41a2-b5e9-8f3153cbe086 -->
 
-You are ready for the next note when you can, without looking:
+Shards are pieces, for size. Replicas are copies, for safety. A replica never sits with its primary. You choose the number of primaries once, and a leader needs more than half the votes.
 
-- count shard copies and document copies from primary and replica settings;
-- explain replica refusal on one node as awareness succeeding;
-- size shards by ceiling arithmetic and recite the majority rule.
-
-**Recap:** primary shards split the index at creation and replicas copy them whole onto other nodes under allocation awareness; shard count is fixed, replica count is free, sizing is ceiling arithmetic under a labelled $30$ GB model, and node roles (master-eligible by majority, data, coordinating, ingest) name who does what — modelled throughout, because no multi-node run backs this subject yet.
+But you saw the hole in the plan. If somebody types `DELETE` by mistake, every replica obeys. Who will save us then?
 
 **Previous:** [[databases/engines/elasticsearch/10-how-it-stores-data|10 — How It Stores Data]].
 
-**Next:** [[databases/engines/elasticsearch/12-backups-and-recovery|12 — Backups and Recovery]]. Recovery gets its two roads: snapshots to a repository with restore-and-count proof, and the centrepiece rebuild of the whole index from PostgreSQL.
+**Next:** [[databases/engines/elasticsearch/12-backups-and-recovery|12 — Backups and Recovery]].
 
 ## Related
 <!-- bite: 40d56d5a-f0d3-4391-ad51-3c4b4c285639 -->
 
-- Theory counterpart: [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]], copies and leaders as ideas, shards here.
-- The shard anatomy being copied: [[databases/engines/elasticsearch/10-how-it-stores-data|10 — How It Stores Data]].
-- Subject home: [[databases/engines/elasticsearch/index|Elasticsearch]].
+- [[databases/32-replication-and-scaling-1|32 — Replication and Scaling 1: Replication and Read Replicas]], the same ideas for any database.
+- [[databases/engines/elasticsearch/index|Elasticsearch]], the subject home.
 
 ## About this lesson
 <!-- bite: 7888d2a9-5e3b-4c17-9a31-8a3d84701592 -->
 
-**Level:** Intermediate. Lesson 11 of the Elasticsearch subject. Covers primary and replica shards as the scaling unit (a primary shard as a Lucene index), allocation awareness and watermark refusals as placement counts, ceiling shard sizing under a labelled $30$ GB rule of thumb, immutable shard count against changeable replicas, and node roles with the master majority. Folded from the former NoSQL reference §7.2 (shard and replica concepts, fixed shards against changeable replicas) adapted to Mama Put scale, and credited here rather than copied; the reference's example shard counts ($5$, then $3$) are replaced by this subject's one-shard arithmetic with its growth priced. **Modelled throughout, WRITTEN-NOT-RUN for clusters:** no multi-node cluster, allocation run or promotion was executed for this subject; every count is asserted in `scripts/diagrams/db_engines_elasticsearch.py`, and live allocation-explain verdicts are queued checks read properly in lesson 13.
+**Level:** Beginner. **Covers:** primary and replica shards, where copies may live, why the number of primaries is fixed, sizing shards, node roles, and majority votes. The commands haven't been run on a live server yet, and nothing here was tried with more than one node. The arithmetic is checked in `scripts/diagrams/db_engines_elasticsearch.py`.
