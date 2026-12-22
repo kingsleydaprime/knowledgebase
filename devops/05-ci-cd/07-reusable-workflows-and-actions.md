@@ -132,11 +132,11 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version: ${{ inputs.node-version }}
 
-    - uses: actions/cache@v4
+    - uses: actions/cache@v6
       id: cache
       with:
         path: ~/.npm
@@ -152,7 +152,7 @@ runs:
 
 ```yaml
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v7
   - uses: ./.github/actions/setup-and-install
     with:
       node-version: '20'

@@ -97,7 +97,7 @@ jobs:
   deploy:
     steps:
       - name: Configure AWS credentials via OIDC
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: arn:aws:iam::123456789:role/github-actions-role
           aws-region: us-east-1
@@ -111,10 +111,10 @@ jobs:
 
 ```yaml
 # ✅ Pin actions to a specific commit SHA (most secure)
-- uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
 # ✅ Pin to a version tag (less secure but practical)
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 
 # ❌ Avoid mutable refs
 - uses: actions/checkout@main     # main could be changed by anyone

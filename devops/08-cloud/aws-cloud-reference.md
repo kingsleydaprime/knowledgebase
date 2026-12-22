@@ -935,7 +935,7 @@ Automatically delete old images to control storage costs:
 
 ```yaml
 - name: Configure AWS credentials
-  uses: aws-actions/configure-aws-credentials@v4
+  uses: aws-actions/configure-aws-credentials@v6
   with:
     role-to-assume: arn:aws:iam::123456789:role/github-actions-ecr
     aws-region: us-east-1
@@ -945,7 +945,7 @@ Automatically delete old images to control storage costs:
   uses: aws-actions/amazon-ecr-login@v2
 
 - name: Build and push
-  uses: docker/build-push-action@v5
+  uses: docker/build-push-action@v7
   with:
     push: true
     tags: |

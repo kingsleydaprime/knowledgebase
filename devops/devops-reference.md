@@ -1078,8 +1078,8 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
       - run: npm test
@@ -1134,7 +1134,7 @@ jobs:
 
 ```yaml
       - name: Cache node modules
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ~/.npm
           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -1532,7 +1532,7 @@ In GitHub Actions:
 
 ```yaml
       - name: Scan image for vulnerabilities
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: yourdockerhubuser/your-app:${{ github.sha }}
           format: sarif                  # GitHub Security tab format
@@ -1541,7 +1541,7 @@ In GitHub Actions:
           exit-code: 1                  # Fail the pipeline on critical vulns
 
       - name: Upload scan results to GitHub Security
-        uses: github/codeql-action/upload-sarif@v2
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: trivy-results.sarif
 ```
@@ -1567,12 +1567,12 @@ semgrep --config=p/nodejs .
 
 ```yaml
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v2
+        uses: github/codeql-action/init@v4
         with:
           languages: javascript, python
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v2
+        uses: github/codeql-action/analyze@v4
 ```
 
 ### 12.4 DAST — Dynamic Application Security Testing
@@ -1583,7 +1583,7 @@ DAST tests a running application for vulnerabilities — SQL injection, XSS, aut
 
 ```yaml
       - name: DAST scan with ZAP
-        uses: zaproxy/action-full-scan@v0.7.0
+        uses: zaproxy/action-full-scan@v0.13.0
         with:
           target: 'https://staging.yourdomain.com'
           rules_file_name: '.zap/rules.tsv'   # Custom rules to include/exclude
@@ -1635,7 +1635,7 @@ In GitHub Actions — block PRs that introduce secrets:
 
 ```yaml
       - name: Scan for secrets
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
@@ -2887,14 +2887,14 @@ Without a proper registry:
 ```yaml
 # GitHub Actions
 - name: Log in to GHCR
-  uses: docker/login-action@v3
+  uses: docker/login-action@v4
   with:
     registry: ghcr.io
     username: ${{ github.actor }}
     password: ${{ secrets.GITHUB_TOKEN }}
 
 - name: Build and push
-  uses: docker/build-push-action@v5
+  uses: docker/build-push-action@v7
   with:
     context: .
     push: true

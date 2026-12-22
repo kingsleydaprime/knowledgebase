@@ -136,7 +136,7 @@ steps:
   run: docker push ghcr.io/${{ github.repository }}/app:latest
 
 # Secrets in with: (action inputs)
-- uses: docker/login-action@v3
+- uses: docker/login-action@v4
   with:
     username: ${{ secrets.DOCKER_HUB_USERNAME }}
     password: ${{ secrets.DOCKER_HUB_TOKEN }}

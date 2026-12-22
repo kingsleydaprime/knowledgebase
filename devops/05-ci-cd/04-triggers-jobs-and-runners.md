@@ -188,7 +188,7 @@ jobs:
     steps:
       - name: Step name             # Display name
         id: step_id                 # For referencing outputs: steps.step_id.outputs.x
-        uses: actions/checkout@v4   # Use an action
+        uses: actions/checkout@v7   # Use an action
         with:                       # Action inputs
           fetch-depth: 0
 ```
@@ -222,11 +222,11 @@ steps:
 
   # Use a marketplace action
   - name: Checkout
-    uses: actions/checkout@v4      # Always pin to a version tag
+    uses: actions/checkout@v7      # Always pin to a version tag
 
   # Use action with inputs
   - name: Setup Node.js
-    uses: actions/setup-node@v4
+    uses: actions/setup-node@v7
     with:
       node-version: '20'
       cache: 'npm'
@@ -475,7 +475,7 @@ jobs:
           --health-interval 10s
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: npm ci
       - run: npm test
         env:

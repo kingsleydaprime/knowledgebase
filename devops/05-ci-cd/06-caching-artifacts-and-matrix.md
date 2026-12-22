@@ -22,7 +22,7 @@ Installing dependencies (`npm install`, `mvn install`, `pip install`) can take 2
 
 ```yaml
 - name: Cache node modules
-  uses: actions/cache@v4
+  uses: actions/cache@v6
   with:
     path: ~/.npm                               # what to cache
     key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
@@ -42,7 +42,7 @@ Installing dependencies (`npm install`, `mvn install`, `pip install`) can take 2
 
 ```yaml
 # Option 1: Manual cache
-- uses: actions/cache@v4
+- uses: actions/cache@v6
   with:
     path: ~/.npm
     key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
@@ -51,7 +51,7 @@ Installing dependencies (`npm install`, `mvn install`, `pip install`) can take 2
 - run: npm ci
 
 # Option 2: Built into setup-node (recommended)
-- uses: actions/setup-node@v4
+- uses: actions/setup-node@v7
   with:
     node-version: '20'
     cache: 'npm'          # or 'yarn' or 'pnpm'
@@ -61,14 +61,14 @@ Installing dependencies (`npm install`, `mvn install`, `pip install`) can take 2
 **Java/Maven:**
 
 ```yaml
-- uses: actions/setup-java@v4
+- uses: actions/setup-java@v6
   with:
     java-version: '21'
     distribution: 'temurin'
     cache: 'maven'        # caches ~/.m2/repository
 
 # Or manually:
-- uses: actions/cache@v4
+- uses: actions/cache@v6
   with:
     path: ~/.m2/repository
     key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
@@ -78,13 +78,13 @@ Installing dependencies (`npm install`, `mvn install`, `pip install`) can take 2
 **Python:**
 
 ```yaml
-- uses: actions/setup-python@v5
+- uses: actions/setup-python@v7
   with:
     python-version: '3.12'
     cache: 'pip'
 
 # Or manually:
-- uses: actions/cache@v4
+- uses: actions/cache@v6
   with:
     path: ~/.cache/pip
     key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements*.txt') }}
@@ -95,10 +95,10 @@ Installing dependencies (`npm install`, `mvn install`, `pip install`) can take 2
 
 ```yaml
 - name: Set up Docker Buildx
-  uses: docker/setup-buildx-action@v3
+  uses: docker/setup-buildx-action@v4
 
 - name: Build and push with cache
-  uses: docker/build-push-action@v5
+  uses: docker/build-push-action@v7
   with:
     push: true
     tags: myimage:latest
@@ -143,11 +143,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: npm run build        # produces ./dist/
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-output          # artifact name
           path: ./dist/               # what to upload
@@ -159,7 +159,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: build-output
           path: ./dist/               # where to put it
@@ -178,7 +178,7 @@ jobs:
   continue-on-error: true   # upload results even if tests fail
 
 - name: Upload test results
-  uses: actions/upload-artifact@v4
+  uses: actions/upload-artifact@v7
   if: always()              # upload even if tests failed
   with:
     name: test-results
@@ -190,7 +190,7 @@ jobs:
 **Multiple files pattern:**
 
 ```yaml
-- uses: actions/upload-artifact@v4
+- uses: actions/upload-artifact@v7
   with:
     name: app-bundle
     path: |
@@ -203,7 +203,7 @@ jobs:
 **Download all artifacts from a run:**
 
 ```yaml
-- uses: actions/download-artifact@v4
+- uses: actions/download-artifact@v8
   # No 'name' specified — downloads all artifacts into separate directories
   with:
     path: ./artifacts/
@@ -235,8 +235,8 @@ jobs:
         # Creates 9 jobs: 3 OSes × 3 Node versions
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
