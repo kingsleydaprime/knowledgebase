@@ -259,6 +259,4 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 81b202ae-1325-44ba-9aad-97d80ab82286 -->
 
-- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
-
 **Level:** Intermediate. **Covers:** `git` talks to a repository; `gh` talks to GitHub. Setting it up, repositories and pull requests from the terminal. Part 1 of 2 on the GitHub CLI. **Position:** Lesson 23 of 28, step 16 of the practice repository. Needs a GitHub account and `gh`.

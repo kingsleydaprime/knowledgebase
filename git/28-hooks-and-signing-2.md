@@ -143,7 +143,7 @@ git commit --allow-empty -m "chore: first signed commit"
 git log --show-signature -1
 ```
 
-It should say `Good "git" signature for you@example.com with ED25519 key SHA256:...`. On GitHub, add the same public key under **Settings → SSH and GPG keys** with key type **Signing Key**.
+It should say `Good "git" signature for you@example.com with ED25519 key SHA256:...`. On GitHub, add the same public key under **Settings → SSH and GPG keys** with key type **Signing Key**. GitHub marks a commit **Verified** only when its email, `git config user.email`, is one of the verified emails on your account; the `…@users.noreply.github.com` address from **Settings → Emails** counts.
 
 **Done when:** `--show-signature` says Good.
 
@@ -154,7 +154,7 @@ Merge the Sunday menu through a pull request, then sign the release tag:
 
 ```bash
 git push -u origin HEAD
-gh pr create --fill --body "Closes #1"
+gh pr create --fill --body "Closes #3"
 gh pr checks --watch && gh pr merge --merge --delete-branch
 git pull
 git tag -s v1.0.0 -m "The full Mama Put menu"
@@ -162,9 +162,9 @@ git push origin v1.0.0
 gh release create v1.0.0 --generate-notes
 ```
 
-`Closes #1` closes the Sunday-menu issue when the pull request merges. A merge commit made on GitHub is signed by GitHub, so it shows Verified too.
+`Closes #3` closes the Sunday-menu issue (#3, because issues and pull requests share one numbering, and pull requests #1 and #2 came first) when the pull request merges. A merge commit made on GitHub is signed by GitHub, so it shows Verified too.
 
-**Done when:** the release page shows `v1.0.0`, issue #1 is closed, and your signed commits show **Verified** on GitHub.
+**Done when:** the release page shows `v1.0.0`, issue #3 is closed, and your signed commits show **Verified** on GitHub.
 
 ## Your repo so far
 <!-- bite: a162f7ff-2c31-4c86-a058-ddef4f7eed5f -->
@@ -255,7 +255,5 @@ Signing proves a commit or tag came from your key, and GitHub shows it as Verifi
 
 ## About this lesson
 <!-- bite: 34634177-f915-4963-b806-72826a20edc2 -->
-
-- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 
 **Level:** Advanced. **Covers:** Proving commits and tags are yours with GPG or SSH signatures, and the signed 1.0.0 release. Part 2 of 2 on hooks and signing. **Position:** Lesson 28 of 28, the last step of the practice repository. Needs GitHub, `gh` and an SSH key.

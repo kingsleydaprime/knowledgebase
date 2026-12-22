@@ -53,15 +53,15 @@ You choose the depth on the checkout step of the workflow file. There are three 
 
 ```yaml
 # Shallow clone (default) — fast, but git log only shows one commit
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
 
 # Full clone — needed for changelog generation, git log, version tools
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
   with:
     fetch-depth: 0   # 0 = full history
 
 # Specific depth — for git log last N commits
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
   with:
     fetch-depth: 50
 
@@ -243,7 +243,7 @@ git commit -m "chore: configure LFS for design assets"
 
 ```yaml
 # In GitHub Actions — checkout skips LFS files unless you ask for them
-- uses: actions/checkout@v4
+- uses: actions/checkout@v7
   with:
     lfs: true   # explicitly enable LFS (default is false for speed)
 ```
@@ -293,7 +293,7 @@ The red and green runs from Step 2, as one gate:
 ```text
 mama-put-menu/
 ├── .github/workflows/
-│   └── check-prices.yml   NEW: runs ./check-prices.sh on pushes and PRs
+│   └── check-prices.yml   runs ./check-prices.sh on pushes and PRs
 ├── CHANGELOG.md
 ├── check-prices.sh
 ├── CONTRIBUTING.md
@@ -312,7 +312,7 @@ Remotes: `origin` = GitHub (with a ruleset on `main`), `local` = the folder from
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="61c8d8a8" -->
-   Your release job uses `actions/checkout@v4` with no options, and `git describe --tags` fails to find any tag. Why?
+   Your release job uses `actions/checkout@v7` with no options, and `git describe --tags` fails to find any tag. Why?
 
    - [ ] Tags can't be read inside CI
    - [x] The default checkout is a shallow clone of one commit, so the history and tags aren't there
@@ -349,7 +349,7 @@ X. <!-- q: mcq id="5b1e7c42" -->
    </details>
 
 X. <!-- q: mcq id="9c4d2a17" -->
-   A repository keeps its design files in Git LFS. A CI job uses `actions/checkout@v4` with no options and then opens `logo.psd`. What does it find?
+   A repository keeps its design files in Git LFS. A CI job uses `actions/checkout@v7` with no options and then opens `logo.psd`. What does it find?
 
    - [ ] The full design file, because LFS files always come with a checkout
    - [x] A small pointer file, because checkout skips LFS files unless `lfs: true` is set
@@ -381,7 +381,5 @@ A pipeline starts from a fresh clone, so how much history it fetches decides wha
 
 ## About this lesson
 <!-- bite: 8c624cf9-b7e9-4605-ba1b-047aa09505c0 -->
-
-- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 
 **Level:** Intermediate. **Covers:** How a CI system interacts with your repository (checkout depth, Git values in a job, tagging and committing back, change detection, PR validation, LFS), then a ruleset that makes `main` refuse a failing change. Part 2 of 2 on GitHub and CI. **Position:** Lesson 22 of 28, step 15 of the practice repository. Needs a GitHub account.

@@ -205,12 +205,12 @@ gh api repos/{owner}/{repo} --jq '.stargazers_count, .default_branch'
 
 `{owner}` and `{repo}` are filled in from the current folder's remote. `--jq` picks fields out of the JSON answer.
 
-**Done when:** the first command prints your latest commit's message, the squashed "feat: add a large zobo".
+**Done when:** the first command prints your latest commit's message, the squashed `feat: add a large zobo (#2)`. GitHub adds the pull request's number to the title of every squash merge.
 
 ## Your repo so far
 <!-- bite: d10bff4f-4eb9-4e7d-9046-4cf55e7dc195 -->
 
-No new files in this lesson: `prices.csv` still ends with the large zobo from part 1. On GitHub: two merged pull requests, issue #1 "Add a Sunday menu", and release `v0.3.0`, whose tag is now on your laptop too.
+No new files in this lesson: `prices.csv` still ends with the large zobo from part 1. On GitHub: two merged pull requests, issue #3 "Add a Sunday menu", and release `v0.3.0`, whose tag is now on your laptop too.
 
 ---
 
@@ -288,7 +288,5 @@ Try each one before you open the answer.
 
 ## About this lesson
 <!-- bite: db5997b4-fe07-4cf2-9c35-937656897066 -->
-
-- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 
 **Level:** Intermediate. **Covers:** Issues, CI runs, releases and the raw API from the terminal, and where `gh` stops and `git` starts. Part 2 of 2 on the GitHub CLI. **Position:** Lesson 24 of 28, step 16 of the practice repository continued. Needs a GitHub account and `gh`.

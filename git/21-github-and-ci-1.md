@@ -239,7 +239,7 @@ Closes #42
 ## Step 1: put it on GitHub
 <!-- bite: c2d74415-efb2-4dbe-ac67-f5b904ee3d6a -->
 
-On github.com, make a new **empty** repository called `mama-put-menu` (no README, no licence). Then:
+On github.com, make a new **empty**, **public** repository called `mama-put-menu` (no README, no licence). Public, because lesson 22's rule on `main` is only enforced on private repositories with a paid plan. Then:
 
 ```bash
 cd ~/git-practice/mama-put-menu
@@ -274,13 +274,13 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: ./check-prices.sh
 ```
 
 **Done when:** the file is saved at exactly `.github/workflows/check-prices.yml`; GitHub only looks there.
 
-## Step 2: commit it and watch it run
+## Step 3: commit it and watch it run
 <!-- bite: aa050641-9d21-498d-bc62-5ed342664962 -->
 
 ```bash
@@ -294,7 +294,7 @@ git push && git branch -d ci/check-prices
 ## Seeing the two remotes and the check
 <!-- bite: 24477d62-b4d2-4f3d-ae66-1a75dfd5d7f0 -->
 
-Steps 1 and 2 leave the menu with two remotes, and a check that runs on every push:
+Steps 1–3 leave the menu with two remotes, and a check that runs on every push:
 
 ![Your clone of mama-put-menu with two remotes, local pointing at the remote/mama-put-menu.git folder from lesson 10 and origin pointing at GitHub, where every push and pull request runs check-prices.yml and shows a green run in the Actions tab, while nothing yet stops a push straight to main.](images/git-github-remotes.svg)
 
@@ -385,7 +385,5 @@ GitHub adds rules on top of Git: branch protection, code owners, a merge strateg
 
 ## About this lesson
 <!-- bite: d5d21ad1-0acb-42df-965f-1db675b4564d -->
-
-- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 
 **Level:** Intermediate. **Covers:** The layer above Git itself: branch protection, CODEOWNERS, merge strategy, rulesets and pull request practice. Part 1 of 2 on GitHub and CI. **Position:** Lesson 21 of 28, step 14 of the practice repository. Needs a GitHub account.

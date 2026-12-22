@@ -9,7 +9,7 @@ id: e4c37a1b-9732-450f-af6f-1b9fd4eab157
 ## Before you start
 <!-- bite: bc50dcc4-077f-473d-a508-bf86880c8cb5 -->
 
-You need [[git/24-the-github-cli-2|The GitHub CLI 2]] done: release `v0.3.0` exists, and issue #1 asks for a Sunday menu.
+You need [[git/24-the-github-cli-2|The GitHub CLI 2]] done: release `v0.3.0` exists, and issue #3 asks for a Sunday menu.
 
 After this lesson you will be able to:
 
@@ -31,7 +31,7 @@ Think of the powerful drawer in a toolbox. The everyday screwdriver stays on the
 ## Where we stopped
 <!-- bite: 70aeda5c-dfa2-4f63-9f45-747ce82fb195 -->
 
-`mama-put-menu` is at `v0.3.0` on GitHub, with issue #1 open: "Add a Sunday menu".
+`mama-put-menu` is at `v0.3.0` on GitHub, with issue #3 open: "Add a Sunday menu".
 
 ## Terms used in power tools
 <!-- bite: 030f484a-37c2-49ca-8c38-67843e3c00bf -->
@@ -131,6 +131,8 @@ In `~/git-practice/menu-hotfix`, add `beans,900` to the end of `prices.csv`, che
 cd ../mama-put-menu
 git worktree list
 git worktree remove ../menu-hotfix
+git branch -D fix/beans-price
+git push origin --delete fix/beans-price
 git status                    # your Sunday edit is still here
 ```
 
@@ -152,7 +154,7 @@ git push -u origin release/0.3 && git push origin v0.3.1
 git switch feat/sunday-menu && git stash pop
 ```
 
-Find the hash with `git log --oneline -3 origin/main`. `cherry-pick` makes a new commit on `release/0.3` with the same change.
+Find the hash with `git log --oneline -3 origin/main`: it is the top line, `fix: beans is 900 (#4)`. The cherry-pick also prints `Author:` and `Date:` lines, because GitHub made the original commit when it squash-merged. `cherry-pick` makes a new commit on `release/0.3` with the same change.
 
 **Done when:** `git log --oneline -2 release/0.3` shows the beans fix on top of `v0.3.0`.
 
@@ -248,7 +250,5 @@ A worktree is a second working folder on the same repository, so unfinished work
 
 ## About this lesson
 <!-- bite: f11f5f5b-6f73-4ebc-b532-3c50c8d926d9 -->
-
-- **Not run yet:** the steps haven't been run, so the outputs here are what Git should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 
 **Level:** Advanced. **Covers:** Worktrees and cherry-pick: an urgent fix without disturbing unfinished work, and carrying it to an old release. Part 1 of 2 on Git's power tools. **Position:** Lesson 25 of 28, step 17 of the practice repository. Needs GitHub and `gh`.

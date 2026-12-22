@@ -105,5 +105,5 @@ The notes build on each other, so read them in order. Notes 01–14 are Git on y
 ## About this course
 
 - **Size:** 28 lessons after the introduction, plus a command reference and a troubleshooting guide. Split in August 2026 out of one very long reference file; made hands-on in December 2026, with the `mama-put-menu` practice repository running through every lesson and four scenario scripts in `git/data/`.
-- **Not run yet:** the lesson steps and the scenario scripts were written but haven't been run; each lesson says so under "About this lesson".
+- **Checked:** every lesson's steps and the scenario scripts were run on Git 2.56.1, the GitHub lessons against a real GitHub repository with gh 2.96.0; outputs match apart from hashes and dates.
 - **Not covered yet:** how Git compresses and maintains its storage; tools for very large repositories (sparse checkout, partial clone, rewriting a repository's history with `git filter-repo`); GitLab and Bitbucket, which are only mentioned in passing.
