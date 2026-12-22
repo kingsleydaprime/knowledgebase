@@ -550,9 +550,14 @@ def lesson62():
     close(gs.real, -0.125); close(gs.imag, -0.2165, 0.001)
     close((0.125 - 0.05) / (math.sqrt(3) * 0.2165), 0.2, 0.01)
     assert popmin(lambda w: Gval(w, 1, [1, 1]), 20, 0.5) > 0.04
-    # WE3 transform: Ga(2j) = -1/15 - 2j/15; +1/2 = 0.4333 > 0 at q=0.
-    ga2 = 1 / ((2j) ** 2 + 6j + 1)
-    close(ga2.real, -1 / 15, 0.001); close(ga2.imag, -2 / 15, 0.001)
+    # WE3 transform, negative feedback: Ga = G/(1 + G) = 1/(s^2 + 3s + 3).
+    ga2 = 1 / ((2j) ** 2 + 6j + 3)
+    assert abs(ga2 - (-1 - 6j) / 37) < 1e-12 and abs(ga2.real + 0.5 - 0.473) < 5e-4
+    for w in ws:
+        g = Gval(w, 1, [1, 2])
+        assert abs(g / (1 + g) - 1 / ((1j * w) ** 2 + 3j * w + 3)) < 1e-12
+    assert abs(popmin(lambda w: 1 / ((1j * w) ** 2 + 3j * w + 3), 2, 0) - 0.448) < 1e-3
+    assert abs((-1.5 + 0.8660254j) ** 2 + 3 * (-1.5 + 0.8660254j) + 3) < 1e-6
     # WE4 fail: at w=sqrt11, G = 5/(6-33) = -5/27; value = -5/27+1/20 = -0.1352.
     gf = Gval(math.sqrt(11), 5, [1, 2, 3])
     close(gf.real, -1 / 12, 0.001); assert abs(gf.imag) < 1e-9
@@ -585,20 +590,20 @@ def lesson62():
 
     # Transform picture: Ga locus vs half-plane Re=-0.5.
     s = Svg(640, 340, 'Transformed loop Ga locus staying right of Re equals minus 0.5')
-    pl = panel(s, 110, 270, 400, 240, (-0.6, 1.1), (-0.7, 0.7))
-    grid_ticks(s, pl, [-0.5, 0, 0.5, 1], [-0.5, 0, 0.5])
+    pl = panel(s, 110, 270, 400, 240, (-0.6, 0.5), (-0.35, 0.35))
+    grid_ticks(s, pl, [-0.5, 0, 0.25], [-0.25, 0, 0.25])
     bx = pl.X(-0.5)
     s.rect(pl.X(pl.xr[0]), pl.Y(pl.yr[1]), bx - pl.X(pl.xr[0]), pl.Y(pl.yr[0]) - pl.Y(pl.yr[1]), RED, opacity=0.10)
     s.line(bx, pl.Y(pl.yr[0]), bx, pl.Y(pl.yr[1]), color=RED, width=2.2)
     cross_axes(s, pl)
     def ga(w):
-        return 1 / ((1j * w) ** 2 + 3j * w + 1)
+        return 1 / ((1j * w) ** 2 + 3j * w + 3)
     locus(s, pl, [ga(w) for w in ws], BLUE)
     locus(s, pl, [ga(w).conjugate() for w in ws], BLUE)
     g2 = ga(2)
     s.circle(pl.X(g2.real), pl.Y(g2.imag), 5, RED)
-    s.text(pl.X(g2.real) + 10, pl.Y(g2.imag) - 12, 'w = 2 point (-0.067, -0.133)', 12, RED, 'start', 'bold')
-    s.text(bx - 8, pl.Y(0.55), 'Re = -0.5', 12, RED, 'end', 'bold')
+    s.text(pl.X(g2.real) + 10, pl.Y(g2.imag) + 34, 'w = 2 point (-0.027, -0.162)', 12, RED, 'end', 'bold')
+    s.text(bx + 8, pl.Y(0.3), 'Re = -0.5', 12, RED, 'start', 'bold')
     s.text(320, 322, 'transformed plant Ga with sector [0, 2]; q = 0 already passes', 12, INK)
     s.save('ct-w34-62-transform.svg', OUT)
 

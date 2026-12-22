@@ -46,7 +46,7 @@ Checking a doorway with a rigid yardstick: if the stick is longer than the diago
 
 1. **Popov multiplier $q$**: This is also known as the **Popov parameter**. It is a single real number you get to choose; the theorem needs only that some $q$ works, not that every $q$ works.
 2. **Popov plot**: This is the curve of $(1 + j\omega q)G(j\omega)$ traced as $\omega$ runs over all frequencies, for a fixed chosen $q$. It is the locus you test against the line $\mathrm{Re}\,z = -1/b$.
-3. **Loop transformation**: This is also known as **sector shifting**. It rewrites a loop with $\phi$ in $[a, b]$, $a > 0$, as a loop with $\phi - a\,u$ in $[0, b-a]$ in feedback with $G_a(s) = G(s)/(1 - aG(s))$, so the $[0, b]$ form above applies.
+3. **Loop transformation**: This is also known as **sector shifting**. It rewrites a loop with $\phi$ in $[a, b]$, $a > 0$, as a loop with $\phi - a\,u$ in $[0, b-a]$ in feedback with $G_a(s) = G(s)/(1 + aG(s))$, so the $[0, b]$ form above applies.
 
 ## Why the multiplier helps
 <!-- bite: 7a96e861-5545-4e84-ae70-046219a792f4 -->
@@ -88,7 +88,9 @@ Expand the Popov value: $\mathrm{Re}[(1+j\omega q)G(j\omega)] = \mathrm{Re}\,G(j
 ## Worked example 3: shifting a general sector 1 to 3
 <!-- bite: 78167b7a-3b4b-475f-9a45-c4f5423f2afd -->
 
-**Formula.** Loop transformation: $\phi_1(u) = \phi(u) - au$ lies in $[0, b-a]$, in feedback with $G_a(s) = G(s)/(1 - aG(s))$.
+**Formula.** Loop transformation: $\phi_1(u) = \phi(u) - au$ lies in $[0, b-a]$, in feedback with $G_a(s) = G(s)/(1 + aG(s))$.
+
+**Why the sign is plus.** We take $a\,u$ out of $\phi$, so we must put it back somewhere. It goes round $G$ as a gain of $a$, and this loop has negative feedback. A plant $G$ with negative feedback of gain $a$ is $G/(1 + aG)$.
 
 **Knowns:** $G(s) = 1/((s+1)(s+2))$, $\phi$ in sector $[1, 3]$, so $a = 1$ and $b - a = 2$.
 
@@ -97,9 +99,13 @@ Expand the Popov value: $\mathrm{Re}[(1+j\omega q)G(j\omega)] = \mathrm{Re}\,G(j
 ## Worked example 3 continued: the transformed loop passes at q = 0
 <!-- bite: 0c0a5100-e1ad-4f12-9806-ec721b5bfe71 -->
 
-**Put in the values:** $G_a(s) = G/(1-G) = 1/((s+1)(s+2) - 1) = \mathbf{1/(s^2 + 3s + 1)}$, with poles $(-3 \pm \sqrt{5})/2 \approx -0.382$ and $-2.618$ — stable, as the simple form needs. At $\omega = 2$: $G_a(2j) = \mathbf{-1/15 - (2/15)j} \approx -0.067 - 0.133j$. With $q = 0$ the Popov value is $-0.067 + 1/2 = \mathbf{0.433} > 0$, and the scan agrees minimums stay positive. Sometimes the multiplier is not needed; the transformation was the work. **Absolutely stable for sector $[1,3]$.**
+**Put in the values:** $G_a(s) = G/(1+G) = 1/((s+1)(s+2) + 1) = \mathbf{1/(s^2 + 3s + 3)}$, with poles $(-3 \pm j\sqrt{3})/2 = -1.5 \pm 0.866j$. Both are in the left half-plane, so $G_a$ is stable, as the simple form needs.
 
-![The locus of the transformed plant 1 over (s squared plus 3 s plus 1) staying right of the red line Re equals -0.5 for sector 0 to 2, with the point at omega 2 marked.](images/ct-w34-62-transform.svg)
+At $\omega = 2$ the denominator is $-4 + 6j + 3 = -1 + 6j$, so $G_a(2j) = \mathbf{(-1 - 6j)/37} \approx -0.027 - 0.162j$. With $q = 0$ the Popov value is $-0.027 + 1/2 = \mathbf{0.473} > 0$. Over all frequencies the smallest value is $0.448$, still positive.
+
+Sometimes the multiplier is not needed; the transformation was the work. **Absolutely stable for sector $[1,3]$.**
+
+![The locus of the transformed plant 1 over (s squared plus 3 s plus 3) staying right of the red line Re equals -0.5 for sector 0 to 2, with the point at omega 2 marked.](images/ct-w34-62-transform.svg)
 
 ## Worked example 4: a case no multiplier can save
 <!-- bite: 5e7ac208-e158-4f54-b57e-36d8ae3cd5a7 -->
@@ -167,7 +173,7 @@ The first line is lesson 108's failure (−0.343 + 0.1 = −0.243); the second i
 
 4. **Reading a Popov failure as instability.** Worked example 4 cannot be certified by Popov, full stop. It may be stable for every $\phi$ in the sector by another argument.
 5. **Skipping the transformation for $a > 0$.** The criterion as stated is for $[0, b]$. A sector $[1, 3]$ loop must first become a $[0, 2]$ loop around $G_a$; testing $G$ directly against $1/3$ is a different, wrong test.
-6. **Ignoring the transformed poles.** $G_a = G/(1-aG)$ must itself be stable for the simple form. If $1 - aG$ introduces right-half-plane poles, the bookkeeping changes (see Limits).
+6. **Ignoring the transformed poles.** $G_a = G/(1+aG)$ must itself be stable for the simple form. If $1 + aG = 0$ has right-half-plane roots, the bookkeeping changes (see Limits).
 
 ## Limits: sharper, still sufficient, still static
 <!-- bite: 153aef19-e8b7-445b-90f6-e2eeccd612f1 -->
@@ -233,7 +239,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Transform it: $\phi_1 = \phi - 2u$ lies in $[0, 3]$, and the linear part becomes $G_a = G/(1 - 2G)$. Test $G_a$ against $1/(b-a) = 1/3$; testing $G$ directly would use the wrong sector.
+   Transform it: $\phi_1 = \phi - 2u$ lies in $[0, 3]$, and the linear part becomes $G_a = G/(1 + 2G)$. Test $G_a$ against $1/(b-a) = 1/3$; testing $G$ directly would use the wrong sector.
 
    </details>
 
@@ -261,16 +267,16 @@ Work each one out on paper first, then type your answer.
    </details>
 
 3. <!-- q: mcq id="41df53a6" -->
-   The transformed plant is $G_a(s) = 1/(s^2 + 3s + 1)$ with poles near $-0.38$ and $-2.62$. For the simple Popov form, those poles are:
+   The transformed plant is $G_a(s) = 1/(s^2 + 3s + 3)$ with poles at $-1.5 \pm 0.866j$. For the simple Popov form, those poles are:
 
    - [x] Fine — both in the left half-plane, as required
    - [ ] A failure, because $G_a$ is not the original $G$
    - [ ] Fine only if $q = 0$
-   - [ ] A failure, because one pole is close to the axis
+   - [ ] A failure, because the poles are complex
 
    <details><summary>Answer</summary>
 
-   Stability of the (transformed) linear part is the hypothesis; both poles satisfy it. Closeness to the axis affects margins, not applicability.
+   Stability of the (transformed) linear part is the hypothesis; both poles satisfy it. Complex poles are fine: only the real part, $-1.5$, decides stability.
 
    </details>
 
