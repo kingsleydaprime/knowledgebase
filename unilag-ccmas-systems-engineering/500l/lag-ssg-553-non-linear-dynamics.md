@@ -18,21 +18,33 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[control-theory/87-phase-plane-1|Graphical solutions of non-linear differential equations: phase portraits]]**
    - [[control-theory/87-phase-plane-1#What phase plane analysis is|What phase plane analysis is]]
+   - [[control-theory/87-phase-plane-1#The pendulum we will follow|The pendulum we will follow]]
+   - [[control-theory/87-phase-plane-1#The pendulum's two rules|The pendulum's two rules]]
+   - [[control-theory/87-phase-plane-1#What the big definition means|What the big definition means]]
    - [[control-theory/87-phase-plane-1#Why use the phase plane|Why use the phase plane]]
    - [[control-theory/87-phase-plane-1#The vector field|The vector field]]
+   - [[control-theory/87-phase-plane-1#Worked example 1: the arrow at (1, 1)|Worked example 1: the arrow at (1, 1)]]
+   - [[control-theory/87-phase-plane-1#Why the arrow gives the slope|Why the arrow gives the slope]]
    - [[control-theory/87-phase-plane-1#The pendulum's vector field|The pendulum's vector field]]
    - [[control-theory/87-phase-plane-1#The isocline method|The isocline method]]
+   - [[control-theory/87-phase-plane-1#The isocline method: the four steps|The isocline method: the four steps]]
    - [[control-theory/87-phase-plane-1#Isoclines of the pendulum|Isoclines of the pendulum]]
    - [[control-theory/87-phase-plane-1#Adding friction|Adding friction]]
    - [[control-theory/87-phase-plane-1#The spiral with friction|The spiral with friction]]
 2. **[[control-theory/91-phase-plane-5|Fixed points and their stability]]**
    - [[control-theory/91-phase-plane-5#What linearising around an equilibrium means|What linearising around an equilibrium means]]
+   - [[control-theory/91-phase-plane-5#The definition, and what it means|The definition, and what it means]]
    - [[control-theory/91-phase-plane-5#The Jacobian|The Jacobian]]
+   - [[control-theory/91-phase-plane-5#Where the Jacobian comes from|Where the Jacobian comes from]]
    - [[control-theory/91-phase-plane-5#The pendulum's two equilibria|The pendulum's two equilibria]]
+   - [[control-theory/91-phase-plane-5#Worked example 1: the pendulum hanging down|Worked examples]] (2)
    - [[control-theory/91-phase-plane-5#The tunnel-diode circuit: the model|The tunnel-diode circuit: the model]]
+   - [[control-theory/91-phase-plane-5#The tunnel-diode circuit: with the numbers in|The tunnel-diode circuit: with the numbers in]]
+   - [[control-theory/91-phase-plane-5#Worked example 3: the tunnel diode at Q1|Worked example 3: the tunnel diode at Q1]]
    - [[control-theory/91-phase-plane-5#The tunnel-diode circuit: classifying|The tunnel-diode circuit: classifying]]
    - [[control-theory/91-phase-plane-5#The global picture: a bistable circuit|The global picture: a bistable circuit]]
    - [[control-theory/91-phase-plane-5#When linearisation fails: the centre|When linearisation fails: the centre]]
+   - [[control-theory/91-phase-plane-5#When linearisation fails: what really happens|When linearisation fails: what really happens]]
 3. **[[control-theory/93-limit-cycles-1|Limit cycles]]**
    - [[control-theory/93-limit-cycles-1#What a limit cycle is|What a limit cycle is]]
    - [[control-theory/93-limit-cycles-1#The trouble with linear oscillators|The trouble with linear oscillators]]

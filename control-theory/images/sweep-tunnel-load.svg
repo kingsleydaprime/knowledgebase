@@ -31,8 +31,8 @@
 <text x="202.5" y="140.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Q2</text>
 <circle cx="455.9" cy="227.9" r="5.5" fill="#059669" stroke="none"/>
 <text x="463.9" y="219.9" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Q3</text>
-<text x="575.0" y="100.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x₁ dot = 0: x₂ = h(x₁)</text>
-<text x="575.0" y="125.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x₂ dot = 0:</text>
+<text x="575.0" y="100.0" font-size="12.5" fill="#7c3aed" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x₁ stops changing: x₂ = h(x₁)</text>
+<text x="575.0" y="125.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x₂ stops changing:</text>
 <text x="575.0" y="143.0" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">x₂ = (1.2 − x₁)/1.5</text>
 <text x="575.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">three crossings,</text>
 <text x="575.0" y="203.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">three equilibria</text>

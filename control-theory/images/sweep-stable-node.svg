@@ -56,9 +56,9 @@
 <line x1="377.9" y1="190.4" x2="383.2" y2="197.7" stroke="#7c3aed" stroke-width="2"/>
 <line x1="377.9" y1="190.4" x2="386.9" y2="190.9" stroke="#7c3aed" stroke-width="2"/>
 <text x="490.0" y="90.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">slow: λ = −1, [1, 1]</text>
-<text x="490.0" y="112.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">trajectories end tangent to it</text>
+<text x="490.0" y="112.0" font-size="12" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">every path finishes along this line</text>
 <text x="490.0" y="150.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">fast: λ = −5, [1, −1]</text>
-<text x="490.0" y="172.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">far out they run parallel to it</text>
-<text x="490.0" y="215.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">z₂ = C z₁⁵: each curve</text>
-<text x="490.0" y="233.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">flattens onto the slow line</text>
+<text x="490.0" y="172.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">far out, paths run beside this line</text>
+<text x="490.0" y="215.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">each path is a curve z₂ = C z₁⁵,</text>
+<text x="490.0" y="233.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">which flattens onto the blue line</text>
 </svg>

@@ -1669,12 +1669,14 @@ def check_30():
     assert close(max(abs(x[1]) for x in xs), math.sqrt(2), 1e-3)
     ts, xs = traj(pend(1.0, 0.5), [math.pi / 2, 0.0], 30, 6000)
     assert math.hypot(*xs[-1]) < 0.01
+    turns = [b[0] for a, b in zip(xs, xs[1:]) if a[1] * b[1] < 0][:3]
+    assert [round(v, 2) for v in turns] == [-0.61, 0.27, -0.12], turns
     assert (3 * 1 * 2, 1 + 2) == (6, 3) and close((1 - 2) / (3 * 1 * -2), 1 / 6)
 
 
 def fig_30():
     f = pend(10.0)
-    p = Plot(600, 380, (-2 * math.pi, 2 * math.pi), (-9, 9), 'Vector field of the frictionless pendulum')
+    p = Plot(640, 420, (-2 * math.pi, 2 * math.pi), (-9, 9), 'The arrows of the pendulum with no friction, and paths that follow them', mt=54)
     p.axes([-2 * math.pi, -math.pi, 0, math.pi, 2 * math.pi], [-8, -4, 0, 4, 8], 'angle x1 (rad)', 'speed x2 (rad/s)',
            xfmt=lambda v: {0: '0'}.get(round(v / math.pi), f'{round(v / math.pi)}π'.replace('1π', 'π')))
     xs = [-2 * math.pi + i * (4 * math.pi / 16) for i in range(17)]
@@ -1691,6 +1693,10 @@ def fig_30():
         p.dot(c, 0, ACCENT, 4)
     for c in (-math.pi, math.pi):
         p.dot(c, 0, TRUE, 4)
+    for x, t, c in ((150, 'green: hanging down', ACCENT), (330, 'red: balanced upright', TRUE)):
+        p.s.text(x, 20, t, 12.5, c, 'middle', 'bold')
+    for x, t, c in ((150, 'blue: swinging to and fro', BLUE), (360, 'orange: going over the top', ORANGE)):
+        p.s.text(x, 40, t, 12.5, c, 'middle', 'bold')
     p.save('ct-pp-vector-field.svg')
 
     f1 = pend(1.0)
@@ -1713,6 +1719,9 @@ def fig_30():
             L = 6
             dx, dy = pv[0] / pm * L * sx, pv[1] / pm * L * sy
             p.s.line(p.X(x - dx), p.Y(y - dy), p.X(x + dx), p.Y(y + dy), INK, 1.6)
+    for c in (0.5, 1, 2):                              # each curve named by its slope, at its highest point
+        p.label(-math.pi / 2, 1 / c, f'slope {c:g}', TRUE, 11.5, 'end', dx=-12, dy=16 if c == 0.5 else -7, weight='bold')
+        p.label(math.pi / 2, 1 / c, f'slope −{c:g}', TRUE, 11.5, 'start', dx=12, dy=16 if c == 0.5 else -7, weight='bold')
     ts, tr = traj(f1, [math.pi / 2, 0.0], 7.5, 3000)
     p.curve([x[0] for x in tr], [x[1] for x in tr], BLUE, 2.4)
     p.dot(math.pi / 2, 0, ORANGE, 5)
@@ -1759,8 +1768,12 @@ def mini_portrait(svg, ox, oy, size, A, title, starts, t1=6.0, R=1.0, reverse=Fa
         if reverse:
             cut = cut[::-1]
         p.curve([x[0] for x in cut], [x[1] for x in cut], BLUE, 1.4, maxpts=120)
-        i = len(cut) // 3
-        q0, q1 = cut[i], cut[min(i + 3, len(cut) - 1)]
+        # arrow half way along the drawn length, not half way in time (which bunches at the origin)
+        run = [0.0]
+        for u, w in zip(cut, cut[1:]):
+            run.append(run[-1] + math.hypot(w[0] - u[0], w[1] - u[1]))
+        i = min(next(k for k, v in enumerate(run) if v >= 0.4 * run[-1]), len(cut) - 2)
+        q0, q1 = cut[i], cut[i + 1]
         if math.hypot(q1[0] - q0[0], q1[1] - q0[1]) > 1e-4:
             p.arrow(q0[0], q0[1], q1[0] - q0[0], q1[1] - q0[1], BLUE, 6)
     svg.circle(p.X(0), p.Y(0), 3, TRUE)
@@ -1838,7 +1851,7 @@ def check_32():
 
 def fig_32():
     p = Plot(520, 460, (-0.4, 1.6), (-0.4, 1.6), 'Phase portrait of the tunnel-diode circuit')
-    p.axes([-0.4, 0, 0.4, 0.8, 1.2, 1.6], [-0.4, 0, 0.4, 0.8, 1.2, 1.6], 'voltage x1', 'current x2')
+    p.axes([-0.4, 0, 0.4, 0.8, 1.2, 1.6], [-0.4, 0, 0.4, 0.8, 1.2, 1.6], 'capacitor voltage x1 (V)', 'inductor current x2 (mA)')
     starts = []
     for k in range(9):
         u = -0.4 + 2.0 * k / 8
@@ -1865,7 +1878,7 @@ def fig_32():
     for (a, b), name, col in zip(eq, ('Q1', 'Q2', 'Q3'), (ACCENT, TRUE, ACCENT)):
         p.dot(a, b, col, 6)
         p.label(a + 0.04, b + 0.05, name, col, 13, weight='bold')
-    p.label(1.55, 1.45, 'orange: separatrix', ORANGE, 12, 'end')
+    p.label(0.4, 0.46, 'separatrix', ORANGE, 13, weight='bold')
     p.save('ct-pp-tunnel-diode.svg')
 
 

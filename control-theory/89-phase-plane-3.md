@@ -4,133 +4,306 @@ id: d6a8a1da-ea85-4cfd-8232-a553be10fd51
 
 # Phase Plane 3: The Equilibria of Linear Systems
 
-Lesson 87 drew portraits by arrows and isoclines — what shapes are possible, and what decides between them?
+**A linear system with two states can only move in a few shapes, and two numbers called eigenvalues tell you which one.**
 
 ## Before you start
 <!-- bite: ce10980b-3c56-4381-bcb2-2a31128177fe -->
 
-You should have read [[control-theory/87-phase-plane-1|87 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]], and be able to find the eigenvalues and eigenvectors of a 2×2 matrix ([[control-theory/57-state-space-2|57 — State Space 2: Solution, Eigenvalues and Conversions]]).
+Read these first, in this order:
 
-After this lesson you will be able to:
+1. [[mathematics/01-core/01-numbers/03-indices-and-logarithms/01-indices-and-logarithms|Indices and Logarithms]], for powers.
+2. [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex Numbers]], for $j$, the number whose square is $-1$, and for describing a point by a distance and an angle. That lesson may write it as $i$. Engineers write $j$.
+3. [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices and Determinants]], for multiplying by a matrix.
+4. [[mathematics/04-linear-algebra/06-eigenvalues/01-eigenvalues-and-eigenvectors|Eigenvalues and Eigenvectors]].
+5. [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules|Derivative Rules]], for the product rule and the chain rule.
+6. [[control-theory/57-state-space-2|57 — State Space 2: Solution, Eigenvalues and Conversions]].
+7. [[control-theory/87-phase-plane-1|87 — Phase Plane 1: Trajectories, Vector Fields and Isoclines]].
 
-1. classify the equilibrium of $\dot{x} = Ax$ from the eigenvalues of $A$;
-2. sketch each portrait, including which eigenvector trajectories hug near the origin;
-3. handle the special cases: repeated eigenvalues and zero eigenvalues;
-4. explain why these linear results hold everywhere, but only locally for nonlinear systems.
+By the end of this lesson you can:
+
+1. find the eigenvalues of a 2×2 matrix and name the equilibrium from them;
+2. sketch each portrait, and say which line the paths finish along;
+3. handle repeated eigenvalues and zero eigenvalues;
+4. say why these results cover the whole plane for a linear system, but only a small area for a nonlinear one.
 
 ## What classifying linear equilibria is
 <!-- bite: 9dfaa8c1-1a21-46a0-8bd3-64defe0ffe80 -->
 
-Lesson 87 drew portraits by brute force. Before going back to nonlinear systems, it pays to know every shape a *linear* system can make, because near an equilibrium, a nonlinear system usually looks just like its linearisation (lesson 91). So this catalogue is the vocabulary for describing any equilibrium.
+In lesson 87, we drew the curves arrow by arrow. The pendulum made loops, then a spiral. What other shapes are there? And can we know the shape *before* drawing anything?
 
-For $\dot{x} = Ax$ with $A$ a 2×2 matrix, the solution from $x_0$ is $x(t) = Me^{J_rt}M^{-1}x_0$, where $M$ holds the eigenvectors and $J_r$ is the **real Jordan form** of $A$. Depending on the eigenvalues, $J_r$ is one of three shapes:
+For a linear system, yes. A **linear** system is one whose rules only multiply the states by numbers and add them up, like $\dot{x}_1 = -3x_1 + 2x_2$. No squares, no sines.
 
-$$\begin{bmatrix}\lambda_1 & 0 \\ 0 & \lambda_2\end{bmatrix} \text{ (real, distinct)}, \quad \begin{bmatrix}\lambda & k \\ 0 & \lambda\end{bmatrix} \text{ (real, repeated)}, \quad \begin{bmatrix}\alpha & -\beta \\ \beta & \alpha\end{bmatrix} \text{ (complex } \alpha \pm j\beta)$$
+Every linear system rests at the origin, where both states are 0. To **classify** the origin is to say which shape the paths make around it. There are six main shapes, and we will learn each one with its name.
 
-## Seeing a system look like its linearisation
-<!-- bite: e5fa11f8-ad88-4cfb-8f35-f834459119e3 -->
-
-![The damped pendulum, purple, and its linearisation at the bottom, grey dashed, from the same starts. Close in, starts 0.2 from the origin, they are indistinguishable. Far out, starts 2.5 rad, they part company and one trajectory goes over the top.](images/sweep-near-equilibrium.svg)
-
-The damped pendulum (purple) and its linearisation at the bottom (grey dashed), from the same starting points. Close in, on the left, they can't be told apart: the grey lies under the purple, and both are the same spiral. Far out, on the right, they separate. One of the real pendulum's trajectories even swings over the top, something the linear model can't do.
-
-So near an equilibrium, a linear portrait is a faithful picture of the nonlinear one. That's why the catalogue of linear portraits comes first.
+Why learn them if real systems are not linear? Because close to a resting point, most real systems look like a linear one. So these shapes become the names we use everywhere.
 
 ## Think of it like this
 <!-- bite: ec418f24-3c87-409c-bee6-62c1ccbf1ef1 -->
 
-Think of the origin as a plughole and the trajectories as water. Water can drain straight in (a **node**), swirl round as it drains (a **focus**), circle for ever without draining (a **centre**), or come in from two sides and shoot off along the other two, like water hitting a ridge (a **saddle**). Turn every arrow round and draining becomes gushing: an unstable node or focus.
+Think of water around the plughole in a sink.
 
-**Where the analogy stops working.** Real water always drains in the end. Here a saddle's water, apart from one exact line, always leaves, and a centre's never drains at all.
+- It can run straight into the hole. That is a **node**.
+- It can go round and round as it drains. That is a **focus**.
+- It can circle for ever and never go in. That is a **centre**.
+
+Now think of rain falling on a ridge between two valleys. It comes towards the ridge, then runs off to one side or the other. That is a **saddle**.
+
+Turn all the arrows round, and draining becomes gushing out: an unstable node or an unstable focus.
+
+**Where the picture stops working.** Real water always drains in the end. In a centre it never does. And at a saddle, almost every path leaves.
+
+## Seeing a system look like its linearisation
+<!-- bite: e5fa11f8-ad88-4cfb-8f35-f834459119e3 -->
+
+Close to 0, $\sin x_1$ is almost equal to $x_1$. Swap one for the other, and the pendulum becomes linear. That simple version is called its **linearisation**.
+
+![The pendulum with friction, purple, and its linear version, grey dashes, from the same starts. Close in, on the left, the two can't be told apart. Far out, on the right, they part ways and one purple path goes over the top.](images/sweep-near-equilibrium.svg)
+
+On the left we start close to the resting point, and the two curves lie on top of each other. On the right we start far away, and they separate. One real path even goes over the top, which the linear version can never do.
+
+So near the resting point, you can trust the linear shape.
+
+## The definition, and what it means
+<!-- bite: 1810808e-8e32-40b4-90f1-d11fd4456b57 -->
+
+We write both rules at once as $\dot{x} = Ax$, where $A$ is a 2×2 matrix that holds the four numbers. This is the definition for an exam:
+
+> **The equilibrium of a second-order linear system $\dot{x} = Ax$ is classified as a node, a saddle point, a focus or a centre according to the eigenvalues of the matrix $A$.**
+
+It's not as wicked as it sounds.
+
+1. **Equilibrium**: This is the resting point, where nothing changes.
+2. **Second-order**: This means two states, $x_1$ and $x_2$.
+3. **Matrix $A$**: This is the box of four numbers from the two rules. For $\dot{x}_1 = -3x_1 + 2x_2$ and $\dot{x}_2 = 2x_1 - 3x_2$, it is $A = \begin{bmatrix}-3 & 2 \\ 2 & -3\end{bmatrix}$.
+4. **Eigenvalues**: These are two numbers hidden inside $A$. They say how fast the state shrinks or grows. We find them next.
 
 ## Terms used in linear equilibria
 <!-- bite: 5e6db1a5-3de5-443c-8c07-908bdf14ebc2 -->
 
-1. **Node**: This is an equilibrium whose trajectories all enter or leave along eigenvector directions without turning — decided by two real eigenvalues of the same sign.
-2. **Saddle point**: This is an equilibrium with real eigenvalues of opposite signs: trajectories arrive along one eigenvector and leave along the other. It is always unstable.
-3. **Focus**: This is an equilibrium with complex eigenvalues whose trajectories spiral — in if the real part is negative, out if positive.
-4. **Centre**: This is the marginal case of complex eigenvalues on the imaginary axis, $\alpha = 0$: closed elliptical orbits, sustained oscillation with no convergence.
+1. **Node**: This is an equilibrium with two real eigenvalues of the same sign. All paths go in, or all paths go out, without circling.
+2. **Saddle point**: This is an equilibrium with two real eigenvalues of opposite signs. Paths come in along one line and leave along another. It is always unstable.
+3. **Focus**: This is also known as a **spiral point**. It has complex eigenvalues whose real part is not zero, so paths spiral in or out.
+4. **Centre**: This is an equilibrium whose eigenvalues have a real part of exactly zero, like $\pm 2j$. Paths are closed loops.
+
+**Real** means an ordinary number. **Complex** means it has a $j$ in it. In $-1 + 2j$, the **real part** is $-1$.
+
+## Eigenvectors: the special directions
+<!-- bite: 09c64e60-d16b-42a7-b176-d74450b793b4 -->
+
+Multiply a point by $A$ and you get the arrow at that point. Usually the arrow points off to the side. But for a few special lines, the arrow stays on the same line. A direction like that is an **eigenvector** $v$, and the number that multiplies it is the **eigenvalue** $\lambda$ (read "lambda"):
+
+$$Av = \lambda v$$
+
+![The matrix (-3 2; 2 -3) at three points. At (1, 1) it gives (-1, -1), back along the same line, eigenvalue minus 1. At (1, -1) it gives (-5, 5), the same line, eigenvalue minus 5. At (1, 0) it gives (-3, 2), off the line, so that is not an eigenvector.](images/ssg531-eigen-arrows.svg)
+
+At $(1, 1)$ the arrow is $(-1, -1)$: straight back to the origin. At $(1, -1)$ it is $(-5, 5)$: also straight back, but five times as strong. So start on one of these lines and you stay on it. A negative eigenvalue pulls you in. A positive one pushes you out.
+
+## Finding the two eigenvalues
+<!-- bite: 6787061c-0b74-4815-a7b5-70218886a38e -->
+
+**The formula.** For $A = \begin{bmatrix}a & b \\ c & d\end{bmatrix}$, the eigenvalues are the two answers of $\det(A - \lambda I) = 0$. For a 2×2 matrix that opens up to:
+
+$$\lambda^2 - (a + d)\lambda + (ad - bc) = 0$$
+
+**What we know:** $a = -3$, $b = 2$, $c = 2$, $d = -3$. **What we want:** $\lambda = \ ?$
+
+$$\begin{aligned}
+a + d &= -3 + (-3) &&\text{put } a \text{ and } d \text{ in} \\
+a + d &= -6 &&\text{add} \\
+ad - bc &= (-3)(-3) - (2)(2) &&\text{put the four numbers in} \\
+ad - bc &= 9 - (2)(2) &&\text{multiply the first pair} \\
+ad - bc &= 9 - 4 &&\text{multiply the second pair} \\
+ad - bc &= 5 &&\text{subtract} \\
+\lambda^2 - (-6)\lambda + 5 &= 0 &&\text{put them in the formula} \\
+\lambda^2 + 6\lambda + 5 &= 0 &&\text{minus a minus is plus} \\
+(\lambda + 1)(\lambda + 5) &= 0 &&\text{factorise: } 1 \times 5 = 5,\ 1 + 5 = 6 \\
+\lambda + 1 = 0 \ &\text{ or }\ \lambda + 5 = 0 &&\text{one bracket must be 0} \\
+\lambda = \mathbf{-1} \ &\text{ or }\ \lambda = \mathbf{-5} &&\text{subtract 1, or subtract 5}
+\end{aligned}$$
+
+These match the two arrows we just saw. When it won't factorise, use the quadratic formula. For $\lambda^2 + p\lambda + q = 0$:
+
+$$\lambda = \frac{-p \pm \sqrt{p^2 - 4q}}{2}$$
+
+If $p^2 - 4q$ is negative, its square root has a $j$ in it, and the eigenvalues are complex.
+
+## The three forms a matrix can take
+<!-- bite: 7070d553-4fb2-4af0-99f0-f09534c0f851 -->
+
+A trick makes this easier: measure along the eigenvectors instead of along $x_1$ and $x_2$. Put the eigenvectors in the columns of a matrix $M$, and call the new states $z = M^{-1}x$. In these states, the matrix becomes one of three simple forms:
+
+$$\begin{bmatrix}\lambda_1 & 0 \\ 0 & \lambda_2\end{bmatrix}, \qquad \begin{bmatrix}\lambda & k \\ 0 & \lambda\end{bmatrix}, \qquad \begin{bmatrix}\alpha & -\beta \\ \beta & \alpha\end{bmatrix}$$
+
+The first is for two different real eigenvalues. The second is for one that comes twice, and $k$ is 0 or 1. The third is for complex ones, $\alpha \pm j\beta$ ("alpha plus or minus j beta"), and its $M$ uses the real and imaginary parts of the eigenvector.
+
+This simple form is the **real Jordan form**, $J_r$. With it, the path from any start $x_0$ is:
+
+$$x(t) = Me^{J_rt}M^{-1}x_0$$
+
+Read it from the right: change to $z$, let time pass, change back to $x$. That may tilt or stretch the shape, but its kind stays the same.
 
 ## Case 1: two different real eigenvalues
 <!-- bite: 4a6f6957-f6f2-45eb-b557-6d9b6167bad4 -->
 
-Change coordinates to $z = M^{-1}x$, along the eigenvectors. The system splits in two independent equations:
+In the first form, each state follows its own rule:
 
-$$\dot{z}_1 = \lambda_1z_1, \quad \dot{z}_2 = \lambda_2z_2 \quad\Longrightarrow\quad z_1 = z_{10}e^{\lambda_1t},\ z_2 = z_{20}e^{\lambda_2t}$$
+$$\dot{z}_1 = \lambda_1z_1, \qquad \dot{z}_2 = \lambda_2z_2$$
 
-Eliminate $t$ and every trajectory is a curve $z_2 = Cz_1^{\lambda_2/\lambda_1}$. The portrait depends on the signs of the eigenvalues.
+Speed is $\lambda$ times position. That gives an exponential curve, with $e = 2.718\ldots$:
 
-**Stable node** ($\lambda_2 < \lambda_1 < 0$): both terms die, so every trajectory heads into the origin. $e^{\lambda_2t}$ dies faster, so $\lambda_2$ is the **fast** eigenvalue and $v_2$ the fast eigenvector. Near the origin, trajectories are **tangent to the slow eigenvector** $v_1$ (the fast part has already gone); far away, they run **parallel to the fast eigenvector** $v_2$.
+$$z_1 = z_{10}e^{\lambda_1t}, \qquad z_2 = z_{20}e^{\lambda_2t}$$
 
-**Unstable node** ($\lambda_2 > \lambda_1 > 0$): the same shapes with the arrows reversed.
+$z_{10}$ and $z_{20}$ are the starting values. If $\lambda$ is negative, that state dies away. If it is positive, it grows without end.
+
+![Two parts that both start at 1. The slow part, with eigenvalue minus 1, is still 0.37 after 1 second. The fast part, with eigenvalue minus 5, is already down to 0.01.](images/ssg531-fast-and-slow.svg)
+
+## Case 1: the curve each path follows
+<!-- bite: 843eb2fe-a09d-4390-a5ad-a6506214272e -->
+
+To draw the path, we need $z_2$ in terms of $z_1$, with no $t$. So we remove $t$:
+
+$$\begin{aligned}
+z_1 &= z_{10}e^{\lambda_1t} &&\text{the first state} \\
+\frac{z_1}{z_{10}} &= e^{\lambda_1t} &&\text{divide both sides by } z_{10} \\
+\left(\frac{z_1}{z_{10}}\right)^{\lambda_2/\lambda_1} &= \left(e^{\lambda_1t}\right)^{\lambda_2/\lambda_1} &&\text{raise both sides to the power } \lambda_2/\lambda_1 \\
+\left(\frac{z_1}{z_{10}}\right)^{\lambda_2/\lambda_1} &= e^{\lambda_2t} &&\text{multiply the powers: } \lambda_1 \text{ cancels} \\
+z_2 &= z_{20}e^{\lambda_2t} &&\text{the second state} \\
+z_2 &= z_{20}\left(\frac{z_1}{z_{10}}\right)^{\lambda_2/\lambda_1} &&\text{put the line above it in} \\
+z_2 &= Cz_1^{\lambda_2/\lambda_1} &&\text{call all the fixed numbers } C
+\end{aligned}$$
+
+(This is for $z_1$ and $z_{10}$ positive. The other sides are mirror copies.) So every path is a power curve. With $\lambda_1 = -1$ and $\lambda_2 = -5$, the power is 5, and the curve is $z_2 = Cz_1^5$.
+
+## Case 1: stable and unstable nodes
+<!-- bite: fd6f514b-c006-482b-a170-3d113bbb15fe -->
+
+**Stable node: both eigenvalues are negative**, $\lambda_2 < \lambda_1 < 0$. Both states die away, so every path goes to the origin.
+
+But they don't die at the same speed. Take $-1$ and $-5$. The $-5$ part dies much faster, so $-5$ is the **fast** eigenvalue and $-1$ is the **slow** one. This gives you two rules for sketching:
+
+1. **Near the origin**, the fast part is already gone. Paths finish along the **slow eigenvector** $v_1$. We say they are tangent to it.
+2. **Far away**, the fast part is big and changing quickly. Paths run beside the **fast eigenvector** $v_2$. We say they are parallel to it.
+
+**Unstable node: both eigenvalues are positive**, $\lambda_2 > \lambda_1 > 0$. The curves are the same, but every arrow points outwards.
 
 ## Seeing a stable node
 <!-- bite: c9a4479f-56c9-4942-95db-a3840c4910c2 -->
 
-![A stable node: A = [-3 2; 2 -3], eigenvalues -1, slow, eigenvector [1, 1], and -5, fast, eigenvector [1, -1]. Far out the trajectories run parallel to the fast eigenvector; close in they enter tangent to the slow one](images/sweep-stable-node.svg)
+This is our matrix $A = \begin{bmatrix}-3 & 2 \\ 2 & -3\end{bmatrix}$, with eigenvalues $-1$ and $-5$.
 
-A stable node with $\lambda_1 = -1$ (slow, blue line) and $\lambda_2 = -5$ (fast, orange line). Follow any purple trajectory in from the edge. At first it runs roughly parallel to the orange line: far out, the fast part is large and changing quickly. Then it bends and enters the origin along the blue line: the fast part has died, and only the slow part is left.
+![A stable node. The slow eigenvector (1, 1) with eigenvalue minus 1 is the blue dashed line, and the fast eigenvector (1, -1) with eigenvalue minus 5 is the orange dashed line. Far out, the purple paths run beside the orange line. Close in, they all finish along the blue line.](images/sweep-stable-node.svg)
 
-Every trajectory here is one of the curves $z_2 = Cz_1^{5}$ in eigenvector coordinates, which is why they all flatten onto the slow line.
+Put your finger on any purple path near the edge and follow it in. At first it runs beside the orange line, the fast one. Then it bends, and it enters the origin along the blue line, the slow one.
+
+To sketch a node by hand, draw the two eigenvector lines first. Then draw curves that start beside the fast line and finish along the slow line.
 
 ## Case 1: the saddle
 <!-- bite: cba9f3e7-759a-4061-806b-50db5332e779 -->
 
-**Saddle point** ($\lambda_2 < 0 < \lambda_1$): one term dies and the other grows. Trajectories are hyperbola-like curves that come in along the **stable eigenvector** $v_2$ and leave along the **unstable eigenvector** $v_1$.
+**Saddle point: one eigenvalue is negative and the other is positive**, $\lambda_2 < 0 < \lambda_1$. One state dies away while the other grows.
 
-There are exactly four special trajectories: two along $v_2$ heading *into* the origin (the **stable trajectories**) and two along $v_1$ heading *out* (the **unstable** ones). Start anywhere else and you eventually leave. A saddle is always unstable.
+So a path comes in along the **stable eigenvector** $v_2$ (the negative one), bends, and leaves along the **unstable eigenvector** $v_1$ (the positive one).
+
+Four paths are special, because they are perfectly straight:
+
+- two on the $v_2$ line, going **into** the origin (the stable trajectories);
+- two on the $v_1$ line, going **out** of it (the unstable trajectories).
+
+Start anywhere off the $v_2$ line, even by a hair, and in the end you are carried away. So a saddle is **always unstable**. The picture is in "The six portraits" below, at the top right.
 
 ## Case 2: complex eigenvalues
 <!-- bite: eafc2f20-e778-4610-a7aa-7dd14dfcf2e5 -->
 
-With $\lambda = \alpha \pm j\beta$, switch to polar coordinates in the $z$ plane, $r = \sqrt{z_1^2 + z_2^2}$, $\theta = \tan^{-1}(z_2/z_1)$:
+For $\alpha \pm j\beta$, the path turns. So we use its distance $r$ from the origin and its angle $\theta$ ("theta"):
 
-$$\dot{r} = \alpha r,\ \ \dot\theta = \beta \quad\Longrightarrow\quad r(t) = r_0e^{\alpha t},\ \ \theta(t) = \theta_0 + \beta t$$
+![A point on an inward spiral. r is its distance from the origin and theta is the angle it has turned. Here alpha is minus 0.2 and beta is 1, so r shrinks while theta grows.](images/ssg531-polar-spiral.svg)
 
-The angle turns steadily, and the radius grows or shrinks: a logarithmic spiral. The real part $\alpha$ decides which:
+$$\dot{r} = \alpha r, \qquad \dot\theta = \beta$$
 
-1. **$\alpha < 0$, stable focus**: the spiral winds into the origin. The suspension (lesson 56) is one.
-2. **$\alpha > 0$, unstable focus**: the spiral winds out.
-3. **$\alpha = 0$, centre**: $r$ stays at $r_0$, so trajectories are closed circles (ellipses in the original coordinates). The frictionless pendulum, linearised, is one.
+So $r(t) = r_0e^{\alpha t}$ and $\theta(t) = \theta_0 + \beta t$: the angle turns steadily.
+
+- **$\alpha < 0$, stable focus**: it spirals in. **$\alpha > 0$, unstable focus**: it spirals out.
+- **$\alpha = 0$, centre**: $r$ never changes, so it loops for ever.
+
+## Case 2: where the two rules come from
+<!-- bite: cf0c195d-d915-4601-a586-5e7b8149bda0 -->
+
+The third form gives $\dot{z}_1 = \alpha z_1 - \beta z_2$ and $\dot{z}_2 = \beta z_1 + \alpha z_2$.
+
+**The distance.** Pythagoras gives $r^2 = z_1^2 + z_2^2$.
+
+$$\begin{aligned}
+2r\dot{r} &= 2z_1\dot{z}_1 + 2z_2\dot{z}_2 &&\text{rate of change of both sides} \\
+r\dot{r} &= z_1\dot{z}_1 + z_2\dot{z}_2 &&\text{divide by 2} \\
+r\dot{r} &= z_1(\alpha z_1 - \beta z_2) + z_2(\beta z_1 + \alpha z_2) &&\text{put the two rules in} \\
+r\dot{r} &= \alpha z_1^2 - \beta z_1z_2 + z_2(\beta z_1 + \alpha z_2) &&\text{open the first bracket} \\
+r\dot{r} &= \alpha z_1^2 - \beta z_1z_2 + \beta z_1z_2 + \alpha z_2^2 &&\text{open the second bracket} \\
+r\dot{r} &= \alpha z_1^2 + \alpha z_2^2 &&\text{the } \beta z_1z_2 \text{ terms cancel} \\
+r\dot{r} &= \alpha(z_1^2 + z_2^2) &&\text{take out } \alpha \\
+r\dot{r} &= \alpha r^2 &&\text{since } z_1^2 + z_2^2 = r^2 \\
+\dot{r} &= \alpha r &&\text{divide by } r
+\end{aligned}$$
+
+**The angle.** Since $\tan\theta = \frac{z_2}{z_1}$, calculus gives $\dot\theta = \frac{z_1\dot{z}_2 - z_2\dot{z}_1}{r^2}$.
+
+$$\begin{aligned}
+\dot\theta &= \frac{z_1(\beta z_1 + \alpha z_2) - z_2(\alpha z_1 - \beta z_2)}{r^2} &&\text{put the two rules in} \\
+\dot\theta &= \frac{\beta z_1^2 + \alpha z_1z_2 - z_2(\alpha z_1 - \beta z_2)}{r^2} &&\text{open the first bracket} \\
+\dot\theta &= \frac{\beta z_1^2 + \alpha z_1z_2 - \alpha z_1z_2 + \beta z_2^2}{r^2} &&\text{open the second bracket} \\
+\dot\theta &= \frac{\beta z_1^2 + \beta z_2^2}{r^2} &&\text{the } \alpha z_1z_2 \text{ terms cancel} \\
+\dot\theta &= \frac{\beta(z_1^2 + z_2^2)}{r^2} &&\text{take out } \beta \\
+\dot\theta &= \frac{\beta r^2}{r^2} &&\text{since } z_1^2 + z_2^2 = r^2 \\
+\dot\theta &= \beta &&\text{cancel } r^2
+\end{aligned}$$
 
 ## The six portraits
 <!-- bite: d8109e08-b830-4873-849f-c0df21450fd1 -->
 
-![Six phase portraits of linear systems: a stable node with trajectories entering tangent to the slow eigenvector; an unstable node with the same shapes leaving; a saddle with trajectories arriving along one eigenvector and leaving along the other; a stable focus spiralling in; an unstable focus spiralling out; and a centre of closed ellipses.](images/ct-pp-six-types.svg)
+Here are all six on one page. Learn to draw these from memory, with the arrows.
+
+![Six portraits. Top row: a stable node, with paths curving into the origin; an unstable node, the same curves going out; a saddle, with paths coming in along the upright line and leaving along the flat line. Bottom row: a stable focus spiralling in; an unstable focus spiralling out; and a centre of closed loops.](images/ct-pp-six-types.svg)
+
+Look at the nodes and the saddle first. They have straight lines in them, because their eigenvalues are real. Then look at the bottom row. Nothing is straight there, because the eigenvalues are complex.
 
 ## Case 3: repeated eigenvalues
 <!-- bite: 759ce50e-fd14-46c8-abcf-0b464e479935 -->
 
-With $\lambda_1 = \lambda_2 = \lambda \ne 0$, the Jordan form has a $k$ that is 0 or 1:
+Sometimes the same eigenvalue comes twice, $\lambda_1 = \lambda_2 = \lambda$, and it isn't 0. Then it depends on $k$ in the second form:
 
-1. **$k = 0$** (two independent eigenvectors): both modes decay at the same rate, so there's no fast or slow direction and every trajectory is a **straight line** into (or out of) the origin. Sometimes called a **star node**.
-2. **$k = 1$** (only one eigenvector): $z_1 = e^{\lambda t}(z_{10} + kz_{20}t)$, $z_2 = z_{20}e^{\lambda t}$. Trajectories curve and all become tangent to the single eigenvector: a **degenerate node**.
+![Two stable nodes with a repeated eigenvalue of minus 1. Left, k = 0: every path is a straight line into the origin, a star node. Right, k = 1: every path bends and enters along the one eigenvector, the flat axis, a degenerate node.](images/ssg531-repeated-eigenvalues.svg)
 
-Either way it's a stable node if $\lambda < 0$ and unstable if $\lambda > 0$.
+1. **$k = 0$, star node.** Both states die at the same speed, so there is no fast or slow line. Every path is straight.
+2. **$k = 1$, degenerate node.** There is only one eigenvector, and every path bends to finish along it. Here $z_1 = e^{\lambda t}(z_{10} + kz_{20}t)$ and $z_2 = z_{20}e^{\lambda t}$.
+
+Both are stable if $\lambda < 0$ and unstable if $\lambda > 0$.
 
 ## Case 4: zero eigenvalues
 <!-- bite: 53e53728-3728-4f44-b059-8e7afbe81c51 -->
 
-A zero eigenvalue means $A$ is singular, so **every vector in its null space is an equilibrium**: there's a whole line of them.
+If an eigenvalue is 0, there isn't just one resting point. There is **a whole line of them**: every point where $Ax = 0$. This line is called the **null space** of $A$.
 
-1. **One zero eigenvalue** ($\lambda_1 = 0$, $\lambda_2 \ne 0$): $z_1$ stays constant and $z_2 = z_{20}e^{\lambda_2t}$. Trajectories are straight lines that **converge onto** the line of equilibria if $\lambda_2 < 0$, or **leave it** if $\lambda_2 > 0$.
-2. **Both zero** ($\dot{z}_1 = z_2$, $\dot{z}_2 = 0$): $z_1 = z_{10} + z_{20}t$, $z_2 = z_{20}$. Every trajectory off the equilibrium line **moves parallel to it**, drifting away linearly.
+![Left: eigenvalues 0 and minus 1, with every path going straight to the green line of resting points. Right: both eigenvalues 0, with every path off the green line sliding along beside it for ever.](images/ssg531-zero-eigenvalues.svg)
+
+1. **One zero** ($\lambda_1 = 0$, $\lambda_2 \ne 0$): $z_1$ never changes and $z_2 = z_{20}e^{\lambda_2t}$. Paths go straight **to** the line if $\lambda_2 < 0$, and straight **away** if $\lambda_2 > 0$.
+2. **Both zero, with $k = 1$** ($\dot{z}_1 = z_2$, $\dot{z}_2 = 0$): $z_2$ never changes and $z_1 = z_{10} + z_{20}t$. Paths slide **beside** the line at a steady speed.
+
+(If $A$ is all zeros, nothing moves at all.)
 
 ## The summary
 <!-- bite: a3e00277-6535-44bb-a289-1ac5c3abd666 -->
 
-Six types of isolated equilibrium:
+| Eigenvalues | Name |
+|---|---|
+| both real, both negative | stable node |
+| both real, both positive | unstable node |
+| real, opposite signs | saddle |
+| complex, real part negative | stable focus |
+| complex, real part positive | unstable focus |
+| complex, real part zero | centre |
 
-1. Stable node.
-2. Unstable node.
-3. Saddle.
-4. Stable focus.
-5. Unstable focus.
-6. Centre.
+**Any eigenvalue with a positive real part means unstable. All real parts negative means stable.**
 
-The type depends on the eigenvalues: **any eigenvalue with a positive real part means unstable; all real parts negative means stable.**
-
-Remember this one: **for a linear system these results hold globally**, across the whole plane. **For a nonlinear system they only hold locally**, near the equilibrium, and lesson 91 shows exactly when even that fails.
+Remember this one: for a **linear** system, the result is true **globally**, all over the plane. For a **nonlinear** system, it is only true **locally**, close to the resting point.
 
 ## Check your understanding
 <!-- bite: 19c03f6c-ba4b-4746-b5f4-dd3623226b49 -->
@@ -147,7 +320,9 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   One positive and one negative real eigenvalue: a saddle. (Quick check: $\det A = -6 < 0$ always means a saddle.)
+   Both are real, one is positive and one is negative, so it is a saddle.
+
+   A quick check: the two eigenvalues multiply to give $ad - bc = (1)(0) - (2)(3) = -6$. When this is negative, the signs are opposite, so it is always a saddle.
 
    </details>
 
@@ -161,7 +336,20 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Eigenvalues $-1 \pm 2j$: complex with negative real part, so a stable focus.
+   The formula: $\lambda^2 - (a + d)\lambda + (ad - bc) = 0$.
+
+   $$\begin{aligned}
+   a + d &= -1 + (-1) = -2 &&\text{add the diagonal} \\
+   ad - bc &= 1 - (-4) = 5 &&\text{subtract} \\
+   \lambda^2 + 2\lambda + 5 &= 0 &&\text{put them in} \\
+   \lambda &= \frac{-2 \pm \sqrt{2^2 - 4(5)}}{2} &&\text{the quadratic formula} \\
+   \lambda &= \frac{-2 \pm \sqrt{4 - 20}}{2} &&\text{square and multiply} \\
+   \lambda &= \frac{-2 \pm \sqrt{-16}}{2} &&\text{subtract} \\
+   \lambda &= \frac{-2 \pm 4j}{2} &&\text{the square root of } {-16} \text{ is } 4j \\
+   \lambda &= -1 \pm 2j &&\text{divide by 2}
+   \end{aligned}$$
+
+   Complex, with a negative real part: a stable focus.
 
    </details>
 
@@ -175,7 +363,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The $x_2$ part dies three times faster, so near the origin only the $x_1$ part is left: trajectories become tangent to the slow eigenvector, the $x_1$ axis.
+   The $x_2$ part goes with $e^{-3t}$, so it dies faster. Near the origin, only the $x_1$ part is left. So the paths finish along the slow eigenvector, which is the $x_1$ axis.
 
    </details>
 
@@ -184,7 +372,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   A centre; real part 0. Trajectories are closed ellipses.
+   A centre, and the real part is 0. The paths are closed loops, shaped like ovals (ellipses).
 
    </details>
 
@@ -193,30 +381,31 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Eigenvalues 0 and −2. The whole $x_1$ axis is a line of equilibria (the null space of $A$). Every trajectory keeps its $x_1$ value and moves straight down or up onto that axis, since $x_2 = x_{20}e^{-2t}$ decays.
+   Model answer: The eigenvalues are 0 and −2. Since $\dot{x}_1 = 0$ and $\dot{x}_2 = -2x_2$, nothing changes when $x_2 = 0$. So the whole $x_1$ axis is a line of equilibria (the null space of $A$). On every other path, $x_1$ stays the same and $x_2 = x_{20}e^{-2t}$ dies away, so the path goes straight up or down onto the $x_1$ axis.
 
    </details>
 
 ## Before moving on
 <!-- bite: 5069af22-4ebe-415f-bf1c-5cdfd7cd6db1 -->
 
-You can classify any linear equilibrium and sketch its portrait. **Next:** [[control-theory/90-phase-plane-4|90 — Phase Plane 4: Linear Equilibria, Worked]], which classifies and sketches a node, a saddle and a focus you haven't seen.
+Find the two eigenvalues, look at their signs and check whether they are complex, and you know the shape. Real ones give nodes and saddles. Complex ones give foci and centres.
+
+**Done when** you can take a 2×2 matrix, find its eigenvalues, name the equilibrium and sketch it with arrows.
+
+**Next:** [[control-theory/90-phase-plane-4|90 — Phase Plane 4: Linear Equilibria, Worked]], where you find the eigenvectors too and sketch a node, a saddle and a focus you haven't seen.
 
 ## Related
 <!-- bite: b6ee4c71-f860-44e5-8c46-13b5260df02b -->
-- Previous: [[control-theory/88-phase-plane-2|88 — Phase Plane 2: Vector Fields and Isoclines, Worked]] — this lesson names the shapes its arrows were drawing.
 
-
-- [[control-theory/57-state-space-2|57 — State Space 2: Solution, Eigenvalues and Conversions]]: eigenvalues as poles.
+- Previous: [[control-theory/88-phase-plane-2|88 — Phase Plane 2: Vector Fields and Isoclines, Worked]], where you drew these shapes by hand before you knew their names.
+- [[control-theory/91-phase-plane-5|91 — Phase Plane 5: Linearising Around an Equilibrium]], where these names are used on real, nonlinear systems.
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson
 <!-- bite: 405cc412-04fb-4976-9d64-df04a9bf4a02 -->
 
-**Level:** Advanced. **Covers:** The six shapes a linear system's portrait can take.
+**Level:** Advanced, written for a beginner who has read the lessons listed at the top. **Covers:** the shapes a two-state linear system can make, and how the eigenvalues decide them.
 
-It carries three formula-first worked examples (a stable node, a saddle and a stable focus tracked point by point), each pictured, plus a runnable check and a pictured sketch question.
+**Where it sits:** lesson 89 of 122, part 3 of 6 on the phase plane. More worked examples are in part 4.
 
-**Where it sits:** lesson 89 of 122, part 3 of 6 on phase plane.
-
-**Source:** the author's nonlinear-control lecture notes, F. Abdollahi, *Nonlinear Control*, lecture 2, slides 12 to 25. Portraits computed in `scripts/diagrams/control_theory.py`.
+**Source:** F. Abdollahi, *Nonlinear Control*, lecture 2, slides 12 to 25. Pictures and numbers are checked in `scripts/diagrams/control_theory.py`, `control_sweep.py` and `control_ssg531.py`.

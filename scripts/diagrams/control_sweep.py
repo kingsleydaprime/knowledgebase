@@ -3936,12 +3936,12 @@ def two_views():
     s.line(pl.X(0), pl.Y(0), pl.X(10), pl.Y(0), GREY, 1)
     poly(pl, ts, [x[1] for x in xs], ORANGE)
     poly(pl, ts, [x[0] for x in xs], PURPLE, 2.8)
-    label(s, pl.X(1.0), pl.Y(2.6), 'angle x₁', PURPLE, 12, 'start')
-    label(s, pl.X(1.9), pl.Y(-4.4), 'speed x₂', ORANGE, 12, 'start')
+    label(s, 150, 40, 'angle x₁', PURPLE, 13)
+    label(s, 260, 40, 'speed x₂', ORANGE, 13)
     pp = plane(s, 450, 280, 300, 230, (-2.5, 2.5), (-5, 5))
     path_xy(pp, xs, PURPLE, 2.4, arrow_at=0.05)
     pp.dot(2, 0, RED, 5)
-    label(s, pp.X(2), pp.Y(0) + 18, 'start (2, 0)', RED, 11.5)
+    label(s, pp.X(2) + 38, pp.Y(0) + 20, 'start (2, 0)', RED, 11.5, 'end')
     s.save('sweep-two-views.svg', OUT)
 
 
@@ -3961,7 +3961,8 @@ def near_equilibrium():
             path_xy(pp, xl, GREY, 2, '6 4')
             path_xy(pp, xn, PURPLE, 2.2, arrow_at=0.1)
             gaps.append(max(math.hypot(a[0] - b[0], (a[1] - b[1]) / 3.16) for a, b in zip(xn, xl)) / r)
-        label(s, 220 + 380 * i, 45, ['close in: starts 0.2 away', 'far out: starts 2.5 away'][i], INK, 13)
+        label(s, 220 + 380 * i, 45, ['close in: the two paths agree', 'far out: they part ways'][i], INK, 13)
+    label(s, 390, 330, 'purple: the real pendulum     grey dashes: its simple straight-line version', INK, 12, 'middle', 'normal')
     seen('gap small', max(gaps[:3]))
     seen('gap big', max(gaps[3:]))
     assert max(gaps[:3]) < 0.01 and max(gaps[3:]) > 0.3
@@ -3990,11 +3991,11 @@ def stable_node():
                [0.5 * (math.exp(l1 * 4) - math.exp(l2 * 4)), 0.5 * (math.exp(l1 * 4) + math.exp(l2 * 4))]], [1.0, 0.2])
     assert close(late[1] / late[0], 1.0, 1e-6)
     label(s, 490, 90, 'slow: λ = −1, [1, 1]', BLUE, 13, 'start')
-    label(s, 490, 112, 'trajectories end tangent to it', BLUE, 12, 'start', 'normal')
+    label(s, 490, 112, 'every path finishes along this line', BLUE, 12, 'start', 'normal')
     label(s, 490, 150, 'fast: λ = −5, [1, −1]', ORANGE, 13, 'start')
-    label(s, 490, 172, 'far out they run parallel to it', ORANGE, 12, 'start', 'normal')
-    label(s, 490, 215, 'z₂ = C z₁⁵: each curve', INK, 12, 'start', 'normal')
-    label(s, 490, 233, 'flattens onto the slow line', INK, 12, 'start', 'normal')
+    label(s, 490, 172, 'far out, paths run beside this line', ORANGE, 12, 'start', 'normal')
+    label(s, 490, 215, 'each path is a curve z₂ = C z₁⁵,', INK, 12, 'start', 'normal')
+    label(s, 490, 233, 'which flattens onto the blue line', INK, 12, 'start', 'normal')
     s.save('sweep-stable-node.svg', OUT)
 
 
@@ -4041,7 +4042,8 @@ def pendulum_two_eq():
         _, xs = sim(pend(0.5), [0.9 * math.cos(ang), 3.2 * math.sin(ang)], 12.0, 4000)
         path_xy(pa, xs, PURPLE, 1.8, arrow_at=0.03)
     label(s, 210, 50, 'bottom (0, 0): stable focus', GREEN, 13)
-    pb = plane(s, 430, 340, 320, 270, (math.pi - 1, math.pi + 1), (-3.5, 3.5), xl='x₁', yl='x₂')
+    pb = plane(s, 430, 340, 320, 270, (math.pi - 1, math.pi + 1), (-3.5, 3.5), xl='x₁', yl='')
+    label(s, 422, 82, 'x₂', GREY, 12, 'end')
     for sg in (1, -1):
         s.line(pb.X(math.pi), pb.Y(0), pb.X(math.pi + sg * 1), pb.Y(sg * lp), RED, 2, '6 4')
         s.line(pb.X(math.pi), pb.Y(0), pb.X(math.pi + sg * 1), pb.Y(sg * lm), GREEN, 2, '6 4')
@@ -4082,8 +4084,8 @@ def tunnel_load():
     for i, (x, col) in enumerate(zip(eq, (GREEN, RED, GREEN))):
         pl.dot(x, load(x), col, 5.5)
         label(s, pl.X(x) + 8, pl.Y(load(x)) - 8, f'Q{i + 1}', col, 13, 'start')
-    label(s, 575, 100, 'x₁ dot = 0: x₂ = h(x₁)', PURPLE, 12.5, 'start')
-    label(s, 575, 125, 'x₂ dot = 0:', ORANGE, 12.5, 'start')
+    label(s, 575, 100, 'x₁ stops changing: x₂ = h(x₁)', PURPLE, 12.5, 'start')
+    label(s, 575, 125, 'x₂ stops changing:', ORANGE, 12.5, 'start')
     label(s, 575, 143, 'x₂ = (1.2 − x₁)/1.5', ORANGE, 12.5, 'start')
     label(s, 575, 185, 'three crossings,', INK, 12, 'start', 'normal')
     label(s, 575, 203, 'three equilibria', INK, 12, 'start', 'normal')

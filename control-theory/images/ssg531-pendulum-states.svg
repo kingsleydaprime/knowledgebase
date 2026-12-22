@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>The pendulum and its two states. Left: a ball on a rod, swung to the right. x1 is the angle from hanging straight down, x2 is how fast that angle changes, and gravity pulls the ball down. Right: the two places it can rest, hanging down (x1 = 0) and balanced upright (x1 = pi)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="125.0" y1="50.0" x2="215.0" y2="50.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="170.0" y1="50.0" x2="170.0" y2="250.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="170.0" y1="50.0" x2="274.7" y2="184.0" stroke="#1f2933" stroke-width="3"/>
+<circle cx="274.7" cy="184.0" r="14" fill="#2563eb" stroke="none"/>
+<path d="M 170 120 A 70 70 0 0 0 213.1 105.2" stroke="#7c3aed" stroke-width="2.5" fill="none"/>
+<text x="200.0" y="148.0" font-size="17" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x₁</text>
+<line x1="286.7" y1="174.0" x2="324.5" y2="144.4" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="324.5" y1="144.4" x2="315.7" y2="146.3" stroke="#f59e0b" stroke-width="2.5"/>
+<line x1="324.5" y1="144.4" x2="320.5" y2="152.5" stroke="#f59e0b" stroke-width="2.5"/>
+<text x="332.7" y="136.0" font-size="17" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x₂</text>
+<line x1="274.7" y1="200.0" x2="274.7" y2="246.0" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="274.7" y1="246.0" x2="278.6" y2="237.9" stroke="#dc2626" stroke-width="2.5"/>
+<line x1="274.7" y1="246.0" x2="270.7" y2="237.9" stroke="#dc2626" stroke-width="2.5"/>
+<text x="284.7" y="232.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">gravity</text>
+<text x="170.0" y="285.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x₁: angle in radians     x₂: speed of the angle</text>
+<line x1="450.0" y1="150.0" x2="450.0" y2="235.0" stroke="#1f2933" stroke-width="3"/>
+<circle cx="450.0" cy="150.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="450.0" cy="235.0" r="12" fill="#059669" stroke="none"/>
+<text x="450.0" y="268.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">hanging down</text>
+<text x="450.0" y="286.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x₁ = 0</text>
+<line x1="600.0" y1="150.0" x2="600.0" y2="65.0" stroke="#1f2933" stroke-width="3"/>
+<circle cx="600.0" cy="150.0" r="5" fill="#1f2933" stroke="none"/>
+<circle cx="600.0" cy="65.0" r="12" fill="#dc2626" stroke="none"/>
+<text x="600.0" y="268.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">balanced upright</text>
+<text x="600.0" y="286.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x₁ = π</text>
+</svg>
