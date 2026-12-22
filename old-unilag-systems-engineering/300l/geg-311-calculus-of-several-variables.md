@@ -22,12 +22,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#3. The gradient|3. The gradient]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#4. Why this is the foundation of machine learning|4. Why this is the foundation of machine learning]]
 2. **[[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|Partial derivatives of first and higher orders]]**
+   - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#What a partial derivative is|What a partial derivative is]]
+3. **[[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|Higher-order total derivatives and the gradient]]**
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#5. Higher-order and mixed partials|5. Higher-order and mixed partials]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#6. The multivariable chain rule|6. The multivariable chain rule]]
    - [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives#7. Practice — problems|7. Practice — problems]]
-3. **[[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|Higher-order total derivatives and the gradient]]**
-   - Taught together with Partial derivatives of first and higher orders above: the same parts
 4. **[[mathematics/06-calculus/04-calculus-3/03-optimization|Extrema of functions of several variables]]**
+   - [[mathematics/06-calculus/04-calculus-3/03-optimization#What multivariable optimisation is|What multivariable optimisation is]]
    - [[mathematics/06-calculus/04-calculus-3/03-optimization#1. Critical points|1. Critical points]]
    - [[mathematics/06-calculus/04-calculus-3/03-optimization#2. The saddle point|2. The saddle point]]
    - [[mathematics/06-calculus/04-calculus-3/03-optimization#3. The second derivative test|3. The second derivative test]]

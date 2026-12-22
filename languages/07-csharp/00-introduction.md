@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what C# is for;
 - name the route through this subject, from the type system to performance;
 - say what kinds of programs you will be writing along that route;
-- say what to have ready before lesson 01 sets up the tools.
+- say what to have ready before lesson 01 sets up the tools, and what you will have built by the end.
 
 ## What C# is
 <!-- bite: 0e98ccaf-54e5-4337-b326-42be6cdc5df6 -->
@@ -50,13 +50,18 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 
 The route builds the model, then the features that define the language, then the runtime and the practice:
 
-- **The model:** [[languages/07-csharp/01-why-csharp-and-the-toolchain|Why C#, and the Toolchain]]; [[languages/07-csharp/02-the-type-system|The Type System]]; [[languages/07-csharp/03-classes-records-and-structs|Classes, Records and Structs]].
+- **Set up:** [[languages/07-csharp/01-installing-and-setting-up-csharp|Installing and Setting Up C#]].
+- **The model:** [[languages/07-csharp/02-the-type-system|The Type System]]; [[languages/07-csharp/03-classes-records-and-structs|Classes, Records and Structs]].
 - **The features that define the language:** [[languages/07-csharp/04-collections-and-linq|Collections and LINQ]]; [[languages/07-csharp/05-generics-and-constraints|Generics and Constraints]]; [[languages/07-csharp/06-delegates-events-and-lambdas|Delegates, Events and Lambdas]]; [[languages/07-csharp/07-async-await-and-tasks|Async, Await and Tasks]].
 - **The runtime and the practice:** [[languages/07-csharp/08-memory-gc-and-spans|Memory, GC and Spans]]; [[languages/07-csharp/09-error-handling|Error Handling]]; [[languages/07-csharp/10-pattern-matching-and-modern-csharp|Pattern Matching and Modern C#]]; [[languages/07-csharp/11-the-standard-library-and-ecosystem|The Standard Library and Ecosystem]]; [[languages/07-csharp/12-testing-and-tooling|Testing and Tooling]]; [[languages/07-csharp/13-performance-and-the-runtime|Performance and the Runtime]].
+- **Capstone, assembled yourself:** [[languages/07-csharp/14-capstone-1-logwatch-cs-parse-and-aggregate|Capstone 1]]; [[languages/07-csharp/15-capstone-2-logwatch-cs-fetch-and-reporting|Capstone 2]]; [[languages/07-csharp/16-capstone-3-logwatch-cs-testing-and-pricing|Capstone 3]].
+- **Interview bank:** [[languages/07-csharp/interview/index|C# — Interview Prep]], for when you can build and want to explain it under questions.
 
 By the end, the programs in view are business applications and websites, plus games whose code is written in C# even where the engine itself belongs to another subject.
 
-Read in order. Lessons 01 to 03 are the model, the next four are the features that define the language, and the rest are runtime and practice. Nothing here installs anything or asks you to write code.
+Lessons 01 to 13 grow one small console program, `menu/`, a step at a time. By the end you will have built `logwatch-cs`, a program that reads log lines, totals them, fetches what it needs and writes its report, reusing the mechanisms `menu/` taught you, with its own tests.
+
+**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. Lesson 01 installs the .NET SDK and VS Code; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: e183d43d-6a26-4289-9857-75c613910f98 -->
@@ -98,13 +103,13 @@ Try each one before you open the answer.
 
 **Done when** you can say, in your own words and without looking: what C# is for, the three big groups of the route, and where engine and framework work lives instead.
 
-**Next:** [[languages/07-csharp/01-why-csharp-and-the-toolchain|Why C#, and the Toolchain]]. It untangles the naming around the platform, explains where C# wins and loses, and sets up the single tool that builds, runs, tests and formats.
+**Next:** [[languages/07-csharp/01-installing-and-setting-up-csharp|Installing and Setting Up C#]]. It installs the .NET SDK and your editor, untangles the .NET names, and starts the `menu/` program with the one `dotnet` command.
 
 ## Related
 <!-- bite: 02b21f36-8c6f-4ca6-a43a-8dd37b8ecae6 -->
 
 - [[languages/index|Languages]] — every language course, and which language suits which work.
-- [[languages/07-csharp/01-why-csharp-and-the-toolchain|Why C#, and the Toolchain]] — the next lesson: where C# wins, the naming, and setup.
+- [[languages/07-csharp/01-installing-and-setting-up-csharp|Installing and Setting Up C#]] — the next lesson: install .NET, set up the editor, start `menu/`.
 
 ## About this lesson
 <!-- bite: d8c3807d-03d3-4814-b217-b9ea93d9a74b -->

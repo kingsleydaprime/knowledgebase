@@ -22,7 +22,7 @@ The language, and the .NET platform around it. **Not the frameworks** — ASP.NE
 **01–03 are the model. 04–07 are the features that define the language. 08–13 are the runtime and the practice. 14–16 are the capstone** — one programme, `logwatch-cs`, built from mechanisms the earlier lessons used.
 
 0. [[languages/07-csharp/00-introduction|00 — Introduction to C#]] — what C# is, what it is for, and the route through this subject
-1. [[languages/07-csharp/01-why-csharp-and-the-toolchain|01 — Why C#, and the Toolchain]] — the .NET naming mess untangled, the CLI, and **the Unity version footnote**
+1. [[languages/07-csharp/01-installing-and-setting-up-csharp|01 — Installing and Setting Up C#]] — install the .NET SDK on any system, the .NET naming mess untangled, VS Code with the C# Dev Kit, the one `dotnet` command, and **the Unity version footnote**
 2. [[languages/07-csharp/02-the-type-system|02 — The Type System]] — value vs reference types, **nullable reference types**, and why reified generics beat erasure
 3. [[languages/07-csharp/03-classes-records-and-structs|03 — Classes, Records and Structs]] — three ways to define a type, and **which to reach for**
 4. [[languages/07-csharp/04-collections-and-linq|04 — Collections and LINQ]] — the standout feature, deferred execution, **and the `IQueryable` trap that loads your whole table**
@@ -41,8 +41,8 @@ The language, and the .NET platform around it. **Not the frameworks** — ASP.NE
 
 ## The things worth carrying
 
-1. **".NET Framework" is the dead Windows-only one; ".NET 5+" is the live one** → [[languages/07-csharp/01-why-csharp-and-the-toolchain|01]]
-2. **Unity trails the language by years.** Learn C# properly; adjust at the boundary → [[languages/07-csharp/01-why-csharp-and-the-toolchain|01]]
+1. **".NET Framework" is the dead Windows-only one; ".NET 5+" is the live one** → [[languages/07-csharp/01-installing-and-setting-up-csharp|01]]
+2. **Unity trails the language by years.** Learn C# properly; adjust at the boundary → [[languages/07-csharp/01-installing-and-setting-up-csharp|01]]
 3. **You choose whether a type is copied or shared** — `struct` vs `class`. Java doesn't let you → [[languages/07-csharp/02-the-type-system|02]]
 4. **`<Nullable>enable</Nullable>` is the highest-value line in the project file** → [[languages/07-csharp/02-the-type-system|02]]
 5. **Reified generics mean `List<int>` stores unboxed ints.** A real performance gap over erasure → [[languages/07-csharp/02-the-type-system|02]]

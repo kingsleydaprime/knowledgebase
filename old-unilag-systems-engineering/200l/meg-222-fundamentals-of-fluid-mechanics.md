@@ -17,6 +17,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Fluid properties]]**
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#What a viscous fluid is|What a viscous fluid is]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Newtonian fluids|Newtonian fluids]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The convective term|The convective term]]

@@ -24,7 +24,8 @@ A language from 1972 that is still underneath everything you use. Small enough t
 **The model**
 
 0. [[languages/04-c/00-introduction|00 — Introduction to C]] — what C is, what it is for, and the route through this subject
-1. [[languages/04-c/01-why-c-and-the-compilation-model|01 — Why C, and the Compilation Model]] — why it's still everywhere, the four-stage pipeline, and reading compiler vs linker errors
+1. [[languages/04-c/01-installing-and-setting-up-c|01 — Installing and Setting Up C]] — install a compiler on any system, record your version, set up VS Code with the C/C++ extension, build the `menu/` greeting with warnings on, and see a bug only the warnings catch
+    - [[languages/04-c/01a-the-compilation-model|01a — The Compilation Model]] — the four-stage pipeline stopped and inspected, compiler vs linker errors, static vs dynamic linking
 2. [[languages/04-c/02-headers-and-the-translation-unit|02 — Headers and the Translation Unit]] — **the lesson that makes C make sense.** Why `.h`/`.c` exists at all, declaration vs definition, include guards, `static`, and opaque types
 3. [[languages/04-c/03-the-preprocessor|03 — The Preprocessor]] — text substitution that knows no C, the four macro traps, and conditional compilation
 

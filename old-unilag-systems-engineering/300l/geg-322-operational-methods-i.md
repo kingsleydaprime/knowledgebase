@@ -39,6 +39,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Implicit schemes and Crank–Nicolson|Implicit schemes and Crank–Nicolson]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/13-partial-differential-equations-1#Worked example 5: one backward Euler step at r = 1|Worked example 5: one backward Euler step at r = 1]]
 14. **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes|The Navier–Stokes equations]]**
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#What a viscous fluid is|What a viscous fluid is]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Newtonian fluids|Newtonian fluids]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The convective term|The convective term]]

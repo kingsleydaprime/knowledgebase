@@ -9,7 +9,7 @@ id: 22b1fe1f-b5ac-4103-9d69-461a05f99f3d
 ## Before you start
 <!-- bite: 50106ec4-7f55-4b49-9c91-36b0cf7cc97e -->
 
-You need the `bill/` cargo project from [[languages/03-rust/01-why-rust-and-the-toolchain|01 — Why Rust, and the Toolchain]]: versions recorded, `src/main.rs` printing a greeting and the kitchen line, checks clean. You should be able to run `cargo run` and `cargo check` inside `bill/` and say what `println!`'s exclamation mark means. This lesson replaces the two greeting lines with a small order count, a shadowed parse, overflow choices made out loud, and text owned and borrowed.
+You need the `bill/` cargo project from [[languages/03-rust/01-installing-and-setting-up-rust|01 — Installing and Setting Up Rust]]: versions recorded, `src/main.rs` printing a greeting and the kitchen line, checks clean. You should be able to run `cargo run` and `cargo check` inside `bill/` and say what `println!`'s exclamation mark means. This lesson replaces the two greeting lines with a small order count, a shadowed parse, overflow choices made out loud, and text owned and borrowed.
 
 After this lesson you will be able to:
 
@@ -848,4 +848,4 @@ The pieces are in place: bindings you can shadow, overflow you must name, expres
 <!-- bite: f54dc90d-a064-4f2c-b2bc-bb3b709d6ec5 -->
 
 - **Run-verified:** the complete programs printed here were compiled and run on the authoring machine with rustc and cargo 1.96.0, standard library only — the lesson 02 `bill/` program built by cargo printed the jollof greeting, the large-order label at 5 portions, the 15000-cent total and the counted 5; `bindings_types.rs` (overflow four ways on 200 plus 100: None, 255, 44, and 44 with the overflow flag true), `expressions.rs` (the loop returning 20, both ranges totalling 6, the labelled break firing once) and `strings_check.rs` (byte length 6 and character count 5 on héllo) all printed exactly as traced. The intentional failures failed as quoted: E0277 for integer indexing into a string, E0308 for the implicit i64 conversion, and a runtime panic for the byte slice 0..2 splitting the é — where the original snippet's 0..1 is valid on that string, corrected in the text. The doctest shape in the comments bite is a fragment shown for library code; no doctest was claimed for the binary crate here.
-- **Level:** Beginner. **Covers:** bindings, the type system, expressions-as-values, and the control flow you use before ownership makes sense. `[reference]` material, run-verified as above; the `bill/` program remains the learner project built inside these lessons, not production experience.
+- **Level:** Beginner. **Covers:** bindings, the type system, expressions-as-values, and the control flow you use before ownership makes sense.

@@ -93,6 +93,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/81-digital-control-1#Discrete stability|Discrete stability]]
    - [[control-theory/81-digital-control-1#The discrete stability test|The discrete stability test]]
 12. **[[control-theory/98-lyapunov-stability-1|Lyapunov methods for non-linear stability]]**
+   - [[control-theory/98-lyapunov-stability-1#What stable means|What stable means]]
    - [[control-theory/98-lyapunov-stability-1#Why we need a careful definition|Why we need a careful definition]]
    - [[control-theory/98-lyapunov-stability-1#The definitions|The definitions]]
    - [[control-theory/98-lyapunov-stability-1#Asymptotic, marginal and unstable|Asymptotic, marginal and unstable]]

@@ -226,7 +226,7 @@ COURSES = [
     ("Methods", ["programming-fundamentals/08-functions"]),
     ("Classes", ["programming-fundamentals/13-objects-and-classes"]),
     ("Programming practice in C++, C# or VB.NET", ["languages/07-csharp/index"]),
-    ("Namespaces", ["languages/07-csharp/01-why-csharp-and-the-toolchain"]),
+    ("Namespaces", ["languages/07-csharp/01-installing-and-setting-up-csharp"]),
     ("Enumerations", ["languages/07-csharp/02-the-type-system"]),
     ("Software libraries: Windows DLLs and the .NET Framework", ["languages/07-csharp/11-the-standard-library-and-ecosystem"]),
   ]),

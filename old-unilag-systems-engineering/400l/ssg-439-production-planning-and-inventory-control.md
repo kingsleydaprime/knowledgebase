@@ -119,6 +119,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 14. **[[production-planning-and-inventory-control/13-inventory-costs|Costing types]]**
    - [[production-planning-and-inventory-control/13-inventory-costs#What the costing types are|What the costing types are]]
 15. **[[operations-research/18-inventory-models|Order point systems]]**
+   - [[operations-research/18-inventory-models#What an inventory model is|What an inventory model is]]
    - [[operations-research/18-inventory-models#1. Why this exists|1. Why this exists]]
    - [[operations-research/18-inventory-models#2. The economic order quantity|2. The economic order quantity]]
    - [[operations-research/18-inventory-models#3. Why EOQ is so forgiving|3. Why EOQ is so forgiving]]

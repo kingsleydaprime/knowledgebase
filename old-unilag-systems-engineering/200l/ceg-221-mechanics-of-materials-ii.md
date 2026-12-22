@@ -17,6 +17,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[continuum-mechanics/05-stress|Stress at a point and combined stresses]]**
+   - [[continuum-mechanics/05-stress#What stress is|What stress is]]
    - [[continuum-mechanics/05-stress#Traction|Traction]]
    - [[continuum-mechanics/05-stress#Cauchy's theorem|Cauchy's theorem]]
    - [[continuum-mechanics/05-stress#Reading the components|Reading the components]]
@@ -27,6 +28,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/05-stress#You cannot measure stress|You cannot measure stress]]
    - [[continuum-mechanics/05-stress#Equilibrium|Equilibrium]]
 2. **[[continuum-mechanics/09-beams-and-structures|Deflection of beams]]**
+   - [[continuum-mechanics/09-beams-and-structures#What a beam is|What a beam is]]
    - [[continuum-mechanics/09-beams-and-structures#The idea|The idea]]
    - [[continuum-mechanics/09-beams-and-structures#Euler–Bernoulli beam theory|Euler–Bernoulli beam theory]]
    - [[continuum-mechanics/09-beams-and-structures#Timoshenko beam theory|Timoshenko beam theory]]
@@ -37,6 +39,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/09-beams-and-structures#When these theories fail|When these theories fail]]
 3. **[[continuum-mechanics/17-thermal-stress-and-strain|Thermal stress and strain]]**
 4. **[[continuum-mechanics/12-failure-and-yield|Failure and yield criteria]]**
+   - [[continuum-mechanics/12-failure-and-yield#What failure and yield are|What failure and yield are]]
    - [[continuum-mechanics/12-failure-and-yield#The problem|The problem]]
    - [[continuum-mechanics/12-failure-and-yield#Ductile vs brittle|Ductile vs brittle]]
    - [[continuum-mechanics/12-failure-and-yield#Von Mises — for ductile materials|Von Mises — for ductile materials]]

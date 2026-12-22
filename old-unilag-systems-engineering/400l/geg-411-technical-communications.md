@@ -27,14 +27,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis#Worked example: one result, four readers|Worked example: one result, four readers]]
    - [[engineering-design-and-prototyping/36a-technical-communication-and-audience-analysis#Your turn: an executive version|Your turn: an executive version]]
 3. **[[english-writing/27-types-and-goals-of-communication|The communication process]]**
-   - [[english-writing/27-types-and-goals-of-communication#The communication process|The communication process]]
+   - [[english-writing/27-types-and-goals-of-communication#What the communication process is|What the communication process is]]
    - [[english-writing/27-types-and-goals-of-communication#Kinds of communication|Kinds of communication]]
    - [[english-writing/27-types-and-goals-of-communication#Goals: the five purposes|Goals: the five purposes]]
    - [[english-writing/27-types-and-goals-of-communication#Choosing a channel|Choosing a channel]]
    - [[english-writing/27-types-and-goals-of-communication#Worked example: rewriting stereotypes (2021/22)|Worked example: rewriting stereotypes (2021/22)]]
    - [[english-writing/27-types-and-goals-of-communication#Your turn: pick the channel|Your turn: pick the channel]]
 4. **[[english-writing/25-pre-writing|The writing process]]**
-   - [[english-writing/25-pre-writing#The five steps|The five steps]]
+   - [[english-writing/25-pre-writing#What the writing process is|What the writing process is]]
    - [[english-writing/25-pre-writing#Planning: three questions first|Planning: three questions first]]
    - [[english-writing/25-pre-writing#Brainstorming|Brainstorming]]
    - [[english-writing/25-pre-writing#Outlining|Outlining]]
@@ -133,7 +133,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[research/16-citations-referencing-and-tools#Step 5: the paraphrase check|Step 5: the paraphrase check]]
    - [[research/16-citations-referencing-and-tools#Your project so far|Your project so far]]
 13. **[[research/16a-referencing-styles-plagiarism-and-endnote|Referencing by discipline, plagiarism and EndNote]]**
-   - [[research/16a-referencing-styles-plagiarism-and-endnote#Referencing and its two components|Referencing and its two components]]
+   - [[research/16a-referencing-styles-plagiarism-and-endnote#What a citation and a reference are|What a citation and a reference are]]
    - [[research/16a-referencing-styles-plagiarism-and-endnote#Why referencing matters|Why referencing matters]]
    - [[research/16a-referencing-styles-plagiarism-and-endnote#Styles by discipline|Styles by discipline]]
    - [[research/16a-referencing-styles-plagiarism-and-endnote#Plagiarism|Plagiarism]]
@@ -202,9 +202,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[research/25-project-and-final-year-reports#Step 4: the first supervisor meeting|Step 4: the first supervisor meeting]]
    - [[research/25-project-and-final-year-reports#Your project so far|Your project so far]]
 18. **[[research/26-technical-proposals|Technical proposals]]**
-   - [[research/26-technical-proposals#Report or proposal?|Report or proposal?]]
+   - [[research/26-technical-proposals#What a technical proposal is|What a technical proposal is]]
 19. **[[english-writing/18a-memos-netiquette-agendas-and-minutes|Business emails, memos, agendas and minutes]]**
-   - [[english-writing/18a-memos-netiquette-agendas-and-minutes#Business communication|Business communication]]
+   - [[english-writing/18a-memos-netiquette-agendas-and-minutes#What business communication is|What business communication is]]
    - [[english-writing/18a-memos-netiquette-agendas-and-minutes#Worked example: asking for an extension (2024/25)|Worked example: asking for an extension (2024/25)]]
    - [[english-writing/18a-memos-netiquette-agendas-and-minutes#Memos|Memos]]
    - [[english-writing/18a-memos-netiquette-agendas-and-minutes#Netiquette|Netiquette]]
@@ -212,6 +212,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[english-writing/18a-memos-netiquette-agendas-and-minutes#Agendas and minutes|Agendas and minutes]]
    - [[english-writing/18a-memos-netiquette-agendas-and-minutes#Your turn: a memo subject and opening|Your turn: a memo subject and opening]]
 20. **[[english-writing/29-public-speaking|Presentations and public speaking]]**
+   - [[english-writing/29-public-speaking#What public speaking is|What public speaking is]]
    - [[english-writing/29-public-speaking#Prepare for the audience|Prepare for the audience]]
    - [[english-writing/29-public-speaking#Structure|Structure]]
    - [[english-writing/29-public-speaking#Slides and visual aids|Slides and visual aids]]

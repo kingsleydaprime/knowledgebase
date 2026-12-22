@@ -69,7 +69,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-simulation/09-discrete-event-simulation#What discrete-event simulation is|What discrete-event simulation is]]
    - [[systems-simulation/09-discrete-event-simulation#The traffic light|The traffic light]]
    - [[systems-simulation/09-discrete-event-simulation#How the clock moves|How the clock moves]]
-   - [[systems-simulation/09-discrete-event-simulation#Worked example 1: a one-teller bank, by hand|Worked examples]] (7)
+   - [[systems-simulation/09-discrete-event-simulation#Worked example 1: a one-teller bank, by hand|Worked examples]] (2)
 8. **[[systems-simulation/10-queueing-systems-1|Simulating queueing systems]]**
    - [[systems-simulation/10-queueing-systems-1#What a queueing system is|What a queueing system is]]
    - [[systems-simulation/10-queueing-systems-1#The three major events|The three major events]]
@@ -85,8 +85,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-simulation/16-random-numbers-1#Worked example 2: counting numbers into classes|Worked examples]] (5)
 10. **[[systems-simulation/22-monte-carlo-simulation|Monte Carlo simulation of discrete systems]]**
    - [[systems-simulation/22-monte-carlo-simulation#What Monte Carlo simulation is|What Monte Carlo simulation is]]
-   - [[systems-simulation/22-monte-carlo-simulation#Worked example 1: the area under a curve|Worked examples]] (7)
-   - [[systems-simulation/22-monte-carlo-simulation#More replications, less error|More replications, less error]]
+   - [[systems-simulation/22-monte-carlo-simulation#Worked example 1: the area under a curve|Worked examples]] (4)
 11. **[[systems-simulation/22-monte-carlo-simulation|Monte Carlo simulation of continuous systems]]**
    - Taught together with Monte Carlo simulation of discrete systems above: the same parts
 12. **[[systems-simulation/23-gpss-1|Computer languages for simulation]]**
@@ -106,11 +105,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 14. **[[systems-simulation/45-simulating-continuous-systems|Simulating continuous systems]]**
    - [[systems-simulation/45-simulating-continuous-systems#What simulating a continuous system is|What simulating a continuous system is]]
    - [[systems-simulation/45-simulating-continuous-systems#The state equation of lesson 05, stepped|The state equation of lesson 05, stepped]]
-   - [[systems-simulation/45-simulating-continuous-systems#Worked example 1: three Euler steps at h = 1|Worked examples]] (4)
-   - [[systems-simulation/45-simulating-continuous-systems#Runnable check: Euler and RK4 in Python|Runnable check: Euler and RK4 in Python]]
-   - [[systems-simulation/45-simulating-continuous-systems#Runnable check continued: the code|Runnable check continued: the code]]
-   - [[systems-simulation/45-simulating-continuous-systems#Runnable check continued: what it prints|Runnable check continued: what it prints]]
-   - [[systems-simulation/45-simulating-continuous-systems#Worked example 3: a step too big diverges|Worked examples]] (2)
+   - [[systems-simulation/45-simulating-continuous-systems#Worked example 1: three Euler steps at h = 1|Worked examples]] (2)
 15. **[[systems-simulation/46-continuous-system-simulation-languages|Continuous system simulation languages]]**
    - [[systems-simulation/46-continuous-system-simulation-languages#What continuous system simulation languages are|What continuous system simulation languages are]]
    - [[systems-simulation/46-continuous-system-simulation-languages#The language pattern: derivatives into integrators|The language pattern: derivatives into integrators]]

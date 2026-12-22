@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[operations-research/07-integer-programming|Integer programming]]**
+   - [[operations-research/07-integer-programming#What integer programming is|What integer programming is]]
    - [[operations-research/07-integer-programming#1. Why this exists|1. Why this exists]]
    - [[operations-research/07-integer-programming#2. Why not just round?|2. Why not just round?]]
    - [[operations-research/07-integer-programming#3. Modelling with binary variables|3. Modelling with binary variables]]
@@ -25,6 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[operations-research/07-integer-programming#7. Why it's hard|7. Why it's hard]]
    - [[operations-research/07-integer-programming#Worked example — LP relaxation vs MILP in SciPy|Worked example — LP relaxation vs MILP in SciPy]]
 2. **[[operations-research/08-dynamic-programming|Dynamic programming]]**
+   - [[operations-research/08-dynamic-programming#What dynamic programming is|What dynamic programming is]]
    - [[operations-research/08-dynamic-programming#1. Why this exists|1. Why this exists]]
    - [[operations-research/08-dynamic-programming#2. The principle of optimality|2. The principle of optimality]]
    - [[operations-research/08-dynamic-programming#3. Backward recursion, step by step|3. Backward recursion, step by step]]

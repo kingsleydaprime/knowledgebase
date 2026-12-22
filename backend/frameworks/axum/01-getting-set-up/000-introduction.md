@@ -9,7 +9,7 @@ id: f242bb81-717b-4649-ae9d-5a416c43f957
 ## Before you start
 <!-- bite: f8a4d24d-86e3-4edc-8db2-73e111c7b098 -->
 
-You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` statements and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You do not need to know Rust yet; each lesson explains the Rust it uses, and [[languages/03-rust/01-why-rust-and-the-toolchain|Why Rust, and the Toolchain]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
+You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` statements and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You do not need to know Rust yet; each lesson explains the Rust it uses, and [[languages/03-rust/01-installing-and-setting-up-rust|Installing and Setting Up Rust]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
 
 By the end of this lesson you can:
 

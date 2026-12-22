@@ -9,7 +9,7 @@ id: 2af5a4a4-9ef1-492b-8f5b-485f6301ac12
 ## Before you start
 <!-- bite: 1ef15783-68cb-4829-887e-cce9ceb97d22 -->
 
-You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You don't need to know Rust yet; each lesson explains the Rust it uses, and [[languages/03-rust/01-why-rust-and-the-toolchain|Why Rust, and the Toolchain]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
+You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You don't need to know Rust yet; each lesson explains the Rust it uses, and [[languages/03-rust/01-installing-and-setting-up-rust|Installing and Setting Up Rust]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
 
 After this lesson you will be able to:
 
@@ -247,7 +247,7 @@ You're done when `rustc --version` printed 1.85 or later, `cargo run` printed `H
 ## Related
 <!-- bite: 97d9fa53-dcc2-43cd-86e1-4e4eab08311c -->
 
-- [[languages/03-rust/01-why-rust-and-the-toolchain|Why Rust, and the Toolchain]]: the Rust course's own start
+- [[languages/03-rust/01-installing-and-setting-up-rust|Installing and Setting Up Rust]]: the Rust course's own start
 - [[backend/01-foundations/02-http-servers/index|HTTP Servers]]: what's underneath every framework
 - [[backend/frameworks/express/01-getting-set-up/001-installing-and-setting-up-express|The same lesson in Express]]: compare how much Node needs installed
 

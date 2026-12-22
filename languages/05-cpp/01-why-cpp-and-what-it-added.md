@@ -186,9 +186,9 @@ C++ and Rust occupy nearly the same performance niche. The difference is that C+
 ## Related
 <!-- bite: 2fc34804-3e34-457d-affa-4db3d1f99c23 -->
 - [[languages/05-cpp/03-classes-and-raii|Classes and RAII]] — the central idea
-- [[languages/04-c/01-why-c-and-the-compilation-model|C: The Compilation Model]] — the model C++ inherited
+- [[languages/04-c/01a-the-compilation-model|C: The Compilation Model]] — the model C++ inherited
 - [[languages/05-cpp/14-modern-cpp-and-modules|Modern C++ and Modules]] — what changed and what to write
-- [[languages/03-rust/01-why-rust-and-the-toolchain|Rust: Why Rust]] — the same niche, checked
+- [[languages/03-rust/index|Rust]] — the same niche, checked
 - [[languages/05-cpp/index|C++ course map]]
 
 ## About this lesson

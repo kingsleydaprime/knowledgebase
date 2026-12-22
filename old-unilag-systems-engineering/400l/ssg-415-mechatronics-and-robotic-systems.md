@@ -102,6 +102,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/11-measuring-pressure-and-flow#Worked example 4: flow from a pressure drop|Worked examples]] (2)
    - [[mechatronics/11-measuring-pressure-and-flow#Runnable check|Runnable check]]
 12. **[[continuum-mechanics/04-strain-measures|Stress and strain measurement]]**
+   - [[continuum-mechanics/04-strain-measures#What strain is|What strain is]]
    - [[continuum-mechanics/04-strain-measures#The requirement|The requirement]]
    - [[continuum-mechanics/04-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
    - [[continuum-mechanics/04-strain-measures#Green–Lagrange strain|Green–Lagrange strain]]
@@ -266,6 +267,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/21-analogue-signal-processing#Worked example 1: non-inverting gain|Worked examples]] (5)
    - [[mechatronics/21-analogue-signal-processing#Runnable check|Runnable check]]
 25. **[[digital-signal-processing/02-sampling-and-aliasing|Sampling rate]]**
+   - [[digital-signal-processing/02-sampling-and-aliasing#What sampling is|What sampling is]]
    - [[digital-signal-processing/02-sampling-and-aliasing#Sampling|Sampling]]
    - [[digital-signal-processing/02-sampling-and-aliasing#The Nyquist–Shannon sampling theorem|The Nyquist–Shannon sampling theorem]]
 26. **[[digital-signal-processing/02-sampling-and-aliasing|Aliasing]]**
@@ -276,6 +278,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[digital-signal-processing/02-sampling-and-aliasing#Quantisation — the other approximation|Quantisation — the other approximation]]
    - [[digital-signal-processing/02-sampling-and-aliasing#Key insight|Key insight]]
 28. **[[hardware/02-digital-and-analog|Analogue-to-digital conversion]]**
+   - [[hardware/02-digital-and-analog#What analog and digital signals are|What analog and digital signals are]]
    - [[hardware/02-digital-and-analog#Analog: The Real World|Analog: The Real World]]
    - [[hardware/02-digital-and-analog#Digital: What Computers Speak|Digital: What Computers Speak]]
    - [[hardware/02-digital-and-analog#ADC — The Bridge from Analog to Digital|ADC — The Bridge from Analog to Digital]]
@@ -290,6 +293,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/22-counters-and-timers#Worked example 1: modulus and frequency division|Worked examples]] (4)
    - [[mechatronics/22-counters-and-timers#Runnable check|Runnable check]]
 31. **[[hardware/04-microcontrollers|Microprocessors and microcontrollers in system control]]**
+   - [[hardware/04-microcontrollers#What a microcontroller is|What a microcontroller is]]
    - [[hardware/04-microcontrollers#The Big Players|The Big Players]]
    - [[hardware/04-microcontrollers#How You Program a Microcontroller|How You Program a Microcontroller]]
    - [[hardware/04-microcontrollers#Clocks and Timing|Clocks and Timing]]
@@ -314,6 +318,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Worked example 1: push force = pressure × area|Worked examples]] (5)
    - [[mechatronics/25-hydraulic-and-pneumatic-actuators#Runnable check|Runnable check]]
 37. **[[robotics/03-actuators-and-motion|Motors]]**
+   - [[robotics/03-actuators-and-motion#What an actuator is|What an actuator is]]
    - [[robotics/03-actuators-and-motion#The choice|The choice]]
    - [[robotics/03-actuators-and-motion#Brushed DC|Brushed DC]]
    - [[robotics/03-actuators-and-motion#Brushless|Brushless]]
@@ -344,6 +349,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 41. **[[mechatronics/28-supervisory-and-sequential-control|Sequential control]]**
    - Taught together with Supervisory control above: the same parts
 42. **[[robotics/01-what-robotics-actually-is|What robotics is]]**
+   - [[robotics/01-what-robotics-actually-is#What robotics is|What robotics is]]
    - [[robotics/01-what-robotics-actually-is#The loop|The loop]]
    - [[robotics/01-what-robotics-actually-is#Why this is harder than software|Why this is harder than software]]
    - [[robotics/01-what-robotics-actually-is#The three layers|The three layers]]
@@ -353,9 +359,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/01-what-robotics-actually-is#What you actually build|What you actually build]]
    - [[robotics/01-what-robotics-actually-is#Reading this track|Reading this track]]
 43. **[[robotics/01-what-robotics-actually-is|Industrial robots]]**
-   - Taught together with What robotics is above: [[robotics/01-what-robotics-actually-is|read the same lesson]]
+   - Taught together with What robotics is: [[robotics/01-what-robotics-actually-is|read the same lesson]]
 44. **[[robotics/01-what-robotics-actually-is|Mobile robots]]**
-   - Taught together with What robotics is above: [[robotics/01-what-robotics-actually-is|read the same lesson]]
+   - Taught together with What robotics is: [[robotics/01-what-robotics-actually-is|read the same lesson]]
 
 ## Whole papers and mock exams
 

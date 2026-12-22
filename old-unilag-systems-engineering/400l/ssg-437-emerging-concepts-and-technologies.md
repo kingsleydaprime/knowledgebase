@@ -67,15 +67,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[emerging-concepts-and-technologies/04-nanotechnology#Reasons for scepticism|Reasons for scepticism]]
    - [[emerging-concepts-and-technologies/04-nanotechnology#Your turn: a tiny cube|Your turn: a tiny cube]]
 9. **[[emerging-concepts-and-technologies/06-convergent-technologies|Integration, convergence and future trends]]**
-   - [[emerging-concepts-and-technologies/06-convergent-technologies#Integration and convergence|Integration and convergence]]
-   - [[emerging-concepts-and-technologies/06-convergent-technologies#Cyber-physical systems and digital twins|Cyber-physical systems and digital twins]]
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Future trends|Future trends]]
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Opportunities for Nigeria|Opportunities for Nigeria]]
 10. **[[emerging-concepts-and-technologies/06-convergent-technologies|Additive manufacturing and PET recycling]]**
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#What technology convergence is|What technology convergence is]]
+   - [[emerging-concepts-and-technologies/06-convergent-technologies#Cyber-physical systems and digital twins|Cyber-physical systems and digital twins]]
    - [[emerging-concepts-and-technologies/06-convergent-technologies#Additive manufacturing|Additive manufacturing]]
    - [[emerging-concepts-and-technologies/06-convergent-technologies#Recycling PET bottles into filament|Recycling PET bottles into filament]]
    - [[emerging-concepts-and-technologies/06-convergent-technologies#Prospects and challenges of PET filament|Prospects and challenges of PET filament]]
    - [[emerging-concepts-and-technologies/06-convergent-technologies#Risks of poor integration|Risks of poor integration]]
-   - [[emerging-concepts-and-technologies/06-convergent-technologies#Future trends|Future trends]]
-   - [[emerging-concepts-and-technologies/06-convergent-technologies#Opportunities for Nigeria|Opportunities for Nigeria]]
 
 ## Whole papers and mock exams
 

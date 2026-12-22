@@ -9,7 +9,7 @@ id: b6917cf4-a805-4a03-a4fb-63883da33f79
 ## Before you start
 <!-- bite: 3d95d409-a494-4554-b1f8-6d5fbaa379ec -->
 
-You need lesson 01's `menu/main.c` printing its greeting, and you should be able to stop a build at the assembling stage and read `nm` output. This lesson splits that one file into a header and two source files, and links them for real.
+You need `menu/main.c` from [[languages/04-c/01-installing-and-setting-up-c|01 — Installing and Setting Up C]] printing its greeting, and you should be able to stop a build at the assembling stage and read `nm` output ([[languages/04-c/01a-the-compilation-model|01a — The Compilation Model]]). This lesson splits that one file into a header and two source files, and links them for real.
 
 After this lesson you will be able to:
 
@@ -711,7 +711,7 @@ The programme now lives in two translation units joined by a header, and you hav
 ## Related
 <!-- bite: 0448869d-1a3a-42b3-beea-a13ceb67b33c -->
 
-- [[languages/04-c/01-why-c-and-the-compilation-model|The Compilation Model]] — where translation units come from
+- [[languages/04-c/01a-the-compilation-model|The Compilation Model]] — where translation units come from
 - [[languages/04-c/03-the-preprocessor|The Preprocessor]] — the text substitution doing all this
 - [[languages/04-c/11-modular-c-and-project-structure|Modular C]] — using these tools to structure a real project
 - [[languages/03-rust/16-modules-cargo-and-testing|Rust: Modules]] — what replaced headers
@@ -721,4 +721,4 @@ The programme now lives in two translation units joined by a header, and you hav
 <!-- bite: b6af97a2-a1a6-4e1d-a5fd-b0ae34ba94c5 -->
 
 - **Run-verified:** the complete programme was compiled with `-std=c17 -Wall -Wextra` and run on the recording machine with `gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)`, standard library only — `prices.c` and `main.c` compiled separately (`nm prices.o`: the four price functions `T`, `total_of` lowercase `t`; `nm main.o`: the four `U` plus `T main`), linked, and printed the four prices with `total: 7300 cents`. Intentional failures quoted from real diagnostics, trimmed and labelled: implicit declaration after removing the header include (an error under gcc 16 `-std=c17`, correcting the older "warning" framing), multiple definition of `square` at link time, conflicting types when a header drifts from its definition, redefinition of `struct Point` from an unguarded double inclusion (the guarded version printing `1 2`), and unknown type name `size_t` in a non-self-contained header (the fixed three-file version passing `-fsyntax-only` and printing `widgets: 3`). The `parser.c`, global-`config` and `stack` listings are labelled fragments, not run programmes. No build system is used; plain `gcc -c` and link commands throughout, build systems being lesson 12.
-- **Level:** Beginner → Intermediate. **Covers:** Why `.h`/`.c` exists at all, what a header is *for*, and the rules that make multi-file C work. `[reference]` material, run-verified as above; no production C project stands behind these notes yet.
+- **Level:** Beginner → Intermediate. **Covers:** Why `.h`/`.c` exists at all, what a header is *for*, and the rules that make multi-file C work.

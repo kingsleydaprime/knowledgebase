@@ -17,6 +17,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 1. **[[mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities|Systems of inequalities]]**
 2. **[[mathematics/02-discrete-math/05-induction-and-recursion|Mathematical induction]]**
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#What induction and recursion are|What induction and recursion are]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#The idea|The idea]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Weak induction|Weak induction]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Strong induction|Strong induction]]
@@ -26,6 +27,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Well-founded recursion|Well-founded recursion]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Where induction shows up|Where induction shows up]]
 3. **[[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices and determinants]]**
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#What matrices and determinants are|What matrices and determinants are]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#2. Terminology|2. Terminology]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#3. Operations|3. Operations]]
@@ -33,6 +35,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#5. Solving $A\mathbf{x} = \mathbf{b}$|5. Solving $A\mathbf{x} = \mathbf{b}$]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#Worked example — runnable|Worked example — runnable]]
 4. **[[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Systems of linear equations: row reduction and echelon form]]**
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#What a system of linear equations is|What a system of linear equations is]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#2. Terminology|2. Terminology]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#3. The algorithm|3. The algorithm]]
@@ -40,8 +43,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#5. Partial pivoting|5. Partial pivoting]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#Worked example — runnable|Worked example — runnable]]
 5. **[[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Applications of matrices]]**
-   - Taught together with Systems of linear equations: row reduction and echelon form above: [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|read the same lesson]]
+   - Taught together with Systems of linear equations: row reduction and echelon form: [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|read the same lesson]]
 6. **[[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The definite integral]]**
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#What integration is|What integration is]]
    - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#1. Two definitions that turn out to agree|1. Two definitions that turn out to agree]]
 7. **[[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The fundamental theorems of integral calculus]]**
    - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#2. The Fundamental Theorem|2. The Fundamental Theorem]]
@@ -50,12 +54,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#5. Integration by parts|5. Integration by parts]]
    - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#6. Practice — problems|6. Practice — problems]]
 8. **[[mathematics/06-calculus/03-calculus-2/02-partial-fractions|Techniques of integration]]**
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#What partial fractions are|What partial fractions are]]
    - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#1. The problem|1. The problem]]
    - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#2. Distinct linear factors|2. Distinct linear factors]]
    - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#3. The three cases|3. The three cases]]
    - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#4. Improper fractions must be divided first|4. Improper fractions must be divided first]]
    - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#5. Practice — problems|5. Practice — problems]]
 9. **[[mathematics/06-calculus/03-calculus-2/03-applications|Areas, volumes and arc lengths]]**
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#What integration is used for|What integration is used for]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#1. The pattern behind every application|1. The pattern behind every application]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#2. Area between curves|2. Area between curves]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#3. Volumes of revolution|3. Volumes of revolution]]
@@ -76,6 +82,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Gauss on any interval|Gauss on any interval]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/11-numerical-integration/02-quadrature-rules-1#Worked example 4: two-point Gauss on [1, 3]|Worked example 4: two-point Gauss on [1, 3]]]
 15. **[[operations-research/03-the-geometry-of-linear-programs|An introduction to linear programming]]**
+   - [[operations-research/03-the-geometry-of-linear-programs#What the geometry of a linear program is|What the geometry of a linear program is]]
    - [[operations-research/03-the-geometry-of-linear-programs#1. Why this exists|1. Why this exists]]
    - [[operations-research/03-the-geometry-of-linear-programs#2. Solving the workshop graphically|2. Solving the workshop graphically]]
    - [[operations-research/03-the-geometry-of-linear-programs#3. Why the answer is always at a corner|3. Why the answer is always at a corner]]

@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what C is for;
 - name the route through this subject, from how programs are built to debugging;
 - say what kinds of programs you will be reading and writing along that route;
-- say what to have ready before lesson 01 explains the building model.
+- say what to have ready before lesson 01 sets up the tools, and what you will have built by the end.
 
 ## What C is
 <!-- bite: e147f27c-0e76-448a-a21b-4f360c3a507b -->
@@ -50,15 +50,20 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 
 The route follows how a program is built, then types and pointers, then memory managed by hand, and finally the tooling that stands in for a safety net:
 
-- **The model:** [[languages/04-c/01-why-c-and-the-compilation-model|Why C, and the Compilation Model]]; [[languages/04-c/02-headers-and-the-translation-unit|Headers and the Translation Unit]]; [[languages/04-c/03-the-preprocessor|The Preprocessor]].
+- **Set up:** [[languages/04-c/01-installing-and-setting-up-c|Installing and Setting Up C]].
+- **The model:** [[languages/04-c/01a-the-compilation-model|The Compilation Model]]; [[languages/04-c/02-headers-and-the-translation-unit|Headers and the Translation Unit]]; [[languages/04-c/03-the-preprocessor|The Preprocessor]].
 - **Types and arrays:** [[languages/04-c/04-types-and-integers|Types and Integers]]; [[languages/04-c/05-pointers|Pointers]]; [[languages/04-c/06-arrays-strings-and-decay|Arrays, Strings and Decay]].
 - **Managing memory yourself:** [[languages/04-c/07-memory-management|Memory Management]]; [[languages/04-c/08-structs-unions-and-layout|Structs, Unions and Layout]].
 - **Using it:** [[languages/04-c/09-the-standard-library|The Standard Library]]; [[languages/04-c/10-undefined-behaviour|Undefined Behaviour]]; [[languages/04-c/11-modular-c-and-project-structure|Modular C and Project Structure]].
 - **Tooling:** [[languages/04-c/12-build-systems|Build Systems]]; [[languages/04-c/13-debugging-and-tooling|Debugging and Tooling]].
+- **Capstone, assembled yourself:** [[languages/04-c/14-capstone-1-the-logwatch-c-pipeline|Capstone 1]]; [[languages/04-c/15-capstone-2-the-hash-table|Capstone 2]]; [[languages/04-c/16-capstone-3-the-report-tests-and-benchmark|Capstone 3]].
+- **Interview bank:** [[languages/04-c/interview/index|C — Interview Prep]], for when you can build and want to explain it under questions.
 
 By the end, the programs in view are the ones underneath everything else: kernels, runtimes, databases, libraries other languages call into, and small systems built close to the hardware.
 
-Read in order. Two lessons matter most, and they make more sense once the earlier ones are in place. Nothing here installs anything or asks you to write code.
+Lessons 01 to 05 grow one small program, `menu/`, a step at a time. By the end you will have built `logwatch-c`, a standard-library-only program that reads log lines, counts them by path in a hash table you write yourself, and writes a sorted report, with its own tests and a benchmark.
+
+**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. On Windows, lesson 01 sets up WSL, which needs a restart. Lesson 01 installs the compiler and VS Code; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: 4fb1633c-7de8-4ba1-b7c7-ade1ee1010e4 -->
@@ -100,13 +105,13 @@ Try each one before you open the answer.
 
 **Done when** you can say, in your own words and without looking: what C is for, what it deliberately leaves to you, and the route through this subject in its main groups.
 
-**Next:** [[languages/04-c/01-why-c-and-the-compilation-model|Why C, and the Compilation Model]]. It explains why a language from 1972 is still underneath everything, and sets up the stages that turn your text into a running program.
+**Next:** [[languages/04-c/01-installing-and-setting-up-c|Installing and Setting Up C]]. It installs a C compiler and your editor, and builds the first `menu/` program with every useful warning on.
 
 ## Related
 <!-- bite: 03f17667-329c-4e4c-9418-1778da566e1d -->
 
 - [[languages/index|Languages]] — every language course, and which language suits which work.
-- [[languages/04-c/01-why-c-and-the-compilation-model|Why C, and the Compilation Model]] — the next lesson: why C persists, and how it is built.
+- [[languages/04-c/01-installing-and-setting-up-c|Installing and Setting Up C]] — the next lesson: install a compiler, set up the editor, build `menu/`.
 
 ## About this lesson
 <!-- bite: db11bdfb-d743-4950-9ad1-09fd4eb6e455 -->

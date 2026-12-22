@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[continuum-mechanics/02-index-notation-and-tensors|Index notation and the summation convention]]**
+   - [[continuum-mechanics/02-index-notation-and-tensors#What index notation and tensors are|What index notation and tensors are]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Why index notation|Why index notation]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Vectors, bases and linear independence|Vectors, bases and linear independence]]
    - [[continuum-mechanics/02-index-notation-and-tensors#The summation convention|The summation convention]]
@@ -80,6 +81,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/02e-field-identities-in-index-notation#More identities|More identities]]
    - [[continuum-mechanics/02e-field-identities-in-index-notation#Your turn: div(u × v)|Your turn: div(u × v)]]
 7. **[[continuum-mechanics/03-kinematics-of-deformation|Kinematics: motion and the deformation gradient]]**
+   - [[continuum-mechanics/03-kinematics-of-deformation#What kinematics of deformation is|What kinematics of deformation is]]
    - [[continuum-mechanics/03-kinematics-of-deformation#The two configurations|The two configurations]]
    - [[continuum-mechanics/03-kinematics-of-deformation#Lagrangian vs Eulerian|Lagrangian vs Eulerian]]
    - [[continuum-mechanics/03-kinematics-of-deformation#The material derivative|The material derivative]]
@@ -94,6 +96,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/04a-kinematics-and-strain-by-hand#Worked example 2: a sheared block (2025/26 Q6c)|Worked examples]] (5)
    - [[continuum-mechanics/04a-kinematics-and-strain-by-hand#Your turn: a uniform stretch|Your turn: a uniform stretch]]
 8. **[[continuum-mechanics/04-strain-measures|Strain measures]]**
+   - [[continuum-mechanics/04-strain-measures#What strain is|What strain is]]
    - [[continuum-mechanics/04-strain-measures#The requirement|The requirement]]
    - [[continuum-mechanics/04-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
    - [[continuum-mechanics/04-strain-measures#Green–Lagrange strain|Green–Lagrange strain]]
@@ -102,6 +105,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/04-strain-measures#Reading a strain state|Reading a strain state]]
    - [[continuum-mechanics/04-strain-measures#Measuring it|Measuring it]]
 9. **[[continuum-mechanics/05-stress|Stress]]**
+   - [[continuum-mechanics/05-stress#What stress is|What stress is]]
    - [[continuum-mechanics/05-stress#Traction|Traction]]
    - [[continuum-mechanics/05-stress#Cauchy's theorem|Cauchy's theorem]]
    - [[continuum-mechanics/05-stress#Reading the components|Reading the components]]
@@ -112,6 +116,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/05-stress#You cannot measure stress|You cannot measure stress]]
    - [[continuum-mechanics/05-stress#Equilibrium|Equilibrium]]
 10. **[[continuum-mechanics/06-conservation-laws|Balance principles]]**
+   - [[continuum-mechanics/06-conservation-laws#What a conservation law is|What a conservation law is]]
    - [[continuum-mechanics/06-conservation-laws#The pattern|The pattern]]
    - [[continuum-mechanics/06-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
    - [[continuum-mechanics/06-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]
@@ -121,6 +126,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/06-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
    - [[continuum-mechanics/06-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
 11. **[[continuum-mechanics/07-constitutive-models|General considerations for constitutive models]]**
+   - [[continuum-mechanics/07-constitutive-models#What a constitutive model is|What a constitutive model is]]
    - [[continuum-mechanics/07-constitutive-models#The closure problem|The closure problem]]
    - [[continuum-mechanics/07-constitutive-models#The rules a model must obey|The rules a model must obey]]
    - [[continuum-mechanics/07-constitutive-models#The classification|The classification]]
@@ -131,10 +137,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/07-constitutive-models#Getting the parameters|Getting the parameters]]
    - [[continuum-mechanics/07-constitutive-models#The practical advice|The practical advice]]
 12. **[[continuum-mechanics/07-constitutive-models|Thermodynamics and the dissipation inequality]]**
-   - Taught together with General considerations for constitutive models above: [[continuum-mechanics/07-constitutive-models|read the same lesson]]
+   - Taught together with General considerations for constitutive models: [[continuum-mechanics/07-constitutive-models|read the same lesson]]
 13. **[[continuum-mechanics/07-constitutive-models|Frame indifference]]**
-   - Taught together with General considerations for constitutive models above: [[continuum-mechanics/07-constitutive-models|read the same lesson]]
+   - Taught together with General considerations for constitutive models: [[continuum-mechanics/07-constitutive-models|read the same lesson]]
 14. **[[continuum-mechanics/08-linear-elasticity|Linearised field equations]]**
+   - [[continuum-mechanics/08-linear-elasticity#What linear elasticity is|What linear elasticity is]]
    - [[continuum-mechanics/08-linear-elasticity#The assumptions|The assumptions]]
    - [[continuum-mechanics/08-linear-elasticity#Hooke's law|Hooke's law]]
    - [[continuum-mechanics/08-linear-elasticity#The engineering constants|The engineering constants]]
@@ -145,8 +152,9 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/08-linear-elasticity#Strain energy|Strain energy]]
    - [[continuum-mechanics/08-linear-elasticity#Uniqueness|Uniqueness]]
 15. **[[continuum-mechanics/08-linear-elasticity|Linear elastic solutions]]**
-   - Taught together with Linearised field equations: [[continuum-mechanics/08-linear-elasticity|read the same lesson]]
+   - Taught together with Linearised field equations above: the same parts
 16. **[[continuum-mechanics/10-finite-deformation|Constitutive models for hyperelastic materials]]**
+   - [[continuum-mechanics/10-finite-deformation#What finite deformation is|What finite deformation is]]
    - [[continuum-mechanics/10-finite-deformation#When you need it|When you need it]]
    - [[continuum-mechanics/10-finite-deformation#The three nonlinearities|The three nonlinearities]]
    - [[continuum-mechanics/10-finite-deformation#Total vs updated Lagrangian|Total vs updated Lagrangian]]
@@ -167,9 +175,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Exact solutions|Exact solutions]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Turbulence|Turbulence]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Compressible flow|Compressible flow]]
-19. **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Solving simple fluid problems]]**
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Computational fluid dynamics|Computational fluid dynamics]]
+19. **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Solving simple fluid problems]]**
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#What a viscous fluid is|What a viscous fluid is]]
 20. **[[continuum-mechanics/13-computational-methods-and-fem|Advanced techniques]]**
+   - [[continuum-mechanics/13-computational-methods-and-fem#What the finite element method is|What the finite element method is]]
    - [[continuum-mechanics/13-computational-methods-and-fem#Why numerical methods|Why numerical methods]]
    - [[continuum-mechanics/13-computational-methods-and-fem#The finite element method|The finite element method]]
    - [[continuum-mechanics/13-computational-methods-and-fem#Elements|Elements]]

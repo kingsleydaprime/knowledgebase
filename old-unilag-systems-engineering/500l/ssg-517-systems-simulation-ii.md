@@ -20,8 +20,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-simulation/09-discrete-event-simulation#What discrete-event simulation is|The four building blocks]]
    - [[systems-simulation/09-discrete-event-simulation#The traffic light|The traffic light]]
    - [[systems-simulation/09-discrete-event-simulation#How the clock moves|How the clock moves]]
-   - [[systems-simulation/09-discrete-event-simulation#Worked example 1: a one-teller bank, by hand|Worked examples]] (7)
-   - [[systems-simulation/09-discrete-event-simulation#Limits: constant between events is an assumption|Limits: constant between events is an assumption]]
+   - [[systems-simulation/09-discrete-event-simulation#Worked example 1: a one-teller bank, by hand|Worked examples]] (2)
 2. **[[systems-simulation/10-queueing-systems-1|Simulating service systems]]**
    - [[systems-simulation/10-queueing-systems-1#What a queueing system is|What a queueing system is]] *(asked in past papers)*
    - [[systems-simulation/10-queueing-systems-1#The three major events|The three major events]]
@@ -102,12 +101,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
 8. **[[systems-simulation/34-output-analysis|Analysis of simulation output data]]**
    - [[systems-simulation/34-output-analysis#Replications|Replications]]
    - [[systems-simulation/34-output-analysis#Worked example 1: five replications described|Worked examples]] (2)
-   - [[systems-simulation/34-output-analysis#Worked example 2: a confidence interval from ten replications|Worked examples]] (4)
-   - [[systems-simulation/34-output-analysis#Hypothesis testing and optimisation|Hypothesis testing and optimisation]]
-   - [[systems-simulation/34-output-analysis#How long to run|How long to run]]
-   - [[systems-simulation/34-output-analysis#The challenges|The challenges]]
-   - [[systems-simulation/34-output-analysis#Worked example 4: buying a narrower interval, and warming up|Worked example 4: buying a narrower interval, and warming up]]
-   - [[systems-simulation/34-output-analysis#Limits: statistics discipline runs, they do not create them|Limits: statistics discipline runs, they do not create them]]
 9. **[[systems-simulation/35-arena-1|Arena]]**
    - [[systems-simulation/35-arena-1#The main modules|Flowchart and data modules]]
    - [[systems-simulation/35-arena-1#Worked example 3: writing two functions from scratch|Worked examples]] (3)

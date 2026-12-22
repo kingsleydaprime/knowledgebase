@@ -16,8 +16,10 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/01-core/01-numbers/04-sets/01-sets|Operations on sets]]**
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#What a set is|What a set is]]
    - [[mathematics/01-core/01-numbers/04-sets/01-sets#Why are sets important to computing?|Why are sets important to computing?]]
 2. **[[mathematics/02-discrete-math/04-sets-relations-and-functions|Axiomatic set theory]]**
+   - [[mathematics/02-discrete-math/04-sets-relations-and-functions#What sets, relations and functions are|What sets, relations and functions are]]
    - [[mathematics/02-discrete-math/04-sets-relations-and-functions#Sets|Sets]]
    - [[mathematics/02-discrete-math/04-sets-relations-and-functions#Relations|Relations]]
    - [[mathematics/02-discrete-math/04-sets-relations-and-functions#Functions|Functions]]
@@ -39,12 +41,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - Taught together with Representing vectors above: the same parts
 5. **[[mathematics/04-linear-algebra/02-vectors/05-direction-cosines|Direction cosines]]**
 6. **[[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition|Functions and limits]]**
+   - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#What a limit is|What a limit is]]
    - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#1. The definition, informally|1. The definition, informally]]
    - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#2. A function whose limit and value disagree|2. A function whose limit and value disagree]]
    - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#3. How to actually evaluate a limit|3. How to actually evaluate a limit]]
    - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#4. One-sided limits, and when the limit fails|4. One-sided limits, and when the limit fails]]
    - [[mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition#5. Practice — problems|5. Practice — problems]]
 7. **[[mathematics/06-calculus/02-calculus-1/04-continuity/01-definition|Continuity]]**
+   - [[mathematics/06-calculus/02-calculus-1/04-continuity/01-definition#What continuity is|What continuity is]]
    - [[mathematics/06-calculus/02-calculus-1/04-continuity/01-definition#1. The definition|1. The definition]]
    - [[mathematics/06-calculus/02-calculus-1/04-continuity/01-definition#2. Three ways to be discontinuous|2. Three ways to be discontinuous]]
    - [[mathematics/06-calculus/02-calculus-1/04-continuity/01-definition#3. Which functions are continuous|3. Which functions are continuous]]
@@ -52,6 +56,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/02-calculus-1/04-continuity/01-definition#5. The Extreme Value Theorem|5. The Extreme Value Theorem]]
    - [[mathematics/06-calculus/02-calculus-1/04-continuity/01-definition#6. Practice — problems|6. Practice — problems]]
 8. **[[mathematics/06-calculus/02-calculus-1/06-defining-derivative/01-definition|Differentiability]]**
+   - [[mathematics/06-calculus/02-calculus-1/06-defining-derivative/01-definition#What a derivative is|What a derivative is]]
    - [[mathematics/06-calculus/02-calculus-1/06-defining-derivative/01-definition#1. The problem, restated|1. The problem, restated]]
    - [[mathematics/06-calculus/02-calculus-1/06-defining-derivative/01-definition#2. The definition|2. The definition]]
    - [[mathematics/06-calculus/02-calculus-1/06-defining-derivative/01-definition#3. From first principles|3. From first principles]]
@@ -59,12 +64,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/02-calculus-1/06-defining-derivative/01-definition#5. When the derivative does not exist|5. When the derivative does not exist]]
    - [[mathematics/06-calculus/02-calculus-1/06-defining-derivative/01-definition#6. Practice — problems|6. Practice — problems]]
 9. **[[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules|Differentiating algebraic, trigonometric, exponential and logarithmic functions]]**
+   - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#What the derivative rules are|What the derivative rules are]]
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#1. The rules|1. The rules]]
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#2. Two derivations|2. Two derivations]]
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#3. The chain rule — the important one|3. The chain rule — the important one]]
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#4. Choosing the rule|4. Choosing the rule]]
    - [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules#5. Practice — problems|5. Practice — problems]]
 10. **[[mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates|Rates of change]]**
+   - [[mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates#What the derivative is used for|What the derivative is used for]]
    - [[mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates#1. Related rates|1. Related rates]]
    - [[mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates#2. Critical points|2. Critical points]]
    - [[mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates#3. Classifying them|3. Classifying them]]

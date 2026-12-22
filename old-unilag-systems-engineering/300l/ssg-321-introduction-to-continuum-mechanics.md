@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[continuum-mechanics/02-index-notation-and-tensors|Vectors and tensors]]**
+   - [[continuum-mechanics/02-index-notation-and-tensors#What index notation and tensors are|What index notation and tensors are]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Why index notation|Why index notation]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Vectors, bases and linear independence|Vectors, bases and linear independence]]
    - [[continuum-mechanics/02-index-notation-and-tensors#The summation convention|The summation convention]]
@@ -31,6 +32,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/02-index-notation-and-tensors#Tensor calculus|Tensor calculus]]
    - [[continuum-mechanics/02-index-notation-and-tensors#Practical advice|Practical advice]]
 2. **[[continuum-mechanics/03-kinematics-of-deformation|Kinematics: describing motion and deformation]]**
+   - [[continuum-mechanics/03-kinematics-of-deformation#What kinematics of deformation is|What kinematics of deformation is]]
    - [[continuum-mechanics/03-kinematics-of-deformation#The two configurations|The two configurations]]
    - [[continuum-mechanics/03-kinematics-of-deformation#Lagrangian vs Eulerian|Lagrangian vs Eulerian]]
    - [[continuum-mechanics/03-kinematics-of-deformation#The material derivative|The material derivative]]
@@ -41,22 +43,24 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/03-kinematics-of-deformation#The small-strain simplification|The small-strain simplification]]
 3. **[[continuum-mechanics/05-stress|Internal forces, surface tractions and body forces]]**
    - [[continuum-mechanics/05-stress#Traction|Traction]]
-4. **[[continuum-mechanics/05-stress|Cauchy stress]]**
    - [[continuum-mechanics/05-stress#Cauchy's theorem|Cauchy's theorem]]
    - [[continuum-mechanics/05-stress#Reading the components|Reading the components]]
    - [[continuum-mechanics/05-stress#Symmetry|Symmetry]]
+4. **[[continuum-mechanics/05-stress|Cauchy stress]]**
+   - [[continuum-mechanics/05-stress#What stress is|What stress is]]
 5. **[[continuum-mechanics/05-stress|Principal stresses and stress invariants]]**
    - [[continuum-mechanics/05-stress#Principal stresses|Principal stresses]]
    - [[continuum-mechanics/05-stress#The volumetric/deviatoric split|The volumetric/deviatoric split]]
    - [[continuum-mechanics/05-stress#Three stress tensors|Three stress tensors]]
    - [[continuum-mechanics/05-stress#You cannot measure stress|You cannot measure stress]]
 6. **[[continuum-mechanics/05-stress|Stresses near a surface]]**
-   - Taught together with Principal stresses and stress invariants above: the same parts
+   - Taught together with Cauchy stress above: the same parts
 7. **[[continuum-mechanics/05-stress|Piola–Kirchhoff stresses]]**
-   - Taught together with Principal stresses and stress invariants above: the same parts
+   - Taught together with Cauchy stress above: the same parts
 8. **[[continuum-mechanics/05-stress|Static equilibrium]]**
    - [[continuum-mechanics/05-stress#Equilibrium|Equilibrium]]
 9. **[[continuum-mechanics/06-conservation-laws|Conservation of mass]]**
+   - [[continuum-mechanics/06-conservation-laws#What a conservation law is|What a conservation law is]]
    - [[continuum-mechanics/06-conservation-laws#The pattern|The pattern]]
    - [[continuum-mechanics/06-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
 10. **[[continuum-mechanics/06-conservation-laws|Linear and angular momentum]]**
@@ -68,6 +72,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/06-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
    - [[continuum-mechanics/06-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
 12. **[[continuum-mechanics/07-constitutive-models|Transforming field quantities under a change of reference frame]]**
+   - [[continuum-mechanics/07-constitutive-models#What a constitutive model is|What a constitutive model is]]
    - [[continuum-mechanics/07-constitutive-models#The closure problem|The closure problem]]
    - [[continuum-mechanics/07-constitutive-models#The rules a model must obey|The rules a model must obey]]
    - [[continuum-mechanics/07-constitutive-models#The classification|The classification]]
@@ -82,6 +87,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/08-linear-elasticity#Strain energy|Strain energy]]
    - [[continuum-mechanics/08-linear-elasticity#Uniqueness|Uniqueness]]
 14. **[[continuum-mechanics/08-linear-elasticity|The principle of virtual work]]**
+   - [[continuum-mechanics/08-linear-elasticity#What linear elasticity is|What linear elasticity is]]
    - [[continuum-mechanics/08-linear-elasticity#The assumptions|The assumptions]]
    - [[continuum-mechanics/08-linear-elasticity#Hooke's law|Hooke's law]]
    - [[continuum-mechanics/08-linear-elasticity#The engineering constants|The engineering constants]]

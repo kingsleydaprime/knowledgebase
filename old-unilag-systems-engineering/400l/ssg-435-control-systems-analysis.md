@@ -120,6 +120,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[control-theory/40-root-locus-design-1#The bisector method|The bisector method]]
    - [[control-theory/40-root-locus-design-1#The lag compensator|The lag compensator]]
    - [[control-theory/40-root-locus-design-1#Lag design worked|Lag design worked]]
+   - [[control-theory/41-root-locus-design-2#What lead and lag compensators are|What lead and lag compensators are]]
    - [[control-theory/41-root-locus-design-2#Worked example 1: a lead design from an angle deficiency|Worked examples]] (6)
    - [[control-theory/41-root-locus-design-2#Runnable check: deficiency and lag ratio|Runnable check: deficiency and lag ratio]]
 16. **[[control-theory/41a-robust-design-with-the-root-locus|Robust design with the root locus]]**

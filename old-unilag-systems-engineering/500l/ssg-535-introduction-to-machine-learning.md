@@ -107,7 +107,6 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/13-decision-trees-5#Root node: picking the winner|Root node: picking the winner]]
    - [[machine-learning/06-classical-ml/15-decision-trees-7#Seeing entropy and Gini side by side|Entropy against Gini]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/15-decision-trees-7#Worked example 2: a three-way split|Worked examples]] (4)
-   - [[machine-learning/06-classical-ml/16-decision-trees-8#Pruning: Preventing Over-fitting in Decision Trees|Pruning and overfitting]]
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Advantages and Disadvantages of Decision Trees|Advantages and disadvantages]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Applications|Applications]]
    - [[machine-learning/06-classical-ml/16-decision-trees-8#Decision trees in scikit-learn|Decision trees in scikit-learn]]

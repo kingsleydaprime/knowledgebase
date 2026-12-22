@@ -24,6 +24,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-simulation/04-modelling-1#How kinds of model compare|How kinds of model compare]]
    - [[systems-simulation/04-modelling-1#Worked example 1: fuel use, the aircraft as a particle|Worked examples]] (4)
 2. **[[mathematics/02-discrete-math/07-graph-theory|Graph theory]]**
+   - [[mathematics/02-discrete-math/07-graph-theory#What a graph is|What a graph is]]
    - [[mathematics/02-discrete-math/07-graph-theory#Definitions|Definitions]]
    - [[mathematics/02-discrete-math/07-graph-theory#The special shapes|The special shapes]]
    - [[mathematics/02-discrete-math/07-graph-theory#Representation|Representation]]
@@ -86,6 +87,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms#How good are genetic algorithms?|How good are genetic algorithms?]]
    - [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms#Choosing a heuristic or local method|Choosing a heuristic or local method]]
 9. **[[operations-research/13-heuristics-and-metaheuristics|Tabu search]]**
+   - [[operations-research/13-heuristics-and-metaheuristics#What heuristics and metaheuristics are|What heuristics and metaheuristics are]]
    - [[operations-research/13-heuristics-and-metaheuristics#1. Why this exists|1. Why this exists]]
    - [[operations-research/13-heuristics-and-metaheuristics#2. The running problem|2. The running problem]]
    - [[operations-research/13-heuristics-and-metaheuristics#3. Constructive: nearest neighbour|3. Constructive: nearest neighbour]]
@@ -115,25 +117,25 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets#Fuzzy rule inference|Fuzzy rule inference]]
    - [[artificial-intelligence/08-reasoning-under-uncertainty/03-fuzzy-sets#Worked example 4: one rule, then two|Worked example 4: one rule, then two]]
 13. **[[operations-research/14-decision-analysis-and-game-theory|Games, strategy and saddle points]]**
-   - [[operations-research/14-decision-analysis-and-game-theory#1. Why this exists|1. Why this exists]]
-   - [[operations-research/14-decision-analysis-and-game-theory#2. Decision trees and rolling back|2. Decision trees and rolling back]]
-   - [[operations-research/14-decision-analysis-and-game-theory#3. What information is worth|3. What information is worth]]
-   - [[operations-research/14-decision-analysis-and-game-theory#4. When expected value isn't enough|4. When expected value isn't enough]]
    - [[operations-research/14-decision-analysis-and-game-theory#5. Two-player zero-sum games|5. Two-player zero-sum games]]
    - [[operations-research/14-decision-analysis-and-game-theory#6. Beyond zero-sum|6. Beyond zero-sum]]
    - [[operations-research/14-decision-analysis-and-game-theory#Worked example — solving the game as an LP|Worked example — solving the game as an LP]]
 14. **[[operations-research/14-decision-analysis-and-game-theory|The minimax theorem]]**
-   - Taught together with Games, strategy and saddle points: [[operations-research/14-decision-analysis-and-game-theory|read the same lesson]]
+   - Taught together with Utility theory: [[operations-research/14-decision-analysis-and-game-theory|read the same lesson]]
 15. **[[operations-research/14-decision-analysis-and-game-theory|Methods of solving games]]**
    - Taught together with Games, strategy and saddle points above: the same parts
 16. **[[operations-research/14-decision-analysis-and-game-theory|Two-person zero-sum games]]**
    - Taught together with Games, strategy and saddle points above: the same parts
 17. **[[operations-research/14-decision-analysis-and-game-theory|Utility theory]]**
-   - Taught together with Games, strategy and saddle points: [[operations-research/14-decision-analysis-and-game-theory|read the same lesson]]
+   - [[operations-research/14-decision-analysis-and-game-theory#What decision analysis and game theory are|What decision analysis and game theory are]]
+   - [[operations-research/14-decision-analysis-and-game-theory#1. Why this exists|1. Why this exists]]
+   - [[operations-research/14-decision-analysis-and-game-theory#2. Decision trees and rolling back|2. Decision trees and rolling back]]
+   - [[operations-research/14-decision-analysis-and-game-theory#3. What information is worth|3. What information is worth]]
+   - [[operations-research/14-decision-analysis-and-game-theory#4. When expected value isn't enough|4. When expected value isn't enough]]
 18. **[[operations-research/14-decision-analysis-and-game-theory|Non-cooperative two-person games]]**
    - Taught together with Games, strategy and saddle points above: the same parts
 19. **[[operations-research/14-decision-analysis-and-game-theory|Nash's axioms]]**
-   - Taught together with Games, strategy and saddle points: [[operations-research/14-decision-analysis-and-game-theory|read the same lesson]]
+   - Taught together with Utility theory: [[operations-research/14-decision-analysis-and-game-theory|read the same lesson]]
 20. **[[operations-research/15-the-analytic-hierarchy-process|The analytic hierarchy process]]**
 21. **[[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural networks]]**
    - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#What a neural network is|What a neural network is]]

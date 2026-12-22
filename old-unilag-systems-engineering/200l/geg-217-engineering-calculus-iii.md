@@ -17,6 +17,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices]]**
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#What matrices and determinants are|What matrices and determinants are]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#2. Terminology|2. Terminology]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#3. Operations|3. Operations]]
@@ -24,6 +25,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#5. Solving $A\mathbf{x} = \mathbf{b}$|5. Solving $A\mathbf{x} = \mathbf{b}$]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#Worked example — runnable|Worked example — runnable]]
 2. **[[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations|Linear transformations]]**
+   - [[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations#What a linear transformation is|What a linear transformation is]]
    - [[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations#2. The definition|2. The definition]]
    - [[mathematics/04-linear-algebra/05-linear-transformations/01-linear-transformations#3. The columns are the images of the basis vectors|3. The columns are the images of the basis vectors]]

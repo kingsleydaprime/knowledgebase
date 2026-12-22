@@ -21,6 +21,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 4. **[[physics/08-the-laws-of-thermodynamics-a-first-look|The zeroth, first and second laws of thermodynamics; heat engines and entropy]]**
 5. **[[physics/06-the-kinetic-theory-of-gases|The kinetic theory of gases]]**
 6. **[[continuum-mechanics/08-linear-elasticity|Elasticity: Hooke's law, Young's, shear and bulk moduli]]**
+   - [[continuum-mechanics/08-linear-elasticity#What linear elasticity is|What linear elasticity is]]
    - [[continuum-mechanics/08-linear-elasticity#The assumptions|The assumptions]]
    - [[continuum-mechanics/08-linear-elasticity#Hooke's law|Hooke's law]]
    - [[continuum-mechanics/08-linear-elasticity#The engineering constants|The engineering constants]]
@@ -34,6 +35,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 8. **[[physics/11-bernoulli-s-equation|Bernoulli's equation and incompressible flow]]**
 9. **[[physics/12-surface-tension-and-capillarity|Surface tension, adhesion, cohesion and capillarity]]**
 10. **[[continuum-mechanics/11-viscous-fluids-and-navier-stokes|Viscosity]]**
+   - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#What a viscous fluid is|What a viscous fluid is]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#Newtonian fluids|Newtonian fluids]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
    - [[continuum-mechanics/11-viscous-fluids-and-navier-stokes#The convective term|The convective term]]

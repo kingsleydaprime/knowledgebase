@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what Rust is for;
 - name the route through this subject, and say which early part is the hard part;
 - say what kinds of programs you will be writing along that route;
-- say what to have ready before lesson 01 sets up the tools.
+- say what to have ready before lesson 01 sets up the tools, and what you will have built by the end.
 
 ## What Rust is
 <!-- bite: d2ef29cf-a063-41f3-8f89-6711cb1449e8 -->
@@ -50,13 +50,18 @@ Five ideas carry the whole subject. You don't need to remember them yet; each on
 
 The route starts with orientation, spends its hardest stretch on ownership, and only then moves through modelling data, abstraction, concurrency and the deep end:
 
-- **Getting oriented:** [[languages/03-rust/01-why-rust-and-the-toolchain|Why Rust, and the Toolchain]]; [[languages/03-rust/02-language-fundamentals|Language Fundamentals]].
+- **Set up:** [[languages/03-rust/01-installing-and-setting-up-rust|Installing and Setting Up Rust]].
+- **Getting oriented:** [[languages/03-rust/02-language-fundamentals|Language Fundamentals]].
 - **The hard part:** [[languages/03-rust/03-ownership|Ownership]]; [[languages/03-rust/04-borrowing-and-references|Borrowing and References]]; [[languages/03-rust/05-lifetimes|Lifetimes]].
 - **Modelling data:** [[languages/03-rust/06-structs-enums-and-pattern-matching|Structs, Enums and Pattern Matching]]; [[languages/03-rust/07-option-and-result|Option and Result]]; [[languages/03-rust/08-error-handling-in-practice|Error Handling in Practice]].
 - **Abstraction:** [[languages/03-rust/09-traits|Traits]]; [[languages/03-rust/10-generics-and-trait-bounds|Generics and Trait Bounds]]; [[languages/03-rust/11-collections-and-iterators|Collections and Iterators]]; [[languages/03-rust/12-smart-pointers-and-interior-mutability|Smart Pointers and Interior Mutability]].
 - **Concurrency and the deep end:** [[languages/03-rust/13-concurrency|Concurrency]]; [[languages/03-rust/14-async-and-tokio|Async and Tokio]]; [[languages/03-rust/15-unsafe-and-ffi|Unsafe and FFI]]; [[languages/03-rust/16-modules-cargo-and-testing|Modules, Cargo and Testing]]; [[languages/03-rust/17-macros|Macros]]; [[languages/03-rust/18-performance-and-zero-cost|Performance and Zero-Cost Abstractions]].
+- **Capstone, assembled yourself:** [[languages/03-rust/19-capstone-1-the-orders-file|Capstone 1]]; [[languages/03-rust/20-capstone-2-threads-the-c-boundary-and-the-report|Capstone 2]]; [[languages/03-rust/21-capstone-3-tests-measurement-and-handover|Capstone 3]].
+- **Interview bank:** [[languages/03-rust/interview/index|Rust Interview Prep]], for when you can build and want to explain it under questions.
 
-By the end, the programs in view are fast systems programs where crashes from memory mistakes, and harmful interference between tasks working at the same time, must be designed out rather than patched later.
+Lessons 01 to 18 grow one small program, `bill/`, a step at a time. By the end you will have built `billroom/`, which reads a file of orders, prices them on several threads, totals them through a small C library, and writes a report nobody can catch half-written: tested from outside and timed. That is the kind of program Rust is chosen for, where memory mistakes and threads that trip over each other must be designed out rather than patched later.
+
+**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. Lesson 01 installs Rust, the linker it needs and VS Code; nothing needs installing before it.
 
 Read in order, and expect the early ownership lessons to take longer than the rest combined. Nothing here installs anything or asks you to write code.
 
@@ -100,13 +105,13 @@ Try each one before you open the answer.
 
 **Done when** you can say, in your own words and without looking: what Rust is for, why lessons 03 to 05 are the stretch to take slowly, and the kinds of programs this subject is aiming at.
 
-**Next:** [[languages/03-rust/01-why-rust-and-the-toolchain|Why Rust, and the Toolchain]]. It explains the problem no mainstream language had solved, what Rust costs in return, and sets up the tools lesson 02 will use.
+**Next:** [[languages/03-rust/01-installing-and-setting-up-rust|Installing and Setting Up Rust]]. It installs Rust and its editor support, starts the `bill/` program, and shows you how to read the compiler's first refusals.
 
 ## Related
 <!-- bite: f59370ea-78a2-4a49-a249-60120697c2d8 -->
 
 - [[languages/index|Languages]] — every language course, and which language suits which work.
-- [[languages/03-rust/01-why-rust-and-the-toolchain|Why Rust, and the Toolchain]] — the next lesson: the problem, the price and setup.
+- [[languages/03-rust/01-installing-and-setting-up-rust|Installing and Setting Up Rust]] — the next lesson: install Rust, set up the editor, start `bill/`.
 
 ## About this lesson
 <!-- bite: 8e5869c4-e9aa-453a-b7a5-494a5265e472 -->

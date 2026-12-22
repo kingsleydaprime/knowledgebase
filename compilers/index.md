@@ -75,7 +75,7 @@ Don't start by producing real processor instructions. It's a whole project in it
 
 - [[theory-of-computation/index|Theory of Computation]]: why compilers are shaped this way.
 - [[computer-architecture/index|Computer Architecture]]: the processor the instructions run on.
-- [[languages/04-c/01-why-c-and-the-compilation-model|C: the compilation model]]: the steps, seen from a real language.
+- [[languages/04-c/01a-the-compilation-model|C: the compilation model]]: the steps, seen from a real language.
 - [[programming-language-theory/index|Programming Language Theory]]: what languages mean, formally.
 - [[how-computers-work/index|How Computers Work]]: its final project builds a small language and compiler.
 

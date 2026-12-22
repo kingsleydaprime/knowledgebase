@@ -9,7 +9,7 @@ id: 57203af6-3e80-4b2b-952d-e230a05bce11
 ## Before you start
 <!-- bite: b7d1391c-9964-4ff0-bfdd-d1b6e0d565b6 -->
 
-You should have `menu/` running from a terminal with its project file switched on, as [[languages/07-csharp/01-why-csharp-and-the-toolchain|01 — Why C#, and the Toolchain]] left it: two files, the greeting printing, `<Nullable>enable</Nullable>` in the project file.
+You should have `menu/` running from a terminal with its project file switched on, as [[languages/07-csharp/01-installing-and-setting-up-csharp|01 — Installing and Setting Up C#]] left it: two files, the greeting printing, `<Nullable>enable</Nullable>` in the project file.
 
 After this lesson you will be able to:
 
@@ -386,7 +386,7 @@ Still $2$ files — the lesson changed types, not structure. Dishes are still ba
 ## Tradeoffs, limits and extensions
 <!-- bite: 16a06a39-8936-4b0a-ab51-0685964a3bb1 -->
 
-Structs buy contiguous storage and copy semantics at the price of copying: small, immutable, short-lived values win, large or identity-bearing ones lose — the full decision, with the mutable-struct footgun, is lesson 03's. Nullable annotations buy compile-time warnings at the price of runtime erasure: they catch the dereferences you wrote, none of the nulls other code delivers. The runtime facts behind both (stack versus heap, when the collector runs) stay `[reference]` here — cross-checked against the ASP.NET Core batches and the .NET documentation, with a first real memory measurement queued in the live run named in "About this lesson".
+Structs buy contiguous storage and copy semantics at the price of copying: small, immutable, short-lived values win, large or identity-bearing ones lose — the full decision, with the mutable-struct footgun, is lesson 03's. Nullable annotations buy compile-time warnings at the price of runtime erasure: they catch the dereferences you wrote, none of the nulls other code delivers. The runtime facts behind both (stack versus heap, when the collector runs) come from the .NET documentation; a real memory measurement waits for the live run named in "About this lesson".
 
 ## Before moving on
 <!-- bite: 82d1d013-46dd-4b2a-a15c-fb8edf814b63 -->
@@ -406,5 +406,5 @@ Structs buy contiguous storage and copy semantics at the price of copying: small
 <!-- bite: be8010c4-7b97-497d-8ebe-54b160756b59 -->
 
 - **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so the Point/Box trace, the bill total and the nullable narrowing above are what those programmes should print, modelled in `scripts/diagrams/csharp_course.py` (struct copy leaves $p1.X = 1$; shared class reads $b1.X = 99$; $2500 + 1400 = 3900$, less the $400$ voucher $= 3500$; $1000$ structs of $8$ bytes $= 8000$ bytes inline) — asserted there before drawing, not observed .NET behaviour. A LIVE-style queue entry for this subject puts the first real run of these traces first among this lesson's risks, ahead of any stack/heap measurement.
-- **Level:** Beginner → Intermediate. Lesson 02 of [[languages/07-csharp/index|C#]]: value types vs reference types and nullable reference types — the two things that cause most C# surprises. `[reference]` — from the C# language reference, Aug 2026; no C# project in this vault has been shipped, and ASP.NET Core belongs in backend/frameworks, so runtime behaviour here is read-from-sources, honestly labelled.
+- **Level:** Beginner → Intermediate. Lesson 02 of [[languages/07-csharp/index|C#]]: value types vs reference types and nullable reference types — the two things that cause most C# surprises.
 - **Sources:** the C# language reference (reference, Aug 2026).

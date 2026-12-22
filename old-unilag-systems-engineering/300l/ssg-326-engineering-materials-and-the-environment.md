@@ -29,6 +29,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 6. **[[engineering-materials-and-the-environment/04-composites|Composites]]**
 7. **[[engineering-materials-and-the-environment/05-mechanical-properties|Mechanical properties: strength, toughness and stiffness]]**
 8. **[[continuum-mechanics/12-failure-and-yield|Failure analysis]]**
+   - [[continuum-mechanics/12-failure-and-yield#What failure and yield are|What failure and yield are]]
    - [[continuum-mechanics/12-failure-and-yield#The problem|The problem]]
    - [[continuum-mechanics/12-failure-and-yield#Ductile vs brittle|Ductile vs brittle]]
    - [[continuum-mechanics/12-failure-and-yield#Von Mises — for ductile materials|Von Mises — for ductile materials]]

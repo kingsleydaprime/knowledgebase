@@ -34,9 +34,9 @@ gcc pipe_main.o pipe_greet.o -o pipe_menu && ./pipe_menu   # greet=42
 
 **Follow-up:** The compile succeeds but the link fails with an undefined reference. Which stage's information is missing, and what do you check first?
 
-**Detail worth adding:** `nm` on the object that failed to satisfy the link. Here `pipe_main.o` lists `U greet` while `pipe_greet.o` lists `T greet`: the linker had a declaration by way of the header but no definition among the objects it was given. The fix is to put the defining object on the link line, not to edit the caller ([[languages/04-c/01-why-c-and-the-compilation-model|Why C, and the Compilation Model]]).
+**Detail worth adding:** `nm` on the object that failed to satisfy the link. Here `pipe_main.o` lists `U greet` while `pipe_greet.o` lists `T greet`: the linker had a declaration by way of the header but no definition among the objects it was given. The fix is to put the defining object on the link line, not to edit the caller ([[languages/04-c/01a-the-compilation-model|The Compilation Model]]).
 
-**Revise:** [[languages/04-c/01-why-c-and-the-compilation-model|Why C, and the Compilation Model]].
+**Revise:** [[languages/04-c/01a-the-compilation-model|The Compilation Model]].
 
 </details>
 

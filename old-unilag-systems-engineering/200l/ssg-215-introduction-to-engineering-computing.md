@@ -16,7 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[computer-architecture/01-what-architecture-is|Computer systems]]**
-   - [[computer-architecture/01-what-architecture-is#The gap this fills|The gap this fills]]
+   - [[computer-architecture/01-what-architecture-is#What computer architecture is|What computer architecture is]]
    - [[computer-architecture/01-what-architecture-is#The layers|The layers]]
    - [[computer-architecture/01-what-architecture-is#The ISA is a contract|The ISA is a contract]]
    - [[computer-architecture/01-what-architecture-is#The major ISAs|The major ISAs]]
@@ -25,6 +25,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-architecture/01-what-architecture-is#The abstractions that leak|The abstractions that leak]]
    - [[computer-architecture/01-what-architecture-is#Reading this track|Reading this track]]
 2. **[[computer-architecture/09-the-memory-hierarchy|Memory organisation]]**
+   - [[computer-architecture/09-the-memory-hierarchy#What the memory hierarchy is|What the memory hierarchy is]]
    - [[computer-architecture/09-the-memory-hierarchy#The wall|The wall]]
    - [[computer-architecture/09-the-memory-hierarchy#Why a hierarchy works|Why a hierarchy works]]
    - [[computer-architecture/09-the-memory-hierarchy#Cache lines|Cache lines]]
@@ -35,6 +36,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-architecture/09-the-memory-hierarchy#Measuring|Measuring]]
    - [[computer-architecture/09-the-memory-hierarchy#The rules|The rules]]
 3. **[[programming-fundamentals/04-syntax-and-the-shape-of-a-statement|Program statements]]**
+   - [[programming-fundamentals/04-syntax-and-the-shape-of-a-statement#What syntax is|What syntax is]]
    - [[programming-fundamentals/04-syntax-and-the-shape-of-a-statement#The same idea, three punctuations|The same idea, three punctuations]]
    - [[programming-fundamentals/04-syntax-and-the-shape-of-a-statement#Blocks: how a language knows where something ends|Blocks: how a language knows where something ends]]
    - [[programming-fundamentals/04-syntax-and-the-shape-of-a-statement#The shapes that recur everywhere|The shapes that recur everywhere]]
@@ -48,8 +50,10 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[programming-fundamentals/05-variables-and-types#Scope: where a name is visible|Scope: where a name is visible]]
    - [[programming-fundamentals/05-variables-and-types#Naming, properly|Naming, properly]]
 5. **[[programming-fundamentals/05-variables-and-types|Variables and constants]]**
-   - Taught together with Data types: [[programming-fundamentals/05-variables-and-types|read the same lesson]]
+   - [[programming-fundamentals/05-variables-and-types#What a variable is|What a variable is]]
+   - [[programming-fundamentals/05-variables-and-types#Why variables matter|Why variables matter]]
 6. **[[programming-fundamentals/06-control-flow|Control structures]]**
+   - [[programming-fundamentals/06-control-flow#What control flow is|What control flow is]]
    - [[programming-fundamentals/06-control-flow#Conditionals|Conditionals]]
    - [[programming-fundamentals/06-control-flow#Conditions themselves|Conditions themselves]]
    - [[programming-fundamentals/06-control-flow#Switch / match|Switch / match]]
@@ -58,6 +62,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[programming-fundamentals/06-control-flow#`break` and `continue`|`break` and `continue`]]
    - [[programming-fundamentals/06-control-flow#Nesting, and the cost of it|Nesting, and the cost of it]]
 7. **[[programming-fundamentals/07-collections|Arrays]]**
+   - [[programming-fundamentals/07-collections#What a collection is|What a collection is]]
    - [[programming-fundamentals/07-collections#Arrays and indexing|Arrays and indexing]]
    - [[programming-fundamentals/07-collections#Dynamic arrays|Dynamic arrays]]
    - [[programming-fundamentals/07-collections#Dictionaries|Dictionaries]]
@@ -67,6 +72,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[programming-fundamentals/07-collections#Nesting|Nesting]]
    - [[programming-fundamentals/07-collections#What's underneath, and where this goes|What's underneath, and where this goes]]
 8. **[[programming-fundamentals/08-functions|Methods]]**
+   - [[programming-fundamentals/08-functions#What a function is|What a function is]]
    - [[programming-fundamentals/08-functions#Why they matter more than they look|Why they matter more than they look]]
    - [[programming-fundamentals/08-functions#Parameters and arguments|Parameters and arguments]]
    - [[programming-fundamentals/08-functions#Return values|Return values]]
@@ -74,6 +80,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[programming-fundamentals/08-functions#Using other people's functions|Using other people's functions]]
    - [[programming-fundamentals/08-functions#Scope, and closures in one paragraph|Scope, and closures in one paragraph]]
 9. **[[programming-fundamentals/13-objects-and-classes|Classes]]**
+   - [[programming-fundamentals/13-objects-and-classes#What goes wrong without objects|What goes wrong without objects]]
+   - [[programming-fundamentals/13-objects-and-classes#Three problems with loose data|Three problems with loose data]]
    - [[programming-fundamentals/13-objects-and-classes#The idea|The idea]]
    - [[programming-fundamentals/13-objects-and-classes#Encapsulation|Encapsulation]]
    - [[programming-fundamentals/13-objects-and-classes#Inheritance|Inheritance]]
@@ -89,21 +97,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/07-csharp/index#Where this connects|Where this connects]]
    - [[languages/07-csharp/index#Try it yourself|Try it yourself]]
    - [[languages/07-csharp/index#About this subject|About this subject]]
-11. **[[languages/07-csharp/01-why-csharp-and-the-toolchain|Namespaces]]**
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#What C# is|What C# is]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Where we stopped|Where we stopped]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#The naming, untangled|The naming, untangled]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Step 1: install the SDK and check it answers|Step 1: install the SDK and check it answers]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Step 2: scaffold `menu/` and meet its two files|Step 2: scaffold `menu/` and meet its two files]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#The toolchain|The toolchain]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#The project file|The project file]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Choosing an editor|Choosing an editor]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Step 4: replace the greeting with the menu's|Step 4: replace the greeting with the menu's]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#The Unity footnote — read this if that's why you're here|The Unity footnote — read this if that's why you're here]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#The version cadence|The version cadence]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Hello, modern C#|Hello, modern C#]]
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#Worked example 1: which ".NET" is this job?|Worked examples]] (3)
-   - [[languages/07-csharp/01-why-csharp-and-the-toolchain#The C# in this lesson|The C# in this lesson]]
+11. **[[languages/07-csharp/01-installing-and-setting-up-csharp|Namespaces]]**
+   - [[languages/07-csharp/01-installing-and-setting-up-csharp#What C# is|What C# is]]
+   - [[languages/07-csharp/01-installing-and-setting-up-csharp#Where we stopped|Where we stopped]]
+   - [[languages/07-csharp/01-installing-and-setting-up-csharp#Step 1: Install the .NET SDK|Step 1: Install the .NET SDK]]
+   - [[languages/07-csharp/01-installing-and-setting-up-csharp#Step 2: Record your version, and what each version brought|Step 2: Record your version, and what each version brought]]
+   - [[languages/07-csharp/01-installing-and-setting-up-csharp#Step 3: Set up your editor: VS Code and the C# Dev Kit|Step 3: Set up your editor: VS Code and the C# Dev Kit]]
+   - [[languages/07-csharp/01-installing-and-setting-up-csharp#Step 4: Scaffold menu, and meet the dotnet command|Step 4: Scaffold menu, and meet the dotnet command]]
+   - [[languages/07-csharp/01-installing-and-setting-up-csharp#Step 5: Read the project file|Step 5: Read the project file]]
+   - [[languages/07-csharp/01-installing-and-setting-up-csharp#Step 6: Replace the greeting with the menu's|Step 6: Replace the greeting with the menu's]]
+   - [[languages/07-csharp/01-installing-and-setting-up-csharp#Worked example 1: which ".NET" is this job?|Worked examples]] (3)
+   - [[languages/07-csharp/01-installing-and-setting-up-csharp#The C# in this lesson|The C# in this lesson]]
 12. **[[languages/07-csharp/02-the-type-system|Enumerations]]**
    - [[languages/07-csharp/02-the-type-system#What the type system is|What the type system is]]
    - [[languages/07-csharp/02-the-type-system#Where we stopped|Where we stopped]]

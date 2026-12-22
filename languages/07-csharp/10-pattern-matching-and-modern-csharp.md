@@ -291,7 +291,7 @@ var (lo, hi) = MinMax(numbers);
 
 **C# written in 2026 looks substantially different from C# written in 2015.** The verbosity that gave it a reputation — `public class Program { public static void Main(string[] args) { ... } }`, explicit types everywhere, hand-written equality — is mostly gone.
 
-**The practical warning:** most C# tutorials, Stack Overflow answers and existing codebases predate these features. You'll read old style constantly, and Unity's older language versions won't accept much of this → [[languages/07-csharp/01-why-csharp-and-the-toolchain|note 01]].
+**The practical warning:** most C# tutorials, Stack Overflow answers and existing codebases predate these features. You'll read old style constantly, and Unity's older language versions won't accept much of this → [[languages/07-csharp/01-installing-and-setting-up-csharp|note 01]].
 
 ## Worked example 1: the discount arms, first match wins
 <!-- bite: d03e3e18-324d-4407-b504-962b3e08e0c2 -->

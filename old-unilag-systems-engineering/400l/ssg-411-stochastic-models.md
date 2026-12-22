@@ -25,6 +25,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process#Worked example 1: a label-cutting machine (2025/26)|Worked examples]] (2)
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01a-stochastic-processes-and-the-bernoulli-process#Your turn: a test rig|Your turn: a test rig]]
 3. **[[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains|Markov chains]]**
+   - [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains#What a stochastic process is|What a stochastic process is]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/06-stochastic-processes/01-markov-chains#3. Markov chains|3. Markov chains]]
@@ -87,6 +88,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 13. **[[mathematics/05-probability-statistics/06-stochastic-processes/03-renewal-processes|Renewal processes]]**
 14. **[[mathematics/05-probability-statistics/06-stochastic-processes/04-replacement-models|Replacement models]]**
 15. **[[operations-research/17-queueing-theory|General queueing systems]]**
+   - [[operations-research/17-queueing-theory#What queueing theory is|What queueing theory is]]
    - [[operations-research/17-queueing-theory#1. Why this exists|1. Why this exists]]
    - [[operations-research/17-queueing-theory#2. Little's law|2. Little's law]]
    - [[operations-research/17-queueing-theory#3. The M/M/1 queue|3. The M/M/1 queue]]

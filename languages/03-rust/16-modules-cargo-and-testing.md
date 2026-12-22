@@ -9,7 +9,7 @@ id: 8cf946e8-7601-406c-bef0-2f07fecfc539
 ## Before you start
 <!-- bite: 0f6b75fa-7013-4bb7-b677-01e50558df16 -->
 
-You need `cargo run` from [[languages/03-rust/01-why-rust-and-the-toolchain|01 — Why Rust, and the Toolchain]], `Result` and the `?` operator from [[languages/03-rust/07-option-and-result|07 — Option and Result]], and the `Send` boundary from [[languages/03-rust/13-concurrency|13 — Concurrency]]. You should be able to say why a test that returns a `Result` stops at its first error. This lesson takes the bill out of its single file: into a library crate with modules behind visibility doors, a thin binary on top, a feature flag, and a test suite in three kinds.
+You need `cargo run` from [[languages/03-rust/01-installing-and-setting-up-rust|01 — Installing and Setting Up Rust]], `Result` and the `?` operator from [[languages/03-rust/07-option-and-result|07 — Option and Result]], and the `Send` boundary from [[languages/03-rust/13-concurrency|13 — Concurrency]]. You should be able to say why a test that returns a `Result` stops at its first error. This lesson takes the bill out of its single file: into a library crate with modules behind visibility doors, a thin binary on top, a feature flag, and a test suite in three kinds.
 
 After this lesson you will be able to:
 

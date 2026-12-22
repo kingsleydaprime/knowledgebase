@@ -24,7 +24,7 @@ Lessons 3, 4 and 5 are the hard part and everything after assumes them. Don't sk
 **Getting oriented**
 
 0. [[languages/03-rust/00-introduction|00 — Introduction to Rust]] — what Rust is, what it is for, and the route through this subject
-1. [[languages/03-rust/01-why-rust-and-the-toolchain|01 — Why Rust, and the Toolchain]] — the problem no mainstream language had solved, what it costs, `cargo`, and the compiler as a teaching tool
+1. [[languages/03-rust/01-installing-and-setting-up-rust|01 — Installing and Setting Up Rust]] — install with rustup on any system, record your versions, set up VS Code with rust-analyzer, start `bill/` with `cargo`, and read your first compiler errors properly
 2. [[languages/03-rust/02-language-fundamentals|02 — Language Fundamentals]] — bindings, immutability by default, shadowing, expressions-as-values, and the two string types
 
 **The hard part — read slowly**

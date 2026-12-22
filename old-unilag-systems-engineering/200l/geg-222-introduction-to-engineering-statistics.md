@@ -18,6 +18,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Frequency analysis]]**
    - Taught together with Data reduction techniques: [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|read the same lesson]]
 2. **[[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Data reduction techniques]]**
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#What descriptive statistics is|What descriptive statistics is]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#3. The three averages|3. The three averages]]
@@ -25,6 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#5. What summaries hide|5. What summaries hide]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Worked example — runnable|Worked example — runnable]]
 3. **[[mathematics/05-probability-statistics/03-probability/01-probability|Fundamentals of probability theory]]**
+   - [[mathematics/05-probability-statistics/03-probability/01-probability#What probability is|What probability is]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#3. The rules|3. The rules]]
@@ -32,28 +34,28 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/03-probability/01-probability#5. Where intuition fails again|5. Where intuition fails again]]
    - [[mathematics/05-probability-statistics/03-probability/01-probability#Worked example — runnable|Worked example — runnable]]
 4. **[[mathematics/05-probability-statistics/03-probability/01-probability|Probability and relative frequency]]**
-   - Taught together with Fundamentals of probability theory above: [[mathematics/05-probability-statistics/03-probability/01-probability|read the same lesson]]
+   - Taught together with Fundamentals of probability theory above: the same parts
 5. **[[mathematics/05-probability-statistics/03-probability/01-probability|Independent trials]]**
-   - Taught together with Fundamentals of probability theory above: [[mathematics/05-probability-statistics/03-probability/01-probability|read the same lesson]]
+   - Taught together with Fundamentals of probability theory: [[mathematics/05-probability-statistics/03-probability/01-probability|read the same lesson]]
 6. **[[mathematics/05-probability-statistics/03-probability/01-probability|Random events]]**
-   - Taught together with Fundamentals of probability theory above: [[mathematics/05-probability-statistics/03-probability/01-probability|read the same lesson]]
+   - Taught together with Fundamentals of probability theory: [[mathematics/05-probability-statistics/03-probability/01-probability|read the same lesson]]
 7. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Random variables and expectations]]**
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#What a random variable is|What a random variable is]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#2. Terminology|2. Terminology]]
-   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#3. Expectation and variance|3. Expectation and variance]]
 8. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Discrete and continuous distributions]]**
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#4. The distributions worth knowing|4. The distributions worth knowing]]
 9. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Poisson's law]]**
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#5. Poisson as a limit of binomial|5. Poisson as a limit of binomial]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#Worked example — runnable|Worked example — runnable]]
 10. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|The expectation of a sum]]**
-   - Taught together with Random variables and expectations above: the same parts
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#3. Expectation and variance|3. Expectation and variance]]
 11. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Variance]]**
-   - Taught together with Random variables and expectations above: the same parts
+   - Taught together with The expectation of a sum above: the same parts
 12. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Distribution and density functions]]**
    - Taught together with Discrete and continuous distributions above: the same parts
 13. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Expectation and other moments]]**
-   - Taught together with Random variables and expectations above: the same parts
+   - Taught together with The expectation of a sum above: the same parts
 14. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation|Covariance and correlation]]**
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#What a joint distribution is|What a joint distribution is]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Worked example 1: sum and difference of two dice|Worked examples]] (3)
@@ -62,6 +64,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-covariance-and-correlation#Your turn: the half-normal|Your turn: the half-normal]]
 15. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/05-the-theory-of-errors|The theory of errors]]**
 16. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|The De Moivre–Laplace limit theorem]]**
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#What inference is|What inference is]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#3. The Central Limit Theorem|3. The Central Limit Theorem]]
@@ -133,8 +136,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 24. **[[systems-simulation/21-generating-random-variates|Lab: generic methods for sampling from univariate distributions]]**
    - [[systems-simulation/21-generating-random-variates#What a random variate is|What a random variate is]]
    - [[systems-simulation/21-generating-random-variates#The inverse-transform idea|The inverse-transform idea]]
-   - [[systems-simulation/21-generating-random-variates#Worked example 1: an exponential gap from R = 0.6|Worked examples]] (7)
-   - [[systems-simulation/21-generating-random-variates#In Arena|In Arena]]
+   - [[systems-simulation/21-generating-random-variates#Worked example 1: an exponential gap from R = 0.6|Worked examples]] (4)
 
 ## About this page
 

@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/01-core/00-foundations/01-number-systems|The real number system]]**
+   - [[mathematics/01-core/00-foundations/01-number-systems#What a number system is|What a number system is]]
    - [[mathematics/01-core/00-foundations/01-number-systems#1.1 Natural Numbers|1.1 Natural Numbers]]
    - [[mathematics/01-core/00-foundations/01-number-systems#Something interesting happens with decimals|Something interesting happens with decimals]]
 2. **[[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|The complex number system]]**
@@ -43,6 +44,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Worked example 3: the cube roots of 8i|Worked example 3: the cube roots of 8i]]
 6. **[[mathematics/01-core/02-algebra/06-inequalities/01-systems-of-inequalities|Systems of inequalities]]**
 7. **[[mathematics/02-discrete-math/05-induction-and-recursion|Mathematical induction]]**
+   - [[mathematics/02-discrete-math/05-induction-and-recursion#What induction and recursion are|What induction and recursion are]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#The idea|The idea]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Weak induction|Weak induction]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Strong induction|Strong induction]]
@@ -52,6 +54,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Well-founded recursion|Well-founded recursion]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Where induction shows up|Where induction shows up]]
 8. **[[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Matrices and determinants]]**
+   - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#What matrices and determinants are|What matrices and determinants are]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#2. Terminology|2. Terminology]]
    - [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants#3. Operations|3. Operations]]
@@ -61,6 +64,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 9. **[[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|Basic matrix theory and algebra]]**
    - Taught together with Matrices and determinants: [[mathematics/04-linear-algebra/01-matrices-and-determinants/01-matrices-and-determinants|read the same lesson]]
 10. **[[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Systems of linear equations: row reduction and echelon form]]**
+   - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#What a system of linear equations is|What a system of linear equations is]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#1. Why this exists|1. Why this exists]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#2. Terminology|2. Terminology]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#3. The algorithm|3. The algorithm]]
@@ -68,7 +72,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#5. Partial pivoting|5. Partial pivoting]]
    - [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination#Worked example — runnable|Worked example — runnable]]
 11. **[[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|Applications of matrices]]**
-   - Taught together with Systems of linear equations: row reduction and echelon form above: [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|read the same lesson]]
+   - Taught together with Systems of linear equations: row reduction and echelon form: [[mathematics/04-linear-algebra/03-systems-of-linear-equations/01-gaussian-elimination|read the same lesson]]
 12. **[[mathematics/06-calculus/09-complex-analysis/01-complex-functions|Complex functions]]**
    - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#What a complex function is|What a complex function is]]
    - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Regions in the complex plane|Regions in the complex plane]]
@@ -81,6 +85,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Worked example 3: logarithms and a power|Worked example 3: logarithms and a power]]
    - [[mathematics/06-calculus/09-complex-analysis/01-complex-functions#Your turn: solving $e^z = 1 + i\sqrt3$|Your turn: solving $e^z = 1 + i\sqrt3$]]
 13. **[[operations-research/03-the-geometry-of-linear-programs|An introduction to linear programming]]**
+   - [[operations-research/03-the-geometry-of-linear-programs#What the geometry of a linear program is|What the geometry of a linear program is]]
    - [[operations-research/03-the-geometry-of-linear-programs#1. Why this exists|1. Why this exists]]
    - [[operations-research/03-the-geometry-of-linear-programs#2. Solving the workshop graphically|2. Solving the workshop graphically]]
    - [[operations-research/03-the-geometry-of-linear-programs#3. Why the answer is always at a corner|3. Why the answer is always at a corner]]

@@ -16,7 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[os/01-what-an-os-is|Open-source operating systems]]**
-   - [[os/01-what-an-os-is#The three jobs|The three jobs]]
+   - [[os/01-what-an-os-is#What an OS is|What an OS is]]
    - [[os/01-what-an-os-is#The kernel/user split|The kernel/user split]]
    - [[os/01-what-an-os-is#Why a bug in the kernel is different|Why a bug in the kernel is different]]
    - [[os/01-what-an-os-is#Monolithic vs microkernel|Monolithic vs microkernel]]
@@ -25,8 +25,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[os/01-what-an-os-is#Where the boundary actually is|Where the boundary actually is]]
    - [[os/01-what-an-os-is#The honest advice|The honest advice]]
 2. **[[devops/01-linux/01-file-system|Linux fundamentals]]**
+   - [[devops/01-linux/01-file-system#What the Linux filesystem is|What the Linux filesystem is]]
+   - [[devops/01-linux/01-file-system#The top-level directories|The top-level directories]]
+   - [[devops/01-linux/01-file-system#Interesting commands to run|Interesting commands to run]]
 3. **[[devops/01-linux/02-navigating-file-system|Linux commands]]**
-   - [[devops/01-linux/02-navigating-file-system#Navigating the Filesystem|Navigating the Filesystem]]
+   - [[devops/01-linux/02-navigating-file-system#What navigating the filesystem is|What navigating the filesystem is]]
    - [[devops/01-linux/02-navigating-file-system#chmod|chmod]]
    - [[devops/01-linux/02-navigating-file-system#chown — changing ownership|chown — changing ownership]]
 4. **[[research/17-authoring-tools|Office software such as OpenOffice]]**
@@ -118,6 +121,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[languages/11-matlab/07-symbolic-maths#Worked example 1: expand, differentiate, integrate, solve — one polynomial, every move|Worked examples]] (5)
    - [[languages/11-matlab/07-symbolic-maths#The MATLAB in this lesson|The MATLAB in this lesson]]
 12. **[[frontend/01-foundations/00-your-first-web-page|HTML]]**
+   - [[frontend/01-foundations/00-your-first-web-page#What a web page is|What a web page is]]
    - [[frontend/01-foundations/00-your-first-web-page#1. Why this exists|1. Why this exists]]
    - [[frontend/01-foundations/00-your-first-web-page#2. Getting set up|2. Getting set up]]
    - [[frontend/01-foundations/00-your-first-web-page#3. HTML: what's on the page|3. HTML: what's on the page]]

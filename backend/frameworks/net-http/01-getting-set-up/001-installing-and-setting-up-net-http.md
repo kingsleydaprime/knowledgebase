@@ -9,7 +9,7 @@ id: 7ba3a389-c83f-4d40-a7ac-9b7096c46539
 ## Before you start
 <!-- bite: 922d1612-ee64-4a75-8b3b-55c451e505ae -->
 
-You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You don't need to know Go yet; each lesson explains the Go it uses, and [[languages/02-go/01-why-go-and-the-toolchain|Why Go, and the Toolchain]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
+You can open a terminal and type a command into it. You know basic programming: variables, functions, `if` and loops → [[programming-fundamentals/index|Programming Fundamentals]]. You don't need to know Go yet; each lesson explains the Go it uses, and [[languages/02-go/01-installing-and-setting-up-go|Installing and Setting Up Go]] goes deeper. It helps to have read [[backend/01-foundations/01-what-a-backend-is/index|What a Backend Is]].
 
 After this lesson you will be able to:
 
@@ -238,7 +238,7 @@ You're done when `go version` printed 1.24 or later, `go run check.go` printed i
 ## Related
 <!-- bite: c8f584f5-2686-4a62-9d84-ae17a69640af -->
 
-- [[languages/02-go/01-why-go-and-the-toolchain|Why Go, and the Toolchain]]: the Go course's own start
+- [[languages/02-go/01-installing-and-setting-up-go|Installing and Setting Up Go]]: the Go course's own start
 - [[backend/01-foundations/02-http-servers/index|HTTP Servers]]: what's underneath every framework
 - [[backend/frameworks/express/01-getting-set-up/001-installing-and-setting-up-express|The same lesson in Express]]: compare how much Node needs installed
 

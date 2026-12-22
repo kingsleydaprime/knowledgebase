@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes|Lines and planes in space]]**
+   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#What lines and planes in space are|What lines and planes in space are]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#1. Why this exists|1. Why this exists]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#2. Terminology|2. Terminology]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#3. The two products|3. The two products]]
@@ -24,6 +25,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#6. Skew lines|6. Skew lines]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#Worked example — runnable|Worked example — runnable]]
 2. **[[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces|Spheres]]**
+   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#What a quadric surface is|What a quadric surface is]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#1. Why this exists|1. Why this exists]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#2. Terminology|2. Terminology]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#3. The classification|3. The classification]]

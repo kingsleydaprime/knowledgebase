@@ -59,6 +59,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[embedded/10-how-code-gets-onto-the-chip#Simulator first, then the hardware debugger|Simulator first, then the hardware debugger]]
    - [[embedded/10-how-code-gets-onto-the-chip#Configuration bits|Configuration bits]]
    - [[embedded/10-how-code-gets-onto-the-chip#Your turn: check a HEX record|Your turn: check a HEX record]]
+   - [[compilers/09-linking-and-loading#What linking and loading are|What linking and loading are]]
    - [[compilers/09-linking-and-loading#1. The gap this fills|1. The gap this fills]]
    - [[compilers/09-linking-and-loading#2. Why compilation and linking are separate|2. Why compilation and linking are separate]]
    - [[compilers/09-linking-and-loading#3. Symbols: promises and definitions|3. Symbols: promises and definitions]]
@@ -73,6 +74,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[compilers/09-linking-and-loading#12. Practice — independent task|12. Practice — independent task]]
    - [[compilers/09-linking-and-loading#13. Tradeoffs and limits|13. Tradeoffs and limits]]
 7. **[[os/10-io-models|Access methods for I/O devices]]**
+   - [[os/10-io-models#What an I/O model is|What an I/O model is]]
    - [[os/10-io-models#The five models|The five models]]
    - [[os/10-io-models#Blocking|Blocking]]
    - [[os/10-io-models#Non-blocking|Non-blocking]]
@@ -177,6 +179,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[embedded/23-memory-on-a-small-chip#A file system on an embedded device|A file system on an embedded device]]
    - [[embedded/23-memory-on-a-small-chip#Your turn: address bits|Your turn: address bits]]
 18. **[[os/07-filesystems-and-storage|File structures]]**
+   - [[os/07-filesystems-and-storage#What a filesystem is|What a filesystem is]]
    - [[os/07-filesystems-and-storage#The layers|The layers]]
    - [[os/07-filesystems-and-storage#The VFS|The VFS]]
    - [[os/07-filesystems-and-storage#Inodes|Inodes]]

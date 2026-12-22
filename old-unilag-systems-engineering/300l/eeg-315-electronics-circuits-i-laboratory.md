@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[how-computers-work/02-semiconductors/04-doping|Semiconductors and doping]]**
+   - [[how-computers-work/02-semiconductors/04-doping#What doping is|What doping is]]
    - [[how-computers-work/02-semiconductors/04-doping#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/02-semiconductors/04-doping#2. Terminology|2. Terminology]]
    - [[how-computers-work/02-semiconductors/04-doping#3. The two dopants|3. The two dopants]]
@@ -29,6 +30,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/02-semiconductors/04-doping#11. Practice — independent task|11. Practice — independent task]]
    - [[how-computers-work/02-semiconductors/04-doping#12. Tradeoffs and limits|12. Tradeoffs and limits]]
 2. **[[how-computers-work/02-semiconductors/05-pn-junctions|The pn junction and the diode]]**
+   - [[how-computers-work/02-semiconductors/05-pn-junctions#What a PN junction is|What a PN junction is]]
    - [[how-computers-work/02-semiconductors/05-pn-junctions#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/02-semiconductors/05-pn-junctions#2. Terminology|2. Terminology]]
    - [[how-computers-work/02-semiconductors/05-pn-junctions#3. How the junction forms|3. How the junction forms]]
@@ -43,6 +45,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/02-semiconductors/05-pn-junctions#12. Tradeoffs and limits of this model|12. Tradeoffs and limits of this model]]
 3. **[[power-systems-and-power-electronics/10-rectifiers|Rectifiers]]**
 4. **[[how-computers-work/03-transistors/01-what-a-transistor-is|Transistors]]**
+   - [[how-computers-work/03-transistors/01-what-a-transistor-is#What a transistor is|What a transistor is]]
    - [[how-computers-work/03-transistors/01-what-a-transistor-is#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/03-transistors/01-what-a-transistor-is#2. Terminology|2. Terminology]]
    - [[how-computers-work/03-transistors/01-what-a-transistor-is#3. What a third terminal actually buys|3. What a third terminal actually buys]]
@@ -56,6 +59,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/03-transistors/01-what-a-transistor-is#11. Practice — independent task|11. Practice — independent task]]
    - [[how-computers-work/03-transistors/01-what-a-transistor-is#12. Tradeoffs and limits|12. Tradeoffs and limits]]
 5. **[[how-computers-work/03-transistors/02-mosfet-physics|The MOSFET]]**
+   - [[how-computers-work/03-transistors/02-mosfet-physics#What a MOSFET is|What a MOSFET is]]
    - [[how-computers-work/03-transistors/02-mosfet-physics#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/03-transistors/02-mosfet-physics#2. Terminology|2. Terminology]]
    - [[how-computers-work/03-transistors/02-mosfet-physics#3. Inversion — the conceptual leap|3. Inversion — the conceptual leap]]

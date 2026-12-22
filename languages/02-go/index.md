@@ -21,7 +21,7 @@ A small language that made a deliberate trade: less expressiveness, in exchange 
 **The language**
 
 0. [[languages/02-go/00-introduction|00 — Introduction to Go]] — what Go is, what it is for, and the route through this subject
-1. [[languages/02-go/01-why-go-and-the-toolchain|01 — Why Go, and the Toolchain]] — the four design goals everything follows from, the deliberate omissions, and the single tool that replaces your whole build stack
+1. [[languages/02-go/01-installing-and-setting-up-go|01 — Installing and Setting Up Go]] — install Go on any system, record your version, set up VS Code with the Go extension, and start `menu/` with the single tool that replaces your whole build stack
 2. [[languages/02-go/02-language-fundamentals|02 — Language Fundamentals]] — declarations, zero values, a stricter type system than you expect, multiple returns, `defer`, and the three control structures
 3. [[languages/02-go/03-composite-types|03 — Composite Types]] — arrays, maps, structs, and **slices**, whose aliasing behaviour is the most common source of real Go bugs
 4. [[languages/02-go/04-methods-and-interfaces|04 — Methods and Interfaces]] — receivers, implicit satisfaction, why interfaces are declared by the *consumer*, and the nil-interface trap

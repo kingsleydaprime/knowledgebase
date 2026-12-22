@@ -17,11 +17,13 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/01-core/01-numbers/01-number-bases/02-binary|Number systems and binary]]**
+   - [[mathematics/01-core/01-numbers/01-number-bases/02-binary#What binary is|What binary is]]
    - [[mathematics/01-core/01-numbers/01-number-bases/02-binary#1. Two digits, and what follows|1. Two digits, and what follows]]
    - [[mathematics/01-core/01-numbers/01-number-bases/02-binary#2. The vocabulary|2. The vocabulary]]
    - [[mathematics/01-core/01-numbers/01-number-bases/02-binary#3. The kilobyte problem|3. The kilobyte problem]]
    - [[mathematics/01-core/01-numbers/01-number-bases/02-binary#4. Practice — independent task|4. Practice — independent task]]
 2. **[[computer-architecture/02-data-representation|Binary codes and data representation]]**
+   - [[computer-architecture/02-data-representation#What data representation is|What data representation is]]
    - [[computer-architecture/02-data-representation#Integers|Integers]]
    - [[computer-architecture/02-data-representation#Floating point|Floating point]]
    - [[computer-architecture/02-data-representation#Text|Text]]
@@ -29,6 +31,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[computer-architecture/02-data-representation#Alignment and layout|Alignment and layout]]
    - [[computer-architecture/02-data-representation#Practical notes|Practical notes]]
 3. **[[how-computers-work/04-logic/01-gates-from-transistors|Logic gates]]**
+   - [[how-computers-work/04-logic/01-gates-from-transistors#What a logic gate is|What a logic gate is]]
    - [[how-computers-work/04-logic/01-gates-from-transistors#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/04-logic/01-gates-from-transistors#2. Terminology|2. Terminology]]
    - [[how-computers-work/04-logic/01-gates-from-transistors#3. The construction recipe|3. The construction recipe]]
@@ -41,6 +44,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/04-logic/01-gates-from-transistors#10. Practice — independent task|10. Practice — independent task]]
    - [[how-computers-work/04-logic/01-gates-from-transistors#11. Tradeoffs and limits|11. Tradeoffs and limits]]
 4. **[[how-computers-work/04-logic/02-boolean-algebra|Boolean algebra]]**
+   - [[how-computers-work/04-logic/02-boolean-algebra#What Boolean algebra is|What Boolean algebra is]]
    - [[how-computers-work/04-logic/02-boolean-algebra#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/04-logic/02-boolean-algebra#2. Terminology|2. Terminology]]
    - [[how-computers-work/04-logic/02-boolean-algebra#3. The laws|3. The laws]]
@@ -53,6 +57,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/04-logic/02-boolean-algebra#10. Practice — independent task|10. Practice — independent task]]
    - [[how-computers-work/04-logic/02-boolean-algebra#11. Tradeoffs and limits|11. Tradeoffs and limits]]
 5. **[[how-computers-work/04-logic/03-karnaugh-maps|Karnaugh maps]]**
+   - [[how-computers-work/04-logic/03-karnaugh-maps#What a Karnaugh map is|What a Karnaugh map is]]
    - [[how-computers-work/04-logic/03-karnaugh-maps#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/04-logic/03-karnaugh-maps#2. Terminology|2. Terminology]]
    - [[how-computers-work/04-logic/03-karnaugh-maps#3. Why Gray code is the whole trick|3. Why Gray code is the whole trick]]
@@ -66,6 +71,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/04-logic/03-karnaugh-maps#11. Practice — independent task|11. Practice — independent task]]
    - [[how-computers-work/04-logic/03-karnaugh-maps#12. Tradeoffs and limits|12. Tradeoffs and limits]]
 6. **[[how-computers-work/04-logic/04-universal-gates|NAND and NOR as universal gates]]**
+   - [[how-computers-work/04-logic/04-universal-gates#What a universal gate is|What a universal gate is]]
    - [[how-computers-work/04-logic/04-universal-gates#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/04-logic/04-universal-gates#2. Terminology|2. Terminology]]
    - [[how-computers-work/04-logic/04-universal-gates#3. What functional completeness means|3. What functional completeness means]]
@@ -79,6 +85,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/04-logic/04-universal-gates#11. Practice — independent task|11. Practice — independent task]]
    - [[how-computers-work/04-logic/04-universal-gates#12. Tradeoffs and limits|12. Tradeoffs and limits]]
 7. **[[how-computers-work/05-combinational/01-multiplexers-and-decoders|Multiplexers and decoders]]**
+   - [[how-computers-work/05-combinational/01-multiplexers-and-decoders#What multiplexers and decoders are|What multiplexers and decoders are]]
    - [[how-computers-work/05-combinational/01-multiplexers-and-decoders#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/05-combinational/01-multiplexers-and-decoders#2. Terminology|2. Terminology]]
    - [[how-computers-work/05-combinational/01-multiplexers-and-decoders#3. The decoder — addressing|3. The decoder — addressing]]
@@ -92,6 +99,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/05-combinational/01-multiplexers-and-decoders#11. Practice — independent task|11. Practice — independent task]]
    - [[how-computers-work/05-combinational/01-multiplexers-and-decoders#12. Tradeoffs and limits|12. Tradeoffs and limits]]
 8. **[[how-computers-work/05-combinational/02-adders|Adders]]**
+   - [[how-computers-work/05-combinational/02-adders#What an adder is|What an adder is]]
    - [[how-computers-work/05-combinational/02-adders#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/05-combinational/02-adders#2. Terminology|2. Terminology]]
    - [[how-computers-work/05-combinational/02-adders#3. The half adder|3. The half adder]]
@@ -106,6 +114,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/05-combinational/02-adders#12. Practice — independent task|12. Practice — independent task]]
    - [[how-computers-work/05-combinational/02-adders#13. Tradeoffs and limits|13. Tradeoffs and limits]]
 9. **[[how-computers-work/05-combinational/03-multipliers-and-comparators|Multipliers and comparators]]**
+   - [[how-computers-work/05-combinational/03-multipliers-and-comparators#What multipliers and comparators are|What multipliers and comparators are]]
    - [[how-computers-work/05-combinational/03-multipliers-and-comparators#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/05-combinational/03-multipliers-and-comparators#2. Terminology|2. Terminology]]
    - [[how-computers-work/05-combinational/03-multipliers-and-comparators#3. Binary multiplication needs no times table|3. Binary multiplication needs no times table]]
@@ -119,6 +128,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/05-combinational/03-multipliers-and-comparators#11. Practice — independent task|11. Practice — independent task]]
    - [[how-computers-work/05-combinational/03-multipliers-and-comparators#12. Tradeoffs and limits|12. Tradeoffs and limits]]
 10. **[[how-computers-work/05-combinational/04-the-alu|The arithmetic logic unit]]**
+   - [[how-computers-work/05-combinational/04-the-alu#What the ALU is|What the ALU is]]
    - [[how-computers-work/05-combinational/04-the-alu#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/05-combinational/04-the-alu#2. Terminology|2. Terminology]]
    - [[how-computers-work/05-combinational/04-the-alu#3. The design principle: compute everything, then select|3. The design principle: compute everything, then select]]
@@ -132,6 +142,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/05-combinational/04-the-alu#11. Practice — independent task|11. Practice — independent task]]
    - [[how-computers-work/05-combinational/04-the-alu#12. Tradeoffs and limits|12. Tradeoffs and limits]]
 11. **[[how-computers-work/06-memory/01-latches-and-flip-flops|Latches and flip-flops]]**
+   - [[how-computers-work/06-memory/01-latches-and-flip-flops#What a latch and a flip-flop are|What a latch and a flip-flop are]]
    - [[how-computers-work/06-memory/01-latches-and-flip-flops#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/06-memory/01-latches-and-flip-flops#2. Terminology|2. Terminology]]
    - [[how-computers-work/06-memory/01-latches-and-flip-flops#3. The leap: cross-coupled gates|3. The leap: cross-coupled gates]]
@@ -146,6 +157,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/06-memory/01-latches-and-flip-flops#12. Practice — independent task|12. Practice — independent task]]
    - [[how-computers-work/06-memory/01-latches-and-flip-flops#13. Tradeoffs and limits|13. Tradeoffs and limits]]
 12. **[[how-computers-work/06-memory/02-registers-and-counters|Registers and counters]]**
+   - [[how-computers-work/06-memory/02-registers-and-counters#What registers and counters are|What registers and counters are]]
    - [[how-computers-work/06-memory/02-registers-and-counters#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/06-memory/02-registers-and-counters#2. Terminology|2. Terminology]]
    - [[how-computers-work/06-memory/02-registers-and-counters#3. A register is flip-flops in parallel|3. A register is flip-flops in parallel]]

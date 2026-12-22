@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The definite integral]]**
+   - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#What integration is|What integration is]]
    - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#1. Two definitions that turn out to agree|1. Two definitions that turn out to agree]]
 2. **[[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|The fundamental theorems of integral calculus]]**
    - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#2. The Fundamental Theorem|2. The Fundamental Theorem]]
@@ -24,12 +25,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#5. Integration by parts|5. Integration by parts]]
    - [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts#6. Practice — problems|6. Practice — problems]]
 3. **[[mathematics/06-calculus/03-calculus-2/02-partial-fractions|Techniques of integration]]**
+   - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#What partial fractions are|What partial fractions are]]
    - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#1. The problem|1. The problem]]
    - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#2. Distinct linear factors|2. Distinct linear factors]]
    - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#3. The three cases|3. The three cases]]
    - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#4. Improper fractions must be divided first|4. Improper fractions must be divided first]]
    - [[mathematics/06-calculus/03-calculus-2/02-partial-fractions#5. Practice — problems|5. Practice — problems]]
 4. **[[mathematics/06-calculus/03-calculus-2/03-applications|Areas, volumes and arc lengths]]**
+   - [[mathematics/06-calculus/03-calculus-2/03-applications#What integration is used for|What integration is used for]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#1. The pattern behind every application|1. The pattern behind every application]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#2. Area between curves|2. Area between curves]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#3. Volumes of revolution|3. Volumes of revolution]]

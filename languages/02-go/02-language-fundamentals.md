@@ -9,7 +9,7 @@ id: 91ff0b33-ccfc-42f9-9ff3-3f207df0f021
 ## Before you start
 <!-- bite: 4573652d-2932-49d7-b3c4-d5e527a0044b -->
 
-You need the toolchain from [[languages/02-go/01-why-go-and-the-toolchain|01 — Why Go, and the Toolchain]] working: `go version` recorded, and the `menu/` folder with its `go.mod` and `main.go` from that lesson. You should already be able to say what a variable, a loop and a function are in any language; this lesson is the Go spelling of those ideas, and where Go's spelling is stricter than you expect.
+You need the toolchain from [[languages/02-go/01-installing-and-setting-up-go|01 — Installing and Setting Up Go]] working: `go version` recorded, and the `menu/` folder with its `go.mod` and `main.go` from that lesson. You should already be able to say what a variable, a loop and a function are in any language; this lesson is the Go spelling of those ideas, and where Go's spelling is stricter than you expect.
 
 After this lesson you will be able to:
 
@@ -791,4 +791,4 @@ The pieces are in hand: declarations with guaranteed zero values, a strict type 
 <!-- bite: c2f4ca82-0bcc-463e-955e-4d694b9b9a11 -->
 
 - **Run-verified:** the complete programs printed here were compiled and run on the authoring machine with `go version go1.26.10-X:nodwarf5 linux/amd64`, standard library only, each on its own with `go run <file>.go`, and vetted file by file — `zero_check.go` (including the buffer and the mutex at their zero values), `string_bytes.go` (`len` $6$, `s[1]` $195$, offsets $0, 1, 3, 4, 5$), `divide_check.go`, and `defer_check.go` (loop done, i now 5, then $0$, then the closes in reverse). The strict-conversion and distinct-type programs fail to compile with the two errors quoted, and the unused-local fragment fails with `declared and not used: x`; all three were run to capture those messages. The loop-closure program was run complete in scratch and printed `[2 4 6]` then `0 1 2` with no shadowing, on this toolchain; the lesson shows it as fragments. The control-flow shapes were run complete in scratch (scoped if, while shape, weekend, grade B). The menu program above was run as a module and printed its six lines with the deferred closing line last, and `go vet ./...` was clean.
-- **Level:** Beginner. **Covers:** declarations and zero values, the type system's strictness, functions with multiple returns, named returns and closures, `defer` and its traps, the three control structures, and pointers without arithmetic. `[reference]` material, run-verified as above; no production Go project stands behind these notes yet.
+- **Level:** Beginner. **Covers:** declarations and zero values, the type system's strictness, functions with multiple returns, named returns and closures, `defer` and its traps, the three control structures, and pointers without arithmetic.

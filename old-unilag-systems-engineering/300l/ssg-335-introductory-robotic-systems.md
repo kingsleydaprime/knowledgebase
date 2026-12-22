@@ -16,6 +16,7 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[robotics/01-what-robotics-actually-is|What a robot is]]**
+   - [[robotics/01-what-robotics-actually-is#What robotics is|What robotics is]]
    - [[robotics/01-what-robotics-actually-is#The loop|The loop]]
    - [[robotics/01-what-robotics-actually-is#Why this is harder than software|Why this is harder than software]]
    - [[robotics/01-what-robotics-actually-is#The three layers|The three layers]]
@@ -29,6 +30,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[robotics/01-what-robotics-actually-is|Uses of robots]]**
    - Taught together with What a robot is: [[robotics/01-what-robotics-actually-is|read the same lesson]]
 4. **[[robotics/02-sensors-and-perception|Robot sensors]]**
+   - [[robotics/02-sensors-and-perception#What a sensor is|What a sensor is]]
    - [[robotics/02-sensors-and-perception#The two questions|The two questions]]
    - [[robotics/02-sensors-and-perception#Encoders|Encoders]]
    - [[robotics/02-sensors-and-perception#IMUs|IMUs]]
@@ -38,6 +40,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/02-sensors-and-perception#GPS and absolute positioning|GPS and absolute positioning]]
    - [[robotics/02-sensors-and-perception#The rules|The rules]]
 5. **[[robotics/03-actuators-and-motion|Robot drive systems]]**
+   - [[robotics/03-actuators-and-motion#What an actuator is|What an actuator is]]
    - [[robotics/03-actuators-and-motion#The choice|The choice]]
    - [[robotics/03-actuators-and-motion#Brushed DC|Brushed DC]]
    - [[robotics/03-actuators-and-motion#Brushless|Brushless]]
@@ -50,6 +53,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 6. **[[robotics/04-robot-manufacturers-and-kits|Robot manufacturers]]**
 7. **[[robotics/04-robot-manufacturers-and-kits|Robot assembly kits]]**
 8. **[[robotics/05-rigid-body-transforms|Coordinates and transformations]]**
+   - [[robotics/05-rigid-body-transforms#What a rigid body transform is|What a rigid body transform is]]
    - [[robotics/05-rigid-body-transforms#Why this comes first|Why this comes first]]
    - [[robotics/05-rigid-body-transforms#Frames|Frames]]
    - [[robotics/05-rigid-body-transforms#Rotations|Rotations]]
@@ -58,6 +62,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/05-rigid-body-transforms#Conventions to pin down|Conventions to pin down]]
    - [[robotics/05-rigid-body-transforms#Debugging transforms|Debugging transforms]]
 9. **[[robotics/06-forward-kinematics-and-dh-parameters|The workspace]]**
+   - [[robotics/06-forward-kinematics-and-dh-parameters#What forward kinematics is|What forward kinematics is]]
    - [[robotics/06-forward-kinematics-and-dh-parameters#The problem|The problem]]
    - [[robotics/06-forward-kinematics-and-dh-parameters#A worked two-link arm|A worked two-link arm]]
    - [[robotics/06-forward-kinematics-and-dh-parameters#Denavit–Hartenberg parameters|Denavit–Hartenberg parameters]]
@@ -67,6 +72,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[robotics/06-forward-kinematics-and-dh-parameters#Where forward kinematics is used|Where forward kinematics is used]]
    - [[robotics/06-forward-kinematics-and-dh-parameters#Practical notes|Practical notes]]
 10. **[[robotics/16-ros-and-robot-software|The robot–computer interface]]**
+   - [[robotics/16-ros-and-robot-software#What ROS is|What ROS is]]
    - [[robotics/16-ros-and-robot-software#Why an architecture at all|Why an architecture at all]]
    - [[robotics/16-ros-and-robot-software#Core concepts|Core concepts]]
    - [[robotics/16-ros-and-robot-software#The transform system|The transform system]]

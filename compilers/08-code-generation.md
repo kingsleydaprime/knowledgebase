@@ -160,7 +160,7 @@ Small, cheap, and it cleans up the debris that instruction selection and registe
 ## Assembling and linking
 <!-- bite: 47b608af-1df7-4017-8e70-7abed1caf967 -->
 
-Code generation emits assembly or object code; two more stages follow. → [[languages/04-c/01-why-c-and-the-compilation-model|C: The Compilation Model]]
+Code generation emits assembly or object code; two more stages follow. → [[languages/04-c/01a-the-compilation-model|C: The Compilation Model]]
 
 **The assembler** turns mnemonics into bytes and produces an object file with a symbol table and **relocations** — placeholders for addresses not yet known.
 

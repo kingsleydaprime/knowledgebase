@@ -24,6 +24,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01a-frequency-tables-by-hand#Worked example 4: moment coefficients|Worked examples]] (2)
    - [[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01a-frequency-tables-by-hand#Your turn: a full frequency table|Your turn: a full frequency table]]
 2. **[[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics|Data reduction techniques]]**
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#What descriptive statistics is|What descriptive statistics is]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#3. The three averages|3. The three averages]]
@@ -39,6 +40,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/03-probability/01a-probability-by-hand#Worked example 4: which supplier?|Worked examples]] (3)
    - [[mathematics/05-probability-statistics/03-probability/01a-probability-by-hand#Your turn: guessing with five options|Your turn: guessing with five options]]
 4. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions|Random variables]]**
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#What a random variable is|What a random variable is]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/01-distributions#3. Expectation and variance|3. Expectation and variance]]
@@ -109,6 +111,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04a-functions-of-random-variables#Worked example 5: polar coordinates of two normals|Worked examples]] (2)
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/04a-functions-of-random-variables#Your turn: a linear change|Your turn: a linear change]]
 19. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|Sampling theory]]**
+   - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#What inference is|What inference is]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#1. Why this exists|1. Why this exists]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#3. The Central Limit Theorem|3. The Central Limit Theorem]]

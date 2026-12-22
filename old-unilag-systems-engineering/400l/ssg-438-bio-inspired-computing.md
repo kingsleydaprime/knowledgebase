@@ -47,6 +47,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms#How good are genetic algorithms?|How good are genetic algorithms?]]
    - [[artificial-intelligence/03-heuristic-search/11-genetic-algorithms#Choosing a heuristic or local method|Choosing a heuristic or local method]]
 7. **[[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand|Genetic algorithms by hand]]**
+   - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#What running a genetic algorithm by hand is|What running a genetic algorithm by hand is]]
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#The parameters you fix first|The parameters you fix first]]
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Decoding a binary string onto a range|Decoding a binary string onto a range]]
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Worked example 1: decoding one variable|Worked examples]] (2)
@@ -56,7 +57,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Worked example 5: one crossover and one mutation|Worked example 5: one crossover and one mutation]]
    - [[artificial-intelligence/03-heuristic-search/11a-genetic-algorithms-by-hand#Your turn: decode a gene|Your turn: decode a gene]]
 8. **[[bio-inspired-computing/03-biological-neural-networks|Biological neural networks]]**
-   - [[bio-inspired-computing/03-biological-neural-networks#The biological neuron|The biological neuron]]
+   - [[bio-inspired-computing/03-biological-neural-networks#What a biological neuron is|What a biological neuron is]]
    - [[bio-inspired-computing/03-biological-neural-networks#The artificial neuron|The artificial neuron]]
    - [[bio-inspired-computing/03-biological-neural-networks#Activation functions|Activation functions]]
    - [[bio-inspired-computing/03-biological-neural-networks#Worked example 1: a neuron that computes AND|Worked examples]] (2)
@@ -73,7 +74,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Activation functions — where non-linearity comes from|Activation functions — where non-linearity comes from]]
    - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Worked example 2: one neuron, two activations|Worked example 2: one neuron, two activations]]
 10. **[[machine-learning/08-deep-learning/02a-backpropagation-by-hand|Backpropagation by hand]]**
-   - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#The recipe|The recipe]]
+   - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#What backpropagation by hand is|What backpropagation by hand is]]
    - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#The network|The network]]
    - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#Worked example 1: the forward pass|Worked examples]] (5)
    - [[machine-learning/08-deep-learning/02a-backpropagation-by-hand#Your turn: a different target|Your turn: a different target]]

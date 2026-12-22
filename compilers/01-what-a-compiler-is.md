@@ -115,7 +115,7 @@ The cost is memory and multiple passes — irrelevant now, decisive in 1975.
 
 An underrated point: **a compiler's error messages are most of its user interface.** You interact with them far more than with successfully compiled output.
 
-The standard for good diagnostics is [[languages/03-rust/01-why-rust-and-the-toolchain|rustc]] and Elm:
+The standard for good diagnostics is [[languages/03-rust/01-installing-and-setting-up-rust|rustc]] and Elm:
 
 ```text
 error[E0308]: mismatched types
@@ -169,7 +169,7 @@ Step 3 is the milestone. A tree-walking interpreter for a small language is a we
 <!-- bite: 964cc771-aefe-4223-8946-93ff766842f6 -->
 - [[compilers/02-lexical-analysis|Lexical Analysis]] — the first phase
 - [[compilers/06-intermediate-representations|Intermediate Representations]] — the front/back-end boundary
-- [[languages/04-c/01-why-c-and-the-compilation-model|C: The Compilation Model]] — preprocess/compile/assemble/link, concretely
+- [[languages/04-c/01a-the-compilation-model|C: The Compilation Model]] — preprocess/compile/assemble/link, concretely
 - [[compilers/index|Compilers course map]]
 
 ## About this lesson
