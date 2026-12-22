@@ -491,6 +491,276 @@ def sketch_531_m1():
     pl.save('ct-531-m1-circle.svg')
 
 
+# ---- Mocks 2 and 3 ----
+
+def n_sat(A):
+    """Equivalent gain of a saturation with slope 1 and limit 1."""
+    return 1.0 if A <= 1 else 2 / math.pi * (math.asin(1 / A) + math.sqrt(1 - 1 / A ** 2) / A)
+
+
+def run(f, x0, t1, n=2000):
+    return rk4(lambda t, x: f(x), x0, 0, t1, n)[1]
+
+
+def draw(pl, xs, i, col=BLUE, w=2):
+    """A trajectory with one arrowhead at step i."""
+    pl.curve([p[0] for p in xs], [p[1] for p in xs], col, w)
+    pl.arrow(xs[i][0], xs[i][1], xs[i + 1][0] - xs[i][0], xs[i + 1][1] - xs[i][1], col)
+
+
+def checks_531_mock2():
+    # Q1: node [-4 1; 2 -3] and saddle [1 2; 3 -4]
+    a, b = eigs([[-4, 1], [2, -3]])
+    assert close(a.real, -2) and close(b.real, -5)
+    assert (-4 + 2, 2 - 6) == (-2, -4) and (-4 - 1, 2 + 3) == (-5, 5)
+    a, b = eigs([[1, 2], [3, -4]])
+    assert close(a.real, 2) and close(b.real, -5)
+    assert (2 + 2, 6 - 4) == (4, 2) and (1 - 6, 3 + 12) == (-5, 15)
+    # Q2: x2' = 9 x1 - x1^3 - 2 x2
+    a, b = eigs([[0, 1], [9, -2]])
+    assert close(a.real, 2.16, 2e-3) and close(b.real, -4.16, 2e-3)
+    a, b = eigs([[0, 1], [9 - 27, -2]])
+    assert close(a.real, -1) and close(abs(a.imag), 4.12, 2e-3)
+    V = lambda x: x[1] ** 2 / 2 - 4.5 * x[0] ** 2 + x[0] ** 4 / 4  # noqa: E731
+    assert V([1, 0]) == -4.25 and V([3, 0]) == -20.25 and V([0, 0]) == 0
+    xs = run(lambda x: [x[1], 9 * x[0] - x[0] ** 3 - 2 * x[1]], [1, 0], 12, 12000)
+    assert abs(xs[-1][0] - 3) < 1e-3 and min(p[0] for p in xs) > 0
+    # Q3: f.grad V = 8c - 4 x1 x2 - 2c^2, between 6c - 2c^2 and 10c - 2c^2
+    f = lambda x: [4 * x[0] + x[1] - x[0] * (x[0] ** 2 + x[1] ** 2), -3 * x[0] + 4 * x[1] - x[1] * (x[0] ** 2 + x[1] ** 2)]  # noqa: E731
+    for i in range(360):
+        for c in (3, 5):
+            x = [math.sqrt(c) * math.cos(i * math.pi / 180), math.sqrt(c) * math.sin(i * math.pi / 180)]
+            d = 2 * x[0] * f(x)[0] + 2 * x[1] * f(x)[1]
+            assert abs(d - (8 * c - 4 * x[0] * x[1] - 2 * c * c)) < 1e-9
+            assert (d >= -1e-9) if c == 3 else (d <= 1e-9)
+    a, b = eigs([[4, 1], [-3, 4]])
+    assert close(a.real, 4) and close(abs(a.imag), 1.73, 2e-3)
+    xs = run(f, [0.1, 0], 12, 12000)[6000:]
+    rad = [math.hypot(*p) for p in xs]
+    assert 1.732 <= min(rad) and max(rad) <= 2.2361
+    # Q4: f = 2(x^2 - 9), F = 2x^3/3 - 18x
+    F = lambda x: 2 * x ** 3 / 3 - 18 * x  # noqa: E731
+    assert F(3) == -36 and F(-3) == 36 and F(-6) == -36 and F(6) == 36
+    xs = run(lambda x: [x[1] - F(x[0]), -x[0]], [6, 36], 80, 80000)
+    assert abs(max(p[0] for p in xs[40000:]) - 6) < 0.1
+    # Q5a: A = [0 1; 0 0.5], P = diag(1, 8/3)
+    A, P = [[0, 1], [0, 0.5]], [[1, 0], [0, 8 / 3]]
+    M = [[sum(A[k][i] * P[k][l] * A[l][j] for k in range(2) for l in range(2)) - P[i][j] for j in range(2)] for i in range(2)]
+    assert all(abs(M[i][j] + (i == j)) < 1e-12 for i in range(2) for j in range(2))
+    W = lambda x: x[0] ** 2 + 8 / 3 * x[1] ** 2  # noqa: E731
+    assert close(W([2, 1]), 6.667, 1e-3) and close(W([1, 0.5]), 1.667, 1e-3) and close(W([2, 1]) - W([1, 0.5]), 5, 1e-9)
+    # Q5b: Q = [5 2; 2 2]
+    a, b = eigs([[5, 2], [2, 2]])
+    assert close(a.real, 6) and close(b.real, 1) and close(1 - 0.3 * 6, -0.8) and close(1 - 0.3, 0.7) and close(2 / 6, 0.333, 1e-3)
+    # Q5c: r' = r(4 - r^2)
+    assert -2 * 4 + 16 / 4 == -4 and close(2 * math.pi / 3, 2.09, 3e-3)
+    # Q6a: G = 8/((s+1)(s+3)), sector [0, 12]
+    G = lambda w: 8 / ((1j * w + 1) * (1j * w + 3))  # noqa: E731
+    assert close(G(3).real, -0.267, 2e-3) and close(G(3).imag, -0.533, 2e-3) and G(3).real < -1 / 12
+    assert close((8 / 30 - 1 / 12) / (3 * 16 / 30), 0.115, 5e-3)
+    for i in range(1, 40000):
+        w = i / 400
+        v = (G(w) * (1 + 0.25j * w)).real
+        assert abs(v - 24 / ((1 + w * w) * (9 + w * w))) < 1e-9
+    # Q6b: saturation with K/(s+2)^3
+    wc = 2 * math.sqrt(3)
+    L = 128 / (1j * wc + 2) ** 3
+    assert close(L.real, -2, 1e-9) and abs(L.imag) < 1e-9 and close(48 / 64, 0.75) and close(wc, 3.46, 2e-3)
+    assert close(n_sat(2), 0.609, 1e-3) and close(n_sat(2.5), 0.495, 1e-3) and close(n_sat(3), 0.416, 2e-3)
+    lo, hi = 2, 3
+    for _ in range(60):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if n_sat(m) > 0.5 else (lo, m)
+    assert close(lo, 2.48, 3e-3)
+    print('   Mock 2 saturation amplitude', round(lo, 4), 'N(2), N(2.5), N(3) =', [round(n_sat(a), 4) for a in (2, 2.5, 3)])
+
+
+def checks_531_mock3():
+    # Q1: [-3 1; 0 -3] and [-1 2; 2 -4]
+    a, b = eigs([[-3, 1], [0, -3]])
+    assert a == b == -3
+    a, b = eigs([[-1, 2], [2, -4]])
+    assert close(a.real, 0) and close(b.real, -5)
+    assert (-1 * 2 + 2, 4 - 4) == (0, 0) and (-1 - 4, 2 + 8) == (-5, 10)
+    xs = run(lambda x: [-x[0] + 2 * x[1], 2 * x[0] - 4 * x[1]], [5, 0], 5)
+    assert abs(xs[-1][0] - 4) < 1e-6 and abs(xs[-1][1] - 2) < 1e-6
+    # Q2: x1' = x2 - (x1^3 - 5 x1), x2' = -x1 - x2
+    g = lambda x: [x[1] - x[0] ** 3 + 5 * x[0], -x[0] - x[1]]  # noqa: E731
+    assert g([0, 0]) == [0, 0] and g([2, -2]) == [0, 0] and g([-2, 2]) == [0, 0]
+    a, b = eigs([[5, 1], [-1, -1]])
+    assert close(a.real, 4.83, 2e-3) and close(b.real, -0.83, 3e-3)
+    a, b = eigs([[-7, 1], [-1, -1]])
+    assert close(a.real, -1.17, 3e-3) and close(b.real, -6.83, 2e-3)
+    # Q3: r' = r(r^2 - 4)(9 - r^2)
+    h = lambda r: r * (r * r - 4) * (9 - r * r)  # noqa: E731
+    assert h(1) == -24 and h(2.5) > 0 and h(4) == -336 and close(h(2.5), 15.5, 3e-3) and close(2 * math.pi / 4, 1.57, 1e-3)
+    assert 2 + 1 - 2 == 1
+    # Q4: F = 2x^3 - 6x for mu = 6
+    F = lambda x: 2 * x ** 3 - 6 * x  # noqa: E731
+    assert F(1) == -4 and F(-1) == 4 and F(-2) == -4 and F(2) == 4
+    # Q5a: A = diag(-2, -4), h = [x2^2, 0], P = diag(1/4, 1/8)
+    A, P = [[-2, 0], [0, -4]], [[0.25, 0], [0, 0.125]]
+    assert 2 * A[0][0] * P[0][0] == -1 and 2 * A[1][1] * P[1][1] == -1 and 1 / (2 * 0.25) == 2
+    vd = lambda a, b: 2 * a * P[0][0] * (-2 * a + b * b) + 2 * b * P[1][1] * (-4 * b)  # noqa: E731
+    assert vd(3, 3) == -4.5 and vd(5, 5) == 12.5 and vd(1, 2) == -(1 + 4) + 0.5 * 1 * 4 == -3
+    # Q5b: A = [-1 4; 0 -1]
+    a, b = eigs([[-1, 2], [2, -1]])
+    assert close(a.real, 1) and close(b.real, -3) and (4 - 0) / 2 == 2
+    assert 1 * (-1 + 4) + 1 * -1 == 2
+    # Q5c: P = x1^4 - 2 x1 x2 + 3 x2^2
+    Q = lambda a, b: a ** 4 - 2 * a * b + 3 * b * b  # noqa: E731
+    for a, b in ((0.7, -1.2), (1.1, 0.4)):
+        e = 1e-5
+        assert abs(-(Q(a + e, b) - Q(a - e, b)) / (2 * e) - (-4 * a ** 3 + 2 * b)) < 1e-6
+        assert abs(-(Q(a, b + e) - Q(a, b - e)) / (2 * e) - (2 * a - 6 * b)) < 1e-6
+    # Q6: G = 12/((s+1)(s+2)(s+3))
+    G = lambda w: 12 / ((1j * w + 1) * (1j * w + 2) * (1j * w + 3))  # noqa: E731
+    assert close(G(2).real, -0.415, 2e-3) and close(G(2).imag, -0.323, 2e-3) and G(2).real < -0.25
+    for i in range(0, 40000):
+        w = i / 400
+        u, D = w * w, (1 + w * w) * (4 + w * w) * (9 + w * w)
+        v = (G(w) * (1 + 0.5j * w)).real + 0.25
+        assert abs(v * D - (0.25 * u * (u - 5) ** 2 + 81)) < 1e-6 * D and v > 0
+    z = G(math.sqrt(11))
+    assert close(z.real, -0.2, 1e-9) and abs(z.imag) < 1e-12 and close(-0.2 + 1 / 6, -0.0333, 2e-3)
+
+
+def sketch_531_m2():
+    # Q1: node, then saddle
+    f = lambda x: [-4 * x[0] + x[1], 2 * x[0] - 3 * x[1]]  # noqa: E731
+    pl = Plot(440, 430, (-3, 3), (-3, 3), 'SSG 531 Mock 2 stable node')
+    pl.axes(xticks=(-2, 0, 2), yticks=(-2, 0, 2), xlabel='x1', ylabel='x2', cross=True)
+    pl.curve([-1.5, 1.5], [-3, 3], GREEN, 2); pl.curve([-3, 3], [3, -3], ORANGE, 2)
+    for x0 in ([2.8, 0], [-2.8, 0], [0, -2.8], [0, 2.8], [2.6, 2.8], [-2.6, -2.8]):
+        draw(pl, run(f, x0, 4), 100)
+    pl.dot(0, 0, TRUE, 5)
+    pl.label(1.35, 2.75, 'slow (1, 2)', GREEN, 12, anchor='end', dx=-8); pl.label(-2.9, 2.35, 'fast (1, -1)', ORANGE, 12)
+    pl.save('ct-531-m2-node.svg')
+    f = lambda x: [x[0] + 2 * x[1], 3 * x[0] - 4 * x[1]]  # noqa: E731
+    pl = Plot(440, 430, (-3, 3), (-3, 3), 'SSG 531 Mock 2 saddle')
+    pl.axes(xticks=(-2, 0, 2), yticks=(-2, 0, 2), xlabel='x1', ylabel='x2', cross=True)
+    pl.curve([-3, 3], [-1.5, 1.5], ORANGE, 2); pl.curve([-1, 1], [3, -3], GREEN, 2)
+    pl.arrow(2, 1, 2, 1, ORANGE, 9); pl.arrow(-2, -1, -2, -1, ORANGE, 9); pl.arrow(0.6, -1.8, -1, 3, GREEN, 9); pl.arrow(-0.6, 1.8, 1, -3, GREEN, 9)
+    for x0 in ([-0.6, 2.9], [-1.4, 2.9], [0.6, -2.9], [1.4, -2.9]):
+        draw(pl, [p for p in run(f, x0, 2.2) if abs(p[0]) < 3 and abs(p[1]) < 3], 150)
+    pl.dot(0, 0, TRUE, 5)
+    pl.label(2.9, 1.7, 'out along (2, 1)', ORANGE, 12, anchor='end'); pl.label(0.95, -2.75, 'in along (1, -3)', GREEN, 12, dx=8)
+    pl.save('ct-531-m2-saddle.svg')
+    # Q2: bistable cubic oscillator
+    f = lambda x: [x[1], 9 * x[0] - x[0] ** 3 - 2 * x[1]]  # noqa: E731
+    pl = Plot(560, 380, (-5, 5), (-10, 10), 'SSG 531 Mock 2 Question 2')
+    pl.axes(xticks=(-3, 0, 3), yticks=(-8, -4, 0, 4, 8), xlabel='x1', ylabel='x2', cross=True)
+    lam = -1 - math.sqrt(10)
+    for sg in (1, -1):
+        back = rk4(lambda t, x: [-v for v in f(x)], [sg * 1e-3, sg * 1e-3 * lam], 0, 3.2, 6400)[1]
+        cut = next((i for i, p in enumerate(back) if abs(p[0]) > 5 or abs(p[1]) > 10), len(back))
+        pl.curve([p[0] for p in back[:cut]], [p[1] for p in back[:cut]], ORANGE, 2.4, dash='6,4')
+        draw(pl, run(f, [sg * 1.0, 0], 8), 200)
+    for a in (-3, 3):
+        pl.dot(a, 0, GREEN, 5)
+    pl.dot(0, 0, TRUE, 5)
+    pl.label(-4.8, 8.6, 'dashed: separatrix, running into the saddle', ORANGE, 12)
+    pl.label(1, 0, 'start (1, 0)', BLUE, 11, dx=-2, dy=16)
+    pl.save('ct-531-m2-bistable.svg')
+    # Q3: trapping ring
+    f = lambda x: [4 * x[0] + x[1] - x[0] * (x[0] ** 2 + x[1] ** 2), -3 * x[0] + 4 * x[1] - x[1] * (x[0] ** 2 + x[1] ** 2)]  # noqa: E731
+    pl = Plot(440, 430, (-3, 3), (-3, 3), 'SSG 531 Mock 2 Question 3')
+    pl.axes(xticks=(-2, 0, 2), yticks=(-2, 0, 2), xlabel='x1', ylabel='x2', cross=True)
+    for c in (3, 5):
+        R = math.sqrt(c)
+        pl.curve([R * math.cos(t / 50) for t in range(316)], [R * math.sin(t / 50) for t in range(316)], GREY, 1.6, dash='5,4')
+    draw(pl, run(f, [0.1, 0], 4, 4000), 420); draw(pl, run(f, [2.7, 1.2], 4, 4000), 30)
+    orb = run(f, [2, 0], 16, 16000)[10000:]
+    pl.curve([p[0] for p in orb], [p[1] for p in orb], GREEN, 3)
+    pl.dot(0, 0, TRUE, 5)
+    pl.label(-2.9, 2.7, 'dashed: radii 1.73 and 2.24', INK, 12)
+    pl.save('ct-531-m2-ring.svg')
+    # Q4: relaxation waveform
+    F = lambda x: 2 * x ** 3 / 3 - 18 * x  # noqa: E731
+    ts, xs = rk4(lambda t, x: [x[1] - F(x[0]), -x[0]], [6, 36], 0, 80, 80000)
+    pl = Plot(560, 300, (0, 80), (-8, 8), 'SSG 531 Mock 2 Question 4')
+    pl.axes(xticks=(0, 20, 40, 60, 80), yticks=(-6, -3, 0, 3, 6), xlabel='t', ylabel='x', cross=True)
+    pl.curve(ts[::40], [p[0] for p in xs[::40]], BLUE, 2.4)
+    pl.label(3, 6.9, 'slow drift from 6 to 3', BLUE, 12); pl.label(18, 1, 'fast jump to -6', ORANGE, 12)
+    pl.save('ct-531-m2-waveform.svg')
+    # Q6a: Popov plot
+    G = lambda w: 8 / ((1j * w + 1) * (1j * w + 3))  # noqa: E731
+    pl = Plot(560, 340, (-0.6, 2.9), (-1.8, 0.4), 'SSG 531 Mock 2 Question 6')
+    pl.axes(xticks=(0, 1, 2), yticks=(-1, 0), xlabel='real part', ylabel='imaginary part', cross=True)
+    ws = [0.0] + [10 ** (-2 + i * 0.02) for i in range(226)]
+    a, b = [G(w) for w in ws], [G(w) * (1 + 0.25j * w) for w in ws]
+    pl.curve([z.real for z in a], [z.imag for z in a], ORANGE, 2.2)
+    pl.curve([z.real for z in b], [z.imag for z in b], BLUE, 2.4)
+    pl.vline(-1 / 12, TRUE, '6,4', 2)
+    pl.label(-1 / 12, 0.28, '-1/12', TRUE, 12, anchor='end', dx=-4)
+    pl.dot(G(3).real, G(3).imag, ORANGE, 4)
+    pl.label(0.35, -1.72, 'q = 0: crosses the line', ORANGE, 12); pl.label(0.55, -0.3, 'q = 0.25: stays right of it', BLUE, 12)
+    pl.save('ct-531-m2-popov.svg')
+
+
+def sketch_531_m3():
+    # Q1c: a line of equilibria
+    f = lambda x: [-x[0] + 2 * x[1], 2 * x[0] - 4 * x[1]]  # noqa: E731
+    pl = Plot(500, 400, (-6, 6), (-4.6, 4.6), 'SSG 531 Mock 3 Question 1')
+    pl.axes(xticks=(-4, 0, 4), yticks=(-4, -2, 0, 2, 4), xlabel='x1', ylabel='x2', cross=True)
+    pl.curve([-6, 6], [-3, 3], GREEN, 3)
+    for x0 in ([5, 0], [-5, 0], [3, -4], [-3, 4], [1, 4.25]):
+        draw(pl, run(f, x0, 3), 100)
+    pl.dot(5, 0, BLUE, 4); pl.dot(4, 2, TRUE, 5)
+    pl.label(5, 0, '(5, 0)', BLUE, 12, dy=18, anchor='middle'); pl.label(4, 2, '(4, 2)', TRUE, 12, dx=-6, dy=-8, anchor='end')
+    pl.label(-5.8, -3.6, 'every point of the green line is an equilibrium', GREEN, 12)
+    pl.save('ct-531-m3-line.svg')
+    # Q2: bistable circuit
+    g = lambda x: [x[1] - x[0] ** 3 + 5 * x[0], -x[0] - x[1]]  # noqa: E731
+    pl = Plot(560, 400, (-3.4, 3.4), (-6, 6), 'SSG 531 Mock 3 Question 2')
+    pl.axes(xticks=(-2, 0, 2), yticks=(-4, -2, 0, 2, 4), xlabel='x1 (voltage)', ylabel='x2 (current)', cross=True)
+    v = [-3.4 + i / 50 for i in range(341)]
+    pl.curve(v, [a ** 3 - 5 * a for a in v], GREY, 1.8); pl.curve([-3.4, 3.4], [3.4, -3.4], GREY, 1.8, dash='5,4')
+    for x0 in ([0.1, 0.2], [-0.1, -0.2], [3.2, 5], [-3.2, -5], [-1, 5.5], [1, -5.5]):
+        draw(pl, run(g, x0, 6, 6000), 60 if abs(x0[0]) > 0.5 else 500)
+    for a in (-2, 2):
+        pl.dot(a, -a, GREEN, 6)
+    pl.dot(0, 0, TRUE, 6)
+    pl.label(2, -2, '(2, -2)', GREEN, 12, dx=8, dy=14); pl.label(-2, 2, '(-2, 2)', GREEN, 12, dx=-8, dy=-8, anchor='end')
+    pl.label(0, 0, 'saddle', TRUE, 12, dx=8, dy=-10)
+    pl.save('ct-531-m3-bistable.svg')
+    # Q3b: two cycles
+    h = lambda r: r * (r * r - 4) * (9 - r * r)  # noqa: E731
+    k = lambda x: [x[0] * h(max(math.hypot(*x), 1e-9)) / max(math.hypot(*x), 1e-9) - 4 * x[1],  # noqa: E731
+                   x[1] * h(max(math.hypot(*x), 1e-9)) / max(math.hypot(*x), 1e-9) + 4 * x[0]]
+    pl = Plot(440, 430, (-4.2, 4.2), (-4.2, 4.2), 'SSG 531 Mock 3 Question 3')
+    pl.axes(xticks=(-3, -2, 0, 2, 3), yticks=(-3, -2, 0, 2, 3), xlabel='x1', ylabel='x2', cross=True)
+    circ = lambda R, c, d=None: pl.curve([R * math.cos(t / 50) for t in range(316)], [R * math.sin(t / 50) for t in range(316)], c, 3, dash=d)  # noqa: E731
+    circ(3, GREEN); circ(2, TRUE, '7,5')
+    for x0, i in (([1.97, 0], 300), ([-2.03, 0], 260), ([4.1, 0], 12)):
+        xs = run(k, x0, 1.2, 4000)
+        assert min(abs(math.hypot(*xs[-1]) - 3), math.hypot(*xs[-1])) < 0.02
+        draw(pl, xs, i)
+    pl.dot(0, 0, INK, 4)
+    pl.save('ct-531-m3-cycles.svg')
+    # Q4a: small and large mu
+    pl = Plot(560, 320, (0, 40), (-3, 3), 'SSG 531 Mock 3 Question 4')
+    pl.axes(xticks=(0, 10, 20, 30, 40), yticks=(-2, 0, 2), xlabel='t', ylabel='x', cross=True)
+    for mu, col in ((0.1, ORANGE), (10, BLUE)):
+        ts, xs = rk4(lambda t, x: [x[1] - mu * (x[0] ** 3 / 3 - x[0]), -x[0]], [2, 0 if mu < 1 else mu * 2 / 3], 0, 40, 40000)
+        assert abs(max(p[0] for p in xs[20000:]) - 2) < 0.03
+        pl.curve(ts[::20], [p[0] for p in xs[::20]], col, 2.4)
+    pl.label(0.6, 2.6, 'orange: small mu (0.1), nearly a sine', ORANGE, 12); pl.label(22, 2.6, 'blue: large mu (10), drift and jump', BLUE, 12)
+    pl.save('ct-531-m3-waveforms.svg')
+    # Q6d: a balance curve with two crossings
+    A, B = [1, 1.5, 2.5, 4, 6], [0.6, 1.0, 1.4, 1.0, 0.7]
+    pl = Plot(560, 300, (0.5, 6.5), (0.4, 1.6), 'SSG 531 Mock 3 Question 6')
+    pl.axes(xticks=(1, 1.5, 2.5, 4, 6), yticks=(0.6, 0.8, 1, 1.2, 1.4), xlabel='amplitude A', ylabel='balance gain B(A)')
+    pl.hline(1.0, INK)
+    pl.curve(A, B, BLUE, 2.6)
+    for a, b, c in ((1.5, 1, TRUE), (4, 1, GREEN)):
+        pl.dot(a, b, c, 6)
+    for x, d in ((1.2, -1), (2.5, 1), (5, -1)):
+        pl.curve([x, x + 0.5 * d], [0.5, 0.5], ORANGE, 2.2); pl.arrow(x + 0.5 * d, 0.5, d, 0, ORANGE)
+    pl.label(1.5, 1, 'unstable', TRUE, 12, dx=8, dy=16); pl.label(4, 1, 'stable', GREEN, 12, dx=8, dy=-8)
+    pl.save('ct-531-m3-balance.svg')
+
+
 if __name__ == '__main__':
     checks_bank()
     print('bank numbers check out')
@@ -508,3 +778,8 @@ if __name__ == '__main__':
     checks_531_mock1()
     sketch_531_m1()
     print('SSG 531 Mock 1 numbers check out; 4 pictures drawn')
+    checks_531_mock2()
+    sketch_531_m2()
+    checks_531_mock3()
+    sketch_531_m3()
+    print('SSG 531 Mocks 2 and 3 numbers check out; 11 pictures drawn')

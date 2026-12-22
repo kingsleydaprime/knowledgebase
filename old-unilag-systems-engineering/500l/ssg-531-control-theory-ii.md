@@ -104,6 +104,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
 - [[old-unilag-systems-engineering/500l/ssg-531-mock-exam-1|Mock Exam 1]]
+- [[old-unilag-systems-engineering/500l/ssg-531-mock-exam-2|Mock Exam 2]]
+- [[old-unilag-systems-engineering/500l/ssg-531-mock-exam-3|Mock Exam 3]]
 
 ## About this page
 
