@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 14, 15, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 14, 15, 16, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -16,6 +16,7 @@ from maths_sweep import BLUE, GREEN, GREY, ORANGE, RED, Plot, arrow  # noqa: E40
 
 OUT = os.path.join('engineering-economics', 'images')
 PALE = '#d1d5db'
+M = 1_000_000
 
 
 def naira(v):
@@ -1366,9 +1367,109 @@ def lesson_15():
               ('cost depletion', [('', 12 * M, GREEN)])], 'The red part is over the limit. Cost depletion is the biggest, so use it.')
 
 
+# ---------------- lesson 16 ----------------
+
+def declining(bv, k, years, sv=0):
+    """(depreciation, closing book value) of each year, never going below the salvage value."""
+    out = []
+    for _ in range(years):
+        d = min(k * bv, bv - sv)
+        bv -= d
+        out.append((d, bv))
+    return out
+
+
+def switching(bv, n):
+    """(DDB, straight line on what is left) of each year for an asset worth nothing at the end; the bigger one is used."""
+    out = []
+    for y in range(n):
+        out.append((2 / n * bv, bv / (n - y)))
+        bv -= max(out[-1])
+    assert abs(bv) < 0.01
+    return out
+
+
+KEKE = book_value(3_600_000, 600_000, 6)
+CAR = [8 * M] + [bv for _, bv in declining(8 * M, 0.25, 5, 1_500_000)]
+OVEN_DDB = [round(d) for d, _ in declining(2_500_000, 0.4, 5, 300_000)]
+SEWING = switching(1 * M, 4)
+
+
+def check_16():
+    # 1: the keke
+    assert KEKE[0] - KEKE[1] == 500_000 and KEKE[4] == 1_600_000 and KEKE[6] == 600_000
+    # 2 and 3: the car
+    assert CAR[:4] == [8 * M, 6 * M, 4_500_000, 3_375_000] and round(0.75 ** 5, 6) == 0.237305
+    assert round(8 * M * 0.237305) == 1_898_440 and abs(CAR[5] - 1_898_440) < 5 and CAR[5] > 1_500_000
+    # 4 and 5: the oven
+    assert OVEN_DDB == [1_000_000, 600_000, 360_000, 216_000, 24_000] and sum(OVEN_DDB) == 2_200_000
+    assert 2_500_000 - sum(OVEN_DDB[:4]) == 324_000 and close(0.4 * 324_000, 129_600) and 324_000 - 129_600 == 194_400
+    # 6: the sewing machine
+    assert [round(a) for a, _ in SEWING] == [500_000, 250_000, 125_000, 62_500]
+    assert [round(b) for _, b in SEWING] == [250_000, 166_667, 125_000, 125_000]
+    assert declining(1 * M, 0.5, 4)[3][1] == 62_500
+    # the quiz
+    assert 2 / 8 == 0.25 and book_value(7_200_000, 1_200_000, 6)[1] == 6_200_000 and book_value(9 * M, 1 * M, 8)[3] == 6 * M
+    assert close(declining(10 * M, 0.2, 3, 2 * M)[2][1], 5_120_000)
+    q = declining(10 * M, 0.4, 3)
+    assert [round(d) for d, _ in q[:2]] == [4 * M, 2_400_000] and round(q[2][1]) == 2_160_000
+    q = declining(4 * M, 0.5, 4, 800_000)
+    assert q[1][1] == 1 * M and q[2][0] == 200_000 and q[3][0] == 0
+    assert round(declining(3 * M, 0.4, 3)[2][1]) == 648_000 and close(0.4 * 648_000, 259_200) and 648_000 / 2 == 324_000
+
+
+def pairs(name, title, heading, legend, rows, note):
+    """Two columns a year, side by side. legend: ((label, colour), (label, colour)); rows: [(naira, naira)]"""
+    s = Svg(700, 380, title)
+    base, k, gap = 290, 190 / max(max(r) for r in rows), 640 / len(rows)
+    s.text(20, 28, heading, size=15, anchor='start', weight='bold')
+    for x, (lab, col) in zip((20, 330), legend):
+        s.rect(x, 44, 16, 16, col)
+        s.text(x + 24, 57, lab, size=14, anchor='start')
+    for y, r in enumerate(rows):
+        x = 30 + gap * y + (gap - 116) / 2
+        for dx, v, (_, col) in zip((0, 60), r, legend):
+            s.rect(x + dx, base - v * k, 56, v * k, col)
+            s.text(x + dx + 28, base - v * k - 8, f'{v:,.0f}', size=13, weight='bold')
+        s.text(x + 58, base + 22, f'year {y + 1}', size=14)
+    s.line(30, base, 670, base, INK, 1.8)
+    s.text(20, 358, note, size=14, anchor='start', color=GREEN, weight='bold')
+    s.save(name, OUT)
+
+
+def lesson_16():
+    def years(values):
+        return [('new' if y == 0 else f'year {y}', [(v, BLUE, '')] + ([(values[0] - v, PALE, '')] if y else []), naira(v))
+                for y, v in enumerate(values)]
+    columns('ecn451-keke-straight-line.svg', 'Book value of the keke: 3,600,000 naira when new, then down by 500,000 every '
+            'year to 600,000 at the end of year 6', 'What the keke is worth in the books', years(KEKE),
+            'Blue is the book value. It goes down by ₦500,000 every year.')
+    chain('ecn451-car-chain.svg', 'Book value of the car: 8,000,000 naira today, then 6,000,000, 4,500,000 and 3,375,000. '
+          'Each year is the one before times 0.75', CAR[:4], '× 0.75', RED, note='It loses 25% each year, so it keeps 75%.')
+    columns('ecn451-car-five-years.svg', 'Book value of the car over 5 years, falling quickly at first and slowly later, from '
+            '8,000,000 naira to about 1,898,000', 'What the car is worth in the books', years(CAR),
+            'Blue is the book value. The big drops come first.')
+    columns('ecn451-oven-ddb.svg', 'Depreciation of the oven by double declining balance: 1,000,000 naira in year 1, then '
+            '600,000, 360,000 and 216,000', 'Depreciation of the oven each year, by DDB',
+            [(f'year {y + 1}', [(d, ORANGE, '')], naira(d)) for y, d in enumerate(OVEN_DDB[:4])],
+            'Each one is 40% of what was left when the year started.')
+    columns('ecn451-salvage-stop.svg', 'The oven starts year 5 at 324,000 naira. The formula would take it to 194,400, below '
+            'the salvage value line. The rule stops it at 300,000', 'The book value of the oven in year 5',
+            [('start of year 5', [(324_000, BLUE, '')], '₦324,000'), ('if you follow the formula', [(194_400, RED, '')], '₦194,400'),
+             ('if you stop at SV', [(300_000, GREEN, '')], '₦300,000')],
+            'The red line is the salvage value, ₦300,000. Never go below it.', line=300_000)
+    pairs('ecn451-oven-two-methods.svg', 'Depreciation of the oven each year. Straight line: 440,000 naira every year. Double '
+          'declining balance: 1,000,000, 600,000, 360,000, 216,000 and 24,000', 'Depreciation of the oven each year, in naira',
+          (('double declining balance', ORANGE), ('straight line', BLUE)), [(d, 440_000) for d in OVEN_DDB],
+          'Both ways add up to ₦2,200,000 in 5 years.')
+    pairs('ecn451-switch.svg', 'Each year of the sewing machine, by DDB and by straight line on what is left. DDB wins in years '
+          '1 and 2, they are equal in year 3, and straight line wins in year 4', 'The two answers for each year, in naira',
+          (('double declining balance', ORANGE), ('straight line on what is left', BLUE)), SEWING,
+          'Use the taller one each year. In year 4, that is straight line.')
+
+
 # ---------------- lesson 19 ----------------
 
-M = 1_000_000
 EXPERTS = [400, 430, 520]                                              # millions of naira
 FUEL = {2021: 4.0, 2022: 4.6, 2023: 5.1, 2024: 5.9, 2025: 6.4}         # millions of naira
 LIGHT = '#60a5fa'
@@ -1502,6 +1603,7 @@ if __name__ == '__main__':
     check_13()
     check_14()
     check_15()
+    check_16()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
@@ -1515,5 +1617,6 @@ if __name__ == '__main__':
     lesson_13()
     lesson_14()
     lesson_15()
+    lesson_16()
     lesson_19()
-    print('ecn451: numbers checked, 92 pictures drawn')
+    print('ecn451: numbers checked, 99 pictures drawn')

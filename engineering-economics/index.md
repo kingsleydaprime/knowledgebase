@@ -52,7 +52,7 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 ### Part 4: Depreciation
 
 15. [[engineering-economics/15-depreciation-1|15 — Depreciation 1: What It Is, Why We Depreciate, and Depletion]]: spreading an asset's cost over its life, why it matters, and what happens to a quarry.
-16. [[engineering-economics/16-depreciation-2|16 — Depreciation 2: Straight Line and Declining Balance]]: the same amount every year, or most in the early years.
+16. [[engineering-economics/16-depreciation-2|16 — Depreciation 2: Straight Line and Declining Balance]]: the same amount every year, or most in the early years, and where to stop.
 17. [[engineering-economics/17-depreciation-3|17 — Depreciation 3: Sum-of-the-Years Digits, Units of Production and Others]]: two more methods, and all of them compared on one asset.
 18. [[engineering-economics/18-depreciation-4|18 — Depreciation 4: Depreciation, Tax and Cash Flow]]: how depreciation lowers tax and raises cash flow.
 

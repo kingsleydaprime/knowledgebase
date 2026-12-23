@@ -589,50 +589,6 @@ def timeline_wide(name, title, n, arrows, equiv=None, equiv_year=None, equiv_anc
 
 
 
-# ---------- lesson 16 ----------
-
-def ee16_sl_bv():
-    from engineering_economics import straight_line
-    bvs = book_values_check(12000000, straight_line(12000000, 2000000, 5))
-    assert bvs == [12000000, 10000000, 8000000, 6000000, 4000000, 2000000]
-    s = Svg(640, 400, 'Straight line book value of a 12 million naira asset with salvage value 2 million naira '
-                      'over 5 years: depreciation of 2 million naira a year brings the book value down in equal '
-                      'steps from 12 million to exactly the 2 million salvage value')
-    p = Plot(s, 110, 35, 420, 280, 0, 5, 0, 13)
-    p.axes(range(0, 6), range(0, 13, 2), 'year', 'book value (₦ million)', yfmt=lambda v: f'{v:.0f}')
-    p.curve([(t, b / 1e6) for t, b in enumerate(bvs)], PIX)
-    for t, b in enumerate(bvs):
-        p.dot(t, b / 1e6, PIX, 4)
-    xs, ys = p.P(5, 2)
-    s.line(p.left, ys, p.left + p.w, ys, color=GREY, width=1.2, dash='5 4')
-    s.text(p.left + 8, ys - 7, 'salvage value 2m', size=11, color=GREY, anchor='start', weight='bold')
-    s.save('ee-16-sl-bv.svg', OUT)
-
-
-def ee16_ddb_charges():
-    from engineering_economics import double_declining
-    ch = double_declining(8500000, 500000, 5)
-    assert [round(d, 2) for d in ch] == [3400000, 2040000, 1224000, 734400, 440640]
-    bars('ee-16-ddb-charges.svg',
-         'Double declining balance charges at k equals 0.4 on an asset costing 8,500,000 naira: charges of '
-         '3,400,000, 2,040,000, 1,224,000, 734,400 and 440,640 naira over 5 years, falling each year as the '
-         'rate is applied to the shrinking book value',
-         [((f'Year {t}',), c, PIX) for t, c in enumerate(ch, 1)],
-         3800000, '₦', money)
-
-
-def ee16_floor_charges():
-    from engineering_economics import double_declining
-    ch = double_declining(6000000, 600000, 4)
-    assert ch == [3000000, 1500000, 750000, 150000]
-    bars('ee-16-floor-charges.svg',
-         'Double declining balance at k equals 0.5 on a 6,000,000 naira generator with salvage value 600,000 '
-         'naira: charges of 3,000,000, 1,500,000 and 750,000 naira, then in year 4 only 150,000 naira instead '
-         'of the formula 375,000 naira, because the book value must not fall below the salvage floor',
-         [((f'Year {t}',), c, PIX if t < 4 else ORANGE) for t, c in enumerate(ch, 1)],
-         3400000, '₦', money)
-
-
 # ---------- lesson 17 ----------
 
 def ee17_syd_charges():
@@ -753,9 +709,6 @@ if __name__ == '__main__':
     ee10_fifo()
     ee10_fifo_author()
     ee10_depreciation_tax()
-    ee16_sl_bv()
-    ee16_ddb_charges()
-    ee16_floor_charges()
     ee17_syd_charges()
     ee17_syd_fresh()
     ee17_units()
@@ -1959,24 +1912,6 @@ def ee_lonely09_combined():
                   2, [(2, 800000, '+800,000')], equiv='P = 566,836 today', equiv_year=0, equiv_anchor='start')
 
 
-def ee_lonely16_sl():
-    from engineering_economics import straight_line
-    bvs = book_values_check(9000000, straight_line(9000000, 1000000, 8))
-    assert bvs == [9000000 - 1000000 * t for t in range(9)]
-    s = Svg(640, 400, 'Straight line book value on a fresh asset costing 9,000,000 naira with salvage value '
-                      '1,000,000 naira over 8 years: a yearly charge of 1,000,000 naira brings the book value '
-                      'down in equal steps to exactly the salvage value')
-    p = Plot(s, 110, 35, 420, 280, 0, 8, 0, 10)
-    p.axes(range(0, 9), range(0, 11, 2), 'year', 'book value (₦ million)', yfmt=lambda v: f'{v:.0f}')
-    p.curve([(t, b / 1e6) for t, b in enumerate(bvs)], PIX)
-    for t, b in enumerate(bvs):
-        p.dot(t, b / 1e6, PIX, 4)
-    xs, ys = p.P(8, 1)
-    s.line(p.left, ys, p.left + p.w, ys, color=GREY, width=1.2, dash='5 4')
-    s.text(p.left + 8, ys - 7, 'salvage 1m', size=11, color=GREY, anchor='start', weight='bold')
-    s.save('ee-lonely16-sl.svg', OUT)
-
-
 def ee_lonely17_syd():
     from engineering_economics import syd
     ch = syd(3600000, 600000, 6)
@@ -2109,7 +2044,6 @@ if __name__ == '__main__':
     ee_lonely03()
     ee_lonely09_pi()
     ee_lonely09_combined()
-    ee_lonely16_sl()
     ee_lonely17_syd()
     ee_lonely18_cf()
     ee_lonely21_curve()

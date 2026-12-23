@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img">
+<title>Depreciation of the oven by double declining balance: 1,000,000 naira in year 1, then 600,000, 360,000 and 216,000</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Depreciation of the oven each year, by DDB</text>
+<rect x="60.0" y="85.0" width="80.0" height="185.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦1,000,000</text>
+<text x="100.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">year 1</text>
+<rect x="210.0" y="159.0" width="80.0" height="111.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="250.0" y="151.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦600,000</text>
+<text x="250.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">year 2</text>
+<rect x="360.0" y="203.4" width="80.0" height="66.6" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="400.0" y="195.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦360,000</text>
+<text x="400.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">year 3</text>
+<rect x="510.0" y="230.0" width="80.0" height="40.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="550.0" y="222.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦216,000</text>
+<text x="550.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">year 4</text>
+<line x1="40.0" y1="270.0" x2="660.0" y2="270.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="20.0" y="330.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Each one is 40% of what was left when the year started.</text>
+</svg>

@@ -493,7 +493,7 @@ COURSES = [
     ("Comparing alternatives: internal and external rate of return", ["engineering-economics/13-comparing-alternatives-3"]),
     ("Comparing alternatives: benefit/cost ratio", ["engineering-economics/14-comparing-alternatives-4"]),
     ("Replacement and retention analysis: economic service life", ['engineering-economics/39-replacement-and-retention-analysis']),
-    ("Depreciation and depletion", ["engineering-economics/15-depreciation-1"]),
+    ("Depreciation and depletion", ["engineering-economics/15-depreciation-1", "engineering-economics/16-depreciation-2", "engineering-economics/17-depreciation-3", "engineering-economics/18-depreciation-4"]),
     ("Inflation", ["engineering-economics/09-inflation-1"]),
     ("After-tax economic analysis", ['engineering-economics/40-after-tax-economic-analysis']),
     ("Decisions under risk and uncertainty", ["engineering-economics/22-risk-and-uncertainty-1"]),
