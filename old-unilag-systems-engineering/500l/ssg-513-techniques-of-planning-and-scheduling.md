@@ -292,6 +292,9 @@ For timed practice, sit a whole paper closed-book, then mark it with the worked 
 - [[planning-and-scheduling/ssg-513-question-bank|The SSG 513 question bank: the 2019/20 to 2024/25 papers and practice questions]]
 - [[old-unilag-systems-engineering/500l/ssg-513-mock-exam-2|Mock Exam 2]]
 - [[old-unilag-systems-engineering/500l/ssg-513-mock-exam-3|Mock Exam 3]]
+- [[planning-and-scheduling/checkpoint-1|Checkpoint 1: projects, breakdown and networks]]
+- [[planning-and-scheduling/checkpoint-2|Checkpoint 2: networks, CPM and PERT]]
+- [[planning-and-scheduling/checkpoint-3|Checkpoint 3: crashing, resources and priority rules]]
 
 ## About this page
 

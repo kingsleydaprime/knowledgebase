@@ -370,6 +370,9 @@ For timed practice, sit a whole paper closed-book, then mark it with the worked 
 - [[mechatronics/ssg-415-question-bank#2024/25 paper|2024/25 paper]]
 - [[mechatronics/ssg-415-question-bank#2020/21 and 2023/24 papers|2020/21 and 2023/24 papers]]
 - [[mechatronics/ssg-415-question-bank#Quizzes and the tutorial|Quizzes and the tutorial]]
+- [[mechatronics/checkpoint-1|Checkpoint 1: fundamentals and sensors]]
+- [[mechatronics/checkpoint-2|Checkpoint 2: sensors, modelling and analogies]]
+- [[mechatronics/checkpoint-3|Checkpoint 3: signals, actuators and control]]
 
 ## About this page
 

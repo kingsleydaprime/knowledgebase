@@ -1111,6 +1111,9 @@ PAPERS.update({
     ("Mock Exam 1: the real SSG 513 2024/25 paper", _G + "ssg-513-mock-exam-1"),
     ("The SSG 513 question bank: the 2019/20 to 2024/25 papers and practice questions", "planning-and-scheduling/ssg-513-question-bank"),
     ("Mock Exam 2", _G + "ssg-513-mock-exam-2"), ("Mock Exam 3", _G + "ssg-513-mock-exam-3"),
+    ("Checkpoint 1: projects, breakdown and networks", "planning-and-scheduling/checkpoint-1"),
+    ("Checkpoint 2: networks, CPM and PERT", "planning-and-scheduling/checkpoint-2"),
+    ("Checkpoint 3: crashing, resources and priority rules", "planning-and-scheduling/checkpoint-3"),
   ],
   "SSG 517": [
     ("Mock Exam 1: the 2025/26 SSG 517 paper format", _G + "ssg-517-mock-exam-1"),
@@ -1141,7 +1144,10 @@ PAPERS.update({
 MXB = "mechatronics/ssg-415-question-bank#"
 PAPERS.update({
   "SSG 415": [("2024/25 paper", MXB + "2024/25 paper"), ("2020/21 and 2023/24 papers", MXB + "2020/21 and 2023/24 papers"),
-              ("Quizzes and the tutorial", MXB + "Quizzes and the tutorial")],
+              ("Quizzes and the tutorial", MXB + "Quizzes and the tutorial"),
+              ("Checkpoint 1: fundamentals and sensors", "mechatronics/checkpoint-1"),
+              ("Checkpoint 2: sensors, modelling and analogies", "mechatronics/checkpoint-2"),
+              ("Checkpoint 3: signals, actuators and control", "mechatronics/checkpoint-3")],
 })
 
 

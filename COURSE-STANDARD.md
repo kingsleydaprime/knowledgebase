@@ -881,6 +881,8 @@ The rules:
 - **Format:** a subject mock is a 2- to 3-hour paper that looks like a good university exam on the subject. A course mock follows the course's exam format exactly: the number of questions, "answer any N", marks per question and the time allowed. Where a real paper is held, course Mock 1 is the most recent one and the rest are new questions we write in the same style; where none is held, every course mock is ours.
 - **Coverage:** the whole subject, mixing calculation, drawing and theory questions as the real exam does.
 - **Where it's linked:** a subject mock is a bullet in a `## Test yourself` section of the subject index, after the section lists, together with the question bank and a line about the checkpoints. A course mock is listed on its course page, and `## Test yourself` has one line pointing there.
+- **On EruditeMe (his call, 2026-12-23):** a course made from a course page shows its mocks after the last lesson, then its question banks. A course mock is never linked from the guide's own `index.md`, because the app then lists it beside the courses.
+- **Checkpoints on a course page:** add a subject's checkpoint to the course's `PAPERS` list when the course covers at least 80% of the lessons it tests (leave out the `00` introduction when counting). The app puts it after the last lesson it tests. Below 80% it would ask about things the course never taught, so that course needs its own checkpoints.
 
 **How EruditeMe runs a paper** (built 2026-11-26; the full rules are in EruditeMe's SPEC.md):
 
