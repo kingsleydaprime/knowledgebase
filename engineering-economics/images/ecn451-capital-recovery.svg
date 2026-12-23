@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>The price of the oven is 693,500 naira a year. Selling it gives back 47,220 a year, so owning it costs 646,280 a year</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">What it costs to own the oven for a year</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">its price, spread</text>
+<rect x="20.0" y="70.0" width="480.0" height="36.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="510.0" y="94.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦693,500</text>
+<text x="20.0" y="138.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">after the salvage value comes off</text>
+<rect x="20.0" y="148.0" width="447.3" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="477.3" y="172.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦646,280</text>
+<text x="20.0" y="230.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Selling the oven at the end saves ₦47,220 a year.</text>
+</svg>

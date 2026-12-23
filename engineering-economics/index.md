@@ -117,7 +117,7 @@ Once you've read the lessons, these are the points worth keeping. Each links to 
 2. **Never add money from different years.** Bring every cash flow to one point in time first, at the same interest rate. → [[engineering-economics/05-time-value-of-money-2|05]]
 3. **A factor reads "find the first, given the second".** P/F gives a present value from a future one. → [[engineering-economics/06-interest-factors-1|06]]
 4. **Real and nominal never mix.** Discount real cash flows with a real rate and nominal ones with a nominal rate. → [[engineering-economics/09-inflation-1|09]]
-5. **Present worth for equal lives, annual worth for different lives.** A correct analysis gives the same decision either way. → [[engineering-economics/12-comparing-alternatives-2|12]]
+5. **Compare over the same number of years.** When two machines last different lives, annual worth is the easy way, because each one uses its own life. Present worth needs the LCM of the two lives. → [[engineering-economics/12-comparing-alternatives-2|12]]
 6. **Don't rank by IRR or BCR alone.** Check the extra investment against the MARR. → [[engineering-economics/13-comparing-alternatives-3|13]]
 7. **Every depreciation method writes off FC − SV; only the pace changes.** Faster write-off brings the tax saving sooner, which is worth more. → [[engineering-economics/18-depreciation-4|18]]
 8. **Break-even units = fixed cost ÷ contribution per unit.** → [[engineering-economics/26-break-even-analysis-1|26]]

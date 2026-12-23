@@ -609,77 +609,6 @@ def timeline_wide(name, title, n, arrows, equiv=None, equiv_year=None, equiv_anc
 
 
 
-# ---------- lesson 12 ----------
-
-def ee12_aw_ab():
-    assert close(-3000000 * ap(.1, 4) + 1200000, 253587.59, 0.01)
-    bars('ee-12-aw-ab.svg',
-         'Annual worths of machines A and B over 4 years at 10 percent with exact factors: A earns 253,587 '
-         'naira a year and B earns 375,022 naira a year, so B is preferred, exactly as present worth ranked them',
-         [(('Machine A', 'AW'), 253587, PIX), (('Machine B', 'AW'), 375022, ACCENT)],
-         420000, '₦ per year', money)
-
-
-def ee12_pumps_eac():
-    assert close(10000 * ap(.1, 3) + 2000, 6021.15, 0.01)
-    bars('ee-12-pumps-eac.svg',
-         'Equivalent annual cost of two pumps with different lives at 10 percent: pump X costs 6,021 naira a year '
-         'over its 3-year life, pump Y costs 5,174 naira a year over its 6-year life, so Y is cheaper per year '
-         'and is chosen',
-         [(('Pump X', '3 years'), 6021, ORANGE), (('Pump Y', '6 years'), 5174, ACCENT)],
-         6800, '₦ per year', money)
-
-
-def ee12_lease_buy():
-    bf = 5000 * ap(.1, 3) - 1200 * af(.1, 3) + 500
-    assert close(bf, 2148.04, 0.01)
-    s = Svg(640, 400, 'Lease-or-buy break-even at 10 percent: leasing costs 0.15 dollars per kilometre while '
-                      'buying costs 0.04 dollars per kilometre plus a fixed equivalent annual cost of about '
-                      '2,148 dollars a year; the lines cross at about 19,528 kilometres a year')
-    p = Plot(s, 100, 35, 420, 280, 0, 40000, 0, 6200)
-    p.axes(range(0, 40001, 10000), range(0, 6001, 1500), 'kilometres a year', 'equivalent annual cost ($)',
-           xfmt=money, yfmt=money)
-    p.curve([(x, 0.15 * x) for x in (0, 40000)], ORANGE)
-    p.curve([(x, 0.04 * x + bf) for x in (0, 40000)], PIX)
-    x0 = bf / 0.11
-    p.dot(x0, 0.15 * x0, TRUE, 6)
-    px, py = p.P(x0, 0.15 * x0)
-    s.text(px - 10, py - 14, 'break-even 19,528 km', size=12, color=TRUE, anchor='end', weight='bold')
-    s.text(*p.P(30000, 0.15 * 30000 + 250), 'lease 0.15x', size=12, color=DARKORANGE, weight='bold')
-    s.text(*p.P(30000, 0.04 * 30000 + bf - 350), 'buy 0.04x + 2,148', size=12, color=PIX, weight='bold')
-    s.save('ee-12-lease-buy.svg', OUT)
-
-
-def ee12_fresh_aw():
-    assert close(-4000000 * ap(.1, 6) + 900000 + 400000 * af(.1, 6), 33413.43, 0.01)
-    arrows = [(0, -4000000, '−4,000,000')] + [(t, 900000, '+900,000') for t in range(1, 7)] + [(6, 400000, '+400,000')]
-    timeline_wide('ee-12-fresh-aw.svg',
-             'Annual worth built straight from the cash flows: first cost 4,000,000 naira, yearly net benefit '
-             '900,000 naira for 6 years and salvage 400,000 naira at year 6 at 10 percent give an annual worth '
-             'of 33,413 naira a year, a small positive yearly profit',
-             6, arrows, equiv='AW = 33,413 a year', equiv_year=0, equiv_anchor='start')
-
-
-def ee12_fw_b():
-    assert close((-4200000 + 1700000 * pa(.1, 4)) * fp(.1, 4), 1740480, 0.5)
-    timeline('ee-12-fw-b.svg',
-             'Future worth of machine B at the end of year 4: its present worth of 1,188,771 naira grown forward '
-             'at 10 percent for 4 years is a future worth of 1,740,480 naira, the same decision as present '
-             'worth and annual worth seen from the end of the project',
-             4, [(0, -4200000, '−4,200,000')] + [(t, 1700000, '+1,700,000') for t in range(1, 5)],
-             equiv='FW = 1,740,480 at year 4', equiv_year=4)
-
-
-def ee12_textbook_pw():
-    arrows = [(0, -40000, '−40,000')] + [(t, 10000, '+10,000') for t in range(1, 11)] + [(10, 5000, '+5,000')]
-    timeline_wide('ee-12-textbook-pw.svg',
-                  'Textbook machine over 10 years at 15 percent: first cost 40,000 at year 0, yearly benefit '
-                  '10,000 at the ends of years 1 to 10 and salvage 5,000 at year 10; its present worth is '
-                  '11,424 with exact factors 11,424, and spreading that present worth over 10 years gives an '
-                  'annual worth of about 2,276 a year',
-                  10, arrows, equiv='PW = 11,424 today', equiv_year=0, equiv_anchor='start')
-
-
 # ---------- lesson 13 ----------
 
 def ee13_pw_interp():
@@ -981,12 +910,6 @@ if __name__ == '__main__':
     ee10_fifo()
     ee10_fifo_author()
     ee10_depreciation_tax()
-    ee12_aw_ab()
-    ee12_pumps_eac()
-    ee12_lease_buy()
-    ee12_fresh_aw()
-    ee12_fw_b()
-    ee12_textbook_pw()
     ee13_pw_interp()
     ee13_incremental_bars()
     ee14_bcr_road()
@@ -2207,16 +2130,6 @@ def ee_lonely09_combined():
                   2, [(2, 800000, '+800,000')], equiv='P = 566,836 today', equiv_year=0, equiv_anchor='start')
 
 
-def ee_lonely12_aw():
-    assert close(-3000000 * ap(.1, 5) + 800000 + 250000 * af(.1, 5), 49557, 1)
-    arrows = [(0, -3000000, '−3,000,000')] + [(t, 800000, '+800,000') for t in range(1, 6)] + [(5, 250000, '+250,000')]
-    timeline_wide('ee-lonely12-aw.svg',
-                  'Annual worth formula on a fresh project: first cost 3,000,000 naira spread with A/P, yearly '
-                  'benefit 800,000 naira kept, salvage 250,000 naira turned into a yearly saving with A/F, '
-                  'giving an annual worth of 49,557 naira a year at 10 percent over 5 years',
-                  5, arrows, equiv='AW = 49,557 a year', equiv_year=0, equiv_anchor='start')
-
-
 def ee_lonely13_interp():
     from engineering_economics import npv
     f = [-3000, 1200, 1200, 1200]
@@ -2398,7 +2311,6 @@ if __name__ == '__main__':
     ee_lonely03()
     ee_lonely09_pi()
     ee_lonely09_combined()
-    ee_lonely12_aw()
     ee_lonely13_interp()
     ee_lonely14_bcr()
     ee_lonely16_sl()

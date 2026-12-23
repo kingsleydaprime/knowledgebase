@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>The cost of one year. Pump X: 40,210 for the pump and 20,000 to run, 60,210. Pump Y: 36,736 for the pump and 15,000 to run, 51,736</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The cost of one year of water</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">pump X, lasts 3 years</text>
+<rect x="20.0" y="70.0" width="320.6" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="180.3" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pump</text>
+<rect x="340.6" y="70.0" width="159.4" height="36.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="420.3" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">running</text>
+<text x="510.0" y="94.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦60,210</text>
+<text x="20.0" y="138.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">pump Y, lasts 6 years</text>
+<rect x="20.0" y="148.0" width="292.9" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="166.4" y="171.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pump</text>
+<rect x="312.9" y="148.0" width="119.6" height="36.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="372.7" y="171.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">running</text>
+<text x="442.4" y="172.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦51,736</text>
+<text x="20.0" y="230.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Pump Y is cheaper by ₦8,474 every year.</text>
+</svg>

@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 11, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -908,6 +908,95 @@ def lesson_11():
              'It is short by ₦852,100, so do not buy it.')
 
 
+# ---------------- lesson 12 ----------------
+
+LEASE, DRIVE, OWN = 150, 40, 2_147_980      # naira per km leased, per km driven, and a year to own
+
+
+def check_12():
+    def f(*a):
+        return round(factor(*a), 4)
+
+    # 1: the oven of lesson 11
+    assert f('A/P', 0.12, 5) == 0.2774 and f('A/F', 0.12, 5) == 0.1574
+    assert close(2_500_000 * 0.2774, 693_500) and close(300_000 * 0.1574, 47_220)
+    assert 700_000 + 47_220 == 747_220 and 747_220 - 693_500 == 53_720 and 693_500 - 47_220 == 646_280
+    exact = present_worth([-2_500_000] + [700_000] * 4 + [1_000_000], 0.12) * factor('A/P', 0.12, 5)
+    assert abs(exact - 53_720) < 30
+    # 2: machines A and B of lesson 11
+    assert f('A/P', 0.10, 4) == 0.3155 and round(803_880 * 0.3155) == 253_624 and round(1_188_830 * 0.3155) == 375_076
+    # 3: pumps X and Y of lesson 11
+    assert f('A/P', 0.10, 3) == 0.4021 and f('A/P', 0.10, 6) == 0.2296
+    assert close(100_000 * 0.4021 + 20_000, 60_210) and close(160_000 * 0.2296 + 15_000, 51_736) and 60_210 - 51_736 == 8_474
+    six = (100_000 + 100_000 * factor('P/F', 0.10, 3)) * factor('A/P', 0.10, 6) + 20_000
+    assert close(six, 100_000 * factor('A/P', 0.10, 3) + 20_000)              # one life or two, the same yearly cost
+    # 4: lease or buy
+    assert f('A/F', 0.10, 3) == 0.3021 and close(5_000_000 * 0.4021, 2_010_500) and close(1_200_000 * 0.3021, 362_520)
+    assert 2_010_500 - 362_520 == 1_647_980 and 1_647_980 + 500_000 == OWN and round(OWN / (LEASE - DRIVE)) == 19_527
+    assert LEASE * 30_000 == 4_500_000 and DRIVE * 30_000 + OWN == 3_347_980
+    # 5: future worth
+    assert f('F/P', 0.10, 4) == 1.4641 and round(1_188_830 * 1.4641) == 1_740_566 and round(803_880 * 1.4641) == 1_176_961
+    # quiz, on fresh numbers
+    assert close(2_000_000 * 0.2774, 554_800) and close(200_000 * 0.1574, 31_480) and 600_000 + 31_480 - 554_800 == 76_680
+    assert abs(-2_000_000 * factor('A/P', 0.12, 5) + 600_000 + 200_000 * factor('A/F', 0.12, 5) - 76_662.48) < 0.01
+    assert close(36_000 * 0.2296, 8_265.6) and close(250_000 * 1.4641, 366_025) and 3_400_000 / (250 - 80) == 20_000
+    assert f('A/P', 0.10, 8) == 0.1874 and close(30_000 * 0.1874 + 2_400, 8_022) and close(24_000 * 0.3155 + 3_000, 10_572)
+    assert f('A/F', 0.10, 4) == 0.2155 and close(1_000_000 * 0.3155, 315_500) and close(200_000 * 0.2155, 43_100)
+    assert abs(1_000_000 * factor('A/P', 0.10, 4) - 200_000 * factor('A/F', 0.10, 4) - 272_376.64) < 0.01
+
+
+def lease_or_buy():
+    s = Svg(700, 380, 'Yearly cost against kilometres driven in a year. Leasing starts at 0 and rises fast. Buying starts at '
+                      '2,147,980 naira and rises slowly. The lines cross at 19,527 kilometres')
+    p = Plot(s, 100, 310, 540, 250, (0, 40), (0, 6))
+    p.axes(xt=(10, 20, 30, 40), yt=(1, 2, 3, 4, 5, 6))
+    p.curve(lambda x: LEASE * x / 1000, ORANGE, 0, 40)
+    p.curve(lambda x: (DRIVE * x * 1000 + OWN) / M, BLUE, 0, 40)
+    x0 = OWN / (LEASE - DRIVE) / 1000
+    s.circle(p.X(x0), p.Y(LEASE * x0 / 1000), 7, GREEN)
+    s.text(p.X(x0) - 14, p.Y(LEASE * x0 / 1000) - 12, 'equal at 19,527 km', size=14, color=GREEN, anchor='end', weight='bold')
+    s.text(p.X(32), p.Y(5.4), 'lease', size=15, color='#b45309', anchor='end', weight='bold')
+    s.text(p.X(36), p.Y(3.0), 'buy', size=15, color=BLUE, weight='bold')
+    s.text(370, 360, 'thousands of km driven in a year', size=13)
+    s.text(100, 30, 'cost for one year (millions of naira)', size=13, anchor='start')
+    s.save('ecn451-lease-or-buy.svg', OUT)
+
+
+def lesson_12():
+    columns('ecn451-spread-price.svg', 'A price of 2,500,000 naira today has the same value as 693,500 naira at the end of each '
+            'of 5 years', 'One big price, or five equal bills (at 12%)',
+            [('today', [(2_500_000, RED, '')], '₦2,500,000')]
+            + [(f'year {y}', [(693_500, BLUE, '')], '₦693,500') for y in range(1, 6)],
+            'The red price and the five blue bills have the same value.')
+    two_bars('ecn451-oven-yearly.svg', 'Each year the oven brings 747,220 naira: 700,000 earned and 47,220 from selling it. '
+             'Each year it costs 693,500', 'One year of the oven',
+             [('what it brings', [('earned ₦700,000', 700_000, BLUE), ('', 47_220, ORANGE)]),
+              ('its price, spread over 5 years', [('', 693_500, RED)])],
+             '₦53,720 is left every year. Orange is the salvage value, spread out.')
+    two_bars('ecn451-capital-recovery.svg', 'The price of the oven is 693,500 naira a year. Selling it gives back 47,220 a year, '
+             'so owning it costs 646,280 a year', 'What it costs to own the oven for a year',
+             [('its price, spread', [('', 693_500, RED)]), ('after the salvage value comes off', [('', 646_280, BLUE)])],
+             'Selling the oven at the end saves ₦47,220 a year.')
+    two_bars('ecn451-machines-yearly.svg', 'Annual worth: machine A 253,624 naira a year, machine B 375,076 naira a year',
+             'What each machine is worth in a year',
+             [('machine A', [('', 253_624, BLUE)]), ('machine B', [('', 375_076, GREEN)])], 'Machine B is better, as before.')
+    two_bars('ecn451-pumps-yearly.svg', 'The cost of one year. Pump X: 40,210 for the pump and 20,000 to run, 60,210. Pump Y: '
+             '36,736 for the pump and 15,000 to run, 51,736', 'The cost of one year of water',
+             [('pump X, lasts 3 years', [('pump', 40_210, BLUE), ('running', 20_000, ORANGE)]),
+              ('pump Y, lasts 6 years', [('pump', 36_736, BLUE), ('running', 15_000, ORANGE)])],
+             'Pump Y is cheaper by ₦8,474 every year.')
+    columns('ecn451-same-every-year.svg', 'Pump X costs 60,210 naira in each of 6 years. The first pump covers years 1 to 3 and '
+            'the second covers years 4 to 6', 'Pump X, bought twice: the cost of each year',
+            [(f'year {y}', [(60_210, BLUE if y < 4 else LIGHT, 'first' if y < 4 else 'second')], '₦60,210') for y in range(1, 7)],
+            'A new pump changes nothing. Every year still costs ₦60,210.')
+    lease_or_buy()
+    columns('ecn451-future-worth.svg', 'The 1,188,830 naira of machine B grows at 10 percent to 1,740,566 naira at the end of '
+            'year 4', 'Machine B: its present worth, carried to the end at 10%',
+            [('today' if y == 0 else f'year {y}', [(1_188_830, BLUE, '')] + ([(compound(1_188_830, 0.10, y) - 1_188_830, ORANGE,
+              '')] if y else []), naira(compound(1_188_830, 0.10, y))) for y in range(5)],
+            'Orange is the interest. The last column is the future worth.')
+
+
 # ---------------- lesson 19 ----------------
 
 M = 1_000_000
@@ -1040,6 +1129,7 @@ if __name__ == '__main__':
     check_07()
     check_08()
     check_11()
+    check_12()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
@@ -1049,5 +1139,6 @@ if __name__ == '__main__':
     lesson_07()
     lesson_08()
     lesson_11()
+    lesson_12()
     lesson_19()
-    print('ecn451: numbers checked, 63 pictures drawn')
+    print('ecn451: numbers checked, 71 pictures drawn')

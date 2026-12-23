@@ -4,239 +4,343 @@ id: 754d128b-f43d-45fe-940d-575722413e4a
 
 # Comparing Alternatives 2: Annual Worth and Future Worth
 
-One machine lasts 3 years, the other 6 — how do you compare them fairly? The annual worth method turns every cash flow into an equal amount per year, and the future worth method moves every cash flow to the end of the project.
+**A big price today can be turned into a small, equal bill every year.**
 
 ## Before you start
 <!-- bite: d9eb59a9-27c7-47e5-9d74-49ebaa5dbe58 -->
 
-You should know the present worth method from [[engineering-economics/11-comparing-alternatives-1|Comparing Alternatives 1]], and the A/P and A/F factors from [[engineering-economics/06-interest-factors-1|Interest Factors 1]].
+You should have read [[engineering-economics/11-comparing-alternatives-1|Comparing Alternatives 1]], because we use its oven, machines and pumps again. The factors $A/P$ and $A/F$ come from [[engineering-economics/06-interest-factors-1|Interest Factors 1]].
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. calculate annual worth (AW), also called equivalent annual cost (EAC), from a project's cash flows or from its PW;
-2. compare alternatives with different lives using annual worth;
-3. solve a lease-or-buy break-even, and calculate future worth.
+1. find what a project is worth per year, or costs per year;
+2. compare machines that don't last the same number of years, without the LCM;
+3. decide whether to lease or buy;
+4. find what a project is worth at the end.
 
 ## What annual worth is
 <!-- bite: 27bf4d28-db77-4d83-b13f-239b0931175d -->
 
-Remember the limit of present worth? It only compares fairly when the alternatives have the same life. Annual worth fixes that.
+Ask a worker what they earn, and they say "₦150,000 a month". Nobody says "₦54 million in thirty years". An amount for each month or each year is easier to understand.
 
-Convert everything to an equal yearly amount over the project life. It is handy when lives differ, because you compare cost per year.
+We can do the same with a project. In lesson 11 we squeezed all its money into one amount today. Now we spread all its money into equal amounts, one for each year.
 
-Think of it like comparing two phone plans: one is ₦30,000 for 3 months, the other ₦100,000 for a year. You don't compare 30,000 with 100,000. You compare the cost per month. Annual worth does the same for projects.
+> **Annual worth (AW), also known as equivalent annual worth (EAW), is the equal yearly amount that has the same value as all the cash flows of a project, at a given interest rate.**
+
+**Annual** means "every year". **Equivalent** means "having the same value".
 
 ## Think of it like this
 <!-- bite: b480cfd7-4502-48e4-b856-38b87cb519f2 -->
 
-Hiring a taxi by the trip and owning a car both get you to work, but one bill arrives per trip and the other arrives as a big purchase plus small running costs. To choose, you work out what ownership really costs *per trip* — purchase spread over trips, plus fuel each trip. Annual worth does that for machines: it spreads the first cost over the years of service, so a 3-year pump and a 6-year pump can be compared per year of service, like cost per trip.
+Two data plans. One is ₦6,000 and lasts 3 months. The other is ₦18,000 and lasts 12 months. Which one is cheaper?
 
-**Where the analogy stops working.** A taxi trip is identical every time, but a machine's yearly benefit is spread evenly by the method even when real savings wobble year to year. And comparing per year quietly assumes the shorter-lived machine is replaced by an identical one — the repeatability assumption the limits bite below names.
+You don't compare 6,000 with 18,000. You ask what each one costs *per month*. The first is ₦2,000 a month and the second is ₦1,500 a month. The second wins.
+
+Notice that you never asked how many times to buy the first plan. The cost per month took care of that.
+
+**Where the picture stops working.** For data, we just divided. For a machine that lasts years, dividing is not enough, because money today is worth more than money later. We need a factor that includes the interest.
 
 ## Terms used in annual and future worth
 <!-- bite: 14c4e58e-5b92-4933-98f6-13a4f9d94916 -->
 
-1. **Annual worth (AW)**: This is every cash flow of a project turned into one equal amount per year over its life: $AW = PW\,(A/P,i,n)$.
-2. **Equivalent annual cost (EAC)**: This is annual worth used on costs only — the equal yearly cost of owning and running an alternative. Lower EAC wins.
-3. **Future worth (FW)**: This is every cash flow moved to the end of the project: $FW = PW\,(F/P,i,n)$. The ranking is the same as PW, seen from the end.
-4. **Repeatability assumption**: This is the assumption, needed when lives differ, that the shorter-lived alternative will be replaced by an identical one, so cost-per-year comparisons stay fair.
+1. **Annual worth (AW)**: This is what a project is worth per year. It counts the money in and the money out.
+2. **Equivalent annual cost (EAC)**: This is also called equivalent uniform annual cost (EUAC). It is what a project costs per year, when you count only the costs.
+3. **Capital recovery (CR)**: This is the yearly cost of owning something, before you spend anything on running it.
+4. **Future worth (FW)**: This is also called net future worth. It is what a whole project is worth at the end of its life.
+5. **Lease**: This is paying to use something that belongs to someone else.
 
 ## The annual worth formula
 <!-- bite: 631b6a0e-b0a8-4a60-8684-b04b0e6b9a4b -->
 
-You can get annual worth two ways. Spread the PW over the life with the capital recovery factor, or convert each part straight to a yearly amount:
+The baker's oven costs ₦2,500,000 and lasts 5 years. At 12%, $A/P$ spreads that into 5 equal bills:
 
-$$AW = PW\,(A/P,i,n) \qquad AW = -C_0\,(A/P,i,n) + A + S\,(A/F,i,n)$$
+![A price of 2,500,000 naira today has the same value as 693,500 naira at the end of each of 5 years.](images/ecn451-spread-price.svg)
 
-The first cost is spread back over the life with A/P, the yearly amount stays as it is, and the salvage is turned into a yearly saving with A/F.
+Do the same to every part of the project, and add them:
 
-AW > 0 means a yearly profit over the life of the machine.
+$$AW = -C_0\,(A/P, i, n) + A + S\,(A/F, i, n)$$
 
-## Seeing the annual worth formula
-<!-- bite: 91899b5c-1895-4610-b319-9ed4065f159c -->
+1. $-C_0\,(A/P, i, n)$: the first cost, spread over the years.
+2. $A$: the yearly money. Leave it alone.
+3. $S\,(A/F, i, n)$: the salvage value, spread. It comes last, so use $A/F$.
 
-![Annual worth formula on a fresh project: first cost 3,000,000 naira spread with A/P, yearly benefit 800,000 naira kept, salvage 250,000 naira turned into a yearly saving with A/F, giving an annual worth of 49,557 naira a year at 10 percent over 5 years](images/ee-lonely12-aw.svg)
+## The AW decision rules
+<!-- bite: b43ab090-6f66-409e-a816-3eadd266af96 -->
 
-The AW formula above, term by term on one time line: A/P spreads the cost, A/F saves the salvage yearly, and the benefit passes through untouched.
+Zero is the pass mark again, as it was for present worth:
 
-## Worked example 1: Machine A or Machine B again, by annual worth
-<!-- bite: 274aa9ca-e25b-4651-8022-3a74603b3b0d -->
+1. **AW is more than 0:** accept. It earns more than the MARR.
+2. **AW is less than 0:** reject. It earns less than the MARR.
+3. **AW is exactly 0:** it earns exactly the MARR.
+4. **Several options, only one can be taken:** pick the highest AW.
+5. **Only costs are known:** find the EAC of each one, and pick the lowest.
 
-**Formula.** $AW = -C_0\,(A/P,i,n) + A$ (no salvage here): spread the first cost back over the life, add the yearly benefit.
+Will AW ever say yes when PW says no? Never, because AW is only the present worth, spread over the years:
 
-**Knowns:** same machines as lesson 11 — A: $C_0 = ₦3{,}000{,}000$, $A = ₦1{,}200{,}000$ a year; B: $C_0 = ₦4{,}200{,}000$, $A = ₦1{,}700{,}000$ a year; both $n = 4$, $i = 10\%$. **Want:** $AW(A) = ?$ and $AW(B) = ?$
+$$AW = PW \times (A/P, i, n)$$
 
-## Worked example 1 continued: spreading with A/P
-<!-- bite: 157736e7-2cdb-4d3b-9c18-8c4e656460c5 -->
+$A/P$ is a positive number, so multiplying by it can't change a plus into a minus.
 
-**Put in the values:** $(A/P, 10\%, 4) = 0.31547084$, so
-
-- $AW(A) = -3{,}000{,}000 \times 0.31547084 + 1{,}200{,}000 = \mathbf{₦253{,}587.59}$ a year
-- $AW(B) = -4{,}200{,}000 \times 0.31547084 + 1{,}700{,}000 = \mathbf{₦375{,}022.62}$ a year
-
-(The rounded table factor $0.3155$ gives ₦253,500 and ₦374,900.) B is still preferred — AW is PW spread evenly, here by dividing by $(P/A,10\%,4)$, so it must agree with PW when lives are equal.
-
-![Annual worths of machines A and B over 4 years at 10 percent with exact factors: A earns 253,587 naira a year and B earns 375,022 naira a year, so B is preferred, exactly as present worth ranked them](images/ee-12-aw-ab.svg)
-
-## Worked example 2: from PW to AW
-<!-- bite: 1ce36395-a6ea-4ce9-ae92-cfe9652716d7 -->
-
-**Formula.** First $PW = -C_0 + A\,(P/A,i,n) + S\,(P/F,i,n)$, then $AW = PW\,(A/P,i,n)$.
-
-**Knowns (textbook):** $C_0 = 40{,}000$, $A = 10{,}000$ a year for $n = 10$ years, $S = 5{,}000$, $i = 15\%$. **Want:** $PW = ?$ then $AW = ?$
-
-## Worked example 2 continued: PW first, then AW
-<!-- bite: 43fb52ba-678b-4803-8a23-9db3b8b86af7 -->
-
-**Put in the values:** $(P/A, 15\%, 10) = 5.01876881$ and $(P/F, 15\%, 10) = 0.24718471$, so $PW = -40{,}000 + 50{,}187.69 + 1{,}235.92 = \mathbf{11{,}423.61}$. Then $(A/P, 15\%, 10) = 0.19925207$, so $AW = 11{,}423.61 \times 0.19925207 = \mathbf{2{,}276.43}$ a year. (The textbook's rounded factors give PW 11,424 and AW 2,277.) AW is positive, so accept. This is the same machine as question 6 in the practice booklet, so you've now seen the method for it.
-
-![Textbook machine over 10 years at 15 percent: first cost 40,000 at year 0, yearly benefit 10,000 at the ends of years 1 to 10 and salvage 5,000 at year 10; its present worth is 11,424 with exact factors, and spreading that present worth over 10 years gives an annual worth of about 2,276 a year](images/ee-12-textbook-pw.svg)
-
-## Worked example 3: different lives, where annual worth wins
-<!-- bite: 72379da3-d59e-4d42-82ba-0c0b395a3e69 -->
-
-Here is the case PW can't handle. **Formula.** For cost-only alternatives, $EAC = C_0\,(A/P,i,n) + \text{yearly cost}$, and a salvage value would come off as $-\,S\,(A/F,i,n)$ because it reduces the yearly cost.
-
-**Knowns:** Pump X: $C_0 = ₦10{,}000$, $n = 3$, running cost ₦2,000 a year. Pump Y: $C_0 = ₦16{,}000$, $n = 6$, running cost ₦1,500 a year. MARR $10\%$, no salvage either side. **Want:** $EAC(X) = ?$ and $EAC(Y) = ?$
-
-## Worked example 3 continued: cost per year
-<!-- bite: fcae9f94-8f4e-4fb4-ba9b-7fc5c0b95ef6 -->
-
-**Put in the values:** $(A/P, 10\%, 3) = 0.40211480$ and $(A/P, 10\%, 6) = 0.22960738$, so
-
-- $EAC(X) = 10{,}000 \times 0.40211480 + 2{,}000 = \mathbf{₦6{,}021.15}$ a year
-- $EAC(Y) = 16{,}000 \times 0.22960738 + 1{,}500 = \mathbf{₦5{,}173.72}$ a year
-
-Y costs less per year, so choose Y — even though Y's first cost is bigger. (This assumes X would be replaced by an identical pump after 3 years, which is the usual assumption.) This example was added for this lesson.
-
-![Equivalent annual cost of two pumps with different lives at 10 percent: pump X costs 6,021 naira a year over its 3-year life, pump Y costs 5,174 naira a year over its 6-year life, so Y is cheaper per year and is chosen](images/ee-12-pumps-eac.svg)
-
-## Worked example 4: lease or buy, a break-even with interest
-<!-- bite: 6c0f66c0-1319-4b87-8c4b-77b8e70c009d -->
-
-**Formula.** Write each option as an equivalent annual cost in the usage $x$, then set them equal and solve.
-
-**Knowns (FE review):** leasing costs $\$0.15$ per km. Buying: first cost $\$5{,}000$, 3-year life, salvage $\$1{,}200$, running cost $\$0.04$ per km, insurance $\$500$ a year, $i = 10\%$. **Want:** the break-even usage $x = ?$ km a year.
-
-## Worked example 4 continued: setting the EACs equal
-<!-- bite: a9b3a2d0-7b6a-4242-9677-0cb51a494861 -->
-
-**Put in the values:** $(A/P, 10\%, 3) = 0.40211480$ and $(A/F, 10\%, 3) = 0.30211480$.
-
-1. $EAC(\text{buy}) = 0.04x + 500 + 5{,}000 \times 0.40211480 - 1{,}200 \times 0.30211480 = 0.04x + 2{,}148.04$.
-2. $EAC(\text{lease}) = 0.15x$.
-3. Set them equal: $0.15x = 0.04x + 2{,}148.04$, so $0.11x = 2{,}148.04$ and $x = \mathbf{19{,}528}$ km a year to break even.
-
-Drive more than that and buying is cheaper; below it, leasing wins — the crossing point in the picture. The same idea, without interest, comes back in break-even analysis (lesson 27).
-
-## Seeing worked example 4
-<!-- bite: 9f1c6c63-5ebb-45c1-afb3-509faa5470a1 -->
-
-![Lease-or-buy break-even at 10 percent: leasing costs 0.15 dollars per kilometre while buying costs 0.04 dollars per kilometre plus a fixed equivalent annual cost of about 2,148 dollars a year; the lines cross at about 19,528 kilometres a year](images/ee-12-lease-buy.svg)
-
-## Worked example 5: annual worth straight from the cash flows, with salvage
+## Worked example 1: the oven, year by year
 <!-- bite: b942b4e4-45a5-445a-86ab-2c020e26895e -->
 
-**Formula.** $AW = -C_0\,(A/P,i,n) + A + S\,(A/F,i,n)$: spread the first cost with A/P, keep the yearly amount, and turn salvage into a yearly saving with A/F.
+**The question.** An oven costs ₦2,500,000. It gives a net benefit of ₦700,000 a year for 5 years, and has a salvage value of ₦300,000. The MARR is 12%. What is its annual worth?
 
-**Knowns:** $C_0 = ₦4{,}000{,}000$, $A = ₦900{,}000$ a year for $n = 6$ years, $S = ₦400{,}000$, $i = 10\%$. **Want:** $AW = ?$
+**The formula.** $AW = -C_0\,(A/P, i, n) + A + S\,(A/F, i, n)$
 
-## Worked example 5 continued: first cost spread, salvage saved
-<!-- bite: 33559bb8-5196-4076-8b0f-c0c2cec93606 -->
+**What we know:** $C_0$ = ₦2,500,000, $A$ = ₦700,000, $S$ = ₦300,000, $i$ = 0.12, $n$ = 5. **What we want:** $AW$ = ?
 
-**Put in the values:** $(A/P, 10\%, 6) = 0.22960738$ and $(A/F, 10\%, 6) = 0.12960738$, so
+**The factors.** $(A/P, 12\%, 5)$ = 0.2774 and $(A/F, 12\%, 5)$ = 0.1574.
 
-$$AW = -4{,}000{,}000 \times 0.22960738 + 900{,}000 + 400{,}000 \times 0.12960738 = \mathbf{₦33{,}413.43} \text{ a year}$$
+$$\begin{aligned}
+AW &= -2{,}500{,}000 \times 0.2774 + 700{,}000 + 300{,}000 \times 0.1574 &&\text{put the values in} \\
+AW &= -693{,}500 + 700{,}000 + 300{,}000 \times 0.1574 &&\text{multiply the first pair} \\
+AW &= -693{,}500 + 700{,}000 + 47{,}220 &&\text{multiply the second pair} \\
+AW &= -693{,}500 + 747{,}220 &&\text{add the money in} \\
+AW &= \mathbf{53{,}720} &&\text{subtract}
+\end{aligned}$$
 
-A small positive yearly profit — accept, though barely: one bad year of benefits would erase it. Note the salvage contributes only ₦51,843 a year of that AW; spreading ₦400,000 at the end over 6 years shrinks it properly.
+The AW is **₦53,720 a year**. It is more than 0, so **buy the oven**. Present worth said the same in lesson 11.
 
-![Annual worth built straight from the cash flows: first cost 4,000,000 naira, yearly net benefit 900,000 naira for 6 years and salvage 400,000 naira at year 6 at 10 percent give an annual worth of 33,413 naira a year, a small positive yearly profit](images/ee-12-fresh-aw.svg)
+![Each year the oven brings 747,220 naira: 700,000 earned and 47,220 from selling it. Each year it costs 693,500.](images/ecn451-oven-yearly.svg)
+
+This doesn't mean the oven earns only ₦53,720. It means that after paying for itself and giving her 12%, it still leaves ₦53,720 every year.
+
+## Capital recovery: the cost of owning
+<!-- bite: d97b4c6b-8478-432a-9df8-149505d2543d -->
+
+Even an oven that bakes nothing costs money every year, because the baker paid for it. Spread the price, then take away the spread salvage value:
+
+$$CR = C_0\,(A/P, i, n) - S\,(A/F, i, n)$$
+
+> **Capital recovery is the equal yearly amount needed to get back the first cost of an asset, with interest, after allowing for its salvage value.**
+
+An **asset** is something valuable you own. For the oven, $CR$ = 693,500 − 47,220 = **₦646,280 a year**. It brings ₦700,000 a year, so ₦53,720 is left: the annual worth!
+
+![The price of the oven is 693,500 naira a year. Selling it gives back 47,220 a year, so owning it costs 646,280 a year.](images/ecn451-capital-recovery.svg)
+
+## Worked example 2: machine A or machine B, from the PW
+<!-- bite: 274aa9ca-e25b-4651-8022-3a74603b3b0d -->
+
+**The question.** Two machines both last 4 years, and the MARR is 10%. The present worth of machine A is ₦803,880 and of machine B is ₦1,188,830. What is the annual worth of each, and which one is better?
+
+We have the present worths already, so just spread each one.
+
+**The formula.** $AW = PW \times (A/P, i, n)$
+
+**What we know:** the two $PW$s, and $(A/P, 10\%, 4)$ = 0.3155. **What we want:** $AW$ of A and of B = ?
+
+**Machine A:**
+
+$$\begin{aligned}
+AW &= 803{,}880 \times 0.3155 &&\text{put the values in} \\
+AW &= \mathbf{253{,}624} &&\text{multiply, to the nearest naira}
+\end{aligned}$$
+
+**Machine B:**
+
+$$\begin{aligned}
+AW &= 1{,}188{,}830 \times 0.3155 &&\text{put the values in} \\
+AW &= \mathbf{375{,}076} &&\text{multiply, to the nearest naira}
+\end{aligned}$$
+
+**Choose machine B**, with ₦375,076 a year. Present worth chose B too.
+
+![Annual worth: machine A 253,624 naira a year, machine B 375,076 naira a year.](images/ecn451-machines-yearly.svg)
+
+## Worked example 3: the two pumps, without the LCM
+<!-- bite: 72379da3-d59e-4d42-82ba-0c0b395a3e69 -->
+
+**The question.** Pump X costs ₦100,000, lasts 3 years and costs ₦20,000 a year to run. Pump Y costs ₦160,000, lasts 6 years and costs ₦15,000 a year to run. Neither has a salvage value. The MARR is 10%. Which one is cheaper?
+
+Only the costs are known, so find the EAC. **Each pump uses its own life**: 3 years for X, 6 years for Y.
+
+**The formula.** $EAC = C_0\,(A/P, i, n) + \text{running cost}$
+
+**What we know:** $(A/P, 10\%, 3)$ = 0.4021 and $(A/P, 10\%, 6)$ = 0.2296. **What we want:** $EAC$ of X and of Y = ?
+
+**Pump X:**
+
+$$\begin{aligned}
+EAC &= 100{,}000 \times 0.4021 + 20{,}000 &&\text{put the values in} \\
+EAC &= 40{,}210 + 20{,}000 &&\text{multiply} \\
+EAC &= \mathbf{60{,}210} &&\text{add}
+\end{aligned}$$
+
+**Pump Y:**
+
+$$\begin{aligned}
+EAC &= 160{,}000 \times 0.2296 + 15{,}000 &&\text{put the values in} \\
+EAC &= 36{,}736 + 15{,}000 &&\text{multiply} \\
+EAC &= \mathbf{51{,}736} &&\text{add}
+\end{aligned}$$
+
+**Choose pump Y.** It is cheaper by ₦8,474 every year.
+
+![The cost of one year. Pump X: 40,210 for the pump and 20,000 to run, 60,210. Pump Y: 36,736 for the pump and 15,000 to run, 51,736.](images/ecn451-pumps-yearly.svg)
+
+If there were a salvage value, you would take $S\,(A/F, i, n)$ away from the cost.
+
+## Why you don't need the LCM
+<!-- bite: e50e1265-d8f4-4e99-bedf-a1679d01df9f -->
+
+In lesson 11 we bought pump X twice, to reach 6 years. Here we used only 3 years. Why is that allowed?
+
+Because the second pump is the same as the first, each year still costs ₦60,210:
+
+![Pump X costs 60,210 naira in each of 6 years. The first pump covers years 1 to 3 and the second covers years 4 to 6.](images/ecn451-same-every-year.svg)
+
+So one life is enough. For lives of 7 and 9 years, present worth needs 63 years. Annual worth needs 7 for one and 9 for the other.
+
+It still uses the **repeatability assumption** from lesson 11: when pump X dies, you buy the same pump at the same price.
+
+## Lease or buy?
+<!-- bite: 480db0d7-146e-45e4-a9ac-a083a53a78b3 -->
+
+You need a van. You can lease one and pay for each kilometre you drive. Or you can buy one, and pay the big price once.
+
+If you drive very little, leasing is cheaper. If you drive a lot, buying is cheaper. Somewhere in between, they cost the same. That point is the **break-even point**.
+
+To find it:
+
+1. Call the kilometres you drive in a year $x$.
+2. Write the yearly cost of leasing, using $x$.
+3. Write the yearly cost of buying, using $x$. This is its EAC.
+4. Make the two equal, and find $x$.
+
+## Worked example 4: lease a van or buy it?
+<!-- bite: 6c0f66c0-1319-4b87-8c4b-77b8e70c009d -->
+
+**The question.** Leasing a van costs ₦150 per km. Buying one costs ₦5,000,000. It lasts 3 years, and then you sell it for ₦1,200,000. It costs ₦40 per km to run, and ₦500,000 a year for insurance. The rate is 10%. How many km a year make the two equal?
+
+**The formula.** $EAC = C_0\,(A/P, i, n) - S\,(A/F, i, n) + \text{yearly costs}$
+
+**What we know:** $(A/P, 10\%, 3)$ = 0.4021 and $(A/F, 10\%, 3)$ = 0.3021. **What we want:** $x$ = ?
+
+**Leasing** costs $150x$ a year.
+
+**Buying:**
+
+$$\begin{aligned}
+EAC &= 5{,}000{,}000 \times 0.4021 - 1{,}200{,}000 \times 0.3021 + 500{,}000 + 40x &&\text{put the values in} \\
+EAC &= 2{,}010{,}500 - 1{,}200{,}000 \times 0.3021 + 500{,}000 + 40x &&\text{multiply: the price} \\
+EAC &= 2{,}010{,}500 - 362{,}520 + 500{,}000 + 40x &&\text{multiply: the salvage value} \\
+EAC &= 1{,}647{,}980 + 500{,}000 + 40x &&\text{subtract} \\
+EAC &= 2{,}147{,}980 + 40x &&\text{add}
+\end{aligned}$$
+
+**Make them equal:**
+
+$$\begin{aligned}
+150x &= 2{,}147{,}980 + 40x &&\text{leasing = buying} \\
+150x - 40x &= 2{,}147{,}980 &&\text{take } 40x \text{ from both sides} \\
+110x &= 2{,}147{,}980 &&\text{subtract} \\
+x &= \frac{2{,}147{,}980}{110} &&\text{divide both sides by } 110 \\
+x &= \mathbf{19{,}527} &&\text{work it out, to the nearest km}
+\end{aligned}$$
+
+They are equal at **19,527 km a year**. If you will drive more, buy. If you will drive less, lease.
+
+![Yearly cost against kilometres driven in a year. Leasing starts at 0 and rises fast. Buying starts at 2,147,980 naira and rises slowly. The lines cross at 19,527 kilometres.](images/ecn451-lease-or-buy.svg)
 
 ## Future worth (FW)
 <!-- bite: df5b559c-adab-47ac-8634-ebbb751bdd21 -->
 
-Same idea as PW, but every cash flow is moved to the **end** of the project:
+Present worth brings all the money to the start. Annual worth spreads it over the years. There is one more place to put it: the end.
 
-$$FW = PW\,(F/P, i, n)$$
+> **Future worth is the total value of all the cash flows of a project at the end of its life, money in minus money out, at a given interest rate.**
 
-The decision rule is the same: FW > 0 accept, and the highest FW wins. Use it when you care about the value at the end, for example how much a savings plan will be worth at retirement.
+If you have the present worth, just carry it forward:
 
-## Worked example 6: future worth of Machine B
+$$FW = PW \times (F/P, i, n)$$
+
+The rules are the same. More than 0, accept. For several options that last the same number of years, pick the highest.
+
+When is it useful? When you care about the end. If you are saving to build a house in 10 years, you want to know how much you will have *then*.
+
+## Worked example 5: machine B at the end
 <!-- bite: 99a2f154-6c67-436f-b186-a4558d21a3b3 -->
 
-**Knowns:** $PW(B) = ₦1{,}188{,}771.26$ from lesson 11 (exact factors), $i = 10\%$, $n = 4$. **Want:** $FW = ?$
+**The question.** Machine B has a present worth of ₦1,188,830. It lasts 4 years, and the MARR is 10%. What is its future worth?
 
-**Put in the values:** $FW = 1{,}188{,}771.26 \times (F/P, 10\%, 4) = 1{,}188{,}771.26 \times 1.4641 = \mathbf{₦1{,}740{,}480}$ at the end of year 4. (The rounded-factor PW of ₦1,188,830 gives ₦1,740,566.)
+**The formula.** $FW = PW \times (F/P, i, n)$
 
-![Future worth of machine B at the end of year 4: its present worth of 1,188,771 naira grown forward at 10 percent for 4 years is a future worth of 1,740,480 naira, the same decision as present worth and annual worth seen from the end of the project](images/ee-12-fw-b.svg)
+**What we know:** $PW$ = ₦1,188,830, and $(F/P, 10\%, 4)$ = 1.4641. **What we want:** $FW$ = ?
 
-PW, AW and FW all give the same ranking because each is the others multiplied by a positive factor. The next method is different: it gives the answer as a percentage, and that brings a few traps.
+$$\begin{aligned}
+FW &= 1{,}188{,}830 \times 1.4641 &&\text{put the values in} \\
+FW &= \mathbf{1{,}740{,}566} &&\text{multiply, to the nearest naira}
+\end{aligned}$$
+
+At the end of year 4, it is worth **₦1,740,566**.
+
+![The 1,188,830 naira of machine B grows at 10 percent to 1,740,566 naira at the end of year 4.](images/ecn451-future-worth.svg)
+
+## Three answers, one decision
+<!-- bite: 43204783-7ba0-40a8-980b-4dee905aaf34 -->
+
+Look at both machines, all three ways:
+
+| | Machine A | Machine B | Winner |
+| --- | --- | --- | --- |
+| Present worth | ₦803,880 | ₦1,188,830 | B |
+| Annual worth | ₦253,624 a year | ₦375,076 a year | B |
+| Future worth | ₦1,176,961 | ₦1,740,566 | B |
+
+B wins every time. It must! They are the same money, seen from the start, from each year and from the end. So if two of your methods disagree, check your working. Somebody pressed the wrong key.
 
 ## Common pitfalls
 <!-- bite: ed5d3097-f128-4a3f-8dd8-31b253b05b12 -->
 
-1. **Spreading salvage with A/P instead of A/F.** Salvage is a future sum turned into a yearly saving: $S\,(A/F,i,n)$ (worked example 5). A/P is for spreading a present cost.
-2. **Comparing EACs computed at different rates or over different jobs.** EAC is only comparable for the same job at the same MARR.
-3. **Forgetting the repeatability assumption.** Saying "Y costs less per year" (worked example 3) silently assumes X is replaced identically at year 3. If no replacement will be bought, the comparison itself changes.
-4. **Setting lease and buy equal with different usage units.** Both EACs must be in the same $x$ — kilometres a year in worked example 4 — before you solve.
-5. **Reading AW > 0 as "big profit".** Worked example 5's ₦33,413 a year on a ₦4,000,000 machine is barely positive. Size matters alongside sign.
-6. **Expecting FW to disagree with PW.** FW is PW times a positive factor; rankings cannot change. If yours did, an arithmetic slip did it.
+1. **Using $A/P$ for the salvage value.** It comes at the end, so use $S\,(A/F, i, n)$.
+2. **Just dividing the price by the years.** 2,500,000 ÷ 5 = ₦500,000 forgets the interest. The right answer is ₦693,500.
+3. **Using the LCM with annual worth.** Each option uses its own life.
+4. **Picking the highest EAC.** It is a cost, so pick the lowest.
+5. **Comparing future worths of different lives.** One ends in year 3 and the other in year 6. Use annual worth.
 
 ## Limits: what annual worth assumes
 <!-- bite: 08c52d31-daa0-4275-9985-4c193948ce83 -->
 
-- **Repeatability is an assumption, not a fact.** Different-lives EAC comparisons need the shorter asset replaced like-for-like, at the same cost, forever. Technology change usually breaks that — which is a reason to state the assumption, not to abandon the method.
-- **Even yearly amounts are a model.** AW spreads lumpy real savings into a level yearly figure. Two projects with the same AW can have very different year-by-year cash risk.
-- **FW inherits PW's rate.** Moving everything to the end does not remove the MARR choice; it only changes the date on the answer.
+1. **You will really buy the same thing again.** If you need water for only 3 years, don't pay for a 6-year pump because its yearly cost is lower.
+2. **The price won't change.** The second pump may cost more, because of inflation. Or a better one may come out.
+3. **Every year looks the same.** An AW of ₦53,720 is a spread-out amount. The real money can be low one year and high the next.
+4. **The MARR still matters.** Change the rate, and every answer here changes.
 
 ## Check your understanding
 <!-- bite: bb79d846-9caa-4a44-9840-811327f7cbab -->
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="9f1ab858" answer="76662.48" sigfigs="4" tolerance="60" -->
-   A machine costs ₦2,000,000, gives a net benefit of ₦600,000 a year for 5 years, and has a salvage value of ₦200,000 at the end of year 5. The MARR is 12%, so (A/P, 12%, 5) = 0.2774 and (A/F, 12%, 5) = 0.1574. What is its annual worth, in naira?
+1. <!-- q: mcq id="e94ccd4a" -->
+   Machine P lasts 4 years and machine Q lasts 7 years. Both do the same job. Which method compares them with the least work?
+
+   - [ ] Present worth, each over its own life
+   - [x] Annual worth, each over its own life
+   - [ ] Future worth, each over its own life
+   - [ ] Adding up what each one costs
 
    <details><summary>Answer</summary>
 
-   AW = −2,000,000 × 0.2774 + 600,000 + 200,000 × 0.1574 = −554,800 + 600,000 + 31,480 ≈ ₦76,680 a year (₦76,662 with exact factors). Positive, so accept.
+   Annual worth. It gives a cost per year, so each machine can use its own life. Present worth would need 28 years, the LCM of 4 and 7.
 
    </details>
 
-2. <!-- q: exact id="b14cb3ab" answer="5400" accept="5,400|₦5,400" tolerance="5" -->
-   A project has a present worth of ₦20,000 over a 5-year life. At the MARR, (A/P, i, 5) = 0.2700. What is its annual worth, in naira?
+2. <!-- q: mcq id="5d3d46aa" -->
+   A project has an annual worth of +₦40,000 at a MARR of 12%. What does this mean?
+
+   - [ ] It earns exactly 12%
+   - [x] It earns more than 12%, with ₦40,000 a year left over
+   - [ ] It earns less than 12%
+   - [ ] It pays back ₦40,000 in total
 
    <details><summary>Answer</summary>
 
-   AW = PW × (A/P) = 20,000 × 0.2700 = ₦5,400 a year.
+   It pays for itself, gives you your 12%, and still leaves ₦40,000 every year. So accept it.
 
    </details>
 
-3. <!-- q: mcq id="e94ccd4a" -->
-   Machine P lasts 4 years and Machine Q lasts 7 years. Both do the same job. Which method compares them most directly?
-
-   - [ ] Present worth over each machine's own life
-   - [x] Annual worth (equivalent annual cost)
-   - [ ] Payback period
-   - [ ] Adding up each machine's costs
-
-   <details><summary>Answer</summary>
-
-   Annual worth. It compares cost per year, so different lives don't matter. Present worth over different lives is not a fair comparison.
-
-   </details>
-
-4. <!-- q: exact id="9751df9c" answer="19386.67" sigfigs="3" tolerance="20" -->
-   Leasing a van costs ₦0.20 per km. Buying one gives an equivalent annual cost of 0.05x + 2,908, where x is km a year. How many km a year make the two equal?
-
-   <details><summary>Answer</summary>
-
-   0.20x = 0.05x + 2,908, so 0.15x = 2,908 and x ≈ 19,387 km a year. Drive more than that and buying is cheaper.
-
-   </details>
-
-5. <!-- q: mcq id="12ec1dc6" -->
-   At 10%, Project S has PW = ₦500,000 and Project T has PW = ₦650,000, both over 4 years. Which has the higher future worth at the end of year 4?
+3. <!-- q: mcq id="12ec1dc6" -->
+   At 10%, project S has a present worth of ₦500,000 and project T has ₦650,000. Both last 4 years. Which one has the higher future worth?
 
    - [ ] Project S
    - [x] Project T
@@ -244,67 +348,123 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Project T. FW = PW × (F/P, 10%, 4), the same positive factor for both, so the ranking doesn't change.
+   Project T. Both are multiplied by the same factor, $(F/P, 10\%, 4)$, so the bigger one stays bigger.
+
+   </details>
+
+4. <!-- q: open id="4674314e" -->
+   Define equivalent annual cost. Explain why it can compare two machines with different lives, and state the assumption it makes. (4 marks)
+
+   <details><summary>Answer</summary>
+
+   Equivalent annual cost is the equal yearly amount that has the same value as all the costs of owning and running something, at a given interest rate.
+
+   It gives a cost per year. A year is the same length for both machines, so the comparison is fair even when one lasts longer.
+
+   It assumes repeatability: when a machine reaches the end of its life, it is replaced by the same one, at the same cost.
 
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: 9d7c134f-532b-41e8-b5e0-3f8e867229d3 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="dc31ea90" answer="8265.6" sigfigs="4" tolerance="5" -->
-   A project has a present worth of ₦36,000 over a 6-year life. At the MARR, $(A/P, i, 6) = 0.2296$. What is its annual worth, in naira?
+   A project has a present worth of ₦36,000 and lasts 6 years. The MARR is 10%, and (A/P, 10%, 6) = 0.2296. What is its annual worth, in naira?
 
    <details><summary>Answer</summary>
 
-   $AW = PW \times (A/P) = 36{,}000 \times 0.2296 = \mathbf{₦8{,}265.60}$ a year.
+   $AW = PW \times (A/P, i, n)$
+
+   - 36,000 × 0.2296 = **₦8,265.60 a year**
 
    </details>
 
-2. <!-- q: exact id="f48b0ebf" answer="366025" sigfigs="4" tolerance="30" -->
-   A project's present worth is ₦250,000 over a 4-year life. At 10%, $(F/P, 10\%, 4) = 1.4641$. What is its future worth at the end of year 4, in naira?
+2. <!-- q: exact id="9f1ab858" answer="76662.48" sigfigs="4" tolerance="60" -->
+   A machine costs ₦2,000,000, gives a net benefit of ₦600,000 a year for 5 years, and has a salvage value of ₦200,000. The MARR is 12%, (A/P, 12%, 5) = 0.2774 and (A/F, 12%, 5) = 0.1574. What is its annual worth, in naira?
 
    <details><summary>Answer</summary>
 
-   $FW = PW \times (F/P) = 250{,}000 \times 1.4641 = \mathbf{₦366{,}025}$.
+   $AW = -C_0\,(A/P, i, n) + A + S\,(A/F, i, n)$
+
+   - −2,000,000 × 0.2774 + 600,000 + 200,000 × 0.1574
+   - −554,800 + 600,000 + 31,480
+   - −554,800 + 631,480 = **₦76,680 a year**
+
+   It is more than 0, so accept.
 
    </details>
 
-3. <!-- q: exact id="0a57885b" answer="8022" accept="8,022|₦8,022" -->
-   Two pumps do the same job. Pump X: first cost ₦24,000, 4-year life, running cost ₦3,000 a year. Pump Y: first cost ₦30,000, 8-year life, running cost ₦2,400 a year. At 10%, $(A/P, 10\%, 4) = 0.3155$ and $(A/P, 10\%, 8) = 0.1874$. What is pump Y's equivalent annual cost, in naira?
+3. <!-- q: exact id="85457e0b" answer="272376.64" sigfigs="4" tolerance="60" -->
+   A generator costs ₦1,000,000, lasts 4 years and has a salvage value of ₦200,000. The rate is 10%, (A/P, 10%, 4) = 0.3155 and (A/F, 10%, 4) = 0.2155. What is its capital recovery, in naira a year?
 
    <details><summary>Answer</summary>
 
-   $EAC(Y) = 30{,}000 \times 0.1874 + 2{,}400 = 5{,}622 + 2{,}400 = \mathbf{₦8{,}022}$ a year — below X's $24{,}000 \times 0.3155 + 3{,}000 = ₦10{,}572$, so Y is cheaper per year despite the bigger first cost.
+   $CR = C_0\,(A/P, i, n) - S\,(A/F, i, n)$
+
+   - 1,000,000 × 0.3155 − 200,000 × 0.2155
+   - 315,500 − 43,100 = **₦272,400 a year**
 
    </details>
 
-4. <!-- q: exact id="76d0612a" answer="20000" accept="20,000" -->
-   Leasing a truck costs ₦0.25 per km. Buying one gives an equivalent annual cost of $0.08x + 3{,}400$, where $x$ is km a year. How many km a year make the two equal?
+4. <!-- q: exact id="0a57885b" answer="8022" accept="8,022|₦8,022" -->
+   Two fans do the same job. Fan P costs ₦24,000, lasts 4 years and costs ₦3,000 a year to run. Fan Q costs ₦30,000, lasts 8 years and costs ₦2,400 a year to run. The rate is 10%, (A/P, 10%, 4) = 0.3155 and (A/P, 10%, 8) = 0.1874. What is the equivalent annual cost of the cheaper one, in naira?
 
    <details><summary>Answer</summary>
 
-   $0.25x = 0.08x + 3{,}400$, so $0.17x = 3{,}400$ and $x = \mathbf{20{,}000}$ km a year. Drive more and buying is cheaper.
+   $EAC = C_0\,(A/P, i, n) + \text{running cost}$
+
+   - Fan P: 24,000 × 0.3155 + 3,000 = 7,572 + 3,000 = ₦10,572
+   - Fan Q: 30,000 × 0.1874 + 2,400 = 5,622 + 2,400 = **₦8,022**
+
+   Fan Q is cheaper per year.
+
+   </details>
+
+5. <!-- q: exact id="76d0612a" answer="20000" accept="20,000" -->
+   Leasing a truck costs ₦250 per km. Buying one costs 3,400,000 + 80x naira a year, where x is the km driven in a year. How many km a year make the two equal?
+
+   <details><summary>Answer</summary>
+
+   - 250x = 3,400,000 + 80x
+   - 250x − 80x = 3,400,000
+   - 170x = 3,400,000
+   - x = 3,400,000 ÷ 170 = **20,000 km a year**
+
+   Drive more than that, and buying is cheaper.
+
+   </details>
+
+6. <!-- q: exact id="f48b0ebf" answer="366025" sigfigs="4" tolerance="30" -->
+   A project has a present worth of ₦250,000 and lasts 4 years. The MARR is 10%, and (F/P, 10%, 4) = 1.4641. What is its future worth, in naira?
+
+   <details><summary>Answer</summary>
+
+   $FW = PW \times (F/P, i, n)$
+
+   - 250,000 × 1.4641 = **₦366,025**
 
    </details>
 
 ## Before moving on
 <!-- bite: d60d6448-299f-440d-afc6-42ad6669063b -->
 
-You can calculate annual worth and future worth, compare machines with different lives, and solve a lease-or-buy break-even. **Next:** [[engineering-economics/13-comparing-alternatives-3|Comparing Alternatives 3]]: the internal rate of return.
+You can find annual worth, capital recovery and future worth, compare different lives, and choose between leasing and buying. If you can explain why pump X needs only 3 years here, move on.
+
+**Next:** [[engineering-economics/13-comparing-alternatives-3|Comparing Alternatives 3]]. We know the oven earns more than 12%. But how much more? Is it 13% or 30%?
 
 ## Related
 <!-- bite: bb3660b6-6666-4113-bc19-322bfb905a76 -->
 
-- Previous: [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1]] — present worth and the MARR that annual worth spreads.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/27-break-even-analysis-2|Break-Even Analysis 2]]: more on the point where two options cost the same.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 04d3b441-d431-4424-8eb9-afbfb824c169 -->
 
-**Level:** Beginner. **Covers:** annual worth (equivalent annual cost) and future worth, in six formula-first worked examples (Machines A and B by AW with exact factors, PW-to-AW on the textbook machine, different-lives pumps, the FE lease-or-buy break-even, a fresh AW-with-salvage case, and Machine B's future worth), each pictured, with pitfalls and limits bites and a worked-problems quiz.
+**Level:** Beginner.
 
-**Where it sits:** lesson 12 of 38, part 2 of 4 on comparing alternatives.
+**Covers:** annual worth, equivalent annual cost, capital recovery, different lives, lease or buy, and future worth, with five worked examples: an oven, two machines, two pumps, a van and machine B at the end.
 
-**Source:** the author's own GEG 501 note, section 6. The different-lives pump example and the Machine B future worth were added for this lesson.
+**Source:** the author's own GEG 501 note, section 6. Capital recovery and the pumps were added from standard engineering economics. The amounts are made-up numbers.

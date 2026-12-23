@@ -110,9 +110,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
 16. **[[engineering-economics/12-comparing-alternatives-2|Annual cost comparisons]]**
    - [[engineering-economics/12-comparing-alternatives-2#What annual worth is|What annual worth is]]
    - [[engineering-economics/12-comparing-alternatives-2#The annual worth formula|The annual worth formula]]
-   - [[engineering-economics/12-comparing-alternatives-2#Worked example 1: Machine A or Machine B again, by annual worth|Worked examples]] (10)
+   - [[engineering-economics/12-comparing-alternatives-2#The AW decision rules|The AW decision rules]]
+   - [[engineering-economics/12-comparing-alternatives-2#Worked example 1: the oven, year by year|Worked example 1: the oven, year by year]]
+   - [[engineering-economics/12-comparing-alternatives-2#Capital recovery: the cost of owning|Capital recovery: the cost of owning]]
+   - [[engineering-economics/12-comparing-alternatives-2#Worked example 2: machine A or machine B, from the PW|Worked examples]] (2)
+   - [[engineering-economics/12-comparing-alternatives-2#Why you don't need the LCM|Why you don't need the LCM]]
+   - [[engineering-economics/12-comparing-alternatives-2#Lease or buy?|Lease or buy?]]
+   - [[engineering-economics/12-comparing-alternatives-2#Worked example 4: lease a van or buy it?|Worked example 4: lease a van or buy it?]]
    - [[engineering-economics/12-comparing-alternatives-2#Future worth (FW)|Future worth (FW)]]
-   - [[engineering-economics/12-comparing-alternatives-2#Worked example 6: future worth of Machine B|Worked example 6: future worth of Machine B]]
+   - [[engineering-economics/12-comparing-alternatives-2#Worked example 5: machine B at the end|Worked example 5: machine B at the end]]
+   - [[engineering-economics/12-comparing-alternatives-2#Three answers, one decision|Three answers, one decision]]
 17. **[[engineering-economics/13-comparing-alternatives-3|Internal rate of return]]**
    - [[engineering-economics/13-comparing-alternatives-3#What the rate of return is|What the rate of return is]]
    - [[engineering-economics/13-comparing-alternatives-3#Why PW = 0 gives the project's own rate|Why PW = 0 gives the project's own rate]]
