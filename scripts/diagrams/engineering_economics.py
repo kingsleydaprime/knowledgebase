@@ -313,39 +313,6 @@ def naira(v):
 
 # ---------- pictures ----------
 
-def cash_flow(name, title, flows, unit_h):
-    """flows: list of (year, amount, label). Upward arrows are benefits, downward are costs."""
-    years = max(y for y, _, _ in flows)
-    W, H = 170 + years * 130, 300
-    s = Svg(W, H, title)
-    base, left, step = 150, 60, 130
-    s.line(left - 20, base, left + years * step + 40, base, width=2)
-    for y in range(years + 1):
-        x = left + y * step
-        s.line(x, base - 5, x, base + 5, width=2)
-        s.text(x, base + 22 if not any(f[0] == y and f[1] < 0 for f in flows) else base - 10, y, size=12,
-               color='#374151')
-    s.text(left + years * step + 70, base + 5, 'year', size=12, color='#374151', anchor='end')
-    offsets = {}
-    for y, amt, label in flows:
-        k = offsets.get((y, amt > 0), 0)
-        offsets[(y, amt > 0)] = k + 1
-        x = left + y * step + k * 26
-        h = abs(amt) * unit_h
-        color = ACCENT if amt > 0 else TRUE
-        if amt > 0:
-            s.line(x, base, x, base - h, color=color, width=3)
-            s.path(f'M {x - 7:.1f} {base - h + 10:.1f} L {x:.1f} {base - h:.1f} L {x + 7:.1f} {base - h + 10:.1f}', color, 3)
-            s.text(x, base - h - 8, label, size=12, color=color, weight='bold')
-        else:
-            s.line(x, base, x, base + h, color=color, width=3)
-            s.path(f'M {x - 7:.1f} {base + h - 10:.1f} L {x:.1f} {base + h:.1f} L {x + 7:.1f} {base + h - 10:.1f}', color, 3)
-            s.text(x, base + h + 18, label, size=12, color=color, weight='bold')
-    s.text(W - 12, 20, 'up = benefit (in)', size=11, color=ACCENT, anchor='end')
-    s.text(W - 12, 36, 'down = cost (out)', size=11, color=TRUE, anchor='end')
-    s.save(name, OUT)
-
-
 def irr_curve():
     flows = [-500, 300, 300, 200]
     s = Svg(560, 360, 'Present worth of a 500 naira investment returning 300, 300 and 200 plotted against the interest '
@@ -563,15 +530,6 @@ def capital_budgeting_phases():
 
 if __name__ == '__main__':
     check_lessons()
-    cash_flow('ee-cash-flow-loan.svg',
-              'Cash flow diagram of a 1,000 naira loan at 8 percent from the borrower\'s side: an upward arrow of 1,000 '
-              'at year 0, a downward arrow of 580 at year 1 and a downward arrow of 540 at year 2',
-              [(0, 1000, '+1,000'), (1, -580, '−580'), (2, -540, '−540')], 0.1)
-    cash_flow('ee-cash-flow-machine.svg',
-              'Cash flow diagram of a 50,000 naira machine: a downward arrow of 50,000 at year 0, upward arrows of '
-              '20,000 at years 1, 2 and 3, and a separate upward arrow of 5,000 salvage at year 3',
-              [(0, -50000, '−50,000'), (1, 20000, '+20,000'), (2, 20000, '+20,000'), (3, 20000, '+20,000'),
-               (3, 5000, '+5,000')], 0.0024)
     irr_curve()
     book_value_methods()
     spider()

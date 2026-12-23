@@ -386,48 +386,6 @@ def ee03_cost_sheet_loss():
 
 # ---------- lesson 04 ----------
 
-def ee04_loan_fresh():
-    assert (2000 + 240, 2000 + 120) == (2240, 2120)
-    timeline('ee-04-loan-fresh.svg',
-             'Cash flow diagram of a 4,000 naira loan at 6 percent from the borrower side: an upward arrow of 4,000 '
-             'at year 0, a downward repayment of 2,240 at the end of year 1 (half the principal plus interest on the '
-             'full 4,000) and a downward repayment of 2,120 at the end of year 2 (half the principal plus interest '
-             'on the 2,000 still owed)',
-             2, [(0, 4000, '+4,000'), (1, -2240, '−2,240'), (2, -2120, '−2,120')])
-
-
-def ee04_lender_side():
-    timeline('ee-04-lender-side.svg',
-             'The same 4,000 naira loan at 6 percent drawn from the lender side: a downward arrow of 4,000 at year 0 '
-             'when the money leaves the bank, and upward arrows of 2,240 at the end of year 1 and 2,120 at the end of '
-             'year 2 when the repayments come back; every arrow is the opposite way round from the borrower side',
-             2, [(0, -4000, '−4,000'), (1, 2240, '+2,240'), (2, 2120, '+2,120')])
-
-
-def ee04_timing():
-    two_rows('ee-04-timing.svg',
-             'Start-of-period and end-of-period flows on one project: rent of 120,000 a year is paid at the start of '
-             'each year, so its downward arrows sit at years 0, 1 and 2, while revenue of 250,000 a year arrives at '
-             'the end of each year, so its upward arrows sit at years 1, 2 and 3; the two rows use the same naira '
-             'scale',
-             [('Rent paid at the START\\nof each year (₦120,000)', [(0, -120000, '−120,000'), (1, -120000, '−120,000'),
-                                                                    (2, -120000, '−120,000')]),
-              ('Revenue at the END\\nof each year (₦250,000)', [(1, 250000, '+250,000'), (2, 250000, '+250,000'),
-                                                               (3, 250000, '+250,000')])],
-             3, 250000)
-
-
-
-def ee04_pump_sketch():
-    assert 15000 + 4000 == 19000
-    timeline('ee-04-pump-sketch.svg',
-             'Cash flow diagram of a pump costing 36,000 naira at time 0: a downward arrow of 36,000 at year 0, '
-             'upward arrows of 15,000 at the ends of years 1, 2 and 3, and a separate upward arrow of 4,000 '
-             'salvage at the end of year 3, drawn beside the year-3 earnings rather than added to them',
-             3, [(0, -36000, '−36,000'), (1, 15000, '+15,000'), (2, 15000, '+15,000'),
-                 (3, 15000, '+15,000'), (3, 4000, '+4,000')])
-
-
 # ---------- lesson 05 ----------
 
 def ee05_growth_compare():
@@ -737,10 +695,6 @@ if __name__ == '__main__':
     ee03_marginal_cost()
     ee03_cost_sheet()
     ee03_cost_sheet_loss()
-    ee04_loan_fresh()
-    ee04_lender_side()
-    ee04_timing()
-    ee04_pump_sketch()
     ee05_growth_compare()
     ee05_future_worth()
     ee05_present_worth()

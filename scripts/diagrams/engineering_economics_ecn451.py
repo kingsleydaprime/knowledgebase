@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import os
@@ -368,6 +368,132 @@ def lesson_04():
               'a separate 5,000 up at 3', QUIZ_MACHINE, "The owner's side")
 
 
+# ---------------- lesson 05 ----------------
+
+def simple(p, i, n):
+    return p + p * i * n
+
+
+def compound(p, i, n):
+    return p * (1 + i) ** n
+
+
+def discount(f, i, n):
+    return f / (1 + i) ** n
+
+
+FIVE = [discount(1_000, 0.10, n) for n in range(1, 6)]
+
+
+def fair_rows(k, i=0.10):
+    """Every line of the fair generator table, to the nearest naira: today, three running costs, salvage."""
+    parts, run, salvage = GEN[k]
+    return [sum(p[1] for p in parts)] + [round(discount(run, i, n)) for n in (1, 2, 3)] + [-round(discount(salvage, i, 3))]
+
+
+def check_05():
+    assert close(200_000 * 0.05 * 4, 40_000) and close(simple(200_000, 0.05, 4), 240_000)
+    assert [round(compound(100_000, 0.10, n), 6) for n in (1, 2, 3)] == [110_000, 121_000, 133_100]
+    assert close(133_100 - simple(100_000, 0.10, 3), 3_100) and close(1.1 ** 3, 1.331)
+    assert close(1.08 ** 3, 1.259712) and close(compound(500_000, 0.08, 3), 629_856)
+    assert close(1.2 ** 3, 1.728) and close(discount(432_000, 0.20, 3), 250_000)
+    assert close(simple(100_000, 0.10, 5), 150_000) and close(compound(100_000, 0.10, 5), 161_051)
+    assert close(simple(100_000, 0.10, 20), 300_000) and round(compound(100_000, 0.10, 20)) == 672_750
+    assert close(compound(100_000, 0.05, 2), 110_250)
+    assert [round(v, 2) for v in FIVE] == [909.09, 826.45, 751.31, 683.01, 620.92]
+    assert round(sum(round(v, 2) for v in FIVE), 2) == 3_790.78 and round(sum(FIVE)) == 3_791 and 4_000 - 3_791 == 209
+    assert close(1.1 ** 4, 1.4641) and close(1.1 ** 5, 1.61051)
+    assert fair_rows('A') == [480_000, 218_182, 198_347, 180_316, -90_158] and sum(fair_rows('A')) == 986_687
+    assert fair_rows('B') == [450_000, 136_364, 123_967, 112_697, -45_079] and sum(fair_rows('B')) == 777_949
+    assert 986_687 - 777_949 == 208_738
+    # quiz, on fresh numbers
+    assert close(compound(10_000, 0.20, 2), 14_400) and close(simple(10_000, 0.20, 2), 14_000)
+    assert round(sum(discount(2_000, 0.10, n) for n in (1, 2, 3)), 2) == 4_973.70
+    assert close(150_000 * 0.06 * 3, 27_000) and close(compound(200_000, 0.12, 3), 280_985.6)
+    assert round(discount(800_000, 0.10, 2), 2) == 661_157.02
+    assert close(compound(50_000, 0.10, 2) - simple(50_000, 0.10, 2), 500)
+    assert close(0.10 * compound(60_000, 0.10, 2), 7_260)
+
+
+def chain(name, title, values, op, col, back=False, note=None):
+    """One box a year, joined by arrows that say what to multiply or divide by. values[0] is today."""
+    n = len(values)
+    w, gap = 118, (660 - 118 * n) / (n - 1)
+    s = Svg(700, 190 if note else 160, title)
+    for j, v in enumerate(values):
+        x = 20 + j * (w + gap)
+        s.rect(x, 60, w, 54, '#dbeafe', stroke=BLUE, width=1.5)
+        s.text(x + w / 2, 94, naira(v), size=18, weight='bold')
+        s.text(x + w / 2, 138, 'today' if j == 0 else f'year {j}', size=14)
+        if j < n - 1:
+            a, b = x + w + 6, x + w + gap - 6
+            arrow(s, *((b, 87, a, 87) if back else (a, 87, b, 87)), col, 3)
+            s.text((a + b) / 2, 44, op, size=15, color=col, weight='bold')
+    if note:
+        s.text(350, 172, note, size=14, color=GREEN, weight='bold')
+    s.save(name, OUT)
+
+
+def simple_or_compound():
+    s = Svg(700, 370, '100,000 naira at 10 percent for 20 years. Simple interest is a straight line that reaches 300,000. '
+                      'Compound interest is a curve that reaches 672,750')
+    p = Plot(s, 100, 300, 540, 250, (0, 20), (0, 700))
+    p.axes(xt=(5, 10, 15, 20), yt=(100, 200, 300, 400, 500, 600, 700))
+    p.curve(lambda n: simple(100, 0.10, n), BLUE, 0, 20)
+    p.curve(lambda n: compound(100, 0.10, n), RED, 0, 20)
+    s.circle(p.X(20), p.Y(300), 6, BLUE)
+    s.circle(p.X(20), p.Y(compound(100, 0.10, 20)), 6, RED)
+    s.text(p.X(19.6), p.Y(300) + 30, 'simple: ₦300,000', size=14, color=BLUE, anchor='end', weight='bold')
+    s.text(p.X(18.6), p.Y(672) + 6, 'compound: ₦672,750', size=14, color=RED, anchor='end', weight='bold')
+    s.text(370, 350, 'years', size=13)
+    s.text(100, 28, 'what ₦100,000 becomes (thousands of naira)', size=13, anchor='start')
+    s.save('ecn451-simple-or-compound.svg', OUT)
+
+
+def five_payments():
+    s = Svg(700, 330, 'Five payments of 1,000 naira, at the end of years 1 to 5. In today\'s money at 10 percent they are '
+                      'worth 909, 826, 751, 683 and 621 naira')
+    base, k = 260, 0.19
+    s.text(20, 28, 'Each payment is ₦1,000. The blue part is what it is worth today.', size=15, anchor='start', weight='bold')
+    for j, v in enumerate(FIVE):
+        x = 60 + 122 * j
+        s.rect(x, base - 1_000 * k, 80, 1_000 * k, PALE)
+        s.rect(x, base - v * k, 80, v * k, BLUE)
+        s.text(x + 40, base - v * k + 24, naira(v), size=15, color='#ffffff', weight='bold')
+        s.text(x + 40, base + 22, f'year {j + 1}', size=14)
+    s.line(40, base, 660, base, INK, 1.8)
+    s.text(20, 312, f'Together they are worth about {naira(sum(FIVE))} today, not ₦5,000.', size=14, anchor='start',
+           color=GREEN, weight='bold')
+    s.save('ecn451-five-payments.svg', OUT)
+
+
+def lesson_05():
+    two_bars('ecn451-simple-years.svg', 'Simple interest on 200,000 naira at 5 percent. The interest grows by the same 10,000 '
+             'each year: 210,000, 220,000, 230,000 and 240,000', 'What your cousin owes, with simple interest',
+             [(f'after {n} year' + 's' * (n > 1), [('principal ₦200,000', 200_000, BLUE),
+                                                   ('', simple(200_000, 0.05, n) - 200_000, ORANGE)]) for n in (1, 2, 3, 4)],
+             'The orange part is the interest: ₦10,000 more each year.')
+    two_bars('ecn451-compound-years.svg', 'Compound interest on 100,000 naira at 10 percent. After year 1: 110,000. Year 2: '
+             '121,000, of which 1,000 is interest on interest. Year 3: 133,100, of which 3,100 is interest on interest',
+             'What ₦100,000 becomes, with compound interest',
+             [(f'after {n} year' + 's' * (n > 1), [('principal ₦100,000', 100_000, BLUE), ('', 10_000 * n, ORANGE)]
+               + ([('', compound(100_000, 0.10, n) - simple(100_000, 0.10, n), RED)] if n > 1 else [])) for n in (1, 2, 3)],
+             'Orange: interest on the principal. Red: interest on interest.')
+    chain('ecn451-forward-three.svg', 'Going forward at 8 percent: 500,000 today, 540,000 after 1 year, 583,200 after 2 years, '
+          '629,856 after 3 years', [compound(500_000, 0.08, n) for n in range(4)], '× 1.08', GREEN)
+    chain('ecn451-back-three.svg', 'Coming back at 20 percent: 432,000 in year 3, 360,000 in year 2, 300,000 in year 1, '
+          '250,000 today', [discount(432_000, 0.20, 3 - n) for n in range(4)], '÷ 1.20', '#b45309', back=True)
+    simple_or_compound()
+    chain('ecn451-equivalent.svg', 'At 10 percent, 100,000 today, 110,000 in one year and 121,000 in two years are equivalent',
+          [compound(100_000, 0.10, n) for n in range(3)], '× 1.10', GREEN, note='At 10%, these three are equivalent.')
+    five_payments()
+    a, b = sum(fair_rows('A')), sum(fair_rows('B'))
+    two_bars('ecn451-generator-fair.svg', 'Cost of the generator options in today\'s money at 10 percent. Option A is 986,687 '
+             'naira and option B is 777,949', "The cost of 3 years of power, in today's money",
+             [('option A: new generator', [('', a, BLUE)]), ('option B: repair and solar panels', [('', b, GREEN)])],
+             f'Option B is cheaper by {naira(a - b)}.')
+
+
 # ---------------- lesson 19 ----------------
 
 M = 1_000_000
@@ -495,9 +621,11 @@ def lesson_19():
 if __name__ == '__main__':
     check_01()
     check_04()
+    check_05()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
     lesson_04()
+    lesson_05()
     lesson_19()
-    print('ecn451: numbers checked, 25 pictures drawn')
+    print('ecn451: numbers checked, 33 pictures drawn')
