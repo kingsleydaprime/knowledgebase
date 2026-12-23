@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>Present worth of the cost of 4 years: repairing the old mixer 1,270,582 naira, buying a new one 2,480,391 naira</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The cost of 4 years, in today's money</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">repair the old mixer (defender)</text>
+<rect x="20.0" y="70.0" width="245.9" height="36.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="275.9" y="94.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦1,270,582</text>
+<text x="20.0" y="138.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">buy a new mixer (challenger)</text>
+<rect x="20.0" y="148.0" width="480.0" height="36.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="510.0" y="172.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦2,480,391</text>
+<text x="20.0" y="230.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The old mixer wins, for now.</text>
+</svg>

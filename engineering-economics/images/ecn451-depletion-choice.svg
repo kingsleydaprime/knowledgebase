@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 328" width="700" height="328" role="img">
+<title>Percentage depletion is 6,000,000 naira, the limit is 5,000,000, and cost depletion is 12,000,000</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">How much depletion can the quarry use?</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">5% of the sales</text>
+<rect x="20.0" y="70.0" width="200.0" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="120.0" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">allowed</text>
+<rect x="220.0" y="70.0" width="40.0" height="36.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="270.0" y="94.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦6,000,000</text>
+<text x="20.0" y="138.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the limit on that way</text>
+<rect x="20.0" y="148.0" width="200.0" height="36.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="230.0" y="172.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦5,000,000</text>
+<text x="20.0" y="216.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">cost depletion</text>
+<rect x="20.0" y="226.0" width="480.0" height="36.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="510.0" y="250.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦12,000,000</text>
+<text x="20.0" y="308.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The red part is over the limit. Cost depletion is the biggest, so use it.</text>
+</svg>

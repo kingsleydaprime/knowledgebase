@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 14, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 14, 15, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -1291,6 +1291,81 @@ def lesson_14():
               for who, n in (('P', 2), ('Q', 5))], 'Blue pays back the ₦200,000. Payback never sees the green.')
 
 
+# ---------------- lesson 15 ----------------
+
+def book_value(fc, sv, n):
+    """The book value at the end of years 0 to n, with the same depreciation every year."""
+    return [fc - y * (fc - sv) / n for y in range(n + 1)]
+
+
+ALL_AT_ONCE, SHARED = [700_000 - 2_200_000] + [700_000] * 4, [700_000 - 440_000] * 5      # the baker's profits
+
+
+def check_15():
+    # 1: the oven
+    assert 2_500_000 - 300_000 == 2_200_000 and 2_200_000 / 5 == 440_000 and 3 * 440_000 == 1_320_000
+    assert book_value(2_500_000, 300_000, 5) == [2_500_000, 2_060_000, 1_620_000, 1_180_000, 740_000, 300_000]
+    # 2: its profit two ways
+    assert ALL_AT_ONCE[0] == -1_500_000 and SHARED[0] == 260_000 and sum(ALL_AT_ONCE) == sum(SHARED) == 1_300_000
+    # 3: the two mixers
+    assert round(factor('P/A', 0.10, 4), 4) == 3.1699 and round(factor('P/F', 0.10, 4), 4) == 0.6830
+    assert close(180_000 * 3.1699, 570_582) and close(90_000 * 3.1699, 285_291) and close(300_000 * 0.6830, 204_900)
+    assert 700_000 + 570_582 == 1_270_582 and 2_400_000 + 285_291 - 204_900 == 2_480_391
+    assert 2_480_391 - 1_270_582 == 1_209_809
+    # 4 and 5: the quarry
+    assert (96 * M - 6 * M) / 600_000 == 150 and 150 * 80_000 == 12 * M and 96 - 12 - 6 == 78
+    assert close(0.05 * 120 * M, 6 * M) and 0.5 * 10 * M == 5 * M
+    # the bag of rice, and the quiz
+    assert 80_000 / 4 == 20_000 and 5_000_000 - 500_000 == 4_500_000 and 6_000_000 / 8 == 750_000
+    assert 6_000_000 - 2_200_000 == 3_800_000 and book_value(900_000, 100_000, 4)[3] == 300_000
+    assert 40 * M / 200_000 * 15_000 == 3 * M and close(0.15 * 80 * M, 12 * M) and 0.5 * 30 * M == 15 * M
+
+
+def profit_two_ways():
+    s = Svg(700, 390, 'Profit of each year. Written all at once: a loss of 1,500,000 naira in year 1, then 700,000 a year. '
+                      'Shared equally: 260,000 every year')
+    zero, k = 150, 110 / M
+    s.text(20, 28, 'The profit of each year', size=15, anchor='start', weight='bold')
+    for x, col, lab in ((250, ORANGE, 'all in year 1'), (420, BLUE, 'shared equally')):
+        s.rect(x, 16, 16, 16, col)
+        s.text(x + 24, 29, lab, size=14, anchor='start')
+    for y in range(5):
+        x = 50 + 126 * y
+        for dx, v, col in ((0, ALL_AT_ONCE[y], ORANGE), (54, SHARED[y], BLUE)):
+            h = abs(v) * k
+            s.rect(x + dx, zero - h if v > 0 else zero, 46, h, col)
+            if v > 0:
+                s.text(x + dx + 23, zero - h - 8, naira(v), size=12, weight='bold')
+            else:
+                s.text(x + dx + 54, zero + h - 4, '−' + naira(-v), size=14, color=RED, anchor='start', weight='bold')
+        s.text(x + 50, 348, f'year {y + 1}', size=14)
+    s.line(40, zero, 680, zero, INK, 1.8)
+    s.text(20, 376, 'Both ways add up to ₦1,300,000 in 5 years.', size=14, anchor='start', color=GREEN, weight='bold')
+    s.save('ecn451-profit-two-ways.svg', OUT)
+
+
+def lesson_15():
+    columns('ecn451-oven-book-value.svg', 'Book value of the oven: 2,500,000 naira when new, then 2,060,000, 1,620,000, '
+            '1,180,000, 740,000 and 300,000 at the end of year 5', 'What the oven is worth in the books',
+            [('new' if y == 0 else f'year {y}', [(v, BLUE, '')] + ([(2_500_000 - v, PALE, '')] if y else []), naira(v))
+             for y, v in enumerate(book_value(2_500_000, 300_000, 5))],
+            'Blue is the book value. Grey is the depreciation so far.')
+    profit_two_ways()
+    two_bars('ecn451-old-or-new.svg', 'Present worth of the cost of 4 years: repairing the old mixer 1,270,582 naira, buying a '
+             'new one 2,480,391 naira', "The cost of 4 years, in today's money",
+             [('repair the old mixer (defender)', [('', 1_270_582, GREEN)]),
+              ('buy a new mixer (challenger)', [('', 2_480_391, RED)])], 'The old mixer wins, for now.')
+    two_bars('ecn451-quarry-year.svg', 'The quarry cost 96,000,000 naira. This year 12,000,000 was dug out, 78,000,000 of stone '
+             'is left, and the land is worth 6,000,000', 'Where the price of the quarry is after one year',
+             [('what the company paid', [('dug out', 12 * M, RED), ('stone still in the ground', 78 * M, BLUE),
+                                         ('', 6 * M, GREEN)])],
+             'Red is the depletion of this year, ₦12,000,000. The green end is the land.')
+    two_bars('ecn451-depletion-choice.svg', 'Percentage depletion is 6,000,000 naira, the limit is 5,000,000, and cost depletion '
+             'is 12,000,000', 'How much depletion can the quarry use?',
+             [('5% of the sales', [('allowed', 5 * M, BLUE), ('', 1 * M, RED)]), ('the limit on that way', [('', 5 * M, ORANGE)]),
+              ('cost depletion', [('', 12 * M, GREEN)])], 'The red part is over the limit. Cost depletion is the biggest, so use it.')
+
+
 # ---------------- lesson 19 ----------------
 
 M = 1_000_000
@@ -1426,6 +1501,7 @@ if __name__ == '__main__':
     check_12()
     check_13()
     check_14()
+    check_15()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
@@ -1438,5 +1514,6 @@ if __name__ == '__main__':
     lesson_12()
     lesson_13()
     lesson_14()
+    lesson_15()
     lesson_19()
-    print('ecn451: numbers checked, 87 pictures drawn')
+    print('ecn451: numbers checked, 92 pictures drawn')

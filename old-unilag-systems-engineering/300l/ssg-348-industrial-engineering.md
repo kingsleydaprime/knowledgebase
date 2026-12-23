@@ -150,14 +150,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/14-comparing-alternatives-4#Worked example 5: a soap factory|Worked example 5: a soap factory]]
    - [[engineering-economics/14-comparing-alternatives-4#Quick guide: which method?|Quick guide: which method?]]
 19. **[[engineering-economics/15-depreciation-1|Salvage value]]**
-   - [[engineering-economics/15-depreciation-1#Worked example 2: depreciable amount and book value|Worked example 2: depreciable amount and book value]]
+   - [[engineering-economics/15-depreciation-1#Depreciable amount and book value|Depreciable amount and book value]]
+   - [[engineering-economics/15-depreciation-1#Worked example 1: the oven in the books|Worked example 1: the oven in the books]]
+   - [[engineering-economics/15-depreciation-1#Why spread the cost?|Why spread the cost?]]
+   - [[engineering-economics/15-depreciation-1#Worked example 2: the baker's profit, two ways|Worked example 2: the baker's profit, two ways]]
    - [[engineering-economics/15-depreciation-1#Why we depreciate|Why we depreciate]]
-   - [[engineering-economics/15-depreciation-1#Replacement analysis: defender and challenger|Replacement analysis: defender and challenger]]
-   - [[engineering-economics/15-depreciation-1#Worked example 3: defender against challenger, in future money only|Worked examples]] (2)
+   - [[engineering-economics/15-depreciation-1#What can be depreciated?|What can be depreciated?]]
+   - [[engineering-economics/15-depreciation-1#Keep the old one, or replace it?|Keep the old one, or replace it?]]
+   - [[engineering-economics/15-depreciation-1#Worked example 3: repair the old mixer or buy a new one?|Worked example 3: repair the old mixer or buy a new one?]]
+   - [[engineering-economics/15-depreciation-1#What depletion is|What depletion is]]
+   - [[engineering-economics/15-depreciation-1#Two ways to find depletion|Two ways to find depletion]]
+   - [[engineering-economics/15-depreciation-1#Worked example 4: a year of digging, by cost|Worked examples]] (2)
 20. **[[engineering-economics/15-depreciation-1|Depreciation]]**
    - [[engineering-economics/15-depreciation-1#What depreciation is|What depreciation is]]
-   - [[engineering-economics/15-depreciation-1#Why spread the cost?|Why spread the cost?]]
-   - [[engineering-economics/15-depreciation-1#Worked example 1: the bus, all at once against spread|Worked examples]] (2)
    - [[engineering-economics/15-depreciation-1#Causes of depreciation|Causes of depreciation]]
 21. **[[planning-and-scheduling/01-what-a-project-is|Project management]]**
    - [[planning-and-scheduling/01-what-a-project-is#What a project is|What a project is]]

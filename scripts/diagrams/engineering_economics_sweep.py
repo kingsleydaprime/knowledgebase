@@ -461,14 +461,9 @@ def check_sweep_numbers_10_19():
     # 13: quiz answers
     assert close(1080 / 900 - 1, 0.20, 1e-9) and close(1950 / 1500 - 1, 0.30, 1e-9)
     assert close(8 + 2 * 60 / (60 + 20), 9.5, 1e-9)
-    assert 11000000 - 1500000 == 9500000 and 9200000 - 4400000 == 4800000 and 6000000 / 8 == 750000
     assert (7200000 - 1200000) / 6 == 1000000 and straight_line(6000000, 0, 6)[0] == 1000000
     assert close(book_values_check(8400000, straight_line(8400000, 900000, 7))[4], 4114285.71, 0.01)
     assert [round(d,2) for d in double_declining(5000000, 0, 5)][:2] == [2000000, 1200000]
-    # 15: bus spread, amounts/book value, defender vs challenger
-    assert 50000000 / 10 == 5000000 and 8400000 - 900000 == 7500000 and 8400000 - 3000000 == 5400000
-    assert close(700000 + 180000 * pa(.1, 4), 1270575.78, 0.01)
-    assert close(2400000 + 90000 * pa(.1, 4) - 300000 * pf(.1, 4), 2480383.85, 0.01)
     assert (7200000 - 1200000) / 6 == 1000000
     # 16: straight line + DDB tables and floor
     assert straight_line(12000000, 2000000, 5)[0] == 2000000
@@ -592,44 +587,6 @@ def timeline_wide(name, title, n, arrows, equiv=None, equiv_year=None, equiv_anc
         s.text(ex, 48, equiv, size=14, color=DARKORANGE, anchor=equiv_anchor, weight='bold')
     s.save(name, OUT)
 
-
-
-# ---------- lesson 15 ----------
-
-def ee15_bus_spread():
-    s = Svg(660, 420, 'Book value of a 50 million naira bus over 10 years two ways: charging the whole cost to '
-                      'year 1 drops the book value to zero at once, while spreading 5 million naira a year '
-                      'brings it down in a straight line to zero at year 10')
-    p = Plot(s, 105, 35, 430, 290, 0, 10, 0, 55)
-    p.axes(range(0, 11, 2), range(0, 51, 10), 'year', 'book value (₦ million)', yfmt=lambda v: f'{v:.0f}')
-    p.curve([(0, 50), (1, 0), (10, 0)], TRUE, dash='6 4')
-    p.curve([(t, 50 - 5 * t) for t in range(11)], PIX)
-    p.dot(0, 50, INK, 5)
-    s.text(*p.P(1.7, 5), 'all in year 1', size=12, color=TRUE, weight='bold')
-    s.text(*p.P(6, 27), 'spread: 5m a year', size=12, color=PIX, weight='bold')
-    s.save('ee-15-bus-spread.svg', OUT)
-
-
-def ee15_amounts_bv():
-    assert 8400000 - 900000 == 7500000 and 8400000 - 3000000 == 5400000
-    bars('ee-15-amounts-bv.svg',
-         'Three amounts for a machine with first cost 8,400,000 naira and salvage value 900,000 naira: the '
-         'depreciable amount is 7,500,000 naira, and after 3,000,000 naira of depreciation has been charged '
-         'the book value stands at 5,400,000 naira',
-         [(('First', 'cost'), 8400000, GREY), (('Depreciable', 'amount'), 7500000, PIX),
-          (('Book value', 'now'), 5400000, ACCENT)],
-         9500000, '₦', money)
-
-
-def ee15_defender():
-    assert close(700000 + 180000 * pa(.1, 4), 1270575.78, 0.01)
-    bars('ee-15-defender.svg',
-         'Present worth of future costs at 10 percent over 4 years: keeping the defender machine, with a '
-         '700,000 naira overhaul now and 180,000 naira a year to run, costs 1,270,576 naira in present worth, '
-         'while the challenger at 2,400,000 naira plus 90,000 naira a year less its salvage costs 2,480,384 '
-         'naira, so the defender is kept',
-         [(('Defender', 'future cost'), 1270576, ACCENT), (('Challenger', 'future cost'), 2480384, TRUE)],
-         2800000, '₦ (present worth)', money)
 
 
 # ---------- lesson 16 ----------
@@ -796,9 +753,6 @@ if __name__ == '__main__':
     ee10_fifo()
     ee10_fifo_author()
     ee10_depreciation_tax()
-    ee15_bus_spread()
-    ee15_amounts_bv()
-    ee15_defender()
     ee16_sl_bv()
     ee16_ddb_charges()
     ee16_floor_charges()
