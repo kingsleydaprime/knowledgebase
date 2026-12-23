@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 172" width="700" height="172" role="img">
+<title>The selling price of 1,400,000 naira: 1,180,000 is the book value, 154,000 is the gain she keeps and 66,000 is tax</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Where the selling price goes</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">selling price</text>
+<rect x="20.0" y="70.0" width="404.6" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="222.3" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">book value ₦1,180,000</text>
+<rect x="424.6" y="70.0" width="52.8" height="36.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="477.4" y="70.0" width="22.6" height="36.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="510.0" y="94.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦1,400,000</text>
+<text x="20.0" y="152.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Green is the gain she keeps, ₦154,000. Red is the tax, ₦66,000.</text>
+</svg>

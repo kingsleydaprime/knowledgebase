@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 14, 15, 16, 17, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 14, 15, 16, 17, 18, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -1556,6 +1556,73 @@ def lesson_17():
              'The blue part is the book value, ₦5,184,000.')
 
 
+# ---------------- lesson 18 ----------------
+
+SL_SAVED = [440_000 * 0.30] * 5
+DDB_SAVED = [d * 0.30 for d in OVEN_DDB]
+REAL_SAVED = [132_000 / 1.1 ** y for y in range(1, 6)]
+
+
+def cash_after_tax(sales, expenses, d, rate):
+    """(tax, net profit, cash flow), checked against the short formula."""
+    gp = sales - expenses
+    tax = (gp - d) * rate
+    assert close(gp - d - tax + d, gp * (1 - rate) + d * rate)
+    return tax, gp - d - tax, gp - tax
+
+
+def check_18():
+    # the uncle, and 1: the oven
+    assert close(10_000 * 0.3, 3_000) and close(8_000 * 0.3, 2_400) and close(2_000 * 0.3, 600)
+    assert close(700_000 * 0.3, 210_000) and close(260_000 * 0.3, 78_000) and close(440_000 * 0.3, 132_000)
+    assert 700_000 - 210_000 == 490_000 and 700_000 - 78_000 == 622_000 and 210_000 - 78_000 == 132_000
+    # 2: the block factory, and the short way
+    assert [round(v) for v in cash_after_tax(5 * M, 3_800_000, 400_000, 0.30)] == [240_000, 560_000, 960_000]
+    assert close(1_200_000 * 0.7, 840_000) and close(400_000 * 0.3, 120_000)
+    # 3: straight line or DDB
+    assert [round(v) for v in DDB_SAVED] == [300_000, 180_000, 108_000, 64_800, 7_200]
+    assert close(sum(DDB_SAVED), 660_000) and close(sum(SL_SAVED), 660_000)
+    pf = [round(factor('P/F', 0.10, y), 4) for y in range(1, 6)]
+    assert pf == [0.9091, 0.8264, 0.7513, 0.6830, 0.6209] and round(factor('P/A', 0.10, 5), 4) == 3.7908
+    rows = [round(a * b) for a, b in zip(DDB_SAVED, pf)]
+    assert rows == [272_730, 148_752, 81_140, 44_258, 4_470] and sum(rows) == 551_350
+    assert round(132_000 * 3.7908) == 500_386 and 551_350 - 500_386 == 50_964
+    # 4: the sale
+    assert close((1_400_000 - 1_180_000) * 0.3, 66_000) and 1_400_000 - 66_000 == 1_334_000 and 220_000 - 66_000 == 154_000
+    # 5: rising prices
+    assert [round(v) for v in REAL_SAVED] == [120_000, 109_091, 99_174, 90_158, 81_962] and round(1.1 ** 3, 3) == 1.331
+    # the quiz
+    assert round(60_000 * factor('P/A', 0.12, 3)) == 144_110
+    assert round(sum(v / 1.12 ** y for y, v in enumerate((90_000, 60_000, 30_000), 1))) == 149_542
+    assert close(cash_after_tax(800, 450, 100, 0.30)[1], 175) and close(cash_after_tax(1_000, 600, 150, 0.20)[2], 350)
+    assert close(10 * M * 0.3, 3 * M) and close(declining(50 * M, 0.4, 1)[0][0] * 0.3, 6 * M)
+    assert round(200_000 * 0.35 * 3.1699) == 221_893 and (1_500_000 - 900_000) * 0.25 == 150_000
+
+
+def lesson_18():
+    two_bars('ecn451-oven-tax.svg', "The baker's 700,000 naira. Without depreciation, 210,000 goes to tax and she keeps "
+             '490,000. With depreciation, 78,000 goes to tax and she keeps 622,000', 'Who gets the ₦700,000 from the oven?',
+             [('without depreciation', [('she keeps ₦490,000', 490_000, BLUE), ('tax ₦210,000', 210_000, RED)]),
+              ('with depreciation', [('she keeps ₦622,000', 622_000, BLUE), ('tax', 78_000, RED)])],
+             'Tax falls from ₦210,000 to ₦78,000. She keeps ₦132,000 more.')
+    two_bars('ecn451-block-factory.svg', 'The gross profit of 1,200,000 naira: 240,000 goes to tax, 560,000 is net profit and '
+             '400,000 is depreciation. The last two stay, 960,000 in all', 'Where the gross profit goes',
+             [('gross profit', [('tax', 240_000, RED), ('net profit ₦560,000', 560_000, BLUE),
+                                ('depreciation', 400_000, GREEN)])], 'Only the red part leaves. Blue and green stay: ₦960,000.')
+    pairs('ecn451-tax-timing.svg', 'Tax saved each year. DDB: 300,000, 180,000, 108,000, 64,800 and 7,200 naira. Straight '
+          'line: 132,000 every year', 'Tax saved each year, in naira',
+          (('double declining balance', ORANGE), ('straight line', BLUE)), list(zip(DDB_SAVED, SL_SAVED)),
+          'Both save ₦660,000. Double declining balance saves it sooner.')
+    two_bars('ecn451-oven-sold.svg', 'The selling price of 1,400,000 naira: 1,180,000 is the book value, 154,000 is the gain '
+             'she keeps and 66,000 is tax', 'Where the selling price goes',
+             [('selling price', [('book value ₦1,180,000', 1_180_000, BLUE), ('', 154_000, GREEN), ('', 66_000, RED)])],
+             'Green is the gain she keeps, ₦154,000. Red is the tax, ₦66,000.')
+    columns('ecn451-shrinking-saving.svg', "The tax saving is 132,000 naira every year, but in today's prices it is worth "
+            '120,000, 109,091, 99,174, 90,158 and 81,962', "What the ₦132,000 is worth in today's prices",
+            [(f'year {y}', [(v, BLUE, ''), (132_000 - v, PALE, '')], naira(v)) for y, v in enumerate(REAL_SAVED, 1)],
+            'Blue is what it can buy. Grey is what rising prices took.')
+
+
 # ---------------- lesson 19 ----------------
 
 EXPERTS = [400, 430, 520]                                              # millions of naira
@@ -1692,6 +1759,7 @@ if __name__ == '__main__':
     check_15()
     check_16()
     check_17()
+    check_18()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
@@ -1707,5 +1775,6 @@ if __name__ == '__main__':
     lesson_15()
     lesson_16()
     lesson_17()
+    lesson_18()
     lesson_19()
-    print('ecn451: numbers checked, 105 pictures drawn')
+    print('ecn451: numbers checked, 110 pictures drawn')

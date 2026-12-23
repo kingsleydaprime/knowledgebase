@@ -589,73 +589,6 @@ def timeline_wide(name, title, n, arrows, equiv=None, equiv_year=None, equiv_anc
 
 
 
-# ---------- lesson 18 ----------
-
-def ee18_tax_saving():
-    assert 750000 * .35 == 262500
-    bars('ee-18-tax-saving.svg',
-         'Tax saving from one year of depreciation: a charge of 750,000 naira deducted before tax at a 35 '
-         'percent tax rate saves 262,500 naira of tax, real cash that stays in the firm even though the '
-         'depreciation itself is not a cash outflow',
-         [(('Depreciation', 'charge'), 750000, GREY), (('Tax saved', 'at 35%'), 262500, ACCENT)],
-         850000, '₦', money)
-
-
-def ee18_aftertax():
-    assert close((200 - 50) * .3, 45, 1e-6) and close(200 * .7 + 50 * .3, 155, 1e-6) and close((200 - 50) * .7 + 50, 155, 1e-6)
-    bars('ee-18-aftertax.svg',
-         'One year of after-tax cash flow in the lesson example units: gross profit 200 after sales 500 less '
-         'expenses 300, taxable profit 150 after depreciation 50, tax 45, net profit 105, and cash flow 155 '
-         'after adding depreciation back, which also equals 200 times 0.7 plus 50 times 0.3',
-         [(('Gross', 'profit'), 200, PIX), (('Taxable', 'profit'), 150, GREY), (('Net', 'profit'), 105, ORANGE),
-          (('Cash', 'flow'), 155, ACCENT)],
-         230, '₦ (example units)', money)
-
-
-def ee18_fresh_cf():
-    assert close((900 - 520) * .75 + 120 * .25, 315, 1e-9)
-    bars('ee-18-fresh-cf.svg',
-         'A fresh after-tax cash flow year: sales 900 less expenses 520 give gross profit 380, depreciation '
-         '120 at a 25 percent tax rate gives net profit 195, and adding depreciation back gives a cash flow '
-         'of 315, matching 380 times 0.75 plus 120 times 0.25',
-         [(('Gross', 'profit'), 380, PIX), (('Net', 'profit'), 195, ORANGE), (('Cash', 'flow'), 315, ACCENT)],
-         430, '₦ (example units)', money)
-
-
-def ee18_timing():
-    sl = [75000] * 4
-    syds = [120000, 90000, 60000, 30000]
-    s = Svg(660, 410, 'Yearly tax savings at 30 percent on a 1,000,000 naira asset over 4 years: straight line '
-                      'saves a flat 75,000 naira a year, while sum-of-the-years digits saves 120,000, 90,000, '
-                      '60,000 and 30,000 naira; both total 300,000 naira, but the earlier SYD savings are '
-                      'worth 249,040 naira today against 237,740 naira for straight line at 10 percent')
-    left, baseline, hgt = 95, 320, 250
-    span = 660 - left - 50
-    slot = span / 4
-    for tick in range(5):
-        v = 150000 * tick / 4  # noqa: F841 (grid labels drawn below with fmt)
-        y = baseline - hgt * tick / 4
-        s.line(left, y, left + span, y, color=GRID, width=0.8)
-        s.text(left - 7, y + 4, money(v), size=11, color='#374151', anchor='end')
-    s.line(left, baseline, left + span, baseline, width=1.8)
-    for t in range(4):
-        cx = left + slot * t + slot / 2
-        for k, (v, color) in enumerate([(sl[t], PIX), (syds[t], ORANGE)]):
-            x = cx - 52 + k * 40
-            h = v / 150000 * hgt
-            s.rect(x, baseline - h, 32, h, color, opacity=0.9)
-            s.text(x + 16, baseline - h - 7, money(v), size=10, weight='bold')
-        s.text(cx, baseline + 20, f'Year {t + 1}', size=11, color='#374151')
-    for k, (lab, color) in enumerate([('Straight line', PIX), ('SYD', ORANGE)]):
-        y = 60 + k * 24
-        s.line(400, y - 4, 425, y - 4, color=color, width=4)
-        s.text(431, y, lab, size=12, anchor='start', weight='bold')
-    s.text(400, 118, 'PV: SL 237,740 · SYD 249,040', size=12, color=INK, anchor='start', weight='bold')
-    s.save('ee-18-timing.svg', OUT)
-
-
-# ---------- lesson 19 ----------
-
 if __name__ == '__main__':
     check_sweep_numbers_10_19()
     ee10_bracket_creep()
@@ -663,10 +596,6 @@ if __name__ == '__main__':
     ee10_fifo()
     ee10_fifo_author()
     ee10_depreciation_tax()
-    ee18_tax_saving()
-    ee18_aftertax()
-    ee18_fresh_cf()
-    ee18_timing()
 
 
 # ---------- wave 4 (lessons 20-29), appended; existing functions unchanged ----------
@@ -1862,15 +1791,6 @@ def ee_lonely09_combined():
                   2, [(2, 800000, '+800,000')], equiv='P = 566,836 today', equiv_year=0, equiv_anchor='start')
 
 
-def ee_lonely18_cf():
-    bars('ee-lonely18-cf.svg',
-         'Annual cash flow formula on fresh figures in example units: sales 800 less expenses 500 give gross '
-         'profit 300, depreciation 100 at a 30 percent tax rate gives net profit 140, and cash flow is 240 '
-         'after adding depreciation back, matching 300 times 0.7 plus 100 times 0.3',
-         [(('Gross', 'profit'), 300, PIX), (('Net', 'profit'), 140, ORANGE), (('Cash', 'flow'), 240, ACCENT)],
-         340, '₦ (example units)', money)
-
-
 def ee_lonely21_curve():
     b = math.log(.9) / math.log(2)
     s = Svg(640, 400, 'Learning curve on a fresh 90 percent rate with first unit 250 hours: hours per unit fall '
@@ -1982,7 +1902,6 @@ if __name__ == '__main__':
     ee_lonely03()
     ee_lonely09_pi()
     ee_lonely09_combined()
-    ee_lonely18_cf()
     ee_lonely21_curve()
     ee_cp1_cashflow()
     ee_cp2_bv()
