@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img">
+<title>Fuel bills of 100,000, 105,000 and 110,250 naira. Brought back to today they are worth 90,909, 86,777 and 82,832 naira</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">On top: the fuel bill. Blue: what it is worth today.</text>
+<rect x="60.0" y="117.5" width="80.0" height="152.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="141.5" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦90,909</text>
+<rect x="60.0" y="102.2" width="80.0" height="15.3" fill="#d1d5db" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="94.2" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦100,000</text>
+<text x="100.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">year 1</text>
+<rect x="260.0" y="124.4" width="80.0" height="145.6" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="300.0" y="148.4" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦86,777</text>
+<rect x="260.0" y="93.8" width="80.0" height="30.6" fill="#d1d5db" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="300.0" y="85.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦105,000</text>
+<text x="300.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">year 2</text>
+<rect x="460.0" y="131.0" width="80.0" height="139.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="155.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦82,832</text>
+<rect x="460.0" y="85.0" width="80.0" height="46.0" fill="#d1d5db" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦110,250</text>
+<text x="500.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">year 3</text>
+<line x1="40.0" y1="270.0" x2="660.0" y2="270.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="20.0" y="330.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The blue parts add up to about ₦260,518.</text>
+</svg>

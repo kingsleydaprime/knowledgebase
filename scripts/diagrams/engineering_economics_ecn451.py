@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import os
@@ -589,6 +589,114 @@ def lesson_06():
               'year 4', [(y, -50_000, 'saved') for y in range(4)] + [(4, 255_255, 'collected')], "The saver's side")
 
 
+# ---------------- lesson 07 ----------------
+
+def arithmetic(base, g, n):
+    return [base + k * g for k in range(n)]
+
+
+def geometric(first, g, n):
+    return [first * (1 + g) ** k for k in range(n)]
+
+
+def worth_today(bills, i):
+    return [discount(v, i, y) for y, v in enumerate(bills, 1)]
+
+
+def a_g(i, n):
+    return 1 / i - n / ((1 + i) ** n - 1)
+
+
+def p_g(i, n):
+    return ((1 + i) ** n - 1 - i * n) / (i * i * (1 + i) ** n)
+
+
+def geometric_worth(first, g, i, n):
+    return n * first / (1 + i) if g == i else first * (1 - ((1 + g) / (1 + i)) ** n) / (i - g)
+
+
+BILLS = arithmetic(50_000, 10_000, 5)
+WASTE = arithmetic(90_000, -10_000, 5)
+
+
+def check_07():
+    assert BILLS == [50_000, 60_000, 70_000, 80_000, 90_000] and WASTE == BILLS[::-1] and average(BILLS) == 70_000
+    assert (52_000 - 34_000) / 3 == 6_000 and arithmetic(34_000, 6_000, 6) == [34_000, 40_000, 46_000, 52_000, 58_000, 64_000]
+    assert round(5 / 0.61051, 4) == 8.1899 and round(a_g(0.10, 5), 4) == 1.8101 and round(p_g(0.10, 5), 4) == 6.8618
+    assert close(50_000 + 10_000 * 1.8101, 68_101) and close(90_000 - 10_000 * 1.8101, 71_899)
+    assert close(50_000 * 3.7908, 189_540) and close(10_000 * 6.8618, 68_618) and 189_540 + 68_618 == 258_158
+    assert round(68_101 * 3.7908) == 258_157 and round(sum(worth_today(BILLS, 0.10))) == 258_157
+    assert [round(v) for v in worth_today(BILLS, 0.10)] == [45_455, 49_587, 52_592, 54_641, 55_883]
+    assert round(50_000 * factor('P/A', 0.10, 5)) == 189_539 and round(258_158 * 1.61051) == 415_766
+    assert [round(v) for v in geometric(100_000, 0.05, 3)] == [100_000, 105_000, 110_250]
+    assert round(1.05 / 1.10, 6) == 0.954545 and round((1.05 / 1.10) ** 3, 5) == 0.86974 and close(0.13026 / 0.05, 2.6052)
+    fuel = worth_today(geometric(100_000, 0.05, 3), 0.10)
+    assert [round(v) for v in fuel] == [90_909, 86_777, 82_832] and 90_909 + 86_777 + 82_832 == 260_518
+    assert close(sum(fuel), geometric_worth(100_000, 0.05, 0.10, 3)) and round(sum(fuel)) == 260_518
+    assert close(sum(worth_today(geometric(110_000, 0.10, 4), 0.10)), 400_000)
+    assert close(geometric_worth(110_000, 0.10, 0.10, 4), 400_000)
+    # quiz, on fresh numbers
+    assert (46_000 - 28_000) / 3 == 6_000 and [round(v) for v in geometric(20_000, 0.20, 3)] == [20_000, 24_000, 28_800]
+    assert round(a_g(0.08, 4), 4) == 1.4040 and abs(20_000 + 5_000 * a_g(0.08, 4) - 27_019.8) < 0.1
+    assert round(factor('P/A', 0.09, 4), 4) == 3.2397 and round(p_g(0.09, 4), 4) == 4.5113
+    assert abs(sum(worth_today(arithmetic(30_000, 2_000, 4), 0.09)) - 106_214) < 3
+    assert round(1.08 / 1.12, 6) == 0.964286 and round((1.08 / 1.12) ** 3, 5) == 0.89664
+    assert abs(geometric_worth(60_000, 0.08, 0.12, 3) - 155_040) < 5
+    assert close(geometric_worth(56_000, 0.12, 0.12, 5), 250_000)
+
+
+def columns(name, title, heading, cols, note, line=None):
+    """Stacked columns. cols: (year label, [(naira, colour, text inside)], text on top); line: naira, drawn dashed."""
+    s = Svg(700, 350, title)
+    base, k = 270, 185 / max(sum(p[0] for p in c[1]) for c in cols)
+    gap = 600 / len(cols)
+    w = min(80, gap - 20)
+    s.text(20, 28, heading, size=15, anchor='start', weight='bold')
+    for j, (lab, parts, top) in enumerate(cols):
+        x, y = 60 + gap * j, base
+        for v, col, inside in parts:
+            y -= v * k
+            s.rect(x, y, w, v * k, col)
+            if inside:
+                s.text(x + w / 2, y + (v * k / 2 + 5 if line else min(v * k / 2 + 5, 24)), inside, size=13, color='#ffffff', weight='bold')
+        s.text(x + w / 2, y - 8, top, size=14, weight='bold')
+        s.text(x + w / 2, base + 22, lab, size=14)
+    s.line(40, base, 660, base, INK, 1.8)
+    if line:
+        s.line(40, base - line * k, 660, base - line * k, RED, 2.5, '8 5')
+    s.text(20, 330, note, size=14, anchor='start', color=RED if line else GREEN, weight='bold')
+    s.save(name, OUT)
+
+
+def lesson_07():
+    def plain(bills, col=BLUE, inside=False):
+        return [(f'year {y}', [(v, col, naira(v) if inside else '')], '' if inside else naira(v)) for y, v in enumerate(bills, 1)]
+
+    def today(bills, i):
+        return [(f'year {y}', [(p, BLUE, naira(p)), (v - p, PALE, '')], naira(v))
+                for y, (v, p) in enumerate(zip(bills, worth_today(bills, i)), 1)]
+
+    columns('ecn451-gradient-parts.svg', 'Generator bills for five years. The blue base is 50,000 naira every year. The orange '
+            'gradient part is 0, 10,000, 20,000, 30,000 and 40,000 naira', 'The generator bill each year',
+            [(f'year {y}', [(50_000, BLUE, 'base')] + ([(v - 50_000, ORANGE, '')] if y > 1 else []), naira(v))
+             for y, v in enumerate(BILLS, 1)], 'Orange is the gradient part. It starts in year 2.')
+    columns('ecn451-gradient-find.svg', 'Repair costs of the pump: 34,000, 40,000, 46,000, 52,000, 58,000 and 64,000 naira',
+            'The pump: ₦6,000 more every year', plain(arithmetic(34_000, 6_000, 6)),
+            'From year 1 to year 4 there are 3 steps, not 4.')
+    columns('ecn451-gradient-flat.svg', 'The five generator bills with a dashed line across them at 68,101 naira',
+            'The rising bills, and one flat payment', plain(BILLS, inside=True), 'Dashed line: ₦68,101 every year has the same value.',
+            line=68_101)
+    columns('ecn451-gradient-today.svg', 'The five generator bills. Brought back to today they are worth 45,455, 49,587, '
+            '52,592, 54,641 and 55,883 naira', 'On top: the bill. Blue: what it is worth today.', today(BILLS, 0.10),
+            'The blue parts add up to about ₦258,157.')
+    columns('ecn451-gradient-falling.svg', 'Waste of 90,000, 80,000, 70,000, 60,000 and 50,000 naira, with a dashed line at '
+            '71,899 naira', 'The falling waste, and one flat amount', plain(WASTE, GREEN, inside=True),
+            'Dashed line: ₦71,899 every year has the same value.', line=71_899)
+    columns('ecn451-geometric-today.svg', 'Fuel bills of 100,000, 105,000 and 110,250 naira. Brought back to today they are '
+            'worth 90,909, 86,777 and 82,832 naira', 'On top: the fuel bill. Blue: what it is worth today.',
+            today(geometric(100_000, 0.05, 3), 0.10), 'The blue parts add up to about ₦260,518.')
+
+
 # ---------------- lesson 19 ----------------
 
 M = 1_000_000
@@ -718,11 +826,13 @@ if __name__ == '__main__':
     check_04()
     check_05()
     check_06()
+    check_07()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
     lesson_04()
     lesson_05()
     lesson_06()
+    lesson_07()
     lesson_19()
-    print('ecn451: numbers checked, 40 pictures drawn')
+    print('ecn451: numbers checked, 46 pictures drawn')

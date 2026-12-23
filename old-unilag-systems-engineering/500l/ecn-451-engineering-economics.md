@@ -69,10 +69,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/06-interest-factors-1#What if you pay at the start of the year?|What if you pay at the start of the year?]]
 5. **[[engineering-economics/07-interest-factors-2|Arithmetic and geometric gradient series]]**
    - [[engineering-economics/07-interest-factors-2#What a gradient series is|What a gradient series is]]
-   - [[engineering-economics/07-interest-factors-2#The gradient factors|The gradient factors]]
-   - [[engineering-economics/07-interest-factors-2#Worked example 1: spotting the base and the gradient|Worked examples]] (9)
-   - [[engineering-economics/07-interest-factors-2#Using the factors|Using the factors]]
-   - [[engineering-economics/07-interest-factors-2#Payments at the start or end of a period|Payments at the start or end of a period]]
+   - [[engineering-economics/07-interest-factors-2#Arithmetic gradient: two parts|Arithmetic gradient: two parts]]
+   - [[engineering-economics/07-interest-factors-2#Worked example 1: finding G|Worked example 1: finding G]]
+   - [[engineering-economics/07-interest-factors-2#The two gradient factors|The two gradient factors]]
+   - [[engineering-economics/07-interest-factors-2#Worked example 2: one flat payment, using A/G|Worked examples]] (3)
+   - [[engineering-economics/07-interest-factors-2#Geometric gradient|Geometric gradient]]
+   - [[engineering-economics/07-interest-factors-2#Worked example 5: fuel that rises by 5%|Worked example 5: fuel that rises by 5%]]
+   - [[engineering-economics/07-interest-factors-2#When the growth and the interest are equal|When the growth and the interest are equal]]
+   - [[engineering-economics/07-interest-factors-2#Getting factors from a table or a spreadsheet|Getting factors from a table or a spreadsheet]]
 6. **[[engineering-economics/08-nominal-and-effective-interest|Capitalised cost and nominal and effective interest]]**
    - [[engineering-economics/08-nominal-and-effective-interest#What nominal and effective interest are|What nominal and effective interest are]]
    - [[engineering-economics/08-nominal-and-effective-interest#The effective rate formula|The effective rate formula]]

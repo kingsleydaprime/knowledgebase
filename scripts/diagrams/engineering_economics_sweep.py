@@ -392,71 +392,6 @@ def ee03_cost_sheet_loss():
 
 # ---------- lesson 07 ----------
 
-def ee07_gradient_split():
-    assert close(50000 + 10000 * ag(.1, 5), 68101.26, 0.01)
-    groups = []
-    for t in range(1, 6):
-        segs = [(50000, PIX, '50,000')]
-        if 10000 * (t - 1):
-            segs.append((10000 * (t - 1), ORANGE, money(10000 * (t - 1))))
-        groups.append(((f'Year {t}',), segs, money(50000 + 10000 * (t - 1))))
-    stacked_bars('ee-07-gradient-split.svg',
-                 'A rising maintenance cost split into a flat base of 50,000 naira every year, in blue, plus a '
-                 'gradient of 0, 10,000, 20,000, 30,000 and 40,000 naira in orange: the yearly totals are 50,000, '
-                 '60,000, 70,000, 80,000 and 90,000 naira, and the dashed line at 68,101 naira is the equal yearly '
-                 'amount with the same worth at 10 percent',
-                 groups, 100000, '₦', money, hline=(68101, 'equal yearly 68,101'))
-
-
-def ee07_gradient_present():
-    assert close(50000 * pa(.1, 5) + 10000 * pg(.1, 5), 258157.35, 0.01)
-    arrows = [(t, -(50000 + 10000 * (t - 1)), f'−{money(50000 + 10000 * (t - 1))}') for t in range(1, 6)]
-    timeline('ee-07-gradient-present.svg',
-             'Present worth of the rising maintenance bills: payments of 50,000, 60,000, 70,000, 80,000 and 90,000 '
-             'naira at the ends of years 1 to 5 are worth 258,157 naira today at 10 percent, found as the base '
-             'annuity plus the gradient part',
-             5, arrows, equiv='P = 258,157 today', equiv_year=0, equiv_anchor='start')
-
-
-def ee07_gradient_pure():
-    assert close(8000 * pg(.1, 5), 54894.41, 0.01)
-    bars('ee-07-gradient-pure.svg',
-         'A pure gradient series with no base amount: nothing in year 1, then 8,000, 16,000, 24,000 and 32,000 '
-         'naira in years 2 to 5, worth 54,894 naira today at 10 percent',
-         [((f'Year {t}',), 8000 * (t - 1), ORANGE if t > 1 else '#d1d5db') for t in range(1, 6)],
-         36000, '₦', money)
-
-
-def ee07_gradient_declining():
-    assert close(90000 - 10000 * ag(.1, 5), 71898.74, 0.01)
-    bars('ee-07-gradient-declining.svg',
-         'A falling gradient series: costs of 90,000, 80,000, 70,000, 60,000 and 50,000 naira in years 1 to 5, a '
-         'base of 90,000 with a gradient of minus 10,000 a year; at 10 percent the equal yearly amount is 71,899 '
-         'naira, because the A/G factor is simply multiplied by a negative gradient',
-         [((f'Year {t}',), 90000 - 10000 * (t - 1), PIX) for t in range(1, 6)],
-         100000, '₦', money)
-
-
-
-def ee07_identify():
-    assert 34000 + 3 * 6000 == 52000
-    bars('ee-07-identify.svg',
-         'A cost of 34,000 naira in year 1 rising by 6,000 naira a year: yearly amounts of 34,000, 40,000, 46,000 '
-         'and 52,000 naira over 4 years, so the base amount is 34,000 naira and the gradient G is 6,000 naira',
-         [((f'Year {t}',), 34000 + 6000 * (t - 1), PIX) for t in range(1, 5)],
-         58000, '₦', money)
-
-
-def ee07_gradient_future():
-    assert close(8000 * pg(.1, 5) * fp(.1, 5), 88408, 0.01)
-    arrows = [(t, 8000 * (t - 1), f'+{money(8000 * (t - 1))}') for t in range(2, 6)]
-    timeline('ee-07-gradient-future.svg',
-             'Future worth of a pure gradient series: amounts of 0, 8,000, 16,000, 24,000 and 32,000 naira at the '
-             'ends of years 1 to 5 at 10 percent accumulate to 88,408 naira at the end of year 5, found by moving '
-             'the gradient to today with P/G and then forward with F/P',
-             5, arrows, equiv='F = 88,408 at year 5', equiv_year=5)
-
-
 # ---------- lesson 08 ----------
 
 def ee08_effective_bars():
@@ -586,12 +521,6 @@ if __name__ == '__main__':
     ee03_marginal_cost()
     ee03_cost_sheet()
     ee03_cost_sheet_loss()
-    ee07_gradient_split()
-    ee07_gradient_present()
-    ee07_gradient_pure()
-    ee07_gradient_declining()
-    ee07_identify()
-    ee07_gradient_future()
     ee08_effective_bars()
     ee08_monthly_loan()
     ee08_continuous()
