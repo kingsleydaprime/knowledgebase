@@ -461,21 +461,10 @@ def check_sweep_numbers_10_19():
     # 13: quiz answers
     assert close(1080 / 900 - 1, 0.20, 1e-9) and close(1950 / 1500 - 1, 0.30, 1e-9)
     assert close(8 + 2 * 60 / (60 + 20), 9.5, 1e-9)
-    # 14: BCR, payback (simple 2.75y, discounted ~3.30y), ROI/payout
-    assert close(49 / 52, 0.9423, 5e-5) and close(15 / 10, 1.5, 1e-9) and close(20 / 14, 1.4286, 5e-5)
-    assert (150000 + 180000 + 200000) == 530000 and close(2 + 150000 / 200000, 2.75, 1e-9)
-    cfs = [150000, 180000, 200000, 220000]
-    disc = [c * pf(.1, t) for t, c in enumerate(cfs, 1)]
-    assert close(-480000 + sum(cfs[:2]), -150000, 1e-6) and close(-480000 + sum(cfs[:3]), 50000, 1e-6)
-    assert close(-480000 + sum(disc[:3]), -44613.07, 0.01)
-    assert close(3 + (480000 - sum(disc[:3])) / disc[3], 3.30, 0.01)
-    assert close(22 / 16, 1.375, 1e-9) and close(21 / 120 * 100, 17.5, 1e-9)
-    assert 540000 / 180000 == 3 and 9000000 / 60000000 * 100 == 15
     assert 11000000 - 1500000 == 9500000 and 9200000 - 4400000 == 4800000 and 6000000 / 8 == 750000
     assert (7200000 - 1200000) / 6 == 1000000 and straight_line(6000000, 0, 6)[0] == 1000000
     assert close(book_values_check(8400000, straight_line(8400000, 900000, 7))[4], 4114285.71, 0.01)
     assert [round(d,2) for d in double_declining(5000000, 0, 5)][:2] == [2000000, 1200000]
-    assert (120000000 + 20000000) / 35000000 == 4.0
     # 15: bus spread, amounts/book value, defender vs challenger
     assert 50000000 / 10 == 5000000 and 8400000 - 900000 == 7500000 and 8400000 - 3000000 == 5400000
     assert close(700000 + 180000 * pa(.1, 4), 1270575.78, 0.01)
@@ -603,67 +592,6 @@ def timeline_wide(name, title, n, arrows, equiv=None, equiv_year=None, equiv_anc
         s.text(ex, 48, equiv, size=14, color=DARKORANGE, anchor=equiv_anchor, weight='bold')
     s.save(name, OUT)
 
-
-
-# ---------- lesson 14 ----------
-
-def ee14_bcr_road():
-    bars('ee-14-bcr-road.svg',
-         'Benefit-cost ratio of a road project: present value of benefits 18 billion naira against present '
-         'value of costs 12 billion naira, a ratio of 1.5, so every naira spent returns 1.50 naira of benefit '
-         'and the project is accepted',
-         [(('PV of', 'benefits'), 18, ACCENT), (('PV of', 'costs'), 12, TRUE)],
-         21, '₦ billion', lambda v: f'{v:.0f}')
-
-
-def ee14_bcr_cap():
-    assert close(49 / 52, 0.9423, 5e-5)
-    bars('ee-14-bcr-cap.svg',
-         'A capitalized public project that fails the benefit-cost test: capitalized benefits of 49 million '
-         'dollars against capitalized costs of 52 million dollars, being 40 million first cost plus 12 million '
-         'capitalized perpetual annual cost, a benefit-cost ratio of 0.94 and a net of minus 3 million dollars',
-         [(('Capitalized', 'benefits'), 49, ACCENT), (('Capitalized', 'costs'), 52, TRUE)],
-         60, '$ million', lambda v: f'{v:.0f}')
-
-
-def ee14_bcr_mutex():
-    bars('ee-14-bcr-mutex.svg',
-         'Two mutually exclusive projects and the extra step between them: A has a benefit-cost ratio of 1.50, '
-         'B has 1.43, but the incremental step from A to B brings 5 more benefit for 4 more cost, an '
-         'incremental ratio of 1.25 above 1, so the extra spending adds value when money is not limited',
-         [(('A', 'BCR'), 1.5, PIX), (('B', 'BCR'), 1.43, GREY), (('Incremental', 'A to B'), 1.25, ACCENT)],
-         1.75, 'ratio', lambda v: f'{v:.2f}'.rstrip('0').rstrip('.') if v else '0')
-
-
-def ee14_payback():
-    cfs = [150000, 180000, 200000, 220000]
-    disc = [c * pf(.1, t) for t, c in enumerate(cfs, 1)]
-    assert close(-480000 + sum(disc[:3]), -44613.07, 0.01)
-    s = Svg(660, 420, 'Cumulative cash flow for a 480,000 naira machine bringing in 150,000, 180,000, 200,000 '
-                      'and 220,000 naira over 4 years: undiscounted, the cumulative line crosses zero at 2.75 '
-                      'years, the simple payback; discounted at 10 percent it crosses at about 3.30 years, the '
-                      'discounted payback')
-    p = Plot(s, 110, 35, 420, 290, 0, 4, -500000, 300000)
-    p.axes(range(0, 5), range(-400000, 300001, 200000), 'year', 'cumulative cash flow (₦)', yfmt=money)
-    p.curve([(t, -480000 + sum(cfs[:t])) for t in range(5)], PIX)
-    p.curve([(t, -480000 + sum(disc[:t])) for t in range(5)], ORANGE)
-    p.dot(2.75, 0, PIX, 6)
-    p.dot(3.30, 0, TRUE, 6)
-    s.text(*p.P(2.75, 65000), 'simple 2.75 years', size=12, color=PIX, anchor='end', weight='bold')
-    s.text(*p.P(3.30, -65000), 'discounted 3.30 years', size=12, color=TRUE, anchor='start', weight='bold')
-    s.text(*p.P(0.7, -480000 + 150000 + 60000), 'undiscounted', size=12, color=PIX, weight='bold')
-    s.text(*p.P(1.2, -480000 + sum(disc[:1]) - 70000), 'discounted at 10%', size=12, color=DARKORANGE, weight='bold')
-    s.save('ee-14-payback.svg', OUT)
-
-
-def ee14_roi():
-    assert close(21 / 120 * 100, 17.5, 1e-9) and (120.0 + 20.0) / 35.0 == 4.0
-    bars('ee-14-roi.svg',
-         'Return on investment and payout time for a plant with fixed capital 120 million naira and start-up '
-         'cost 20 million naira: annual profit of 21 million naira is a return on investment of 17.5 percent, '
-         'and with annual cash flow of 35 million naira the payout time is 140 divided by 35, four years',
-         [(('Fixed +', 'start-up'), 140, GREY), (('Annual', 'profit'), 21, ORANGE), (('Annual', 'cash flow'), 35, ACCENT)],
-         160, '₦ million', lambda v: f'{v:.0f}')
 
 
 # ---------- lesson 15 ----------
@@ -868,11 +796,6 @@ if __name__ == '__main__':
     ee10_fifo()
     ee10_fifo_author()
     ee10_depreciation_tax()
-    ee14_bcr_road()
-    ee14_bcr_cap()
-    ee14_bcr_mutex()
-    ee14_payback()
-    ee14_roi()
     ee15_bus_spread()
     ee15_amounts_bv()
     ee15_defender()
@@ -1941,7 +1864,6 @@ def check_sweep_numbers_30_38():
     assert close(800000 / 1.188 ** 2, 566836, 1)  # 09 combined timeline (d=18.8%)
     assert close(-1800000 + 520000 * pa(.1, 4) + 150000 * pf(.1, 4), -49218, 1)  # 11 PW timeline
     assert close(-3000000 * ap(.1, 5) + 800000 + 250000 * af(.1, 5), 49557, 1)  # 12 AW timeline
-    assert close(27 / 15, 1.8, 1e-9)  # 14 BCR bars
     assert straight_line(9000000, 1000000, 8) == [1000000] * 8  # 16 SL line
     assert [round(d, 2) for d in syd(3600000, 600000, 6)] == [857142.86, 714285.71, 571428.57, 428571.43, 285714.29, 142857.14]
     assert (800 - 500, (300 - 100) * .7, (300 - 100) * .7 + 100) == (300, 140.0, 240.0)  # 18 CF bars
@@ -2081,14 +2003,6 @@ def ee_lonely09_combined():
                   'rate of 10 percent and inflation of 8 percent uses the combined rate of 18.8 percent, '
                   'giving a present worth of 566,836 naira today',
                   2, [(2, 800000, '+800,000')], equiv='P = 566,836 today', equiv_year=0, equiv_anchor='start')
-
-
-def ee_lonely14_bcr():
-    bars('ee-lonely14-bcr.svg',
-         'Benefit-cost ratio on fresh figures: present value of benefits 27 billion naira against present '
-         'value of costs 15 billion naira, a ratio of 1.8, so every naira of cost returns 1.80 naira of benefit',
-         [(('PV of', 'benefits'), 27, ACCENT), (('PV of', 'costs'), 15, TRUE)],
-         30, '₦ billion', lambda v: f'{v:.0f}')
 
 
 def ee_lonely16_sl():
@@ -2241,7 +2155,6 @@ if __name__ == '__main__':
     ee_lonely03()
     ee_lonely09_pi()
     ee_lonely09_combined()
-    ee_lonely14_bcr()
     ee_lonely16_sl()
     ee_lonely17_syd()
     ee_lonely18_cf()

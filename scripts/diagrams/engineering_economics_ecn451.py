@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 14, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -1186,6 +1186,111 @@ def lesson_13():
     three_rates()
 
 
+# ---------------- lesson 14 ----------------
+
+PRINTER = [-480_000, 150_000, 180_000, 200_000, 220_000]
+
+
+def payback(flows, i=0.0):
+    """Years until the money in equals flows[0], taking it to come evenly inside a year."""
+    left = -flows[0]
+    for y, v in enumerate(flows[1:]):
+        v = discount(v, i, y + 1)
+        if v >= left:
+            return y + left / v
+        left -= v
+
+
+def check_14():
+    pa20 = round(factor('P/A', 0.10, 20), 4)
+    assert pa20 == 8.5136
+    # 1: the road, conventional and modified, in millions
+    assert close(100 * pa20, 851.36) and close(20 * pa20, 170.272) and close(600 + 170.272, 770.272)
+    assert round(851.36 / 770.272, 2) == 1.11 and close(851.36 - 170.272, 681.088) and round(681.088 / 600, 2) == 1.14
+    # 2: the bridge kept forever
+    assert close(49 / 0.10, 490) and close(12 / 0.10, 120) and round(490 / 520, 2) == 0.94
+    assert 490 / 400 == 1.225 and 100 / 50 == 2 and 7_000 / 5_000 == 1.4
+    # 3: two roads
+    assert 15 / 10 == 1.5 and round(20 / 14, 2) == 1.43 and (20 - 15) / (14 - 10) == 1.25
+    # 4: the printing machine
+    assert [round(v) for v in worth_today(PRINTER[1:], 0.10)] == [136_364, 148_760, 150_263, 150_263]
+    assert 480_000 - 136_364 == 343_636 and 343_636 - 148_760 == 194_876 and 194_876 - 150_263 == 44_613
+    assert payback(PRINTER) == 2.75 and round(payback(PRINTER, 0.10), 2) == 3.30 == round(3 + 44_613 / 150_263, 2)
+    # 5: the soap factory
+    assert close(21 / 120 * 100, 17.5) and (120 + 20) / 35 == 4
+    # quiz
+    assert 9 / 12 == 0.75 and 22 / 16 == 1.375 and (39 - 30) / (26 - 20) == 1.5 and (90 - 30) / 40 == 1.5
+    assert close(6 * pa20, 51.0816) and close(30 + pa20, 38.5136) and round(51.0816 / 38.5136, 3) == 1.326
+    assert 300_000 / 60_000 == 5 and close(12 / 80 * 100, 15)
+    assert [round(present_worth([-200_000] + [50_000] * n, 0.10)) for n in (5, 6)] == [-10_461, 17_763]
+    assert [round(v) for v in worth_today([60_000] * 2, 0.10)] == [54_545, 49_587]
+    assert round(payback([-100_000, 60_000, 60_000], 0.10), 2) == 1.92 == round(1 + 45_455 / 49_587, 2)
+
+
+def who_it_touches():
+    s = Svg(700, 250, 'Three boxes. Benefits are good things for the people, such as saved fuel and time, and go on top. '
+                      'Disbenefits are bad things for the people, such as noise and lost farms, and are taken away from the '
+                      'top. Costs are what the government pays, to build and to maintain, and go below')
+    for x, y, w, col, fill, head, line in (
+            (20, 20, 310, GREEN, '#d1fae5', 'benefits', 'saved fuel, saved time, fewer accidents'),
+            (370, 20, 310, RED, '#fee2e2', 'disbenefits', 'noise, dust, lost farms'),
+            (20, 150, 660, BLUE, '#dbeafe', 'costs', 'what the government pays: to build it and to maintain it')):
+        s.rect(x, y, w, 80, fill, stroke=col, width=1.5)
+        s.text(x + w / 2, y + 34, head, size=17, color=col, weight='bold')
+        s.text(x + w / 2, y + 60, line, size=14)
+    s.text(350, 68, '−', size=26, weight='bold')
+    s.line(20, 125, 680, 125, INK, 3)
+    s.save('ecn451-who-it-touches.svg', OUT)
+
+
+def payback_lines():
+    s = Svg(700, 390, 'The total so far, starting at minus 480,000 naira. Without discounting it reaches 0 at 2.75 years. '
+                      'Discounted at 10 percent it reaches 0 at 3.30 years')
+    p = Plot(s, 100, 320, 540, 260, (0, 4), (-500, 300))
+    p.axes(xt=(1, 2, 3, 4), yt=(-400, -200, 0, 200))
+    s.line(p.X(0), p.Y(0), p.X(4), p.Y(0), INK, 1.5)
+    for i, col in ((0.0, BLUE), (0.10, ORANGE)):
+        total = [PRINTER[0] / 1000]
+        for v in worth_today(PRINTER[1:], i):
+            total.append(total[-1] + v / 1000)
+        for y in range(4):
+            s.line(p.X(y), p.Y(total[y]), p.X(y + 1), p.Y(total[y + 1]), col, 3)
+        s.circle(p.X(payback(PRINTER, i)), p.Y(0), 6, col)
+    s.text(p.X(2.75) - 10, p.Y(0) - 14, 'simple: 2.75 years', size=14, color=BLUE, anchor='end', weight='bold')
+    s.text(p.X(3.30) + 4, p.Y(0) + 28, 'discounted: 3.30 years', size=14, color='#b45309', weight='bold', anchor='start')
+    s.text(370, 370, 'years', size=13)
+    s.text(100, 30, 'total so far (thousands of naira)', size=13, anchor='start')
+    s.save('ecn451-payback-lines.svg', OUT)
+
+
+def lesson_14():
+    who_it_touches()
+    two_bars('ecn451-road-bcr.svg', 'The road. Benefits after the lost crops: 851,360,000 naira. Costs: 600,000,000 to build and '
+             '170,272,000 to maintain, 770,272,000 together', 'The road over 20 years, as money today',
+             [('benefits', [('', 851.36 * M, GREEN)]),
+              ('costs', [('to build', 600 * M, BLUE), ('to maintain', 170.272 * M, ORANGE)])],
+             'The green bar is 1.11 times as long as the costs.')
+    two_bars('ecn451-bridge-forever.svg', 'The bridge. Benefits: 490,000,000 naira. Costs: 400,000,000 to build and 120,000,000 '
+             'to look after, 520,000,000 together', 'The bridge, forever, as money today',
+             [('benefits', [('', 490 * M, GREEN)]),
+              ('costs', [('to build', 400 * M, BLUE), ('to look after', 120 * M, ORANGE)])],
+             'The benefits are shorter than the costs: 0.94.')
+    two_bars('ecn451-two-roads.svg', 'Moving from road A to road B costs 4,000,000,000 naira more and brings 5,000,000,000 naira '
+             'more benefit', 'What changes when you move from road A to road B',
+             [('extra cost', [('', 4_000 * M, RED)]), ('extra benefit', [('', 5_000 * M, GREEN)])],
+             'The extra money is well spent: 5 ÷ 4 = 1.25.')
+    payback_lines()
+    two_bars('ecn451-soap-factory.svg', 'The factory needs 140,000,000 naira: 120,000,000 of fixed capital and 20,000,000 to start '
+             'up. Four years of 35,000,000 naira give the same amount', 'How many years of cash flow fill the cost?',
+             [('money put in', [('fixed capital', 120 * M, BLUE), ('start-up', 20 * M, ORANGE)]),
+              ('cash flow', [(f'year {y}', 35 * M, (GREEN, '#10b981')[y % 2]) for y in range(1, 5)])],
+             'Four years of cash flow fill it exactly.')
+    two_bars('ecn451-payback-blind.svg', 'Machine P brings in 100,000 naira a year for 2 years and stops. Machine Q brings in '
+             '100,000 a year for 5 years. Both cost 200,000 and pay back in 2 years', 'All the money each machine brings in',
+             [(f'machine {who}', [(f'year {y}', 100_000, BLUE if y < 3 else GREEN) for y in range(1, n + 1)])
+              for who, n in (('P', 2), ('Q', 5))], 'Blue pays back the ₦200,000. Payback never sees the green.')
+
+
 # ---------------- lesson 19 ----------------
 
 M = 1_000_000
@@ -1320,6 +1425,7 @@ if __name__ == '__main__':
     check_11()
     check_12()
     check_13()
+    check_14()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
@@ -1331,5 +1437,6 @@ if __name__ == '__main__':
     lesson_11()
     lesson_12()
     lesson_13()
+    lesson_14()
     lesson_19()
-    print('ecn451: numbers checked, 80 pictures drawn')
+    print('ecn451: numbers checked, 87 pictures drawn')

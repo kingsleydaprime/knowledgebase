@@ -133,11 +133,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/13-comparing-alternatives-3#Worked example 5: the oven, with the money reinvested|Worked example 5: the oven, with the money reinvested]]
 10. **[[engineering-economics/14-comparing-alternatives-4|Comparing alternatives: benefit/cost ratio]]**
    - [[engineering-economics/14-comparing-alternatives-4#What the benefit-cost ratio is|What the benefit-cost ratio is]]
-   - [[engineering-economics/14-comparing-alternatives-4#Worked example 1: the road project's ratio|Worked examples]] (4)
+   - [[engineering-economics/14-comparing-alternatives-4#Benefit, disbenefit or cost?|Benefit, disbenefit or cost?]]
+   - [[engineering-economics/14-comparing-alternatives-4#The BCR formula and its rules|The BCR formula and its rules]]
+   - [[engineering-economics/14-comparing-alternatives-4#Worked example 1: is the road worth building?|Worked example 1: is the road worth building?]]
+   - [[engineering-economics/14-comparing-alternatives-4#The modified benefit-cost ratio|The modified benefit-cost ratio]]
+   - [[engineering-economics/14-comparing-alternatives-4#Worked example 2: a bridge that lasts forever|Worked example 2: a bridge that lasts forever]]
+   - [[engineering-economics/14-comparing-alternatives-4#Don't just pick the highest BCR|Don't just pick the highest BCR]]
+   - [[engineering-economics/14-comparing-alternatives-4#Worked example 3: road A or road B?|Worked example 3: road A or road B?]]
    - [[engineering-economics/14-comparing-alternatives-4#Payback period|Payback period]]
-   - [[engineering-economics/14-comparing-alternatives-4#Worked example 4: payback, simple and discounted, on uneven inflows|Worked examples]] (2)
-   - [[engineering-economics/14-comparing-alternatives-4#More profitability measures|More profitability measures]]
-   - [[engineering-economics/14-comparing-alternatives-4#Worked example 5: ROI and payout time|Worked examples]] (2)
+   - [[engineering-economics/14-comparing-alternatives-4#Discounted payback period|Discounted payback period]]
+   - [[engineering-economics/14-comparing-alternatives-4#Worked example 4: when does the machine pay back?|Worked example 4: when does the machine pay back?]]
+   - [[engineering-economics/14-comparing-alternatives-4#Return on investment and payout time|Return on investment and payout time]]
+   - [[engineering-economics/14-comparing-alternatives-4#Worked example 5: a soap factory|Worked example 5: a soap factory]]
    - [[engineering-economics/14-comparing-alternatives-4#Quick guide: which method?|Quick guide: which method?]]
 11. **[[engineering-economics/39-replacement-and-retention-analysis|Replacement and retention analysis: economic service life]]**
 12. **[[engineering-economics/15-depreciation-1|Depreciation and depletion]]**

@@ -172,12 +172,6 @@ def check_lessons():
     assert close(12 + 2 * 28.06 / (28.06 + 24.01), 13.08, 0.005)
     assert close(npv(.12, [-2000, 1200, 1200]), 28.06, 0.01) and close(npv(.14, [-2000, 1200, 1200]), -24.01, 0.01)
     assert close(400 * pa(.2, 3), 843, 0.5) and close(400 * pa(.25, 3), 781, 0.5)
-    # 14: benefit-cost ratio and payback.
-    assert 18 / 12 == 1.5 and 49 - (40 + 12) == -3 and 15 / 10 == 1.5 and close(20 / 14, 1.43, 5e-3) and 5 / 4 == 1.25
-    assert 9 / 12 == 0.75 and (39 - 30) / (26 - 20) == 1.5 and 300000 / 60000 == 5 and 12 / 80 == 0.15
-    cum5 = -200000 + 50000 * pa(.1, 5)
-    cum6 = -200000 + 50000 * pa(.1, 6)
-    assert close(cum5, -10461, 0.5) and close(cum6, 17763, 0.5)
     # 15 to 17: depreciation.
     assert straight_line(5e6, 5e5, 5)[0] == 900000 and straight_line(12e6, 2e6, 5)[0] == 2e6
     assert book_values(12e6, straight_line(12e6, 2e6, 5)) == [12e6, 10e6, 8e6, 6e6, 4e6, 2e6]
