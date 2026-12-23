@@ -14,6 +14,7 @@ This isn't a course to read in order. Each set of notes stands alone; open the o
 - [[tools/npm/index|npm]]: not how to use npm (JavaScript's package manager), but the settings underneath it: where packages are downloaded from, the `.npmrc` settings file, and logging in to private package sources, which often works on your laptop and fails in automated builds. 2 notes.
 - [[tools/agent-skills/index|Agent skills]]: the `SKILL.md` file format that teaches AI coding assistants a task, and why a skill can silently fail to load. 1 note.
 - [[tools/openclaw-study-partner/index|OpenClaw study partner]]: setting up a local AI study partner that runs on this laptop without the internet, can read the vault but not change it, and quizzes you instead of giving answers.
+- [[tools/ffmpeg/index|FFmpeg and Whisper]]: editing audio and video by typing commands, making captions from speech, and making speech from text, all without the internet. 4 look-up pages, with every command tested.
 - [[tools/neovim/neovim-setup|Neovim setup]]: configuring the Neovim text editor.
 
 ## Related
