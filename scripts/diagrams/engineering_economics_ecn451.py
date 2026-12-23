@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 14, 15, 16, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 14, 15, 16, 17, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -17,6 +17,7 @@ from maths_sweep import BLUE, GREEN, GREY, ORANGE, RED, Plot, arrow  # noqa: E40
 OUT = os.path.join('engineering-economics', 'images')
 PALE = '#d1d5db'
 M = 1_000_000
+LIGHT = '#60a5fa'
 
 
 def naira(v):
@@ -1468,11 +1469,97 @@ def lesson_16():
           'Use the taller one each year. In year 4, that is straight line.')
 
 
+# ---------------- lesson 17 ----------------
+
+def syd(fc, sv, n):
+    """The depreciation of each year by sum-of-the-years digits."""
+    return [(fc - sv) * (n - y) / (n * (n + 1) / 2) for y in range(n)]
+
+
+def left_after(fc, charges):
+    """The book value at the start, then after each charge."""
+    return [fc - sum(charges[:y]) for y in range(len(charges) + 1)]
+
+
+LAPTOP = syd(600_000, 100_000, 4)
+OVEN_SYD = left_after(2_500_000, syd(2_500_000, 300_000, 5))
+COPIES = [120_000, 40_000, 90_000]
+FUND = [360_360 * 1.1 ** y for y in range(5)]
+
+
+def check_17():
+    # 1 and 2: SYD
+    assert LAPTOP == [200_000, 150_000, 100_000, 50_000] and sum(LAPTOP) == 500_000
+    assert [round(d) for d in syd(2_500_000, 300_000, 5)] == [733_333, 586_667, 440_000, 293_333, 146_667]
+    assert [round(v) for v in OVEN_SYD] == [2_500_000, 1_766_667, 1_180_000, 740_000, 446_667, 300_000]
+    # DDB falls fastest, then SYD, then straight line
+    for a, b, c in list(zip(left_after(2_500_000, OVEN_DDB), OVEN_SYD, book_value(2_500_000, 300_000, 5)))[1:5]:
+        assert a < b < c
+    # 3: the photocopier
+    assert (1_500_000 - 300_000) / 400_000 == 3 and [3 * c for c in COPIES] == [360_000, 120_000, 270_000]
+    assert 1_500_000 - 3 * sum(COPIES) == 750_000 and (1_500_000 - 300_000) / 200_000 == 6
+    # 4: the sinking fund
+    assert round(factor('A/F', 0.10, 5), 4) == 0.1638 and close(2_200_000 * 0.1638, 360_360)
+    assert [round(d) for d in FUND] == [360_360, 396_396, 436_036, 479_639, 527_603]
+    assert round(sum(FUND)) - 2_200_000 == 34 and 5 * 360_360 == 1_801_800
+    # 5: MACRS
+    assert [round(9 * M * f) for f in (0.10, 0.18, 0.144)] == [900_000, 1_620_000, 1_296_000]
+    assert 900_000 + 1_620_000 + 1_296_000 == 3_816_000 and 9 * M - 3_816_000 == 5_184_000
+    # the quiz
+    assert syd(1_600_000, 100_000, 5)[0] == 500_000 and syd(1_600_000, 100_000, 5)[2] == 300_000
+    assert round(syd(3_600_000, 600_000, 6)[1]) == 714_286 and left_after(1_200_000, syd(1_200_000, 200_000, 4))[2] == 500_000
+    assert 7_500_000 / 150_000 * 30_000 == 1_500_000 and close(1 * M * 0.1638, 163_800)
+
+
+def oven_three_methods():
+    s = Svg(700, 420, 'Book value of the oven over 5 years by three methods. All start at 2,500,000 naira and end at 300,000. '
+                      'Double declining balance falls fastest, then sum-of-the-years digits, then straight line')
+    s.text(20, 28, 'What the oven is worth in the books', size=15, anchor='start', weight='bold')
+    p = Plot(s, 70, 360, 590, 250, (0, 5), (0, 2.5))
+    p.axes(range(0, 6), (0, 0.5, 1, 1.5, 2, 2.5))
+    s.text(365, 404, 'years', size=14)
+    s.text(78, 98, '₦ million', size=13, anchor='start')
+    for x, lab, col, values in ((60, 'straight line', BLUE, book_value(2_500_000, 300_000, 5)),
+                                (230, 'sum-of-the-years digits', GREEN, OVEN_SYD),
+                                (460, 'double declining balance', ORANGE, left_after(2_500_000, OVEN_DDB))):
+        s.rect(x, 46, 16, 16, col)
+        s.text(x + 24, 59, lab, size=14, anchor='start')
+        for y in range(5):
+            s.line(p.X(y), p.Y(values[y] / M), p.X(y + 1), p.Y(values[y + 1] / M), col, 2.5)
+        for y, v in enumerate(values):
+            p.dot(y, v / M, col, 4)
+    s.save('ecn451-oven-three-methods.svg', OUT)
+
+
+def lesson_17():
+    columns('ecn451-laptop-syd.svg', 'Depreciation of the laptop by sum-of-the-years digits: 200,000 naira in year 1, then '
+            '150,000, 100,000 and 50,000', 'Depreciation of the laptop each year',
+            [(f'year {y + 1}', [(50_000, BLUE if j % 2 else LIGHT, '') for j in range(4 - y)], naira(d))
+             for y, d in enumerate(LAPTOP)], 'Each block is one part, ₦50,000. There are 10 blocks.')
+    columns('ecn451-oven-syd.svg', 'Book value of the oven by sum-of-the-years digits: 2,500,000 naira when new, then 1,766,667, '
+            '1,180,000, 740,000, 446,667 and 300,000', 'What the oven is worth in the books',
+            [('new' if y == 0 else f'year {y}', [(v, BLUE, '')] + ([(2_500_000 - v, PALE, '')] if y else []), naira(v))
+             for y, v in enumerate(OVEN_SYD)], 'Blue is the book value. It stops at the salvage value by itself.')
+    oven_three_methods()
+    columns('ecn451-photocopier.svg', 'Depreciation of the photocopier: 360,000 naira for 120,000 copies, 120,000 for 40,000 '
+            'copies and 270,000 for 90,000 copies', 'Depreciation of the photocopier each year',
+            [(f'year {y + 1}: {c:,} copies', [(3 * c, BLUE, '')], naira(3 * c)) for y, c in enumerate(COPIES)],
+            'Each copy uses up ₦3 of its value.')
+    columns('ecn451-sinking-fund.svg', 'Growth of the sinking fund each year: 360,360 naira, then 396,396, 436,036, 479,639 and '
+            '527,603. The deposit is the same and the interest grows', 'How much the fund grows each year',
+            [(f'year {y + 1}', [(360_360, BLUE, 'deposit')] + ([(d - 360_360, GREEN, '')] if y else []), naira(d))
+             for y, d in enumerate(FUND)], 'Blue is the deposit, the same every year. Green is the interest.')
+    two_bars('ecn451-macrs.svg', 'The price of the machine after 3 years: 900,000, 1,620,000 and 1,296,000 naira written off, '
+             'and 5,184,000 still in the books', 'Where the price of the machine is after 3 years',
+             [('what the machine cost', [('year 1', 900_000, RED), ('year 2', 1_620_000, ORANGE), ('year 3', 1_296_000, GREEN),
+                                         ('still in the books', 5_184_000, BLUE)])],
+             'The blue part is the book value, ₦5,184,000.')
+
+
 # ---------------- lesson 19 ----------------
 
 EXPERTS = [400, 430, 520]                                              # millions of naira
 FUEL = {2021: 4.0, 2022: 4.6, 2023: 5.1, 2024: 5.9, 2025: 6.4}         # millions of naira
-LIGHT = '#60a5fa'
 
 
 def average(xs):
@@ -1604,6 +1691,7 @@ if __name__ == '__main__':
     check_14()
     check_15()
     check_16()
+    check_17()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
@@ -1618,5 +1706,6 @@ if __name__ == '__main__':
     lesson_14()
     lesson_15()
     lesson_16()
+    lesson_17()
     lesson_19()
-    print('ecn451: numbers checked, 99 pictures drawn')
+    print('ecn451: numbers checked, 105 pictures drawn')

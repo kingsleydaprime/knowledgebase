@@ -298,31 +298,6 @@ def naira(v):
 
 # ---------- pictures ----------
 
-def book_value_methods():
-    fc, sv, n = 6e6, 6e5, 4
-    lines = [('Straight line', book_values(fc, straight_line(fc, sv, n)), PIX, None),
-             ('Sum-of-the-years digits', book_values(fc, syd(fc, sv, n)), ACCENT, None),
-             ('Double declining balance', book_values(fc, double_declining(fc, sv, n)), TRUE, None)]
-    s = Svg(690, 380, 'Book value of a 6 million naira generator over 4 years under straight line, sum-of-the-years '
-                      'digits and double declining balance: all three start at 6 million and end at the 600,000 '
-                      'salvage value, but double declining balance falls fastest, then sum-of-the-years digits, '
-                      'while straight line falls in a straight line')
-    p = Plot(s, 100, 30, 330, 270, 0, 4, 0, 6)
-    p.axes(range(0, 5), range(0, 7), 'year', 'book value (₦ million)')
-    for _, bvs, color, dash in lines:
-        p.curve([(t, b / 1e6) for t, b in enumerate(bvs)], color, dash=dash)
-        for t, b in enumerate(bvs):
-            p.dot(t, b / 1e6, color, 4)
-    xs, ys = p.P(4, 0.6)
-    s.line(p.left, ys, p.left + p.w, ys, color=GREY, width=1.2, dash='5 4')
-    s.text(p.left + 8, ys - 6, 'salvage value ₦600,000', size=11, color=GREY, anchor='start')
-    for k, (label, _, color, _) in enumerate(lines):
-        y = 70 + k * 26
-        s.line(445, y - 4, 470, y - 4, color=color, width=3)
-        s.text(476, y, label, size=12, color=color, anchor='start', weight='bold')
-    s.save('ee-book-value-methods.svg', OUT)
-
-
 def spider():
     base = dict(C=100, A=30, n=5, i=.10)
 
@@ -494,7 +469,6 @@ def capital_budgeting_phases():
 
 if __name__ == '__main__':
     check_lessons()
-    book_value_methods()
     spider()
     break_even_chart()
     demand_curve()

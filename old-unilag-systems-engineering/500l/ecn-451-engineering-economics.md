@@ -177,13 +177,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/16-depreciation-2#Worked example 6: a sewing machine worth nothing at the end|Worked example 6: a sewing machine worth nothing at the end]]
    - [[engineering-economics/17-depreciation-3#What sum-of-the-years digits is|What sum-of-the-years digits is]]
    - [[engineering-economics/17-depreciation-3#The sum-of-the-years digits formula|The sum-of-the-years digits formula]]
-   - [[engineering-economics/17-depreciation-3#Worked example 1: the generator by SYD|Worked examples]] (4)
-   - [[engineering-economics/17-depreciation-3#Units of production (usage-based)|Units of production (usage-based)]]
-   - [[engineering-economics/17-depreciation-3#Worked example 3: units of production|Worked examples]] (2)
-   - [[engineering-economics/17-depreciation-3#Other methods: ACRS, MACRS and sinking fund|Other methods: ACRS, MACRS and sinking fund]]
-   - [[engineering-economics/17-depreciation-3#Worked example 4: sinking-fund depreciation|Worked example 4: sinking-fund depreciation]]
-   - [[engineering-economics/17-depreciation-3#Handy relationships|Handy relationships]]
-   - [[engineering-economics/17-depreciation-3#Comparing the methods on one asset|Comparing the methods on one asset]]
+   - [[engineering-economics/17-depreciation-3#Worked example 1: a laptop by SYD|Worked examples]] (2)
+   - [[engineering-economics/17-depreciation-3#The same oven, three ways|The same oven, three ways]]
+   - [[engineering-economics/17-depreciation-3#The units of production method|The units of production method]]
+   - [[engineering-economics/17-depreciation-3#Worked example 3: a photocopier|Worked example 3: a photocopier]]
+   - [[engineering-economics/17-depreciation-3#The sinking fund method|The sinking fund method]]
+   - [[engineering-economics/17-depreciation-3#Worked example 4: a sinking fund for the oven|Worked example 4: a sinking fund for the oven]]
+   - [[engineering-economics/17-depreciation-3#ACRS and MACRS: read it from a table|ACRS and MACRS: read it from a table]]
+   - [[engineering-economics/17-depreciation-3#Worked example 5: a machine from a table|Worked example 5: a machine from a table]]
+   - [[engineering-economics/17-depreciation-3#Which method should you use?|Which method should you use?]]
    - [[engineering-economics/18-depreciation-4#What depreciation does to tax|What depreciation does to tax]]
    - [[engineering-economics/18-depreciation-4#Worked example 1: the tax saving, fresh figures|Worked example 1: the tax saving, fresh figures]]
    - [[engineering-economics/18-depreciation-4#Other tax points|Other tax points]]

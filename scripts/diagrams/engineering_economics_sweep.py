@@ -589,52 +589,6 @@ def timeline_wide(name, title, n, arrows, equiv=None, equiv_year=None, equiv_anc
 
 
 
-# ---------- lesson 17 ----------
-
-def ee17_syd_charges():
-    from engineering_economics import syd
-    ch = syd(6000000, 600000, 4)
-    assert ch == [2160000, 1620000, 1080000, 540000]
-    bars('ee-17-syd-charges.svg',
-         'Sum-of-the-years digits charges on a 6,000,000 naira generator with salvage 600,000 naira over 4 '
-         'years: fractions 4/10, 3/10, 2/10 and 1/10 of the 5,400,000 naira depreciable amount give charges '
-         'of 2,160,000, 1,620,000, 1,080,000 and 540,000 naira',
-         [((f'Year {t}',), c, PIX) for t, c in enumerate(ch, 1)],
-         2400000, '₦', money)
-
-
-def ee17_syd_fresh():
-    from engineering_economics import syd
-    ch = syd(2500000, 500000, 5)
-    assert [round(d, 2) for d in ch] == [666666.67, 533333.33, 400000.0, 266666.67, 133333.33]
-    bars('ee-17-syd-fresh.svg',
-         'Sum-of-the-years digits on a 2,500,000 naira asset with salvage 500,000 naira over 5 years: the '
-         'digits sum to 15, so charges are 5/15, 4/15, 3/15, 2/15 and 1/15 of 2,000,000 naira, namely '
-         '666,667, 533,333, 400,000, 266,667 and 133,333 naira',
-         [((f'Year {t}',), c, PIX) for t, c in enumerate(ch, 1)],
-         750000, '₦', money)
-
-
-def ee17_units():
-    outs = [(20000, 2000000), (30000, 3000000), (25000, 2500000)]
-    bars('ee-17-units.svg',
-         'Units-of-production depreciation on a 15,000,000 naira machine at 100 naira per unit: output of '
-         '20,000 units charges 2,000,000 naira in year 1, 30,000 units charges 3,000,000 naira in year 2 and '
-         '25,000 units charges 2,500,000 naira in year 3, following use rather than time',
-         [((f'Year {t}', f'{u:,} units'), c, PIX) for t, (u, c) in enumerate(outs, 1)],
-         3400000, '₦', money)
-
-
-def ee17_sinking():
-    assert close(2700000 * af(.08, 6), 368051.54, 0.01)
-    arrows = [(t, -368052, '−368,052') for t in range(1, 7)] + [(6, 2700000, '+2,700,000')]
-    timeline('ee-17-sinking.svg',
-             'Sinking-fund depreciation on an asset with depreciable amount 2,700,000 naira over 6 years at '
-             '8 percent: a yearly charge of 368,052 naira, deposited at 8 percent, builds up to exactly '
-             '2,700,000 naira by the end of year 6',
-             6, arrows, equiv='builds to 2,700,000 at year 6', equiv_year=6)
-
-
 # ---------- lesson 18 ----------
 
 def ee18_tax_saving():
@@ -709,10 +663,6 @@ if __name__ == '__main__':
     ee10_fifo()
     ee10_fifo_author()
     ee10_depreciation_tax()
-    ee17_syd_charges()
-    ee17_syd_fresh()
-    ee17_units()
-    ee17_sinking()
     ee18_tax_saving()
     ee18_aftertax()
     ee18_fresh_cf()
@@ -1912,18 +1862,6 @@ def ee_lonely09_combined():
                   2, [(2, 800000, '+800,000')], equiv='P = 566,836 today', equiv_year=0, equiv_anchor='start')
 
 
-def ee_lonely17_syd():
-    from engineering_economics import syd
-    ch = syd(3600000, 600000, 6)
-    assert [round(d, 2) for d in ch] == [857142.86, 714285.71, 571428.57, 428571.43, 285714.29, 142857.14]
-    bars('ee-lonely17-syd.svg',
-         'Sum-of-the-years digits charges on a fresh 3,600,000 naira asset with salvage 600,000 naira over 6 '
-         'years: digits sum to 21, so charges are fractions 6/21 down to 1/21 of 3,000,000 naira, from '
-         '857,143 naira down to 142,857 naira',
-         [((f'Year {t}',), c, PIX) for t, c in enumerate(ch, 1)],
-         950000, '₦', money)
-
-
 def ee_lonely18_cf():
     bars('ee-lonely18-cf.svg',
          'Annual cash flow formula on fresh figures in example units: sales 800 less expenses 500 give gross '
@@ -2044,7 +1982,6 @@ if __name__ == '__main__':
     ee_lonely03()
     ee_lonely09_pi()
     ee_lonely09_combined()
-    ee_lonely17_syd()
     ee_lonely18_cf()
     ee_lonely21_curve()
     ee_cp1_cashflow()
