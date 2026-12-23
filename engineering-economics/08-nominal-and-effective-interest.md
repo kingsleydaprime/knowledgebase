@@ -4,253 +4,305 @@ id: 3eec5625-1a15-4511-8072-c8fd0f4553f3
 
 # Nominal and Effective Interest
 
-A bank quotes you 12% a year — so why did you actually pay 12.68%? The nominal interest rate is the yearly rate a bank states, and the effective rate is what you really earn or pay once interest is compounded more than once a year.
+**12% a year can cost you more than 12%.**
 
 ## Before you start
 <!-- bite: 74f75a0f-abbe-4981-adff-cfaa5b93dd43 -->
 
-You should know compound interest and the P/A factor from [[engineering-economics/06-interest-factors-1|Interest Factors 1]].
+You should have read [[engineering-economics/06-interest-factors-1|Interest Factors 1]], because we use $A/P$ again.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. convert a nominal rate to an effective rate, for monthly, daily and continuous compounding;
-2. use the factors when the compounding period isn't a year;
-3. work out the capitalized cost of a project with no end, including one whose equipment is replaced every few years.
+1. find the true yearly rate when interest is added every month, every day or all the time;
+2. work out a loan that is paid every month;
+3. find how much money can pay for something forever.
 
 ## What nominal and effective interest are
 <!-- bite: b547f4ea-aeff-48f1-807c-073eda7da878 -->
 
-The factors in lessons 06 and 07 assume the interest rate matches the period (a yearly rate for yearly payments). This lesson fixes that assumption.
+You borrow ₦100,000. The bank says, "12% a year, compounded monthly." So after one year you owe ₦112,000, right?
 
-When interest is compounded more than once a year, the stated yearly rate (the **nominal rate**, r) is not what you really earn. The **effective rate** is.
+No. You owe ₦112,683. Who added the ₦683?
 
-Why? Say a bank quotes 12% a year, compounded monthly. It adds 1% every month. By February you're earning interest on January's interest. So by December you've earned a bit more than 12%.
+"Compounded monthly" did. The bank doesn't wait for December. It adds 1% every month, so in February you are already paying interest on January's interest. By the end of the year, it is really 12.68%.
+
+So there are two rates. The 12% they told you is the nominal rate:
+
+> **The nominal interest rate is the yearly rate that is quoted, without counting the compounding inside the year.**
+
+The 12.68% you really pay is the effective rate:
+
+> **The effective interest rate is the yearly rate actually earned or paid, after counting the compounding inside the year.**
+
+**Nominal** means "in name only". **Effective** means "what really happens".
 
 ## Think of it like this
 <!-- bite: 0b3986d7-2991-4588-85e2-29b1158b9566 -->
 
-You are paid ₦12,000 for a year of work either way: as one lump sum at Christmas, or as ₦1,000 at the end of every month. The total printed on the agreement is the same, but the monthly version lets you spend, save and earn a little on each ₦1,000 as it lands — so by December you are slightly better off, and the extra is not magic, just earlier money earning its keep. Compounding more often than once a year is exactly that: interest landing sooner begins earning interest sooner.
+You buy a phone online for ₦100,000. At the end they add delivery, and you pay ₦103,000. The first price is what they shouted. The second is what left your account.
 
-**Where the analogy stops working.** Wages arrive without growing themselves; interest compounds, so each early landing grows every remaining month. That compounding is why the effective rate always sits a little above the nominal one, and why the gap widens the more often interest is added.
+The nominal rate is the shouted price. The effective rate is what you really pay. When you compare two shops, you compare the final prices.
+
+**Where the picture stops working.** Delivery is a separate charge. With interest, nobody adds a new charge. The extra comes from interest on interest, and it works *for* you when you are the one saving.
 
 ## Terms used in nominal and effective interest
 <!-- bite: 6c41c80a-52ab-4971-8eff-d580defebf5a -->
 
-1. **Nominal rate ($r$)**: This is the stated yearly rate before compounding frequency is accounted for, such as "12% a year, compounded monthly".
-2. **Effective rate ($i_{\text{eff}}$)**: This is the yearly rate you really earn or pay once compounding more than once a year is included: $i_{\text{eff}} = \left(1 + \frac{r}{m}\right)^m - 1$.
-3. **Compounding periods per year ($m$)**: This is how often interest is added in a year — $m = 12$ for monthly, $m = 4$ for quarterly, $m = 365$ for daily.
-4. **Capitalized cost**: This is the present sum that funds a cost forever, found as $P = \frac{A}{i}$ for a yearly cost $A$, or with the first cost added on top.
-5. **Replacement cost ($C_R$)**: This is what each future replacement costs. With salvage value, $C_R$ is the original cost minus the salvage.
+1. **Nominal rate ($r$)**: This is the yearly rate that is quoted, such as 12%.
+2. **Compounding periods per year ($m$)**: This is how many times interest is added in one year. Monthly is 12, quarterly (every 3 months) is 4, and daily is 365.
+3. **Rate per period ($i$)**: This is the interest added each time. It is $r \div m$, so 12% a year compounded monthly is 1% a month.
+4. **Effective rate ($i_{\text{eff}}$)**: This is the true yearly rate.
+5. **Continuous compounding**: This is interest added at every moment, without stopping.
+6. **Capitalised cost**: This is the money needed today to pay for something forever. You will also see it spelled "capitalized".
 
 ## The effective rate formula
 <!-- bite: 6bea94fd-f099-410f-9ce0-2567fc81505d -->
 
-The rate per period is $r/m$, and it is compounded $m$ times in the year. The effective rate is what that grows to in a year, minus the $1$ you started with:
+Follow ₦1 through the year. Each period multiplies it by $\left(1 + \frac{r}{m}\right)$, and that happens $m$ times. At the end, take away the ₦1 you started with. What remains is the interest:
 
-$$i_{\text{eff}} = \left(1 + \frac{r}{m}\right)^{m} - 1$$
+$$i_{\text{eff}} = \left(1 + \frac{r}{m}\right)^m - 1$$
 
-$m$ is the number of compounding periods per year.
+It is only $F = P(1 + i)^n$ from lesson 05, with small periods in place of years.
 
-- **Example (textbook):** 5.25% a year compounded daily ($m = 365$). $i_{\text{eff}} = (1 + 0.0525/365)^{365} - 1 = 0.0539$, so about **5.39%**.
-- **Example:** 12% a year compounded monthly gives (1.01)^12 − 1 = 12.68%.
+If interest is added once a year, then $m = 1$, and the formula gives $i_{\text{eff}} = r$. The two rates are equal. They only separate when $m$ is more than 1.
 
-If $n$ is counted in the same periods as the rate per period, you can use the normal factors with $i = r/m$ and $n =$ number of periods. A 3-year loan at 12% compounded monthly uses $i = 1\%$ and $n = 36$.
-
-## Seeing the effective rate formula
-<!-- bite: 53d80ac6-c2bf-4633-a8be-aba37167544c -->
-
-![Effective annual rate for a nominal 18 percent as compounding frequency rises: 18.00 percent yearly, about 19.25 percent quarterly, 19.56 percent monthly and about 19.72 percent daily and continuous, levelling off at the continuous limit](images/ee-lonely08-effective.svg)
-
-The formula above, computed at five frequencies: the effective rate always sits above the nominal 18% and levels off as compounding becomes continuous.
-
-## Worked example 1: nominal to effective, compounded monthly
+## Worked example 1: 12% compounded monthly
 <!-- bite: ed86871a-b37e-4699-9c39-0e9947ac81dd -->
 
-**Formula.** $i_{\text{eff}} = \left(1 + \frac{r}{m}\right)^m - 1$.
+**The question.** A bank charges 12% a year, compounded monthly. What is the effective rate? What will you owe on ₦100,000 after one year?
 
-**Knowns:** $r = 12\% = 0.12$ a year, compounded monthly, so $m = 12$ and $r/m = 0.01$. **Want:** $i_{\text{eff}} = ?$
+**The formula.** $i_{\text{eff}} = \left(1 + \dfrac{r}{m}\right)^m - 1$
 
-**Put in the values:** $i_{\text{eff}} = (1 + 0.01)^{12} - 1 = 1.01^{12} - 1 = 0.12682503 = \mathbf{12.68\%}$. The stated 12% understates the year by $0.68$ of a percentage point, because February onward earns interest on January's interest.
+**What we know:** $r$ = 0.12, $m$ = 12. **What we want:** $i_{\text{eff}}$ = ?
 
-## Worked example 2: compounded daily, and where the gain levels off
+$$\begin{aligned}
+i_{\text{eff}} &= \left(1 + \frac{0.12}{12}\right)^{12} - 1 &&\text{put the values in} \\
+i_{\text{eff}} &= (1 + 0.01)^{12} - 1 &&\text{divide} \\
+i_{\text{eff}} &= 1.01^{12} - 1 &&\text{add inside the bracket} \\
+i_{\text{eff}} &= 1.12683 - 1 &&\text{work out the power} \\
+i_{\text{eff}} &= 0.12683 &&\text{subtract}
+\end{aligned}$$
+
+The effective rate is **12.68%**. After one year you owe 100,000 × 1.12683 = **₦112,683**.
+
+![What you owe on 100,000 naira after one year at 12 percent. Compounded once a year: 112,000. Compounded monthly: 112,683.](images/ecn451-monthly-or-yearly.svg)
+
+₦683 looks small. On a loan of ₦100 million, it is ₦683,000!
+
+## Worked example 2: which bank is cheaper?
+<!-- bite: c5db9c4c-6118-4717-8838-4b843da20083 -->
+
+**The question.** You need a loan. Bank A charges 18% a year, compounded yearly. Bank B charges 17.4% a year, compounded monthly. Which one is cheaper?
+
+B looks cheaper. But one rate is yearly and the other is monthly, so find both effective rates first.
+
+**The formula.** $i_{\text{eff}} = \left(1 + \dfrac{r}{m}\right)^m - 1$
+
+**What we know:** for A, $r$ = 0.18 and $m$ = 1. For B, $r$ = 0.174 and $m$ = 12. **What we want:** $i_{\text{eff}}$ of each = ?
+
+**Bank A:** $m$ = 1, so the effective rate is the same **18%**.
+
+**Bank B:**
+
+$$\begin{aligned}
+i_{\text{eff}} &= \left(1 + \frac{0.174}{12}\right)^{12} - 1 &&\text{put the values in} \\
+i_{\text{eff}} &= 1.0145^{12} - 1 &&\text{divide, then add} \\
+i_{\text{eff}} &= 1.1886 - 1 &&\text{work out the power} \\
+i_{\text{eff}} &= 0.1886 &&\text{subtract}
+\end{aligned}$$
+
+B is really **18.86%**. So **Bank A is cheaper**, even though its number looks bigger.
+
+![What you owe on 100,000 naira after one year. Bank A, 18 percent compounded yearly: 118,000. Bank B, 17.4 percent compounded monthly: 118,857.](images/ecn451-two-banks.svg)
+
+Never compare nominal rates. Compare effective rates.
+
+## Does it help to add interest more often?
 <!-- bite: 81778589-0c49-4108-97d5-7fc974c0cb06 -->
 
-**Formula.** The same formula with a much larger $m$.
+If monthly is more than yearly, is daily much more than monthly? Try 12% each way:
 
-**Knowns:** $r = 5.25\% = 0.0525$ a year, compounded daily, $m = 365$. **Want:** $i_{\text{eff}} = ?$
+| Interest is added | $m$ | Effective rate |
+| --- | --- | --- |
+| Once a year | 1 | 12.00% |
+| Every 6 months | 2 | 12.36% |
+| Every 3 months | 4 | 12.55% |
+| Every month | 12 | 12.68% |
+| Every day | 365 | 12.75% |
 
-## Worked example 2 continued: daily compounding
-<!-- bite: 816e0e05-30d9-4335-9b00-f12f9375e627 -->
+![The extra above 12 percent grows from 0 for yearly, to 0.36, 0.55, 0.68 and 0.75 percent for daily, and stays at 0.75 for continuous compounding.](images/ecn451-how-often.svg)
 
-**Put in the values:** $i_{\text{eff}} = \left(1 + \frac{0.0525}{365}\right)^{365} - 1 = \mathbf{0.0539}$, about $5.39\%$.
-
-![Effective annual rate for a nominal 12 percent a year as the number of compounding periods per year rises from 1 to 2, 4, 12 and 365 and finally continuous compounding: 12.0%, 12.4%, 12.6%, 12.7%, 12.7% and 12.7%, approximately; the rate rises quickly at first and then levels off at the continuous limit](images/ee-08-effective-bars.svg)
-
-Read the bars for one fixed nominal rate, $12\%$: yearly compounding gives $12.0\%$, monthly $12.7\%$ (worked example 1's $12.68\%$), and daily and continuous both land at $12.7\%$ to one decimal. Compounding oftener always helps the earner a little, but the gain flattens fast — daily compounding buys almost nothing over monthly.
-
-## Worked example 3: using a factor when the period is a month
-<!-- bite: 16999b8e-f77b-4154-b8af-bc8310f0757f -->
-
-**Formula.** Count everything in months: $A = P(A/P, i, n)$ with $i = r/m$ per month and $n =$ months.
-
-**Knowns:** $P = ₦1{,}200{,}000$ borrowed today, $r = 12\%$ a year compounded monthly for 3 years, so $i = 0.12/12 = 1\%$ a month and $n = 36$ monthly payments. **Want:** the monthly payment $A = ?$
-
-## Worked example 3 continued: the monthly payment
-<!-- bite: 06bacb30-d1cf-4681-83c3-0abcb7c5de31 -->
-
-**Put in the values:** $(A/P, 1\%, 36) = 0.03321431$, so $A = 1{,}200{,}000 \times 0.03321431 = \mathbf{₦39{,}857.17}$ a month. The yearly version of this question would use $i = 12\%$ and $n = 3$ and get a completely different, wrong payment — the period of $i$ and the count of $n$ must match.
-
-![A 1,200,000 naira loan at 12 percent a year compounded monthly, repaid with 36 monthly payments of 39,857 naira: the rate per month is 1 percent and there are 36 payment periods, shown as small downward arrows at every month tick from month 1 to month 36](images/ee-08-monthly-loan.svg)
+It keeps rising, but by less and less. From yearly to monthly you gain 0.68%. From monthly to daily you gain only 0.07%. There is a ceiling, and we are close to it.
 
 ## Continuous compounding
 <!-- bite: f75a6b8e-7a00-4878-8b47-4f7fcd9efde5 -->
 
-What if the bank compounds every day, every hour, every second? As m becomes very large, compounding is continuous. The formulas become:
+What if interest is added every second, and even faster? Then we reach the ceiling. That is **continuous compounding**, and the formulas become simple:
 
-$$i_{eff} = e^{r} - 1 \qquad F = Pe^{rn} \qquad P = Fe^{-rn}$$
+$$i_{\text{eff}} = e^r - 1 \qquad\qquad F = Pe^{rn}$$
 
-e is the number 2.71828… (the $e^x$ key on your calculator). For 10% compounded continuously, $i_{\text{eff}} = e^{0.1} - 1 = 10.52\%$, only a little more than monthly compounding would give.
+The letter $e$ is a fixed number, about 2.718. It is like $\pi$: your calculator already has it, on the $e^x$ key.
 
-## Worked example 4: growing a sum continuously
-<!-- bite: 3273b6f0-cb3b-4026-ae7f-a3fc6e5e8b89 -->
+At 12%: $e^{0.12} - 1$ = 1.1275 − 1 = 0.1275, which is **12.75%**. That is the last column in the picture above.
 
-**Formula.** $F = Pe^{rn}$ for continuous compounding at nominal rate $r$ over $n$ years.
+**A quick example.** You save ₦25,000 for 4 years at 6%, compounded continuously:
 
-**Knowns:** $P = ₦25{,}000$, $r = 6\% = 0.06$, $n = 4$. **Want:** $F = ?$
+$$\begin{aligned}
+F &= 25{,}000 \times e^{0.06 \times 4} &&\text{put the values in} \\
+F &= 25{,}000 \times e^{0.24} &&\text{multiply the power} \\
+F &= 25{,}000 \times 1.27125 &&\text{use the } e^x \text{ key} \\
+F &= \mathbf{31{,}781} &&\text{multiply, to the nearest naira}
+\end{aligned}$$
 
-**Put in the values:** $F = 25{,}000 \times e^{0.06 \times 4} = 25{,}000 \times e^{0.24} = 25{,}000 \times 1.27124915 = \mathbf{₦31{,}781.23}$. Compounded only once a year at the same 6%, the sum would reach ₦31,562.48 — continuous compounding adds ₦218.75, the flattened-out top of worked example 2's bars.
+To come back to today, divide instead: $P = F \div e^{rn}$.
 
-![Growth of 25,000 naira at 6 percent over 4 years: continuous compounding reaches 31,781 naira at year 4, just above the 31,562 naira reached by compounding once a year, because interest is added at every moment instead of once a year](images/ee-08-continuous.svg)
+## Worked example 3: a loan paid every month
+<!-- bite: 16999b8e-f77b-4154-b8af-bc8310f0757f -->
 
-## Capitalized cost: a project with no end
-<!-- bite: 2ec0784a-cb8e-4024-bdb0-f3ffbda2d4b4 -->
+**The question.** You borrow ₦1,200,000 at 12% a year, compounded monthly. You pay it back in equal monthly payments for 3 years. How much is each payment?
 
-Some things are meant to last forever: a bridge, a dam, a cemetery. For these, the P/A factor tends to 1/i as n grows. So the present sum that pays an annual cost A for ever without touching the principal is:
+The payments are monthly, so **count everything in months**.
+
+**The formula.** $A = P \times (A/P, i, n)$, where $(A/P, i, n) = \dfrac{i(1 + i)^n}{(1 + i)^n - 1}$
+
+**What we know:** $P$ = ₦1,200,000, $i$ = 0.12 ÷ 12 = 0.01 a month, $n$ = 3 × 12 = 36 months. **What we want:** $A$ = ?
+
+$$\begin{aligned}
+(A/P, 1\%, 36) &= \frac{0.01 \times 1.01^{36}}{1.01^{36} - 1} &&\text{put the values in} \\
+(A/P, 1\%, 36) &= \frac{0.01 \times 1.430769}{0.430769} &&1.01^{36} = 1.430769 \\
+(A/P, 1\%, 36) &= 0.033214 &&\text{multiply, then divide}
+\end{aligned}$$
+
+$$\begin{aligned}
+A &= 1{,}200{,}000 \times 0.033214 &&\text{put the values in} \\
+A &= \mathbf{39{,}857} &&\text{multiply, to the nearest naira}
+\end{aligned}$$
+
+You pay **₦39,857 every month**. In total that is 36 × 39,857 = ₦1,434,852.
+
+![You borrow 1,200,000 naira and pay back 1,434,852 in 36 monthly payments. The extra 234,852 is interest.](images/ecn451-monthly-loan.svg)
+
+**What if the payments are yearly, but interest is monthly?** Then count in years, and use the effective rate, 12.68%.
+
+## A fund that never finishes
+<!-- bite: 83c3b507-c3f7-4926-9e49-a6e20f8fa80d -->
+
+A bridge needs repairs every year, and we want it to stand forever. How much money can pay a bill that never ends? It sounds impossible, but look.
+
+Put ₦5,000,000 in a bank at 9%. Each year it earns 0.09 × 5,000,000 = ₦450,000. Spend only that ₦450,000. The ₦5,000,000 is still there, and next year it does it again. Forever!
+
+![A fund of 5,000,000 naira earns 450,000 naira of interest every year. Only the interest is spent, so the fund stays the same.](images/ecn451-forever-fund.svg)
+
+So the interest must equal the yearly bill: $P \times i = A$. Divide both sides by $i$:
 
 $$P = \frac{A}{i}$$
 
-It makes sense: if you put P in the bank, the interest every year is P × i. Set that equal to A, and the interest pays the cost forever while P stays untouched.
+So one division can answer a bill that has no end.
 
-**Example (FE review):** a cemetery plot costs $75 a year to maintain. At 6%, you must set aside 75 ÷ 0.06 = **$1,250**.
+## Capitalised cost
+<!-- bite: 2ec0784a-cb8e-4024-bdb0-f3ffbda2d4b4 -->
 
-$\text{Capitalized cost} = \text{first cost} + \frac{A}{i}$ when there is also a first cost to buy the thing in the first place.
+That fund pays the yearly bill. But somebody must also build the bridge! Add the first cost, and you have its capitalised cost.
 
-## Worked example 5: a fund that pays a yearly bill forever
+> **Capitalised cost is the present amount needed to pay for a project forever: its first cost, plus the present value of all its future costs.**
+
+$$\text{Capitalised cost} = \text{first cost} + \frac{A}{i}$$
+
+## Worked example 4: a borehole for a village
 <!-- bite: 97bbeefc-ee6c-4cd9-9146-bff57f03c549 -->
 
-**Formula.** $P = \frac{A}{i}$: the interest on the fund each year, $P \times i$, must exactly pay the yearly cost $A$, forever, with the principal untouched.
+**The question.** A borehole costs ₦3,000,000 to drill and ₦360,000 a year to maintain, forever. The rate is 9%. How much should a donor give today, so that nobody ever pays again?
 
-**Knowns:** a yearly maintenance bill of $A = ₦450{,}000$ forever, $i = 9\% = 0.09$. **Want:** the fund to set aside today $=?$
+**The formula.** Capitalised cost = first cost + $\dfrac{A}{i}$
 
-**Put in the values:** $P = \frac{450{,}000}{0.09} = \mathbf{₦5{,}000{,}000}$. Check the meaning in words: $9\%$ of ₦5,000,000 is exactly ₦450,000 a year, so the interest pays the bill every year and ₦5,000,000 stays in the fund. The cemetery example above is the same division with $A = 75$ and $i = 6\%$.
+**What we know:** first cost = ₦3,000,000, $A$ = ₦360,000, $i$ = 0.09. **What we want:** capitalised cost = ?
 
-![Capitalized cost of a yearly maintenance bill of 450,000 naira forever at 9 percent: setting aside 5,000,000 naira today earns exactly 450,000 naira of interest a year, shown for years 1 to 5 with the understanding that the five arrows repeat forever and the 5,000,000 principal is never touched](images/ee-08-capitalized.svg)
+$$\begin{aligned}
+\text{Capitalised cost} &= 3{,}000{,}000 + \frac{360{,}000}{0.09} &&\text{put the values in} \\
+\text{Capitalised cost} &= 3{,}000{,}000 + 4{,}000{,}000 &&\text{divide} \\
+\text{Capitalised cost} &= \mathbf{7{,}000{,}000} &&\text{add}
+\end{aligned}$$
 
-## Capitalized cost with replacement
+The donor gives **₦7,000,000**: ₦3,000,000 to drill, and ₦4,000,000 to keep in the bank.
+
+![The donor's 7,000,000 naira: 3,000,000 drills the borehole and 4,000,000 stays in the bank to pay for maintenance.](images/ecn451-borehole.svg)
+
+## When it must be replaced again and again
 <!-- bite: d67fa663-857d-4921-844c-a89d1ad9cb1f -->
 
-For equipment that must be replaced every n years forever, you need the original cost plus enough money to fund every future replacement:
+A pump doesn't last forever. You buy a new one every 5 years, forever. How much must you keep for that?
 
-$$\text{Capitalized cost} = C_o + \frac{C_R}{(1+i)^n - 1}$$
+Keep an amount $X$ in the bank. After $n$ years it must buy the new pump, *and still be* $X$, so that it can start again. Call the cost of each replacement $C_R$:
 
-**Example:** a pump costs ₦10,000, lasts 5 years, no salvage, i = 10%. Capitalized cost $= 10{,}000 + 10{,}000 \div (1.1^5 - 1) = 10{,}000 + 16{,}380 =$ **₦26,380**.
+$$\begin{aligned}
+X(1 + i)^n &= X + C_R &&\text{it grew: enough for } X \text{ and a pump} \\
+X(1 + i)^n - X &= C_R &&\text{take } X \text{ from both sides} \\
+X\left[(1 + i)^n - 1\right] &= C_R &&\text{take out } X \\
+X &= \frac{C_R}{(1 + i)^n - 1} &&\text{divide}
+\end{aligned}$$
 
-- If the operating cost is $R_{\text{op}}$ a year forever, add $R_{\text{op}} \div i$.
-- If the item has salvage value, the replacement cost $C_R$ is the original cost minus salvage.
+![A fund of 163,797 naira grows to 263,797 every 5 years. 100,000 buys a new pump and 163,797 stays, again and again.](images/ecn451-replace-forever.svg)
 
-So ₦26,380 set aside today buys the first pump and pays for a new one every 5 years, forever.
+If you sell the old pump each time, that money helps. So $C_R$ = price − salvage value.
 
-## Worked example 6: capitalized cost when the machine is replaced forever
+## Worked example 5: a pump, forever
 <!-- bite: c30b8f7a-6d46-4afb-8eb0-39840465e085 -->
 
-**Formula.** $\text{Capitalized cost} = C_o + \frac{C_R}{(1+i)^n - 1}$, plus $\frac{R_{\text{op}}}{i}$ if yearly operating cost runs forever too.
+**The question.** A pump costs ₦120,000 and lasts 5 years. Then you sell it for ₦20,000 and buy the same kind again, forever. It costs ₦30,000 a year to run. The rate is 10%. What is its capitalised cost?
 
-**Knowns:** a pump costs $C_o = ₦10{,}000$, lasts $n = 5$ years with no salvage so $C_R = ₦10{,}000$, at $i = 10\%$. **Want:** capitalized cost $=?$
+**The formula.** Capitalised cost = first cost + $\dfrac{C_R}{(1 + i)^n - 1}$ + $\dfrac{A}{i}$
 
-## Worked example 6 continued: funding every replacement
-<!-- bite: 00bf9ac6-7fce-4deb-9a72-af3779c0b3ab -->
+**What we know:** first cost = ₦120,000, $C_R$ = 120,000 − 20,000 = ₦100,000, $n$ = 5, $A$ = ₦30,000, $i$ = 0.10. **What we want:** capitalised cost = ?
 
-**Put in the values:** $\text{Capitalized cost} = 10{,}000 + \frac{10{,}000}{1.1^5 - 1} = 10{,}000 + \frac{10{,}000}{0.61051} = 10{,}000 + 16{,}379.75 = \mathbf{₦26{,}379.75}$. Meaning: ₦26,380 set aside today buys the first pump and pays for a new one every 5 years, forever — the second term is a present-worth-sized pile that funds every future replacement, not one replacement.
+$$\begin{aligned}
+\text{Cost} &= 120{,}000 + \frac{100{,}000}{1.1^5 - 1} + \frac{30{,}000}{0.10} &&\text{put the values in} \\
+\text{Cost} &= 120{,}000 + \frac{100{,}000}{0.61051} + \frac{30{,}000}{0.10} &&1.1^5 = 1.61051 \\
+\text{Cost} &= 120{,}000 + 163{,}797 + 300{,}000 &&\text{divide each one} \\
+\text{Cost} &= \mathbf{583{,}797} &&\text{add}
+\end{aligned}$$
 
-If the pump also costs $R_{\text{op}} = ₦3{,}000$ a year to run forever, add $\frac{3{,}000}{0.10} = ₦30{,}000$, giving ₦56,379.75 in all. The operating add-on and the replacement fund are separate piles answering separate questions.
+**₦583,797** today buys the first pump, replaces it every 5 years and runs it, forever.
 
-![Capitalized cost with replacement: a 10,000 naira pump replaced every 5 years forever at 10 percent needs 26,380 naira set aside today; the downward arrows at years 0, 5 and 10 are the first three pumps, and the pattern repeats forever](images/ee-08-replacement.svg)
+![Three parts of the capitalised cost: 120,000 naira for the first pump, 163,797 for all the replacements and 300,000 for the running cost.](images/ecn451-pump-forever.svg)
 
 ## Common pitfalls
 <!-- bite: 13319fba-5df6-4e8d-abc8-b6d654d6b62a -->
 
-1. **Using the nominal rate as if it were effective.** 12% compounded monthly is 12.68% a year, not 12%.
-2. **Mixing periods.** If i is per month, n must be in months.
-3. **Forgetting the first cost.** A/i only covers the yearly cost. Capitalized cost adds the first cost on top.
+1. **Comparing nominal rates.** Change them to effective rates first.
+2. **Mixing months and years.** If $i$ is for one month, $n$ must be in months. For 3 years, that is 36, not 3.
+3. **Using 12% as the monthly rate.** Divide by 12 first. 12% a *month* is a disaster!
+4. **Forgetting the first cost.** $A/i$ pays only the yearly bill.
+5. **Using the full price for each replacement.** If you sell the old one, take away its salvage value.
 
-## Common pitfalls continued
-<!-- bite: f3c03886-da69-4a64-b693-b6f525dc9d89 -->
-
-4. **Using the nominal rate in a yearly factor for a monthly loan.** Worked example 3 gets ₦39,857 a month from $i = 1\%$, $n = 36$. The pair $i = 12\%$, $n = 3$ answers a yearly-payment question nobody asked.
-5. **Charging full price for every replacement when there is salvage.** $C_R$ is the original cost **minus** salvage value. A ₦10,000 pump scrapped for ₦2,000 is an ₦8,000 replacement, not ₦10,000.
-6. **Reporting $A/i$ as the whole capitalized cost of a machine.** $A/i$ funds the yearly bill only. The first pump (and every replacement fund) sits on top, as in worked example 6.
-
-The rates in this lesson are all about interest. But there's another reason money loses value over time, and it's one every Nigerian already knows too well: prices keep rising. That's inflation, and it's next.
-
-## Limits: forever is a long assumption
+## Limits: forever is a long time
 <!-- bite: b23dcded-1c6f-4f30-b40a-d8b027c6da3e -->
 
-- **Capitalized cost divides by $i$, so small rate changes move it a lot.** Halving the rate doubles the fund. A "forever" cost valued at a guessed interest rate is only as solid as that guess — which is why sensitivity to $i$ is worth a sentence in any answer.
-- **Continuous compounding is a limit, not a bank product.** No account adds interest every instant; the $e^{rn}$ formulas are the ceiling that frequent compounding approaches, useful for tidy modelling and for checking that daily compounding has nearly stopped gaining.
-- **Forever assumes the cost itself never changes.** A bridge's maintenance bill in a century of rising prices will not stay ₦450,000. Capitalized cost answers the question as asked, at today's yearly figure; inflation, next lesson, is what happens to that figure.
+1. **Capitalised cost depends strongly on the rate.** ₦360,000 a year needs ₦4,000,000 at 9%, but ₦8,000,000 at 4.5%.
+2. **Prices don't stay still.** Repairs that cost ₦360,000 today will cost more in 20 years. That is inflation.
+3. **No bank really adds interest every moment.** Continuous compounding is the ceiling, and it makes some sums easier.
+4. **"Nominal" has another meaning.** With inflation, a nominal rate is one that still has inflation inside it. Look at what the question is talking about.
 
 ## Check your understanding
 <!-- bite: 337c570e-b534-4c36-9f29-90978d6018c3 -->
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="323658d5" answer="0.195618" sigfigs="3" accept="19.56%|19.6%|19.56" -->
-   A loan has a nominal rate of 18% a year, compounded monthly. What is the effective annual rate, as a decimal?
+1. <!-- q: mcq id="11ad06af" -->
+   A bank says "15% a year, compounded quarterly". What is the 15%?
+
+   - [x] The nominal rate
+   - [ ] The effective rate
+   - [ ] The rate per quarter
+   - [ ] The capitalised cost
 
    <details><summary>Answer</summary>
 
-   $i_{\text{eff}} = (1 + 0.18/12)^{12} - 1 = 1.015^{12} - 1 = 0.1956$, about 19.56%.
+   The nominal rate. It is the rate that is quoted. The effective rate will be a little higher.
 
    </details>
 
-2. <!-- q: exact id="df9fde27" answer="0.0824322" sigfigs="3" accept="8.24%|8.24" -->
-   A savings account pays 8% a year compounded quarterly. What is the effective annual rate, as a decimal?
-
-   <details><summary>Answer</summary>
-
-   $i_{\text{eff}} = (1 + 0.08/4)^4 - 1 = 1.02^4 - 1 = 0.0824$, about 8.24%.
-
-   </details>
-
-3. <!-- q: exact id="72693226" answer="14918.25" sigfigs="4" tolerance="5" -->
-   ₦10,000 is invested at 8% a year compounded continuously for 5 years. What does it grow to, in naira?
-
-   <details><summary>Answer</summary>
-
-   $F = Pe^{rn} = 10{,}000 \times e^{0.08 \times 5} = 10{,}000 \times e^{0.4} = 10{,}000 \times 1.4918 \approx$ ₦14,918.
-
-   </details>
-
-4. <!-- q: exact id="9d4152bd" answer="2500000" accept="2,500,000|₦2,500,000" -->
-   A town wants a fund that pays a bridge's maintenance of ₦200,000 a year forever, without touching the fund itself. At 8%, how much must it set aside, in naira?
-
-   <details><summary>Answer</summary>
-
-   P = A/i = 200,000 ÷ 0.08 = ₦2,500,000. The interest each year, 8% of 2,500,000, is exactly 200,000.
-
-   </details>
-
-5. <!-- q: exact id="8c070062" answer="81372.70" sigfigs="4" tolerance="5" -->
-   A machine costs ₦50,000, lasts 10 years with no salvage, and must be replaced every 10 years forever. At 10%, what is its capitalized cost, in naira?
-
-   <details><summary>Answer</summary>
-
-   Capitalized cost $= 50{,}000 + 50{,}000 \div (1.1^{10} - 1) = 50{,}000 + 50{,}000 \div 1.5937 = 50{,}000 + 31{,}373 \approx$ ₦81,373.
-
-   </details>
-
-6. <!-- q: mcq id="04020a90" -->
-   A 2-year loan is at 12% a year compounded monthly, with monthly payments. Which i and n should you use in the P/A factor?
+2. <!-- q: mcq id="04020a90" -->
+   A 2-year loan is at 12% a year, compounded monthly, with monthly payments. Which i and n should you use in the A/P factor?
 
    - [ ] i = 12%, n = 2
    - [ ] i = 12%, n = 24
@@ -259,67 +311,132 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   i = r/m = 12%/12 = 1% per month, and n = 24 months. The rate and n must be counted in the same periods.
+   i = 1% and n = 24. The payments are monthly, so count everything in months: 12% ÷ 12 = 1%, and 2 × 12 = 24.
+
+   </details>
+
+3. <!-- q: mcq id="5af9f06c" -->
+   When are the nominal rate and the effective rate equal?
+
+   - [ ] When interest is added every day
+   - [ ] When interest is added every month
+   - [x] When interest is added once a year
+   - [ ] Never
+
+   <details><summary>Answer</summary>
+
+   When interest is added once a year. Then m = 1, and there is no interest on interest inside the year.
+
+   </details>
+
+4. <!-- q: open id="469a6e95" -->
+   Define capitalised cost, and explain why a yearly cost A that lasts forever needs only A/i today. (4 marks)
+
+   <details><summary>Answer</summary>
+
+   Capitalised cost is the present amount needed to pay for a project forever: its first cost, plus the present value of all its future costs.
+
+   If you keep P in a bank at a rate i, it earns P × i every year. When P × i is equal to A, the interest alone pays the yearly cost. The money P is never touched, so it can pay forever. So P = A/i.
 
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: 60ac5da2-ae7f-4e21-8e07-adc00624f40a -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
-1. <!-- q: exact id="056d8cdd" answer="0.10381289" sigfigs="3" accept="10.38%|10.38" -->
-   A savings account pays a nominal rate of 10% a year, compounded quarterly. What is the effective annual rate, as a decimal?
+1. <!-- q: exact id="df9fde27" answer="0.0824322" sigfigs="3" accept="8.24%|8.24|8.2%|8.243|8.243%" -->
+   A savings account pays 8% a year, compounded quarterly. What is the effective yearly rate? Write it as a decimal or a percentage.
 
    <details><summary>Answer</summary>
 
-   $i_{\text{eff}} = \left(1 + \frac{0.10}{4}\right)^4 - 1 = 1.025^4 - 1 = \mathbf{0.1038}$, about 10.38%.
+   $i_{\text{eff}} = \left(1 + \dfrac{r}{m}\right)^m - 1$
+
+   - (1 + 0.08 ÷ 4)⁴ − 1
+   - 1.02⁴ − 1
+   - 1.0824 − 1 = 0.0824, which is **8.24%**
 
    </details>
 
-2. <!-- q: exact id="5a1b027e" answer="32423.37" sigfigs="4" tolerance="5" -->
-   You will receive ₦40,000 in 3 years, and money grows at 7% a year compounded continuously. What is that future sum worth today, in naira?
+2. <!-- q: exact id="323658d5" answer="0.195618" sigfigs="3" accept="19.56%|19.6%|19.56|19.6" -->
+   A loan is at 18% a year, compounded monthly. What is the effective yearly rate? Write it as a decimal or a percentage.
 
    <details><summary>Answer</summary>
 
-   $P = Fe^{-rn} = 40{,}000 \times e^{-0.07 \times 3} = 40{,}000 \times e^{-0.21} \approx \mathbf{₦32{,}423}$.
+   - (1 + 0.18 ÷ 12)¹² − 1
+   - 1.015¹² − 1
+   - 1.1956 − 1 = 0.1956, which is **19.56%**
 
    </details>
 
-3. <!-- q: exact id="56d88216" answer="4285714.29" sigfigs="4" tolerance="20" -->
-   A town wants a fund that pays a bridge's maintenance of ₦300,000 a year forever, without touching the fund itself. At 7%, how much must it set aside, in naira?
+3. <!-- q: exact id="0274be5c" answer="28619.76" sigfigs="4" tolerance="5" -->
+   You borrow ₦900,000 at 9% a year, compounded monthly. You pay it back in 36 equal monthly payments. How much is each payment, in naira?
 
    <details><summary>Answer</summary>
 
-   $P = \frac{A}{i} = \frac{300{,}000}{0.07} \approx \mathbf{₦4{,}285{,}714}$. The yearly interest on that fund is exactly the ₦300,000 bill.
+   Count in months: i = 0.09 ÷ 12 = 0.0075, and n = 36.
+
+   - 1.0075³⁶ = 1.308645
+   - $A/P$ = (0.0075 × 1.308645) ÷ 0.308645 = 0.0318
+   - A = 900,000 × 0.0318 = **₦28,620**
 
    </details>
 
-4. <!-- q: exact id="0274be5c" answer="28619.76" sigfigs="4" tolerance="5" -->
-   A loan of ₦900,000 is at a nominal rate of 9% a year compounded monthly, repaid in 36 equal monthly payments. What is each payment, in naira?
+4. <!-- q: exact id="72693226" answer="14918.25" sigfigs="4" tolerance="5" -->
+   ₦10,000 is saved for 5 years at 8% a year, compounded continuously. What does it become, in naira?
 
    <details><summary>Answer</summary>
 
-   Count in months: $i = 0.09/12 = 0.75\%$ a month, $n = 36$. $A = P(A/P, 0.75\%, 36) = 900{,}000 \times 0.03179973 \approx \mathbf{₦28{,}620}$ a month.
+   $F = Pe^{rn}$
+
+   - $10{,}000 \times e^{0.08 \times 5}$
+   - $10{,}000 \times e^{0.4}$
+   - 10,000 × 1.4918 = **₦14,918**
+
+   </details>
+
+5. <!-- q: exact id="9d4152bd" answer="2500000" accept="2,500,000|₦2,500,000|N2,500,000" -->
+   A town wants a fund that pays ₦200,000 a year for a bridge, forever, without touching the fund itself. The rate is 8%. How much must it keep, in naira?
+
+   <details><summary>Answer</summary>
+
+   $P = A/i$
+
+   - 200,000 ÷ 0.08 = **₦2,500,000**
+
+   </details>
+
+6. <!-- q: exact id="8c070062" answer="81372.70" sigfigs="4" tolerance="5" -->
+   A machine costs ₦50,000 and lasts 10 years, with no salvage value. It will be replaced every 10 years, forever. The rate is 10%. What is its capitalised cost, in naira?
+
+   <details><summary>Answer</summary>
+
+   Capitalised cost = first cost + $\dfrac{C_R}{(1 + i)^n - 1}$
+
+   - 1.1¹⁰ − 1 = 2.59374 − 1 = 1.59374
+   - 50,000 ÷ 1.59374 = 31,373
+   - 50,000 + 31,373 = **₦81,373**
 
    </details>
 
 ## Before moving on
 <!-- bite: d2128052-1b83-46e1-bf62-c4860a4383fa -->
 
-You can convert nominal to effective rates, handle continuous compounding, and work out capitalized cost with and without replacement. **Next:** [[engineering-economics/09-inflation-1|Inflation 1]]: what inflation is, and how to separate real values from nominal ones.
+You can find the true yearly rate, work out a monthly loan, and find the money that pays a bill forever. If you can explain where the extra ₦683 came from, move on.
+
+**Next:** [[engineering-economics/09-inflation-1|Inflation 1]]. Interest makes your money grow, but prices are growing too. If your money grows by 10% and rice grows by 15%, did you gain anything?
 
 ## Related
 <!-- bite: fa6a7c9b-6d43-4a74-9dc0-6b93eb254de0 -->
 
-- Previous: [[engineering-economics/07-interest-factors-2|07 — Interest Factors 2]] — gradient factors and using the six factors this lesson re-times.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/11-comparing-alternatives-1|Comparing Alternatives 1]]: choosing between two projects by their value today.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: b5379d6c-1986-4be8-bad7-98d9691bebb4 -->
 
-**Level:** Beginner. **Covers:** nominal and effective interest, using factors with non-yearly periods, continuous compounding, capitalized cost, and capitalized cost with replacement, in six formula-first worked examples (monthly and daily nominal-to-effective conversions, a monthly-payment factor use, continuous growth, a perpetual fund, and capitalized cost with replacement plus operating cost), each pictured, with pitfalls extended to six, a limits bite, and a worked-problems quiz.
+**Level:** Beginner.
 
-**Where it sits:** lesson 08 of 38, the last lesson on interest before inflation.
+**Covers:** nominal and effective interest, monthly loans, continuous compounding, and capitalised cost with and without replacement, with five worked examples: a monthly rate, two banks, a monthly loan, a borehole and a pump.
 
-**Source:** the author's own GEG 501 note, sections 5 and 14.5.
+**Source:** the author's own GEG 501 note, sections 5 and 14.5. The amounts are made-up numbers.

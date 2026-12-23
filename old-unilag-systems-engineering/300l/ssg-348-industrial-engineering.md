@@ -78,13 +78,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
 11. **[[engineering-economics/08-nominal-and-effective-interest|Capitalised cost]]**
    - [[engineering-economics/08-nominal-and-effective-interest#What nominal and effective interest are|What nominal and effective interest are]]
    - [[engineering-economics/08-nominal-and-effective-interest#The effective rate formula|The effective rate formula]]
-   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 1: nominal to effective, compounded monthly|Worked examples]] (5)
+   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 1: 12% compounded monthly|Worked examples]] (2)
+   - [[engineering-economics/08-nominal-and-effective-interest#Does it help to add interest more often?|Does it help to add interest more often?]]
    - [[engineering-economics/08-nominal-and-effective-interest#Continuous compounding|Continuous compounding]]
-   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 4: growing a sum continuously|Worked example 4: growing a sum continuously]]
-   - [[engineering-economics/08-nominal-and-effective-interest#Capitalized cost: a project with no end|Capitalized cost: a project with no end]]
-   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 5: a fund that pays a yearly bill forever|Worked example 5: a fund that pays a yearly bill forever]]
-   - [[engineering-economics/08-nominal-and-effective-interest#Capitalized cost with replacement|Capitalized cost with replacement]]
-   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 6: capitalized cost when the machine is replaced forever|Worked examples]] (2)
+   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 3: a loan paid every month|Worked example 3: a loan paid every month]]
+   - [[engineering-economics/08-nominal-and-effective-interest#A fund that never finishes|A fund that never finishes]]
+   - [[engineering-economics/08-nominal-and-effective-interest#Capitalised cost|Capitalised cost]]
+   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 4: a borehole for a village|Worked example 4: a borehole for a village]]
+   - [[engineering-economics/08-nominal-and-effective-interest#When it must be replaced again and again|When it must be replaced again and again]]
+   - [[engineering-economics/08-nominal-and-effective-interest#Worked example 5: a pump, forever|Worked example 5: a pump, forever]]
 12. **[[engineering-economics/11-comparing-alternatives-1|Present worth]]**
    - [[engineering-economics/11-comparing-alternatives-1#The present worth (PW) method|The present worth (PW) method]]
    - [[engineering-economics/11-comparing-alternatives-1#The PW decision rules|The PW decision rules]]

@@ -3,9 +3,10 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
+import math
 import os
 import sys
 
@@ -697,6 +698,86 @@ def lesson_07():
             today(geometric(100_000, 0.05, 3), 0.10), 'The blue parts add up to about ₦260,518.')
 
 
+# ---------------- lesson 08 ----------------
+
+def effective(r, m=None):
+    """The true yearly rate; m=None means continuous compounding."""
+    return math.exp(r) - 1 if m is None else (1 + r / m) ** m - 1
+
+
+def replace_fund(cost, i, n):
+    """Money in the bank that buys a replacement every n years, forever."""
+    return cost / ((1 + i) ** n - 1)
+
+
+OFTEN = [('yearly', 1), ('6 months', 2), ('3 months', 4), ('monthly', 12), ('daily', 365), ('non-stop', None)]
+
+
+def check_08():
+    assert round(1.01 ** 12, 5) == 1.12683 and round(effective(0.12, 12) * 100, 2) == 12.68
+    assert round(100_000 * (1 + effective(0.12, 12))) == 112_683 and round(100_000_000 * 1.12683 - 112_000_000) == 683_000
+    assert close(0.174 / 12, 0.0145) and round(1.0145 ** 12, 4) == 1.1886 and round(effective(0.174, 12) * 100, 2) == 18.86
+    assert round(100_000 * (1 + effective(0.174, 12))) == 118_857
+    assert [round(effective(0.12, m) * 100, 2) for _, m in OFTEN] == [12.00, 12.36, 12.55, 12.68, 12.75, 12.75]
+    assert round(math.exp(0.12), 4) == 1.1275
+    assert round(math.exp(0.24), 5) == 1.27125 and round(25_000 * 1.27125) == 31_781
+    assert round(1.01 ** 36, 6) == 1.430769 and round(factor('A/P', 0.01, 36), 6) == 0.033214
+    assert round(1_200_000 * 0.033214) == round(1_200_000 * factor('A/P', 0.01, 36)) == 39_857
+    assert 36 * 39_857 == 1_434_852 and 1_434_852 - 1_200_000 == 234_852
+    assert close(5_000_000 * 0.09, 450_000)
+    assert close(360_000 / 0.09, 4_000_000) and close(360_000 / 0.045, 8_000_000)
+    assert round(replace_fund(100_000, 0.10, 5)) == 163_797 and round(163_797 * 1.61051) == 263_797
+    assert 120_000 + 163_797 + 300_000 == 583_797 and close(30_000 / 0.10, 300_000)
+    # quiz, on fresh numbers
+    assert round(effective(0.08, 4), 7) == 0.0824322 and round(effective(0.18, 12), 6) == 0.195618
+    assert round(1.0075 ** 36, 6) == 1.308645 and round(factor('A/P', 0.0075, 36), 4) == 0.0318
+    assert abs(900_000 * factor('A/P', 0.0075, 36) - 28_619.76) < 0.01 and close(900_000 * 0.0318, 28_620)
+    assert round(10_000 * math.exp(0.4), 2) == 14_918.25 and close(200_000 / 0.08, 2_500_000)
+    assert round(1.1 ** 10, 5) == 2.59374 and round(50_000 / 1.59374) == 31_373
+    assert abs(50_000 + replace_fund(50_000, 0.10, 10) - 81_372.70) < 0.01
+
+
+def lesson_08():
+    y, mth = 112_000, 100_000 * (1 + effective(0.12, 12))
+    two_bars('ecn451-monthly-or-yearly.svg', 'What you owe on 100,000 naira after one year at 12 percent. Compounded once a '
+             'year: 112,000. Compounded monthly: 112,683', 'What you owe on ₦100,000 after one year, at 12%',
+             [('interest added once a year', [('₦100,000', 100_000, BLUE), ('', 12_000, ORANGE)]),
+              ('interest added every month', [('₦100,000', 100_000, BLUE), ('', 12_000, ORANGE), ('', mth - y, RED)])],
+             'Red: ₦683 of interest on interest.')
+    b = 100_000 * (1 + effective(0.174, 12))
+    two_bars('ecn451-two-banks.svg', 'What you owe on 100,000 naira after one year. Bank A, 18 percent compounded yearly: '
+             '118,000. Bank B, 17.4 percent compounded monthly: 118,857', 'What you owe on ₦100,000 after one year',
+             [('Bank A: 18%, added yearly', [('₦100,000', 100_000, BLUE), ('', 18_000, ORANGE)]),
+              ('Bank B: 17.4%, added monthly', [('₦100,000', 100_000, BLUE), ('', b - 100_000, ORANGE)])],
+             f'Bank A is cheaper by {naira(b - 118_000)}.')
+    columns('ecn451-how-often.svg', 'The extra above 12 percent: 0 for yearly, then 0.36, 0.55, 0.68, 0.75 for daily and 0.75 '
+            'for continuous compounding', 'How far the effective rate rises above 12%',
+            [(lab, [((effective(0.12, m) - 0.12) * 100, BLUE, '')], f'{effective(0.12, m) * 100:.2f}%') for lab, m in OFTEN],
+            'The columns show only the part above 12%. They soon stop rising.')
+    two_bars('ecn451-monthly-loan.svg', 'You borrow 1,200,000 naira and pay back 1,434,852 in 36 monthly payments. The extra '
+             '234,852 is interest', '36 payments of ₦39,857',
+             [('you borrow', [('', 1_200_000, BLUE)]), ('you pay back', [('', 1_200_000, BLUE), ('interest', 234_852, ORANGE)])],
+             'Interest: ₦234,852 in 3 years.')
+    columns('ecn451-forever-fund.svg', 'A fund of 5,000,000 naira earns 450,000 naira of interest every year. Only the interest '
+            'is spent, so the fund stays the same', 'The fund at the end of each year, before you pay the bill',
+            [(f'year {n}', [(5_000_000, BLUE, '₦5 million'), (450_000, ORANGE, '')], '+ ₦450,000') for n in (1, 2, 3, 4, 5)],
+            'Spend the orange part each year. The blue part never finishes.')
+    two_bars('ecn451-borehole.svg', 'The donor gives 7,000,000 naira: 3,000,000 drills the borehole and 4,000,000 stays in the '
+             'bank', "The donor's ₦7,000,000",
+             [('to drill the borehole', [('', 3_000_000, BLUE)]), ('to keep in the bank at 9%', [('', 4_000_000, GREEN)])],
+             'The green part earns ₦360,000 every year, forever.')
+    fund = replace_fund(100_000, 0.10, 5)
+    columns('ecn451-replace-forever.svg', 'A fund of 163,797 naira grows to 263,797 every 5 years. 100,000 buys a new pump and '
+            '163,797 stays, again and again', 'The fund at 10%, just before each new pump',
+            [('today', [(fund, BLUE, naira(fund))], '')]
+            + [(f'year {n}', [(fund, BLUE, naira(fund)), (100_000, ORANGE, 'pump')], naira(fund + 100_000)) for n in (5, 10, 15)],
+            'Each time, orange buys the pump and blue starts again.')
+    two_bars('ecn451-pump-forever.svg', 'Three parts of the capitalised cost: 120,000 naira for the first pump, 163,797 for all '
+             'the replacements and 300,000 for the running cost', 'What the ₦583,797 is for',
+             [('the first pump', [('', 120_000, BLUE)]), ('all the later pumps', [('', fund, ORANGE)]),
+              ('running it, forever', [('', 300_000, GREEN)])], 'Only the first part is spent today. The rest stays in the bank.')
+
+
 # ---------------- lesson 19 ----------------
 
 M = 1_000_000
@@ -827,6 +908,7 @@ if __name__ == '__main__':
     check_05()
     check_06()
     check_07()
+    check_08()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
@@ -834,5 +916,6 @@ if __name__ == '__main__':
     lesson_05()
     lesson_06()
     lesson_07()
+    lesson_08()
     lesson_19()
-    print('ecn451: numbers checked, 46 pictures drawn')
+    print('ecn451: numbers checked, 54 pictures drawn')

@@ -394,76 +394,6 @@ def ee03_cost_sheet_loss():
 
 # ---------- lesson 08 ----------
 
-def ee08_effective_bars():
-    vals = [(1, (1 + .12 / 1) ** 1 - 1), (2, (1 + .12 / 2) ** 2 - 1), (4, (1 + .12 / 4) ** 4 - 1),
-            (12, (1 + .12 / 12) ** 12 - 1), (365, (1 + .12 / 365) ** 365 - 1), (None, math.exp(.12) - 1)]
-    bars('ee-08-effective-bars.svg',
-         'Effective annual rate for a nominal 12 percent a year as the number of compounding periods per year rises '
-         'from 1 to 2, 4, 12 and 365 and finally continuous compounding: 12.00, 12.36, 12.55, 12.68, 12.75 and '
-         '12.75 percent; the rate rises quickly at first and then levels off at the continuous limit',
-         [((f'm = {m}',) if m else ('continuous',), v * 100, PIX) for m, v in vals],
-         14, 'effective rate (%)', lambda v: f'{v:.1f}%')
-
-
-def ee08_monthly_loan():
-    assert close(1200000 * ap(.01, 36), 39857.17, 0.01)
-    n, W, H = 3, 700, 380
-    s = Svg(W, H, 'A 1,200,000 naira loan at 12 percent a year compounded monthly, repaid with 36 monthly payments '
-                  'of 39,857 naira: the rate per month is 1 percent and there are 36 payment periods, shown as small '
-                  'downward arrows at every month tick from month 1 to month 36')
-    base, left, top = 200, 80, 30
-    s.line(left - 30, base, left + 540, base, width=2)
-    for m in range(37):
-        x = left + m * 15
-        major = m % 12 == 0
-        s.line(x, base - (7 if major else 4), x, base + (7 if major else 4), width=1.6 if major else 1)
-        if m:
-            arrow(s, x, base, 26, False, PIX)
-        if major:
-            s.text(x, base + 26, m // 12, size=12, color='#374151')
-    s.text(left + 540 + 38, base + 5, 'year', size=12, color='#374151', anchor='end')
-    s.text(left, base - 62, '36 monthly payments of 39,857', size=13, color=PIX, anchor='start', weight='bold')
-    s.text(left, 52, 'P = 1,200,000 today · i = 1% per month · n = 36', size=14, color=DARKORANGE,
-           anchor='start', weight='bold')
-    s.save('ee-08-monthly-loan.svg', OUT)
-
-
-def ee08_continuous():
-    assert close(25000 * math.exp(.24), 31781.23, 0.01)
-    s = Svg(640, 400, 'Growth of 25,000 naira at 6 percent over 4 years: continuous compounding reaches 31,781 '
-                      'naira at year 4, just above the 31,562 naira reached by compounding once a year, because '
-                      'interest is added at every moment instead of once a year')
-    p = Plot(s, 105, 35, 410, 280, 0, 4, 24000, 33000)
-    p.axes(range(0, 5), range(25000, 33001, 2000), 'years', 'amount (₦)', yfmt=money)
-    p.curve([(t / 4, 25000 * math.exp(.06 * t / 4)) for t in range(17)], PIX)
-    p.curve([(t, 25000 * fp(.06, t)) for t in range(5)], GREY, dash='6 4')
-    p.dot(4, 25000 * math.exp(.24), ACCENT, 6)
-    x, y = p.P(4, 25000 * math.exp(.24))
-    s.text(x - 12, y - 14, 'continuous: 31,781', size=12, color=ACCENT, anchor='end', weight='bold')
-    s.text(*p.P(3.3, 27200), 'once a year: 31,562 at year 4', size=12, color=GREY, weight='bold')
-    s.save('ee-08-continuous.svg', OUT)
-
-
-def ee08_capitalized():
-    assert 450000 / .09 == 5000000
-    arrows = [(t, 450000, '+450,000') for t in range(1, 6)]
-    timeline('ee-08-capitalized.svg',
-             'Capitalized cost of a yearly maintenance bill of 450,000 naira forever at 9 percent: setting aside '
-             '5,000,000 naira today earns exactly 450,000 naira of interest a year, shown for years 1 to 5 with '
-             'the understanding that the five arrows repeat forever and the 5,000,000 principal is never touched',
-             5, arrows, equiv='P = 5,000,000 today', equiv_year=0, equiv_anchor='start')
-
-
-def ee08_replacement():
-    assert close(10000 + 10000 / (1.1 ** 5 - 1), 26379.75, 0.01)
-    timeline('ee-08-replacement.svg',
-             'Capitalized cost with replacement: a 10,000 naira pump replaced every 5 years forever at 10 percent '
-             'needs 26,380 naira set aside today; the downward arrows at years 0, 5 and 10 are the first three '
-             'pumps, and the pattern repeats forever',
-             10, [(0, -10000, '−10,000'), (5, -10000, '−10,000'), (10, -10000, '−10,000')],
-             equiv='capitalized cost = 26,380 today', equiv_year=0, equiv_anchor='start')
-
-
 # ---------- lesson 09 ----------
 
 def ee09_price_index():
@@ -521,11 +451,6 @@ if __name__ == '__main__':
     ee03_marginal_cost()
     ee03_cost_sheet()
     ee03_cost_sheet_loss()
-    ee08_effective_bars()
-    ee08_monthly_loan()
-    ee08_continuous()
-    ee08_capitalized()
-    ee08_replacement()
     ee09_price_index()
     ee09_real_salary()
     ee09_fisher_growth()
@@ -2345,17 +2270,6 @@ def ee_lonely03():
     s.save('ee-lonely03-ac.svg', OUT)
 
 
-def ee_lonely08_effective():
-    vals = [(1, .18), (4, (1 + .18 / 4) ** 4 - 1), (12, (1 + .18 / 12) ** 12 - 1),
-            (365, (1 + .18 / 365) ** 365 - 1), (None, math.exp(.18) - 1)]
-    bars('ee-lonely08-effective.svg',
-         'Effective annual rate for a nominal 18 percent as compounding frequency rises: 18.00 percent yearly, '
-         'about 19.25 percent quarterly, 19.56 percent monthly and about 19.72 percent daily and continuous, '
-         'levelling off at the continuous limit',
-         [((f'm={m}',) if m else ('continuous',), v * 100, PIX) for m, v in vals],
-         21.5, 'effective rate (%)', lambda v: f'{v:.1f}%')
-
-
 def ee_lonely09_pi():
     bars('ee-lonely09-pi.svg',
          'Measuring inflation from the consumer price index: the index rises from 180 to 207, an increase of '
@@ -2572,7 +2486,6 @@ if __name__ == '__main__':
     check_sweep_numbers_30_38()
     ee_lonely02()
     ee_lonely03()
-    ee_lonely08_effective()
     ee_lonely09_pi()
     ee_lonely09_combined()
     ee_lonely11_pw()
