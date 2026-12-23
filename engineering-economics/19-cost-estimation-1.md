@@ -2,153 +2,316 @@
 id: 4451bae5-96fe-4229-8e21-fa5b3eec8ab4
 ---
 
-# Cost Estimation 1: Why Estimate, and Judgement-Based Methods
+# Cost Estimation 1: Estimating From Experience and Past Costs
 
-Before anyone builds anything, how do you know roughly what it will cost — and how wrong can that guess be? Cost estimation is the systematic process of forecasting the financial resources needed to complete a project, produce a product or deliver a service over its life cycle.
+**You need to know what a project will cost before you have paid for any of it.**
 
 ## Before you start
 <!-- bite: dae91c71-e5c3-4f26-9a62-cefdd6e06bd5 -->
 
-You should know the kinds of cost from [[engineering-economics/02-cost-concepts-1|Cost Concepts 1]], and have finished part 4.
+You should have read [[engineering-economics/01-introduction-to-engineering-economics|Introduction to Engineering Economics]]. Step 3 there was "estimate the cash flows", and we just asked around for the numbers. Now you learn how to get them properly.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. define cost estimation, say what it is used for, and what poor estimates lead to;
-2. list the costs a project estimate must cover, and the three things that decide which technique to use;
-3. use expert judgement and analogy estimation, with their advantages and limits.
+1. say what cost estimation is, what it is for, and what a bad estimate causes;
+2. choose a technique that fits your project;
+3. estimate a cost from experts, from a similar project, and from past years.
 
 ## What cost estimation is
 <!-- bite: 45d9b315-2424-4a8d-b751-823bd19fb493 -->
 
-Every method in parts 2 to 4 needs numbers for first cost, yearly cost and salvage value. Cost estimation is how you get those numbers, so a weak estimate makes the whole analysis meaningless.
+A town wants a water treatment plant, which is a place that cleans river water so people can drink it. The town asks you, "How much will it cost?"
 
-You can do a perfect present worth calculation, but if the first cost you put in was a guess that's 40% too low, the answer is perfectly wrong. Garbage in, garbage out.
+Nothing has been built. There is no receipt to look at. But if you say nothing, nobody can plan. So you must work out a sensible figure from what you know today.
 
-**Definition:** cost estimation is the systematic process of forecasting the financial resources needed to complete a project, produce a product or deliver a service over its life cycle.
+> **Cost estimation is the systematic process of forecasting the financial resources needed to complete a project, produce a product or deliver a service over its life cycle.**
+
+Now slowly:
+
+1. **Systematic process**: you follow steps. You don't just call a number.
+2. **Forecasting**: saying what you expect in the future, using what you know now.
+3. **Financial resources**: money.
+4. **Life cycle**: the whole life of the thing, from buying it to throwing it away.
 
 ## Think of it like this
 <!-- bite: 589c8c2e-87c0-44b9-9862-90725ba8c3b7 -->
 
-A builder asked for a rough price on a house he has not designed yet will not count every nail. He thinks of the last similar house on the same street, what it cost, and how this one differs — bigger plot, better finishes — and lands on a range. Early estimate, rough and honest about its roughness. Only when drawings exist does he count bolts. Cost estimation is that builder's judgement, systematised: rough methods early, detailed methods later, matching the precision to the stage.
+Your sister is getting married, and you must say what the food will cost. How do you do it?
 
-**Where the analogy stops working.** A builder's memory can be biased by the last job that went wrong (or the client he wants to impress). Systematic estimation exists to discipline exactly that: state the method, show the similar projects behind it, and carry a range instead of a single hopeful number.
+You can ask an aunty who has cooked for ten weddings. You can remember that your cousin's wedding fed 200 people for ₦1 million, so 400 people may need ₦2 million. Or you can write down every bag of rice and every chicken, and add up the prices.
+
+All three are estimates. The first is quick and rough. The last is slow, but much closer.
+
+**Where the picture stops working.** A wedding finishes in one day. A water plant runs for 20 years, so you must also estimate what it costs to keep it working.
 
 ## Terms used in cost estimation
 <!-- bite: 488593e3-9781-41cc-9d88-1213fca78cf3 -->
 
-1. **Cost estimation**: This is the systematic process of forecasting the financial resources needed to complete a project, produce a product or deliver a service over its life cycle.
-2. **Cost overrun**: This is actual cost coming in above the estimate. With project abandonment and inefficient resource use, it is one of the three results of poor estimates.
-3. **Initial (capital) cost**: This is land, equipment, installation and commissioning — the spend before operation starts.
-4. **Operating and maintenance (O&M) cost**: This is the yearly running spend: labour, energy and fuel, repairs and spare parts, insurance and administration.
-5. **Expert judgement**: This is estimating from experienced engineers' or managers' knowledge of similar past work. Fast and cheap, but subjective.
-6. **Analogy estimation**: This is also called comparative estimation: $\text{Estimated cost} = \text{cost of similar project} \times \text{adjustment factor}$, where the factor scales for how the new project differs.
+1. **Estimate**: This is a careful guess of a cost, made before you know the real one.
+2. **Actual cost**: This is what you really paid in the end.
+3. **Cost overrun**: This is what happens when the actual cost is more than the estimate.
+4. **Initial cost**: This is also known as **capital cost** or **first cost**. It is what you pay before the thing starts working: land, equipment, installation and commissioning (testing it, then starting it).
+5. **Operation and maintenance (O&M) cost**: This is what you pay to keep it working: workers, fuel, repairs, spare parts, insurance and office work.
+6. **Adjustment factor**: This is the number you multiply an old cost by, to make it fit a new project.
 
 ## What it is used for, and what goes wrong
 <!-- bite: 47874929-aa86-4be4-8fb0-26fe89454057 -->
 
-**It is used for:** project feasibility analysis, capital budgeting, comparing alternative projects, pricing and bidding, and budget control and cost management.
+People use a cost estimate to:
 
-**Poor estimates lead to:** cost overruns (actual cost above the estimate), project abandonment and inefficient use of resources.
+1. check if a project is worth doing (feasibility);
+2. plan big spending (capital budgeting);
+3. compare alternative projects;
+4. set a price, or bid for a contract;
+5. control the budget while the work is going on.
 
-Abandoned projects are a familiar sight on Nigerian roads: a half-built flyover, a hospital with no roof. Many of them started with an estimate that was far too low.
+And if the estimate is poor? Three things happen:
+
+1. **cost overruns**: the money is not enough;
+2. **project abandonment**: people stop the work and leave it;
+3. **inefficient use of resources**: money and materials are wasted.
+
+You have seen number 2 on the road: the flyover that stops in the air, the hospital with no roof. A very low estimate is one way that happens.
+
+## Worked example 1: how big is the overrun?
+<!-- bite: 07ed61fa-cefd-451f-b2a2-9824fe0d8249 -->
+
+**The question.** The town was told the plant would cost ₦450 million. It finally cost ₦585 million. How big is the overrun, in naira and as a percentage?
+
+**The formulas.**
+
+- Overrun = actual cost − estimate
+- Overrun % = (overrun ÷ estimate) × 100
+
+**What we know:** estimate = 450, actual = 585, in millions of naira. **What we want:** overrun = ?, overrun % = ?
+
+$$\begin{aligned}
+\text{Overrun} &= 585 - 450 &&\text{put the values in} \\
+\text{Overrun} &= \mathbf{135} &&\text{subtract}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Overrun \%} &= (135 \div 450) \times 100 &&\text{put the values in} \\
+\text{Overrun \%} &= 0.30 \times 100 &&\text{divide} \\
+\text{Overrun \%} &= \mathbf{30\%} &&\text{multiply}
+\end{aligned}$$
+
+The town must find another **₦135 million**, which is **30%** more than it planned.
+
+![The estimate of 450 million naira against the actual cost of 585 million. The extra 135 million is the overrun.](images/ecn451-overrun.svg)
+
+We divide by the *estimate*, because that is the number people planned with.
 
 ## Costs to estimate
 <!-- bite: f30ab31e-7e5f-4178-86b8-8cc563d8f4fd -->
 
-1. **Initial (capital) cost:** land, equipment, installation, commissioning.
-2. **Operating and maintenance (O&M) cost:** labour, energy and fuel, repairs and spare parts, insurance, administration.
-3. **Fixed vs variable cost** (lesson 02).
-4. **Direct vs indirect cost** (lesson 02).
+So what must be inside the estimate? Two big groups:
 
-Which technique you use depends on the **project stage**, the **data available** and the **accuracy you need**. They range from simple judgement to quantitative methods.
+1. **Initial (capital) cost**: land, equipment, installation and commissioning.
+2. **Operation and maintenance (O&M) cost**: labour, energy and fuel, repairs and spare parts, insurance and administration.
 
-At the idea stage you might only need "about ₦500 million". Before signing a contract you need every bolt counted. So there are three families of technique: qualitative (A), quantitative (B, lesson 20) and detailed (C, lesson 20).
+You can also sort the same costs in two other ways:
 
-## Seeing the technique choice
+- **Fixed or variable**: does it stay the same, or grow with how much you produce?
+- **Direct or indirect**: is it for this one job, or shared by many jobs?
+
+[[engineering-economics/02-cost-concepts-1|Cost Concepts 1]] explains both.
+
+## Seeing the cost people forget
+<!-- bite: 8ca180eb-385a-4708-94fd-b9e9030083cd -->
+
+People remember the initial cost and forget the O&M. Say the plant costs ₦450 million to build and ₦40 million a year to run, for 20 years. The running alone is 40 × 20 = ₦800 million!
+
+![Building the plant costs 450 million naira. Running it for 20 years at 40 million a year costs 800 million.](images/ecn451-build-and-run.svg)
+
+## Which technique should you use?
+<!-- bite: 4ac5eb88-18d4-48ae-8905-61509229f9f9 -->
+
+There are many ways to estimate. Three questions help you pick:
+
+1. **Project stage**: is it only an idea, or is the drawing finished?
+2. **Data available**: do you have past costs to look at?
+3. **Accuracy needed**: is "about ₦500 million" enough, or will you sign a contract with the number?
+
+The techniques come in three families:
+
+- **Subjective techniques** use people's judgement: expert judgement and analogy.
+- **Time-series techniques** use the costs of past years.
+- **Cost engineering techniques** use formulas, or a list of every part. They come in [[engineering-economics/20-cost-estimation-2|Cost Estimation 2]].
+
+**Subjective** means it depends on the person. Two people can give two different answers.
+
+## Seeing the choice
 <!-- bite: b34cf490-7a48-4467-89f5-e03cc82cecbc -->
 
-![Choosing a cost estimation technique from three questions: at the idea stage with little data use expert judgement, when a similar project was already built use analogy estimation, and when the design and data are detailed use the formula and detailed methods of the next lessons](images/ee-19-technique-choice.svg)
+![Choosing a technique. Is the design finished? If yes, use a detailed estimate. If no: do you have the cost of a similar project? If yes, use analogy. If no: do you have costs from past years? If yes, use time series. If no, use expert judgement.](images/ecn451-technique-choice.svg)
 
-Stage, data and required accuracy pick the technique — never habit. The two judgement methods below are the idea-stage tools; lesson 20's formula methods take over once data exists.
+This is a guide, not a law. When you have time, use two techniques. If their answers are far apart, something is wrong, so find it.
 
 ## A1. Expert judgement
 <!-- bite: d9175061-2054-473e-b188-36dc80855ccf -->
 
-You rely on the experience and intuition of experts: consult experienced engineers or managers, use historical knowledge, and adjust for the situation.
+It is still an idea, and nobody near you has built a plant like this. Who can you ask? Someone who has built one somewhere else.
 
-**Example:** an engineer estimates a small water treatment plant at about ₦450M from similar past projects.
+> **Expert judgement is estimating a cost from the knowledge and experience of people who have done similar work.**
 
-- **Advantages:** fast, cheap, useful when data is scarce.
-- **Limits:** very subjective, prone to bias and optimism.
+You ask engineers or managers with experience, then adjust what they say to fit your own project.
 
-## Worked example 1: expert judgement as a range, not a number
+- **Advantages:** it is fast, it is cheap, and it works when you have little data.
+- **Limits:** it is very subjective, and it has **bias**, which means leaning to one side. Many people hope for the best, so their numbers come out too low. That is called **optimism bias**.
+
+So don't ask one expert. Ask several, and ask them *separately*, so that nobody copies another person's number.
+
+## Worked example 2: three experts, one plant
 <!-- bite: b03274ec-4c61-44a9-a532-28a5f585a8ae -->
 
-**Formula.** Collect independent expert estimates, take the middle judgement as the working estimate, and keep the range as the honesty check.
+**The question.** Three engineers estimate the town's plant at ₦400 million, ₦430 million and ₦520 million. What figure do you give the town?
 
-**Knowns:** three experienced engineers estimate the same small water treatment plant at ₦380M, ₦450M and ₦520M. **Want:** the working estimate $=?$
+**The formula.** Average = sum of the estimates ÷ number of estimates
 
-**Put in the values:** the middle judgement is $\mathbf{₦450M}$ — also the range midpoint, $\frac{380 + 520}{2} = ₦450M$, which is the single figure in the A1 example above. But the $\pm ₦70M$ spread around it is the real information: at idea stage, quote "about ₦450M, plausibly ₦380–520M", not a false-precision ₦450,000,000.
+**What we know:** the estimates are 400, 430 and 520, in millions of naira. There are 3. **What we want:** average = ?
 
-![Three experts estimate the same water treatment plant at 380, 450 and 520 million naira: the middle judgement of 450 million naira, also the midpoint of the range 380 to 520, is the working estimate, while the spread itself warns how unsure the idea stage is](images/ee-19-experts.svg)
+$$\begin{aligned}
+\text{Average} &= (400 + 430 + 520) \div 3 &&\text{put the values in} \\
+\text{Average} &= 1{,}350 \div 3 &&\text{add} \\
+\text{Average} &= \mathbf{450} &&\text{divide}
+\end{aligned}$$
+
+**The answer:** "About **₦450 million**, but it can be anywhere from ₦400 million to ₦520 million."
+
+![Three expert estimates on a line: 400, 430 and 520 million naira. Their average is 450 million.](images/ecn451-three-experts.svg)
+
+Why say the second part? Because the experts differ by 520 − 400 = ₦120 million. If you say only "₦450 million", people will think you are sure. You are not!
 
 ## A2. Analogy (comparative) estimation
 <!-- bite: 1118a1ee-488c-464b-b69c-2458cd219731 -->
 
-You estimate by comparing with similar completed projects. You take the cost of the similar project and scale it by how the new one differs:
+Now say you find a similar project that is already finished. You don't need to guess from nothing. You start from its real cost.
 
-$$\text{Estimated cost} = \text{Cost of similar project} \times \text{adjustment factor}$$
+> **Analogy estimation, also known as comparative estimation, is estimating the cost of a new project from the actual cost of a similar completed project, adjusted for the differences.**
 
-**Example:** a 5 km road cost ₦1M, so a 7 km road is estimated at 1M × 7/5 = ₦1.4M. The adjustment factor is 7/5.
+An **analogy** is a comparison between two things that are alike. In symbols:
 
-- **Advantages:** simple, useful in early planning.
-- **Limits:** accuracy depends on how similar the projects are, and it ignores technology change.
+$$\text{Estimated cost} = \text{cost of similar project} \times \text{adjustment factor}$$
 
-Both of these lean on someone's judgement. The next lesson's techniques replace judgement with formulas built from data, which makes them more objective.
+When the difference is size, the factor is:
 
-> Tests on this topic are often fill-in-the-gap and objective questions, so learn the definitions and formulas in lessons 19 to 21 word for word.
+$$\text{adjustment factor} = \frac{\text{new size}}{\text{old size}}$$
 
-## Worked example 2: analogy scaling, fresh figures
+- **Advantages:** it is simple, and useful in early planning.
+- **Limits:** it is only as good as the similarity. It also ignores changes in technology.
+
+## Worked example 3: from 6 km of pipe to 11 km
 <!-- bite: 1ace5b1e-d783-4bb3-9061-751ff7ec17f4 -->
 
-**Formula.** $\text{Estimated cost} = \text{cost of similar project} \times \text{adjustment factor}$.
+**The question.** The plant needs 11 km of pipe to reach the town. A town nearby laid 6 km of the same pipe for ₦90 million. Estimate the cost of ours.
 
-**Knowns:** a similar completed $6$ km road cost ₦18,000,000; the new road is $11$ km on similar ground. **Want:** the adjustment factor $=?$ and the estimate $=?$
+**The formula.** Estimated cost = cost of similar project × (new size ÷ old size)
 
-## Worked example 2 continued: scaling to 11 km
-<!-- bite: bd2526c2-2fe4-45a3-b202-e11925032b40 -->
+**What we know:** old cost = ₦90 million, old size = 6 km, new size = 11 km. **What we want:** estimated cost = ?
 
-**Put in the values:** adjustment factor $= \frac{11}{6}$, so estimate $= 18{,}000{,}000 \times \frac{11}{6} = \mathbf{₦33{,}000{,}000}$. The lesson's $5$ km at ₦1M scaled to $7$ km ($1\text{M} \times 7/5 = ₦1.4$M) is the identical multiplication with smaller numbers — and the identical weakness: it assumes cost grows in exact proportion to length, which lesson 20's capacity methods will question.
+In millions of naira:
 
-![Analogy estimation of a road: a similar completed 6 kilometre road cost 18,000,000 naira, so scaling by the adjustment factor 11 over 6 estimates the new 11 kilometre road at 33,000,000 naira](images/ee-19-analogy.svg)
+$$\begin{aligned}
+\text{Estimated cost} &= 90 \times \frac{11}{6} &&\text{put the values in} \\
+\text{Estimated cost} &= \frac{990}{6} &&\text{multiply 90 by 11} \\
+\text{Estimated cost} &= \mathbf{165} &&\text{divide}
+\end{aligned}$$
 
-## Worked example 3: choosing the technique, three traced cases
-<!-- bite: b36f2bf4-949f-4fb7-b4e7-ead2fbe9f3fc -->
+Our pipe should cost about **₦165 million**.
 
-**Formula.** Stage + data + accuracy needed → technique (the flowchart above). Trace each case through the three questions:
+![Six kilometres of pipe cost 90 million naira, which is 15 million for each kilometre. Eleven kilometres at 15 million each is 165 million.](images/ecn451-pipe.svg)
 
-1. **Idea stage, no similar project, rough figure needed for a feasibility note:** stage early, data scarce, accuracy low → **expert judgement**. Quote a range (worked example 1), not a point.
-2. **A twin plant was built two years ago and its cost records survive; concept design exists:** stage early-mid, data = one good analogue, accuracy medium → **analogy estimation** with the adjustment factor, stated openly.
-3. **Detailed design finished, bids being prepared, contract price needed:** stage late, data detailed, accuracy high → **detailed (bottom-up) estimation** from lesson 20. Judgement methods here would be negligence dressed as speed.
+**Check it another way.** One km cost 90 ÷ 6 = ₦15 million. So 11 km cost 15 × 11 = ₦165 million. It matches!
 
-The technique is chosen by the questions, never by which answer the estimator hopes for — that ordering is the whole discipline of this lesson.
+## Worked example 4: when prices have gone up too
+<!-- bite: 1b6033af-2123-437d-99c8-90a9517ec012 -->
+
+**The question.** A school built 8 classrooms for ₦40 million. You want to build 10 of the same classrooms. Since then, building prices have gone up by 20%. Estimate your cost.
+
+There are two differences now, size and price. So we need two factors.
+
+**The formula.** Estimated cost = old cost × size factor × price factor
+
+**What we know:** old cost = ₦40 million, old size = 8, new size = 10, price rise = 20% = 0.20. **What we want:** estimated cost = ?
+
+- Size factor = 10 ÷ 8 = 1.25
+- Price factor = 1 + 0.20 = 1.20
+
+In millions of naira:
+
+$$\begin{aligned}
+\text{Estimated cost} &= 40 \times 1.25 \times 1.20 &&\text{put the values in} \\
+\text{Estimated cost} &= 50 \times 1.20 &&\text{multiply by the size factor} \\
+\text{Estimated cost} &= \mathbf{60} &&\text{multiply by the price factor}
+\end{aligned}$$
+
+Your classrooms should cost about **₦60 million**.
+
+![The old 8 classrooms cost 40 million naira. Ten classrooms at the old prices cost 50 million. At today's prices they cost 60 million.](images/ecn451-classrooms.svg)
+
+If you forget the price factor, you will be ₦10 million short before you start.
+
+## Time-series estimation
+<!-- bite: e9535a1c-e81e-4b65-9717-3c26edbbefea -->
+
+Some costs come back every year, like fuel. For those, you don't need an expert or another town. Your own old records can tell you.
+
+> **Time-series estimation is forecasting a future cost from the record of that cost over past periods of time.**
+
+A **time series** is a list of the same thing measured again and again: this year, next year, the year after. If the numbers keep moving in one direction, that direction is called the **trend**.
+
+The simplest way is to find how much the cost goes up in a normal year, then add that to the last figure:
+
+$$\text{Average yearly increase} = \frac{\text{last cost} - \text{first cost}}{\text{number of increases}}$$
+
+$$\text{Next year's cost} = \text{last cost} + \text{average yearly increase}$$
+
+- **Advantages:** it uses real records, so it is less subjective.
+- **Limits:** it believes the future will behave like the past. One sudden jump in fuel price can spoil it.
+
+## Worked example 5: next year's fuel
+<!-- bite: f6351c17-1b37-4597-bf3f-cc3266590a1c -->
+
+**The question.** A plant's fuel cost, in millions of naira, was 4.0 in 2021, 4.6 in 2022, 5.1 in 2023, 5.9 in 2024 and 6.4 in 2025. Estimate the cost for 2026.
+
+**The formulas.** The two we just saw.
+
+**What we know:** first cost = 4.0, last cost = 6.4. From 2021 to 2025 there are 4 increases. **What we want:** cost in 2026 = ?
+
+$$\begin{aligned}
+\text{Average increase} &= (6.4 - 4.0) \div 4 &&\text{put the values in} \\
+\text{Average increase} &= 2.4 \div 4 &&\text{subtract} \\
+\text{Average increase} &= \mathbf{0.6} &&\text{divide}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Cost in 2026} &= 6.4 + 0.6 &&\text{put the values in} \\
+\text{Cost in 2026} &= \mathbf{7.0} &&\text{add}
+\end{aligned}$$
+
+Plan for about **₦7 million**.
+
+![Fuel cost from 2021 to 2025 rising from 4.0 to 6.4 million naira, and the trend carried on to 7.0 million in 2026.](images/ecn451-fuel-trend.svg)
+
+Be careful here: five years give only **four** increases. Count the gaps, not the years.
 
 ## Common pitfalls
 <!-- bite: dc92dc88-7ef7-43a5-967d-8cbf2cbaa624 -->
 
-1. **Quoting a judgement estimate as an exact figure.** "₦450M" from experts is a range midpoint (worked example 1). False precision invites contracts priced on a guess.
-2. **Scaling by analogy without stating the factor.** The adjustment factor *is* the estimate's argument. Hide it and nobody can challenge the scaling.
-3. **Assuming costs scale in exact proportion forever.** Worked example 2's length scaling is the simple textbook form; capacity methods in lesson 20 replace the straight proportion with an exponent precisely because doubling size rarely doubles cost.
-4. **Estimating first cost only.** An estimate must cover initial cost *and* O&M over the life cycle (the costs list above). A cheap-to-buy, dear-to-run plant fails exactly here.
-5. **Using detailed methods at idea stage (or judgement at contract stage).** Technique follows stage, data and accuracy. Both mismatches — invented detail early, vibes late — produce confident nonsense.
-6. **Ignoring optimism bias in expert judgement.** Experts anchored on budgets they must meet low-ball systematically. Ranges and independent estimates (worked example 1) are the antidote.
+1. **Giving a rough estimate as if it is exact.** Say the range too: "about ₦450 million, from ₦400 million to ₦520 million".
+2. **Turning the factor upside down.** It is new ÷ old. If the new project is bigger, your answer must be bigger.
+3. **Forgetting that prices have changed.** An old cost needs a price factor as well as a size factor.
+4. **Estimating only the initial cost.** Add the O&M for the whole life.
+5. **Dividing by the number of years in a time series.** Divide by the number of increases, which is one less.
+6. **Signing a contract with a rough estimate.** At that stage the design is finished, so do a detailed estimate.
 
-## Limits: judgement methods know their place
+## Limits: what these techniques can't do
 <!-- bite: 8d92e269-e788-49a0-8d60-26f4cdb68e29 -->
 
-- **Expert judgement is only as good as the experts and their independence.** Three estimates from one office that discussed already are one estimate wearing three hats.
-- **Analogy depends on similarity it cannot verify.** Ground, prices, technology and standards all drift between the analogue and the new project; the single adjustment factor bundles every one of those drifts into one multiplier.
-- **Both methods are idea-stage tools.** They buy speed before data exists, at the price of accuracy. Lesson 20 replaces them with formulas and detailed build-ups as soon as the project earns the data those methods need.
+1. **They can't make experts agree.** If three experts sat together before answering, you really have one opinion, not three.
+2. **They treat twice the size as twice the cost.** For pipes that is close. For a whole plant, twice the size often costs *less* than twice as much.
+3. **They can't see a sudden change.** A new law, a new technology or a jump in the dollar rate is not in the old records.
 
 ## Check your understanding
 <!-- bite: d705e265-232f-4b12-94f4-db74379271c4 -->
@@ -164,16 +327,7 @@ Try each one before you open the answer.
 
    </details>
 
-2. <!-- q: exact id="895d4fdb" answer="200" accept="₦200M|200M|₦200 million|200 million" -->
-   A 4 km water pipeline cost ₦80 million. Using analogy estimation, what would a similar 10 km pipeline cost, in millions of naira?
-
-   <details><summary>Answer</summary>
-
-   80 × 10/4 = ₦200 million. The adjustment factor is 10/4 = 2.5.
-
-   </details>
-
-3. <!-- q: mcq id="b67854a8" -->
+2. <!-- q: mcq id="b67854a8" -->
    Which three things decide which estimation technique you use?
 
    - [ ] The interest rate, the inflation rate and the tax rate
@@ -187,95 +341,146 @@ Try each one before you open the answer.
 
    </details>
 
-4. <!-- q: mcq id="950e5b94" -->
-   A new type of plant has never been built before and there is almost no cost data. Which technique is most useful at the idea stage?
+3. <!-- q: mcq id="950e5b94" -->
+   A new type of plant has never been built before, and there is almost no cost data. Which technique is most useful at the idea stage?
 
    - [x] Expert judgement
-   - [ ] Detailed (bottom-up) estimation
-   - [ ] Capacity factoring with a known exponent
+   - [ ] Analogy estimation
+   - [ ] Time-series estimation
+   - [ ] Detailed estimation
 
    <details><summary>Answer</summary>
 
-   Expert judgement: fast, cheap and useful when data is scarce. Detailed estimation needs a detailed design, and capacity factoring needs data on similar plants.
+   Expert judgement. Analogy needs a similar project, time series needs past records, and a detailed estimate needs a finished design. You have none of them.
 
    </details>
 
-5. <!-- q: mcq id="57a3ce7b" -->
+4. <!-- q: mcq id="57a3ce7b" -->
    What is a cost overrun?
 
    - [ ] When a project finishes early
    - [x] When the actual cost is above the estimate
-   - [ ] When the estimate includes a contingency
+   - [ ] When the estimate is above the actual cost
    - [ ] When the project is abandoned
 
    <details><summary>Answer</summary>
 
-   A cost overrun is when the actual cost is above the estimate. It is one of the three results of poor estimates, with project abandonment and inefficient use of resources.
+   A cost overrun is when the actual cost is above the estimate.
+
+   </details>
+
+5. <!-- q: mcq id="29f98b01" -->
+   The design of a bridge is finished, and a company must put a price in the contract. Which technique fits?
+
+   - [ ] Expert judgement
+   - [ ] Analogy estimation
+   - [ ] Time-series estimation
+   - [x] Detailed estimation
+
+   <details><summary>Answer</summary>
+
+   Detailed estimation. The design shows every part, and a contract needs an accurate number.
 
    </details>
 
 6. <!-- q: open id="c8fcd474" -->
-   Give one advantage and one limitation each of expert judgement and analogy estimation.
+   Give one advantage and one limitation each of expert judgement and analogy estimation. (4 marks)
 
    <details><summary>Answer</summary>
 
-   Expert judgement is fast, cheap and useful when data is scarce, but it is very subjective and prone to bias and optimism. Analogy estimation is simple and useful in early planning, but its accuracy depends on how similar the projects are, and it ignores technology change.
+   **Expert judgement**
+
+   - Advantage: it is fast and cheap, and it works when there is little data.
+   - Limitation: it is very subjective, and it can be biased or too hopeful.
+
+   **Analogy estimation**
+
+   - Advantage: it is simple, and useful in early planning.
+   - Limitation: it is only as accurate as the projects are similar, and it ignores changes in technology.
 
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: 8254001e-bf4d-4d01-8d08-9c8ca1a7a929 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen and paper for these.
 
-1. <!-- q: exact id="4f0997b5" answer="24000000" accept="24,000,000|₦24M|24M" -->
-   Three similar boreholes cost ₦9 million in total. Using analogy estimation by count, what would eight such boreholes cost, in naira?
+1. <!-- q: exact id="e3b7a49e" answer="25" accept="25%" -->
+   A clinic was estimated at ₦20 million. It finally cost ₦25 million. What is the cost overrun, as a percentage of the estimate?
 
    <details><summary>Answer</summary>
 
-   Adjustment factor $= 8/3$: $9{,}000{,}000 \times \frac{8}{3} = \mathbf{₦24{,}000{,}000}$.
+   - Overrun = 25 − 20 = ₦5 million
+   - Overrun % = (5 ÷ 20) × 100
+   - 0.25 × 100 = **25%**
 
    </details>
 
-2. <!-- q: exact id="c99ea371" answer="300000000" accept="300,000,000|₦300M|300M" -->
-   A similar completed plant cost ₦250 million. The new plant needs an adjustment factor of $1.2$ for its larger capacity and site. What is the analogy estimate, in naira?
+2. <!-- q: exact id="00cb1819" answer="70" accept="₦70M|70M|₦70 million|70 million" -->
+   Three experts estimate a small bridge at ₦60 million, ₦66 million and ₦84 million. What is their average, in millions of naira?
 
    <details><summary>Answer</summary>
 
-   $\text{Estimate} = 250{,}000{,}000 \times 1.2 = \mathbf{₦300{,}000{,}000}$.
+   - (60 + 66 + 84) ÷ 3
+   - 210 ÷ 3
+   - **₦70 million**
 
    </details>
 
-3. <!-- q: mcq id="29f98b01" -->
-   A project has a finished detailed design and is about to go to tender, so a contract-grade cost is needed. Which technique family fits this stage?
-
-   - [ ] Expert judgement
-   - [ ] Analogy estimation alone
-   - [x] Detailed (bottom-up) estimation
-   - [ ] A single-point guess with no range
+3. <!-- q: exact id="895d4fdb" answer="200" accept="₦200M|200M|₦200 million|200 million" -->
+   A 4 km water pipeline cost ₦80 million. Using analogy estimation, what would a similar 10 km pipeline cost, in millions of naira?
 
    <details><summary>Answer</summary>
 
-   Detailed (bottom-up) estimation: late stage, detailed data available, accuracy needed is high — see worked example 3, case 3. Judgement methods belong to the idea stage.
+   - 80 × (10 ÷ 4)
+   - 80 × 2.5
+   - **₦200 million**
+
+   </details>
+
+4. <!-- q: exact id="2b89e4b8" answer="52.8" accept="₦52.8M|52.8M|₦52.8 million|52.8 million" -->
+   A row of 5 shops cost ₦30 million. You want 8 of the same shops, and prices have gone up by 10% since then. Estimate your cost, in millions of naira.
+
+   <details><summary>Answer</summary>
+
+   - Size factor = 8 ÷ 5 = 1.6
+   - Price factor = 1 + 0.10 = 1.10
+   - 30 × 1.6 = 48
+   - 48 × 1.10 = **₦52.8 million**
+
+   </details>
+
+5. <!-- q: exact id="770cc99a" answer="460000" accept="₦460,000|460,000|N460,000" -->
+   A workshop paid ₦300,000 for repairs in 2022, ₦340,000 in 2023, ₦390,000 in 2024 and ₦420,000 in 2025. Use the average yearly increase to estimate the repairs for 2026, in naira.
+
+   <details><summary>Answer</summary>
+
+   Four years give 3 increases.
+
+   - Average increase = (420,000 − 300,000) ÷ 3
+   - 120,000 ÷ 3 = ₦40,000
+   - Next year = 420,000 + 40,000 = **₦460,000**
 
    </details>
 
 ## Before moving on
 <!-- bite: 9561a3af-b1c8-4852-81f2-4b46ad6607ed -->
 
-You can define cost estimation, list what it covers and what goes wrong, and use the two judgement-based techniques. **Next:** [[engineering-economics/20-cost-estimation-2|Cost Estimation 2]]: parametric, capacity and detailed estimates.
+You can say what cost estimation is, pick a technique, and estimate from experts, from a similar project and from past years. If you can write the definition without looking, move on.
+
+**Next:** [[engineering-economics/20-cost-estimation-2|Cost Estimation 2]]. We said a plant of twice the size often costs less than twice as much. How much less? That lesson has a formula for it.
 
 ## Related
 <!-- bite: 75fa2e38-19df-4b2c-bcbf-4ef0ddb33685 -->
 
-- Previous: [[engineering-economics/18-depreciation-4|18 — Depreciation 4]] — depreciation, tax and cash flow, which assumed the cost numbers this lesson estimates.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/02-cost-concepts-1|Cost Concepts 1]]: the kinds of cost that go into an estimate.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 008476ce-7d48-4ba1-a318-34db80d02c42 -->
 
-**Level:** Beginner. **Covers:** the definition and uses of cost estimation, the effects of poor estimates, the costs to estimate, what decides the technique, expert judgement and analogy estimation, in three traced worked examples (expert judgement as a range with pictured estimates, analogy scaling on fresh road figures, and three technique-choice cases traced through stage/data/accuracy), with the technique-choice flowchart pictured, pitfalls and limits bites, and a worked-problems quiz.
+**Level:** Beginner.
 
-**Where it sits:** lesson 19 of 38, part 1 of 3 on cost estimation.
+**Covers:** the definition and uses of cost estimation, what poor estimates cause, the costs to estimate, how to choose a technique, expert judgement, analogy and time-series estimation, with five worked examples: an overrun, three experts, a pipeline, a block of classrooms and a fuel bill.
 
-**Source:** the author's own GEG 501 note, section 8.
+**Source:** the author's own GEG 501 note, section 8. The time-series part was added for the ECN 451 outline. The amounts in the worked examples are made-up numbers.

@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import os
@@ -299,7 +299,8 @@ def one_year():
 
 def two_bars(name, title, heading, rows, note):
     """rows: (label, [(part label, naira, colour)])"""
-    s = Svg(700, 250, title)
+    h = 94 + 78 * len(rows)
+    s = Svg(700, h, title)
     k = 480 / max(sum(p[1] for p in r[1]) for r in rows)
     s.text(20, 28, heading, size=15, anchor='start', weight='bold')
     for j, (lab, parts) in enumerate(rows):
@@ -311,7 +312,7 @@ def two_bars(name, title, heading, rows, note):
                 s.text(x + v * k / 2, y + 33, plab, size=13, color='#ffffff', weight='bold')
             x += v * k
         s.text(x + 10, y + 34, naira(sum(p[1] for p in parts)), size=16, anchor='start', weight='bold')
-    s.text(20, 230, note, size=14, anchor='start', color=GREEN, weight='bold')
+    s.text(20, h - 20, note, size=14, anchor='start', color=GREEN, weight='bold')
     s.save(name, OUT)
 
 
@@ -367,10 +368,136 @@ def lesson_04():
               'a separate 5,000 up at 3', QUIZ_MACHINE, "The owner's side")
 
 
+# ---------------- lesson 19 ----------------
+
+M = 1_000_000
+EXPERTS = [400, 430, 520]                                              # millions of naira
+FUEL = {2021: 4.0, 2022: 4.6, 2023: 5.1, 2024: 5.9, 2025: 6.4}         # millions of naira
+LIGHT = '#60a5fa'
+
+
+def average(xs):
+    return sum(xs) / len(xs)
+
+
+def analogy(cost, old, new, price_rise=0.0):
+    return cost * new / old * (1 + price_rise)
+
+
+def next_cost(costs):
+    """The last cost plus the average yearly increase."""
+    return costs[-1] + (costs[-1] - costs[0]) / (len(costs) - 1)
+
+
+def check_19():
+    assert 585 - 450 == 135 and close(135 / 450 * 100, 30)
+    assert 40 * 20 == 800
+    assert sum(EXPERTS) == 1_350 and average(EXPERTS) == 450 and max(EXPERTS) - min(EXPERTS) == 120
+    assert 90 * 11 == 990 and close(analogy(90, 6, 11), 165) and 90 / 6 * 11 == 165
+    assert 10 / 8 == 1.25 and close(analogy(40, 8, 10), 50) and close(analogy(40, 8, 10, 0.20), 60)
+    assert close(next_cost(list(FUEL.values())), 7.0) and close((6.4 - 4.0) / 4, 0.6)
+    # quiz, on fresh numbers
+    assert (25 - 20) / 20 * 100 == 25 and average([60, 66, 84]) == 70
+    assert close(analogy(80, 4, 10), 200) and close(analogy(30, 5, 8), 48) and close(analogy(30, 5, 8, 0.10), 52.8)
+    assert close(next_cost([300_000, 340_000, 390_000, 420_000]), 460_000)
+
+
+def technique_choice():
+    q = 'fillcolor="#fef3c7"'
+    a = 'fillcolor="#bbf7d0"'
+    save_dot(f'digraph {{ bgcolor="white"; pad=0.25; rankdir=TB; nodesep=0.7; ranksep=0.45;\n'
+             f'node [fontname="{FONT}", fontsize=14, shape=box, style="rounded,filled", color="{INK}", penwidth=1.2];\n'
+             f'edge [fontname="{FONT}", fontsize=13, color="{INK}"];\n'
+             f'd [label="Is the design finished?", {q}]; s [label="Do you have the cost\\nof a similar project?", {q}];\n'
+             f't [label="Do you have costs\\nfrom past years?", {q}];\n'
+             f'D [label="Detailed estimate", {a}]; A [label="Analogy", {a}]; T [label="Time series", {a}];\n'
+             f'E [label="Expert judgement", {a}];\n'
+             'd -> s [label="  no"]; s -> t [label="  no"]; t -> E [label="  no"];\n'
+             '{rank=same; d -> D [label=" yes "];}\n{rank=same; s -> A [label=" yes "];}\n'
+             '{rank=same; t -> T [label=" yes "];}\n}', 'ecn451-technique-choice.svg',
+             'Is the design finished? Yes: detailed estimate. No: do you have the cost of a similar project? Yes: analogy. '
+             'No: do you have costs from past years? Yes: time series. No: expert judgement', OUT)
+
+
+def three_experts():
+    s = Svg(700, 220, 'Three expert estimates on a line: 400, 430 and 520 million naira. Their average is 450 million')
+    base = 120
+
+    def X(v):
+        return 60 + (v - 380) * 580 / 160
+
+    s.rect(X(400), base - 8, X(520) - X(400), 16, '#dbeafe')
+    s.line(40, base, 660, base, INK, 2)
+    for i, v in enumerate(EXPERTS):
+        s.circle(X(v), base, 8, BLUE)
+        s.text(X(v), base + 32, f'₦{v} million', size=14, weight='bold')
+        s.text(X(v), base + 50, f'expert {i + 1}', size=13)
+    m = average(EXPERTS)
+    arrow(s, X(m), base - 46, X(m), base - 5, GREEN, 3)
+    s.text(X(m), base - 56, f'average: ₦{m:.0f} million', size=15, color=GREEN, weight='bold')
+    s.text(350, 206, 'the pale band is the range, from the lowest to the highest', size=13)
+    s.save('ecn451-three-experts.svg', OUT)
+
+
+def fuel_trend():
+    s = Svg(700, 350, 'Fuel cost from 2021 to 2025: 4.0, 4.6, 5.1, 5.9 and 6.4 million naira. The trend carried on gives 7.0 '
+                      'million in 2026')
+    x0, y0, sx, sy = 90, 290, 105, 30
+
+    def P(year, v):
+        return x0 + 30 + (year - 2021) * sx, y0 - v * sy
+
+    s.line(x0, y0, 670, y0, INK, 1.8)
+    s.line(x0, y0, x0, 50, INK, 1.8)
+    for v in range(0, 8, 2):
+        s.line(x0 - 5, y0 - v * sy, x0, y0 - v * sy, INK, 1.5)
+        s.text(x0 - 12, y0 - v * sy + 5, v, size=13, anchor='end')
+    s.text(x0, 28, 'fuel cost (millions of naira)', size=13, anchor='start')
+    nxt = next_cost(list(FUEL.values()))
+    s.line(*P(2021, 4.0), *P(2025, 6.4), GREY, 2, '6 4')
+    s.line(*P(2025, 6.4), *P(2026, nxt), GREEN, 2.5, '6 4')
+    for y, v in {**FUEL, 2026: nxt}.items():
+        x, yy = P(y, v)
+        col = GREEN if y == 2026 else BLUE
+        s.circle(x, yy, 7, col)
+        s.text(x, yy - 16, f'{v:.1f}', size=15, color=col, weight='bold')
+        s.text(x, y0 + 22, y, size=13)
+    s.text(P(2026, 0)[0], y0 + 42, 'estimate', size=13, color=GREEN, weight='bold')
+    s.save('ecn451-fuel-trend.svg', OUT)
+
+
+def lesson_19():
+    two_bars('ecn451-overrun.svg', 'The estimate of 450 million naira against the actual cost of 585 million. The extra 135 '
+             'million is the overrun', 'What the town planned, and what it paid',
+             [('estimate', [('', 450 * M, BLUE)]), ('actual cost', [('', 450 * M, BLUE), ('overrun', 135 * M, RED)])],
+             'The red part is ₦135 million, which is 30% of the estimate.')
+    two_bars('ecn451-build-and-run.svg', 'Building the plant costs 450 million naira. Running it for 20 years at 40 million a '
+             'year costs 800 million', 'The money for one plant',
+             [('to build it (initial cost)', [('', 450 * M, BLUE)]),
+              ('to run it for 20 years (O&M)', [('', 40 * 20 * M, ORANGE)])],
+             'The bigger bill is the one people forget.')
+    technique_choice()
+    three_experts()
+    two_bars('ecn451-pipe.svg', 'Six kilometres of pipe cost 90 million naira, 15 million for each. Eleven kilometres at 15 '
+             'million each is 165 million', 'Each block is 1 km of pipe, at ₦15 million',
+             [(f'{who}: {n} km', [('', 15 * M, (BLUE, LIGHT)[j % 2]) for j in range(n)])
+              for who, n in (('the town nearby', 6), ('our town', 11))], 'Same price for each km, more km.')
+    two_bars('ecn451-classrooms.svg', 'The old 8 classrooms cost 40 million naira. Ten at the old prices cost 50 million. At '
+             'today\'s prices they cost 60 million', 'One step for each difference',
+             [('8 classrooms, old prices', [('', 40 * M, BLUE)]),
+              ('10 classrooms, old prices (× 1.25)', [('', 40 * M, BLUE), ('size', 10 * M, ORANGE)]),
+              ("10 classrooms, today's prices (× 1.20)", [('', 40 * M, BLUE), ('size', 10 * M, ORANGE),
+                                                          ('price', 10 * M, RED)])],
+             'Size adds ₦10 million. Prices add another ₦10 million.')
+    fuel_trend()
+
+
 if __name__ == '__main__':
     check_01()
     check_04()
+    check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
     lesson_04()
-    print('ecn451: numbers checked, 18 pictures drawn')
+    lesson_19()
+    print('ecn451: numbers checked, 25 pictures drawn')

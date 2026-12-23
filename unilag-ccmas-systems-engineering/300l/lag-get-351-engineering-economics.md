@@ -37,11 +37,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
 3. **[[engineering-economics/19-cost-estimation-1|Cost estimation: time series, subjective and cost engineering techniques]]**
    - [[engineering-economics/19-cost-estimation-1#What cost estimation is|What cost estimation is]]
    - [[engineering-economics/19-cost-estimation-1#What it is used for, and what goes wrong|What it is used for, and what goes wrong]]
+   - [[engineering-economics/19-cost-estimation-1#Worked example 1: how big is the overrun?|Worked example 1: how big is the overrun?]]
    - [[engineering-economics/19-cost-estimation-1#Costs to estimate|Costs to estimate]]
+   - [[engineering-economics/19-cost-estimation-1#Which technique should you use?|Which technique should you use?]]
    - [[engineering-economics/19-cost-estimation-1#A1. Expert judgement|A1. Expert judgement]]
-   - [[engineering-economics/19-cost-estimation-1#Worked example 1: expert judgement as a range, not a number|Worked example 1: expert judgement as a range, not a number]]
+   - [[engineering-economics/19-cost-estimation-1#Worked example 2: three experts, one plant|Worked example 2: three experts, one plant]]
    - [[engineering-economics/19-cost-estimation-1#A2. Analogy (comparative) estimation|A2. Analogy (comparative) estimation]]
-   - [[engineering-economics/19-cost-estimation-1#Worked example 2: analogy scaling, fresh figures|Worked examples]] (3)
+   - [[engineering-economics/19-cost-estimation-1#Worked example 3: from 6 km of pipe to 11 km|Worked examples]] (2)
+   - [[engineering-economics/19-cost-estimation-1#Time-series estimation|Time-series estimation]]
+   - [[engineering-economics/19-cost-estimation-1#Worked example 5: next year's fuel|Worked example 5: next year's fuel]]
 4. **[[engineering-economics/06-interest-factors-1|Cash-flow analysis: the interest factors]]**
    - [[engineering-economics/06-interest-factors-1#What interest factors are|What interest factors are]]
    - [[engineering-economics/06-interest-factors-1#The six main factors|The six main factors]]

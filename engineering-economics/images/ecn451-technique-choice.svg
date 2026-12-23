@@ -1,0 +1,67 @@
+<svg role="img" width="407pt" height="321pt"
+ viewBox="0.00 0.00 407.00 321.00" xmlns="http://www.w3.org/2000/svg">
+<title>Is the design finished? Yes: detailed estimate. No: do you have the cost of a similar project? Yes: analogy. No: do you have costs from past years? Yes: time series. No: expert judgement</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 302.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-302.5 388.62,-302.5 388.62,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" d="M138.25,-284.5C138.25,-284.5 12,-284.5 12,-284.5 6,-284.5 0,-278.5 0,-272.5 0,-272.5 0,-260.5 0,-260.5 0,-254.5 6,-248.5 12,-248.5 12,-248.5 138.25,-248.5 138.25,-248.5 144.25,-248.5 150.25,-254.5 150.25,-260.5 150.25,-260.5 150.25,-272.5 150.25,-272.5 150.25,-278.5 144.25,-284.5 138.25,-284.5"/>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-260.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Is the design finished?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" d="M134.5,-203C134.5,-203 15.75,-203 15.75,-203 9.75,-203 3.75,-197 3.75,-191 3.75,-191 3.75,-177 3.75,-177 3.75,-171 9.75,-165 15.75,-165 15.75,-165 134.5,-165 134.5,-165 140.5,-165 146.5,-171 146.5,-177 146.5,-177 146.5,-191 146.5,-191 146.5,-197 140.5,-203 134.5,-203"/>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-185.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Do you have the cost</text>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-170.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">of a similar project?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M75.12,-248.03C75.12,-238.39 75.12,-226.14 75.12,-215.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="78.63,-215.07 75.13,-205.07 71.63,-215.07 78.63,-215.07"/>
+<text xml:space="preserve" text-anchor="middle" x="86.38" y="-220.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> &#160;no</text>
+</g>
+<g id="node4" class="node">
+<path fill="#bbf7d0" stroke="#1f2933" stroke-width="1.2" d="M358.62,-284.5C358.62,-284.5 261.62,-284.5 261.62,-284.5 255.62,-284.5 249.62,-278.5 249.62,-272.5 249.62,-272.5 249.62,-260.5 249.62,-260.5 249.62,-254.5 255.62,-248.5 261.62,-248.5 261.62,-248.5 358.62,-248.5 358.62,-248.5 364.62,-248.5 370.62,-254.5 370.62,-260.5 370.62,-260.5 370.62,-272.5 370.62,-272.5 370.62,-278.5 364.62,-284.5 358.62,-284.5"/>
+<text xml:space="preserve" text-anchor="middle" x="310.12" y="-260.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Detailed estimate</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M150.77,-266.5C178.72,-266.5 210.31,-266.5 237.94,-266.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="237.6,-270 247.6,-266.5 237.6,-263 237.6,-270"/>
+<text xml:space="preserve" text-anchor="middle" x="199.94" y="-270.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> yes </text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" d="M126.62,-119.5C126.62,-119.5 23.62,-119.5 23.62,-119.5 17.62,-119.5 11.62,-113.5 11.62,-107.5 11.62,-107.5 11.62,-93.5 11.62,-93.5 11.62,-87.5 17.62,-81.5 23.62,-81.5 23.62,-81.5 126.62,-81.5 126.62,-81.5 132.62,-81.5 138.62,-87.5 138.62,-93.5 138.62,-93.5 138.62,-107.5 138.62,-107.5 138.62,-113.5 132.62,-119.5 126.62,-119.5"/>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-102.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Do you have costs</text>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-87.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">from past years?</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M75.12,-164.51C75.12,-154.71 75.12,-142.44 75.12,-131.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="78.63,-131.43 75.13,-121.43 71.63,-131.43 78.63,-131.43"/>
+<text xml:space="preserve" text-anchor="middle" x="86.38" y="-136.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> &#160;no</text>
+</g>
+<g id="node5" class="node">
+<path fill="#bbf7d0" stroke="#1f2933" stroke-width="1.2" d="M298.5,-202C298.5,-202 257.75,-202 257.75,-202 251.75,-202 245.75,-196 245.75,-190 245.75,-190 245.75,-178 245.75,-178 245.75,-172 251.75,-166 257.75,-166 257.75,-166 298.5,-166 298.5,-166 304.5,-166 310.5,-172 310.5,-178 310.5,-178 310.5,-190 310.5,-190 310.5,-196 304.5,-202 298.5,-202"/>
+<text xml:space="preserve" text-anchor="middle" x="278.12" y="-178.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Analogy</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.98,-184C175.93,-184 208.4,-184 233.79,-184"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="233.77,-187.5 243.77,-184 233.77,-180.5 233.77,-187.5"/>
+<text xml:space="preserve" text-anchor="middle" x="196.12" y="-188.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> yes </text>
+</g>
+<g id="node6" class="node">
+<path fill="#bbf7d0" stroke="#1f2933" stroke-width="1.2" d="M312.38,-118.5C312.38,-118.5 249.88,-118.5 249.88,-118.5 243.88,-118.5 237.88,-112.5 237.88,-106.5 237.88,-106.5 237.88,-94.5 237.88,-94.5 237.88,-88.5 243.88,-82.5 249.88,-82.5 249.88,-82.5 312.38,-82.5 312.38,-82.5 318.38,-82.5 324.38,-88.5 324.38,-94.5 324.38,-94.5 324.38,-106.5 324.38,-106.5 324.38,-112.5 318.38,-118.5 312.38,-118.5"/>
+<text xml:space="preserve" text-anchor="middle" x="281.12" y="-94.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Time series</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M139.18,-100.5C166.95,-100.5 199.17,-100.5 225.88,-100.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="225.83,-104 235.83,-100.5 225.83,-97 225.83,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="188.25" y="-104.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> yes </text>
+</g>
+<g id="node7" class="node">
+<path fill="#bbf7d0" stroke="#1f2933" stroke-width="1.2" d="M124.75,-36C124.75,-36 25.5,-36 25.5,-36 19.5,-36 13.5,-30 13.5,-24 13.5,-24 13.5,-12 13.5,-12 13.5,-6 19.5,0 25.5,0 25.5,0 124.75,0 124.75,0 130.75,0 136.75,-6 136.75,-12 136.75,-12 136.75,-24 136.75,-24 136.75,-30 130.75,-36 124.75,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Expert judgement</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M75.12,-81.23C75.12,-71.35 75.12,-58.93 75.12,-47.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="78.63,-47.88 75.13,-37.88 71.63,-47.88 78.63,-47.88"/>
+<text xml:space="preserve" text-anchor="middle" x="86.38" y="-53.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> &#160;no</text>
+</g>
+</g>
+</svg>

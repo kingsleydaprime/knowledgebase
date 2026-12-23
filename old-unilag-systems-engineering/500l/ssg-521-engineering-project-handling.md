@@ -126,8 +126,10 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/22-pert-4#Limits: money ranges share time PERT's assumptions|Limits: money ranges share time PERT's assumptions]]
 8. **[[engineering-economics/19-cost-estimation-1|Project cost estimation]]**
    - [[engineering-economics/19-cost-estimation-1#A2. Analogy (comparative) estimation|Expert judgement and analogy]]
-   - [[engineering-economics/19-cost-estimation-1#Worked example 2: analogy scaling, fresh figures|Worked examples]] (3)
-   - [[engineering-economics/19-cost-estimation-1#Limits: judgement methods know their place|Limits: judgement methods know their place]]
+   - [[engineering-economics/19-cost-estimation-1#Worked example 3: from 6 km of pipe to 11 km|Worked examples]] (2)
+   - [[engineering-economics/19-cost-estimation-1#Time-series estimation|Time-series estimation]]
+   - [[engineering-economics/19-cost-estimation-1#Worked example 5: next year's fuel|Worked example 5: next year's fuel]]
+   - [[engineering-economics/19-cost-estimation-1#Limits: what these techniques can't do|Limits: what these techniques can't do]]
    - [[engineering-economics/20-cost-estimation-2#B1. Parametric estimation|Parametric estimation]]
    - [[engineering-economics/20-cost-estimation-2#Worked example 1 continued: the curve and a fresh equation|Worked example 1 continued: the curve and a fresh equation]]
    - [[engineering-economics/20-cost-estimation-2#B2. Capacity factoring (power-sizing model)|Capacity factoring]]

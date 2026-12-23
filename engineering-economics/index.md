@@ -58,7 +58,7 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 
 ### Part 5: Cost estimation
 
-19. [[engineering-economics/19-cost-estimation-1|19 — Cost Estimation 1: Why Estimate, and Judgement-Based Methods]]: what cost estimation is for, and estimating from experience.
+19. [[engineering-economics/19-cost-estimation-1|19 — Cost Estimation 1: Estimating From Experience and Past Costs]]: what cost estimation is for, and estimating from experts, similar projects and past years.
 - [[engineering-economics/checkpoint-2|Checkpoint 2: Comparing Alternatives, Depreciation and Estimation]]: a 1-hour test on lessons 01–19.
 20. [[engineering-economics/20-cost-estimation-2|20 — Cost Estimation 2: Parametric, Capacity and Detailed Estimates]]: estimating from formulas, from plant size, and part by part.
 21. [[engineering-economics/21-cost-estimation-3|21 — Cost Estimation 3: The Learning Curve, Errors and Best Practices]]: why costs fall with practice, and why estimates go wrong.
