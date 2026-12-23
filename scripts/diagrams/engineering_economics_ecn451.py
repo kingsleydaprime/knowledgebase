@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 09, 11, 12, 13, 14, 15, 16, 17, 18, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 09, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -1843,6 +1843,130 @@ def lesson_19():
     fuel_trend()
 
 
+# ---------------- lesson 22 ----------------
+
+MILL = (2_500_000, -532_640)
+
+
+def chance(happened, checked):
+    return happened / checked
+
+
+def check_22():
+    assert chance(3, 10) == 0.3 and chance(20, 100) == 0.2
+    assert chance(3, 20) == 0.15 and close(1 - 0.15, 0.85)
+    assert 40_000 * 1_500 == 60_000_000 and 40_000 * 1_800 == 72_000_000 and 72 - 60 == 12
+    f5, f4 = (round(factor('P/A', 0.10, n), 4) for n in (5, 4))
+    assert (f5, f4) == (3.7908, 3.1699)
+    assert close(2_000_000 * 1.4, 2_800_000) and close(800_000 * f5, 3_032_640)
+    assert (2_500_000, round(2_500_000 - 800_000 * f5)) == MILL
+    assert abs(present_worth([0] + [800_000] * 5, 0.10) - 3_032_640) < 20
+    # quiz, on fresh numbers
+    assert chance(2, 40) == 0.05 and chance(14, 40) == 0.35 and close(1 - chance(4, 50), 0.92)
+    assert 25_000 * 1_400 == 35_000_000 and 25_000 * 1_610 == 40_250_000 and 40_250_000 - 35_000_000 == 5_250_000
+    assert close(500_000 * f4, 1_584_950)
+    assert close(400_000 * f4, 1_267_960) and round(1_200_000 - 400_000 * f4) == -67_960
+
+
+def two_bags():
+    s = Svg(700, 270, 'Two bags. The first shows 3 red balls and 7 blue balls, so the chance of red is 3 out of 10. The '
+                      'second is closed, so the chance of red is unknown')
+    for x, head, fill in ((60, 'bag 1: you can see inside', '#f3f4f6'), (390, 'bag 2: closed', '#6b7280')):
+        s.text(x + 125, 28, head, size=15, weight='bold')
+        s.rect(x, 48, 250, 140, fill, stroke=INK, width=2)
+    for j in range(10):
+        s.circle(95 + 45 * (j % 5), 90 + 56 * (j // 5), 17, RED if j < 3 else BLUE)
+    s.text(515, 138, '?', size=60, color='#ffffff', weight='bold')
+    s.text(185, 216, 'chance of red: 3 out of 10', size=15)
+    s.text(515, 216, 'chance of red: nobody told you', size=15)
+    s.text(185, 246, 'risk', size=18, color=GREEN, weight='bold')
+    s.text(515, 246, 'uncertainty', size=18, color=RED, weight='bold')
+    s.save('ecn451-two-bags.svg', OUT)
+
+
+def breakdown_years():
+    bad = (4, 11, 18)
+    assert len(bad) == 3
+    s = Svg(700, 210, 'Twenty squares, one for each year. Three are red, the years the generator broke down. 3 out of 20 is '
+                      '15 percent')
+    s.text(20, 28, 'Each square is one year of records', size=15, anchor='start', weight='bold')
+    for y in range(1, 21):
+        x, top = 20 + 66 * ((y - 1) % 10), 48 + 60 * ((y - 1) // 10)
+        s.rect(x, top, 56, 48, RED if y in bad else PALE)
+        s.text(x + 28, top + 30, y, size=15, color='#ffffff' if y in bad else INK, weight='bold')
+    s.text(20, 192, 'Red: the generator broke down. That is 3 out of 20, or 15%.', size=14, anchor='start', color=RED,
+           weight='bold')
+    s.save('ecn451-breakdown-years.svg', OUT)
+
+
+def which_condition():
+    q = 'fillcolor="#fef3c7"'
+    a = 'fillcolor="#bbf7d0"'
+    save_dot(f'digraph {{ bgcolor="white"; pad=0.25; rankdir=TB; nodesep=0.7; ranksep=0.4;\n'
+             f'node [fontname="{FONT}", fontsize=14, shape=box, style="rounded,filled", color="{INK}", penwidth=1.2];\n'
+             f'edge [fontname="{FONT}", fontsize=13, color="{INK}"];\n'
+             f'k [label="Do you know what will happen?", {q}]; r [label="Do you have records to count?", {q}];\n'
+             f'g [label="Can anyone give an honest\\nguess of the chances?", {q}];\n'
+             f'C [label="Certainty", {a}]; R [label="Risk", {a}];\n'
+             f'P [label="Uncertainty: partial ignorance\\nwork as if it was risk", {a}];\n'
+             'X [label="Uncertainty: complete ignorance\\nuse special rules", fillcolor="#fecaca"];\n'
+             'k -> r [label="  no"]; r -> g [label="  no"]; g -> X [label="  no"];\n'
+             '{rank=same; k -> C [label=" yes "];}\n{rank=same; r -> R [label=" yes "];}\n'
+             '{rank=same; g -> P [label=" yes "];}\n}', 'ecn451-which-condition.svg',
+             'Three questions in order. Do you know what will happen? Yes: certainty. No: do you have records to count? Yes: '
+             'risk. No: can anyone give an honest guess of the chances? Yes: partial ignorance, work as if it was risk. No: '
+             'complete ignorance, use special rules', OUT)
+
+
+def five_news():
+    rows = [('Diesel goes up by 40%', 'a price', 'Market', '#dbeafe'),
+            ('The new oven bakes half of what was promised', 'a machine', 'Technical', '#fef3c7'),
+            ('The naira falls, and you owe dollars', 'the cost of money', 'Financial', '#fecaca'),
+            ('A new import duty on flour', 'the government', 'Regulatory or political', '#ede9fe'),
+            ('A flood closes the site for six weeks', 'nature', 'Environmental', '#bbf7d0')]
+    s = Svg(700, 330, 'Five pieces of news and their categories. Diesel goes up by 40 percent: market. The new oven bakes half '
+                      'of what was promised: technical. The naira falls and you owe dollars: financial. A new import duty on '
+                      'flour: regulatory or political. A flood closes the site for six weeks: environmental')
+    for x, head in ((20, 'The news'), (350, 'Where it started'), (505, 'Category')):
+        s.text(x, 28, head, size=15, anchor='start', weight='bold')
+    for j, (news, start, cat, col) in enumerate(rows):
+        y = 44 + 56 * j
+        s.rect(12, y, 676, 46, col)
+        s.text(20, y + 29, news, size=14, anchor='start')
+        s.text(350, y + 29, start, size=14, anchor='start')
+        s.text(505, y + 29, cat, size=14, anchor='start', weight='bold')
+    s.save('ecn451-five-news.svg', OUT)
+
+
+def mill_turns_bad():
+    s = Svg(700, 300, 'The present worth of the mill is 2,500,000 naira above zero before the diesel price jumps, and 532,640 '
+                      'below zero after')
+    zero, k = 210, 140 / MILL[0]
+    s.text(20, 28, 'The present worth of the flour mill', size=15, anchor='start', weight='bold')
+    for x, v, lab in zip((170, 420), MILL, ('before the jump', 'after the jump')):
+        h = abs(v) * k
+        s.rect(x, zero - h if v > 0 else zero, 110, h, GREEN if v > 0 else RED)
+        s.text(x + 55, zero - h - 10 if v > 0 else zero + h + 20, naira(v).replace('₦-', '−₦'), size=15, weight='bold')
+        s.text(x + 55, zero + 24 if v > 0 else zero - 12, lab, size=14)
+    s.line(60, zero, 640, zero, INK, 2)
+    s.text(52, zero + 5, '0', size=14, anchor='end')
+    s.text(20, 284, 'Above zero: accept. Below zero: reject.', size=14, anchor='start', color=GREEN, weight='bold')
+    s.save('ecn451-mill-turns-bad.svg', OUT)
+
+
+def lesson_22():
+    two_bags()
+    breakdown_years()
+    which_condition()
+    five_news()
+    two_bars('ecn451-naira-falls.svg', 'The oven costs 60 million naira at 1,500 naira to a dollar, and 72 million at 1,800. '
+             'The extra is 12 million', 'What the $40,000 oven costs in naira',
+             [('₦1,500 for a dollar', [('', 60 * M, BLUE)]),
+              ('₦1,800 for a dollar', [('', 60 * M, BLUE), ('extra', 12 * M, RED)])],
+             'The red part is ₦12,000,000. The oven did not change.')
+    mill_turns_bad()
+
+
 if __name__ == '__main__':
     check_01()
     check_04()
@@ -1860,6 +1984,7 @@ if __name__ == '__main__':
     check_17()
     check_18()
     check_19()
+    check_22()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
     lesson_04()
@@ -1877,4 +2002,5 @@ if __name__ == '__main__':
     lesson_17()
     lesson_18()
     lesson_19()
-    print('ecn451: numbers checked, 116 pictures drawn')
+    lesson_22()
+    print('ecn451: numbers checked, 122 pictures drawn')

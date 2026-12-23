@@ -85,13 +85,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[planning-and-scheduling/19-pert-1#Worked example 1: erecting the fence, formula first|Worked examples]] (5)
 9. **[[engineering-economics/22-risk-and-uncertainty-1|Risk analysis and forecasting]]**
    - [[engineering-economics/22-risk-and-uncertainty-1#What risk and uncertainty are|What risk and uncertainty are]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#Risk vs uncertainty|Risk vs uncertainty]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 1: classifying two futures, traced|Worked examples]] (2)
+   - [[engineering-economics/22-risk-and-uncertainty-1#Getting a probability from records|Getting a probability from records]]
+   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 1: will the generator break down?|Worked example 1: will the generator break down?]]
    - [[engineering-economics/22-risk-and-uncertainty-1#Certainty, risk and uncertainty|Certainty, risk and uncertainty]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#The five categories of risk: what they are|The five categories of risk: what they are]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#The five categories: engineering examples|The five categories worked examples]] (3)
-   - [[engineering-economics/22-risk-and-uncertainty-1#How each category affects economic decisions|How each category affects economic decisions]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: a market-risk shock priced into present worth|Worked examples]] (2)
+   - [[engineering-economics/22-risk-and-uncertainty-1#Two kinds of not knowing the chances|Two kinds of not knowing the chances]]
+   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 2: sort four decisions|Worked example 2: sort four decisions]]
+   - [[engineering-economics/22-risk-and-uncertainty-1#The five categories of risk|The five categories of risk]]
+   - [[engineering-economics/22-risk-and-uncertainty-1#What each category does to a project|What each category does to a project]]
+   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: five pieces of news|Worked examples]] (3)
 10. **[[operations-research/02-formulating-linear-programs|Linear programming as an aid to decisions; transport and materials handling]]**
    - [[operations-research/02-formulating-linear-programs#What a linear program is|What a linear program is]]
    - [[operations-research/02-formulating-linear-programs#1. Why this exists|1. Why this exists]]

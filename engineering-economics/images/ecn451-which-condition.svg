@@ -1,0 +1,68 @@
+<svg role="img" width="524pt" height="315pt"
+ viewBox="0.00 0.00 524.00 315.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three questions in order. Do you know what will happen? Yes: certainty. No: do you have records to count? Yes: risk. No: can anyone give an honest guess of the chances? Yes: partial ignorance, work as if it was risk. No: complete ignorance, use special rules</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 296.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-296.5 506,-296.5 506,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" d="M196,-278.5C196,-278.5 15,-278.5 15,-278.5 9,-278.5 3,-272.5 3,-266.5 3,-266.5 3,-254.5 3,-254.5 3,-248.5 9,-242.5 15,-242.5 15,-242.5 196,-242.5 196,-242.5 202,-242.5 208,-248.5 208,-254.5 208,-254.5 208,-266.5 208,-266.5 208,-272.5 202,-278.5 196,-278.5"/>
+<text xml:space="preserve" text-anchor="middle" x="105.5" y="-254.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Do you know what will happen?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" d="M193.38,-199C193.38,-199 17.62,-199 17.62,-199 11.62,-199 5.62,-193 5.62,-187 5.62,-187 5.62,-175 5.62,-175 5.62,-169 11.62,-163 17.62,-163 17.62,-163 193.38,-163 193.38,-163 199.38,-163 205.38,-169 205.38,-175 205.38,-175 205.38,-187 205.38,-187 205.38,-193 199.38,-199 193.38,-199"/>
+<text xml:space="preserve" text-anchor="middle" x="105.5" y="-175.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Do you have records to count?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M105.5,-241.91C105.5,-232.7 105.5,-221.18 105.5,-210.71"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="109,-211.03 105.5,-201.03 102,-211.03 109,-211.03"/>
+<text xml:space="preserve" text-anchor="middle" x="116.75" y="-215.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> &#160;no</text>
+</g>
+<g id="node4" class="node">
+<path fill="#bbf7d0" stroke="#1f2933" stroke-width="1.2" d="M365.88,-278.5C365.88,-278.5 319.12,-278.5 319.12,-278.5 313.12,-278.5 307.12,-272.5 307.12,-266.5 307.12,-266.5 307.12,-254.5 307.12,-254.5 307.12,-248.5 313.12,-242.5 319.12,-242.5 319.12,-242.5 365.88,-242.5 365.88,-242.5 371.88,-242.5 377.88,-248.5 377.88,-254.5 377.88,-254.5 377.88,-266.5 377.88,-266.5 377.88,-272.5 371.88,-278.5 365.88,-278.5"/>
+<text xml:space="preserve" text-anchor="middle" x="342.5" y="-254.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Certainty</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M208.42,-260.5C238.72,-260.5 270.41,-260.5 295.37,-260.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="295.17,-264 305.17,-260.5 295.17,-257 295.17,-264"/>
+<text xml:space="preserve" text-anchor="middle" x="257.56" y="-264.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> yes </text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" d="M183.62,-119.5C183.62,-119.5 27.38,-119.5 27.38,-119.5 21.38,-119.5 15.38,-113.5 15.38,-107.5 15.38,-107.5 15.38,-93.5 15.38,-93.5 15.38,-87.5 21.38,-81.5 27.38,-81.5 27.38,-81.5 183.62,-81.5 183.62,-81.5 189.62,-81.5 195.62,-87.5 195.62,-93.5 195.62,-93.5 195.62,-107.5 195.62,-107.5 195.62,-113.5 189.62,-119.5 183.62,-119.5"/>
+<text xml:space="preserve" text-anchor="middle" x="105.5" y="-102.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Can anyone give an honest</text>
+<text xml:space="preserve" text-anchor="middle" x="105.5" y="-87.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">guess of the chances?</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M105.5,-162.58C105.5,-153.39 105.5,-141.86 105.5,-131.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="109,-131.48 105.5,-121.48 102,-131.48 109,-131.48"/>
+<text xml:space="preserve" text-anchor="middle" x="116.75" y="-135.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> &#160;no</text>
+</g>
+<g id="node5" class="node">
+<path fill="#bbf7d0" stroke="#1f2933" stroke-width="1.2" d="M346.5,-199C346.5,-199 316.5,-199 316.5,-199 310.5,-199 304.5,-193 304.5,-187 304.5,-187 304.5,-175 304.5,-175 304.5,-169 310.5,-163 316.5,-163 316.5,-163 346.5,-163 346.5,-163 352.5,-163 358.5,-169 358.5,-175 358.5,-175 358.5,-187 358.5,-187 358.5,-193 352.5,-199 346.5,-199"/>
+<text xml:space="preserve" text-anchor="middle" x="331.5" y="-175.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Risk</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M205.94,-181C236.6,-181 268.51,-181 292.49,-181"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="292.4,-184.5 302.4,-181 292.4,-177.5 292.4,-184.5"/>
+<text xml:space="preserve" text-anchor="middle" x="254.94" y="-185.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> yes </text>
+</g>
+<g id="node6" class="node">
+<path fill="#bbf7d0" stroke="#1f2933" stroke-width="1.2" d="M476,-119.5C476,-119.5 307,-119.5 307,-119.5 301,-119.5 295,-113.5 295,-107.5 295,-107.5 295,-93.5 295,-93.5 295,-87.5 301,-81.5 307,-81.5 307,-81.5 476,-81.5 476,-81.5 482,-81.5 488,-87.5 488,-93.5 488,-93.5 488,-107.5 488,-107.5 488,-113.5 482,-119.5 476,-119.5"/>
+<text xml:space="preserve" text-anchor="middle" x="391.5" y="-102.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Uncertainty: partial ignorance</text>
+<text xml:space="preserve" text-anchor="middle" x="391.5" y="-87.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">work as if it was risk</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M195.99,-100.5C223.73,-100.5 254.53,-100.5 283.32,-100.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="283.16,-104 293.16,-100.5 283.16,-97 283.16,-104"/>
+<text xml:space="preserve" text-anchor="middle" x="245.31" y="-104.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> yes </text>
+</g>
+<g id="node7" class="node">
+<path fill="#fecaca" stroke="#1f2933" stroke-width="1.2" d="M199,-38C199,-38 12,-38 12,-38 6,-38 0,-32 0,-26 0,-26 0,-12 0,-12 0,-6 6,0 12,0 12,0 199,0 199,0 205,0 211,-6 211,-12 211,-12 211,-26 211,-26 211,-32 205,-38 199,-38"/>
+<text xml:space="preserve" text-anchor="middle" x="105.5" y="-20.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Uncertainty: complete ignorance</text>
+<text xml:space="preserve" text-anchor="middle" x="105.5" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">use special rules</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M105.5,-81.06C105.5,-71.73 105.5,-60.17 105.5,-49.63"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="109,-49.85 105.5,-39.85 102,-49.85 109,-49.85"/>
+<text xml:space="preserve" text-anchor="middle" x="116.75" y="-54.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> &#160;no</text>
+</g>
+</g>
+</svg>

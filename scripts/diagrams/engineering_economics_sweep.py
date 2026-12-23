@@ -567,9 +567,6 @@ def check_sweep_numbers_20_29():
     assert close(85 + 12 + 6.5 + 3.8, 107.3, 1e-9) and close((12 + 6.5 + 3.8) / 85 * 100, 26.24, 0.01)
     assert close(90 * .8 ** 5, 29.49, 0.01)
     assert close(300 * .85 ** 3, 184.24, 0.01) and close(120 * 10 ** b80, 57.18, 0.01)
-    # 22: diesel effect PW impact
-    assert close(800000 * pa(.1, 5), 3032629.42, 0.01)
-    assert close(500000 * 3.1699, 1584950, 1e-6)
     # 23: EV / sigma / CV (mean_sd returns (mean, sd))
     assert mean_sd([100, 1000], [.4, .6])[0] == 640
     assert close(mean_sd([100, 1000], [.4, .6])[1], 440.91, 0.01)
@@ -701,53 +698,6 @@ def ee21_scope():
                  [(('Final', 'cost'), [(85, PIX, '85'), (12, ORANGE, '12'), (6.5, TRUE, '6.5'),
                                        (3.8, '#7c3aed', '3.8')], '107.3')],
                  120, '₦ million', lambda v: f'{v:.0f}')
-
-
-# ---------- lesson 22 ----------
-
-def ee22_decision_lanes():
-    src = (f'digraph {{ bgcolor="white"; pad=0.25; rankdir=TB; nodesep=0.3; ranksep=0.35;\n'
-           f'node [fontname="{FONT}", fontsize=13, shape=box, style="rounded,filled", fillcolor="#dbeafe", '
-           f'color="{INK}", penwidth=1.2, width=3.0];\n'
-           f'n0 [label="Are the outcomes known?", shape=diamond, fillcolor="#dcfce7"];\n'
-           f'n1 [label="CERTAINTY\\nrare: just compare the known outcomes"];\n'
-           f'n2 [label="Can probabilities be estimated from data?\\n(no history, new situation)", shape=diamond, fillcolor="#fef3c7"];\n'
-           f'n3 [label="RISK\\nexpected value, standard deviation (lesson 23)"];\n'
-           f'n4 [label="UNCERTAINTY\\npartial ignorance: assign subjective probabilities, treat as risk\\ncomplete ignorance: Laplace, Wald, maximax, Savage, Hurwicz (lesson 24)", fillcolor="#fee2e2"];\n'
-           f'n0 -> n1 [label="yes"]; n0 -> n2 [label="no"];\n'
-           f'n2 -> n3 [label="yes"]; n2 -> n4 [label="no"];\n}}')
-    save_dot(src, 'ee-22-decision-lanes.svg',
-             'Sorting a decision into certainty, risk or uncertainty with two questions: are the outcomes known, '
-             'which is certainty, and can probabilities be estimated from data, which is risk; if not, it is '
-             'uncertainty, handled by subjective probabilities under partial ignorance or by the five rules of '
-             'lesson 24 under complete ignorance', OUT)
-
-
-def ee22_categories():
-    src = (f'digraph {{ bgcolor="white"; pad=0.25; rankdir=LR; nodesep=0.3; ranksep=0.4;\n'
-           f'node [fontname="{FONT}", fontsize=12, shape=box, style="rounded,filled", fillcolor="#dbeafe", '
-           f'color="{INK}", penwidth=1.2, width=2.6];\n'
-           f'market [label="MARKET\\nsteel and diesel prices\\nmove"];\n'
-           f'technical [label="TECHNICAL\\nmachine breaks,\\ninverter underperforms", fillcolor="#fef3c7"];\n'
-           f'financial [label="FINANCIAL\\ninterest and exchange\\nrates move", fillcolor="#fee2e2"];\n'
-           f'regulatory [label="REGULATORY / POLITICAL\\nsubsidy removed,\\ntariff imposed", fillcolor="#ede9fe"];\n'
-           f'environmental [label="ENVIRONMENTAL\\nflood, drought,\\nextreme heat", fillcolor="#dcfce7"];\n'
-           f'market -> technical [style=invis]; technical -> financial [style=invis]; '
-           f'financial -> regulatory [style=invis]; regulatory -> environmental [style=invis];\n}}')
-    save_dot(src, 'ee-22-categories.svg',
-             'The five categories of risk in engineering economics side by side: market risk from input and output '
-             'prices, technical risk from failures, financial risk from interest and exchange rates, regulatory or '
-             'political risk from government actions, and environmental risk from natural events', OUT)
-
-
-def ee22_diesel_effect():
-    assert close(800000 * pa(.1, 5), 3032629.42, 0.01)
-    bars('ee-22-diesel-effect.svg',
-         'A market-risk effect traced into money: diesel price rises push a plant running cost from 2,000,000 '
-         'naira to 2,800,000 naira a year, and the extra 800,000 naira a year over 5 years at 10 percent is '
-         'worth 3,032,629 naira in present worth',
-         [(('Running cost', 'before'), 2000000, PIX), (('Running cost', 'after'), 2800000, ORANGE)],
-         3200000, '₦ per year', money)
 
 
 # ---------- lesson 23 ----------
@@ -1087,9 +1037,6 @@ if __name__ == '__main__':
     ee21_curve()
     ee21_doubles85()
     ee21_scope()
-    ee22_decision_lanes()
-    ee22_categories()
-    ee22_diesel_effect()
     ee23_ev_contrib()
     ee23_recession_dist()
     ee23_spread_bars()

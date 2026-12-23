@@ -213,13 +213,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
 14. **[[engineering-economics/40-after-tax-economic-analysis|After-tax economic analysis]]**
 15. **[[engineering-economics/22-risk-and-uncertainty-1|Decisions under risk and uncertainty]]**
    - [[engineering-economics/22-risk-and-uncertainty-1#What risk and uncertainty are|What risk and uncertainty are]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#Risk vs uncertainty|Risk vs uncertainty]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 1: classifying two futures, traced|Worked examples]] (2)
+   - [[engineering-economics/22-risk-and-uncertainty-1#Getting a probability from records|Getting a probability from records]]
+   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 1: will the generator break down?|Worked example 1: will the generator break down?]]
    - [[engineering-economics/22-risk-and-uncertainty-1#Certainty, risk and uncertainty|Certainty, risk and uncertainty]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#The five categories of risk: what they are|The five categories of risk: what they are]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#The five categories: engineering examples|The five categories worked examples]] (3)
-   - [[engineering-economics/22-risk-and-uncertainty-1#How each category affects economic decisions|How each category affects economic decisions]]
-   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: a market-risk shock priced into present worth|Worked examples]] (2)
+   - [[engineering-economics/22-risk-and-uncertainty-1#Two kinds of not knowing the chances|Two kinds of not knowing the chances]]
+   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 2: sort four decisions|Worked example 2: sort four decisions]]
+   - [[engineering-economics/22-risk-and-uncertainty-1#The five categories of risk|The five categories of risk]]
+   - [[engineering-economics/22-risk-and-uncertainty-1#What each category does to a project|What each category does to a project]]
+   - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: five pieces of news|Worked examples]] (3)
 16. **[[engineering-economics/25-sensitivity-analysis|Sensitivity analysis]]**
    - [[engineering-economics/25-sensitivity-analysis#What sensitivity analysis is|What sensitivity analysis is]]
    - [[engineering-economics/25-sensitivity-analysis#How to do it|How to do it]]

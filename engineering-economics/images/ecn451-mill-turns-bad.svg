@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>The present worth of the mill is 2,500,000 naira above zero before the diesel price jumps, and 532,640 below zero after</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The present worth of the flour mill</text>
+<rect x="170.0" y="70.0" width="110.0" height="140.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="225.0" y="60.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦2,500,000</text>
+<text x="225.0" y="234.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">before the jump</text>
+<rect x="420.0" y="210.0" width="110.0" height="29.8" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="475.0" y="259.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−₦532,640</text>
+<text x="475.0" y="198.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">after the jump</text>
+<line x1="60.0" y1="210.0" x2="640.0" y2="210.0" stroke="#1f2933" stroke-width="2"/>
+<text x="52.0" y="215.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="20.0" y="284.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Above zero: accept. Below zero: reject.</text>
+</svg>
