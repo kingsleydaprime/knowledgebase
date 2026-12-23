@@ -4,164 +4,273 @@ id: 1fb50aa9-611a-41a5-8b8f-295e6e5ba7e9
 
 # Time Value of Money 1: Why Money Has Time Value
 
-Would you rather have ₦100,000 today or ₦100,000 in one year? You would take it today — and the time value of money is the idea that a naira today is worth more than a naira in the future, so money at different times can't be added up directly.
+**When money reaches you matters, not only how much of it there is.**
 
 ## Before you start
 <!-- bite: 2fe39fdf-cbee-48ed-b208-532232b626e1 -->
 
-You should have read [[engineering-economics/03-cost-concepts-2|Cost Concepts 2]].
+You should have read [[engineering-economics/01-introduction-to-engineering-economics|Introduction to Engineering Economics]]. There we added this year's naira to year 3's naira as if they were equal. Now we find out why that isn't fair.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. give the four reasons a naira today is worth more than a naira in the future;
-2. define present value, future value, discounting, compounding and cash flow;
-3. draw a cash flow diagram for a simple loan, following the conventions.
+1. say what the time value of money is, and give the four reasons for it;
+2. move money one year forward, and one year back;
+3. draw a cash flow diagram, for either side of a deal.
 
 ## What the time value of money is
 <!-- bite: 6276757f-3724-4143-987e-bb9317500d4d -->
 
-Costs and benefits in a project happen at different times, so you cannot add them up directly. Time value of money gives you the rules to bring them to the same point in time first. Everything after this lesson depends on it.
+Your uncle wants to give you ₦100,000. He asks, "Should I give you today, or this time next year?"
 
-**Core idea:** a naira today is worth more than a naira in the future. It is like "a bird in the hand is worth ten in the bush".
+You will say today! You don't even need to think about it. But why? It is the same ₦100,000.
 
-If someone offers you ₦100,000 today or ₦100,000 in one year, you'd take it today, no long thing. This lesson explains why, and the next one puts numbers on how much more it's worth.
+It is the same *amount*, but it isn't worth the same. If you collect it today, you can save it and have more than ₦100,000 by next year. If you wait, you only have ₦100,000 by next year.
+
+> **The time value of money is the principle that a sum of money today is worth more than the same sum in the future, because money you have today can earn more money.**
+
+Look at it slowly:
+
+1. **Principle**: a rule that is always there, under everything else we do.
+2. **A sum of money**: an amount, such as ₦100,000.
+3. **Can earn**: you can save it, lend it or do business with it, and it grows.
 
 ## Think of it like this
 <!-- bite: 96b563b9-5804-4eef-9ed4-8f7bfdd03f7c -->
 
-Plant a seed today and you can eat from the tree years later; plant it next year and the tree — and the fruit — arrive a year later too. Money behaves the same way: a naira in your hand today can be planted, in a savings account or a project, and grow. The same naira promised next year has had no time to grow, and by the time it arrives prices may have risen meanwhile.
+You have one yam to plant. If you plant it this year, you harvest this year, and you can plant again next year. If somebody holds that yam and gives it to you next year, you are one harvest behind.
 
-**Where the analogy stops working.** A tree grows by nature; money only grows if something earns a return on it, and the rate of that growth is the next lesson's whole subject. The picture explains why timing matters — it does not tell you how much more today is worth.
+Money you have today is a yam you can plant now. Money promised for next year is still in another person's hand.
+
+**Where the picture stops working.** A yam grows because of soil and rain. Money doesn't grow by itself. If you hide it under your bed, it will still be ₦100,000 next year. It grows only when you put it to work, such as in a bank or a business.
 
 ## Four reasons money has time value
 <!-- bite: 5d698c69-7c15-43e7-9c67-9cff61519900 -->
 
-1. **Interest:** money today can be invested to earn a return.
-2. **Inflation:** prices rise, so the same naira buys less later.
-3. **Opportunity cost:** money locked in one project cannot be used elsewhere.
-4. **Risk:** future cash flows are uncertain, while what you hold today is certain.
+Why is today's money better? There are four reasons, and exams ask for all of them:
 
-So the value of money depends on time. Interest is simply the rent paid for using someone's money.
+1. **Interest**: you can save or lend money you have today, and get extra money for it.
+2. **Inflation**: prices go up. A bag of rice that costs ₦80,000 today may cost ₦95,000 next year, so the same money buys less.
+3. **Opportunity cost**: this is what you give up when you choose one thing over another. While you wait for your money, you give up everything you could have done with it.
+4. **Risk**: the future is not certain. Your uncle may forget, or his business may fail. The money in your hand is already yours.
 
-Notice opportunity cost from lesson 02 showing up again. Each of the four reasons gets its own lessons later: interest in lessons 05 to 08, inflation in 09 and 10, risk in 22 to 25.
+Look at number 1 again. Even if prices never go up, and your uncle never fails you, today's money is still worth more. So inflation is only one of the reasons, not the whole story.
 
 ## Terms used in the time value of money
 <!-- bite: c5aeff19-cda0-4509-9baf-8e2f40dc8189 -->
 
-1. **Present value (PV or P):** This is what a future sum is worth today.
-2. **Future value (FV or F):** This is what a present sum will grow to when invested.
-3. **Discounting:** This is converting future cash flows to present value. You move money *back* in time.
-4. **Compounding:** This is projecting present money into the future. You move money *forward* in time.
-5. **Cash flows:** These are the series of inflows (benefits) and outflows (costs) over time.
-6. **Salvage value:** This is what you get when you sell the equipment at the end of its life — an inflow at the end, drawn as its own arrow.
+1. **Interest**: This is the rent you pay for using another person's money. When you save, the bank is the one using *your* money, so it pays you.
+2. **Interest rate ($i$)**: This is the interest for one year, as a part of the money. At 10% a year, every ₦100 brings ₦10. In sums we write 10% as 0.10.
+3. **Principal**: This is the money that was borrowed or saved at the start, without the interest.
+4. **Present value ($P$)**: This is also known as **present worth**. It is what an amount is worth today.
+5. **Future value ($F$)**: This is also known as **future worth**. It is what an amount will be worth at a later time.
+6. **Compounding**: This is moving money *forward* in time, from present value to future value.
+7. **Discounting**: This is moving money *back* in time, from future value to present value.
+
+## Moving money one year
+<!-- bite: 5996a3b1-c5b8-455f-a81c-1fcd0022f77b -->
+
+How much more is today's money worth? Let us find out for one year.
+
+You save ₦100 at 10% a year. The interest is 0.10 × 100 = ₦10. So after one year you have your ₦100 and the ₦10, which is ₦110.
+
+In words: next year's money is today's money plus the interest on it. In symbols:
+
+$$\begin{aligned}
+F &= P + \text{interest} \\
+F &= P + (i \times P) &&\text{interest is the rate times the principal} \\
+F &= P \times (1 + i) &&\text{take out } P \text{, which is in both parts}
+\end{aligned}$$
+
+So to go **forward** one year, multiply by $(1 + i)$. To come **back**, do the opposite and divide:
+
+$$F = P \times (1 + i) \qquad\qquad P = \frac{F}{1 + i}$$
+
+## Seeing one year forward and back
+<!-- bite: 1a69f209-8795-4c64-a4dd-68595e83ae5a -->
+
+Here are the same ₦100 and ₦110, going both ways:
+
+![Moving money one year at 10 percent. 100 naira today becomes 110 naira in one year when you multiply by 1.10, which is compounding. 110 naira in one year becomes 100 naira today when you divide by 1.10, which is discounting.](images/ecn451-one-year.svg)
+
+Whichever way you go, the rate is the same. Only multiply and divide change places.
+
+## Worked example 1: today or next year?
+<!-- bite: a6e550d6-d43e-4485-9150-ded15af2df41 -->
+
+**The question.** Your uncle offers you ₦100,000 today, or ₦106,000 one year from now. Your bank pays 10% a year. Which one should you take?
+
+You can't compare them yet, because they are at different times. So move today's money forward to next year.
+
+**The formula.** $F = P \times (1 + i)$
+
+**What we know:** $P$ = ₦100,000, $i$ = 10% = 0.10. **What we want:** $F$ = ?
+
+$$\begin{aligned}
+F &= 100{,}000 \times (1 + 0.10) &&\text{put the values in} \\
+F &= 100{,}000 \times 1.10 &&\text{add inside the bracket} \\
+F &= \mathbf{110{,}000} &&\text{multiply}
+\end{aligned}$$
+
+Now both are at next year: ₦110,000 against ₦106,000. **Take the money today.** You will be ahead by 110,000 − 106,000 = ₦4,000.
+
+![Both offers one year from now. 100,000 naira taken today and saved at 10 percent becomes 110,000. Waiting gives 106,000. Taking it today is ahead by 4,000.](images/ecn451-now-or-later.svg)
+
+What if he offers ₦115,000 for next year? Then waiting pays more than the bank, by ₦5,000. So today's money doesn't win against *any* amount. It wins against the *same* amount.
+
+## Worked example 2: what is a promise worth today?
+<!-- bite: 2551721e-041f-4a1b-b68a-323c07d67436 -->
+
+**The question.** You sell a machine. The buyer can pay ₦330,000 one year from now, or ₦290,000 cash today. Your bank pays 10% a year. Which one is better?
+
+This time, bring next year's money back to today.
+
+**The formula.** We start from the one we know, and rearrange it to get $P$ alone:
+
+$$\begin{aligned}
+F &= P \times (1 + i) \\
+\frac{F}{1 + i} &= P &&\text{divide both sides by } (1 + i)
+\end{aligned}$$
+
+**What we know:** $F$ = ₦330,000, $i$ = 0.10. **What we want:** $P$ = ?
+
+$$\begin{aligned}
+P &= \frac{F}{1 + i} \\
+P &= \frac{330{,}000}{1 + 0.10} &&\text{put the values in} \\
+P &= \frac{330{,}000}{1.10} &&\text{add} \\
+P &= \mathbf{300{,}000} &&\text{divide}
+\end{aligned}$$
+
+The promise is worth ₦300,000 today, and the cash is only ₦290,000. **The promise is better, by ₦10,000**, if you trust the buyer to pay.
+
+![Both offers today. The promise of 330,000 naira in one year is worth 300,000 today at 10 percent. The cash is 290,000. The promise is better by 10,000.](images/ecn451-promise-today.svg)
+
+**Check it.** Save ₦300,000 for a year: 300,000 × 1.10 = ₦330,000. It matches!
 
 ## The cash flows in a project
 <!-- bite: f5f46a33-13d7-484d-9f05-f7f2c2cc3c00 -->
 
-A project's money movements fall into these groups:
+Those questions had one or two amounts. A real project has money moving every year, and it comes in five kinds:
 
-- **First cost:** the cost to build or buy and install.
-- **Operations and maintenance (O&M):** yearly costs like power, labour and minor repairs.
-- **Salvage value:** what you get when you sell the equipment at the end.
-- **Revenues:** yearly receipts from sales.
-- **Overhaul:** a big expense during the asset's life.
+1. **First cost**: what you pay to buy the thing and install it.
+2. **Operation and maintenance (O&M)**: what you pay each year to keep it working, such as fuel, workers and small repairs.
+3. **Revenue**: the money you collect each year from sales.
+4. **Overhaul**: one big repair in the middle of its life, such as changing the engine.
+5. **Salvage value**: the money you get when you sell it at the end.
 
-To see all of these at a glance, engineers draw them on a time line.
+Which ones bring money in? Only revenue and salvage value. We call money coming in an **inflow**, and money going out an **outflow**.
+
+With so many amounts at so many times, words will confuse you. So we draw them.
 
 ## The cash flow diagram
 <!-- bite: 6d8eb3e8-1074-4c4b-bd06-7bd82b279db0 -->
 
-A **cash flow diagram** draws a project's cash flows on a time line. Rules:
+> **A cash flow diagram is a drawing of all the money coming in and going out of a project, placed on a time line.**
 
-- Draw a horizontal line divided into periods. A downward arrow is a cost, an upward arrow is a benefit, drawn to scale.
-- The end of period t is the same point as the start of period t+1.
-- Rent, lease and insurance are usually start-of-period flows. O&M, salvage, revenue and overhaul are end-of-period flows.
-- Time 0 is your choice (when you analyse, when funding is approved, or when construction starts).
-- One person's outflow is another person's inflow.
-- Show two cash flows in the same year separately, so each links back to the problem statement.
+These are the rules:
 
-## Example: a two-year loan
+1. Draw a line from left to right and mark the years. **0** is today, the start.
+2. An arrow **up** is money in. An arrow **down** is money out.
+3. Draw to **scale**: twice the money means twice the length.
+4. Two amounts in the same year get two arrows, side by side, so that we can still see each one.
+5. Say **whose side** you are drawing. The money you pay is money another person receives.
+
+## Seeing the five kinds on one diagram
+<!-- bite: ca08b028-300a-4d4a-8b3d-002a359f5a6f -->
+
+Here is a machine with all five kinds, from the owner's side:
+
+![Cash flow diagram of a machine from the owner's side. Down: first cost 600,000 today, O and M 80,000 at the end of years 1, 2 and 3, and an overhaul of 150,000 at the end of year 2. Up: revenue 400,000 at the end of years 1, 2 and 3, and salvage value 120,000 at the end of year 3.](images/ecn451-five-kinds.svg)
+
+Check year 2. The O&M and the overhaul both happen then, so they stand side by side. In year 3, the revenue and the salvage value do the same.
+
+## Start of the year or end of the year?
+<!-- bite: 14c2a84c-fd9a-4281-aac1-5074ca71a615 -->
+
+A year is long. Where exactly in the year do we put the arrow? There is an agreed way:
+
+- **At the start of the year:** rent, insurance and lease (paying to use a thing, such as land, without owning it). The landlord collects before you enter!
+- **At the end of the year:** O&M, revenue, overhaul and salvage value.
+
+One more thing. The end of year 1 and the start of year 2 are the same moment, just like midnight on 31 December. So they share one mark on the line:
+
+![A time line marked 0, 1, 2 and 3. Year 1 is the space between 0 and 1. The mark at 1 is both the end of year 1 and the start of year 2.](images/ecn451-year-marks.svg)
+
+So the rent for year 1 goes at mark 0, and the rent for year 2 goes at mark 1. If a question tells you a different time, follow the question.
+
+## Worked example 3: a two-year loan
 <!-- bite: 9137439d-df92-4a4a-a373-1dc7b4d888d4 -->
 
-**Formula.** Interest for a year is charged on what is still owed at the start of that year: $\text{interest} = i \times \text{balance owed}$, and each repayment here is half the principal plus that year's interest.
+**The question.** You borrow ₦200,000 at 10% a year. At the end of each year you pay back half of the principal, plus the interest for that year. How much do you pay each year?
 
-**Knowns:** borrow ₦1,000 at $i = 8\%$; repay half the principal at the end of year 1 and the other half at the end of year 2. **Want:** the cash flow at the end of year 1 $=?$ and at the end of year 2 $=?$, from the borrower's side.
+**The formulas.**
 
-**Put in the values:** year 1 interest $= 0.08 \times 1{,}000 = 80$, so the year-1 repayment is $500 + 80 = \mathbf{580}$. Only ₦500 is still owed in year 2, so year 2 interest $= 0.08 \times 500 = 40$, and the year-2 repayment is $500 + 40 = \mathbf{540}$.
+- Interest for the year = rate × what you still owe
+- Payment = part of the principal + interest for the year
 
-| Year | Cash flow |
-| --- | --- |
-| 0 | +1,000 |
-| 1 | −580 (500 principal + 80 interest) |
-| 2 | −540 (500 principal + 40 interest) |
+**What we know:** principal = ₦200,000, rate = 0.10, half of the principal = ₦100,000. **What we want:** payment 1 = ?, payment 2 = ?
 
-The interest falls in year 2 because you only owe ₦500 by then: 8% of 500 is 40.
+**Year 1.** You owe the full ₦200,000.
 
-## Drawing the loan
+- Interest = 0.10 × 200,000 = ₦20,000
+- Payment 1 = 100,000 + 20,000 = **₦120,000**
+
+**Year 2.** You have paid back ₦100,000, so you now owe 200,000 − 100,000 = ₦100,000.
+
+- Interest = 0.10 × 100,000 = ₦10,000
+- Payment 2 = 100,000 + 10,000 = **₦110,000**
+
+![The two loan payments. Payment 1 is 100,000 of principal and 20,000 of interest, 120,000. Payment 2 is 100,000 of principal and 10,000 of interest, 110,000.](images/ecn451-loan-payments.svg)
+
+Why did the second payment fall? You pay rent only on the money still with you, and by year 2 half of it has gone back.
+
+## Worked example 4: drawing the loan from both sides
 <!-- bite: 7b1b6c45-3700-451e-bdc2-a4c0ab8783ff -->
 
-Here is the same loan as a cash flow diagram, from the borrower's side. The ₦1,000 you receive is an upward arrow at time 0. Each repayment is a downward arrow at the end of its year.
+**The question.** Draw the loan in worked example 3 for the borrower, then for the bank.
 
-![Cash flow diagram of a 1,000 naira loan at 8 percent from the borrower's side: an upward arrow of 1,000 at year 0, a downward arrow of 580 at year 1 and a downward arrow of 540 at year 2](images/ee-cash-flow-loan.svg)
+**The borrower (you).** The ₦200,000 comes to you today, so it goes up. The two payments leave you, so they go down:
 
-From the bank's side every arrow flips: one person's outflow is another person's inflow.
+![Cash flow diagram of the loan from the borrower's side: 200,000 naira up at 0, 120,000 down at the end of year 1 and 110,000 down at the end of year 2.](images/ecn451-loan-borrower.svg)
 
-## Worked example 2: a fresh loan, same rule
-<!-- bite: d63a09e8-664b-4cea-9e13-ef4dda73d5db -->
+**The bank.** It is the same money at the same times. But the bank gives first and collects later, so every arrow turns over:
 
-**Formula.** The same rule: interest on the balance still owed, plus half the principal each year.
+![Cash flow diagram of the same loan from the bank's side: 200,000 naira down at 0, 120,000 up at the end of year 1 and 110,000 up at the end of year 2.](images/ecn451-loan-bank.svg)
 
-**Knowns:** borrow ₦4,000 at $i = 6\%$; repay half the principal at the end of each year. **Want:** the year-1 and year-2 repayments, from the borrower's side $=?$
+Both drawings are correct. That is why you must write whose side it is.
 
-**Put in the values:** year 1 interest $= 0.06 \times 4{,}000 = 240$, repayment $= 2{,}000 + 240 = \mathbf{2{,}240}$ downward. Year 2 still owes ₦2,000, interest $= 0.06 \times 2{,}000 = 120$, repayment $= 2{,}000 + 120 = \mathbf{2{,}120}$ downward. Notice the same fall as the ₦1,000 loan: the second year's interest is charged on half as much.
+When we write cash flows as numbers, money in is **+** and money out is **−**. So yours are +200,000, −120,000 and −110,000.
 
-![Cash flow diagram of a 4,000 naira loan at 6 percent from the borrower side: an upward arrow of 4,000 at year 0, a downward repayment of 2,240 at the end of year 1 (half the principal plus interest on the full 4,000) and a downward repayment of 2,120 at the end of year 2 (half the principal plus interest on the 2,000 still owed)](images/ee-04-loan-fresh.svg)
-
-## Worked example 3: the same loan, the other chair
-<!-- bite: 7b3921da-2fe7-4da2-83e5-52633d68a78a -->
-
-**Knowns:** the ₦4,000 loan at 6% from worked example 2, now drawn from the lender's side. **Want:** every arrow $=?$
-
-**Put in the values:** nothing arithmetical changes — $2{,}240$ and $2{,}120$ stay the same amounts — but every arrow flips. The lender's ₦4,000 at year 0 goes **down** (money out), and the repayments come **up** at the ends of years 1 and 2. One person's outflow is another person's inflow; a diagram without a stated side is only half drawn.
-
-![The same 4,000 naira loan at 6 percent drawn from the lender side: a downward arrow of 4,000 at year 0 when the money leaves the bank, and upward arrows of 2,240 at the end of year 1 and 2,120 at the end of year 2 when the repayments come back; every arrow is the opposite way round from the borrower side](images/ee-04-lender-side.svg)
-
-## Worked example 4: start-of-period rent, end-of-period revenue
+## Worked example 5: a shop that pays rent
 <!-- bite: 4f62d016-c9cf-4ba4-a618-3dc2ede5131b -->
 
-**Formula.** Placement first, arithmetic second: rent, lease and insurance sit at the **start** of each period; operations, maintenance, revenue and salvage sit at the **end**.
+**The question.** You rent a shop for 3 years. The rent is ₦120,000 a year, paid on the first day of each year. The shop brings in ₦250,000 a year. Draw your cash flow diagram.
 
-**Knowns:** rent of ₦120,000 a year is paid on the first day of each year for 3 years; revenue of ₦250,000 arrives at the end of each year. **Want:** where each arrow goes $=?$
+**Step 1: place the rent.** It is paid at the *start* of years 1, 2 and 3. Those are marks **0, 1 and 2**, pointing down.
 
-## Worked example 4 continued: placing the arrows
-<!-- bite: 5d658302-4607-4ae4-82a8-1f381b4c42ce -->
+**Step 2: place the revenue.** It counts at the *end* of years 1, 2 and 3. Those are marks **1, 2 and 3**, pointing up.
 
-**Put in the values:** rent arrows sit at years $0$, $1$ and $2$ — the starts of years 1, 2 and 3 — pointing down. Revenue arrows sit at years $1$, $2$ and $3$ — the ends — pointing up. The two rows use one scale, so ₦250,000 towers over ₦120,000 exactly as it should. Putting the rent at years $1$, $2$ and $3$ would move every payment a full year later and change its value; the next lessons price that difference.
+![Cash flow diagram of the shop from the owner's side. Rent of 120,000 naira goes down at 0, 1 and 2. Revenue of 250,000 goes up at 1, 2 and 3.](images/ecn451-shop.svg)
 
-![Start-of-period and end-of-period flows on one project: rent of 120,000 a year is paid at the start of each year, so its downward arrows sit at years 0, 1 and 2, while revenue of 250,000 a year arrives at the end of each year, so its upward arrows sit at years 1, 2 and 3; the two rows use the same naira scale](images/ee-04-timing.svg)
+Look at the two ends. At 0 you only pay, and at 3 you only collect.
+
+**Does it matter if we put the rent at the end of the year?** Yes! Paying ₦120,000 one year later lets you save it first. At 10%, that is 0.10 × 120,000 = ₦12,000 of interest. So the wrong drawing makes the shop look cheaper than it is.
 
 ## Common pitfalls
 <!-- bite: b25c7a1f-8692-4fbf-90ef-0d2b75b4424d -->
 
-1. **Adding money from different years.** ₦1,000 now and ₦1,120 in two years can't be added as if they were the same kind of naira. Bring them to one time first.
-2. **Arrow direction.** Down is a cost, up is a benefit, and it depends on whose side you're drawing.
-3. **Putting a yearly O&M cost at the start of the year.** Unless the question says otherwise, O&M, revenue and salvage sit at the end of the period.
+1. **Adding money from different years.** Move the amounts to the same time first, then add or compare.
+2. **Multiplying when you should divide.** Going forward, the amount gets bigger. Coming back, it gets smaller. If yours went the wrong way, you used the wrong one.
+3. **Charging interest on the old loan.** In year 2, use what is *still owed*, not what was borrowed.
+4. **Not saying whose side it is.** The borrower's arrows and the bank's arrows are opposite.
+5. **Putting rent at the end of the year.** Rent, lease and insurance go at the start.
+6. **Joining two arrows into one.** If revenue and salvage value come in the same year, draw both.
 
-## Common pitfalls continued
-<!-- bite: c345678b-7043-45f4-92fa-c1a60ebedb48 -->
-
-4. **Charging year-2 interest on the original loan.** In worked examples 1 and 2 the second year owes only half the principal, so its interest halves. Interest is on the balance still owed.
-5. **Flipping sides halfway through one diagram.** Pick borrower or lender (or owner) and stay there. Worked example 3 is the same loan drawn twice, not one diagram with mixed arrows.
-6. **Merging two flows in the same year into one arrow.** Salvage of ₦5,000 beside earnings of ₦20,000 at year 3 stays as its own arrow, so each amount can be traced back to the problem statement.
-
-We know *why* money has time value. Next lesson, interest tells us *how much*: simple interest, compound interest, and what it means for two sums to be equivalent.
-
-## Limits: what a cash flow diagram cannot show
+## Limits: what we can't do yet
 <!-- bite: 161a73c0-f380-4d8a-b446-8b5d532d44b3 -->
 
-- **A diagram shows amounts and timing, not worth.** ₦2,240 at year 1 and ₦2,120 at year 2 are drawn to scale, but the picture alone does not say what either is worth today. That conversion is lessons 05 to 08.
-- **Arrow heights are only as honest as their scale.** The two rows in worked example 4 share one scale deliberately. Two diagrams drawn at different scales, compared side by side, will lie to your eyes even when every number is right.
-- **Tax, inflation and risk are not drawn.** A diagram built from pre-tax cash flows at steady prices is a first sketch of a project, not the project. Inflation gets its numbers in lessons 09 and 10, risk in lessons 22 to 25.
+1. **The diagram shows amounts and times, not worth.** Two arrows of the same length in different years are not worth the same.
+2. **Our formula moves money by one year only.** The generator in lesson 01 needs 3 years, and that comes next.
+3. **The answer depends on the rate.** At 10%, ₦330,000 next year is worth ₦300,000 today. At another rate it is worth something else.
 
 ## Check your understanding
 <!-- bite: 7edd26f9-1334-4744-bba5-64ede3b17a56 -->
@@ -174,132 +283,160 @@ Try each one before you open the answer.
    - [ ] Interest
    - [ ] Inflation
    - [ ] Risk
-   - [x] Depreciation
+   - [x] Salvage value
 
    <details><summary>Answer</summary>
 
-   Depreciation. The four reasons are interest, inflation, opportunity cost and risk.
+   Salvage value. It is the money you get when you sell a thing at the end of its use. The four reasons are interest, inflation, opportunity cost and risk.
 
    </details>
 
 2. <!-- q: gap id="6e38e159" answers="discounting;compounding" -->
-   Fill in the gaps. Converting future cash flows to present value is called ___. Projecting present money into the future is called ___.
+   Fill in the gaps. Moving future money back to its present value is called ___. Moving present money forward to its future value is called ___.
 
    <details><summary>Answer</summary>
 
-   Discounting moves money back to the present. Compounding moves it forward into the future.
+   Discounting goes back in time. Compounding goes forward.
 
    </details>
 
-3. <!-- q: exact id="1b13256e" answer="-1200" accept="1200|-₦1,200|₦1,200|-1,200|1,200" -->
-   You borrow ₦2,000 at 10%. At the end of year 1 you repay half the principal plus that year's interest. What is your cash flow at the end of year 1, in naira, as a signed number from your side?
+3. <!-- q: mcq id="851ec814" -->
+   Insurance of ₦80,000 is paid on the first day of every year, for a project that lasts 3 years. Where do its arrows go on the cash flow diagram?
+
+   - [x] At 0, 1 and 2, pointing down
+   - [ ] At 1, 2 and 3, pointing down
+   - [ ] At 0, 1 and 2, pointing up
+   - [ ] All together at 3, pointing down
 
    <details><summary>Answer</summary>
 
-   −1,200: 1,000 of principal plus 10% of 2,000 = 200 interest. It is an outflow for you, so it is negative.
+   At 0, 1 and 2, pointing down. Insurance is paid at the start of the year, and the start of year 1 is mark 0. It is money out, so it points down.
 
    </details>
 
-4. <!-- q: exact id="ef1f6725" answer="-1100" accept="1100|-1,100|1,100" -->
-   You borrow ₦2,000 at 10%. You repay half the principal plus interest at the end of year 1, and the other half plus interest at the end of year 2. What is your cash flow at the end of year 2, in naira, as a signed number from your side?
+4. <!-- q: mcq id="352700f2" -->
+   A bank lends a farmer ₦500,000 today. On the *bank's* cash flow diagram, how is this ₦500,000 drawn?
+
+   - [ ] An arrow up at 0
+   - [x] An arrow down at 0
+   - [ ] An arrow up at 1
+   - [ ] An arrow down at 1
 
    <details><summary>Answer</summary>
 
-   −1,100: the last 1,000 of principal plus 10% of the 1,000 still owed = 100 interest.
+   An arrow down at 0. The money leaves the bank today. On the farmer's diagram the same money is an arrow up at 0.
 
    </details>
 
-5. <!-- q: sketch id="5308a1b7" -->
-   A machine costs ₦50,000 at time 0, earns ₦20,000 at the end of each of years 1 to 3, and is sold for ₦5,000 at the end of year 3. Draw its cash flow diagram from the owner's side.
+5. <!-- q: open id="78f8cef6" -->
+   What is the time value of money, and why can't you simply add a project's costs and benefits when they happen in different years? (5 marks)
 
    <details><summary>Answer</summary>
 
-   ![Cash flow diagram of a 50,000 naira machine: a downward arrow of 50,000 at year 0, upward arrows of 20,000 at years 1, 2 and 3, and a separate upward arrow of 5,000 salvage at year 3](images/ee-cash-flow-machine.svg)
+   The time value of money is the principle that a sum of money today is worth more than the same sum in the future, because money you have today can earn more money.
 
-   What to check:
-   - a horizontal time line marked 0, 1, 2, 3;
-   - one downward arrow of 50,000 at time 0 (a cost);
-   - upward arrows of 20,000 at the ends of years 1, 2 and 3;
-   - the 5,000 salvage drawn as its own upward arrow at year 3, not added to the 20,000.
+   So amounts from different years are not worth the same, even when the numbers are equal. The reasons are:
 
-   </details>
+   1. interest: money today can be saved or lent, and it grows;
+   2. inflation: prices rise, so the same money buys less later;
+   3. opportunity cost: while you wait for money, you give up what you could have done with it;
+   4. risk: future money may not come.
 
-6. <!-- q: open id="78f8cef6" -->
-   Why can't you add up a project's costs and benefits directly when they happen in different years?
-
-   <details><summary>Answer</summary>
-
-   Because a naira at one time is not worth the same as a naira at another. Money today can earn interest, inflation reduces what money buys later, money locked in one project has an opportunity cost, and future cash flows are uncertain. So the cash flows must first be brought to the same point in time (discounted or compounded) before they can be added or compared.
+   The amounts must first be moved to the same time, by compounding or discounting. Then they can be added or compared.
 
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: d859575b-16d1-4a4d-a535-b3aa36c12b7c -->
 
-Work each one out on paper first, then type your answer.
+Take a pen and paper for these.
 
-1. <!-- q: exact id="00277417" answer="-3300" accept="3300|-3,300|3,300" -->
-   You borrow ₦6,000 at 5%. At the end of year 1 you repay half the principal plus that year's interest. From your side, what is your cash flow at the end of year 1, in naira, as a signed number?
+1. <!-- q: exact id="b75c75a9" answer="56000" accept="₦56,000|56,000|N56,000" -->
+   You save ₦50,000 in a bank that pays 12% a year. How much do you have after one year, in naira?
 
    <details><summary>Answer</summary>
 
-   Interest $= 0.05 \times 6{,}000 = 300$; repayment $= 3{,}000 + 300 = 3{,}300$ out, so $\mathbf{-3{,}300}$.
+   $F = P \times (1 + i)$
+
+   - 50,000 × (1 + 0.12)
+   - 50,000 × 1.12
+   - **₦56,000**
 
    </details>
 
-2. <!-- q: exact id="5c3de643" answer="-3150" accept="3150|-3,150|3,150" -->
-   You borrow ₦6,000 at 5% and repay half the principal plus interest at the end of year 1, and the other half plus interest at the end of year 2. From your side, what is your cash flow at the end of year 2, in naira, as a signed number?
+2. <!-- q: exact id="788cae0a" answer="200000" accept="₦200,000|200,000|N200,000" -->
+   A customer will pay you ₦230,000 one year from now. The interest rate is 15% a year. What is that money worth today, in naira?
 
    <details><summary>Answer</summary>
 
-   Only ₦3,000 is still owed, so interest $= 0.05 \times 3{,}000 = 150$; repayment $= 3{,}000 + 150 = 3{,}150$ out, so $\mathbf{-3{,}150}$.
+   $P = \dfrac{F}{1 + i}$
+
+   - 230,000 ÷ (1 + 0.15)
+   - 230,000 ÷ 1.15
+   - **₦200,000**
 
    </details>
 
-3. <!-- q: mcq id="851ec814" -->
-   An insurance premium of ₦80,000 is paid on 1 January every year for a 3-year project that starts at time 0 on 1 January. Where do its arrows belong on the cash flow diagram?
-
-   - [x] At the start of each period: years 0, 1 and 2, pointing down
-   - [ ] At the end of each period: years 1, 2 and 3, pointing down
-   - [ ] All three payments combined at year 3
+3. <!-- q: exact id="1b13256e" answer="-1200" accept="1200|-₦1,200|₦1,200|-1,200|1,200" -->
+   You borrow ₦2,000 at 10% a year. At the end of year 1 you pay back half of the principal, plus the interest for that year. What is your cash flow at the end of year 1, in naira? Use a minus sign if the money leaves you.
 
    <details><summary>Answer</summary>
 
-   At the start of each period — years 0, 1 and 2 — because insurance (like rent and leases) is a start-of-period flow, and the first payment is due at time 0 itself.
+   - Interest = 0.10 × 2,000 = ₦200
+   - Half of the principal = 2,000 ÷ 2 = ₦1,000
+   - Payment = 1,000 + 200 = ₦1,200
+
+   The money leaves you, so the cash flow is **−1,200**.
 
    </details>
 
-4. <!-- q: sketch id="4c31a18f" -->
-   A pump costs ₦36,000 at time 0, earns ₦15,000 at the end of each of years 1 to 3, and is sold for ₦4,000 at the end of year 3. Draw its cash flow diagram from the owner's side.
+4. <!-- q: exact id="5c3de643" answer="-3150" accept="3150|-₦3,150|₦3,150|-3,150|3,150" -->
+   You borrow ₦6,000 at 5% a year for 2 years. At the end of each year you pay back half of the principal, plus the interest on what you still owed during that year. What is your cash flow at the end of year 2, in naira? Use a minus sign if the money leaves you.
 
    <details><summary>Answer</summary>
 
-   ![Cash flow diagram of a pump costing 36,000 naira at time 0: a downward arrow of 36,000 at year 0, upward arrows of 15,000 at the ends of years 1, 2 and 3, and a separate upward arrow of 4,000 salvage at the end of year 3, drawn beside the year-3 earnings rather than added to them](images/ee-04-pump-sketch.svg)
+   - Half of the principal = 6,000 ÷ 2 = ₦3,000
+   - Still owed in year 2 = 6,000 − 3,000 = ₦3,000
+   - Interest = 0.05 × 3,000 = ₦150
+   - Payment = 3,000 + 150 = ₦3,150
+
+   The money leaves you, so the cash flow is **−3,150**.
+
+   </details>
+
+5. <!-- q: sketch id="5308a1b7" -->
+   A machine costs ₦50,000 today. It earns ₦20,000 at the end of each of years 1, 2 and 3. At the end of year 3 it is sold for ₦5,000. Draw its cash flow diagram from the owner's side.
+
+   <details><summary>Answer</summary>
+
+   ![Cash flow diagram of the machine from the owner's side: 50,000 naira down at 0, 20,000 up at 1, 2 and 3, and a separate 5,000 up at 3.](images/ecn451-quiz-machine.svg)
 
    What to check:
-   - a horizontal time line marked 0, 1, 2, 3;
-   - one downward arrow of 36,000 at time 0 (a cost);
-   - upward arrows of 15,000 at the ends of years 1, 2 and 3;
-   - the 4,000 salvage drawn as its own upward arrow at year 3, not added to the 15,000.
+   - a line from left to right, marked 0, 1, 2, 3;
+   - one arrow down at 0, for the ₦50,000;
+   - arrows up at 1, 2 and 3, for the ₦20,000 each year;
+   - the ₦5,000 as its own arrow up at 3, not joined to the ₦20,000.
 
    </details>
 
 ## Before moving on
 <!-- bite: 1f798ed2-768a-4e8d-903f-83dfc7cf6634 -->
 
-You can explain why money has time value, use the key terms, and draw a cash flow diagram. **Next:** [[engineering-economics/05-time-value-of-money-2|Time Value of Money 2]]: simple interest, compound interest and equivalence.
+You can say why today's naira is worth more, move money one year forward or back, and draw a cash flow diagram. If you can give the four reasons without looking, move on.
+
+**Next:** [[engineering-economics/05-time-value-of-money-2|Time Value of Money 2]]. What if the money stays in the bank for 5 years, not one? In year 2, does the bank pay you interest on last year's interest too? That one question separates simple interest from compound interest.
 
 ## Related
 <!-- bite: e6856c9c-b9bd-4f67-af4d-bdde3935837b -->
 
-- Previous: [[engineering-economics/03-cost-concepts-2|03 — Cost Concepts 2]] — the cost types and cost sheet that cash flows are built from.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/03-cost-concepts-2|Cost Concepts 2]]: the costs that become the arrows pointing down.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 0e8337bb-ccea-4125-8c9e-1197d96c110c -->
 
-**Level:** Beginner. **Covers:** the core idea of time value, its four reasons, the key terms, the kinds of project cash flow, the cash flow diagram conventions and worked examples (the ₦1,000 loan, a fresh ₦4,000 loan, the same loan from the lender's side, and start- versus end-of-period placement), each pictured, with pitfalls extended to six, a limits bite, and a worked-problems quiz including a fresh pump sketch.
+**Level:** Beginner.
 
-**Where it sits:** lesson 04 of 38, part 1 of 2 on the time value of money.
+**Covers:** the meaning of the time value of money, its four reasons, the terms, moving money by one year, the five kinds of project cash flow and the cash flow diagram, with five worked examples: a gift, a promise to pay, a loan, the same loan from both sides, and a rented shop.
 
-**Source:** the author's own GEG 501 note, section 3. The diagrams come from `scripts/diagrams/engineering_economics.py`.
+**Source:** the author's own GEG 501 note, section 3. The amounts in the worked examples are made-up numbers.

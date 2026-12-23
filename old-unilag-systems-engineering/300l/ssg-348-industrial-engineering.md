@@ -57,11 +57,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
 8. **[[engineering-economics/04-time-value-of-money-1|The time value of money]]**
    - [[engineering-economics/04-time-value-of-money-1#What the time value of money is|What the time value of money is]]
    - [[engineering-economics/04-time-value-of-money-1#Four reasons money has time value|Four reasons money has time value]]
+   - [[engineering-economics/04-time-value-of-money-1#Moving money one year|Moving money one year]]
+   - [[engineering-economics/04-time-value-of-money-1#Worked example 1: today or next year?|Worked examples]] (2)
    - [[engineering-economics/04-time-value-of-money-1#The cash flows in a project|The cash flows in a project]]
    - [[engineering-economics/04-time-value-of-money-1#The cash flow diagram|The cash flow diagram]]
-   - [[engineering-economics/04-time-value-of-money-1#Example: a two-year loan|Example: a two-year loan]]
-   - [[engineering-economics/04-time-value-of-money-1#Drawing the loan|Drawing the loan]]
-   - [[engineering-economics/04-time-value-of-money-1#Worked example 2: a fresh loan, same rule|Worked examples]] (4)
+   - [[engineering-economics/04-time-value-of-money-1#Start of the year or end of the year?|Start of the year or end of the year?]]
+   - [[engineering-economics/04-time-value-of-money-1#Worked example 3: a two-year loan|Worked examples]] (3)
 9. **[[engineering-economics/06-interest-factors-1|Interest equations]]**
    - [[engineering-economics/06-interest-factors-1#What interest factors are|What interest factors are]]
    - [[engineering-economics/06-interest-factors-1#The six main factors|The six main factors]]

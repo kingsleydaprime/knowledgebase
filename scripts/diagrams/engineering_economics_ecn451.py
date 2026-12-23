@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import os
@@ -208,8 +208,169 @@ def make_or_buy():
     s.save('ecn451-make-or-buy.svg', OUT)
 
 
+# ---------------- lesson 04 ----------------
+
+def forward(p, i):
+    return p * (1 + i)
+
+
+def back(f, i):
+    return f / (1 + i)
+
+
+def loan(principal, i, years=2):
+    """Equal parts of the principal each year, plus interest on what is still owed: [(part, interest)]."""
+    part = principal / years
+    return [(part, i * (principal - part * k)) for k in range(years)]
+
+
+def close(a, b):
+    return abs(a - b) < 1e-6
+
+
+# (year, naira: + in and - out, name)
+MACHINE = ([(0, -600_000, 'first cost'), (2, -150_000, 'overhaul'), (3, 120_000, 'salvage value')]
+           + [(y, -80_000, 'O&M') for y in (1, 2, 3)] + [(y, 400_000, 'revenue') for y in (1, 2, 3)])
+LOAN = loan(200_000, 0.10)
+LOAN_FLOWS = [(0, 200_000, '')] + [(k + 1, -(a + b), '') for k, (a, b) in enumerate(LOAN)]
+SHOP = [(y, -120_000, 'rent') for y in (0, 1, 2)] + [(y, 250_000, 'revenue') for y in (1, 2, 3)]
+QUIZ_MACHINE = [(0, -50_000, 'cost')] + [(y, 20_000, 'earned') for y in (1, 2, 3)] + [(3, 5_000, 'sold')]
+
+
+def check_04():
+    assert close(forward(100, 0.10), 110) and close(back(110, 0.10), 100)
+    assert close(forward(100_000, 0.10), 110_000)
+    assert 110_000 - 106_000 == 4_000 and 115_000 - 110_000 == 5_000
+    assert close(back(330_000, 0.10), 300_000) and close(forward(300_000, 0.10), 330_000)
+    assert 300_000 - 290_000 == 10_000
+    assert LOAN == [(100_000, 20_000), (100_000, 10_000)]
+    assert [f[1] for f in LOAN_FLOWS] == [200_000, -120_000, -110_000]
+    assert close(0.10 * 120_000, 12_000)
+    # quiz, on fresh numbers
+    assert close(forward(50_000, 0.12), 56_000) and close(back(230_000, 0.15), 200_000)
+    assert close(sum(loan(2_000, 0.10)[0]), 1_200) and close(sum(loan(6_000, 0.05)[1]), 3_150)
+
+
+def cash_flow(name, title, flows, side, longest=130):
+    """Arrows on a time line, all to one scale. Two flows of one year on the same side stand next to each other."""
+    k = longest / max(abs(f[1]) for f in flows)
+    up, down = (max([abs(f[1]) for f in flows if f[1] * d > 0], default=0) * k for d in (1, -1))
+    base, last = 100 + up, max(f[0] for f in flows)
+    step = 165
+    s = Svg(700, round(base + down + 60), title)
+    s.text(20, 26, side, size=14, anchor='start', weight='bold')
+    s.text(20, 46, 'up = money in', size=13, color=GREEN, anchor='start')
+    s.text(20, 64, 'down = money out', size=13, color=RED, anchor='start')
+    s.line(40, base, 80 + step * last + 105, base, INK, 2)
+    for y in range(last + 1):
+        x = 80 + step * y
+        s.line(x, base - 6, x, base + 6, INK, 2)
+        s.text(x - 10, base - 9, y, size=14, anchor='end', weight='bold')
+    seen = {}
+    for y, v, lab in sorted(flows, key=lambda f: (f[0], -abs(f[1]))):
+        d = 1 if v > 0 else -1
+        n = seen[y, d] = seen.get((y, d), -1) + 1
+        x, tip, col = 80 + step * y + 70 * n, base - d * abs(v) * k, GREEN if d > 0 else RED
+        arrow(s, x, base, x, tip, col, 3)
+        if d > 0:
+            s.text(x, tip - (26 if lab else 10), naira(v), size=14, color=col, weight='bold')
+            s.text(x, tip - 10, lab, size=13, color=col)
+        else:
+            s.text(x, tip + 20, naira(-v), size=14, color=col, weight='bold')
+            s.text(x, tip + 36, lab, size=13, color=col)
+    s.save(name, OUT)
+
+
+def one_year():
+    s = Svg(700, 230, 'Moving money one year at 10 percent. 100 naira today times 1.10 is 110 naira in one year, which is '
+                      'compounding. 110 naira divided by 1.10 is 100 naira today, which is discounting')
+    for x, v, lab in ((40, 100, 'today'), (520, 110, 'in one year')):
+        s.rect(x, 80, 140, 70, '#dbeafe', stroke=BLUE, width=1.5)
+        s.text(x + 70, 124, naira(v), size=22, weight='bold')
+        s.text(x + 70, 176, lab, size=14)
+    arrow(s, 200, 95, 500, 95, GREEN, 3)
+    s.text(350, 60, 'compounding: go forward', size=14, color=GREEN, weight='bold')
+    s.text(350, 82, '× 1.10', size=16, color=GREEN)
+    arrow(s, 500, 135, 200, 135, ORANGE, 3)
+    s.text(350, 160, '÷ 1.10', size=16, color='#b45309')
+    s.text(350, 182, 'discounting: come back', size=14, color='#b45309', weight='bold')
+    s.save('ecn451-one-year.svg', OUT)
+
+
+def two_bars(name, title, heading, rows, note):
+    """rows: (label, [(part label, naira, colour)])"""
+    s = Svg(700, 250, title)
+    k = 480 / max(sum(p[1] for p in r[1]) for r in rows)
+    s.text(20, 28, heading, size=15, anchor='start', weight='bold')
+    for j, (lab, parts) in enumerate(rows):
+        y, x = 60 + 78 * j, 20
+        s.text(x, y, lab, size=14, anchor='start')
+        for plab, v, col in parts:
+            s.rect(x, y + 10, v * k, 36, col)
+            if plab:
+                s.text(x + v * k / 2, y + 33, plab, size=13, color='#ffffff', weight='bold')
+            x += v * k
+        s.text(x + 10, y + 34, naira(sum(p[1] for p in parts)), size=16, anchor='start', weight='bold')
+    s.text(20, 230, note, size=14, anchor='start', color=GREEN, weight='bold')
+    s.save(name, OUT)
+
+
+def year_marks():
+    s = Svg(700, 190, 'A time line marked 0, 1, 2 and 3. Year 1 is the space between 0 and 1. The mark at 1 is both the '
+                      'end of year 1 and the start of year 2')
+    base, xs = 80, [70, 250, 430, 610]
+    s.line(50, base, 640, base, INK, 2)
+    for i, x in enumerate(xs):
+        s.line(x, base - 9, x, base + 9, INK, 2.5)
+        s.text(x, base + 28, i, size=16, weight='bold')
+        if i < 3:
+            s.rect(x + 6, base - 42, 168, 26, '#dbeafe')
+            s.text(x + 90, base - 24, f'year {i + 1}', size=14)
+    s.circle(xs[1], base, 6, RED)
+    s.text(xs[0], 146, 'start of year 1', size=13)
+    s.text(xs[1], 146, 'end of year 1', size=13, color=RED, weight='bold')
+    s.text(xs[1], 166, '= start of year 2', size=13, color=RED, weight='bold')
+    s.text(xs[2], 146, 'end of year 2', size=13)
+    s.text(xs[2], 166, '= start of year 3', size=13)
+    s.text(xs[3], 146, 'end of year 3', size=13)
+    s.save('ecn451-year-marks.svg', OUT)
+
+
+def lesson_04():
+    one_year()
+    f = forward(100_000, 0.10)
+    two_bars('ecn451-now-or-later.svg', 'Both offers one year from now. 100,000 naira saved at 10 percent becomes 110,000. '
+             'Waiting gives 106,000. Taking it today is ahead by 4,000', 'What you have one year from now',
+             [('take it today and save it', [('₦100,000', 100_000, BLUE), ('', f - 100_000, GREEN)]),
+              ('wait for next year', [('₦106,000', 106_000, GREY)])],
+             f'Taking it today is ahead by {naira(f - 106_000)}. The green part is the interest.')
+    p = back(330_000, 0.10)
+    two_bars('ecn451-promise-today.svg', 'Both offers today. The promise of 330,000 naira in one year is worth 300,000 today '
+             'at 10 percent. The cash is 290,000. The promise is better by 10,000', 'What each offer is worth today',
+             [('the promise: ₦330,000 ÷ 1.10', [('', p, BLUE)]), ('the cash', [('', 290_000, GREY)])],
+             f'The promise is better by {naira(p - 290_000)}.')
+    two_bars('ecn451-loan-payments.svg', 'The two loan payments. Payment 1 is 100,000 of principal and 20,000 of interest, '
+             '120,000. Payment 2 is 100,000 of principal and 10,000 of interest, 110,000', 'What you pay each year',
+             [(f'payment {k + 1}: interest {naira(b)}', [('principal ₦100,000', a, BLUE), ('', b, ORANGE)])
+              for k, (a, b) in enumerate(LOAN)], 'The orange part is the interest. It is smaller in year 2.')
+    year_marks()
+    cash_flow('ecn451-five-kinds.svg', 'Cash flow diagram of a machine from the owner\'s side. Down: first cost 600,000 today, '
+              'O and M 80,000 at 1, 2 and 3, overhaul 150,000 at 2. Up: revenue 400,000 at 1, 2 and 3, salvage value 120,000 '
+              'at 3', MACHINE, "The owner's side")
+    cash_flow('ecn451-loan-borrower.svg', 'The loan from the borrower\'s side: 200,000 up at 0, 120,000 down at 1, 110,000 '
+              'down at 2', LOAN_FLOWS, "The borrower's side", 90)
+    cash_flow('ecn451-loan-bank.svg', 'The loan from the bank\'s side: 200,000 down at 0, 120,000 up at 1, 110,000 up at 2',
+              [(y, -v, n) for y, v, n in LOAN_FLOWS], "The bank's side", 90)
+    cash_flow('ecn451-shop.svg', 'The shop from the owner\'s side: rent 120,000 down at 0, 1 and 2, revenue 250,000 up at 1, '
+              '2 and 3', SHOP, "The shop owner's side")
+    cash_flow('ecn451-quiz-machine.svg', 'The machine from the owner\'s side: 50,000 down at 0, 20,000 up at 1, 2 and 3, and '
+              'a separate 5,000 up at 3', QUIZ_MACHINE, "The owner's side")
+
+
 if __name__ == '__main__':
     check_01()
+    check_04()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
-    print('ecn451: numbers checked, 8 pictures drawn')
+    lesson_04()
+    print('ecn451: numbers checked, 18 pictures drawn')
