@@ -222,6 +222,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/22-risk-and-uncertainty-1#The five categories of risk|The five categories of risk]]
    - [[engineering-economics/22-risk-and-uncertainty-1#What each category does to a project|What each category does to a project]]
    - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: five pieces of news|Worked examples]] (3)
+   - [[engineering-economics/23-risk-and-uncertainty-2#What measuring risk means|What measuring risk means]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Expected value (mean)|Expected value (mean)]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 1 continued: weighting the outcomes|Worked example 1 continued: weighting the outcomes]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Variance and standard deviation|Variance and standard deviation]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 2 continued: squaring the distances|Worked examples]] (3)
+   - [[engineering-economics/23-risk-and-uncertainty-2#Coefficient of variation (CV)|Coefficient of variation (CV)]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 4 continued: dividing spread by mean|Worked examples]] (3)
+   - [[engineering-economics/23-risk-and-uncertainty-2#Attitude to risk|Attitude to risk]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#What a payoff table is|What a payoff table is]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#Worked example 1: deciding under risk, with probabilities|Worked examples]] (2)
+   - [[engineering-economics/24-risk-and-uncertainty-3#Deciding under risk: reading the result|Deciding under risk: reading the result]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#Worked example 2: Laplace under complete ignorance|Worked examples]] (8)
+   - [[engineering-economics/24-risk-and-uncertainty-3#Four ways to manage risk|Four ways to manage risk]]
 16. **[[engineering-economics/25-sensitivity-analysis|Sensitivity analysis]]**
    - [[engineering-economics/25-sensitivity-analysis#What sensitivity analysis is|What sensitivity analysis is]]
    - [[engineering-economics/25-sensitivity-analysis#How to do it|How to do it]]
