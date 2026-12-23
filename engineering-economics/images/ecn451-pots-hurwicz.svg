@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 390" width="700" height="390" role="img">
+<title>The score of each pot as the optimism index goes from 0 to 1. The small pot is highest for a low index, the medium pot for a short part in the middle, and the big pot from about 0.43 upwards</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The Hurwicz score of each pot</text>
+<rect x="60.0" y="70.0" width="166.7" height="250.0" fill="#dcfce7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="226.7" y="70.0" width="47.6" height="250.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="274.3" y="70.0" width="285.7" height="250.0" fill="#fef3c7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="60.0" y1="320.0" x2="560.0" y2="320.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="320.0" x2="60.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="320.0" x2="60.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="60.0" y="338.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="160.0" y1="320.0" x2="160.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="160.0" y="338.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<line x1="260.0" y1="320.0" x2="260.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="260.0" y="338.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.4</text>
+<line x1="360.0" y1="320.0" x2="360.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="360.0" y="338.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.6</text>
+<line x1="460.0" y1="320.0" x2="460.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="460.0" y="338.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.8</text>
+<line x1="560.0" y1="320.0" x2="560.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="560.0" y="338.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="55.0" y1="320.0" x2="60.0" y2="320.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="324.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-30</text>
+<line x1="55.0" y1="257.5" x2="60.0" y2="257.5" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="261.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="55.0" y1="195.0" x2="60.0" y2="195.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="199.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="55.0" y1="132.5" x2="60.0" y2="132.5" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="136.5" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="55.0" y1="70.0" x2="60.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="52.0" y="74.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">90</text>
+<text x="310.0" y="356.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">optimism index α (0 is Wald, 1 is maximax)</text>
+<line x1="60.0" y1="257.5" x2="560.0" y2="257.5" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="60.0" y1="320.0" x2="560.0" y2="70.0" stroke="#f59e0b" stroke-width="3"/>
+<text x="572.0" y="75.0" font-size="14" fill="#b45309" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Big pot</text>
+<line x1="60.0" y1="257.5" x2="560.0" y2="153.3" stroke="#2563eb" stroke-width="3"/>
+<text x="572.0" y="158.3" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Medium pot</text>
+<line x1="60.0" y1="226.2" x2="560.0" y2="215.8" stroke="#059669" stroke-width="3"/>
+<text x="572.0" y="220.8" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Small pot</text>
+<circle cx="160.0" cy="224.2" r="6" fill="#1f2933" stroke="none"/>
+<text x="152.0" y="212.2" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">16</text>
+<circle cx="360.0" cy="170.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="352.0" y="158.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">42</text>
+<text x="20.0" y="380.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The colour behind shows which pot is highest.</text>
+</svg>

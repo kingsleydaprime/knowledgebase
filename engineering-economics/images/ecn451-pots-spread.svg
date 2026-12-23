@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img">
+<title>The mean and one standard deviation each side for the three pots. The big pot has a mean of 36 and reaches from minus 6 to 78. The medium pot has a mean of 35 and reaches from about 17 to 53. The small pot has a mean of 19 and reaches from 17 to 21</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Expected value (red) and spread (blue), ₦ thousand</text>
+<line x1="170.0" y1="50.0" x2="170.0" y2="282.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="170.0" y="302.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−30</text>
+<line x1="290.0" y1="50.0" x2="290.0" y2="282.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="290.0" y="302.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="410.0" y1="50.0" x2="410.0" y2="282.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="410.0" y="302.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="530.0" y1="50.0" x2="530.0" y2="282.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="530.0" y="302.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="650.0" y1="50.0" x2="650.0" y2="282.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="650.0" y="302.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">90</text>
+<text x="20.0" y="95.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Big pot</text>
+<rect x="266.0" y="72.0" width="336.0" height="36.0" fill="#60a5fa" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="434.0" y1="66.0" x2="434.0" y2="114.0" stroke="#dc2626" stroke-width="3"/>
+<text x="434.0" y="62.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">36</text>
+<text x="20.0" y="171.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Medium pot</text>
+<rect x="357.9" y="148.0" width="144.2" height="36.0" fill="#60a5fa" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="430.0" y1="142.0" x2="430.0" y2="190.0" stroke="#dc2626" stroke-width="3"/>
+<text x="430.0" y="138.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">35</text>
+<text x="20.0" y="247.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Small pot</text>
+<rect x="358.0" y="224.0" width="16.0" height="36.0" fill="#60a5fa" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="366.0" y1="218.0" x2="366.0" y2="266.0" stroke="#dc2626" stroke-width="3"/>
+<text x="366.0" y="214.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">19</text>
+<text x="20.0" y="336.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Big and medium have nearly the same average, but not the same spread.</text>
+</svg>

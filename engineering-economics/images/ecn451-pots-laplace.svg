@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img">
+<title>The three payoffs of each pot on a line, with the average marked. The big pot and the medium pot both average 30, but the big pot's payoffs are much further apart. The small pot averages 18.33</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Payoffs (blue) and their plain average (red), ₦ thousand</text>
+<line x1="170.0" y1="50.0" x2="170.0" y2="282.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="170.0" y="302.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−30</text>
+<line x1="290.0" y1="50.0" x2="290.0" y2="282.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="290.0" y="302.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="410.0" y1="50.0" x2="410.0" y2="282.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="410.0" y="302.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="530.0" y1="50.0" x2="530.0" y2="282.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="530.0" y="302.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="650.0" y1="50.0" x2="650.0" y2="282.0" stroke="#d1d5db" stroke-width="1"/>
+<text x="650.0" y="302.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">90</text>
+<text x="20.0" y="95.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Big pot</text>
+<line x1="170.0" y1="90.0" x2="650.0" y2="90.0" stroke="#60a5fa" stroke-width="4"/>
+<circle cx="650.0" cy="90.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="410.0" cy="90.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="170.0" cy="90.0" r="8" fill="#2563eb" stroke="none"/>
+<line x1="410.0" y1="70.0" x2="410.0" y2="110.0" stroke="#dc2626" stroke-width="3"/>
+<text x="410.0" y="66.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30</text>
+<text x="20.0" y="171.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Medium pot</text>
+<line x1="290.0" y1="166.0" x2="490.0" y2="166.0" stroke="#60a5fa" stroke-width="4"/>
+<circle cx="490.0" cy="166.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="450.0" cy="166.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="290.0" cy="166.0" r="8" fill="#2563eb" stroke="none"/>
+<line x1="410.0" y1="146.0" x2="410.0" y2="186.0" stroke="#dc2626" stroke-width="3"/>
+<text x="410.0" y="142.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30</text>
+<text x="20.0" y="247.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Small pot</text>
+<line x1="350.0" y1="242.0" x2="370.0" y2="242.0" stroke="#60a5fa" stroke-width="4"/>
+<circle cx="370.0" cy="242.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="370.0" cy="242.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="350.0" cy="242.0" r="8" fill="#2563eb" stroke="none"/>
+<line x1="363.3" y1="222.0" x2="363.3" y2="262.0" stroke="#dc2626" stroke-width="3"/>
+<text x="363.3" y="218.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">18.33</text>
+<text x="20.0" y="336.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">A tie at 30. The medium pot has less spread.</text>
+</svg>

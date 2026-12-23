@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 09, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 09, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -1967,6 +1967,318 @@ def lesson_22():
     mill_turns_bad()
 
 
+# ---------------- lesson 23 ----------------
+
+ADA, BOLA = [(4_500, 0.5), (5_500, 0.5)], [(-5_000, 0.5), (15_000, 0.5)]
+ZOBO = [(2_000, 0.4), (10_000, 0.6)]
+FACTORY = [(50, 0.2), (20, 0.5), (-10, 0.3)]
+
+
+def expected(bets):
+    """bets: [(outcome, probability)]"""
+    assert close(sum(p for _, p in bets), 1)
+    return sum(x * p for x, p in bets)
+
+
+def variance(bets):
+    mu = expected(bets)
+    return sum(p * (x - mu) ** 2 for x, p in bets)
+
+
+def spread(bets):
+    return math.sqrt(variance(bets))
+
+
+def check_23():
+    assert close(expected([(1_000, 0.3), (0, 0.7)]), 300)
+    assert expected(ADA) == expected(BOLA) == 5_000
+    assert (variance(ADA), spread(ADA)) == (250_000, 500) and (variance(BOLA), spread(BOLA)) == (100_000_000, 10_000)
+    assert spread(BOLA) / spread(ADA) == 20
+    assert chance(20, 50) == 0.4 and close(expected(ZOBO), 6_800) and (4 * 2_000 + 6 * 10_000) / 10 == 6_800
+    assert close(expected(FACTORY), 17) and close(50 * 0.2 + 20 * 0.5 + 10 * 0.3, 23)
+    rows = [(33, 1_089, 217.8), (3, 9, 4.5), (-27, 729, 218.7)]
+    for (x, p), (d, sq, w) in zip(FACTORY, rows):
+        assert x - 17 == d and d * d == sq and close(p * sq, w)
+    assert close(variance(FACTORY), 441) and close(spread(FACTORY), 21)
+    assert 40_000 / 100_000 == 0.40 and 100_000 / 500_000 == 0.20
+    assert expected([(0, 0.5), (100_000, 0.5)]) == 50_000
+    # quiz, on fresh numbers
+    assert 50_000 / 200_000 == 0.25 and 36_000 / 120_000 == 0.30 and 75_000 / 250_000 == 0.30
+    assert expected([(0, 0.5), (120_000, 0.5)]) == 60_000
+    assert close(expected([(200, 0.3), (50, 0.7)]), 95) and close(expected([(-30, 0.2), (60, 0.5), (150, 0.3)]), 69)
+    assert chance(10, 40) == 0.25 and expected([(4_000, 0.25), (12_000, 0.75)]) == 10_000
+    assert variance([(10, 0.5), (30, 0.5)]) == 100 and spread([(-20, 0.5), (60, 0.5)]) == 40
+    machine = [(200, 0.25), (600, 0.75)]
+    assert expected(machine) == 500 and variance(machine) == 30_000 and round(spread(machine), 3) == 173.205
+    plan = [(30, 0.3), (10, 0.6), (-20, 0.1)]
+    assert close(expected(plan), 13) and close(variance(plan), 201) and round(spread(plan), 3) == 14.177
+
+
+def signed(v):
+    return naira(v).replace('₦-', '−₦')
+
+
+def two_stalls():
+    s = Svg(700, 290, "Ada's two outcomes, 4,500 and 5,500 naira, sit close to the average of 5,000. Bola's two outcomes, a "
+                      'loss of 5,000 and a gain of 15,000, sit far from the same average')
+
+    def X(v):
+        return 110 + (v + 5_000) * 500 / 20_000
+    s.text(20, 28, 'What each stall makes in a day', size=15, anchor='start', weight='bold')
+    s.text(X(5_000), 62, 'average for both: ₦5,000', size=14, color=RED, weight='bold')
+    for y, name, bets, col in ((120, 'Ada', ADA, GREEN), (210, 'Bola', BOLA, ORANGE)):
+        s.text(20, y + 5, name, size=16, anchor='start', weight='bold')
+        s.line(X(-5_000), y, X(15_000), y, PALE, 3)
+        s.line(X(bets[0][0]), y, X(bets[1][0]), y, col, 5)
+        for (v, _), anchor, dx in zip(bets, ('end', 'start') if name == 'Ada' else ('middle', 'middle'), (6, -6)):
+            s.circle(X(v), y, 9, col)
+            s.text(X(v) + (dx if name == 'Ada' else 0), y + 32, signed(v), size=14, anchor=anchor, weight='bold')
+    s.line(X(5_000), 72, X(5_000), 250, RED, 2.5, '8 5')
+    s.text(20, 276, 'The same average. Bola can land much further from it.', size=14, anchor='start', color=GREEN,
+           weight='bold')
+    s.save('ecn451-two-stalls.svg', OUT)
+
+
+def boom_normal_slump():
+    s = Svg(700, 320, 'A boom adds 10, a normal economy adds 10 more, and a slump takes 3 away. The expected return is 17 percent')
+    base, k, at = 250, 8.5, 0
+    s.text(20, 28, 'What each state adds to the expected return', size=15, anchor='start', weight='bold')
+    s.line(30, base, 670, base, INK, 1.8)
+    for j, ((x, p), name) in enumerate(zip(FACTORY, ('boom', 'normal', 'slump'))):
+        part, left = round(x * p, 6), 50 + 160 * j
+        top = base - max(at, at + part) * k
+        s.rect(left, top, 110, abs(part) * k, GREEN if part > 0 else RED)
+        s.text(left + 55, top - 10, f'{part:+.0f}'.replace('-', '−'), size=16, weight='bold')
+        s.text(left + 55, base + 22, name, size=14)
+        s.text(left + 55, base + 42, f'{x} × {p}'.replace('-', '−'), size=14)
+        at += part
+        s.line(left + 110, base - at * k, left + 160, base - at * k, GREY, 1.5, '4 4')
+    assert close(at, 17)
+    s.rect(530, base - at * k, 110, at * k, BLUE)
+    s.text(585, base - at * k - 10, '17%', size=18, weight='bold')
+    s.text(585, base + 22, 'expected return', size=14)
+    s.save('ecn451-boom-normal-slump.svg', OUT)
+
+
+def factory_spread():
+    s = Svg(700, 250, 'The returns minus 10, 20 and 50 percent on a line, with the mean at 17. One standard deviation each side '
+                      'reaches from minus 4 to 38 percent')
+
+    def X(v):
+        return 70 + (v + 10) * 560 / 60
+    lo, hi = 17 - 21, 17 + 21
+    assert (lo, hi) == (-4, 38)
+    s.text(20, 28, 'The three returns of the factory', size=15, anchor='start', weight='bold')
+    s.rect(X(lo), 78, X(hi) - X(lo), 74, '#dbeafe')
+    s.text((X(lo) + X(17)) / 2, 100, '21', size=15, color=BLUE, weight='bold')
+    s.text((X(17) + X(hi)) / 2, 100, '21', size=15, color=BLUE, weight='bold')
+    s.line(X(-10), 125, X(50), 125, INK, 2)
+    s.line(X(17), 66, X(17), 152, RED, 2.5, '8 5')
+    s.text(X(17), 58, 'mean 17%', size=14, color=RED, weight='bold')
+    for x, p in FACTORY:
+        s.circle(X(x), 125, 9, ORANGE)
+        s.text(X(x), 176, f'{x}%'.replace('-', '−'), size=15, weight='bold')
+        s.text(X(x), 196, f'chance {p}', size=14)
+    s.text(20, 234, 'The blue box is one standard deviation on each side: from −4% to 38%.', size=14, anchor='start',
+           color=BLUE, weight='bold')
+    s.save('ecn451-factory-spread.svg', OUT)
+
+
+def coin_or_cash():
+    s = Svg(700, 240, 'A line of sure amounts from 0 to 100,000 naira. Someone who accepts less than the expected value of '
+                      '50,000 is risk averse, someone who wants exactly 50,000 is risk neutral, and someone who wants more is a '
+                      'risk lover')
+    s.text(20, 28, 'The smallest sure amount you would take, in place of the coin', size=15, anchor='start', weight='bold')
+    s.rect(50, 100, 300, 44, GREEN)
+    s.rect(350, 100, 300, 44, ORANGE)
+    s.text(200, 128, 'less than ₦50,000', size=15, color='#ffffff', weight='bold')
+    s.text(500, 128, 'more than ₦50,000', size=15, color='#ffffff', weight='bold')
+    s.line(350, 88, 350, 156, INK, 4)
+    s.text(350, 78, 'exactly ₦50,000: risk neutral', size=15, weight='bold')
+    s.text(200, 184, 'risk averse', size=17, color=GREEN, weight='bold')
+    s.text(500, 184, 'risk lover', size=17, color='#b45309', weight='bold')
+    for x, v in ((50, '₦0'), (350, 'expected value'), (650, '₦100,000')):
+        s.text(x, 222, v, size=14)
+    s.save('ecn451-coin-or-cash.svg', OUT)
+
+
+def lesson_23():
+    two_stalls()
+    columns('ecn451-zobo-days.svg', 'Ten days of selling zobo: 4 rainy days at 2,000 naira and 6 dry days at 10,000. The dashed '
+            'line shows the average, 6,800 naira a day', 'Ten days like your records: 4 rainy, 6 dry',
+            [('rain', [(2_000, BLUE, '')], '2,000')] * 4 + [('dry', [(10_000, ORANGE, '')], '10,000')] * 6,
+            'The dashed line is the average: ₦6,800 a day. No single day pays it.', line=6_800)
+    boom_normal_slump()
+    steps('ecn451-square-then-root.svg', "Ada's distance of 500 is squared to 250,000, averaged, and the square root brings back "
+          "500. Bola's distance of 10,000 is squared to 100,000,000, averaged, and the square root brings back 10,000",
+          'From the distance to the standard deviation',
+          [('Ada', [('500', 'distance'), ('250,000', 'variance'), ('500', 'standard deviation')], ['square, average', 'square root']),
+           ('Bola', [('10,000', 'distance'), ('100,000,000', 'variance'), ('10,000', 'standard deviation')],
+            ['square, average', 'square root'])],
+          'The square root brings you back to naira.')
+    factory_spread()
+    two_bars('ecn451-risk-per-100.svg', 'For every 100 naira of expected profit, the bakery has 40 naira of spread and the block '
+             'factory has 20', 'Spread for every ₦100 of expected profit',
+             [('Bakery: CV = 0.40', [('', 40, RED)]), ('Block factory: CV = 0.20', [('', 20, GREEN)])],
+             'The block factory is bigger, but it has half the risk for its size.')
+    coin_or_cash()
+
+
+# ---------------- lesson 24 ----------------
+
+# profit in thousands of naira for a big, a normal and a small crowd
+POTS = {'Big pot': (90, 30, -30), 'Medium pot': (50, 40, 0), 'Small pot': (20, 20, 15)}
+CROWD = (0.3, 0.5, 0.2)
+
+
+def regrets(table):
+    """table: {strategy: payoffs, one per state}. Returns the same shape, filled with regrets."""
+    best = [max(col) for col in zip(*table.values())]
+    return {k: tuple(b - v for b, v in zip(best, row)) for k, row in table.items()}
+
+
+def hurwicz(row, a):
+    return a * max(row) + (1 - a) * min(row)
+
+
+def winner(scores, pick=max):
+    """The strategy with the best score; pick=min for regrets. A tie is an error."""
+    top = pick(scores.values())
+    names = [k for k, v in scores.items() if close(v, top)]
+    assert len(names) == 1, names
+    return names[0]
+
+
+def check_24():
+    bets = {k: list(zip(row, CROWD)) for k, row in POTS.items()}
+    third = {k: [(v, 1 / 3) for v in row] for k, row in POTS.items()}
+    assert [round(expected(b), 6) for b in bets.values()] == [36, 35, 19]
+    assert [round(spread(b), 2) for b in bets.values()] == [42, 18.03, 2]
+    assert [round(expected(b), 2) for b in third.values()] == [30, 30, 18.33]
+    assert [round(spread(b), 2) for b in third.values()][:2] == [48.99, 21.60]
+    assert winner({k: min(r) for k, r in POTS.items()}) == 'Small pot'
+    assert winner({k: max(r) for k, r in POTS.items()}) == 'Big pot'
+    assert regrets(POTS) == {'Big pot': (0, 10, 45), 'Medium pot': (40, 0, 15), 'Small pot': (70, 20, 0)}
+    assert winner({k: max(r) for k, r in regrets(POTS).items()}, min) == 'Medium pot'
+    for a, scores, best in ((0.6, [42, 30, 18], 'Big pot'), (0.2, [-6, 10, 16], 'Small pot')):
+        got = {k: hurwicz(r, a) for k, r in POTS.items()}
+        assert [round(v, 6) for v in got.values()] == scores and winner(got) == best
+    assert close(hurwicz(POTS['Big pot'], 3 / 7), hurwicz(POTS['Medium pot'], 3 / 7)) and round(3 / 7, 2) == 0.43
+    assert close(hurwicz(POTS['Medium pot'], 1 / 3), hurwicz(POTS['Small pot'], 1 / 3))
+    # quiz, on fresh numbers
+    plant = {'Big': (40, 20, -15), 'Medium': (25, 18, 0), 'Small': (12, 10, 6)}
+    assert winner({k: min(r) for k, r in plant.items()}) == 'Small' and winner({k: max(r) for k, r in plant.items()}) == 'Big'
+    assert regrets(plant) == {'Big': (0, 0, 21), 'Medium': (15, 2, 6), 'Small': (28, 10, 0)}
+    assert close(expected(list(zip(plant['Big'], CROWD))), 19) and close(hurwicz(plant['Big'], 0.6), 18)
+    assert round((30 - 5 + 10) / 3, 2) == 11.67 and close(hurwicz((50, -20), 0.4), 8)
+    assert regrets({'X': (20, 0), 'Y': (12, 10)}) == {'X': (0, 10), 'Y': (8, 0)}
+    assert regrets({'A': (35, 10, -10), 'B': (20, 15, 5), 'C': (8, 8, 8)})['A'] == (0, 5, 18)
+
+
+def pot_lines(name, title, heading, note, draw):
+    """One line per pot on a shared naira axis. draw(s, X, y, payoffs) adds what the picture is about."""
+    s = Svg(700, 350, title)
+
+    def X(v):
+        return 170 + (v + 30) * 480 / 120
+    s.text(20, 28, heading, size=15, anchor='start', weight='bold')
+    for v in (-30, 0, 30, 60, 90):
+        s.line(X(v), 50, X(v), 282, PALE, 1)
+        s.text(X(v), 302, f'{v}'.replace('-', '−'), size=14)
+    for j, (pot, row) in enumerate(POTS.items()):
+        y = 90 + 76 * j
+        s.text(20, y + 5, pot, size=15, anchor='start', weight='bold')
+        draw(s, X, y, row)
+    s.text(20, 336, note, size=14, anchor='start', color=GREEN, weight='bold')
+    s.save(name, OUT)
+
+
+def draw_spread(s, X, y, row):
+    bets = list(zip(row, CROWD))
+    mu, sd = expected(bets), spread(bets)
+    s.rect(X(mu - sd), y - 18, X(mu + sd) - X(mu - sd), 36, LIGHT)
+    s.line(X(mu), y - 24, X(mu), y + 24, RED, 3)
+    s.text(X(mu), y - 28, f'{mu:.0f}', size=14, color=RED, weight='bold')
+
+
+def draw_average(s, X, y, row):
+    mu = sum(row) / 3
+    s.line(X(min(row)), y, X(max(row)), y, LIGHT, 4)
+    for v in row:
+        s.circle(X(v), y, 8, BLUE)
+    s.line(X(mu), y - 20, X(mu), y + 20, RED, 3)
+    s.text(X(mu), y - 24, f'{mu:.4g}', size=14, color=RED, weight='bold')
+
+
+def draw_ends(s, X, y, row):
+    lo, hi = min(row), max(row)
+    s.line(X(lo), y, X(hi), y, PALE, 6)
+    for v, col, mark, anchor, dx in ((lo, RED, 15, 'end', -14), (hi, GREEN, 90, 'start', 14)):
+        s.circle(X(v), y, 9, col)
+        if v == mark:
+            s.circle(X(v), y, 4, '#ffffff')
+        s.text(X(v) if v in (-30, 90) else X(v) + dx, y - 16 if v in (-30, 90) else y + 5, f'{v}'.replace('-', '−'), size=14,
+               color=col, weight='bold', anchor='middle' if v in (-30, 90) else anchor)
+
+
+def pots_regret():
+    table = regrets(POTS)
+    small = min(max(r) for r in table.values())
+    s = Svg(700, 290, 'The regret table with the biggest regret in each row marked: 45 for the big pot, 40 for the medium pot and '
+                      '70 for the small pot. The smallest of these is 40')
+    s.text(20, 28, 'Regret, in thousands of naira', size=15, anchor='start', weight='bold')
+    for j, head in enumerate(('big crowd', 'normal crowd', 'small crowd')):
+        s.text(230 + 150 * j, 62, head, size=14)
+    for i, (pot, row) in enumerate(table.items()):
+        y = 74 + 58 * i
+        s.text(20, y + 31, pot, size=15, anchor='start', weight='bold')
+        for j, v in enumerate(row):
+            big = v == max(row)
+            col = (GREEN if v == small else RED) if big else '#f3f4f6'
+            s.rect(160 + 150 * j, y, 140, 48, col)
+            s.text(230 + 150 * j, y + 31, v, size=18, color='#ffffff' if big else INK, weight='bold')
+    s.text(20, 274, 'Coloured: the biggest regret in each row. Green is the smallest of them.', size=14, anchor='start', color=GREEN,
+           weight='bold')
+    s.save('ecn451-pots-regret.svg', OUT)
+
+
+def pots_hurwicz():
+    s = Svg(700, 390, 'The score of each pot as the optimism index goes from 0 to 1. The small pot is highest for a low index, the '
+                      'medium pot for a short part in the middle, and the big pot from about 0.43 upwards')
+    s.text(20, 28, 'The Hurwicz score of each pot', size=15, anchor='start', weight='bold')
+    p = Plot(s, 60, 320, 500, 250, (0, 1), (-30, 90))
+    s.rect(p.X(0), 70, p.X(1 / 3) - p.X(0), 250, '#dcfce7')
+    s.rect(p.X(1 / 3), 70, p.X(3 / 7) - p.X(1 / 3), 250, '#dbeafe')
+    s.rect(p.X(3 / 7), 70, p.X(1) - p.X(3 / 7), 250, '#fef3c7')
+    p.axes((0, 0.2, 0.4, 0.6, 0.8, 1), (-30, 0, 30, 60, 90), 'optimism index α (0 is Wald, 1 is maximax)', '')
+    s.line(p.X(0), p.Y(0), p.X(1), p.Y(0), GREY, 1, '3 4')
+    for (pot, row), col in zip(POTS.items(), (ORANGE, BLUE, GREEN)):
+        s.line(p.X(0), p.Y(min(row)), p.X(1), p.Y(max(row)), col, 3)
+        s.text(p.X(1) + 12, p.Y(max(row)) + 5, pot, size=14, color='#b45309' if col == ORANGE else col, anchor='start', weight='bold')
+    for a, pot in ((0.2, 'Small pot'), (0.6, 'Big pot')):
+        v = hurwicz(POTS[pot], a)
+        p.dot(a, v, INK, 6)
+        s.text(p.X(a) - 8, p.Y(v) - 12, f'{v:.0f}', size=15, weight='bold')
+    s.text(20, 380, 'The colour behind shows which pot is highest.', size=14, anchor='start', color=GREEN, weight='bold')
+    s.save('ecn451-pots-hurwicz.svg', OUT)
+
+
+def lesson_24():
+    pot_lines('ecn451-pots-spread.svg', 'The mean and one standard deviation each side for the three pots. The big pot has a mean of 36 '
+              'and reaches from minus 6 to 78. The medium pot has a mean of 35 and reaches from about 17 to 53. The small pot has a '
+              'mean of 19 and reaches from 17 to 21', 'Expected value (red) and spread (blue), ₦ thousand',
+              'Big and medium have nearly the same average, but not the same spread.', draw_spread)
+    pot_lines('ecn451-pots-laplace.svg', "The three payoffs of each pot on a line, with the average marked. The big pot and the medium "
+              "pot both average 30, but the big pot's payoffs are much further apart. The small pot averages 18.33",
+              'Payoffs (blue) and their plain average (red), ₦ thousand', 'A tie at 30. The medium pot has less spread.', draw_average)
+    pot_lines('ecn451-pots-worst-best.svg', 'Each pot drawn from its worst payoff to its best: big from minus 30 to 90, medium from 0 to '
+              '50, small from 15 to 20. The small pot has the highest worst payoff, and the big pot has the highest best payoff',
+              'Worst payoff (red) and best payoff (green), ₦ thousand', 'White centre: the highest worst (small pot) and the highest best '
+              '(big pot).', draw_ends)
+    pots_regret()
+    pots_hurwicz()
+
+
 if __name__ == '__main__':
     check_01()
     check_04()
@@ -1985,6 +2297,8 @@ if __name__ == '__main__':
     check_18()
     check_19()
     check_22()
+    check_23()
+    check_24()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
     lesson_04()
@@ -2003,4 +2317,6 @@ if __name__ == '__main__':
     lesson_18()
     lesson_19()
     lesson_22()
-    print('ecn451: numbers checked, 122 pictures drawn')
+    lesson_23()
+    lesson_24()
+    print('ecn451: numbers checked, 134 pictures drawn')

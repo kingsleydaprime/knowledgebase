@@ -224,16 +224,27 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/22-risk-and-uncertainty-1#Worked example 3: five pieces of news|Worked examples]] (3)
    - [[engineering-economics/23-risk-and-uncertainty-2#What measuring risk means|What measuring risk means]]
    - [[engineering-economics/23-risk-and-uncertainty-2#Expected value (mean)|Expected value (mean)]]
-   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 1 continued: weighting the outcomes|Worked example 1 continued: weighting the outcomes]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 1: a day of selling zobo|Worked examples]] (2)
+   - [[engineering-economics/23-risk-and-uncertainty-2#Why we square the distances|Why we square the distances]]
    - [[engineering-economics/23-risk-and-uncertainty-2#Variance and standard deviation|Variance and standard deviation]]
-   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 2 continued: squaring the distances|Worked examples]] (3)
+   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 3: Ada and Bola|Worked examples]] (2)
    - [[engineering-economics/23-risk-and-uncertainty-2#Coefficient of variation (CV)|Coefficient of variation (CV)]]
-   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 4 continued: dividing spread by mean|Worked examples]] (3)
+   - [[engineering-economics/23-risk-and-uncertainty-2#Worked example 5: a small project and a big one|Worked example 5: a small project and a big one]]
    - [[engineering-economics/23-risk-and-uncertainty-2#Attitude to risk|Attitude to risk]]
+   - [[engineering-economics/23-risk-and-uncertainty-2#Measuring risk on one page|Measuring risk on one page]]
    - [[engineering-economics/24-risk-and-uncertainty-3#What a payoff table is|What a payoff table is]]
-   - [[engineering-economics/24-risk-and-uncertainty-3#Worked example 1: deciding under risk, with probabilities|Worked examples]] (2)
-   - [[engineering-economics/24-risk-and-uncertainty-3#Deciding under risk: reading the result|Deciding under risk: reading the result]]
-   - [[engineering-economics/24-risk-and-uncertainty-3#Worked example 2: Laplace under complete ignorance|Worked examples]] (8)
+   - [[engineering-economics/24-risk-and-uncertainty-3#Worked example 1: when you know the chances|Worked example 1: when you know the chances]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#Highest average, or a quiet mind?|Highest average, or a quiet mind?]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#The five rules on one page|The five rules on one page]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#The Laplace rule|The Laplace rule]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#Worked example 2: Laplace, and a tie|Worked example 2: Laplace, and a tie]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#The Wald and maximax rules|The Wald and maximax rules]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#Worked example 3: the careful and the bold|Worked example 3: the careful and the bold]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#The Savage rule|The Savage rule]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#Worked example 4: the least regret|Worked example 4: the least regret]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#The Hurwicz rule|The Hurwicz rule]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#Worked example 5: a little hopeful, then very careful|Worked example 5: a little hopeful, then very careful]]
+   - [[engineering-economics/24-risk-and-uncertainty-3#One table, different answers|One table, different answers]]
    - [[engineering-economics/24-risk-and-uncertainty-3#Four ways to manage risk|Four ways to manage risk]]
 16. **[[engineering-economics/25-sensitivity-analysis|Sensitivity analysis]]**
    - [[engineering-economics/25-sensitivity-analysis#What sensitivity analysis is|What sensitivity analysis is]]

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 240" width="700" height="240" role="img">
+<title>A line of sure amounts from 0 to 100,000 naira. Someone who accepts less than the expected value of 50,000 is risk averse, someone who wants exactly 50,000 is risk neutral, and someone who wants more is a risk lover</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The smallest sure amount you would take, in place of the coin</text>
+<rect x="50.0" y="100.0" width="300.0" height="44.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="350.0" y="100.0" width="300.0" height="44.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="200.0" y="128.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">less than ₦50,000</text>
+<text x="500.0" y="128.0" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">more than ₦50,000</text>
+<line x1="350.0" y1="88.0" x2="350.0" y2="156.0" stroke="#1f2933" stroke-width="4"/>
+<text x="350.0" y="78.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">exactly ₦50,000: risk neutral</text>
+<text x="200.0" y="184.0" font-size="17" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">risk averse</text>
+<text x="500.0" y="184.0" font-size="17" fill="#b45309" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">risk lover</text>
+<text x="50.0" y="222.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">₦0</text>
+<text x="350.0" y="222.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">expected value</text>
+<text x="650.0" y="222.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">₦100,000</text>
+</svg>

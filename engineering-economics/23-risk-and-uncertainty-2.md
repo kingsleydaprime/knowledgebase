@@ -4,223 +4,353 @@ id: bf0d4be3-52df-4fc1-8a1d-f580e2ff82da
 
 # Risk and Uncertainty 2: Measuring Risk
 
-Two projects promise the same average profit — how do you tell which one is riskier? Risk is measured with three numbers: the expected value, the standard deviation and the coefficient of variation.
+**Two businesses can earn the same money on average, and only one of them can ruin you.**
 
 ## Before you start
 <!-- bite: c0c4ae1b-43ef-4186-96ec-268d812982d8 -->
 
-You should know what risk is from [[engineering-economics/22-risk-and-uncertainty-1|Risk and Uncertainty 1]].
+You should have read [[engineering-economics/22-risk-and-uncertainty-1|Risk and Uncertainty 1]], because we use a probability from records. You also need square roots from school.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. calculate the expected value of a set of outcomes;
-2. calculate the variance and standard deviation, and explain why two bets with the same expected value can carry very different risk;
-3. use the coefficient of variation to compare projects of different sizes, and describe the three attitudes to risk.
+1. find the expected value of a decision;
+2. find its variance and standard deviation, and say what they mean;
+3. compare the risk of a small project and a big one with the coefficient of variation;
+4. name the three attitudes to risk.
 
 ## What measuring risk means
 <!-- bite: 342057ad-65c0-4063-9a59-0767a1ca7531 -->
 
-Under risk you know the possible outcomes and their probabilities. That's a lot of information, but you can't compare five projects by staring at five lists of outcomes. You want a few numbers that sum each project up.
+Ada sells rice by the road. On a good day she makes ₦5,500, and on a bad day ₦4,500. Bola sells phones. On a good day he makes ₦15,000, but on a bad day he **loses** ₦5,000. For both of them, half the days are good and half are bad.
 
-Two questions matter. On average, what do I get? And how far from that average could I land? The first is the expected value. The second is the standard deviation.
+What does each one make on average? ₦5,000 a day. The same!
+
+But would you sleep the same way? A few bad days in a row can close Bola's shop. Ada will hardly notice hers.
+
+So one number is not enough. To measure risk, ask two questions:
+
+1. What do I get **on average**? The answer is the **expected value**.
+2. How **far** from that average can I land? The answer is the **standard deviation**.
+
+## Seeing the two stalls
+<!-- bite: 31fb0930-18e7-4626-9e84-aaeee9ca7493 -->
+
+![Ada's two outcomes, 4,500 and 5,500 naira, sit close to the average of 5,000. Bola's two outcomes, a loss of 5,000 and a gain of 15,000, sit far from the same average.](images/ecn451-two-stalls.svg)
+
+The dashed line is the average, and it is in the same place for both. Ada's dots stay close to it. Bola's dots are far away.
+
+That distance is the risk. We only need a way to put a number on it.
 
 ## Think of it like this
 <!-- bite: 698a7049-cd21-4f99-b8d8-b7a07cdd44ab -->
 
-Your test scores this term are 40, 90 and 60. Their average, about 63, tells you the level; how far each score strayed from 63 tells you the consistency. One classmate averages 63 in tight scores of 60–66, another swings between 20 and 100. Same average, very different risk for the final exam. Expected value is the first number, standard deviation the second, and the coefficient of variation puts the second per unit of the first so students of different levels can be compared.
+Two students both have an average of 60 in Maths. The first one scores 58, 60 and 62. The second one scores 20, 60 and 100. If you must choose one for a competition tomorrow, you know what the first will bring. The second can win it or disgrace you!
 
-**Where the analogy stops working.** Test scores repeat next term in a limited way; project outcomes are one-off draws from distributions, and the "average" may never be received at all. Expected value is a long-run average over many repetitions of the same bet — a single project's realized outcome will be one of its listed outcomes, never their average.
+The average tells you the level. The spread tells you how much to trust it.
+
+**Where this picture stops working.** A student writes many tests, so the average shows itself. You build a factory only once. You get **one** of the outcomes, not the average.
 
 ## Terms used in measuring risk
 <!-- bite: 312e2a5d-ce8b-4979-bd97-7367e09dd7e7 -->
 
-1. **Expected value ($\mu$)**: This is also called the mean. It is the probability-weighted average of outcomes: $E(x) = \sum x_i p_i$.
-2. **Variance ($\sigma^2$)**: This is the probability-weighted average of squared distances from the mean: $\sigma^2 = \sum p_i (x_i - \mu)^2$.
-3. **Standard deviation ($\sigma$)**: This is the square root of the variance, back in the same units as the outcomes: $\sigma = \sqrt{\sigma^2}$.
-4. **Coefficient of variation (CV)**: This is spread per unit of expected return, $CV = \frac{\sigma}{\mu}$, for comparing projects of different sizes.
-5. **Risk lover**: This is an attitude that prefers the gamble, accepting a payoff above the expected value for the chance of more.
-6. **Risk neutral**: This is an attitude where only the expected value matters; payoff is judged against $\mu$ alone.
-7. **Risk averse**: This is an attitude that prefers the certain outcome, accepting a payoff below the expected value to avoid the spread.
+1. **Outcome ($x$)**: This is one result you can get, such as a profit of ₦15,000. A loss is a negative outcome.
+2. **Probability ($p$)**: This is how likely that outcome is, as a decimal.
+3. **Mean ($\mu$)**: This is another name for the expected value. $\mu$ is a Greek letter, and you say *mew*.
+4. **Spread**: This is how far the outcomes are from the mean.
+5. **Variance ($\sigma^2$)**: This measures the spread in squared units.
+6. **Standard deviation ($\sigma$)**: This measures the spread in the units you started with, such as naira. $\sigma$ is a Greek letter, and you say *sigma*.
+7. **$\sum$**: This is the big sigma. It is an instruction: *add them all up*.
 
 ## Expected value (mean)
 <!-- bite: 5f015a3d-4306-48c3-9f9e-5f757ef77b94 -->
 
-The expected value is the weighted average of outcomes, with probabilities as weights. Multiply each outcome by its probability and add them up:
+Remember the bag with 3 red balls and 7 blue balls? Red wins you ₦1,000, and blue wins nothing. You put the ball back and play again and again. What do you make per game?
 
-$$E(x) = \mu = \sum x_i p_i$$
+In 10 games, you expect about 3 reds. That is ₦3,000 in 10 games, or ₦300 a game. There is a shorter way to get it:
 
-**Worked example 1: expected value.** **Formula.** $E(x) = \sum x_i p_i$.
+$$1{,}000 \times 0.3 + 0 \times 0.7 = 300$$
 
-**Knowns:** recession profit $100$ with $p = 0.4$; no-recession profit $1{,}000$ with $p = 0.6$. **Want:** $E = ?$
+You multiplied each outcome by its probability, then added.
 
-## Worked example 1 continued: weighting the outcomes
+> **The expected value is the average of all the possible outcomes, with each outcome weighted by its probability.**
+
+**Weighted** means that a likely outcome counts more than an unlikely one. As a formula:
+
+$$E(x) = \mu = \sum x\,p$$
+
+$E(x)$ is read as *the expected value of x*. So if I charge you ₦400 a game, don't play!
+
+## Worked example 1: a day of selling zobo
 <!-- bite: ca415c28-8b1c-496e-bc2b-e88d6d3f3f9d -->
 
-**Put in the values:** $E = 0.4(100) + 0.6(1{,}000) = 40 + 600 = \mathbf{640}$.
+**The question.** You sell cold zobo. You make ₦10,000 on a dry day and ₦2,000 on a rainy day. It rained on 20 of the last 50 days. What is your expected profit for a day?
 
-![Expected value built from its parts: profit 100 with probability 0.4 contributes 40 and profit 1,000 with probability 0.6 contributes 600, totalling an expected value of 640 that is itself never actually received](images/ee-23-ev-contrib.svg)
+**The formula.** $E(x) = \sum x\,p$
 
-Notice you never actually get 640. You get 100 or 1,000. The expected value is what you'd average if you could make the same bet many times.
+**What we know:** the outcomes are ₦2,000 and ₦10,000, with 20 rainy days in 50. **What we want:** $E(x)$ = ?
+
+$$\begin{aligned}
+p(\text{rain}) &= \frac{20}{50} = 0.4 &&\text{from the records} \\
+p(\text{dry}) &= 1 - 0.4 = 0.6 &&\text{the rest} \\
+E(x) &= 2{,}000 \times 0.4 + 10{,}000 \times 0.6 &&\text{put the values in} \\
+E(x) &= 800 + 6{,}000 &&\text{multiply} \\
+E(x) &= \mathbf{6{,}800} &&\text{add}
+\end{aligned}$$
+
+![Ten days of selling zobo: 4 rainy days at 2,000 naira and 6 dry days at 10,000. The dashed line shows the average, 6,800 naira a day.](images/ecn451-zobo-days.svg)
+
+You will never make ₦6,800 in one day. You make ₦2,000 or ₦10,000. The ₦6,800 is your average over many days.
+
+## Worked example 2: boom, normal and slump
+<!-- bite: 1654cb7b-d3d7-4114-90cb-69893f9ef377 -->
+
+**The question.** A new factory will return 50% if the economy booms, 20% if it is normal, and −10% if there is a slump. The probability of a boom is 0.2 and of a normal economy 0.5. What is the expected return?
+
+**The formula.** $E(x) = \sum x\,p$
+
+**What we know:** the three returns and two of the probabilities. **What we want:** $E(x)$ = ?
+
+$$\begin{aligned}
+p(\text{slump}) &= 1 - 0.2 - 0.5 = 0.3 &&\text{all of them add up to 1} \\
+E(x) &= 50(0.2) + 20(0.5) + (-10)(0.3) &&\text{put the values in} \\
+E(x) &= 10 + 10 - 3 &&\text{multiply} \\
+E(x) &= \mathbf{17\%} &&\text{add}
+\end{aligned}$$
+
+![A boom adds 10, a normal economy adds 10 more, and a slump takes 3 away. The expected return is 17 percent.](images/ecn451-boom-normal-slump.svg)
+
+The slump is a loss, so keep its minus sign. If you forget it, you get 23%, and the factory looks better than it is.
+
+## Why we square the distances
+<!-- bite: 143b6db6-9a1a-4ecd-b15e-ec62bcd9818d -->
+
+Now the second question: how far from the average can you land? Take Bola, whose mean is ₦5,000:
+
+| Day | Outcome | Distance from the mean |
+| --- | --- | --- |
+| Good | 15,000 | 15,000 − 5,000 = **10,000** |
+| Bad | −5,000 | −5,000 − 5,000 = **−10,000** |
+
+Average the two distances and you get 0. That says Bola has no risk at all, which is a lie! The plus and the minus cancelled each other.
+
+So we square each distance first. A negative number times itself is positive, so nothing cancels.
+
+But squaring gives you *square naira*, and nobody spends that. So at the end we take the square root, and we are back in naira.
 
 ## Variance and standard deviation
 <!-- bite: d0eede99-bd8f-46ac-a460-bddc49c14f10 -->
 
-Variance and standard deviation measure how far outcomes are spread around the mean. Two bets can have the same expected value but very different risk.
+Those two steps have names:
 
-The variance is the probability-weighted average of the squared distance from the mean. The standard deviation is its square root, which puts it back in the same units as the outcomes:
+> **The variance is the average of the squared distances of the outcomes from the mean, with each one weighted by its probability. The standard deviation is the square root of the variance.**
 
-$$\sigma^2 = \sum p_i (x_i - \mu)^2 \qquad \sigma = \sqrt{\sigma^2}$$
+$$\sigma^2 = \sum p\,(x - \mu)^2 \qquad\qquad \sigma = \sqrt{\sigma^2}$$
 
-**Worked example 2: same mean, different spread.** **Formula.** $\sigma^2 = \sum p_i(x_i-\mu)^2$, $\sigma = \sqrt{\sigma^2}$.
+Read the first formula from the inside:
 
-**Knowns:** bet A pays $\pm 10$ equally; bet B pays $\pm 1{,}000$ equally. **Want:** each mean, variance and $\sigma$ $=?$
+1. $x - \mu$: how far is this outcome from the mean?
+2. $(\ldots)^2$: square it.
+3. $p \times$: multiply by its probability.
+4. $\sum$: do the same for every outcome, and add them up.
 
-## Worked example 2 continued: squaring the distances
+A small $\sigma$ means the outcomes stay close to the mean. A big $\sigma$ means they are far from it, so there is more risk.
+
+## Worked example 3: Ada and Bola
 <!-- bite: 6e3a575f-7412-4f8c-9628-39b58aecbee6 -->
 
-**Put in the values:** both means are $0$. Bet A: $\sigma^2 = 0.5(10)^2 + 0.5(-10)^2 = 100$, so $\sigma = \mathbf{10}$. Bet B: $\sigma^2 = 0.5(1000)^2 + 0.5(-1000)^2 = 1{,}000{,}000$, so $\sigma = \mathbf{1{,}000}$. Same expected value, utterly different risk — the second bet can ruin you, the first cannot.
+**The question.** Ada makes ₦4,500 or ₦5,500. Bola makes −₦5,000 or ₦15,000. Every outcome has a probability of 0.5, and both means are ₦5,000. Find each standard deviation.
 
-![Same expected value, very different risk: a plus-or-minus 10 naira bet has standard deviation 10 naira, while a plus-or-minus 1,000 naira bet has standard deviation 1,000 naira, both with mean zero](images/ee-23-spread-bars.svg)
+**The formulas.** $\sigma^2 = \sum p\,(x - \mu)^2$, then $\sigma = \sqrt{\sigma^2}$
 
-## Worked example 3: the recession bet's standard deviation
-<!-- bite: 52ec6220-7b09-415f-bb69-74b7dc242220 -->
+**What we know:** the outcomes, $p$ = 0.5, $\mu$ = ₦5,000. **What we want:** $\sigma$ = ?
 
-**Formula.** $\sigma^2 = \sum p_i(x_i-\mu)^2$ in a table — one row per outcome — then $\sigma = \sqrt{\sigma^2}$.
+**Ada:**
 
-**Knowns:** take the recession example again: $100$ with probability $0.4$, $1{,}000$ with probability $0.6$, mean $\mu = 640$ from worked example 1. **Want:** $\sigma = ?$
+$$\begin{aligned}
+\sigma^2 &= 0.5(4{,}500 - 5{,}000)^2 + 0.5(5{,}500 - 5{,}000)^2 \\
+\sigma^2 &= 0.5(-500)^2 + 0.5(500)^2 \\
+\sigma^2 &= 125{,}000 + 125{,}000 = 250{,}000 \\
+\sigma &= \sqrt{250{,}000} = \mathbf{500}
+\end{aligned}$$
 
-## Worked example 3 continued: distances squared and weighted
+**Bola:**
+
+$$\begin{aligned}
+\sigma^2 &= 0.5(-5{,}000 - 5{,}000)^2 + 0.5(15{,}000 - 5{,}000)^2 \\
+\sigma^2 &= 0.5(-10{,}000)^2 + 0.5(10{,}000)^2 \\
+\sigma^2 &= 50{,}000{,}000 + 50{,}000{,}000 = 100{,}000{,}000 \\
+\sigma &= \sqrt{100{,}000{,}000} = \mathbf{10{,}000}
+\end{aligned}$$
+
+![Ada's distance of 500 is squared to 250,000, averaged, and the square root brings back 500. Bola's distance of 10,000 is squared to 100,000,000, averaged, and the square root brings back 10,000.](images/ecn451-square-then-root.svg)
+
+Same average, but Bola carries **20 times** Ada's risk.
+
+## Worked example 4: three outcomes in a table
 <!-- bite: 75a6a356-d91c-40a4-806c-f8a158d5788d -->
 
-1. Distances from the mean: 100 − 640 = −540, and 1,000 − 640 = 360.
-2. Squared and weighted: 0.4 × 540² = 116,640, and 0.6 × 360² = 77,760.
-3. Variance = 116,640 + 77,760 = 194,400.
-4. σ = √194,400 ≈ **441**.
+**The question.** A factory returns 50% with probability 0.2, 20% with probability 0.5, and −10% with probability 0.3. Its expected return is 17%. Find the standard deviation.
 
-So the profit is 640 on average, but typically lands about 441 away from that. This step-by-step working was added for this lesson.
+**The formulas.** $\sigma^2 = \sum p\,(x - \mu)^2$, then $\sigma = \sqrt{\sigma^2}$
 
-![The recession bet outcome by outcome: 100 naira with probability 0.4 and 1,000 naira with probability 0.6, with the expected value of 640 naira drawn as the dashed red line between them; the standard deviation of about 441 naira measures how far outcomes stray from it](images/ee-23-recession-dist.svg)
+**What we know:** the three outcomes, their probabilities, $\mu$ = 17. **What we want:** $\sigma$ = ?
+
+With three outcomes, a table keeps you safe. Give each outcome one row:
+
+| $x$ | $p$ | $x - \mu$ | $(x - \mu)^2$ | $p\,(x - \mu)^2$ |
+| --- | --- | --- | --- | --- |
+| 50 | 0.2 | 33 | 1,089 | 217.8 |
+| 20 | 0.5 | 3 | 9 | 4.5 |
+| −10 | 0.3 | −27 | 729 | 218.7 |
+
+$$\begin{aligned}
+\sigma^2 &= 217.8 + 4.5 + 218.7 = 441 &&\text{add the last column} \\
+\sigma &= \sqrt{441} = \mathbf{21\%} &&\text{take the square root}
+\end{aligned}$$
+
+![The returns minus 10, 20 and 50 percent on a line, with the mean at 17. One standard deviation each side reaches from minus 4 to 38 percent.](images/ecn451-factory-spread.svg)
+
+So the factory returns 17% on average, give or take about 21%. The spread is bigger than the average!
 
 ## Coefficient of variation (CV)
 <!-- bite: 9d640354-122a-43a4-92bb-b540af3ee25d -->
 
-Standard deviation alone can mislead when projects are different sizes. A ₦150,000 project naturally swings by more naira than a ₦100,000 one. The **coefficient of variation** compares risk when the expected values differ: it is the spread per unit of expected return.
+You drop ₦5,000 on the road. If you earn ₦20,000 a month, you will cry. If you earn ₦2,000,000, you may not even turn back. The same ₦5,000 is big or small depending on what you compare it with.
+
+Risk is like that too. A big project moves by more naira simply because it is big. So before you compare two projects, divide the spread by the mean:
 
 $$CV = \frac{\sigma}{\mu}$$
 
-**Worked example 4: coefficient of variation, plain case.** **Formula.** $CV = \frac{\sigma}{\mu}$.
+> **The coefficient of variation is the standard deviation divided by the expected value. It measures the risk for each unit of expected return.**
 
-**Knowns:** project A: $\mu = 100{,}000$, $\sigma = 30{,}000$; project B: $\mu = 150{,}000$, $\sigma = 40{,}000$. **Want:** each CV $=?$, and which is less risky per unit?
+**For each unit of expected return** means *for every ₦1 you expect to make*. The naira on top cancels the naira below, so the CV has no unit. The project with the **smaller** CV has less risk for its size.
 
-## Worked example 4 continued: dividing spread by mean
+## Worked example 5: a small project and a big one
 <!-- bite: 15b90bae-a448-4270-bb89-91af67bdf60b -->
 
-**Put in the values:** $CV(A) = \frac{30{,}000}{100{,}000} = \mathbf{0.30}$ and $CV(B) = \frac{40{,}000}{150{,}000} = \mathbf{0.267}$. B has the bigger $\sigma$ but is **less risky per unit of return**.
+**The question.** A bakery has an expected profit of ₦100,000 a month, with a standard deviation of ₦40,000. A block factory has an expected profit of ₦500,000, with a standard deviation of ₦100,000. Which one is riskier for its size?
 
-![Coefficient of variation compares spread per unit of expected return: project A has mean 100,000 and standard deviation 30,000 for a CV of 0.30, project B has mean 150,000 and standard deviation 40,000 for a CV of 0.267, so B is less risky per unit of return despite its bigger standard deviation](images/ee-23-cv-bars.svg)
+**The formula.** $CV = \dfrac{\sigma}{\mu}$
 
-## Worked example 5: a fresh three-outcome bet, end to end
-<!-- bite: 5c0855e1-684b-4a81-ad40-5ea5448496c3 -->
+**What we know:** each $\mu$ and each $\sigma$. **What we want:** the two CVs = ?
 
-**Formula.** $E = \sum x_i p_i$, then $\sigma^2 = \sum p_i(x_i-\mu)^2$ row by row.
+$$\begin{aligned}
+CV(\text{bakery}) &= \frac{40{,}000}{100{,}000} = \mathbf{0.40} \\
+CV(\text{block factory}) &= \frac{100{,}000}{500{,}000} = \mathbf{0.20}
+\end{aligned}$$
 
-**Knowns:** profit (₦ thousand) $-50$ with $p=0.3$, $120$ with $p=0.5$, $300$ with $p=0.2$. **Want:** $\mu = ?$, $\sigma = ?$, $CV = ?$
+![For every 100 naira of expected profit, the bakery has 40 naira of spread and the block factory has 20.](images/ecn451-risk-per-100.svg)
 
-**Put in the values:**
-
-## Worked example 5 continued: row by row
-<!-- bite: cdc182f0-ae88-4c15-a701-20e16fb4a5cc -->
-
-| Outcome $x_i$ | $p_i$ | $x_i p_i$ | $x_i-\mu$ | $p_i(x_i-\mu)^2$ |
-| --- | --- | --- | --- | --- |
-| −50 | 0.3 | −15 | −155 | 7,207.5 |
-| 120 | 0.5 | 60 | 15 | 112.5 |
-| 300 | 0.2 | 60 | 195 | 7,605 |
-
-$\mu = -15 + 60 + 60 = \mathbf{105}$ (₦ thousand). $\sigma^2 = 7{,}207.5 + 112.5 + 7{,}605 = 14{,}925$, so $\sigma = \sqrt{14{,}925} = \mathbf{122.17}$ and $CV = \frac{122.17}{105} = \mathbf{1.16}$. A CV above $1$ flags a bet whose typical swing exceeds its average gain — proceed only if the upside outcomes are genuinely live.
-
-![A fresh three-outcome bet in thousands of naira: minus 50 with probability 0.3, 120 with probability 0.5 and 300 with probability 0.2, giving an expected value of 105 and a standard deviation of 122.17, drawn as outcome points with the mean marked](images/ee-23-fresh-dist.svg)
+The **bakery** is riskier for its size. If you looked only at $\sigma$, you would have blamed the block factory.
 
 ## Attitude to risk
 <!-- bite: 6f23ac7e-21a6-4d25-a089-9f813d0c858c -->
 
-Two people can look at the same numbers and choose differently, because they feel differently about risk.
+I will toss a coin. Heads, you get ₦100,000. Tails, you get nothing. The expected value is ₦50,000. Or I can give you sure money now, and we forget the coin. What is the smallest amount you would take?
 
-- **Risk lover:** prefers the gamble, accepts a payoff above the expected value.
-- **Risk averse:** prefers the certain outcome, the behaviour when the payoff is below the expected value.
-- **Risk neutral:** payoff equals expected value, so only the expected value matters.
+> **A risk-averse person prefers a certain amount to a gamble with the same expected value. A risk-neutral person sees the two as equal. A risk lover prefers the gamble.**
 
-Most firms with a lot to lose are risk averse, which is why they accept a lower expected return for less spread. The next lesson puts all of this to work on a real choice: which pricing strategy should a firm pick?
+**Averse** means *not liking*.
+
+## Seeing the three attitudes
+<!-- bite: a1ec1575-614c-4d6f-9186-e0253b033f52 -->
+
+![A line of sure amounts from 0 to 100,000 naira. Someone who accepts less than the expected value of 50,000 is risk averse, someone who wants exactly 50,000 is risk neutral, and someone who wants more is a risk lover.](images/ecn451-coin-or-cash.svg)
+
+The risk-averse person gives up some money to sleep well, and takes maybe ₦40,000. The risk lover enjoys the coin, so you must offer more than ₦50,000 to stop them.
+
+Many companies are risk averse with big projects, because one bad outcome can close them.
+
+## Measuring risk on one page
+<!-- bite: 35b15cea-4e78-455d-a54b-87f7fe9a33e9 -->
+
+1. **Check the probabilities.** They must add up to 1. If one is missing, subtract the others from 1.
+2. **Expected value:** $\mu = \sum x\,p$
+3. **Variance:** $\sigma^2 = \sum p\,(x - \mu)^2$
+4. **Standard deviation:** $\sigma = \sqrt{\sigma^2}$
+5. **Coefficient of variation:** $CV = \dfrac{\sigma}{\mu}$
+
+Then compare:
+
+| What you see | What to use | Less risk |
+| --- | --- | --- |
+| The means are the same | $\sigma$ | the smaller $\sigma$ |
+| The means are different | $CV$ | the smaller $CV$ |
+
+**Quick check.** The mean must be between the smallest and the biggest outcome. $\sigma$ can never be negative.
 
 ## Common pitfalls
 <!-- bite: 46f88f68-2df1-41ab-81aa-ca146cae49b8 -->
 
-1. **Expecting to receive the expected value.** $\mu = 640$ in worked example 1 is never paid out; you get $100$ or $1{,}000$. EV is a long-run average, not a forecast of one draw.
-2. **Comparing $\sigma$ across different-sized projects.** ₦40,000 of spread on a ₦150,000-mean project can be safer than ₦30,000 on a ₦100,000-mean one. Divide — that is CV (worked example 4).
-3. **Forgetting to square, or forgetting the probabilities.** Variance needs both: $p_i(x_i-\mu)^2$ per row (worked example 5's table). Dropping either term invents a number.
-4. **Using variance where standard deviation belongs.** $\sigma^2$ is in squared naira; $\sigma$ is in naira. Decisions and CV use $\sigma$.
-5. **Treating CV as meaningful when $\mu \le 0$.** Dividing by a zero or negative mean produces nonsense signs. For loss-ish projects, compare $\sigma$ and the downside outcomes directly.
-6. **Reading attitude off the numbers alone.** The same $(\mu, \sigma)$ pair is accepted by a risk lover and refused by a risk-averse manager, both rationally given their preferences (attitude bite).
+1. **Waiting to receive the expected value.** The coin pays ₦0 or ₦100,000, never ₦50,000.
+2. **Losing the minus sign.** A loss is a negative outcome. Subtract it when you add up.
+3. **Forgetting to square.** The distances cancel, and you get 0.
+4. **Forgetting the probability.** Every squared distance must be multiplied by its own $p$.
+5. **Stopping at the variance.** If the question asks for the standard deviation, take the square root.
+6. **Comparing $\sigma$ for projects of different sizes.** Use the CV.
 
-## Limits: three numbers, not the whole distribution
+## Limits: three numbers don't tell the whole story
 <!-- bite: 81eab758-93bc-47a3-b0b8-d452ce251e10 -->
 
-- **$\sigma$ treats upside and downside symmetrically.** A bet that can only surprise pleasantly and one that can only disappoint can share $\mu$ and $\sigma$. Skewness and worst cases need the outcome list, not just summaries.
-- **Probabilities are estimates wearing exact clothes.** Every number here inherits the $p_i$'s quality (lesson 22). Sensitivity to the probabilities themselves is lesson 25's job.
-- **EV assumes repetition or risk neutrality.** A one-off project that can bankrupt the firm should not be judged on its average alone, however precisely computed.
+1. **You may get only one try.** The expected value is an average over many tries. If one bad outcome can close your company, look at that outcome first.
+2. **$\sigma$ does not know good from bad.** A surprise profit makes it bigger, just like a surprise loss.
+3. **The answer is as good as the probabilities.** If the 0.3 was a guess, your 17% is a guess too.
+4. **The CV needs a positive mean.** If the mean is zero, you can't divide by it. If it is negative, the CV means nothing.
 
 ## Check your understanding
 <!-- bite: fe969efa-8762-48a7-996e-c122776ea4bf -->
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="2e6e28df" answer="95" -->
-   A project has a 30% chance of a profit of ₦200 million and a 70% chance of a profit of ₦50 million. What is its expected profit, in millions of naira?
+1. <!-- q: mcq id="997521d5" -->
+   Two investments both have an expected return of 12%. One has a standard deviation of 2% and the other 9%. What does this tell you?
+
+   - [ ] They are equally good, because the expected values are the same
+   - [x] The second is riskier, because its outcomes are further from the mean
+   - [ ] The second is better, because it can return more
+   - [ ] The first is riskier, because its standard deviation is smaller
 
    <details><summary>Answer</summary>
 
-   E = 0.3 × 200 + 0.7 × 50 = 60 + 35 = ₦95 million.
+   The second is riskier. The mean is the same, but its outcomes are further from it. A risk-averse investor would choose the first.
 
    </details>
 
-2. <!-- q: exact id="8b578307" answer="100" -->
-   A bet pays ₦10 or ₦30 with equal probability (mean ₦20). What is its variance?
-
-   <details><summary>Answer</summary>
-
-   σ² = 0.5 × (10 − 20)² + 0.5 × (30 − 20)² = 0.5 × 100 + 0.5 × 100 = 100. The standard deviation is 10.
-
-   </details>
-
-3. <!-- q: mcq id="a19dc9b5" -->
-   Project X has μ = ₦200,000 and σ = ₦50,000. Project Y has μ = ₦120,000 and σ = ₦36,000. Which is less risky per unit of return?
+2. <!-- q: mcq id="a19dc9b5" -->
+   Project X has an expected profit of ₦200,000 and a standard deviation of ₦50,000. Project Y has an expected profit of ₦120,000 and a standard deviation of ₦36,000. Which one has less risk for its size?
 
    - [x] X, with CV = 0.25
    - [ ] Y, with CV = 0.30
    - [ ] Y, because its standard deviation is smaller
-   - [ ] They are equally risky
+   - [ ] They have the same risk
 
    <details><summary>Answer</summary>
 
-   X. CV(X) = 50,000/200,000 = 0.25 and CV(Y) = 36,000/120,000 = 0.30. Y has the smaller σ, but X has less risk per naira of expected return.
+   X. The means are different, so use $CV = \dfrac{\sigma}{\mu}$.
+
+   - X: 50,000 ÷ 200,000 = 0.25
+   - Y: 36,000 ÷ 120,000 = 0.30
+
+   Y has the smaller standard deviation, but X has less risk for every naira it expects to make.
 
    </details>
 
-4. <!-- q: mcq id="997521d5" -->
-   Two investments both have an expected return of 12%. One has a standard deviation of 2% and the other 9%. What does this tell you?
+3. <!-- q: mcq id="4f9f3e91" -->
+   A student finds the distance of each outcome from the mean, multiplies each one by its probability, and adds them up. The answer is 0. What went wrong?
 
-   - [ ] They are equally good, because the expected values are the same
-   - [x] The second is riskier, because its outcomes are spread further from the mean
-   - [ ] The second is better, because it can return more
+   - [ ] Nothing. The project has no risk
+   - [ ] The mean must be wrong
+   - [x] The distances were not squared, so the pluses and minuses cancelled
+   - [ ] The probabilities do not add up to 1
 
    <details><summary>Answer</summary>
 
-   The second is riskier. Same mean, but its outcomes are spread much further from it. A risk-averse investor would choose the first.
+   The distances were not squared. Without squaring, this sum is **always** 0, for every project.
 
    </details>
 
-5. <!-- q: mcq id="c8ef0f14" -->
-   Offered a certain ₦45,000 or a 50-50 bet on ₦0 or ₦100,000 (expected value ₦50,000), a manager takes the certain ₦45,000. What is the manager's attitude to risk?
+4. <!-- q: mcq id="c8ef0f14" -->
+   A manager can take a certain ₦45,000, or a 50-50 bet on ₦0 or ₦100,000 (expected value ₦50,000). They take the certain ₦45,000. What is the manager's attitude to risk?
 
    - [ ] Risk lover
    - [x] Risk averse
@@ -228,81 +358,180 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Risk averse: the manager prefers the certain outcome even though it is below the expected value of the gamble.
+   Risk averse. The manager gives up ₦5,000 of expected value to avoid the bet.
 
    </details>
 
-6. <!-- q: exact id="06b6aa0d" answer="173.205" sigfigs="3" tolerance="0.5" -->
-   A machine's yearly saving is ₦200 with probability 0.25 and ₦600 with probability 0.75. Its expected saving is ₦500. What is the standard deviation of the saving, in naira?
+5. <!-- q: mcq id="79523c22" -->
+   A trader can take a certain ₦70,000, or a 50-50 bet on ₦0 or ₦120,000. They choose the bet. What is the trader's attitude to risk?
+
+   - [x] Risk lover
+   - [ ] Risk averse
+   - [ ] Risk neutral
 
    <details><summary>Answer</summary>
 
-   σ² = 0.25 × (200 − 500)² + 0.75 × (600 − 500)² = 22,500 + 7,500 = 30,000, so σ = √30,000 ≈ ₦173.
+   Risk lover. The expected value of the bet is 0 × 0.5 + 120,000 × 0.5 = ₦60,000. The certain money is more than that, and the trader still wants the bet.
+
+   </details>
+
+6. <!-- q: open id="3c753b98" -->
+   Explain how the expected value, the standard deviation and the coefficient of variation are used to compare two risky projects. (6 marks)
+
+   <details><summary>Answer</summary>
+
+   1. **Expected value (2 marks):** the average of the possible outcomes, each weighted by its probability, $\mu = \sum x\,p$. It shows what a project earns on average.
+   2. **Standard deviation (2 marks):** the square root of the variance, $\sigma = \sqrt{\sum p\,(x - \mu)^2}$. It shows how far the outcomes are from the mean. If two projects have the same expected value, the one with the smaller standard deviation has less risk.
+   3. **Coefficient of variation (2 marks):** $CV = \dfrac{\sigma}{\mu}$, the risk for each unit of expected return. Use it when the expected values are different. The smaller CV has less risk for its size.
 
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: 0001d664-ad6c-489f-8ba4-8cc4200949d0 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
-1. <!-- q: exact id="ddd6bb64" answer="69" -->
-   A project returns −₦30 million with probability $0.2$, ₦60 million with probability $0.5$, and ₦150 million with probability $0.3$. What is its expected profit, in millions of naira?
+1. <!-- q: exact id="2e6e28df" answer="95" accept="95 million|₦95 million|95000000|95,000,000" -->
+   A project has a 30% chance of a profit of ₦200 million and a 70% chance of a profit of ₦50 million. What is its expected profit, in millions of naira?
 
    <details><summary>Answer</summary>
 
-   $E = 0.2(-30) + 0.5(60) + 0.3(150) = -6 + 30 + 45 = \mathbf{₦69}$ million.
+   $E(x) = \sum x\,p$
+
+   - 200 × 0.3 + 50 × 0.7
+   - 60 + 35 = **₦95 million**
 
    </details>
 
-2. <!-- q: exact id="b1c2f06d" answer="40" -->
-   A bet pays −₦20 or ₦60 with equal probability. Its mean is ₦20. What is its standard deviation, in naira?
+2. <!-- q: exact id="53047df1" answer="10000" accept="10,000|₦10,000" -->
+   A woman sells fish. In her last 40 market days, 10 were slow. She makes ₦4,000 on a slow day and ₦12,000 on every other day. What is her expected profit for a day, in naira?
 
    <details><summary>Answer</summary>
 
-   $\sigma^2 = 0.5(-20-20)^2 + 0.5(60-20)^2 = 0.5(1600) + 0.5(1600) = 1600$, so $\sigma = \mathbf{₦40}$.
+   $E(x) = \sum x\,p$
+
+   - Slow: 10 ÷ 40 = 0.25
+   - Other days: 1 − 0.25 = 0.75
+   - 4,000 × 0.25 + 12,000 × 0.75
+   - 1,000 + 9,000 = **₦10,000**
 
    </details>
 
-3. <!-- q: exact id="0853fbe2" answer="0.3" sigfigs="2" accept="30%" -->
-   A project has expected profit $\mu = ₦250{,}000$ and standard deviation $\sigma = ₦75{,}000$. What is its coefficient of variation?
+3. <!-- q: exact id="ddd6bb64" answer="69" accept="69 million|₦69 million|69000000|69,000,000" -->
+   A project returns −₦30 million with probability 0.2, ₦60 million with probability 0.5, and ₦150 million with probability 0.3. What is its expected profit, in millions of naira?
 
    <details><summary>Answer</summary>
 
-   $CV = \frac{\sigma}{\mu} = \frac{75{,}000}{250{,}000} = \mathbf{0.30}$.
+   $E(x) = \sum x\,p$
+
+   - (−30) × 0.2 + 60 × 0.5 + 150 × 0.3
+   - −6 + 30 + 45 = **₦69 million**
 
    </details>
 
-4. <!-- q: mcq id="7795a81d" -->
-   Offered a certain ₦80,000 or a 50–50 bet on ₦0 or ₦200,000 (expected value ₦100,000), a manager takes the certain ₦80,000. What is the manager's attitude to risk?
-
-   - [ ] Risk lover
-   - [x] Risk averse
-   - [ ] Risk neutral
+4. <!-- q: exact id="8b578307" answer="100" -->
+   A bet pays ₦10 or ₦30 with equal probability, so its mean is ₦20. What is its variance?
 
    <details><summary>Answer</summary>
 
-   Risk averse: the certain ₦80,000 is accepted although it is below the gamble's ₦100,000 expected value — the spread is being paid to disappear.
+   $\sigma^2 = \sum p\,(x - \mu)^2$
+
+   - 0.5 × (10 − 20)² + 0.5 × (30 − 20)²
+   - 0.5 × 100 + 0.5 × 100 = **100**
+
+   </details>
+
+5. <!-- q: exact id="b1c2f06d" answer="40" accept="₦40" -->
+   A bet loses ₦20 or wins ₦60, with equal probability. Its mean is ₦20. What is its standard deviation, in naira?
+
+   <details><summary>Answer</summary>
+
+   $\sigma^2 = \sum p\,(x - \mu)^2$
+
+   - 0.5 × (−20 − 20)² + 0.5 × (60 − 20)²
+   - 0.5 × 1,600 + 0.5 × 1,600 = 1,600
+
+   $\sigma = \sqrt{\sigma^2}$
+
+   - √1,600 = **₦40**
+
+   </details>
+
+6. <!-- q: exact id="06b6aa0d" answer="173.205" sigfigs="3" tolerance="0.5" -->
+   A machine saves ₦200 with probability 0.25 or ₦600 with probability 0.75. What is the standard deviation of the saving, in naira?
+
+   <details><summary>Answer</summary>
+
+   Find the mean first.
+
+   $\mu = \sum x\,p$
+
+   - 200 × 0.25 + 600 × 0.75 = 50 + 450 = 500
+
+   $\sigma^2 = \sum p\,(x - \mu)^2$
+
+   - 0.25 × (200 − 500)² + 0.75 × (600 − 500)²
+   - 22,500 + 7,500 = 30,000
+
+   $\sigma = \sqrt{\sigma^2}$
+
+   - √30,000 = **₦173.21**
+
+   </details>
+
+7. <!-- q: exact id="520f4b3e" answer="14.177" sigfigs="3" tolerance="0.05" accept="14.18%|14.2%|14.2" -->
+   A plan returns 30% in a boom (probability 0.3), 10% in a normal year (probability 0.6) and −20% in a slump. What is the standard deviation of its return, in percent?
+
+   <details><summary>Answer</summary>
+
+   The slump has the rest of the probability: 1 − 0.3 − 0.6 = 0.1.
+
+   $\mu = \sum x\,p$
+
+   - 30 × 0.3 + 10 × 0.6 + (−20) × 0.1
+   - 9 + 6 − 2 = 13
+
+   $\sigma^2 = \sum p\,(x - \mu)^2$
+
+   - 0.3 × 17² + 0.6 × (−3)² + 0.1 × (−33)²
+   - 86.7 + 5.4 + 108.9 = 201
+
+   $\sigma = \sqrt{\sigma^2}$
+
+   - √201 = **14.18%**
+
+   </details>
+
+8. <!-- q: exact id="0853fbe2" answer="0.3" sigfigs="2" accept="30%" -->
+   A project has an expected profit of ₦250,000 and a standard deviation of ₦75,000. What is its coefficient of variation?
+
+   <details><summary>Answer</summary>
+
+   $CV = \dfrac{\sigma}{\mu}$
+
+   - 75,000 ÷ 250,000 = **0.30**
 
    </details>
 
 ## Before moving on
 <!-- bite: 4d8d6122-3b47-41fa-860e-8be1c0d4e771 -->
 
-You can calculate expected value, variance, standard deviation and the coefficient of variation, and describe the three attitudes to risk. **Next:** [[engineering-economics/24-risk-and-uncertainty-3|Risk and Uncertainty 3]]: making decisions under risk and under complete ignorance.
+You can find an expected value, a standard deviation and a coefficient of variation, and name the three attitudes to risk. If you can explain why Bola's stall is riskier than Ada's, move on.
+
+**Next:** [[engineering-economics/24-risk-and-uncertainty-3|Risk and Uncertainty 3]]. Everything here needed probabilities. What do you do when nobody can give you even one?
 
 ## Related
 <!-- bite: 2c0eb4b5-0442-48bc-924d-5373071bd0a9 -->
 
-- Previous: [[engineering-economics/22-risk-and-uncertainty-1|22 — Risk and Uncertainty 1]] — when probabilities exist to feed these measures.
-- [[engineering-economics/index|Engineering economics map]]
-- [[data-analysis/index|Data Analysis]]: mean, variance and standard deviation in general.
+- [[engineering-economics/25-sensitivity-analysis|Sensitivity Analysis]]: how far one number can move before your answer changes.
+- [[data-analysis/index|Data Analysis]]: mean, variance and standard deviation for any kind of data.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 0260818f-2460-4ae5-b0fa-e1ef64d1e58b -->
 
-**Level:** Beginner. **Covers:** expected value, variance and standard deviation, the coefficient of variation, and attitudes to risk, in five formula-first worked examples (EV built from its probability parts, same-mean different-spread bets, the recession bet's $\sigma$ worked row by row, CV across project sizes, and a fresh three-outcome bet end to end), each pictured, with pitfalls and limits bites and a worked-problems quiz.
+**Level:** Beginner.
 
-**Where it sits:** lesson 23 of 38, part 2 of 3 on risk and uncertainty.
+**Covers:** the expected value, variance, standard deviation, the coefficient of variation and the three attitudes to risk, with five worked examples: a day of selling zobo, a factory in a boom, a normal year and a slump, two stalls with the same average, the factory's standard deviation in a table, and a small project against a big one.
 
-**Source:** the author's own GEG 501 note, section 9. The step-by-step standard deviation of the recession example was added for this lesson.
+**Source:** the author's own GEG 501 note, section 9. The step-by-step standard deviations and the probability from records in the zobo example were added from standard engineering economics. The amounts are made-up numbers.
