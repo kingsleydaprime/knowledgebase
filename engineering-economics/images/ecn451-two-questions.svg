@@ -1,0 +1,55 @@
+<svg role="img" width="446pt" height="304pt"
+ viewBox="0.00 0.00 446.00 304.00" xmlns="http://www.w3.org/2000/svg">
+<title>A design faces two questions. Will it work? If no, it is not a solution. If yes: is it worth the money? If no, it works but is a bad choice. If yes, it is a good solution</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 286)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-286 428.12,-286 428.12,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.2" d="M97,-268C97,-268 52.5,-268 52.5,-268 46.5,-268 40.5,-262 40.5,-256 40.5,-256 40.5,-244 40.5,-244 40.5,-238 46.5,-232 52.5,-232 52.5,-232 97,-232 97,-232 103,-232 109,-238 109,-244 109,-244 109,-256 109,-256 109,-262 103,-268 97,-268"/>
+<text xml:space="preserve" text-anchor="middle" x="74.75" y="-244.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">A design</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M107.12,-199C107.12,-199 42.38,-199 42.38,-199 36.38,-199 30.38,-193 30.38,-187 30.38,-187 30.38,-175 30.38,-175 30.38,-169 36.38,-163 42.38,-163 42.38,-163 107.12,-163 107.12,-163 113.12,-163 119.12,-169 119.12,-175 119.12,-175 119.12,-187 119.12,-187 119.12,-193 113.12,-199 107.12,-199"/>
+<text xml:space="preserve" text-anchor="middle" x="74.75" y="-175.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Will it work?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M74.75,-231.75C74.75,-225.39 74.75,-218 74.75,-210.89"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="78.25,-210.94 74.75,-200.94 71.25,-210.94 78.25,-210.94"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" d="M137.5,-117.5C137.5,-117.5 12,-117.5 12,-117.5 6,-117.5 0,-111.5 0,-105.5 0,-105.5 0,-93.5 0,-93.5 0,-87.5 6,-81.5 12,-81.5 12,-81.5 137.5,-81.5 137.5,-81.5 143.5,-81.5 149.5,-87.5 149.5,-93.5 149.5,-93.5 149.5,-105.5 149.5,-105.5 149.5,-111.5 143.5,-117.5 137.5,-117.5"/>
+<text xml:space="preserve" text-anchor="middle" x="74.75" y="-93.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Is it worth the money?</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M74.75,-162.75C74.75,-153.02 74.75,-140.62 74.75,-129.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="78.25,-129.5 74.75,-119.5 71.25,-129.5 78.25,-129.5"/>
+<text xml:space="preserve" text-anchor="middle" x="88.62" y="-134.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> &#160;yes</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fecaca" stroke="#1f2933" stroke-width="1.2" d="M306.38,-199C306.38,-199 231.12,-199 231.12,-199 225.12,-199 219.12,-193 219.12,-187 219.12,-187 219.12,-175 219.12,-175 219.12,-169 225.12,-163 231.12,-163 231.12,-163 306.38,-163 306.38,-163 312.38,-163 318.38,-169 318.38,-175 318.38,-175 318.38,-187 318.38,-187 318.38,-193 312.38,-199 306.38,-199"/>
+<text xml:space="preserve" text-anchor="middle" x="268.75" y="-175.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Not a solution</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M119.26,-181C145.31,-181 178.6,-181 207.14,-181"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="207.13,-184.5 217.13,-181 207.13,-177.5 207.13,-184.5"/>
+<text xml:space="preserve" text-anchor="middle" x="169.12" y="-185.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> no </text>
+</g>
+<g id="node4" class="node">
+<path fill="#bbf7d0" stroke="#1f2933" stroke-width="1.2" d="M117.25,-36C117.25,-36 32.25,-36 32.25,-36 26.25,-36 20.25,-30 20.25,-24 20.25,-24 20.25,-12 20.25,-12 20.25,-6 26.25,0 32.25,0 32.25,0 117.25,0 117.25,0 123.25,0 129.25,-6 129.25,-12 129.25,-12 129.25,-24 129.25,-24 129.25,-30 123.25,-36 117.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="74.75" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">A good solution</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M74.75,-81.25C74.75,-71.52 74.75,-59.12 74.75,-47.95"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="78.25,-48 74.75,-38 71.25,-48 78.25,-48"/>
+<text xml:space="preserve" text-anchor="middle" x="88.62" y="-53.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> &#160;yes</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fecaca" stroke="#1f2933" stroke-width="1.2" d="M398.12,-117.5C398.12,-117.5 261.38,-117.5 261.38,-117.5 255.38,-117.5 249.38,-111.5 249.38,-105.5 249.38,-105.5 249.38,-93.5 249.38,-93.5 249.38,-87.5 255.38,-81.5 261.38,-81.5 261.38,-81.5 398.12,-81.5 398.12,-81.5 404.12,-81.5 410.12,-87.5 410.12,-93.5 410.12,-93.5 410.12,-105.5 410.12,-105.5 410.12,-111.5 404.12,-117.5 398.12,-117.5"/>
+<text xml:space="preserve" text-anchor="middle" x="329.75" y="-93.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Works, but a bad choice</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M149.88,-99.5C177.37,-99.5 208.8,-99.5 237.61,-99.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="237.42,-103 247.42,-99.5 237.42,-96 237.42,-103"/>
+<text xml:space="preserve" text-anchor="middle" x="199.44" y="-103.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00"> no </text>
+</g>
+</g>
+</svg>

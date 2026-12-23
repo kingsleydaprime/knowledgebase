@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>Three-year cost of the two options. A: 480,000 today plus 720,000 running, minus 120,000 back, is 1,080,000. B: 450,000 today plus 450,000 running, minus 60,000 back, is 840,000</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="40.0" y="43.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Option A</text>
+<rect x="40.0" y="55.0" width="244.0" height="42.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="162.0" y="73.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">paid today</text>
+<text x="162.0" y="89.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">₦480,000</text>
+<rect x="284.0" y="55.0" width="366.0" height="42.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="467.0" y="73.0" font-size="13" fill="#111827" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">running, 3 years</text>
+<text x="467.0" y="89.0" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">₦720,000</text>
+<rect x="589.0" y="103.0" width="61.0" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="581.0" y="114.0" font-size="13" fill="#059669" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">₦120,000 back when sold</text>
+<text x="40.0" y="114.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">total ₦1,080,000</text>
+<text x="40.0" y="168.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Option B</text>
+<rect x="40.0" y="180.0" width="228.7" height="42.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="154.4" y="198.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">paid today</text>
+<text x="154.4" y="214.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">₦450,000</text>
+<rect x="268.8" y="180.0" width="228.7" height="42.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="383.1" y="198.0" font-size="13" fill="#111827" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">running, 3 years</text>
+<text x="383.1" y="214.0" font-size="13" fill="#111827" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">₦450,000</text>
+<rect x="467.0" y="228.0" width="30.5" height="12.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="459.0" y="239.0" font-size="13" fill="#059669" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">₦60,000 back when sold</text>
+<text x="40.0" y="239.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">total ₦840,000</text>
+</svg>

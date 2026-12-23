@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>The same 500,000 naira spent two ways. Option A: 480,000 on a new generator, 20,000 left. Option B: 150,000 on repairs and 300,000 on solar panels, 50,000 left</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="40.0" y="38.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Option A</text>
+<rect x="40.0" y="50.0" width="595.2" height="46.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="337.6" y="70.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">new generator</text>
+<text x="337.6" y="87.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">₦480,000</text>
+<rect x="635.2" y="50.0" width="24.8" height="46.0" fill="#d1d5db" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="660.0" y="114.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">₦20,000 left</text>
+<text x="40.0" y="143.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Option B</text>
+<rect x="40.0" y="155.0" width="186.0" height="46.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="133.0" y="175.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">repair</text>
+<text x="133.0" y="192.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">₦150,000</text>
+<rect x="226.0" y="155.0" width="372.0" height="46.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="412.0" y="175.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">solar panels</text>
+<text x="412.0" y="192.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">₦300,000</text>
+<rect x="598.0" y="155.0" width="62.0" height="46.0" fill="#d1d5db" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="660.0" y="219.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">₦50,000 left</text>
+</svg>

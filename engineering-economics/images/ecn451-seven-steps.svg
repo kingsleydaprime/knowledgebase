@@ -1,0 +1,66 @@
+<svg role="img" width="295pt" height="408pt"
+ viewBox="0.00 0.00 295.00 408.00" xmlns="http://www.w3.org/2000/svg">
+<title>The seven steps in order, each with its question. 1 identify the problem, 2 develop alternatives, 3 estimate the cash flows, 4 compare the options, 5 consider the risk, 6 select the best option, 7 implement and monitor</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 390)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-390 277.2,-390 277.2,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M247.2,-372C247.2,-372 12,-372 12,-372 6,-372 0,-366 0,-360 0,-360 0,-348 0,-348 0,-342 6,-336 12,-336 12,-336 247.2,-336 247.2,-336 253.2,-336 259.2,-342 259.2,-348 259.2,-348 259.2,-360 259.2,-360 259.2,-366 253.2,-372 247.2,-372"/>
+<text xml:space="preserve" text-anchor="start" x="56.85" y="-355.7" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="14.00">1. Identify the problem</text>
+<text xml:space="preserve" text-anchor="start" x="82.72" y="-341.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">What is wrong?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M247.2,-316C247.2,-316 12,-316 12,-316 6,-316 0,-310 0,-304 0,-304 0,-292 0,-292 0,-286 6,-280 12,-280 12,-280 247.2,-280 247.2,-280 253.2,-280 259.2,-286 259.2,-292 259.2,-292 259.2,-304 259.2,-304 259.2,-310 253.2,-316 247.2,-316"/>
+<text xml:space="preserve" text-anchor="start" x="56.1" y="-299.7" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="14.00">2. Develop alternatives</text>
+<text xml:space="preserve" text-anchor="start" x="71.85" y="-285.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">What could we do?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M129.6,-335.62C129.6,-333.11 129.6,-330.48 129.6,-327.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="133.1,-327.86 129.6,-317.86 126.1,-327.86 133.1,-327.86"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M247.2,-260C247.2,-260 12,-260 12,-260 6,-260 0,-254 0,-248 0,-248 0,-236 0,-236 0,-230 6,-224 12,-224 12,-224 247.2,-224 247.2,-224 253.2,-224 259.2,-230 259.2,-236 259.2,-236 259.2,-248 259.2,-248 259.2,-254 253.2,-260 247.2,-260"/>
+<text xml:space="preserve" text-anchor="start" x="45.22" y="-243.7" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="14.00">3. Estimate the cash flows</text>
+<text xml:space="preserve" text-anchor="start" x="26.1" y="-229.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">What will each one cost and earn?</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M129.6,-279.62C129.6,-277.11 129.6,-274.48 129.6,-271.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="133.1,-271.86 129.6,-261.86 126.1,-271.86 133.1,-271.86"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M247.2,-204C247.2,-204 12,-204 12,-204 6,-204 0,-198 0,-192 0,-192 0,-180 0,-180 0,-174 6,-168 12,-168 12,-168 247.2,-168 247.2,-168 253.2,-168 259.2,-174 259.2,-180 259.2,-180 259.2,-192 259.2,-192 259.2,-198 253.2,-204 247.2,-204"/>
+<text xml:space="preserve" text-anchor="start" x="54.22" y="-187.7" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="14.00">4. Compare the options</text>
+<text xml:space="preserve" text-anchor="start" x="46.35" y="-173.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Which one wins on money?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M129.6,-223.62C129.6,-221.11 129.6,-218.48 129.6,-215.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="133.1,-215.86 129.6,-205.86 126.1,-215.86 133.1,-215.86"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M247.2,-148C247.2,-148 12,-148 12,-148 6,-148 0,-142 0,-136 0,-136 0,-124 0,-124 0,-118 6,-112 12,-112 12,-112 247.2,-112 247.2,-112 253.2,-112 259.2,-118 259.2,-124 259.2,-124 259.2,-136 259.2,-136 259.2,-142 253.2,-148 247.2,-148"/>
+<text xml:space="preserve" text-anchor="start" x="66.97" y="-131.7" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="14.00">5. Consider the risk</text>
+<text xml:space="preserve" text-anchor="start" x="32.47" y="-117.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">What if our numbers are wrong?</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M129.6,-167.62C129.6,-165.11 129.6,-162.48 129.6,-159.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="133.1,-159.86 129.6,-149.86 126.1,-159.86 133.1,-159.86"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M247.2,-92C247.2,-92 12,-92 12,-92 6,-92 0,-86 0,-80 0,-80 0,-68 0,-68 0,-62 6,-56 12,-56 12,-56 247.2,-56 247.2,-56 253.2,-56 259.2,-62 259.2,-68 259.2,-68 259.2,-80 259.2,-80 259.2,-86 253.2,-92 247.2,-92"/>
+<text xml:space="preserve" text-anchor="start" x="51.6" y="-75.7" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="14.00">6. Select the best option</text>
+<text xml:space="preserve" text-anchor="start" x="50.47" y="-61.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Which one do we choose?</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M129.6,-111.62C129.6,-109.11 129.6,-106.48 129.6,-103.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="133.1,-103.86 129.6,-93.86 126.1,-103.86 133.1,-103.86"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M247.2,-36C247.2,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 247.2,0 247.2,0 253.2,0 259.2,-6 259.2,-12 259.2,-12 259.2,-24 259.2,-24 259.2,-30 253.2,-36 247.2,-36"/>
+<text xml:space="preserve" text-anchor="start" x="46.35" y="-19.7" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="14.00">7. Implement and monitor</text>
+<text xml:space="preserve" text-anchor="start" x="45.22" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Did it do what we expected?</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M129.6,-55.62C129.6,-53.11 129.6,-50.48 129.6,-47.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="133.1,-47.86 129.6,-37.86 126.1,-47.86 133.1,-47.86"/>
+</g>
+</g>
+</svg>

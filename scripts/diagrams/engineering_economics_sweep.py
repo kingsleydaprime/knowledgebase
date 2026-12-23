@@ -259,51 +259,6 @@ def layer_bars(name, title, layers, sales, ymax):
 
 # ---------- lesson 01 ----------
 
-def ee01_decision_steps():
-    steps = ['1. Identify the problem\\nand the need',
-             '2. Develop feasible\\nalternatives',
-             '3. Estimate the\\ncash flows',
-             '4. Compare with economic\\ncriteria',
-             '5. Consider risk and\\nuncertainty',
-             '6. Select the best\\noption',
-             '7. Implement and\\nmonitor']
-    body = [f'n{i} [label="{t}", width=2.8];' for i, t in enumerate(steps)]
-    body += [f'n{i} -> n{i + 1};' for i in range(6)]
-    src = (f'digraph {{ bgcolor="white"; pad=0.25; rankdir=TB; nodesep=0.3; ranksep=0.35;\n'
-           f'node [fontname="{FONT}", fontsize=13, shape=box, style="rounded,filled", fillcolor="#dbeafe", '
-           f'color="{INK}", penwidth=1.2];\n'
-           f'edge [fontname="{FONT}", fontsize=11, color="{INK}"];\n' + '\n'.join(body) + '\n}')
-    save_dot(src, 'ee-01-decision-steps.svg',
-             'The seven steps of an engineering economic decision in order: identify the problem, develop feasible '
-             'alternatives, estimate the cash flows, compare with economic criteria, consider risk and uncertainty, '
-             'select the best option, then implement and monitor', OUT)
-
-
-def ee01_scarcity_choice():
-    assert 480000 + 20000 == 500000 and 150000 + 300000 + 50000 == 500000
-    assert 900000000 == 3 * 300000000
-    stacked_bars('ee-01-scarcity-choice.svg',
-                 'Scarcity choice with a 500,000 naira budget: option A spends 480,000 on a new generator and leaves '
-                 '20,000 unspent, while option B spends 150,000 repairing the old generator and 300,000 on solar '
-                 'panels and leaves 50,000 unspent; both bars total 500,000, so some of the budget must be given up '
-                 'to either option',
-                 [(('Option A', 'new generator'), [(480000, PIX, '480,000'), (20000, '#d1d5db', '20,000')], '500,000'),
-                  (('Option B', 'repair + solar'), [(150000, PIX, '150,000'), (300000, ACCENT, '300,000'),
-                                                    (50000, '#d1d5db', '50,000')], '500,000')],
-                 550000, '₦', money)
-
-
-
-def ee01_bridge_budget():
-    assert 900000000 == 3 * 300000000
-    bars('ee-01-bridge-budget.svg',
-         'A bridge that passes every technical test but costs three times what the state can pay: the quoted price '
-         'is 900 million naira against a budget of 300 million naira, so the design is technically sound and '
-         'financially impossible at the same time',
-         [(('State\nbudget',), 300000000, PIX), (('Bridge\nquote',), 900000000, TRUE)],
-         1000000000, '₦', money)
-
-
 # ---------- lesson 02 ----------
 
 def ee02_cost_equation():
@@ -775,9 +730,6 @@ def ee09_combined_discount():
 
 if __name__ == '__main__':
     check_sweep_numbers()
-    ee01_decision_steps()
-    ee01_scarcity_choice()
-    ee01_bridge_budget()
     ee02_cost_equation()
     ee02_cost_sorting()
     ee02_semivariable()

@@ -4,156 +4,302 @@ id: 8466d1d9-ea06-473c-9666-85936d7f9f45
 
 # Introduction to Engineering Economics
 
-Why can a bridge that stands perfectly still be the wrong choice? Because an engineering solution is only good if it also makes financial sense — and engineering economics is the use of economic ideas and tools to judge engineering options and help you decide between them.
+**An engineering solution is only good if it also makes financial sense.**
 
 ## Before you start
 <!-- bite: e69c25b8-ec0c-4338-910f-43d41ef68681 -->
 
-Nothing beyond everyday experience of money: paying for things, saving, borrowing.
+You don't need to read anything first. If you have ever paid for something, saved or borrowed, you are ready.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. say what engineering economics is, in plain words and in exam wording;
-2. list what it covers and how it differs from traditional economics;
-3. describe the engineer's role in decision making and the seven steps of an engineering economic decision.
+1. say what engineering economics is, in your own words and in exam words;
+2. list what it covers, and how it differs from traditional economics;
+3. take one choice through the seven steps of an engineering economic decision.
 
 ## What engineering economics is
 <!-- bite: 8b66ded0-4d67-4330-b3ab-f1658deb7379 -->
 
-An engineering solution is only good if it also makes financial sense. A bridge that stands but costs three times what the state can pay is not a good solution. So this course teaches you how to put numbers on that.
+An engineer designs a bridge. It is strong, and it will stand for 100 years. But it costs three times the money the state has. Is it a good design?
 
-**Definition (exam wording):** the application of economic concepts, principles and analytical tools to evaluate engineering options and guide decision making.
+No. Nobody can build it! So every design must answer two questions: will it work, and is it worth the money? Your other courses teach you the first one. Engineering economics is about the second.
 
-Another wording: the application of economic techniques to the evaluation of design and engineering alternatives. Its job is to check whether a project is appropriate, estimate its value, and justify it from an engineering point of view.
+> **Engineering economics is the application of economic concepts, principles and analytical tools to evaluate engineering options and guide decision making.**
+
+That sounds like big grammar, but look at it slowly:
+
+1. **Economic concepts, principles and analytical tools**: ideas about money, and the sums that go with them.
+2. **Evaluate**: work out how good something is.
+3. **Engineering options**: the different ways to solve the problem, such as three designs for one bridge.
+4. **Guide decision making**: help you choose one.
 
 ## Think of it like this
 <!-- bite: 7d1c05be-aac3-4a7e-9545-9ccb8c854d70 -->
 
-You go to the market with a fixed amount of money in your hand. The bags of rice, the cooking oil and the new shoes are all there, all useful, and there is enough money for some of them but not all of them. So you stop, compare prices, and choose what gives you the most for what you have. That pause — comparing before you commit — is engineering economics, done with bigger money and longer lists.
+You are in the market with ₦20,000. You need rice, you need oil, and those new shoes are calling your name. The money can't buy everything. So you stop, ask for prices, and pick what helps you most.
 
-**Where the analogy stops working.** At the market you pay once and carry the thing home. An engineering project spends and earns over years, so the comparison has to include future costs and savings, and those need numbers, not just a glance at today's price. The rest of this course is those numbers.
+That stop is engineering economics. You compare *before* you pay. An engineer stops the same way, with two questions:
+
+![A design faces two questions. Will it work? If no, it is not a solution. If yes: is it worth the money? If no, it works but is a bad choice. If yes, it is a good solution.](images/ecn451-two-questions.svg)
+
+**Where the picture stops working.** In the market you pay once and go home. A generator doesn't let you go like that. You buy it today, and it keeps asking for fuel and repairs for years. So an engineer compares the money of all those years, not only today's price.
 
 ## Terms used in engineering economics
 <!-- bite: ae0f8cb7-7e2f-46d3-8b28-5e1edfbc473e -->
 
-1. **Engineering economics**: This is the use of economic ideas and tools to evaluate engineering options and guide the choice between them. It asks not only "will it work?" but also "is it worth what it costs?".
-2. **Scarcity**: This means resources are limited, so you cannot have everything and must choose between alternatives.
-3. **Alternative**: This is one of the choices you are comparing, such as fixing the old generator or buying a new one. A decision with only one option is not a comparison at all.
-4. **Cash flow**: This is money moving in or out at a particular time, such as the purchase price at the start or a maintenance bill in year 3.
-5. **Salvage value**: This is what you get back when you sell the equipment at the end of its life.
-6. **Feasibility study**: This is the study that checks whether a project is technically possible and economically worth doing, before you commit to it.
+1. **Alternative**: This is also known as an **option**. It is one of the choices you are comparing, such as repairing the old generator or buying a new one.
+2. **Cash flow**: This is money coming in or going out at a certain time. Paying for a generator today is a cash flow. So is buying fuel next year.
+3. **Operating cost**: This is also known as **running cost**. It is what you pay to keep something working, such as fuel.
+4. **Salvage value**: This is the money you get back when you sell a thing at the end of its use.
+5. **Feasibility study**: This is a check done before a project starts. It asks if the project can be built, and if it is worth the money.
+
+## Seeing the cash flows of a generator
+<!-- bite: 888bfcb0-06f3-497f-9a0b-f58b536e0b23 -->
+
+How does a cash flow look? We draw time from left to right, with an arrow for each payment. You buy a generator for ₦480,000, run it for ₦240,000 a year, and sell it after 3 years for ₦120,000, its salvage value:
+
+![Cash flow on a time line. Money out, arrows down: 480,000 naira today and 240,000 in each of years 1, 2 and 3. Money in, arrow up: 120,000 at the end of year 3.](images/ecn451-generator-cash-flow.svg)
 
 ## It all starts with scarcity
 <!-- bite: e22e369b-74f9-4c8b-a8ca-810e4b08f034 -->
 
-The starting idea behind all economics is **scarcity**: resources are limited, so you must choose between alternatives. Economics is the study of that decision making, and engineering economics applies it to projects.
+Why must we choose at all? Because money finishes. So do time, land, workers and materials.
 
-Think of it like this: you have ₦500,000. You can buy a new generator or fix the old one and put the rest into solar panels. You can't do everything, so you have to choose, and you want to choose with numbers, not vibes.
+> **Scarcity means that resources are limited, so we cannot have everything we want and must choose between alternatives.**
 
-A one-sentence version for an exam: engineering economics is the application of economic concepts, principles and analytical tools to evaluate engineering alternatives and guide decision making, so that a project is both technically sound and financially justified.
+A **resource** is anything you use to get something done, like the ones we just listed. All of economics starts from here. If everything were free and never finished, nobody would need to choose.
+
+## Scarcity in one choice
+<!-- bite: 1db88b43-35c2-4f8f-b4d7-bad9ce662987 -->
+
+Say you have ₦500,000, and your old generator keeps failing. You have two options:
+
+- **Option A:** buy a new generator for ₦480,000.
+- **Option B:** repair the old one for ₦150,000, and buy solar panels for ₦300,000.
+
+![The same 500,000 naira spent two ways. Option A: 480,000 on a new generator, 20,000 left. Option B: 150,000 on repairs and 300,000 on solar panels, 50,000 left.](images/ecn451-scarcity.svg)
+
+Both are useful, but the money can only do one of them. That is scarcity. Keep this generator in mind, because we will finish the choice soon.
 
 ## Scope
 <!-- bite: fa508443-0165-432a-861e-fdafe4abaf76 -->
 
-These are the jobs engineering economics does. Each one gets its own lessons later in the course.
+**Scope** means everything a subject covers. Engineering economics does six jobs:
 
-- Project evaluation: will the project bring benefits that justify the investment?
-- Comparing alternatives: choosing the best among competing options.
-- Cost estimation.
-- Risk assessment.
-- Profit (profitability) analysis.
-- Resource allocation and optimization.
+1. **Project evaluation**: will this project give back more than we put in?
+2. **Comparing alternatives**: which option is the best?
+3. **Cost estimation**: how much will it cost, before we build it?
+4. **Risk assessment**: what can go wrong, and how much will it hurt?
+5. **Profitability analysis**: will it make a profit, and how much?
+6. **Resource allocation and optimisation**: how do we share what we have, and get the most from it?
+
+Look at our generator again. "A or B?" is job 2. "How much fuel will it burn?" is job 3. "What if fuel gets expensive?" is job 4. One small choice is already using three of them.
 
 ## Engineering economics vs traditional economics
 <!-- bite: 64f2333a-15a0-40b9-8c3d-f210af283df1 -->
 
-Engineering economics borrows from general economic theory, but it is used differently.
+Is this the economics you did in secondary school? They are family, but they do different work. Traditional economics asks, "Why is the price of fuel going up in Nigeria?" Engineering economics asks, "Fuel is going up, so should *this* factory buy solar panels?"
 
 | Point | Engineering economics | Traditional economics |
 | --- | --- | --- |
-| Focus | Project specific, technical and financial decisions | Broad issues (macro) |
-| Time horizon | Long term, a project life of about 3 to 30 years | Short-term market behaviour |
-| Method | Quantitative: explicit numbers, cost projections | Qualitative reasoning and theoretical models |
-| Use | Practical, applied engineering | Theoretical and policy oriented |
+| What it looks at | One project | A whole market or country |
+| Time | The life of a project, about 3 to 30 years | Mostly the short-term behaviour of markets |
+| Method | Quantitative: it works with numbers | More qualitative: it explains with words and models |
+| Use | Practical: choose and build | Theory, and advice for government |
 
-The row to remember is the time horizon. Because projects run for years, money spent and earned at different times has to be compared fairly. That is the whole of the time value of money, which starts in lesson 04.
+**Quantitative** means using numbers. **Qualitative** means describing with words.
+
+The table shows what each one does *most*. Traditional economists use numbers too, and some of them study many years.
+
+Look at the time row again. Is ₦1,000 today the same as ₦1,000 in ten years? You already know it isn't. That is the [[engineering-economics/04-time-value-of-money-1|time value of money]], and most of this subject is built on it.
 
 ## Role of engineers in decision making
 <!-- bite: 3fcc2cc3-5a15-40b8-a3d9-c8feb4f49717 -->
 
-Engineers are decision makers, not just designers. They:
+So who makes these choices? The accountant? Not alone. The engineer knows what the machine needs, how long it will last and what breaks first. So engineers:
 
-1. Carry out feasibility studies (technical and economic) to compare alternative designs and investments.
-2. Select materials and processes that cut cost and environmental impact.
-3. Design for life cycle cost: initial, maintenance, operating and disposal cost.
-4. Advise management on capital investment, for example buying new equipment or upgrading old.
-5. Make replacement decisions by analysing maintenance, repair cost and replacement strategies for ageing assets.
+1. **do feasibility studies**, to see if a project can be built and is worth it;
+2. **choose materials and processes** that cost less and harm the environment less;
+3. **design for the life cycle cost**, which is every cost from buying a thing to throwing it away;
+4. **advise management on big spending**, such as new equipment;
+5. **decide when to replace old machines**, by looking at what repairs now cost.
+
+Number 3 is where people fall. A cheap pump that eats diesel every day can cost far more than a dear one that sips it.
 
 ## Steps in engineering economic decision making
 <!-- bite: b5140e24-9688-4732-9f60-de245c1a63dd -->
 
-These steps follow one another, and each one feeds the next.
+You have a problem and some money. What do you do first? Follow these seven steps, in this order:
 
-1. Identify the problem or investment need. Define the alternatives, constraints and objectives clearly.
-2. Develop feasible alternatives. Every problem has several possible solutions.
-3. Estimate the cash flows: initial cost, operating cost, maintenance cost, salvage value, and so on.
-4. Compare the options using economic criteria: present worth, annual worth, internal rate of return, benefit-cost ratio.
-5. Consider risk and uncertainty, using sensitivity analysis or probability analysis.
-6. Select the best option, the one that meets the technical and economic goals.
-7. Implement and monitor performance, so the project delivers the expected result.
+1. **Identify the problem.** Say what is wrong, what you want, and your limits, such as the budget.
+2. **Develop alternatives.** List the options that can really work.
+3. **Estimate the cash flows.** For each option, find the first cost, the operating cost, the repairs and the salvage value.
+4. **Compare the options** with one money test, the same test for all of them.
+5. **Consider the risk.** Your numbers are guesses about the future. What if they are wrong?
+6. **Select the best option.** It must work, and it must make sense in money.
+7. **Implement and monitor.** Do it, then check that it gives what you expected.
 
-The whole course follows these steps. Cost concepts and cost estimation are step 3, the comparison methods are step 4, and risk and sensitivity analysis are step 5.
+For step 4, exams want the names of the tests: **present worth**, **annual worth**, **internal rate of return** and **benefit-cost ratio**. You don't need to know how they work yet. Each has its own lesson, starting with [[engineering-economics/11-comparing-alternatives-1|present worth]].
 
 ## Seeing the seven steps
 <!-- bite: eb13ef94-9a23-4242-852c-d1d0433c3698 -->
 
-![The seven steps of an engineering economic decision in order: identify the problem, develop feasible alternatives, estimate the cash flows, compare with economic criteria, consider risk and uncertainty, select the best option, then implement and monitor](images/ee-01-decision-steps.svg)
+![The seven steps in order, each with its question. 1 identify the problem, 2 develop alternatives, 3 estimate the cash flows, 4 compare the options, 5 consider the risk, 6 select the best option, 7 implement and monitor.](images/ecn451-seven-steps.svg)
 
-Read the picture top to bottom: each step needs the one above it finished first. You cannot compare options (step 4) before you have estimated their cash flows (step 3), and you cannot select (step 6) before you have faced the risk (step 5).
+To remember the order, remember the questions. Each step needs the one before it. You can't compare options (4) if you don't know what they cost (3). And don't choose (6) before you ask, "What if I'm wrong?" (5).
 
 ## Worked example 1: the seven steps on a generator choice
 <!-- bite: 26a79230-e25a-4fe3-9134-68c46e9dffe4 -->
 
-Trace the steps on one choice, with ₦500,000 in hand. **Step 1, identify:** the old generator fails often and the house needs reliable power. **Step 2, alternatives:** A, buy a new generator for ₦480,000; B, repair the old one for ₦150,000 and put ₦300,000 into solar panels. **Step 3, estimate:** A leaves ₦500,000 − ₦480,000 = **₦20,000** unspent; B leaves ₦500,000 − ₦150,000 − ₦300,000 = **₦50,000** unspent. **Step 4, compare** — later lessons put running costs and future savings on these two, which is why this course exists. **Steps 5 to 7** weigh how sure we are of those estimates, pick, and then check the project actually delivered. Even at step 3 the scarcity is visible: both options spend the same ₦500,000 pot, just on different things.
+**The question.** You have ₦500,000, and your old generator keeps failing. Option A is a new generator. Option B is to repair the old one and add solar panels. You will use your choice for 3 years, then sell it. Which one is better?
 
-![Scarcity choice with a 500,000 naira budget: option A spends 480,000 on a new generator and leaves 20,000 unspent, while option B spends 150,000 repairing the old generator and 300,000 on solar panels and leaves 50,000 unspent; both bars total 500,000, so some of the budget must be given up to either option](images/ee-01-scarcity-choice.svg)
+**Step 1: identify the problem.** The power is not reliable. The limit is ₦500,000 today.
+
+**Step 2: develop alternatives.** They are A and B. Both can carry the house.
+
+**Step 3: estimate the cash flows.** You ask around and get these:
+
+| | Option A | Option B |
+| --- | --- | --- |
+| Paid today | ₦480,000 | ₦150,000 + ₦300,000 = ₦450,000 |
+| Running cost each year | ₦240,000 | ₦150,000 |
+| Salvage value after 3 years | ₦120,000 | ₦60,000 |
+
+**Step 4: compare.**
+
+**The formula.** Total cost = paid today + (running cost × years) − salvage value
+
+We take the salvage value away because that money comes back to you.
+
+**What we know:** the table, and years = 3. **What we want:** total cost of A = ?, total cost of B = ?
+
+Option A, in naira:
+
+$$\begin{aligned}
+\text{Total} &= 480{,}000 + (240{,}000 \times 3) - 120{,}000 &&\text{put the values in} \\
+\text{Total} &= 480{,}000 + 720{,}000 - 120{,}000 &&\text{multiply} \\
+\text{Total} &= 1{,}200{,}000 - 120{,}000 &&\text{add} \\
+\text{Total} &= \mathbf{1{,}080{,}000} &&\text{subtract}
+\end{aligned}$$
+
+Option B, in naira:
+
+$$\begin{aligned}
+\text{Total} &= 450{,}000 + (150{,}000 \times 3) - 60{,}000 &&\text{put the values in} \\
+\text{Total} &= 450{,}000 + 450{,}000 - 60{,}000 &&\text{multiply} \\
+\text{Total} &= 900{,}000 - 60{,}000 &&\text{add} \\
+\text{Total} &= \mathbf{840{,}000} &&\text{subtract}
+\end{aligned}$$
+
+B is cheaper by 1,080,000 − 840,000 = **₦240,000**.
+
+![Three-year cost of the two options. A: 480,000 today plus 720,000 running, minus 120,000 back, is 1,080,000. B: 450,000 today plus 450,000 running, minus 60,000 back, is 840,000.](images/ecn451-three-year-cost.svg)
+
+**Step 5: consider the risk.** What if B's running cost is really ₦220,000 a year? Then B costs 450,000 + 660,000 − 60,000 = ₦1,050,000. That is still less than A.
+
+**Step 6: select.** Choose **option B**.
+
+**Step 7: implement and monitor.** Do the repair, fix the panels, and write down what you spend each year. If it is far from ₦150,000, find out why.
+
+One small warning: we added this year's naira to year 3's naira as if they were equal. They are not quite equal, and [[engineering-economics/04-time-value-of-money-1|lesson 04]] shows how to do it fairly.
+
+## Worked example 1 continued: how wrong can we be?
+<!-- bite: cbc18b24-205e-49f2-ae0b-163e95a29e38 -->
+
+In step 5 we tried one bad guess, and B still won. How bad must it get before A wins?
+
+![Option B costs more in total as its yearly running cost rises. It stays below option A, 1,080,000 naira, until the running cost reaches 230,000 a year.](images/ecn451-flip.svg)
+
+Follow the blue line. It climbs as B's running cost climbs. It meets A's line at ₦230,000 a year. Let us check that point:
+
+$$\begin{aligned}
+\text{Total for B} &= 450{,}000 + (230{,}000 \times 3) - 60{,}000 &&\text{put the values in} \\
+\text{Total for B} &= 450{,}000 + 690{,}000 - 60{,}000 &&\text{multiply} \\
+\text{Total for B} &= \mathbf{1{,}080{,}000} &&\text{the same as A}
+\end{aligned}$$
+
+Our estimate was ₦150,000. So we can be wrong by up to ₦80,000 every year, and B is still the right choice. That is a safe decision. Checking a choice this way is called [[engineering-economics/25-sensitivity-analysis|sensitivity analysis]].
 
 ## Worked example 2: stands perfectly, fails financially
 <!-- bite: f0069fab-f25c-4eb8-8846-1288b329a44d -->
 
-A bridge design passes every technical test: the loads, the spans, the materials. But its quote is ₦900,000,000 against a state budget of ₦300,000,000 — three times what can be paid. Step 4 and step 6 now bite: the technically strongest design is not selectable, because a solution is only good if it also makes financial sense. This is the author's own example from the first bite, with the numbers filled in: technical soundness is necessary, not sufficient.
+**The question.** A state has ₦300 million for a bridge. Three designs come in. Which one should it choose?
 
-![A bridge that passes every technical test but costs three times what the state can pay: the quoted price is 900 million naira against a budget of 300 million naira, so the design is technically sound and financially impossible at the same time](images/ee-01-bridge-budget.svg)
+| Design | Strong enough? | Cost |
+| --- | --- | --- |
+| Bridge 1 | Yes | ₦900 million |
+| Bridge 2 | Yes | ₦280 million |
+| Bridge 3 | No | ₦200 million |
+
+**Question 1: will it work?** Bridge 3 is out. It is the cheapest, but a bridge that falls is not cheap.
+
+**Question 2: can we pay for it?**
+
+- Bridge 1 costs 900 ÷ 300 = **3 times** the budget. It is short by 900 − 300 = ₦600 million, so it is out.
+- Bridge 2 leaves 300 − 280 = ₦20 million.
+
+**The answer:** choose **Bridge 2**. It is not the strongest and not the cheapest. It is the only one that passes both questions.
+
+![Three bridge designs against a budget of 300 million naira. Bridge 1 is strong but costs 900 million. Bridge 2 is strong and costs 280 million. Bridge 3 costs 200 million but is too weak.](images/ecn451-bridges.svg)
+
+## Worked example 3: make it or buy it?
+<!-- bite: 18113b29-104c-4c1f-98fd-18e77ea8bfa2 -->
+
+**The question.** A company needs plastic casings for its radios. It can buy them for ₦500 each. Or it can make them: a mould costs ₦300,000 once, then each casing costs ₦250. Which is cheaper for 1,000 casings? And for 2,000?
+
+**The formulas.**
+
+- Cost to buy = price × number
+- Cost to make = mould + (cost of each × number)
+
+**What we know:** price = ₦500, mould = ₦300,000, cost of each = ₦250. **What we want:** the two costs, at 1,000 and at 2,000.
+
+**For 1,000 casings:**
+
+- Buy: 500 × 1,000 = **₦500,000**
+- Make: 300,000 + (250 × 1,000) = 300,000 + 250,000 = **₦550,000**
+
+Buying is cheaper, by ₦50,000.
+
+**For 2,000 casings:**
+
+- Buy: 500 × 2,000 = **₦1,000,000**
+- Make: 300,000 + (250 × 2,000) = 300,000 + 500,000 = **₦800,000**
+
+Now making is cheaper, by ₦200,000.
+
+![Cost of making and of buying against the number of casings. At 1,000 casings buying is cheaper, 500,000 against 550,000. At 2,000 making is cheaper, 800,000 against 1,000,000.](images/ecn451-make-or-buy.svg)
+
+See that? The best choice changed, and no price changed. Only the number did. So never say "making is cheaper" without saying how many.
 
 ## Applications
 <!-- bite: 2673a1c3-1953-4374-a304-417aebd98b8f -->
 
-- Facility planning: plant location, capacity and layout.
-- Make-or-buy decisions: build or outsource.
-- Equipment replacement: the best time to replace machines.
-- Energy efficiency projects: judging solar, wind or other energy-saving technology.
-- Infrastructure and production planning: pipelines, bridges, roads, rail.
+Where do engineers use this? You have now seen two of these with real numbers:
 
-Engineering economics gives engineers the tools to make decisions that are technically sound and financially justified. It is the backbone of project evaluation, capital budgeting and optimization.
+1. **Equipment replacement**: is it time to change this machine? Our generator was one.
+2. **Make-or-buy decisions**: do we produce it, or pay someone else to? The casings were one.
+3. **Facility planning**: where do we put the factory, and how big should it be?
+4. **Energy projects**: will solar or wind pay for itself?
+5. **Infrastructure and production planning**: which road, bridge, pipeline or rail line do we build?
 
-Every one of those decisions is a comparison of costs and benefits. So before anything else, you need to know the kinds of cost, and that's the next lesson.
+They look different, but each one compares what you pay with what you get.
 
 ## Common pitfalls
 <!-- bite: 1d68e7cd-ac8b-4f89-bfd6-dc6766d6b209 -->
 
-1. **Choosing the technically best design and stopping there.** Working is necessary, not sufficient. If nobody can pay for it, it is not a good solution.
-2. **Skipping step 3 and comparing on price alone.** You cannot compare options fairly until their cash flows — initial, operating, maintenance, salvage — are estimated.
-3. **Choosing by vibes.** "This one feels safer" is not an economic criterion. Put the numbers down, then judge.
-4. **Forgetting the end of the life.** Purchase price is only the first cash flow. Maintenance, operating cost and disposal belong in the comparison too.
-5. **Selecting before risk.** Step 5 exists because estimates over 3 to 30 years are uncertain. Picking first and hoping later inverts the steps.
-6. **Never monitoring.** Step 7 is where you find out whether the project delivered what step 3 promised. Skipping it means the next decision uses the same unchecked guesses.
+1. **Choosing the best design and stopping there.** "It works" is only the first question. Somebody must pay for it.
+2. **Looking only at today's price.** Add the running cost and the repairs, and take away the salvage value.
+3. **Choosing by feeling.** "This one looks better" is not a reason. Put the numbers down first.
+4. **Selecting before you think about risk.** Risk is step 5 and selecting is step 6. Exams like to swap them.
+5. **Forgetting step 7.** If you never check the result, your next guess will be as bad as the last one.
 
 ## Limits: what these steps cannot do for you
 <!-- bite: b209094e-795f-4dd3-b29e-122d2ea11e9b -->
 
-- **The steps organise a decision; they do not make it.** Every number fed into step 3 is an estimate, and a clean seven-step process built on wrong estimates still gives a wrong answer. Later lessons teach you to test how wrong an estimate can be before the decision flips.
-- **Financial sense is one test, not the only test.** Safety, law and ethics can rule out an option that passes every money check, and no present-worth calculation overrides that.
-- **Long horizons cut both ways.** A 3-to-30-year project life is exactly why money at different times must be compared fairly (lesson 04 onward) — and exactly why those comparisons carry uncertainty no formula removes.
+1. **They can't fix bad numbers.** If your fuel estimate is wrong, your answer can be wrong too, even when every sum is correct.
+2. **Money is not everything.** A design that is not safe or not legal is out, however cheap it is.
+3. **They can't see the future.** A project of 30 years will surprise you. Step 5 helps you prepare, but nothing removes all the doubt.
 
 ## Check your understanding
 <!-- bite: dc7ed628-63fa-49b3-8cf3-b447b4d83d38 -->
@@ -170,7 +316,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Scarcity. Resources are limited, so you must choose between alternatives, and economics is the study of that decision making.
+   Scarcity. Resources are limited, so we must choose between alternatives.
 
    </details>
 
@@ -184,16 +330,16 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   A make-or-buy decision: build (make) in-house or outsource (buy).
+   A make-or-buy decision: the firm can produce the casings itself, or pay someone else to.
 
    </details>
 
 3. <!-- q: gap id="997521d4" answers="3;30" -->
-   Fill in the gaps. Engineering economics usually works over a long time horizon, a project life of about ___ to ___ years.
+   Fill in the gaps. Engineering economics looks at the whole life of a project, usually about ___ to ___ years.
 
    <details><summary>Answer</summary>
 
-   About 3 to 30 years. Traditional economics looks more at short-term market behaviour.
+   About 3 to 30 years. Traditional economics looks mostly at the short-term behaviour of markets.
 
    </details>
 
@@ -207,35 +353,86 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Estimate the cash flows (initial cost, operating cost, maintenance cost, salvage value). You can't compare options until you have their numbers.
+   Estimate the cash flows: the first cost, the operating cost, the repairs and the salvage value. You can't compare options before you have their numbers.
 
    </details>
 
 5. <!-- q: open id="06b6aa0c" -->
-   What is engineering economics, and why is it essential? (This was a 5-mark question in the 2017/2018 GEG 501 paper.)
+   What is engineering economics, and why is it essential? (5 marks)
 
    <details><summary>Answer</summary>
 
-   Engineering economics is the application of economic concepts, principles and analytical tools to evaluate engineering options and guide decision making. It is essential because resources are scarce, so engineers must choose between alternatives, and an engineering solution is only good if it also makes financial sense. It lets engineers evaluate projects, compare alternatives, estimate costs, assess risk and analyse profitability, so the chosen solution is technically sound and financially justified. It is the backbone of project evaluation, capital budgeting and optimization.
+   Engineering economics is the application of economic concepts, principles and analytical tools to evaluate engineering options and guide decision making.
+
+   It is essential because:
+
+   1. resources are scarce, so engineers must choose between alternatives;
+   2. a design that works can still cost more than anyone can pay;
+   3. projects last for years, so running costs and salvage value must be compared, not only today's price;
+   4. it helps engineers to estimate costs, judge risk and work out profit before the money is spent.
+
+   </details>
+
+## Check your understanding: worked problems
+<!-- bite: 69e56cd6-b9d7-42cf-9c09-082d6f770ca8 -->
+
+Take a pen and paper for these.
+
+1. <!-- q: exact id="4be0a7c1" answer="360000" accept="₦360,000|360,000|N360,000" -->
+   A water pump costs ₦200,000 today. It costs ₦50,000 a year to run. After 4 years you sell it for ₦40,000. Add up its total cost over the 4 years, in naira. Treat money from different years as equal.
+
+   <details><summary>Answer</summary>
+
+   Total cost = paid today + (running cost × years) − salvage value
+
+   - 200,000 + (50,000 × 4) − 40,000
+   - 200,000 + 200,000 − 40,000
+   - **₦360,000**
+
+   </details>
+
+2. <!-- q: exact id="9d27f3e8" answer="300000" accept="₦300,000|300,000|N300,000" -->
+   A school needs 300 desks. It can buy them for ₦20,000 each. Or it can make them: the tools cost ₦1,500,000 once, then each desk costs ₦14,000. Making is cheaper. By how much, in naira?
+
+   <details><summary>Answer</summary>
+
+   - Buy: 20,000 × 300 = ₦6,000,000
+   - Make: 1,500,000 + (14,000 × 300) = 1,500,000 + 4,200,000 = ₦5,700,000
+   - 6,000,000 − 5,700,000 = **₦300,000**
+
+   </details>
+
+3. <!-- q: mcq id="c56a18bf" -->
+   A village has ₦5 million for a borehole that must give 2,000 litres an hour. Which design should it choose?
+
+   - [ ] Design P: 3,000 litres an hour, ₦6.5 million
+   - [ ] Design Q: 1,200 litres an hour, ₦3 million
+   - [x] Design R: 2,100 litres an hour, ₦4.8 million
+
+   <details><summary>Answer</summary>
+
+   Design R. P works, but the village can't pay for it. Q is cheap, but it doesn't give enough water. R passes both questions.
 
    </details>
 
 ## Before moving on
 <!-- bite: 7e6df03c-c8d4-4216-912e-2c9f46e2996d -->
 
-You can say what engineering economics is, what it covers, how it differs from traditional economics, and the seven steps of a decision. **Next:** [[engineering-economics/02-cost-concepts-1|Cost Concepts 1]]: the kinds of cost every comparison is built from.
+You can say what engineering economics is, why scarcity makes us choose, and how to take a choice through the seven steps. If you can write the seven steps without looking, move on.
+
+**Next:** [[engineering-economics/02-cost-concepts-1|Cost Concepts 1]]. We put "running cost" and "paid today" in one sum, but they don't behave the same way. One grows when you use the machine more, and the other doesn't move. That lesson gives each kind of cost its name.
 
 ## Related
 <!-- bite: b917f446-e339-47f9-8ae0-1060e3b2b54f -->
 
-- [[engineering-economics/index|Engineering economics map]]
-- [[operations-research/index|Operations Research]]: making decisions with numbers, the maths side of choosing.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
+- [[operations-research/index|Operations Research]]: more ways to make decisions with numbers.
 
 ## About this lesson
 <!-- bite: 4152daec-7965-4dce-a210-66e0a59c6f9c -->
 
-**Level:** Beginner. **Covers:** the definition of engineering economics, scarcity, its scope, how it differs from traditional economics, the engineer's role, the seven decision steps and the applications, with two traced examples (the seven steps on a ₦500,000 generator choice, and a bridge that is technically sound but costs three times the budget), each pictured, plus common pitfalls and limits.
+**Level:** Beginner.
 
-**Where it sits:** lesson 01 of 38, the start of part 1 (the basics).
+**Covers:** the definition of engineering economics, scarcity, the scope, the difference from traditional economics, the engineer's role, the seven steps and the applications, with three worked examples: a generator, a bridge and a make-or-buy choice.
 
-**Source:** the author's own GEG 501 note, section 1 (lectures and textbook material).
+**Source:** the author's own GEG 501 note, section 1. The running costs in worked example 1, the other two bridges in example 2 and the casings in example 3 are made-up numbers.

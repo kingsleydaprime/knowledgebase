@@ -39,11 +39,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
 6. **[[engineering-economics/01-introduction-to-engineering-economics|Basic concepts of economic analysis]]**
    - [[engineering-economics/01-introduction-to-engineering-economics#What engineering economics is|What engineering economics is]]
    - [[engineering-economics/01-introduction-to-engineering-economics#It all starts with scarcity|It all starts with scarcity]]
+   - [[engineering-economics/01-introduction-to-engineering-economics#Scarcity in one choice|Scarcity in one choice]]
    - [[engineering-economics/01-introduction-to-engineering-economics#Scope|Scope]]
    - [[engineering-economics/01-introduction-to-engineering-economics#Engineering economics vs traditional economics|Engineering economics vs traditional economics]]
    - [[engineering-economics/01-introduction-to-engineering-economics#Role of engineers in decision making|Role of engineers in decision making]]
    - [[engineering-economics/01-introduction-to-engineering-economics#Steps in engineering economic decision making|Steps in engineering economic decision making]]
-   - [[engineering-economics/01-introduction-to-engineering-economics#Worked example 1: the seven steps on a generator choice|Worked examples]] (2)
+   - [[engineering-economics/01-introduction-to-engineering-economics#Worked example 1: the seven steps on a generator choice|Worked examples]] (4)
    - [[engineering-economics/01-introduction-to-engineering-economics#Applications|Applications]]
 7. **[[engineering-economics/02-cost-concepts-1|Cost concepts]]**
    - [[engineering-economics/02-cost-concepts-1#What cost concepts are|What cost concepts are]]

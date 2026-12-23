@@ -18,11 +18,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[engineering-economics/01-introduction-to-engineering-economics|Engineering economics and economic decision making]]**
    - [[engineering-economics/01-introduction-to-engineering-economics#What engineering economics is|What engineering economics is]]
    - [[engineering-economics/01-introduction-to-engineering-economics#It all starts with scarcity|It all starts with scarcity]]
+   - [[engineering-economics/01-introduction-to-engineering-economics#Scarcity in one choice|Scarcity in one choice]]
    - [[engineering-economics/01-introduction-to-engineering-economics#Scope|Scope]]
    - [[engineering-economics/01-introduction-to-engineering-economics#Engineering economics vs traditional economics|Engineering economics vs traditional economics]]
    - [[engineering-economics/01-introduction-to-engineering-economics#Role of engineers in decision making|Role of engineers in decision making]]
    - [[engineering-economics/01-introduction-to-engineering-economics#Steps in engineering economic decision making|Steps in engineering economic decision making]]
-   - [[engineering-economics/01-introduction-to-engineering-economics#Worked example 1: the seven steps on a generator choice|Worked examples]] (2)
+   - [[engineering-economics/01-introduction-to-engineering-economics#Worked example 1: the seven steps on a generator choice|Worked examples]] (4)
    - [[engineering-economics/01-introduction-to-engineering-economics#Applications|Applications]]
 2. **[[engineering-economics/04-time-value-of-money-1|Simple and compound interest and the time value of money]]**
    - [[engineering-economics/04-time-value-of-money-1#What the time value of money is|What the time value of money is]]
