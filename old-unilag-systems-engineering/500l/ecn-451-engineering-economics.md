@@ -201,16 +201,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
 13. **[[engineering-economics/09-inflation-1|Inflation]]**
    - [[engineering-economics/09-inflation-1#What inflation is|What inflation is]]
    - [[engineering-economics/09-inflation-1#Measuring inflation|Measuring inflation]]
-   - [[engineering-economics/09-inflation-1#Worked example 1: the inflation rate from an index — and falling prices|Worked examples]] (2)
-   - [[engineering-economics/09-inflation-1#Types of inflation|Types of inflation]]
+   - [[engineering-economics/09-inflation-1#Worked example 1: the inflation rate|Worked example 1: the inflation rate]]
+   - [[engineering-economics/09-inflation-1#What causes inflation?|What causes inflation?]]
    - [[engineering-economics/09-inflation-1#Nominal and real values|Nominal and real values]]
-   - [[engineering-economics/09-inflation-1#Worked example 2: stripping inflation out of a wage|Worked example 2: stripping inflation out of a wage]]
-   - [[engineering-economics/09-inflation-1#The real interest rate (Fisher equation)|The real interest rate (Fisher equation)]]
-   - [[engineering-economics/09-inflation-1#Worked example 3: Fisher rearranged for the real rate|Worked example 3: Fisher rearranged for the real rate]]
-   - [[engineering-economics/09-inflation-1#The quick approximation|The quick approximation]]
-   - [[engineering-economics/09-inflation-1#Worked example 4: building the nominal rate from real plus inflation|Worked example 4: building the nominal rate from real plus inflation]]
-   - [[engineering-economics/09-inflation-1#Going the other way: the combined rate|Going the other way: the combined rate]]
-   - [[engineering-economics/09-inflation-1#Worked example 5: discounting with the combined rate|Worked examples]] (2)
+   - [[engineering-economics/09-inflation-1#Worked example 2: a pay rise that is not a rise|Worked examples]] (2)
+   - [[engineering-economics/09-inflation-1#The real interest rate|The real interest rate]]
+   - [[engineering-economics/09-inflation-1#Worked example 4: did the bank make you richer?|Worked example 4: did the bank make you richer?]]
+   - [[engineering-economics/09-inflation-1#The quick way, and when it lies|The quick way, and when it lies]]
+   - [[engineering-economics/09-inflation-1#Worked example 5: from a real MARR to a nominal MARR|Worked example 5: from a real MARR to a nominal MARR]]
+   - [[engineering-economics/09-inflation-1#Which rate goes with which money?|Which rate goes with which money?]]
+   - [[engineering-economics/09-inflation-1#Worked example 6: one payment, two right ways|Worked example 6: one payment, two right ways]]
 14. **[[engineering-economics/40-after-tax-economic-analysis|After-tax economic analysis]]**
 15. **[[engineering-economics/22-risk-and-uncertainty-1|Decisions under risk and uncertainty]]**
    - [[engineering-economics/22-risk-and-uncertainty-1#What risk and uncertainty are|What risk and uncertainty are]]

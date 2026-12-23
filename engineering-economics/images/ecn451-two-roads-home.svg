@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img">
+<title>Two roads to the same present worth of 375,657 naira: 500,000 real naira divided by 1.10 three times, or 595,508 nominal naira divided by 1.166 three times</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Two roads to the same present worth</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">real money with the real rate</text>
+<rect x="20.0" y="72.0" width="130.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="85.0" y="104.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦500,000</text>
+<text x="85.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">real, year 3</text>
+<line x1="156.0" y1="97.0" x2="544.0" y2="97.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="544.0" y1="97.0" x2="535.9" y2="93.1" stroke="#dc2626" stroke-width="3"/>
+<line x1="544.0" y1="97.0" x2="535.9" y2="100.9" stroke="#dc2626" stroke-width="3"/>
+<text x="350.0" y="84.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">÷ 1.10³</text>
+<rect x="550.0" y="72.0" width="130.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="615.0" y="104.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦375,657</text>
+<text x="615.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">today</text>
+<text x="20.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">nominal money with the nominal rate</text>
+<rect x="20.0" y="202.0" width="130.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="85.0" y="234.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦595,508</text>
+<text x="85.0" y="274.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">nominal, year 3</text>
+<line x1="156.0" y1="227.0" x2="544.0" y2="227.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="544.0" y1="227.0" x2="535.9" y2="223.1" stroke="#dc2626" stroke-width="3"/>
+<line x1="544.0" y1="227.0" x2="535.9" y2="230.9" stroke="#dc2626" stroke-width="3"/>
+<text x="350.0" y="214.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">÷ 1.166³</text>
+<rect x="550.0" y="202.0" width="130.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="615.0" y="234.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦375,657</text>
+<text x="615.0" y="274.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">today</text>
+<text x="20.0" y="332.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Match the money and the rate, and both roads agree.</text>
+</svg>

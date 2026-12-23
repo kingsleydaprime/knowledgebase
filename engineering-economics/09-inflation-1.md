@@ -4,259 +4,306 @@ id: f0d3de4f-78a0-46c3-8dfc-e1271500ef5f
 
 # Inflation 1: Inflation, Real Values and the Fisher Equation
 
-Your salary rose by ₦10,000 this year — so are you better off? Inflation is a sustained increase in the general price level of goods and services over time, which reduces the purchasing power of money, and this lesson separates the bigger number from the genuinely better-off.
+**Your money can grow every year and still buy less.**
 
 ## Before you start
 <!-- bite: 2bf67398-2db0-4050-892f-52a63551ca94 -->
 
-You should know nominal and effective interest from [[engineering-economics/08-nominal-and-effective-interest|Nominal and Effective Interest]].
+You should have read [[engineering-economics/05-time-value-of-money-2|Time Value of Money 2]], because we move money over many years. One example uses the MARR, which is the lowest rate of return a company will accept.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. define inflation, work out an inflation rate, and name the three price indices and the types of inflation;
-2. tell nominal values from real values, and convert one to the other;
-3. use the Fisher equation to find a real interest rate, and know when the quick approximation is good enough.
+1. say what inflation is, and find the inflation rate;
+2. change a nominal value into a real value, and back;
+3. find a real or a nominal interest rate with the Fisher equation;
+4. pick the right rate for real and for nominal cash flows.
 
 ## What inflation is
 <!-- bite: 47f3b7d9-9742-4e5c-9270-72ffd7f7f452 -->
 
-The factors so far assume prices stay steady. They don't. Remember that inflation is one of the four reasons money loses value over time (lesson 04)? This lesson gives it numbers.
+You have ₦800,000, and a bag of rice costs ₦80,000. You can buy 10 bags. But you put the money in a bank that pays 10%.
 
-**Inflation** is a **sustained increase** in the general price level of goods and services **over time**, which reduces the purchasing power of money. Both words matter: a one-off jump in one price is not inflation.
+After one year you have ₦880,000. You are happy! Then you go to the market, and a bag is now ₦92,000. Your money buys only 9 and a half bags. You have more naira, but less rice.
 
-If the price of tomatoes doubles after a bad harvest, that's not inflation. If the price of almost everything rises month after month, that is.
+If only rice went up, that is just rice. But when almost everything keeps going up, that is inflation.
+
+> **Inflation is a sustained increase in the general price level of goods and services over time, which reduces the purchasing power of money.**
+
+**Sustained** means it continues, not one jump. **General** means most things, not one thing. **Price level** is how high prices are overall. **Purchasing power** is how much your money can buy.
 
 ## Think of it like this
 <!-- bite: 0fcb0c9e-b0ae-47a8-9f94-5c1aab408161 -->
 
-Imagine the naira is a ruler, and prices are lengths measured with it. Inflation does not make the table longer — it quietly shrinks the ruler. A salary of ₦60,000 sounds longer than ₦50,000, but if the ruler shrank by a fifth in between, the same table-top of goods is all you can still measure out. Real values are measurements taken with a ruler that has been corrected back to its original markings.
+You are walking up an escalator that is moving down. Your steps are the interest. The escalator is inflation.
 
-**Where the analogy stops working.** A shrunken ruler has one true length, but a price index is an average over millions of goods, weighted by a chosen basket. Change the basket and the "shrinkage" changes a little — which is why measuring inflation, next, needs an index and not just eyeballing the market.
+If you climb 10 steps and it takes you down 15, you worked hard, but you are lower than where you started. To know if you really went up, you must look at both.
+
+**Where the picture stops working.** On an escalator you just subtract the steps. With money, both things multiply, so subtracting is only nearly right. You will soon see why.
 
 ## Terms used in inflation
 <!-- bite: 4c0dda97-094b-49a1-8394-636ff22ad79d -->
 
-1. **Inflation**: This is a sustained increase in the general price level of goods and services over time, which reduces the purchasing power of money. Both "sustained" and "general" matter.
-2. **Price level ($P$)**: This is the absolute level of prices in an economy at a point in time.
-3. **Consumer price index (CPI)**: This is the index of prices for a basket of consumer goods, used to measure inflation. The GDP deflator and the producer price index (PPI) are the other two common indices.
-4. **Nominal value**: This is a value measured in current prices, ignoring inflation — a nominal wage or a nominal interest rate.
-5. **Real value**: This is a value measured in constant prices, with inflation taken out: $\text{Real value} = \frac{\text{Nominal value}}{\text{Price index}}$.
-6. **Fisher equation**: This is the link between nominal rate, real rate and inflation: $1 + i_{\text{nominal}} = (1 + i_{\text{real}})(1 + f)$.
+1. **Inflation rate ($f$)**: This is how fast prices rise in a year, such as 15%.
+2. **Deflation**: This is when prices keep falling. The inflation rate is negative.
+3. **Price index**: This is one number that shows how high prices are, compared with a chosen year.
+4. **Base year**: This is the chosen year that you compare with.
+5. **Nominal value**: This is the naira you really count in your hand.
+6. **Real value**: This is what that money can buy, measured in the prices of the base year.
+7. **Nominal interest rate**: This is the rate the bank writes on the paper.
+8. **Real interest rate**: This is how fast your purchasing power grows.
+
+In an earlier lesson, *nominal rate* meant a yearly rate before compounding. Here it means a rate with inflation inside it. The same word, two jobs!
 
 ## Measuring inflation
 <!-- bite: 5de034fb-9aa1-441f-9e6f-72cc314b0ca4 -->
 
-- **Price level (P)** is the absolute level of prices in an economy.
-- **Inflation rate** is the percentage change in the price level from one period to the next:
+You can't check every price in the country. So people take a basket of things that families buy, such as food, rent and transport. They find its price every month and turn it into one number, a price index.
 
-$$\pi_t = \frac{P_t - P_{t-1}}{P_{t-1}} \times 100$$
+Then the inflation rate is how much the index grew, out of where it started:
 
-- It is measured with three indices: the **consumer price index (CPI)**, the **GDP deflator** and the **producer price index (PPI)**.
+$$f = \frac{\text{index now} - \text{index before}}{\text{index before}} \times 100$$
 
-**Example:** the CPI was 120 last year and is 132 this year. Inflation = (132 − 120)/120 × 100 = 10%.
+There are three indices you should know:
 
-## Seeing measuring inflation
-<!-- bite: 53921e0e-c37e-48f9-9a2c-dc18fc865f83 -->
+1. **Consumer price index (CPI)**: the things families buy. This is the one you hear in the news.
+2. **Producer price index (PPI)**: what producers are paid for their goods, before they reach the shop.
+3. **GDP deflator**: everything produced in the country.
 
-![Measuring inflation from the consumer price index: the index rises from 180 to 207, an increase of 27 on a base of 180, an inflation rate of 15 percent](images/ee-lonely09-pi.svg)
-
-The measuring formula above, on fresh index values: $(207-180)/180 = 15\%$ — the change always divides by where the index started.
-
-## Worked example 1: the inflation rate from an index — and falling prices
+## Worked example 1: the inflation rate
 <!-- bite: 48474c91-67e1-4156-92ba-1194bed80218 -->
 
-**Formula.** $\pi_t = \frac{P_t - P_{t-1}}{P_{t-1}} \times 100$: the change in the index, divided by where it started.
+**The question.** The consumer price index was 120 last year. This year it is 132. (a) What is the inflation rate? (b) In another country, the index went from 210 to 199.5. What is the rate there?
 
-**Knowns:** CPI $P_{t-1} = 120$ last year, $P_t = 132$ this year. **Want:** $\pi_t = ?$
+**The formula.** $f = \dfrac{\text{index now} - \text{index before}}{\text{index before}} \times 100$
 
-## Worked example 1 continued: rising and falling
-<!-- bite: e9f93371-2531-491b-9045-c31ea265e630 -->
+**What we know:** the indices. **What we want:** $f$ = ?
 
-**Put in the values:** $\pi_t = \frac{132 - 120}{120} \times 100 = \frac{12}{120} \times 100 = \mathbf{10\%}$.
+$$\begin{aligned}
+\text{(a)}\quad f &= \frac{132 - 120}{120} \times 100 &&\text{put the values in} \\
+f &= \frac{12}{120} \times 100 = \mathbf{10\%} &&\text{prices rose}
+\end{aligned}$$
 
-![Consumer price index rising from 120 last year to 132 this year: the increase of 12 on a base of 120 is an inflation rate of 10 percent](images/ee-09-price-index.svg)
+$$\begin{aligned}
+\text{(b)}\quad f &= \frac{199.5 - 210}{210} \times 100 &&\text{put the values in} \\
+f &= \frac{-10.5}{210} \times 100 = \mathbf{-5\%} &&\text{prices fell}
+\end{aligned}$$
 
-The slip case runs the same formula downhill: if the index fell from $210$ to $199.5$, then $\pi_t = \frac{199.5 - 210}{210} \times 100 = \mathbf{-5\%}$ — deflation of $5\%$, a negative answer that is correct, not a mistake. Note the 12 in the first case is index *points*; the rate is $12$ **out of** $120$, which is why it is $10\%$ and not $12\%$.
+![The price index rises from 120 to 132. The extra 12 is 10 percent of 120.](images/ecn451-price-index.svg)
 
-## Types of inflation
+The minus sign is not a mistake. That country has deflation.
+
+The index rose by 12 **points**, but the rate is 10%, because the 12 is out of 120.
+
+## What causes inflation?
 <!-- bite: 595c095f-b362-43cd-b544-a6f1f278093b -->
 
-1. **Demand-pull:** demand is greater than supply.
-2. **Cost-push:** rising production costs push prices up.
-3. **Built-in:** a wage-price spiral, where higher wages raise prices and higher prices raise wages.
-4. **By speed** (slowest to fastest): creeping, walking, galloping, hyperinflation.
+1. **Demand-pull:** too many buyers want too few goods. In December everybody wants chicken, so the seller raises the price.
+2. **Cost-push:** it costs more to make things. Fuel goes up, so transport goes up, so tomatoes go up.
+3. **Built-in:** workers ask for more pay because prices rose. Bosses raise prices to pay them. Then workers ask again! This is called a **wage-price spiral**.
 
-You'll see demand-pull again in lesson 33: when demand grows faster than supply, the equilibrium price rises.
+People also name inflation by its speed. From slowest to fastest: **creeping**, **walking**, **galloping** and **hyperinflation**. In hyperinflation, prices can double in days or weeks.
 
 ## Nominal and real values
 <!-- bite: 4692000b-7147-45f0-a156-b2f9a48277b2 -->
 
-Once prices are rising, a bigger number isn't always more. So we need two kinds of value.
+So a bigger number is not always more money. To be fair, take the rising prices out:
 
-- **Nominal value** is measured in current prices and ignores inflation (nominal wage, nominal interest rate).
-- **Real value** is measured in constant prices and accounts for inflation.
+$$\text{Real value} = \frac{\text{nominal value}}{\text{price index}}$$
 
-To get a real value, divide the nominal value by the price index (written as a ratio to the base year, so 1.2 means prices are 20% higher):
+Here the index is written as a decimal. If prices are 20% higher than the base year, it is 1.2.
 
-$$\text{Real value} = \frac{\text{Nominal value}}{\text{Price index}}$$
+> **A nominal value is measured in the prices of its own year. A real value is measured in the constant prices of a base year.**
 
-**Example:** your salary rose from ₦50,000 to ₦60,000, but prices rose 20% (index 1.2). Your real salary is 60,000 ÷ 1.2 = ₦50,000. You earn more naira but can buy exactly the same things.
+**Constant prices** means you pretend prices never changed after the base year.
 
-## Worked example 2: stripping inflation out of a wage
+If prices rise by the same rate $f$ every year, then after $t$ years the index is $(1 + f)^t$. So:
+
+$$\text{Real value} = \frac{\text{nominal value}}{(1 + f)^t} \qquad \text{Nominal value} = \text{real value} \times (1 + f)^t$$
+
+It is compound interest again, but for prices.
+
+## Worked example 2: a pay rise that is not a rise
 <!-- bite: 8941a380-4e05-4786-b62f-47f6145a2113 -->
 
-**Formula.** $\text{Real value} = \frac{\text{Nominal value}}{\text{Price index}}$, with the index written as a ratio to the base year.
+**The question.** Your salary went up from ₦150,000 to ₦165,000 a month. In the same time, prices rose by 20%. What is your new salary worth in the old prices?
 
-**Knowns:** nominal wage ₦75,000 a month; price index $1.25$ (prices $25\%$ above the base year). **Want:** the real wage in base-year naira $=?$
+**The formula.** $\text{Real value} = \dfrac{\text{nominal value}}{\text{price index}}$
 
-**Put in the values:** $\text{Real wage} = \frac{75{,}000}{1.25} = \mathbf{₦60{,}000}$. Meaning: in what the money buys, the ₦75,000 today is a ₦60,000 wage — the other ₦15,000 of the number is inflation wearing a wage costume. The textbook example above ($60{,}000 \div 1.2 = ₦50{,}000$) is the identical division.
+**What we know:** nominal value = ₦165,000, price index = 1.2. **What we want:** the real value = ?
 
-![Nominal wage of 75,000 naira against its real wage of 60,000 naira in base-year prices: dividing by the price index 1.25, prices 25 percent above the base year, removes the inflation part of the rise](images/ee-09-real-salary.svg)
+$$\begin{aligned}
+\text{Real value} &= \frac{165{,}000}{1.2} &&\text{put the values in} \\
+\text{Real value} &= \mathbf{137{,}500} &&\text{divide}
+\end{aligned}$$
 
-## The real interest rate (Fisher equation)
+![The old salary is 150,000 naira. The new one is 165,000, but it buys only what 137,500 bought before.](images/ecn451-pay-rise.svg)
+
+They clapped for you at the office. But your new salary buys only what **₦137,500** bought before. You are poorer than when you had ₦150,000!
+
+## Worked example 3: the price of the next oven
+<!-- bite: e9f93371-2531-491b-9045-c31ea265e630 -->
+
+**The question.** An oven costs ₦2,500,000 today. Prices rise by 10% a year. What will the same oven cost in 5 years?
+
+**The formula.** $\text{Nominal value} = \text{real value} \times (1 + f)^t$
+
+**What we know:** real value = ₦2,500,000 (today's price), $f$ = 0.10, $t$ = 5. **What we want:** the nominal value = ?
+
+$$\begin{aligned}
+\text{Nominal value} &= 2{,}500{,}000 \times 1.1^5 &&\text{put the values in} \\
+\text{Nominal value} &= 2{,}500{,}000 \times 1.61051 &&\text{work out the power} \\
+\text{Nominal value} &= \mathbf{4{,}026{,}275} &&\text{multiply}
+\end{aligned}$$
+
+![The price of the same oven: 2,500,000 naira today, then 2,750,000, 3,025,000, 3,327,500, 3,660,250 and 4,026,275 in year 5.](images/ecn451-next-oven.svg)
+
+It is the same oven, with the same work inside. But if you save only ₦2,500,000, you will be **₦1,526,275** short.
+
+## The real interest rate
 <!-- bite: 4b732b34-5b37-425d-bee7-360baf912dca -->
 
-The same idea applies to interest. The nominal rate has two parts: the real return and compensation for inflation. Growing by the nominal rate is the same as growing by the real rate and then by inflation:
+Go back to the bank and the rice. The bank's rate does two jobs. First it must cover the rising prices. Only what remains makes you richer. The two multiply:
 
-$$1 + i_{nominal} = (1 + i_{real})(1 + f)$$
+$$1 + i_{\text{nominal}} = (1 + i_{\text{real}})(1 + f)$$
 
-f is the inflation rate.
+> **The Fisher equation says that one plus the nominal interest rate equals one plus the real interest rate, times one plus the inflation rate.**
 
-**Example:** nominal 12%, inflation 4%. $1.12 = (1 + i_{\text{real}})(1.04)$, so $i_{\text{real}} = 1.12/1.04 - 1 = 0.0769$, which is **7.69%**.
+It is named after Irving Fisher, an American economist.
 
-## Worked example 3: Fisher rearranged for the real rate
+To find the real rate, divide both sides by $(1 + f)$, then subtract 1:
+
+$$i_{\text{real}} = \frac{1 + i_{\text{nominal}}}{1 + f} - 1$$
+
+Write every rate as a decimal first. So 10% becomes 0.10, and $1 + 0.10 = 1.10$.
+
+## Worked example 4: did the bank make you richer?
 <!-- bite: da786c67-9242-43c4-859c-d801353c6ed3 -->
 
-**Formula.** Start from $1 + i_{\text{nominal}} = (1 + i_{\text{real}})(1 + f)$ and rearrange for $i_{\text{real}}$: divide both sides by $(1+f)$, then subtract $1$: $i_{\text{real}} = \frac{1 + i_{\text{nominal}}}{1 + f} - 1$.
+**The question.** The bank paid you 10%, and the price of rice rose by 15%. What was your real interest rate, measured in rice?
 
-**Knowns:** $i_{\text{nominal}} = 12\%$, $f = 4\%$. **Want:** $i_{\text{real}} = ?$
+**The formula.** $i_{\text{real}} = \dfrac{1 + i_{\text{nominal}}}{1 + f} - 1$
 
-**Put in the values:** $i_{\text{real}} = \frac{1.12}{1.04} - 1 = 1.07692308 - 1 = \mathbf{0.0769}$, about $7.69\%$.
+**What we know:** $i_{\text{nominal}}$ = 0.10, $f$ = 0.15. **What we want:** $i_{\text{real}}$ = ?
 
-## Seeing worked example 3
-<!-- bite: 608dc393-0ef5-4f55-a38e-e563348fc782 -->
+$$\begin{aligned}
+i_{\text{real}} &= \frac{1.10}{1.15} - 1 &&\text{put the values in} \\
+i_{\text{real}} &= 0.9565 - 1 &&\text{divide} \\
+i_{\text{real}} &= -0.0435 = \mathbf{-4.35\%} &&\text{subtract}
+\end{aligned}$$
 
-![The Fisher equation as two steps of growth over one year: 1.00 naira grows by the real rate of 7.69 percent to 1.0769 naira, then by inflation of 4 percent to 1.12 naira, which is the nominal growth of 12 percent; nominal growth is real growth and inflation compounded together](images/ee-09-fisher-growth.svg)
+![Bags of rice: 10 bags before saving, and about 9.57 bags after one year in the bank.](images/ecn451-rice-bags.svg)
 
-Read the boxes left to right: ₦1.00 first grows for real, ₦1.00 → ₦1.0769, and only then does inflation stretch the ruler, ₦1.0769 → ₦1.12. The nominal $12\%$ is the two steps multiplied, not added — which is the whole point of the next example.
+**Check it.** ₦880,000 ÷ ₦92,000 = 9.565 bags. You started with 10, so you lost 4.35% of your rice. The two answers agree.
 
-## The quick approximation
+Inflation was faster than the bank. When that happens, the real rate is **negative**.
+
+## The quick way, and when it lies
 <!-- bite: b97d03d2-1ae4-4bc9-9493-48ae2fad8df5 -->
 
-**Quick approximation:** $i_{\text{real}} \approx i_{\text{nominal}} - f$, and $i_{\text{nominal}} \approx i_{\text{real}} + f$.
+Many people only subtract:
 
-With 15% nominal and 10% inflation, $i_{\text{real}}$ ≈ 5% (the exact answer is 4.55%). The approximation is fine when rates are small. With Nigerian inflation rates it can be well off, so in an exam use the exact form unless told otherwise.
+$$i_{\text{real}} \approx i_{\text{nominal}} - f$$
 
-## Worked example 4: building the nominal rate from real plus inflation
+The sign $\approx$ means *is about*. When the rates are small, this is fine. See what happens when they grow:
+
+| Nominal | Inflation | Quick answer | True answer |
+| --- | --- | --- | --- |
+| 5% | 2% | 3% | 2.94% |
+| 15% | 10% | 5% | 4.55% |
+| 40% | 30% | 10% | 7.69% |
+
+In a country with high inflation, the quick way makes you feel richer than you are. In an exam, use the Fisher equation unless the question tells you to approximate.
+
+## Worked example 5: from a real MARR to a nominal MARR
 <!-- bite: ba81b055-dd94-4824-b9e7-2a380bdd2437 -->
 
-**Formula.** Rearrange Fisher the other way: $1 + i_{\text{nominal}} = (1 + i_{\text{real}})(1 + f)$, then subtract $1$.
+**The question.** A company wants a real MARR of 8% a year. Inflation is 15%. What nominal MARR should it use?
 
-**Knowns:** wanted real return $i_{\text{real}} = 6\%$, expected inflation $f = 9\%$. **Want:** $i_{\text{nominal}} = ?$
+**The formula.** $1 + i_{\text{nominal}} = (1 + i_{\text{real}})(1 + f)$
 
-**Put in the values:** $1 + i_{\text{nominal}} = 1.06 \times 1.09 = 1.1554$, so $i_{\text{nominal}} = 1.1554 - 1 = \mathbf{0.1554}$, or $15.54\%$.
+**What we know:** $i_{\text{real}}$ = 0.08, $f$ = 0.15. **What we want:** $i_{\text{nominal}}$ = ?
 
-The quick approximation would add them — $6\% + 9\% = 15\%$ — and miss by $0.54$ of a percentage point, which is the cross term $0.06 \times 0.09 = 0.0054$ that the next section names. At small rates the miss is trivia; at Nigerian rates it is money.
+$$\begin{aligned}
+1 + i_{\text{nominal}} &= 1.08 \times 1.15 &&\text{put the values in} \\
+1 + i_{\text{nominal}} &= 1.242 &&\text{multiply} \\
+i_{\text{nominal}} &= 0.242 = \mathbf{24.2\%} &&\text{subtract 1}
+\end{aligned}$$
 
-## Going the other way: the combined rate
+![100 naira grows by the real rate to 108, then by inflation to 124.20. Together that is 24.2 percent.](images/ecn451-real-then-inflation.svg)
+
+If you only add, you get 8% + 15% = 23%. Where is the other 1.2%? It is 0.08 × 0.15 = 0.012. Prices also rise on the 8% that you gained.
+
+So you can write it in one line. Many books call the answer the **combined rate**, $d$:
+
+$$d = i_{\text{real}} + f + i_{\text{real}} \times f$$
+
+## Which rate goes with which money?
 <!-- bite: 8ccd71a2-fcc5-4622-a068-9bb57c24a628 -->
 
-If a question asks for the combined rate going the other way (real plus inflation), multiply out the Fisher equation. The combined rate d is:
+When you bring future money back to today, ask first: is this amount real or nominal? Then match it:
 
-$$d = i + f + if$$
+1. **Nominal cash flow → nominal rate.** Both have inflation inside.
+2. **Real cash flow → real rate.** Both have inflation taken out.
 
-**Example (FE review):** the uninflated present worth of $2,000 in 2 years at i = 10% and f = 6% uses d = 0.10 + 0.06 + 0.006 = 0.166, so P = 2,000 × (1.166)^−2 = $1,471.
+How do you know which one you have?
 
-This matters because it lets you compare equipment cost across years, judge salaries, project fuel cost, and assess how maintenance cost grows.
+1. "The contract will pay ₦600,000 in year 3." That is the amount on the cheque, so it is **nominal**.
+2. "It will cost ₦600,000 **in today's prices**." That is **real**.
 
-Inflation doesn't only change what money buys. It also changes how much tax you pay, even when you're no richer. That's the next lesson.
+If you mix them, the answer is wrong:
 
-## Seeing the combined rate
-<!-- bite: cfb01e59-b57d-40a1-a6b5-cc23bfbeb01b -->
+1. Real cash with a nominal rate takes inflation out **twice**. The project looks too bad.
+2. Nominal cash with a real rate **never** takes it out. The project looks too good.
 
-![Discounting with the combined rate on fresh figures: 800,000 naira in 2 years at a real rate of 10 percent and inflation of 8 percent uses the combined rate of 18.8 percent, giving a present worth of 566,836 naira today](images/ee-lonely09-combined.svg)
-
-The combined rate $d = i + f + if$ at work: real 10% with inflation 8% compounds to 18.8%, and ₦800,000 in two years discounts back to ₦566,836 at it.
-
-## Worked example 5: discounting with the combined rate
+## Worked example 6: one payment, two right ways
 <!-- bite: 35d1cb34-85c5-4841-849f-4da9e96f64be -->
 
-**Formula.** $d = i + f + if$, then discount as usual: $P = \frac{F}{(1+d)^n}$.
+**The question.** In 3 years you will get a payment worth ₦500,000 in today's prices. The real rate is 10% and inflation is 6%. Find its present worth with real money, then with nominal money.
 
-**Knowns:** $F = ₦500{,}000$ in $n = 3$ years, in today's prices; real rate $i = 10\%$, inflation $f = 6\%$. **Want:** $P = ?$
+**The formula.** $PW = \dfrac{F}{(1 + \text{rate})^n}$, with the rate that matches $F$
 
-## Worked example 5 continued: discounting at the combined rate
-<!-- bite: 1ce03424-728f-433b-9a42-a14bc3c1c369 -->
+**What we know:** real $F$ = ₦500,000, $n$ = 3, $i_{\text{real}}$ = 0.10, $f$ = 0.06. **What we want:** $PW$ = ?
 
-**Put in the values:** $d = 0.10 + 0.06 + 0.10 \times 0.06 = 0.166$, so $P = \frac{500{,}000}{1.166^3} = \frac{500{,}000}{1.58524230} = \mathbf{₦315{,}409.20}$.
+**Real with real:**
 
-![Discounting a real future amount with the combined rate: 500,000 naira in year 3 at a real rate of 10 percent and inflation of 6 percent uses the combined rate of 16.6 percent, giving a present worth of 315,409 naira today](images/ee-09-combined-discount.svg)
+$$PW = \frac{500{,}000}{1.10^3} = \frac{500{,}000}{1.331} = \mathbf{375{,}657}$$
 
-The FE-review example in the bite above ($2,000 at $i = 10\%$, $f = 6\%$, $n = 2$, $P = \$1{,}471$) is this identical calculation over two years instead of three. The rule that makes it valid: a real (constant-price) amount is discounted with the combined rate, which restores the inflation that constant prices took out — real flows with a real-only rate, or nominal flows with the combined rate, would each mismatch the pair.
+**Nominal with nominal:**
+
+$$\begin{aligned}
+\text{Nominal } F &= 500{,}000 \times 1.06^3 = 595{,}508 &&\text{the naira you will count} \\
+i_{\text{nominal}} &= 1.10 \times 1.06 - 1 = 0.166 &&\text{Fisher} \\
+PW &= \frac{595{,}508}{1.166^3} = \mathbf{375{,}657} &&\text{the same!}
+\end{aligned}$$
+
+![Two roads to the same present worth of 375,657 naira: 500,000 real naira divided by 1.10 three times, or 595,508 nominal naira divided by 1.166 three times.](images/ecn451-two-roads-home.svg)
+
+**The mistake.** If you divide the real ₦500,000 by $1.166^3$, you get ₦315,409. You lose ₦60,248 only because you mixed them.
 
 ## Common pitfalls
 <!-- bite: 39aa56f4-cc5e-4f0c-b440-c61954cfbfc2 -->
 
-1. **Subtracting when rates are large.** 25% nominal with 20% inflation is a real rate of 1.25/1.20 − 1 = 4.17%, not 5%.
-2. **Calling a one-off price rise inflation.** Inflation is sustained and general.
-3. **Mixing real and nominal.** Discount real cash flows with a real rate and nominal cash flows with a nominal rate, never one with the other.
+1. **Reading index points as percent.** From 120 to 132 is 12 points, but 10%.
+2. **Dividing by the new index.** Divide by where you **started**.
+3. **Multiplying to find a real value.** When prices rise, the real value is smaller. Divide.
+4. **Subtracting when the rates are large.** Use the Fisher equation.
+5. **Forgetting the last part of $d$.** It is $i + f + i \times f$, not only $i + f$.
+6. **Mixing real and nominal.** Match the money and the rate.
 
-## Common pitfalls continued
-<!-- bite: 56e2c69c-f17e-4419-b6af-f335a8b9595a -->
-
-4. **Reading index points as a percent.** A CPI move from $120$ to $132$ is $12$ points, but the inflation rate is $12 \div 120 = 10\%$ (worked example 1). The denominator is the starting index, always.
-5. **Dividing by the index the wrong way round.** Real is nominal **divided by** the index ratio. Multiplying ₦75,000 by $1.25$ gives ₦93,750 — inflation added twice instead of removed once.
-6. **Dropping the cross term $if$ in the combined rate.** $d = i + f + if$, not $i + f$. At $i = 25\%$ and $f = 20\%$ the cross term alone is $5$ percentage points — larger than many real returns.
-
-## Limits: what an index cannot settle
+## Limits: one number for a whole country
 <!-- bite: 29691045-62c5-4e65-b050-c138c2eabd53 -->
 
-- **The basket is a choice, not a fact of nature.** CPI, the GDP deflator and PPI weight different goods, so they give different inflation rates for the same year. Named-rate questions in an exam will tell you which to use; real decisions should say which index they used.
-- **Changing the base year changes the index level, not the rate.** Rebasing the CPI renumbers every value but leaves $\pi_t$ untouched — a $10\%$ inflation year stays $10\%$ whatever the base year is set to.
-- **Fisher assumes one inflation rate for everything.** Your costs may inflate faster than the general basket (fuel, imported parts). The equation is exact for the $f$ you feed it; choosing that $f$ for a specific project is judgement, and lesson 10 shows inflation corrupting tax calculations even when everyone agrees on the rate.
+1. **Your basket is not the average basket.** If you spend most of your money on food and food rises fastest, your own inflation is higher than the news says.
+2. **Different indices give different answers.** CPI, PPI and the GDP deflator look at different things. Always say which one you used.
+3. **Next year's inflation is a guess.** The Fisher equation is exact, but only for the $f$ you give it.
+4. **Prices don't rise together.** Diesel can rise by 40% while a phone gets cheaper. For a project, ask about the prices that matter to it.
 
 ## Check your understanding
 <!-- bite: dd2aef45-8245-4091-ac38-abf356a0d3ad -->
 
 Try each one before you open the answer.
 
-1. <!-- q: exact id="ab5e584f" answer="10" accept="10%|0.1|0.10" -->
-   A country's consumer price index was 250 last year and is 275 this year. What is the inflation rate, in percent?
-
-   <details><summary>Answer</summary>
-
-   (275 − 250)/250 × 100 = 25/250 × 100 = 10%.
-
-   </details>
-
-2. <!-- q: exact id="35ed42b8" answer="0.0550459" sigfigs="3" accept="5.50%|5.5%|5.50|5.5" -->
-   A bank pays a nominal rate of 15% and inflation is 9%. Use the Fisher equation to find the real interest rate, as a decimal.
-
-   <details><summary>Answer</summary>
-
-   $1 + i_{\text{real}} = 1.15/1.09 = 1.0550$, so $i_{\text{real}} = 0.0550$, about 5.50%. (The quick approximation, 15% − 9% = 6%, is a little high.)
-
-   </details>
-
-3. <!-- q: exact id="0ea93ea3" answer="0.134" sigfigs="3" accept="13.4%|13.4" -->
-   A firm wants a real return of 8%, and inflation is expected to be 5%. What nominal rate should it use, as a decimal?
-
-   <details><summary>Answer</summary>
-
-   1 + i_nominal = 1.08 × 1.05 = 1.134, so i_nominal = 0.134, which is 13.4%. (Or d = 0.08 + 0.05 + 0.08 × 0.05 = 0.134.)
-
-   </details>
-
-4. <!-- q: exact id="ee1fb51e" answer="80000" accept="80,000|₦80,000" -->
-   A worker's nominal wage is ₦100,000 a month. The price index is 1.25 (prices are 25% above the base year). What is the real wage, in base-year naira?
-
-   <details><summary>Answer</summary>
-
-   Real value = nominal ÷ price index = 100,000 ÷ 1.25 = ₦80,000.
-
-   </details>
-
-5. <!-- q: mcq id="d1031a03" -->
+1. <!-- q: mcq id="d1031a03" -->
    Workers win a big pay rise, firms raise prices to cover it, and workers then demand another pay rise. What type of inflation is this?
 
    - [ ] Demand-pull
@@ -266,76 +313,163 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Built-in inflation: higher wages raise prices and higher prices raise wages, in a spiral.
+   Built-in inflation. Higher wages raise prices, and higher prices raise wages, again and again.
 
    </details>
 
-6. <!-- q: open id="0864f291" -->
-   Why are both the words "sustained" and "general" needed in the definition of inflation?
+2. <!-- q: mcq id="7c2e90d5" -->
+   Your savings account pays 12% a year, and inflation is 18%. What is happening to your savings?
+
+   - [ ] You have fewer naira, and they buy less
+   - [x] You have more naira, but they buy less
+   - [ ] You have more naira, and they buy more
+   - [ ] Nothing changes
 
    <details><summary>Answer</summary>
 
-   "Sustained" means the rise continues over time, so a one-off jump is not inflation. "General" means it covers the price level of goods and services as a whole, so a rise in one price (like tomatoes after a bad harvest) is not inflation either. Inflation reduces the purchasing power of money only when most prices keep rising.
+   You have more naira, but they buy less. Prices rise faster than the bank pays, so the real interest rate is negative.
+
+   </details>
+
+3. <!-- q: mcq id="f4a16b38" -->
+   An engineer estimates that a repair in year 4 will cost ₦900,000 in today's prices. Which rate should bring this amount to the present?
+
+   - [x] The real rate
+   - [ ] The nominal rate
+   - [ ] The inflation rate
+   - [ ] The real rate plus twice the inflation rate
+
+   <details><summary>Answer</summary>
+
+   The real rate. "In today's prices" means that the amount is real, so inflation is already taken out of it.
+
+   </details>
+
+4. <!-- q: open id="0864f291" -->
+   Why are both the words "sustained" and "general" needed in the definition of inflation? (2 marks)
+
+   <details><summary>Answer</summary>
+
+   1. **Sustained** means the rise continues over time. One jump in prices is not inflation.
+   2. **General** means most goods and services rise. If only tomatoes go up after a bad harvest, that is not inflation.
+
+   </details>
+
+5. <!-- q: open id="2d8b57fe" -->
+   State the rule for matching cash flows with interest rates under inflation, and say what goes wrong in each case when the rule is broken. (4 marks)
+
+   <details><summary>Answer</summary>
+
+   Discount nominal cash flows with a nominal rate, and real cash flows with a real rate.
+
+   1. Nominal cash flows with a real rate: inflation is never taken out, so the present worth is too high.
+   2. Real cash flows with a nominal rate: inflation is taken out twice, so the present worth is too low.
+
+   The Fisher equation changes one rate into the other.
 
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: 518353a6-ac12-454c-beb5-47e82854b0b3 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
-1. <!-- q: exact id="9e3b006b" answer="6" accept="6%|0.06" -->
-   A country's consumer price index was 300 last year and is 318 this year. What is the inflation rate, in percent?
+1. <!-- q: exact id="ab5e584f" answer="10" accept="10%|0.1|0.10" -->
+   A country's consumer price index was 250 last year and is 275 this year. What is the inflation rate, in percent?
 
    <details><summary>Answer</summary>
 
-   $\pi = \frac{318 - 300}{300} \times 100 = \frac{18}{300} \times 100 = \mathbf{6\%}$.
+   $f = \dfrac{\text{index now} - \text{index before}}{\text{index before}} \times 100$
+
+   - (275 − 250) ÷ 250 × 100
+   - 25 ÷ 250 × 100 = **10%**
 
    </details>
 
-2. <!-- q: exact id="604d3a5a" answer="75000" accept="75,000|₦75,000" -->
-   A worker's nominal wage is ₦90,000 a month. The price index is 1.2 (prices are 20% above the base year). What is the real wage, in base-year naira?
+2. <!-- q: exact id="ee1fb51e" answer="80000" accept="80,000|₦80,000" -->
+   A worker's nominal wage is ₦100,000 a month. The price index is 1.25, so prices are 25% above the base year. What is the real wage, in base-year naira?
 
    <details><summary>Answer</summary>
 
-   $\text{Real wage} = \frac{90{,}000}{1.2} = \mathbf{₦75{,}000}$.
+   $\text{Real value} = \dfrac{\text{nominal value}}{\text{price index}}$
+
+   - 100,000 ÷ 1.25 = **₦80,000**
 
    </details>
 
-3. <!-- q: exact id="6019989a" answer="0.04918033" sigfigs="3" accept="4.92%|4.92" -->
-   A bank pays a nominal rate of 28% and inflation is 22%. Use the Fisher equation to find the real interest rate, as a decimal. (Do not just subtract.)
+3. <!-- q: exact id="58e3ac07" answer="1728000" accept="1,728,000|₦1,728,000" -->
+   A generator costs ₦1,000,000 today, and its price rises by 20% a year. What will it cost in 3 years, in naira?
 
    <details><summary>Answer</summary>
 
-   $i_{\text{real}} = \frac{1.28}{1.22} - 1 = 1.04918033 - 1 = \mathbf{0.0492}$, about $4.92\%$. Subtracting would give $6\%$ — nearly a fifth too high at these rates.
+   $\text{Nominal value} = \text{real value} \times (1 + f)^t$
+
+   - 1,000,000 × 1.2³
+   - 1,000,000 × 1.728 = **₦1,728,000**
 
    </details>
 
-4. <!-- q: exact id="8168db16" answer="0.1655" sigfigs="3" accept="16.55%|16.55" -->
-   A firm wants a real return of 5%, and inflation is expected to be 11%. What nominal rate should it use, as a decimal?
+4. <!-- q: exact id="35ed42b8" answer="0.0550459" sigfigs="3" accept="5.50%|5.5%|5.50|5.5" -->
+   A bank pays a nominal rate of 15%, and inflation is 9%. Use the Fisher equation to find the real interest rate, as a decimal.
 
    <details><summary>Answer</summary>
 
-   $1 + i_{\text{nominal}} = 1.05 \times 1.11 = 1.1655$, so $i_{\text{nominal}} = \mathbf{0.1655}$, or $16.55\%$ — the $11 + 5$ plus the $0.55$ cross term.
+   $i_{\text{real}} = \dfrac{1 + i_{\text{nominal}}}{1 + f} - 1$
+
+   - 1.15 ÷ 1.09 − 1
+   - 1.0550 − 1 = **0.0550**, which is 5.50%
+
+   </details>
+
+5. <!-- q: exact id="0ea93ea3" answer="0.134" sigfigs="3" accept="13.4%|13.4" -->
+   A firm wants a real return of 8%, and inflation is expected to be 5%. What nominal rate should it use, as a decimal?
+
+   <details><summary>Answer</summary>
+
+   $1 + i_{\text{nominal}} = (1 + i_{\text{real}})(1 + f)$
+
+   - 1.08 × 1.05 = 1.134
+   - 1.134 − 1 = **0.134**, which is 13.4%
+
+   </details>
+
+6. <!-- q: exact id="a90d4c62" answer="562208" sigfigs="4" tolerance="100" accept="562,208|₦562,208" -->
+   A contract will pay you exactly ₦750,000 in 2 years. The real rate is 10%, and inflation is 5%. What is the present worth of the payment, in naira?
+
+   <details><summary>Answer</summary>
+
+   The ₦750,000 is the amount you will count, so it is nominal. Find the nominal rate first.
+
+   $1 + i_{\text{nominal}} = (1 + i_{\text{real}})(1 + f)$
+
+   - 1.10 × 1.05 = 1.155
+
+   $PW = \dfrac{F}{(1 + i_{\text{nominal}})^n}$
+
+   - 750,000 ÷ 1.155²
+   - 750,000 ÷ 1.334025 = **₦562,208**
 
    </details>
 
 ## Before moving on
 <!-- bite: f0f96b5d-c8a2-41fc-803f-47e1704210a7 -->
 
-You can measure inflation, convert between nominal and real values, and use the Fisher equation both ways. **Next:** [[engineering-economics/10-inflation-2|Inflation 2]]: how inflation raises tax for people and companies.
+You can measure inflation, move between real and nominal, and use the Fisher equation both ways. If you can explain how you got more naira and less rice, move on.
+
+**Next:** [[engineering-economics/10-inflation-2|Inflation 2]]. Your pay goes up by 20%, and prices go up by 20%, so nothing changed. Then why does the government now take more tax from you?
 
 ## Related
 <!-- bite: 73bd5509-1231-4901-af17-04787236a147 -->
 
-- Previous: [[engineering-economics/08-nominal-and-effective-interest|08 — Nominal and Effective Interest]] — stated versus effective rates, the nominal side of Fisher.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/08-nominal-and-effective-interest|Nominal and Effective Interest]]: the other meaning of *nominal rate*.
+- [[engineering-economics/18-depreciation-4|Depreciation 4]]: what inflation does to the tax saving from depreciation.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 844048a6-f638-4d8e-9435-0f2259dde900 -->
 
-**Level:** Beginner. **Covers:** the definition and measurement of inflation, the three price indices, the types of inflation, nominal and real values, the Fisher equation, its approximation, and the combined rate, in five formula-first worked examples (an inflation rate including a deflation case, stripping inflation from a wage, Fisher rearranged for the real rate, building a nominal rate from real plus inflation, and discounting with the combined rate), each pictured, with pitfalls extended to six, a limits bite, and a worked-problems quiz.
+**Level:** Beginner.
 
-**Where it sits:** lesson 09 of 38, part 1 of 2 on inflation.
+**Covers:** what inflation is, its causes, price indices, nominal and real values, the Fisher equation, the combined rate, and matching cash flows with rates, with six worked examples: a price index, a pay rise, the next oven, savings measured in rice, a nominal MARR, and one payment by two ways.
 
-**Source:** the author's own GEG 501 note, section 5 (lecture 3 and the FE review slides). The CPI and salary examples were added for this lesson.
+**Source:** the author's own GEG 501 note, section 5 (lecture 3 and the FE review slides). The causes, the price of the next oven and the rule for matching cash flows were filled out from standard engineering economics. The amounts are made-up numbers.

@@ -145,9 +145,9 @@ $EAC(Y) = 30{,}000(0.1874) + 2{,}400 = 5{,}622 + 2{,}400 = \mathbf{₦8{,}022}$ 
 
 </details>
 
-### (c) Discounting a real amount
+### (c) Discounting a nominal amount
 <!-- q: exact id="4d831657" marks="3" answer="399910" sigfigs="4" tolerance="20" accept="399,910" -->
-The real ₦600,000 due in 3 years is discounted at the combined rate from real 8% and inflation 6%. What is its present worth, in naira? (3 marks)
+A contract will pay a nominal ₦600,000 in 3 years. The real rate is 8% and inflation is 6%. Discount it at the combined (nominal) rate. What is its present worth, in naira? (3 marks)
 
 <details><summary>Solution</summary>
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img">
+<title>The price index rises from 120 to 132. The extra 12 is 10 percent of 120</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The consumer price index</text>
+<rect x="60.0" y="101.8" width="80.0" height="168.2" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="93.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">120</text>
+<text x="100.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">last year</text>
+<rect x="360.0" y="101.8" width="80.0" height="168.2" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="360.0" y="85.0" width="80.0" height="16.8" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="400.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">132</text>
+<text x="400.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">this year</text>
+<line x1="40.0" y1="270.0" x2="660.0" y2="270.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="20.0" y="330.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The orange part is 12. Out of 120, that is 10%.</text>
+</svg>

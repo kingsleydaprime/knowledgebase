@@ -366,53 +366,6 @@ def ee03_cost_sheet_loss():
 
 # ---------- lesson 08 ----------
 
-# ---------- lesson 09 ----------
-
-def ee09_price_index():
-    assert close((132 - 120) / 120, 0.1, 1e-9)
-    bars('ee-09-price-index.svg',
-         'Consumer price index rising from 120 last year to 132 this year: the increase of 12 on a base of 120 is '
-         'an inflation rate of 10 percent',
-         [(('Last year',), 120, PIX), (('This year',), 132, ORANGE)],
-         145, 'price index', lambda v: f'{v:.0f}')
-
-
-def ee09_real_salary():
-    assert 75000 / 1.25 == 60000
-    bars('ee-09-real-salary.svg',
-         'Nominal wage of 75,000 naira against its real wage of 60,000 naira in base-year prices: dividing by the '
-         'price index 1.25, prices 25 percent above the base year, removes the inflation part of the rise',
-         [(('Nominal', 'wage'), 75000, PIX), (('Real', 'wage'), 60000, ACCENT)],
-         85000, '₦', money)
-
-
-def ee09_fisher_growth():
-    assert close(1.12 / 1.04 - 1, 0.07692308, 1e-8) and close(1.07692308 * 1.04, 1.12, 1e-8)
-    s = Svg(720, 260, 'The Fisher equation as two steps of growth over one year: 1.00 naira grows by the real rate '
-                      'of 7.69 percent to 1.0769 naira, then by inflation of 4 percent to 1.12 naira, which is the '
-                      'nominal growth of 12 percent; nominal growth is real growth and inflation compounded together')
-    boxes = [(30, '₦1.00', 'today', PIX), (250, '₦1.0769', 'after real growth\\n×1.0769 (+7.69%)', ACCENT),
-             (490, '₦1.12', 'nominal in 1 year\\n×1.04 inflation (+4%)', ORANGE)]
-    for x, big, small, color in boxes:
-        s.rect(x, 70, 190, 105, '#ffffff', stroke=color, width=2.5)
-        s.text(x + 95, 118, big, size=20, color=color, weight='bold')
-        for j, ln in enumerate(small.split('\\n')):
-            s.text(x + 95, 142 + j * 18, ln, size=12, color='#374151')
-    for x in (220, 440):
-        s.line(x, 122, x + 30, 122, color=INK, width=2.5)
-        s.path(f'M {x + 22:.1f} 114.0 L {x + 30:.1f} 122.0 L {x + 22:.1f} 130.0', INK, 2.5)
-    s.text(360, 218, '1 + nominal = (1 + real) × (1 + inflation)', size=14, color=INK, weight='bold')
-    s.save('ee-09-fisher-growth.svg', OUT)
-
-
-def ee09_combined_discount():
-    assert close(500000 * 1.166 ** -3, 315409.20, 0.01)
-    timeline('ee-09-combined-discount.svg',
-             'Discounting a real future amount with the combined rate: 500,000 naira in year 3 at a real rate of '
-             '10 percent and inflation of 6 percent uses the combined rate of 16.6 percent, giving a present worth '
-             'of 315,409 naira today',
-             3, [(3, 500000, '+500,000')], equiv='P = 315,409 today', equiv_year=0, equiv_anchor='start')
-
 
 if __name__ == '__main__':
     check_sweep_numbers()
@@ -423,10 +376,6 @@ if __name__ == '__main__':
     ee03_marginal_cost()
     ee03_cost_sheet()
     ee03_cost_sheet_loss()
-    ee09_price_index()
-    ee09_real_salary()
-    ee09_fisher_growth()
-    ee09_combined_discount()
 
 
 # ---------- wave 3 (lessons 10-19), appended; existing functions unchanged ----------
@@ -1774,23 +1723,6 @@ def ee_lonely03():
     s.save('ee-lonely03-ac.svg', OUT)
 
 
-def ee_lonely09_pi():
-    bars('ee-lonely09-pi.svg',
-         'Measuring inflation from the consumer price index: the index rises from 180 to 207, an increase of '
-         '27 on a base of 180, an inflation rate of 15 percent',
-         [(('Last year', '180'), 180, PIX), (('This year', '207'), 207, ORANGE)],
-         230, 'price index', lambda v: f'{v:.0f}')
-
-
-def ee_lonely09_combined():
-    assert close(800000 / 1.188 ** 2, 566836, 1)
-    timeline_wide('ee-lonely09-combined.svg',
-                  'Discounting with the combined rate on fresh figures: 800,000 naira in 2 years at a real '
-                  'rate of 10 percent and inflation of 8 percent uses the combined rate of 18.8 percent, '
-                  'giving a present worth of 566,836 naira today',
-                  2, [(2, 800000, '+800,000')], equiv='P = 566,836 today', equiv_year=0, equiv_anchor='start')
-
-
 def ee_lonely21_curve():
     b = math.log(.9) / math.log(2)
     s = Svg(640, 400, 'Learning curve on a fresh 90 percent rate with first unit 250 hours: hours per unit fall '
@@ -1900,8 +1832,6 @@ if __name__ == '__main__':
     check_sweep_numbers_30_38()
     ee_lonely02()
     ee_lonely03()
-    ee_lonely09_pi()
-    ee_lonely09_combined()
     ee_lonely21_curve()
     ee_cp1_cashflow()
     ee_cp2_bv()

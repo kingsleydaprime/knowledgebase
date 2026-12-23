@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 14, 15, 16, 17, 18, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 09, 11, 12, 13, 14, 15, 16, 17, 18, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -778,6 +778,104 @@ def lesson_08():
              'the replacements and 300,000 for the running cost', 'What the ₦583,797 is for',
              [('the first pump', [('', 120_000, BLUE)]), ('all the later pumps', [('', fund, ORANGE)]),
               ('running it, forever', [('', 300_000, GREEN)])], 'Only the first part is spent today. The rest stays in the bank.')
+
+
+# ---------------- lesson 09 ----------------
+
+NEXT_OVEN = [2_500_000 * 1.1 ** y for y in range(6)]
+
+
+def real_rate(nominal, f):
+    return (1 + nominal) / (1 + f) - 1
+
+
+def nominal_rate(real, f):
+    assert close(100 * ((1 + real) * (1 + f) - 1), 100 * (real + f + real * f))
+    return (1 + real) * (1 + f) - 1
+
+
+def check_09():
+    # the rice, and 4
+    assert 800_000 / 80_000 == 10 and close(800_000 * 1.10, 880_000) and close(80_000 * 1.15, 92_000)
+    assert round(880_000 / 92_000, 3) == 9.565 and round(1.10 / 1.15, 4) == 0.9565 and round(real_rate(0.10, 0.15), 4) == -0.0435
+    # 1: the index
+    assert (132 - 120) / 120 == 0.1 and (199.5 - 210) / 210 == -0.05
+    # 2 and 3: the salary and the oven
+    assert close(165_000 / 1.2, 137_500) and round(1.1 ** 5, 5) == 1.61051
+    assert [round(v) for v in NEXT_OVEN] == [2_500_000, 2_750_000, 3_025_000, 3_327_500, 3_660_250, 4_026_275]
+    assert 4_026_275 - 2_500_000 == 1_526_275
+    # the quick way
+    for n, f, true in ((0.05, 0.02, 2.94), (0.15, 0.10, 4.55), (0.40, 0.30, 7.69)):
+        assert round(100 * real_rate(n, f), 2) == true
+    # 5: the nominal MARR
+    assert round(nominal_rate(0.08, 0.15), 6) == 0.242 and round(100 * 1.08 * 1.15, 2) == 124.20
+    # 6: one payment, two ways, and the mistake
+    assert round(500_000 / 1.1 ** 3) == 375_657 and round(500_000 * 1.06 ** 3) == 595_508
+    assert round(nominal_rate(0.10, 0.06), 6) == 0.166 and round(595_508 / 1.166 ** 3) == 375_657
+    assert round(500_000 / 1.166 ** 3) == 315_409 and 375_657 - 315_409 == 60_248
+    # the quiz, and mock exam 3's nominal 600,000
+    assert (275 - 250) / 250 == 0.1 and 100_000 / 1.25 == 80_000 and round(M * 1.2 ** 3) == 1_728_000
+    assert round(real_rate(0.15, 0.09), 7) == 0.0550459 and round(nominal_rate(0.08, 0.05), 6) == 0.134
+    assert round(1.155 ** 2, 6) == 1.334025 and round(750_000 / 1.155 ** 2) == 562_208 and real_rate(0.12, 0.18) < 0
+    assert round(600_000 / (1 + nominal_rate(0.08, 0.06)) ** 3) == 399_910
+
+
+def steps(name, title, heading, rows, note):
+    """Rows of boxes joined by arrows. rows: (label, [(text in box, text under it)], [text over each arrow])"""
+    s = Svg(700, 60 + 130 * len(rows) + 30, title)
+    s.text(20, 28, heading, size=15, anchor='start', weight='bold')
+    for r, (lab, boxes, ops) in enumerate(rows):
+        y, w, gap = 72 + 130 * r, 130, (660 - 130 * len(boxes)) / (len(boxes) - 1)
+        s.text(20, y - 12, lab, size=14, anchor='start')
+        for j, (txt, sub) in enumerate(boxes):
+            x = 20 + j * (w + gap)
+            s.rect(x, y, w, 50, '#dbeafe', stroke=BLUE, width=1.5)
+            s.text(x + w / 2, y + 32, txt, size=18, weight='bold')
+            s.text(x + w / 2, y + 72, sub, size=14)
+            if j < len(ops):
+                arrow(s, x + w + 6, y + 25, x + w + gap - 6, y + 25, RED, 3)
+                s.text(x + w + gap / 2, y + 12, ops[j], size=14, color=RED, weight='bold')
+    s.text(20, 72 + 130 * len(rows), note, size=14, anchor='start', color=GREEN, weight='bold')
+    s.save(name, OUT)
+
+
+def rice_bags():
+    s = Svg(700, 270, 'Bags of rice: 10 bags before saving, and about 9.57 bags after one year in the bank')
+    s.text(20, 28, 'How much rice can your money buy?', size=15, anchor='start', weight='bold')
+    for y, lab, bags in ((74, 'before: ₦800,000 at ₦80,000 a bag', 10), (164, 'after: ₦880,000 at ₦92,000 a bag', 880 / 92)):
+        s.text(20, y - 12, lab, size=14, anchor='start')
+        for j in range(10):
+            s.rect(20 + 54 * j, y, 46, 44, PALE)
+            part = min(1, bags - j)
+            s.rect(20 + 54 * j, y, 46 * part, 44, BLUE)
+        s.text(570, y + 28, f'{bags:.3g} bags', size=16, anchor='start', weight='bold')
+    s.text(20, 250, 'More naira, but less rice. The grey part is what you lost.', size=14, anchor='start', color=GREEN, weight='bold')
+    s.save('ecn451-rice-bags.svg', OUT)
+
+
+def lesson_09():
+    columns('ecn451-price-index.svg', 'The price index rises from 120 to 132. The extra 12 is 10 percent of 120',
+            'The consumer price index', [('last year', [(120, BLUE, '')], '120'), ('this year', [(120, BLUE, ''), (12, ORANGE, '')], '132')],
+            'The orange part is 12. Out of 120, that is 10%.')
+    columns('ecn451-pay-rise.svg', 'The old salary is 150,000 naira. The new one is 165,000, but it buys only what 137,500 '
+            'bought before', 'Your salary, before and after',
+            [('old salary', [(150_000, BLUE, '')], '₦150,000'), ('new salary', [(165_000, ORANGE, '')], '₦165,000'),
+             ('what the new one buys', [(137_500, GREEN, '')], '₦137,500')], 'The number went up. What it buys went down.')
+    columns('ecn451-next-oven.svg', 'The price of the same oven: 2,500,000 naira today, then 2,750,000, 3,025,000, 3,327,500, '
+            '3,660,250 and 4,026,275 in year 5', 'The price of the same oven',
+            [('today' if y == 0 else f'year {y}', [(2_500_000, BLUE, '')] + ([(v - 2_500_000, ORANGE, '')] if y else []), naira(v))
+             for y, v in enumerate(NEXT_OVEN)], 'Blue is the price today. Orange is inflation.')
+    rice_bags()
+    steps('ecn451-real-then-inflation.svg', '100 naira grows by the real rate to 108, then by inflation to 124.20. Together '
+          'that is 24.2 percent', 'What ₦100 must become in one year',
+          [('first the real gain, then the rising prices', [('₦100', 'today'), ('₦108', 'you are 8% richer'),
+                                                            ('₦124.20', 'prices are covered too')], ['× 1.08', '× 1.15'])],
+          '1.08 × 1.15 = 1.242, so the nominal rate is 24.2%.')
+    steps('ecn451-two-roads-home.svg', 'Two roads to the same present worth of 375,657 naira: 500,000 real naira divided by '
+          '1.10 three times, or 595,508 nominal naira divided by 1.166 three times', 'Two roads to the same present worth',
+          [('real money with the real rate', [('₦500,000', 'real, year 3'), ('₦375,657', 'today')], ['÷ 1.10³']),
+           ('nominal money with the nominal rate', [('₦595,508', 'nominal, year 3'), ('₦375,657', 'today')], ['÷ 1.166³'])],
+          'Match the money and the rate, and both roads agree.')
 
 
 # ---------------- lesson 11 ----------------
@@ -1752,6 +1850,7 @@ if __name__ == '__main__':
     check_06()
     check_07()
     check_08()
+    check_09()
     check_11()
     check_12()
     check_13()
@@ -1768,6 +1867,7 @@ if __name__ == '__main__':
     lesson_06()
     lesson_07()
     lesson_08()
+    lesson_09()
     lesson_11()
     lesson_12()
     lesson_13()
@@ -1777,4 +1877,4 @@ if __name__ == '__main__':
     lesson_17()
     lesson_18()
     lesson_19()
-    print('ecn451: numbers checked, 110 pictures drawn')
+    print('ecn451: numbers checked, 116 pictures drawn')
