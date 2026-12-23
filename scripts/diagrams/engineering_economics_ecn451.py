@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 11, 12, 13, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -997,6 +997,195 @@ def lesson_12():
             'Orange is the interest. The last column is the future worth.')
 
 
+# ---------------- lesson 13 ----------------
+
+OVEN = [-2_500_000] + [700_000] * 4 + [1_000_000]
+QUARRY = [-10_000_000, 23_000_000, -13_200_000]
+
+
+def rate_between(i1, pw1, i2, pw2):
+    """Where the straight line between two trials crosses 0."""
+    return i1 + (i2 - i1) * pw1 / (pw1 - pw2)
+
+
+def true_irr(flows, lo=0.0, hi=1.0):
+    """The IRR of flows that change sign once, by halving."""
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if present_worth(flows, mid) > 0 else (lo, mid)
+    return lo
+
+
+def err(flows, outside):
+    """Costs back to today and receipts on to the end, both at the outside rate."""
+    n = len(flows) - 1
+    cost = sum(-v / (1 + outside) ** y for y, v in enumerate(flows) if v < 0)
+    end = sum(v * (1 + outside) ** (n - y) for y, v in enumerate(flows) if v > 0)
+    return (end / cost) ** (1 / n) - 1
+
+
+def check_13():
+    def f(*a):
+        return round(factor(*a), 4)
+
+    # the curve, the palm oil and the grinder
+    assert sum(OVEN) == 1_300_000 and round(present_worth(OVEN, 0.12)) == 193_571 and present_worth(OVEN, 0.20) < 0
+    assert close(250_000 / 200_000 - 1, 0.25)
+    assert close(220_000 * 1.2, 264_000) and 264_000 - 144_000 == 120_000 and close(120_000 * 1.2, 144_000)
+    assert close(present_worth([-220_000, 144_000, 144_000], 0.20), 0)
+    # 2: the oven
+    assert (f('P/A', 0.14, 5), f('P/F', 0.14, 5), f('P/A', 0.15, 5), f('P/F', 0.15, 5)) == (3.4331, 0.5194, 3.3522, 0.4972)
+    assert close(700_000 * 3.4331, 2_403_170) and close(300_000 * 0.5194, 155_820)
+    assert close(700_000 * 3.3522, 2_346_540) and close(300_000 * 0.4972, 149_160)
+    assert 2_403_170 + 155_820 - 2_500_000 == 58_990 and 2_346_540 + 149_160 - 2_500_000 == -4_300
+    assert round(rate_between(14, 58_990, 15, -4_300), 2) == 14.93 == round(100 * true_irr(OVEN), 2)
+    # 3: the second shop
+    at17, at18 = ([round(v) for v in worth_today(SHOP2[1:], i)] for i in (0.17, 0.18))
+    assert at17 == [341_880, 438_308, 561_934, 160_095] and at18 == [338_983, 430_911, 547_768, 154_737]
+    assert sum(at17) == 1_502_217 and sum(at18) == 1_472_399
+    assert round(rate_between(17, 2_217, 18, -27_601), 2) == 17.07 == round(100 * true_irr(SHOP2), 2)
+    assert round(rate_between(10, present_worth(SHOP2, 0.10), 20, present_worth(SHOP2, 0.20)), 2) == 17.40
+    # 4: two stalls, and the extra money
+    assert close(130 / 100, 1.30) and close(250 / 200, 1.25) and close((250 - 130) / (200 - 100), 1.20)
+    assert round(130_000 / 1.1 - 100_000) == 18_182 and round(250_000 / 1.1 - 200_000) == 27_273
+    # the quarry has two IRRs, and one ERR
+    assert all(abs(present_worth(QUARRY, i)) < 1e-3 for i in (0.10, 0.20)) and present_worth(QUARRY, 0.15) > 0
+    assert present_worth(QUARRY, 0.05) < 0 and present_worth(QUARRY, 0.25) < 0
+    # 5: the oven's ERR
+    assert 2 ** 5 == 32 and f('F/A', 0.12, 5) == 6.3528 and close(700_000 * 6.3528, 4_446_960)
+    assert close(4_746_960 / 2_500_000, 1.898784) and round(1.898784 ** 0.2, 4) == 1.1368
+    assert round(100 * err(OVEN, 0.12), 2) == 13.68 and round(compound(700_000, 0.12, 4)) == 1_101_464
+    # quiz
+    assert close(1_080 / 900, 1.2) and close(1_950 / 1_500, 1.3) and rate_between(8, 60, 10, -20) == 9.5
+    assert round(rate_between(12, 28.06, 14, -24.01), 2) == 13.08
+    assert round(400 * factor('P/A', 0.20, 3)) == 843 and round(400 * factor('P/A', 0.25, 3)) == 781
+    assert all(abs(present_worth([-5_000_000, 12_000_000, -7_150_000], i)) < 1e-3 for i in (0.10, 0.30))
+    assert f('P/A', 0.09, 3) == 2.5313 and close(400_000 * 2.5313, 1_012_520) and close(400_000 * 2.4869, 994_760)
+    assert round(rate_between(9, 12_520, 10, -5_240), 2) == 9.70 == round(100 * true_irr([-1_000_000] + [400_000] * 3), 2)
+    assert close(300_000 * 1.1 + 300_000, 630_000) and round(100 * err([-500_000, 300_000, 300_000], 0.10), 2) == 12.25
+
+
+def rate_plot(title, heading, flows, xr, yr, xt, yt, unit=1_000):
+    """Present worth against the rate in percent, with a line at 0. Returns the picture and its axes, not yet saved."""
+    s = Svg(700, 380, title)
+    p = Plot(s, 100, 310, 540, 250, xr, yr)
+    p.axes(xt=xt, yt=yt)
+    s.line(p.X(xr[0]), p.Y(0), p.X(xr[1]), p.Y(0), INK, 1.5)
+    p.curve(lambda r: present_worth(flows, r / 100) / unit, BLUE, *xr)
+    s.text(370, 360, 'interest rate (%)', size=13)
+    s.text(100, 30, heading, size=13, anchor='start')
+    return s, p
+
+
+def oven_rate_curve():
+    s, p = rate_plot('Present worth of the oven against the interest rate. It is 1,300,000 naira at 0 percent, 193,571 at '
+                     '12 percent, 0 at about 14.9 percent, and below 0 after that',
+                     'present worth of the oven (thousands of naira)', OVEN, (0, 30), (-800, 1400), (5, 10, 15, 20, 25, 30),
+                     (-800, -400, 0, 400, 800, 1200))
+    r = 100 * true_irr(OVEN)
+    s.circle(p.X(12), p.Y(193.571), 6, BLUE)
+    s.text(p.X(12) + 10, p.Y(193.571) - 12, 'at 12%: ₦193,571', size=14, color=BLUE, anchor='start', weight='bold')
+    s.circle(p.X(r), p.Y(0), 7, GREEN)
+    s.text(p.X(r) - 8, p.Y(0) + 28, 'PW = 0: the IRR', size=14, color=GREEN, anchor='end', weight='bold')
+    s.text(p.X(6), p.Y(1100), 'above 0: earns more than this rate', size=13, color=GREEN, anchor='start')
+    s.text(p.X(29.5), p.Y(-180), 'below 0: earns less', size=13, color=RED, anchor='end')
+    s.save('ecn451-oven-rate-curve.svg', OUT)
+
+
+def oven_line():
+    s = Svg(700, 350, 'A straight line joins plus 58,990 naira at 14 percent and minus 4,300 naira at 15 percent. It crosses 0 '
+                      'at 14.93 percent')
+    p = Plot(s, 100, 280, 500, 220, (13.8, 15.2), (-30, 70))
+    p.axes(xt=(14, 14.5, 15), yt=(0, 20, 40, 60))
+    s.line(p.X(13.8), p.Y(0), p.X(15.2), p.Y(0), INK, 1.5)
+    s.line(p.X(14), p.Y(58.99), p.X(15), p.Y(-4.3), ORANGE, 3)
+    s.line(p.X(14), p.Y(58.99), p.X(14), p.Y(0), GREY, 1.5, '5 4')
+    r = rate_between(14, 58.99, 15, -4.3)
+    s.circle(p.X(14), p.Y(58.99), 6, BLUE)
+    s.text(p.X(14) + 14, p.Y(58.99) + 2, '14%: +₦58,990', size=14, color=BLUE, anchor='start', weight='bold')
+    s.circle(p.X(15), p.Y(-4.3), 6, RED)
+    s.text(p.X(15) + 6, p.Y(-4.3) + 24, '15%: −₦4,300', size=14, color=RED, weight='bold')
+    s.circle(p.X(r), p.Y(0), 6, GREEN)
+    s.text(p.X(r) + 4, p.Y(0) - 16, 'IRR about 14.93%', size=14, color=GREEN, anchor='start', weight='bold')
+    s.text(350, 330, 'interest rate (%)', size=13)
+    s.text(100, 30, 'present worth (thousands of naira)', size=13, anchor='start')
+    s.save('ecn451-oven-line.svg', OUT)
+
+
+def shop_line():
+    s, p = rate_plot('Present worth of the second shop from 10 to 20 percent. The curve crosses 0 at 17.07 percent. The '
+                     'straight line from 10 to 20 percent crosses at 17.40 percent',
+                     'present worth of the second shop (thousands of naira)', SHOP2, (10, 20), (-100, 250),
+                     (10, 12, 14, 16, 18, 20), (-100, 0, 100, 200))
+    a, b = (present_worth(SHOP2, i) / 1_000 for i in (0.10, 0.20))
+    s.line(p.X(10), p.Y(a), p.X(20), p.Y(b), ORANGE, 2.5)
+    wide = rate_between(10, a, 20, b)
+    s.circle(p.X(100 * true_irr(SHOP2)), p.Y(0), 5, GREEN)
+    s.circle(p.X(wide), p.Y(0), 5, ORANGE)
+    s.text(p.X(17) - 8, p.Y(0) + 26, 'curve: 17.07%', size=14, color=GREEN, anchor='end', weight='bold')
+    s.text(p.X(wide) + 6, p.Y(0) - 16, 'long straight line: 17.40%', size=14, color='#b45309', weight='bold', anchor='start')
+    s.save('ecn451-shop-line.svg', OUT)
+
+
+def quarry():
+    s, p = rate_plot('Present worth of the quarry against the interest rate. It is 0 at 10 percent, just above 0 between '
+                     'them, and 0 again at 20 percent', 'present worth of the quarry (thousands of naira)', QUARRY, (5, 25),
+                     (-80, 40), (5, 10, 15, 20, 25), (-80, -40, 0, 40))
+    for r, dx, side in ((10, -8, 'end'), (20, 8, 'start')):
+        s.circle(p.X(r), p.Y(0), 7, RED)
+        s.text(p.X(r) + dx, p.Y(0) - 16, f'0 at {r}%', size=15, color=RED, anchor=side, weight='bold')
+    s.save('ecn451-quarry.svg', OUT)
+
+
+def three_rates():
+    s = Svg(700, 170, 'A line of rates: the MARR and outside rate at 12 percent, the ERR at 13.68 percent and the IRR at 14.93 '
+                      'percent')
+
+    def X(r):
+        return 60 + (r - 11) * 116
+
+    s.line(X(11), 95, X(16), 95, INK, 2)
+    for r in range(11, 17):
+        s.line(X(r), 89, X(r), 101, INK, 1.5)
+        s.text(X(r), 122, f'{r}%', size=13, color=GREY)
+    for r, lab, col in ((12, 'MARR', ORANGE), (100 * err(OVEN, 0.12), 'ERR', GREEN), (100 * true_irr(OVEN), 'IRR', BLUE)):
+        s.circle(X(r), 95, 8, col)
+        s.text(X(r), 52, lab, size=15, color='#b45309' if col == ORANGE else col, weight='bold')
+        s.text(X(r), 74, f'{r:.4g}%', size=14)
+    s.text(20, 152, 'The oven passes both ways: 13.68% and 14.93% are more than 12%.', size=14, anchor='start', color=GREEN,
+           weight='bold')
+    s.save('ecn451-three-rates.svg', OUT)
+
+
+def lesson_13():
+    oven_rate_curve()
+    two_bars('ecn451-palm-oil.svg', 'The trader paid 200,000 naira and got back 250,000: the 200,000 and another 50,000, which '
+             'is 25 percent of what was paid', 'One year of palm oil',
+             [('paid', [('', 200_000, RED)]), ('got back a year later', [('the ₦200,000', 200_000, BLUE), ('+25%', 50_000, GREEN)])],
+             'The extra ₦50,000 is 25% of ₦200,000.')
+    columns('ecn451-grinder.svg', 'Money still inside the grinder: 220,000 naira at the start, 264,000 after a year of 20 '
+            'percent, 120,000 after the first 144,000 is paid out, 144,000 after another year, and 0 after the second 144,000',
+            'The money still inside the grinder, earning 20% a year',
+            [('start', [(220_000, BLUE, '')], '₦220,000'), ('end of year 1', [(220_000, BLUE, ''), (44_000, ORANGE, '')], '₦264,000'),
+             ('take ₦144,000', [(120_000, BLUE, '')], '₦120,000'),
+             ('end of year 2', [(120_000, BLUE, ''), (24_000, ORANGE, '')], '₦144,000'), ('take ₦144,000', [(0, BLUE, '')], '₦0')],
+            'Orange is the 20% earned that year.')
+    oven_line()
+    shop_line()
+    two_bars('ecn451-stalls.svg', 'Present worth at 10 percent: the small stall with an IRR of 30 percent is worth 18,182 naira, '
+             'and the big stall with an IRR of 25 percent is worth 27,273 naira', 'Present worth of each stall at 10%',
+             [('small stall, IRR 30%', [('', 18_182, BLUE)]), ('big stall, IRR 25%', [('', 27_273, GREEN)])],
+             'The lower percentage brings more money.')
+    quarry()
+    columns('ecn451-oven-reinvested.svg', "The oven's money at the end of year 5. Each 700,000 naira has grown at 12 percent, the "
+            'earliest one the most, to 1,101,464. Selling the oven adds 300,000',
+            'What each amount has become at the end of year 5',
+            [(f'from year {y}', [(700_000, BLUE, '')] + ([(compound(700_000, 0.12, 5 - y) - 700_000, ORANGE, '')] if y < 5 else []),
+              naira(compound(700_000, 0.12, 5 - y))) for y in range(1, 6)] + [('oven sold', [(300_000, GREEN, '')], '₦300,000')],
+            'Orange is what the money earned outside the oven, at 12%.')
+    three_rates()
+
+
 # ---------------- lesson 19 ----------------
 
 M = 1_000_000
@@ -1130,6 +1319,7 @@ if __name__ == '__main__':
     check_08()
     check_11()
     check_12()
+    check_13()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
@@ -1140,5 +1330,6 @@ if __name__ == '__main__':
     lesson_08()
     lesson_11()
     lesson_12()
+    lesson_13()
     lesson_19()
-    print('ecn451: numbers checked, 71 pictures drawn')
+    print('ecn451: numbers checked, 80 pictures drawn')

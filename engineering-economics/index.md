@@ -46,7 +46,7 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 
 11. [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1: Ground Rules, MARR and Present Worth]]: the rules of a fair comparison, and valuing a project in today's money.
 12. [[engineering-economics/12-comparing-alternatives-2|12 — Comparing Alternatives 2: Annual Worth and Future Worth]]: comparing cost per year, which works even when lives differ.
-13. [[engineering-economics/13-comparing-alternatives-3|13 — Comparing Alternatives 3: Rate of Return]]: the percentage a project earns, and when it misleads.
+13. [[engineering-economics/13-comparing-alternatives-3|13 — Comparing Alternatives 3: Internal and External Rate of Return]]: the percentage a project earns, and when it misleads.
 14. [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4: Benefit-Cost Ratio, Payback and Choosing a Method]]: the ratio governments use, quick payback checks, and which method to pick.
 
 ### Part 4: Depreciation

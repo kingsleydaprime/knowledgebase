@@ -458,11 +458,7 @@ def check_sweep_numbers_10_19():
     assert close(buy_fixed, 2148.04, 0.01) and close(buy_fixed / 0.11, 19527.6, 0.5)
     assert close((-4200000 + 1700000 * pa(.1, 4)) * fp(.1, 4), 1740480, 0.5)
     assert close(3400 / 0.17, 20000, 1e-6)
-    # 13: IRR fresh interpolation + incremental
-    f = [-2000, 900, 900, 900]
-    assert close(npv(.15, f), 54.90, 0.01) and close(npv(.17, f), -11.37, 0.01)
-    assert close(15 + 2 * npv(.15, f) / (npv(.15, f) - npv(.17, f)), 16.66, 0.01)
-    assert close(1300 / 1.1 - 1000, 181.82, 0.01) and close(2500 / 1.1 - 2000, 272.73, 0.01)
+    # 13: quiz answers
     assert close(1080 / 900 - 1, 0.20, 1e-9) and close(1950 / 1500 - 1, 0.30, 1e-9)
     assert close(8 + 2 * 60 / (60 + 20), 9.5, 1e-9)
     # 14: BCR, payback (simple 2.75y, discounted ~3.30y), ROI/payout
@@ -607,44 +603,6 @@ def timeline_wide(name, title, n, arrows, equiv=None, equiv_year=None, equiv_anc
         s.text(ex, 48, equiv, size=14, color=DARKORANGE, anchor=equiv_anchor, weight='bold')
     s.save(name, OUT)
 
-
-
-# ---------- lesson 13 ----------
-
-def ee13_pw_interp():
-    from engineering_economics import npv
-    f = [-2000, 900, 900, 900]
-    p15, p17 = npv(.15, f), npv(.17, f)
-    assert close(p15, 54.90, 0.01) and close(p17, -11.37, 0.01)
-    s = Svg(640, 400, 'Present worth of investing 2,000 naira to receive 900 naira a year for 3 years: at 15 '
-                      'percent the present worth is plus 54.90 naira and at 17 percent it is minus 11.37 naira, '
-                      'so the straight line between the two trial points crosses zero at about 16.66 percent, '
-                      'the interpolated internal rate of return')
-    p = Plot(s, 100, 35, 430, 280, 12, 20, -120, 120)
-    p.axes(range(12, 21, 2), range(-100, 101, 50), 'discount rate (%)', 'present worth (₦)', xfmt=lambda v: f'{v}%')
-    p.curve([(12, npv(.12, f)), (15, p15), (16.66, 0), (17, p17), (20, npv(.20, f))], PIX)
-    p.curve([(15, p15), (17, p17)], ORANGE, width=4)
-    for x, y in ((15, p15), (17, p17)):
-        p.dot(x, y, ACCENT, 6)
-    p.dot(16.66, 0, TRUE, 6)
-    x1, y1 = p.P(15, p15)
-    s.text(x1, y1 - 14, '15%: +54.90', size=12, color=ACCENT, weight='bold')
-    x2, y2 = p.P(17, p17)
-    s.text(x2 + 8, y2 - 16, '17%: −11.37', size=12, color=ACCENT, anchor='start', weight='bold')
-    x3, y3 = p.P(16.66, 0)
-    s.text(x3 - 8, y3 + 34, 'IRR ≈ 16.66%', size=13, color=TRUE, anchor='end', weight='bold')
-    s.save('ee-13-pw-interp.svg', OUT)
-
-
-def ee13_incremental_bars():
-    assert close(1300 / 1.1 - 1000, 181.82, 0.01)
-    bars('ee-13-incremental-bars.svg',
-         'Present worths at a 10 percent MARR for two one-year projects: project A, costing 1,000 naira and '
-         'returning 1,300 naira, has a present worth of 182 naira, while project B, costing 2,000 naira and '
-         'returning 2,500 naira, has a present worth of 273 naira, so B adds more money despite its lower '
-         'percentage return',
-         [(('Project A', 'PW'), 182, PIX), (('Project B', 'PW'), 273, ACCENT)],
-         320, '₦', money)
 
 
 # ---------- lesson 14 ----------
@@ -910,8 +868,6 @@ if __name__ == '__main__':
     ee10_fifo()
     ee10_fifo_author()
     ee10_depreciation_tax()
-    ee13_pw_interp()
-    ee13_incremental_bars()
     ee14_bcr_road()
     ee14_bcr_cap()
     ee14_bcr_mutex()
@@ -1985,9 +1941,6 @@ def check_sweep_numbers_30_38():
     assert close(800000 / 1.188 ** 2, 566836, 1)  # 09 combined timeline (d=18.8%)
     assert close(-1800000 + 520000 * pa(.1, 4) + 150000 * pf(.1, 4), -49218, 1)  # 11 PW timeline
     assert close(-3000000 * ap(.1, 5) + 800000 + 250000 * af(.1, 5), 49557, 1)  # 12 AW timeline
-    f13 = [-3000, 1200, 1200, 1200]
-    assert close(npv(.09, f13), 37.55, 0.01) and close(npv(.11, f13), -67.54, 0.01)
-    assert close(9 + 2 * npv(.09, f13) / (npv(.09, f13) - npv(.11, f13)), 9.71, 0.01)
     assert close(27 / 15, 1.8, 1e-9)  # 14 BCR bars
     assert straight_line(9000000, 1000000, 8) == [1000000] * 8  # 16 SL line
     assert [round(d, 2) for d in syd(3600000, 600000, 6)] == [857142.86, 714285.71, 571428.57, 428571.43, 285714.29, 142857.14]
@@ -2128,29 +2081,6 @@ def ee_lonely09_combined():
                   'rate of 10 percent and inflation of 8 percent uses the combined rate of 18.8 percent, '
                   'giving a present worth of 566,836 naira today',
                   2, [(2, 800000, '+800,000')], equiv='P = 566,836 today', equiv_year=0, equiv_anchor='start')
-
-
-def ee_lonely13_interp():
-    from engineering_economics import npv
-    f = [-3000, 1200, 1200, 1200]
-    assert close(npv(.09, f), 37.55, 0.01) and close(npv(.11, f), -67.54, 0.01)
-    s = Svg(640, 400, 'Interpolation on a fresh project investing 3,000 naira for three yearly returns of 1,200 '
-                      'naira: present worth is plus 37.55 naira at 9 percent and minus 67.54 naira at 11 '
-                      'percent, so the straight line between the trials crosses zero at about 9.71 percent')
-    p = Plot(s, 100, 35, 420, 280, 6, 14, -220, 220)
-    p.axes(range(6, 15, 2), range(-200, 201, 100), 'discount rate (%)', 'present worth (₦)', xfmt=lambda v: f'{v}%')
-    p.curve([(i / 10, npv(i / 100, f)) for i in range(60, 141, 5)], PIX)
-    p.curve([(9, npv(.09, f)), (11, npv(.11, f))], ORANGE, width=4)
-    for x in (9, 11):
-        p.dot(x, npv(x / 100, f), ACCENT, 6)
-    p.dot(9.71, 0, TRUE, 6)
-    x1, y1 = p.P(9, npv(.09, f))
-    s.text(x1, y1 - 14, '9%: +37.55', size=12, color=ACCENT, weight='bold')
-    x2, y2 = p.P(11, npv(.11, f))
-    s.text(x2 + 8, y2 + 24, '11%: −67.54', size=12, color=ACCENT, anchor='start', weight='bold')
-    x3, y3 = p.P(9.71, 0)
-    s.text(x3 - 8, y3 + 30, 'IRR ≈ 9.71%', size=12, color=TRUE, anchor='end', weight='bold')
-    s.save('ee-lonely13-interp.svg', OUT)
 
 
 def ee_lonely14_bcr():
@@ -2311,7 +2241,6 @@ if __name__ == '__main__':
     ee_lonely03()
     ee_lonely09_pi()
     ee_lonely09_combined()
-    ee_lonely13_interp()
     ee_lonely14_bcr()
     ee_lonely16_sl()
     ee_lonely17_syd()

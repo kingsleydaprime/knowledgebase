@@ -169,15 +169,6 @@ def check_lessons():
     assert close(af(.12, 5), 0.1574, 5e-5) and close(2908 / 0.15, 19386.67, 0.01)
     assert close(1188830 * 1.4641, 1740566, 0.5)
     # 13: rate of return.
-    slide = [-500, 300, 300, 200]
-    assert [round(c * pf(.1, t)) for t, c in enumerate(slide)][1:] == [273, 248, 150]
-    assert [round(c * pf(.2, t)) for t, c in enumerate(slide)][1:] == [250, 208, 116]
-    assert [round(c * pf(.3, t)) for t, c in enumerate(slide)][1:] == [231, 178, 91]
-    assert round(irr(slide), 2) == 0.30
-    a, b = -1000 + 400 * 2.53129, -1000 + 400 * 2.48685
-    assert close(a, 12.5, 0.05) and close(b, -5.3, 0.05) and close(9 + a / (a - b), 9.70, 0.01)
-    assert close(irr([-1000, 400, 400, 400]), 0.0970, 5e-5)
-    assert close(1300 / 1.1 - 1000, 182, 0.5) and close(2500 / 1.1 - 2000, 273, 0.5) and irr([-1000, 1200]) - 0.2 < 1e-9
     assert close(12 + 2 * 28.06 / (28.06 + 24.01), 13.08, 0.005)
     assert close(npv(.12, [-2000, 1200, 1200]), 28.06, 0.01) and close(npv(.14, [-2000, 1200, 1200]), -24.01, 0.01)
     assert close(400 * pa(.2, 3), 843, 0.5) and close(400 * pa(.25, 3), 781, 0.5)
@@ -312,27 +303,6 @@ def naira(v):
 
 
 # ---------- pictures ----------
-
-def irr_curve():
-    flows = [-500, 300, 300, 200]
-    s = Svg(560, 360, 'Present worth of a 500 naira investment returning 300, 300 and 200 plotted against the interest '
-                      'rate from 0 to 40 percent: the curve falls from 300 at 0 percent and crosses zero at about 30 '
-                      'percent, the internal rate of return, with the 15 percent target rate marked to its left')
-    p = Plot(s, 90, 30, 430, 260, 0, 40, -100, 300)
-    p.axes(range(0, 41, 10), range(-100, 301, 100), 'interest rate (%)', 'present worth (₦)',
-           xfmt=lambda v: f'{v}%')
-    p.curve([(r / 2, npv(r / 200, flows)) for r in range(0, 81)], PIX)
-    r = irr(flows) * 100
-    p.dot(r, 0, TRUE, 6)
-    x, y = p.P(r, 0)
-    s.text(x + 8, y - 12, f'IRR ≈ {r:.0f}%', size=13, color=TRUE, anchor='start', weight='bold')
-    x15, _ = p.P(15, 0)
-    s.line(x15, p.top, x15, p.top + p.h, color=ORANGE, width=2, dash='6 4')
-    s.text(x15 + 6, p.top + 14, 'target 15%', size=12, color='#b45309', anchor='start')
-    s.text(*p.P(3, 250), 'PW > 0: accept', size=12, color=ACCENT, anchor='start')
-    s.text(*p.P(31, -60), 'PW < 0', size=12, color=TRUE, anchor='start')
-    s.save('ee-irr-pw-curve.svg', OUT)
-
 
 def book_value_methods():
     fc, sv, n = 6e6, 6e5, 4
@@ -530,7 +500,6 @@ def capital_budgeting_phases():
 
 if __name__ == '__main__':
     check_lessons()
-    irr_curve()
     book_value_methods()
     spider()
     break_even_chart()

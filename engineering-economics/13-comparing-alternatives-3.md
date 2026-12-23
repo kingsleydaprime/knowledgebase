@@ -2,173 +2,354 @@
 id: be7b5f8b-407a-448d-be09-8bac63c6d89d
 ---
 
-# Comparing Alternatives 3: Rate of Return
+# Comparing Alternatives 3: Internal and External Rate of Return
 
-What percentage does this project actually earn, on the money still tied up in it? The internal rate of return (IRR) is the interest rate that makes a project's present worth exactly zero, so it tells you the percentage return the project earns.
+**Every project has a percentage hidden inside it, and you can dig it out.**
 
 ## Before you start
 <!-- bite: 10dcce36-6e37-41de-ae2b-abe6d3c9bc76 -->
 
-You should know present worth from [[engineering-economics/11-comparing-alternatives-1|Comparing Alternatives 1]].
+You should have read [[engineering-economics/11-comparing-alternatives-1|Comparing Alternatives 1]], because we use its present worth, its oven and its second shop again. The factor $F/A$ comes from [[engineering-economics/06-interest-factors-1|Interest Factors 1]].
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. define the MARR, IRR and ERR, and state the IRR decision rule;
-2. find an IRR by trial and error, and close in on it with linear interpolation;
-3. explain why IRR can disagree with PW for mutually exclusive projects, and use incremental IRR instead.
+1. find the percentage a project earns, by trying rates;
+2. get closer to the answer with a straight line;
+3. choose between two projects of different sizes without being fooled by the percentage;
+4. find the external rate of return, and say how it differs from the internal one.
 
 ## What the rate of return is
 <!-- bite: 4b5c5649-3a46-4e7d-8e48-0b63d33eadae -->
 
-PW, AW and FW give the answer in naira. Managers often want a percentage instead: "this project earns 18%". That's the rate of return.
+The baker's oven earns more than 12%. We know that, because its present worth at 12% is more than 0. But if a friend asks her, "So what does the oven earn?", she can't answer "more than 12%" forever. Is it 13% or 30%?
 
-Three rates appear in these problems:
+What she needs is one number: the percentage the oven earns in a year. That is its **rate of return**. There are two ways to work it out, and each has a name:
 
-- **MARR:** the minimum acceptable rate (lesson 11).
-- **Internal rate of return (IRR):** the interest rate that makes the present worth of the project equal to zero. It is the return earned on the money still unrecovered in the project.
-- **External rate of return (ERR):** the return you could realistically earn on money outside the project. It is usually set equal to the MARR.
+1. The **internal** rate of return uses only the project's own money. Internal means "inside".
+2. The **external** rate of return also asks what you do with the money after the project pays you. External means "outside".
 
-Rule: **accept if IRR ≥ MARR**.
+We start with the internal one, because it is the one people use most.
 
 ## Think of it like this
 <!-- bite: 8411d459-be37-4352-b91d-9bdcb78a158e -->
 
-A savings account pays you a percentage for locking money away. IRR asks the same question of a project, without assuming any percentage in advance: at what rate would the project's own inflows exactly repay what was put in, interest included? Try a rate that is too high and the discounted inflows fall short; too low and they overflow. The rate where they balance exactly is the project's own earnings rate, like the interest rate a bank would have to offer to break even with the project.
+A bus travels 130 km from Lagos to Ibadan in 2 hours. Nobody told you its speed. But the speed is hidden in those two numbers, and you can dig it out: 130 ÷ 2 = 65 km an hour.
 
-**Where the analogy stops working.** A bank pays its rate on the full balance from day one. A project's inflows arrive over years, so its IRR is earned only on money not yet recovered — the balance shrinks as inflows land. And unlike a bank rate, a project's IRRs are not always unique, nor do they rank different-sized projects fairly. Both traps have bites below.
+In lessons 11 and 12 somebody gave us the rate, and we found the worth. Now we turn it round. We have the money, and we look for the rate hidden inside it.
+
+**Where the picture stops working.** The speed came from one division. For a project that pays you over many years, no single division gives the rate. We have to try a rate, look at the answer, and try again.
 
 ## Terms used in rates of return
 <!-- bite: 10f74ee1-f643-4760-8b80-2b50e438d5b5 -->
 
-1. **MARR**: This is the minimum attractive rate of return from lesson 11 — the benchmark rate from cost of capital, inflation, risk and opportunity cost.
-2. **Internal rate of return (IRR)**: This is the interest rate that makes the present worth of the project exactly zero: $PW(IRR) = 0$. Accept when $IRR \ge MARR$.
-3. **External rate of return (ERR)**: This is the return realistically earned on money outside the project — usually set equal to the MARR. It is not needed for the hand methods in this lesson.
-4. **Incremental IRR**: This is the IRR of the *difference* between two projects' cash flows (bigger minus smaller). If it beats the MARR, the extra investment is worth it.
+1. **MARR**: This is the minimum attractive rate of return, from lesson 11. It is the lowest rate you will accept.
+2. **Internal rate of return (IRR)**: This is the rate that makes the present worth of a project equal to 0.
+3. **Interpolation**: This is estimating a value that lies between two values you know.
+4. **Incremental IRR**: This is the IRR of the *extra* money you spend when you choose the bigger project.
+5. **Reinvest**: This is putting the money a project pays you into something else, so that it earns again.
+6. **External rate of return (ERR)**: This is the rate a project earns when its money is reinvested at a rate you choose.
 
 ## Why PW = 0 gives the project's own rate
 <!-- bite: 4af074c9-f817-45f8-834d-4314679705f7 -->
 
-Think about what PW = 0 means. Discount the cash flows at some rate and the benefits exactly pay back the cost, with nothing left over. So that rate is precisely what the project earns.
+Find the present worth of the oven again and again, each time with a higher rate. It keeps falling, because a higher rate makes later money worth less today:
 
-The higher the rate you discount at, the smaller the PW. So PW falls as the rate rises, and crosses zero at the IRR.
+![Present worth of the oven against the interest rate. It is 1,300,000 naira at 0 percent, 193,571 at 12 percent, 0 at about 14.9 percent, and below 0 after that.](images/ecn451-oven-rate-curve.svg)
 
-![Present worth of a 500 naira investment returning 300, 300 and 200 plotted against the interest rate from 0 to 40 percent: the curve falls from 300 at 0 percent and crosses zero at about 30 percent, which is the internal rate of return, with the 15 percent target rate marked to its left](images/ee-irr-pw-curve.svg)
+At 12% something is left over, so the oven earns more than 12%. Where the line crosses 0, nothing is left over and nothing is missing. That rate is exactly what the oven earns.
 
-## Worked example 1: finding IRR by trial and error
+> **The internal rate of return (IRR) is the interest rate that makes the present worth of all the cash flows of a project equal to zero.**
+
+**Cash flows** are the money going out and coming in.
+
+## The IRR decision rule
+<!-- bite: aea6782a-69b9-4d72-a74c-3c3d290b21da -->
+
+Compare the IRR with the lowest rate you will accept:
+
+1. **IRR is more than the MARR:** accept.
+2. **IRR is less than the MARR:** reject.
+3. **IRR is exactly the MARR:** it only just passes.
+
+Look at the picture of the oven again. Everywhere to the left of the crossing point, the present worth is above 0. So if the MARR is to the left of the IRR, the present worth at the MARR is above 0 too.
+
+That is why IRR and present worth give the same yes or no for one ordinary project: money out first, then money in.
+
+## Worked example 1: a year of palm oil
 <!-- bite: 356e3935-7903-4b63-a2ca-08aa9f142e81 -->
 
-**Formula.** Find the rate $i$ with $PW(i) = -500 + \frac{300}{(1+i)} + \frac{300}{(1+i)^2} + \frac{200}{(1+i)^3} = 0$, by trying rates until the returns' present worth equals the ₦500 invested.
+**The question.** A trader buys palm oil for ₦200,000 when it is cheap. A year later they sell all of it for ₦250,000. What is the IRR?
 
-**Knowns:** invest ₦500, receive ₦300 in year 1, ₦300 in year 2 and ₦200 in year 3. Desired return (MARR) $15\%$. **Want:** the trial rate where PW of returns $= 500$, i.e. the IRR $=?$
+**The formula.** For one year, $PW = -C_0 + \dfrac{CF_1}{1 + i}$, and at the IRR, $PW = 0$.
 
-## Worked example 1 continued: the three trials
-<!-- bite: b6fe9632-9ca9-474c-bca8-2c0d262b9832 -->
+**What we know:** $C_0$ = ₦200,000 and $CF_1$ = ₦250,000. **What we want:** $i$ = ?
 
-| Trial rate | PW of the returns | Compare with 500 |
-| --- | --- | --- |
-| 10% | 273 + 248 + 150 = 671 | too high, try a bigger rate |
-| 20% | 250 + 208 + 116 = 574 | too high |
-| 30% | 231 + 178 + 91 = 500 | equal, so IRR = 30% |
+$$\begin{aligned}
+-C_0 + \frac{CF_1}{1 + i} &= 0 &&\text{make } PW \text{ zero} \\
+\frac{CF_1}{1 + i} &= C_0 &&\text{add } C_0 \text{ to both sides} \\
+CF_1 &= C_0\,(1 + i) &&\text{multiply both sides by } (1 + i) \\
+1 + i &= \frac{CF_1}{C_0} &&\text{divide both sides by } C_0 \\
+1 + i &= \frac{250{,}000}{200{,}000} &&\text{put the values in} \\
+1 + i &= 1.25 &&\text{divide} \\
+i &= \mathbf{0.25} &&\text{take away 1}
+\end{aligned}$$
 
-IRR of 30% is above the 15% target, so accept. That's the point where the curve in the picture crosses zero.
+The IRR is **25%**. The trader got the ₦200,000 back, plus ₦50,000, which is 25% of it.
 
-> **Watch out:** for the 10% row the third term is about 150, not 156, so the sum is 671, not 669. The IRR of 30% does not change. At 30% the sum is 499, which rounds to 500.
+![The trader paid 200,000 naira and got back 250,000: the 200,000 and another 50,000, which is 25 percent of what was paid.](images/ecn451-palm-oil.svg)
 
-## Worked example 2: closing in by linear interpolation
+## What the percentage is earned on
+<!-- bite: cd725dcb-9f6b-4c92-91b0-f0fbb67d1b1d -->
+
+A pepper grinder costs ₦220,000. It gives you ₦144,000 at the end of each of 2 years. Its IRR is 20%. But 20% of what?
+
+Follow the money that is still inside the grinder:
+
+![Money still inside the grinder: 220,000 naira at the start, 264,000 after a year of 20 percent, 120,000 after the first 144,000 is paid out, 144,000 after another year, and 0 after the second 144,000.](images/ecn451-grinder.svg)
+
+1. **Year 1:** ₦220,000 earns ₦44,000. You take out ₦144,000, so ₦120,000 is left.
+2. **Year 2:** ₦120,000 earns ₦24,000. You take out ₦144,000, and nothing is left.
+
+So the IRR is earned on **the money still inside the project**, not on the full ₦220,000 every year.
+
+## How to find the IRR: try, then draw a line
 <!-- bite: 21f0f5b4-c52e-4319-a143-8352666e0f0d -->
 
-This example lands exactly on a round number. Most don't. When one trial rate gives a positive PW and the next gives a negative PW, the IRR lies between them, and you estimate it by drawing a straight line between the two points:
+With many years, we can't solve for $i$ in a few steps. So we try rates:
 
-$$IRR \approx i_1 + (i_2 - i_1)\frac{PW_1}{PW_1 - PW_2}$$
+1. Pick a rate and find the PW.
+2. **PW is more than 0?** Your rate is too low. Go higher.
+3. **PW is less than 0?** Your rate is too high. Go lower.
+4. Stop when you have two rates close together, one with a PW above 0 and one below 0. The IRR is between them.
 
-**Knowns:** invest ₦1,000, receive ₦400 a year for 3 years. **Want:** $IRR = ?$ by interpolation between trial rates $9\%$ and $10\%$.
+Now join the two points with a straight line, and see where the line crosses 0:
 
-1. At 9%: PW = −1,000 + 400 × 2.53129 = +12.5.
-2. At 10%: PW = −1,000 + 400 × 2.48685 = −5.3.
-3. IRR ≈ 9 + (10 − 9) × 12.5 / (12.5 + 5.3) = 9 + 0.70 = **9.70%**.
+$$IRR \approx i_1 + (i_2 - i_1) \times \frac{PW_1}{PW_1 - PW_2}$$
 
-Keep the two trial rates close (1 or 2 points apart), because the real curve bends and the straight line is only an estimate. This interpolation example was added for this lesson; the 2025/2026 exam asks for exactly this.
+$i_1$ is the lower rate and $PW_1$ is its present worth. $i_2$ is the higher rate and $PW_2$ is its present worth. The sign $\approx$ means "is about".
 
-## Seeing the interpolation line
-<!-- bite: 89950720-0d1c-4e52-93df-f67668ca150b -->
+> **Linear interpolation is estimating a value between two known points by joining them with a straight line.**
 
-![Interpolation on a fresh project investing 3,000 naira for three yearly returns of 1,200 naira: present worth is plus 37.55 naira at 9 percent and minus 67.54 naira at 11 percent, so the straight line between the trials crosses zero at about 9.71 percent](images/ee-lonely13-interp.svg)
+**Linear** means "in a straight line".
 
-The interpolation formula above is this straight line between two trial present worths, read where it crosses zero — the orange segment, not the blue curve.
+## Worked example 2: what the oven really earns
+<!-- bite: 3ceb44f1-e6d0-4efd-92d8-d17a5a190cf1 -->
 
-## Worked example 3: interpolation on a fresh project
-<!-- bite: 2d629b56-7a8d-46df-b359-6e428fc2fd89 -->
+**The question.** An oven costs ₦2,500,000. It gives a net benefit of ₦700,000 a year for 5 years, and has a salvage value of ₦300,000. The MARR is 12%. What is its IRR?
 
-**Formula.** $PW(i) = -2{,}000 + 900\,(P/A,i,3) = 0$, solved by interpolation: $IRR \approx i_1 + (i_2-i_1)\frac{PW_1}{PW_1-PW_2}$.
+**The formula.** $PW = -C_0 + A\,(P/A, i, n) + S\,(P/F, i, n)$, and we want $PW$ = 0.
 
-**Knowns:** invest ₦2,000 today, receive ₦900 at the end of each of years 1 to 3. Trial at $15\%$: $PW = -2{,}000 + 900 \times 2.283225 = +₦54.90$. Trial at $17\%$: $PW = -2{,}000 + 900 \times 2.209585 = -₦11.37$. **Want:** $IRR = ?$
+**What we know:** $C_0$ = ₦2,500,000, $A$ = ₦700,000, $S$ = ₦300,000, $n$ = 5. **What we want:** $IRR$ = ?
 
-## Worked example 3 continued: interpolating to zero
-<!-- bite: 599bf51d-0af7-4112-b8fa-74ba45478fff -->
+At 12% the PW was ₦193,580. That is above 0, so go higher.
 
-**Put in the values:**
+**Try 14%.** $(P/A, 14\%, 5)$ = 3.4331 and $(P/F, 14\%, 5)$ = 0.5194.
 
-$$IRR \approx 15 + (17-15) \times \frac{54.90}{54.90 - (-11.37)} = 15 + 2 \times \frac{54.90}{66.27} = \mathbf{16.66\%}$$
+$$\begin{aligned}
+PW &= -2{,}500{,}000 + 700{,}000 \times 3.4331 + 300{,}000 \times 0.5194 &&\text{put the values in} \\
+PW &= -2{,}500{,}000 + 2{,}403{,}170 + 155{,}820 &&\text{multiply} \\
+PW &= +58{,}990 &&\text{above 0, so go higher}
+\end{aligned}$$
 
-![Present worth of investing 2,000 naira to receive 900 naira a year for 3 years: at 15 percent the present worth is plus 54.90 naira and at 17 percent it is minus 11.37 naira, so the straight line between the two trial points crosses zero at about 16.66 percent, the interpolated internal rate of return](images/ee-13-pw-interp.svg)
+**Try 15%.** $(P/A, 15\%, 5)$ = 3.3522 and $(P/F, 15\%, 5)$ = 0.4972.
 
-The orange segment is the straight line doing the work; the blue curve is the true PW falling through the same two points. They cross zero within a whisker of each other because the trials are only $2$ points apart — widen the bracket and the straight line cuts the corner more visibly.
+$$\begin{aligned}
+PW &= -2{,}500{,}000 + 700{,}000 \times 3.3522 + 300{,}000 \times 0.4972 &&\text{put the values in} \\
+PW &= -2{,}500{,}000 + 2{,}346{,}540 + 149{,}160 &&\text{multiply} \\
+PW &= -4{,}300 &&\text{below 0, so stop}
+\end{aligned}$$
 
-## Caution 1: IRR can rank projects wrongly
+**Draw the line.** $i_1$ = 14, $PW_1$ = 58,990, $i_2$ = 15, $PW_2$ = −4,300.
+
+$$\begin{aligned}
+IRR &\approx i_1 + (i_2 - i_1) \times \frac{PW_1}{PW_1 - PW_2} &&\text{the formula} \\
+IRR &\approx 14 + (15 - 14) \times \frac{58{,}990}{58{,}990 - (-4{,}300)} &&\text{put the values in} \\
+IRR &\approx 14 + 1 \times \frac{58{,}990}{63{,}290} &&\text{minus a minus is plus} \\
+IRR &\approx 14 + 0.93 &&\text{divide} \\
+IRR &\approx \mathbf{14.93\%} &&\text{add}
+\end{aligned}$$
+
+The oven earns about **14.93% a year**. That is more than 12%, so **buy it**. And now she can answer her friend.
+
+![A straight line joins plus 58,990 naira at 14 percent and minus 4,300 naira at 15 percent. It crosses 0 at 14.93 percent.](images/ecn451-oven-line.svg)
+
+## Worked example 3: the second shop, with uneven money
+<!-- bite: 2e187219-a349-4273-9ce6-c4e81f5be249 -->
+
+**The question.** A second shop costs ₦1,500,000 to open. It brings in ₦400,000, ₦600,000, ₦900,000 and ₦300,000 at the ends of years 1 to 4. The MARR is 10%. What is its IRR?
+
+**The formula.** $PW = -C_0 + \dfrac{CF_1}{1 + i} + \dfrac{CF_2}{(1 + i)^2} + \dfrac{CF_3}{(1 + i)^3} + \dfrac{CF_4}{(1 + i)^4}$, and we want $PW$ = 0.
+
+**What we know:** $C_0$ = ₦1,500,000 and the four yearly amounts. **What we want:** $IRR$ = ?
+
+After a few tries, these two rates are the ones we need. Bring each year back to today, once at 17% and once at 18%:
+
+| Year | Money in | Worth today at 17% | Worth today at 18% |
+| --- | --- | --- | --- |
+| 1 | ₦400,000 | ₦341,880 | ₦338,983 |
+| 2 | ₦600,000 | ₦438,308 | ₦430,911 |
+| 3 | ₦900,000 | ₦561,934 | ₦547,768 |
+| 4 | ₦300,000 | ₦160,095 | ₦154,737 |
+| | **Total** | **₦1,502,217** | **₦1,472,399** |
+| | **Minus ₦1,500,000** | **+₦2,217** | **−₦27,601** |
+
+One is above 0 and the other is below 0, so draw the line:
+
+$$\begin{aligned}
+IRR &\approx i_1 + (i_2 - i_1) \times \frac{PW_1}{PW_1 - PW_2} &&\text{the formula} \\
+IRR &\approx 17 + (18 - 17) \times \frac{2{,}217}{2{,}217 - (-27{,}601)} &&\text{put the values in} \\
+IRR &\approx 17 + 1 \times \frac{2{,}217}{29{,}818} &&\text{minus a minus is plus} \\
+IRR &\approx 17 + 0.07 &&\text{divide} \\
+IRR &\approx \mathbf{17.07\%} &&\text{add}
+\end{aligned}$$
+
+The shop earns about **17.07% a year**. That is more than 10%, so **open it**.
+
+**Keep the two rates close.** If you jump from 10% to 20%, the straight line gives 17.40%. The real line is a curve, and a long straight line cuts across it:
+
+![Present worth of the second shop from 10 to 20 percent. The curve crosses 0 at 17.07 percent. The straight line from 10 to 20 percent crosses at 17.40 percent.](images/ecn451-shop-line.svg)
+
+## IRR can pick the wrong project
 <!-- bite: d987aa28-1f12-46d1-8a50-d52fbe76cb99 -->
 
-Ranking mutually exclusive projects by IRR alone can disagree with PW, FW and AW. The consistent method is **incremental IRR**: start with the cheaper acceptable project, then check the extra investment (the difference in cash flows) against the MARR. If the extra return is above the MARR, the bigger project is better.
+Would you rather earn 50% on ₦100, or 20% on ₦1,000,000? The first is a better percentage, but it's only ₦50. The second is ₦200,000!
 
-Why do they disagree? IRR is a percentage, so it ignores *size*. Earning 30% on ₦1,000 gives you less money than earning 25% on ₦2,000.
+A percentage hides the size. So when you can take only one project, **don't just pick the highest IRR**. Look at the extra money instead:
 
-## Worked example 4: incremental IRR
+1. Start with the cheaper project. Check that its IRR passes the MARR.
+2. Subtract its cash flows from those of the bigger project. What is left is the extra money.
+3. Find the IRR of the extra money.
+4. If it is more than the MARR, take the bigger project. If it is less, stay with the cheaper one.
+
+> **The incremental rate of return is the IRR of the difference between the cash flows of two alternatives.**
+
+An **increment** is an extra amount added on. This method always chooses the same project as present worth.
+
+## Worked example 4: the small stall or the big stall
 <!-- bite: af38d8b5-e4df-4b45-80e6-180bc8ab8cfe -->
 
-**Formula.** $PW(i) = -C_0 + \frac{C_1}{1+i} = 0$ for each project; for the choice, form the difference project (B − A) and find *its* IRR.
+**The question.** For a one-year fair, you can rent a small stall for ₦100,000 and get back ₦130,000 at the end of the year. Or you can rent a big one for ₦200,000 and get back ₦250,000. You can take only one, and the MARR is 10%. Which one?
 
-**Knowns:** MARR $10\%$. Project A costs ₦1,000, returns ₦1,300 after one year. Project B costs ₦2,000, returns ₦2,500 after one year. **Want:** each IRR, each PW at 10%, and the incremental IRR $=?$
+**The formula.** For one year, $1 + i = \dfrac{CF_1}{C_0}$, from worked example 1.
 
-## Worked example 4 continued: three rates compared
-<!-- bite: 618b78bd-3bc9-4c57-b42b-3a588ef29593 -->
+**What we know:** both costs and both amounts. **What we want:** the IRR of each stall, and of the extra money = ?
 
-**Put in the values:**
+**Small stall:** $1 + i$ = 130,000 ÷ 100,000 = 1.30, so its IRR is **30%**.
 
-- IRR(A): $\frac{1{,}300}{1,\!000} - 1 = \mathbf{30\%}$. IRR(B): $\frac{2{,}500}{2{,}000} - 1 = \mathbf{25\%}$. By IRR alone, A looks better.
-- PW at 10%: $PW(A) = \frac{1{,}300}{1.1} - 1{,}000 = ₦181.82$; $PW(B) = \frac{2{,}500}{1.1} - 2{,}000 = ₦272.73$. By PW, **B** is better.
-- Incremental (B − A): extra cost ₦1,000, extra return ₦1,200, so incremental IRR $= \frac{1{,}200}{1{,}000} - 1 = \mathbf{20\%}$. That is above the 10% MARR, so the extra investment is worth it, and B wins.
+**Big stall:** $1 + i$ = 250,000 ÷ 200,000 = 1.25, so its IRR is **25%**.
 
-## Seeing worked example 4
-<!-- bite: 04b9002c-6120-4ca6-8bc4-7bc92ba6c55e -->
+The small stall has the higher percentage. Don't choose yet!
 
-![Present worths at a 10 percent MARR for two one-year projects: project A, costing 1,000 naira and returning 1,300 naira, has a present worth of 182 naira, while project B, costing 2,000 naira and returning 2,500 naira, has a present worth of 273 naira, so B adds more money despite its lower percentage return](images/ee-13-incremental-bars.svg)
+**The extra money:**
 
-Incremental IRR agrees with PW. This example was added for this lesson.
+$$\begin{aligned}
+\text{extra cost} &= 200{,}000 - 100{,}000 = 100{,}000 &&\text{big minus small} \\
+\text{extra money back} &= 250{,}000 - 130{,}000 = 120{,}000 &&\text{big minus small} \\
+1 + i &= \frac{120{,}000}{100{,}000} &&\text{put the values in} \\
+1 + i &= 1.20 &&\text{divide} \\
+i &= \mathbf{0.20} &&\text{take away 1}
+\end{aligned}$$
 
-## Caution 2: more than one sign change
+The extra ₦100,000 earns 20%, which is more than 10%. So **take the big stall**.
+
+Present worth agrees. The small stall gives 130,000 ÷ 1.1 − 100,000 = ₦18,182, and the big one gives 250,000 ÷ 1.1 − 200,000 = ₦27,273.
+
+![Present worth at 10 percent: the small stall with an IRR of 30 percent is worth 18,182 naira, and the big stall with an IRR of 25 percent is worth 27,273 naira.](images/ecn451-stalls.svg)
+
+## When IRR gives two answers
 <!-- bite: 500914f2-3f85-4fd0-9987-732e3776b7cd -->
 
-Cash flows with more than one sign change can give several rates that make PW zero. A simple investment has just one sign change (minus to plus), so it has one true IRR.
+A quarry costs ₦10,000,000 to open. It brings in ₦23,000,000 after 1 year. After 2 years you pay ₦13,200,000 to fill the hole. What is its IRR?
 
-A project that costs money at the start, earns for years, then costs a lot again at the end (say, to clean up a mine) changes sign twice and can have two IRRs. Use PW for those.
+![Present worth of the quarry against the interest rate. It is 0 at 10 percent, just above 0 between them, and 0 again at 20 percent.](images/ecn451-quarry.svg)
 
-IRR is a percentage. The next lesson's main method, the benefit-cost ratio, is a ratio, and it's the one governments use for roads and bridges.
+The present worth is 0 at 10%, and 0 again at 20%. Which one is right? You can't say.
+
+Count the changes of direction. Out, in, out: that is **two** changes of sign, so there can be two IRRs. The oven's money changes only once, so it has one IRR.
+
+When this happens, use present worth, or the external rate of return, which gives only one answer.
+
+## What the external rate of return is
+<!-- bite: 8a389d0e-a239-4a47-a8e9-3338ece0a5b1 -->
+
+The oven pays the baker ₦700,000 at the end of year 1. What does she do with it? It can't sit under her pillow. She puts it somewhere, and it earns again.
+
+But the oven earns 14.93%. Can she find another place that pays 14.93%? Perhaps she can only get 12%. The IRR never asks. The external rate of return does.
+
+> **The external rate of return (ERR) is the interest rate at which the money put into a project would grow to equal the money it pays out, when that money is reinvested at a given outside rate until the end of the project.**
+
+**Reinvested** means put to work again. The **outside rate** is what your money can earn somewhere else. It is also called the **external reinvestment rate**, and most people use the MARR for it.
+
+## The ERR formula
+<!-- bite: e7b8a00f-2f98-4614-b404-6cc5bd556b30 -->
+
+1. Carry every amount the project pays you to the end, at the outside rate. Add them up and call the total $F$.
+2. Ask: what rate makes the first cost $C_0$ grow to $F$ in $n$ years?
+
+$$\begin{aligned}
+C_0\,(1 + ERR)^n &= F &&\text{the cost grows to } F \\
+(1 + ERR)^n &= \frac{F}{C_0} &&\text{divide both sides by } C_0 \\
+1 + ERR &= \sqrt[n]{\frac{F}{C_0}} &&\text{take the } n\text{th root}
+\end{aligned}$$
+
+The **$n$th root** undoes a power. The 5th root of 32 is 2, because 2 × 2 × 2 × 2 × 2 = 32. On a calculator, use the $\sqrt[x]{\ }$ key.
+
+If you pay more costs later, bring them back to today at the outside rate and add them to $C_0$.
+
+The rule is the same: **accept if the ERR is more than the MARR**. No trying of rates this time!
+
+## Worked example 5: the oven, with the money reinvested
+<!-- bite: d9869904-e900-4a1f-82c8-085fa014060f -->
+
+**The question.** The oven costs ₦2,500,000, gives ₦700,000 a year for 5 years, and is sold for ₦300,000 at the end. The baker can reinvest her money at 12%, which is also her MARR. What is the ERR?
+
+**The formula.** $F = A\,(F/A, i, n) + S$, then $1 + ERR = \sqrt[n]{\dfrac{F}{C_0}}$
+
+**What we know:** $C_0$ = ₦2,500,000, $A$ = ₦700,000, $S$ = ₦300,000, $n$ = 5, and $(F/A, 12\%, 5)$ = 6.3528. **What we want:** $ERR$ = ?
+
+**Carry the money to the end.** The ₦300,000 is at the end already, so leave it alone.
+
+$$\begin{aligned}
+F &= 700{,}000 \times 6.3528 + 300{,}000 &&\text{put the values in} \\
+F &= 4{,}446{,}960 + 300{,}000 &&\text{multiply} \\
+F &= 4{,}746{,}960 &&\text{add}
+\end{aligned}$$
+
+![The oven's money at the end of year 5. Each 700,000 naira has grown at 12 percent, the earliest one the most, to 1,101,464. Selling the oven adds 300,000.](images/ecn451-oven-reinvested.svg)
+
+**Find the rate.**
+
+$$\begin{aligned}
+1 + ERR &= \sqrt[5]{\frac{4{,}746{,}960}{2{,}500{,}000}} &&\text{put the values in} \\
+1 + ERR &= \sqrt[5]{1.898784} &&\text{divide} \\
+1 + ERR &= 1.1368 &&\text{take the 5th root} \\
+ERR &= 0.1368 &&\text{take away 1} \\
+ERR &= \mathbf{13.68\%} &&\text{as a percentage}
+\end{aligned}$$
+
+The ERR is **13.68%**, more than 12%, so **buy the oven**.
+
+![A line of rates: the MARR and outside rate at 12 percent, the ERR at 13.68 percent and the IRR at 14.93 percent.](images/ecn451-three-rates.svg)
+
+The ERR sits between 12% and 14.93%. That makes sense: part of the money earns the oven's rate, and part earns the outside rate.
 
 ## Common pitfalls
 <!-- bite: 5b3360fb-59c1-4be5-8753-6ee5228e2025 -->
 
-1. **Ranking mutually exclusive projects by IRR alone.** IRR ignores size (worked example 4). Use incremental IRR, or check PW — they agree when done properly.
-2. **Wide interpolation brackets.** The straight line between trials $10$ points apart cuts a bending curve badly. Keep trials $1$–$2$ points apart, as in worked examples 2 and 3.
-3. **Forgetting the reinvestment assumption.** IRR implicitly reinvests inflows at the IRR itself; PW reinvests at the MARR. With very different rates the rankings can part company for timing reasons too.
-4. **Accepting on IRR ≥ MARR when PW at the MARR is negative.** They cannot both hold for a normal one-sign-change project; if they seem to, a trial arithmetic slip is hiding somewhere.
-5. **Hunting for *the* IRR of a multi-sign-change project.** A cleanup cost at the end can create two IRRs (Caution 2). Report the PW verdict for those, not a coin-flip rate.
-6. **Comparing IRR with a bank deposit rate instead of the MARR.** The hurdle is the MARR — cost of capital, inflation, risk and opportunity cost together — not the savings-account rate.
+1. **Going the wrong way.** If the PW is above 0, your rate is too low, so go higher.
+2. **Losing the minus sign.** $PW_2$ is below 0, so $PW_1 - PW_2$ becomes an addition: 58,990 + 4,300.
+3. **Using two rates far apart.** Keep them 1 or 2 points apart.
+4. **Picking the highest IRR.** When you can take only one, find the IRR of the extra money.
+5. **Reinvesting the salvage value.** It comes at the end, so it has no time left to grow.
+6. **Mixing up the two outside numbers.** The outside rate is what you put in. The ERR is what you get out.
 
-## Limits: a percentage is not a valuation
+## Limits: what a percentage can't tell you
 <!-- bite: 78c511f2-0515-4e3b-8d2e-bce635dcc680 -->
 
-- **IRR is scale-blind.** 30% on ₦1,000 is less money than 25% on ₦2,000 (worked example 4). Percentages rank efficiency; PW ranks added wealth. When money is not scarce, wealth is usually the question.
-- **Interpolation estimates, it does not solve.** Worked example 3's $16.66\%$ against the true $16.65\%$ is close because the bracket is narrow. State "approximately" whenever you interpolate.
-- **ERR exists for a reason.** If inflows cannot realistically be reinvested at a very high IRR, the external rate (usually the MARR) is the honest reinvestment assumption — PW at the MARR quietly assumes exactly that.
+1. **It hides the size.** 14.93% doesn't tell you how many naira. Present worth does.
+2. **It is an estimate.** The straight line gives 14.93% for the oven. Always write "about".
+3. **It is not how fast all your money grows.** The baker's whole ₦2,500,000 grows at 14.93% for 5 years only if she can reinvest at 14.93% too.
+4. **The ERR depends on the outside rate.** Change that rate, and the ERR changes. The IRR doesn't.
 
 ## Check your understanding
 <!-- bite: 7eda51d8-2d73-40ac-90fd-3435433f3a92 -->
@@ -180,21 +361,12 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Zero; the MARR. Accept if IRR ≥ MARR.
+   Zero, and the MARR. At the IRR nothing is left over and nothing is missing.
 
    </details>
 
-2. <!-- q: exact id="c6199c0e" answer="13.08" sigfigs="3" tolerance="0.05" accept="13.08%|13.1%" -->
-   A project's PW is +₦28.06 at 12% and −₦24.01 at 14%. Estimate its IRR by linear interpolation, in percent.
-
-   <details><summary>Answer</summary>
-
-   IRR ≈ 12 + (14 − 12) × 28.06 / (28.06 + 24.01) = 12 + 2 × 0.539 = 13.08%.
-
-   </details>
-
-3. <!-- q: mcq id="7f42ac41" -->
-   A project costs ₦800 and returns ₦400, ₦400 and ₦400 over three years. At 20%, the PW of the returns is ₦843. At 25% it is ₦781. What can you say about the IRR?
+2. <!-- q: mcq id="7f42ac41" -->
+   A project costs ₦800 and returns ₦400 at the end of each of 3 years. At 20%, the returns are worth ₦843 today. At 25%, they are worth ₦781. What can you say about the IRR?
 
    - [ ] It is below 20%
    - [x] It is between 20% and 25%
@@ -203,43 +375,90 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Between 20% and 25%. At 20% the returns are worth more than the ₦800 cost (PW positive), and at 25% they are worth less (PW negative), so PW crosses zero in between.
+   Between 20% and 25%. At 20% the PW is 843 − 800 = +₦43, and at 25% it is 781 − 800 = −₦19. So it crosses 0 somewhere in between.
+
+   </details>
+
+3. <!-- q: mcq id="c6fb5e2e" -->
+   A project has an IRR of 8%, and the MARR is 12%. What is the correct decision on this single project?
+
+   - [x] Reject it, because it earns less than the lowest rate you accept
+   - [ ] Accept it, because 8% is more than 0
+   - [ ] Accept it, because the MARR only matters when you compare projects
+
+   <details><summary>Answer</summary>
+
+   Reject it. 8% is less than 12%, so its present worth at 12% is below 0.
 
    </details>
 
 4. <!-- q: mcq id="f4d3543e" -->
-   MARR is 12%. Project X costs ₦1,000 with IRR 28%. Project Y costs ₦3,000 with IRR 22%. The extra ₦2,000 of investment in Y has an incremental IRR of 19%. Which project should be chosen if they are mutually exclusive?
+   The MARR is 12%. Project X costs ₦1,000 and has an IRR of 28%. Project Y costs ₦3,000 and has an IRR of 22%. The extra ₦2,000 in Y has an incremental IRR of 19%. You can take only one. Which one?
 
    - [ ] X, because its IRR is higher
-   - [x] Y, because the incremental IRR is above the MARR
+   - [x] Y, because the extra money earns more than the MARR
    - [ ] Neither
 
    <details><summary>Answer</summary>
 
-   Y. Both are acceptable, and the extra ₦2,000 earns 19%, which beats the 12% MARR, so the bigger project adds value. Ranking by IRR alone would wrongly pick X.
+   Y. Both pass, and the extra ₦2,000 earns 19%, which is more than 12%. Picking X because of its 28% would forget the size.
 
    </details>
 
-5. <!-- q: open id="010fb6df" -->
-   Briefly explain why IRR and PW may sometimes give conflicting rankings for mutually exclusive projects. (A 3-mark part of the 2025/2026 exam.)
+5. <!-- q: mcq id="a37e51c4" -->
+   A mine costs ₦5,000,000 today, brings in ₦12,000,000 after 1 year, and needs ₦7,150,000 after 2 years to clean the land. Its PW is 0 at 10% and also at 30%. Why are there two IRRs?
+
+   - [ ] The project is too short
+   - [ ] One of the two rates must be a mistake
+   - [x] The money changes direction twice: out, in, out
+   - [ ] The first cost is bigger than the money that comes in
 
    <details><summary>Answer</summary>
 
-   IRR is a percentage, so it ignores the size of the investment: a small project can have a high IRR but add less money than a bigger project with a lower IRR. PW measures the actual naira value added at the MARR, so it can rank them the other way. The timing of cash flows also matters, because IRR assumes money is reinvested at the IRR, while PW assumes the MARR. Cash flows with more than one sign change can give several IRRs. The consistent method is incremental IRR: check the extra investment against the MARR, which agrees with PW.
+   The money goes out, comes in, and goes out again. Two changes of sign can give two IRRs. Use present worth or the ERR for this mine.
+
+   </details>
+
+6. <!-- q: open id="010fb6df" -->
+   Briefly explain why IRR and PW may sometimes give conflicting rankings for projects when only one can be taken. (3 marks)
+
+   <details><summary>Answer</summary>
+
+   IRR is a percentage, so it hides the size of the project. A small project can have a high IRR and still add less money than a bigger project with a lower IRR.
+
+   Present worth counts the naira added at the MARR, so it can put the bigger project first. The timing matters too: ranking by IRR treats the money paid back early as if it could be reinvested at the IRR, while PW uses the MARR.
+
+   To settle it, find the IRR of the extra money and compare it with the MARR. That always agrees with PW.
+
+   </details>
+
+7. <!-- q: open id="b82d06f9" -->
+   Define the external rate of return. State one way it differs from the internal rate of return, and one advantage it has. (4 marks)
+
+   <details><summary>Answer</summary>
+
+   The external rate of return is the interest rate at which the money put into a project would grow to equal the money it pays out, when that money is reinvested at a given outside rate until the end of the project.
+
+   **Difference:** the IRR uses only the project's own cash flows. The ERR also uses an outside rate, usually the MARR, for the money that is reinvested.
+
+   **Advantage (any one):** it gives only one answer, even when the cash flows change sign more than once; or you can find it without trying rates.
 
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: 7231ae50-0bf4-4338-94e8-20072cec9d2b -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="0ef98aa2" answer="20" sigfigs="2" accept="20%|0.2" -->
    A project costs ₦900 and returns ₦1,080 after one year. What is its internal rate of return, in percent?
 
    <details><summary>Answer</summary>
 
-   $PW = 0$: $\frac{1{,}080}{1+i} = 900$, so $1+i = 1{,}080/900 = 1.20$ and $IRR = \mathbf{20\%}$.
+   $1 + i = \dfrac{CF_1}{C_0}$
+
+   - 1 + i = 1,080 ÷ 900 = 1.20
+   - i = 0.20 = **20%**
 
    </details>
 
@@ -248,48 +467,93 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   $IRR \approx 8 + (10-8) \times \frac{60}{60+20} = 8 + 2 \times 0.75 = \mathbf{9.5\%}$.
+   $IRR \approx i_1 + (i_2 - i_1) \times \dfrac{PW_1}{PW_1 - PW_2}$
+
+   - 8 + (10 − 8) × 60 ÷ (60 + 20)
+   - 8 + 2 × 0.75 = **9.5%**
 
    </details>
 
-3. <!-- q: mcq id="c6fb5e2e" -->
-   A project's IRR is 8% and its MARR is 12%. What is the correct decision on this single project?
-
-   - [x] Reject it: its return is below the minimum acceptable rate
-   - [ ] Accept it: any positive return is worth having
-   - [ ] Accept it: IRR below MARR only matters for ranking
+3. <!-- q: exact id="c6199c0e" answer="13.08" sigfigs="3" tolerance="0.05" accept="13.08%|13.1%" -->
+   A project's present worth is +₦28.06 at 12% and −₦24.01 at 14%. Estimate its IRR by linear interpolation, in percent.
 
    <details><summary>Answer</summary>
 
-   Reject. For a single project, accept only if $IRR \ge MARR$; $8\% < 12\%$ fails, and its PW at 12% would be negative.
+   $IRR \approx i_1 + (i_2 - i_1) \times \dfrac{PW_1}{PW_1 - PW_2}$
+
+   - 12 + (14 − 12) × 28.06 ÷ (28.06 + 24.01)
+   - 12 + 2 × 0.539 = **13.08%**
 
    </details>
 
-4. <!-- q: exact id="dc6aa5f8" answer="30" sigfigs="2" accept="30%|0.3" -->
-   Moving from project A to project B costs an extra ₦1,500 and returns an extra ₦1,950 after one year. What is the incremental IRR of the extra investment, in percent?
+4. <!-- q: exact id="c94f7a12" answer="9.70" sigfigs="3" tolerance="0.05" accept="9.7|9.7%|9.70%|9.71%" -->
+   A sewing machine costs ₦1,000,000 and gives a net benefit of ₦400,000 a year for 3 years. It has no salvage value. (P/A, 9%, 3) = 2.5313 and (P/A, 10%, 3) = 2.4869. Estimate its IRR by linear interpolation, in percent.
 
    <details><summary>Answer</summary>
 
-   Incremental IRR $= \frac{1{,}950}{1{,}500} - 1 = \mathbf{30\%}$ — compare that with the MARR, not with either project's own IRR.
+   $PW = -C_0 + A\,(P/A, i, n)$
+
+   - At 9%: −1,000,000 + 400,000 × 2.5313 = +₦12,520
+   - At 10%: −1,000,000 + 400,000 × 2.4869 = −₦5,240
+
+   $IRR \approx i_1 + (i_2 - i_1) \times \dfrac{PW_1}{PW_1 - PW_2}$
+
+   - 9 + (10 − 9) × 12,520 ÷ (12,520 + 5,240)
+   - 9 + 0.70 = **9.70%**
+
+   </details>
+
+5. <!-- q: exact id="dc6aa5f8" answer="30" sigfigs="2" accept="30%|0.3" -->
+   Moving from project A to project B costs an extra ₦1,500 and returns an extra ₦1,950 after one year. What is the incremental IRR, in percent?
+
+   <details><summary>Answer</summary>
+
+   $1 + i = \dfrac{\text{extra money back}}{\text{extra cost}}$
+
+   - 1 + i = 1,950 ÷ 1,500 = 1.30
+   - i = 0.30 = **30%**
+
+   Compare it with the MARR, not with the IRR of A or of B.
+
+   </details>
+
+6. <!-- q: exact id="d10b8e63" answer="12.25" sigfigs="3" tolerance="0.05" accept="12.25%|12.2|12.2%|12.3|12.3%" -->
+   A printer costs ₦500,000 and gives ₦300,000 at the end of each of 2 years. The money it pays can be reinvested at 10%. What is its external rate of return, in percent?
+
+   <details><summary>Answer</summary>
+
+   Carry the money to the end of year 2:
+
+   - The first ₦300,000 grows for 1 year: 300,000 × 1.10 = ₦330,000
+   - The second is at the end already: ₦300,000
+   - F = 330,000 + 300,000 = ₦630,000
+
+   $1 + ERR = \sqrt[n]{\dfrac{F}{C_0}}$
+
+   - 630,000 ÷ 500,000 = 1.26
+   - The square root of 1.26 is 1.1225
+   - ERR = 0.1225 = **12.25%**
 
    </details>
 
 ## Before moving on
 <!-- bite: 95b0e226-e6c2-4b7f-81df-5822c53ccdb7 -->
 
-You can define IRR, find it by trial and interpolation, and use incremental IRR to choose between projects. **Next:** [[engineering-economics/14-comparing-alternatives-4|Comparing Alternatives 4]]: benefit-cost ratio, payback, and choosing a method.
+You can find an IRR by trying rates and drawing a line, check the extra money before you choose a bigger project, and find an ERR. If you can explain why the oven's ERR is lower than its IRR, move on.
+
+**Next:** [[engineering-economics/14-comparing-alternatives-4|Comparing Alternatives 4]]. A road earns no money for the government that builds it. So how do they decide that it's worth building?
 
 ## Related
 <!-- bite: d3408f04-add1-4b48-b65b-7ddc29fab5d6 -->
 
-- Previous: [[engineering-economics/12-comparing-alternatives-2|12 — Comparing Alternatives 2]] — annual and future worth, the naira answers IRR turns into a percentage.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/12-comparing-alternatives-2|Comparing Alternatives 2]]: the same oven, worth so many naira a year.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 19bdd4b5-8e9e-4de8-b6bc-cdc73bc7c2ee -->
 
-**Level:** Beginner to intermediate. **Covers:** MARR, IRR and ERR, the IRR rule, and multiple sign changes, in four formula-first worked examples (trial and error on a classic example, linear interpolation on the ₦1,000/₦400 case, a fresh interpolation bracketed at 15–17% pictured on its PW curve, and incremental IRR with PW bars), with pitfalls and limits bites and a worked-problems quiz.
+**Level:** Beginner.
 
-**Where it sits:** lesson 13 of 38, part 3 of 4 on comparing alternatives.
+**Covers:** internal rate of return, trial and error with linear interpolation, incremental rate of return, more than one IRR, and external rate of return, with five worked examples: palm oil, an oven, a second shop, two stalls and the oven again with its money reinvested.
 
-**Source:** the author's own GEG 501 note, section 6. The interpolation and incremental IRR examples were added for this lesson, and the curve comes from `scripts/diagrams/engineering_economics.py`.
+**Source:** the author's own GEG 501 note, section 6. Incremental IRR, the quarry and the external rate of return were added from standard engineering economics. The amounts are made-up numbers.

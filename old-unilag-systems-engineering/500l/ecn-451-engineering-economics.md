@@ -120,10 +120,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
 9. **[[engineering-economics/13-comparing-alternatives-3|Comparing alternatives: internal and external rate of return]]**
    - [[engineering-economics/13-comparing-alternatives-3#What the rate of return is|What the rate of return is]]
    - [[engineering-economics/13-comparing-alternatives-3#Why PW = 0 gives the project's own rate|Why PW = 0 gives the project's own rate]]
-   - [[engineering-economics/13-comparing-alternatives-3#Worked example 1: finding IRR by trial and error|Worked examples]] (5)
-   - [[engineering-economics/13-comparing-alternatives-3#Caution 1: IRR can rank projects wrongly|Caution 1: IRR can rank projects wrongly]]
-   - [[engineering-economics/13-comparing-alternatives-3#Worked example 4: incremental IRR|Worked examples]] (2)
-   - [[engineering-economics/13-comparing-alternatives-3#Caution 2: more than one sign change|Caution 2: more than one sign change]]
+   - [[engineering-economics/13-comparing-alternatives-3#The IRR decision rule|The IRR decision rule]]
+   - [[engineering-economics/13-comparing-alternatives-3#Worked example 1: a year of palm oil|Worked example 1: a year of palm oil]]
+   - [[engineering-economics/13-comparing-alternatives-3#What the percentage is earned on|What the percentage is earned on]]
+   - [[engineering-economics/13-comparing-alternatives-3#How to find the IRR: try, then draw a line|How to find the IRR: try, then draw a line]]
+   - [[engineering-economics/13-comparing-alternatives-3#Worked example 2: what the oven really earns|Worked examples]] (2)
+   - [[engineering-economics/13-comparing-alternatives-3#IRR can pick the wrong project|IRR can pick the wrong project]]
+   - [[engineering-economics/13-comparing-alternatives-3#Worked example 4: the small stall or the big stall|Worked example 4: the small stall or the big stall]]
+   - [[engineering-economics/13-comparing-alternatives-3#When IRR gives two answers|When IRR gives two answers]]
+   - [[engineering-economics/13-comparing-alternatives-3#What the external rate of return is|What the external rate of return is]]
+   - [[engineering-economics/13-comparing-alternatives-3#The ERR formula|The ERR formula]]
+   - [[engineering-economics/13-comparing-alternatives-3#Worked example 5: the oven, with the money reinvested|Worked example 5: the oven, with the money reinvested]]
 10. **[[engineering-economics/14-comparing-alternatives-4|Comparing alternatives: benefit/cost ratio]]**
    - [[engineering-economics/14-comparing-alternatives-4#What the benefit-cost ratio is|What the benefit-cost ratio is]]
    - [[engineering-economics/14-comparing-alternatives-4#Worked example 1: the road project's ratio|Worked examples]] (4)

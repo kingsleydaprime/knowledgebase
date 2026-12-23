@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img">
+<title>Money still inside the grinder: 220,000 naira at the start, 264,000 after a year of 20 percent, 120,000 after the first 144,000 is paid out, 144,000 after another year, and 0 after the second 144,000</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The money still inside the grinder, earning 20% a year</text>
+<rect x="60.0" y="115.8" width="80.0" height="154.2" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="107.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦220,000</text>
+<text x="100.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">start</text>
+<rect x="180.0" y="115.8" width="80.0" height="154.2" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="180.0" y="85.0" width="80.0" height="30.8" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="220.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦264,000</text>
+<text x="220.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">end of year 1</text>
+<rect x="300.0" y="185.9" width="80.0" height="84.1" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="340.0" y="177.9" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦120,000</text>
+<text x="340.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">take ₦144,000</text>
+<rect x="420.0" y="185.9" width="80.0" height="84.1" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="420.0" y="169.1" width="80.0" height="16.8" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="460.0" y="161.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦144,000</text>
+<text x="460.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">end of year 2</text>
+<rect x="540.0" y="270.0" width="80.0" height="0.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="580.0" y="262.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦0</text>
+<text x="580.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">take ₦144,000</text>
+<line x1="40.0" y1="270.0" x2="660.0" y2="270.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="20.0" y="330.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Orange is the 20% earned that year.</text>
+</svg>

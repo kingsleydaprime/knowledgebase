@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" width="700" height="380" role="img">
+<title>Present worth of the quarry against the interest rate. It is 0 at 10 percent, just above 0 between them, and 0 again at 20 percent</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="100.0" y1="310.0" x2="640.0" y2="310.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100.0" y1="310.0" x2="100.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="100.0" y1="310.0" x2="100.0" y2="315.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="100.0" y="328.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="235.0" y1="310.0" x2="235.0" y2="315.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="235.0" y="328.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="370.0" y1="310.0" x2="370.0" y2="315.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="370.0" y="328.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="505.0" y1="310.0" x2="505.0" y2="315.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="505.0" y="328.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="640.0" y1="310.0" x2="640.0" y2="315.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="640.0" y="328.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<line x1="95.0" y1="310.0" x2="100.0" y2="310.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="92.0" y="314.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-80</text>
+<line x1="95.0" y1="226.7" x2="100.0" y2="226.7" stroke="#1f2933" stroke-width="1.5"/>
+<text x="92.0" y="230.7" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-40</text>
+<line x1="95.0" y1="143.3" x2="100.0" y2="143.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="92.0" y="147.3" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="95.0" y1="60.0" x2="100.0" y2="60.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="92.0" y="64.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="100.0" y1="143.3" x2="640.0" y2="143.3" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M 100.0 285.1 L 102.7 281.0 L 105.4 277.1 L 108.1 273.1 L 110.8 269.3 L 113.5 265.5 L 116.2 261.7 L 118.9 258.0 L 121.6 254.3 L 124.3 250.7 L 127.0 247.2 L 129.7 243.7 L 132.4 240.2 L 135.1 236.8 L 137.8 233.4 L 140.5 230.1 L 143.2 226.9 L 145.9 223.6 L 148.6 220.5 L 151.3 217.4 L 154.0 214.3 L 156.7 211.3 L 159.4 208.3 L 162.1 205.4 L 164.8 202.5 L 167.5 199.7 L 170.2 196.9 L 172.9 194.1 L 175.6 191.5 L 178.3 188.8 L 181.0 186.2 L 183.7 183.6 L 186.4 181.1 L 189.1 178.7 L 191.8 176.2 L 194.5 173.9 L 197.2 171.5 L 199.9 169.2 L 202.6 167.0 L 205.3 164.8 L 208.0 162.6 L 210.7 160.5 L 213.4 158.4 L 216.1 156.4 L 218.8 154.4 L 221.5 152.5 L 224.2 150.5 L 226.9 148.7 L 229.6 146.9 L 232.3 145.1 L 235.0 143.3 L 237.7 141.6 L 240.4 140.0 L 243.1 138.4 L 245.8 136.8 L 248.5 135.2 L 251.2 133.7 L 253.9 132.3 L 256.6 130.8 L 259.3 129.5 L 262.0 128.1 L 264.7 126.8 L 267.4 125.5 L 270.1 124.3 L 272.8 123.1 L 275.5 122.0 L 278.2 120.9 L 280.9 119.8 L 283.6 118.7 L 286.3 117.7 L 289.0 116.8 L 291.7 115.8 L 294.4 114.9 L 297.1 114.1 L 299.8 113.3 L 302.5 112.5 L 305.2 111.7 L 307.9 111.0 L 310.6 110.3 L 313.3 109.7 L 316.0 109.1 L 318.7 108.5 L 321.4 108.0 L 324.1 107.5 L 326.8 107.0 L 329.5 106.5 L 332.2 106.1 L 334.9 105.8 L 337.6 105.4 L 340.3 105.1 L 343.0 104.9 L 345.7 104.6 L 348.4 104.4 L 351.1 104.2 L 353.8 104.1 L 356.5 104.0 L 359.2 103.9 L 361.9 103.9 L 364.6 103.9 L 367.3 103.9 L 370.0 104.0 L 372.7 104.0 L 375.4 104.2 L 378.1 104.3 L 380.8 104.5 L 383.5 104.7 L 386.2 104.9 L 388.9 105.2 L 391.6 105.5 L 394.3 105.8 L 397.0 106.2 L 399.7 106.6 L 402.4 107.0 L 405.1 107.4 L 407.8 107.9 L 410.5 108.4 L 413.2 108.9 L 415.9 109.5 L 418.6 110.1 L 421.3 110.7 L 424.0 111.4 L 426.7 112.1 L 429.4 112.8 L 432.1 113.5 L 434.8 114.3 L 437.5 115.0 L 440.2 115.9 L 442.9 116.7 L 445.6 117.6 L 448.3 118.5 L 451.0 119.4 L 453.7 120.3 L 456.4 121.3 L 459.1 122.3 L 461.8 123.4 L 464.5 124.4 L 467.2 125.5 L 469.9 126.6 L 472.6 127.7 L 475.3 128.9 L 478.0 130.1 L 480.7 131.3 L 483.4 132.5 L 486.1 133.8 L 488.8 135.1 L 491.5 136.4 L 494.2 137.7 L 496.9 139.1 L 499.6 140.5 L 502.3 141.9 L 505.0 143.3 L 507.7 144.8 L 510.4 146.3 L 513.1 147.8 L 515.8 149.3 L 518.5 150.9 L 521.2 152.4 L 523.9 154.0 L 526.6 155.7 L 529.3 157.3 L 532.0 159.0 L 534.7 160.7 L 537.4 162.4 L 540.1 164.1 L 542.8 165.9 L 545.5 167.7 L 548.2 169.5 L 550.9 171.3 L 553.6 173.2 L 556.3 175.0 L 559.0 176.9 L 561.7 178.8 L 564.4 180.8 L 567.1 182.7 L 569.8 184.7 L 572.5 186.7 L 575.2 188.7 L 577.9 190.8 L 580.6 192.8 L 583.3 194.9 L 586.0 197.0 L 588.7 199.2 L 591.4 201.3 L 594.1 203.5 L 596.8 205.7 L 599.5 207.9 L 602.2 210.1 L 604.9 212.3 L 607.6 214.6 L 610.3 216.9 L 613.0 219.2 L 615.7 221.5 L 618.4 223.9 L 621.1 226.2 L 623.8 228.6 L 626.5 231.0 L 629.2 233.5 L 631.9 235.9 L 634.6 238.4 L 637.3 240.8 L 640.0 243.3" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<text x="370.0" y="360.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">interest rate (%)</text>
+<text x="100.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">present worth of the quarry (thousands of naira)</text>
+<circle cx="235.0" cy="143.3" r="7" fill="#dc2626" stroke="none"/>
+<text x="227.0" y="127.3" font-size="15" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">0 at 10%</text>
+<circle cx="505.0" cy="143.3" r="7" fill="#dc2626" stroke="none"/>
+<text x="513.0" y="127.3" font-size="15" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0 at 20%</text>
+</svg>
