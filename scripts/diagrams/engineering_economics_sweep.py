@@ -150,34 +150,6 @@ def timeline(name, title, n, arrows, equiv=None, equiv_year=None, equiv_anchor='
     s.save(name, OUT)
 
 
-def two_rows(name, title, rows, n, unit_for_100):
-    """rows: list of (row label, arrows). One shared amount scale across rows."""
-    W, H = 300 + n * 118, 430
-    s = Svg(W, H, title)
-    left, step = 205, 118
-    for r, (label, arrows) in enumerate(rows):
-        base = 150 + r * 190
-        for j, ln in enumerate(label.split('\\n')):
-            s.text(18, base - 58 + j * 17, ln, size=13, anchor='start', weight='bold')
-        s.line(left - 30, base, left + n * step + 35, base, width=2)
-        for y in range(n + 1):
-            x = left + y * step
-            s.line(x, base - 5, x, base + 5, width=2)
-            s.text(x, base + 22, y, size=11, color='#374151')
-        offsets = {}
-        for y, amt, lab in arrows:
-            up = amt > 0
-            k = offsets.get((y, up), 0)
-            offsets[(y, up)] = k + 1
-            x = left + y * step + k * 24
-            h = max(abs(amt) / unit_for_100 * 100, 18)
-            color = PIX if up else TRUE
-            arrow(s, x, base, h, up, color)
-            s.text(x, base - h - 8 if up else base + h + 18, lab, size=11, color=color, weight='bold')
-    s.text(left + n * step + 30, 32, 'year', size=12, color='#374151', anchor='end')
-    s.save(name, OUT)
-
-
 def bars(name, title, items, ymax, ylabel, fmt):
     """items: (label tuple of lines, value, colour)."""
     n = len(items)
@@ -475,13 +447,8 @@ def check_sweep_numbers_10_19():
     assert close(36000 * 0.2296, 8265.6, 1e-6) and 250000 * 1.4641 == 366025.0
     assert 24000 * 0.3155 + 3000 == 10572.0 and 30000 * 0.1874 + 2400 == 8022.0
     # 11: present worth (exact factors; slides/lecture used rounded tables)
-    assert close(-2500000 + 700000 * pa(.12, 5) + 300000 * pf(.12, 5), 193571.40, 0.01)
     assert close(-3000000 + 1200000 * pa(.1, 4), 803838.54, 0.01)
     assert close(-4200000 + 1700000 * pa(.1, 4), 1188771.26, 0.01)
-    assert close(9000 * pa(.09, 10), 57758.92, 0.01)
-    assert close(50000 + 2000 * pa(.09, 10) - 10000 * pf(.09, 10), 58611.21, 0.01)
-    assert close((50000 + 2000 * pa(.09, 10) - 10000 * pf(.09, 10)) / pa(.09, 10), 9132.80, 0.01)
-    assert close((800000 - 100000 * pf(.1, 5)) / pa(.1, 5), 194658.24, 0.01)
     # 12: annual worth, different lives, lease-buy, future worth
     assert close(-3000000 * ap(.1, 4) + 1200000, 253587.59, 0.01)
     assert close(-4200000 * ap(.1, 4) + 1700000, 375022.62, 0.01)
@@ -640,49 +607,6 @@ def timeline_wide(name, title, n, arrows, equiv=None, equiv_year=None, equiv_anc
         s.text(ex, 48, equiv, size=14, color=DARKORANGE, anchor=equiv_anchor, weight='bold')
     s.save(name, OUT)
 
-
-
-def ee11_single_pw():
-    assert close(-2500000 + 700000 * pa(.12, 5) + 300000 * pf(.12, 5), 193571.40, 0.01)
-    arrows = [(0, -2500000, '−2,500,000')] + [(t, 700000, '+700,000') for t in range(1, 6)] + [(5, 300000, '+300,000')]
-    timeline_wide('ee-11-single-pw.svg',
-             'Present worth of a single machine at a 12 percent MARR: first cost of 2,500,000 naira at year 0, '
-             'net benefits of 700,000 naira at the ends of years 1 to 5, salvage of 300,000 naira at year 5, '
-             'giving a present worth of 193,571 naira today, so the project is accepted',
-             5, arrows, equiv='PW = 193,571 today', equiv_year=0, equiv_anchor='start')
-
-
-def ee11_machines_ab():
-    two_rows('ee-11-machines-ab.svg',
-             'Two mutually exclusive machines over 4 years at 10 percent on one shared naira scale: machine A '
-             'costs 3,000,000 naira at year 0 and returns 1,200,000 naira a year, machine B costs 4,200,000 '
-             'naira and returns 1,700,000 naira a year; with exact factors their present worths are 803,839 '
-             'naira for A and 1,188,771 naira for B, so B is chosen',
-             [('Machine A', [(0, -3000000, '−3,000,000'), (1, 1200000, '+1,200,000'), (2, 1200000, '+1,200,000'),
-                             (3, 1200000, '+1,200,000'), (4, 1200000, '+1,200,000')]),
-              ('Machine B', [(0, -4200000, '−4,200,000'), (1, 1700000, '+1,700,000'), (2, 1700000, '+1,700,000'),
-                             (3, 1700000, '+1,700,000'), (4, 1700000, '+1,700,000')])],
-             4, 7000000)
-
-
-def ee11_dump_truck():
-    assert close(9000 * pa(.09, 10), 57758.92, 0.01)
-    bars('ee-11-dump-truck.svg',
-         'Dump truck present worths at 9 percent with exact factors: present worth of benefits 57,759 dollars '
-         'against present worth of costs 58,611 dollars, a net present worth of minus 852 dollars, so the truck '
-         'is not bought at a yearly benefit of 9,000 dollars; the break-even yearly benefit is 9,133 dollars',
-         [(('PV of', 'benefits'), 57759, ACCENT), (('PV of', 'costs'), 58611, TRUE)],
-         65000, '$', money)
-
-
-def ee11_min_benefit():
-    assert close((800000 - 100000 * pf(.1, 5)) / pa(.1, 5), 194658.24, 0.01)
-    timeline_wide('ee-11-min-benefit.svg',
-             'Finding the minimum yearly benefit that makes present worth zero: first cost 800,000 naira, salvage '
-             '100,000 naira at year 5, interest 10 percent over 5 years, and the equal yearly benefit A of '
-             '194,658 naira found by rearranging the present worth formula to PW equals zero',
-             5, [(0, -800000, '−800,000')] + [(1, 194658, 'A')] + [(t, 194658, 'A') for t in range(2, 6)] + [(5, 100000, '+100,000')],
-             equiv='A = 194,658 a year', equiv_year=5)
 
 
 # ---------- lesson 12 ----------
@@ -1057,10 +981,6 @@ if __name__ == '__main__':
     ee10_fifo()
     ee10_fifo_author()
     ee10_depreciation_tax()
-    ee11_single_pw()
-    ee11_machines_ab()
-    ee11_dump_truck()
-    ee11_min_benefit()
     ee12_aw_ab()
     ee12_pumps_eac()
     ee12_lease_buy()
@@ -2287,16 +2207,6 @@ def ee_lonely09_combined():
                   2, [(2, 800000, '+800,000')], equiv='P = 566,836 today', equiv_year=0, equiv_anchor='start')
 
 
-def ee_lonely11_pw():
-    assert close(-1800000 + 520000 * pa(.1, 4) + 150000 * pf(.1, 4), -49218, 1)
-    arrows = [(0, -1800000, '−1,800,000')] + [(t, 520000, '+520,000') for t in range(1, 5)] + [(4, 150000, '+150,000')]
-    timeline_wide('ee-lonely11-pw.svg',
-                  'Present worth formula on a fresh project: first cost 1,800,000 naira, benefits of 520,000 '
-                  'naira for 4 years and salvage 150,000 naira at 10 percent give a present worth of minus '
-                  '49,218 naira today, so this project is rejected at that MARR',
-                  4, arrows, equiv='PW = −49,218 today', equiv_year=0, equiv_anchor='start')
-
-
 def ee_lonely12_aw():
     assert close(-3000000 * ap(.1, 5) + 800000 + 250000 * af(.1, 5), 49557, 1)
     arrows = [(0, -3000000, '−3,000,000')] + [(t, 800000, '+800,000') for t in range(1, 6)] + [(5, 250000, '+250,000')]
@@ -2488,7 +2398,6 @@ if __name__ == '__main__':
     ee_lonely03()
     ee_lonely09_pi()
     ee_lonely09_combined()
-    ee_lonely11_pw()
     ee_lonely12_aw()
     ee_lonely13_interp()
     ee_lonely14_bcr()

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>The cost of six years of pumping in today's money. Pump X: 100,000 for the first, 75,130 for the second and 87,106 to run, 262,236 in all. Pump Y: 160,000 and 65,330 to run, 225,330 in all</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The cost of 6 years of water, in today's money</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">pump X, bought twice</text>
+<rect x="20.0" y="70.0" width="183.0" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="111.5" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">first</text>
+<rect x="203.0" y="70.0" width="137.5" height="36.0" fill="#60a5fa" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="271.8" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">second</text>
+<rect x="340.6" y="70.0" width="159.4" height="36.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="420.3" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">running</text>
+<text x="510.0" y="94.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦262,236</text>
+<text x="20.0" y="138.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">pump Y, bought once</text>
+<rect x="20.0" y="148.0" width="292.9" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="166.4" y="171.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pump</text>
+<rect x="312.9" y="148.0" width="119.6" height="36.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="372.7" y="171.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">running</text>
+<text x="442.4" y="172.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦225,330</text>
+<text x="20.0" y="230.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Pump Y is cheaper by ₦36,906.</text>
+</svg>

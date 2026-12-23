@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>What each machine brings, in today's money. Machine A brings 3,803,880, which is its cost of 3,000,000 and 803,880 more. Machine B brings 5,388,830, which is its cost of 4,200,000 and 1,188,830 more</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">What each machine brings, in today's money</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">machine A</text>
+<rect x="20.0" y="70.0" width="267.2" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="153.6" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">its cost ₦3,000,000</text>
+<rect x="287.2" y="70.0" width="71.6" height="36.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="368.8" y="94.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦3,803,880</text>
+<text x="20.0" y="138.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">machine B</text>
+<rect x="20.0" y="148.0" width="374.1" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="207.1" y="171.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">its cost ₦4,200,000</text>
+<rect x="394.1" y="148.0" width="105.9" height="36.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="510.0" y="172.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦5,388,830</text>
+<text x="20.0" y="230.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Green is the present worth: ₦803,880 for A and ₦1,188,830 for B.</text>
+</svg>

@@ -90,14 +90,21 @@ Read the topics in order. Under each topic is every part you read, in the order 
 12. **[[engineering-economics/11-comparing-alternatives-1|Present worth]]**
    - [[engineering-economics/11-comparing-alternatives-1#The present worth (PW) method|The present worth (PW) method]]
    - [[engineering-economics/11-comparing-alternatives-1#The PW decision rules|The PW decision rules]]
-   - [[engineering-economics/11-comparing-alternatives-1#Worked example 1: one project, accept or reject|Worked example 1: one project, accept or reject]]
+   - [[engineering-economics/11-comparing-alternatives-1#Worked example 1: should she buy the oven?|Worked example 1: should she buy the oven?]]
+   - [[engineering-economics/11-comparing-alternatives-1#When the yearly money is not equal|When the yearly money is not equal]]
+   - [[engineering-economics/11-comparing-alternatives-1#Worked example 2: a shop with uneven money|Worked example 2: a shop with uneven money]]
+   - [[engineering-economics/11-comparing-alternatives-1#Choosing between several alternatives|Choosing between several alternatives]]
+   - [[engineering-economics/11-comparing-alternatives-1#Worked example 3: machine A or machine B?|Worked example 3: machine A or machine B?]]
+   - [[engineering-economics/11-comparing-alternatives-1#When they don't last the same number of years|When they don't last the same number of years]]
+   - [[engineering-economics/11-comparing-alternatives-1#Worked example 4: a 3-year pump or a 6-year pump?|Worked examples]] (2)
 13. **[[engineering-economics/11-comparing-alternatives-1|Discounted cash flow analysis]]**
-   - [[engineering-economics/11-comparing-alternatives-1#Worked example 1 continued: discounting to today|Worked examples]] (7)
+   - Taught together with Evaluating alternatives: [[engineering-economics/11-comparing-alternatives-1|read the same lesson]]
 14. **[[engineering-economics/11-comparing-alternatives-1|Evaluating alternatives]]**
    - [[engineering-economics/11-comparing-alternatives-1#What comparing alternatives is|What comparing alternatives is]]
    - [[engineering-economics/11-comparing-alternatives-1#Types of alternatives|Types of alternatives]]
    - [[engineering-economics/11-comparing-alternatives-1#Ground rules before any comparison|Ground rules before any comparison]]
    - [[engineering-economics/11-comparing-alternatives-1#MARR (minimum attractive rate of return)|MARR (minimum attractive rate of return)]]
+   - [[engineering-economics/11-comparing-alternatives-1#What decides the MARR?|What decides the MARR?]]
 15. **[[engineering-economics/11-comparing-alternatives-1|Present worth comparisons]]**
    - Taught together with Present worth above: the same parts
 16. **[[engineering-economics/12-comparing-alternatives-2|Annual cost comparisons]]**

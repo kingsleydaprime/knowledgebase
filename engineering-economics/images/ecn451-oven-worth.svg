@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>The oven costs 2,500,000 naira. What it brings is worth 2,693,580 today: 2,523,360 from the yearly money and 170,220 from selling it</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The oven, in today's money at 12%</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">what it costs</text>
+<rect x="20.0" y="70.0" width="445.5" height="36.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="475.5" y="94.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦2,500,000</text>
+<text x="20.0" y="138.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">what it brings</text>
+<rect x="20.0" y="148.0" width="449.7" height="36.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="244.8" y="171.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">yearly money ₦2,523,360</text>
+<rect x="469.7" y="148.0" width="30.3" height="36.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="510.0" y="172.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦2,693,580</text>
+<text x="20.0" y="230.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">It brings ₦193,580 more than it costs. The orange part is from selling it.</text>
+</svg>

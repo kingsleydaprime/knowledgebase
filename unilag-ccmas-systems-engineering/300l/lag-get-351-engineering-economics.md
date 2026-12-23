@@ -93,9 +93,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/11-comparing-alternatives-1#Types of alternatives|Types of alternatives]]
    - [[engineering-economics/11-comparing-alternatives-1#Ground rules before any comparison|Ground rules before any comparison]]
    - [[engineering-economics/11-comparing-alternatives-1#MARR (minimum attractive rate of return)|MARR (minimum attractive rate of return)]]
+   - [[engineering-economics/11-comparing-alternatives-1#What decides the MARR?|What decides the MARR?]]
    - [[engineering-economics/11-comparing-alternatives-1#The present worth (PW) method|The present worth (PW) method]]
    - [[engineering-economics/11-comparing-alternatives-1#The PW decision rules|The PW decision rules]]
-   - [[engineering-economics/11-comparing-alternatives-1#Worked example 1: one project, accept or reject|Worked examples]] (8)
+   - [[engineering-economics/11-comparing-alternatives-1#Worked example 1: should she buy the oven?|Worked example 1: should she buy the oven?]]
+   - [[engineering-economics/11-comparing-alternatives-1#When the yearly money is not equal|When the yearly money is not equal]]
+   - [[engineering-economics/11-comparing-alternatives-1#Worked example 2: a shop with uneven money|Worked example 2: a shop with uneven money]]
+   - [[engineering-economics/11-comparing-alternatives-1#Choosing between several alternatives|Choosing between several alternatives]]
+   - [[engineering-economics/11-comparing-alternatives-1#Worked example 3: machine A or machine B?|Worked example 3: machine A or machine B?]]
+   - [[engineering-economics/11-comparing-alternatives-1#When they don't last the same number of years|When they don't last the same number of years]]
+   - [[engineering-economics/11-comparing-alternatives-1#Worked example 4: a 3-year pump or a 6-year pump?|Worked examples]] (2)
 8. **[[engineering-economics/12-comparing-alternatives-2|Comparing alternatives: annual worth]]**
    - [[engineering-economics/12-comparing-alternatives-2#What annual worth is|What annual worth is]]
    - [[engineering-economics/12-comparing-alternatives-2#The annual worth formula|The annual worth formula]]

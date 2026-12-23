@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 06, 07, 08, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 07, 08, 11, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import math
@@ -778,6 +778,136 @@ def lesson_08():
               ('running it, forever', [('', 300_000, GREEN)])], 'Only the first part is spent today. The rest stays in the bank.')
 
 
+# ---------------- lesson 11 ----------------
+
+def present_worth(flows, i):
+    """flows[0] is today, flows[1] is the end of year 1, and so on."""
+    return sum(v / (1 + i) ** y for y, v in enumerate(flows))
+
+
+SHOP2 = [-1_500_000, 400_000, 600_000, 900_000, 300_000]
+
+
+def check_11():
+    def f(*a):
+        return round(factor(*a), 4)
+
+    # MARR and the pass mark
+    assert close(100_000 * 1.12, 112_000)
+    assert [round(present_worth([-100_000, v], 0.12)) for v in (106_000, 112_000, 118_000)] == [-5_357, 0, 5_357]
+    assert [round(v / 1.12) for v in (106_000, 112_000, 118_000)] == [94_643, 100_000, 105_357]
+    # 1: the oven
+    assert f('P/A', 0.12, 5) == 3.6048 and f('P/F', 0.12, 5) == 0.5674
+    assert close(700_000 * 3.6048, 2_523_360) and close(300_000 * 0.5674, 170_220)
+    assert 2_523_360 + 170_220 == 2_693_580 and 2_693_580 - 2_500_000 == 193_580
+    assert round(present_worth([-2_500_000] + [700_000] * 4 + [1_000_000], 0.12)) == 193_571
+    # 2: the second shop
+    assert [round(1.1 ** y, 4) for y in (1, 2, 3, 4)] == [1.1, 1.21, 1.331, 1.4641]
+    assert [round(v) for v in worth_today(SHOP2[1:], 0.10)] == [363_636, 495_868, 676_183, 204_904]
+    assert 363_636 + 495_868 + 676_183 + 204_904 == 1_740_591 and round(present_worth(SHOP2, 0.10)) == 240_591
+    assert sum(SHOP2) == 700_000 and round(present_worth(SHOP2, 0.20)) == -84_491
+    # 3: machine A or machine B
+    assert f('P/A', 0.10, 4) == 3.1699 and close(1_200_000 * 3.1699, 3_803_880) and close(1_700_000 * 3.1699, 5_388_830)
+    assert 3_803_880 - 3_000_000 == 803_880 and 5_388_830 - 4_200_000 == 1_188_830
+    # 4: two pumps, 3 years and 6 years
+    assert f('P/A', 0.10, 6) == 4.3553 and f('P/F', 0.10, 3) == 0.7513 and f('P/A', 0.10, 3) == 2.4869
+    assert close(100_000 * 0.7513, 75_130) and close(20_000 * 4.3553, 87_106) and close(15_000 * 4.3553, 65_329.5)
+    assert 100_000 + 75_130 + 87_106 == 262_236 and 160_000 + 65_330 == 225_330 and 262_236 - 225_330 == 36_906
+    assert close(100_000 + 20_000 * 2.4869, 149_738)
+    # 5: the dump truck
+    assert f('P/A', 0.09, 10) == 6.4177 and f('P/F', 0.09, 10) == 0.4224
+    assert close(9_000_000 * 6.4177, 57_759_300) and close(2_000_000 * 6.4177, 12_835_400)
+    assert close(10_000_000 * 0.4224, 4_224_000) and 50_000_000 + 12_835_400 == 62_835_400
+    assert 62_835_400 - 4_224_000 == 58_611_400 and 57_759_300 - 58_611_400 == -852_100
+    assert round(58_611_400 / 6.4177) == 9_132_773
+    # quiz, on fresh numbers
+    assert close(600_000 * 3.6048, 2_162_880) and close(200_000 * 0.5674, 113_480)
+    assert 2_162_880 + 113_480 - 2_000_000 == 276_360
+    assert abs(present_worth([-2_000_000] + [600_000] * 4 + [800_000], 0.12) - 276_351.09) < 0.01
+    assert close(300_000 * 3.1699, 950_970) and abs(present_worth([-900_000] + [300_000] * 4, 0.10) - 50_970) < 20
+    assert [round(v) for v in worth_today([330_000, 363_000, 399_300], 0.10)] == [300_000] * 3
+    assert close(present_worth([-800_000, 330_000, 363_000, 399_300], 0.10), 100_000)
+    assert f('P/A', 0.10, 5) == 3.7908 and round(650_000 / 3.7908) == 171_468
+    assert round(50_000 / 1.21) == 41_322 and abs(50_000 + 50_000 / 1.21 - 91_322.31) < 0.01
+
+
+def alternative_types():
+    s = Svg(700, 330, 'Three types of alternatives. Independent: a car and a house, you can have both. Mutually exclusive: '
+                      'solar panels or a generator, only one. Contingent: the battery needs the solar panels first')
+    for y, name, a, mid, b, note in ((20, 'Independent', 'a car', 'and', 'a house', 'you can take both, one or none'),
+                                     (125, 'Mutually exclusive', 'solar panels', 'or', 'a generator', 'you can take only one'),
+                                     (230, 'Contingent', 'solar panels', '', 'a battery', 'the battery needs the panels first')):
+        s.text(20, y + 40, name, size=15, anchor='start', weight='bold')
+        s.text(20, y + 62, note, size=13, anchor='start')
+        for x, lab in ((290, a), (540, b)):
+            s.rect(x, y + 18, 140, 54, '#dbeafe', stroke=BLUE, width=1.5)
+            s.text(x + 70, y + 50, lab, size=15, weight='bold')
+        if mid:
+            s.text(485, y + 51, mid, size=18, color=GREEN if mid == 'and' else RED, weight='bold')
+        else:
+            arrow(s, 436, y + 45, 534, y + 45, ORANGE, 3)
+    s.save('ecn451-alternative-types.svg', OUT)
+
+
+def same_end():
+    s = Svg(700, 250, 'Pump X lasts 3 years, so it is bought twice to cover 6 years. Pump Y lasts 6 years and is bought once. '
+                      'Both now end at year 6')
+    x0, step = 110, 92
+    for y, lab, col, spans in ((40, 'pump X', ORANGE, ((0, 3, 'first pump X'), (3, 6, 'second pump X'))),
+                               (115, 'pump Y', BLUE, ((0, 6, 'one pump Y'),))):
+        s.text(20, y + 32, lab, size=15, anchor='start', weight='bold')
+        for a, b, inside in spans:
+            s.rect(x0 + a * step + 2, y, (b - a) * step - 4, 50, col)
+            s.text(x0 + (a + b) / 2 * step, y + 31, inside, size=15, color='#ffffff', weight='bold')
+    s.line(x0, 190, x0 + 6 * step, 190, INK, 2)
+    for n in range(7):
+        s.line(x0 + n * step, 184, x0 + n * step, 196, INK, 2)
+        s.text(x0 + n * step, 214, n, size=14, weight='bold')
+    s.text(350, 240, 'Now both cover the same 6 years.', size=14, color=GREEN, weight='bold')
+    s.save('ecn451-same-end.svg', OUT)
+
+
+def lesson_11():
+    alternative_types()
+    columns('ecn451-marr-hurdle.svg', 'Three projects against a MARR of 12 percent. The solar panels earn 18 percent and the '
+            'delivery van earns 14 percent, so they pass. The cold room earns 9 percent, so it fails',
+            'What each project earns in a year',
+            [(lab, [(v, col, '')], f'{v}%') for lab, v, col in (('solar panels', 18, GREEN), ('delivery van', 14, GREEN),
+                                                                ('cold room', 9, PALE))],
+            'Dashed line: the MARR, 12%. The cold room does not reach it.', line=12)
+    cash_flow('ecn451-oven-flow.svg', 'The oven: 2,500,000 naira down at 0, 700,000 up at the end of each of years 1 to 5, and '
+              '300,000 up at the end of year 5 when it is sold',
+              [(0, -2_500_000, 'buy the oven')] + [(y, 700_000, 'earned') for y in range(1, 6)] + [(5, 300_000, 'sell it')],
+              "The baker's side", 150)
+    two_bars('ecn451-oven-worth.svg', 'The oven costs 2,500,000 naira. What it brings is worth 2,693,580 today: 2,523,360 from '
+             'the yearly money and 170,220 from selling it', "The oven, in today's money at 12%",
+             [('what it costs', [('', 2_500_000, RED)]),
+              ('what it brings', [('yearly money ₦2,523,360', 2_523_360, BLUE), ('', 170_220, ORANGE)])],
+             'It brings ₦193,580 more than it costs. The orange part is from selling it.')
+    columns('ecn451-shop-today.svg', 'The second shop earns 400,000, 600,000, 900,000 and 300,000 naira. Brought back to today '
+            'they are worth 363,636, 495,868, 676,183 and 204,904 naira', 'On top: the money that comes in. Blue: what it is '
+            'worth today.', [(f'year {y}', [(p, BLUE, naira(p)), (v - p, PALE, '')], naira(v))
+                             for y, (v, p) in enumerate(zip(SHOP2[1:], worth_today(SHOP2[1:], 0.10)), 1)],
+            'The blue parts add up to ₦1,740,591. The shop costs ₦1,500,000.')
+    two_bars('ecn451-machines-worth.svg', 'What each machine brings, in today\'s money. Machine A brings 3,803,880, which is its '
+             'cost of 3,000,000 and 803,880 more. Machine B brings 5,388,830, which is its cost of 4,200,000 and 1,188,830 more',
+             "What each machine brings, in today's money",
+             [('machine A', [('its cost ₦3,000,000', 3_000_000, BLUE), ('', 803_880, GREEN)]),
+              ('machine B', [('its cost ₦4,200,000', 4_200_000, BLUE), ('', 1_188_830, GREEN)])],
+             'Green is the present worth: ₦803,880 for A and ₦1,188,830 for B.')
+    same_end()
+    two_bars('ecn451-pumps-six-years.svg', 'The cost of six years of pumping in today\'s money. Pump X: 100,000 for the first, '
+             '75,130 for the second and 87,106 to run, 262,236 in all. Pump Y: 160,000 and 65,330 to run, 225,330 in all',
+             "The cost of 6 years of water, in today's money",
+             [('pump X, bought twice', [('first', 100_000, BLUE), ('second', 75_130, LIGHT), ('running', 87_106, ORANGE)]),
+              ('pump Y, bought once', [('pump', 160_000, BLUE), ('running', 65_330, ORANGE)])],
+             'Pump Y is cheaper by ₦36,906.')
+    two_bars('ecn451-truck.svg', 'The dump truck at 9 percent. Its income is worth 57,759,300 naira today and its costs are worth '
+             '58,611,400', "The truck, in today's money at 9%",
+             [('what it brings', [('', 57_759_300, GREEN)]), ('what it costs', [('', 58_611_400, RED)])],
+             'It is short by ₦852,100, so do not buy it.')
+
+
 # ---------------- lesson 19 ----------------
 
 M = 1_000_000
@@ -909,6 +1039,7 @@ if __name__ == '__main__':
     check_06()
     check_07()
     check_08()
+    check_11()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
@@ -917,5 +1048,6 @@ if __name__ == '__main__':
     lesson_06()
     lesson_07()
     lesson_08()
+    lesson_11()
     lesson_19()
-    print('ecn451: numbers checked, 54 pictures drawn')
+    print('ecn451: numbers checked, 63 pictures drawn')

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" width="700" height="330" role="img">
+<title>Three types of alternatives. Independent: a car and a house, you can have both. Mutually exclusive: solar panels or a generator, only one. Contingent: the battery needs the solar panels first</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="60.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Independent</text>
+<text x="20.0" y="82.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">you can take both, one or none</text>
+<rect x="290.0" y="38.0" width="140.0" height="54.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="360.0" y="70.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a car</text>
+<rect x="540.0" y="38.0" width="140.0" height="54.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="610.0" y="70.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a house</text>
+<text x="485.0" y="71.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">and</text>
+<text x="20.0" y="165.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Mutually exclusive</text>
+<text x="20.0" y="187.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">you can take only one</text>
+<rect x="290.0" y="143.0" width="140.0" height="54.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="360.0" y="175.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">solar panels</text>
+<rect x="540.0" y="143.0" width="140.0" height="54.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="610.0" y="175.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a generator</text>
+<text x="485.0" y="176.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">or</text>
+<text x="20.0" y="270.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Contingent</text>
+<text x="20.0" y="292.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the battery needs the panels first</text>
+<rect x="290.0" y="248.0" width="140.0" height="54.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="360.0" y="280.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">solar panels</text>
+<rect x="540.0" y="248.0" width="140.0" height="54.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="610.0" y="280.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a battery</text>
+<line x1="436.0" y1="275.0" x2="534.0" y2="275.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="534.0" y1="275.0" x2="525.9" y2="271.1" stroke="#f59e0b" stroke-width="3"/>
+<line x1="534.0" y1="275.0" x2="525.9" y2="278.9" stroke="#f59e0b" stroke-width="3"/>
+</svg>
