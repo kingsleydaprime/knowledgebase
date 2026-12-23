@@ -65,10 +65,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/04-time-value-of-money-1#Worked example 3: a two-year loan|Worked examples]] (3)
 9. **[[engineering-economics/06-interest-factors-1|Interest equations]]**
    - [[engineering-economics/06-interest-factors-1#What interest factors are|What interest factors are]]
-   - [[engineering-economics/06-interest-factors-1#The six main factors|The six main factors]]
-   - [[engineering-economics/06-interest-factors-1#The three pairs|The three pairs]]
-   - [[engineering-economics/06-interest-factors-1#Worked example 1: P/F, one future sum brought back today|Worked examples]] (8)
-   - [[engineering-economics/06-interest-factors-1#When to use each one|When to use each one]]
+   - [[engineering-economics/06-interest-factors-1#How to read a factor|How to read a factor]]
+   - [[engineering-economics/06-interest-factors-1#Single amounts: F/P and P/F|Single amounts: F/P and P/F]]
+   - [[engineering-economics/06-interest-factors-1#Worked example 1: one amount, using P/F|Worked example 1: one amount, using P/F]]
+   - [[engineering-economics/06-interest-factors-1#Equal payments: where P/A comes from|Equal payments: where P/A comes from]]
+   - [[engineering-economics/06-interest-factors-1#Worked example 2: what are yearly savings worth? Using P/A|Worked examples]] (4)
+   - [[engineering-economics/06-interest-factors-1#The six factors together|The six factors together]]
+   - [[engineering-economics/06-interest-factors-1#Which factor do I use?|Which factor do I use?]]
+   - [[engineering-economics/06-interest-factors-1#What if you pay at the start of the year?|What if you pay at the start of the year?]]
 10. **[[engineering-economics/06-interest-factors-1|Amortisation]]**
    - Taught together with Interest equations: [[engineering-economics/06-interest-factors-1|read the same lesson]]
 11. **[[engineering-economics/08-nominal-and-effective-interest|Capitalised cost]]**

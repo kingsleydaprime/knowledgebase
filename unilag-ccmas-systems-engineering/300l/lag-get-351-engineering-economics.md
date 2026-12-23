@@ -34,6 +34,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/04-time-value-of-money-1#The cash flow diagram|The cash flow diagram]]
    - [[engineering-economics/04-time-value-of-money-1#Start of the year or end of the year?|Start of the year or end of the year?]]
    - [[engineering-economics/04-time-value-of-money-1#Worked example 3: a two-year loan|Worked examples]] (3)
+   - [[engineering-economics/05-time-value-of-money-2#What simple and compound interest are|What simple and compound interest are]]
+   - [[engineering-economics/05-time-value-of-money-2#Simple interest|Simple interest]]
+   - [[engineering-economics/05-time-value-of-money-2#Worked example 1: simple interest on a loan|Worked example 1: simple interest on a loan]]
+   - [[engineering-economics/05-time-value-of-money-2#Compound interest, one year at a time|Compound interest, one year at a time]]
+   - [[engineering-economics/05-time-value-of-money-2#The compound interest formula|The compound interest formula]]
+   - [[engineering-economics/05-time-value-of-money-2#Worked example 2: going forward three years|Worked examples]] (2)
+   - [[engineering-economics/05-time-value-of-money-2#Simple and compound side by side|Simple and compound side by side]]
+   - [[engineering-economics/05-time-value-of-money-2#Economic equivalence|Economic equivalence]]
+   - [[engineering-economics/05-time-value-of-money-2#How to compare two plans|How to compare two plans]]
+   - [[engineering-economics/05-time-value-of-money-2#Worked example 4: a little each year, or once today?|Worked examples]] (2)
 3. **[[engineering-economics/19-cost-estimation-1|Cost estimation: time series, subjective and cost engineering techniques]]**
    - [[engineering-economics/19-cost-estimation-1#What cost estimation is|What cost estimation is]]
    - [[engineering-economics/19-cost-estimation-1#What it is used for, and what goes wrong|What it is used for, and what goes wrong]]
@@ -48,10 +58,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/19-cost-estimation-1#Worked example 5: next year's fuel|Worked example 5: next year's fuel]]
 4. **[[engineering-economics/06-interest-factors-1|Cash-flow analysis: the interest factors]]**
    - [[engineering-economics/06-interest-factors-1#What interest factors are|What interest factors are]]
-   - [[engineering-economics/06-interest-factors-1#The six main factors|The six main factors]]
-   - [[engineering-economics/06-interest-factors-1#The three pairs|The three pairs]]
-   - [[engineering-economics/06-interest-factors-1#Worked example 1: P/F, one future sum brought back today|Worked examples]] (8)
-   - [[engineering-economics/06-interest-factors-1#When to use each one|When to use each one]]
+   - [[engineering-economics/06-interest-factors-1#How to read a factor|How to read a factor]]
+   - [[engineering-economics/06-interest-factors-1#Single amounts: F/P and P/F|Single amounts: F/P and P/F]]
+   - [[engineering-economics/06-interest-factors-1#Worked example 1: one amount, using P/F|Worked example 1: one amount, using P/F]]
+   - [[engineering-economics/06-interest-factors-1#Equal payments: where P/A comes from|Equal payments: where P/A comes from]]
+   - [[engineering-economics/06-interest-factors-1#Worked example 2: what are yearly savings worth? Using P/A|Worked examples]] (4)
+   - [[engineering-economics/06-interest-factors-1#The six factors together|The six factors together]]
+   - [[engineering-economics/06-interest-factors-1#Which factor do I use?|Which factor do I use?]]
+   - [[engineering-economics/06-interest-factors-1#What if you pay at the start of the year?|What if you pay at the start of the year?]]
 5. **[[engineering-economics/07-interest-factors-2|Arithmetic and geometric gradient series]]**
    - [[engineering-economics/07-interest-factors-2#What a gradient series is|What a gradient series is]]
    - [[engineering-economics/07-interest-factors-2#The gradient factors|The gradient factors]]

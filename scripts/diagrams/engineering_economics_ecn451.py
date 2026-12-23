@@ -3,7 +3,7 @@ check every number their worked steps and quizzes print.
 
     python3 scripts/diagrams/engineering_economics_ecn451.py      # run from the vault root
 
-Lessons so far: 01, 04, 05, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
+Lessons so far: 01, 04, 05, 06, 19 (2026-12-23). Output: engineering-economics/images/ecn451-*.svg.
 The older pictures of these lessons are in engineering_economics.py and engineering_economics_sweep.py.
 """
 import os
@@ -256,12 +256,12 @@ def cash_flow(name, title, flows, side, longest=130):
     k = longest / max(abs(f[1]) for f in flows)
     up, down = (max([abs(f[1]) for f in flows if f[1] * d > 0], default=0) * k for d in (1, -1))
     base, last = 100 + up, max(f[0] for f in flows)
-    step = 165
+    step = 165 if last <= 3 else 510 / last
     s = Svg(700, round(base + down + 60), title)
     s.text(20, 26, side, size=14, anchor='start', weight='bold')
     s.text(20, 46, 'up = money in', size=13, color=GREEN, anchor='start')
     s.text(20, 64, 'down = money out', size=13, color=RED, anchor='start')
-    s.line(40, base, 80 + step * last + 105, base, INK, 2)
+    s.line(40, base, min(80 + step * last + 105, 685), base, INK, 2)
     for y in range(last + 1):
         x = 80 + step * y
         s.line(x, base - 6, x, base + 6, INK, 2)
@@ -450,21 +450,23 @@ def simple_or_compound():
     s.save('ecn451-simple-or-compound.svg', OUT)
 
 
-def five_payments():
-    s = Svg(700, 330, 'Five payments of 1,000 naira, at the end of years 1 to 5. In today\'s money at 10 percent they are '
-                      'worth 909, 826, 751, 683 and 621 naira')
-    base, k = 260, 0.19
-    s.text(20, 28, 'Each payment is ₦1,000. The blue part is what it is worth today.', size=15, anchor='start', weight='bold')
-    for j, v in enumerate(FIVE):
-        x = 60 + 122 * j
-        s.rect(x, base - 1_000 * k, 80, 1_000 * k, PALE)
+def payments_today(name, title, amount, i, n):
+    """n equal payments, each with the part that is left when it is brought back to today."""
+    s = Svg(700, 330, title)
+    base, k, gap = 260, 190 / amount, 610 / n
+    worth = [discount(amount, i, y) for y in range(1, n + 1)]
+    s.text(20, 28, f'Each payment is {naira(amount)}. The blue part is what it is worth today.', size=15, anchor='start',
+           weight='bold')
+    for j, v in enumerate(worth):
+        x = 60 + gap * j
+        s.rect(x, base - amount * k, 80, amount * k, PALE)
         s.rect(x, base - v * k, 80, v * k, BLUE)
         s.text(x + 40, base - v * k + 24, naira(v), size=15, color='#ffffff', weight='bold')
         s.text(x + 40, base + 22, f'year {j + 1}', size=14)
     s.line(40, base, 660, base, INK, 1.8)
-    s.text(20, 312, f'Together they are worth about {naira(sum(FIVE))} today, not ₦5,000.', size=14, anchor='start',
-           color=GREEN, weight='bold')
-    s.save('ecn451-five-payments.svg', OUT)
+    s.text(20, 312, f'Together they are worth about {naira(sum(worth))} today, not {naira(amount * n)}.', size=14,
+           anchor='start', color=GREEN, weight='bold')
+    s.save(name, OUT)
 
 
 def lesson_05():
@@ -486,12 +488,105 @@ def lesson_05():
     simple_or_compound()
     chain('ecn451-equivalent.svg', 'At 10 percent, 100,000 today, 110,000 in one year and 121,000 in two years are equivalent',
           [compound(100_000, 0.10, n) for n in range(3)], '× 1.10', GREEN, note='At 10%, these three are equivalent.')
-    five_payments()
+    payments_today('ecn451-five-payments.svg', 'Five payments of 1,000 naira, at the end of years 1 to 5. In today\'s money '
+                   'at 10 percent they are worth 909, 826, 751, 683 and 621 naira', 1_000, 0.10, 5)
     a, b = sum(fair_rows('A')), sum(fair_rows('B'))
     two_bars('ecn451-generator-fair.svg', 'Cost of the generator options in today\'s money at 10 percent. Option A is 986,687 '
              'naira and option B is 777,949', "The cost of 3 years of power, in today's money",
              [('option A: new generator', [('', a, BLUE)]), ('option B: repair and solar panels', [('', b, GREEN)])],
              f'Option B is cheaper by {naira(a - b)}.')
+
+
+# ---------------- lesson 06 ----------------
+
+def factor(kind, i, n):
+    g = (1 + i) ** n
+    return {'F/P': g, 'P/F': 1 / g, 'P/A': (g - 1) / (i * g), 'A/P': i * g / (g - 1), 'F/A': (g - 1) / i,
+            'A/F': i / (g - 1)}[kind]
+
+
+def schedule(principal, i, n):
+    """The amortisation table: (owed, interest, payment, off the loan, left) for each year."""
+    pay, rows = principal * factor('A/P', i, n), []
+    for _ in range(n):
+        interest = i * principal
+        rows.append(tuple(round(v, 6) for v in (principal, interest, pay, pay - interest, principal - pay + interest)))
+        principal -= pay - interest
+    return rows
+
+
+LOAN3 = schedule(331_000, 0.10, 3)
+
+
+def check_06():
+    def f(*a):
+        return round(factor(*a), 4)
+
+    assert f('F/P', 0.10, 3) == 1.331 and f('P/F', 0.10, 3) == 0.7513 and close(500_000 * 0.7513, 375_650)
+    parts = [round(1 / 1.1 ** n, 4) for n in range(1, 6)]
+    assert parts == [0.9091, 0.8264, 0.7513, 0.6830, 0.6209] and close(sum(parts), 3.7907) and f('P/A', 0.10, 5) == 3.7908
+    assert close(0.10 * 1.61051, 0.161051) and close(0.10 * 1.4641, 0.14641)
+    assert f('P/A', 0.10, 4) == 3.1699 and close(200_000 * 3.1699, 633_980)
+    assert [round(discount(200_000, 0.10, n)) for n in (1, 2, 3, 4)] == [181_818, 165_289, 150_263, 136_603]
+    assert close(331_000 / 0.331, 1_000_000) and close(331_000 * factor('A/P', 0.10, 3), 133_100)
+    assert LOAN3 == [(331_000, 33_100, 133_100, 100_000, 231_000), (231_000, 23_100, 133_100, 110_000, 121_000),
+                     (121_000, 12_100, 133_100, 121_000, 0)]
+    assert f('F/A', 0.10, 4) == 4.641 and close(100_000 * 4.641, 464_100)
+    assert close(sum(compound(100_000, 0.10, n) for n in range(4)), 464_100)
+    assert f('A/F', 0.10, 5) == 0.1638 and close(1_000_000 * 0.1638, 163_800) and 163_800 * 5 == 819_000
+    assert f('A/P', 0.10, 5) == 0.2638 and close(factor('A/P', 0.10, 5), factor('A/F', 0.10, 5) + 0.10)
+    assert close(50_000 * 4.641, 232_050) and close(232_050 * 1.10, 255_255)
+    assert close(sum(compound(50_000, 0.10, n) for n in (4, 3, 2, 1)), 255_255)
+    # quiz, on fresh numbers: (kind, rate, years, table factor, amount, printed answer, exact answer, tolerance)
+    for k, i, n, tab, amt, shown, exact, tol in (
+            ('P/F', 0.12, 4, 0.6355, 300_000, 190_650, 190_655.42, 30), ('P/A', 0.09, 6, 4.4859, 75_000, 336_443, 336_443.89, 30),
+            ('A/P', 0.12, 5, 0.2774, 2_000_000, 554_800, 554_819.46, 60), ('F/A', 0.08, 6, 7.3359, 50_000, 366_795, 366_796.45, 30),
+            ('A/F', 0.09, 6, 0.1329, 800_000, 106_320, 106_335.83, 20)):
+        assert f(k, i, n) == tab and abs(amt * tab - shown) <= 0.5, (k, amt * tab)
+        assert abs(amt * factor(k, i, n) - exact) < 0.01 and abs(shown - exact) <= tol, (k, amt * factor(k, i, n))
+    assert [round(v, d) for v, d in ((1.12 ** 4, 4), (1.09 ** 6, 4), (1.12 ** 5, 4), (1.08 ** 6, 5))] == [
+        1.5735, 1.6771, 1.7623, 1.58687]
+    assert round(0.09 * 1.6771, 5) == 0.15094 and round(0.12 * 1.7623, 5) == 0.21148
+
+
+def factor_map():
+    s = Svg(700, 400, 'P is one amount today, F is one amount later, A is equal yearly payments. P to F is F/P, F to P is '
+                      'P/F, A to P is P/A, P to A is A/P, A to F is F/A, F to A is A/F')
+    for x, y, big, small in ((30, 40, 'P', 'one amount today'), (490, 40, 'F', 'one amount later'),
+                             (250, 300, 'A', 'the same amount every year')):
+        s.rect(x, y, 200 if big == 'A' else 180, 76, '#dbeafe', stroke=BLUE, width=1.5)
+        c = x + (100 if big == 'A' else 90)
+        s.text(c, y + 38, big, size=28, weight='bold')
+        s.text(c, y + 62, small, size=13)
+    for x1, y1, x2, y2, lab, tx, ty, col in (
+            (218, 62, 482, 62, 'F/P', 350, 50, GREEN), (482, 98, 218, 98, 'P/F', 350, 122, '#b45309'),
+            (90, 124, 262, 292, 'A/P', 142, 224, GREEN), (322, 292, 150, 124, 'P/A', 268, 206, '#b45309'),
+            (378, 292, 550, 124, 'F/A', 432, 206, GREEN), (610, 124, 438, 292, 'A/F', 560, 224, '#b45309')):
+        arrow(s, x1, y1, x2, y2, col, 3)
+        s.text(tx, ty, lab, size=18, color=col, weight='bold')
+    s.save('ecn451-factor-map.svg', OUT)
+
+
+def lesson_06():
+    cash_flow('ecn451-factor-pf.svg', 'The company\'s side: 375,650 naira down at 0 and 500,000 up at the end of year 3',
+              [(0, -375_650, 'saved today'), (3, 500_000, 'ready to pay')], "The company's side", 110)
+    payments_today('ecn451-factor-pa.svg', 'Four savings of 200,000 naira. In today\'s money at 10 percent they are worth '
+                   '181,818, 165,289, 150,263 and 136,603 naira', 200_000, 0.10, 4)
+    two_bars('ecn451-amortisation.svg', 'Three equal payments of 133,100 naira. Interest falls from 33,100 to 23,100 to 12,100, '
+             'so the part that pays the loan rises from 100,000 to 110,000 to 121,000', 'What is inside each equal payment',
+             [(f'year {y + 1}: interest {naira(r[1])}', [(f'to the loan {naira(r[3])}', r[3], BLUE), ('', r[1], ORANGE)])
+              for y, r in enumerate(LOAN3)], 'Orange is interest. It shrinks as the loan shrinks.')
+    two_bars('ecn451-factor-fa.svg', 'Four deposits of 100,000 naira at the end of year 4: 133,100, 121,000, 110,000 and 100,000',
+             'What each deposit has become at the end of year 4',
+             [(f'saved at the end of year {y}', [('₦100,000', 100_000, BLUE)]
+               + ([('', compound(100_000, 0.10, 4 - y) - 100_000, ORANGE)] if y < 4 else [])) for y in (1, 2, 3, 4)],
+             'Together: ₦464,100. The orange part is interest.')
+    cash_flow('ecn451-factor-af.svg', 'The factory\'s side: 163,800 naira down at the end of each of years 1 to 5, and 1,000,000 '
+              'up at the end of year 5', [(y, -163_800, 'saved') for y in range(1, 6)] + [(5, 1_000_000, 'target')],
+              "The factory's side")
+    factor_map()
+    cash_flow('ecn451-start-deposits.svg', 'Deposits of 50,000 naira down at 0, 1, 2 and 3, and 255,255 naira up at the end of '
+              'year 4', [(y, -50_000, 'saved') for y in range(4)] + [(4, 255_255, 'collected')], "The saver's side")
 
 
 # ---------------- lesson 19 ----------------
@@ -622,10 +717,12 @@ if __name__ == '__main__':
     check_01()
     check_04()
     check_05()
+    check_06()
     check_19()
     for f in (two_questions, scarcity, generator_cash_flow, seven_steps, three_year_cost, flip, bridges, make_or_buy):
         f()
     lesson_04()
     lesson_05()
+    lesson_06()
     lesson_19()
-    print('ecn451: numbers checked, 33 pictures drawn')
+    print('ecn451: numbers checked, 40 pictures drawn')

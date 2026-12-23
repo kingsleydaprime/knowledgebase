@@ -483,7 +483,7 @@ COURSES = [
   ]),
   C(300, 1, "LAG-GET 351", "Engineering Economics", "3", "C", topics=[
     ("Engineering economics and economic decision making", ["engineering-economics/01-introduction-to-engineering-economics"]),
-    ("Simple and compound interest and the time value of money", ["engineering-economics/04-time-value-of-money-1"]),
+    ("Simple and compound interest and the time value of money", ["engineering-economics/04-time-value-of-money-1", "engineering-economics/05-time-value-of-money-2"]),
     ("Cost estimation: time series, subjective and cost engineering techniques", ["engineering-economics/19-cost-estimation-1"]),
     ("Cash-flow analysis: the interest factors", ["engineering-economics/06-interest-factors-1"]),
     ("Arithmetic and geometric gradient series", ["engineering-economics/07-interest-factors-2"]),

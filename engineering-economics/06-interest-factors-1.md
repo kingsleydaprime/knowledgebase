@@ -4,180 +4,304 @@ id: 4c0031d1-263f-44d4-bc8d-96bfb086fb3f
 
 # Interest Factors 1: The Six Factors
 
-What is ₦200,000 a year for 4 years worth today? An interest factor is a ready-made number that converts money from one point in time to another, so you don't redo the compound interest sum every time.
+**One multiplication can move thirty yearly payments to today.**
 
 ## Before you start
 <!-- bite: f3ef2267-e8fc-48fc-9142-5c6b1065e6ef -->
 
-You should know compound interest, $F = P(1+i)^n$, from [[engineering-economics/05-time-value-of-money-2|Time Value of Money 2]].
+You should have read [[engineering-economics/05-time-value-of-money-2|Time Value of Money 2]], because we use $F = P(1 + i)^n$ all through.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. read and write factor notation like F = P(F/P, i, n);
-2. give the formula and use of each of the six main factors, and spot the three inverse pairs;
-3. work all six kinds of problem, and say what each answer means.
+1. read a factor such as $(P/A, 10\%, 5)$;
+2. choose the right one of the six factors for a problem;
+3. work out loan payments and savings, and say what the answer means.
 
 ## What interest factors are
 <!-- bite: 2cf8129b-f44c-456d-a886-ad7821785b66 -->
 
-Remember the two-plan example at the end of the last lesson? To find the present value of ₦1,000 a year for 5 years you had to add five separate present values. The formulas from the last lesson get repeated in almost every problem, so engineers turn them into **factors** you can read from a table or compute once.
+In lesson 05, a customer paid ₦1,000 a year for 5 years. We divided five times and added five answers, just to get ₦3,791. If it were 30 years, you would divide 30 times. Who has that strength?
 
-Each factor converts money from one point in time to another. The name reads "find the first, given the second": P/F means present given future.
+But look at ₦3,791 again. It is 1,000 × 3.791. If the customer paid ₦2,000 a year, it would be 2,000 × 3.791. So keep the 3.791, and you never have to do that long work again. That number is an interest factor.
+
+> **An interest factor is a number that converts an amount of money at one time, or a series of equal payments, into its equivalent value at another time, for a given interest rate and number of periods.**
+
+In simple words: you multiply by it, and your money moves through time.
 
 ## Think of it like this
 <!-- bite: 6bd98f84-cd75-4155-b4d5-be14bd767264 -->
 
-A tailor keeps a conversion chart pinned by the cutting table: inches on one side, centimetres on the other, so nobody re-measures the same sleeve twice. Interest factors are that chart for money through time. "₦500,000 in 3 years at 10%" is one measurement; the factor $0.7513$ converts it to today the way the chart converts inches to centimetres — read it off, multiply, done.
+You are changing dollars to naira. You don't ask how the rate was worked out. You ask, "What is the rate today?", then you multiply.
 
-**Where the analogy stops working.** A conversion chart is fixed, but a factor moves with the interest rate and the number of periods: change $i$ or $n$ and you need a different row. And unlike length, money conversions have a direction that matters — P/F and F/P are reciprocals, and picking the wrong way round converts proudly in the wrong direction.
+An interest factor is an exchange rate between two *times* instead of two currencies. Naira next year goes in, and naira today comes out.
+
+**Where the picture stops working.** There is one dollar rate for everybody today. But a factor changes when the interest rate or the number of years changes. So you must always say both.
 
 ## Terms used in interest factors
 <!-- bite: 8d499630-60e8-4b04-bf14-0b7a04fe996a -->
 
-$F = P(F/P, i, n)$ means $F$ equals $P$ times the F/P factor at interest rate $i$ for $n$ periods.
+1. **Present value ($P$)**: This is one amount today, at time 0.
+2. **Future value ($F$)**: This is one amount at the end of year $n$.
+3. **Annuity**: This is a series of equal payments made at the end of equal periods, such as ₦1,000 at the end of every year.
+4. **Annual amount ($A$)**: This is one payment of the annuity. The first one comes at the end of year 1, not today.
+5. **Capital recovery**: This is getting back money you put in today, with interest, through equal yearly payments. Paying off a loan is the common example.
+6. **Amortisation**: This is paying off a loan with equal payments. Each one covers the interest for that year and part of the principal.
+7. **Sinking fund**: This is money you save in equal amounts, to reach a target at a later date.
 
-The letters always mean the same things:
+## How to read a factor
+<!-- bite: 06fac119-8158-410d-9da7-3f93893add6e -->
 
-1. **P** is a present sum, at time 0.
-2. **F** is a future sum, at the end of period n.
-3. **A** is an equal payment at the end of each period, from period 1 to period n. A string of equal payments like this is called an **annuity**.
-4. **i** is the interest rate per period.
-5. **n** is the number of periods.
+A factor is written like this:
 
-## The six main factors
-<!-- bite: 1eb6aae1-87c1-48da-8adf-dc4f338e37d0 -->
+$$(P/A,\ 10\%,\ 5)$$
 
-| Factor | Name | Formula | Use it to find |
-| --- | --- | --- | --- |
-| $P/F$ | Present worth (single payment) | $\dfrac{1}{(1+i)^n}$ | Today's value of one future amount |
-| $F/P$ | Future worth (compound amount) | $(1+i)^n$ | Future value of one present amount |
-| $P/A$ | Present worth of annuity | $\dfrac{(1+i)^n - 1}{i(1+i)^n}$ | Today's value of equal yearly amounts |
-| $A/P$ | Capital recovery | $\dfrac{i(1+i)^n}{(1+i)^n - 1}$ | Equal yearly amount from a present sum |
-| $F/A$ | Future worth of annuity | $\dfrac{(1+i)^n - 1}{i}$ | Future value of equal yearly deposits |
-| $A/F$ | Sinking fund | $\dfrac{i}{(1+i)^n - 1}$ | Equal yearly amount needed to reach a future sum |
+- The first letter is what you **want**: $P$.
+- The second letter is what you **have**: $A$.
+- Then comes the interest rate, 10%.
+- Last is the number of periods, 5.
 
-## The three pairs
-<!-- bite: e5af3e35-e315-410a-80ae-eefaac682a0c -->
+Read it as "P given A, at 10%, for 5 years". To use it, multiply it by what you have:
 
-Notice the pairs. P/F and F/P are inverses of each other. P/A and A/P are inverses. F/A and A/F are inverses. So if you know one, the other is 1 divided by it.
+$$P = A \times (P/A,\ 10\%,\ 5)$$
 
-Also, $A/P = A/F + i$, which is a useful check. At 10% for 5 years, $A/P = 0.2638$ and $A/F = 0.1638$, and $0.1638 + 0.10 = 0.2638$.
+The stroke in $P/A$ helps you remember. It looks like $\frac{P}{A} \times A$, and that leaves $P$.
 
-> **Correction:** the 2019 material writes the capital recovery factor once with $(1-i)^n - 1$. It should be $(1+i)^n - 1$, as in the table.
+You get the number from a formula, or from the interest tables at the back of a textbook. Tables give 4 decimal places, so your answer can differ from a computer's by a few naira. That is fine.
 
-Always say what the answer means. Interpretation is the most important part. Six examples now follow one at a time, formula first, each with its time line.
-
-## Worked example 1: P/F, one future sum brought back today
-<!-- bite: 7fe3a3c5-50a0-4a73-b8b1-ad1595e73725 -->
-
-**Formula.** $P = F(P/F, i, n)$ where $(P/F, i, n) = \frac{1}{(1+i)^n}$: find the present sum, given the future sum.
-
-**Knowns:** $F = ₦500{,}000$, $i = 10\%$, $n = 3$. **Want:** $P = ?$
-
-**Put in the values:** $(P/F, 10\%, 3) = \frac{1}{1.1^3} = 0.7513148$, so $P = 500{,}000 \times 0.7513148 = \mathbf{₦375{,}657.40}$ (a table rounded to $0.7513$ gives ₦375,650). Meaning: ₦375,657 invested today grows to ₦500,000 in 3 years.
-
-![Present worth of a single payment: 500,000 naira payable at the end of year 3 is worth 375,657 naira today at 10 percent, the P/F factor applied to one future amount](images/ee-06-pf.svg)
-
-## Worked example 2: F/P, one present sum grown forward
+## Single amounts: F/P and P/F
 <!-- bite: a961e671-9917-4e97-b46a-85dd0ef3df57 -->
 
-**Formula.** $F = P(F/P, i, n)$ where $(F/P, i, n) = (1+i)^n$: find the future sum, given the present sum — the exact inverse of worked example 1.
+You already know these two from lesson 05. Now they get names:
 
-**Knowns:** $P = ₦500{,}000$, $i = 8\%$, $n = 5$. **Want:** $F = ?$
+| You want | You have | Factor | Formula |
+| --- | --- | --- | --- |
+| $F$ | $P$ | $(F/P, i, n)$ | $(1 + i)^n$ |
+| $P$ | $F$ | $(P/F, i, n)$ | $\dfrac{1}{(1 + i)^n}$ |
 
-**Put in the values:** $(F/P, 8\%, 5) = 1.08^5 = 1.46932808$, so $F = 500{,}000 \times 1.46932808 = \mathbf{₦734{,}664.04}$ (the rounded table factor $1.4693$ gives ₦734,650). Meaning: ₦500,000 today becomes ₦734,664 in 5 years at 8%.
+The first is called the **compound amount factor**. The second is the **present worth factor**.
 
-![Future worth of a single payment: 500,000 naira invested today at 8 percent grows to 734,664 naira at the end of year 5, the F/P factor applied to one present amount](images/ee-06-fp.svg)
+At 10% for 3 years, $F/P$ = 1.1³ = 1.331. So ₦100,000 becomes 100,000 × 1.331 = ₦133,100.
 
-## Worked example 3: P/A, equal yearly savings valued today
+One undoes the other. That is why $P/F$ is 1 divided by $F/P$.
+
+## Worked example 1: one amount, using P/F
+<!-- bite: 7fe3a3c5-50a0-4a73-b8b1-ad1595e73725 -->
+
+**The question.** A company must pay ₦500,000 in 3 years. The rate is 10% a year. How much should it put in the bank today?
+
+It has $F$ and wants $P$, so the factor is $P/F$.
+
+**The formula.** $P = F \times (P/F, i, n)$, where $(P/F, i, n) = \dfrac{1}{(1 + i)^n}$
+
+**What we know:** $F$ = ₦500,000, $i$ = 0.10, $n$ = 3. **What we want:** $P$ = ?
+
+$$\begin{aligned}
+(P/F, 10\%, 3) &= \frac{1}{1.1^3} &&\text{put the values in} \\
+(P/F, 10\%, 3) &= \frac{1}{1.331} &&1.1 \times 1.1 \times 1.1 \\
+(P/F, 10\%, 3) &= 0.7513 &&\text{divide}
+\end{aligned}$$
+
+$$\begin{aligned}
+P &= 500{,}000 \times 0.7513 &&\text{put the values in} \\
+P &= \mathbf{375{,}650} &&\text{multiply}
+\end{aligned}$$
+
+**What it means:** ₦375,650 saved today at 10% grows to about ₦500,000 in 3 years.
+
+![The company's side: 375,650 naira goes down into the bank at 0, and 500,000 comes up at the end of year 3.](images/ecn451-factor-pf.svg)
+
+## Equal payments: where P/A comes from
+<!-- bite: e5af3e35-e315-410a-80ae-eefaac682a0c -->
+
+Now the payments repeat. What is ₦1 at the end of each year for 5 years worth today, at 10%? Move each ₦1 back, then add:
+
+$$\frac{1}{1.1} + \frac{1}{1.1^2} + \frac{1}{1.1^3} + \frac{1}{1.1^4} + \frac{1}{1.1^5}$$
+
+$$0.9091 + 0.8264 + 0.7513 + 0.6830 + 0.6209 = 3.7907$$
+
+That is the 3.791 from before. Somebody clever found a formula that gives the same sum in one go:
+
+$$(P/A, i, n) = \frac{(1 + i)^n - 1}{i(1 + i)^n}$$
+
+Test it. 1.1⁵ = 1.61051, so the top is 0.61051. The bottom is 0.10 × 1.61051 = 0.161051. And 0.61051 ÷ 0.161051 = 3.7908. It matches! The tiny difference comes from rounding.
+
+This is the **present worth factor of an annuity**.
+
+## Worked example 2: what are yearly savings worth? Using P/A
 <!-- bite: 0f7b96ca-e8b6-45b3-a7ce-23dd17c89515 -->
 
-**Formula.** $P = A(P/A, i, n)$ where $(P/A, i, n) = \frac{(1+i)^n - 1}{i(1+i)^n}$: find the present sum, given a string of equal end-of-year amounts.
+**The question.** A better pump will save a farm ₦200,000 at the end of each year for 4 years. The rate is 10%. What are those savings worth today?
 
-**Knowns:** $A = ₦200{,}000$ at the end of each of years 1 to 4, $i = 10\%$, $n = 4$. **Want:** $P = ?$
+The farm has $A$ and wants $P$, so the factor is $P/A$.
 
-**Put in the values:** $(P/A, 10\%, 4) = 3.16986545$, so $P = 200{,}000 \times 3.16986545 = \mathbf{₦633{,}973.09}$ (the rounded table factor $3.1699$ gives ₦633,980). Meaning: 4 years of ₦200,000 savings are worth ₦633,973 today.
+**The formula.** $P = A \times (P/A, i, n)$, where $(P/A, i, n) = \dfrac{(1 + i)^n - 1}{i(1 + i)^n}$
 
-![Present worth of an annuity: savings of 200,000 naira at the end of each of years 1 to 4 are worth 633,973 naira today at 10 percent, the P/A factor applied to four equal yearly amounts](images/ee-06-pa.svg)
+**What we know:** $A$ = ₦200,000, $i$ = 0.10, $n$ = 4. **What we want:** $P$ = ?
 
-## Worked example 4: A/P, the yearly repayment on a loan
+$$\begin{aligned}
+(P/A, 10\%, 4) &= \frac{1.1^4 - 1}{0.10 \times 1.1^4} &&\text{put the values in} \\
+(P/A, 10\%, 4) &= \frac{1.4641 - 1}{0.10 \times 1.4641} &&\text{work out the power} \\
+(P/A, 10\%, 4) &= \frac{0.4641}{0.14641} &&\text{do the top, then the bottom} \\
+(P/A, 10\%, 4) &= 3.1699 &&\text{divide}
+\end{aligned}$$
+
+$$\begin{aligned}
+P &= 200{,}000 \times 3.1699 &&\text{put the values in} \\
+P &= \mathbf{633{,}980} &&\text{multiply}
+\end{aligned}$$
+
+**What it means:** the farm can pay up to about ₦633,980 for the pump today, and not lose.
+
+![Four savings of 200,000 naira. In today's money at 10 percent they are worth 181,818, 165,289, 150,263 and 136,603 naira.](images/ecn451-factor-pa.svg)
+
+The picture adds up to ₦633,973, because the computer kept every decimal place.
+
+## Worked example 3: paying off a loan, using A/P
 <!-- bite: 7427ac29-5ad2-4696-ab90-1688f68fc0f4 -->
 
-**Formula.** $A = P(A/P, i, n)$ where $(A/P, i, n) = \frac{i(1+i)^n}{(1+i)^n - 1}$: find the equal yearly amount, given a present sum — the inverse of P/A.
+**The question.** You borrow ₦331,000 at 10%, and pay it back with 3 equal payments, one at the end of each year. How much is each payment?
 
-**Knowns:** $P = ₦1{,}000{,}000$ borrowed today, $i = 10\%$, $n = 5$ end-of-year repayments. **Want:** $A = ?$
+You have $P$ and want $A$, so the factor is $A/P$, the **capital recovery factor**. It is $P/A$ turned upside down.
 
-**Put in the values:** $(A/P, 10\%, 5) = 0.26379748$, so $A = 1{,}000{,}000 \times 0.26379748 = \mathbf{₦263{,}797.48}$ a year for 5 years (the rounded factor $0.2638$ gives ₦263,800). Meaning: five payments of ₦263,797 exactly repay the ₦1,000,000 plus interest on the declining balance — which is why the payments total more than the loan.
+**The formula.** $A = P \times (A/P, i, n)$, where $(A/P, i, n) = \dfrac{i(1 + i)^n}{(1 + i)^n - 1}$
 
-![Capital recovery on a loan: 1,000,000 naira borrowed today at 10 percent is repaid with five equal end-of-year payments of 263,797 naira, the A/P factor applied to one present amount](images/ee-06-ap.svg)
+**What we know:** $P$ = ₦331,000, $i$ = 0.10, $n$ = 3. **What we want:** $A$ = ?
 
-## Worked example 5: F/A, yearly deposits accumulated
+$$\begin{aligned}
+A &= 331{,}000 \times \frac{0.10 \times 1.1^3}{1.1^3 - 1} &&\text{put the values in} \\
+A &= 331{,}000 \times \frac{0.10 \times 1.331}{1.331 - 1} &&\text{work out the power} \\
+A &= 331{,}000 \times \frac{0.1331}{0.331} &&\text{do the top, then the bottom} \\
+A &= 1{,}000{,}000 \times 0.1331 &&\text{divide 331,000 by 0.331} \\
+A &= \mathbf{133{,}100} &&\text{multiply}
+\end{aligned}$$
+
+You pay **₦133,100** at the end of each year.
+
+## Seeing the loan go down
+<!-- bite: 5666f824-4590-49f4-ba7e-6f3a61e11a98 -->
+
+Does ₦133,100 really finish the loan? Follow the money. Each payment covers the interest first, and what remains reduces the loan:
+
+| Year | You owe | Interest (10%) | Payment | Goes to the loan | Left |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 331,000 | 33,100 | 133,100 | 100,000 | 231,000 |
+| 2 | 231,000 | 23,100 | 133,100 | 110,000 | 121,000 |
+| 3 | 121,000 | 12,100 | 133,100 | 121,000 | **0** |
+
+It ends at exactly zero! This table is called an **amortisation schedule**.
+
+![Three equal payments of 133,100 naira. The interest part falls from 33,100 to 23,100 to 12,100, so the part that pays the loan rises from 100,000 to 110,000 to 121,000.](images/ecn451-amortisation.svg)
+
+In lesson 04 the payments got smaller each year. Here they stay equal, and only the mixture inside them changes.
+
+## Worked example 4: saving every year, using F/A
 <!-- bite: 119ab999-bb2a-4243-8279-c70c6486f24a -->
 
-**Formula.** $F = A(F/A, i, n)$ where $(F/A, i, n) = \frac{(1+i)^n - 1}{i}$: find the future sum, given equal end-of-year deposits.
+**The question.** You save ₦100,000 at the end of each year for 4 years, at 10%. How much do you have at the end of year 4?
 
-**Knowns:** $A = ₦100{,}000$ at the end of each of years 1 to 4, $i = 10\%$, $n = 4$. **Want:** $F = ?$
+You have $A$ and want $F$, so the factor is $F/A$, the **future worth factor of an annuity**.
 
-**Put in the values:** $(F/A, 10\%, 4) = 4.641$, so $F = 100{,}000 \times 4.641 = \mathbf{₦464{,}100}$. Meaning: ₦400,000 deposited becomes ₦464,100 — the extra ₦64,100 is interest earned on the deposits already banked.
+**The formula.** $F = A \times (F/A, i, n)$, where $(F/A, i, n) = \dfrac{(1 + i)^n - 1}{i}$
 
-![Future worth of an annuity: saving 100,000 naira at the end of each of years 1 to 4 at 10 percent accumulates to 464,100 naira at the end of year 4, the F/A factor applied to four equal deposits](images/ee-06-fa.svg)
+**What we know:** $A$ = ₦100,000, $i$ = 0.10, $n$ = 4. **What we want:** $F$ = ?
 
-## Worked example 6: A/F, saving up to a target
+$$\begin{aligned}
+(F/A, 10\%, 4) &= \frac{1.1^4 - 1}{0.10} &&\text{put the values in} \\
+(F/A, 10\%, 4) &= \frac{1.4641 - 1}{0.10} &&\text{work out the power} \\
+(F/A, 10\%, 4) &= \frac{0.4641}{0.10} &&\text{subtract} \\
+(F/A, 10\%, 4) &= 4.641 &&\text{divide}
+\end{aligned}$$
+
+$$\begin{aligned}
+F &= 100{,}000 \times 4.641 &&\text{put the values in} \\
+F &= \mathbf{464{,}100} &&\text{multiply}
+\end{aligned}$$
+
+**What it means:** you put in ₦400,000, and interest added ₦64,100.
+
+![Four deposits of 100,000 naira at the end of year 4. The first has grown to 133,100, the second to 121,000, the third to 110,000 and the last is still 100,000.](images/ecn451-factor-fa.svg)
+
+The last deposit earns nothing, because you put it in on the day you count the money.
+
+## Worked example 5: saving for a target, using A/F
 <!-- bite: aad21389-333c-464f-8327-0bd03c2c2cbf -->
 
-**Formula.** $A = F(A/F, i, n)$ where $(A/F, i, n) = \frac{i}{(1+i)^n - 1}$: find the equal yearly deposit, given a future target — the inverse of F/A, and the sinking-fund factor.
+**The question.** A factory needs ₦1,000,000 in 5 years to replace a machine. The rate is 10%. How much must it save at the end of each year?
 
-**Knowns:** $F = ₦1{,}000{,}000$ needed at the end of year 5, $i = 10\%$, $n = 5$. **Want:** $A = ?$
+It has the target $F$ and wants $A$, so the factor is $A/F$, the **sinking fund factor**. It is $F/A$ turned upside down.
 
-**Put in the values:** $(A/F, 10\%, 5) = 0.16379748$, so $A = 1{,}000{,}000 \times 0.16379748 = \mathbf{₦163{,}797.48}$ a year (the rounded factor $0.1638$ gives ₦163,800). Meaning: five deposits of ₦163,797 grow to the ₦1,000,000 target. This is how a sinking fund or replacement reserve works.
+**The formula.** $A = F \times (A/F, i, n)$, where $(A/F, i, n) = \dfrac{i}{(1 + i)^n - 1}$
 
-![Sinking fund: to have 1,000,000 naira at the end of year 5 at 10 percent, save 163,797 naira at the end of each of years 1 to 5; the deposits are drawn downward and the 1,000,000 target upward at year 5, the A/F factor applied to one future amount](images/ee-06-af.svg)
+**What we know:** $F$ = ₦1,000,000, $i$ = 0.10, $n$ = 5. **What we want:** $A$ = ?
 
-## Worked example 7: deposits at the start of each year, the slip case
-<!-- bite: 2e668161-90d9-4a62-816b-b761fd66a8c7 -->
+$$\begin{aligned}
+(A/F, 10\%, 5) &= \frac{0.10}{1.1^5 - 1} &&\text{put the values in} \\
+(A/F, 10\%, 5) &= \frac{0.10}{1.61051 - 1} &&\text{work out the power} \\
+(A/F, 10\%, 5) &= \frac{0.10}{0.61051} &&\text{subtract} \\
+(A/F, 10\%, 5) &= 0.1638 &&\text{divide}
+\end{aligned}$$
 
-**Formula.** The factors assume payments at the **end** of each period. A payment at the start earns one extra year of interest, so: $\text{start-of-period } F = \text{ordinary } F \times (1+i)$.
+$$\begin{aligned}
+A &= 1{,}000{,}000 \times 0.1638 &&\text{put the values in} \\
+A &= \mathbf{163{,}800} &&\text{multiply}
+\end{aligned}$$
 
-**Knowns:** deposit ₦50,000 at the **start** of each year for 4 years (times $0$, $1$, $2$ and $3$) at $i = 10\%$. **Want:** the amount at the end of year 4 $=?$
+**What it means:** saving ₦163,800 a year gives about ₦1,000,000 at the end of year 5. That is only ₦819,000 from the factory's pocket. Interest brings the rest.
 
-## Worked example 7 continued: shifting one year earlier
-<!-- bite: 3241201f-bbd7-4966-b0de-9231b3f035f3 -->
+![The factory's side: 163,800 naira goes down at the end of each of years 1 to 5, and 1,000,000 comes up at the end of year 5.](images/ecn451-factor-af.svg)
 
-**Put in the values:** as end-of-year deposits the total would be $50{,}000 \times (F/A, 10\%, 4) = 50{,}000 \times 4.641 = ₦232{,}050$. Shifting every deposit one year earlier multiplies by $1.10$: $232{,}050 \times 1.10 = \mathbf{₦255{,}255}$. Using F/A unshifted here understates the answer by exactly one year of interest on the whole fund — the most common timing slip with these factors.
+## The six factors together
+<!-- bite: 1eb6aae1-87c1-48da-8adf-dc4f338e37d0 -->
 
-![Payments at the start of each year: depositing 50,000 naira at the starts of years 1 to 4, shown at years 0 to 3, at 10 percent is worth 255,255 naira at the end of year 4, which is the ordinary end-of-year total of 232,050 multiplied by 1.1 because every deposit earns one extra year of interest](images/ee-06-beginning.svg)
+| Factor | Name | Formula | Use it for |
+| --- | --- | --- | --- |
+| $F/P$ | Compound amount | $(1+i)^n$ | What one amount grows to |
+| $P/F$ | Present worth | $\dfrac{1}{(1+i)^n}$ | What one future amount is worth today |
+| $P/A$ | Present worth of annuity | $\dfrac{(1+i)^n - 1}{i(1+i)^n}$ | What equal payments are worth today |
+| $A/P$ | Capital recovery | $\dfrac{i(1+i)^n}{(1+i)^n - 1}$ | Paying off a loan |
+| $F/A$ | Future worth of annuity | $\dfrac{(1+i)^n - 1}{i}$ | What equal savings grow to |
+| $A/F$ | Sinking fund | $\dfrac{i}{(1+i)^n - 1}$ | Saving for a target |
 
-## When to use each one
+You don't have to memorise six. They come in three pairs, and each pair is one factor and its upside-down: $F/P$ and $P/F$, $P/A$ and $A/P$, $F/A$ and $A/F$.
+
+There is also a quick check, because $A/P = A/F + i$. At 10% for 5 years, $A/F$ = 0.1638, so $A/P$ = 0.1638 + 0.10 = 0.2638.
+
+## Which factor do I use?
 <!-- bite: 1cb9edd3-5333-4b40-affc-a844db38e94e -->
 
-- **P/A and A/P** go together when you work with loans, mortgage payments, installments, lease payments, subscriptions or yearly maintenance fees. Engineers use annuities to compare projects that have yearly costs.
-- **F/A and A/F** are for saving up to a future cost: replacement funds, reserve funds, sinking funds.
-- **P/F and F/P** are for single amounts.
+Ask two questions: "What do I have?" and "What do I want?" Then follow the arrow from one to the other:
 
-A quick way to pick: ask "what do I have, and what do I want?" Have a loan today and want the yearly payment? That's A given P, so A/P.
+![Three boxes: P is one amount today, F is one amount later, A is equal yearly payments. Arrows show the factors: P to F is F/P, F to P is P/F, A to P is P/A, P to A is A/P, A to F is F/A and F to A is A/F.](images/ecn451-factor-map.svg)
+
+You have a loan today ($P$) and want the yearly payment ($A$)? Follow the arrow from P to A. It says $A/P$.
+
+## What if you pay at the start of the year?
+<!-- bite: 2e668161-90d9-4a62-816b-b761fd66a8c7 -->
+
+These factors believe every payment comes at the **end** of a year. But rent is paid at the start. What do we do?
+
+Say you save ₦50,000 at the *start* of each year for 4 years, at 10%. Every deposit stays in the bank one year longer than the factor thinks. So use the factor as normal, then give one extra year of interest:
+
+- As if at the end: 50,000 × 4.641 = ₦232,050
+- One more year: 232,050 × 1.10 = **₦255,255**
+
+![Deposits of 50,000 naira go down at 0, 1, 2 and 3, and 255,255 naira comes up at the end of year 4.](images/ecn451-start-deposits.svg)
 
 ## Common pitfalls
 <!-- bite: 64855d30-5378-4f85-8b97-c047c3c84924 -->
 
-1. **Using P/F for an annuity.** A string of equal payments needs P/A. The 2019 material makes this slip once in its notation.
-2. **Putting the first payment at time 0.** The A in these factors starts at the end of period 1. If a payment is at time 0, handle it separately.
-3. **Stopping at the number.** Say what it means: "₦375,657 invested today grows to ₦500,000 in 3 years."
+1. **Turning the factor round.** The first letter is what you want. If a loan payment comes out bigger than the loan, you used $P/A$ instead of $A/P$.
+2. **Using $P/F$ for equal payments.** $P/F$ moves one amount. For the same payment every year, use $P/A$.
+3. **Mixing up $A/P$ and $A/F$.** If the money is in your hand *today*, use $A/P$. If the money is a *target* for later, use $A/F$.
+4. **Forgetting when the first payment comes.** It is at the end of year 1. For the start of the year, multiply by $(1 + i)$ as well.
+5. **Stopping at the number.** Say what it means. In exams, that sentence can carry marks.
 
-## Common pitfalls continued
-<!-- bite: 092a0d12-15a6-44d9-8e60-9745b3032bfc -->
-
-4. **Reading a factor backwards.** $P/F$ and $F/P$ are reciprocals: multiplying by $0.7513$ when you needed $1.331$ (worked examples 1 and 2 at one rate) moves money the wrong way through time with great confidence.
-5. **Reaching for A/P when you need A/F.** Repaying a loan today is capital recovery (A/P); saving up to a future target is a sinking fund (A/F). The check $A/P = A/F + i$ separates them: A/P is always the bigger factor, by exactly $i$.
-6. **Mixing rounded table factors mid-calculation.** ₦633,980 from a rounded $3.1699$ and ₦633,973 from the exact formula are the same answer wearing different rounding. Pick exact or table, say which, and stay with it inside one question.
-
-These six factors handle payments that stay the same every year. But maintenance usually rises as a machine gets older. The next lesson handles costs that grow by the same amount each year.
-
-## Limits: what six factors assume
+## Limits: what the factors assume
 <!-- bite: a3e2d92b-7856-4413-ac12-e7ac92608b2b -->
 
-- **Equal payments, end of period, constant rate.** Every factor in the table assumes the payment $A$ never changes, lands at the end of each period, and the rate $i$ never moves. Worked example 7 shows the first assumption breaking; lesson 07 handles payments that grow; lesson 08 handles rates that compound more often than yearly.
-- **One period means one period.** The $i$ in a factor must be the rate for the same period the payments arrive in. Lesson 08 converts when they disagree.
-- **A factor is a sum in disguise.** Behind every P/A is the five-payment addition of lesson 05. When a payment lands at time 0, or two different amounts share a year, put the disguise aside and move each flow on its own.
+1. **Every payment is equal.** If they rise each year, like repairs on an old machine, these six are not enough.
+2. **The rate stays the same** from the first year to the last.
+3. **The rate and the payments use the same period.** Yearly payments need a yearly rate. If you pay every month, you need a monthly rate.
 
 ## Check your understanding
 <!-- bite: 1094ed77-59d2-4015-8a8b-a14e813237db -->
@@ -185,7 +309,7 @@ These six factors handle payments that stay the same every year. But maintenance
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="4cf9ef9d" -->
-   A company must replace a facility in 15 years and wants to put away an equal amount at the end of each year to pay for it. Which factor gives the yearly amount?
+   A company must replace a building in 15 years. It wants to save an equal amount at the end of each year to pay for it. Which factor gives the yearly amount?
 
    - [ ] P/A
    - [ ] A/P
@@ -194,112 +318,156 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   A/F, the sinking fund factor: an equal yearly amount (A) needed to reach a future sum (F).
+   A/F, the sinking fund factor. It has a future target (F) and wants the yearly amount (A).
 
    </details>
 
-2. <!-- q: exact id="47e4878d" answer="190655.42" sigfigs="4" tolerance="30" -->
-   What is ₦300,000 payable in 4 years worth today, at 12% compounded annually? Give your answer in naira.
+2. <!-- q: mcq id="6a84ce0d" -->
+   You buy a car on loan today and will pay it off in equal yearly payments. Which factor gives the yearly payment?
+
+   - [ ] P/A
+   - [x] A/P
+   - [ ] A/F
+   - [ ] P/F
 
    <details><summary>Answer</summary>
 
-   P/F = 1/1.12^4 = 0.6355, so P = 300,000 × 0.6355 ≈ ₦190,655. Meaning: about ₦190,655 invested today at 12% grows to ₦300,000 in 4 years.
+   A/P, the capital recovery factor. You have an amount today (P) and want the yearly payment (A).
 
    </details>
 
-3. <!-- q: exact id="2bc31109" answer="554819.46" sigfigs="4" tolerance="60" -->
-   A firm borrows ₦2,000,000 at 12%, to be repaid in 5 equal end-of-year payments. What is each payment, in naira?
+3. <!-- q: mcq id="e3a0bd3b" -->
+   What does (F/A, 12%, 8) mean?
+
+   - [x] Find F, given A, at 12% for 8 periods
+   - [ ] Find A, given F, at 12% for 8 periods
+   - [ ] Divide F by A, then take 12% of it, 8 times
+   - [ ] Find F, given A, at 8% for 12 periods
 
    <details><summary>Answer</summary>
 
-   A/P at 12% for 5 years = 0.12(1.12)^5 / [(1.12)^5 − 1] = 0.2774. A = 2,000,000 × 0.2774 ≈ ₦554,819 a year.
+   Find F, given A, at 12% for 8 periods. The first letter is what you want, and the second is what you have.
 
    </details>
 
-4. <!-- q: exact id="75bea45a" answer="366796.45" sigfigs="4" tolerance="30" -->
-   You save ₦50,000 at the end of every year for 6 years at 8% compounded annually. How much do you have at the end of year 6, in naira?
+4. <!-- q: gap id="e4740875" answers="P/A;F/A;F/P" -->
+   Fill in the gaps. A/P is ___ turned upside down. A/F is ___ turned upside down. P/F is ___ turned upside down.
 
    <details><summary>Answer</summary>
 
-   F/A at 8% for 6 years = (1.08^6 − 1)/0.08 = 7.3359. F = 50,000 × 7.3359 ≈ ₦366,796.
+   P/A; F/A; F/P.
 
    </details>
 
-5. <!-- q: exact id="f4cae847" answer="0.1638" sigfigs="3" -->
-   At 10% for 5 years, the capital recovery factor A/P is 0.2638. Use the relationship between A/P and A/F to find the sinking fund factor A/F.
+5. <!-- q: open id="5375426b" -->
+   What is the difference between capital recovery and a sinking fund? Give the factor for each, and one use. (6 marks)
 
    <details><summary>Answer</summary>
 
-   A/P = A/F + i, so A/F = 0.2638 − 0.10 = 0.1638.
+   **Capital recovery** gets back an amount spent or lent *today*, with interest, through equal yearly payments. The factor is $A/P = \dfrac{i(1+i)^n}{(1+i)^n - 1}$. Use: paying off a loan.
 
-   </details>
-
-6. <!-- q: gap id="e4740875" answers="P/A;F/A;F/P" -->
-   Fill in the gaps with the inverse of each factor. A/P is the inverse of ___. A/F is the inverse of ___. P/F is the inverse of ___.
-
-   <details><summary>Answer</summary>
-
-   A/P and P/A, A/F and F/A, P/F and F/P.
+   **A sinking fund** builds up to an amount needed *in the future*, through equal yearly savings. The factor is $A/F = \dfrac{i}{(1+i)^n - 1}$. Use: saving to replace a machine.
 
    </details>
 
 ## Check your understanding: worked problems
 <!-- bite: 96becd15-74f9-4427-85d8-21e61bf8f5cf -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator. Answers from tables are accepted.
 
-1. <!-- q: exact id="f8ba83d7" answer="504990.78" sigfigs="4" tolerance="30" -->
-   What does ₦400,000 grow to at 6% compounded annually in 4 years, in naira?
+1. <!-- q: exact id="47e4878d" answer="190655.42" sigfigs="4" tolerance="30" -->
+   You must pay ₦300,000 in 4 years. The rate is 12% a year. What is that worth today, in naira?
 
    <details><summary>Answer</summary>
 
-   $F = P(F/P, 6\%, 4) = 400{,}000 \times 1.26247696 \approx \mathbf{₦504{,}991}$.
+   You have F and want P, so use $P/F$.
+
+   - $P/F$ = 1 ÷ 1.12⁴ = 1 ÷ 1.5735 = 0.6355
+   - P = 300,000 × 0.6355 = **about ₦190,650**
 
    </details>
 
 2. <!-- q: exact id="6a8df6ba" answer="336443.89" sigfigs="4" tolerance="30" -->
-   A project saves ₦75,000 at the end of each year for 6 years. At 9%, what are the savings worth today, in naira?
+   A machine will save a company ₦75,000 at the end of each year for 6 years. The rate is 9%. What are the savings worth today, in naira?
 
    <details><summary>Answer</summary>
 
-   $P = A(P/A, 9\%, 6) = 75{,}000 \times 4.48591859 \approx \mathbf{₦336{,}444}$. Meaning: six ₦75,000 savings are worth ₦336,444 today.
+   You have A and want P, so use $P/A$.
+
+   - 1.09⁶ = 1.6771
+   - $P/A$ = (1.6771 − 1) ÷ (0.09 × 1.6771) = 0.6771 ÷ 0.15094 = 4.4859
+   - P = 75,000 × 4.4859 = **about ₦336,443**
 
    </details>
 
-3. <!-- q: exact id="73228254" answer="106335.83" sigfigs="4" tolerance="10" -->
-   A firm needs ₦800,000 at the end of year 6 for a replacement. At 9%, how much must it deposit at the end of every year, in naira?
+3. <!-- q: exact id="2bc31109" answer="554819.46" sigfigs="4" tolerance="60" -->
+   A firm borrows ₦2,000,000 at 12% a year. It will pay it back with 5 equal payments at the end of each year. How much is each payment, in naira?
 
    <details><summary>Answer</summary>
 
-   $A = F(A/F, 9\%, 6) = 800{,}000 \times 0.13291979 \approx \mathbf{₦106{,}336}$ a year — the sinking-fund factor, because a future target is given and the yearly deposit is wanted.
+   You have P and want A, so use $A/P$.
+
+   - 1.12⁵ = 1.7623
+   - $A/P$ = (0.12 × 1.7623) ÷ (1.7623 − 1) = 0.21148 ÷ 0.7623 = 0.2774
+   - A = 2,000,000 × 0.2774 = **about ₦554,800**
 
    </details>
 
-4. <!-- q: exact id="0512e568" answer="463002.99" sigfigs="4" tolerance="30" -->
-   A firm borrows ₦1,500,000 at 9%, to be repaid in 4 equal end-of-year payments. What is each payment, in naira?
+4. <!-- q: exact id="75bea45a" answer="366796.45" sigfigs="4" tolerance="30" -->
+   You save ₦50,000 at the end of every year for 6 years, at 8% a year. How much do you have at the end of year 6, in naira?
 
    <details><summary>Answer</summary>
 
-   $A = P(A/P, 9\%, 4) = 1{,}500{,}000 \times 0.30866868 \approx \mathbf{₦463{,}003}$ a year.
+   You have A and want F, so use $F/A$.
+
+   - 1.08⁶ = 1.58687
+   - $F/A$ = (1.58687 − 1) ÷ 0.08 = 7.3359
+   - F = 50,000 × 7.3359 = **about ₦366,795**
+
+   </details>
+
+5. <!-- q: exact id="73228254" answer="106335.83" sigfigs="4" tolerance="20" -->
+   A firm needs ₦800,000 at the end of year 6. The rate is 9% a year. How much must it save at the end of every year, in naira?
+
+   <details><summary>Answer</summary>
+
+   You have F and want A, so use $A/F$.
+
+   - 1.09⁶ = 1.6771
+   - $A/F$ = 0.09 ÷ (1.6771 − 1) = 0.09 ÷ 0.6771 = 0.1329
+   - A = 800,000 × 0.1329 = **about ₦106,320**
+
+   </details>
+
+6. <!-- q: exact id="f4cae847" answer="0.1638" sigfigs="3" -->
+   At 10% for 5 years, the capital recovery factor A/P is 0.2638. What is the sinking fund factor A/F?
+
+   <details><summary>Answer</summary>
+
+   $A/P = A/F + i$, so $A/F = A/P - i$.
+
+   - 0.2638 − 0.10 = **0.1638**
 
    </details>
 
 ## Before moving on
 <!-- bite: 92610006-20c4-43bb-8768-8a1c92e0d1a4 -->
 
-You can write factor notation, pick the right factor for a problem, and interpret the answer. **Next:** [[engineering-economics/07-interest-factors-2|Interest Factors 2]]: gradient series, and the practical side of using factors.
+You can read a factor, choose the right one, and say what your answer means. If you can draw the map of P, F and A with its six arrows without looking, move on.
+
+**Next:** [[engineering-economics/07-interest-factors-2|Interest Factors 2]]. These factors want the same payment every year. But an old generator needs more repairs each year than the last. That lesson handles payments that keep rising.
 
 ## Related
 <!-- bite: 20f87f53-8a22-474e-8169-4c85e378fc54 -->
 
-- Previous: [[engineering-economics/05-time-value-of-money-2|05 — Time Value of Money 2]] — compounding and equivalence, the sums these factors shorten.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/08-nominal-and-effective-interest|Nominal and Effective Interest]]: for when you pay every month.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: bdf425b6-78d8-4469-b47c-c59d4e91ad9e -->
 
-**Level:** Beginner. **Covers:** factor notation, the six factors and their formulas, the inverse pairs and the $A/P = A/F + i$ check, and the lecture's six worked examples rebuilt as seven formula-first examples (one per factor, each pictured on a time line, plus a start-of-period deposits slip case), with pitfalls extended to six, a limits bite, and a worked-problems quiz.
+**Level:** Beginner.
 
-**Where it sits:** lesson 06 of 38, part 1 of 2 on interest factors.
+**Covers:** how to read factors, the six factors and their formulas, the three pairs, the amortisation schedule and payments at the start of the year, with five worked examples: a future bill, a pump that saves money, a loan, yearly savings and a sinking fund.
 
-**Source:** the author's own GEG 501 note, section 4 (lecture 4), with corrections from section 15 of the note.
+**Source:** the author's own GEG 501 note, section 4. The loan in worked example 3 is made up, so that its schedule ends at exactly zero.

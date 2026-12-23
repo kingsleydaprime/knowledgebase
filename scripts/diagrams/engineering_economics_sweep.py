@@ -388,116 +388,7 @@ def ee03_cost_sheet_loss():
 
 # ---------- lesson 05 ----------
 
-def ee05_growth_compare():
-    assert close(100000 * fp(.1, 5), 161051, 1e-6)
-    s = Svg(640, 400, 'Growth of 100,000 naira at 10 percent over 5 years under simple interest, a straight line '
-                      'reaching 150,000, and compound interest, a curve reaching 161,051 naira; the two lines agree '
-                      'at year 0 and at year 1, then compound pulls ahead because interest earns interest')
-    p = Plot(s, 105, 35, 410, 280, 0, 5, 90000, 170000)
-    p.axes(range(0, 6), range(100000, 170001, 20000), 'years', 'amount (₦)', yfmt=money)
-    p.curve([(t, 100000 * (1 + .1 * t)) for t in range(6)], GREY, dash='6 4')
-    p.curve([(t, 100000 * fp(.1, t)) for t in range(6)], PIX)
-    p.dot(5, 150000, GREY, 5)
-    p.dot(5, 161051, ACCENT, 6)
-    cx, cy = p.P(5, 161051)
-    s.text(cx - 12, cy - 4, 'compound 161,051', size=12, color=ACCENT, anchor='end', weight='bold')
-    s.text(*p.P(5, 150000), 'simple 150,000 ', size=12, color=GREY, anchor='end', weight='bold')
-    s.text(*p.P(3.2, 100000 * fp(.1, 3) + 9000), 'compound bends up', size=12, color=PIX, weight='bold')
-    s.save('ee-05-growth-compare.svg', OUT)
-
-
-def ee05_future_worth():
-    assert close(250000 * fp(.09, 4), 352895.40, 0.01)
-    timeline('ee-05-future-worth.svg',
-             'Single-payment future worth: 250,000 naira invested today at 9 percent compounded annually grows to '
-             '352,895 naira at the end of year 4, shown as a downward investment arrow at year 0 and an upward '
-             'amount arrow at year 4',
-             4, [(0, -250000, '−250,000'), (4, 352895, '+352,895')], equiv='F = 352,895 at year 4', equiv_year=4)
-
-
-def ee05_present_worth():
-    assert close(360000 * pf(.12, 3), 256240.89, 0.01)
-    timeline('ee-05-present-worth.svg',
-             'Single-payment present worth: 360,000 naira receivable at the end of year 3 is worth 256,241 naira '
-             'today at 12 percent compounded annually, shown as an upward arrow of 360,000 at year 3 with its '
-             'present worth marked at year 0',
-             3, [(3, 360000, '+360,000')], equiv='P = 256,241 today', equiv_year=0, equiv_anchor='start')
-
-
-def ee05_equivalence_plans():
-    assert close(sum(1000 * pf(.1, t) for t in range(1, 6)), 3790.79, 0.01)
-    two_rows('ee-05-equivalence-plans.svg',
-             'Two payment plans at 10 percent on the same naira scale: plan A pays 1,000 naira at the end of each of '
-             'years 1 to 5, five small upward arrows totalling 5,000, while plan B pays 5,000 naira now at year 0; '
-             'brought back to today, plan A is worth 3,791 naira, so plan B is worth more even though both plans '
-             'pay 5,000 in total',
-             [('Plan A: ₦1,000 a year\\nfor 5 years', [(t, 1000, '1,000') for t in range(1, 6)]),
-              ('Plan B: ₦5,000\\nnow', [(0, 5000, '+5,000')])],
-             5, 5000)
-
-
 # ---------- lesson 06 ----------
-
-def ee06_pf():
-    assert close(500000 * pf(.1, 3), 375657.40, 0.01)
-    timeline('ee-06-pf.svg',
-             'Present worth of a single payment: 500,000 naira payable at the end of year 3 is worth 375,657 naira '
-             'today at 10 percent, the P/F factor applied to one future amount',
-             3, [(3, 500000, '+500,000')], equiv='P = 375,657 today', equiv_year=0, equiv_anchor='start')
-
-
-def ee06_fp():
-    assert close(500000 * fp(.08, 5), 734664.04, 0.01)
-    timeline('ee-06-fp.svg',
-             'Future worth of a single payment: 500,000 naira invested today at 8 percent grows to 734,664 naira at '
-             'the end of year 5, the F/P factor applied to one present amount',
-             5, [(0, -500000, '−500,000'), (5, 734664, '+734,664')], equiv='F = 734,664 at year 5', equiv_year=5)
-
-
-def ee06_pa():
-    assert close(200000 * pa(.1, 4), 633973.09, 0.01)
-    timeline('ee-06-pa.svg',
-             'Present worth of an annuity: savings of 200,000 naira at the end of each of years 1 to 4 are worth '
-             '633,973 naira today at 10 percent, the P/A factor applied to four equal yearly amounts',
-             4, [(t, 200000, '+200,000') for t in range(1, 5)], equiv='P = 633,973 today', equiv_year=0,
-             equiv_anchor='start')
-
-
-def ee06_ap():
-    assert close(1000000 * ap(.1, 5), 263797.48, 0.01)
-    timeline('ee-06-ap.svg',
-             'Capital recovery on a loan: 1,000,000 naira borrowed today at 10 percent is repaid with five equal '
-             'end-of-year payments of 263,797 naira, the A/P factor applied to one present amount',
-             5, [(0, 1000000, '+1,000,000')] + [(t, -263797, '−263,797') for t in range(1, 6)])
-
-
-def ee06_fa():
-    assert close(100000 * fa(.1, 4), 464100, 1e-6)
-    timeline('ee-06-fa.svg',
-             'Future worth of an annuity: saving 100,000 naira at the end of each of years 1 to 4 at 10 percent '
-             'accumulates to 464,100 naira at the end of year 4, the F/A factor applied to four equal deposits',
-             4, [(t, -100000, '−100,000') for t in range(1, 5)] + [(4, 464100, '+464,100')],
-             equiv='F = 464,100 at year 4', equiv_year=4)
-
-
-def ee06_af():
-    assert close(1000000 * af(.1, 5), 163797.48, 0.01)
-    timeline('ee-06-af.svg',
-             'Sinking fund: to have 1,000,000 naira at the end of year 5 at 10 percent, save 163,797 naira at the '
-             'end of each of years 1 to 5; the deposits are drawn downward and the 1,000,000 target upward at '
-             'year 5, the A/F factor applied to one future amount',
-             5, [(t, -163797, '−163,797') for t in range(1, 6)] + [(5, 1000000, '+1,000,000')])
-
-
-def ee06_beginning():
-    assert close(50000 * fa(.1, 4) * 1.1, 255255, 1e-6)
-    timeline('ee-06-beginning.svg',
-             'Payments at the start of each year: depositing 50,000 naira at the starts of years 1 to 4, shown at '
-             'years 0 to 3, at 10 percent is worth 255,255 naira at the end of year 4, which is the ordinary '
-             'end-of-year total of 232,050 multiplied by 1.1 because every deposit earns one extra year of interest',
-             4, [(t, -50000, '−50,000') for t in range(0, 4)] + [(4, 255255, '+255,255')],
-             equiv='F = 255,255 at year 4', equiv_year=4)
-
 
 # ---------- lesson 07 ----------
 
@@ -695,17 +586,6 @@ if __name__ == '__main__':
     ee03_marginal_cost()
     ee03_cost_sheet()
     ee03_cost_sheet_loss()
-    ee05_growth_compare()
-    ee05_future_worth()
-    ee05_present_worth()
-    ee05_equivalence_plans()
-    ee06_pf()
-    ee06_fp()
-    ee06_pa()
-    ee06_ap()
-    ee06_fa()
-    ee06_af()
-    ee06_beginning()
     ee07_gradient_split()
     ee07_gradient_present()
     ee07_gradient_pure()
@@ -1316,40 +1196,6 @@ def ee18_timing():
 
 # ---------- lesson 19 ----------
 
-def ee19_flowchart():
-    src = (f'digraph {{ bgcolor="white"; pad=0.25; rankdir=TB; nodesep=0.3; ranksep=0.35;\n'
-           f'node [fontname="{FONT}", fontsize=13, shape=box, style="rounded,filled", fillcolor="#dbeafe", '
-           f'color="{INK}", penwidth=1.2];\n'
-           f'n0 [label="Project stage?\\nData available?\\nAccuracy needed?", width=3];\n'
-           f'n1 [label="Idea stage, little data:\\nEXPERT JUDGEMENT (A1)", fillcolor="#fee2e2"];\n'
-           f'n2 [label="A similar project was built:\\nANALOGY ESTIMATION (A2)", fillcolor="#fef3c7"];\n'
-           f'n3 [label="Design and data are detailed:\\nFORMULA + DETAILED METHODS (lessons 20-21)", fillcolor="#dcfce7"];\n'
-           f'n0 -> n1; n0 -> n2; n0 -> n3;\n}}')
-    save_dot(src, 'ee-19-technique-choice.svg',
-             'Choosing a cost estimation technique from three questions: at the idea stage with little data use '
-             'expert judgement, when a similar project was already built use analogy estimation, and when the '
-             'design and data are detailed use the formula and detailed methods of the next lessons', OUT)
-
-
-def ee19_analogy():
-    assert 18000000 * 11 / 6 == 33000000
-    bars('ee-19-analogy.svg',
-         'Analogy estimation of a road: a similar completed 6 kilometre road cost 18,000,000 naira, so scaling '
-         'by the adjustment factor 11 over 6 estimates the new 11 kilometre road at 33,000,000 naira',
-         [(('Built road', '6 km'), 18000000, PIX), (('New road', '11 km est.'), 33000000, ACCENT)],
-         37000000, '₦', money)
-
-
-def ee19_experts():
-    assert (380 + 520) / 2 == 450
-    bars('ee-19-experts.svg',
-         'Three experts estimate the same water treatment plant at 380, 450 and 520 million naira: the middle '
-         'judgement of 450 million naira, also the midpoint of the range 380 to 520, is the working estimate, '
-         'while the spread itself warns how unsure the idea stage is',
-         [(('Expert 1',), 380, GREY), (('Expert 2',), 450, PIX), (('Expert 3',), 520, GREY)],
-         580, '₦ million', lambda v: f'{v:.0f}')
-
-
 if __name__ == '__main__':
     check_sweep_numbers_10_19()
     ee10_bracket_creep()
@@ -1388,9 +1234,6 @@ if __name__ == '__main__':
     ee18_aftertax()
     ee18_fresh_cf()
     ee18_timing()
-    ee19_flowchart()
-    ee19_analogy()
-    ee19_experts()
 
 
 # ---------- wave 4 (lessons 20-29), appended; existing functions unchanged ----------
@@ -2573,25 +2416,6 @@ def ee_lonely03():
     s.save('ee-lonely03-ac.svg', OUT)
 
 
-def ee_lonely05_simple():
-    stacked_bars('ee-lonely05-simple.svg',
-                 'Simple interest stack for 100,000 naira at 10 percent simple for 5 years: the 100,000 naira '
-                 'principal plus five equal years of 10,000 naira interest, totalling 150,000 naira, interest '
-                 'always worked out on the original principal',
-                 [(('After 5 years',), [(100000, PIX, 'principal')] + [(10000, ORANGE, '10,000')] * 5, '150,000')],
-                 170000, '₦', money)
-
-
-def ee_lonely05_compound():
-    assert close(200000 * fp(.09, 3), 259005.80, 0.01)
-    timeline_wide('ee-lonely05-compound.svg',
-                  'Compound growth of a fresh single sum: 200,000 naira invested today at 9 percent compounded '
-                  'annually grows to 259,006 naira at the end of year 3, each year multiplying the whole '
-                  'balance including interest already earned',
-                  3, [(0, -200000, '−200,000'), (3, 259006, '+259,006')],
-                  equiv='F = 259,006 at year 3', equiv_year=3)
-
-
 def ee_lonely08_effective():
     vals = [(1, .18), (4, (1 + .18 / 4) ** 4 - 1), (12, (1 + .18 / 12) ** 12 - 1),
             (365, (1 + .18 / 365) ** 365 - 1), (None, math.exp(.18) - 1)]
@@ -2819,8 +2643,6 @@ if __name__ == '__main__':
     check_sweep_numbers_30_38()
     ee_lonely02()
     ee_lonely03()
-    ee_lonely05_simple()
-    ee_lonely05_compound()
     ee_lonely08_effective()
     ee_lonely09_pi()
     ee_lonely09_combined()

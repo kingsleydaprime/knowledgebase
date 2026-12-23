@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 353" width="700" height="353" role="img">
+<title>The company's side: 375,650 naira down at 0 and 500,000 up at the end of year 3</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The company's side</text>
+<text x="20.0" y="46.0" font-size="13" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">up = money in</text>
+<text x="20.0" y="64.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">down = money out</text>
+<line x1="40.0" y1="210.0" x2="680.0" y2="210.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="80.0" y1="204.0" x2="80.0" y2="216.0" stroke="#1f2933" stroke-width="2"/>
+<text x="70.0" y="201.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<line x1="245.0" y1="204.0" x2="245.0" y2="216.0" stroke="#1f2933" stroke-width="2"/>
+<text x="235.0" y="201.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<line x1="410.0" y1="204.0" x2="410.0" y2="216.0" stroke="#1f2933" stroke-width="2"/>
+<text x="400.0" y="201.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<line x1="575.0" y1="204.0" x2="575.0" y2="216.0" stroke="#1f2933" stroke-width="2"/>
+<text x="565.0" y="201.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<line x1="80.0" y1="210.0" x2="80.0" y2="292.6" stroke="#dc2626" stroke-width="3"/>
+<line x1="80.0" y1="292.6" x2="83.9" y2="284.5" stroke="#dc2626" stroke-width="3"/>
+<line x1="80.0" y1="292.6" x2="76.1" y2="284.5" stroke="#dc2626" stroke-width="3"/>
+<text x="80.0" y="312.6" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦375,650</text>
+<text x="80.0" y="328.6" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">saved today</text>
+<line x1="575.0" y1="210.0" x2="575.0" y2="100.0" stroke="#059669" stroke-width="3"/>
+<line x1="575.0" y1="100.0" x2="571.1" y2="108.1" stroke="#059669" stroke-width="3"/>
+<line x1="575.0" y1="100.0" x2="578.9" y2="108.1" stroke="#059669" stroke-width="3"/>
+<text x="575.0" y="74.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦500,000</text>
+<text x="575.0" y="90.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ready to pay</text>
+</svg>
