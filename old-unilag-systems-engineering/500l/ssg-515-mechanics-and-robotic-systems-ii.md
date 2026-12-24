@@ -143,6 +143,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Worked example 5: compliant force, soft vs stiff|Worked example 5: compliant force, soft vs stiff]]
    - [[mechatronics/37-compliant-motion-and-obstacle-avoidance#Limits: fields locally, compliance carefully|Limits: fields locally, compliance carefully]]
 
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/500l/ssg-515-mock-exam-1|Mock Exam 1]]
+- [[old-unilag-systems-engineering/500l/ssg-515-mock-exam-2|Mock Exam 2]]
+- [[old-unilag-systems-engineering/500l/ssg-515-mock-exam-3|Mock Exam 3]]
+
 ## About this page
 
 The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic whose lesson isn't written yet opens its Coming soon page. A topic marked *coming soon* gets its parts listed once its lesson is written. *(Asked in past papers)* is only shown where a question bank has a question on it.

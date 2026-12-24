@@ -121,7 +121,7 @@ Rod about its end: $I = \tfrac13 ma^2$, so $K = \tfrac16 ma^2\dot\theta^2$ (2 ma
 ### (c) Holding torque τ = JᵀF
 <!-- q: exact id="90865669" marks="9" answer="15" tolerance="0.01" -->
 
-A unit two-link arm ($l_1 = l_2 = 1$) is at $q = (90^\circ, 0^\circ)$, so $J = \begin{bmatrix} -1 & 0 \\ 1 & 1 \end{bmatrix}$. Its hand pushes with $\mathbf{F} = (0, 15)\ \text{N}$. Using $\boldsymbol\tau = J^T\mathbf{F}$, what elbow torque $\tau_2$ in N·m results? (9 marks)
+A unit two-link arm ($l_1 = l_2 = 1$) is at $q = (90^\circ, -90^\circ)$, so $J = \begin{bmatrix} -1 & 0 \\ 1 & 1 \end{bmatrix}$. Its hand pushes with $\mathbf{F} = (0, 15)\ \text{N}$. Using $\boldsymbol\tau = J^T\mathbf{F}$, what elbow torque $\tau_2$ in N·m results? (9 marks)
 
 <details><summary>Solution</summary>
 

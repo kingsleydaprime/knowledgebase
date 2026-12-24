@@ -1130,6 +1130,12 @@ PAPERS.update({
 
 
 PAPERS.update({
+  "SSG 515": [("Mock Exam 1", _G + "ssg-515-mock-exam-1"), ("Mock Exam 2", _G + "ssg-515-mock-exam-2"),
+              ("Mock Exam 3", _G + "ssg-515-mock-exam-3")],
+})
+
+
+PAPERS.update({
   "SSG 531": [("Mock Exam 1", _G + "ssg-531-mock-exam-1"), ("Mock Exam 2", _G + "ssg-531-mock-exam-2"),
               ("Mock Exam 3", _G + "ssg-531-mock-exam-3")],
 })

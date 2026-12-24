@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" width="560" height="270" role="img">
+<title>A robot hand joined to its desired position by a spring K and a damper B side by side. A raised table holds the hand above the desired position, so the spring is squeezed</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="175.0" width="440.0" height="14.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="0.5"/>
+<text x="490.0" y="207.0" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">table, higher than the model says</text>
+<rect x="200.0" y="145.0" width="160.0" height="30.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="280.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">hand (actual x)</text>
+<polyline points="235.0,50.0 235.0,62.0 245.0,70.0 225.0,79.0 245.0,88.0 225.0,97.0 245.0,106.0 225.0,115.0 235.0,128.0 235.0,145.0" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+<text x="212.0" y="98.0" font-size="15" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">K</text>
+<line x1="325.0" y1="50.0" x2="325.0" y2="88.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="313.0" y1="88.0" x2="337.0" y2="88.0" stroke="#059669" stroke-width="3"/>
+<polyline points="309.0,74.0 309.0,110.0 341.0,110.0 341.0,74.0" fill="none" stroke="#059669" stroke-width="2.4"/>
+<line x1="325.0" y1="110.0" x2="325.0" y2="145.0" stroke="#059669" stroke-width="2.4"/>
+<text x="352.0" y="98.0" font-size="15" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<rect x="200.0" y="40.0" width="160.0" height="10.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="280.0" y="28.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">commanded by the controller</text>
+<line x1="100.0" y1="235.0" x2="460.0" y2="235.0" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="280.0" y="254.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">desired position, below the table top</text>
+<line x1="150.0" y1="160.0" x2="150.0" y2="130.0" stroke="#dc2626" stroke-width="3"/>
+<polygon points="150.0,130.0 153.5,138.3 146.5,138.3" fill="#dc2626"/>
+<text x="140.0" y="142.0" font-size="12" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">contact force F</text>
+</svg>

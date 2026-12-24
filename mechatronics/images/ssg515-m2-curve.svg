@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" height="330" role="img">
+<title>Manipulability w against elbow angle from 0 to 180 degrees: a half sine wave, zero at 0 and 180 degrees, 1.0 at 30 and 150 degrees, and its highest value 2.0 at 90 degrees</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="270.0" x2="520.0" y2="270.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="274.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="170.0" x2="520.0" y2="170.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="174.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="70.0" x2="520.0" y2="70.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60.0" y="74.0" font-size="11" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="270.0" x2="70.0" y2="275.0" stroke="#1f2933" stroke-width="1"/>
+<text x="70.0" y="290.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0°</text>
+<line x1="145.0" y1="270.0" x2="145.0" y2="275.0" stroke="#1f2933" stroke-width="1"/>
+<text x="145.0" y="290.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30°</text>
+<line x1="295.0" y1="270.0" x2="295.0" y2="275.0" stroke="#1f2933" stroke-width="1"/>
+<text x="295.0" y="290.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">90°</text>
+<line x1="445.0" y1="270.0" x2="445.0" y2="275.0" stroke="#1f2933" stroke-width="1"/>
+<text x="445.0" y="290.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">150°</text>
+<line x1="520.0" y1="270.0" x2="520.0" y2="275.0" stroke="#1f2933" stroke-width="1"/>
+<text x="520.0" y="290.0" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">180°</text>
+<line x1="70.0" y1="270.0" x2="520.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="270.0" x2="70.0" y2="45.0" stroke="#1f2933" stroke-width="1.5"/>
+<polyline points="70.0,270.0 72.5,266.5 75.0,263.0 77.5,259.5 80.0,256.0 82.5,252.6 85.0,249.1 87.5,245.6 90.0,242.2 92.5,238.7 95.0,235.3 97.5,231.8 100.0,228.4 102.5,225.0 105.0,221.6 107.5,218.2 110.0,214.9 112.5,211.5 115.0,208.2 117.5,204.9 120.0,201.6 122.5,198.3 125.0,195.1 127.5,191.9 130.0,188.7 132.5,185.5 135.0,182.3 137.5,179.2 140.0,176.1 142.5,173.0 145.0,170.0 147.5,167.0 150.0,164.0 152.5,161.1 155.0,158.2 157.5,155.3 160.0,152.4 162.5,149.6 165.0,146.9 167.5,144.1 170.0,141.4 172.5,138.8 175.0,136.2 177.5,133.6 180.0,131.1 182.5,128.6 185.0,126.1 187.5,123.7 190.0,121.4 192.5,119.1 195.0,116.8 197.5,114.6 200.0,112.4 202.5,110.3 205.0,108.2 207.5,106.2 210.0,104.2 212.5,102.3 215.0,100.4 217.5,98.6 220.0,96.8 222.5,95.1 225.0,93.4 227.5,91.8 230.0,90.2 232.5,88.7 235.0,87.3 237.5,85.9 240.0,84.6 242.5,83.3 245.0,82.1 247.5,80.9 250.0,79.8 252.5,78.7 255.0,77.7 257.5,76.8 260.0,75.9 262.5,75.1 265.0,74.4 267.5,73.7 270.0,73.0 272.5,72.5 275.0,71.9 277.5,71.5 280.0,71.1 282.5,70.8 285.0,70.5 287.5,70.3 290.0,70.1 292.5,70.0 295.0,70.0 297.5,70.0 300.0,70.1 302.5,70.3 305.0,70.5 307.5,70.8 310.0,71.1 312.5,71.5 315.0,71.9 317.5,72.5 320.0,73.0 322.5,73.7 325.0,74.4 327.5,75.1 330.0,75.9 332.5,76.8 335.0,77.7 337.5,78.7 340.0,79.8 342.5,80.9 345.0,82.1 347.5,83.3 350.0,84.6 352.5,85.9 355.0,87.3 357.5,88.7 360.0,90.2 362.5,91.8 365.0,93.4 367.5,95.1 370.0,96.8 372.5,98.6 375.0,100.4 377.5,102.3 380.0,104.2 382.5,106.2 385.0,108.2 387.5,110.3 390.0,112.4 392.5,114.6 395.0,116.8 397.5,119.1 400.0,121.4 402.5,123.7 405.0,126.1 407.5,128.6 410.0,131.1 412.5,133.6 415.0,136.2 417.5,138.8 420.0,141.4 422.5,144.1 425.0,146.9 427.5,149.6 430.0,152.4 432.5,155.3 435.0,158.2 437.5,161.1 440.0,164.0 442.5,167.0 445.0,170.0 447.5,173.0 450.0,176.1 452.5,179.2 455.0,182.3 457.5,185.5 460.0,188.7 462.5,191.9 465.0,195.1 467.5,198.3 470.0,201.6 472.5,204.9 475.0,208.2 477.5,211.5 480.0,214.9 482.5,218.2 485.0,221.6 487.5,225.0 490.0,228.4 492.5,231.8 495.0,235.3 497.5,238.7 500.0,242.2 502.5,245.6 505.0,249.1 507.5,252.6 510.0,256.0 512.5,259.5 515.0,263.0 517.5,266.5 520.0,270.0" fill="none" stroke="#2563eb" stroke-width="3"/>
+<circle cx="145.0" cy="170.0" r="5" fill="#f59e0b" stroke="none"/>
+<text x="145.0" y="158.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1.0</text>
+<circle cx="295.0" cy="70.0" r="5" fill="#f59e0b" stroke="none"/>
+<text x="295.0" y="58.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">best: 2.0</text>
+<circle cx="445.0" cy="170.0" r="5" fill="#f59e0b" stroke="none"/>
+<text x="445.0" y="158.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1.0</text>
+<text x="90.0" y="262.0" font-size="11.5" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">stretched</text>
+<text x="500.0" y="262.0" font-size="11.5" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">folded</text>
+<text x="295.0" y="315.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">elbow angle θ₂</text>
+<text x="30.0" y="45.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">w (m²)</text>
+</svg>
