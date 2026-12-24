@@ -1,39 +1,57 @@
-<svg role="img" width="1382pt" height="73pt"
- viewBox="0.00 0.00 1382.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Cache-aside for the menu: a hit answers from Redis in about a millisecond, one miss per server loads Postgres while the other requests wait for that load, the copy is stored with a jittered TTL, and when the cache Redis is down every read falls through to Postgres instead of breaking.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1364.4,-55.08 1364.4,18 -18,18"/>
+<svg role="img" width="908pt" height="130pt"
+ viewBox="0.00 0.00 908.00 130.00" xmlns="http://www.w3.org/2000/svg">
+<title>A request for the menu looks into Redis first. If the copy is there, the answer goes back. If not, or if Redis is silent for 200 milliseconds, one request asks PostgreSQL, the others wait for it, and the answer is kept for 10 to 11 seconds</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 111.59)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-111.59 889.75,-111.59 889.75,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M306.6,-37.08C306.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 306.6,0 306.6,0 312.6,0 318.6,-6 318.6,-12 318.6,-12 318.6,-25.08 318.6,-25.08 318.6,-31.08 312.6,-37.08 306.6,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="159.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu list asks the cache</text>
-<text xml:space="preserve" text-anchor="middle" x="159.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">key menu gen list hash, TTL 10 seconds plus jitter</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M121.35,-65.54C121.35,-65.54 12,-65.54 12,-65.54 6,-65.54 0,-59.54 0,-53.54 0,-53.54 0,-41.54 0,-41.54 0,-35.54 6,-29.54 12,-29.54 12,-29.54 121.35,-29.54 121.35,-29.54 127.35,-29.54 133.35,-35.54 133.35,-41.54 133.35,-41.54 133.35,-53.54 133.35,-53.54 133.35,-59.54 127.35,-65.54 121.35,-65.54"/>
+<text xml:space="preserve" text-anchor="middle" x="66.67" y="-41.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">show me the menu</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M657.2,-37.08C657.2,-37.08 362.6,-37.08 362.6,-37.08 356.6,-37.08 350.6,-31.08 350.6,-25.08 350.6,-25.08 350.6,-12 350.6,-12 350.6,-6 356.6,0 362.6,0 362.6,0 657.2,0 657.2,0 663.2,0 669.2,-6 669.2,-12 669.2,-12 669.2,-25.08 669.2,-25.08 669.2,-31.08 663.2,-37.08 657.2,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="509.9" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">hit: the copy answers</text>
-<text xml:space="preserve" text-anchor="middle" x="509.9" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no Postgres query, presenters still run per request</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M273.7,-66.08C273.7,-66.08 182.35,-66.08 182.35,-66.08 176.35,-66.08 170.35,-60.08 170.35,-54.08 170.35,-54.08 170.35,-41 170.35,-41 170.35,-35 176.35,-29 182.35,-29 182.35,-29 273.7,-29 273.7,-29 279.7,-29 285.7,-35 285.7,-41 285.7,-41 285.7,-54.08 285.7,-54.08 285.7,-60.08 279.7,-66.08 273.7,-66.08"/>
+<text xml:space="preserve" text-anchor="middle" x="228.02" y="-48.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis:</text>
+<text xml:space="preserve" text-anchor="middle" x="228.02" y="-35.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">is there a copy?</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M319.04,-18.54C326.31,-18.54 333.61,-18.54 340.9,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="340.6,-21.34 348.6,-18.54 340.6,-15.74 340.6,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M133.87,-47.54C142.66,-47.54 151.68,-47.54 160.48,-47.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160.4,-50.34 168.4,-47.54 160.4,-44.74 160.4,-50.34"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1004.8,-37.08C1004.8,-37.08 713.2,-37.08 713.2,-37.08 707.2,-37.08 701.2,-31.08 701.2,-25.08 701.2,-25.08 701.2,-12 701.2,-12 701.2,-6 707.2,0 713.2,0 713.2,0 1004.8,0 1004.8,0 1010.8,0 1016.8,-6 1016.8,-12 1016.8,-12 1016.8,-25.08 1016.8,-25.08 1016.8,-31.08 1010.8,-37.08 1004.8,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="859" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">miss: one load per server, others wait on its future</text>
-<text xml:space="preserve" text-anchor="middle" x="859" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">300 waiting requests cost 3 queries on 3 servers</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M859.75,-65.54C859.75,-65.54 796.9,-65.54 796.9,-65.54 790.9,-65.54 784.9,-59.54 784.9,-53.54 784.9,-53.54 784.9,-41.54 784.9,-41.54 784.9,-35.54 790.9,-29.54 796.9,-29.54 796.9,-29.54 859.75,-29.54 859.75,-29.54 865.75,-29.54 871.75,-35.54 871.75,-41.54 871.75,-41.54 871.75,-53.54 871.75,-53.54 871.75,-59.54 865.75,-65.54 859.75,-65.54"/>
+<text xml:space="preserve" text-anchor="middle" x="828.32" y="-41.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the answer</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M669.72,-18.54C676.94,-18.54 684.19,-18.54 691.42,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="691.06,-21.34 699.06,-18.54 691.06,-15.74 691.06,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M286.01,-56.81C291.97,-57.52 297.95,-58.12 303.7,-58.54 509.02,-73.58 561.87,-77.05 766.9,-58.54 769.68,-58.29 772.52,-57.97 775.38,-57.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="775.52,-60.42 783.04,-56.52 774.73,-54.88 775.52,-60.42"/>
+<text xml:space="preserve" text-anchor="middle" x="566.05" y="-83.14" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+<text xml:space="preserve" text-anchor="middle" x="566.05" y="-71.89" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 <g id="node4" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1334.4,-37.08C1334.4,-37.08 1060.8,-37.08 1060.8,-37.08 1054.8,-37.08 1048.8,-31.08 1048.8,-25.08 1048.8,-25.08 1048.8,-12 1048.8,-12 1048.8,-6 1054.8,0 1060.8,0 1060.8,0 1334.4,0 1334.4,0 1340.4,0 1346.4,-6 1346.4,-12 1346.4,-12 1346.4,-25.08 1346.4,-25.08 1346.4,-31.08 1340.4,-37.08 1334.4,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1197.6" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cache Redis down: read fails open to Postgres</text>
-<text xml:space="preserve" text-anchor="middle" x="1197.6" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">writes ignored, answers slower not broken</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M527.8,-37.08C527.8,-37.08 413.95,-37.08 413.95,-37.08 407.95,-37.08 401.95,-31.08 401.95,-25.08 401.95,-25.08 401.95,-12 401.95,-12 401.95,-6 407.95,0 413.95,0 413.95,0 527.8,0 527.8,0 533.8,0 539.8,-6 539.8,-12 539.8,-12 539.8,-25.08 539.8,-25.08 539.8,-31.08 533.8,-37.08 527.8,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="470.87" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one request loads,</text>
+<text xml:space="preserve" text-anchor="middle" x="470.87" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the others wait for it</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M1016.97,-18.54C1024.32,-18.54 1031.7,-18.54 1039.05,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="1038.83,-21.34 1046.83,-18.54 1038.83,-15.74 1038.83,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M280.34,-28.35C288.07,-26.1 296.03,-24.13 303.7,-22.79 332.31,-17.8 364.1,-16.07 392.15,-15.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="392.01,-18.62 400,-15.79 391.99,-13.02 392.01,-18.62"/>
+<text xml:space="preserve" text-anchor="middle" x="343.82" y="-46.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no, or no answer</text>
+<text xml:space="preserve" text-anchor="middle" x="343.82" y="-34.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">in 200 ms</text>
+<text xml:space="preserve" text-anchor="middle" x="343.82" y="-23.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M673.9,-37.54C673.9,-37.54 604.3,-37.54 604.3,-37.54 598.3,-37.54 592.3,-31.54 592.3,-25.54 592.3,-25.54 592.3,-13.54 592.3,-13.54 592.3,-7.54 598.3,-1.54 604.3,-1.54 604.3,-1.54 673.9,-1.54 673.9,-1.54 679.9,-1.54 685.9,-7.54 685.9,-13.54 685.9,-13.54 685.9,-25.54 685.9,-25.54 685.9,-31.54 679.9,-37.54 673.9,-37.54"/>
+<text xml:space="preserve" text-anchor="middle" x="639.1" y="-13.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgreSQL</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M540.44,-18.95C554.54,-19.04 569.21,-19.13 582.77,-19.21"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="582.43,-22.01 590.45,-19.25 582.46,-16.41 582.43,-22.01"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M686.34,-16.74C710.58,-16.27 740.61,-17.26 766.9,-22.79 770.88,-23.63 774.92,-24.71 778.94,-25.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="777.76,-28.52 786.23,-28.45 779.56,-23.22 777.76,-28.52"/>
+<text xml:space="preserve" text-anchor="middle" x="735.4" y="-46.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">keep a copy</text>
+<text xml:space="preserve" text-anchor="middle" x="735.4" y="-34.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">for 10 to 11 s</text>
+<text xml:space="preserve" text-anchor="middle" x="735.4" y="-23.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 </g>
 </svg>

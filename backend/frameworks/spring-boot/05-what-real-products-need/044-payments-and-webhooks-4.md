@@ -4,180 +4,215 @@ id: abe9717e-aa20-4581-85b2-af3e7716486d
 
 # Payments and Webhooks 4: Refunds and a Ledger That Balances
 
-**A ledger is a list of every movement of money, written once and never changed.**
+**A ledger is a list of every movement of money. Lines are added to it, and never changed.**
 
 ## Before you start
 <!-- bite: bfeb978e-b7e2-4209-91f7-1f6e08a581d1 -->
 
-You should have `settle`, `markSucceeded` and Paystack's webhook from [[backend/frameworks/spring-boot/05-what-real-products-need/039-payments-and-webhooks-2|Payments and Webhooks 2]], the job queue and its sweeper from [[backend/frameworks/spring-boot/05-what-real-products-need/042-background-jobs-2|Background Jobs and Queues 2]], and `SELECT ... FOR UPDATE` from [[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|Transactions and Isolation 1]].
+You should have `settle` from [[backend/frameworks/spring-boot/05-what-real-products-need/039-payments-and-webhooks-2|Payments and Webhooks 2]] and the jobs from [[backend/frameworks/spring-boot/05-what-real-products-need/043-background-jobs-3|Background Jobs 3]]. `FOR UPDATE` comes from [[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|Transactions and Isolation 1]].
 
 After this lesson you will be able to:
 
-1. Record every movement of money as entries that add up to zero, in a ledger nobody edits.
-2. Record Paystack's fee on each payment, so the books show what Mama really kept.
-3. Refund all or part of a payment, without ever refunding more than was paid, and without sending a refund twice.
+1. Write down every movement of money so that lost money shows.
+2. Give back all or part of a payment, and never more than came in.
+3. Send a refund so that it can't go out twice, even when nobody answers.
 
 ## What a ledger is
 <!-- bite: c2f833cf-408d-4a90-bd6d-9660b44ae878 -->
 
-Ada paid twice for one order. The cold suya needs ₦500 back. And Mama's accountant wants to know how much money Mama Put really kept last week, after Paystack's fees and every refund. Where in our database is that written down? Each movement is two or more entries, one per account it touches, and the entries of a movement always add up to zero: money leaving an account is negative, money arriving is positive. An account's balance isn't stored anywhere; it's the sum of its entries. That rule is called **double-entry**, and it's how accountants have kept books for 500 years, because a mistake that loses or invents money shows up as a sum that isn't zero.
+Ada paid ₦3,000. Our table `payments` says so. But how much of it does Mama have? Paystack kept a fee. Then ₦500 went back, because the suya was cold. The table can't tell you.
 
-This is part 4 of the payments lessons. Payments and Webhooks 1–3 took money and told our partner. This part records where the money goes and sends some of it back. Part 5 checks our books against Paystack's every morning.
+A **ledger** can. Each time money moves, we write down where it left and where it arrived. What left is a minus, what arrived is a plus. Together that must be zero, because money doesn't appear or disappear. It only changes places.
+
+People have kept books like this for more than 500 years. It's called **double entry**: every amount is written at least twice. If somebody forgets one side, the sum isn't zero, and you see it.
 
 ## Where we stopped
 <!-- bite: 8c9ada3e-74ea-4a60-b89a-85cd29392380 -->
 
-Payments and Webhooks 2 left two loose ends, both written as log lines:
+Two things are still open:
 
-1. **Paid twice.** When Ada pays in two tabs, `markSucceeded` logs "order paid twice, refund needed", and a person is meant to refund it from Paystack's dashboard.
-2. **No fees.** Paystack keeps a fee from every payment. Our `payments` table records ₦3,000 paid, but only ₦2,855 reaches Mama.
-
-And now staff need to give money back: the wrong dish, food that came cold, a customer who waited an hour. Our `payments` table can say "paid". It can't say "paid ₦3,000, Paystack kept ₦145, then ₦500 went back".
+1. **Money that no order needs.** Ada pays in two tabs. Or she pays for one plate, and the order says five by now. We only wrote `GIVE MONEY BACK` into the log.
+2. **The fee.** Paystack tells us how much it kept, and we ignore it.
 
 ## Think of it like this
 <!-- bite: d81458fc-7bf9-4791-9550-1d4edf045009 -->
 
-Mama keeps her money in three tins: one for the day's sales, one for what she owes the market association, one for change. When a customer pays ₦3,000, she doesn't just write "₦3,000". She writes where every naira went: ₦2,855 into sales, ₦145 to the association. If she gives ₦500 back for cold suya, she writes that too: ₦500 out of sales, back to the customer.
+Mama has a thick notebook and a pen, but no eraser. For ₦3,000 she writes three lines: 3,000 from the customer, 2,855 for me, 145 for the payment company. Cold suya? Two more lines: 500 out of my money, 500 back to the customer.
 
-At the end of the day she adds every line. Money that went in has to equal money that came from somewhere. If her lines don't add up, she knows a line is wrong before she even counts the tins.
+How much does she have? She adds up her own lines. She doesn't keep that number anywhere else, so it can't be wrong on its own.
 
-**Where the picture stops working.** Mama can cross out a wrong line. We never do: a mistake gets a new line that undoes it, so the history of what happened, mistakes included, is never lost.
+And if she makes a mistake, she doesn't tear out the page. She adds lines that put it right.
+
+**Where the picture stops working.** The notebook knows only what Mama writes into it. If money came that nobody told her about, all her sums are zero and the book is still wrong. That's the next lesson.
 
 ## Terms used in this lesson
 <!-- bite: 5132705d-cb8e-4899-b6ad-46a9d495f6af -->
 
-1. **Account**: This is one place money can be, such as `customers` (money customers have paid us), `mama_put` (money that is Mama's, held at Paystack until it's paid out to her bank), or `paystack_fees`.
-2. **Movement**: This is one event that moves money, such as a capture or a refund. It's made of entries that add up to zero.
-3. **Entry**: This is one line of a movement: an account and an amount in kobo, negative for money leaving, positive for money arriving.
-4. **Capture**: This is the moment a payment's money really arrives. For Paystack, that's a successful charge.
-5. **Refund**: This is money sent back to the customer's card or bank, for all or part of a payment.
-6. **Append-only**: This means rows are only ever added, never changed or deleted.
+1. **Account**: A place where money can be. We have three: `customers`, `mama_put` and `paystack_fees`.
+2. **Entry**: One line: an account and an amount.
+3. **Movement**: All entries of one event. They add up to zero.
+4. **Capture**: The movement for money that came in.
+5. **Refund**: Money that goes back to the customer. A part of it is a refund, too.
+6. **Kobo**: 100 kobo are one naira. We count money in kobo, so that there's never a fraction.
 
-## Step 1: the tables
+## Step 1: a movement that must balance
 <!-- bite: 047ea1ad-0fad-49b7-857d-ef80c9e885c7 -->
 
-Flyway continues this subject's sequence: V011 payments, V012 received events, V013 deliveries, V014 jobs, V015 scheduled runs. The next number is **V016** — `src/main/resources/db/migration/V016__ledger_and_refunds.sql`:
+Everything in this lesson goes into the package `payments`, unless it says something else. `Account.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+/** The places where money can be. */
+public enum Account {
+    /** What customers gave us. Below zero, because the money left them. */
+    CUSTOMERS("customers"),
+    /** What belongs to Mama. */
+    MAMA_PUT("mama_put"),
+    /** What Paystack kept for its work. */
+    PAYSTACK_FEES("paystack_fees");
+
+    private final String wire;
+
+    Account(String wire) {
+        this.wire = wire;
+    }
+
+    public String wire() {
+        return wire;
+    }
+}
+```
+
+`Movement.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import java.util.Map;
+
+/** One event that moves money. A movement that doesn't add up to zero can't be made. */
+public record Movement(String reference, Map<Account, Long> entries) {
+
+    public Movement {
+        long sum = entries.values().stream().mapToLong(Long::longValue).sum();
+        if (sum != 0) {
+            throw new IllegalArgumentException(reference + " adds up to " + sum + ", not to 0");
+        }
+    }
+
+    static Movement capture(String paymentReference, long amountKobo, long feesKobo) {
+        return new Movement("capture:" + paymentReference, Map.of(
+                Account.CUSTOMERS, -amountKobo,
+                Account.MAMA_PUT, amountKobo - feesKobo,
+                Account.PAYSTACK_FEES, feesKobo));
+    }
+
+    static Movement refund(long refundId, long amountKobo) {
+        return new Movement("refund:" + refundId, Map.of(
+                Account.MAMA_PUT, -amountKobo,
+                Account.CUSTOMERS, amountKobo));
+    }
+}
+```
+
+The check sits in the constructor. So it's not a rule that somebody must remember: a wrong movement can't even exist.
+
+Now with numbers. Ada pays 300,000 kobo, and Paystack says its fee was 14,500:
+
+```text
+customers      -300000     the money left Ada
+mama_put       +285500     300000 - 14500
+paystack_fees   +14500     what Paystack kept
+                ------
+                     0
+```
+
+Later she gets everything back: `mama_put` −300,000 and `customers` +300,000. That's zero again. And what's left for Mama? 285,500 − 300,000 = **−14,500**. She lost ₦145, because Paystack [doesn't return its fee](https://support.paystack.com/en/articles/2127106). Nobody had to remember that. The books show it.
+
+**Take the fee they report. Don't calculate it.** Prices change, and cards from other countries cost more.
+
+## Seeing the ledger
+<!-- bite: b1f0fe60-5627-4fa7-901c-d63666907251 -->
+
+![Two movements for one order. The capture takes 300000 kobo from customers, gives 285500 to Mama and 14500 to Paystack. The refund takes 300000 from Mama and gives them back to customers. Each movement adds up to zero. At the end customers has 0, Mama has minus 14500, and Paystack has 14500.](../../../images/sb8-ledger.svg)
+
+## Step 2: the tables, and writing into them
+<!-- bite: 7027f785-a2a1-4f73-a171-9c959918fd9b -->
+
+`V016__ledger_and_refunds.sql`:
 
 ```sql
 CREATE TABLE ledger_movements (
-  id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  reference  text NOT NULL UNIQUE,        -- 'capture:mp-42-...', 'refund:7': posting twice is impossible
-  kind       text NOT NULL CHECK (kind IN ('capture', 'refund', 'correction')),
-  order_id   bigint REFERENCES orders (id),
+  id         bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  reference  text        NOT NULL UNIQUE,   -- 'capture:mp-42-…' or 'refund:7', so nothing is written down twice
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
 CREATE TABLE ledger_entries (
   movement_id bigint NOT NULL REFERENCES ledger_movements (id),
   account     text   NOT NULL CHECK (account IN ('customers', 'mama_put', 'paystack_fees')),
-  amount_kobo bigint NOT NULL CHECK (amount_kobo <> 0),
+  amount_kobo bigint NOT NULL,
   PRIMARY KEY (movement_id, account)
 );
 
-ALTER TABLE payments ADD COLUMN fees_kobo integer;
+-- What was paid before today. Nobody kept the fees, so for these payments they're missing.
+INSERT INTO ledger_movements (reference, created_at)
+  SELECT 'capture:' || reference, coalesce(settled_at, created_at) FROM payments WHERE status = 'succeeded';
+INSERT INTO ledger_entries (movement_id, account, amount_kobo)
+  SELECT m.id, side.account, side.sign * p.amount_kobo
+  FROM payments p JOIN ledger_movements m ON m.reference = 'capture:' || p.reference
+  CROSS JOIN (VALUES ('customers', -1), ('mama_put', 1), ('paystack_fees', 0)) AS side (account, sign);
+
+-- From here on, lines can only be added.
+CREATE FUNCTION refuse_ledger_change() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  RAISE EXCEPTION 'the ledger never changes: add a movement that corrects it';
+END $$;
+CREATE TRIGGER ledger_movements_never_change BEFORE UPDATE OR DELETE OR TRUNCATE ON ledger_movements
+  EXECUTE FUNCTION refuse_ledger_change();
+CREATE TRIGGER ledger_entries_never_change BEFORE UPDATE OR DELETE OR TRUNCATE ON ledger_entries
+  EXECUTE FUNCTION refuse_ledger_change();
 
 CREATE TABLE refunds (
-  id                 bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  payment_id         bigint  NOT NULL REFERENCES payments (id),
-  amount_kobo        integer NOT NULL CHECK (amount_kobo > 0),
-  reason             text    NOT NULL CHECK (reason IN ('paid-twice', 'staff')),
-  status             text    NOT NULL DEFAULT 'requested'
-                     CHECK (status IN ('requested', 'sending', 'pending', 'processed', 'failed')),
-  provider_refund_id text UNIQUE,
-  requested_by       bigint REFERENCES users (id),
-  last_error         text,
-  created_at         timestamptz NOT NULL DEFAULT now()
+  id           bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  payment_id   bigint      NOT NULL REFERENCES payments (id),
+  amount_kobo  integer     NOT NULL CHECK (amount_kobo > 0),
+  reason       text        NOT NULL CHECK (reason IN ('not-needed', 'staff')),
+  requested_by bigint      REFERENCES users (id),
+  status       text        NOT NULL DEFAULT 'requested'
+               CHECK (status IN ('requested', 'sending', 'pending', 'processed', 'failed')),
+  provider_id  text        UNIQUE,
+  created_at   timestamptz NOT NULL DEFAULT now()
 );
-
--- One automatic refund per double payment, however often it's noticed.
-CREATE UNIQUE INDEX refunds_paid_twice_idx ON refunds (payment_id) WHERE reason = 'paid-twice';
+CREATE INDEX refunds_payment_id_idx ON refunds (payment_id);
 ```
 
-Notice what isn't there: no `balance` column anywhere. A stored balance can drift from the entries (a bug updates one and not the other), and then which do you believe? A balance worked out from the entries can't disagree with them.
+Four things to notice:
 
-The ledger is append-only. When the production lessons give the app its own database user, revoke `UPDATE` and `DELETE` on both ledger tables from it, so even a bug can't rewrite history.
+1. **There's no balance anywhere.** A stored balance can say something different from the entries, and then you don't know which one is right. The sum of the entries can't.
+2. **The movement has a name.** `UNIQUE` on `reference` stops us from counting the same payment twice.
+3. **The old payments come in, too.** We never kept their fees, so for them the books say 0. That's wrong, but it's honest: nobody knows better.
+4. **A trigger refuses every change.** A **trigger** is a small function that the database calls by itself, here before each change. Whoever owns the table can still remove it. It stops accidents, not a thief with the keys.
 
-## Step 2: posting a movement
-<!-- bite: 7027f785-a2a1-4f73-a171-9c959918fd9b -->
-
-Every movement goes through one door, which refuses anything that doesn't add up. `payments/Ledger.java` carries the accounts as an enum with the table's wire strings, the same no-second-vocabulary habit as `PaymentStatus`:
+Now the code that writes into them. `Ledger.java`:
 
 ```java
 package com.mamaput.mamaput.payments;
 
-import java.util.List;
-
+/** Mama's books. Lines are added and never changed. */
 public interface Ledger {
 
-    enum Account {
-        CUSTOMERS("customers"), MAMA_PUT("mama_put"), PAYSTACK_FEES("paystack_fees");
-
-        private final String wire;
-
-        Account(String wire) {
-            this.wire = wire;
-        }
-
-        public String wire() {
-            return wire;
-        }
-
-        public static Account of(String wire) {
-            for (Account account : values()) {
-                if (account.wire.equals(wire)) {
-                    return account;
-                }
-            }
-            throw new IllegalArgumentException("unknown account: " + wire);
-        }
-    }
-
-    enum Kind {
-        CAPTURE("capture"), REFUND("refund"), CORRECTION("correction");
-
-        private final String wire;
-
-        Kind(String wire) {
-            this.wire = wire;
-        }
-
-        public String wire() {
-            return wire;
-        }
-
-        public static Kind of(String wire) {
-            for (Kind kind : values()) {
-                if (kind.wire.equals(wire)) {
-                    return kind;
-                }
-            }
-            throw new IllegalArgumentException("unknown movement kind: " + wire);
-        }
-    }
-
-    record Entry(Account account, long amountKobo) {
-    }
-
-    record Movement(String reference, Kind kind, Long orderId, List<Entry> entries) {
-    }
-
-    /** "posted", or "already-posted" when this reference is already in the books. */
-    String post(Movement movement);
-
-    /** Movements whose entries do not add up to zero. Should always be empty. */
-    List<Long> unbalancedMovements();
-
-    /** References of succeeded payments with no capture movement. Should always be empty. */
-    List<String> succeededWithoutCapture();
+    /** Call this inside a transaction. False if this movement is in the books already. */
+    boolean post(Movement movement);
 }
 ```
 
-and `payments/PgLedger.java` behind it:
+`PgLedger.java`:
 
 ```java
 package com.mamaput.mamaput.payments;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.springframework.context.annotation.Profile;
@@ -195,179 +230,129 @@ public class PgLedger implements Ledger {
     }
 
     @Override
-    public String post(Movement movement) {
-        long sum = movement.entries().stream().mapToLong(Entry::amountKobo).sum();
-        if (sum != 0) {
-            throw new IllegalStateException(
-                    "unbalanced movement " + movement.reference() + ": adds up to " + sum);
+    public boolean post(Movement movement) {
+        List<Long> ids = jdbc.queryForList("INSERT INTO ledger_movements (reference) VALUES (:reference) "
+                + "ON CONFLICT (reference) DO NOTHING RETURNING id", Map.of("reference", movement.reference()), Long.class);
+        if (ids.isEmpty()) {
+            return false;
         }
-        Map<String, Object> params = new HashMap<>();   // a HashMap: orderId may be null
-        params.put("reference", movement.reference());
-        params.put("kind", movement.kind().wire());
-        params.put("orderId", movement.orderId());
-        List<Long> inserted = jdbc.query(
-                "INSERT INTO ledger_movements (reference, kind, order_id) "
-                        + "VALUES (:reference, :kind, :orderId) "
-                        + "ON CONFLICT (reference) DO NOTHING RETURNING id",
-                params, Long.class);
-        if (inserted.isEmpty()) {
-            return "already-posted";
-        }
-        for (Entry entry : movement.entries()) {
-            jdbc.update(
-                    "INSERT INTO ledger_entries (movement_id, account, amount_kobo) "
-                            + "VALUES (:movementId, :account, :amountKobo)",
-                    Map.of("movementId", inserted.get(0), "account", entry.account().wire(),
-                            "amountKobo", entry.amountKobo()));
-        }
-        return "posted";
-    }
-
-    @Override
-    public List<Long> unbalancedMovements() {
-        return jdbc.query(
-                "SELECT movement_id FROM ledger_entries "
-                        + "GROUP BY movement_id HAVING sum(amount_kobo) <> 0",
-                Map.of(), Long.class);
-    }
-
-    @Override
-    public List<String> succeededWithoutCapture() {
-        return jdbc.query(
-                "SELECT p.reference FROM payments p "
-                        + "LEFT JOIN ledger_movements m ON m.reference = 'capture:' || p.reference "
-                        + "WHERE p.status = 'succeeded' AND m.id IS NULL",
-                Map.of(), String.class);
+        movement.entries().forEach((account, amountKobo) -> jdbc.update(
+                "INSERT INTO ledger_entries (movement_id, account, amount_kobo) VALUES (:id, :account, :amountKobo)",
+                Map.of("id", ids.get(0), "account", account.wire(), "amountKobo", amountKobo)));
+        return true;
     }
 }
 ```
 
-Three Spring spellings to see honestly, each pinned against the siblings' hand-passed connection:
+"Call this inside a transaction" matters. The payment, the paid order and the books must change together, or not at all. `NamedParameterJdbcTemplate` joins the transaction that's open already, so `post` doesn't need to do anything for it. The price is that you can't see it in the code. That's why the comment says it.
 
-1. **`post` takes no transaction handle.** It must run inside the caller's transaction, so the money is recorded together with the change that moved it, or not at all. Express passes a `pg` client into `post(tx, ...)` by hand. Here the same `NamedParameterJdbcTemplate` joins the thread-bound transaction automatically (the receipt enqueue in Background Jobs 1 already spends this), so `post` just uses the template and the caller's `transactions.execute` boundary decides. Fewer parameters, same atomicity — but the rule is now invisible in the signature, so it is stated in prose and kept by construction: the only callers are `PgPaymentsRepository` and `PgRefundsRepository`, both inside their transactions.
-2. **The unique `reference` makes posting twice do nothing** — `ON CONFLICT (reference) DO NOTHING` returns no row, and `post` answers `"already-posted"`. The same idea as an idempotency key, arbitrated at the primary key like the slot claim in Background Jobs 3.
-3. **The in-memory twin** (`@Profile("!postgres")`, synchronized) mirrors the sum refusal and the reference set, and answers the two book checks from its maps. It is not printed: it cannot catch a SQL mistake, and Printing both twins for every repository is how lessons double in length. The twin's job is Testing 1's HTTP tests, not the ledger's.
-
-## Step 3: posting the capture
-<!-- bite: 1d530c97-d268-4a3e-b115-75ea43cf7a93 -->
-
-Paystack tells us its fee in the webhook and in the verify answer, as `data.fees`, in kobo. `SeenPayment` already carries `feesKobo` since Payments and Webhooks 1 — it was plumbed and unused. Now it is spent. Use the fee Paystack reports, not one you work out yourself: their prices change, and the reported fee is the one they really took.
-
-`Payment` gains the column, and every construction of it (the row mapper, the twin, the fakes) grows the component in the same change — the interface growing breaks its fakes loudly, Testing 1's compile gate doing honest work:
+The twin in memory, `InMemoryLedger.java`:
 
 ```java
-public record Payment(long id, long orderId, String reference, int amountKobo,
-                      PaymentStatus status, OffsetDateTime settledAt, Integer feesKobo) {
+package com.mamaput.mamaput.payments;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("!postgres")
+public class InMemoryLedger implements Ledger {
+
+    private final Map<String, Movement> movements = new LinkedHashMap<>();
+
+    @Override
+    public synchronized boolean post(Movement movement) {
+        return movements.putIfAbsent(movement.reference(), movement) == null;
+    }
 }
 ```
 
-(`Integer`, not `int`: a `started` payment has no fee yet, and null is the honest spelling of that. The mapper gains one term, `rs.getObject("fees_kobo", Integer.class)`.)
+## Step 3: the fee, and the money nobody needs
+<!-- bite: f3ce6124-4aff-4f4d-a11b-c9fc51856f51 -->
 
-Now `markSucceeded` records the money in the same transaction that marks the payment. Its signature gains the fee — `String markSucceeded(String reference, int feesKobo)`, the String verdicts unchanged — and `PgPaymentsRepository`'s constructor gains the `Ledger` door:
+`SeenPayment` gets the fee:
 
 ```java
-    @Override
-    public String markSucceeded(String reference, int feesKobo) {
-        return transactions.execute(status -> {
-            List<Payment> paid = jdbc.query(
-                    "UPDATE payments SET status = 'succeeded', settled_at = now(), "
-                            + "fees_kobo = :feesKobo "
-                            + "WHERE reference = :reference AND status = 'started' RETURNING *",
-                    Map.of("reference", reference, "feesKobo", feesKobo), ROW_MAPPER);
-            if (paid.isEmpty()) {
-                return "already-settled";
-            }
-            Payment payment = paid.get(0);
+package com.mamaput.mamaput.payments;
 
-            List<Ledger.Entry> entries = new java.util.ArrayList<>(List.of(
-                    new Ledger.Entry(Ledger.Account.CUSTOMERS, -payment.amountKobo()),
-                    new Ledger.Entry(Ledger.Account.MAMA_PUT, payment.amountKobo() - feesKobo)));
-            if (feesKobo > 0) {
-                entries.add(new Ledger.Entry(Ledger.Account.PAYSTACK_FEES, feesKobo));
-            }
-            ledger.post(new Ledger.Movement("capture:" + reference, Ledger.Kind.CAPTURE,
-                    payment.orderId(), entries));
+/** What the payment company says about a payment. status is their word, like "success". feesKobo is null before that. */
+public record SeenPayment(String status, int amountKobo, String currency, Integer feesKobo) {
+}
+```
 
-            int orders = jdbc.update(
-                    "UPDATE orders SET paid_at = now() WHERE id = :orderId AND paid_at IS NULL",
-                    Map.of("orderId", payment.orderId()));
-            if (orders == 1) {
-                jobsStore.enqueue("send_receipt",
-                        "{\"payment_id\":" + payment.id() + "}",
-                        "receipt-" + payment.id(), 0);
-                return "paid";
-            }
+Paystack sends it as `fees`, in the answer to `verify` and in the webhook. So in `PaystackClient`:
 
-            // Paid twice: the refund is decided in this same transaction, job included.
-            List<Long> refundIds = jdbc.query(
-                    "INSERT INTO refunds (payment_id, amount_kobo, reason) "
-                            + "VALUES (:paymentId, :amountKobo, 'paid-twice') "
-                            + "ON CONFLICT DO NOTHING RETURNING id",
-                    Map.of("paymentId", payment.id(), "amountKobo", payment.amountKobo()),
-                    Long.class);
-            if (!refundIds.isEmpty()) {
-                jobsStore.enqueue("request_refund",
-                        "{\"refund_id\":" + refundIds.get(0) + "}",
-                        "refund-" + refundIds.get(0), 0);
+```java
+    record VerifyData(String status, int amount, String currency, Integer fees) {
+    }
+```
+
+The last lines of `verify` pass it on. The payment that Paystack doesn't know gets `null`: `new VerifyData("unknown", 0, "NGN", null)`.
+
+```java
+        return new SeenPayment(answer.data().status(), answer.data().amount(), answer.data().currency(),
+                answer.data().fees());
+```
+
+In `PaystackWebhookController`, `Charge` gets `Integer fees` as its last field, and passes on `charge.fees()`.
+
+It's an `Integer` and not an `int`, because before a payment succeeds there's no fee, and Paystack sends `null`.
+
+`Outcome` gets a new value, and an old one means less now:
+
+```java
+    SENT_BACK,
+    /** Not the amount we asked for. Somebody must look. */
+    NEEDS_A_PERSON,
+```
+
+And the end of `settle` in `PaymentsService`. Its constructor also takes a `Ledger ledger` and the `RefundsService refunds` from the next step:
+
+```java
+        if (seen.feesKobo() == null) {
+            LOG.warn("Paystack didn't say what it kept of {}, so the books say 0", reference);
+        }
+        int feesKobo = seen.feesKobo() == null ? 0 : seen.feesKobo();
+        return transactions.inTransaction(() -> {
+            if (!payments.markSucceeded(reference)) {
+                return Outcome.ALREADY_COUNTED;
             }
-            return "order-was-already-paid";
+            ledger.post(Movement.capture(reference, payment.amountKobo(), feesKobo));   // it came, needed or not
+            if (!orders.markPaid(payment.orderId(), payment.amountKobo() / 100)) {
+                refunds.writeDown(payment, payment.amountKobo(), "not-needed", null);
+                LOG.warn("{} goes back: order {} was paid before, or costs something else now",
+                        reference, payment.orderId());
+                return Outcome.SENT_BACK;
+            }
+            jobs.add(JobKind.SEND_RECEIPT, String.valueOf(payment.id()), Duration.ZERO);
+            return Outcome.PAID;
+```
+
+```java
         });
     }
 ```
 
-(The fee entry is added only when the fee is positive: `ledger_entries` refuses zero amounts, and a zero fee would otherwise roll back a real payment over a bookkeeping technicality. The conditional receipt enqueue inside the `orders == 1` branch is Background Jobs 1's, moved as-is.)
+The old block that logged `GIVE MONEY BACK` is gone.
 
-Two things changed from Payments and Webhooks 2, and both matter:
+Look at the order of the lines. The money is written into the books *before* we ask if the order needs it. It really came, so it belongs there. Then it goes back, and that will be a second movement.
 
-1. **The second payment is captured too.** Ada's money really did arrive twice, so both captures go in the ledger. Pretending the second didn't happen would make our books disagree with Paystack's.
-2. **The refund is decided in the same transaction.** The old log line becomes a `refunds` row, with its job enqueued on the same transaction — the receipt pattern from Background Jobs 1, spent again. Express queues the paid-twice refund after `markSucceeded` returns and needs its sweeper to cover the crash gap; here the gap never opens, because repository, ledger and job store are all in the one database on the one transaction. `settle` therefore needs no new return type: it still returns `"paid"`, `"already-settled"` or `"order-was-already-paid"`, and still passes the reported fee across:
+And everything is one transaction. If the program dies in the middle, nothing happened, and Paystack's next webhook starts again.
 
-```java
-        int feesKobo = seen.feesKobo() == null ? 0 : seen.feesKobo();
-        String result = payments.markSucceeded(reference, feesKobo);
-```
-
-The null guard is labelled honestly: both doors (verify, and the webhook after Step 6's `Charge` gains its `fees` component) report a fee on a success, so null should never arrive. If it somehow does, we settle with a zero fee and tomorrow's reconciliation — which compares fees — is the net that catches it. Silently is the sibling behaviour too; loudly would mean refusing a real payment over our own plumbing.
-
-## Worked example 1: order 42, captured and refunded in full
-<!-- bite: d60006a8-c61a-491b-a096-7b1208796909 -->
-
-Order 42 for ₦3,000 (300,000 kobo) is paid. Paystack reports a fee of ₦145 (14,500 kobo — 1.5% plus ₦100, its local-card price when this was written; check yours against your own statement, fee rules differ by country and method).
-
-The capture movement, one operation per line:
-
-$$\begin{aligned}
-\text{customers} &= -300000 &&\text{where the money came from} \\
-\text{mama\_put} &= 300000 - 14500 &&\text{put the fee in} \\
-&= 285500 &&\text{subtract} \\
-\text{paystack\_fees} &= 14500 &&\text{where the rest went} \\
-\text{sum} &= -300000 + 285500 &&\text{add the first two} \\
-&= -14500 &&\text{subtract} \\
-&= -14500 + 14500 &&\text{add the fee} \\
-&= 0 &&\text{add}
-\end{aligned}$$
-
-The movement adds up to zero, so `post` accepts it. Later the order is refunded in full, and the refund movement is `customers +300000`, `mama_put -300000`, which also adds up to zero. Mama Put's account for this order then stands at:
-
-$$\begin{aligned}
-285500 - 300000 &= -14500 &&\text{subtract}
-\end{aligned}$$
-
-Look at where `mama_put` ends: −14,500 kobo. Paystack keeps its fee when you refund, so a refunded order costs Mama ₦145. The ledger shows that without anyone having to remember it.
-
-## Seeing the ledger
-<!-- bite: b1f0fe60-5627-4fa7-901c-d63666907251 -->
-
-Order 42, paid then refunded, in the ledger.
-
-![Order 42, N3,000, paid then refunded, in the ledger: the capture moves -300000 kobo from customers, +285500 to mama_put and +14500 to paystack_fees; the refund moves +300000 back to customers and -300000 from mama_put; each movement adds up to zero, and mama_put ends at -14500, the fee the refund cost Mama.](../../../images/sb8-ledger.svg)
-
-## Step 4: asking for a refund
+## Step 4: writing a refund down
 <!-- bite: b303364d-0293-419c-baf3-8f4397f285e8 -->
 
-Staff refund with a new route, `POST /payments/{reference}/refunds`, body `{ "amountKobo": 50000 }`, behind a new policy action, `payments:refund`, for staff. This subject's orders and payments were never versioned (Payments and Webhooks 1 pinned that), so the route is unversioned where Express mounts its `/v2` — one mount, here as everywhere in this subject. The rule that matters: **never refund more than was paid**, counting every earlier refund that hasn't failed.
+A refund has a life of its own: `requested`, `sending`, `pending`, `processed` or `failed`.
 
-Two staff refunding the same payment at the same moment is the lost-update race again. So the repository locks the payment row first. `payments/RefundsRepository.java` and its PostgreSQL twin:
+```java
+package com.mamaput.mamaput.payments;
+
+/** status is requested, sending, pending, processed or failed. providerId is Paystack's number for it, once we know it. */
+public record Refund(long id, long paymentId, int amountKobo, String reason, String status, String providerId) {
+}
+```
 
 ```java
 package com.mamaput.mamaput.payments;
@@ -377,509 +362,1176 @@ import java.util.Optional;
 
 public interface RefundsRepository {
 
-    /** kind: "requested", "not-found", "not-paid" or "too-much" (leftKobo then says what is left). */
-    record RequestResult(String kind, Long refundId, int leftKobo) {
+    /** requestedBy is null when the app decided it by itself. */
+    Refund create(long paymentId, int amountKobo, String reason, Long requestedBy);
+
+    Optional<Refund> findById(long id);
+
+    List<Refund> ofPayment(long paymentId);
+
+    /** From requested to sending. True only for the first caller, so only one may call Paystack. */
+    boolean startSending(long id);
+
+    /** From sending to pending: Paystack has it, and this is its number for it. */
+    void markPending(long id, String providerId);
+
+    /** From pending to processed. True only for the first caller. */
+    boolean markProcessed(long id);
+
+    /** True only for the first caller. */
+    boolean markFailed(long id);
+
+    /** The payments with a refund on its way. At most 100, the oldest first. */
+    List<String> referencesOnTheWay();
+}
+```
+
+`PgRefundsRepository.java`. Every change says from which status it may come, so two workers can't both do it:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("postgres")
+public class PgRefundsRepository implements RefundsRepository {
+
+    private static final String COLUMNS = "id, payment_id, amount_kobo, reason, status, provider_id";
+
+    private final NamedParameterJdbcTemplate jdbc;
+
+    public PgRefundsRepository(NamedParameterJdbcTemplate jdbc) {
+        this.jdbc = jdbc;
     }
 
-    /** kind: "processed", "already-processed" or "unknown" (no such provider refund id yet). */
-    record SendingRefund(long refundId, String paymentReference, int amountKobo) {
+    private static Refund toRefund(ResultSet rs) throws SQLException {
+        return new Refund(rs.getLong("id"), rs.getLong("payment_id"), rs.getInt("amount_kobo"),
+                rs.getString("reason"), rs.getString("status"), rs.getString("provider_id"));
     }
 
-    RequestResult request(String reference, int amountKobo, long staffId);
+    @Override
+    public Refund create(long paymentId, int amountKobo, String reason, Long requestedBy) {
+        Map<String, Object> values = new HashMap<>();   // Map.of doesn't take null, and requestedBy may be null
+        values.put("paymentId", paymentId);
+        values.put("amountKobo", amountKobo);
+        values.put("reason", reason);
+        values.put("requestedBy", requestedBy);
+        return jdbc.queryForObject("INSERT INTO refunds (payment_id, amount_kobo, reason, requested_by) "
+                + "VALUES (:paymentId, :amountKobo, :reason, :requestedBy) RETURNING " + COLUMNS,
+                values, (rs, rowNum) -> toRefund(rs));
+    }
 
-    /** requested -> sending, claimed by this call alone. Empty when someone else got there first. */
-    Optional<SendingRefund> startSending(long refundId);
+    @Override
+    public Optional<Refund> findById(long id) {
+        return jdbc.query("SELECT " + COLUMNS + " FROM refunds WHERE id = :id",
+                Map.of("id", id), (rs, rowNum) -> toRefund(rs)).stream().findFirst();
+    }
 
-    boolean markPending(long refundId, String providerRefundId);
+    @Override
+    public List<Refund> ofPayment(long paymentId) {
+        return jdbc.query("SELECT " + COLUMNS + " FROM refunds WHERE payment_id = :paymentId ORDER BY id",
+                Map.of("paymentId", paymentId), (rs, rowNum) -> toRefund(rs));
+    }
 
-    String markProcessed(String providerRefundId);
+    @Override
+    public boolean startSending(long id) {
+        return jdbc.update("UPDATE refunds SET status = 'sending' WHERE id = :id AND status = 'requested'",
+                Map.of("id", id)) == 1;
+    }
 
-    /** "failed", "already-failed" or "unknown", by the provider's refund id. */
-    String markFailedByProviderId(String providerRefundId, String error);
+    @Override
+    public void markPending(long id, String providerId) {
+        jdbc.update("UPDATE refunds SET status = 'pending', provider_id = :providerId "
+                + "WHERE id = :id AND status = 'sending'", Map.of("id", id, "providerId", providerId));
+    }
 
-    boolean markFailedById(long refundId, String error);
+    @Override
+    public boolean markProcessed(long id) {
+        return jdbc.update("UPDATE refunds SET status = 'processed' WHERE id = :id AND status = 'pending'",
+                Map.of("id", id)) == 1;
+    }
 
-    List<Refund> requestedOlderThan(int minutes);
+    @Override
+    public boolean markFailed(long id) {
+        return jdbc.update("UPDATE refunds SET status = 'failed' WHERE id = :id AND status IN ('sending', 'pending')",
+                Map.of("id", id)) == 1;
+    }
+
+    @Override
+    public List<String> referencesOnTheWay() {
+        return jdbc.queryForList("SELECT p.reference FROM refunds r JOIN payments p ON p.id = r.payment_id "
+                + "WHERE r.status IN ('sending', 'pending') GROUP BY p.reference ORDER BY min(r.id) LIMIT 100",
+                Map.of(), String.class);
+    }
+}
+```
+
+`InMemoryRefundsRepository.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("!postgres")
+public class InMemoryRefundsRepository implements RefundsRepository {
+
+    private final Map<Long, Refund> byId = new LinkedHashMap<>();
+    private final PaymentsRepository payments;
+
+    public InMemoryRefundsRepository(PaymentsRepository payments) {
+        this.payments = payments;
+    }
+
+    @Override
+    public synchronized Refund create(long paymentId, int amountKobo, String reason, Long requestedBy) {
+        Refund refund = new Refund(byId.size() + 1, paymentId, amountKobo, reason, "requested", null);
+        byId.put(refund.id(), refund);
+        return refund;
+    }
+
+    @Override
+    public synchronized Optional<Refund> findById(long id) {
+        return Optional.ofNullable(byId.get(id));
+    }
+
+    @Override
+    public synchronized List<Refund> ofPayment(long paymentId) {
+        return byId.values().stream().filter(refund -> refund.paymentId() == paymentId).toList();
+    }
+
+    @Override
+    public boolean startSending(long id) {
+        return change(id, Set.of("requested"), "sending", null);
+    }
+
+    @Override
+    public void markPending(long id, String providerId) {
+        change(id, Set.of("sending"), "pending", providerId);
+    }
+
+    @Override
+    public boolean markProcessed(long id) {
+        return change(id, Set.of("pending"), "processed", null);
+    }
+
+    @Override
+    public boolean markFailed(long id) {
+        return change(id, Set.of("sending", "pending"), "failed", null);
+    }
+
+    private synchronized boolean change(long id, Set<String> from, String to, String providerId) {
+        Refund old = byId.get(id);
+        if (!from.contains(old.status())) {
+            return false;
+        }
+        byId.put(id, new Refund(id, old.paymentId(), old.amountKobo(), old.reason(), to,
+                providerId == null ? old.providerId() : providerId));
+        return true;
+    }
+
+    @Override
+    public synchronized List<String> referencesOnTheWay() {
+        return byId.values().stream().filter(refund -> Set.of("sending", "pending").contains(refund.status()))
+                .map(refund -> payments.findById(refund.paymentId()).orElseThrow().reference()).distinct().toList();
+    }
+}
+```
+
+In `PaymentsRepository` there's one new method, `Optional<Payment> findByReferenceForUpdate(String reference)`. In `PgPaymentsRepository`:
+
+```java
+    @Override
+    public Optional<Payment> findByReferenceForUpdate(String reference) {
+        return jdbc.query("SELECT " + COLUMNS + " FROM payments WHERE reference = :reference FOR UPDATE",
+                Map.of("reference", reference), (rs, rowNum) -> toPayment(rs)).stream().findFirst();
+    }
+```
+
+In memory it just calls `findByReference`.
+
+Two exceptions say no:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class PaymentNotSucceededException extends ApiException {
+
+    public PaymentNotSucceededException() {
+        super(ErrorKind.CONFLICT, "payment-not-succeeded", "No money came in with this payment, so none can go back.");
+    }
 }
 ```
 
 ```java
 package com.mamaput.mamaput.payments;
 
-import java.time.OffsetDateTime;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import org.springframework.context.annotation.Profile;
-import org.springframework.jdbc.core.RowMapper;
-import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.support.TransactionTemplate;
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
 
-@Repository
-@Profile("postgres")
-public class PgRefundsRepository implements RefundsRepository {
+public class RefundTooLargeException extends ApiException {
 
-    private record PaymentRow(long id, int amountKobo, String status) {
-    }
-
-    private record ProcessedRow(long refundId, int amountKobo, long orderId) {
-    }
-
-    private static final RowMapper<Refund> ROW_MAPPER = (rs, rowNum) -> new Refund(
-            rs.getLong("id"),
-            rs.getLong("payment_id"),
-            rs.getInt("amount_kobo"),
-            RefundReason.of(rs.getString("reason")),
-            RefundStatus.of(rs.getString("status")),
-            rs.getString("provider_refund_id"),
-            rs.getObject("requested_by", Long.class),
-            rs.getString("last_error"),
-            rs.getObject("created_at", OffsetDateTime.class));
-
-    private final NamedParameterJdbcTemplate jdbc;
-    private final TransactionTemplate transactions;
-    private final Ledger ledger;
-
-    public PgRefundsRepository(NamedParameterJdbcTemplate jdbc,
-                               TransactionTemplate transactions, Ledger ledger) {
-        this.jdbc = jdbc;
-        this.transactions = transactions;
-        this.ledger = ledger;
-    }
-
-    @Override
-    public RequestResult request(String reference, int amountKobo, long staffId) {
-        return transactions.execute(status -> {
-            List<PaymentRow> found = jdbc.query(
-                    "SELECT id, amount_kobo, status FROM payments "
-                            + "WHERE reference = :reference FOR UPDATE",
-                    Map.of("reference", reference),
-                    (rs, rowNum) -> new PaymentRow(rs.getLong("id"),
-                            rs.getInt("amount_kobo"), rs.getString("status")));
-            if (found.isEmpty()) {
-                return new RequestResult("not-found", null, 0);
-            }
-            PaymentRow payment = found.get(0);
-            if (!"succeeded".equals(payment.status())) {
-                return new RequestResult("not-paid", null, 0);
-            }
-            Long taken = jdbc.queryForObject(
-                    "SELECT coalesce(sum(amount_kobo), 0) FROM refunds "
-                            + "WHERE payment_id = :paymentId AND status <> 'failed'",
-                    Map.of("paymentId", payment.id()), Long.class);
-            int leftKobo = payment.amountKobo() - taken.intValue();
-            if (amountKobo > leftKobo) {
-                return new RequestResult("too-much", null, leftKobo);
-            }
-            Long refundId = jdbc.queryForObject(
-                    "INSERT INTO refunds (payment_id, amount_kobo, reason, requested_by) "
-                            + "VALUES (:paymentId, :amountKobo, 'staff', :staffId) RETURNING id",
-                    Map.of("paymentId", payment.id(), "amountKobo", amountKobo,
-                            "staffId", staffId), Long.class);
-            return new RequestResult("requested", refundId, leftKobo);
-        });
-    }
-
-    @Override
-    public Optional<SendingRefund> startSending(long refundId) {
-        List<SendingRefund> claimed = jdbc.query(
-                "UPDATE refunds r SET status = 'sending' FROM payments p "
-                        + "WHERE p.id = r.payment_id AND r.id = :refundId "
-                        + "AND r.status = 'requested' "
-                        + "RETURNING r.id, r.amount_kobo, p.reference",
-                Map.of("refundId", refundId),
-                (rs, rowNum) -> new SendingRefund(rs.getLong("id"),
-                        rs.getString("reference"), rs.getInt("amount_kobo")));
-        return claimed.isEmpty() ? Optional.empty() : Optional.of(claimed.get(0));
-    }
-
-    @Override
-    public boolean markPending(long refundId, String providerRefundId) {
-        return jdbc.update(
-                "UPDATE refunds SET status = 'pending', provider_refund_id = :providerId "
-                        + "WHERE id = :refundId AND status = 'sending'",
-                Map.of("refundId", refundId, "providerId", providerRefundId)) == 1;
-    }
-
-    @Override
-    public String markProcessed(String providerRefundId) {
-        return transactions.execute(status -> {
-            List<ProcessedRow> updated = jdbc.query(
-                    "UPDATE refunds r SET status = 'processed' FROM payments p "
-                            + "WHERE r.provider_refund_id = :providerId "
-                            + "AND r.status IN ('sending', 'pending') AND p.id = r.payment_id "
-                            + "RETURNING r.id, r.amount_kobo, p.order_id",
-                    Map.of("providerId", providerRefundId),
-                    (rs, rowNum) -> new ProcessedRow(rs.getLong("id"),
-                            rs.getInt("amount_kobo"), rs.getLong("order_id")));
-            if (updated.isEmpty()) {
-                Long known = jdbc.queryForObject(
-                        "SELECT count(*) FROM refunds WHERE provider_refund_id = :providerId",
-                        Map.of("providerId", providerRefundId), Long.class);
-                return known > 0 ? "already-processed" : "unknown";
-            }
-            ProcessedRow refund = updated.get(0);
-            ledger.post(new Ledger.Movement("refund:" + refund.refundId(), Ledger.Kind.REFUND,
-                    refund.orderId(),
-                    List.of(new Ledger.Entry(Ledger.Account.CUSTOMERS, refund.amountKobo()),
-                            new Ledger.Entry(Ledger.Account.MAMA_PUT, -refund.amountKobo()))));
-            return "processed";
-        });
-    }
-
-    @Override
-    public String markFailedByProviderId(String providerRefundId, String error) {
-        List<Long> updated = jdbc.query(
-                "UPDATE refunds SET status = 'failed', last_error = :error "
-                        + "WHERE provider_refund_id = :providerId "
-                        + "AND status IN ('sending', 'pending') RETURNING id",
-                Map.of("providerId", providerRefundId, "error", error), Long.class);
-        if (!updated.isEmpty()) {
-            return "failed";
-        }
-        Long known = jdbc.queryForObject(
-                "SELECT count(*) FROM refunds WHERE provider_refund_id = :providerId",
-                Map.of("providerId", providerRefundId), Long.class);
-        return known > 0 ? "already-failed" : "unknown";
-    }
-
-    @Override
-    public boolean markFailedById(long refundId, String error) {
-        return jdbc.update(
-                "UPDATE refunds SET status = 'failed', last_error = :error "
-                        + "WHERE id = :refundId AND status IN ('requested', 'sending', 'pending')",
-                Map.of("refundId", refundId, "error", error)) == 1;
-    }
-
-    @Override
-    public List<Refund> requestedOlderThan(int minutes) {
-        return jdbc.query(
-                "SELECT * FROM refunds WHERE status = 'requested' "
-                        + "AND created_at < now() - make_interval(mins => :minutes)",
-                Map.of("minutes", minutes), ROW_MAPPER);
+    public RefundTooLargeException(int leftKobo) {
+        super(ErrorKind.RULE_BROKEN, "refund-too-large",
+                "Only " + leftKobo + " kobo of this payment can still go back.");
     }
 }
 ```
 
-with `Refund`, `RefundReason` and `RefundStatus` following `Payment`'s shape (`RefundReason.of` and `RefundStatus.of` by wire string, the twin mirroring the same lock-and-sum dance in synchronized code — the `FOR UPDATE` in SQL and a monitor in the twin are the same promise in this subject's two dialects).
-
-The rows are locked, but look at what is **not** locked against: `request` refuses only what the refunds table already knows, and the job in Step 5 marks before sending. Two different payments' refunds proceed in parallel happily; only one payment's total is guarded, which is the only total that can be overspent.
-
-`PaymentsService` gains the `RefundsRepository` and the `Jobs` door, and one method:
+What the staff sees:
 
 ```java
-    public record RefundRequested(long refundId) {
+package com.mamaput.mamaput.payments;
+
+public record RefundView(long id, int amountKobo, String reason, String status) {
+
+    static RefundView of(Refund refund) {
+        return new RefundView(refund.id(), refund.amountKobo(), refund.reason(), refund.status());
+    }
+}
+```
+
+And `RefundsService.java`. This is the whole file. Read `request` and `writeDown` now, and `check` in step 6:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.jobs.JobKind;
+import com.mamaput.mamaput.jobs.JobsStore;
+import com.mamaput.mamaput.shared.Transactions;
+import java.time.Duration;
+import java.util.List;
+import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+
+@Service
+public class RefundsService {
+
+    private static final Logger LOG = LoggerFactory.getLogger(RefundsService.class);
+
+    private final PaymentsRepository payments;
+    private final RefundsRepository refunds;
+    private final Ledger ledger;
+    private final PaymentProvider provider;
+    private final Transactions transactions;
+    private final JobsStore jobs;
+
+    public RefundsService(PaymentsRepository payments, RefundsRepository refunds, Ledger ledger,
+                          PaymentProvider provider, Transactions transactions, JobsStore jobs) {
+        this.payments = payments;
+        this.refunds = refunds;
+        this.ledger = ledger;
+        this.provider = provider;
+        this.transactions = transactions;
+        this.jobs = jobs;
     }
 
-    public RefundRequested requestRefund(AuthUser actor, String reference, int amountKobo) {
-        var result = refunds.request(reference, amountKobo, actor.id());
-        return switch (result.kind()) {
-            case "not-found" -> throw new PaymentNotFoundException(reference);
-            case "not-paid" -> throw new PaymentNotSucceededException(reference);
-            case "too-much" -> throw new RefundTooLargeException(result.leftKobo());
-            default -> {
-                jobs.requestRefund(result.refundId());
-                yield new RefundRequested(result.refundId());
+    /** Somebody from the staff gives money back. */
+    public RefundView request(AuthUser actor, String reference, int amountKobo) {
+        return transactions.inTransaction(() -> {
+            Payment payment = payments.findByReferenceForUpdate(reference).orElseThrow(PaymentNotFoundException::new);
+            if (!payment.status().equals("succeeded")) {
+                throw new PaymentNotSucceededException();
             }
-        };
+            int given = refunds.ofPayment(payment.id()).stream()
+                    .filter(refund -> !refund.status().equals("failed")).mapToInt(Refund::amountKobo).sum();
+            if (amountKobo > payment.amountKobo() - given) {
+                throw new RefundTooLargeException(payment.amountKobo() - given);
+            }
+            return RefundView.of(writeDown(payment, amountKobo, "staff", actor.id()));
+        });
+    }
+
+    /** The refund and its job. Call this inside a transaction, so that there's never one without the other. */
+    Refund writeDown(Payment payment, int amountKobo, String reason, Long requestedBy) {
+        Refund refund = refunds.create(payment.id(), amountKobo, reason, requestedBy);
+        jobs.add(JobKind.SEND_REFUND, String.valueOf(refund.id()), Duration.ZERO);
+        return refund;
+    }
+
+    public List<RefundView> of(String reference) {
+        Payment payment = payments.findByReference(reference).orElseThrow(PaymentNotFoundException::new);
+        return refunds.ofPayment(payment.id()).stream().map(RefundView::of).toList();
+    }
+
+    /** Asks Paystack what became of the refunds of this payment. It may be called as often as you like. */
+    public void check(String reference) {
+        if (payments.findByReference(reference).isEmpty()) {
+            LOG.warn("news about a refund of a payment we never started: {}", reference);
+            return;
+        }
+        List<SeenRefund> theirs = provider.refundsOf(reference);   // first the slow call, then the lock
+        transactions.inTransaction(() -> {
+            Payment payment = payments.findByReferenceForUpdate(reference).orElseThrow();
+            for (SeenRefund seen : theirs) {
+                ours(payment, seen).ifPresentOrElse(refund -> update(refund, seen), () -> LOG.warn(
+                        "Paystack has a refund {} for {} that we didn't ask for", seen.providerId(), reference));
+            }
+            return null;
+        });
+    }
+
+    /** The refund with their number. Or else one we sent without hearing the number, if the amount is the same. */
+    private Optional<Refund> ours(Payment payment, SeenRefund seen) {
+        List<Refund> ours = refunds.ofPayment(payment.id());
+        return ours.stream().filter(refund -> seen.providerId().equals(refund.providerId())).findFirst()
+                .or(() -> ours.stream().filter(refund -> refund.status().equals("sending")
+                        && refund.amountKobo() == seen.amountKobo()).findFirst());
+    }
+
+    private void update(Refund refund, SeenRefund seen) {
+        refunds.markPending(refund.id(), seen.providerId());   // changes nothing if we knew the number
+        switch (seen.status()) {
+            case "processed" -> {
+                if (refunds.markProcessed(refund.id())) {
+                    ledger.post(Movement.refund(refund.id(), refund.amountKobo()));
+                }
+            }
+            case "failed" -> {
+                if (refunds.markFailed(refund.id())) {
+                    LOG.error("the bank didn't take refund {}: the money is back with us", refund.id());
+                }
+            }
+            case "needs-attention" -> LOG.error("refund {} needs the customer's bank details, see Paystack", refund.id());
+            default -> { }   // "pending" or "processing": we ask again later
+        }
+    }
+}
+```
+
+Try `request` with numbers. 300,000 came in. 100,000 went back, and another refund of 50,000 failed. How much is left? The failed one doesn't count, because that money never moved: 300,000 − 100,000 = 200,000. So 200,000 is fine, and 200,001 is refused.
+
+**Why lock the payment?** Two cooks press the button at the same moment. Without the lock, both read "200,000 left", and both send it. With `FOR UPDATE`, the second one waits until the first is done, and then reads 0.
+
+## Step 5: sending it, but never twice
+<!-- bite: 9ba0dd4f-5546-430a-834e-cf49946146b5 -->
+
+`JobKind` gets `SEND_REFUND("send-refund", 1, 5)`. `PaymentProvider` gets two methods:
+
+```java
+    /** Gives money back, and returns their number for this refund. Calling it twice gives it back twice. */
+    String refund(String reference, int amountKobo);
+```
+
+```java
+    /** All refunds they have for this payment. */
+    List<SeenRefund> refundsOf(String reference);
+```
+
+```java
+package com.mamaput.mamaput.payments;
+
+/** What the payment company says about a refund. status is their word, like "pending" or "processed". */
+public record SeenRefund(String providerId, int amountKobo, String status) {
+}
+```
+
+```java
+package com.mamaput.mamaput.payments;
+
+/** The payment company said no. That's an answer, so we know that no money moved. */
+public class RefundRefusedException extends RuntimeException {
+
+    public RefundRefusedException(String message) {
+        super(message);
+    }
+}
+```
+
+In `PaystackClient`:
+
+```java
+    record RefundAnswer(RefundData data) {
+    }
+
+    record RefundsAnswer(List<RefundData> data) {
+    }
+
+    record RefundData(long id, int amount, String status) {
+```
+
+```java
     }
 ```
 
-with its two refusals in the established shape — `PaymentNotSucceededException` in `payments/` (kind `CONFLICT`, code `payment-not-succeeded`, "Only a succeeded payment can be refunded.") and `RefundTooLargeException` (kind `RULE_BROKEN`, code `refund-too-large`, "Only " + leftKobo + " kobo is left to refund on this payment.") — and `PaymentNotFoundException` reused from Payments and Webhooks 2.
+```java
+    @Override
+    public String refund(String reference, int amountKobo) {
+        RefundAnswer answer = ask(() -> {
+            try {
+                return paystack.post()
+                        .uri("/refund")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .body(Map.of("transaction", reference, "amount", amountKobo))
+                        .retrieve()
+                        .body(RefundAnswer.class);
+            } catch (HttpClientErrorException ex) {   // any 4xx: they understood us, and said no
+                throw new RefundRefusedException("status " + ex.getStatusCode().value());
+            }
+        });
+        if (answer == null || answer.data() == null) {
+            LOG.warn("Paystack gave no number for a refund of {}", reference);
+            throw new PaymentCompanyException();
+        }
+        return String.valueOf(answer.data().id());
+    }
+```
 
-The policy grows honestly. `Action` gains `PAYMENTS_REFUND("payments:refund")`, the exhaustive switch gains its staff case in the same edit (the compiler refuses the enum without the case, Authorization 1's habit), and the policy cells grow from 24 to 27 (3 roles × 9 actions):
+```java
+    @Override
+    public List<SeenRefund> refundsOf(String reference) {
+        RefundsAnswer answer = ask(() -> paystack.get()
+                .uri("/refund?reference={reference}", reference)
+                .retrieve()
+                .body(RefundsAnswer.class));
+        if (answer == null || answer.data() == null) {
+            LOG.warn("Paystack said nothing about the refunds of {}", reference);
+            throw new PaymentCompanyException();
+        }
+        return answer.data().stream()
+                .map(refund -> new SeenRefund(String.valueOf(refund.id()), refund.amount(), refund.status())).toList();
+    }
+```
+
+There are two very different ways to fail here. A `400` means **no**: Paystack understood, and no money moved. A timeout means **we don't know**. Maybe they never heard us. Maybe the money is already on its way.
+
+`RefundJob.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import com.mamaput.mamaput.jobs.JobHandler;
+import com.mamaput.mamaput.jobs.JobKind;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+/** Sends a refund to Paystack: once, or not at all. Never twice. */
+@Component
+public class RefundJob implements JobHandler {
+
+    private static final Logger LOG = LoggerFactory.getLogger(RefundJob.class);
+
+    private final RefundsRepository refunds;
+    private final PaymentsRepository payments;
+    private final PaymentProvider provider;
+
+    public RefundJob(RefundsRepository refunds, PaymentsRepository payments, PaymentProvider provider) {
+        this.refunds = refunds;
+        this.payments = payments;
+        this.provider = provider;
+    }
+
+    @Override
+    public JobKind kind() {
+        return JobKind.SEND_REFUND;
+    }
+
+    @Override
+    public void run(String refundId) {
+        Refund refund = refunds.findById(Long.parseLong(refundId)).orElseThrow();
+        String reference = payments.findById(refund.paymentId()).orElseThrow().reference();
+        if (!refunds.startSending(refund.id())) {
+            return;   // an earlier try came this far, and nobody knows how much further
+        }
+        try {
+            refunds.markPending(refund.id(), provider.refund(reference, refund.amountKobo()));
+        } catch (RefundRefusedException ex) {
+            refunds.markFailed(refund.id());
+            LOG.error("Paystack refused refund {} of {}: {}", refund.id(), reference, ex.getMessage());
+        } catch (PaymentCompanyException ex) {
+            LOG.error("NO ANSWER about refund {} of {}: it stays in sending until we know more", refund.id(), reference);
+        }
+    }
+}
+```
+
+With a receipt we said: send first, then mark it. Two receipts are better than none. With money it's the other way round: **mark first, then send**.
+
+| If the program dies in between | Mark, then send | Send, then mark |
+|---|---|---|
+| What happens | The money may not go out | The money may go out twice |
+| How you fix it | Look, and send it again | Ask the customer to give it back |
+
+So this job isn't "at least once" like the others. It's "at most once". It never throws when there's no answer, because a job that throws is tried again.
+
+## Seeing a refund's life
+<!-- bite: 2e4a37c0-8e28-4d6f-b411-559b9c4867d7 -->
+
+![The life of a refund. It starts as requested. The job marks it as sending before it calls Paystack. If Paystack gives a number, it becomes pending, and if it says no, failed. Without an answer it stays in sending and is never sent again, until we find it in Paystack's list. When the bank is done, pending becomes processed, and only then it goes into the books. If the bank refuses, it becomes failed.](../../../images/sb8-refund-states.svg)
+
+## Step 6: what became of it?
+<!-- bite: 991f59dd-1005-46f7-ada4-187344bc2a00 -->
+
+A bank needs days for a refund. Then Paystack sends a webhook, `refund.processed` or `refund.failed`. This is [the example from their documentation](https://docs-v2.paystack.com/docs/payments/refunds/), shortened:
+
+```json
+{"event": "refund.processed", "data": {"status": "processed",
+ "transaction_reference": "T2154954_412829_3be32076_6lcg3", "refund_reference": "132013318360",
+ "amount": "5000", "currency": "NGN"}}
+```
+
+Look for the number that `POST /refund` gave us. It isn't there. The news says which *payment* it's about, but a payment can have three refunds. So which one is done?
+
+We don't guess. We take the news as a hint, and ask for the list: `GET /refund?reference=…`. That list has the numbers. In `PaystackWebhookController`, which now also gets the `RefundsService`:
+
+```java
+            String name = event.path("event").asString("");
+            if (name.startsWith("refund.")) {
+                // The news doesn't say which refund it means. So we only take the hint, and ask.
+                refundsService.check(event.path("data").path("transaction_reference").asString(""));
+                return;
+            }
+            if (!name.equals("charge.success")) {
+```
+
+Now read `check` in `RefundsService` again:
+
+1. It asks first, and takes the lock afterwards. Otherwise a slow Paystack would hold our lock for ten seconds.
+2. It finds the refund by its number. If we never heard the number, it looks for one in `sending` with the same amount. That's how a refund without an answer finds its way home.
+3. It writes into the books only when the refund is `processed`. Until then the money hasn't moved. And `markProcessed` is true only once, so the books get it once.
+
+Somebody could also press "Refund" on Paystack's website. We only log that, so our books are wrong until a person corrects them.
+
+Webhooks get lost. So `CheckPaymentsJob`, which runs every hour, also asks about refunds. It gets two more fields, `RefundsRepository refunds` and `RefundsService refundsService`, and this before the last log line:
+
+```java
+        for (String reference : refunds.referencesOnTheWay()) {
+            try {
+                refundsService.check(reference);
+            } catch (PaymentCompanyException ex) {
+                if (++noAnswer == 5) {
+                    throw ex;
+                }
+            }
+        }
+```
+
+## Step 7: two routes for the staff
+<!-- bite: 8bf142be-0ba8-4e71-914a-3eeaeab4f76d -->
+
+A new permission in `Action`, and `PAYMENTS_REFUND` in the first line of the `switch` in `Policy`, next to `JOBS_READ`:
 
 ```java
     PAYMENTS_REFUND("payments:refund");
 ```
 
 ```java
-            case MENU_WRITE, ORDER_UPDATE_STATUS, ORDER_LIST_ALL, JOBS_READ, PAYMENTS_REFUND -> isStaff(actor);
+package com.mamaput.mamaput.payments;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+public record RefundRequest(@NotNull @Positive Integer amountKobo) {
+}
 ```
 
-The route, in `PaymentsController`, behind the permission and inside Idempotency 2's filter — a double tap on "Refund" makes one refund:
+In `PaymentsController`, which also gets the `RefundsService`:
 
 ```java
-    public record RefundRequest(@jakarta.validation.constraints.Positive int amountKobo) {
-    }
-
+    @Operation(summary = "Give money back, all of it or a part. 202: it's on its way, but not there yet.")
     @PostMapping("/payments/{reference}/refunds")
     @RequiresPermission(Action.PAYMENTS_REFUND)
-    public ResponseEntity<Envelope<PaymentsService.RefundRequested>> requestRefund(
-            AuthUser currentUser, @PathVariable String reference,
-            @jakarta.validation.Valid @RequestBody RefundRequest body) {
-        var requested = paymentsService.requestRefund(currentUser, reference, body.amountKobo());
-        return ResponseEntity.status(202)
-                .header("Location", "/payments/" + reference + "/refunds/" + requested.refundId())
-                .body(new Envelope<>(requested, null));
+    public ResponseEntity<Envelope<RefundView>> refund(AuthUser currentUser, @PathVariable String reference,
+``` refund(>>
+
+```java
+    @Operation(summary = "What went back of this payment? status is requested, sending, pending, processed or failed.")
+    @GetMapping("/payments/{reference}/refunds")
+    @RequiresPermission(Action.PAYMENTS_REFUND)
+    public Envelope<List<RefundView>> refunds(@PathVariable String reference) {
+        return new Envelope<>(refundsService.of(reference), null);
+    }
+``` refunds(>>
+
+The answer is `202 Accepted`, not `201`. It means: we've written it down, but it isn't done. The header `Location` says where you can look.
+
+A double tap on "Refund" mustn't make two. In `IdempotencyFilter`:
+
+```java
+    // The POSTs that must not happen twice: placing an order, paying for one, giving money back.
+    private static final Pattern ROUTES = Pattern.compile("/orders|/orders/\\d+/payments|/payments/[^/]+/refunds");
+```
+
+## Step 8: the tests, and a fake that gives money back
+<!-- bite: ee9d180a-df6e-484f-b073-f594776af0af -->
+
+We still have no real Paystack. `tools/FakePaystack.java` learns to report fees and to give money back. This is new in it:
+
+```java
+    record Sale(String email, int amount, String status) {
+
+        /** 1.5 % and 100 naira on top, but no 100 naira below 2,500, and never more than 2,000. */
+        int fees() {
+            return Math.min(200_000, amount * 15 / 1000 + (amount < 250_000 ? 0 : 10_000));
+        }
     }
 ```
 
-On `requested` the answer is `202 Accepted`: the refund is on its way, not done. And the idempotency filter's scope widens by one pattern, in the same change, as the checkout route widened it in Payments and Webhooks 1:
+```java
+    record Refund(int id, String reference, int amount, String status) {
+    }
+```
 
 ```java
-        if (!"POST".equals(request.getMethod())
-                || !("/orders".equals(request.getRequestURI())
-                        || request.getRequestURI().matches("/orders/\\d+/payments")
-                        || request.getRequestURI().matches("/payments/[^/]+/refunds"))) {
-            chain.doFilter(request, response);
+    static final Map<Integer, Refund> REFUNDS = new ConcurrentHashMap<>();
+    static volatile String mood = "normal";   // or "slow", "broken", "silent" (no webhooks), "bank-says-no" (refunds fail)
+```
+
+```java
+        server.createContext("/refund", FakePaystack::refund);
+```
+
+```java
+    static String json(String reference, Sale sale) {
+        return "{\"reference\":\"%s\",\"status\":\"%s\",\"amount\":%d,\"currency\":\"NGN\",\"fees\":%s}"
+                .formatted(reference, sale.status(), sale.amount(), sale.status().equals("success") ? sale.fees() : null);
+    }
+
+    /** POST asks for a refund. GET ?reference=… lists the refunds of one payment. */
+    static void refund(HttpExchange call) throws IOException {
+        if (refused(call)) {
             return;
         }
+        if (call.getRequestMethod().equals("GET")) {
+            String reference = call.getRequestURI().getQuery().replace("reference=", "");
+            answer(call, 200, "application/json", REFUNDS.values().stream().filter(one -> one.reference().equals(reference))
+                    .map(FakePaystack::json).collect(Collectors.joining(",", "{\"status\":true,\"data\":[", "]}")));
+            return;
+        }
+        String body = new String(call.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+        Refund refund = accept(field(body, "transaction"), Integer.parseInt(field(body, "amount")));
+        if (refund == null) {
+            answer(call, 400, "application/json", "{\"status\":false,\"message\":\"This can't be refunded\"}");
+            return;
+        }
+        Thread.startVirtualThread(() -> finish(refund));   // even if the shop has stopped waiting for our answer
+        answer(call, 200, "application/json", "{\"status\":true,\"data\":" + json(refund) + "}");
+    }
+
+    static synchronized Refund accept(String reference, int amount) {
+        Sale sale = SALES.get(reference);
+        int given = REFUNDS.values().stream().filter(one -> one.reference().equals(reference)
+                && !one.status().equals("failed")).mapToInt(Refund::amount).sum();
+        if (sale == null || !sale.status().equals("success") || given + amount > sale.amount()) {
+            return null;
+        }
+        Refund refund = new Refund(3_018_284 + REFUNDS.size(), reference, amount, "pending");
+        REFUNDS.put(refund.id(), refund);
+        return refund;
+    }
+
+    /** The bank needs a second. In real life it's days. */
+    static void finish(Refund refund) {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+        }
+        String status = mood.equals("bank-says-no") ? "failed" : "processed";
+        REFUNDS.put(refund.id(), new Refund(refund.id(), refund.reference(), refund.amount(), status));
+        System.out.println("refund " + refund.id() + " of " + refund.reference() + " is " + status);
+        if (!mood.equals("silent")) {   // like the real news: no id, and the amount is a text
+            sendWebhook(refund.reference(), "refund." + status, """
+                    {"status":"%s","transaction_reference":"%s","refund_reference":null,"amount":"%d","currency":"NGN"}"""
+                    .formatted(status, refund.reference(), refund.amount()));
+        }
+    }
+
+    static String json(Refund refund) {
+        return "{\"id\":%d,\"amount\":%d,\"status\":\"%s\",\"currency\":\"NGN\"}"
+                .formatted(refund.id(), refund.amount(), refund.status());
+    }
+
+    /** Tells the shop about it, signed with the key we share. The real Paystack tries again if this fails. */
+    static void sendWebhook(String reference, String event, String data) {
 ```
 
-The pin moves with the route table, derived in the open: **44 + 1 (the refund operation) = 45**, permission set 23 → 24 — 14 public + 7 login + 24 permission now. (Flask counted the same route 43 → 44 against its own smaller base, and FastAPI three times over its three mounts; the arithmetic is this subject's, the route is everyone's.) The contract test's count moves in the same change:
-
 ```java
-        assertEquals(45, countOperations(document));   // 44 (Background Jobs 3) + 1 refund operation
+        String body = "{\"event\":\"" + event + "\",\"data\":" + data + "}";
 ```
 
-## Step 5: sending a refund to Paystack
-<!-- bite: f3ce6124-4aff-4f4d-a11b-c9fc51856f51 -->
+The rest of `sendWebhook` stays. `pay` now calls `sendWebhook(reference, "charge.success", json(reference, SALES.get(reference)))`, and there's one more import, `java.util.stream.Collectors`.
 
-`PaymentProvider` gains one method, and the client gets its body. The interesting part is not the call; it is telling "Paystack said no" apart from "something went wrong on the way", because the two want opposite handling. Payments and Webhooks 1's client translates every failure into `UpstreamException` (502) — right for a customer's checkout, wrong here: a 4xx refusal is a *decision we must record*, not a failure to show Ada. So the client gains a second, internal signal, `ProviderRefusedException`, a plain `RuntimeException` in `payments/` that never reaches the advice — the job catches it where the decision is recorded:
+`LedgerTest.java`:
 
 ```java
-    /** Paystack answered 4xx: it refused this refund. A decision, not a transport failure. */
-public class ProviderRefusedException extends RuntimeException {
+package com.mamaput.mamaput.payments;
 
-    public ProviderRefusedException(String message) {
-        super(message);
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Map;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+
+@SpringBootTest
+@ActiveProfiles("postgres")
+class LedgerTest {
+
+    @Autowired
+    Ledger ledger;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @Test
+    void aMovementThatLosesMoneyCannotBeMade() {
+        assertThrows(IllegalArgumentException.class, () -> new Movement("lost",
+                Map.of(Account.CUSTOMERS, -300_000L, Account.MAMA_PUT, 285_500L)));
+    }
+
+    @Test
+    void theSameMovementIsWrittenDownOnce() {
+        String reference = UUID.randomUUID().toString();
+        assertTrue(ledger.post(Movement.capture(reference, 300_000, 14_500)));
+        assertFalse(ledger.post(Movement.capture(reference, 300_000, 14_500)));
+        assertEquals(3, jdbc.queryForObject("SELECT count(*) FROM ledger_entries JOIN ledger_movements m "
+                + "ON m.id = movement_id WHERE m.reference = ?", Integer.class, "capture:" + reference));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"UPDATE ledger_entries SET amount_kobo = 0", "DELETE FROM ledger_entries",
+            "UPDATE ledger_movements SET reference = 'x'", "TRUNCATE ledger_movements, ledger_entries"})
+    void nobodyChangesTheBooks(String sql) {
+        String answer = assertThrows(DataAccessException.class, () -> jdbc.update(sql)).getMessage();
+        assertTrue(answer.contains("the ledger never changes"), answer);
     }
 }
 ```
 
+`RefundsTest.java`:
+
 ```java
-    record RefundData(long id) {
+package com.mamaput.mamaput.payments;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import com.mamaput.mamaput.TestUsers;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.Role;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+
+/** Every test starts with a payment of 300,000 kobo that has come in. */
+@SpringBootTest
+@ActiveProfiles("postgres")
+class RefundsTest {
+
+    @Autowired
+    RefundsService service;
+
+    @Autowired
+    RefundJob job;
+
+    @Autowired
+    PaymentsRepository payments;
+
+    @Autowired
+    TestUsers testUsers;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @MockitoBean
+    PaymentProvider paystack;
+
+    AuthUser cook;
+    long dishId;
+    long orderId;
+    String reference;
+
+    @BeforeEach
+    void aPaymentCameIn() {
+        cook = testUsers.add(Role.STAFF);
+        dishId = jdbc.queryForObject("INSERT INTO dishes (name, price_naira) "
+                + "VALUES ('Refund test rice', 3000) RETURNING id", Long.class);
+        orderId = jdbc.queryForObject("INSERT INTO orders (dish_id, quantity, total_naira) "
+                + "VALUES (?, 1, 3000) RETURNING id", Long.class, dishId);
+        reference = newPayment();
     }
 
-    record RefundResponse(boolean status, RefundData data) {
+    private String newPayment() {
+        String made = payments.create(orderId, "mp-" + UUID.randomUUID(), 300_000).reference();
+        payments.markSucceeded(made);
+        return made;
     }
 
-    @Override
-    public String refund(String reference, int amountKobo) {
-        try {
-            RefundResponse body = restClient.post()
-                    .uri("/refund")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .body(Map.of("transaction", reference, "amount", amountKobo))
-                    .retrieve()
-                    .body(RefundResponse.class);
-            if (body == null || body.data() == null) {
-                throw new UpstreamException("payment-provider-bad-response");
+    @AfterEach
+    void cleanUp() {
+        jdbc.update("DELETE FROM refunds WHERE payment_id IN (SELECT id FROM payments WHERE order_id = ?)", orderId);
+        jdbc.update("DELETE FROM payments WHERE order_id = ?", orderId);
+        jdbc.update("DELETE FROM orders WHERE id = ?", orderId);
+        jdbc.update("DELETE FROM dishes WHERE id = ?", dishId);
+        jdbc.update("DELETE FROM users WHERE email LIKE '%@test.example'");
+    }
+
+    private long ask(int amountKobo) {
+        return service.request(cook, reference, amountKobo).id();
+    }
+
+    private String statusOf(long id) {
+        return service.of(reference).stream().filter(refund -> refund.id() == id).findFirst().orElseThrow().status();
+    }
+
+    private int inTheBooks(long id) {
+        return jdbc.queryForObject("SELECT count(*) FROM ledger_movements WHERE reference = ?", Integer.class, "refund:" + id);
+    }
+
+    @Test
+    void neverGivesBackMoreThanCameIn() {
+        ask(100_000);
+        assertEquals("Only 200000 kobo of this payment can still go back.",
+                assertThrows(RefundTooLargeException.class, () -> ask(200_001)).getMessage());
+        ask(200_000);
+        assertThrows(RefundTooLargeException.class, () -> ask(1));
+    }
+
+    @Test
+    void tenCooksAtOnceGiveItBackOnce() throws Exception {
+        for (int round = 0; round < 20; round++) {
+            String paid = newPayment();
+            CountDownLatch start = new CountDownLatch(1);
+            List<Future<RefundView>> answers = new ArrayList<>();
+            try (var threads = Executors.newFixedThreadPool(10)) {
+                for (int i = 0; i < 10; i++) {
+                    answers.add(threads.submit(() -> {
+                        start.await();
+                        return service.request(cook, paid, 300_000);
+                    }));
+                }
+                start.countDown();
             }
-            return String.valueOf(body.data().id());
-        } catch (ProviderRefusedException | UpstreamException ex) {
-            throw ex;
-        } catch (RestClientResponseException ex) {
-            if (ex.getStatusCode().is4xxClientError()) {
-                throw new ProviderRefusedException("payment-provider-refused");
-            }
-            throw new UpstreamException("payment-provider-error");
-        } catch (ResourceAccessException ex) {
-            throw new UpstreamException("payment-provider-error");
+            assertEquals(1, answers.stream().filter(answer -> answer.state() == Future.State.SUCCESS).count());
         }
     }
+
+    @Test
+    void noMoneyCameSoNoneGoesBack() {
+        String started = payments.create(orderId, "mp-" + UUID.randomUUID(), 300_000).reference();
+        assertThrows(PaymentNotSucceededException.class, () -> service.request(cook, started, 1));
+        assertThrows(PaymentNotFoundException.class, () -> service.request(cook, "mp-nobody", 1));
+    }
+
+    @Test
+    void theBooksChangeOnlyWhenPaystackIsDone() {
+        when(paystack.refund(reference, 50_000)).thenReturn("no-1-" + reference);
+        long id = ask(50_000);
+        job.run(String.valueOf(id));
+        assertEquals("pending", statusOf(id));
+        when(paystack.refundsOf(reference)).thenReturn(List.of(new SeenRefund("no-1-" + reference, 50_000, "processing")),
+                List.of(new SeenRefund("no-1-" + reference, 50_000, "processed")));
+        service.check(reference);
+        assertEquals(0, inTheBooks(id));
+        service.check(reference);
+        service.check(reference);
+        assertEquals("processed", statusOf(id));
+        assertEquals(1, inTheBooks(id));
+    }
+
+    @Test
+    void withoutAnAnswerItIsNeverSentAgain() {
+        when(paystack.refund(any(), anyInt())).thenThrow(new PaymentCompanyException());
+        long id = ask(50_000);
+        job.run(String.valueOf(id));
+        job.run(String.valueOf(id));
+        verify(paystack, times(1)).refund(reference, 50_000);
+        assertEquals("sending", statusOf(id));
+
+        when(paystack.refundsOf(reference)).thenReturn(List.of(new SeenRefund("no-5-" + reference, 70_000, "processed")));
+        service.check(reference);
+        assertEquals("sending", statusOf(id));   // that's another one, so they don't know ours
+        when(paystack.refundsOf(reference)).thenReturn(List.of(new SeenRefund("no-2-" + reference, 50_000, "pending")));
+        service.check(reference);
+        assertEquals("pending", statusOf(id));   // they had it all the time
+    }
+
+    @Test
+    void aRefusedRefundDoesNotCount() {
+        when(paystack.refund(any(), anyInt())).thenThrow(new RefundRefusedException("status 400"));
+        long id = ask(300_000);
+        job.run(String.valueOf(id));
+        assertEquals("failed", statusOf(id));
+        ask(300_000);   // so it can be asked for again
+    }
+
+    @Test
+    void aFailedOrForeignRefundStaysOutOfTheBooks() {
+        when(paystack.refund(reference, 50_000)).thenReturn("no-3-" + reference);
+        long id = ask(50_000);
+        job.run(String.valueOf(id));
+        when(paystack.refundsOf(reference)).thenReturn(List.of(new SeenRefund("no-3-" + reference, 50_000, "failed"),
+                new SeenRefund("no-4-" + reference, 70_000, "processed")));   // somebody used Paystack's website
+        service.check(reference);
+        assertEquals("failed", statusOf(id));
+        assertEquals(0, inTheBooks(id));
+    }
+}
 ```
 
-(The siblings throw this as an `AppError` carrying a code, because their error dialects are exceptions all the way down. Here a refusal is never an answer to a customer — it becomes a `failed` row and a return value — so it stays a plain exception type, and the only way it could leak to a user is a bug, which the advice answers 500 like every other surprise rather than with a borrowed problem shape.)
+**The old tests need changes, too:**
 
-The job door gains its method (`Jobs.requestRefund(long refundId)`, enqueuing kind `request_refund` with dedupe key `refund-<id>` — the same key `markSucceeded` writes inline for a paid-twice refund, so the door and the transaction can never queue it twice), and the processor goes into `Processors`, which gains the `RefundsRepository` by constructor injection appended after its existing arguments:
+1. `SeenPayment` has a fourth value. In `SettleTest`, `ReceiptTest`, `CheckPaymentsJobTest`, `PaystackWebhookTest` and `PaystackClientTest`, add a fee such as `1_500`. Use `null` where the status isn't `success`. In the two Paystack tests, also add `"fees"` to the JSON.
+2. In `SettleTest`, money that isn't needed is now `SENT_BACK`. `cleanUp` must delete the refunds first:
 
 ```java
-    public String requestRefund(Job job) throws Exception {
-        long refundId = objectMapper.readTree(job.payloadJson()).get("refund_id").asLong();
-        var found = refunds.startSending(refundId);   // requested -> sending, or empty
-        if (found.isEmpty()) {
-            return "skipped";
-        }
-        RefundsRepository.SendingRefund sending = found.get();
-        try {
-            String providerRefundId = provider.refund(
-                    sending.paymentReference(), sending.amountKobo());
-            refunds.markPending(refundId, providerRefundId);
-            return "pending";
-        } catch (ProviderRefusedException ex) {
-            refunds.markFailedById(refundId, "Paystack refused the refund");
-            return "refused";
-        } catch (UpstreamException ex) {
-            // No answer: Paystack may or may not have the refund. Don't guess, and don't retry.
-            LOGGER.log(Level.WARNING, "refund {0} outcome unknown, left in sending", refundId);
-            return "unknown";
-        }
+        jdbc.update("DELETE FROM refunds WHERE payment_id IN (SELECT id FROM payments WHERE order_id = ?)", order.id());
+```
+
+```java
+    @Test
+    void payingInTwoTabsSendsTheSecondBackOnce() {
+        String otherTab = newPayment();
+        assertEquals(Outcome.PAID, service.settle(reference, PAID));
+        assertEquals(Outcome.SENT_BACK, service.settle(otherTab, PAID));
+        assertEquals(Outcome.ALREADY_COUNTED, service.settle(otherTab, PAID));
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM refunds r JOIN jobs j ON j.about = r.id::text "
+                + "AND j.kind = 'send-refund' WHERE r.amount_kobo = 100000 AND r.reason = 'not-needed' "
+                + "AND r.payment_id = (SELECT id FROM payments WHERE reference = ?)", Integer.class, otherTab));
     }
 ```
 
-`startSending` is a conditional `UPDATE ... SET status = 'sending' WHERE status = 'requested'`, so only one run ever gets past it.
-
-**Which way to be wrong.** Background Jobs 1 asked of every job: *what if it runs twice?* For receipts, we chose "send, then mark", because two receipts are better than none. For refunds, the answer flips, argued aloud:
-
-1. **Mark, then send** (what we do): a crash or a timeout in between leaves the refund in `sending`. Ada gets her money a little late, after a person checks Paystack's dashboard and either marks it `pending` or puts it back to `requested`.
-2. **Send, then mark**: a crash in between means a retry sends it again. For a partial refund Paystack would happily accept the second one. Mama pays twice.
-
-Late money is a phone call. Money sent twice may never come back. So a refund is marked *before* it's sent, and a run with no answer isn't retried. Note the processor **returns** `"unknown"` instead of throwing: throwing would hand the refund to the worker's retry machinery (20, 40, 80 seconds…), and a retry of a money send is exactly the second send we are refusing. This processor handles its own failure deliberately, the `deliverWebhook` precedent from Background Jobs 1 — the refund row *is* the retry state, and its only retry is a person. Part 5's reconciliation lists every refund stuck in `sending`, so none is forgotten.
-
-The worker's kind table gains `"request_refund"` at concurrency 1 (refunds are rare, and a serial money-send keeps the call rate trivially low and the ordering obvious), and `runOne`'s switch gains its case. Finally, the sweeper from Background Jobs 2 already promised this shape in plain words; it now collects: `sweepLost` gains, after the receipts and deliveries,
-
 ```java
-        var lostRefunds = refunds.requestedOlderThan(10);
-        lostRefunds.forEach(refund -> jobs.requestRefund(refund.id()));
-```
-
-for the crash between a decision and its enqueue anywhere the enqueue is not in the same transaction (the staff route enqueues after `request` commits, so its gap is real; the paid-twice path has no gap). The return string gains `,refunds=<n>`.
-
-## Step 6: Paystack's answer
-<!-- bite: 9ba0dd4f-5546-430a-834e-cf49946146b5 -->
-
-A refund takes time: Paystack accepts it as `pending`, and later sends a webhook, `refund.processed` (or `refund.failed`). The handler from Payments and Webhooks 2 grows a dispatch, and the dispatch has to come **before** the charge parsing, for a reason worth stating: a refund payload has no `reference` or `amount`, so `treeToValue(data, Charge.class)` on it has nothing honest to bind. Event first, then parse the shape that event carries:
-
-```java
-    record Charge(long id, String reference, int amount, String currency, String status, Integer fees) {
-    }
-
-    record RefundEventData(long id) {
+    @Test
+    void theBooksSayWhereEveryKoboWent() {
+        service.settle(reference, PAID);
+        service.settle(reference, PAID);
+        assertEquals(List.of("customers -100000", "mama_put 98500", "paystack_fees 1500"), jdbc.queryForList(
+                "SELECT account || ' ' || amount_kobo FROM ledger_entries JOIN ledger_movements m ON m.id = movement_id "
+                        + "WHERE m.reference = 'capture:' || ? ORDER BY account", String.class, reference));
     }
 ```
 
-(`Charge` also gains the `fees` component Step 3 needed; its one construction in the handler passes `charge.fees()` to `settle` where `null` stood before. The handler's constructor gains the `RefundsRepository` — one more argument, hand-built tests updated in the same change.)
+3. `PaystackWebhookTest` needs a `@MockitoBean RefundsService refunds`, and:
 
 ```java
-        // 3. Refund events carry a different shape: dispatch before parsing any charge.
-        if ("refund.processed".equals(event) || "refund.failed".equals(event)) {
-            long providerRefundId;
-            try {
-                providerRefundId = objectMapper.treeToValue(data, RefundEventData.class).id();
-            } catch (JsonProcessingException ex) {
-                throw new BadWebhookBodyException();
-            }
-            String refundKey = event + ":" + providerRefundId;
-            if (receivedEvents.has("paystack", refundKey)) {
-                return ResponseEntity.ok().build();
-            }
-            String outcome = "refund.processed".equals(event)
-                    ? refunds.markProcessed(String.valueOf(providerRefundId))
-                    : refunds.markFailedByProviderId(
-                            String.valueOf(providerRefundId), "Paystack could not complete the refund");
-            if ("unknown".equals(outcome)) {
-                // Our job hasn't saved the provider id yet: ask Paystack to send this again later.
-                return ResponseEntity.status(503).build();
-            }
-            receivedEvents.record("paystack", refundKey);
-            return ResponseEntity.ok().build();
-        }
+    @Test
+    void newsAboutARefundIsAHintToAsk() throws Exception {
+        String refund = """
+                {"event": "refund.processed", "data": {"status": "processed", "transaction_reference": "mp-1-x",
+                 "refund_reference": "132013318360", "amount": "50000", "currency": "NGN"}}""";
+        assertEquals(401, send(refund, "not a signature"));
+        verify(refunds, never()).check(any());
+        assertEquals(200, send(refund, sign(refund)));
+        verify(refunds).check("mp-1-x");
+    }
 ```
 
-with the charge path below it unchanged — including its step order, now numbered 4 and 5 in the handler's comments: events we don't handle still ack 200 fast, and the received-events shortcut still sits above the work.
+4. In `CheckPaymentsJobTest`, build the job with the two new things:
 
-The 503 handles a real race: Paystack can finish a refund and send the webhook before our job has stored `provider_refund_id`. Answering 503 tells Paystack to try again later, the same way a slow handler would — and because the event is recorded only after the work (work first, record second, Payments and Webhooks 2's order), the retry is not skipped as seen. No new error kind is declared for this: the 503 is a bare `ResponseEntity` status in the handler, because its audience is Paystack's retry logic, not a customer reading a problem.
+```java
+    private final RefundsRepository refunds = new InMemoryRefundsRepository(payments);
+    private final RefundsService refundsService = mock(RefundsService.class);
+    private final CheckPaymentsJob job = new CheckPaymentsJob(payments, service, provider, refunds, refundsService);
+```
 
-The money is posted when the refund is **processed**, not when it's asked for. Until Paystack says it's done, the money hasn't moved.
+```java
+    @Test
+    void asksAboutRefundsThatAreOnTheirWay() {
+        startPayments(2);
+        when(provider.verify(anyString())).thenReturn(PAID);
+        refunds.startSending(refunds.create(1, 500, "staff", 1L).id());
+        refunds.create(2, 500, "staff", 1L);   // not sent yet, so there's nothing to ask
+        job.run("this hour");
+        verify(refundsService).check("mp-1");
+        verify(refundsService, never()).check("mp-2");
+    }
+```
 
-## Worked example 2: what is left to refund
-<!-- bite: ee9d180a-df6e-484f-b073-f594776af0af -->
+5. `PaystackClientTest` also gets:
 
-A payment of 300,000 kobo is succeeded. Its refunds so far: one processed for 100,000, one failed for 50,000. A member of staff asks for 250,000. Walk `request`:
+```java
+    @Test
+    void asksForARefundAndReadsTheirNumber() {
+        paystack.expect(requestTo("https://paystack.test/refund"))
+                .andExpect(content().json("""
+                        {"transaction": "mp-42-x", "amount": 50000}"""))
+                .andRespond(withSuccess("""
+                        {"status": true, "data": {"id": 3018284, "amount": 50000, "status": "pending"}}""",
+                        MediaType.APPLICATION_JSON));
+        assertEquals("3018284", client.refund("mp-42-x", 50_000));
+    }
+```
 
-| Step | Working | Result |
-|---|---|---|
-| Lock | `SELECT ... FOR UPDATE` on the payment row | this transaction owns the total until it commits |
-| Taken | 100,000 processed + 50,000 failed | failed doesn't count, so taken is **100,000** |
-| Left | 300,000 − 100,000 | **200,000** |
-| Asked | 250,000 > 200,000 | refuse: `"too-much"`, left 200,000 |
+```java
+    @Test
+    void aNoIsNotTheSameAsNoAnswer() {
+        paystack.expect(requestTo("https://paystack.test/refund")).andRespond(withBadRequest());
+        assertThrows(RefundRefusedException.class, () -> client.refund("mp-42-x", 50_000));
+        paystack.reset();
+        paystack.expect(requestTo("https://paystack.test/refund")).andRespond(withServerError());
+        assertThrows(PaymentCompanyException.class, () -> client.refund("mp-42-x", 50_000));
+    }
+```
 
-The service answers `422 refund-too-large` saying only 200,000 kobo is left. Had the staff member asked for exactly 200,000, it would have been accepted — the check is `amountKobo > leftKobo`, so the exact remainder is allowed and the next kobo is refused. Two staff asking at the same moment cannot both pass: the second waits on the payment row lock, then re-reads `taken` including the first one's refund.
+```java
+    @Test
+    void readsAllRefundsOfAPayment() {
+        paystack.expect(requestTo("https://paystack.test/refund?reference=mp-42-x")).andRespond(withSuccess("""
+                {"status": true, "data": [{"id": 7, "amount": 50000, "status": "processed"}]}""",
+                MediaType.APPLICATION_JSON));
+        assertEquals(List.of(new SeenRefund("7", 50_000, "processed")), client.refundsOf("mp-42-x"));
+    }
+```
 
-## Seeing a refund's life
-<!-- bite: 2e4a37c0-8e28-4d6f-b411-559b9c4867d7 -->
+6. There are 46 routes now, in `RouteAuditTest` and `OpenApiContractTest`. `RouteAuditTest` also wants the new permission in its map, and `PermissionsTableTest` two new lines:
 
-Every state a refund can be in, and what moves it on.
+```java
+                Action.PAYMENTS_REFUND, Set.of("GET /payments/{reference}/refunds", "POST /payments/{reference}/refunds"),
+```
 
-![A refund's life: requested in the same transaction as the decision; a job moves it to sending before calling Paystack; Paystack accepts as pending or refuses as failed; a timeout leaves it in sending for a person and is never retried; refund.processed marks it processed and posts the ledger movement.](../../../images/sb8-refund-states.svg)
+```text
+            GET    /payments/{reference}/refunds | 401  | 403      | in    | in
+            POST   /payments/{reference}/refunds | 401  | 403      | in    | in
+```
 
-## Step 7: reading the books
-<!-- bite: 8bf142be-0ba8-4e71-914a-3eeaeab4f76d -->
+## Trying it
+<!-- bite: d60006a8-c61a-491b-a096-7b1208796909 -->
 
-Now the accountant's questions are queries. Balances, worked out from the entries:
+We started three programs: the app, a worker, and the fake Paystack. Ada opened order 1 (₦3,000) in two tabs and paid in both. This question shows what's in the books:
 
 ```sql
-SELECT account, sum(amount_kobo) AS balance_kobo FROM ledger_entries GROUP BY account;
+SELECT account, sum(amount_kobo) FROM ledger_entries GROUP BY account ORDER BY account;
 ```
 
-What Mama kept on one Lagos day, after fees and refunds (the Lagos-day range spelling from Background Jobs 3's `summarizeDay`, one day pinned here in SQL):
+| After | customers | mama_put | paystack_fees |
+|---|---|---|---|
+| the first payment | −300,000 | 285,500 | 14,500 |
+| the second payment | −600,000 | 571,000 | 29,000 |
+| the second went back by itself | −300,000 | 271,000 | 29,000 |
+| Tunde gave ₦500 back | −250,000 | 221,000 | 29,000 |
+
+Then Tunde asked for too much:
+
+```json
+{"title":"Refund too large","status":422,"detail":"Only 250000 kobo of this payment can still go back.","code":"refund-too-large"}
+```
+
+Now the interesting one. We made the fake slow, so that it answers after 30 seconds. Our app waits only 10. Tunde asked for ₦200. After 11 seconds the worker wrote:
+
+```text
+ERROR … RefundJob : NO ANSWER about refund 3 of mp-1-db484b5a-…: it stays in sending until we know more
+INFO  … Worker    : send-refund 3: done
+```
+
+A program that tries again would now send a second ₦200. Ours waited. And 32 seconds after Tunde's tap, the refund was `processed`. The fake had it all the time. Its webhook came, we asked for the list, and there it was.
+
+This one should never find anything. If it does, stop and look, because money got lost:
 
 ```sql
-SELECT coalesce(sum(e.amount_kobo), 0) AS kept_kobo
-  FROM ledger_entries e JOIN ledger_movements m ON m.id = e.movement_id
- WHERE e.account = 'mama_put'
-   AND m.created_at >= CAST(:day AS date)::timestamp AT TIME ZONE 'Africa/Lagos'
-   AND m.created_at <  (CAST(:day AS date) + 1)::timestamp AT TIME ZONE 'Africa/Lagos';
+SELECT movement_id FROM ledger_entries GROUP BY movement_id HAVING sum(amount_kobo) <> 0;
 ```
 
-And the check that should always find nothing, because every movement adds up to zero — now a method on the `Ledger` door (`unbalancedMovements`, Step 2), run every morning by part 5:
+**What a person does** when a refund stays in `sending`, and Paystack's website doesn't show it either. Then it really never arrived, and it's safe to send it again:
 
 ```sql
-SELECT movement_id, sum(amount_kobo) FROM ledger_entries GROUP BY movement_id HAVING sum(amount_kobo) <> 0;
+UPDATE refunds SET status = 'requested' WHERE id = 3 AND status = 'sending';
+UPDATE jobs SET status = 'waiting', attempts = 0, run_at = now() WHERE kind = 'send-refund' AND about = '3';
 ```
-
-If that ever returns a row, money was created or lost by a bug. Stop and look.
 
 ## The Java in this lesson
 <!-- bite: cc87fee6-a589-4d8e-96b8-2653961385b4 -->
 
-1. **`ON CONFLICT (reference) DO NOTHING RETURNING id`**: One statement arbitrating "posted" against "already-posted" at the unique reference. The returned list's emptiness is the answer, the slot-claim habit from Background Jobs 3 pointed at money.
-2. **Thread-bound transaction participation**: `PgLedger.post` and the refund enqueue take no connection parameter because `NamedParameterJdbcTemplate` joins the caller's `transactions.execute` freely — Express's hand-passed client, made invisible by Spring, with the visibility restored in prose.
-3. **`SELECT ... FOR UPDATE` before the sum**: The payment row lock is what makes "taken + asked > paid" a fact rather than a race snapshot. Two staff, one lock, one winner.
-4. **`ex.getStatusCode().is4xxClientError()`**: The synchronous client's refusal carries its status, and the 4xx/else split is the whole "refused" versus "unknown" decision — a method call on the exception Spring's `RestClient` threw, no enum of our own to maintain.
-5. **`switch` over the result kind with arrow cases**: `"too-much"` throws with its `leftKobo`; the default branch is the only one allowed to enqueue. A fifth kind tomorrow is a compile-time question in this switch, not a silent fall-through.
-6. **`ResponseEntity.status(503).build()` in the webhook**: A bare status for a machine audience. Not every non-200 in this app is a problem a customer reads, and pretending otherwise would mint an error kind for Paystack's retry logic.
+1. **`public Movement { … }`**: A constructor for a record, without the round brackets. It runs before the fields are set, so it's the right place to refuse nonsense.
+2. **`Map.of(...)` and `null`**: `Map.of` doesn't allow `null`. A `HashMap` does.
+3. **`ifPresentOrElse(a, b)`**: Does `a` with the value, or `b` if there's none.
+4. **`.or(() -> …)`**: Another `Optional`, if the first one is empty.
+5. **`FOR EACH STATEMENT`**: What a trigger does if you don't say `FOR EACH ROW`: it's called once for each command.
 
 ## Your project so far
 <!-- bite: 056bb1c2-3adf-4a66-8413-488a161a3203 -->
 
 ```text
 mama-put/
-├── src/main/resources/db/migration/
-│   └── V016__ledger_and_refunds.sql   ← NEW: ledger_movements, ledger_entries, refunds, payments.fees_kobo
-└── src/main/java/com/mamaput/mamaput/
-    ├── auth/
-    │   ├── Action.java                ← + PAYMENTS_REFUND("payments:refund")
-    │   └── Policy.java                ← staff branch gains it (cells 24 → 27)
-    ├── payments/
-    │   ├── Ledger.java                ← NEW: Account/Kind enums, Entry, Movement, post + book checks
-    │   ├── PgLedger.java              ← NEW @Profile("postgres"): refuses unbalanced, posts once per reference
-    │   ├── Payment.java               ← + feesKobo component
-    │   ├── PaymentsRepository.java    ← markSucceeded(reference, feesKobo)
-    │   ├── PgPaymentsRepository.java  ← capture posts in the settle tx; paid twice inserts refund + job
-    │   ├── PaymentsService.java       ← settle passes the reported fee; + requestRefund
-    │   ├── RefundsRepository.java     ← NEW: request (FOR UPDATE), sending, pending, processed, failed
-    │   ├── PgRefundsRepository.java   ← NEW @Profile("postgres")
-    │   ├── Refund.java                ← NEW (+ RefundReason, RefundStatus)
-    │   ├── PaymentProvider.java       ← + refund(reference, amountKobo)
-    │   ├── PaystackClient.java        ← + POST /refund; 4xx = ProviderRefusedException, never a problem
-    │   ├── ProviderRefusedException.java ← NEW: the internal refusal signal
-    │   ├── PaymentsController.java    ← + POST /payments/{reference}/refunds (pin 45)
-    │   └── PaystackWebhookController.java ← refund.processed / refund.failed; Charge gains fees
-    ├── jobs/
-    │   ├── Jobs.java                  ← + requestRefund(refundId)
-    │   ├── PgJobs.java                ← kind request_refund, dedupe refund-<id>
-    │   ├── Processors.java            ← + requestRefund: mark sending first, no answer = no retry
-    │   ├── WorkerLoop.java            ← kind table gains "request_refund" (concurrency 1)
-    │   └── maintenance (in Processors) ← sweepLost also requeues requested refunds
-    └── shared/
-        └── IdempotencyFilter.java     ← scope widens to /payments/{reference}/refunds
+├── tools/FakePaystack.java                       ← + fees and refunds
+└── src/
+    ├── main/
+    │   ├── java/com/mamaput/mamaput/
+    │   │   ├── auth/Action.java · Policy.java    ← + PAYMENTS_REFUND
+    │   │   ├── jobs/JobKind.java                 ← + SEND_REFUND
+    │   │   ├── payments/
+    │   │   │   ├── Account · Movement            ← NEW
+    │   │   │   ├── Ledger · Pg… · InMemory…      ← NEW
+    │   │   │   ├── Refund · RefundView · RefundRequest · SeenRefund   ← NEW
+    │   │   │   ├── RefundsRepository · Pg… · InMemory…   ← NEW
+    │   │   │   ├── RefundsService · RefundJob    ← NEW
+    │   │   │   ├── three new exceptions          ← NEW
+    │   │   │   ├── PaymentsService.java          ← books, and money that goes back
+    │   │   │   ├── PaystackClient.java           ← + refund, refundsOf
+    │   │   │   ├── PaystackWebhookController.java ← + refund.…
+    │   │   │   ├── CheckPaymentsJob.java         ← + refunds
+    │   │   │   └── PaymentsController.java       ← + two routes
+    │   │   └── shared/IdempotencyFilter.java     ← + refunds
+    │   └── resources/db/migration/V016__ledger_and_refunds.sql   ← NEW
+    └── test/java/com/mamaput/mamaput/payments/
+        ├── LedgerTest.java                       ← NEW
+        └── RefundsTest.java                      ← NEW
 ```
-
-Only the new and changed files are shown.
 
 ## Common pitfalls
 <!-- bite: 3abbfa69-2958-46d5-8438-5a7fb547e0d0 -->
 
-1. **Storing balances.** They drift from the entries. Work them out with `sum`.
-2. **Editing or deleting ledger rows to fix a mistake.** Post a correcting movement instead, so the history stays true.
-3. **Working out the fee yourself.** Prices change. Record the fee the provider reports.
-4. **Retrying a refund that got no answer.** It may already be on its way. Mark it before sending, and let a person check.
-5. **Posting a refund when it's asked for.** The money hasn't moved yet. Post when the provider says it's processed.
-6. **Throwing the unknown-outcome refund into the worker's retry.** The processor returns `"unknown"`; a thrown exception would schedule the second send this lesson exists to prevent.
+1. **Keeping a balance in a column.** One day it disagrees with the entries.
+2. **Correcting an old line.** Then nobody can see what happened. Add a movement that puts it right.
+3. **Trying a refund again after a timeout.** That's how money goes out twice.
+4. **Writing it into the books when the staff asks.** The bank may still say no.
+5. **Trusting the news to name the refund.** It names the payment. Ask for the list.
+
+What this version doesn't do:
+
+- A refund doesn't change the order. A paid order whose money went back still looks paid, and Mama's daily summary still counts it.
+- Paystack can answer `needs-attention`: then it wants the customer's bank account. We only log that.
+- The customer gets no email about it. That's practice 2.
+- Paystack gives nothing back [after a year](https://support.paystack.com/en/articles/2127106). It says no, and the refund is `failed`.
 
 ## Check your understanding
 <!-- bite: 03bfcf73-65e0-4706-bfc2-e1432ca4c61c -->
@@ -887,150 +1539,104 @@ Only the new and changed files are shown.
 Try each one before you open the answer.
 
 1. <!-- q: open id="87d5788f" -->
-   A payment of 250,000 kobo is captured, and Paystack reports a fee of 7,500 kobo. Write the capture movement's entries, and check they add up to zero.
+   A payment of 250,000 kobo comes in, and Paystack reports a fee of 7,500 kobo. Write down the three entries, and check that they add up to zero.
 
    <details><summary>Answer</summary>
 
-   `customers` −250,000, `mama_put` +242,500, `paystack_fees` +7,500. Then −250,000 + 242,500 = −7,500, and −7,500 + 7,500 = 0.
+   `customers` −250,000, `mama_put` +242,500, `paystack_fees` +7,500. And 242,500 + 7,500 = 250,000, so the sum is zero.
 
    </details>
 
 2. <!-- q: mcq id="df3e6c9f" -->
    Why does the ledger have no `balance` column?
 
-   - [x] A stored balance can drift from the entries; a sum of the entries can't
-   - [ ] Postgres can't store negative numbers in a balance
-   - [ ] Balances are kept in Redis instead
-   - [ ] Paystack sends the balance in every webhook
+   - [x] A stored balance can disagree with the entries, and their sum can't
+   - [ ] PostgreSQL can't store negative numbers
+   - [ ] Paystack sends the balance with every webhook
+   - [ ] Adding up is faster than reading one number
 
    <details><summary>Answer</summary>
 
-   If a bug updates one and not the other, a stored balance disagrees with the entries and you can't tell which is right. Working the balance out from the entries means it can never disagree with them.
+   If a bug changes one and not the other, you have two answers and don't know which is right. It does cost something: adding up many rows is slower than reading one.
 
    </details>
 
 3. <!-- q: mcq id="8d5e9c40" -->
-   The refund job marks a refund `sending`, calls Paystack, and the call times out. What does the job do?
+   The job marks a refund as `sending` and calls Paystack. After ten seconds there's still no answer. What does the job do?
 
-   - [x] Leaves it in `sending` and doesn't retry, so a person checks Paystack
-   - [ ] Retries at once, since a timeout means Paystack never got it
-   - [ ] Marks it `failed` and asks staff to try again
-   - [ ] Posts the refund to the ledger, since it probably worked
+   - [x] It leaves it in `sending` and doesn't send it again
+   - [ ] It tries again at once, because Paystack surely never got it
+   - [ ] It marks it as `failed`, so that somebody can ask for it again
+   - [ ] It writes it into the books, because it probably worked
 
    <details><summary>Answer</summary>
 
-   A timeout says nothing about whether Paystack accepted it. A retry could send the money twice, and a partial refund would be accepted again. So the processor returns `"unknown"`, the refund stays in `sending`, and it is never thrown into the worker's retry machinery.
+   No answer means "we don't know". If the money is already on its way, sending again pays twice. Marking it as `failed` is just as dangerous, because then the staff may ask for it again.
 
    </details>
 
-4. <!-- q: open id="4f5fe529" -->
-   A payment of 200,000 kobo with a reported fee of 5,000 kobo is later refunded in full. What is the `mama_put` account's total for this payment, in kobo, and what does it mean?
+4. <!-- q: exact id="41639bdf" answer="288000" -->
+   A payment of 400,000 kobo comes in, with a fee of 12,000. Then 100,000 go back. How many kobo of it does Mama have?
 
    <details><summary>Answer</summary>
 
-   Capture: +195,000 to `mama_put`. Refund: −200,000. Total 195,000 − 200,000 = −5,000 kobo: Paystack kept its 5,000 kobo fee when the money went back, so the refunded payment cost Mama ₦50.
+   400,000 − 12,000 = 388,000 came in for her. 388,000 − 100,000 = **288,000**.
 
    </details>
 
-5. <!-- q: gap id="8057e65d" answers="processed" -->
-   A refund's money is posted to the ledger when Paystack says the refund is ___, not when staff ask for it.
+5. <!-- q: exact id="bb32207c" answer="150000" -->
+   A payment of 300,000 kobo has three refunds: `processed` 120,000, `pending` 30,000 and `failed` 90,000. How many kobo can still go back?
 
    <details><summary>Answer</summary>
 
-   Processed. Until the `refund.processed` webhook arrives, the money hasn't moved, so the ledger doesn't say it has.
+   The failed one doesn't count. 300,000 − 120,000 − 30,000 = **150,000**. The one that's `pending` counts, although it isn't in the books yet.
 
    </details>
 
-6. <!-- q: open id="29428cad" -->
-   Two staff members refund the same succeeded payment at the same moment, each asking for the whole remaining amount. What stops the second one, and where exactly?
+6. <!-- q: gap id="8057e65d" answers="processed" -->
+   A refund goes into the ledger when its status becomes ___.
 
    <details><summary>Answer</summary>
 
-   `PgRefundsRepository.request` locks the payment row with `SELECT ... FOR UPDATE` before summing earlier refunds. The first transaction commits its refund row; the second then wakes, re-reads `taken` including that refund, finds nothing left, and answers `too-much` — the lock serialises the check, it doesn't just speed it up.
+   Processed. Before that, the money hasn't moved.
 
    </details>
 
-## Check your understanding: worked problems
-<!-- bite: 1a19a74d-2074-4d21-bdd1-2df6de67b630 -->
-
-Work each one before you open the answer. Fresh numbers; the method is the lesson's.
-
-1. <!-- q: exact id="bb32207c" answer="150000" -->
-   A payment of 300,000 kobo has three refunds that haven't failed: processed 120,000 and pending 30,000. A fourth refund failed for 90,000. How many kobo are left to refund?
+7. <!-- q: open id="29428cad" -->
+   Two cooks refund the whole payment at the same moment. What stops the second one, and where?
 
    <details><summary>Answer</summary>
 
-   Taken counts everything except failed: 120,000 + 30,000 = 150,000. Left is 300,000 − 150,000 = **150,000**. The failed 90,000 is ignored — it never moved money.
-
-   </details>
-
-2. <!-- q: exact id="41639bdf" answer="288000" -->
-   A payment of 400,000 kobo, reported fee 12,000 kobo, is captured. A processed refund of 100,000 kobo follows. What is the `mama_put` balance contribution of this payment, in kobo?
-
-   <details><summary>Answer</summary>
-
-   Capture puts 400,000 − 12,000 = 388,000 into `mama_put`. The refund takes 100,000 out: 388,000 − 100,000 = **288,000**.
-
-   </details>
-
-3. <!-- q: exact id="a2997dfb" answer="175500" -->
-   A capture movement for 180,000 kobo with a reported fee of 4,500 kobo: what is the `mama_put` entry?
-
-   <details><summary>Answer</summary>
-
-   180,000 − 4,500 = **175,500** kobo — the fee Paystack reported, subtracted once, at capture.
-
-   </details>
-
-4. <!-- q: mcq id="d6b6384d" -->
-   Where does the fee on a capture come from, in this subject?
-
-   - [x] The fee Paystack reports in the verify answer and the webhook — never a fee we calculate
-   - [ ] Our own percentage, written in `application.properties`
-   - [ ] The amount the customer was charged on top
-   - [ ] A monthly invoice, divided by the month's payments
-
-   <details><summary>Answer</summary>
-
-   Both doors carry `fees` in the provider's answer (`SeenPayment.feesKobo`), recorded on the payment and posted to `paystack_fees` in the settle transaction. Provider prices change; a calculated fee would quietly disagree with the statement reconciliation compares against.
+   `findByReferenceForUpdate` in `request`. The first cook's transaction holds the row. The second one waits there. Then it adds up the refunds, sees the first one, and answers `refund-too-large`.
 
    </details>
 
 ## Practice
 <!-- bite: 18b72658-404a-42e8-888f-fa187751f518 -->
 
-1. Add the migration, `Ledger`/`PgLedger`, the fee through `settle` and the capture in `markSucceeded` (twin and fakes grown in the same change), and run the balance queries.
-2. Add the refunds repository, route, permission and idempotency scope, the provider refund, the job, the sweeper lines and the two refund webhooks.
-3. With Paystack's test keys, pay for an order, refund ₦500 of it, then try to refund more than is left.
+1. Pay for one order in two tabs, and watch the money go back. Then make the fake `silent` and give ₦500 back. How long does the refund stay `pending`, and who finds it?
+2. Send the customer an email when a refund is `processed`. In which transaction do you write the job down, so that the email comes once?
+3. Tunde refunded the wrong payment, and the customer brought ₦500 back in cash. Which movement would you add? Do you need a new account?
 
-**Done when** the balance query shows the fee in `paystack_fees`; the ₦500 refund is `processed` with a matching ledger movement; the too-large refund gets `422 refund-too-large` naming what is left; paying one order twice creates exactly one `paid-twice` refund with its job in the settle transaction; a forced timeout leaves one refund in `sending` and sends nothing twice; and the "should find nothing" query finds nothing.
-
-## Tradeoffs and limits
-<!-- bite: 991f59dd-1005-46f7-ada4-187344bc2a00 -->
-
-- **A refund in `sending` needs a person, forever, until they look.** That is the price of never sending twice, and part 5 lists them every morning so the price is paid on time. A dashboard button to re-drive one would need the same check-then-act discipline as the job, not a raw status rewrite.
-- **The ledger trusts the fee Paystack reports.** If they misreport, our books are wrong in their direction — which is detectable tomorrow (part 5 compares fees), not preventable today.
-- **No correcting-movement UI.** `correction` exists in the kind vocabulary, but nothing posts one yet: a correction is a staff-and-accountant decision, and inventing its interface here would spend the lesson on the wrong surface.
-- **`RefundRequested` carries only the id.** The route's answer is a receipt for a decision, not the refund's state; the state lives in the refunds table and arrives by webhook.
+**Done when** the double payment goes back without your help, a refund with a timeout goes out only once, and the question that should never find anything finds nothing.
 
 ## Before moving on
 <!-- bite: 08483503-aeba-49ac-8a70-c90bf1454012 -->
 
-Every naira now has a trail: in from the customer, out to Paystack's fees, back to the customer when something went wrong. The books balance by construction, and a refund can't go out twice.
+Every kobo has a trail now: from the customer, to Mama and Paystack, and sometimes back.
 
-But it's all *our* side of the story. What if a webhook never arrived and a customer paid without us knowing? What if Paystack collected a different amount from the one we asked for? Our ledger would balance perfectly and still be wrong.
+But it's *our* trail. If Paystack counted something that we never heard of, all our sums are still zero.
 
-**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/045-payments-and-webhooks-5|Payments and Webhooks 5: Reconciling with Paystack Every Morning]]. Comparing our books with Paystack's, one Lagos day at a time.
+**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/045-payments-and-webhooks-5|Payments and Webhooks 5: Reconciling with Paystack Every Morning]]. We put our books next to theirs.
 
 ## Related
 <!-- bite: b72c2130-be80-4c1a-a1ea-af958c62e8c4 -->
 
-- [[backend/frameworks/spring-boot/05-what-real-products-need/043-background-jobs-3|Previous: Background Jobs and Queues 3]] — the slot claim this arc's morning job will ride
-- [[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|Transactions and Isolation 1]] — the `FOR UPDATE` that keeps two refunds from overspending a payment
-- [[backend/frameworks/spring-boot/02-the-core-backend/017-transactions-and-isolation-2|Transactions and Isolation 2]] — conditional updates arbitrating at a key, again
+- [[backend/frameworks/spring-boot/05-what-real-products-need/043-background-jobs-3|Previous: Background Jobs 3]]
+- [[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|Transactions and Isolation 1]]: the lock that keeps two cooks apart
 
 ## About this lesson
 <!-- bite: 776c2581-351d-4c37-b62a-91855657278d -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/05-what-real-products-need/042-payments-and-webhooks-4|Payments and Webhooks 4: Refunds and a Ledger That Balances]]. Written from that lesson in Spring idiom (the ledger `post` joining the caller's thread-bound transaction through the one `NamedParameterJdbcTemplate` instead of the siblings' hand-passed connection; the paid-twice refund and its job decided inside `markSucceeded`'s transaction on Background Jobs 1's receipt pattern, so `settle`'s String verdicts survive unchanged; `ProviderRefusedException` kept internal and plain beside `ErrorKind.UPSTREAM`, with the processor returning `"unknown"` rather than throwing into the worker's retry; the webhook dispatching on event before parsing, because a refund payload has no charge shape; `Action.PAYMENTS_REFUND` forcing its policy case at compile time; the route unversioned on this subject's one mount), against the post-Background-Jobs-3 state (pin 44 → 45 = 14 public + 7 login + 24 permission, policy cells 24 → 27), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the capture and refund sums (285,500 in, −14,500 after a full refund), the left-to-refund arithmetic (200,000 left of 300,000 with a failed refund ignored) and the pin and migration derivations were modelled in the batch diagram script (`scripts/diagrams/spring_batch8.py`, asserted before drawing) — but no Maven resolution, no `RestClient` refund call, no webhook delivery, no `FOR UPDATE` contention and no HTTP answer was observed, there being no Spring jars locally and no network installs; `is4xxClientError` on the thrown response exception, `treeToValue` on the refund payload shape, the partial-index `ON CONFLICT DO NOTHING` inference and the `Charge` record's new component head this batch's live-check list. Lessons pin `postgres:17`; the `V016` ledger, refunds and paid-twice SQL was exercised verbatim on a labelled scratch `postgres:16-alpine`.
-- **Level:** Advanced. Lesson 44, part 4 of 5 on payments (the numbering continues the payments arc across the jobs lessons), in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers double-entry ledgers (movements, entries, append-only), recording Paystack's reported fee, refunds locked against over-refunding, an automatic refund for a double payment decided in the settle transaction, mark-before-send for money with no retry on an unknown outcome, and refund webhooks posting only when processed.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All tests pass. The app, a worker and the fake Paystack ran as separate programs for "Trying it", with one refund that got no answer in time. The migration also ran on a database that already had a payment. The real Paystack was never called: the shape of its answers comes from its documentation. We broke it on purpose eleven times (no lock, failed refunds counted, sent twice, no answer taken for a no, a no taken for no answer, books too early, a double payment not in the books or not sent back, a movement that doesn't balance, books that can be changed, a refund matched without looking at the amount), and the tests noticed each one.
+- **Level:** Advanced. Lesson 44, part 4 of 5 on payments, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers double entry, a ledger that only grows, refunds that never exceed the payment, sending at most once, and finding out what became of a refund.

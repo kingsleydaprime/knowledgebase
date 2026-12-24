@@ -2,209 +2,368 @@
 id: 753a1d3b-f841-4fa5-98b8-b8d6a8bf66b5
 ---
 
-# Short Links 1: Codes, Redirects and Safe Destinations
+# Short Links 1: Codes, Safe Destinations and Redirects
 
-**A short link is a short address that your server answers by sending the browser somewhere else.**
+**A short link is a small code that stands for a long address.**
 
 ## Before you start
 <!-- bite: 79631fd6-3ced-498a-a857-237a240abed7 -->
 
-You should have staff roles and `@RequiresPermission` from [[backend/frameworks/spring-boot/04-who-can-do-what/030-authorization-1|Authorization 1]], validation records from [[backend/frameworks/spring-boot/02-the-core-backend/009-validation-2|Input Validation 2]], and the cache from [[backend/frameworks/spring-boot/05-what-real-products-need/047-caching-2|Caching with Redis 2]].
+You should have the roles from [[backend/frameworks/spring-boot/04-who-can-do-what/030-authorization-1|Authorization 1]], and the headers from [[backend/frameworks/spring-boot/04-who-can-do-what/032-security-1|Security 1]].
 
 After this lesson you will be able to:
 
-1. Turn a database sequence into short codes that can never collide.
-2. Allow links only to places you trust, so your short links can't be used for phishing.
-3. Answer a short link with the right status: 302, 404 or 410.
+1. Make short codes that are never the same, without checking.
+2. Stop your links from leading people to somebody else's page.
+3. Choose between `301`, `302`, `404` and `410`, and say why.
 
 ## What a short link is
 <!-- bite: d9e97f0f-8a54-41b4-b607-8c9af9fa104d -->
 
-Mama is printing 5,000 flyers for the December promo. The link to the promo page is 71 characters long, too long for an SMS and too ugly for paper. Can Mama Put make its own short links? `mamaput.ng/l/4c92` is stored next to a long address, and when someone opens it, the server answers "go there instead" with a redirect. The short part, `4c92`, is the **code**. Nothing about the long address is in the code; the database remembers which goes with which.
-
-This is part 1 of 2. Here we make codes, check where links may point, and redirect. Part 2 makes redirects fast for a link everyone is clicking at once, and counts the clicks without slowing anything down.
-
-## Where we stopped
-<!-- bite: 753a1689-9a54-4116-8e0c-6e60f40b9f8c -->
-
-Mama Put's pages have long addresses. The December promo is:
+Mama wants to send a text message: "Friday special! Look:" and then this address:
 
 ```text
-https://mamaput.ng/menu?dish=jollof&utm_source=flyer&utm_campaign=december-promo
+https://mamaput.example/menu?dish=jollof&utm_source=sms&utm_campaign=friday-special
 ```
 
-That's 71 characters. An SMS holds 160, and Mama wants to say more than the link. On a flyer, nobody types it.
+That's 83 characters, and a message has 160. So we make `https://mamaput.example/l/1000`, which has 30. The database knows which address belongs to `1000`. Whoever opens the short one is sent to the long one.
 
-Caching made the menu fast. The same ideas will make short links fast in part 2. First we need the links.
+This lesson makes the links. The next one makes them fast, for the moment when thousands of people tap on the same one.
 
 ## Think of it like this
 <!-- bite: dac10002-116b-4ba9-8820-9f871a71c251 -->
 
-Mama's shop has numbered lockers by the door. She keeps a book: locker 41 holds Ada's order, locker 42 holds Bayo's. A customer only needs to remember "42". The number is short because the book holds everything else.
+You leave your coat at a party and get a ticket with a number. The ticket says nothing about your coat. It's just short, and somebody has a list. The numbers are given out in order, so nobody ever gets the same one.
 
-Mama hands out locker numbers in order, so two customers never get the same one, and she never has to check.
-
-**Where the picture stops working.** A locker holds something. A short link holds only an address, and the server sends you to it without looking at what's there. If anyone could put any address in, they could send Mama's customers anywhere, under Mama's name. Step 4 is about that.
+**Where the picture stops working.** A coat ticket is for one person, once. Our link is for everybody who sees it, as often as they like.
 
 ## Terms used in this lesson
 <!-- bite: 71e43d34-dfd5-4721-9de8-37eff395d51f -->
 
-1. **Code**: This is the short part of a short link, such as `4c92`.
-2. **Redirect**: This is an answer that tells the browser to go to another address. It has a 3xx status and a `Location` header.
-3. **Base 62**: This is a way of writing numbers with 62 symbols: the digits, then `a` to `z`, then `A` to `Z`. It's how a big number becomes a short code.
-4. **Sequence**: This is a Postgres counter that hands out the next number, never the same one twice, even to transactions running at the same moment.
-5. **Open redirect**: This is a link on a trusted site that sends people anywhere the link's creator chose. Attackers love them, because the link looks trustworthy.
+1. **Code**: The short part, such as `1000`.
+2. **Redirect**: An answer that says "go there instead". It has a status that starts with 3, and a `Location` header.
+3. **Base 62**: Writing numbers with 62 digits instead of 10: `0` to `9`, `a` to `z`, `A` to `Z`.
+4. **Sequence**: A counter in PostgreSQL. It never gives out the same number twice, even if two people ask at the same moment.
+5. **Open redirect**: A link on a trusted site that leads anywhere. Thieves love them.
 
-## Step 1: the numbers
-<!-- bite: 28f3a35b-d1e5-4cbe-819c-184c2aefa67d -->
+**About the name in this lesson.** Nobody can own a name that ends in `.example`. It's reserved for books and lessons, so none of our links leads to a real site.
 
-A few rough sums decide the design before any code.
-
-1. **Links**: Mama makes maybe 10,000 a month (flyers, SMS campaigns, one per rider sticker). That's 120,000 a year. At about 200 bytes a row, 24 MB. Nothing for Postgres.
-2. **Codes**: with 62 symbols, 4 characters give $62^4 = 14{,}776{,}336$ codes, and 5 give $62^5 = 916{,}132{,}832$. Four characters last a very long time.
-3. **Redirects**: about 100 a second at a busy lunchtime, and when a promo goes out by SMS, most of them are for **one** link.
-
-So the table is small, the codes stay short, and the hard part is the redirect for one very popular link. That's part 2.
-
-## Step 2: codes from a sequence
+## Step 1: from numbers to codes
 <!-- bite: 84140ac9-2ba8-4b32-ab74-f8fcb87df56d -->
 
-Two ways to make codes:
+We could take five letters by chance. But then two links may get the same code sooner or later, so we'd have to check each time, and try again.
 
-1. **Random**: pick 5 random characters. Simple, but two links can get the same code. With 100,000 links you'd expect about 5 clashes, out of 916 million possible codes. (That's the **birthday problem**: clashes grow with the *square* of the number of links.) So random codes need a unique index and a retry.
-2. **From a sequence**: take the next number from a Postgres sequence and write it in base 62. Different numbers always give different codes. No clash is possible, so nothing to check.
+It's easier to count. Every link gets the next number, and we write that number with 62 digits. Different numbers always give different codes. There's nothing to check.
 
-We use the sequence. `links/Base62.java` — a `long` is exact for every id a sequence will ever hand out here (the furthest code anyone prints is far below $2^{63}$), and appending-then-reversing is the Java spelling of writing digits from the right:
+`links/Base62.java`:
 
 ```java
 package com.mamaput.mamaput.links;
 
+/** Writes numbers with 62 digits instead of 10, so they get shorter. */
 public final class Base62 {
 
-    private static final String ALPHABET =
+    private static final String DIGITS =
             "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
     private Base62() {
     }
 
-    public static String toCode(long n) {
-        if (n < 0) {
-            throw new IllegalArgumentException("negative id: " + n);
-        }
+    /** For numbers from 0 up. */
+    public static String of(long number) {
         StringBuilder code = new StringBuilder();
+        long rest = number;
         do {
-            code.append(ALPHABET.charAt((int) (n % 62)));
-            n /= 62;
-        } while (n > 0);
+            code.append(DIGITS.charAt((int) (rest % 62)));   // the last digit comes first
+            rest /= 62;
+        } while (rest > 0);
         return code.reverse().toString();
-    }
-
-    public static long fromCode(String code) {
-        long n = 0;
-        for (int i = 0; i < code.length(); i++) {
-            int digit = ALPHABET.indexOf(code.charAt(i));
-            if (digit < 0) {
-                throw new IllegalArgumentException("bad code: " + code);
-            }
-            n = n * 62 + digit;
-        }
-        return n;
     }
 }
 ```
 
-It's the same as writing a number in base 10, digit by digit from the right, with 62 digits instead of 10.
+You know this from ordinary numbers: 1,000,000 divided by 10 leaves the last digit. Here we divide by 62:
 
-## Worked example 1: 1,000,000 in base 62, and how long four characters last
-<!-- bite: 29017dce-e578-4178-bb23-00e8ff048ce1 -->
+| Divide | Result | Remainder | Digit |
+|---|---|---|---|
+| 1,000,000 ÷ 62 | 16,129 | 2 | `2` |
+| 16,129 ÷ 62 | 260 | 9 | `9` |
+| 260 ÷ 62 | 4 | 12 | `c` |
+| 4 ÷ 62 | 0 | 4 | `4` |
 
-Divide, one step per line, reading remainders from last to first:
+Read the digits from the bottom to the top: `4c92`.
 
-$$\begin{aligned}
-1000000 / 62 &= 16129 &&\text{remainder } 2 \\
-16129 / 62 &= 260 &&\text{remainder } 9 \\
-260 / 62 &= 4 &&\text{remainder } 12 \\
-4 / 62 &= 0 &&\text{remainder } 4
-\end{aligned}$$
+![Numbers and their codes in base 62: 238,328 is 1000, the next number is 1001, and 1,000,000 is 4c92. Four characters are enough up to 14,776,335, which is four times the letter Z.](../../../images/sb8-base62.svg)
 
-Remainders last-to-first: 4, 12, 9, 2. In the alphabet (0–9, then a–z, then A–Z), 12 is `c`, so the code is **`4c92`**, and `fromCode("4c92")` walks it back to 1,000,000.
+**What this costs us.** Whoever gets `1000` can try `1001`. For links on a flyer that's fine, because everybody may see them. For something private, such as a receipt, take a long random code. And `0` and `O`, or `l` and `1`, look alike. Our links are for tapping. If people had to type them from paper, we'd leave those letters out.
 
-How long do 4 characters last? The sequence starts at $62^3 = 238{,}328$ (Step 3), and 4 characters hold up to $62^4 - 1 = 14{,}776{,}335$ (four `Z` characters). Codes available from the start:
-
-$$\begin{aligned}
-14776336 - 238328 &= 14538008 &&\text{subtract} \\
-14538008 / 120000 &= 121.15 &&\text{divide (links a year)} \\
-&\approx 121 &&\text{whole years}
-\end{aligned}$$
-
-At 10,000 links a month, four characters last about **121 years**. The batch diagram script asserts the round trip the slow way too: 100,000 consecutive ids from the start give 100,000 different codes, each decoding back to its id.
-
-## Seeing base 62
-<!-- bite: b8d67721-77e0-43af-b643-41d06f35002f -->
-
-A few ids from the sequence, and the codes they become.
-
-![Codes from a sequence: id 238328, which is 62 cubed, is 1000 in base 62, the next id is 1001, and 1000000 is 4c92; four characters last until 14776335, which is four Z characters, about 121 years at 10000 links a month; no two ids give the same code.](../../../images/sb8-base62.svg)
-
-## Step 3: the table
+## Step 2: the table
 <!-- bite: 67a46bc9-443a-4609-8926-60a53403d2a6 -->
 
-No migration since V017 (caching needed none), so the next number is **V018** — `src/main/resources/db/migration/V018__links.sql`:
+`db/migration/V019__links.sql`:
 
 ```sql
--- Start at 62^3, so every code has at least 4 characters and the first links don't say "we have made 3".
+-- 238328 is 62 * 62 * 62, the first number that has four digits in base 62.
 CREATE SEQUENCE link_ids START 238328;
 
 CREATE TABLE links (
-  id          bigint      PRIMARY KEY,
-  code        text        NOT NULL UNIQUE,
-  url         text        NOT NULL CHECK (length(url) <= 2000),
-  created_by  bigint      NOT NULL REFERENCES users (id),
-  expires_at  timestamptz,                -- a promo can end on its own
-  disabled_at timestamptz,                -- staff can switch a link off
-  clicks      bigint      NOT NULL DEFAULT 0,
-  created_at  timestamptz NOT NULL DEFAULT now()
+    code        text        PRIMARY KEY,
+    url         text        NOT NULL CHECK (length(url) <= 2000),
+    created_by  bigint      NOT NULL REFERENCES users (id),
+    created_at  timestamptz NOT NULL DEFAULT now(),
+    expires_at  timestamptz,             -- a special ends by itself
+    disabled_at timestamptz,             -- or the staff ends it
+    clicks      bigint      NOT NULL DEFAULT 0
 );
+CREATE INDEX links_newest ON links (created_at DESC);
 ```
 
-`code` is unique even though the sequence already makes clashes impossible. It's cheap, and it guards against a future bug, such as someone changing the alphabet.
+We start at 238,328, so that the first code is `1000` and not `1`. All codes have at least four characters, and nobody sees that we only have three links. Up to `ZZZZ` there's room for 14.5 million links.
 
-Sequential codes have one weakness: they can be guessed in order. Anyone who sees `4c92` can try `4c93`. For public flyer links, that's fine; they're meant to be seen. If links were private (a link to Ada's receipt, say), you would use long random codes, 10 or more characters, with the unique index, so nobody could walk through them.
-
-## Step 4: safe destinations
-<!-- bite: d08426a5-0b76-41fd-acc1-8b2508f93b4e -->
-
-A redirect sends people wherever the link says, with `mamaput.ng` at the front. Picture a phishing message: "Your Mama Put order failed, pay again here: `mamaput.ng/l/5xQ2`". It looks real, because it *is* Mama Put's site. It sends Ada to a fake Paystack page. That's an **open redirect**, and it's why short links must check their destinations.
-
-Only staff can create links, but a staff account can be stolen. So links may only point to places Mama trusts, listed in config: `mama.put.link-hosts=mamaput.ng,www.mamaput.ng` in `application.properties` (environment-overridable in this subject's usual spelling).
-
-The check, in `links/LinksService.java`, uses `java.net.URI` — argued aloud against the siblings' `URL` parsing: `URI` refuses malformed input at construction (a destination with spaces or illegal characters never gets as far as a host comparison), and `getHost()` returns the *parsed* host or null, never a substring somebody smuggled past a string check. A null host is a refusal, which is the safe direction:
+`links/Link.java`:
 
 ```java
-    private void checkDestination(String rawUrl) {
-        java.net.URI uri;
-        try {
-            uri = java.net.URI.create(rawUrl);
-        } catch (IllegalArgumentException ex) {
-            throw new LinkDestinationException("link-bad-url",
-                    "That link address is not a valid address.");
-        }
-        if (!"https".equals(uri.getScheme())) {
-            throw new LinkDestinationException("link-not-https",
-                    "Short links must go to an https address.");
-        }
-        if (uri.getUserInfo() != null) {
-            throw new LinkDestinationException("link-has-login",
-                    "Short links can't carry a username or password.");
-        }
-        if (uri.getHost() == null || !allowedHosts.contains(uri.getHost())) {
-            throw new LinkDestinationException("link-host-not-allowed",
-                    "Short links can only go to " + String.join(", ", allowedHosts) + ".");
-        }
+package com.mamaput.mamaput.links;
+
+import java.time.Instant;
+import java.time.OffsetDateTime;
+
+public record Link(String code, String url, OffsetDateTime createdAt,
+                   OffsetDateTime expiresAt, OffsetDateTime disabledAt, long clicks) {
+
+    public boolean hasEnded(Instant now) {
+        return disabledAt != null || (expiresAt != null && !now.isBefore(expiresAt.toInstant()));
     }
+}
 ```
 
-with `allowedHosts` a `Set<String>` built in the constructor from the comma-split property — a set, so the comparison is exact membership. One exception class carries all four codes, the kind always `RULE_BROKEN` (422) because the address was well-formed enough to judge and the judgement is ours:
+`links/LinksRepository.java`:
+
+```java
+package com.mamaput.mamaput.links;
+
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.Optional;
+
+public interface LinksRepository {
+
+    Link create(String url, long createdBy, OffsetDateTime expiresAt);
+
+    /** Counts a click, and says where the link goes. */
+    Optional<Link> click(String code);
+
+    /** Switches it off. If it's off already, it keeps the first time. */
+    Optional<Link> disable(String code);
+
+    List<Link> newest(int limit);
+}
+```
+
+`links/PgLinksRepository.java`:
+
+```java
+package com.mamaput.mamaput.links;
+
+import java.time.OffsetDateTime;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("postgres")
+public class PgLinksRepository implements LinksRepository {
+
+    private static final RowMapper<Link> LINK = (rs, rowNum) -> new Link(
+            rs.getString("code"), rs.getString("url"), rs.getObject("created_at", OffsetDateTime.class),
+            rs.getObject("expires_at", OffsetDateTime.class), rs.getObject("disabled_at", OffsetDateTime.class),
+            rs.getLong("clicks"));
+
+    private final NamedParameterJdbcTemplate jdbc;
+
+    public PgLinksRepository(NamedParameterJdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @Override
+    public Link create(String url, long createdBy, OffsetDateTime expiresAt) {
+        long number = jdbc.queryForObject("SELECT nextval('link_ids')", Map.of(), Long.class);
+        Map<String, Object> params = new HashMap<>();   // Map.of doesn't allow null
+        params.put("code", Base62.of(number));
+        params.put("url", url);
+        params.put("createdBy", createdBy);
+        params.put("expiresAt", expiresAt);
+        return jdbc.queryForObject("""
+                INSERT INTO links (code, url, created_by, expires_at)
+                VALUES (:code, :url, :createdBy, :expiresAt) RETURNING *""", params, LINK);
+    }
+
+    @Override
+    public Optional<Link> click(String code) {
+        return jdbc.query("UPDATE links SET clicks = clicks + 1 WHERE code = :code RETURNING *",
+                Map.of("code", code), LINK).stream().findFirst();
+    }
+
+    @Override
+    public Optional<Link> disable(String code) {
+        return jdbc.query("""
+                UPDATE links SET disabled_at = coalesce(disabled_at, now()) WHERE code = :code RETURNING *""",
+                Map.of("code", code), LINK).stream().findFirst();
+    }
+
+    @Override
+    public List<Link> newest(int limit) {
+        return jdbc.query("SELECT * FROM links ORDER BY created_at DESC LIMIT :limit", Map.of("limit", limit), LINK);
+    }
+}
+```
+
+`click` counts and reads in one statement. If the insert in `create` fails, its number is lost, and there's a gap. That's no problem: we have enough numbers.
+
+`links/InMemoryLinksRepository.java` is for the app without a database:
+
+```java
+package com.mamaput.mamaput.links;
+
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.UnaryOperator;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("!postgres")
+public class InMemoryLinksRepository implements LinksRepository {
+
+    private final Map<String, Link> links = new LinkedHashMap<>();
+    private long nextNumber = 238328;
+
+    @Override
+    public synchronized Link create(String url, long createdBy, OffsetDateTime expiresAt) {
+        Link link = new Link(Base62.of(nextNumber++), url, OffsetDateTime.now(), expiresAt, null, 0);
+        links.put(link.code(), link);
+        return link;
+    }
+
+    @Override
+    public Optional<Link> click(String code) {
+        return change(code, link -> new Link(link.code(), link.url(), link.createdAt(),
+                link.expiresAt(), link.disabledAt(), link.clicks() + 1));
+    }
+
+    @Override
+    public Optional<Link> disable(String code) {
+        return change(code, link -> link.disabledAt() != null ? link : new Link(link.code(), link.url(),
+                link.createdAt(), link.expiresAt(), OffsetDateTime.now(), link.clicks()));
+    }
+
+    private synchronized Optional<Link> change(String code, UnaryOperator<Link> how) {
+        return Optional.ofNullable(links.computeIfPresent(code, (same, link) -> how.apply(link)));
+    }
+
+    @Override
+    public synchronized List<Link> newest(int limit) {
+        return new ArrayList<>(links.values()).reversed().stream().limit(limit).toList();
+    }
+}
+```
+
+## Step 3: links may only lead to our own pages
+<!-- bite: d08426a5-0b76-41fd-acc1-8b2508f93b4e -->
+
+Imagine this message: "Your order failed. Pay again: `https://mamaput.example/l/5xQ2`". It looks real, because it really is our site. If the link leads to a copy of the Paystack page, Ada loses her money, and trusts nobody called Mama Put again.
+
+Only the staff can make links, but a staff account can be stolen. So we keep a list of allowed hosts. In `application.properties`:
+
+```properties
+mama.put.public-url=${PUBLIC_URL:http://localhost:8080}
+mama.put.link-hosts=${LINK_HOSTS:mamaput.example,www.mamaput.example}
+```
+
+`links/LinksService.java`:
+
+```java
+package com.mamaput.mamaput.links;
+
+import java.net.URI;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+import java.util.Set;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+@Service
+public class LinksService {
+
+    private final LinksRepository links;
+    private final Set<String> allowedHosts;
+
+    public LinksService(LinksRepository links, @Value("${mama.put.link-hosts}") Set<String> allowedHosts) {
+        this.links = links;
+        this.allowedHosts = allowedHosts;
+    }
+
+    public Link create(NewLink input, long createdBy) {
+        return links.create(checked(input.url()), createdBy, input.expiresAt());
+    }
+
+    public Optional<Link> click(String code) {
+        // Whatever else somebody types, the database needn't see it.
+        return code.matches("[0-9a-zA-Z]{4,11}") ? links.click(code) : Optional.empty();
+    }
+
+    public Link disable(String code) {
+        return links.disable(code).orElseThrow(() -> new LinkNotFoundException(code));
+    }
+
+    public List<Link> newest() {
+        return links.newest(100);
+    }
+
+    /** Our links may only lead to our own pages. */
+    private String checked(String url) {
+        URI uri;
+        try {
+            uri = URI.create(url.trim());
+        } catch (IllegalArgumentException ex) {
+            throw new BadDestinationException("This isn't a valid address.");
+        }
+        if (!"https".equalsIgnoreCase(uri.getScheme())) {
+            throw new BadDestinationException("The address must start with https://.");
+        }
+        if (uri.getRawUserInfo() != null || uri.getPort() != -1) {
+            throw new BadDestinationException("The address can't have a user name or a port.");
+        }
+        if (uri.getHost() == null || !allowedHosts.contains(uri.getHost().toLowerCase(Locale.ROOT))) {
+            throw new BadDestinationException("A short link can only lead to: " + String.join(", ", allowedHosts));
+        }
+        return uri.toASCIIString();   // a header can't hold letters like ọ
+    }
+}
+```
+
+**Why not just look whether the text contains `mamaput.example`?** Because all of these do:
+
+| Address | Where it really leads |
+|---|---|
+| `https://evil.example/mamaput.example` | `evil.example` |
+| `https://evilmamaput.example/pay` | another name. Anybody can buy one that looks like ours |
+| `https://mamaput.example.evil.example/pay` | `evil.example` |
+| `https://mamaput.example@evil.example/pay` | `evil.example`. The first part is a user name |
+
+So `URI` takes the address apart, and we compare the *whole* host with our list. If `URI` can't read it, we refuse it. A browser is more patient there. It might read `https://mamaput.example\@evil.example` in its own way, so we don't let such an address in at all.
+
+The two exceptions, `links/BadDestinationException.java` and `links/LinkNotFoundException.java`:
 
 ```java
 package com.mamaput.mamaput.links;
@@ -212,186 +371,149 @@ package com.mamaput.mamaput.links;
 import com.mamaput.mamaput.shared.ApiException;
 import com.mamaput.mamaput.shared.ErrorKind;
 
-public class LinkDestinationException extends ApiException {
+public class BadDestinationException extends ApiException {
 
-    public LinkDestinationException(String code, String message) {
-        super(ErrorKind.RULE_BROKEN, code, message);
+    public BadDestinationException(String message) {
+        super(ErrorKind.RULE_BROKEN, "bad-destination", message);
     }
 }
 ```
 
-(The malformed-address case riding the same 422 is pinned against the siblings: Express's schema door answers it 400, Flask's 400 too. Here the whole destination policy — shape, scheme, host, userinfo — is one service rule with one door, so one exception; a malformed address is refused either way, and the difference is only which status a test asserts. Saying so beats discovering it.)
+```java
+package com.mamaput.mamaput.links;
 
-**Why exact host names matter.** Compare host names **exactly**, with a `Set`. The obvious shortcuts all let attackers through:
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
 
-1. **`url.contains("mamaput.ng")`** passes `https://evil.example/mamaput.ng`.
-2. **`hostname.endsWith("mamaput.ng")`** passes `evilmamaput.ng`, a domain anyone can buy.
-3. **`url.startsWith("https://mamaput.ng")`** passes `https://mamaput.ng.evil.example`.
+public class LinkNotFoundException extends ApiException {
 
-`URI.create` does the hard part: it finds the real host the browser will use. `https://mamaput.ng@evil.example` has host `evil.example` (and a userinfo besides), so the set refuses it on both counts. And only `https:`. A link to `javascript:alert(1)` or `data:...` runs code in the browser, under our site's name — its scheme is refused before its host is even considered.
+    public LinkNotFoundException(String code) {
+        super(ErrorKind.NOT_FOUND, "link-not-found", "There's no short link " + code + ".");
+    }
+}
+```
 
-## Step 5: creating a link
+## Step 4: the staff makes links
 <!-- bite: 6a75da03-16d1-4012-a0ad-119d1b1bec92 -->
 
-The repository takes the next number, makes the code, and inserts both. `links/Link.java` follows `Payment`'s shape — the row, whole, with the code it derived:
+A new permission in `auth/Action.java`: after `PAYMENTS_REFUND("payments:refund")`, add `LINKS_WRITE("links:write")`. In `auth/Policy.java`, the staff gets it:
+
+```java
+            case MENU_WRITE, ORDER_UPDATE_STATUS, ORDER_LIST_ALL, JOBS_READ, JOBS_RUN, PAYMENTS_REFUND,
+                 LINKS_WRITE -> isStaff(actor);
+```
+
+`links/NewLink.java` is what they send, and `links/LinkView.java` is what they see:
 
 ```java
 package com.mamaput.mamaput.links;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.time.OffsetDateTime;
 
-public record Link(long id, String code, String url, long createdBy,
-                   OffsetDateTime expiresAt, OffsetDateTime disabledAt,
-                   long clicks, OffsetDateTime createdAt) {
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record NewLink(
+        @NotBlank @Size(max = 2000) String url,
+        @Future OffsetDateTime expiresAt) {
 }
 ```
-
-and the PostgreSQL twin (`ROW_MAPPER` reading those columns in order, the `Payment` mapper's twin) begins:
-
-```java
-    @Override
-    public Link create(String url, long createdBy, java.time.OffsetDateTime expiresAt) {
-        Long id = jdbc.queryForObject("SELECT nextval('link_ids')", Map.of(), Long.class);
-        String code = Base62.toCode(id);
-        Map<String, Object> params = new HashMap<>();
-        params.put("id", id);
-        params.put("code", code);
-        params.put("url", url);
-        params.put("createdBy", createdBy);
-        params.put("expiresAt", expiresAt);
-        return jdbc.queryForObject(
-                "INSERT INTO links (id, code, url, created_by, expires_at) "
-                        + "VALUES (:id, :code, :url, :createdBy, :expiresAt) RETURNING *",
-                params, ROW_MAPPER);
-    }
-
-    @Override
-    public Optional<Link> findByCode(String code) {
-        List<Link> found = jdbc.query("SELECT * FROM links WHERE code = :code",
-                Map.of("code", code), ROW_MAPPER);
-        return found.isEmpty() ? Optional.empty() : Optional.of(found.get(0));
-    }
-
-    /** One statement: this click counted, this link read. Empty when the code was never made. */
-    @Override
-    public Optional<Link> follow(String code) {
-        List<Link> found = jdbc.query(
-                "UPDATE links SET clicks = clicks + 1 WHERE code = :code RETURNING *",
-                Map.of("code", code), ROW_MAPPER);
-        return found.isEmpty() ? Optional.empty() : Optional.of(found.get(0));
-    }
-
-    @Override
-    public Optional<Link> disable(String code) {
-        List<Link> found = jdbc.query(
-                "UPDATE links SET disabled_at = now() "
-                        + "WHERE code = :code AND disabled_at IS NULL RETURNING *",
-                Map.of("code", code), ROW_MAPPER);
-        return found.isEmpty() ? Optional.empty() : Optional.of(found.get(0));
-    }
-
-    @Override
-    public Page<Link> list(int offset, int limit) {
-        List<Link> items = jdbc.query(
-                "SELECT * FROM links ORDER BY id DESC LIMIT :limit OFFSET :offset",
-                Map.of("limit", limit, "offset", offset), ROW_MAPPER);
-        Long total = jdbc.queryForObject("SELECT count(*) FROM links", Map.of(), Long.class);
-        return new Page<>(items, total);
-    }
-```
-
-(the `HashMap` again because `expiresAt` may be null; `list` counts separately from fetching — Listing 1's window-count trick is for hot lists, and a staff list of links is not one. The in-memory twin mirrors the four methods over a synchronized map, sequence included in a 238,328-starting counter of its own.)
-
-A sequence never gives the same number twice, even if the `INSERT` then fails. A failed insert leaves a gap in the codes, which is harmless.
-
-The service composes check, create and view. `LinkView` is the field-selection discipline from Authorization 2 — records with fixed components, the short URL built where the presenter lives:
 
 ```java
 package com.mamaput.mamaput.links;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.OffsetDateTime;
 
-public record LinkView(String code, String shortUrl, String url, long clicks,
-                       OffsetDateTime expiresAt, OffsetDateTime disabledAt,
-                       OffsetDateTime createdAt) {
+/** What the staff sees. */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public record LinkView(String code, String shortUrl, String url, OffsetDateTime createdAt,
+                       OffsetDateTime expiresAt, OffsetDateTime disabledAt, long clicks) {
+
+    public static LinkView of(Link link, String publicUrl) {
+        return new LinkView(link.code(), publicUrl + "/l/" + link.code(), link.url(), link.createdAt(),
+                link.expiresAt(), link.disabledAt(), link.clicks());
+    }
 }
 ```
 
-```java
-    public LinkView create(com.mamaput.mamaput.auth.AuthUser actor, String url,
-                           java.time.OffsetDateTime expiresAt) {
-        checkDestination(url);
-        return view(links.create(url, actor.id(), expiresAt));
-    }
-
-    public java.util.Optional<LinkView> disable(String code) {
-        return links.disable(code).map(this::view);
-    }
-
-    public Page<LinkView> list(int page, int limit) {
-        Page<Link> found = links.list((page - 1) * limit, limit);
-        return new Page<>(found.items().stream().map(this::view).toList(), found.total());
-    }
-
-    private LinkView view(Link link) {
-        return new LinkView(link.code(), publicUrl + "/l/" + link.code(), link.url(),
-                link.clicks(), link.expiresAt(), link.disabledAt(), link.createdAt());
-    }
-```
-
-(`LinksService`'s constructor gains the repository, the `Clock`, the public URL `@Value` it already had from payments' sake, and the hosts property — appended, hand constructions updated. Note `disable` returns `Optional` here and the controller turns empty into the lesson's `LinkNotFoundException` (kind `NOT_FOUND`, code `link-not-found`) — the same shape `DishNotFoundException` has worn since Routing.)
-
-The routes, in `links/LinksController.java`, behind a new policy action, `links:write`, for staff. `Action` gains `LINKS_WRITE("links:write")` and the exhaustive switch its staff case in the same edit — policy cells 27 → 30 (3 roles × 10 actions):
+`links/LinksController.java`:
 
 ```java
-    public record CreateLink(
-            @jakarta.validation.constraints.NotBlank
-            @jakarta.validation.constraints.Size(max = 2000) String url,
-            java.time.OffsetDateTime expiresAt) {
+package com.mamaput.mamaput.links;
+
+import com.mamaput.mamaput.auth.Action;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.RequiresPermission;
+import com.mamaput.mamaput.shared.Envelope;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import java.net.URI;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@Tag(name = "Short links")
+@RestController
+@RequestMapping("/links")
+public class LinksController {
+
+    private final LinksService linksService;
+    private final String publicUrl;
+
+    public LinksController(LinksService linksService, @Value("${mama.put.public-url}") String publicUrl) {
+        this.linksService = linksService;
+        this.publicUrl = publicUrl;
     }
 
-    @PostMapping("/links")
+    @Operation(summary = "Make a short link to one of our pages")
+    @PostMapping
     @RequiresPermission(Action.LINKS_WRITE)
-    public ResponseEntity<Envelope<LinkView>> create(
-            AuthUser currentUser,
-            @jakarta.validation.Valid @RequestBody CreateLink body) {
-        var created = linksService.create(currentUser, body.url(), body.expiresAt());
-        return ResponseEntity.status(201)
-                .header("Location", "/l/" + created.code())
-                .body(new Envelope<>(created, null));
+    public ResponseEntity<Envelope<LinkView>> create(AuthUser currentUser, @Valid @RequestBody NewLink input) {
+        LinkView view = LinkView.of(linksService.create(input, currentUser.id()), publicUrl);
+        return ResponseEntity.created(URI.create(view.shortUrl())).body(new Envelope<>(view, null));
     }
 
-    @GetMapping("/links")
+    @Operation(summary = "The newest 100 links, with their clicks")
+    @GetMapping
     @RequiresPermission(Action.LINKS_WRITE)
-    public Envelope<Page<LinkView>> list(
-            AuthUser currentUser,
-            @RequestParam(defaultValue = "1") @jakarta.validation.constraints.Min(1) int page,
-            @RequestParam(defaultValue = "20") @jakarta.validation.constraints.Max(100) int limit) {
-        return new Envelope<>(linksService.list(page, limit), null);
+    public Envelope<List<LinkView>> list() {
+        return new Envelope<>(linksService.newest().stream()
+                .map(link -> LinkView.of(link, publicUrl)).toList(), null);
     }
 
-    @PostMapping("/links/{code}/disable")
+    @Operation(summary = "Switch a link off, for good")
+    @PostMapping("/{code}/disable")
     @RequiresPermission(Action.LINKS_WRITE)
-    public Envelope<LinkView> disable(AuthUser currentUser, @PathVariable String code) {
-        var disabled = linksService.disable(code)
-                .orElseThrow(() -> new LinkNotFoundException(code));
-        return new Envelope<>(disabled, null);
+    public Envelope<LinkView> disable(@PathVariable String code) {
+        return new Envelope<>(LinkView.of(linksService.disable(code), publicUrl), null);
     }
+}
 ```
 
-(The list's offset paging is argued in one sentence: Listing 2's cursor codec exists for feeds that grow while you read them, and a staff list of a few thousand links, newest first, is not that feed — offset with a true total is the honest tool, and `Page` already says so.)
-
-Note the idempotency filter's scope does **not** widen for `POST /links`: a double-tapped create makes two links with two codes, which is visible, harmless, and disable-able — the filter's allow-list is for POSTs whose duplicate is expensive or invisible (orders, payments, refunds), and a link you can see and switch off is neither.
-
-## Step 6: the redirect
+## Step 5: following a link
 <!-- bite: 95ebfb20-2132-4089-a89f-1cb31fc574b0 -->
 
-The redirect is for people with browsers, holding a flyer. It's mounted at `/l/{code}`, **outside** the versioned mounts other subjects carry — unversioned, as this subject's payments are — because a printed link lives for years; it can't move when the API gets a new version.
+`links/FollowLinkController.java`:
 
 ```java
 package com.mamaput.mamaput.links;
 
-import org.springframework.http.HttpHeaders;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.time.Clock;
+import java.util.Optional;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -399,308 +521,434 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
+/** For people with a phone in their hand, so its errors are small pages and not JSON. */
+@Tag(name = "Short links")
 @RestController
-public class LinksRedirectController {
-
-    private static final String NOT_FOUND_PAGE =
-            "<!doctype html><title>Link not found</title>"
-                    + "<p>This short link doesn't lead anywhere Mama Put knows about. "
-                    + "<a href=\"/menu\">See today's menu</a>.</p>";
-    private static final String ENDED_PAGE =
-            "<!doctype html><title>This promo has ended</title>"
-                    + "<p>This promo has ended. <a href=\"/menu\">See today's menu</a>.</p>";
+public class FollowLinkController {
 
     private final LinksService linksService;
+    private final Clock clock;
 
-    public LinksRedirectController(LinksService linksService) {
+    public FollowLinkController(LinksService linksService, Clock clock) {
         this.linksService = linksService;
+        this.clock = clock;
     }
 
+    @Operation(summary = "Go where the short link leads")
     @GetMapping("/l/{code}")
-    public ResponseEntity<?> redirect(@PathVariable String code) {
-        if (!code.matches("[0-9a-zA-Z]{4,11}")) {
-            return html(HttpStatus.NOT_FOUND, NOT_FOUND_PAGE);
+    public ResponseEntity<String> follow(@PathVariable String code) {
+        Optional<Link> link = linksService.click(code);
+        if (link.isEmpty()) {
+            return page(HttpStatus.NOT_FOUND, "We don't know this link. Is there a typing mistake in it?");
         }
-        var followed = linksService.follow(code);
-        return switch (followed.kind()) {
-            case "missing" -> html(HttpStatus.NOT_FOUND, NOT_FOUND_PAGE);
-            case "ended" -> html(HttpStatus.GONE, ENDED_PAGE);
-            default -> ResponseEntity.status(HttpStatus.FOUND)
-                    .header(HttpHeaders.LOCATION, followed.url())
-                    .header(HttpHeaders.CACHE_CONTROL, "no-store")
-                    .build();
-        };
+        if (link.get().hasEnded(clock.instant())) {
+            return page(HttpStatus.GONE, "This special is over.");
+        }
+        // 302 and not 301: the phone must ask us every time.
+        return ResponseEntity.status(HttpStatus.FOUND).location(URI.create(link.get().url())).build();
     }
 
-    private static ResponseEntity<String> html(HttpStatus status, String page) {
+    private static ResponseEntity<String> page(HttpStatus status, String text) {
         return ResponseEntity.status(status)
-                .contentType(MediaType.TEXT_HTML)
-                .header(HttpHeaders.CACHE_CONTROL, "no-store")
-                .body(page);
+                .contentType(new MediaType(MediaType.TEXT_HTML, StandardCharsets.UTF_8))
+                .body("""
+                        <!doctype html>
+                        <html lang="en">
+                        <meta name="viewport" content="width=device-width">
+                        <title>Mama Put</title>
+                        <p>%s</p>
+                        <p><a href="/menu">See today's menu</a></p>
+                        </html>
+                        """.formatted(text));
     }
 }
 ```
 
-and the service side of `follow` — the click counted and the state judged in the service, the `ended` decision made fresh against the injected clock every time:
+![What happens when somebody opens a short link: a code we don't know gives 404, a link that was switched off or is over gives 410, and all others give 302 with the address in Location. The phone comes back to us with every click. With a 301 it would remember the way, and we'd never hear of it again.](../../../images/sb8-redirect-answers.svg)
+
+Four decisions:
+
+1. **302, not 301.** `301` means "moved for good". The phone may remember that, and go to the old address without asking us. Then we can't count, and we can't switch the link off. `no-store` is already on every answer, because of Security 1.
+2. **410, not 404, when it's over.** `404` means "never heard of it". `410` means "there was something, and it's gone on purpose".
+3. **A small page, not JSON.** Everywhere else our errors are for programs. Here somebody is holding a phone.
+4. **No login, and no version in the address.** A flyer hangs on a wall for years. `/l/1000` must never move.
+
+## Step 6: the tests
+<!-- bite: 34e355d4-4fc9-48a3-b4db-10af013ac36e -->
+
+`links/LinksServiceTest.java`:
 
 ```java
-    /** kind: "ok", "missing" or "ended". */
-    public record Follow(String kind, String url) {
+package com.mamaput.mamaput.links;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.util.HashSet;
+import java.util.Set;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+class LinksServiceTest {
+
+    private final LinksRepository links = new InMemoryLinksRepository();
+    private final LinksService service = new LinksService(links, Set.of("mamaput.example", "www.mamaput.example"));
+
+    @Test
+    void numbersBecomeShortCodes() {
+        assertEquals("0", Base62.of(0));
+        assertEquals("Z", Base62.of(61));
+        assertEquals("10", Base62.of(62));
+        assertEquals("1000", Base62.of(238_328));
+        assertEquals("4c92", Base62.of(1_000_000));
+        assertEquals("ZZZZ", Base62.of(14_776_335));
     }
 
-    public Follow follow(String code) {
-        var found = links.follow(code);   // counts the click and reads the link, one statement
-        if (found.isEmpty()) {
-            return new Follow("missing", null);
+    @Test
+    void noTwoNumbersHaveTheSameCode() {
+        Set<String> codes = new HashSet<>();
+        for (long number = 238_328; number < 338_328; number++) {
+            codes.add(Base62.of(number));
         }
-        Link link = found.get();
-        boolean ended = link.disabledAt() != null
-                || (link.expiresAt() != null
-                        && !link.expiresAt().isAfter(java.time.OffsetDateTime.now(clock)));
-        return ended ? new Follow("ended", null) : new Follow("ok", link.url());
+        assertEquals(100_000, codes.size());
     }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "https://mamaput.example/menu?promo=friday",
+            "https://www.mamaput.example",
+            "HTTPS://MamaPut.example/menu"})
+    void ourOwnPagesAreFine(String url) {
+        assertEquals(url, service.create(new NewLink(url, null), 1).url());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "https://mamaput.example.evil.example/pay",
+            "https://evilmamaput.example/pay",
+            "https://evil.example/mamaput.example",
+            "https://mamaput.example@evil.example/pay",
+            "https://mamaput.example\\@evil.example/pay",
+            "https://evil.example#@mamaput.example/",
+            "https://ada@mamaput.example/",
+            "https://mamaput.example:8443/menu",
+            "http://mamaput.example/menu",
+            "//mamaput.example/menu",
+            "/menu",
+            "javascript:alert(1)",
+            "https:mamaput.example",
+            "https://mamaput.example/menu\r\nSet-Cookie: a=b",
+            "https://"})
+    void everythingElseIsRefused(String url) {
+        assertThrows(BadDestinationException.class, () -> service.create(new NewLink(url, null), 1));
+        assertEquals(0, links.newest(1).size());
+    }
+
+    @Test
+    void lettersThatAHeaderCannotHoldAreWrittenInAnotherWay() {
+        assertEquals("https://mamaput.example/%E1%BB%8Dbe", service.create(new NewLink("https://mamaput.example/ọbe", null), 1).url());
+    }
+}
 ```
 
-**Which status, decided aloud.** Every answer here is chosen on purpose, and the 302 is *built by hand* as an explicit `ResponseEntity.status(FOUND)` rather than borrowed from a redirect helper, because the status is the decision and a helper buries it in a default somebody else chose (FastAPI's siblings fight exactly that default; here the explicit construction makes the choice greppable):
-
-1. **302 Found, not 301.** A `301 Moved Permanently` tells the browser to remember the redirect and skip us next time. Then we can't count the click, and we can't switch the link off: a browser that cached it keeps going to the old address. `302` asks every time. `Cache-Control: no-store` makes sure no proxy remembers it either.
-2. **410 Gone for an ended link.** `404` says "there's no such thing". `410` says "there was, and it's gone on purpose". The page explains the promo ended and links to today's menu, which is kinder than a dead end.
-3. **HTML, not JSON.** Everywhere else, errors are the advice's problem documents. These answers go to a person holding a phone, so they get a small page.
-4. **Counted once, here.** `follow`'s single `UPDATE ... RETURNING` counts the click and reads the link together — including clicks on ended links (someone did open it, and Mama may want to know the flyers are still being read). Part 2 replaces this with batched counting; the judging stays.
-
-This route carries no gate annotations — anyone holding a flyer is the audience — so the startup audit (Authentication 3, grown in Authorization 1) classifies it **public**, and it is counted in the open like Payments and Webhooks 2's webhook: an operation we promise to browsers is an operation, hidden routes being a disease this subject doesn't cultivate. (Flask documents its redirect out of the pin; FastAPI counts its outside-the-versions redirect three times over. Each subject's counting rule is stated where it's spent — ours counts it once, in the public set.)
-
-The pin moves with the route table, derived in the open: **47 + 4 (create, list, disable, redirect) = 51**, sets 14 → 15 public and 26 → 29 permission — 15 public + 7 login + 29 permission now. The contract test moves in the same change:
+`links/FollowLinkTest.java`:
 
 ```java
-        assertEquals(51, countOperations(document));   // 47 (reconciliation) + 4 link operations
+package com.mamaput.mamaput.links;
+
+import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.mamaput.mamaput.TestUsers;
+import com.mamaput.mamaput.auth.Role;
+import java.time.OffsetDateTime;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("postgres")
+class FollowLinkTest {
+
+    private static final String FRIDAY = "https://mamaput.example/menu?promo=friday";
+
+    @Autowired
+    MockMvc mockMvc;
+
+    @Autowired
+    TestUsers testUsers;
+
+    @Autowired
+    LinksRepository links;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    /** Other tests delete their users, and a user with links can't be deleted. */
+    @AfterEach
+    void cleanUp() {
+        jdbc.update("DELETE FROM links");
+    }
+
+    private Link link(OffsetDateTime expiresAt) {
+        return links.create(FRIDAY, testUsers.add(Role.STAFF).id(), expiresAt);
+    }
+
+    @Test
+    void aLinkLeadsToItsPageAndIsCounted() throws Exception {
+        Link link = link(OffsetDateTime.now().plusHours(1));
+        mockMvc.perform(get("/l/" + link.code()))
+                .andExpect(status().isFound())   // 302. With a 301 we'd never hear of this phone again
+                .andExpect(header().string("Location", FRIDAY))
+                .andExpect(header().string("Cache-Control", "no-store"));
+        mockMvc.perform(get("/l/" + link.code()));
+        assertEquals(3, links.click(link.code()).orElseThrow().clicks());
+    }
+
+    @Test
+    void aLinkThatHasEndedSaysSo() throws Exception {
+        Link over = link(OffsetDateTime.now().minusSeconds(1));
+        Link disabled = link(null);
+        String staff = testUsers.bearer(testUsers.add(Role.STAFF));
+        mockMvc.perform(post("/links/" + disabled.code() + "/disable").header("Authorization", staff))
+                .andExpect(jsonPath("$.data.disabledAt").exists());
+        for (Link link : new Link[] {over, disabled}) {
+            mockMvc.perform(get("/l/" + link.code()))
+                    .andExpect(status().isGone())
+                    .andExpect(header().doesNotExist("Location"))
+                    .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_HTML))
+                    .andExpect(content().string(containsString("This special is over.")));
+        }
+    }
+
+    @Test
+    void anUnknownLinkIsAPageForPeople() throws Exception {
+        for (String code : new String[] {"zzzzzzz", "abc", "4c92!", "4c92\0"}) {
+            mockMvc.perform(get("/l/{code}", code))
+                    .andExpect(status().isNotFound())
+                    .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_HTML));
+        }
+    }
+
+    @Test
+    void onlyTheStaffMakesLinks() throws Exception {
+        String body = """
+                {"url": "https://mamaput.example/menu?promo=friday"}""";
+        String ada = testUsers.bearer(testUsers.add(Role.CUSTOMER));
+        String tunde = testUsers.bearer(testUsers.add(Role.STAFF));
+        mockMvc.perform(post("/links").header("Authorization", ada).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post("/links").header("Authorization", tunde).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isCreated())
+                .andExpect(header().string("Location", containsString("/l/")));
+        Link newest = links.newest(1).getFirst();
+        assertEquals(FRIDAY, newest.url());
+        assertTrue(newest.code().length() >= 4);
+        assertFalse(newest.hasEnded(OffsetDateTime.now().plusYears(50).toInstant()));   // printed links live long
+    }
+}
 ```
 
-## Worked example 2: five destinations, one accepted
+Three old tests hold a list of all routes. We have four new ones, so they fail until you add them. That's their job.
+
+1. `OpenApiContractTest`: 48 becomes 52.
+2. `RouteAuditTest`: 48 becomes 52, and one line is new:
+
+```java
+                Action.LINKS_WRITE, Set.of("GET /links", "POST /links", "POST /links/{code}/disable"),
+```
+
+3. `PermissionsTableTest`:
+
+```text
+GET    /l/{code}                   | in     | in       | in    | in
+GET    /links                      | 401    | 403      | in    | in
+POST   /links                      | 401    | 403      | in    | in
+POST   /links/{code}/disable       | 401    | 403      | in    | in
+```
+
+## Trying it
 <!-- bite: 587cc465-c2bd-4ac1-b3dd-1a71703bcdea -->
 
-`LINK_HOSTS` is `mamaput.ng,www.mamaput.ng`. Run `checkDestination` over the obvious tries:
+We started the app with `PUBLIC_URL=https://mamaput.example` and made a link as Tunde:
 
-| Destination | Scheme | Parsed host | Userinfo | Verdict |
-|---|---|---|---|---|
-| `https://mamaput.ng/menu?promo=dec` | https | `mamaput.ng` | — | **accepted** |
-| `https://mamaput.ng.evil.example/pay` | https | `mamaput.ng.evil.example` | — | refused: not in the set |
-| `https://evilmamaput.ng/pay` | https | `evilmamaput.ng` | — | refused: not in the set |
-| `http://mamaput.ng/menu` | http | `mamaput.ng` | — | refused: not https |
-| `https://mamaput.ng@evil.example/pay` | https | `evil.example` | `mamaput.ng` | refused: userinfo (and host) |
-| `javascript:alert(1)` | javascript | null | — | refused: not https |
+```bash
+curl -X POST http://localhost:8080/links -H "Authorization: Bearer $STAFF" -H 'Content-Type: application/json' \
+  -d '{"url": "https://mamaput.example/menu?dish=jollof&utm_source=sms&utm_campaign=friday-special", "expiresAt": "2026-12-25T18:00:00+01:00"}'
+curl -i http://localhost:8080/l/1000
+```
 
-One accepted of six. Note the fourth row's order of checks: scheme first, so `http://mamaput.ng` fails on scheme even though its host is allowed — the tests assert the code, not just the refusal, so the order is part of the contract.
+```text
+HTTP/1.1 302
+Cache-Control: no-store
+Location: https://mamaput.example/menu?dish=jollof&utm_source=sms&utm_campaign=friday-special
+```
 
-## Seeing the answers
-<!-- bite: 0c3d000e-0f46-4e64-8279-4c1a62148678 -->
+(We left out the other headers.) Then we tried some bad addresses. Each one gave a `422`:
 
-Every answer `GET /l/{code}` can give.
+```text
+https://mamaput.example.evil.example/pay    A short link can only lead to: mamaput.example, www.mamaput.example
+https://mamaput.example@evil.example/pay    The address can't have a user name or a port.
+https://mamaput.example\@evil.example/pay   This isn't a valid address.
+http://mamaput.example/                     The address must start with https://.
+javascript:alert(1)                    The address must start with https://.
+```
 
-![GET /l/code: a code of the wrong shape or one we never made is 404; a disabled link or a promo past its end date is 410 Gone; anything else is 302 Found with Location, so the next click comes back to us; 301 would let the browser remember it and skip us.](../../../images/sb8-redirect-answers.svg)
+We switched the link off with `POST /links/1000/disable`. The next click got a `410` and the page "This special is over."
+
+**A click isn't always a person.** We opened the link twice, and asked once with `curl -I`, which only wants the headers. The counter said 3. Some messengers open a link by themselves to show a small preview, and that counts, too. So "300 clicks" means "about 300", and never "300 customers".
 
 ## The Java in this lesson
 <!-- bite: 6d391b9b-37dc-4805-8c73-1898b6cd895d -->
 
-1. **`StringBuilder.append(...).reverse()`**: Base conversion writes digits least-significant first; the builder collects them in that order and one `reverse()` puts the code right — the imperative shape of the siblings' prepend-in-a-loop.
-2. **`SELECT nextval('link_ids')` through `queryForObject`**: The sequence is a function call in SQL, so the repository asks Postgres for the next number rather than keeping a counter in Java that two copies could both read. Gaps from failed inserts are the accepted price, stated in Step 5.
-3. **`java.net.URI` over `java.net.URL`**: `URI` is a pure parser — it never resolves, never connects — and `getHost()` returning null for an unparseable authority makes refusal the default. The siblings' `new URL()`/pydantic parsing lands in the same place by different roads; §4 pins the difference that matters (one 422 door).
-4. **The exhaustive `switch` over `followed.kind()`**: `"missing"` and `"ended"` are named; everything else falls to the redirect with its `Location` — written so a fourth kind tomorrow has to be *added* to this switch loudly rather than inferred.
-5. **`HttpStatus.FOUND` built by hand**: The 302 is a visible, greppable decision in a `ResponseEntity`, not a helper's default. When a future reader asks "why not 301?", the status code is sitting in the source with this lesson one link away.
-6. **`@Min(1)`/`@Max(100)` on request params**: The listing door's validation (Listing 1) applied to paging — a staff list refuses a negative page at the door with the same `400 invalid-request` as a bad menu query, rather than returning an empty page that looks like an empty table.
+1. **`do { … } while (…)`**: Runs at least once. That's why `Base62.of(0)` gives `"0"` and not an empty text.
+2. **`(int) (rest % 62)`**: `%` is what's left after dividing. The rest is less than 62, so it fits into an `int`.
+3. **`@Value("…") Set<String>`**: Spring cuts the text at the commas and makes a set of it.
+4. **`@Future`**: The time must be later than now. If there's no time at all, that's fine, too.
+5. **`UnaryOperator<Link>`**: A function that takes a `Link` and returns a `Link`.
+6. **`@ParameterizedTest`**: The same test, once for each value in the list.
 
 ## Your project so far
 <!-- bite: 45d328b4-56f1-4bb9-b5f9-d7b24e6202a9 -->
 
 ```text
-mama-put/
-├── src/main/resources/
-│   ├── application.properties          ← + mama.put.link-hosts (env-overridable)
-│   └── db/migration/
-│       └── V018__links.sql             ← NEW: link_ids sequence from 238328, links
-└── src/main/java/com/mamaput/mamaput/
-    ├── auth/
-    │   ├── Action.java                 ← + LINKS_WRITE("links:write")
-    │   └── Policy.java                 ← staff branch gains it (cells 27 → 30)
-    └── links/
-        ├── Base62.java                 ← NEW: toCode / fromCode over long
-        ├── Link.java                   ← NEW (+ LinkView presenter record)
-        ├── LinksRepository.java        ← NEW: create / findByCode / follow / disable / list
-        ├── PgLinksRepository.java      ← NEW @Profile("postgres"): nextval, clicks+1 returning
-        ├── LinksService.java           ← NEW: checkDestination, create, follow, disable, list, view
-        ├── LinkDestinationException.java ← NEW: one 422 door, four codes
-        ├── LinkNotFoundException.java  ← NEW
-        ├── LinksController.java        ← NEW: POST+GET /links, POST /links/{code}/disable (pin 51)
-        └── LinksRedirectController.java← NEW: GET /l/{code} — 302 / 404 / 410, public, counted
+mama-put/src/
+├── main/
+│   ├── java/com/mamaput/mamaput/
+│   │   ├── auth/Action · Policy                  ← + links:write
+│   │   └── links/                                ← NEW
+│   │       ├── Base62 · Link · NewLink · LinkView
+│   │       ├── LinksRepository · PgLinksRepository · InMemoryLinksRepository
+│   │       ├── LinksService                      ← where may a link lead?
+│   │       ├── LinksController                   ← for the staff
+│   │       ├── FollowLinkController              ← for everybody
+│   │       └── BadDestinationException · LinkNotFoundException
+│   └── resources/
+│       ├── application.properties                ← + public-url, link-hosts
+│       └── db/migration/V019__links.sql          ← NEW
+└── test/java/com/mamaput/mamaput/
+    ├── links/LinksServiceTest · FollowLinkTest   ← NEW
+    └── OpenApiContractTest · RouteAuditTest · PermissionsTableTest   ← + four routes
 ```
-
-Only the new and changed files are shown.
 
 ## Common pitfalls
 <!-- bite: 7f2d5839-5e44-41a3-aee7-32ea2f8df86c -->
 
-1. **Random codes without a unique index.** Clashes come sooner than you'd think. Use a sequence, or a unique index and a retry.
-2. **Letting links point anywhere.** That's an open redirect, a gift to phishers. Allow-list the hosts.
-3. **Checking hosts with `contains`, `startsWith` or `endsWith`.** Each one has an easy way round it. Parse with `URI.create` and compare exactly, as a set.
-4. **Redirecting with 301.** Browsers remember it, so clicks stop reaching you and switched-off links keep working.
-5. **Putting short links under a versioned mount.** Printed links last for years. Keep them outside the API's versions.
-6. **Counting the click after judging the link, in two statements.** One `UPDATE ... RETURNING` counts and reads together; two statements let a disable land between them and miscount the story.
+1. **A link that may lead anywhere.** Then your good name works for thieves.
+2. **Checking addresses with `contains`, `startsWith` or `endsWith`.** Take them apart, and compare the whole host.
+3. **`301` "because it's faster".** You can't take it back. The phones remember it.
+4. **Counting codes for something private.** Whoever has one can guess the next.
+5. **Believing the counter.** Previews and robots click, too.
 
 ## Check your understanding
 <!-- bite: 65cad9bf-db48-41e2-805c-2b11fd24dab6 -->
 
 Try each one before you open the answer.
 
-1. <!-- q: open id="dbd29c12" -->
-   Write 1,000,000 in base 62 with the alphabet `0-9`, `a-z`, `A-Z`. Show each division.
+1. <!-- q: exact id="4f1b0651" answer="14776336" -->
+   `ZZZZ` is the number 14,776,335. Which number is the first one with five characters? Write only the digits.
 
    <details><summary>Answer</summary>
 
-   1,000,000 ÷ 62 = 16,129 remainder 2. 16,129 ÷ 62 = 260 remainder 9. 260 ÷ 62 = 4 remainder 12. 4 ÷ 62 = 0 remainder 4. Reading the remainders from last to first: 4, 12, 9, 2. In the alphabet, 12 is `c`, so the code is `4c92`.
+   The next one, **14776336**. That's 62 × 62 × 62 × 62, and its code is `10000`.
 
    </details>
 
-2. <!-- q: mcq id="e042073a" -->
-   Why does the sequence start at 238,328?
-
-   - [x] It's $62^3$, the first number with four base-62 digits, so every code has at least 4 characters
-   - [ ] It's the largest number a 4-character code can hold
-   - [ ] Postgres sequences can't start at 1
-   - [ ] So the codes look random
+2. <!-- q: exact id="7f090752" answer="238329" -->
+   The first link gets the number 238,328. Which number does the second one get? Write only the digits.
 
    <details><summary>Answer</summary>
 
-   $62^3 = 238{,}328$ is `1000` in base 62, the first 4-character code. Starting there means every code is at least 4 characters, and the first link isn't `1`, which would tell everyone how few links exist.
+   **238329**. Its code is `1001`.
 
    </details>
 
 3. <!-- q: mcq id="fdc99998" -->
-   The allow-list is `mamaput.ng`. Which destination does `checkDestination` accept?
+   Which address does `LinksService` accept?
 
-   - [x] `https://mamaput.ng/menu?promo=dec`
-   - [ ] `https://mamaput.ng.evil.example/pay`
-   - [ ] `https://evilmamaput.ng/pay`
-   - [ ] `http://mamaput.ng/menu`
+   - [x] `https://mamaput.example/menu?promo=dec`
+   - [ ] `https://mamaput.example.evil.example/pay`
+   - [ ] `https://evilmamaput.example/pay`
+   - [ ] `http://mamaput.example/menu`
 
    <details><summary>Answer</summary>
 
-   Only the first. The second's host is `mamaput.ng.evil.example` and the third's is `evilmamaput.ng`, neither of which is exactly `mamaput.ng`. The fourth is `http:`, not `https:`.
+   Only the first. The hosts of the second and the third aren't on our list, and the last one isn't `https`.
 
    </details>
 
 4. <!-- q: open id="29ff3183" -->
-   A promo link was redirected with `301` for a week. Then staff disabled it. Why do some customers still reach the old promo page?
+   For a week, a link was answered with `301`. Then the staff switched it off. Why do some customers still get to the old page?
 
    <details><summary>Answer</summary>
 
-   A `301` tells browsers the move is permanent, so they remember it and go straight to the old page without asking us again. Our server never sees those clicks, so it can't answer `410` or count them. A `302` makes the browser ask every time.
+   Their phones have remembered the way, and don't ask us any more. So we can't tell them that it's over.
 
    </details>
 
 5. <!-- q: mcq id="b617eafa" -->
-   A customer opens a short link for a promo that ended yesterday. What does the server answer?
+   Bola opens a link for a special that ended yesterday. What does she get?
 
-   - [x] 410 Gone, with a page pointing to today's menu
-   - [ ] 404 Not Found
-   - [ ] 302 to the promo page anyway
-   - [ ] 400 Bad Request
+   - [x] `410 Gone`, and a page with a link to today's menu
+   - [ ] `404 Not Found`
+   - [ ] `302` to the old page
+   - [ ] `400 Bad Request`
 
    <details><summary>Answer</summary>
 
-   410 Gone. The link existed and ended on purpose, and 410 says exactly that. The page helps the customer find today's menu instead of leaving them at a dead end.
+   `410`. The link was real, and it ended on purpose.
 
    </details>
 
-6. <!-- q: open id="fd9fcfbb" -->
-   Why does the redirect route sit outside any versioned mount and carry no gate annotation — and how is it counted in the pin?
+6. <!-- q: exact id="e39ac031" answer="4c92" -->
+   Write 1,000,000 in base 62.
 
    <details><summary>Answer</summary>
 
-   Printed links live for years, past any API version, so `/l/{code}` never moves; and anyone holding a flyer is the audience, so there is no login to require — the code's existence is the credential, as with the payment webhook. The audit therefore classifies it public, and the pin counts it in the open: 47 + 4 = 51, with the public set growing 14 → 15.
-
-   </details>
-
-## Check your understanding: worked problems
-<!-- bite: b20da699-8d9c-4bca-89c1-c0858b33219a -->
-
-Work each one before you open the answer. Fresh numbers; the method is the lesson's.
-
-1. <!-- q: exact id="e39ac031" answer="4c92" -->
-   Decode the code `4c92` (alphabet `0-9`, `a-z`, `A-Z`) back to its sequence id.
-
-   <details><summary>Answer</summary>
-
-   4 × 62³ + 12 × 62² + 9 × 62 + 2 = 953,312 + 46,128 + 558 + 2 = **1,000,000** — shown one multiplication at a time in the worked example's divisions, run backwards.
-
-   </details>
-
-2. <!-- q: exact id="4f1b0651" answer="14776336" -->
-   What is the first id that needs five base-62 characters?
-
-   <details><summary>Answer</summary>
-
-   Four characters hold ids below $62^4$. The first five-character id is $62^4$ itself: **14,776,336** (`10000` in base 62).
-
-   </details>
-
-3. <!-- q: mcq id="464f61e8" -->
-   A staff member tries to create a link to `https://mamaput.ng@evil.example/pay`. What happens?
-
-   - [x] Refused 422 `link-has-login` — and its host would fail the allow-list anyway
-   - [ ] Created: the address starts with our host
-   - [ ] Created: the host after parsing is `mamaput.ng`
-   - [ ] Refused 400 by schema validation, before the service runs
-
-   <details><summary>Answer</summary>
-
-   `URI.create` parses the real host as `evil.example` and the userinfo as `mamaput.ng`. The userinfo check fires (scheme, then userinfo, then host), answering 422 `link-has-login`; the host would refuse it next regardless. Nothing is inserted.
-
-   </details>
-
-4. <!-- q: exact id="7f090752" answer="238329" -->
-   The sequence has handed out its first id, 238,328. What numeric id does the second link get?
-
-   <details><summary>Answer</summary>
-
-   **238329**, code `1001` — $238{,}328 + 1$, one more than `1000`. The count of codes handed out is written in the codes themselves, which is fine for public flyer links and the reason private links would not use a sequence.
+   **4c92**. The remainders are 2, 9, 12 and 4, and you read them from the last to the first. The digit for 12 is `c`.
 
    </details>
 
 ## Practice
 <!-- bite: d6f00857-dcd3-4fda-97ae-b19be9d21fff -->
 
-1. Add the migration, `Base62` with a test that 100,000 ids give 100,000 different codes that decode back, and the links feature (repository, service, both controllers, permission).
-2. Mount `GET /l/{code}` and make the 404 and 410 pages.
-3. Try to create links to the six destinations from question 3 and the worked example, plus `javascript:alert(1)`.
+1. Change the check to `uri.getHost().endsWith("mamaput.example")`. Which address gets through? What does the test say? Put it back.
+2. Make a link that ends in one minute. Open it now, and again in two minutes.
+3. What would happen in a browser if a short link leads to itself? Draw the requests. Should `checked` refuse that?
 
-**Done when** only the `https://mamaput.ng/...` destination is accepted; `curl -i` on a new link shows `302` with the right `Location`; a disabled link and an expired one both give `410`; a code like `ab!` gives `404` without a database query; and `GET /links` shows the click count going up.
-
-## Tradeoffs and limits
-<!-- bite: 0294f49c-ac72-44ef-9164-4a9076388bbc -->
-
-- **Sequential codes are guessable.** Anyone who sees one code can walk its neighbours. For flyers that's the point; for anything private it would be a hole, and Step 3 names the long-random alternative rather than pretending the sequence is universally right.
-- **The allow-list is config, not code.** Adding a host means editing `mama.put.link-hosts` and redeploying the property — deliberately harder than a database row, because a host added casually is an open redirect admitted casually.
-- **One `UPDATE` per click is the part-1 truth.** Correct and simple, and exactly what part 2 replaces when the promo SMS makes one row the hottest in the database.
-- **Offset paging on the staff list.** Fine at thousands of links; if the list becomes a feed, Listing 2's cursor codec is the named upgrade, not a rewrite.
+**Done when** the staff can make a link, a customer can't, and a link that's over says so in a way that Ada's grandmother would understand.
 
 ## Before moving on
 <!-- bite: 7c687cda-ead2-4e38-ab5b-19ae9dc44632 -->
 
-Mama Put can now make short links that never clash, only go where Mama trusts, and end politely when a promo is over.
+Mama has her links. On Friday at noon she sends one of them to 20,000 people. Then hundreds of clicks come in every second, and each one changes the *same* row in the database.
 
-But each click is a Postgres read and a write on the same row. When Mama sends the promo SMS to 20,000 customers at noon, one link gets hundreds of clicks a second, and all of them queue for that one row.
-
-**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/049-short-links-2|Short Links 2: Hot Links, Click Counts and Many Servers]]. A cache in two levels for the link everyone wants, and clicks counted in memory and written once a second.
+**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/049-short-links-2|Short Links 2]]. We make the most popular link the cheapest one.
 
 ## Related
 <!-- bite: 39a756f3-5566-4084-922b-a266b9c7fa06 -->
 
 - [[backend/frameworks/spring-boot/05-what-real-products-need/047-caching-2|Previous: Caching with Redis 2]]
-- [[backend/frameworks/spring-boot/04-who-can-do-what/032-security-1|Security 1]] — the other habits that keep Mama Put's name from being used against its customers
-- [[backend/frameworks/spring-boot/02-the-core-backend/009-validation-2|Input Validation 2]] — the records whose doors these inputs pass through
+- [[backend/frameworks/spring-boot/04-who-can-do-what/030-authorization-1|Authorization 1]]: permissions, and the tests that know all routes
 
 ## About this lesson
 <!-- bite: 9b827df5-94a7-405e-bd8a-0c36ecbd06e0 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/05-what-real-products-need/046-short-links-1|Short Links 1: Codes, Redirects and Safe Destinations]]. Written from that lesson in Spring idiom (`java.net.URI` parsing with set-membership host checks instead of the siblings' `URL` objects, one 422 door for the whole destination policy pinned against their 400s; base 62 over `long` with append-and-reverse; the 302 built by hand as an explicit `ResponseEntity` status; the redirect unversioned on this subject's one-mount precedent and *counted* public in the pin, against Flask's undocumented exclusion and FastAPI's triple mount; offset paging for the small staff list against Listing 2's cursors, argued; a new `LINKS_WRITE` action forcing its policy case at compile time), against the post-Caching-2 state (pin 47 → 51 = 15 public + 7 login + 29 permission, policy cells 27 → 30), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the base-62 arithmetic (238,328 → `1000`, 1,000,000 → `4c92`, $62^4$ codes ≈ 121 years at 10,000 a month, 100,000-id round trip) and the six-destination verdict table were modelled in the batch diagram script (`scripts/diagrams/spring_batch8.py`, asserted before drawing) — but no Maven resolution, no `URI.create` behaviour on the pinned JDK beyond the standard library, no sequence allocation and no HTTP answer was observed, there being no Spring jars locally and no network installs; `@Max` parameter validation binding, `nextval` through `queryForObject`, and `URI` host parsing on userinfo-bearing input head this batch's live-check list. Lessons pin `postgres:17`; the `V018` sequence and table SQL, the codes for 100,000 ids and the clicks-increment update were exercised verbatim on a labelled scratch `postgres:16-alpine`.
-- **Level:** Intermediate. Lesson 48, part 1 of 2 on short links, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers base-62 codes from a Postgres sequence, why not random codes, open redirects and exact host allow-lists, versionless redirect routes counted in the pin, and choosing 302, 404 and 410.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All tests pass. "Trying it" is from a real run with `curl`. We didn't open a link in a real browser or on a phone, and what we say about previews and about phones that remember a `301` comes from how HTTP works, not from a test of ours. We broke it on purpose ten times (the host only has to end or to start with our name, `http` allowed, a user name allowed, the digits in the wrong order, `301`, links that never end, links that can't be switched off, everybody may make links, nothing is counted), and the tests noticed each one. One thing went wrong that you should know about: our first test program followed the redirects by itself. The links then still had a name that really exists, so it asked a stranger's site for a page a few dozen times. Since then it stops at the redirect, and we use `.example`.
+- **Level:** Intermediate. Lesson 48, part 1 of 2 on short links, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers codes from a counter in base 62, open redirects, which status a redirect should have, and pages for people instead of JSON.

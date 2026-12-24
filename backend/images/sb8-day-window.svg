@@ -1,39 +1,47 @@
-<svg role="img" width="1406pt" height="73pt"
- viewBox="0.00 0.00 1406.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Which Lagos day is a payment in: Paystack paid_at is UTC, so 23:15 UTC on 8 December is 00:15 on 9 December in Lagos and belongs to the 9th, 23:30 UTC on the 9th belongs to the 10th, and the job fetches a day either side and keeps only its Lagos day.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1387.65,-55.08 1387.65,18 -18,18"/>
+<svg role="img" width="879pt" height="163pt"
+ viewBox="0.00 0.00 879.00 163.00" xmlns="http://www.w3.org/2000/svg">
+<title>We ask Paystack for three days in UTC and keep one day in Lagos, from 23:00 UTC on the 8th to 23:00 UTC on the 9th. 22:59 UTC on the 8th belongs to the 8th, 23:15 on the 8th and 12:00 on the 9th belong to the 9th, 23:30 on the 9th belongs to the 10th</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 145)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-145 860.9,-145 860.9,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="#1f2933" stroke-dasharray="5,2" d="M20,-8C20,-8 822.9,-8 822.9,-8 828.9,-8 834.9,-14 834.9,-20 834.9,-20 834.9,-107 834.9,-107 834.9,-113 828.9,-119 822.9,-119 822.9,-119 20,-119 20,-119 14,-119 8,-113 8,-107 8,-107 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="421.45" y="-103.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">what we ask Paystack for: 8 to 10 December, UTC</text>
+</g>
+<g id="clust2" class="cluster">
+<path fill="#f0fdf4" stroke="#1f2933" d="M229.85,-16C229.85,-16 605.55,-16 605.55,-16 611.55,-16 617.55,-22 617.55,-28 617.55,-28 617.55,-78 617.55,-78 617.55,-84 611.55,-90 605.55,-90 605.55,-90 229.85,-90 229.85,-90 223.85,-90 217.85,-84 217.85,-78 217.85,-78 217.85,-28 217.85,-28 217.85,-22 223.85,-16 229.85,-16"/>
+<text xml:space="preserve" text-anchor="middle" x="417.7" y="-74.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">9 December in Lagos</text>
+</g>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M335.1,-37.08C335.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 335.1,0 335.1,0 341.1,0 347.1,-6 347.1,-12 347.1,-12 347.1,-25.08 347.1,-25.08 347.1,-31.08 341.1,-37.08 335.1,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="173.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fetch Paystack successes for day minus 1 to day plus 1</text>
-<text xml:space="preserve" text-anchor="middle" x="173.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">100 a page, day report keeps one Lagos day</text>
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M177.85,-61.54C177.85,-61.54 28,-61.54 28,-61.54 22,-61.54 16,-55.54 16,-49.54 16,-49.54 16,-36.46 16,-36.46 16,-30.46 22,-24.46 28,-24.46 28,-24.46 177.85,-24.46 177.85,-24.46 183.85,-24.46 189.85,-30.46 189.85,-36.46 189.85,-36.46 189.85,-49.54 189.85,-49.54 189.85,-55.54 183.85,-61.54 177.85,-61.54"/>
+<text xml:space="preserve" text-anchor="middle" x="102.92" y="-44.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 Dec, 22:59 UTC</text>
+<text xml:space="preserve" text-anchor="middle" x="102.92" y="-30.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in Lagos 23:59 on the 8th</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M671.45,-37.08C671.45,-37.08 391.1,-37.08 391.1,-37.08 385.1,-37.08 379.1,-31.08 379.1,-25.08 379.1,-25.08 379.1,-12 379.1,-12 379.1,-6 385.1,0 391.1,0 391.1,0 671.45,0 671.45,0 677.45,0 683.45,-6 683.45,-12 683.45,-12 683.45,-25.08 683.45,-25.08 683.45,-31.08 677.45,-37.08 671.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="531.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">23:15 UTC on the 8th is 00:15 Lagos on the 9th</text>
-<text xml:space="preserve" text-anchor="middle" x="531.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">belongs to the 9 December report</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M387.7,-61.54C387.7,-61.54 237.85,-61.54 237.85,-61.54 231.85,-61.54 225.85,-55.54 225.85,-49.54 225.85,-49.54 225.85,-36.46 225.85,-36.46 225.85,-30.46 231.85,-24.46 237.85,-24.46 237.85,-24.46 387.7,-24.46 387.7,-24.46 393.7,-24.46 399.7,-30.46 399.7,-36.46 399.7,-36.46 399.7,-49.54 399.7,-49.54 399.7,-55.54 393.7,-61.54 387.7,-61.54"/>
+<text xml:space="preserve" text-anchor="middle" x="312.77" y="-44.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">8 Dec, 23:15 UTC</text>
+<text xml:space="preserve" text-anchor="middle" x="312.77" y="-30.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in Lagos 00:15 on the 9th</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M347.72,-18.54C354.99,-18.54 362.27,-18.54 369.51,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="369.14,-21.34 377.14,-18.54 369.14,-15.74 369.14,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M190.27,-43C198.78,-43 207.47,-43 216.07,-43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="215.85,-45.8 223.85,-43 215.85,-40.2 215.85,-45.8"/>
 </g>
 <g id="node3" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M1015.3,-37.08C1015.3,-37.08 727.45,-37.08 727.45,-37.08 721.45,-37.08 715.45,-31.08 715.45,-25.08 715.45,-25.08 715.45,-12 715.45,-12 715.45,-6 721.45,0 727.45,0 727.45,0 1015.3,0 1015.3,0 1021.3,0 1027.3,-6 1027.3,-12 1027.3,-12 1027.3,-25.08 1027.3,-25.08 1027.3,-31.08 1021.3,-37.08 1015.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="871.37" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">23:30 UTC on the 9th is 00:30 Lagos on the 10th</text>
-<text xml:space="preserve" text-anchor="middle" x="871.37" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">belongs to the 10 December report</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M597.55,-61.54C597.55,-61.54 447.7,-61.54 447.7,-61.54 441.7,-61.54 435.7,-55.54 435.7,-49.54 435.7,-49.54 435.7,-36.46 435.7,-36.46 435.7,-30.46 441.7,-24.46 447.7,-24.46 447.7,-24.46 597.55,-24.46 597.55,-24.46 603.55,-24.46 609.55,-30.46 609.55,-36.46 609.55,-36.46 609.55,-49.54 609.55,-49.54 609.55,-55.54 603.55,-61.54 597.55,-61.54"/>
+<text xml:space="preserve" text-anchor="middle" x="522.62" y="-44.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">9 Dec, 12:00 UTC</text>
+<text xml:space="preserve" text-anchor="middle" x="522.62" y="-30.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in Lagos 13:00 on the 9th</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M684.02,-18.54C691.24,-18.54 698.5,-18.54 705.75,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="705.42,-21.34 713.42,-18.54 705.42,-15.74 705.42,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M400.12,-43C408.63,-43 417.32,-43 425.92,-43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="425.7,-45.8 433.7,-43 425.7,-40.2 425.7,-45.8"/>
 </g>
 <g id="node4" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1357.65,-37.08C1357.65,-37.08 1071.3,-37.08 1071.3,-37.08 1065.3,-37.08 1059.3,-31.08 1059.3,-25.08 1059.3,-25.08 1059.3,-12 1059.3,-12 1059.3,-6 1065.3,0 1071.3,0 1071.3,0 1357.65,0 1357.65,0 1363.65,0 1369.65,-6 1369.65,-12 1369.65,-12 1369.65,-25.08 1369.65,-25.08 1369.65,-31.08 1363.65,-37.08 1357.65,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1214.47" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">22:59 UTC on the 8th is 23:59 Lagos on the 8th</text>
-<text xml:space="preserve" text-anchor="middle" x="1214.47" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the ours&#45;only lookup searches the whole window</text>
+<path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M814.9,-61.54C814.9,-61.54 657.55,-61.54 657.55,-61.54 651.55,-61.54 645.55,-55.54 645.55,-49.54 645.55,-49.54 645.55,-36.46 645.55,-36.46 645.55,-30.46 651.55,-24.46 657.55,-24.46 657.55,-24.46 814.9,-24.46 814.9,-24.46 820.9,-24.46 826.9,-30.46 826.9,-36.46 826.9,-36.46 826.9,-49.54 826.9,-49.54 826.9,-55.54 820.9,-61.54 814.9,-61.54"/>
+<text xml:space="preserve" text-anchor="middle" x="736.23" y="-44.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">9 Dec, 23:30 UTC</text>
+<text xml:space="preserve" text-anchor="middle" x="736.23" y="-30.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in Lagos 00:30 on the 10th</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M1027.45,-18.54C1034.76,-18.54 1042.09,-18.54 1049.42,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="1049.17,-21.34 1057.17,-18.54 1049.17,-15.74 1049.17,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M610,-43C618.47,-43 627.12,-43 635.71,-43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="635.49,-45.8 643.49,-43 635.49,-40.2 635.49,-45.8"/>
 </g>
 </g>
 </svg>

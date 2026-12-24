@@ -1,39 +1,59 @@
-<svg role="img" width="1402pt" height="73pt"
- viewBox="0.00 0.00 1402.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Reconciling 9 December: mp-41 and mp-42 match, mp-43 was paid at Paystack but is still started here so settle fixes it, mp-44 collected 200000 where 250000 was asked so a person is told, and mp-45 is succeeded here with no Paystack record, the most serious line in the report.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1383.9,-55.08 1383.9,18 -18,18"/>
+<svg role="img" width="650pt" height="269pt"
+ viewBox="0.00 0.00 650.00 269.00" xmlns="http://www.w3.org/2000/svg">
+<title>Five payments of 9 December. mp-41 and mp-42 match. mp-43 is paid at Paystack and still started here, so it is settled now. mp-44 has another amount, so a person must look. mp-45 is only here, so we ask once more, and then a person must look</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 250.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-250.54 631.95,-250.54 631.95,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M287.1,-37.08C287.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 287.1,0 287.1,0 293.1,0 299.1,-6 299.1,-12 299.1,-12 299.1,-25.08 299.1,-25.08 299.1,-31.08 293.1,-37.08 287.1,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="149.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Paystack day list: mp&#45;41, mp&#45;42, mp&#45;43, mp&#45;44</text>
-<text xml:space="preserve" text-anchor="middle" x="149.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mp&#45;45 is not on it at all</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M91.35,-139.08C91.35,-139.08 12,-139.08 12,-139.08 6,-139.08 0,-133.08 0,-127.08 0,-127.08 0,-114 0,-114 0,-108 6,-102 12,-102 12,-102 91.35,-102 91.35,-102 97.35,-102 103.35,-108 103.35,-114 103.35,-114 103.35,-127.08 103.35,-127.08 103.35,-133.08 97.35,-139.08 91.35,-139.08"/>
+<text xml:space="preserve" text-anchor="middle" x="51.67" y="-121.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Paystack&#39;s list</text>
+<text xml:space="preserve" text-anchor="middle" x="51.67" y="-108.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and our list</text>
 </g>
 <g id="node2" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M621.95,-37.08C621.95,-37.08 343.1,-37.08 343.1,-37.08 337.1,-37.08 331.1,-31.08 331.1,-25.08 331.1,-25.08 331.1,-12 331.1,-12 331.1,-6 337.1,0 343.1,0 343.1,0 621.95,0 621.95,0 627.95,0 633.95,-6 633.95,-12 633.95,-12 633.95,-25.08 633.95,-25.08 633.95,-31.08 627.95,-37.08 621.95,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="482.52" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mp&#45;41 and mp&#45;42: matched</text>
-<text xml:space="preserve" text-anchor="middle" x="482.52" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same reference, same amount, both succeeded</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M339.15,-232.54C339.15,-232.54 291.3,-232.54 291.3,-232.54 285.3,-232.54 279.3,-226.54 279.3,-220.54 279.3,-220.54 279.3,-208.54 279.3,-208.54 279.3,-202.54 285.3,-196.54 291.3,-196.54 291.3,-196.54 339.15,-196.54 339.15,-196.54 345.15,-196.54 351.15,-202.54 351.15,-208.54 351.15,-208.54 351.15,-220.54 351.15,-220.54 351.15,-226.54 345.15,-232.54 339.15,-232.54"/>
+<text xml:space="preserve" text-anchor="middle" x="315.23" y="-208.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">matched</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M299.58,-18.54C306.82,-18.54 314.1,-18.54 321.36,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="321.04,-21.34 329.04,-18.54 321.04,-15.74 321.04,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M73.45,-139.61C86.36,-150.48 103.79,-163.51 121.35,-171.54 169.29,-193.47 229.18,-204.57 269.4,-209.94"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="268.88,-212.69 277.17,-210.93 269.59,-207.14 268.88,-212.69"/>
+<text xml:space="preserve" text-anchor="middle" x="176.1" y="-215.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">mp&#45;41, mp&#45;42: on both</text>
+<text xml:space="preserve" text-anchor="middle" x="176.1" y="-204.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M969.55,-37.08C969.55,-37.08 677.95,-37.08 677.95,-37.08 671.95,-37.08 665.95,-31.08 665.95,-25.08 665.95,-25.08 665.95,-12 665.95,-12 665.95,-6 671.95,0 677.95,0 677.95,0 969.55,0 969.55,0 975.55,0 981.55,-6 981.55,-12 981.55,-12 981.55,-25.08 981.55,-25.08 981.55,-31.08 975.55,-37.08 969.55,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="823.75" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mp&#45;43: missed webhook</text>
-<text xml:space="preserve" text-anchor="middle" x="823.75" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">amount matches, settle fixes it now, fixed counts 1</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M347.4,-171.54C347.4,-171.54 283.05,-171.54 283.05,-171.54 277.05,-171.54 271.05,-165.54 271.05,-159.54 271.05,-159.54 271.05,-147.54 271.05,-147.54 271.05,-141.54 277.05,-135.54 283.05,-135.54 283.05,-135.54 347.4,-135.54 347.4,-135.54 353.4,-135.54 359.4,-141.54 359.4,-147.54 359.4,-147.54 359.4,-159.54 359.4,-159.54 359.4,-165.54 353.4,-171.54 347.4,-171.54"/>
+<text xml:space="preserve" text-anchor="middle" x="315.23" y="-147.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">settled now</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M634.29,-18.54C641.57,-18.54 648.89,-18.54 656.21,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="655.96,-21.34 663.96,-18.54 655.96,-15.74 655.96,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M103.73,-126.98C149.21,-132.72 215.49,-141.08 261.48,-146.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="260.89,-149.63 269.18,-147.86 261.59,-144.08 260.89,-149.63"/>
+<text xml:space="preserve" text-anchor="middle" x="176.1" y="-154.92" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">mp&#45;43: started here</text>
+<text xml:space="preserve" text-anchor="middle" x="176.1" y="-143.67" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 <g id="node4" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M1353.9,-37.08C1353.9,-37.08 1025.55,-37.08 1025.55,-37.08 1019.55,-37.08 1013.55,-31.08 1013.55,-25.08 1013.55,-25.08 1013.55,-12 1013.55,-12 1013.55,-6 1019.55,0 1025.55,0 1025.55,0 1353.9,0 1353.9,0 1359.9,0 1365.9,-6 1365.9,-12 1365.9,-12 1365.9,-25.08 1365.9,-25.08 1365.9,-31.08 1359.9,-37.08 1353.9,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1189.73" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mp&#45;44 amount mismatch, mp&#45;45 ours only after re&#45;verify</text>
-<text xml:space="preserve" text-anchor="middle" x="1189.73" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a person is told about both</text>
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M601.95,-70.54C601.95,-70.54 491.1,-70.54 491.1,-70.54 485.1,-70.54 479.1,-64.54 479.1,-58.54 479.1,-58.54 479.1,-46.54 479.1,-46.54 479.1,-40.54 485.1,-34.54 491.1,-34.54 491.1,-34.54 601.95,-34.54 601.95,-34.54 607.95,-34.54 613.95,-40.54 613.95,-46.54 613.95,-46.54 613.95,-58.54 613.95,-58.54 613.95,-64.54 607.95,-70.54 601.95,-70.54"/>
+<text xml:space="preserve" text-anchor="middle" x="546.53" y="-46.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a person must look</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M982.01,-18.54C989.25,-18.54 996.53,-18.54 1003.82,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="1003.55,-21.34 1011.55,-18.54 1003.55,-15.74 1003.55,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M103.75,-115.04C181.22,-106.48 332.96,-88.82 461.1,-68.54 463.88,-68.1 466.72,-67.64 469.57,-67.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="469.87,-69.95 477.28,-65.83 468.92,-64.43 469.87,-69.95"/>
+<text xml:space="preserve" text-anchor="middle" x="315.23" y="-109.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">mp&#45;44: 200000, not 250000</text>
+<text xml:space="preserve" text-anchor="middle" x="315.23" y="-98.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M352.65,-37.08C352.65,-37.08 277.8,-37.08 277.8,-37.08 271.8,-37.08 265.8,-31.08 265.8,-25.08 265.8,-25.08 265.8,-12 265.8,-12 265.8,-6 271.8,0 277.8,0 277.8,0 352.65,0 352.65,0 358.65,0 364.65,-6 364.65,-12 364.65,-12 364.65,-25.08 364.65,-25.08 364.65,-31.08 358.65,-37.08 352.65,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="315.23" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ask Paystack</text>
+<text xml:space="preserve" text-anchor="middle" x="315.23" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">once more</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M64.57,-101.5C76.61,-84 96.9,-58.89 121.35,-46.04 162.93,-24.19 216.15,-17.95 256.15,-16.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="256.05,-19.62 263.99,-16.67 255.94,-14.02 256.05,-19.62"/>
+<text xml:space="preserve" text-anchor="middle" x="176.1" y="-58.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">mp&#45;45: only here</text>
+<text xml:space="preserve" text-anchor="middle" x="176.1" y="-46.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M365.13,-25.79C395.56,-30.3 435.32,-36.2 469.76,-41.31"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="469.04,-44.03 477.36,-42.43 469.86,-38.49 469.04,-44.03"/>
+<text xml:space="preserve" text-anchor="middle" x="430.35" y="-51.64" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">still unknown</text>
+<text xml:space="preserve" text-anchor="middle" x="430.35" y="-40.39" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 </g>
 </svg>

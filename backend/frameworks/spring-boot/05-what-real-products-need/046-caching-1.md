@@ -4,91 +4,78 @@ id: 36ba4784-3fad-414c-9dc8-389af9d1618b
 
 # Caching with Redis 1: Cache-Aside, at the Right Layer
 
-**A cache is a place where you keep a copy of an answer you've already worked out, so the next person who asks the same question gets the copy, quickly, instead of you working it out again.**
+**A cache keeps a copy of an answer, so that the next person who asks gets it faster.**
 
 ## Before you start
 <!-- bite: 44bb88fd-35ed-483e-bfc5-c087acefb4cb -->
 
-You should have the menu service and its listing queries from [[backend/frameworks/spring-boot/03-designing-the-api-properly/018-listing-1|Listing 1]], the presenter discipline from [[backend/frameworks/spring-boot/04-who-can-do-what/031-authorization-2|Authorization 2]], and the background jobs from [[backend/frameworks/spring-boot/05-what-real-products-need/042-background-jobs-2|Background Jobs and Queues 2]] — whose queue, note, is a Postgres table. This subject has **no Redis yet**; this lesson starts the first one.
+You should have the menu list from [[backend/frameworks/spring-boot/03-designing-the-api-properly/018-listing-1|Listing 1]], and the permissions from [[backend/frameworks/spring-boot/04-who-can-do-what/030-authorization-1|Authorization 1]].
 
 After this lesson you will be able to:
 
-1. Decide what's worth caching, and how stale each thing is allowed to be.
-2. Run a Redis set up for cache copies, and say why it can't share settings with stores that must not evict.
-3. Write a cache-aside helper that stops stampedes and keeps working when Redis is down, and cache the menu at the right layer.
+1. Decide what may be cached, and how old a copy may be.
+2. Keep copies in Redis, so that the app still works when Redis doesn't.
+3. Stop a hundred people from asking the database the same thing at once.
+4. Say why a copy may be shown, but must never decide.
 
 ## What a cache is
 <!-- bite: 88356e87-b101-481a-9880-047b36aef778 -->
 
-Hundreds of phones ask for the same menu every minute at lunch, and Mama changes it twice a day. So why ask Postgres every time, and where should a saved copy of the answer live? Mama Put's menu is asked for hundreds of times a minute at lunch, and it changes a few times a day. Asking Postgres every single time is like Mama walking to the market to check prices for every customer, when she could just write them on a board.
+At lunch, hundreds of phones open the menu every minute. Each time we ask the database, sort the dishes, and get the same answer as a second ago. Mama changes the menu perhaps twice a day.
 
-This is part 1 of 2. Here we choose what to cache, start the cache Redis, write the helper and cache the menu. Part 2 keeps the cache honest when the menu changes, adds HTTP caching, and shares the rate limits.
+A **cache** is a place for copies. The first person asks the database, and we keep the answer for ten seconds. Everybody else gets the copy.
 
-## Where we stopped
-<!-- bite: aa5cdaa8-006a-4a9f-8066-f9d878733e81 -->
+Until now, `GET /menu` asks PostgreSQL every single time. That works. But the same database also takes the orders, and at half past twelve it has better things to do.
 
-Count the menu requests. Every phone that opens the app asks for the menu list. Each time, Postgres reads the dishes, counts them for `meta.total`, sorts them, and we turn them into JSON and present them. At 12:30, with a few hundred customers looking, that's the same query, with the same answer, hundreds of times a minute.
-
-Postgres can handle it today. But it's work for nothing, it makes every other query (placing orders, which matter more) wait in line behind it, and the day Mama is featured on a food blog, it won't handle it.
+A cache isn't free, though. You pay for it with truth. A copy says how things *were*. So the first question is never "how do we cache this?" but "how old may this be?"
 
 ## Think of it like this
 <!-- bite: 0008a4cb-6428-4cde-becb-aeb9f920b5c5 -->
 
-Ada asks Mama "how much is jollof?". Mama checks her notebook: ₦1,500. Bayo asks the same. Mama checks the notebook again. Then Chidi.
+Customers keep asking Mama what jollof costs. Each time she looks into her notebook. So she writes the prices on a board next to the counter. Now they read the board, and Mama can cook.
 
-So Mama writes the prices on a board by the counter. Now nobody asks her; they read the board.
+If she changes a price in the notebook and forgets the board, the board is wrong. Every cache has this problem.
 
-But when Mama changes the price of jollof, she must remember to change the board. If she forgets, the board lies.
+**Where the picture stops working.** A board stays until somebody wipes it. Our copies wipe themselves after ten seconds, whether anything changed or not.
 
-The board is the cache. Rubbing it out and writing it again is **invalidation**, and forgetting to do that is the bug every cache has at least once.
-
-**Where the picture stops working.** Mama's board shows one thing for everyone. Our cache must be careful when different people should see different answers (staff see more than customers). Copy the wrong person's answer, and Ada sees things only staff should.
-
-## Terms used in caching
+## Terms used in this lesson
 <!-- bite: 9628c1c1-3051-4ba8-84c8-ff68e4b14415 -->
 
-1. **Cache hit** and **cache miss**: A hit means the answer was in the cache. A miss means it wasn't, so we work it out and usually store it.
-2. **TTL (time to live)**: This is how long a cached copy is kept before Redis deletes it by itself.
-3. **Stale**: A cached copy is stale when the real answer has changed but the copy hasn't.
-4. **Cache-aside**: This is the most common way to cache: look in the cache; on a miss, read the database, store the result in the cache, return it. The app manages the cache; the database doesn't know it exists.
-5. **Stampede**: This is when a popular cached copy expires and many requests miss at the same moment, all running the same expensive query together.
-6. **Eviction**: This is Redis deleting keys to make room when its memory is full.
-7. **Fail open**: This means the app keeps working, slower, when the cache is unavailable, instead of failing with it.
+1. **Redis**: A small, very fast database that keeps everything in memory. **Valkey** grew out of Redis and understands the same commands. Both work here.
+2. **Hit** and **miss**: The copy was there, or it wasn't.
+3. **TTL** (time to live): How long a copy lives before Redis deletes it.
+4. **Stale**: The copy says something that isn't true any more.
+5. **Cache-aside**: Look for the copy. If there's none, ask the database and keep the answer. The app does this itself, "aside" from the database.
+6. **Stampede**: A copy ends, and everybody asks the database at the same moment.
 
-## Step 1: what to cache, and how stale is OK
+## Step 1: how old may it be?
 <!-- bite: 358fd19e-73fe-4391-82a9-fbac4aebb9c2 -->
 
-A cache is a deliberate lie: "this is the answer", when really it's "this *was* the answer a few seconds ago". So the question for each thing is: **how old an answer can we live with?**
+| What | How often it changes | How old may it be? | Cache it? |
+|---|---|---|---|
+| Names, prices, photos | A few times a day | Seconds | Yes |
+| Portions left | With every order | About 10 seconds | Yes |
+| Ada's orders | Often | Not at all | No |
+| Is it paid? | Once | Not at all | No |
 
-| Data | Read often? | Changes | Can be stale for | Cache? |
-|---|---|---|---|---|
-| Dish names, prices, photos | Very | A few times a day | Seconds, if edits clear it | Yes |
-| `portionsLeft` | Very | Every order | ~10 seconds | Yes, with a short TTL |
-| One customer's orders | A little | Often | Not at all | No |
-| An order's payment status | Sometimes | Once | Not at all | No |
-| The OpenAPI spec | Rarely | Every deploy | Until the next deploy | In memory, not Redis |
+Portions change with every order. Isn't it dangerous to show an old number?
 
-The tricky one is `portionsLeft`. It changes every time someone orders. If the cache says "3 left" when really there's 1, is that dangerous?
+No, because of one rule: **the copy is for looking, the database is for deciding.** The menu says "3 left", but there are none. Ada orders one. The order doesn't ask the copy. It runs `UPDATE … WHERE portions_left >= …` in the database, and gets a clear no. She's disappointed, but nobody sold a plate that doesn't exist.
 
-No, and the reason is important. **The cache can show an old number; the order can't use one.** Placing an order runs the conditional `UPDATE ... WHERE portions_left >= ?` on the real database (Data with PostgreSQL 3's guarded update). If the cached menu said 3 and there's really 1, Ada's order for 2 is refused correctly, with "not enough portions". The cache is for *looking*, the database is for *deciding*. Never let a cached value make a decision that matters, like "is this allowed" or "is there enough".
-
-So: cache the menu, with a short TTL (10 seconds), and clear it straight away when staff edit a dish (part 2's generations make "clear" precise; this lesson already keys by generation and bumps on writes, because a cache that lies for ten seconds after every edit would be caught by lunch). Orders aren't cached at all.
-
-## Step 2: a Redis for cache copies
+## Step 2: a Redis for copies
 <!-- bite: 314e31fe-b0e2-4f32-97b3-1d0847ec299a -->
 
-This subject is unusual among the siblings: its jobs queue is Postgres, so no Redis is running yet and nothing here is a *second* Redis beside a queue one. The rule the siblings teach still shapes the start: **keep things you can't lose apart from things you can.** Tomorrow's rate-limit counters must never be evicted (part 2 starts that store, with the opposite policy). A cache, by contrast, *should* throw away the least-used copies when full; they can always be worked out again. One Redis server has one eviction policy, so this first one is born as the cache's:
+Install it with `sudo apt install redis-server` on Ubuntu, `sudo dnf install valkey valkey-compat-redis` on Fedora, or `brew install redis` on a Mac. On Windows, use Ubuntu inside WSL. Then start one just for the copies, in its own terminal:
 
 ```bash
-docker run -d --name mama-put-cache -p 6380:6379 redis:7 \
-  redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru --save ""
+redis-server --port 6380 --maxmemory 128mb --maxmemory-policy allkeys-lru --save ""
 ```
 
-1. **`--maxmemory 128mb`**: never use more than this.
-2. **`--maxmemory-policy allkeys-lru`**: when full, delete the **l**east **r**ecently **u**sed keys.
-3. **`--save ""`**: don't write to disk. If the cache restarts empty, that's fine; it fills up again in a few seconds.
+1. **`--maxmemory 128mb`**: It never takes more memory than that.
+2. **`allkeys-lru`**: When it's full, it throws away what nobody has used for the longest time. For copies that's fine: we can always make them again.
+3. **`--save ""`**: It never writes to the disk. After a restart it's empty, and a few seconds later it's full again.
 
-The dependency is Boot-managed, so no version line of ours to pin — the same supply-chain posture as the web starter:
+In `pom.xml`. Spring Boot knows the version:
 
 ```xml
 <dependency>
@@ -97,73 +84,41 @@ The dependency is Boot-managed, so no version line of ours to pin — the same s
 </dependency>
 ```
 
-In `application.properties`, beside the other `mama.put.*` lines (the environment spelling rides along in the nested placeholder, this subject's existing habit for the JWT secret):
+In `application.properties`:
 
 ```properties
-mama.put.cache-redis-url=${CACHE_REDIS_URL:redis://localhost:6380}
+spring.data.redis.url=${CACHE_REDIS_URL:redis://localhost:6380}
+spring.data.redis.connect-timeout=200ms
+spring.data.redis.timeout=200ms
 ```
 
-And the client beans, in `shared/CacheConfig.java`. Two spellings are decided aloud here because part 2 needs both:
+The 200 milliseconds matter. The usual waiting time is a whole minute. If Redis hangs, every customer would hang with it.
 
-1. **Explicit `LettuceConnectionFactory` beans, not Boot's auto-configuration.** Boot's `spring.data.redis.url` configures exactly one Redis. This subject will have two (cache copies, and limits that must not evict), and two named factories with `@Qualifier` injection say which is which at every use site. The cost — writing the factory ourselves — is three lines, printed below.
-2. **A 200 ms command timeout on the factory.** A cache that's slow is worse than no cache: a struggling Redis must cost a request at most 200 ms before the fail-open path in Step 3 takes over. (Whether the pinned line takes the timeout in `ClientOptions` exactly as printed here heads this batch's live-check list.)
+The tests must not depend on copies that another test left behind. So in `src/test/resources/config/application.properties` we give them an address where nobody lives:
 
-```java
-package com.mamaput.mamaput.shared;
-
-import io.lettuce.core.ClientOptions;
-import io.lettuce.core.RedisURI;
-import io.lettuce.core.TimeoutOptions;
-import java.time.Duration;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
-import org.springframework.data.redis.core.StringRedisTemplate;
-
-@Configuration
-public class CacheConfig {
-
-    @Bean
-    LettuceConnectionFactory cacheConnectionFactory(
-            @Value("${mama.put.cache-redis-url:redis://localhost:6380}") String url) {
-        LettuceConnectionFactory factory = new LettuceConnectionFactory(RedisURI.create(url));
-        factory.setClientOptions(ClientOptions.builder()
-                .timeoutOptions(TimeoutOptions.enabled(Duration.ofMillis(200)))
-                .build());
-        return factory;
-    }
-
-    @Bean("cacheRedisTemplate")
-    StringRedisTemplate cacheRedisTemplate(LettuceConnectionFactory cacheConnectionFactory) {
-        return new StringRedisTemplate(cacheConnectionFactory);
-    }
-}
+```properties
+spring.data.redis.url=redis://localhost:1
 ```
 
-Note what is *not* here: no connection is opened at start-up. Lettuce connects lazily on first command, so on a laptop with no cache container running, the app still boots — and every cache operation then fails open (Step 3), which is exactly the behaviour the tests rely on.
+That's also a good test by itself: the whole app must work without Redis.
 
-## Step 3: a cache-aside helper
+## Step 3: a cache that may fail
 <!-- bite: 9b73fec0-df08-4c7f-9a33-0b3e62028206 -->
 
-`shared/Cache.java`. Java shapes the siblings' helper in two places worth naming: the value type rides a Jackson `TypeReference` (because of type erasure — a `Class<Page>` would hand back maps where dishes should be), and the TTL is a function of the loaded value (because part 2's links cache "not found" for a minute and real links for an hour through the same door):
+`shared/Cache.java`:
 
 ```java
 package com.mamaput.mamaput.shared;
 
-import com.fasterxml.jackson.core.type.TypeReference;
 import java.time.Duration;
-import java.util.function.Function;
 import java.util.function.Supplier;
+import tools.jackson.core.type.TypeReference;
 
+/** Keeps copies of answers for a short time. Use it for looking, never for deciding. */
 public interface Cache {
 
-    <T> T getOrLoad(String key, TypeReference<T> type,
-                    Function<? super T, Duration> ttlFor, Supplier<T> loader);
-
-    long generation(String namespace);
-
-    void bump(String namespace);
+    /** The copy, if there's one. Or else what load gives, and that is the copy from now on. */
+    <T> T get(String key, Duration keepFor, TypeReference<T> type, Supplier<T> load);
 }
 ```
 
@@ -172,267 +127,457 @@ public interface Cache {
 ```java
 package com.mamaput.mamaput.shared;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.function.Function;
 import java.util.function.Supplier;
-import org.springframework.beans.factory.annotation.Qualifier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Profile;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
+/** Without Redis the app is slower, but it works. */
 @Component
+@Profile("postgres")
 public class RedisCache implements Cache {
 
-    private static final Logger LOGGER = System.getLogger(RedisCache.class.getName());
+    private static final Logger LOG = LoggerFactory.getLogger(RedisCache.class);
+    private static final long PAUSE_NANOS = Duration.ofSeconds(5).toNanos();
 
     private final StringRedisTemplate redis;
     private final ObjectMapper objectMapper;
-    private final ConcurrentHashMap<String, CompletableFuture<?>> inFlight =
-            new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, CompletableFuture<Object>> loading = new ConcurrentHashMap<>();
+    private volatile long pausedAt = System.nanoTime() - PAUSE_NANOS;
 
-    public RedisCache(@Qualifier("cacheRedisTemplate") StringRedisTemplate redis,
-                      ObjectMapper objectMapper) {
+    public RedisCache(StringRedisTemplate redis, ObjectMapper objectMapper) {
         this.redis = redis;
         this.objectMapper = objectMapper;
     }
 
     @Override
-    @SuppressWarnings("unchecked")
-    public <T> T getOrLoad(String key, TypeReference<T> type,
-                           Function<? super T, Duration> ttlFor, Supplier<T> loader) {
-        String hit = read(key);
-        if (hit != null) {
-            try {
-                return objectMapper.readValue(hit, type);
-            } catch (JsonProcessingException ex) {
-                LOGGER.log(Level.WARNING, "cache entry unreadable for {0}: {1}",
-                        key, ex.getMessage());
-            }
+    @SuppressWarnings("unchecked")   // the same key always has the same type
+    public <T> T get(String key, Duration keepFor, TypeReference<T> type, Supplier<T> load) {
+        T copy = read(key, type);
+        if (copy != null) {
+            return copy;
         }
-        CompletableFuture<T> created = new CompletableFuture<>();
-        CompletableFuture<?> existing = inFlight.putIfAbsent(key, created);
-        if (existing != null) {
-            return (T) existing.join();
+        CompletableFuture<Object> mine = new CompletableFuture<>();
+        CompletableFuture<Object> first = loading.putIfAbsent(key, mine);
+        if (first != null) {
+            return (T) waitFor(first);   // somebody is asking the database already
         }
         try {
-            T value = loader.get();
-            if (value != null) {
-                write(key, value, ttlFor.apply(value));
-            }
-            created.complete(value);
+            T value = load.get();
+            write(key, value, keepFor);
+            mine.complete(value);
             return value;
-        } catch (RuntimeException ex) {
-            created.completeExceptionally(ex);
+        } catch (RuntimeException | Error ex) {
+            mine.completeExceptionally(ex);
             throw ex;
         } finally {
-            inFlight.remove(key, created);
+            loading.remove(key);
         }
     }
 
-    @Override
-    public long generation(String namespace) {
-        String raw = read("gen:" + namespace);
-        if (raw == null) {
-            return 0;
-        }
+    private static Object waitFor(CompletableFuture<Object> first) {
         try {
-            return Long.parseLong(raw);
-        } catch (NumberFormatException ex) {
-            return 0;
+            return first.join();
+        } catch (CompletionException ex) {
+            if (ex.getCause() instanceof RuntimeException real) {
+                throw real;   // "dish not found" stays "dish not found"
+            }
+            throw ex;
         }
     }
 
-    @Override
-    public void bump(String namespace) {
+    private <T> T read(String key, TypeReference<T> type) {
+        String json = ask("read " + key, () -> redis.opsForValue().get(key));
         try {
-            redis.opsForValue().increment("gen:" + namespace);
-        } catch (DataAccessException ex) {
-            LOGGER.log(Level.WARNING,
-                    "cache bump FAILED for {0}, stale data possible until TTL: {1}",
-                    namespace, ex.getMessage());
-        }
-    }
-
-    private String read(String key) {
-        try {
-            return redis.opsForValue().get(key);
-        } catch (DataAccessException ex) {
-            LOGGER.log(Level.WARNING, "cache read failed, using the database: {0} ({1})",
-                    key, ex.getMessage());
+            return json == null ? null : objectMapper.readValue(json, type);
+        } catch (JacksonException ex) {
+            LOG.warn("can't read the copy {}, maybe an older version wrote it", key);
             return null;
         }
     }
 
-    private void write(String key, Object value, Duration ttl) {
-        String json;
-        try {
-            json = objectMapper.writeValueAsString(value);
-        } catch (JsonProcessingException ex) {
-            LOGGER.log(Level.WARNING, "cache write skipped for {0}: {1}", key, ex.getMessage());
-            return;
+    private void write(String key, Object value, Duration keepFor) {
+        String json = objectMapper.writeValueAsString(value);
+        // Up to a tenth longer, so that copies made together don't all end together.
+        Duration longer = Duration.ofMillis(ThreadLocalRandom.current().nextLong(keepFor.toMillis() / 10 + 1));
+        ask("write " + key, () -> {
+            redis.opsForValue().set(key, json, keepFor.plus(longer));
+            return null;
+        });
+    }
+
+    /** Asks Redis. If it doesn't answer, we get null and leave it alone for 5 seconds. */
+    private <T> T ask(String what, Supplier<T> question) {
+        if (System.nanoTime() - pausedAt < PAUSE_NANOS) {
+            return null;
         }
-        long jitterSeconds = ThreadLocalRandom.current().nextInt((int) (ttl.toSeconds() / 10) + 1);
         try {
-            redis.opsForValue().set(key, json, ttl.plusSeconds(jitterSeconds));
+            return question.get();
         } catch (DataAccessException ex) {
-            LOGGER.log(Level.WARNING, "cache write failed for {0}: {1}", key, ex.getMessage());
+            pausedAt = System.nanoTime();
+            LOG.warn("Redis can't {}: {}. We go on without it.", what, ex.getClass().getSimpleName());
+            return null;
         }
     }
 }
 ```
 
-Three protections are built in, each for a real failure.
+Follow `get` once with a copy and once without. Then look at four details:
 
-**1. Redis down means slower, not broken.** A failed read logs and returns `null`, which counts as a miss, so we go to Postgres. A failed write is logged and ignored. The 200 ms command timeout bounds the cost. A cache must **fail open**: the app works without it, just slower. (Compare the queue thinking from Background Jobs: a lost job is lost work, so the queue must *not* fail open. The cache failing open is correct precisely because its contents are copies.)
+1. **Redis is down.** `ask` catches the error and returns `null`. That looks like a miss, so we ask the database. It then leaves Redis alone for 5 seconds. Without that pause, each request would wait 200 milliseconds again, and twice.
+2. **Everybody asks at once.** The first one puts its `CompletableFuture` into `loading`. The others find it there and wait for the same answer. This works inside one program. Three copies of the app ask three times, and that's fine. Now and then somebody who comes a moment too late asks once more. That's fine, too.
+3. **All copies end together.** If you make fifty copies in the same second, they'd all end in the same second. So each one lives up to a tenth longer, by chance.
+4. **An error isn't kept.** If the dish doesn't exist, everybody who waited gets the same "not found", and the next one asks again.
 
-**2. A stampede becomes one query per server.** Picture 12:30. The menu's copy expires. In the next 50 milliseconds, 200 requests miss. Without care, that's 200 identical queries hitting Postgres at once, at its busiest moment. `inFlight` is a map of "loads in progress": the first request creates the future and loads; the next 199 find it and `join()` the same answer. One query per server instead of 200 — with three servers, at most three queries, which is fine. Two honest edges: waiters receive the loader's exception wrapped in a `CompletionException` by `join`, where the first caller sees it typed (the dish-missing path in Step 4 is careful about exactly this); and a `null` load is never written (there is nothing to store, and a cached null would need its own sentinel — part 2's short links are that sentinel's lesson).
+The default profile has no database. There a copy would save nothing. `shared/NoCache.java`:
 
-**3. Jitter spreads out expiry.** If you cache 50 things at the same moment with the same TTL, they all expire at the same moment too, and you get 50 misses together. A random extra 0 to a tenth of the TTL, `jitterSeconds`, spreads them out: the 10-second menu copy actually lives 10 or 11 seconds, chosen per write.
+```java
+package com.mamaput.mamaput.shared;
 
-The twin for tests, `shared/InMemoryCache.java` — same interface, a `ConcurrentHashMap` of values with expiry instants from the injected `Clock`, a synchronized load so the twin's stampede test also sees one load, and generations in a second map. Its honesty limit is stated once: it stores objects, not JSON, so it cannot catch a serialisation bug. The Redis twin of the test is the closed-port walk in part 2.
+import java.time.Duration;
+import java.util.function.Supplier;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Component;
+import tools.jackson.core.type.TypeReference;
 
-## Worked example 1: the stampede, counted
-<!-- bite: d8281b4d-d823-42bd-b5cd-2f5a516dc43d -->
+/** Without PostgreSQL the menu is in memory already, so a copy would save nothing. */
+@Component
+@Profile("!postgres")
+public class NoCache implements Cache {
 
-The menu copy expires at 12:30:00. In the following moment, 300 requests arrive across 3 web copies (100 each), all missing the same key.
+    @Override
+    public <T> T get(String key, Duration keepFor, TypeReference<T> type, Supplier<T> load) {
+        return load.get();
+    }
+}
+```
 
-| Moment | Caller | What happens | Database loads |
-|---|---|---|---|
-| 12:30:00.000 | copy A, request 1 | miss, creates the future, loads | 1 running |
-| 12:30:00.010 | copy A, requests 2–100 | `inFlight` hit, `join()` | waiting |
-| 12:30:00.020 | copy B, request 1 | miss in *its* process, loads | 2 running |
-| 12:30:00.030 | copy C, request 1 | miss in *its* process, loads | 3 running |
-| 12:30:00.060 | all three loaders finish | each writes its copy (`SET` with 10 s + jitter), completes its future | 3 done |
-
-Counts: 300 requests, **3** Postgres queries, 297 answered by waiting behind their own server's single load. Without single-flight the same moment is 300 queries — the stampede the map exists to prevent. The jitter then spreads the *next* expiry: each copy expires at its own write time plus 10 or 11 seconds, not all three at the same tick.
+Spring also has a ready-made way: you write `@Cacheable` above a method. It's one line, and in many projects it's the right choice. We write our own, so that you see what's inside. And `@Cacheable` would throw the error to the customer when Redis is down, unless you tell it not to.
 
 ## Seeing cache-aside
 <!-- bite: ddc61fa3-c071-43d5-8e06-553bc82c7468 -->
 
-The helper from this step as a picture, including the day Redis goes down.
+![A request for the menu looks into Redis first. If the copy is there, the answer goes straight back. If not, or if Redis doesn't answer within 200 milliseconds, one request asks PostgreSQL, the others wait for it, and the answer is kept for 10 to 11 seconds.](../../../images/sb8-cache-aside.svg)
 
-![Cache-aside for the menu: menuService.list asks cache.getOrLoad with a 10-second TTL; a hit returns the copy in about a millisecond; on a miss one load per server reads Postgres while the others wait for it, then stores the answer with SET EX 10 plus jitter; if the cache Redis is down, after a 200 ms timeout the read falls through to Postgres.](../../../images/sb8-cache-aside.svg)
-
-## Step 4: cache at the right layer
+## Step 4: where to put it
 <!-- bite: 46fef2d9-84ab-4877-ab03-f729e7b40a36 -->
 
-Where does the cache go? Not around the whole HTTP response. Remember who sees what: staff see `portionsLeft` and internal fields customers don't (Authorization 2), field selection (`fields=`, Listing 1) picks after the fact, and the presenters differ by viewer. Cache whole responses, and one day a staff member's response lands in the cache and every customer sees it.
+It would be easy to keep the whole answer, exactly as it goes over the wire. But the staff sees `portionsLeft`, and customers don't. One day the staff's answer lands in the cache, and every customer gets it.
 
-So we cache the **data**, in the menu service, and let the presenters run *after* the cache, on every request:
+So we keep the **dishes**, in `MenuService`, and decide afterwards who sees what:
 
 ```text
-request → route → presenter ← menu service → cache → repository → Postgres
-                                            ↑ cached here: the same rows for everyone
+request → controller (who may see what?) → MenuService → cache → repository → PostgreSQL
 ```
 
-In `menu/MenuService.java` — the class already named in Listing 1's pass-through — the two reads gain the cache, each keyed by generation (part 2 explains generations in full) plus a hash of the *validated* query. The hash input deserves its sentence: Express hashes the query's JSON. Java's honest equivalent is the record's own `toString` — `ListMenuQuery` is a record whose components render in declaration order, so equal queries render equally, unequal ones (virtually always) differently, and no JSON spelling needs inventing. The 16 hex characters kept are 64 bits of the digest, more than enough to tell queries apart.
+In `menu/MenuService.java`:
 
 ```java
-    private static final java.time.Duration MENU_TTL = java.time.Duration.ofSeconds(10);
-    private static final com.fasterxml.jackson.core.type.TypeReference<Page<Dish>> PAGE_TYPE =
-            new com.fasterxml.jackson.core.type.TypeReference<>() {
-            };
-    private static final com.fasterxml.jackson.core.type.TypeReference<Dish> DISH_TYPE =
-            new com.fasterxml.jackson.core.type.TypeReference<>() {
-            };
+    private static final Duration KEEP_FOR = Duration.ofSeconds(10);
+    private static final TypeReference<Page<Dish>> PAGE = new TypeReference<>() { };
+    private static final TypeReference<Dish> DISH = new TypeReference<>() { };
 
-    private String menuKey(String suffix) {
-        return "menu:" + cache.generation("menu") + suffix;
+    private final MenuRepository menuRepository;
+    private final Cache cache;
+```
+
+```java
+    public MenuService(MenuRepository menuRepository, Cache cache) {
+        this.menuRepository = menuRepository;
+        this.cache = cache;
     }
+```
 
+```java
     public Page<Dish> list(ListMenuQuery query) {
-        String hash = sha256Hex(query.toString()).substring(0, 16);
-        return cache.getOrLoad(menuKey(":list:" + hash), PAGE_TYPE,
-                page -> MENU_TTL, () -> menuRepository.list(query));
-    }
-
-    public Dish getOrThrow(long dishId) {
-        Dish dish = cache.getOrLoad(menuKey(":dish:" + dishId), DISH_TYPE,
-                ignored -> MENU_TTL,
-                () -> menuRepository.findById(dishId).orElse(null));
-        if (dish == null) {
-            throw new DishNotFoundException(dishId);
-        }
-        return dish;
-    }
-
-    private static String sha256Hex(String text) {
-        try {
-            byte[] digest = java.security.MessageDigest.getInstance("SHA-256")
-                    .digest(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            return java.util.HexFormat.of().formatHex(digest);
-        } catch (java.security.NoSuchAlgorithmException ex) {
-            throw new IllegalStateException("SHA-256 unavailable", ex);
-        }
+        return cache.get("menu:list:" + query, KEEP_FOR, PAGE, () -> menuRepository.list(query));
     }
 ```
-
-`MenuService`'s constructor gains the `Cache` door (`RedisCache` in the web and worker compositions, `InMemoryCache` in tests — handed constructions in tests gain the argument in this same change, an `InMemoryCache` wherever a test touches `list` or `getOrThrow`). Three details:
-
-1. **The loader may return null, and nothing is stored for it.** A missing dish loads as null, `getOrThrow` throws `DishNotFoundException` exactly as before, and repeated misses for a nonexistent dish reach the repository each time. Negative caching is a real technique (short links in part 2 cache "not found" deliberately, with a sentinel record); for dishes, a missing id is an exceptional path, not a hot one.
-2. **Never build cache keys from raw, unvalidated input.** `query` here has already passed through `ListMenuQuery.of`'s allow-lists (Listing 1). An attacker sending a million random query strings against a raw key would fill the cache with a million useless keys and push out the useful ones; against a validated record the shapes are finite.
-3. **The writes bump, after the write.** `add`, `change`, `remove` and `setPhoto` each gain one line after their repository call — write first, then `cache.bump("menu")`, whose ordering part 2 argues in full — and the photo worker's processor gains the same line after `setProcessedPhoto`, because a processed photo is a menu change that happens in another process (`Processors` gains the `Cache` door appended, hand constructions updated):
 
 ```java
-    public Dish add(NewDish input) {
-        Dish dish = menuRepository.create(input.name(), input.priceNaira());
-        cache.bump("menu");
-        return dish;
+    /** For looking. The answer may be some seconds old. */
+    public Dish show(long dishId) {
+        return cache.get("menu:dish:" + dishId, KEEP_FOR, DISH, () -> getOrThrow(dishId));
     }
 ```
 
-What isn't cached: anything answer-shaped. `fields=` selection still runs in the controller's `pick` after the cache (Listing 1), presenter differences still run per request, and nothing about *who* is asking goes in the key — because nothing about who is asking comes out of the repository. If a query ever depended on the actor, it would either include the user id in the key or, better, not be cached in this shared way at all.
+```java
+    /** For deciding. This one always asks the database. */
+    public Dish getOrThrow(long dishId) {
+        return menuRepository.findById(dishId)
+                .orElseThrow(() -> new DishNotFoundException(dishId));
+    }
+```
 
-This lesson adds no routes and no migration — there is no table to add — so the pin stays at **47**, derived in Payments and Webhooks 5.
+Two methods for one dish, and their names tell you what they're for. The three menu controllers use `show` where they answer `GET /menu/{dishId}`. Everybody else keeps `getOrThrow`.
+
+**Be careful with `change`.** It reads the dish, sets the new price, and writes the *whole* dish back. If it called `show`, and so read the copy, this could happen:
+
+| Time | What happens | Portions in the database |
+|---|---|---|
+| 12:00:00 | Somebody opens the menu. The copy says 20. | 20 |
+| 12:00:05 | 15 plates are sold | 5 |
+| 12:00:06 | Tunde changes the price. He reads 20 from the copy, and writes 20 back. | **20** |
+
+Fifteen sold plates are back on the menu, and nobody made a mistake that you could see. That's what "never for deciding" means.
+
+The key for a list is the whole question: `"menu:list:" + query`. A record writes out all its values, so the same question always makes the same key. Somebody could ask a million different questions to fill our Redis. Then `maxmemory` and `allkeys-lru` throw away what nobody uses.
+
+## Step 5: the tests
+<!-- bite: 51104523-53a9-4872-b4d0-7fd93209b069 -->
+
+`shared/RedisCacheTest.java` needs the Redis from step 2:
+
+```java
+package com.mamaput.mamaput.shared;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.data.redis.connection.lettuce.LettuceClientConfiguration;
+import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
+
+/** Needs a Redis, like the other tests need a PostgreSQL. */
+class RedisCacheTest {
+
+    private static final TypeReference<List<Integer>> NUMBERS = new TypeReference<>() { };
+    private static final String REDIS = System.getenv().getOrDefault("TEST_REDIS_URL", "redis://localhost:6380");
+
+    private final List<LettuceConnectionFactory> connections = new ArrayList<>();
+    private final StringRedisTemplate redis = connect(REDIS);
+    private final RedisCache cache = new RedisCache(redis, new JsonMapper());
+    private final String key = "test:" + UUID.randomUUID();
+    private final AtomicInteger loads = new AtomicInteger();
+
+    private StringRedisTemplate connect(String url) {
+        LettuceConnectionFactory factory = new LettuceConnectionFactory(
+                LettuceConnectionFactory.createRedisConfiguration(url),
+                LettuceClientConfiguration.builder().commandTimeout(Duration.ofSeconds(1)).build());
+        factory.afterPropertiesSet();
+        factory.start();
+        connections.add(factory);
+        return new StringRedisTemplate(factory);
+    }
+
+    @AfterEach
+    void cleanUp() {
+        redis.delete(key);
+        connections.forEach(LettuceConnectionFactory::destroy);
+    }
+
+    private List<Integer> get(RedisCache from) {
+        return from.get(key, Duration.ofSeconds(10), NUMBERS, () -> List.of(loads.incrementAndGet()));
+    }
+
+    @Test
+    void theSecondOneGetsTheCopy() {
+        assertEquals(List.of(1), get(cache));
+        assertEquals(List.of(1), get(new RedisCache(redis, new JsonMapper())));   // another copy of the app
+        long millis = redis.getExpire(key, TimeUnit.MILLISECONDS);
+        assertTrue(millis > 9_000 && millis <= 11_000, "it ends by itself, in " + millis + " ms");
+    }
+
+    @Test
+    void whenTheCopyEndsAHundredPeopleAskOnce() throws Exception {
+        CountDownLatch start = new CountDownLatch(1);
+        List<Future<List<Integer>>> answers = new ArrayList<>();
+        try (var threads = Executors.newFixedThreadPool(100)) {
+            for (int i = 0; i < 100; i++) {
+                answers.add(threads.submit(() -> {
+                    start.await();
+                    return cache.get(key, Duration.ofSeconds(10), NUMBERS, () -> {
+                        sleep(200);   // a slow question
+                        return List.of(loads.incrementAndGet());
+                    });
+                }));
+            }
+            start.countDown();
+        }
+        for (Future<List<Integer>> answer : answers) {
+            assertEquals(List.of(1), answer.get());
+        }
+    }
+
+    @Test
+    void anErrorIsNotKeptAndKeepsItsName() throws Exception {
+        CountDownLatch busy = new CountDownLatch(1);
+        try (var threads = Executors.newSingleThreadExecutor()) {
+            threads.submit(() -> cache.get(key, Duration.ofSeconds(10), NUMBERS, () -> {
+                busy.countDown();
+                sleep(300);
+                throw new IllegalArgumentException("no such dish");
+            }));
+            busy.await();
+            assertThrows(IllegalArgumentException.class, () -> get(cache));   // it waited for the other one
+        }
+        assertEquals(List.of(1), get(cache));
+    }
+
+    @Test
+    void anOldCopyThatNobodyUnderstandsIsReplaced() {
+        redis.opsForValue().set(key, "{\"another\": \"shape\"}");
+        assertEquals(List.of(1), get(cache));
+        assertEquals(List.of(1), get(cache));
+    }
+
+    @Test
+    void withoutRedisEveryoneStillGetsAnAnswer() {
+        RedisCache alone = new RedisCache(connect("redis://localhost:1"), new JsonMapper());
+        assertEquals(List.of(1), get(alone));
+        long began = System.nanoTime();
+        assertEquals(List.of(2), get(alone));
+        assertTrue(System.nanoTime() - began < 50_000_000, "the second one shouldn't even try Redis");
+    }
+
+    private static void sleep(long millis) {
+        try {
+            Thread.sleep(millis);
+        } catch (InterruptedException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+}
+```
+
+`menu/MenuServiceTest.java` plays the table from step 4. Its cache never forgets anything, which is the worst case:
+
+```java
+package com.mamaput.mamaput.menu;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import com.mamaput.mamaput.shared.Cache;
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
+import org.junit.jupiter.api.Test;
+import tools.jackson.core.type.TypeReference;
+
+class MenuServiceTest {
+
+    /** A cache that never forgets: every copy is as old as it can be. */
+    private static class StaleCache implements Cache {
+        private final Map<String, Object> copies = new HashMap<>();
+
+        @Override
+        @SuppressWarnings("unchecked")
+        public <T> T get(String key, Duration keepFor, TypeReference<T> type, Supplier<T> load) {
+            return (T) copies.computeIfAbsent(key, missing -> load.get());
+        }
+    }
+
+    @Test
+    void aNewPriceDoesNotBringSoldPlatesBack() {
+        InMemoryMenuRepository repository = new InMemoryMenuRepository();
+        MenuService service = new MenuService(repository, new StaleCache());
+        long id = service.add(new NewDish("Cache test rice", 1500, 20)).id();
+        assertEquals(20, service.show(id).portionsLeft());   // now there's a copy that says 20
+        repository.restock(id, -15);                          // 15 plates are sold
+
+        service.change(id, new DishChanges(null, 2000, null, null));
+        assertEquals(5, repository.findById(id).orElseThrow().portionsLeft());
+    }
+}
+```
+
+Two old tests build a `MenuService` by hand. In `OrderOwnershipTest` and `OrdersServiceTest`, give it a `new NoCache()` as the second value.
+
+## Trying it
+<!-- bite: d8281b4d-d823-42bd-b5cd-2f5a516dc43d -->
+
+We put 20,000 dishes into the menu, so that sorting them takes a moment. Then we asked for `GET /v2/menu`, first with the app from the last lesson and then with this one. Everything ran on one laptop:
+
+| | Without a cache | With Redis |
+|---|---|---|
+| One request after the other | 17.2 ms each | 3.6 ms each |
+| 2,000 requests, 50 at a time | 8.6 s | 2.4 s |
+| Looks into the table `dishes` | 1,929 | 0 |
+
+With a menu of ten dishes you'd hardly notice a difference. Sorting ten rows takes PostgreSQL no time at all, and Redis has to be asked, too. **Measure before you add a cache.** Every cache brings a new way to be wrong.
+
+Next, a hundred customers asked for the same dish at the same moment, without a copy. The database was asked once.
+
+And without any Redis at all, 2,000 requests still got their answer, all with `200`. The log said:
+
+```text
+WARN … RedisCache : Redis can't read menu:list:…: RedisConnectionFailureException. We go on without it.
+```
+
+Last, the nastiest case. We froze Redis with `kill -STOP`. It was still there, but it didn't answer. The first request took 250 ms, and the next ones 18 ms.
+
+You can look at the copies yourself:
+
+```bash
+redis-cli -p 6380 keys '*'            # only on your own computer: with many keys it blocks everything
+redis-cli -p 6380 get menu:dish:1
+redis-cli -p 6380 ttl menu:dish:1     # seconds until it ends
+```
 
 ## The Java in this lesson
 <!-- bite: 57f135be-3f00-444c-b647-67e8789fa19a -->
 
-1. **`TypeReference<T>` on the cache door**: The generic type the caller means survives erasure by riding the anonymous subclass's superclass token — the reason `getOrLoad` asks for a `TypeReference<Page<Dish>>` instead of a `Class`. This subject's controllers already bind nested records; this is the same trick pointed at a cache.
-2. **`ConcurrentHashMap.putIfAbsent` returning the winner**: The single-flight election is one atomic call — whoever's future lands first loads, everyone else joins theirs. No lock held across the database query, so unrelated keys never wait on each other.
-3. **`HexFormat.of().formatHex(digest)`**: The JDK's own hex spelling (Java 17+), no hand-rolled nibble loop — and `MessageDigest`'s checked `NoSuchAlgorithmException` converted once, at the boundary, to the illegal-state every caller already understands.
-4. **`Duration.plusSeconds(jitter)` on the `set` overload**: `opsForValue().set(key, json, ttl)` writes the key and its expiry in one command, so a cached copy can never exist without one — the `SET ... EX` the siblings spell by hand.
-5. **`@Qualifier("cacheRedisTemplate")`**: Named injection, printed now because part 2 adds a second template bean and an unqualified by-type parameter would go ambiguous in that same change. Saying which Redis at the seam is this subject's version of the siblings' separate client variables.
-6. **`catch (DataAccessException)` around every Redis command**: Spring Data Redis's one supertype for "the store couldn't answer", so fail-open catches the connection family's failures without swallowing our own bugs (a serialisation failure is caught separately, beside it, and logged as what it is).
+1. **`Supplier<T>`**: A piece of work that gives you a `T` when you call `get()`. We only call it when there's no copy.
+2. **`CompletableFuture`**: A box for an answer that comes later. `join()` waits until it's in there.
+3. **`putIfAbsent`**: Puts something into the map only if the key is free. It returns what was there before, so exactly one thread gets `null` and knows that it's the first.
+4. **`TypeReference<Page<Dish>>`**: Tells the JSON library what's inside the page.
+5. **`volatile`**: When one thread changes the value, all the others see it at once.
 
 ## Your project so far
 <!-- bite: 650927e9-6d78-4f04-a9fb-05ea4688cb9c -->
 
 ```text
 mama-put/
-├── pom.xml                                  ← + spring-boot-starter-data-redis (Boot-managed)
-├── src/main/resources/application.properties ← + mama.put.cache-redis-url (env-overridable)
-└── src/main/java/com/mamaput/mamaput/
-    └── shared/
-    │   ├── CacheConfig.java             ← NEW: Lettuce factory + cacheRedisTemplate bean
-    │   ├── Cache.java                   ← NEW: getOrLoad / generation / bump
-    │   ├── RedisCache.java              ← NEW: fail-open, single-flight, jittered TTL
-    │   └── InMemoryCache.java           ← NEW: the test twin (objects, not JSON — stated)
-    ├── menu/
-    │   └── MenuService.java             ← list/getOrThrow cached below the presenter; writes bump
-    └── jobs/
-        └── Processors.java              ← processPhoto bumps "menu" after the photo lands
+├── pom.xml                                       ← + data-redis
+└── src/
+    ├── main/
+    │   ├── java/com/mamaput/mamaput/
+    │   │   ├── shared/Cache · RedisCache · NoCache   ← NEW
+    │   │   └── menu/
+    │   │       ├── MenuService.java              ← list and show use the cache
+    │   │       └── the three controllers         ← show instead of getOrThrow
+    │   └── resources/application.properties      ← + spring.data.redis.…
+    └── test/
+        ├── java/com/mamaput/mamaput/
+        │   ├── shared/RedisCacheTest.java        ← NEW
+        │   └── menu/MenuServiceTest.java         ← NEW
+        └── resources/config/application.properties   ← + an address without a Redis
 ```
-
-Only the new and changed files are shown.
 
 ## Common pitfalls
 <!-- bite: 03830f4e-b0cd-4e0a-9d78-437682850dde -->
 
-1. **Caching whole responses that depend on who's asking.** Staff data reaches customers. Cache the shared data and present it per request.
-2. **Letting a cached value make a decision.** "Cache says 3 portions, so allow it." The database decides; the cache only shows.
-3. **No TTL.** If one invalidation is ever missed, the data is wrong forever.
-4. **A cache that breaks the app when it's down.** Short timeouts, catch the access exception, fall through to the database — fail open, always, for copies.
-5. **Cache and counters in one Redis.** One eviction policy can't suit both: copies may evict, counters must not (part 2 starts the second store).
-6. **Cache keys from raw input.** Validate first, or attackers fill your cache with junk shaped like your keys.
+1. **Deciding with a copy.** Reading it, changing it and writing it back counts as deciding, too.
+2. **Keeping whole answers.** Sooner or later somebody gets the answer that was meant for somebody else.
+3. **A copy without an end.** If you ever forget to delete it, it's wrong for good.
+4. **An app that dies with its cache.** Short waiting times, catch the error, and ask the database.
+5. **A cache that's dead for weeks.** The app works without it, so nobody notices. Look for that `WARN` in your log.
 
 ## Check your understanding
 <!-- bite: 82deb3e9-ea7c-4ba0-97db-1ce5e7ae9bff -->
@@ -440,149 +585,93 @@ Only the new and changed files are shown.
 Try each one before you open the answer.
 
 1. <!-- q: open id="3903a44a" -->
-   The cache says jollof has 2 portions left; really it has 0. Ada orders 1. What happens, and why is it safe?
+   The menu shows 2 portions of jollof, but really there are none. Ada orders one. What happens, and why is it safe?
 
    <details><summary>Answer</summary>
 
-   She sees "2 left" and orders, and the conditional `UPDATE` on the real `portions_left` finds 0 and updates nothing, so she gets `not-enough-portions`. The cache only affected what she *saw*, never what was *allowed*.
+   She gets `not-enough-portions`. The old number was only for looking. The order asks the database.
 
    </details>
 
-2. <!-- q: mcq id="f05282be" -->
-   Why does the cache get its own Redis, separate from the store part 2 will start for rate-limit counters?
-
-   - [x] The cache should evict old copies when full (`allkeys-lru`); counters must never be evicted
-   - [ ] Redis can only hold one kind of data
-   - [ ] The cache needs more security
-   - [ ] Two Redis servers are faster than one
+2. <!-- q: exact id="067ad72f" answer="3" -->
+   A copy ends, and 300 people ask at the same moment. The app runs three times, and each copy of it gets 100 of them. How often is the database asked?
 
    <details><summary>Answer</summary>
 
-   A cache that's full should throw away its least-used copies — they can be re-made. A counter evicted to make room hands an attacker a fresh set of guesses. One Redis server has one eviction policy, so the two kinds of data live in two servers.
+   **3** times. In each program, the first one asks and the other 99 wait for it. The three programs don't know about each other.
 
    </details>
 
-3. <!-- q: exact id="067ad72f" answer="3" -->
-   300 requests miss the menu key at the same moment, spread evenly over 3 servers. With single-flight `inFlight` maps, at most how many Postgres queries run?
+3. <!-- q: exact id="66f2af3a" answer="11" -->
+   We keep a copy for 10 seconds, and up to a tenth longer. After how many seconds, at the latest, does a customer see Mama's new price?
 
    <details><summary>Answer</summary>
 
-   At most **3**: one per server. The other 297 wait for their server's single load.
+   **11**. In the next lesson it will be much sooner.
 
    </details>
 
 4. <!-- q: open id="00123a86" -->
-   The cache Redis goes down at 12:30. What do customers notice?
+   Redis goes down at half past twelve. What do the customers notice?
 
    <details><summary>Answer</summary>
 
-   Almost nothing, maybe slightly slower menus. Reads fail within the 200 ms command timeout and fall through to Postgres; writes are ignored. Postgres gets busier — worth an alert, not an outage.
+   Almost nothing. Every 5 seconds a few requests wait up to 200 milliseconds. All the others go straight to the database. It has more to do now, so somebody should look at the log.
 
    </details>
 
 5. <!-- q: mcq id="956dba7b" -->
-   Why cache the dishes *below* the presenter, not the whole HTTP response?
+   Why do we keep the dishes, and not the finished answer?
 
-   - [x] Different viewers and field selections see the same dishes differently, so only the shared data is safe to share
-   - [ ] Responses are too big for Redis
-   - [ ] Spring MVC can't cache responses
-   - [ ] It makes the TTL longer
+   - [x] The staff may see more than the customers, so the same answer isn't right for everyone
+   - [ ] The answers are too big for Redis
+   - [ ] Spring can't keep answers
+   - [ ] Dishes live longer than answers
 
    <details><summary>Answer</summary>
 
-   Staff see fields customers don't, and `fields=` picking happens per request. Cache the shared rows, and present them per request.
+   Only the part that's the same for everybody may be shared. Who sees what is decided afterwards, for each request.
 
    </details>
 
-6. <!-- q: open id="5b9430dd" -->
-   Why does `getOrLoad` take a `TypeReference<T>` instead of a `Class<T>`?
+6. <!-- q: mcq id="953de35a" -->
+   Somebody asks for dish 999 twice in one second. There's no such dish. How often is the database asked?
+
+   - [x] Twice, because an error isn't kept
+   - [ ] Once, and then the copy says "not found"
+   - [ ] Never
+   - [ ] Once for each copy of the app
 
    <details><summary>Answer</summary>
 
-   Generics erase at runtime: `Class<Page>` cannot say the page's items are `Dish`, so Jackson would hand back maps. The anonymous `TypeReference<Page<Dish>>` subclass carries the full type in its superclass, which is what `readValue` binds against.
-
-   </details>
-
-## Check your understanding: worked problems
-<!-- bite: 30ec0787-c10a-415e-986b-31704f6faf9b -->
-
-Work each one before you open the answer. Fresh numbers; the method is the lesson's.
-
-1. <!-- q: exact id="7ba99bb0" answer="3" -->
-   The menu copies on all 3 servers are warm. In one minute they each expire once, and 600 requests arrive evenly spread. How many Postgres menu queries run in that minute, at most?
-
-   <details><summary>Answer</summary>
-
-   One load per server per expiry — the first miss after each copy expires loads once, single-flight holds the rest. Three servers, one expiry each: **3**. Loads scale with servers and expiries, not with requests: 600 requests, 3 queries.
-
-   </details>
-
-2. <!-- q: exact id="66f2af3a" answer="11" -->
-   A copy is written with a 10-second TTL. Jitter draws between 0 and a tenth of the TTL inclusive. What is the longest, in whole seconds, that this copy can live?
-
-   <details><summary>Answer</summary>
-
-   Jitter is drawn from 0 to $\lfloor 10 / 10 \rfloor = 1$ second, so the expiry is 10 + 1 = **11** seconds at most.
-
-   </details>
-
-3. <!-- q: mcq id="953de35a" -->
-   A dish id that doesn't exist is requested twice in a second. How many times does the repository run?
-
-   - [x] Twice: a null load is never stored, so both requests miss and load
-   - [ ] Once: the miss is cached like a hit
-   - [ ] Never: the cache answers the 404
-   - [ ] Once per server, then the controller remembers
-
-   <details><summary>Answer</summary>
-
-   `getOrThrow`'s loader returns null for a missing dish, `RedisCache` writes nothing for null, and both requests load and throw `DishNotFoundException`. Caching "not found" needs a sentinel value, which is short links' Step 2, not the menu's.
-
-   </details>
-
-4. <!-- q: exact id="29ec1f8d" answer="6" -->
-   A 60-second TTL gains jitter drawn from 0 up to a tenth of 60, whole seconds. What is the widest spread, in seconds, between two copies written at the same moment — the earliest expiry minus the latest expiry, negated as latest minus earliest?
-
-   <details><summary>Answer</summary>
-
-   Jitter ranges over 0 to $\lfloor 60 / 10 \rfloor = 6$ seconds. Two copies written together expire 60 seconds later and up to 60 + 6 seconds later, so the spread between them is at most **6** seconds — the earliest copy serves stale-free answers for 6 seconds while the latest still holds its copy.
+   `getOrThrow` throws, so there's nothing to keep. Looking for one id is cheap, so we leave it like that.
 
    </details>
 
 ## Practice
 <!-- bite: 1cbc0aa6-3fdb-4efc-acd0-a9401466a429 -->
 
-1. Write `InMemoryCache`'s behaviour into the HTTP tests: the same test app, running with the memory cache instead of Redis, answers the menu identically (Testing 2's both-profiles habit, pointed at a third store).
-2. Run the menu list 50 times in a row with Postgres statement logging on, and count the menu queries.
+1. Let `change` use `show` instead of `getOrThrow`. Which test fails, and with which numbers? Put it back.
+2. Start the app without Redis and open the menu a few times. How often does the `WARN` come? Then start Redis. How long does it take until `keys '*'` shows something?
+3. Add `KEEP_FOR` to `application.properties`, so that Mama can change it without a new program. What would you choose for a busy Friday?
 
-**Done when** the menu query appears in the Postgres log at most once every 10 seconds per server (3 servers, at most 3 queries after a cold start), stopping the cache container (`docker stop mama-put-cache`) leaves the menu working, and a stampede test — 20 concurrent `list` calls against a counting repository fake — records exactly one load per cache instance.
-
-## Tradeoffs and limits
-<!-- bite: 37fb850a-d573-433e-af5a-e5b84d4e91a1 -->
-
-- **Per-process single-flight is not global single-flight.** Three servers can each load once — argued acceptable in Step 3. A shared lock in Redis would make it exactly one, at the price of a lock to get wrong; the revisit trigger is a menu query expensive enough that 3 loads hurt.
-- **The in-memory twin stores objects, not JSON.** It cannot catch a wrong `TypeReference` or an unserialisable value. The Redis-backed walk (and part 2's closed-port test) carries that weight; the twin carries the logic.
-- **Jitter only spreads whole seconds.** A 10-second TTL gains 0 or 1 second. For sub-second TTLs the formula degenerates to the `+1` floor — still uniform, still honest, just coarser.
-- **Fail-open hides a dying cache behind slower menus.** Correct for uptime; the warning log is the signal, and it must be watched, or the cache can be dead for weeks and nobody knows until Postgres falls over.
+**Done when** the menu comes from Redis, an order for a sold-out dish is still refused, and stopping Redis stops nobody.
 
 ## Before moving on
 <!-- bite: 7d2ae4a2-cdc9-4c90-ac9e-8ffb98241361 -->
 
-The menu now comes from Redis in about a millisecond, doesn't stampede at lunch, and survives the cache dying.
+The menu is fast now, and it survives a dead Redis. But when Mama changes the price of jollof, some customers see the old one for up to 11 seconds. And every phone still asks us each time, even when nothing has changed.
 
-But when Mama changes the price of jollof, customers still see the old price for up to 10 seconds — the bump helps only when it fires between edits in the app process, and the phones still ask for the menu every time they open the app.
-
-**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/047-caching-2|Caching with Redis 2: Staying Honest, HTTP Caching and Shared Limits]]. Generations that make an edit show at once, `Cache-Control` and `ETag` so phones don't even ask, and rate limits shared between servers — with Security 1's Bucket4j trigger finally landing.
+**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/047-caching-2|Caching with Redis 2: Staying Honest, HTTP Caching and Shared Limits]]. We make changes show at once, and let the phones keep a copy, too.
 
 ## Related
 <!-- bite: 5589ced1-dde8-4c45-b911-28207f1888c4 -->
 
 - [[backend/frameworks/spring-boot/05-what-real-products-need/045-payments-and-webhooks-5|Previous: Payments and Webhooks 5]]
-- [[backend/frameworks/spring-boot/05-what-real-products-need/042-background-jobs-2|Background Jobs and Queues 2]] — the Postgres queue this subject runs instead of a Redis one
-- [[backend/frameworks/spring-boot/03-designing-the-api-properly/018-listing-1|Listing 1]] — the validated queries whose shapes become cache keys
+- [[backend/frameworks/spring-boot/03-designing-the-api-properly/018-listing-1|Listing 1]]: the questions that become keys
 
 ## About this lesson
 <!-- bite: bb4f0ee8-d66b-4ff1-91ad-0ce995a18933 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/05-what-real-products-need/044-caching-1|Caching with Redis 1: Cache-Aside, at the Right Layer]]. Written from that lesson in Spring idiom (explicit named `LettuceConnectionFactory`/`StringRedisTemplate` beans instead of Boot's single-server auto-configuration, because part 2 needs a second store; `TypeReference<T>` carrying the erased generic and a `ttlFor` function of the loaded value instead of the siblings' one-TTL JSON helper; single-flight as a `ConcurrentHashMap` of `CompletableFuture`s with `putIfAbsent` election; keys hashed from the validated record's `toString` instead of JSON; caching below the presenter in `MenuService`, bumps after each write including the photo worker's; this subject's first Redis, its queue being Postgres), against the post-Payments-5 state (pin 47, unchanged — caching adds no operations), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the stampede count (300 misses → 3 loads), the jitter band (10 s → 10–11 s) and the 64-bit key hash prefix were modelled in the batch diagram script (`scripts/diagrams/spring_batch8.py`, asserted before drawing) — but no Maven resolution, no Lettuce connection, no command-timeout behaviour, no Jackson binding of `Page<Dish>` through the cache and no HTTP answer was observed, there being no Spring jars locally and no network installs; `ClientOptions` timeout spelling, `opsForValue().set(key, json, Duration)` binding, `increment` on a missing generation key and lazy connection at first command head this batch's live-check list. Lessons pin `redis:7`; the cache store was modelled and its `SET`/`INCR` shapes exercised on a labelled scratch `redis:7-alpine`, nothing pulled.
-- **Level:** Advanced. Lesson 46, part 1 of 2 on caching, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers what to cache and how stale is fine, a first Redis for copies with `allkeys-lru`, a cache-aside helper that fails open with single-flight loads and TTL jitter, and caching below the presenter.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13, PostgreSQL 18.6 and Valkey 9.0.9. We used Valkey for everything here, and didn't try Redis itself. All tests pass. The numbers in "Trying it" are from one laptop, where the app, the database and the program that asked all ran together, so yours will be different. We broke it on purpose seven times (`change` reads the copy, everybody asks at once, copies without an end, a Redis error reaches the customer, no pause after an error, "not found" loses its name, an old copy that nobody can read), and the tests noticed each one. We didn't try several copies of the app at the same time.
+- **Level:** Advanced. Lesson 46, part 1 of 2 on caching, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers what may be cached and how old it may be, keeping copies in Redis, an app that works without its cache, a hundred people who ask at once, and why a copy must never decide.

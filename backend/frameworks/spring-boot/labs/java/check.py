@@ -135,9 +135,39 @@ def postgres():
         shutil.rmtree(folder, ignore_errors=True)
 
 
+@contextlib.contextmanager
+def redis(port: int | None = None, *options: str):
+    """A throwaway Redis (or Valkey, which is the same for us) on 127.0.0.1. Yields its port."""
+    port = port or free_port()
+    program = subprocess.Popen(["redis-server", "--bind", "127.0.0.1", "--port", str(port), "--save", "", "--maxmemory", "64mb",
+                                "--maxmemory-policy", "allkeys-lru", *options], stdout=subprocess.DEVNULL)
+    try:
+        wait_for(lambda: redis_cli(port, "ping") == "PONG", 10)
+        yield port
+    finally:
+        program.send_signal(signal.SIGCONT)   # a check may have frozen it
+        program.terminate()
+        program.wait(timeout=20)
+
+
+def redis_cli(port: int, *command: str) -> str:
+    return subprocess.run(["redis-cli", "-p", str(port), *command], capture_output=True, text=True, timeout=10).stdout.strip()
+
+
 def psql(pg: int, db: str, *args: str) -> str:
     return subprocess.run(["psql", "-h", "127.0.0.1", "-p", str(pg), "-U", "postgres", "-d", db, "-qAt", "-v",
                            "ON_ERROR_STOP=1", *args], check=True, capture_output=True, text=True).stdout.strip()
+
+
+class StayHere(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only inside our own app. Everything else would ask somebody else's server."""
+
+    def redirect_request(self, request, fp, code, msg, headers, newurl):
+        same = newurl.startswith(f"http://{request.host}/")
+        return super().redirect_request(request, fp, code, msg, headers, newurl) if same else None
+
+
+HERE_ONLY = urllib.request.build_opener(StayHere)
 
 
 def send(port: int, method: str, path: str, body=None, headers=None):
@@ -148,7 +178,7 @@ def send(port: int, method: str, path: str, body=None, headers=None):
     headers = {name: value for name, value in headers.items() if value is not None}
     request = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data=data, method=method, headers=headers)
     try:
-        with urllib.request.urlopen(request, timeout=15) as answer:
+        with HERE_ONLY.open(request, timeout=15) as answer:
             return answer.status, answer.read().decode(errors="replace"), answer.headers
     except urllib.error.HTTPError as answer:
         return answer.code, answer.read().decode(errors="replace"), answer.headers
@@ -368,6 +398,148 @@ def visit(url: str, method="POST") -> str:
         return answer.read().decode()
 
 
+def cache_requests(stage, ok, sql, same, port, redis_port) -> None:
+    """Until now the app ran without a Redis. Now one starts, and after a pause of 5 seconds the app uses it."""
+    price = lambda: json.loads(ok("GET", "/menu/1", 200))["data"]["priceNaira"]
+    sql("UPDATE dishes SET price_naira = 1500, portions_left = 3, available = true WHERE id = 1", "")
+    with redis(redis_port):
+        same("copies are kept", wait_for(lambda: price() == 1500 and redis_cli(redis_port, "exists", *redis_cli(
+            redis_port, "keys", "*dish:1").split()) == "1", 10), True)
+        key = redis_cli(redis_port, "keys", "*dish:1")
+        same("it ends by itself", 0 < int(redis_cli(redis_port, "pttl", key)) <= 11000, True)
+        sql("UPDATE dishes SET price_naira = 1600, portions_left = 0 WHERE id = 1", "")
+        same("an old price from the copy", price(), 1500)
+        ok("POST", "/orders", 422, "not-enough-portions", b={"dishId": 1, "quantity": 1}, h=bearer(make_token()))   # the database decides
+        sql("UPDATE dishes SET portions_left = 7 WHERE id = 1", "")
+        ok("PATCH", "/menu/1", 200, '"portionsLeft":7', b={"available": True}, h=bearer(make_token(sub="100", role="staff")))
+        if stage < "047":
+            redis_cli(redis_port, "del", key)
+        same("the new price", price(), 1600)   # since 047 at once, because of the PATCH
+        if stage >= "047":
+            same("the second generation", redis_cli(redis_port, "keys", "menu:1:dish:1"), "menu:1:dish:1")
+        pid = int(re.search(r"process_id:(\d+)", redis_cli(redis_port, "info", "server"))[1])
+        os.kill(pid, signal.SIGSTOP)
+        began = time.monotonic()
+        same("a frozen Redis doesn't stop us", price(), 1600)
+        same("and we don't wait long", time.monotonic() - began < 1.5, True)
+        os.kill(pid, signal.SIGCONT)
+    ok("GET", "/menu", 200, "Jollof")
+    if stage >= "047":
+        etag_requests(ok, same, port)
+
+
+def link_requests(stage, ok, sql, same, port) -> None:
+    """Short links: only the staff makes them, only to our own pages, and everybody may follow them."""
+    staff, page = bearer(make_token(sub="100", role="staff")), "https://mamaput.example/menu?promo=friday"
+    ok("POST", "/links", 401, "login-required", b={"url": page})
+    ok("POST", "/links", 403, "not-allowed", b={"url": page}, h=bearer(make_token(sub="102")))
+    first = json.loads(ok("POST", "/links", 201, '"clicks":0', b={"url": page}, h=staff, hd={"Location": "http://localhost:8080/l/1000"}))["data"]
+    same("the first code", (first["code"], first["shortUrl"]), ("1000", "http://localhost:8080/l/1000"))
+    for bad in ("https://mamaput.example.evil.example/", "https://mamaput.example@evil.example/", "http://mamaput.example/", "javascript:alert(1)", "https://mamaput.example/ x"):
+        ok("POST", "/links", 422, "bad-destination", b={"url": bad}, h=staff)
+    ok("POST", "/links", 400, "invalid-request", b={"url": page, "expiresAt": "2020-01-01T00:00:00Z"}, h=staff)
+    for _ in range(3):
+        status, _, headers = send(port, "GET", "/l/1000")
+        same("the way", (status, headers["Location"], headers["Cache-Control"]), (302, page, "no-store"))
+    with cf.ThreadPoolExecutor(20) as pool:
+        same("forty at once", {a[0] for a in pool.map(lambda _: send(port, "GET", "/l/1000"), range(40))}, {302})
+    if stage >= "049":   # thousands of phones share one address of their network
+        same("no limit for links", send(port, "GET", "/l/zzzy")[2]["RateLimit-Limit"], None)
+    same("all are counted", wait_for(lambda: '"clicks":43' in send(port, "GET", "/links", None, staff)[1], 5), True)
+    ended = json.loads(ok("POST", "/links", 201, b={"url": page, "expiresAt": "2099-01-01T00:00:00Z"}, h=staff))["data"]["code"]
+    sql(f"UPDATE links SET expires_at = now() WHERE code = '{ended}'", "")
+    ok("GET", f"/l/{ended}", 410, "This special is over.", ct="text/html;charset=UTF-8", hd={"Location": ""})
+    for unknown in ("zzzz", "abc", "4c92!", "4c92%00"):
+        status, body, headers = send(port, "GET", f"/l/{unknown}")
+        same(f"unknown {unknown}", (status, headers["Content-Type"].split(";")[0]) if unknown != "4c92%00" else status in (400, 404), (404, "text/html") if unknown != "4c92%00" else True)
+    ok("POST", "/links/1000/disable", 200, '"disabledAt"', h=staff)
+    ok("GET", "/l/1000", 410, "See today's menu")
+    ok("POST", "/links/zzzz/disable", 404, "link-not-found", h=staff)
+
+
+def etag_requests(ok, same, port) -> None:
+    """A phone that has the menu already gets a short answer, until something changes."""
+    staff = bearer(make_token(sub="100", role="staff"))
+    for path in ("/menu", "/menu/1", "/v1/menu", "/v2/menu?limit=5"):
+        _, _, headers = send(port, "GET", path)
+        etag = headers["ETag"]
+        same(f"{path} may be kept", (headers["Cache-Control"], "Authorization" in ",".join(headers.get_all("Vary"))), ("public, max-age=10", True))
+        same(f"{path} hasn't changed", send(port, "GET", path, None, {"If-None-Match": etag})[:2], (304, ""))
+        ok("PATCH", "/menu/1", 200, b={"priceNaira": 1600 + len(path)}, h=staff)
+        ok("GET", path, 200, "Jollof", h={"If-None-Match": etag})
+    ok("GET", "/menu/1", 200, '"portionsLeft"', h=staff, hd={"Cache-Control": "private, no-cache"})
+    ok("GET", "/menu/999", 404, hd={"Cache-Control": "no-store", "ETag": ""})
+    ok("GET", "/orders", 401, hd={"Cache-Control": "no-store", "ETag": ""})
+
+
+def refund_requests(ok, sql, same, paystack, new_order, staff, ada, keyed) -> None:
+    """Money that goes back, with the worker of the stage running."""
+    visit(f"{paystack}/mood/normal")
+    order, done = new_order(), "SELECT r.status FROM refunds r JOIN payments p ON p.id = payment_id WHERE reference = '{}' ORDER BY r.id"
+    pay = lambda key: json.loads(ok("POST", f"/orders/{order}/payments", 201, h=keyed(key)))["data"]["reference"]
+    first, second = pay("two-tabs-1"), pay("two-tabs-2")
+    ok("GET", f"/payments/{first}/refunds", 200, '{"data":[]}', h=staff)
+    ask = lambda status, kobo, key, *has, who=staff, ref=first: ok(
+        "POST", f"/payments/{ref}/refunds", status, *has, b={"amountKobo": kobo}, h=who | {"Idempotency-Key": key})
+    ask(409, 1, "refund-0001", "payment-not-succeeded")
+    for reference in (first, second):
+        visit(f"{paystack}/pay/{reference}?card=good")
+    became = lambda reference, want: wait_for(lambda: ask_sql(done.format(reference)) == want)
+    ask_sql = sql.look
+    same("the second payment goes back by itself", became(second, "processed"), True)
+    once = ask(202, 50000, "refund-0002", '"amountKobo":50000,"reason":"staff","status":"requested"')
+    same("a second tap", ask(202, 50000, "refund-0002"), once)
+    ask(422, 250001, "refund-0003", "Only 250000 kobo")
+    ask(400, 0, "refund-0004", "must be greater than 0")
+    ask(404, 1, "refund-0005", "payment-not-found", ref="mp-nobody")
+    ask(403, 1, "refund-0006", who=ada)
+    ok("POST", f"/payments/{first}/refunds", 400, "missing-header", b={"amountKobo": 1}, h=staff)
+    ok("GET", f"/payments/{first}/refunds", 403, h=ada)
+    same("the 500 naira go back", became(first, "processed"), True)
+    visit(f"{paystack}/mood/bank-says-no")
+    ask(202, 250000, "refund-0007")
+    same("the bank says no", became(first, "processed\nfailed"), True)
+    visit(f"{paystack}/mood/silent")
+    ask(202, 250000, "refund-0008")
+    same("no news about it", became(first, "processed\nfailed\npending"), True)
+    visit(f"{paystack}/mood/normal")
+    wait_for(lambda: False, 1.2)
+    sql("UPDATE jobs SET status = 'waiting', run_at = now() WHERE kind = 'check-payments'", "")
+    same("the hourly check asks", became(first, "processed\nfailed\nprocessed"), True)
+    sql(f"SELECT account, sum(amount_kobo) FROM ledger_entries JOIN ledger_movements m ON m.id = movement_id WHERE m.reference IN "
+        f"('capture:{first}', 'capture:{second}') OR m.reference IN (SELECT 'refund:' || r.id FROM refunds r JOIN payments p "
+        f"ON p.id = payment_id WHERE p.reference IN ('{first}', '{second}')) GROUP BY account ORDER BY account",
+        "customers|0\nmama_put|-29000\npaystack_fees|29000")   # it cost Mama both fees
+    sql("SELECT count(*) FROM (SELECT FROM ledger_entries GROUP BY movement_id HAVING sum(amount_kobo) <> 0) AS wrong", "0")
+
+
+def reconcile_requests(ok, sql, same, paystack, new_order, new_payment, printed, staff, ada) -> None:
+    """Our books for yesterday next to the fake's list, with the worker running."""
+    today = datetime.datetime.now(zoneinfo.ZoneInfo("Africa/Lagos")).date()
+    route, yesterday = "/admin/reconciliations/", today - datetime.timedelta(days=1)
+    ok("GET", f"{route}2001-03-09", 404, "day-not-checked", h=staff)
+    ok("GET", f"{route}{yesterday}", 403, h=ada)
+    ok("POST", f"{route}{yesterday}", 403, h=ada)
+    ok("POST", f"{route}{today}", 422, "day-not-over", h=staff)
+    ok("GET", f"{route}monday", 400, h=staff)
+    report = lambda: sql.look(f"SELECT matched, settled, problems FROM reconciliation_reports WHERE day = '{yesterday}'")
+    visit(f"{paystack}/mood/lost-yesterday")
+    lost = new_payment(new_order())
+    visit(f"{paystack}/pay/{lost}?card=good")
+    visit(f"{paystack}/mood/normal")
+    sql(f"SELECT status FROM payments WHERE reference = '{lost}'", "started")
+    ok("POST", f"{route}{yesterday}", 202, h=staff)
+    same("a payment of yesterday that we never heard of", wait_for(lambda: report() == "0|1|[]"), True)
+    ok("GET", f"/payments/{lost}", 200, "succeeded", h=ada)
+    sql("INSERT INTO payments (order_id, reference, amount_kobo, status, settled_at) VALUES "
+        f"(1, 'mp-forged', 100, 'succeeded', now() - interval '1 day')", "")
+    ok("POST", f"{route}{yesterday}", 202, h=staff)
+    same("money that only we have", wait_for(lambda: report().startswith('1|0|[{"kind": "only-here"')), True)
+    ok("GET", f"{route}{yesterday}", 200, '"matched":1,"settled":0,"problems":[{"kind":"only-here","reference":"mp-forged"', h=staff)
+    same("a person hears of it", wait_for(lambda: f"1 payment problems on {yesterday}" in printed.read_text()), True)
+    sql("DELETE FROM payments WHERE reference = 'mp-forged'", "")
+
+
 def payment_requests(stage, ok, sql, same, port, photos, start) -> None:
     """Orders and payments of user 1, against the fakes in the stage's own tools folder. Sending needs a worker from 041 on."""
     ada, bayo, tunde = (bearer(make_token(sub=n)) for n in ("1", "102", "100"))
@@ -507,15 +679,22 @@ def payment_requests(stage, ok, sql, same, port, photos, start) -> None:
         same("the last day", f"Mama Put on {last} | Paid orders: 1. Money: ₦3,000" in printed.read_text(), True)
         ok("GET", "/admin/schedules", 200, f'"lastDue":"{last}","lastDone":"{last}","behind":false', h=tunde)
         ok("GET", "/admin/schedules", 403, h=ada)
-    same("receipts", receipts(), 3 if stage >= "042" else 2)
+    if stage >= "044":
+        refund_requests(ok, sql, same, paystack, new_order, tunde, ada, keyed)
+    if stage >= "045":
+        reconcile_requests(ok, sql, same, paystack, new_order, new_payment, printed, tunde, ada)
+    wanted = 5 if stage >= "045" else 4 if stage >= "044" else 3 if stage >= "042" else 2
+    wait_for(lambda: receipts() >= wanted)
+    same("receipts", receipts(), wanted)
     program.send_signal(signal.SIGTERM)
     program.wait(timeout=40)
     sql("SELECT count(*) FROM jobs WHERE status IN ('running', 'failed')", "0")
 
 
-def security_requests(ok, together, same, port) -> None:
+def security_requests(stage, ok, together, same, port) -> None:
     """Last of all: this uses up what the limits allow."""
-    ok("GET", "/v2/menu/1", 200, hd={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Cache-Control": "no-store",
+    ok("GET", "/v2/menu/1", 200, hd={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
+                                     "Cache-Control": "no-store" if stage < "047" else "public, max-age=10",
                                      "Referrer-Policy": "no-referrer", "RateLimit-Limit": LIMITS["REQUESTS_PER_ADDRESS"]})
     kitchen, allow = "https://kitchen.mamaput.example", "Access-Control-Allow-Origin"
     asking = {"Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "authorization,content-type"}
@@ -546,7 +725,7 @@ def security_requests(ok, together, same, port) -> None:
     ok("GET", "/v2/menu/1", 429, "too-many-requests", "requestId", h={"Origin": kitchen}, hd={allow: kitchen}, ct=PROBLEM)
 
 
-def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, photos, start) -> None:
+def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, photos, start, redis_port) -> None:
     """ok(method, path, status, *texts the answer must contain, b=body, h=headers to send, ct=content type,
     hd=headers the answer must have).
 
@@ -811,14 +990,15 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.ng/docs/moving-to-v2>; rel="deprecation"'}
         ok("GET", "/v1/menu/1", 200, v1, hd=old)
         cors = "Origin, Access-Control-Request-Method, Access-Control-Request-Headers" if stage >= "032" else ""
-        ok("GET", "/v2/menu/1", 200, v2, hd={"Sunset": "", "Vary": cors})
-        ok("GET", "/menu/1", 200, v1, hd=old | {"Vary": f"{cors}, Api-Version, Accept".lstrip(", ")})
+        may = ", Authorization" if stage >= "047" else ""   # who asks decides what the answer holds
+        ok("GET", "/v2/menu/1", 200, v2, hd={"Sunset": "", "Vary": cors + may})
+        ok("GET", "/menu/1", 200, v1, hd=old | {"Vary": f"{cors}, Api-Version, Accept{may}".lstrip(", ")})
         ok("GET", "/menu/1", 200, v2, h={"Api-Version": "2"})
         ok("GET", "/menu/1", 200, v2, h={"Accept": "application/vnd.mamaput.v2+json"})
         ok("GET", "/menu/1?api-version=2", 200, v2)
@@ -863,7 +1043,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -877,7 +1057,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -903,8 +1083,12 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             sql("SELECT status IS NULL, now() - claimed_at < interval '1 minute' FROM idempotency_keys WHERE key = 'table'", "t|t")
         if stage >= "038":
             payment_requests(stage, ok, sql, same, port, photos, start)
+        if stage >= "046":
+            cache_requests(stage, ok, sql, same, port, redis_port)
+        if stage >= "048":
+            link_requests(stage, ok, sql, same, port)
         if stage >= "032":
-            security_requests(ok, together, same, port)
+            security_requests(stage, ok, together, same, port)
     elif stage != "001":
         raise SystemExit(f"no requests written for stage {stage}: add them to requests_for()")
 
@@ -950,6 +1134,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     env["PAYSTACK_URL"] = f"http://localhost:{env['FAKE_PAYSTACK_PORT']}"
     env["OKADA_URL"] = f"http://localhost:{env['FAKE_OKADA_PORT']}/hooks/mama-put"
     env["SHOP_WEBHOOK_URL"] = f"http://localhost:{port}/webhooks/paystack"
+    env["CACHE_REDIS_URL"] = f"redis://127.0.0.1:{free_port()}"   # nobody listens there until cache_requests starts one
     env |= {"WEBHOOK_PAUSE": "500ms", "JOB_PAUSE": "200ms"}   # so that these checks wait less
     others = []
     if database:
@@ -992,6 +1177,8 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if got != want:
             problems.append(f"{stage}: {query} gave {got!r}, wanted {want!r}")
 
+    sql.look = lambda query: psql(pg, f"run_{name}", "-c", query)
+
     def race(portions, orders):
         nonlocal count
         count += 1
@@ -1031,7 +1218,8 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
             time.sleep(0.2)
         if database:
             psql(pg, f"run_{name}", "-f", str(HERE / SEED))
-        requests_for(stage, ok, race, sql, together, get, same, plan, port, photos, start)
+        requests_for(stage, ok, race, sql, together, get, same, plan, port, photos, start,
+                     int(env["CACHE_REDIS_URL"].split(":")[-1]))
     except Exception as error:  # one broken stage must not hide the others
         problems.append(f"{stage}: {type(error).__name__}: {error} {getattr(error, 'stderr', '') or ''}")
     finally:
@@ -1054,7 +1242,8 @@ def main(args: list[str]) -> int:
     if "--drift-only" not in args:
         wanted = args or list(spec())
         BUILD.mkdir(exist_ok=True)
-        with postgres() as pg, cf.ThreadPoolExecutor(4) as pool:  # four at a time keeps memory use modest
+        with postgres() as pg, redis() as cache, cf.ThreadPoolExecutor(4) as pool:  # four at a time keeps memory use modest
+            os.environ["TEST_REDIS_URL"] = f"redis://127.0.0.1:{cache}"   # for the tests of a stage
             for stage, (count, found) in zip(wanted, pool.map(lambda s: check(s, pg), wanted)):
                 total += count
                 problems += found

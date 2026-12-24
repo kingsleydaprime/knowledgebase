@@ -2,26 +2,13 @@
 
     python3 scripts/diagrams/spring_batch8.py      # run from the vault root
 
-Output: backend/images/sb8-*.svg. Where a picture makes a claim the lessons also make (each
-ledger movement adding to zero and the full-refund mama_put total, the refund-left arithmetic,
-Lagos days against UTC times and the five-payment reconciliation sorting, the operations pin
-moving 44 to 52 and migrations V016 to V018, base 62 from a sequence, cache-aside single-flight
-counts and TTL jitter, generation bumps orphaning keys, an ETag fingerprint deciding 304, the
-shared login bucket's five tries against three copies' fifteen, the hot link's 18,000 redirects
-reaching Redis 6 times and Postgres once, and 3 click flushes a second against 300), the claim
-is worked out here by a tiny model and asserted before anything is drawn, so a picture cannot
-disagree with its lesson.
-
-Authoring note (2026-12-15): no Maven and no Spring jars were available locally and no network
-installs were made, so every RestClient, StringRedisTemplate, Lettuce, @Scheduled, servlet and
-Spring MVC behaviour pictured here is this subject's chosen shape, not observed framework
-behaviour. Every such behaviour is on this batch's live-check entry (LIVE 165).
+Output: backend/images/sb8-*.svg. The numbers in the pictures are worked out by models() first,
+with the same rules as the lessons' Java, so a picture can't disagree with its lesson.
 """
-import hashlib
-import math
 import os
+import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,528 +16,207 @@ from svgkit import FONT, INK, save_dot  # noqa: E402
 from backend_networking import FILL  # noqa: E402
 
 OUT = os.path.join('backend', 'images')
+OK, BAD, GREY = f'fillcolor="{FILL["ok"]}"', 'fillcolor="#fee2e2"', 'fillcolor="#f3f4f6"'
 
 
-def graph(name, title, body, rankdir='LR', extra=''):
-    assert '[' not in title and ']' not in title and '(' not in title and ')' not in title, title
-    if not title.endswith('.'):
-        title += '.'
-    src = (f'digraph {{ bgcolor="white"; pad=0.25; rankdir={rankdir}; nodesep=0.35; ranksep=0.45; {extra}\n'
-           f'node [fontname="{FONT}", fontsize=13, shape=box, style="rounded,filled", fillcolor="{FILL["svc"]}", '
-           f'color="{INK}", penwidth=1.3, margin="0.15,0.07"];\n'
-           f'edge [fontname="{FONT}", fontsize=11, color="{INK}", fontcolor="#374151", arrowsize=0.8];\n'
-           f'{body}\n}}')
-    save_dot(src, 'sb8-' + name + '.svg', title, OUT)
+def graph(name, title, body, rankdir='LR'):
+    assert not set('[]()') & set(title), title
+    body = re.sub(r'(-> \w+ \[label="[^"]*)"', r'\1\\n "', body)   # an empty line lifts the text off its arrow
+    save_dot(f'digraph {{ bgcolor="white"; pad=0.25; rankdir={rankdir}; nodesep=0.35; ranksep=0.5;\n'
+             f'node [fontname="{FONT}", fontsize=13, shape=box, style="rounded,filled", fillcolor="{FILL["svc"]}", '
+             f'color="{INK}", penwidth=1.3, margin="0.15,0.07"];\n'
+             f'edge [fontname="{FONT}", fontsize=11, color="{INK}", fontcolor="#374151", arrowsize=0.8];\n'
+             f'{body}\n}}', 'sb8-' + name + '.svg', title, OUT)
 
 
-# ---------------------------------------------------------------- pin and migrations
+# ---------------------------------------------------------------- models of the Java
 
-def pin_model():
-    """44 = 14 public + 7 login + 23 permission at lesson 043, then each batch-8 addition."""
-    public, login, permission = 14, 7, 23
-    assert public + login + permission == 44
-    permission += 1                                             # 044 POST /payments/{reference}/refunds
-    assert (public, login, permission) == (14, 7, 24) and public + login + permission == 45
-    permission += 2                                             # 045 GET + POST /admin/reconciliations/{day}
-    assert (public, login, permission) == (14, 7, 26) and public + login + permission == 47
-    assert public + login + permission == 47                    # 046 adds no route
-    assert public + login + permission == 47                    # 047 adds no route
-    permission += 3                                             # 048 POST+GET /links, POST /links/{code}/disable
-    public += 1                                                 # 048 GET /l/{code}, counted like the webhook
-    assert (public, login, permission) == (15, 7, 29) and public + login + permission == 51
-    permission += 1                                             # 049 GET /links/{code}/stats
-    assert (public, login, permission) == (15, 7, 30) and public + login + permission == 52
-    return public, login, permission
+DIGITS = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 
-def migration_model():
-    """Flyway continues this subject's sequence: V015 was lesson 043's number."""
-    migrations = ['V016 ledger_and_refunds', 'V017 reconciliation_reports', None, None,
-                  'V018 links', None]                            # 046, 047 and 049 need none
-    numbers = [int(m.split()[0][1:]) for m in migrations if m]
-    assert numbers == [16, 17, 18], numbers
-    assert 15 + 3 == 18                                           # three migrations across six lessons
-
-
-# ---------------------------------------------------------------- 044 ledger and refunds
-
-def capture_entries(amount_kobo, fees_kobo):
-    """The capture movement: customers out, mama_put and paystack_fees in; always sums to zero."""
-    assert 0 < fees_kobo < amount_kobo
-    entries = {'customers': -amount_kobo,
-               'mama_put': amount_kobo - fees_kobo,
-               'paystack_fees': fees_kobo}
-    assert sum(entries.values()) == 0
-    return entries
-
-
-def ledger_model():
-    cap = capture_entries(300000, 14500)                          # order 42: N3,000, fee N145
-    assert cap == {'customers': -300000, 'mama_put': 285500, 'paystack_fees': 14500}
-    refund = {'customers': 300000, 'mama_put': -300000}
-    assert sum(refund.values()) == 0
-    mama_put_total = cap['mama_put'] + refund['mama_put']
-    assert mama_put_total == -14500                               # Paystack keeps its fee on a refunded order
-    # The worked-problem case, fresh numbers: N2,000 paid, fee 3,000 kobo.
-    assert capture_entries(200000, 3000)['mama_put'] == 197000
-    assert capture_entries(200000, 3000)['paystack_fees'] == 3000
-    # What is left to refund: failed refunds do not count (044 worked example 2).
-    paid, processed, failed, asked = 300000, 100000, 50000, 250000
-    taken = processed                                             # status <> 'failed'
-    assert taken + asked > paid and paid - taken == 200000
-    # A partial refund of 50,000 on the same payment: mama_put after capture and refund.
-    assert cap['mama_put'] - 50000 == 235500
-
-
-def refund_states_model():
-    """requested -> sending -> pending -> processed; refused -> failed; no answer -> stays sending."""
-    states = {'requested': ['sending'], 'sending': ['pending', 'failed'],
-              'pending': ['processed', 'failed'], 'processed': [], 'failed': []}
-    assert set(states) == {'requested', 'sending', 'pending', 'processed', 'failed'}
-    # The no-answer case leaves the refund in sending and is never retried by the worker.
-    assert 'sending' not in states['sending']                     # no self-loop: a timeout is not a retry
-
-
-# ---------------------------------------------------------------- 045 reconciliation
-
-LAGOS = ZoneInfo('Africa/Lagos')
-
-
-def lagos_day(iso_utc):
-    return datetime.fromisoformat(iso_utc).astimezone(LAGOS).date()
-
-
-def day_window_model():
-    assert lagos_day('2026-12-08T23:15:00+00:00').isoformat() == '2026-12-09'
-    assert lagos_day('2026-12-09T23:30:00+00:00').isoformat() == '2026-12-10'
-    assert lagos_day('2026-12-08T22:59:00+00:00').isoformat() == '2026-12-08'
-    assert lagos_day('2026-12-09T00:01:00+00:00').isoformat() == '2026-12-09'
-    assert lagos_day('2026-12-09T12:00:00+00:00').isoformat() == '2026-12-09'
-    # Lagos is UTC+1 all year here: every Lagos midnight is 23:00 UTC the day before.
-    for day in range(7, 14):
-        midnight = datetime(2026, 12, day, tzinfo=LAGOS)
-        assert midnight.astimezone(timezone.utc).hour == 23
-        assert midnight.utcoffset() == timedelta(hours=1)
-
-
-def reconcile_model():
-    """9 December, five references: two matched, one missed webhook, one mismatch, one ours-only."""
-    theirs = {'mp-41': 300000, 'mp-42': 150000, 'mp-43': 450000, 'mp-44': 200000}
-    ours = {'mp-41': ('succeeded', 300000), 'mp-42': ('succeeded', 150000),
-            'mp-43': ('started', 450000), 'mp-44': ('started', 250000),
-            'mp-45': ('succeeded', 120000)}
-    matched, missed, problems = [], [], []
-    for ref, amount in theirs.items():
-        status, asked = ours[ref]
-        if amount != asked:
-            problems.append(('amount-mismatch', ref))
-        elif status != 'succeeded':
-            missed.append(ref)
-        else:
-            matched.append(ref)
-    for ref, (status, _amount) in ours.items():
-        if status == 'succeeded' and ref not in theirs:
-            problems.append(('ours-only', ref))
-    assert matched == ['mp-41', 'mp-42'] and missed == ['mp-43']
-    assert problems == [('amount-mismatch', 'mp-44'), ('ours-only', 'mp-45')]
-    assert missed == ['mp-43']                                    # the only kind the job fixes itself
-
-
-def paging_model():
-    """Paystack pages of 100: 250 transactions take 3 pages, fetched 1, 2, 3 and never a 4th."""
-    total, per_page = 250, 100
-    pages = math.ceil(total / per_page)
-    assert pages == 3
-    assert [min(per_page, total - per_page * (p - 1)) for p in range(1, pages + 1)] == [100, 100, 50]
-
-
-# ---------------------------------------------------------------- 046 cache-aside
-
-def jitter_seconds(ttl_seconds, draw):
-    """Jitter is a whole second drawn from 0 up to a tenth of the TTL, at least 1."""
-    assert 0 <= draw < 1
-    span = max(1, ttl_seconds // 10) + 1
-    return int(draw * span)
-
-
-def cache_model():
-    # Stampede: 300 misses at once over 3 servers cost one database load per server, not 300.
-    misses, servers = 300, 3
-    assert misses // servers == 100                               # 100 waiters per server behind 1 load
-    assert servers == 3                                           # at most 3 queries, one per process
-    # Jitter on the 10-second menu TTL spreads expiry over 10 and 11 seconds.
-    assert jitter_seconds(10, 0.0) == 0 and jitter_seconds(10, 0.99) == 1
-    assert {10 + jitter_seconds(10, d / 10) for d in range(10)} == {10, 11}
-    # A 3600-second link TTL gains at most 360 jitter seconds: expiry spreads over the hour.
-    assert jitter_seconds(3600, 0.999) == 360
-    # Key hash: the first 16 hex characters of a SHA-256 are 64 bits of the digest.
-    assert len(hashlib.sha256(b'Page[items=3]').hexdigest()[:16]) == 16
-
-
-# ---------------------------------------------------------------- 047 generations, ETag, shared bucket
-
-def generation_model():
-    """Bumping gen:menu from 7 to 8 orphans every menu:7 key; the next read builds menu:8."""
-    gen = 7
-    old_key = f'menu:{gen}:list:abc123'
-    gen += 1                                                      # one INCR server-side
-    new_key = f'menu:{gen}:list:abc123'
-    assert gen == 8 and old_key != new_key
-    assert new_key.startswith('menu:8:') and not old_key.startswith('menu:8:')
-
-
-def etag_model():
-    """The fingerprint is over the final body bytes: same body, same tag, 304; new body, 200."""
-    def tag(body):
-        return '"' + hashlib.sha256(body.encode()).hexdigest()[:16] + '"'
-    menu_v1 = '{"data":[{"id":1,"name":"Jollof rice","priceNaira":1500}]}'
-    assert tag(menu_v1) == tag(menu_v1)                           # an unchanged menu revalidates to 304
-    assert tag(menu_v1) != tag(menu_v1.replace('1500', '2000'))   # a price change must answer 200
-    assert len(tag(menu_v1)) == 18                                # quotes plus 16 hex characters
-
-
-class TokenBucketModel:
-    """Lesson 032's continuous-refill arithmetic, replayed: capacity over window, refilling always."""
-
-    def __init__(self, capacity, window_seconds, now=0.0):
-        self.capacity = float(capacity)
-        self.refill = capacity / window_seconds
-        self.tokens = float(capacity)
-        self.updated = now
-        self.now = now
-
-    def refilled(self):
-        return min(self.capacity, self.tokens + (self.now - self.updated) * self.refill)
-
-    def take(self):
-        self.tokens = self.refilled()
-        self.updated = self.now
-        if self.tokens >= 1:
-            self.tokens -= 1
-            return True, int(self.tokens), 0
-        return False, 0, math.ceil((1 - self.tokens) / self.refill)
-
-
-def bucket_model():
-    # The login guard: 5 failures per 900 seconds is one fresh guess every 180 seconds.
-    login = TokenBucketModel(5, 900)
-    assert [login.take()[0] for _ in range(5)] == [True] * 5
-    allowed, remaining, retry = login.take()
-    assert not allowed and remaining == 0 and retry == 180
-    login.now += 179
-    assert login.take()[0] is False                               # not yet: 179 seconds is not 180
-    login.now += 1
-    assert login.take()[0] is True                                # at 180 seconds exactly one token refilled
-    # The general limit: 600 per 900 seconds is about 40 a minute.
-    assert 600 / 900 * 60 == 40.0
-    # Per-process copies triple the login tries; one shared bucket does not.
-    assert 3 * 5 == 15 and 5 != 15
-    # The fixed-window alternative the lesson rejects: 5 at a window's end plus 5 at the next
-    # window's start is 10 guesses inside two seconds. Continuous refill never allows that burst.
-    burst_fixed_window = 5 + 5
-    assert burst_fixed_window == 10
-    guard = TokenBucketModel(5, 900)
-    for _ in range(5):
-        guard.take()
-    guard.now += 2                                                # two seconds later, mid-window
-    assert guard.take()[0] is False and burst_fixed_window > 5
-
-
-# ---------------------------------------------------------------- 048 base 62 and destinations
-
-ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
-
-
-def to_code(n):
+def base62_of(number):
     code = ''
     while True:
-        code = ALPHABET[n % 62] + code
-        n //= 62
-        if n == 0:
+        number, digit = divmod(number, 62)
+        code = DIGITS[digit] + code
+        if number == 0:
             return code
 
 
-def from_code(code):
-    n = 0
-    for ch in code:
-        n = n * 62 + ALPHABET.index(ch)
-    return n
+def lagos_day(utc):
+    return datetime.fromisoformat(utc + '+00:00').astimezone(ZoneInfo('Africa/Lagos')).day
 
 
-def base62_model():
-    assert 62 ** 3 == 238328 and to_code(238328) == '1000'
-    assert to_code(238329) == '1001'
-    assert to_code(1000000) == '4c92' and from_code('4c92') == 1000000
-    # The division remainders the worked example shows, last to first: 4, 12, 9, 2.
-    remainders, n = [], 1000000
-    while n:
-        remainders.append(n % 62)
-        n //= 62
-    assert remainders == [2, 9, 12, 4]
-    # Four characters hold 62^4 codes; from the 62^3 start that is about 121 years at 10,000 a month.
-    assert 62 ** 4 == 14776336
-    assert int((62 ** 4 - 62 ** 3) / 120000) == 121
-    # 100,000 consecutive ids: 100,000 different codes, each decoding back.
-    codes = {to_code(i) for i in range(238328, 238328 + 100000)}
-    assert len(codes) == 100000
-    assert all(from_code(to_code(i)) == i for i in (238328, 999999, 14776335))
-    assert to_code(14776335) == 'ZZZZ'                            # the last 4-character code
+def models():
+    capture = {'customers': -300000, 'mama_put': 285500, 'paystack_fees': 14500}
+    refund = {'mama_put': -300000, 'customers': 300000}
+    assert sum(capture.values()) == 0 and sum(refund.values()) == 0
+    total = {account: capture[account] + refund.get(account, 0) for account in capture}
+    assert total == {'customers': 0, 'mama_put': -14500, 'paystack_fees': 14500}
+
+    assert [lagos_day('2026-12-' + t) for t in ('08T22:59', '08T23:15', '09T12:00', '09T23:30')] == [8, 9, 9, 10]
+    assert (base62_of(238_328), base62_of(238_329), base62_of(1_000_000), base62_of(14_776_335)) == ('1000', '1001', '4c92', 'ZZZZ')
+
+    # a bucket: 5 guesses in 15 minutes, written down as the minute when it's full again
+    full_at, answers = 0, []
+    for _ in range(6):
+        allowed = full_at + 3 <= 15
+        full_at += 3 * allowed
+        answers.append(allowed)
+    assert answers == [True] * 5 + [False] and full_at == 15
+
+    assert (300 * 60, 60 // 10 * 3) == (18_000, 18)
 
 
-ALLOWED_HOSTS = {'mamaput.ng', 'www.mamaput.ng'}
-
-
-def destination_model():
-    from urllib.parse import urlparse
-    def verdict(url):
-        u = urlparse(url)
-        if u.scheme != 'https':
-            return 'link-not-https'
-        if u.hostname not in ALLOWED_HOSTS:
-            return 'link-host-not-allowed'
-        if u.username or u.password:
-            return 'link-has-login'
-        return 'ok'
-    assert verdict('https://mamaput.ng/menu?promo=dec') == 'ok'
-    assert verdict('https://mamaput.ng.evil.example/pay') == 'link-host-not-allowed'
-    assert verdict('https://evilmamaput.ng/pay') == 'link-host-not-allowed'
-    assert verdict('https://evil.example/mamaput.ng') == 'link-host-not-allowed'
-    assert verdict('http://mamaput.ng/menu') == 'link-not-https'
-    assert verdict('https://mamaput.ng@evil.example/pay') == 'link-host-not-allowed'
-    assert verdict('javascript:alert(1)') == 'link-not-https'
-
-
-def redirect_model():
-    # The answers GET /l/{code} can give, by the link's state at the injected clock.
-    def answer(found, disabled, expired):
-        if not found:
-            return 404
-        if disabled or expired:
-            return 410
-        return 302
-    assert answer(False, False, False) == 404
-    assert answer(True, True, False) == 410
-    assert answer(True, False, True) == 410
-    assert answer(True, False, False) == 302
-
-
-# ---------------------------------------------------------------- 049 hot links and click flushes
-
-def hot_link_model():
-    rate, seconds, copies = 300, 60, 3
-    total = rate * seconds
-    assert total == 18000
-    windows = seconds // 30                                       # each copy re-asks Redis every 30 s
-    redis_asks = copies * windows
-    assert windows == 2 and redis_asks == 6
-    assert redis_asks < total                                     # Postgres is asked once, on the first miss
-    assert total // copies == 6000                                # redirects handled per copy in the minute
-
-
-def click_model():
-    rate, copies, flush_seconds = 300, 3, 1
-    per_copy_per_second = rate // copies
-    assert per_copy_per_second == 100
-    statements_per_second = copies                              # one batched UPDATE per copy per second
-    assert statements_per_second == 3 and statements_per_second < rate
-    assert per_copy_per_second * flush_seconds == 100             # what one crashed copy can lose: <= 1 s
-
-
-def lru_model():
-    """Access-ordered LRU of size 2: use a, add b, use a again, add c — b is evicted, not a."""
-    order = []
-
-    def touch(key):
-        if key in order:
-            order.remove(key)
-        order.append(key)
-        if len(order) > 2:
-            order.pop(0)
-    touch('a'); touch('b'); touch('a'); touch('c')
-    assert order == ['a', 'c']
-
-
-def all_models():
-    pin_model()
-    migration_model()
-    ledger_model()
-    refund_states_model()
-    day_window_model()
-    reconcile_model()
-    paging_model()
-    cache_model()
-    generation_model()
-    etag_model()
-    bucket_model()
-    base62_model()
-    destination_model()
-    redirect_model()
-    hot_link_model()
-    click_model()
-    lru_model()
-
-
-# ---------------------------------------------------------------- the pictures
+# ---------------------------------------------------------------- 044, 045: payments
 
 def ledger():
-    all_models()
-    graph('ledger', 'Order 42 paid then refunded in full: the capture moves minus 300000 kobo from '
-          'customers, plus 285500 to mama_put and plus 14500 to paystack_fees, and the full refund '
-          'moves 300000 back, so mama_put ends at minus 14500 and the refunded order cost Mama '
-          'the 145 fee Paystack kept', f'''
-      order [label="order 42 paid: N3,000 = 300000 kobo, fee 14500 kobo reported by Paystack"];
-      cap [label="capture movement adds to zero\\ncustomers -300000, mama_put +285500, paystack_fees +14500"];
-      ref [label="full refund movement adds to zero\\ncustomers +300000, mama_put -300000"];
-      end [label="mama_put total for this order: -14500\\nthe fee is kept even when the money goes back", fillcolor="{FILL['ok']}"];
-      order -> cap -> ref -> end;''')
+    graph('ledger', 'Two movements for one order. The capture takes 300000 kobo from customers and gives '
+          '285500 to Mama and 14500 to Paystack. The refund takes 300000 from Mama and gives them back. '
+          'Each movement adds up to zero', f'''
+      subgraph cluster_a {{ label="capture: Ada pays"; fontname="{FONT}"; fontsize=12; style="rounded,dashed"; color="{INK}";
+        a [label="customers   -300000\\nmama_put   +285500\\npaystack_fees   +14500"]; az [label="together 0", {OK}]; }}
+      subgraph cluster_b {{ label="refund: Ada gets it back"; fontname="{FONT}"; fontsize=12; style="rounded,dashed"; color="{INK}";
+        b [label="mama_put   -300000\\ncustomers   +300000"]; bz [label="together 0", {OK}]; }}
+      end [label="at the end\\ncustomers   0\\nmama_put   -14500\\npaystack_fees   +14500"];
+      a -> az [style=invis]; b -> bz [style=invis];
+      az -> end; bz -> end;''')
 
 
 def refund_states():
-    all_models()
-    graph('refund-states', "A refund's life: requested with the amount checked against what is left, "
-          'marked sending before Paystack is called, then pending or refused, a call with no answer '
-          'leaves it sending for a person and is never retried, and the processed webhook posts the '
-          'ledger movement', f'''
-      req [label="requested in one transaction\\namount at most what is left, payment row locked"];
-      send [label="job marks sending FIRST, then calls Paystack\\ncrash here leaves sending, never a second send"];
-      pend [label="Paystack accepted: pending with its refund id\\n4xx answer: failed, the amount is left again"];
-      done [label="refund.processed webhook: processed, ledger posted\\nno answer: stays sending, listed every morning", fillcolor="{FILL['ok']}"];
-      req -> send -> pend -> done;''')
+    graph('refund-states', 'The life of a refund. Requested, then sending before we call Paystack. With a number '
+          'it is pending, with a no it is failed. Without an answer it stays in sending and is never sent again. '
+          'When the bank is done it is processed, and only then it goes into the books', f'''
+      requested -> sending [label="before we\\ncall Paystack"];
+      sending -> pending [label="Paystack gives\\na number"];
+      sending -> failed [label="Paystack says no"];
+      waits [label="no answer: it stays in sending,\\nand we never send it again.\\nWe look in Paystack's list", {GREY}];
+      sending -> waits [style=dashed, dir=none];
+      pending -> processed [label="the bank is done"];
+      pending -> failed [label="the bank refuses"];
+      processed [label="processed\\nnow it's in the books", {OK}];
+      failed [{BAD}];''')
 
 
 def day_window():
-    all_models()
-    graph('day-window', 'Which Lagos day is a payment in: Paystack paid_at is UTC, so 23:15 UTC on '
-          '8 December is 00:15 on 9 December in Lagos and belongs to the 9th, 23:30 UTC on the 9th '
-          'belongs to the 10th, and the job fetches a day either side and keeps only its Lagos day', f'''
-      fetch [label="fetch Paystack successes for day minus 1 to day plus 1\\n100 a page, day report keeps one Lagos day"];
-      p1 [label="23:15 UTC on the 8th is 00:15 Lagos on the 9th\\nbelongs to the 9 December report"];
-      p2 [label="23:30 UTC on the 9th is 00:30 Lagos on the 10th\\nbelongs to the 10 December report", fillcolor="#fee2e2"];
-      p3 [label="22:59 UTC on the 8th is 23:59 Lagos on the 8th\\nthe ours-only lookup searches the whole window"];
-      fetch -> p1 -> p2 -> p3;''')
+    graph('day-window', 'We ask Paystack for three days in UTC and keep one day in Lagos, from 23:00 UTC on the '
+          '8th to 23:00 UTC on the 9th. 22:59 UTC on the 8th belongs to the 8th, 23:15 on the 8th and 12:00 on '
+          'the 9th belong to the 9th, 23:30 on the 9th belongs to the 10th', f'''
+      subgraph cluster_all {{ label="what we ask Paystack for: 8 to 10 December, UTC"; fontname="{FONT}"; fontsize=12; style="rounded,dashed"; color="{INK}";
+        a [label="8 Dec, 22:59 UTC\\nin Lagos 23:59 on the 8th", {GREY}];
+        subgraph cluster_day {{ label="9 December in Lagos"; style="rounded,filled"; fillcolor="#f0fdf4";
+          b [label="8 Dec, 23:15 UTC\\nin Lagos 00:15 on the 9th", {OK}];
+          c [label="9 Dec, 12:00 UTC\\nin Lagos 13:00 on the 9th", {OK}]; }}
+        d [label="9 Dec, 23:30 UTC\\nin Lagos 00:30 on the 10th", {GREY}]; }}
+      a -> b -> c -> d;''')
 
 
 def reconcile():
-    all_models()
-    graph('reconcile', 'Reconciling 9 December: mp-41 and mp-42 match, mp-43 was paid at Paystack '
-          'but is still started here so settle fixes it, mp-44 collected 200000 where 250000 was '
-          'asked so a person is told, and mp-45 is succeeded here with no Paystack record, the '
-          'most serious line in the report', f'''
-      theirs [label="Paystack day list: mp-41, mp-42, mp-43, mp-44\\nmp-45 is not on it at all"];
-      match [label="mp-41 and mp-42: matched\\nsame reference, same amount, both succeeded", fillcolor="{FILL['ok']}"];
-      fix [label="mp-43: missed webhook\\namount matches, settle fixes it now, fixed counts 1"];
-      prob [label="mp-44 amount mismatch, mp-45 ours only after re-verify\\na person is told about both", fillcolor="#fee2e2"];
-      theirs -> match -> fix -> prob;''')
+    graph('reconcile', 'Five payments of 9 December. mp-41 and mp-42 match. mp-43 is paid at Paystack and still '
+          'started here, so it is settled now. mp-44 has another amount, so a person must look. mp-45 is only '
+          'here, so we ask once more, and then a person must look', f'''
+      lists [label="Paystack's list\\nand our list"];
+      ok [label="matched", {OK}]; now [label="settled now", {OK}]; person [label="a person must look", {BAD}];
+      again [label="ask Paystack\\nonce more"];
+      lists -> ok [label="mp-41, mp-42: on both"];
+      lists -> now [label="mp-43: started here"];
+      lists -> person [label="mp-44: 200000, not 250000"];
+      lists -> again [label="mp-45: only here"];
+      again -> person [label="still unknown"];''')
 
+
+# ---------------------------------------------------------------- 046, 047: caching
 
 def cache_aside():
-    all_models()
-    graph('cache-aside', 'Cache-aside for the menu: a hit answers from Redis in about a millisecond, '
-          'one miss per server loads Postgres while the other requests wait for that load, the copy '
-          'is stored with a jittered TTL, and when the cache Redis is down every read falls through '
-          'to Postgres instead of breaking', f'''
-      ask [label="menu list asks the cache\\nkey menu gen list hash, TTL 10 seconds plus jitter"];
-      hit [label="hit: the copy answers\\nno Postgres query, presenters still run per request"];
-      miss [label="miss: one load per server, others wait on its future\\n300 waiting requests cost 3 queries on 3 servers"];
-      down [label="cache Redis down: read fails open to Postgres\\nwrites ignored, answers slower not broken", fillcolor="{FILL['ok']}"];
-      ask -> hit -> miss -> down;''')
+    graph('cache-aside', 'A request for the menu looks into Redis first. If the copy is there, the answer goes back. '
+          'If not, or if Redis is silent for 200 milliseconds, one request asks PostgreSQL, the others wait for '
+          'it, and the answer is kept for 10 to 11 seconds', f'''
+      ask [label="show me the menu"]; redis [label="Redis:\\nis there a copy?"];
+      answer [label="the answer", {OK}];
+      one [label="one request loads,\\nthe others wait for it"]; pg [label="PostgreSQL"];
+      ask -> redis; redis -> answer [label="yes"];
+      redis -> one [label="no, or no answer\\nin 200 ms"];
+      one -> pg; pg -> answer [label="keep a copy\\nfor 10 to 11 s"];''')
 
 
 def generations():
-    all_models()
-    graph('generations', 'Keeping the cache honest with generations: reads build keys under generation '
-          '7, a staff edit writes Postgres first and then bumps the generation to 8, the next read '
-          'misses on a menu 8 key and loads the new price, and the old keys expire on their TTL', f'''
-      read7 [label="reads use menu:7 keys\\ncached copy of the old price"];
-      write [label="staff edit: Postgres first, then bump\\nINCR gen:menu from 7 to 8"];
-      read8 [label="next read builds a menu:8 key\\nmiss, load fresh, new price shows at once"];
-      old [label="menu:7 keys are never read again\\nthey expire within the TTL, bump failing costs at most 10 seconds", fillcolor="{FILL['ok']}"];
-      read7 -> write -> read8 -> old;''')
+    graph('generations', 'Two readers and one change. The first gets 1500 under menu:7:dish:1. The change is '
+          'committed, and then the number goes from 7 to 8. The next reader asks for menu:8:dish:1, finds '
+          'nothing, and loads 2000. The old copy is never read again', f'''
+      r1 [label="a reader\\nmenu:7:dish:1\\n1,500 naira"];
+      db [label="Mama's change\\nis committed\\nin PostgreSQL"];
+      num [label="gen:menu\\n7 becomes 8"];
+      r2 [label="the next reader\\nmenu:8:dish:1\\nnothing there, so load:\\n2,000 naira", {OK}];
+      old [label="menu:7:dish:1\\nnobody reads it any more,\\nand it ends by itself", {GREY}];
+      r1 -> db -> num -> r2; num -> old [style=dashed];''')
 
 
 def etag():
-    all_models()
-    graph('etag', 'HTTP caching on the menu: the first answer carries an ETag fingerprint of its body, '
-          'a repeat request with If-None-Match gets 304 and no body while the fingerprint matches, a '
-          'changed price changes the fingerprint and answers 200, and personal answers carry no-store', f'''
-      first [label="GET /menu answers 200 with ETag\\nCache-Control public max-age 10 for visitors"];
-      again [label="phone revalidates with If-None-Match\\nsame body fingerprint: 304, no body sent"];
-      changed [label="price changed: fingerprint differs\\n200 with the new menu and a new ETag"];
-      personal [label="logged-in answers are private\\norders payments and auth answers carry no-store", fillcolor="{FILL['ok']}"];
-      first -> again -> changed -> personal;''')
+    graph('etag', 'A phone and the menu. First it gets everything with a fingerprint. For 10 seconds it does not '
+          'ask at all. Then it asks with the fingerprint and gets 304 without a body. After a new price the '
+          'fingerprint is different, and it gets everything again', f'''
+      a [label="first time\\n200, the whole menu\\nETag A, max-age=10"];
+      b [label="within 10 seconds\\nit doesn't ask\\nand shows its copy", {OK}];
+      c [label="later: still A?\\n304, no body", {OK}];
+      d [label="after a new price: still A?\\n200, the whole menu\\nETag B"];
+      a -> b -> c -> d;''')
 
 
 def shared_limits():
-    all_models()
-    graph('shared-limits', 'Rate limits shared at last: three web copies ask one Redis bucket through '
-          'one Lua script, so the login guard allows five failures for an account in total instead '
-          'of fifteen, a Redis failure degrades each copy to its own bucket, and noeviction keeps '
-          'an attackers counter from being evicted back to free guesses', f'''
-      copies [label="three web copies share one login bucket\\nkey login email in the noeviction Redis"];
-      five [label="one Lua script refills and spends atomically\\n5 failures per 900 seconds shared, not per copy"];
-      old [label="per-process buckets allowed 3 times 5\\n15 guesses, and a restart reset everyone", fillcolor="#fee2e2"];
-      down [label="limits Redis down: degrade to a local bucket\\nslower truth, never no limit at all", fillcolor="{FILL['ok']}"];
-      copies -> five -> old -> down;''')
+    graph('shared-limits', 'Three copies of the app ask one row in PostgreSQL, which says when the bucket is full '
+          'again. Five guesses are allowed in total, and the sixth is refused, whichever copy gets it', f'''
+      who [label="wrong passwords\\nfor Ada"];
+      a [label="app, copy 1"]; b [label="app, copy 2"]; c [label="app, copy 3"];
+      row [label="one row in PostgreSQL\\nguess:ada@example.com\\nfull again at 12:15"];
+      yes [label="guesses 1 to 5\\nare checked", {OK}]; no [label="guess 6: 429", {BAD}];
+      who -> a; who -> b; who -> c; a -> row; b -> row; c -> row; row -> yes; row -> no;''')
 
+
+# ---------------------------------------------------------------- 048, 049: short links
 
 def base62():
-    all_models()
-    graph('base62', 'Codes from a sequence: the sequence starts at 238328 which is 1000 in base 62, '
-          'id 1000000 is 4c92 by repeated division, four characters last until 14776335 which is '
-          'ZZZZ, and no two ids ever give the same code', f'''
-      seq [label="Postgres sequence hands out ids\\nstarts at 238328, gaps from failed inserts are harmless"];
-      code [label="238328 is 1000, 238329 is 1001\\n1000000 divides to remainders 2 9 12 4, code 4c92"];
-      last [label="14776335 is ZZZZ, the last 4-character code\\n62 to the 4 codes is about 121 years at 10000 links a month", fillcolor="{FILL['ok']}"];
-      seq -> code -> last;''')
+    numbers = [238_328, 238_329, 1_000_000, 14_776_335]
+    boxes = '\n'.join(f'n{i} [label="{n:,}"]; c{i} [label="{base62_of(n)}", {OK}]; n{i} -> c{i};' for i, n in reversed(list(enumerate(numbers))))
+    graph('base62', 'Numbers and their codes in base 62. 238328 is 1000, 238329 is 1001, 1000000 is 4c92, and '
+          '14776335 is ZZZZ, the last one with four characters', boxes)
 
 
 def redirect_answers():
-    all_models()
-    graph('redirect-answers', 'Every answer GET /l code can give: a code of the wrong shape or one '
-          'never made is 404, a disabled link or a promo past its end is 410 Gone, and anything '
-          'live is 302 Found with a Location header so the next click still reaches us', f'''
-      shape [label="wrong shape or never made: 404\\nthe database is not asked for a malformed code"];
-      ended [label="disabled or past expires_at: 410 Gone\\nthere was a link, and it ended on purpose", fillcolor="#fee2e2"];
-      live [label="live link: 302 Found with Location\\nnever 301, so browsers keep asking and clicks keep counting", fillcolor="{FILL['ok']}"];
-      shape -> ended -> live;''')
+    graph('redirect-answers', 'What a short link answers. A code we do not know: 404. Switched off or over: 410. '
+          'All others: 302 with the address in Location, and the phone asks us again with every click', f'''
+      ask [label="GET /l/1000"]; known [label="do we know\\nthe code?"]; over [label="switched off,\\nor over?"];
+      no [label="404\\na small page", {BAD}]; gone [label="410\\nThis special is over.", {BAD}];
+      go [label="302\\nLocation: the long address", {OK}];
+      ask -> known; known -> no [label="no"]; known -> over [label="yes"];
+      over -> gone [label="yes"]; over -> go [label="no"];
+      go -> ask [label="the next click asks us again", style=dashed, constraint=false];''')
 
 
 def hot_link():
-    all_models()
-    graph('hot-link', 'The promo at 300 redirects a second for a minute across 3 servers: 18000 '
-          'redirects in all, each server asks Redis twice in the minute, so Redis is asked 6 times '
-          'and Postgres once, where Redis alone would have taken all 18000 on one hot key', f'''
-      promo [label="300 a second for 60 seconds over 3 servers\\n18000 redirects, almost all for one code"];
-      local [label="each servers local cache holds it 30 seconds\\nRedis asked 3 servers times 2 windows, 6 times"];
-      redis [label="Redis holds it an hour, missing codes 60 seconds\\nPostgres asked once, on the first miss", fillcolor="{FILL['ok']}"];
-      promo -> local -> redis;''')
+    graph('hot-link', 'One minute of the Friday special with 300 clicks a second. 18000 clicks reach three copies '
+          'of the app. Each looks into PostgreSQL once every 10 seconds, so the database is asked 18 times', f'''
+      clicks [label="18,000 clicks\\nin one minute"];
+      a [label="app, copy 1\\nremembers for 10 s"]; b [label="app, copy 2\\nremembers for 10 s"]; c [label="app, copy 3\\nremembers for 10 s"];
+      pg [label="PostgreSQL\\nis asked 18 times", {OK}];
+      clicks -> a [label="6,000"]; clicks -> b [label="6,000"]; clicks -> c [label="6,000"];
+      a -> pg [label="6"]; b -> pg [label="6"]; c -> pg [label="6"];''')
 
 
 def click_flush():
-    all_models()
-    graph('click-flush', 'Clicks written behind: each server adds clicks in memory with a LongAdder '
-          'per code and flushes once a second in one batched update, so Postgres gets 3 statements '
-          'a second instead of 300, and a crashed server loses at most its last second, about 100 '
-          'clicks', f'''
-      count [label="redirect counts in memory only\\na LongAdder per code, no database wait"];
-      flush [label="once a second: swap the map, one UPDATE unnest\\n3 statements a second reach Postgres"];
-      crash [label="a crash loses the unflushed second\\nabout 100 clicks on that server, redirects already happened", fillcolor="#fee2e2"];
-      stop [label="a polite stop flushes first\\nPreDestroy runs the flush before the context closes", fillcolor="{FILL['ok']}"];
-      count -> flush -> crash -> stop;''')
+    graph('click-flush', '300 clicks a second on three copies of the app. Each counts in memory and writes once a '
+          'second, so PostgreSQL gets 3 writes a second. A copy that is asked to stop writes first. One that '
+          'crashes loses what it counted since its last write', f'''
+      clicks [label="300 clicks\\na second"];
+      a [label="app, copy 1\\ncounts in memory"]; b [label="app, copy 2\\ncounts in memory"]; c [label="app, copy 3\\ncounts in memory"];
+      pg [label="PostgreSQL\\n3 writes a second", {OK}];
+      stop [label="asked to stop:\\nwrites first, loses nothing", {OK}]; crash [label="crash:\\nloses what it counted\\nsince its last write", {BAD}];
+      clicks -> a; clicks -> b; clicks -> c;
+      a -> pg [label="once a second"]; b -> pg [label="once a second"]; c -> pg [label="once a second"];
+      pg -> stop [style=invis]; pg -> crash [style=invis];''')
 
 
 if __name__ == '__main__':
-    all_models()
-    ledger()
-    refund_states()
-    day_window()
-    reconcile()
-    cache_aside()
-    generations()
-    etag()
-    shared_limits()
-    base62()
-    redirect_answers()
-    hot_link()
-    click_flush()
-    print('sb8 pin 44 -> 52;', pin_model(), '; migrations V016-V018; models passed')
+    models()
+    for draw in (ledger, refund_states, day_window, reconcile, cache_aside, generations, etag, shared_limits,
+                 base62, redirect_answers, hot_link, click_flush):
+        draw()

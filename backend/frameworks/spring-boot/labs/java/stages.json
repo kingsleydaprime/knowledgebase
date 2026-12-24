@@ -561,5 +561,109 @@
       "src/test/java/com/mamaput/mamaput/jobs/ScheduleTest.java",
       "src/test/java/com/mamaput/mamaput/orders/DailySummaryJobTest.java"
     ]
+  },
+  "044": {
+    "base": "043",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/payments/Account.java",
+      "src/main/java/com/mamaput/mamaput/payments/InMemoryLedger.java",
+      "src/main/java/com/mamaput/mamaput/payments/InMemoryRefundsRepository.java",
+      "src/main/java/com/mamaput/mamaput/payments/Ledger.java",
+      "src/main/java/com/mamaput/mamaput/payments/Movement.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaymentNotSucceededException.java",
+      "src/main/java/com/mamaput/mamaput/payments/PgLedger.java",
+      "src/main/java/com/mamaput/mamaput/payments/PgRefundsRepository.java",
+      "src/main/java/com/mamaput/mamaput/payments/Refund.java",
+      "src/main/java/com/mamaput/mamaput/payments/RefundJob.java",
+      "src/main/java/com/mamaput/mamaput/payments/RefundRefusedException.java",
+      "src/main/java/com/mamaput/mamaput/payments/RefundRequest.java",
+      "src/main/java/com/mamaput/mamaput/payments/RefundTooLargeException.java",
+      "src/main/java/com/mamaput/mamaput/payments/RefundView.java",
+      "src/main/java/com/mamaput/mamaput/payments/RefundsRepository.java",
+      "src/main/java/com/mamaput/mamaput/payments/RefundsService.java",
+      "src/main/java/com/mamaput/mamaput/payments/SeenPayment.java",
+      "src/main/java/com/mamaput/mamaput/payments/SeenRefund.java",
+      "src/main/resources/db/migration/V016__ledger_and_refunds.sql",
+      "src/test/java/com/mamaput/mamaput/payments/LedgerTest.java",
+      "src/test/java/com/mamaput/mamaput/payments/RefundsTest.java"
+    ]
+  },
+  "045": {
+    "base": "044",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/payments/Comparison.java",
+      "src/main/java/com/mamaput/mamaput/payments/DayNotCheckedException.java",
+      "src/main/java/com/mamaput/mamaput/payments/DayNotOverException.java",
+      "src/main/java/com/mamaput/mamaput/payments/InMemoryReconciliationReports.java",
+      "src/main/java/com/mamaput/mamaput/payments/PgReconciliationReports.java",
+      "src/main/java/com/mamaput/mamaput/payments/Problem.java",
+      "src/main/java/com/mamaput/mamaput/payments/ReconcileJob.java",
+      "src/main/java/com/mamaput/mamaput/payments/ReconciliationController.java",
+      "src/main/java/com/mamaput/mamaput/payments/ReconciliationReport.java",
+      "src/main/java/com/mamaput/mamaput/payments/ReconciliationReports.java",
+      "src/main/java/com/mamaput/mamaput/payments/SeenPayment.java",
+      "src/main/java/com/mamaput/mamaput/payments/SeenTransaction.java",
+      "src/main/resources/db/migration/V017__reconciliation_reports.sql",
+      "src/test/java/com/mamaput/mamaput/payments/ComparisonTest.java",
+      "src/test/java/com/mamaput/mamaput/payments/ReconcileJobTest.java"
+    ]
+  },
+  "046": {
+    "base": "045",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/shared/Cache.java",
+      "src/main/java/com/mamaput/mamaput/shared/NoCache.java",
+      "src/main/java/com/mamaput/mamaput/shared/RedisCache.java",
+      "src/test/java/com/mamaput/mamaput/menu/MenuServiceTest.java",
+      "src/test/java/com/mamaput/mamaput/shared/RedisCacheTest.java"
+    ]
+  },
+  "047": {
+    "base": "046",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/auth/PasswordLimits.java",
+      "src/main/java/com/mamaput/mamaput/menu/MenuCopies.java",
+      "src/main/java/com/mamaput/mamaput/shared/Buckets.java",
+      "src/main/java/com/mamaput/mamaput/shared/Cache.java",
+      "src/main/java/com/mamaput/mamaput/shared/EtagConfig.java",
+      "src/main/java/com/mamaput/mamaput/shared/PgBuckets.java",
+      "src/main/java/com/mamaput/mamaput/shared/TokenBuckets.java",
+      "src/main/resources/db/migration/V018__buckets.sql",
+      "src/test/java/com/mamaput/mamaput/shared/PgBucketsTest.java"
+    ]
+  },
+  "048": {
+    "base": "047",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/links/BadDestinationException.java",
+      "src/main/java/com/mamaput/mamaput/links/Base62.java",
+      "src/main/java/com/mamaput/mamaput/links/FollowLinkController.java",
+      "src/main/java/com/mamaput/mamaput/links/InMemoryLinksRepository.java",
+      "src/main/java/com/mamaput/mamaput/links/Link.java",
+      "src/main/java/com/mamaput/mamaput/links/LinkNotFoundException.java",
+      "src/main/java/com/mamaput/mamaput/links/LinkView.java",
+      "src/main/java/com/mamaput/mamaput/links/LinksController.java",
+      "src/main/java/com/mamaput/mamaput/links/LinksRepository.java",
+      "src/main/java/com/mamaput/mamaput/links/LinksService.java",
+      "src/main/java/com/mamaput/mamaput/links/NewLink.java",
+      "src/main/java/com/mamaput/mamaput/links/PgLinksRepository.java",
+      "src/main/resources/db/migration/V019__links.sql",
+      "src/test/java/com/mamaput/mamaput/links/FollowLinkTest.java",
+      "src/test/java/com/mamaput/mamaput/links/LinksServiceTest.java"
+    ]
+  },
+  "049": {
+    "base": "048",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/links/ClickCounter.java",
+      "src/main/java/com/mamaput/mamaput/links/LinkCopies.java",
+      "src/test/java/com/mamaput/mamaput/links/PopularLinkTest.java"
+    ]
   }
 }

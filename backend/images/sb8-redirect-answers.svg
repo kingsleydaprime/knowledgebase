@@ -1,30 +1,70 @@
-<svg role="img" width="1054pt" height="73pt"
- viewBox="0.00 0.00 1054.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Every answer GET /l code can give: a code of the wrong shape or one never made is 404, a disabled link or a promo past its end is 410 Gone, and anything live is 302 Found with a Location header so the next click still reaches us.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1036.3,-55.08 1036.3,18 -18,18"/>
+<svg role="img" width="750pt" height="192pt"
+ viewBox="0.00 0.00 750.00 192.00" xmlns="http://www.w3.org/2000/svg">
+<title>What a short link answers. A code we do not know: 404. Switched off or over: 410. All others: 302 with the address in Location, and the phone asks us again with every click</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 173.77)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-173.77 732.4,-173.77 732.4,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M290.85,-37.08C290.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 290.85,0 290.85,0 296.85,0 302.85,-6 302.85,-12 302.85,-12 302.85,-25.08 302.85,-25.08 302.85,-31.08 296.85,-37.08 290.85,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="151.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wrong shape or never made: 404</text>
-<text xml:space="preserve" text-anchor="middle" x="151.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the database is not asked for a malformed code</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M80.1,-99.23C80.1,-99.23 12,-99.23 12,-99.23 6,-99.23 0,-93.23 0,-87.23 0,-87.23 0,-75.23 0,-75.23 0,-69.23 6,-63.23 12,-63.23 12,-63.23 80.1,-63.23 80.1,-63.23 86.1,-63.23 92.1,-69.23 92.1,-75.23 92.1,-75.23 92.1,-87.23 92.1,-87.23 92.1,-93.23 86.1,-99.23 80.1,-99.23"/>
+<text xml:space="preserve" text-anchor="middle" x="46.05" y="-75.63" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /l/1000</text>
 </g>
 <g id="node2" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M590.45,-37.08C590.45,-37.08 346.85,-37.08 346.85,-37.08 340.85,-37.08 334.85,-31.08 334.85,-25.08 334.85,-25.08 334.85,-12 334.85,-12 334.85,-6 340.85,0 346.85,0 346.85,0 590.45,0 590.45,0 596.45,0 602.45,-6 602.45,-12 602.45,-12 602.45,-25.08 602.45,-25.08 602.45,-31.08 596.45,-37.08 590.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="468.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">disabled or past expires_at: 410 Gone</text>
-<text xml:space="preserve" text-anchor="middle" x="468.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">there was a link, and it ended on purpose</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M208.45,-99.77C208.45,-99.77 141.1,-99.77 141.1,-99.77 135.1,-99.77 129.1,-93.77 129.1,-87.77 129.1,-87.77 129.1,-74.69 129.1,-74.69 129.1,-68.69 135.1,-62.69 141.1,-62.69 141.1,-62.69 208.45,-62.69 208.45,-62.69 214.45,-62.69 220.45,-68.69 220.45,-74.69 220.45,-74.69 220.45,-87.77 220.45,-87.77 220.45,-93.77 214.45,-99.77 208.45,-99.77"/>
+<text xml:space="preserve" text-anchor="middle" x="174.77" y="-82.38" font-family="Helvetica,Arial,sans-serif" font-size="13.00">do we know</text>
+<text xml:space="preserve" text-anchor="middle" x="174.77" y="-68.88" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the code?</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M303.11,-18.54C310.46,-18.54 317.82,-18.54 325.15,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="324.88,-21.34 332.88,-18.54 324.88,-15.74 324.88,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M92.44,-81.23C101.19,-81.23 110.44,-81.23 119.44,-81.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="119.19,-84.03 127.19,-81.23 119.19,-78.43 119.19,-84.03"/>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1006.3,-37.08C1006.3,-37.08 646.45,-37.08 646.45,-37.08 640.45,-37.08 634.45,-31.08 634.45,-25.08 634.45,-25.08 634.45,-12 634.45,-12 634.45,-6 640.45,0 646.45,0 646.45,0 1006.3,0 1006.3,0 1012.3,0 1018.3,-6 1018.3,-12 1018.3,-12 1018.3,-25.08 1018.3,-25.08 1018.3,-31.08 1012.3,-37.08 1006.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="826.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">live link: 302 Found with Location</text>
-<text xml:space="preserve" text-anchor="middle" x="826.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">never 301, so browsers keep asking and clicks keep counting</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M471.17,-127.77C471.17,-127.77 398.57,-127.77 398.57,-127.77 392.57,-127.77 386.57,-121.77 386.57,-115.77 386.57,-115.77 386.57,-102.69 386.57,-102.69 386.57,-96.69 392.57,-90.69 398.57,-90.69 398.57,-90.69 471.17,-90.69 471.17,-90.69 477.17,-90.69 483.17,-96.69 483.17,-102.69 483.17,-102.69 483.17,-115.77 483.17,-115.77 483.17,-121.77 477.17,-127.77 471.17,-127.77"/>
+<text xml:space="preserve" text-anchor="middle" x="434.87" y="-110.38" font-family="Helvetica,Arial,sans-serif" font-size="13.00">switched off,</text>
+<text xml:space="preserve" text-anchor="middle" x="434.87" y="-96.88" font-family="Helvetica,Arial,sans-serif" font-size="13.00">or over?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M221.03,-86.14C264.31,-90.83 329.75,-97.93 376.63,-103.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="376.29,-105.8 384.54,-103.88 376.89,-100.23 376.29,-105.8"/>
+<text xml:space="preserve" text-anchor="middle" x="303.32" y="-113.77" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+<text xml:space="preserve" text-anchor="middle" x="303.32" y="-102.52" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M471.55,-65.77C471.55,-65.77 398.2,-65.77 398.2,-65.77 392.2,-65.77 386.2,-59.77 386.2,-53.77 386.2,-53.77 386.2,-40.69 386.2,-40.69 386.2,-34.69 392.2,-28.69 398.2,-28.69 398.2,-28.69 471.55,-28.69 471.55,-28.69 477.55,-28.69 483.55,-34.69 483.55,-40.69 483.55,-40.69 483.55,-53.77 483.55,-53.77 483.55,-59.77 477.55,-65.77 471.55,-65.77"/>
+<text xml:space="preserve" text-anchor="middle" x="434.87" y="-48.38" font-family="Helvetica,Arial,sans-serif" font-size="13.00">404</text>
+<text xml:space="preserve" text-anchor="middle" x="434.87" y="-34.88" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a small page</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M602.87,-18.54C610.01,-18.54 617.26,-18.54 624.55,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="624.31,-21.34 632.31,-18.54 624.31,-15.74 624.31,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M220.95,-65C226.78,-63.33 232.72,-61.85 238.45,-60.73 284.34,-51.78 337.3,-48.55 376.51,-47.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="376.21,-50.29 384.15,-47.3 376.08,-44.69 376.21,-50.29"/>
+<text xml:space="preserve" text-anchor="middle" x="303.32" y="-72.78" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+<text xml:space="preserve" text-anchor="middle" x="303.32" y="-61.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M682.15,-155.77C682.15,-155.77 568.3,-155.77 568.3,-155.77 562.3,-155.77 556.3,-149.77 556.3,-143.77 556.3,-143.77 556.3,-130.69 556.3,-130.69 556.3,-124.69 562.3,-118.69 568.3,-118.69 568.3,-118.69 682.15,-118.69 682.15,-118.69 688.15,-118.69 694.15,-124.69 694.15,-130.69 694.15,-130.69 694.15,-143.77 694.15,-143.77 694.15,-149.77 688.15,-155.77 682.15,-155.77"/>
+<text xml:space="preserve" text-anchor="middle" x="625.22" y="-138.38" font-family="Helvetica,Arial,sans-serif" font-size="13.00">410</text>
+<text xml:space="preserve" text-anchor="middle" x="625.22" y="-124.88" font-family="Helvetica,Arial,sans-serif" font-size="13.00">This special is over.</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M483.4,-116.29C502.48,-119.13 524.98,-122.48 546.33,-125.65"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="545.9,-128.42 554.22,-126.82 546.72,-122.88 545.9,-128.42"/>
+<text xml:space="preserve" text-anchor="middle" x="509.8" y="-132.77" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+<text xml:space="preserve" text-anchor="middle" x="509.8" y="-121.52" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M702.4,-93.77C702.4,-93.77 548.05,-93.77 548.05,-93.77 542.05,-93.77 536.05,-87.77 536.05,-81.77 536.05,-81.77 536.05,-68.69 536.05,-68.69 536.05,-62.69 542.05,-56.69 548.05,-56.69 548.05,-56.69 702.4,-56.69 702.4,-56.69 708.4,-56.69 714.4,-62.69 714.4,-68.69 714.4,-68.69 714.4,-81.77 714.4,-81.77 714.4,-87.77 708.4,-93.77 702.4,-93.77"/>
+<text xml:space="preserve" text-anchor="middle" x="625.22" y="-76.38" font-family="Helvetica,Arial,sans-serif" font-size="13.00">302</text>
+<text xml:space="preserve" text-anchor="middle" x="625.22" y="-62.88" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Location: the long address</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M483.74,-94.86C489.7,-93.33 495.75,-91.91 501.55,-90.73 509.58,-89.1 517.95,-87.61 526.37,-86.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="526.55,-89.06 534.02,-85.07 525.69,-83.53 526.55,-89.06"/>
+<text xml:space="preserve" text-anchor="middle" x="509.8" y="-102.78" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+<text xml:space="preserve" text-anchor="middle" x="509.8" y="-91.53" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M589.62,-56.14C561.88,-41.97 521.46,-23.86 483.55,-16.23 328.4,14.99 279.49,-0.95 129.1,-50.23 120,-53.21 110.42,-56.6 101.14,-60.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="100.3,-57.34 93.78,-62.76 102.26,-62.59 100.3,-57.34"/>
+<text xml:space="preserve" text-anchor="middle" x="303.32" y="-27.96" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">the next click asks us again</text>
+<text xml:space="preserve" text-anchor="middle" x="303.32" y="-16.71" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 </g>
 </svg>

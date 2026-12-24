@@ -1,30 +1,68 @@
-<svg role="img" width="1000pt" height="73pt"
- viewBox="0.00 0.00 1000.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>The promo at 300 redirects a second for a minute across 3 servers: 18000 redirects in all, each server asks Redis twice in the minute, so Redis is asked 6 times and Postgres once, where Redis alone would have taken all 18000 on one hot key.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 982.3,-55.08 982.3,18 -18,18"/>
+<svg role="img" width="504pt" height="197pt"
+ viewBox="0.00 0.00 504.00 197.00" xmlns="http://www.w3.org/2000/svg">
+<title>One minute of the Friday special with 300 clicks a second. 18000 clicks reach three copies of the app. Each looks into PostgreSQL once every 10 seconds, so the database is asked 18 times</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-179.08 486.3,-179.08 486.3,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M269.85,-37.08C269.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 269.85,0 269.85,0 275.85,0 281.85,-6 281.85,-12 281.85,-12 281.85,-25.08 281.85,-25.08 281.85,-31.08 275.85,-37.08 269.85,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="140.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">300 a second for 60 seconds over 3 servers</text>
-<text xml:space="preserve" text-anchor="middle" x="140.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">18000 redirects, almost all for one code</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M89.85,-99.08C89.85,-99.08 12,-99.08 12,-99.08 6,-99.08 0,-93.08 0,-87.08 0,-87.08 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 89.85,-62 89.85,-62 95.85,-62 101.85,-68 101.85,-74 101.85,-74 101.85,-87.08 101.85,-87.08 101.85,-93.08 95.85,-99.08 89.85,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="50.93" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">18,000 clicks</text>
+<text xml:space="preserve" text-anchor="middle" x="50.93" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in one minute</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M604.7,-37.08C604.7,-37.08 325.85,-37.08 325.85,-37.08 319.85,-37.08 313.85,-31.08 313.85,-25.08 313.85,-25.08 313.85,-12 313.85,-12 313.85,-6 319.85,0 325.85,0 325.85,0 604.7,0 604.7,0 610.7,0 616.7,-6 616.7,-12 616.7,-12 616.7,-25.08 616.7,-25.08 616.7,-31.08 610.7,-37.08 604.7,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="465.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each servers local cache holds it 30 seconds</text>
-<text xml:space="preserve" text-anchor="middle" x="465.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis asked 3 servers times 2 windows, 6 times</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M289.95,-161.08C289.95,-161.08 176.85,-161.08 176.85,-161.08 170.85,-161.08 164.85,-155.08 164.85,-149.08 164.85,-149.08 164.85,-136 164.85,-136 164.85,-130 170.85,-124 176.85,-124 176.85,-124 289.95,-124 289.95,-124 295.95,-124 301.95,-130 301.95,-136 301.95,-136 301.95,-149.08 301.95,-149.08 301.95,-155.08 295.95,-161.08 289.95,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="233.4" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app, copy 1</text>
+<text xml:space="preserve" text-anchor="middle" x="233.4" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">remembers for 10 s</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M282.37,-18.54C289.59,-18.54 296.87,-18.54 304.14,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="303.83,-21.34 311.83,-18.54 303.83,-15.74 303.83,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M96.63,-99.69C104.32,-102.78 112.28,-105.84 119.85,-108.54 131.53,-112.7 144.01,-116.8 156.24,-120.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="155.18,-123.24 163.65,-122.93 156.84,-117.89 155.18,-123.24"/>
+<text xml:space="preserve" text-anchor="middle" x="133.35" y="-128.86" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">6,000</text>
+<text xml:space="preserve" text-anchor="middle" x="133.35" y="-117.61" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M952.3,-37.08C952.3,-37.08 660.7,-37.08 660.7,-37.08 654.7,-37.08 648.7,-31.08 648.7,-25.08 648.7,-25.08 648.7,-12 648.7,-12 648.7,-6 654.7,0 660.7,0 660.7,0 952.3,0 952.3,0 958.3,0 964.3,-6 964.3,-12 964.3,-12 964.3,-25.08 964.3,-25.08 964.3,-31.08 958.3,-37.08 952.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="806.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis holds it an hour, missing codes 60 seconds</text>
-<text xml:space="preserve" text-anchor="middle" x="806.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Postgres asked once, on the first miss</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M289.95,-99.08C289.95,-99.08 176.85,-99.08 176.85,-99.08 170.85,-99.08 164.85,-93.08 164.85,-87.08 164.85,-87.08 164.85,-74 164.85,-74 164.85,-68 170.85,-62 176.85,-62 176.85,-62 289.95,-62 289.95,-62 295.95,-62 301.95,-68 301.95,-74 301.95,-74 301.95,-87.08 301.95,-87.08 301.95,-93.08 295.95,-99.08 289.95,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="233.4" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app, copy 2</text>
+<text xml:space="preserve" text-anchor="middle" x="233.4" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">remembers for 10 s</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M617.04,-18.54C624.32,-18.54 631.64,-18.54 638.96,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="638.71,-21.34 646.71,-18.54 638.71,-15.74 638.71,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M102.2,-80.54C118.63,-80.54 137.28,-80.54 155.22,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="155.01,-83.34 163.01,-80.54 155.01,-77.74 155.01,-83.34"/>
+<text xml:space="preserve" text-anchor="middle" x="133.35" y="-92.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">6,000</text>
+<text xml:space="preserve" text-anchor="middle" x="133.35" y="-81.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M289.95,-37.08C289.95,-37.08 176.85,-37.08 176.85,-37.08 170.85,-37.08 164.85,-31.08 164.85,-25.08 164.85,-25.08 164.85,-12 164.85,-12 164.85,-6 170.85,0 176.85,0 176.85,0 289.95,0 289.95,0 295.95,0 301.95,-6 301.95,-12 301.95,-12 301.95,-25.08 301.95,-25.08 301.95,-31.08 295.95,-37.08 289.95,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="233.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">app, copy 3</text>
+<text xml:space="preserve" text-anchor="middle" x="233.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">remembers for 10 s</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M95.5,-61.44C103.54,-58.15 111.9,-54.88 119.85,-52.04 131.25,-47.97 143.41,-43.98 155.37,-40.26"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="156.19,-42.94 163.02,-37.91 154.55,-37.58 156.19,-42.94"/>
+<text xml:space="preserve" text-anchor="middle" x="133.35" y="-64.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">6,000</text>
+<text xml:space="preserve" text-anchor="middle" x="133.35" y="-52.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M456.3,-99.08C456.3,-99.08 355.95,-99.08 355.95,-99.08 349.95,-99.08 343.95,-93.08 343.95,-87.08 343.95,-87.08 343.95,-74 343.95,-74 343.95,-68 349.95,-62 355.95,-62 355.95,-62 456.3,-62 456.3,-62 462.3,-62 468.3,-68 468.3,-74 468.3,-74 468.3,-87.08 468.3,-87.08 468.3,-93.08 462.3,-99.08 456.3,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="406.12" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgreSQL</text>
+<text xml:space="preserve" text-anchor="middle" x="406.12" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">is asked 18 times</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M287.02,-123.43C304.87,-116.95 324.97,-109.65 343.46,-102.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="344.4,-105.57 350.97,-100.21 342.49,-100.31 344.4,-105.57"/>
+<text xml:space="preserve" text-anchor="middle" x="322.95" y="-121.73" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">6</text>
+<text xml:space="preserve" text-anchor="middle" x="322.95" y="-110.48" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M302.37,-80.54C312.76,-80.54 323.51,-80.54 333.97,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="333.97,-83.34 341.97,-80.54 333.97,-77.74 333.97,-83.34"/>
+<text xml:space="preserve" text-anchor="middle" x="322.95" y="-92.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">6</text>
+<text xml:space="preserve" text-anchor="middle" x="322.95" y="-81.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M287.02,-37.65C304.87,-44.13 324.97,-51.43 343.46,-58.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="342.49,-60.77 350.97,-60.87 344.4,-55.51 342.49,-60.77"/>
+<text xml:space="preserve" text-anchor="middle" x="322.95" y="-63.45" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">6</text>
+<text xml:space="preserve" text-anchor="middle" x="322.95" y="-52.2" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 </g>
 </svg>
