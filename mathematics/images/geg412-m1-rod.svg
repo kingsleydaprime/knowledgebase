@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 350" width="640" height="350" role="img">
+<title>Crank–Nicolson on the rod: 50, 100, 50 becomes 35.7, 42.9, 35.7, then 17.3, 26.5, 17.3</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="210.0" y1="30.0" x2="210.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="210.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="340.0" y1="30.0" x2="340.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="340.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="470.0" y1="30.0" x2="470.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="470.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<line x1="600.0" y1="30.0" x2="600.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="600.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="80.0" y1="265.0" x2="600.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="269.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="213.9" x2="600.0" y2="213.9" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="217.9" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<line x1="80.0" y1="162.8" x2="600.0" y2="162.8" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="166.8" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="80.0" y1="111.7" x2="600.0" y2="111.7" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="115.7" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">75</text>
+<line x1="80.0" y1="60.7" x2="600.0" y2="60.7" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="64.7" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="80.0" y1="265.0" x2="600.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340.0" y="301.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x</text>
+<text x="34.0" y="147.5" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 147.5)">temperature</text>
+<path d="M 80.0 265.0 L 210.0 162.8 L 340.0 60.7 L 470.0 162.8 L 600.0 265.0" stroke="#6b7280" stroke-width="2.5" fill="none"/>
+<circle cx="80.0" cy="265.0" r="4.5" fill="#6b7280" stroke="#ffffff"/>
+<circle cx="210.0" cy="162.8" r="4.5" fill="#6b7280" stroke="#ffffff"/>
+<text x="210.0" y="152.8" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">50.0</text>
+<circle cx="340.0" cy="60.7" r="4.5" fill="#6b7280" stroke="#ffffff"/>
+<text x="340.0" y="50.7" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">100.0</text>
+<circle cx="470.0" cy="162.8" r="4.5" fill="#6b7280" stroke="#ffffff"/>
+<text x="470.0" y="152.8" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">50.0</text>
+<circle cx="600.0" cy="265.0" r="4.5" fill="#6b7280" stroke="#ffffff"/>
+<path d="M 80.0 265.0 L 210.0 192.0 L 340.0 177.4 L 470.0 192.0 L 600.0 265.0" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<circle cx="80.0" cy="265.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="210.0" cy="192.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<text x="210.0" y="211.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">35.7</text>
+<circle cx="340.0" cy="177.4" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<text x="340.0" y="196.4" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">42.9</text>
+<circle cx="470.0" cy="192.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<text x="470.0" y="211.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">35.7</text>
+<circle cx="600.0" cy="265.0" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<path d="M 80.0 265.0 L 210.0 229.6 L 340.0 210.8 L 470.0 229.6 L 600.0 265.0" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<circle cx="80.0" cy="265.0" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<circle cx="210.0" cy="229.6" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<text x="210.0" y="248.6" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">17.3</text>
+<circle cx="340.0" cy="210.8" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<text x="340.0" y="229.8" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">26.5</text>
+<circle cx="470.0" cy="229.6" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<text x="470.0" y="248.6" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">17.3</text>
+<circle cx="600.0" cy="265.0" r="4.5" fill="#f59e0b" stroke="#ffffff"/>
+<line x1="120.0" y1="332.0" x2="144.0" y2="332.0" stroke="#6b7280" stroke-width="3"/>
+<text x="150.0" y="336.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">start</text>
+<line x1="280.0" y1="332.0" x2="304.0" y2="332.0" stroke="#2563eb" stroke-width="3"/>
+<text x="310.0" y="336.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">after 1 step</text>
+<line x1="440.0" y1="332.0" x2="464.0" y2="332.0" stroke="#f59e0b" stroke-width="3"/>
+<text x="470.0" y="336.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">after 2 steps</text>
+</svg>

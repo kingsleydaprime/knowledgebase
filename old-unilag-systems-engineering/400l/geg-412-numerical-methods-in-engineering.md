@@ -229,8 +229,10 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank#2025/26 paper|2025/26 paper]]
-- [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank#2023/24 paper (GEG 402)|2023/24 paper (GEG 402)]]
+- [[old-unilag-systems-engineering/400l/geg-412-mock-exam-1|Mock Exam 1: the real GEG 412 2025/26 paper]]
+- [[old-unilag-systems-engineering/400l/geg-412-mock-exam-2|Mock Exam 2: the real 2023/24 paper (GEG 402)]]
+- [[old-unilag-systems-engineering/400l/geg-412-mock-exam-3|Mock Exam 3]]
+- [[old-unilag-systems-engineering/400l/geg-412-mock-exam-4|Mock Exam 4]]
 - [[mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank#Earlier papers, by topic|Earlier papers, by topic]]
 
 ## About this page

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+<title>The middle of the rod over three 100 s steps: Crank–Nicolson 80, 45.7, 24.5, 13.5; explicit 80, 40, 0, 40</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="253.3" y1="30.0" x2="253.3" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="253.3" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="426.7" y1="30.0" x2="426.7" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="426.7" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="600.0" y1="30.0" x2="600.0" y2="265.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="600.0" y="281.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="80.0" y1="241.5" x2="600.0" y2="241.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="245.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="194.5" x2="600.0" y2="194.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="198.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="80.0" y1="147.5" x2="600.0" y2="147.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="151.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="80.0" y1="100.5" x2="600.0" y2="100.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="104.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="80.0" y1="53.5" x2="600.0" y2="53.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="57.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<line x1="80.0" y1="265.0" x2="600.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="265.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340.0" y="301.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">steps of 100 s</text>
+<text x="34.0" y="147.5" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 147.5)">middle temperature (°C)</text>
+<path d="M 80.0 53.5 L 253.3 134.1 L 426.7 183.9 L 600.0 209.7" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<circle cx="80.0" cy="53.5" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="253.3" cy="134.1" r="5" fill="#2563eb" stroke="#ffffff"/>
+<text x="253.3" y="122.1" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">45.7</text>
+<circle cx="426.7" cy="183.9" r="5" fill="#2563eb" stroke="#ffffff"/>
+<text x="426.7" y="171.9" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">24.5</text>
+<circle cx="600.0" cy="209.7" r="5" fill="#2563eb" stroke="#ffffff"/>
+<text x="594.0" y="229.7" font-size="12" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">13.5</text>
+<path d="M 80.0 53.5 L 253.3 147.5 L 426.7 241.5 L 600.0 147.5" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<circle cx="80.0" cy="53.5" r="5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="253.3" cy="147.5" r="5" fill="#dc2626" stroke="#ffffff"/>
+<text x="253.3" y="167.5" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40</text>
+<circle cx="426.7" cy="241.5" r="5" fill="#dc2626" stroke="#ffffff"/>
+<text x="426.7" y="261.5" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<circle cx="600.0" cy="147.5" r="5" fill="#dc2626" stroke="#ffffff"/>
+<text x="594.0" y="135.5" font-size="12" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">40</text>
+<line x1="180.0" y1="326.0" x2="204.0" y2="326.0" stroke="#2563eb" stroke-width="3"/>
+<text x="210.0" y="330.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Crank–Nicolson</text>
+<line x1="350.0" y1="326.0" x2="374.0" y2="326.0" stroke="#dc2626" stroke-width="3"/>
+<text x="380.0" y="330.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">explicit, r = 1</text>
+</svg>

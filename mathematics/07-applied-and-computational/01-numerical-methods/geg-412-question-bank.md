@@ -11,6 +11,8 @@ Past questions for GEG 412 Numerical Methods in Engineering (taught before 2025 
 
 **Paper format:** 2 hours, answer all questions (three questions of about 20 marks each in 2023/24 and 2025/26). Older GEG 402 papers asked for any three of four.
 
+**To sit a whole paper against the clock:** the 2025/26 and 2023/24 papers are also [[old-unilag-systems-engineering/400l/geg-412-mock-exam-1|Mock Exam 1]] and [[old-unilag-systems-engineering/400l/geg-412-mock-exam-2|Mock Exam 2]], with full working.
+
 **What comes up every year:** a root-finding relay with an Aitken step; an interpolation question (Lagrange, divided differences, forward differences, Aitken or inverse); Jacobi, Gauss–Seidel or elimination on a 3 × 3 system; Euler, improved Euler or RK4; and an explicit finite-difference PDE with its dimensionless numbers, often followed by Crank–Nicolson.
 
 ---
@@ -150,7 +152,7 @@ The normalised space–time evolution of two competing species in a closed habit
 
 $\Delta t/\Delta x = 0.1$, so $\nu_{1,1} = 2(0.1) = 0.2$, $\nu_{2,1} = -0.1$, $\nu_{1,2} = -0.3$, $\nu_{2,2} = 0.2$. Equity: choose $\Delta t$ so the species' Courant numbers in their own equations are equal (here both 0.2), so neither species' information travels faster on the grid.
 
-Equation (1), forward in time and space: $u^1_{i,j+1} = 0.8u^1_{i,j} + 0.2u^1_{i+1,j} + 0.1u^2_{i,j} - 0.1u^2_{i+1,j}$. Equation (2), using the new $u^1$ level: $u^2_{i,j+1} = 0.3u^1_{i,j+1} - 0.3u^1_{i+1,j+1} + 0.8u^2_{i,j} + 0.2u^2_{i+1,j}$. In each, the $\omega$ add to 1, so a uniform population stays uniform: "life" is conserved. A scheme that reaches back to level $j - 1$ reads zeros there when there was no life before $t = 0$, so the weights on the remaining terms no longer add to 1 and conservation fails at the first step. With this reading, $u^1_{1,1} = 0.90$ and $u^2_{1,1} = 0.79$, $u^2_{3,1} = 0.39$.
+Equation (1), forward in time and space: $u^1_{i,j+1} = 0.8u^1_{i,j} + 0.2u^1_{i+1,j} + 0.1u^2_{i,j} - 0.1u^2_{i+1,j}$. Equation (2), using the new $u^1$ level: $u^2_{i,j+1} = 0.3u^1_{i,j+1} - 0.3u^1_{i+1,j+1} + 0.8u^2_{i,j} + 0.2u^2_{i+1,j}$. In each, the $\omega$ add to 1, so a uniform population stays uniform: "life" is conserved. A scheme that reaches back to level $j - 1$ reads zeros there when there was no life before $t = 0$, so the weights on the remaining terms no longer add to 1 and conservation fails at the first step. Even without that, the slopes of the starting profiles change species 2: $u^1_{i,1} = 1 - x_i$ is unchanged, but $u^2_{i,1} = 0.99 - 2x_i$ has lost 0.01 at every node, because weights that add to 1 protect only a uniform population. With this reading, $u^1_{1,1} = 0.90$ and $u^2_{1,1} = 0.79$, $u^2_{3,1} = 0.39$.
 
 </details>
 

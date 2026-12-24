@@ -1187,7 +1187,9 @@ PAPERS.update({
 
 NMB = "mathematics/07-applied-and-computational/01-numerical-methods/geg-412-question-bank#"
 PAPERS.update({
-  "GEG 412": [("2025/26 paper", NMB + "2025/26 paper"), ("2023/24 paper (GEG 402)", NMB + "2023/24 paper (GEG 402)"),
+  "GEG 412": [("Mock Exam 1: the real GEG 412 2025/26 paper", "old-unilag-systems-engineering/400l/geg-412-mock-exam-1"),
+              ("Mock Exam 2: the real 2023/24 paper (GEG 402)", "old-unilag-systems-engineering/400l/geg-412-mock-exam-2"),
+              ("Mock Exam 3", "old-unilag-systems-engineering/400l/geg-412-mock-exam-3"), ("Mock Exam 4", "old-unilag-systems-engineering/400l/geg-412-mock-exam-4"),
               ("Earlier papers, by topic", NMB + "Earlier papers, by topic")],
 })
 
