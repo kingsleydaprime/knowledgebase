@@ -4,7 +4,7 @@ id: e014c85d-7405-498e-9828-de7198599b0d
 
 # Designing Real Systems
 
-This lesson is a set of practice problems where you design real systems, such as a URL shortener like bit.ly, step by step.
+**The best way to learn system design is to design real systems yourself.**
 
 ## What these case studies are
 <!-- bite: d6fdbba9-1af5-4968-9361-c442c71f50a5 -->

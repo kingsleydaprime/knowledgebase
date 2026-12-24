@@ -4,7 +4,7 @@ id: 000c84f7-701c-484e-b6d3-752cd976297c
 
 # Considerations of Good Design 3: Regulatory and Social Issues
 
-Regulatory and social issues are the rules and the society side of design: the standards, ethics, safety laws and human behaviour every design has to answer to.
+**Every design has to answer to the law, to standards, and to the people who use it.**
 
 ## Before you start
 <!-- bite: 6b4b447c-7f78-4daf-82ef-43e04117abb5 -->

@@ -1,7 +1,6 @@
 # System Design — Comprehensive Reference Guide
 
-> Everything you need to design, explain, and draw any system.
-> From first principles to real-world examples. Built for interviews and actual engineering.
+**Every system design is made from the same few numbers, building blocks and questions.**
 
 ---
 

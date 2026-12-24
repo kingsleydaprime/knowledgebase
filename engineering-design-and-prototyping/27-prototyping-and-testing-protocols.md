@@ -4,7 +4,7 @@ id: 1dfbb5bb-45a6-40a4-bdcb-e0b205532c59
 
 # Prototyping and Testing Protocols
 
-Prototyping builds a model of the design, and testing checks it against the criteria for success.
+**A prototype shows you what is wrong with a design while it is still cheap to fix.**
 
 ## Before you start
 <!-- bite: 69318057-6823-4b19-8023-c18808fe80b9 -->

@@ -4,12 +4,10 @@ id: db92936f-e3b4-4282-9e67-f1f3c09794c9
 
 # Replication
 
-Replication is keeping copies of the same data on more than one computer.
+**Replication is keeping copies of the same data on more than one computer.**
 
 ## What replication is
 <!-- bite: d2a2fe13-8abb-4321-ba26-f00e2b5fcd32 -->
-
-Replication is keeping copies of the same data on more than one computer.
 
 If one copy is lost, the others survive, and people can read from whichever copy is closest to them. This lesson covers the main ways of keeping those copies in step.
 

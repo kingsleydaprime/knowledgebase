@@ -4,7 +4,7 @@ id: aaa96b53-74cd-4774-a433-dc44622cc5ce
 
 # Technical Communication
 
-Technical communication is getting a design across to the people who must approve, build, use or pay for it, in reports, drawings and presentations they can act on.
+**Good technical communication is shaped by who will read it.**
 
 ## Before you start
 <!-- bite: 6a7b6c1d-46fc-4189-b1fa-bc87c134b5fc -->

@@ -1,6 +1,8 @@
 # How to Approach System Design in Other Languages
 
-> **[Intermediate]** · A companion to [[architecture/01-system-design-fundamentals/01-how-to-approach-system-design/index|how to approach system design]], which estimates a game leaderboard's load and storage and then answers "what's my rank?" among millions of players with a Fenwick tree in about 20 steps. This page does the same in Python, Go, Java, Rust and C#, with the same numbers in every language. The method is language-free; what changes is the arithmetic underneath it. Numbers that fit easily in a JavaScript number overflow a 32-bit integer, printing "910" without an exponent takes a different trick in each language, and the Fenwick tree's `i & -i` needs rewriting where integers can't be negative.
+**Simple sums can go wrong quietly when the numbers get big.**
+
+The labs do the same work in Python, Go, Java, Rust and C#, with the same numbers in every language. The method is language-free; what changes is the arithmetic underneath it. Numbers that fit easily in a JavaScript number overflow a 32-bit integer, printing "910" without an exponent takes a different trick in each language, and the Fenwick tree's `i & -i` needs rewriting where integers can't be negative.
 
 ## Before you start
 

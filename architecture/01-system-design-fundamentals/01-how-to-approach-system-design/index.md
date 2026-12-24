@@ -4,7 +4,7 @@ id: ba371252-0536-41d0-9678-71bb091ffc96
 
 # How to Approach System Design
 
-System design is planning how the parts of a large app fit together, such as the servers, the databases and the connections between them, before anyone builds it.
+**System design is planning how the parts of a large app fit together, such as the servers, the databases and the connections between them, before anyone builds it.**
 
 ## Before you start
 <!-- bite: 8c1e2289-72a2-45ca-a189-0fcbde08a0f1 -->
@@ -28,8 +28,6 @@ After this lesson you will be able to:
 
 ## What system design is
 <!-- bite: d3c7f00e-4b55-42de-9f8d-850cfb0eaf45 -->
-
-System design is the plan for a big app, made before anyone builds it.
 
 Apps like WhatsApp or a bank app have to keep working for millions of people at once, and that takes a plan. This lesson gives you a simple step-by-step method for working out that plan, the same one used in job interviews.
 

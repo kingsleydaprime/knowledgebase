@@ -4,7 +4,7 @@ id: 2a01646c-5dca-4307-b902-23790047a34f
 
 # Case Studies
 
-A case study is a real product described from its mission to its future, to show how design and prototyping solve real needs.
+**Real products are the best place to see design and prototyping solving real needs.**
 
 ## Before you start
 <!-- bite: 24de46cd-f38d-43e3-b0a8-c344c72284b6 -->
@@ -18,8 +18,6 @@ After this lesson you will be able to:
 
 ## What a case study is
 <!-- bite: 2da83d70-c944-4359-bc82-911e4548b910 -->
-
-We've talked about design in general. Now let's see it in real products people actually use.
 
 A case study takes one real product and tells its story. When stating a case study, start with:
 

@@ -4,7 +4,7 @@ id: 9eb3e52a-fe74-43bf-b2ce-8c3a4c4421e8
 
 # Concept Generation 3: Ideas From Outside, and Evaluating Concepts
 
-Three more concept generation techniques borrow ideas from outside the problem: from nature, from other fields, and from a crowd.
+**Good ideas can be borrowed from outside the problem you're working on.**
 
 ## Before you start
 <!-- bite: d6138e56-f870-4cf0-b138-ffafdfeb34c9 -->

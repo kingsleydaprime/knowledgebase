@@ -4,7 +4,7 @@ id: 49920091-bd23-443c-9564-9b27f09f96a6
 
 # Considerations of Good Design 1: Performance and Functional Issues
 
-Design considerations are the things a good design must get right, whatever the product is, and the first group is performance and functional issues.
+**A product that doesn't do its job well has failed, however good it looks.**
 
 ## Before you start
 <!-- bite: b40f36d8-a201-44aa-9a4b-3aff4deec795 -->

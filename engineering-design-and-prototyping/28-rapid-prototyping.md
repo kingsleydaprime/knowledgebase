@@ -4,7 +4,7 @@ id: f41220c6-b3b2-4665-bf1d-09aea70a2ef0
 
 # Rapid Prototyping
 
-Rapid prototyping is making a physical model of a part straight from its CAD file, in hours or days instead of weeks.
+**Rapid prototyping is making a physical model of a part straight from its CAD file, in hours or days instead of weeks.**
 
 ## Before you start
 <!-- bite: 52cf60c7-e106-46b3-901b-191068a9a5d5 -->

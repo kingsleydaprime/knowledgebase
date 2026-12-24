@@ -4,12 +4,10 @@ id: 27125b0a-3c59-422a-b8c2-68bb4e551a04
 
 # Data & Integration Patterns
 
-Data and integration patterns are ways of keeping data correct when it is spread across many services and databases instead of one.
+**Data and integration patterns are ways of keeping data correct when it is spread across many services and databases instead of one.**
 
 ## What data and integration patterns are
 <!-- bite: 90acacfe-3ca0-402f-b334-ca164ef2e7c0 -->
-
-These patterns keep data correct once it is split across many services.
 
 With one database, a single transaction can update everything at once. Once the data is split, you need other methods, and this lesson covers the main ones.
 

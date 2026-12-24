@@ -4,7 +4,7 @@ id: 361fb345-0bed-440f-9561-8e1f2f259061
 
 # Considerations of Good Design 2: Total Life Cycle
 
-The total life cycle of a component starts with an idea of a need and ends with the retirement or dumping of the product.
+**A product's life starts with someone needing it and ends when it is thrown away.**
 
 ## Before you start
 <!-- bite: 305a9e95-ef72-4d15-82c5-a9f3078f7d16 -->
@@ -22,7 +22,11 @@ After this lesson you will be able to:
 
 The last lesson ended on life cycle cost: a product's story doesn't stop at the factory gate. This lesson follows the whole story.
 
-The total life cycle (TLC) of a component starts with an idea of a need and ends with the retirement or dumping of the product. Think of an aluminium drink can. Before it was a can, it was a rock in the ground. After you drink from it, it goes somewhere too. A good designer thinks about all of that, not just the part in the middle.
+The standard definition is:
+
+> **The total life cycle (TLC) of a component starts with an idea of a need and ends with the retirement or dumping of the product.**
+
+Think of an aluminium drink can. Before it was a can, it was a rock in the ground. After you drink from it, it goes somewhere too. A good designer thinks about all of that, not just the part in the middle.
 
 ## The seven phases of the total life cycle
 <!-- bite: 9e1647ee-e99c-455e-a36a-4726b5cdfe26 -->

@@ -4,7 +4,7 @@ id: 82a20b1c-c466-4c63-89fe-e2cb96841ca2
 
 # Requirements Engineering
 
-Requirements engineering is the whole process of finding, agreeing, writing, checking and managing a design's requirements, from the first interview to the final test.
+**Requirements engineering is the work of finding, agreeing, writing, checking and managing everything a design must do.**
 
 ## Before you start
 <!-- bite: ae37d7e5-afef-4f9b-ad6d-eafce5f8aced -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What requirements engineering is
 <!-- bite: ecdf4219-12b7-4209-96cc-bfe090d4967e -->
 
-Lesson 06 showed how to write one good requirement. A real product has hundreds, written by different people, changing as the project goes on. **Requirements engineering** is the disciplined process that keeps them all correct, agreed and checkable from start to finish.
+Lesson 06 showed how to write one good requirement. A real product has hundreds, written by different people, changing as the project goes on. Keeping them all correct, agreed and checkable from start to finish is the job of **requirements engineering**.
 
 It matters because most project failures trace back to requirements: something was missed, misunderstood, or changed without anyone noticing. This lesson follows the bicycle from lesson 06 through the five activities.
 

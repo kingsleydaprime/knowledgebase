@@ -4,14 +4,12 @@ id: 24d39fd4-ec52-4594-a629-e38d8a0fad17
 
 # What Makes Distributed Systems Hard
 
-A distributed system is a group of computers that work together over a network as if they were one system.
+**A distributed system is a group of computers that work together over a network as if they were one system.**
 
 ## What a distributed system is
 <!-- bite: 9fc1b3dc-d6b8-4deb-9877-be9833963bd7 -->
 
-A distributed system is many computers working together over a network as one.
-
-It is like a group project where everyone is in a different house and can only text each other, and texts can be late or lost. This lesson explains why that makes even simple things hard to get right.
+A distributed system is like a group project where everyone is in a different house and can only text each other, and texts can be late or lost. This lesson explains why that makes even simple things hard to get right.
 
 ## Think of it like this
 <!-- bite: ac620cc6-7207-48da-aea1-216a2c15b9b5 -->

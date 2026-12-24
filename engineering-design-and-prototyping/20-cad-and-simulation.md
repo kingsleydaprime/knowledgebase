@@ -4,7 +4,7 @@ id: ec48b8cd-11e5-441c-8e86-6e7996aa0184
 
 # CAD and Simulation
 
-CAD builds an exact digital model of a design, and simulation tests that model on the computer before any metal is cut.
+**CAD and simulation let you build and test a design on the computer before any metal is cut.**
 
 ## Before you start
 <!-- bite: ae67fa3b-928f-47ba-8692-8c42c7ec4aca -->

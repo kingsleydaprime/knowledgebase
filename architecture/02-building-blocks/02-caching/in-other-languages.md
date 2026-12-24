@@ -1,6 +1,8 @@
 # Caching in Other Languages
 
-> **[Intermediate]** · A companion to [[architecture/02-building-blocks/02-caching/index|caching]], which builds an LRU cache with expiry, puts it in front of a slow store with cache-aside, measures hit ratios under skewed traffic, and plays out the stale-read race and the stampede. This page does the same in Python, Go, Java, Rust and C#, with the same numbers in every language. Each language has a different tool for keeping entries in order of use. Two things change more: coalescing, which means getting a hundred concurrent misses to share one load, and testing a race without the test itself being flaky.
+**When a hundred requests miss the cache together, only one of them should do the work.**
+
+The labs do the same work in Python, Go, Java, Rust and C#, with the same numbers in every language. Each language has a different tool for keeping entries in order of use. Two things change more: coalescing, which means getting a hundred concurrent misses to share one load, and testing a race without the test itself being flaky.
 
 ## Before you start
 

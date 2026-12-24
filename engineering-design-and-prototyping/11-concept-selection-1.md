@@ -4,7 +4,7 @@ id: 0613f9d6-8639-4e9c-bcfc-8bd0373b0e67
 
 # Concept Selection 1: The Pugh Matrix
 
-Concept selection is the third phase of engineering design, where we select the best design concept that meets the criteria for success.
+**Concept selection is the third phase of engineering design, where we select the best design concept that meets the criteria for success.**
 
 ## Before you start
 <!-- bite: c2227fc5-105a-400e-87b6-4618c15205db -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What concept selection is
 <!-- bite: edf1018c-85f4-4731-84d0-6ae75386c6a5 -->
 
-By now concept generation has given us many ideas. Selection (phase 3) picks the best one, and refinement (phase 4) improves the one we picked.
+By now concept generation has given us many ideas. Once one of them is selected, refinement (phase 4) improves it.
 
 The danger here is picking the concept you *like*, not the one that's *best*. Maybe it was your idea, or it looks nice. The methods in the next three lessons stop that from happening, by scoring every concept against the same criteria.
 

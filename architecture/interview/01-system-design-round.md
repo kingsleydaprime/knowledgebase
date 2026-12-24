@@ -5,7 +5,9 @@ kind: interview-bank
 
 # Architecture Interview Questions: The System Design Round
 
-This round isn't a knowledge test; it's a "can I work with you" test. The interviewer watches you handle a vague brief, make a call and say why. Candidates fail far more often by jumping straight to a diagram than by not knowing what a CDN is.
+**The interviewer wants to see how you think, not how much you have memorised.**
+
+The interviewer watches you handle a vague brief, make a call and say why. Candidates fail far more often by jumping straight to a diagram than by not knowing what a CDN is.
 
 ## The framework, every time
 

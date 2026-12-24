@@ -4,7 +4,7 @@ id: 8d4b2274-8c7e-400a-a763-b30362a9b782
 
 # Requirements and Requirement Writing
 
-A requirement is an essential feature or function a design must have, and requirement writing is putting it down clearly enough to design, build and test against.
+**A good requirement says exactly what a design must do, so you can check whether it does.**
 
 ## Before you start
 <!-- bite: 70b15a45-1074-43f6-95dd-ab287e767707 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What requirement writing is
 <!-- bite: 410f3dc1-ee74-438a-87dd-bef24a4b6f9c -->
 
-In lesson 04, requirements were the essential features and functions a design must have. Writing them down clearly is what turns a vague need into something you can design, build and test against.
+In lesson 04, requirements were the essential features and functions a design must have. How you write them down matters just as much.
 
 Think about it like this. "Make me a nice bicycle" can mean a hundred things. "The frame must carry a rider of up to 100 kg" means one thing, and you can test it.
 

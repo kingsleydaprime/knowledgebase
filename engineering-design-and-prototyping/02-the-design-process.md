@@ -4,7 +4,7 @@ id: e9f5f7c0-7df3-4880-b3fe-39901866d51c
 
 # The Design Process
 
-The design process is a systematic and iterative approach to engineering design and prototyping, made of seven phases.
+**The design process is seven phases that take you from a problem to a tested solution.**
 
 ## Before you start
 <!-- bite: 4df02d84-dfe8-4f68-ad54-afd6f7a59b77 -->
@@ -22,7 +22,11 @@ After this lesson you will be able to:
 
 Remember the challenges from lesson 1: ill-defined problems, too many concepts, conflicting requirements, testing in real conditions. The design process is how engineers deal with them one step at a time.
 
-The design process is a systematic and iterative approach to engineering design and prototyping. **Systematic** means you follow the steps in order, so nothing is skipped. **Iterative** means you can go back to an earlier phase when testing shows a problem.
+The standard definition is:
+
+> **The design process is a systematic and iterative approach to engineering design and prototyping, made of seven phases.**
+
+**Systematic** means you follow the steps in order, so nothing is skipped. **Iterative** means you can go back to an earlier phase when testing shows a problem.
 
 It has seven phases, and the rest of this course takes them one by one.
 

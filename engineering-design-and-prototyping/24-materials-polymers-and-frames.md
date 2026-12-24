@@ -4,7 +4,7 @@ id: 3b43c723-0b97-453b-86eb-25aa8ab5c7bd
 
 # Materials: Polymers and Frames
 
-Material choice is the part of detailed design where you decide what each part is made of, matching the material's properties to the job, the production volume and the cost.
+**The right material for a part depends on its job, how many you're making and the cost.**
 
 ## Before you start
 <!-- bite: 70c4be2b-089b-4bbe-b864-ef89fb7a785c -->

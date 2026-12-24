@@ -4,14 +4,12 @@ id: a28b0f82-532f-419b-a12b-f6859e1c3af5
 
 # The Log & State Machines
 
-A log is a list of steps that you only ever add to at the end, and a replicated state machine is a set of computers that each follow the same log to reach the same result.
+**A log is a list of steps that you only ever add to at the end, and a replicated state machine is a set of computers that each follow the same log to reach the same result.**
 
 ## What the log and replicated state machines are
 <!-- bite: fef9eb96-beb8-4f80-afc2-f7bda2395ade -->
 
-A log is a list you only add to at the end, and many computers can follow the same log.
-
-It is like giving five friends the same numbered recipe so they all cook the same meal. Much of distributed systems comes back to this one idea.
+A replicated state machine is like giving five friends the same numbered recipe so they all cook the same meal. Much of distributed systems comes back to this one idea.
 
 ## Think of it like this
 <!-- bite: fbc818c0-4fbb-4799-9906-1736d5e2d7a8 -->

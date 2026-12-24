@@ -4,7 +4,7 @@ id: f9c81c55-eadb-41b1-8c64-e6264550e294
 
 # System Architecture and MBSE
 
-A system architecture is a product's subsystems, which part does which job, and how the parts connect.
+**A system architecture shows how a product is split into parts and how those parts join up.**
 
 ## Before you start
 <!-- bite: a2f1a590-1d7e-4057-93e3-b94436780e6e -->

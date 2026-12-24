@@ -4,7 +4,7 @@ id: 475d7d74-dc61-4bd4-a459-6db006ec1d15
 
 # Transactional Outbox
 
-The transactional outbox is a way of saving a change to the database and the message announcing that change together, so you never get one without the other.
+**The transactional outbox is a way of saving a change to the database and the message announcing that change together, so you never get one without the other.**
 
 ## Before you start
 <!-- bite: 1da294af-1365-4acc-9cdf-990af132ae65 -->
@@ -25,8 +25,6 @@ After this lesson you will be able to:
 
 ## What the transactional outbox is
 <!-- bite: 0d8587b4-e441-45f9-86e6-81f4c6f8a148 -->
-
-The transactional outbox saves a change and its message together, so you never get one without the other.
 
 Think of a shop app that saves your order but fails to send the "order placed" message to the warehouse. This lesson shows how the outbox stops that from happening.
 

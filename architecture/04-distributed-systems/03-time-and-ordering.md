@@ -4,12 +4,10 @@ id: aec0a7d4-ec78-4d54-b380-1a9ed980fdff
 
 # Time & Ordering
 
-Time and ordering is the problem of working out which event happened first when computers can't trust each other's clocks.
+**Computers can't trust each other's clocks, so it is hard to work out which event happened first.**
 
 ## What time and ordering means
 <!-- bite: e8a23c5e-8258-4811-95ad-8d07ba0c113c -->
-
-Time and ordering is working out which event came first when clocks can't be trusted.
 
 Every computer's clock drifts a little, so two messages sent close together can't be ordered by their timestamps alone. This lesson shows how systems use cause and effect to put events in order.
 

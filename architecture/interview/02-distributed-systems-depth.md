@@ -5,7 +5,9 @@ kind: interview-bank
 
 # Architecture Interview Questions: Distributed Systems Depth
 
-This is the round for infrastructure, platform and senior backend jobs. It checks whether your system design answers rest on understanding or on pattern-matching: why exactly-once is impossible, how consensus works, why clocks lie, and how you'd test any of it.
+**This round checks whether you understand distributed systems or only remember the patterns.**
+
+Infrastructure, platform and senior backend jobs use this round. Expect to be asked why exactly-once is impossible, how consensus works, why clocks lie, and how you'd test any of it.
 
 ## Messages and ordering
 

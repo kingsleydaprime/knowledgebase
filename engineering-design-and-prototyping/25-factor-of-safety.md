@@ -4,7 +4,7 @@ id: 519f2d5d-2849-48de-8efb-b6897a055e88
 
 # Factor of Safety
 
-The factor of safety is how many times stronger a part is than it needs to be for the load it will actually carry.
+**The factor of safety tells you how many times stronger a part is than it needs to be.**
 
 ## Before you start
 <!-- bite: 36843b45-d637-436a-9565-22653683b9d0 -->

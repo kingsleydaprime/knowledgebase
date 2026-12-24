@@ -4,7 +4,7 @@ id: c45e30c1-21d0-4065-b4db-0b0b57dba999
 
 # Reliability
 
-Reliability is the probability that a product does its job, under stated conditions, for a stated length of time, and designers can calculate it and design it in.
+**Reliability is how likely a product is to keep working for as long as you need it.**
 
 ## Before you start
 <!-- bite: 644a08ed-6144-4433-a98a-c53f8be1159c -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What reliability is
 <!-- bite: 815a25bf-3347-4235-88f9-f5c7e7ed664c -->
 
-FMEA (lesson 30) asked *how* a product could fail. Reliability asks *how likely* it is to keep working, and for how long.
+FMEA (lesson 30) asked *how* a product could fail. Reliability puts a number on it.
 
 **Reliability** is the probability that a product performs its intended function, under stated conditions, for a stated period of time. All four parts matter. "The pump is reliable" means nothing; "the pump has a 95% chance of running for 2 years of 8 hours a day at 30 °C without failing" is a reliability you can design to and test.
 

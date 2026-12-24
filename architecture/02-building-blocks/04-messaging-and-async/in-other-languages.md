@@ -1,6 +1,8 @@
 # Messaging & Async in Other Languages
 
-> **[Intermediate]** · A companion to [[architecture/02-building-blocks/04-messaging-and-async/index|messaging and async]], which builds a small broker with redelivery and a dead-letter queue, an idempotent consumer, a partitioned log, the load-levelling arithmetic, and a bounded queue that pushes back. This page does the same in Python, Go, Java, Rust and C#, with the same numbers in every language. The broker itself is bookkeeping and translates directly. The bounded queue is where languages differ, because every language has its own, with its own way to wait and its own way to say "full". So each lab uses the language's own primitive instead of a hand-written one, and tests a blocked producer without relying on timing.
+**A queue that can fill up protects the rest of the system from too much work.**
+
+The labs do the same work in Python, Go, Java, Rust and C#, with the same numbers in every language. The broker itself is bookkeeping and translates directly. The bounded queue is where languages differ, because every language has its own, with its own way to wait and its own way to say "full". So each lab uses the language's own primitive instead of a hand-written one, and tests a blocked producer without relying on timing.
 
 ## Before you start
 

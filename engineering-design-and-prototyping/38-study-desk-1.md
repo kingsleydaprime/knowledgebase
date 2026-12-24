@@ -4,7 +4,7 @@ id: 71afd2d1-2b85-4d9f-a6ed-2754b94c30ab
 
 # Study Desk 1: Defining the Problem and Choosing a Concept
 
-This worked example takes one real problem, a student's study desk, through the engineering design process, and this part covers phases 1 to 3.
+**A student's study desk can be designed with the same phases as a car or a bridge.**
 
 ## Before you start
 <!-- bite: 237d4415-5194-4c65-bb66-6ee5b65df1f6 -->

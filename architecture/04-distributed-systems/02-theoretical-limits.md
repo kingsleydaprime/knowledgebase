@@ -4,14 +4,12 @@ id: dece722a-7a03-4582-b2f0-c44c5e76386f
 
 # Theoretical Limits
 
-Theoretical limits are things that have been proven impossible for computers working over a network, no matter how clever the design.
+**Theoretical limits are things that have been proven impossible for computers working over a network, no matter how clever the design.**
 
 ## What theoretical limits are
 <!-- bite: 5fe0737e-ebe1-49b6-ae27-0a0a01ffb875 -->
 
-Theoretical limits are things proven impossible for computers that work over a network.
-
-Knowing them saves you from trying to build something that cannot exist. This lesson covers the main ones and what real systems do instead.
+Knowing these limits saves you from trying to build something that cannot exist. This lesson covers the main ones and what real systems do instead.
 
 ## Think of it like this
 <!-- bite: 1f066b17-8a0c-4941-8f99-6147c7d1c5f3 -->

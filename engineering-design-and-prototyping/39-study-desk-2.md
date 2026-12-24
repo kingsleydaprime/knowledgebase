@@ -4,7 +4,7 @@ id: df530a96-1aff-4f7f-b4f7-01b4530434d9
 
 # Study Desk 2: Refining, Detailing, Building and Testing
 
-This is the second half of the study desk worked example, taking the chosen stand through phases 4 to 7: refinement, detailed design, prototyping, and testing and evaluation.
+**A winning concept is still only an idea until it has been refined, built and tested.**
 
 ## Before you start
 <!-- bite: ca9af3b7-a514-4459-8957-44b49bddc7b9 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What this part does
 <!-- bite: 692f0de7-785b-41ea-b980-de5a517c8230 -->
 
-In part 1, Concept B won the decision matrix with 44. But a concept is still just an idea. This part turns it into a real object you could build and test.
+In part 1, Concept B won the decision matrix with 44. Four phases are left: refinement, detailed design, prototyping, and testing and evaluation.
 
 Remember the problem definition, because everything here traces back to it:
 

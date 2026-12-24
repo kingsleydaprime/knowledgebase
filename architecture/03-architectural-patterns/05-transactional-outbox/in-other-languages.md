@@ -1,6 +1,8 @@
 # Transactional Outbox in Other Languages
 
-> **[Intermediate]** · A companion to [[architecture/03-architectural-patterns/05-transactional-outbox/index|transactional outbox]], which crashes a dual write at its worst moments, then shows the outbox writing the event in the same database transaction as the order, and the relay delivering it at least once. This page does the same in Python, Go, Java, Rust and C#, each against a real SQLite database, with the same five scenarios. The pattern is the same everywhere. What differs is how each language opens, commits and, above all, rolls back a transaction. Most of the outbox's safety comes from "if anything fails, nothing is saved", and each language makes that the default in a different way.
+**An order and its announcement must reach the database together or not at all.**
+
+The labs do the same work in Python, Go, Java, Rust and C#, each against a real SQLite database, with the same five scenarios. The pattern is the same everywhere. What differs is how each language opens, commits and, above all, rolls back a transaction. Most of the outbox's safety comes from "if anything fails, nothing is saved", and each language makes that the default in a different way.
 
 ## Before you start
 

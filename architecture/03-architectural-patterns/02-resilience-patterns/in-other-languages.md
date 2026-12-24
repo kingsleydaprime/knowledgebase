@@ -1,6 +1,8 @@
 # Resilience Patterns in Other Languages
 
-> **[Intermediate]** · A companion to [[architecture/03-architectural-patterns/02-resilience-patterns/index|resilience patterns]], which simulates a cascade, a timeout that fails to stop it and bulkheads that contain it, and builds a bulkhead in TypeScript, including a bug where a latecomer barges in. This page does the same in Python, Go, Java, Rust, C, C++ and C#, with the same simulation numbers in every language. The simulation is plain arithmetic and translates line for line. The bulkhead is where the languages really differ: each has its own way to limit concurrent work, and they disagree on whether the longest waiter gets the next free place.
+**A bulkhead stops one slow service from using up every worker.**
+
+The labs do the same work in Python, Go, Java, Rust, C, C++ and C#, with the same simulation numbers in every language. The simulation is plain arithmetic and translates line for line. The bulkhead is where the languages really differ: each has its own way to limit concurrent work, and they disagree on whether the longest waiter gets the next free place.
 
 ## Before you start
 

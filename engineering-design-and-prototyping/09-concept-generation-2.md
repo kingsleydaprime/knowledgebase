@@ -4,7 +4,7 @@ id: 961cf941-cce8-44c5-a0c3-fd84ad95951f
 
 # Concept Generation 2: SCAMPER
 
-SCAMPER is a creative problem-solving technique that stimulates new ideas by asking seven questions about an existing design or concept.
+**SCAMPER helps you find new ideas by asking seven questions about something that already exists.**
 
 ## Before you start
 <!-- bite: f8cb89d9-b772-4a8d-b37c-d6681836a16c -->
@@ -20,9 +20,13 @@ After this lesson you will be able to:
 ## What SCAMPER is
 <!-- bite: 57eb9f56-b0e9-44fb-b57a-fdd135434dab -->
 
-Brainstorming says "give me ideas". That's hard when your head is empty. SCAMPER makes it easier: instead of one big question, it gives you seven small ones to ask about something that already exists.
+Brainstorming says "give me ideas". That's hard when your head is empty. SCAMPER makes it easier by breaking that one big question into small ones.
 
-The letters stand for **S**ubstitute, **C**ombine, **A**dapt, **M**odify (Magnify and Minify), **P**ut to another use, **E**liminate, **R**earrange/Reverse. It stimulates creative thinking by asking questions about an existing design or concept.
+The letters stand for **S**ubstitute, **C**ombine, **A**dapt, **M**odify (Magnify and Minify), **P**ut to another use, **E**liminate, **R**earrange/Reverse.
+
+The standard definition is:
+
+> **SCAMPER is a creative problem-solving technique that stimulates new ideas by asking seven questions about an existing design or concept.**
 
 SCAMPER shows up in two phases: problem definition (asking questions helps you understand the problem) and concept generation (the answers are new concepts).
 

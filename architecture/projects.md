@@ -1,6 +1,8 @@
 # Architecture — Projects
 
-*The hardest domain to get reps in, because real architecture needs scale you don't have. The workaround: **build the small version and then break it deliberately.** A three-node system you can partition teaches more than a diagram of a hundred.*
+**You learn the most about architecture by building a small system and breaking it on purpose.**
+
+Real architecture needs scale you don't have, so this is the hardest area to practise. A three-node system you can partition still teaches more than a diagram of a hundred.
 
 Difficulty: 🟢 starter (hours–days) · 🟡 intermediate (a week or two) · 🔴 ambitious / portfolio-grade. ⭐ = highest signal.
 

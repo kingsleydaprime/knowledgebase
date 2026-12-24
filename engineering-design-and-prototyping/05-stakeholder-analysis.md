@@ -4,7 +4,7 @@ id: 86be5372-ef68-4299-8f59-5d0c0d2c3f76
 
 # Stakeholder Analysis
 
-Stakeholder analysis finds everyone a design affects or who can affect it, and works out what each of them needs and how much attention they deserve.
+**Stakeholder analysis finds everyone a design affects and works out what each of them needs.**
 
 ## Before you start
 <!-- bite: 88b560af-da52-4c36-ae2b-744aaa364491 -->

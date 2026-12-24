@@ -4,7 +4,7 @@ id: f98e18ce-bced-4309-b9e9-ba3cce5cc2ee
 
 # Caching
 
-Caching is keeping a copy of data somewhere faster, so the system doesn't have to fetch or work it out again every time.
+**Caching is keeping a copy of data somewhere faster, so the system doesn't have to fetch or work it out again every time.**
 
 ## Before you start
 <!-- bite: b9f9d08d-e9c9-46be-96e5-bfc5d39e91e6 -->
@@ -27,9 +27,7 @@ After this lesson you will be able to:
 ## What caching is
 <!-- bite: a4c93ca0-62de-4536-b810-e56ac0b634c4 -->
 
-Caching is keeping a copy of slow-to-get data somewhere fast.
-
-Your phone already does this when an app shows yesterday's feed straight away while the new posts load. This lesson shows where caches go in a system and the problems they cause when the copy goes out of date.
+Your phone already uses caching when an app shows yesterday's feed straight away while the new posts load. This lesson shows where caches go in a system and the problems they cause when the copy goes out of date.
 
 ## Think of it like this
 <!-- bite: 5847267b-fd48-46f1-bc3b-0ccd2cb79dda -->

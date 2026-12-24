@@ -4,7 +4,7 @@ id: 7904f5bc-289b-42c9-a6cc-4a032df63c56
 
 # Failure Mode and Effects Analysis
 
-Failure Mode and Effects Analysis (FMEA) is a structured way to ask, for each part of a product: how could it fail, what would happen if it did, and what can we do about it.
+**Failure Mode and Effects Analysis (FMEA) lists what could go wrong with a product and what you'll do about it.**
 
 ## Before you start
 <!-- bite: ae67cb20-304e-42ac-8b34-b7875d17e47e -->

@@ -4,7 +4,7 @@ id: 5196b9bd-4677-46cc-92ef-b6c1ae0cf208
 
 # Messaging & Async
 
-Messaging is when one part of a system leaves a message in a queue for another part to handle later, instead of waiting for it to finish.
+**Messaging is when one part of a system leaves a message in a queue for another part to handle later, instead of waiting for it to finish.**
 
 ## Before you start
 <!-- bite: 5a1f1b03-ac54-4943-8f39-b4065bdfc14d -->
@@ -26,8 +26,6 @@ After this lesson you will be able to:
 
 ## What messaging is
 <!-- bite: 6a35d0f4-4574-408b-88c1-74b6c705f59f -->
-
-Messaging is one part of a system leaving work in a queue for another part to do later.
 
 When you place an order online, you get a confirmation straight away while the email and the delivery booking happen a bit later. This lesson shows how queues work and how to stop messages getting lost or handled twice.
 

@@ -4,14 +4,12 @@ id: 861c0293-2896-41c0-acb6-deb76dd86559
 
 # Coordination Services
 
-A coordination service is a small, very reliable shared system that other programs ask for agreements, such as who the leader is or who holds a lock.
+**A coordination service is a small, very reliable shared system that other programs ask for agreements, such as who the leader is or who holds a lock.**
 
 ## What a coordination service is
 <!-- bite: 9e7c985f-a0af-45ee-8233-932c90c38e73 -->
 
-A coordination service is a small, very reliable system other programs ask to settle agreements.
-
-Instead of every team building its own voting system, they use one that already gets it right. This lesson shows what these services offer and how to use them safely.
+Instead of every team building its own voting system, they use a coordination service that already gets it right. This lesson shows what these services offer and how to use them safely.
 
 ## Think of it like this
 <!-- bite: fc9346d9-695e-4c1f-8b0a-4019f523c8d6 -->

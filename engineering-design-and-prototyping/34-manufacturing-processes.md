@@ -4,7 +4,7 @@ id: 012f7f1b-4816-41aa-bd57-55d52d5f1739
 
 # Manufacturing Processes
 
-A manufacturing process is the method a factory uses to turn raw material into a finished part.
+**A manufacturing process is the method a factory uses to turn raw material into a finished part.**
 
 ## Before you start
 <!-- bite: a6190d0c-ec39-4cab-8833-c90f3ffb2108 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a manufacturing process is
 <!-- bite: 26c51769-d018-44f4-8558-acefce4736b6 -->
 
-Choosing one comes down to the shape, the material, how many you need and the cost. Rapid prototyping makes *a few* parts fast. But the bottle cap on your drink was one of millions, each costing a tiny amount. That needs a different kind of process.
+Choosing a manufacturing process comes down to the shape, the material, how many you need and the cost. Rapid prototyping makes *a few* parts fast. But the bottle cap on your drink was one of millions, each costing a tiny amount. That needs a different kind of process.
 
 The choice of process is a design decision, not something the factory sorts out later. Remember manufacturing technology from lesson 17: it must be considered at the initial level. A part shaped for 3D printing may be impossible to mould, and a part shaped for moulding may be impossible to forge.
 

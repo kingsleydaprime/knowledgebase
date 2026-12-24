@@ -4,7 +4,7 @@ id: 2f273fe6-41b3-47d4-b9d8-06c25f81d10a
 
 # Verification, Validation and Testing
 
-Verification proves the design meets its requirements, validation proves it meets the users' real needs, and testing produces the evidence for both.
+**A product can pass every test on paper and still be wrong for the people who use it.**
 
 ## Before you start
 <!-- bite: 3a071715-e788-40a3-9341-84f064141709 -->

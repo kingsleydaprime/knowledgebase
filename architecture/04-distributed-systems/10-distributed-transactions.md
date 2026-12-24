@@ -4,12 +4,10 @@ id: 2c774f65-cbc6-4d93-8f8d-87324b5f33df
 
 # Distributed Transactions
 
-A distributed transaction is a change that has to happen on several computers together, where either every part happens or none of it does.
+**A distributed transaction is a change that has to happen on several computers together, where either every part happens or none of it does.**
 
 ## What a distributed transaction is
 <!-- bite: 74251819-6308-4b9f-9a3c-9a50dc0de633 -->
-
-A distributed transaction is a change on several computers that must happen everywhere or nowhere.
 
 Moving money from your account in one bank to an account in another bank is a good example. This lesson covers the two main ways of doing this and where each one can go wrong.
 

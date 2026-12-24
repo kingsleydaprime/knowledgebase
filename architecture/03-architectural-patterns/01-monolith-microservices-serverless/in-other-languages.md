@@ -1,6 +1,8 @@
 # Monolith / Microservices / Serverless in Other Languages
 
-> **[Intermediate]** · A companion to [[architecture/03-architectural-patterns/01-monolith-microservices-serverless/index|monolith, microservices, serverless]], which puts numbers on coordination, shared releases, the network tax of extracting a module, serverless cost and cold starts, and builds a checker for a modular monolith's boundaries. This page does the same in Python, Go, Java, Rust and C#, with the same numbers in every language. The arithmetic translates line for line. What really differs is what each language does for you: some refuse boundary violations and cycles at compile time, so the checker is half built in. And the language you write a function in decides much of its cold start.
+**A rule about which module may use which only helps if something checks it.**
+
+The labs do the same work in Python, Go, Java, Rust and C#, with the same numbers in every language. The arithmetic translates line for line. What really differs is what each language does for you: some refuse boundary violations and cycles at compile time, so the checker is half built in. And the language you write a function in decides much of its cold start.
 
 ## Before you start
 

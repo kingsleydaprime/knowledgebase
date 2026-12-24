@@ -4,7 +4,7 @@ id: ff2f90ab-38af-4735-9a95-5e2ecdadde95
 
 # Safety and Risk
 
-Safety in design means finding every way a product could hurt someone, rating how risky each one is, and removing or controlling the risk in the right order.
+**Safety in design means finding everything that could hurt someone and bringing the danger down.**
 
 ## Before you start
 <!-- bite: 9e0312be-2d0a-4549-b695-9090a8f9cf23 -->

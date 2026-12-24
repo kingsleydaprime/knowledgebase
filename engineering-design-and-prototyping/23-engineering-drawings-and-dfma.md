@@ -4,7 +4,7 @@ id: daaae8c7-5649-4d62-a425-2e39b00c8403
 
 # Engineering Drawings and DFMA
 
-Detailed design pins down every dimension, material and part, and drawings and DFMA are its main tools.
+**A design isn't finished until the factory can build it without asking you a question.**
 
 ## Before you start
 <!-- bite: 30dacbf1-a932-4d37-a530-1547d9e0c9fd -->

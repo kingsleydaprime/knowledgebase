@@ -4,7 +4,7 @@ id: 1346f3bd-67f7-4c52-8cbf-58c08feb9a7c
 
 # Embedded Electronics and Mechatronic Integration
 
-A mechatronic product combines mechanical parts, electronics and software, with a small computer that senses the world, decides, and moves something in response.
+**A mechatronic product senses the world, decides what to do, and moves something in response.**
 
 ## Before you start
 <!-- bite: 759f8e88-787f-4981-bc44-ba0a46c8043c -->

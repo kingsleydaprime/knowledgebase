@@ -4,14 +4,12 @@ id: fcd1c284-7a66-407c-a957-6adaec039ac0
 
 # Partitioning
 
-Partitioning is splitting data across several machines because there is too much for one machine to hold.
+**Partitioning is splitting data across several machines because there is too much for one machine to hold.**
 
 ## What partitioning is
 <!-- bite: 7d97f0b6-9831-46b8-b9d8-bfbd0ab2e38f -->
 
-Partitioning is splitting data across several machines because one can't hold it all.
-
-The hard part is deciding which piece of data goes on which machine. This lesson compares the main ways of splitting data and what goes wrong with each.
+The hard part of partitioning is deciding which piece of data goes on which machine. This lesson compares the main ways of splitting data and what goes wrong with each.
 
 ## Think of it like this
 <!-- bite: 15524cd0-cdc3-4f71-a370-0243717f9bbc -->

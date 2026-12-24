@@ -1,6 +1,8 @@
 # Scalability & Performance in Other Languages
 
-> **[Intermediate]** · A companion to [[architecture/01-system-design-fundamentals/02-scalability-and-performance/index|scalability and performance]], which works out percentiles, predicts how waiting grows as a server fills up, checks the prediction with a seeded simulation, and finds where adding machines stops helping. This page does the same in Python, Go, Java, Rust and C#, with the same numbers in every language. Three things change between languages: how they compute a percentile by default, the random numbers they give for a seed, and how one process uses more than one core, which decides how far each can scale up before it has to scale out.
+**The slowest one in a hundred requests tells you things the average hides.**
+
+The labs do the same work in Python, Go, Java, Rust and C#, with the same numbers in every language. Three things change between languages: how they compute a percentile by default, the random numbers they give for a seed, and how one process uses more than one core, which decides how far each can scale up before it has to scale out.
 
 ## Before you start
 

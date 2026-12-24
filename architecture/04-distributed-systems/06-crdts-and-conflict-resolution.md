@@ -4,14 +4,12 @@ id: d1a106e3-bae4-4621-97e3-afced7f06f9e
 
 # CRDTs & Conflict Resolution
 
-Conflict resolution is deciding what to do when two people change the same data at the same time on different copies.
+**Conflict resolution is deciding what to do when two people change the same data at the same time on different copies.**
 
 ## What conflict resolution and CRDTs are
 <!-- bite: ceb9658e-f0d8-401c-83e0-f72115644b48 -->
 
-Conflict resolution is deciding what to do when two copies of the same data change at once.
-
-You see this in Google Docs, where two people type in the same document and both edits survive. A CRDT is a kind of data that can always merge such edits without losing anyone's work, and this lesson shows how.
+You see conflict resolution in Google Docs, where two people type in the same document and both edits survive. A CRDT is a kind of data that can always merge such edits without losing anyone's work, and this lesson shows how.
 
 ## Think of it like this
 <!-- bite: faa641f0-fbd6-490c-baed-35b12b8a7666 -->

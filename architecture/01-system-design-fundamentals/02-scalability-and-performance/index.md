@@ -4,7 +4,7 @@ id: 88a1fa75-0006-4a9b-881f-7dc53af0f4e5
 
 # Scalability & Performance
 
-Scalability is how well a system keeps working as more people use it, and performance is how fast it answers each person.
+**Scalability is how well a system keeps working as more people use it, and performance is how fast it answers each person.**
 
 ## Before you start
 <!-- bite: 35ca26a5-6bef-48c0-9de1-73f975e2e808 -->
@@ -26,8 +26,6 @@ After this lesson you will be able to:
 
 ## What scalability and performance are
 <!-- bite: 209b8413-de35-4110-a76b-d0eaa7b81d79 -->
-
-Scalability and performance are about how a system copes with many users and how fast it answers.
 
 A school results website that works fine for ten students can freeze when the whole school checks at once. This lesson shows how to measure speed and how to find the part that slows everything down.
 

@@ -4,7 +4,7 @@ id: d09e4212-f2a8-4357-a800-5459b85f5fd0
 
 # The House of Quality
 
-The House of Quality is the chart used to carry out quality function deployment (QFD): it links what customers want to what engineers must measure.
+**The House of Quality is a chart that links what customers want to what engineers must measure.**
 
 ## Before you start
 <!-- bite: 113b90e8-c901-4504-b58d-cf8d5390a409 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 In lesson 14, QFD turned customer needs into design requirements: "leakproof" became "a tight seal between body and cap". But how do you decide which requirement matters *most* when there are many needs and many requirements, all pulling on each other?
 
-The House of Quality answers that. It's one big chart, shaped like a house, with the customer's needs on one side and the engineering requirements on the other. When it's filled in, it ranks the engineering requirements by how much the customer cares about them.
+The House of Quality answers that. It is the chart used to carry out quality function deployment (QFD). The customer's needs go on one side and the engineering requirements on the other. When it's filled in, it ranks the engineering requirements by how much the customer cares about them.
 
 It's called a house because of its shape: rooms in the middle, a triangle roof on top.
 

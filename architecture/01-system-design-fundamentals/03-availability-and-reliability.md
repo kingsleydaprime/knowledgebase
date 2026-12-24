@@ -4,12 +4,10 @@ id: c3b7e75b-381b-4867-ae92-b9f9a75153de
 
 # Availability & Reliability
 
-Availability is how much of the time a system is up and answering, and reliability is whether it gives the right answers without losing data.
+**Availability is how much of the time a system is up and answering, and reliability is whether it gives the right answers without losing data.**
 
 ## What availability and reliability are
 <!-- bite: ff561b7b-8468-4ff7-9ebf-381e272b0f45 -->
-
-Availability and reliability are two different ways a system can let you down, or not.
 
 A bank app that opens but shows the wrong balance is available but not reliable. This lesson shows how both are measured and how systems are built to keep them high.
 

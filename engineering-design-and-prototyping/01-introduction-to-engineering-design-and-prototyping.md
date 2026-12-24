@@ -4,7 +4,7 @@ id: 4524afc6-e4d6-4d2f-8f48-768ac2a1a5d6
 
 # Introduction to Engineering Design and Prototyping
 
-Engineering design and prototyping is how we go from a human need to a working solution.
+**Engineering design and prototyping take a human need and turn it into something that works.**
 
 ## Before you start
 <!-- bite: 085849a3-0441-4305-8e7b-b58ec0fb8253 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What engineering design and prototyping are
 <!-- bite: 7106d4f3-8060-4375-9a21-de7b2c9ca174 -->
 
-This course is about how we go from a human need to a working solution. This first lesson gives the two big ideas (design and prototyping), and the next one gives the steps the rest of the course follows.
+There are two big ideas here, design and prototyping:
 
 - **Engineering design** is the process of creating solutions to meet human needs and desires by applying scientific and engineering knowledge, skills and tools.
 - **Engineering prototyping** is the process of creating physical or virtual models of the design solution to test its feasibility, functionality and usability.

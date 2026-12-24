@@ -4,7 +4,7 @@ id: 3c00e2a7-07c0-4de2-8dc4-abb2842aa51e
 
 # Concept Selection 3: The Decision Matrix and AHP
 
-The decision matrix and AHP are concept selection methods that score every concept with weighted numbers.
+**The decision matrix and the analytic hierarchy process (AHP) turn a choice between concepts into numbers you can compare.**
 
 ## Before you start
 <!-- bite: 48a1763c-fec8-416b-bd3a-83e3215b2f01 -->

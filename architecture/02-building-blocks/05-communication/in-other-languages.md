@@ -1,6 +1,8 @@
 # Communication in Other Languages
 
-> **[Intermediate]** · A companion to [[architecture/02-building-blocks/05-communication/index|communication]], which counts what one screen costs over REST and over a GraphQL-style query, shows the N+1 problem and batching, encodes Protocol Buffers' varints by hand, and works out synchronous chains. This page does the same in Python, Go, Java, Rust and C#, with the same numbers in every language, reading the same shop data. Two things change more than you'd expect. First, *when* a batching loader fires depends on how the language runs concurrent work. Second, "how many bytes is this JSON?" depends on the language's serialiser defaults: the same screen is 203 bytes in five languages and 225 in Python's default.
+**Asking for many things in one go saves a lot of trips across the network.**
+
+The labs do the same work in Python, Go, Java, Rust and C#, with the same numbers in every language, reading the same shop data. Two things change more than you'd expect. First, *when* a batching loader fires depends on how the language runs concurrent work. Second, "how many bytes is this JSON?" depends on the language's serialiser defaults: the same screen is 203 bytes in five languages and 225 in Python's default.
 
 ## Before you start
 

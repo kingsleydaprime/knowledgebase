@@ -4,7 +4,7 @@ id: 8cdf377f-b182-4619-a476-e81a098ab78d
 
 # Concept Selection 2: The Kano Model
 
-The Kano model is a concept selection method that sorts user needs by how they make users feel.
+**The Kano model sorts what users need by how it makes them feel.**
 
 ## Before you start
 <!-- bite: 5042a59b-573c-4af3-892b-1aa76902cc23 -->

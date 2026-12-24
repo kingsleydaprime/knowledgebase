@@ -4,7 +4,7 @@ id: 97c24680-2a20-4004-ab61-65d42957606a
 
 # Resilience patterns
 
-Resilience patterns are ways of building a system so one broken part doesn't bring the whole thing down.
+**Resilience patterns are ways of building a system so one broken part doesn't bring the whole thing down.**
 
 ## Before you start
 <!-- bite: 79a05d15-6455-4311-b144-3482b383bda2 -->
@@ -25,8 +25,6 @@ After this lesson you will be able to:
 
 ## What resilience patterns are
 <!-- bite: e2f84321-f5e6-469d-bdee-c0f007dc9295 -->
-
-Resilience patterns are ways to stop one broken part from taking down a whole system.
 
 When a payment provider is slow, a good shopping app still lets you browse instead of freezing. This lesson shows the patterns that make that possible.
 

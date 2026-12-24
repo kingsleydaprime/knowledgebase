@@ -4,7 +4,7 @@ id: b289023d-102a-45b8-a183-9803a792d8f6
 
 # Concept Refinement
 
-Concept refinement is the fourth phase of engineering design: improving and optimising the selected concept by adding more details and specifications to the system.
+**Concept refinement turns a rough idea into a detailed one by improving it and adding to it.**
 
 ## Before you start
 <!-- bite: 717607d0-8b6a-48a2-a9b6-6ca9d0b7b36f -->
@@ -20,7 +20,11 @@ After this lesson you will be able to:
 ## What concept refinement is
 <!-- bite: 889cc1f4-b7da-4ca9-9003-8d3a74eed093 -->
 
-We've picked our concept. But it's still rough: "a collapsible water bottle" is an idea, not a product. Refinement is basically improving and optimising the design concept by adding more details and specifications to the system.
+We've picked our concept. But it's still rough: "a collapsible water bottle" is an idea, not a product.
+
+The standard definition is:
+
+> **Concept refinement is the fourth phase of engineering design: improving and optimising the selected concept by adding more details and specifications to the system.**
 
 To do that, apply and combine these skills:
 

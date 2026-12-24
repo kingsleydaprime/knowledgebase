@@ -4,7 +4,7 @@ id: d93af47b-7089-43df-90d5-12a6ccd97c5a
 
 # Design Thinking
 
-Design thinking is a five-stage way of solving problems that starts with understanding the people you're designing for: empathise, define, ideate, prototype and test.
+**Design thinking starts with the people you're designing for, not with the product.**
 
 ## Before you start
 <!-- bite: 85bac825-3208-4aa8-8cba-f75fdcaf6a69 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 This whole course has used one process: seven phases, from problem definition to testing. But open another book, or join a product team, and you'll probably hear about **design thinking** instead. It's not a different subject. It's another way of describing the same journey, with the weight on different parts.
 
-Design thinking is a way of solving problems that puts the people you're designing for at the centre. It has five stages:
+Design thinking has five stages:
 
 1. Empathise
 2. Define

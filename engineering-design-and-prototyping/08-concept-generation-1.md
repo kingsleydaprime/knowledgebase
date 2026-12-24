@@ -4,7 +4,7 @@ id: 5c4a5464-f0a1-4152-a755-64ca7e0df488
 
 # Concept Generation 1: Brainstorming, Morphological Analysis and TRIZ
 
-Concept generation is the second phase of engineering design, where we move from the problem definition to potential solutions.
+**Concept generation is where you come up with many possible answers to the problem.**
 
 ## Before you start
 <!-- bite: 7a9c643b-0069-4a94-a525-b43dc5105319 -->
@@ -22,7 +22,11 @@ After this lesson you will be able to:
 
 Okay! The problem is defined. Now we need answers.
 
-Here we move from problem definition to potential solutions. Concept generation involves brainstorming and exploring various ideas to address the identified needs and constraints.
+The standard definition is:
+
+> **Concept generation is the second phase of engineering design, where we move from the problem definition to potential solutions.**
+
+It involves brainstorming and exploring various ideas to address the identified needs and constraints.
 
 A **concept** is one possible answer to the problem, described roughly: "a backpack with wheels", "a backpack that opens from the back". Not the dimensions yet, just the idea.
 

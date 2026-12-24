@@ -4,12 +4,10 @@ id: a3e376e0-ebfd-4411-b5a5-7497c28fda73
 
 # Consistency Models
 
-A consistency model is a rule about what you are allowed to see when you read data that is copied across many computers.
+**A consistency model is a rule about what you are allowed to see when you read data that is copied across many computers.**
 
 ## What a consistency model is
 <!-- bite: a4eaf14f-108f-46fc-80e4-3042999f5a62 -->
-
-A consistency model is a rule about what a read may show when data is copied across computers.
 
 Sometimes you post a comment and it doesn't show up on your other device for a moment. This lesson walks through the different rules, from strict to relaxed, and what each one costs.
 

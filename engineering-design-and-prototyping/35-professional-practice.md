@@ -4,7 +4,7 @@ id: 38f819ed-6a93-4794-9e6e-cffde4d90971
 
 # Professional Practice
 
-Professional practice is how an engineer works responsibly with others: protecting the public, protecting ideas, managing the project, and keeping a record of every decision.
+**An engineer's job includes protecting people, protecting ideas and keeping good records.**
 
 ## Before you start
 <!-- bite: 9ea02511-e6e4-4b3e-8f69-2e608a583f1e -->

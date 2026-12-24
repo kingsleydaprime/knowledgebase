@@ -4,7 +4,7 @@ id: 18748193-0f3f-457b-aaf6-69f1e9d6453b
 
 # Problem Definition
 
-Problem definition is the first phase of engineering design: understanding the problem before you try to solve it.
+**Problem definition is the first phase of engineering design: understanding the problem before you try to solve it.**
 
 ## Before you start
 <!-- bite: 15ed1d7f-5732-466c-9e72-729a00d3f1ac -->
@@ -19,8 +19,6 @@ After this lesson you will be able to:
 
 ## What problem definition is
 <!-- bite: 39e8d7a2-a6e6-4f48-bd16-03220b2a345b -->
-
-Problem definition and concept generation are the first two steps of engineering design: first you understand the problem (problem definition), then you come up with possible answers (concept generation).
 
 A solution can only be as good as the problem it was built for, so we start there. If you design the perfect answer to the wrong question, you've still failed.
 

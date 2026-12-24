@@ -4,14 +4,12 @@ id: 5713df52-c1b9-44a5-8354-2681f39ebcee
 
 # Raft in Depth
 
-Raft is a method for keeping a list identical across a group of computers, by picking one leader that writes to the list while the others copy it.
+**Raft is a method for keeping a list identical across a group of computers, by picking one leader that writes to the list while the others copy it.**
 
 ## What Raft is
 <!-- bite: 09981bee-2367-4bb4-9968-bebab317ce17 -->
 
-Raft is a way to keep one list identical across a group of computers.
-
-It is used inside many real databases and tools to agree on data. This lesson goes through how the leader is chosen and how the copies stay in step.
+Raft is used inside many real databases and tools to agree on data. This lesson goes through how the leader is chosen and how the copies stay in step.
 
 ## Think of it like this
 <!-- bite: 7a488a83-2a1f-477f-b749-c877ec1bdf33 -->

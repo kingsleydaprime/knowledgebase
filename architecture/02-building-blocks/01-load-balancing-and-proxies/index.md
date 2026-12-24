@@ -4,7 +4,7 @@ id: 85d212b1-d570-4959-9e4f-1e0ea502657f
 
 # Load Balancing & Proxies
 
-A load balancer is a piece of software that shares incoming requests across several servers, so no single server gets overloaded.
+**A load balancer is a piece of software that shares incoming requests across several servers, so no single server gets overloaded.**
 
 ## Before you start
 <!-- bite: 38e6b873-66dc-4234-9c95-e013fddd93be -->
@@ -27,8 +27,6 @@ After this lesson you will be able to:
 
 ## What a load balancer is
 <!-- bite: 55592f3b-3705-4474-8a97-23f7865f12ae -->
-
-A load balancer is the front door that hands each request to one of many servers.
 
 When millions of people open the same app, their requests don't all go to one machine. This lesson shows how load balancers and proxies sit in front of servers and decide where each request goes.
 

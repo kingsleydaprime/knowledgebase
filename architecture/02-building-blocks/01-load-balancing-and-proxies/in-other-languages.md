@@ -1,6 +1,8 @@
 # Load Balancing & Proxies in Other Languages
 
-> **[Intermediate]** · A companion to [[architecture/02-building-blocks/01-load-balancing-and-proxies/index|load balancing and proxies]], which simulates round-robin, random, least-outstanding and two-choices balancing, tracks health checks with fall and rise thresholds, and places keys on cache nodes with a hash ring. This page does the same in Python, Go, Java, Rust and C#, with the same numbers in every language, down to the simulation's 1,158 ms. Most of it translates directly. The differences are in hashing: each language's built-in string hash is the wrong tool for placing keys, Java has no unsigned integers to hold a hash in, and a stable sort matters more than it looks.
+**Servers written in different languages can share keys only if they all use exactly the same hash.**
+
+The labs do the same work in Python, Go, Java, Rust and C#, with the same numbers in every language, down to the simulation's 1,158 ms. Most of it translates directly. The differences are in hashing: each language's built-in string hash is the wrong tool for placing keys, Java has no unsigned integers to hold a hash in, and a stable sort matters more than it looks.
 
 ## Before you start
 
