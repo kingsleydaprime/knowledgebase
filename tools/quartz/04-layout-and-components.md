@@ -1,6 +1,6 @@
 # Layout and Components
 
-**[Intermediate]** — Where things appear on the page: the eight layout slots, how plugins claim one, groups, per-page-type overrides, and page frames.
+**You can move most parts of a Quartz page by changing one word in the config.**
 
 ## The slots
 
@@ -178,3 +178,7 @@ for c in ['left sidebar','right sidebar','page-header','page-footer']:
 - [[tools/quartz/03-theming-and-styling|Theming and Styling]] — `data-slug` and `data-frame` scoping
 - [[tools/quartz/01-how-quartz-works|How Quartz Works]] — the emit stage that assembles these slots
 - [[tools/quartz/index|Quartz notes]]
+
+## About this lesson
+
+**Level:** intermediate. **Covers:** the eight layout slots, how plugins claim one, groups, per-page-type overrides, and page frames.

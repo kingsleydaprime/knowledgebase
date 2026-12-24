@@ -4,7 +4,7 @@ id: c4d39192-b28c-44ab-862f-a9190aad9969
 
 # Your Own Compiler
 
-**[Advanced]** — Source code → AST → **IR** → optimisation → **register allocation** → real x86-64 that runs on your machine. The three middle stages are the ones nothing else in this vault teaches.
+**A compiler turns the code you write into instructions the processor can run.**
 
 ## What you're building
 <!-- bite: 9dde6522-d011-4fe7-b661-9c4126106fdb -->
@@ -296,3 +296,8 @@ Write the `.s` file, invoke `gcc` to assemble and link, run it. Now you have a c
 - [[compilers/index|compilers/]] — the reference course for every stage here
 - [[computer-architecture/04-assembly|computer-architecture/assembly]] — the target language
 - [[build-your-own-shit/index|Build Your Own Shit index]]
+
+## About this lesson
+<!-- bite: 9c5101cb-e69b-4d04-b249-e4901010eef1 -->
+
+**Level:** advanced. **Covers:** source code, AST, IR, optimisation, register allocation and x86-64.

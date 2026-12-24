@@ -4,7 +4,7 @@ id: 30c5bdd9-657d-46a5-98bc-227b9478b196
 
 # Build Your Own Git
 
-**[Intermediate]** — The build that most changes how you use a tool you already use daily. Git's data model is small enough to implement in a weekend and explains every command you've ever been confused by.
+**Git is much smaller inside than its commands make it look.**
 
 ## What you're building
 <!-- bite: a841f2f4-99ab-4ed2-a71a-eb0940b22016 -->
@@ -262,3 +262,8 @@ Compare with what you learned in [[git/index|the git course]] — the difference
 - [[git/25-power-tools-1|Git: Power Tools 1]] and [[git/26-power-tools-2|2]] — what you're choosing not to build
 - [[dsa/02-data-structures/09-graphs/index|Graphs]] — the merge-base problem
 - [[build-your-own-shit/index|build-your-own-shit]]
+
+## About this lesson
+<!-- bite: 95becc85-b95b-4d06-a2dc-bcd40c808d76 -->
+
+**Level:** intermediate. **Size:** a weekend. **Covers:** Git's object store, commits, branches, checkout and diff.

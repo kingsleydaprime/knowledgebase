@@ -4,12 +4,12 @@ id: 85f441a3-3df6-4440-822d-373b324681bf
 
 # Testing a Frontend
 
-**The pyramid and TDD are in [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]]; the server side is in [[backend/15-testing-and-hardening/02-testing-a-backend/index|testing a backend]].** This is what's different about the browser.
+**A good frontend test checks what the user sees, not how the code is written.**
 
 ## What makes frontend testing distinctive
 <!-- bite: 0f66dcf7-a786-40e7-8dbe-198db8d2b245 -->
 
-**Three things, and each one shapes the tooling:**
+The testing pyramid and TDD are in [[concepts/01-best-practices/03-testing-fundamentals/index|testing fundamentals]], and the server side is in [[backend/15-testing-and-hardening/02-testing-a-backend/index|testing a backend]]. The browser is different in three ways, and each one shapes the tools:
 
 **The DOM is the output.** You're not asserting on a return value — you're asserting on a rendered tree, which means queries and text matching rather than equality.
 

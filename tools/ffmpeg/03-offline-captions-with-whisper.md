@@ -4,11 +4,13 @@ kind: reference
 
 # Offline Captions with Whisper
 
-**Whisper is a speech recognition model that listens to a recording and writes down what was said, with the time of each line.** You need the internet once, to install it and download the model. After that it works with the network off, and your recording never leaves your computer.
-
-This page uses **faster-whisper**, which runs the same Whisper models faster and with less memory than the original program. That matters on a laptop without a strong graphics card.
+**Whisper is a speech recognition model that listens to a recording and writes down what was said, with the time of each line.**
 
 ## Install it once
+
+You need the internet once, to install Whisper and download the model. After that it works with the network off, and your recording never leaves your computer.
+
+These steps use **faster-whisper**, which runs the same Whisper models faster and with less memory than the original program. That matters on a laptop without a strong graphics card.
 
 ```bash
 mkdir -p ~/captions && cd ~/captions

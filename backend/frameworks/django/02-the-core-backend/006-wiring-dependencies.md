@@ -4,7 +4,7 @@ id: e2dbba18-4d3e-43e3-ad08-8b7541284e42
 
 # Wiring Dependencies
 
-**Wiring dependencies means handing each part of your app the things it needs from the outside, instead of letting it grab them itself.** Django has no dependency-injection container and no per-request resolver: nothing runs your providers, caches their results, or swaps a part for a test. So this subject builds its long-lived pieces the plain way — one composition root function that constructs each part from its dependencies in order, and hands finished pieces to the parts that use them. This lesson moves the construction out of the views file into `mama_put_api/wiring.py`, and writes the subject's first test: the menu service, over a fake repository, with no server and no database.
+**Wiring dependencies means handing each part of your app the things it needs from the outside, instead of letting it grab them itself.**
 
 ## Before you start
 <!-- bite: 037cb2d2-cbc6-46e2-a465-2b23dd3f82e8 -->
@@ -22,6 +22,8 @@ After this lesson you will be able to:
 <!-- bite: f75ba9f1-13b5-408f-ae49-432a6f5800fc -->
 
 In FastAPI, `Depends()` resolves per-request pieces and a test swaps them through an override table. Django's answer to "how does this part get its dependencies" is: imports, settings, and whatever you build yourself. That is not a missing feature to apologise for so much as a different centre of gravity — Django assumes the framework's own machinery (models, managers, settings globals) is the wiring, and expects application services, where they exist at all, to be constructed by ordinary Python. This subject takes that seriously and keeps the construction visible: **one function, in one module, builds the parts in dependency order**, and every other file receives finished pieces.
+
+In this lesson that code moves out of the views file into `mama_put_api/wiring.py`, and you write the subject's first test: the menu service over a fake repository, with no server and no database.
 
 ## Where we stopped
 <!-- bite: 7284971b-a405-4037-b31a-4399ce74aeec -->

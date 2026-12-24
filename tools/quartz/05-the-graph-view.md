@@ -1,6 +1,6 @@
 # The Graph View
 
-**[Intermediate]** — Every option, what it does at 855 notes rather than at 50, and the colour mechanic that makes links look broken when they aren't.
+**The graph view draws every note as a dot and every link as a line.**
 
 ## Local vs global
 
@@ -116,3 +116,7 @@ If those values are the plugin defaults rather than yours, the likely cause is a
 - [[tools/quartz/04-layout-and-components|Layout and Components]] — what a dedicated graph page would take
 - [[tools/quartz/01-how-quartz-works|How Quartz Works]] — why the graph must be an emitter, not a transformer
 - [[tools/quartz/index|Quartz notes]]
+
+## About this lesson
+
+**Level:** intermediate. **Covers:** every graph option, how they behave with hundreds of notes, and link colours.

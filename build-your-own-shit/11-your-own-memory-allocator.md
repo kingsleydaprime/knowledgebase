@@ -4,7 +4,7 @@ id: 830bda39-16fe-44ee-a52a-6377edb693ae
 
 # Build Your Own Memory Allocator
 
-> **[Intermediate]** · Implement `malloc` and `free`. **A weekend, ~300 lines, and one of the best effort-to-insight ratios here.**
+**Every time a program asks for memory, something has to decide which bytes to hand over.**
 
 ## What you're building
 <!-- bite: d071c32f-6967-417c-b266-9739270edfd5 -->
@@ -115,5 +115,10 @@ Segregate free lists by size to avoid walking a long list for a small request. T
 - [[languages/04-c/index|C]] — the language, and undefined behaviour
 - [[build-your-own-shit/05-your-own-os|your own OS]] — where you'd write the layer below this
 - [[languages/07-csharp/08-memory-gc-and-spans|garbage collection]] — the other approach
+
+## About this lesson
+<!-- bite: a3d99769-d05c-48dd-a8a3-48c079101dfa -->
+
+**Level:** intermediate. **Size:** a weekend, about 300 lines. **Covers:** `malloc` and `free`.
 
 *Source: [reference] — build guide, Aug 2026.*

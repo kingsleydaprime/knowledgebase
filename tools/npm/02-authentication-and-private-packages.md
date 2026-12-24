@@ -1,10 +1,6 @@
 # Module: Authentication and Private Packages (Proving Who You Are to a Registry)
 
-**[Intermediate]** — [[01-registries-and-the-npmrc-file|The previous lesson]] routed requests to the right registry. This one is about the registry saying **no**.
-
-Private packages, GitHub Packages, publishing, and the CI authentication that works on your laptop and fails in the pipeline — that gap is where most of the real difficulty lives, and it is nearly always one of four causes.
-
----
+**A private package only downloads once you've proved who you are.**
 
 ## Before you start
 
@@ -278,3 +274,7 @@ You can choose and place a credential, diagnose a 401/403 by working four causes
 - [[git/23-the-github-cli-1|The GitHub CLI 1]] — `gh auth`, and the token it manages
 - [[devops/03-docker/04-multi-stage-builds|Multi-Stage Builds]] — keeping credentials out of image layers
 - [[tools/npm/index|the npm folder]]
+
+## About this lesson
+
+**Level:** intermediate. **Covers:** tokens, private packages, GitHub Packages, publishing, and logging in from CI.

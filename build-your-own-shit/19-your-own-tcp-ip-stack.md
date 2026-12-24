@@ -4,7 +4,7 @@ id: 431582f4-78fa-4ec9-8190-a9f563889e1e
 
 # Build Your Own TCP/IP Stack
 
-> **[Advanced]** · A userspace network stack that real tools talk to. **`ping` answers, `curl` fetches a page, and the server from guide 01 runs on top of your own TCP.**
+**Every message your computer sends is wrapped in several layers, and you can write each one.**
 
 ## What you're building
 <!-- bite: 1dda96e7-9296-4c32-b40c-58279f1eabf4 -->
@@ -156,5 +156,10 @@ Wrap the stack in `listen`/`accept`/`read`/`write`/`close` with the signatures y
 - [[networking/12-tls-and-transport-security/index|TLS]] — the next layer up, if you want to keep climbing
 - [[build-your-own-shit/05-your-own-os|Your Own OS]] — where a stack like this would live in kernel space
 - [[build-your-own-shit/index|Build Your Own Shit index]]
+
+## About this lesson
+<!-- bite: ff1e867b-0cec-4758-9c5e-b724e72ffd43 -->
+
+**Level:** advanced. **Covers:** Ethernet, ARP, IPv4, ICMP, UDP and TCP in userspace.
 
 *Source: [reference] — build guide, Sep 2026.*

@@ -4,7 +4,7 @@ id: b686da5f-f016-42d0-ae3f-dcc57c0acaa4
 
 # Build Your Own Blockchain
 
-> **[Intermediate]** · A proof-of-work chain with transactions, wallets and P2P gossip. **A long weekend, ~800 lines, and the moment two of your nodes disagree and then converge is the whole lesson.**
+**A blockchain is a list of records that many computers keep and agree on without a boss.**
 
 ## What you're building
 <!-- bite: 95962966-0576-47f1-8ef2-f31cc2b9a2c8 -->
@@ -154,5 +154,10 @@ Replace the block's flat transaction list with a Merkle root, then implement a p
 - [[web3/05-beyond-ethereum/05-bitcoin-and-utxo|Bitcoin and UTXO]] — what you're building a toy of
 - [[git/06-how-git-works|how Git works]] — the same hash chain, without consensus
 - [[build-your-own-shit/15-your-own-smart-contract-vm|your own smart contract VM]] — the natural next one
+
+## About this lesson
+<!-- bite: d6aacd8d-9a02-4549-8690-02eba3a75eea -->
+
+**Level:** intermediate. **Size:** a long weekend, about 800 lines. **Covers:** proof of work, transactions, wallets and P2P gossip.
 
 *Source: [reference] — build guide, Aug 2026.*

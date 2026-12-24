@@ -4,7 +4,7 @@ id: ef166b83-6cc5-48ef-9da3-30b04087647b
 
 # Build Your Own Physics Engine
 
-> **[Intermediate → Advanced]** · 2D rigid bodies, collision detection and a constraint solver. **The one where being visibly wrong is the test.**
+**Every falling crate in a game is moved by a few lines of maths, run many times a second.**
 
 ## What you're building
 <!-- bite: 7b65d3b7-b29f-4c2d-875d-a89cbbf78ec5 -->
@@ -116,5 +116,10 @@ Bodies below a velocity threshold for N frames stop being simulated until touche
 - [[game-development/engines/from-scratch|from scratch]] — where this fits in an engine
 - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|ODEs]] — integrators properly
 - [[continuum-mechanics/index|continuum mechanics]] — what real simulation looks like
+
+## About this lesson
+<!-- bite: dff64796-ec9f-457d-8ec8-08ea2a0e8410 -->
+
+**Level:** intermediate to advanced. **Covers:** 2D rigid bodies, collision detection and a constraint solver.
 
 *Source: [reference] — build guide, Aug 2026.*

@@ -4,7 +4,7 @@ id: bcdfd8ac-1445-4c1c-808e-80921778f350
 
 # Structuring a Django App
 
-**Structuring an app means deciding which code goes in which file, so each file has one job and you can find, change and test things without reading everything.** Django decides part of this for you — a project package, feature apps, a `urls.py` per app — and leaves the inside of an app to you. This lesson uses Django's own split: the menu becomes a Django app with its own `urls.py`, its views talk only HTTP, a service holds the rules, a repository holds the dishes, and the project package holds the server-shaped pieces (settings, root URLconf, the WSGI application) that delegate to it. No operation is added or removed: the pin stays 7, and this lesson says why that is the right answer for a pure move.
+**Structuring an app means deciding which code goes in which file, so each file has one job and you can find, change and test things without reading everything.**
 
 ## Before you start
 <!-- bite: 9e0b3535-207d-4e7a-a782-714bab2a512c -->
@@ -24,6 +24,8 @@ After this lesson you will be able to:
 Django will happily run a 2,000-line `urls.py`. It gives you the outer shape — project, apps, a URLconf per app — and then trusts you inside each app, which is why the same project can be a tidy modular monolith or a junk drawer with a settings file. In this lesson Mama Put gets one Django app, `menu`, holding three layer files of our own (`views.py`, `services.py`, `repositories.py`) plus Django's `urls.py` and the placeholder files `startapp` generates, which this lesson leaves alone until the Data lessons give `models.py` a job.
 
 One honest sentence about the grain, carried from 002: Django's own convention would put the rules on a fat model that is also the repository. This subject keeps the course layers — a service you can test with a fake in 006, a repository interface the ORM later implements — and accepts the small friction of writing `services.py` where Django expected `models.py` to grow. The Data lessons will fill `models.py`; the layers built here are the seam they fill behind.
+
+The menu's views talk only HTTP, a service holds the rules, and a repository holds the dishes. The project package keeps the server-shaped pieces: settings, the root URLconf and the WSGI application. The pin stays at 7 operations, because moving code adds none.
 
 ## Where we stopped
 <!-- bite: 1d5bc354-929e-4f55-9a7d-b3dc43185ac8 -->

@@ -4,7 +4,7 @@ id: ff83737a-cab8-4e68-a3e1-6b156eb4c543
 
 # Build Your Own Token and Wallet
 
-> **[Intermediate]** · An ERC-20, an NFT and an HD wallet, from scratch, deployed to a public testnet. **One evening for the contracts, one for the wallet — and at the end there is a token on a real chain that anyone in the world can hold.**
+**You can put your own token on a public blockchain without spending any money.**
 
 ## What you're building
 <!-- bite: 33cc2d48-241c-4cc9-b238-24928b2531cc -->
@@ -219,5 +219,10 @@ function tokenURI(uint256 id) public pure returns (string memory) {
 - [[web3/01-foundations/07-tokens-coins-and-nfts|tokens, coins and NFTs]] — the theory
 - [[web3/frameworks/solidity/index|the Solidity toolchain]] — Foundry, in detail
 - [[build-your-own-shit/15-your-own-smart-contract-vm|your own smart contract VM]] — the machine this runs on
+
+## About this lesson
+<!-- bite: 171a7d73-4a2d-4c18-b94f-ce31f2b751f7 -->
+
+**Level:** intermediate. **Size:** one evening for the contracts, one for the wallet. **Covers:** an ERC-20, an NFT and an HD wallet, deployed to a public testnet.
 
 *Source: [reference] — build guide, Aug 2026.*

@@ -4,7 +4,7 @@ id: 1b549fc8-4cf2-47d8-a7b6-e32b275e2af6
 
 # Build Your Own Language
 
-**[Intermediate → Advanced]** — The deepest single lesson on this list. A weekend gets you a working interpreter; everything after that is optimisation or rigour.
+**A programming language is itself a program, and you can write one.**
 
 ## What you're building
 <!-- bite: 67137e03-6bed-4dcf-96dd-1a157580dc56 -->
@@ -256,3 +256,8 @@ You'll have learned:
 - [[compilers/03-parsing|Parsing]] · [[compilers/10-bytecode-and-virtual-machines|Bytecode VMs]] · [[compilers/11-garbage-collection|GC]]
 - [[build-your-own-shit/06-your-own-database|Your Own Database]] — reuses the parser for SQL
 - [[build-your-own-shit/index|build-your-own-shit]]
+
+## About this lesson
+<!-- bite: 73781900-a578-4ad6-aca3-d868236135db -->
+
+**Level:** intermediate to advanced. **Size:** a weekend for a working interpreter; the rest is speed and rigour. **Covers:** a tree-walking interpreter, closures, and an optional bytecode VM.

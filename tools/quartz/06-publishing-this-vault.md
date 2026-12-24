@@ -1,6 +1,6 @@
 # Publishing This Vault
 
-**[Intermediate]** — The specific setup that turns this Obsidian vault into a site: the symlink layout, the deploy workflow, and the traps that come with putting Quartz *inside* the thing it publishes.
+**Every push to the main branch rebuilds this site and puts it online by itself.**
 
 ## The layout problem
 
@@ -138,3 +138,7 @@ The `.gitignore` route is the only one that keeps content off *GitHub* as well a
 - [[git/24-the-github-cli-2|The GitHub CLI 2]] — watching the deploy from the terminal
 - [[tools/quartz/02-configuration|Configuration]] — `ignorePatterns` and the plugin list
 - [[tools/quartz/index|Quartz notes]]
+
+## About this lesson
+
+**Level:** intermediate. **Covers:** the symlink layout, the deploy workflow, and the traps of keeping Quartz inside the vault it publishes.

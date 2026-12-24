@@ -4,16 +4,16 @@ id: c347e78b-b2a1-47f6-8caf-eee7103157ce
 
 # Build Your Own LLM
 
-> **[Advanced]** · Tokeniser → attention → a transformer → training → sampling. **A few hundred lines, and the thing writes text. The sequel to guide 10.**
+**A language model writes by guessing the next small piece of text, again and again.**
 
 ## What you're building
 <!-- bite: 6600ec98-fda1-4a53-8ba3-6c1e5da72f83 -->
 
-**A small transformer language model, trained from scratch**, that generates text one token at a time. Roughly 10 million parameters, trained in under an hour on one GPU, or overnight on a CPU. The architecture is the same one behind every model you have used — only the scale differs, and **scale is the least interesting difference.**
+**A small transformer language model, trained from scratch.** It has roughly 10 million parameters and trains in under an hour on one GPU, or overnight on a CPU. The architecture is the same one behind every model you have used — only the scale differs, and **scale is the least interesting difference.**
 
 **And what you're deliberately not:** competing with anything, training at scale, doing reinforcement learning from human feedback, or building a chat assistant. **Your model will produce fluent nonsense.** That is the correct outcome: the grammar is learned, the knowledge is not, and seeing exactly which of the two falls out of the architecture is the lesson.
 
-[[build-your-own-shit/10-your-own-neural-network|Guide 10]] stopped at a multilayer perceptron with hand-written backpropagation, which is where `machine-learning/`'s ~98 notes needed a build guide most. **This is where that guide was always heading.**
+[[build-your-own-shit/10-your-own-neural-network|Guide 10]] stopped at a multilayer perceptron with hand-written backpropagation, and this guide takes it the rest of the way.
 
 ## What you need first
 <!-- bite: c51823bb-fcd8-4d92-a148-88b106889cd6 -->
@@ -130,5 +130,10 @@ Train four models of increasing size on the same data and plot final loss agains
 - [[ai-engineering/06-rag-and-embeddings/index|RAG and embeddings]] — the natural next project, and the one `ai-engineering/projects` names first
 - [[information-theory/04-cross-entropy-and-kl-divergence|Cross-entropy]] — why the loss function is the one it is
 - [[build-your-own-shit/index|Build Your Own Shit index]]
+
+## About this lesson
+<!-- bite: 0c8e6acd-e350-4c57-91e6-fb790dc18543 -->
+
+**Level:** advanced. **Size:** a few hundred lines. **Covers:** a tokeniser, attention, a transformer, training and sampling. It is the sequel to [[build-your-own-shit/10-your-own-neural-network|guide 10]].
 
 *Source: [reference] — build guide, Sep 2026.*

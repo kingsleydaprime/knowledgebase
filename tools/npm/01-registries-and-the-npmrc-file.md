@@ -1,10 +1,6 @@
 # Module: Registries and the `.npmrc` File (Where Packages Come From)
 
-**[Intermediate]** — `npm install lodash` is four words that hide a decision: **which server?** For a public package the answer is boring. The moment a project pulls from a private registry, a company Nexus, or GitHub Packages, that decision becomes configuration — and the file holding it is `.npmrc`.
-
-This lesson is about that file: where npm looks for it, which copy wins when several exist, how one project pulls from several registries at once, and why the file can be committed to a public repository without leaking anything.
-
----
+**One small file called `.npmrc` tells npm where to get your packages.**
 
 ## Before you start
 
@@ -35,6 +31,8 @@ That default is fine until one of these is true:
 4. You are in CI, where there is no interactive login and credentials must arrive some other way.
 
 **Each of those is a line in `.npmrc`.** And because a machine, a user and a project can each have opinions, there are several `.npmrc` files and a defined order in which they win.
+
+The rest of this lesson covers where npm looks for that file, which copy wins, how one project pulls from several registries at once, and why the file can be committed to a public repository without leaking anything.
 
 ---
 
@@ -479,3 +477,7 @@ You can state npm's precedence order and find where any value came from, route s
 - [[devops/06-secret-management/index|Secret Management]] — where tokens should actually live
 - [[devops/05-ci-cd/13-pipeline-security|Pipeline Security]] — credentials in CI
 - [[tools/index|tools/]] — the parent folder
+
+## About this lesson
+
+**Level:** intermediate. **Covers:** where packages come from, the `.npmrc` files and their order, scopes, and keeping secrets out of the file.

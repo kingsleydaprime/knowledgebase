@@ -1,6 +1,6 @@
 # How Quartz Works
 
-**[Intermediate]** — What actually happens between a `.md` file in this vault and an HTML page on the internet. Worth knowing before touching config, because almost every "why isn't my change showing up" question is answered somewhere in this pipeline.
+**When a change doesn't show up on the site, the reason is nearly always in how Quartz builds it.**
 
 ## The one-sentence version
 
@@ -112,3 +112,7 @@ These notes cover what's specific to _this_ vault and what was non-obvious in pr
 - [[tools/quartz/06-publishing-this-vault|Publishing This Vault]] — the deploy side
 - [[frontend/frameworks/next/index|Next.js]] — the same static-generation idea, with a runtime attached
 - [[tools/quartz/index|Quartz notes]]
+
+## About this lesson
+
+**Level:** intermediate. **Covers:** what happens between a `.md` file and an HTML page.

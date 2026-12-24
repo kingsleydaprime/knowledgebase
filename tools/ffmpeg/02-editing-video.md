@@ -4,7 +4,7 @@ kind: reference
 
 # Editing Video with FFmpeg
 
-**A video file is a picture track and a sound track packed together, and FFmpeg can change either one without touching the other.** `-c:v` says what to do with the picture, and `-c:a` with the sound. The word `copy` means "leave it as it is".
+**A video file is a picture track and a sound track packed together, and FFmpeg can change either one without touching the other.**
 
 ## Before you start: libx264 or libopenh264
 
@@ -13,6 +13,8 @@ Many commands on the internet use `-c:v libx264`. Fedora's own FFmpeg doesn't in
 There's one difference. `libx264` lets you set quality with `-crf 23`. With `libopenh264`, set the size per second instead, using `-b:v`: `4M` is a fair start for 720p, and `8M` for 1080p. Higher means better quality and a bigger file.
 
 ## Cut and join
+
+In each command, `-c:v` says what to do with the picture, and `-c:a` with the sound. The word `copy` means "leave it as it is".
 
 **Quick cut**, with no quality lost:
 

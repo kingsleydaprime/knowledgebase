@@ -4,10 +4,7 @@ id: 671bce02-f0ac-4a3c-8602-8baa9f02c3c4
 
 # The Sanity Model
 
-**Part of [[frontend/frameworks/sanity/index|frameworks/sanity]].** `[reference]`
-**Concepts:** [[frontend/03-state-and-data/03-content-modeling-and-headless-cms|content modelling and headless CMS]] · **Real code:** munakalati
-
----
+**With Sanity, the people who write the content never have to touch the code.**
 
 ## What it is
 <!-- bite: b4adb0df-4efe-49e8-82dd-b327a8ed9b01 -->
@@ -23,6 +20,8 @@ Three things ship in one project:
 | **The site** | anything that can fetch JSON | your framework |
 
 **The Studio and the site are two applications**, even when they deploy from one repo. That single fact explains most of what's initially confusing — why `sanity.config.ts` starts with `'use client'` while the pages reading the content are Server Components, for instance.
+
+The idea behind it is in [[frontend/03-state-and-data/03-content-modeling-and-headless-cms|content modelling and headless CMS]].
 
 ## The four coordinates
 <!-- bite: 23b3c8a0-91d1-4993-a61c-bacf69b83396 -->

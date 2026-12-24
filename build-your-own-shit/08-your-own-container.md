@@ -4,7 +4,7 @@ id: 091283f8-334a-4f32-8567-f4e8fec7baf3
 
 # Build Your Own Container
 
-**[Intermediate]** — The best effort-to-insight ratio on this list. Roughly 200 lines, one evening, and Docker stops being magical permanently.
+**Docker looks like magic until you write your own container.**
 
 ## What you're building
 <!-- bite: 0ede0016-e130-4292-9985-7bd26b3cf054 -->
@@ -304,3 +304,8 @@ ls -l /proc/<pid>/ns/                    # your container's namespace IDs vs the
 - [[build-your-own-shit/07-your-own-shell|Your Own Shell]] — the `fork`/`exec` skeleton
 - [[cybersecurity/09-cloud-security/index|Cloud Security]] — container escape as a threat model
 - [[build-your-own-shit/index|build-your-own-shit]]
+
+## About this lesson
+<!-- bite: 9d29445d-3f92-4a02-8ee5-141c719276d4 -->
+
+**Level:** intermediate. **Size:** one evening, roughly 200 lines. **Covers:** namespaces, cgroups and a root filesystem.

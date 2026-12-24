@@ -4,7 +4,7 @@ id: a3ec7db0-4b05-4d10-a075-b94b83149f3d
 
 # Build Your Own Smart Contract VM
 
-> **[Intermediate → Advanced]** · A stack machine with gas metering, persistent storage and contract calls — a miniature EVM. **A weekend, ~600 lines, and `DELEGATECALL` stops being frightening because you implemented it.**
+**A smart contract runs on a small pretend computer that charges for every step.**
 
 ## What you're building
 <!-- bite: 672e6f55-ac5c-40fb-be40-128580596f93 -->
@@ -186,3 +186,8 @@ A text assembler (`PUSH1 5 / PUSH1 3 / ADD`) makes writing test programs far les
 - [[build-your-own-shit/04-your-own-language|your own language]] — the compiler front-end to this back-end
 
 _Source: [reference] — build guide, Aug 2026._
+
+## About this lesson
+<!-- bite: 6bab6422-c297-4ab8-a2ff-5065c1fea28c -->
+
+**Level:** intermediate to advanced. **Size:** a weekend, about 600 lines. **Covers:** a stack machine with gas metering, persistent storage and contract calls, a miniature EVM.

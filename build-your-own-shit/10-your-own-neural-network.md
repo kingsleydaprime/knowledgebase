@@ -4,7 +4,7 @@ id: 5fe3ab1f-d4b8-48cc-a2e9-333b7944087b
 
 # Build Your Own Neural Network
 
-> **[Intermediate]** · Backpropagation from scratch, no framework. **The vault's largest domain had no build guide — this is it.**
+**A neural network learns by making a guess, measuring how wrong it was, and nudging its numbers.**
 
 ## What you're building
 <!-- bite: 35d7003c-a1e4-4ff3-8427-6a17e0402043 -->
@@ -13,7 +13,7 @@ id: 5fe3ab1f-d4b8-48cc-a2e9-333b7944087b
 
 **And what you're deliberately not:** competing with PyTorch, using a GPU, or implementing modern architectures. **The goal is that `loss.backward()` stops being magic.**
 
-**Why this one matters here:** [[machine-learning/index|machine-learning/]] is ~98 notes — the largest domain in this vault — and every one of them assumes autodiff works. **This is the guide that converts that reading into having built it.**
+**Why this one matters here:** the [[machine-learning/index|machine learning]] lessons all assume that working out the gradients just happens. **Here you make it happen yourself.**
 
 ## What you need first
 <!-- bite: eb44f2f3-b8eb-4da4-a980-4e7ec042e76d -->
@@ -120,5 +120,10 @@ Compare against your backprop gradient; relative error should be < 10⁻⁷.
 - [[information-theory/04-cross-entropy-and-kl-divergence|cross-entropy]] — why that loss
 - [[mathematics/07-applied-and-computational/01-numerical-methods/20-numerical-optimisation-1|numerical optimisation]] — gradient descent properly
 - [[gpu-and-parallel-computing/index|GPU]] — why the real ones run elsewhere
+
+## About this lesson
+<!-- bite: f8a73c33-3402-4c8e-8358-09afd0024215 -->
+
+**Level:** intermediate. **Covers:** backpropagation from scratch, with no framework.
 
 *Source: [reference] — build guide, Aug 2026.*

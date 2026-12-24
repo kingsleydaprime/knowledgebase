@@ -4,7 +4,7 @@ id: 565cdd8a-af77-4ff5-9c46-9cd45c3b9913
 
 # Your Own Regex Engine
 
-**[Intermediate]** — Compile a pattern into an automaton and run it. **A few hundred lines, one evening, and it makes an entire chapter of theory concrete.**
+**Some regex engines can freeze on a short piece of text, and yours never will.**
 
 ## What you're building
 <!-- bite: 65b2b023-fc88-4fe2-b87e-822015771d7b -->
@@ -219,3 +219,8 @@ for _ in range(100000):
 - [[theory-of-computation/03-regular-languages|Regular Languages]] — why the limits are where they are
 - [[compilers/02-lexical-analysis|Lexical Analysis]] — the same machinery, industrially
 - [[build-your-own-shit/index|build-your-own-shit]]
+
+## About this lesson
+<!-- bite: 26ee5c32-fe13-488d-b6b9-10b4fa41b4ed -->
+
+**Level:** intermediate. **Size:** one evening, a few hundred lines. **Covers:** turning a pattern into an automaton and running it.

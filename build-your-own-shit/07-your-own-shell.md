@@ -4,7 +4,7 @@ id: 9412c8c3-c938-4029-9316-b50e9eadfed8
 
 # Build Your Own Shell
 
-**[Intermediate]** — The best small project on this list. A few hundred lines gets you a working shell, and it teaches the process model better than any amount of reading.
+**The terminal you type commands into is running a small program called a shell.**
 
 ## What you're building
 <!-- bite: 86058728-c78b-4d64-bdc4-a2bc01854572 -->
@@ -297,3 +297,8 @@ This pairs naturally with [[build-your-own-shit/01-http-server|the HTTP server]]
 - [[devops/01-linux/12-bash-scripting|Bash Scripting]] — the thing you're reimplementing
 - [[devops/01-linux/06-process-management|Linux: Process Management]] — jobs and signals from the user side
 - [[build-your-own-shit/index|build-your-own-shit]]
+
+## About this lesson
+<!-- bite: f31baa62-e69e-4271-a1ad-4c9bed7c85fc -->
+
+**Level:** intermediate. **Size:** a few hundred lines. **Covers:** running commands, redirection, pipelines, background jobs and builtins.

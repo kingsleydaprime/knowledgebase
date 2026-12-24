@@ -4,7 +4,7 @@ id: 1df22c92-35d9-4f43-a391-5b8a9386f024
 
 # Build Your Own Debugger
 
-> **[Advanced]** · `ptrace`, `INT3`, ELF and DWARF. **Set a breakpoint by source line, inspect a variable by name, and print a backtrace — from a program you wrote.**
+**A debugger can pause another program in the middle of a line and look inside it.**
 
 ## What you're building
 <!-- bite: ce61ef33-9d7d-4126-b7d6-6e8f37694dfc -->
@@ -127,5 +127,10 @@ x86 has four hardware debug registers, `DR0`–`DR3`, that trap on *access* to a
 - [[cybersecurity/11-binary-exploitation/01-process-memory-and-why-it-breaks|Process memory]] — the layout you will be reading
 - [[build-your-own-shit/18-your-own-compiler|Your Own Compiler]] — the other end: emit the DWARF this consumes
 - [[build-your-own-shit/index|Build Your Own Shit index]]
+
+## About this lesson
+<!-- bite: 9863912e-9606-4647-9969-5708fba8b775 -->
+
+**Level:** advanced. **Covers:** `ptrace`, `INT3`, ELF and DWARF.
 
 *Source: [reference] — build guide, Sep 2026.*

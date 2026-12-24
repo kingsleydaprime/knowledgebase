@@ -4,9 +4,11 @@ kind: reference
 
 # Editing Audio with FFmpeg
 
-**FFmpeg can cut, join, clean and mix sound files with one command each.** Times can be written in seconds (`135`) or as minutes and seconds (`2:15`).
+**FFmpeg can cut, join, clean and mix sound files with one command each.**
 
 ## Cut and join
+
+Times can be written in seconds (`135`) or as minutes and seconds (`2:15`).
 
 **Keep only one part** (here, from 2:15 to 3:40):
 

@@ -4,9 +4,11 @@ kind: reference
 
 # Computer-Made Voices
 
-**A computer can read text aloud by working out the sounds in each word and turning them into a sound wave.** This is called **text to speech (TTS)**, also known as speech synthesis. It's the opposite of what [[tools/ffmpeg/03-offline-captions-with-whisper|Whisper]] does: Whisper turns speech into text.
+**Your computer can read any text aloud in a voice nobody recorded for that sentence.**
 
 ## How a computer makes a voice
+
+Turning text into a voice is called **text to speech (TTS)**, also known as speech synthesis. It's the opposite of what [[tools/ffmpeg/03-offline-captions-with-whisper|Whisper]] does: Whisper turns speech into text. It takes three steps:
 
 1. **Text to sounds.** It works out how each word is said, because spelling can mislead. "Phone" starts with an "f" sound. Each separate sound is called a **phoneme**.
 2. **Rhythm and tone.** It decides how long each sound lasts, and where the voice rises or falls. This is called **prosody**, and bad prosody is a big part of why a voice sounds robotic.

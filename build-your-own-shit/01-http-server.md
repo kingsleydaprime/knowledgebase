@@ -4,7 +4,7 @@ id: e80a15ae-712d-41a6-8455-a080e33fb37a
 
 # Build Your Own HTTP Server
 
-**[Intermediate]** — The most tractable build on this list, and the one that teaches you the most per hour. A weekend gets you something that serves a real browser.
+**Every web page you've ever opened was sent by a program like the one you'll build here.**
 
 ## What you're building
 <!-- bite: 0c6c0bb7-7c80-46fa-a59a-607f1fb02582 -->
@@ -268,3 +268,8 @@ The natural follow-on from here is **your own Redis** (guide 03, planned) — sa
 - [[backend/frameworks/c-sockets/02-the-core-backend/002-the-accept-loop-and-event-loops|C: The Accept Loop]] — milestone 8 in depth
 - [[backend/frameworks/c-sockets/02-the-core-backend/006-parsing-http-safely|C: Parsing HTTP Safely]] — read before milestone 2 if you're in C
 - [[build-your-own-shit/index|build-your-own-shit]]
+
+## About this lesson
+<!-- bite: 93a5313a-3406-4281-9bb2-342d6a5801dd -->
+
+**Level:** intermediate. **Size:** a weekend. **Covers:** TCP connections, parsing requests, routing, responses, keep-alive and many clients at once.

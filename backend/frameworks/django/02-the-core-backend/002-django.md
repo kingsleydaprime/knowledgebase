@@ -4,7 +4,7 @@ id: e3a90030-311a-45a8-9885-e05ee7cd25d2
 
 # Django
 
-**Django is a Python framework for building full web applications, and it comes with nearly everything.** It ships an ORM for the database, migrations, user accounts, and an admin site generated from your models, so you assemble almost nothing — and in return you build things the Django way. This lesson starts the Mama Put server the project from 001 makes possible, derives this subject's first operation count, and then walks the furnished rooms honestly, including the ones this subject does not move into yet.
+**Django's answer to most questions is "we've already built that".**
 
 ## Before you start
 <!-- bite: 9e77c4d6-5d2e-4013-91c5-585917d8063d -->
@@ -24,6 +24,8 @@ After this lesson you will be able to:
 Django is the **maximalist** end of the Python backend trade. Where a minimalist framework gives you routing and leaves the rest to you, Django ships an ORM (object-relational mapping: code that connects database tables to program objects), migrations (recorded steps for changing the database shape), an admin interface, auth with permissions, forms, templates, caching, security middleware and a test framework. Its bet is that most web applications need the same things, so providing them integrated beats assembling them. When the bet pays off, a working authenticated CRUD application with a database and an admin is an afternoon's work. When it does not, you fight the framework.
 
 Its concurrency model is **WSGI, blocking**, with async support arriving piece by piece. WSGI is Python's standard interface between web server and app: requests arrive as an environment dictionary, apps answer with status, headers and body. Blocking means one request occupies one worker while it waits, rather than the worker moving on to another request. [[backend/frameworks/django/02-the-core-backend/003-routing|003 — Routing]] and the middleware lesson work inside that model; the production lessons deploy it.
+
+In this lesson you start the Mama Put server, count its operations for the first time, and look at the parts that come with Django, including the ones Mama Put doesn't use yet.
 
 ## Think of it like this
 <!-- bite: ca4dd19e-2650-4010-aeb0-a06667a4c356 -->

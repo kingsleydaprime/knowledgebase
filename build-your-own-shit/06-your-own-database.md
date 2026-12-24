@@ -4,7 +4,7 @@ id: b265691a-e993-4368-a0f8-0c5f36eb3a34
 
 # Build Your Own Database
 
-**[Advanced]** — The one that makes you stop fearing databases. Pages, a B-tree, a SQL subset, and a write-ahead log — after which "how does Postgres do it" has an answer rather than a shrug.
+**A database's hardest job is keeping your data safe when the power goes off.**
 
 ## What you're building
 <!-- bite: 3de68dd7-b636-4310-8a9f-b516db60d980 -->
@@ -291,3 +291,8 @@ diff expected.txt actual.txt
 - [[databases/database-design-reference|Database Design]] · [[databases/sql-reference|SQL Reference]]
 - [[architecture/02-building-blocks/03-databases-at-scale|Databases at Scale]] — B-tree vs LSM in production
 - [[build-your-own-shit/index|build-your-own-shit]]
+
+## About this lesson
+<!-- bite: d9809b1b-c342-49d5-8dc0-a7c03a5b123e -->
+
+**Level:** advanced. **Covers:** pages, a B-tree, a SQL subset and a write-ahead log.

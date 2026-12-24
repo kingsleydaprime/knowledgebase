@@ -1,6 +1,6 @@
 # Theming and Styling
 
-**[Intermediate]** — The colour variables, what each one *actually* drives (not what its name suggests), and how `custom.scss` extends the base theme without forking it.
+**Changing a few colours in one place changes the look of the whole site.**
 
 ## The colour model
 
@@ -136,3 +136,7 @@ catch(e){ console.error('SCSS ERROR:', e.message); process.exit(1); }"
 - [[tools/quartz/02-configuration|Configuration]] — where the theme block lives
 - [[frontend/frameworks/react/index|React]] — the component model Preact mirrors
 - [[tools/quartz/index|Quartz notes]]
+
+## About this lesson
+
+**Level:** intermediate. **Covers:** the colour variables and what each one really drives, and `custom.scss`.

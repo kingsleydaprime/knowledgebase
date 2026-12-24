@@ -1,8 +1,10 @@
 # Configuration
 
-**[Intermediate]** — `quartz.config.yaml` section by section, grounded in this vault's actual file. In v5 this one file holds site settings, theme, the full plugin list, and the layout.
+**One file, `quartz.config.yaml`, controls almost everything about the site.**
 
 ## The shape of the file
+
+It holds the site settings, the theme, the full plugin list and the layout:
 
 ```yaml
 configuration:      # site-wide settings and theme
@@ -159,3 +161,7 @@ python3 -c "import yaml; d=yaml.safe_load(open('quartz.config.yaml')); print(len
 - [[tools/quartz/04-layout-and-components|Layout and Components]] — the `layout:` block in detail
 - [[tools/quartz/01-how-quartz-works|How Quartz Works]] — what `order` actually orders
 - [[tools/quartz/index|Quartz notes]]
+
+## About this lesson
+
+**Level:** intermediate. **Covers:** `quartz.config.yaml`, section by section, in Quartz v5.

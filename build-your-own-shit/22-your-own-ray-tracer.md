@@ -4,7 +4,7 @@ id: 63336b98-ac76-410a-b23a-b5a88840dfe4
 
 # Build Your Own Ray Tracer
 
-> **[Intermediate]** · Spheres → materials → a camera → meshes → a BVH. **A weekend for the first image, and global illumination shows up without you writing it.**
+**You can make a picture that looks like a photo using nothing but maths.**
 
 ## What you're building
 <!-- bite: d217f3af-b7d7-4b8b-ab63-2676f29301bc -->
@@ -13,7 +13,7 @@ id: 63336b98-ac76-410a-b23a-b5a88840dfe4
 
 **And what you're deliberately not:** real-time, GPU-accelerated, spectrally correct, or denoised. **Your renderer will take minutes per frame and that is fine** — it is how film rendering worked for two decades.
 
-**This is the guide with the shortest distance to a result you want to look at.** `computer-graphics/` has eleven written notes and, until now, nothing to build.
+**This is the guide with the shortest distance to a result you want to look at.** It puts the [[computer-graphics/index|computer graphics]] lessons to work.
 
 ## What you need first
 <!-- bite: 0460edc5-b394-469c-b049-1f1d7cd32a0f -->
@@ -127,5 +127,10 @@ Rendering is embarrassingly parallel — one thread per row of pixels, with **it
 - [[build-your-own-shit/12-your-own-physics-engine|Your Own Physics Engine]] — the other half of a renderer's world, and the same vector maths
 - [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for games]] — where the real-time constraint changes every answer
 - [[build-your-own-shit/index|Build Your Own Shit index]]
+
+## About this lesson
+<!-- bite: d64f6b17-6911-499f-8346-f7a87bb8dbe2 -->
+
+**Level:** intermediate. **Size:** a weekend for the first image. **Covers:** spheres, materials, a camera, meshes and a BVH.
 
 *Source: [reference] — build guide, Sep 2026.*

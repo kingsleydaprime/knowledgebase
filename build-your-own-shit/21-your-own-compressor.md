@@ -4,7 +4,7 @@ id: f4ada64b-68eb-4c4e-ac59-353a809ed3a9
 
 # Build Your Own Compressor
 
-> **[Intermediate]** · Huffman coding → LZ77 → DEFLATE → a real `.gz` file. **A weekend, and `gunzip` decompresses your output.**
+**A file gets smaller when its commonest pieces get the shortest codes.**
 
 ## What you're building
 <!-- bite: 8e63220c-0a6b-475b-8791-a136b81053fc -->
@@ -13,7 +13,7 @@ id: f4ada64b-68eb-4c4e-ac59-353a809ed3a9
 
 **And what you're deliberately not:** beating `gzip -9` on ratio, implementing Brotli or Zstandard, or going fast. **The target is the format's correctness, because that is what is verifiable**, and verifiability against a real tool is what makes this guide worth doing.
 
-**This is the smallest project in the folder with the strongest ending.** The whole thing is a weekend, and `information-theory/` currently has nowhere for its nine notes to go.
+**This is the smallest project in the folder with the strongest ending.** It puts [[information-theory/index|information theory]] to work.
 
 ## What you need first
 <!-- bite: bb07ad24-7f7f-4053-bee0-a7326a669469 -->
@@ -133,5 +133,10 @@ Compress the same file three ways — Huffman alone, LZ77 alone, both — and ta
 - [[01-when-greedy-works|Greedy algorithms]] — Huffman's tree construction is the classic proof-carrying greedy algorithm
 - [[build-your-own-shit/06-your-own-database|Your Own Database]] — where you would use this next, on pages
 - [[build-your-own-shit/index|Build Your Own Shit index]]
+
+## About this lesson
+<!-- bite: 027fda72-9dd1-4f8d-b143-773d5bd31abb -->
+
+**Level:** intermediate. **Size:** a weekend. **Covers:** Huffman coding, LZ77, DEFLATE and a real `.gz` file.
 
 *Source: [reference] — build guide, Sep 2026.*

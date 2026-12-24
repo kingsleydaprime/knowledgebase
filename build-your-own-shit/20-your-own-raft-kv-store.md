@@ -4,7 +4,7 @@ id: 55bf978a-4fc0-4c74-8e55-449f2f1d47d4
 
 # Build Your Own Raft Key-Value Store
 
-> **[Advanced]** · Leader election, log replication, and a replicated store on top. **Kill the leader mid-write and the data is still there, still consistent, on every surviving node.**
+**Getting several computers to agree is one of the hardest problems in computing.**
 
 ## What you're building
 <!-- bite: 921b2a22-cf36-4d80-ac7b-61c40c07387b -->
@@ -13,7 +13,7 @@ id: 55bf978a-4fc0-4c74-8e55-449f2f1d47d4
 
 **And what you're deliberately not:** sharding across multiple Raft groups, competing with etcd on throughput, or handling Byzantine failures. **Crash-stop and network partitions are the whole curriculum** — they are hard enough, and they are what actually happens.
 
-This is the guide [[project-ideas|project-ideas.md]] has named as *"the best distributed-systems project there is"* since the file was written. **It is also the only project here where your intuition is actively wrong** and the code is the thing that corrects it.
+**This is the only project here where your intuition is actively wrong** and the code is the thing that corrects it.
 
 ## What you need first
 <!-- bite: 31ba6461-220c-4a93-9239-7bc88443df76 -->
@@ -120,5 +120,10 @@ Adding and removing nodes at runtime (add one at a time and it stays simple). Se
 - [[build-your-own-shit/06-your-own-database|Your Own Database]] — the single-node storage this replicates
 - [[build-your-own-shit/14-your-own-blockchain|Your Own Blockchain]] — consensus without trusted participants, for contrast
 - [[build-your-own-shit/index|Build Your Own Shit index]]
+
+## About this lesson
+<!-- bite: eb6d8d55-bc39-4164-91e9-6e91ef2764d5 -->
+
+**Level:** advanced. **Covers:** leader election, log replication, and a replicated store on top.
 
 *Source: [reference] — build guide, Sep 2026.*

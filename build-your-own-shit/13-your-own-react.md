@@ -4,7 +4,7 @@ id: 4f6b733c-b4bb-40d9-af13-6f6ff704daf5
 
 # Build Your Own React
 
-> **[Intermediate]** · ~500 lines, and **the hook rules stop being rules and become consequences.**
+**React's hook rules make sense once you've written the hooks yourself.**
 
 ## What you're building
 <!-- bite: 73ffee3c-714b-412c-81c4-1117b57a7b8e -->
@@ -148,5 +148,10 @@ Rebuild the same app with **fine-grained reactivity** — a `signal()` that trac
 - [[frontend/frameworks/index|frameworks/]] — the reactivity-model comparison step 10 illuminates
 - [[build-your-own-shit/04-your-own-language|your own language]] — the same premise, other end of the stack
 - [[compilers/index|compilers]] — JSX transpilation
+
+## About this lesson
+<!-- bite: ccf970c4-29c1-4ad1-b0fd-3e053ce882ef -->
+
+**Level:** intermediate. **Size:** about 500 lines. **Covers:** JSX, a virtual DOM, reconciliation and hooks.
 
 *Source: [reference] — build guide, Aug 2026.*

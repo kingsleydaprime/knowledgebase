@@ -4,7 +4,7 @@ id: 837fd4fb-749d-4e24-9be4-9d1e3ef87b74
 
 # Build Your Own OS
 
-**[Advanced]** — The longest and hardest thing on this list. Weeks, not a weekend. Also the only one where you write code that runs with nothing underneath it.
+**When a computer switches on, the first big program it loads is the operating system.**
 
 ## What you're building
 <!-- bite: d208a55f-db22-4a02-9b55-9070903194d3 -->
@@ -271,3 +271,8 @@ This is the natural endpoint of [[build-your-own-shit/07-your-own-shell|the shel
 - [[os/11-syscalls-interrupts-and-the-abi|Syscalls, Interrupts and the ABI]] — milestones 2, 3 and 8
 - [[languages/04-c/index|C]] — the language most of this is written in
 - [[build-your-own-shit/index|build-your-own-shit]]
+
+## About this lesson
+<!-- bite: 15d0fd11-229e-4b82-91d4-017071bdaf0f -->
+
+**Level:** advanced. **Size:** weeks, not a weekend. **Covers:** booting, interrupts, memory, scheduling and syscalls.

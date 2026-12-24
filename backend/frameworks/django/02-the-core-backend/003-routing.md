@@ -4,7 +4,7 @@ id: 512b487b-272e-487b-854b-de41860431e1
 
 # Routing
 
-**Routing is how your app decides which view should answer a request, by looking at its method and its path.** In Django the decision is a list: patterns in a URLconf, tried in written order, the first full match winning, with converters inside the pattern turning path text into typed values before your view runs. This lesson gives the menu all five jobs a resource needs — list, get one, add, change, remove, plus today's specials — reads data from the three places a request carries it, answers with the right status each time, and moves the operation pin from 2 to 7 with the arithmetic shown.
+**Routing is how your app decides which view should answer a request, by looking at its method and its path.**
 
 ## Before you start
 <!-- bite: 2d97755b-1754-43b4-bcd0-3b187a55a8d4 -->
@@ -22,6 +22,10 @@ After this lesson you will be able to:
 <!-- bite: 147d86a2-46bb-4242-888e-deaf6666fee8 -->
 
 In the Flask subject, routing hides inside a URL map that ranks rules by specificity. In Spring it ranks mappings the same way. Django is plainer and more literal: the resolver walks your `urlpatterns` **in the order you wrote them**, and the first pattern that *fully* matches the path wins. A converter mismatch is not an error and not a refusal — the pattern simply does not match, and the resolver moves on to the next one. That one sentence explains almost everything surprising in this lesson, including why `/menu/specials` works whichever order the two patterns are written in, when the slot is typed `int`.
+
+That list of patterns is called the **URLconf**. Converters inside a pattern also turn path text into typed values before your view runs.
+
+In this lesson the menu gets all five jobs a resource needs (list, get one, add, change, remove) plus today's specials, so its operations go from 2 to 7.
 
 ## Where we stopped
 <!-- bite: 22b9cf12-95bb-4ef9-a2c1-f05dcf4c913f -->

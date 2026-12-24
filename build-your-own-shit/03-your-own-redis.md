@@ -4,7 +4,7 @@ id: f5258277-9093-45c1-8071-20d4f61d0e60
 
 # Build Your Own Redis
 
-**[Intermediate]** — A natural follow-on from the HTTP server: the same socket handling, a much simpler protocol, and the focus moves to data structures, expiry and durability.
+**Redis answers so fast because it keeps its data in memory.**
 
 ## What you're building
 <!-- bite: 8403cb44-1158-465c-8e52-bf11a98ae78b -->
@@ -277,3 +277,8 @@ Compare behaviour against real Redis for edge cases — `GET` on a missing key, 
 - [[os/10-io-models|I/O Models]] — the event loop
 - [[architecture/02-building-blocks/02-caching/index|Caching]] — what you're building, conceptually
 - [[build-your-own-shit/index|build-your-own-shit]]
+
+## About this lesson
+<!-- bite: 2e6c41fa-5bee-4b00-986e-fa5dbc095fe6 -->
+
+**Level:** intermediate. **Covers:** the Redis protocol, data structures, expiry and durability. It follows on from the [[build-your-own-shit/01-http-server|HTTP server]], with the same socket handling.

@@ -4,7 +4,7 @@ id: 194d1c40-5fd9-4d2b-9432-cc50f871d180
 
 # Middleware
 
-**Middleware is code that wraps your app: it runs on the way in, the view runs in the middle, and the same code unwinds on the way out.** In Django the wrapping is literal — a list in settings, each entry a class that receives the next handler and may pass the request on, answer it itself, or stamp the response on its way back. This lesson writes two middlewares of our own, registers them in an order that is itself behaviour, short-circuits a write without a kitchen key, gives the app its own 404 answer, and proves the operation pin does not move: guards change who gets through, not how many operations exist.
+**Middleware lets you write a check once and have it run on every request.**
 
 ## Before you start
 <!-- bite: ec71942d-5771-45c8-a6a6-7f4ac93d6abd -->
@@ -21,7 +21,13 @@ After this lesson you will be able to:
 ## What middleware is
 <!-- bite: 6153b6be-1302-4264-b5a3-752be93897fe -->
 
-Express has one `next()` chain every request walks. Flask deliberately has no chain: before and after hooks plus decorators. Spring splits the job between servlet filters and interceptors. Django's answer is the one the existing overview note in this subject already named: **the `MIDDLEWARE` list — genuine onion layering**. Each middleware wraps everything inside it. The request travels inward through the list in written order, reaches the view (or the resolver's 404), and the response travels outward through the same list in reverse. Knowing which home a job belongs in — a middleware that wraps every route, a branch inside one view, the resolver itself — is most of this lesson.
+> **Middleware is code that wraps your app: it runs on the way in, the view runs in the middle, and the same code unwinds on the way out.**
+
+Express has one `next()` chain every request walks. Flask deliberately has no chain: before and after hooks plus decorators. Spring splits the job between servlet filters and interceptors. Django's answer is **the `MIDDLEWARE` list — genuine onion layering**. Each middleware wraps everything inside it. The request travels inward through the list in written order, reaches the view (or the resolver's 404), and the response travels outward through the same list in reverse. Knowing which home a job belongs in — a middleware that wraps every route, a branch inside one view, the resolver itself — is most of this lesson.
+
+Each entry in the list is a class that receives the next handler. It can pass the request on, answer it itself, or stamp the response on its way back.
+
+In this lesson you write two middlewares, put them in the right order, refuse a write that comes without a kitchen key, and give the app its own 404 answer. The number of operations stays the same: guards change who gets through, not how many operations exist.
 
 ## Where we stopped
 <!-- bite: 7f6a4730-2b7e-4fa5-8011-859c7db0a123 -->
