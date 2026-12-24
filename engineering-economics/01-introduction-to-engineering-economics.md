@@ -176,19 +176,21 @@ We take the salvage value away because that money comes back to you.
 Option A, in naira:
 
 $$\begin{aligned}
-\text{Total} &= 480{,}000 + (240{,}000 \times 3) - 120{,}000 &&\text{put the values in} \\
-\text{Total} &= 480{,}000 + 720{,}000 - 120{,}000 &&\text{multiply} \\
-\text{Total} &= 1{,}200{,}000 - 120{,}000 &&\text{add} \\
-\text{Total} &= \mathbf{1{,}080{,}000} &&\text{subtract}
+\text{Total} &= \text{paid} + (\text{running} \times \text{years}) - \text{salvage} &&\text{put the values in} \\
+\text{Total} &= 480{,}000 + (240{,}000 \times 3) - 120{,}000 &&\text{multiply} \\
+\text{Total} &= 480{,}000 + 720{,}000 - 120{,}000 &&\text{add} \\
+\text{Total} &= 1{,}200{,}000 - 120{,}000 &&\text{subtract} \\
+\text{Total} &= \mathbf{1{,}080{,}000}
 \end{aligned}$$
 
 Option B, in naira:
 
 $$\begin{aligned}
-\text{Total} &= 450{,}000 + (150{,}000 \times 3) - 60{,}000 &&\text{put the values in} \\
-\text{Total} &= 450{,}000 + 450{,}000 - 60{,}000 &&\text{multiply} \\
-\text{Total} &= 900{,}000 - 60{,}000 &&\text{add} \\
-\text{Total} &= \mathbf{840{,}000} &&\text{subtract}
+\text{Total} &= \text{paid} + (\text{running} \times \text{years}) - \text{salvage} &&\text{put the values in} \\
+\text{Total} &= 450{,}000 + (150{,}000 \times 3) - 60{,}000 &&\text{multiply} \\
+\text{Total} &= 450{,}000 + 450{,}000 - 60{,}000 &&\text{add} \\
+\text{Total} &= 900{,}000 - 60{,}000 &&\text{subtract} \\
+\text{Total} &= \mathbf{840{,}000}
 \end{aligned}$$
 
 B is cheaper by 1,080,000 − 840,000 = **₦240,000**.
@@ -213,9 +215,11 @@ In step 5 we tried one bad guess, and B still won. How bad must it get before A 
 Follow the blue line. It climbs as B's running cost climbs. It meets A's line at ₦230,000 a year. Let us check that point:
 
 $$\begin{aligned}
-\text{Total for B} &= 450{,}000 + (230{,}000 \times 3) - 60{,}000 &&\text{put the values in} \\
-\text{Total for B} &= 450{,}000 + 690{,}000 - 60{,}000 &&\text{multiply} \\
-\text{Total for B} &= \mathbf{1{,}080{,}000} &&\text{the same as A}
+\text{Total for B} &= \text{paid} + (\text{running} \times \text{years}) - \text{salvage} &&\text{put the values in} \\
+\text{Total for B} &= 450{,}000 + (230{,}000 \times 3) - 60{,}000 &&\text{multiply} \\
+\text{Total for B} &= 450{,}000 + 690{,}000 - 60{,}000 &&\text{add} \\
+\text{Total for B} &= 1{,}140{,}000 - 60{,}000 &&\text{subtract} \\
+\text{Total for B} &= \mathbf{1{,}080{,}000}
 \end{aligned}$$
 
 Our estimate was ₦150,000. So we can be wrong by up to ₦80,000 every year, and B is still the right choice. That is a safe decision. Checking a choice this way is called [[engineering-economics/25-sensitivity-analysis|sensitivity analysis]].
