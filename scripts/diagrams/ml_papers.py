@@ -7,7 +7,8 @@ machine-learning/question-bank.md; this script recomputes every number in them
 (entropy and gains for Question 1, the error metrics for Question 2, the confusion-matrix
 metrics for Question 3), asserts that the bank shows those numbers, and then writes
 old-unilag-systems-engineering/500l/ssg-535-mock-exam-1.md from the bank, so the paper and the bank can never
-disagree. Edit the bank, not the mock; then rerun this.
+disagree. Edit the bank, not the mock; then rerun this. Mock Exam 2 is the real 2024/25 paper: ssg535_mocks.py
+checks it. Mocks 3 to 5 are ours and are checked here; their pictures keep the names paper-ml-m2- to paper-ml-m4-.
 """
 import math
 import os
@@ -194,6 +195,7 @@ def build_mock1(expected_numbers):
         question = body[body.index('\n', body.index('→')):body.index('<details>')].strip()
         solution = body[body.index('<details><summary>Solution</summary>') + len('<details><summary>Solution</summary>'):
                         body.rindex('</details>')].strip()
+        solution = solution.replace('](images/', '](../../machine-learning/images/')   # the bank sits beside its images
         if '(2 marks)' not in question and '(13 marks)' not in question:
             question += ' *(15 marks)*'
         question += INTRO.get(n, '')
@@ -213,11 +215,11 @@ def build_mock1(expected_numbers):
 
 
 # ======================================================================
-# MOCK EXAM 2 (new questions, SSG 535 format). Every number in
-# old-unilag-systems-engineering/500l/ssg-535-mock-exam-2.md is asserted here.
+# MOCK EXAM 3 (new questions, SSG 535 format). Every number in
+# old-unilag-systems-engineering/500l/ssg-535-mock-exam-3.md is asserted here.
 # ======================================================================
 
-def mock2():
+def mock3():
     from fractions import Fraction as F
     import statistics
 
@@ -359,14 +361,14 @@ def mock2():
     # Q6: five-fold cross-validation
     folds = [0.81, 0.78, 0.84, 0.80, 0.77]
     assert round(statistics.mean(folds), 2) == 0.80 and round(statistics.pstdev(folds), 3) == 0.024
-    print('mock 2 ok')
+    print('mock 3 ok')
 
 
 # ======================================================================
-# MOCK EXAM 3. Every number in old-unilag-systems-engineering/500l/ssg-535-mock-exam-3.md is asserted here.
+# MOCK EXAM 4. Every number in old-unilag-systems-engineering/500l/ssg-535-mock-exam-4.md is asserted here.
 # ======================================================================
 
-def mock3():
+def mock4():
     from itertools import product
 
     def near(a, b, eps=5e-4):
@@ -463,14 +465,14 @@ def mock3():
     assert (round(sig(z1), 3), round(sig(z2), 3)) == (0.354, 0.668)
     assert (round(math.exp(0.6), 4), round(math.exp(-0.7), 4)) == (1.8221, 0.4966)
     assert 0.8 * 5 + 0.5 * 0 == 4                                           # (5, 0) lies on the boundary
-    print('mock 3 ok')
+    print('mock 4 ok')
 
 
 # ======================================================================
-# MOCK EXAM 4. Every number in old-unilag-systems-engineering/500l/ssg-535-mock-exam-4.md is asserted here.
+# MOCK EXAM 5. Every number in old-unilag-systems-engineering/500l/ssg-535-mock-exam-5.md is asserted here.
 # ======================================================================
 
-def mock4():
+def mock5():
     def near(a, b, eps=5e-4):
         return abs(a - b) <= eps
 
@@ -531,7 +533,7 @@ def mock4():
     mb = [30, 22, 15, 9]
     assert [b - 12 for b in mb] == [18, 10, 3, -3] and sum(1 for b in mb if b > 12) == 3
     assert sum(b - 12 for b in mb[:3]) == 31
-    print('mock 4 ok')
+    print('mock 5 ok')
 
 
 # ======================================================================
@@ -621,7 +623,7 @@ def bank():
 
 
 # ======================================================================
-# PAST PAPER (year unknown): Section B Question One, the Play table, worked with
+# 2024/25 PAPER: Section B Question One, the Play table, worked with
 # entropy AND Gini for every split. Every number shown in the bank is asserted here.
 # ======================================================================
 
@@ -697,7 +699,7 @@ def past_paper_q1():
               'Weak gives Yes)')
     # every number above appears in the bank
     text = open(BANK).read()
-    sec = text[text.index('## SSG 535 past paper (year unknown)'):text.index('## About this question bank')]
+    sec = text[text.index('## SSG 535 past paper, 2024/25'):text.index('## About this question bank')]
     for v in want.values():
         for s in [*[x for p in v[0].values() for x in p[1:]], *v[1:]]:
             if s not in ('0.00000', '1.00000', '0.50000'):
@@ -712,9 +714,9 @@ def main():
     past_paper_q1()
     nums = list(q1()) + q2() + q3()
     build_mock1(nums)
-    mock2()
     mock3()
     mock4()
+    mock5()
     bank()
 
 

@@ -59,7 +59,7 @@ Start at section 01 and go in order. Each section uses only what came before it,
 
 - [[machine-learning/question-bank|Machine Learning Question Bank]]: extra practice for every section, including every SSG 535 practice and exam question, with worked solutions. No timer, no points.
 
-The 4 mock exams in the real exam's format are on the course page, [[old-unilag-systems-engineering/500l/ssg-535-introduction-to-machine-learning|SSG 535 Introduction to Machine Learning]], because they follow that course's paper.
+The 5 mock exams in the real exam's format (two are the real 2025/26 and 2024/25 papers) are on the course page, [[old-unilag-systems-engineering/500l/ssg-535-introduction-to-machine-learning|SSG 535 Introduction to Machine Learning]], because they follow that course's paper.
 
 ## Related
 

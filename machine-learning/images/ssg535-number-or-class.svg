@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" width="640" height="310" role="img">
+<title>Regression gives a number: a line through house sizes and prices gives a price for a new house. Classification gives a class: a boundary puts a new email with spam or with not spam</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="180.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Regression</text>
+<text x="180.0" y="42.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the answer is a number</text>
+<line x1="60.0" y1="250.0" x2="300.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="60.0" x2="60.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="180.0" y="272.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">size of the house</text>
+<text x="46" y="155" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 46 155)">price</text>
+<text x="490.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Classification</text>
+<text x="490.0" y="42.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the answer is a class</text>
+<line x1="370.0" y1="250.0" x2="610.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="370.0" y1="60.0" x2="370.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="490.0" y="272.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">number of links</text>
+<text x="356" y="155" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 356 155)">capital letters</text>
+<line x1="70.0" y1="235.0" x2="290.0" y2="80.0" stroke="#059669" stroke-width="2.5"/>
+<circle cx="90.0" cy="206.9" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="115.0" cy="215.3" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="145.0" cy="172.2" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="200.0" cy="157.4" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="235.0" cy="106.8" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="270.0" cy="104.1" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<line x1="170.0" y1="250.0" x2="170.0" y2="164.5" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="170.0" y1="164.5" x2="60.0" y2="164.5" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="170.0" cy="164.5" r="6" fill="#dc2626" stroke="#1f2933"/>
+<text x="66.0" y="156.5" font-size="12" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦85 million</text>
+<line x1="400.0" y1="70.0" x2="590.0" y2="245.0" stroke="#059669" stroke-width="2.5"/>
+<circle cx="395.0" cy="130.0" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="410.0" cy="200.0" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="440.0" cy="165.0" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="455.0" cy="225.0" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<circle cx="495.0" cy="215.0" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<rect x="475.0" y="75.0" width="10.0" height="10.0" fill="#f59e0b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="515.0" y="105.0" width="10.0" height="10.0" fill="#f59e0b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="555.0" y="80.0" width="10.0" height="10.0" fill="#f59e0b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="585.0" y="135.0" width="10.0" height="10.0" fill="#f59e0b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="580.0" y="185.0" width="10.0" height="10.0" fill="#f59e0b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<circle cx="545.0" cy="150.0" r="7" fill="#dc2626" stroke="#1f2933"/>
+<text x="545.0" y="134.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">new: spam</text>
+<circle cx="400.0" cy="293.0" r="5" fill="#3b82f6" stroke="#1f2933"/>
+<text x="411.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">not spam</text>
+<rect x="505.0" y="288.0" width="10.0" height="10.0" fill="#f59e0b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="521.0" y="297.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">spam</text>
+</svg>

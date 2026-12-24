@@ -198,10 +198,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
 - [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-1|Mock Exam 1: the real SSG 535 2025/26 paper]]
-- [[machine-learning/question-bank#SSG 535 past paper (year unknown)|The SSG 535 past paper (year unknown): 30 multiple-choice questions and Section B]]
-- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-2|Mock Exam 2]]
-- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-3|Mock Exam 3]]
-- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-4|Mock Exam 4]]
+- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-2|Mock Exam 2: the real SSG 535 2024/25 paper]]
+- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-3|Mock Exam 3: Gini trees, naive Bayes, KNN and clustering]]
+- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-4|Mock Exam 4: Bayesian networks, kernels, LVQ and PCA]]
+- [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-5|Mock Exam 5: the whole course, mixed]]
+- [[machine-learning/question-bank|The SSG 535 question bank]]
 
 ## About this page
 

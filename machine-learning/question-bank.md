@@ -9,9 +9,9 @@ kind: reference
 
 Use it alongside the quizzes at the end of each lesson and the four mock exams. Each question points to the lesson that teaches the method, and the solution is hidden under **Solution**, so you attempt it first.
 
-**How to use this:** when you finish a section, try its questions closed-book, on paper, with a calculator. Open the solution only after you have an answer, then compare step by step. For timed practice in the SSG 535 format, sit the mock exams: [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-1|Mock Exam 1]] is the real 2025/26 paper.
+**How to use this:** when you finish a section, try its questions closed-book, on paper, with a calculator. Open the solution only after you have an answer, then compare step by step. For timed practice in the SSG 535 format, sit the mock exams: [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-1|Mock Exam 1]] is the real 2025/26 paper and [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-2|Mock Exam 2]] is the real 2024/25 paper.
 
-**Where the questions come from:** the SSG 535 (Introduction to Machine Learning) 2025/26 exam and its two practice questions, labelled with their source; plus new questions written from the lessons, with no label. The six exam questions are here in the section they belong to, and together they make up Mock Exam 1. An older SSG 535 paper (year unknown) has its own section near the end, [[machine-learning/question-bank#SSG 535 past paper (year unknown)|SSG 535 past paper (year unknown)]], with its 30 multiple-choice questions and its Section B.
+**Where the questions come from:** the SSG 535 (Introduction to Machine Learning) 2025/26 exam and its two practice questions, labelled with their source; plus new questions written from the lessons, with no label. The six exam questions are here in the section they belong to, and together they make up Mock Exam 1. The 2024/25 paper has its own section near the end, [[machine-learning/question-bank#SSG 535 past paper, 2024/25|SSG 535 past paper, 2024/25]], with its 30 multiple-choice questions and its Section B. It is also Mock Exam 2, and the two practice questions are parts of it.
 
 ## 01. Foundations of Machine Learning
 
@@ -202,22 +202,22 @@ Now N = 10. We work out each row:
 
 | Index | y | ŷ | \|y − ŷ\| | (y − ŷ)² | \|y − ŷ\| / y | y − ȳ | (y − ȳ)² |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 88 | 77.95 | 10.05 | 101.0025 | 0.1142 | 14.3 | 204.49 |
-| 1 | 78 | 75.54 | 2.46 | 6.0516 | 0.0315 | 4.3 | 18.49 |
-| 2 | 64 | 65.96 | 1.96 | 3.8416 | 0.0306 | −9.7 | 94.09 |
-| 3 | 92 | 87.35 | 4.65 | 21.6225 | 0.0505 | 18.3 | 334.89 |
-| 4 | 57 | 57.40 | 0.40 | 0.1600 | 0.0070 | −16.7 | 278.89 |
-| 5 | 70 | 69.20 | 0.80 | 0.6400 | 0.0114 | −3.7 | 13.69 |
-| 6 | 88 | 88.11 | 0.11 | 0.0121 | 0.0013 | 14.3 | 204.49 |
-| 7 | 68 | 65.86 | 2.14 | 4.5796 | 0.0315 | −5.7 | 32.49 |
-| 8 | 72 | 69.34 | 2.66 | 7.0756 | 0.0369 | −1.7 | 2.89 |
-| 9 | 60 | 59.41 | 0.59 | 0.3481 | 0.0098 | −13.7 | 187.69 |
-| **Total** | **737** |  |  | **145.3336** | **0.3247** |  | **1372.1** |
+| 0 | 88 | 77.95 | 10.05 | 101.0025 | 0.11420 | 14.3 | 204.49 |
+| 1 | 78 | 75.54 | 2.46 | 6.0516 | 0.03154 | 4.3 | 18.49 |
+| 2 | 64 | 65.96 | 1.96 | 3.8416 | 0.03063 | −9.7 | 94.09 |
+| 3 | 92 | 87.35 | 4.65 | 21.6225 | 0.05054 | 18.3 | 334.89 |
+| 4 | 57 | 57.40 | 0.40 | 0.1600 | 0.00702 | −16.7 | 278.89 |
+| 5 | 70 | 69.20 | 0.80 | 0.6400 | 0.01143 | −3.7 | 13.69 |
+| 6 | 88 | 88.11 | 0.11 | 0.0121 | 0.00125 | 14.3 | 204.49 |
+| 7 | 68 | 65.86 | 2.14 | 4.5796 | 0.03147 | −5.7 | 32.49 |
+| 8 | 72 | 69.34 | 2.66 | 7.0756 | 0.03694 | −1.7 | 2.89 |
+| 9 | 60 | 59.41 | 0.59 | 0.3481 | 0.00983 | −13.7 | 187.69 |
+| **Total** | **737** |  |  | **145.3336** | **0.32485** |  | **1372.1** |
 
 Then:
 
 $$
-\text{MAPE} = \frac{0.3247}{10} \times 100\% = 3.247\%
+\text{MAPE} = \frac{0.32485}{10} \times 100\% \approx 3.25\%
 $$
 
 $$
@@ -1039,9 +1039,9 @@ Running a model in production and watching it.
 
 </details>
 
-## SSG 535 past paper (year unknown)
+## SSG 535 past paper, 2024/25
 
-An older SSG 535 paper, year not known. Section A is 30 multiple-choice questions: answer all of them. Section B has three questions of 20 marks: answer any two. Two parts of Section B are already earlier in this bank, so they are linked here rather than copied: Question Two (a) is [[machine-learning/question-bank#Regression metrics: MAPE, R² and RMSE (SSG 535 practice question 1)|practice question 1]] and Question Three (d) is [[machine-learning/question-bank#Choosing a model by its metrics (SSG 535 practice question 2)|practice question 2]].
+The real 2024/2025 first-semester SSG 535 exam. To sit it against the clock, take [[old-unilag-systems-engineering/500l/ssg-535-mock-exam-2|Mock Exam 2]]. Section A is 30 multiple-choice questions: answer all of them. Section B has three questions of 20 marks: answer any two. Two parts of Section B are already earlier in this bank, so they are linked here rather than copied: Question Two (a) is [[machine-learning/question-bank#Regression metrics: MAPE, R² and RMSE (SSG 535 practice question 1)|practice question 1]] and Question Three (d) is [[machine-learning/question-bank#Choosing a model by its metrics (SSG 535 practice question 2)|practice question 2]].
 
 ### Section A: multiple choice, questions 1 to 10
 
@@ -1071,7 +1071,7 @@ Decision trees, Bayesian networks, and the start of instance-based learning. Pic
 
    <details><summary>Answer</summary>
 
-   Mean Squared Error is the expected answer, because the course's splitting criteria for classification trees are entropy (with information gain) and the Gini Index. Be aware that regression trees do split by reducing squared error, so in a wider sense it is a criterion too; in this exam, pick D. **Revise:** [[machine-learning/06-classical-ml/13-decision-trees-5|Decision Trees 5]].
+   Mean Squared Error is the expected answer, because the course's splitting criteria for classification trees are entropy (with information gain) and the Gini Index. Be aware that regression trees do split by reducing squared error, so in a wider sense it is a criterion too; in this exam, pick Mean Squared Error. **Revise:** [[machine-learning/06-classical-ml/13-decision-trees-5|Decision Trees 5]].
 
    </details>
 
@@ -1229,7 +1229,7 @@ Instance-based learning, k-NN and kernels.
 
     <details><summary>Answer</summary>
 
-    Prediction is slow: each new query needs a distance to every stored example. Training is almost free, so A is backwards. Scaling matters, but it is a step you take, not the main drawback. **Revise:** [[machine-learning/06-classical-ml/01-instance-based-learning|Instance-Based Learning]].
+    Prediction is slow: each new query needs a distance to every stored example. Training is almost free, so "expensive during training" is backwards. Scaling matters, but it is a step you take, not the main drawback. **Revise:** [[machine-learning/06-classical-ml/01-instance-based-learning|Instance-Based Learning]].
 
     </details>
 
@@ -1701,4 +1701,4 @@ Inductive Logic Programming (ILP) is a branch of machine learning that uses logi
 
 ## About this question bank
 
-The SSG 535 questions are from the 2025/26 first-semester exam and the course's practice questions. Where only a worked solution survived, the question wording was rebuilt from it (the Question 1 table among them), so check them against the original paper if you have it. This page replaced the older `ssg-535-question-bank.md` on 2026-11-29, keeping every question it had. Every number in the solutions is computed and asserted by `scripts/diagrams/ml_papers.py`: `q1()`, `q2()` and `q3()` for the 2025/26 SSG 535 questions, `past_paper_q1()` for the decision tree in the year-unknown paper (it also draws the answer tree) and `bank()` for the new ones. The same script builds Mock Exam 1 from the six exam questions here, so edit this page, then rerun it. More questions get added to each section over time, including any written for a mock that didn't make the final paper.
+The SSG 535 questions are from the 2025/26 and 2024/25 first-semester exams and the course's practice questions. Where only a worked solution survived, the question wording was rebuilt from it (the Question 1 table among them), so check them against the original paper if you have it. This page replaced the older `ssg-535-question-bank.md` on 2026-11-29, keeping every question it had. Every number in the solutions is computed and asserted by `scripts/diagrams/ml_papers.py`: `q1()`, `q2()` and `q3()` for the 2025/26 SSG 535 questions, `past_paper_q1()` for the decision tree in the 2024/25 paper (it also draws the answer tree) and `bank()` for the new ones. The same script builds Mock Exam 1 from the six exam questions here, so edit this page, then rerun it. More questions get added to each section over time, including any written for a mock that didn't make the final paper.

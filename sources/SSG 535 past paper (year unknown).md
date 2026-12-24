@@ -1,6 +1,6 @@
-# SSG 535 past paper (year unknown)
+# SSG 535 past paper, 2024/25
 
-Pasted by Kingsley on 2026-12-05. The session year is not known. Kept as he gave it; still to be added to the [[machine-learning/question-bank|ML question bank]] (see BUILD-PLAN). Already in the bank: Section B Q2(a) (as "SSG 535 practice question 1") and Q3(d) (as "SSG 535 practice question 2"). Q3(d) arrived without its confusion-matrix results.
+Pasted by Kingsley on 2026-12-05. It is the 2024/2025 first-semester paper (found 2026-12-24 from a scan, which says 120 minutes and prints Q3(d) with no confusion matrix). Kept as he gave it; still to be added to the [[machine-learning/question-bank|ML question bank]] (see BUILD-PLAN). Already in the bank: Section B Q2(a) (as "SSG 535 practice question 1") and Q3(d) (as "SSG 535 practice question 2"). Q3(d) arrived without its confusion-matrix results.
 
 ---
 

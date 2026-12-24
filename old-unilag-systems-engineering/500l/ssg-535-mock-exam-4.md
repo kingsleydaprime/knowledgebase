@@ -1,5 +1,5 @@
 ---
-id: c4f2b936-548f-483e-9ff9-6f8c1aec5dd0
+id: a18af623-841f-4a18-9885-ffff8726cc1a
 kind: exam
 minutes: 120
 choose: 4
@@ -7,370 +7,385 @@ choose: 4
 
 # SSG 535 Mock Exam 4
 
-**Mock exam 4 is the fourth and last full practice paper in the format of the real SSG 535 exam, with new questions.**
+**Mock exam 4 is a full practice paper in the format of the real 2025/26 SSG 535 exam, with new questions.**
 
-It mixes the whole course the way a real paper does, including the topics from section 11 (self-organising maps, rational decision making, reinforcement learning and recommenders). Take it last, closed book, on paper, with a calculator, in one go.
+It covers the topics Mocks 1 and 3 left out: Bayesian networks, pattern recognition, parametric and non-parametric classifiers, kernel machines, LVQ and PCA, inductive logic programming and logistic regression. Take it closed book, on paper, with a calculator, in one go.
 
 **Instructions:** there are **6 questions**. Answer **any 4**. Each question carries 15 marks, so the paper is out of **60 marks**. Time allowed: **2 hours**; a mock exam can't be paused. Show your working: most of the marks are for the steps, not the final number. The worked answers and marking scheme open after you hand in; mark yourself against them honestly.
 
 ## Question 1
 
-A teacher recorded whether students came to an optional Saturday class:
+Whether Tunde is late for work (L) depends on whether it rains (R) and whether there is a power outage at home (O). If he is late, his boss may complain (C), and he may miss breakfast (M). R and O are independent, and C and M depend only on L.
 
-| Student | Distance | Exam soon | Weather | Attends |
-| --- | --- | --- | --- | --- |
-| 1 | Near | Yes | Sunny | Yes |
-| 2 | Near | No | Sunny | Yes |
-| 3 | Far | Yes | Sunny | Yes |
-| 4 | Far | No | Rainy | No |
-| 5 | Near | Yes | Rainy | Yes |
-| 6 | Far | No | Sunny | No |
-| 7 | Far | Yes | Rainy | Yes |
-| 8 | Far | No | Rainy | No |
-| 9 | Far | Yes | Sunny | Yes |
-| 10 | Near | Yes | Sunny | Yes |
+| P(R) | P(O) |
+| --- | --- |
+| 0.3 | 0.4 |
 
-### (a) Pruning
-<!-- q: open id="08495621" marks="3" -->
+| R | O | P(L \| R, O) |
+| --- | --- | --- |
+| T | T | 0.9 |
+| T | F | 0.6 |
+| F | T | 0.5 |
+| F | F | 0.1 |
 
-Why do decision trees overfit, and what is pruning? Distinguish pre-pruning from post-pruning. (3 marks)
+| L | P(C \| L) | P(M \| L) |
+| --- | --- | --- |
+| T | 0.8 | 0.7 |
+| F | 0.1 | 0.2 |
+
+### (a) The network
+<!-- q: open id="47411f3a" marks="4" -->
+
+What is a Bayesian network, and what is a conditional probability table (CPT)? Draw the network described above. How many probabilities do its five CPTs need in all, and how many would a full joint table of the five yes/no variables need? (4 marks)
 
 <details><summary>Solution</summary>
 
-- **Why they overfit (1 mark).** A tree can keep splitting until every leaf is pure, so it ends up with leaves that hold one or two training examples and learns their noise.
-- **Pruning (1 mark).** Cutting the tree back, removing branches that add little, so it generalises better to new data.
-- **Pre- and post-pruning (1 mark).** Pre-pruning stops growth early, with rules such as a maximum depth or a minimum number of examples per leaf. Post-pruning grows the full tree first, then removes the branches that don't improve the score on validation data.
+1. **Bayesian network (1 mark).** A directed acyclic graph (DAG) whose nodes are random variables and whose arrows show direct dependence: an arrow from R to L means R directly affects L. Each node depends only on its parents.
+2. **CPT (1 mark).** Each node's table gives its probability for every combination of its parents' values. A node with no parents just has its own probability.
+3. **The drawing (1 mark).**
 
-**Revise:** [[machine-learning/06-classical-ml/16-decision-trees-8|Decision Trees 8]].
+![The Bayesian network for Question 1: Rain and Outage both point to Late; Late points to Boss complains and to Misses breakfast. Rain and Outage have no parents.](../../machine-learning/images/paper-ml-m3-late-network.svg)
+
+4. **Counting (1 mark).** R needs 1 number, O 1, L 4 (one per combination of R and O), C 2 and M 2: **10** in all. A full joint table of five yes/no variables has $2^5 = 32$ rows, and **31** independent numbers (the last is 1 minus the rest). The network saves numbers because each variable only depends on its parents.
+
+**What to check in your drawing:** five nodes; arrows R → L, O → L, L → C and L → M, and no others; no cycles.
+
+**Revise:** [[machine-learning/06-classical-ml/21-bayesian-networks-1|Bayesian Networks 1]].
 
 </details>
 
-### (b) Build the tree with information gain
-<!-- q: open id="3c9d36b0" marks="12" -->
+### (b) Inference
+<!-- q: open id="7de87bc9" marks="11" -->
 
-Using entropy and information gain, find the best attribute for the root of a decision tree that predicts *Attends* from the table above, and build the whole tree. (12 marks)
+Using the network and tables above, find: (i) the probability that it rains, there is no outage, Tunde is late, his boss complains and he misses breakfast; (ii) $P(L)$; (iii) $P(C)$; (iv) $P(R \mid L)$, the probability that it rained given that he was late. (11 marks)
 
 <details><summary>Solution</summary>
 
-**Step 1: entropy of the whole data (1 mark).** 7 Yes, 3 No.
+**(i) One full case (3 marks).** Multiply each node's probability given its parents:
 
-$$\text{Entropy}(S) = -\tfrac{7}{10}\log_2\tfrac{7}{10} - \tfrac{3}{10}\log_2\tfrac{3}{10} \approx 0.3602 + 0.5211 = 0.8813$$
+$$
+\begin{aligned}P(C, M, L, R, \neg O) &= P(C \mid L)\,P(M \mid L)\,P(L \mid R, \neg O)\,P(R)\,P(\neg O) \\ &= 0.8 \times 0.7 \times 0.6 \times 0.3 \times 0.6 = 0.06048\end{aligned}
+$$
 
-**Step 2: information gain of each attribute (6 marks, 2 each).**
+**(ii) $P(L)$ by summing out R and O (3 marks).**
 
-**Distance.** Near (students 1, 2, 5, 10): 4 Yes, 0 No, entropy 0. Far (3, 4, 6, 7, 8, 9): 3 Yes, 3 No, entropy 1.
+| R | O | $P(L \mid R, O)\,P(R)\,P(O)$ |
+| --- | --- | --- |
+| T | T | 0.9 × 0.3 × 0.4 = 0.108 |
+| T | F | 0.6 × 0.3 × 0.6 = 0.108 |
+| F | T | 0.5 × 0.7 × 0.4 = 0.140 |
+| F | F | 0.1 × 0.7 × 0.6 = 0.042 |
 
-$$\text{Gain}(\text{Distance}) = 0.8813 - \left(\tfrac{4}{10} \times 0 + \tfrac{6}{10} \times 1\right) = 0.2813$$
+$P(L) = 0.108 + 0.108 + 0.140 + 0.042 = 0.398$.
 
-**Exam soon.** Yes (1, 3, 5, 7, 9, 10): 6 Yes, 0 No, entropy 0. No (2, 4, 6, 8): 1 Yes, 3 No, entropy $-\tfrac14\log_2\tfrac14 - \tfrac34\log_2\tfrac34 \approx 0.8113$.
+**(iii) $P(C)$ (2 marks).** The boss can complain whether or not Tunde was late:
 
-$$\text{Gain}(\text{Exam soon}) = 0.8813 - \left(\tfrac{6}{10} \times 0 + \tfrac{4}{10} \times 0.8113\right) \approx 0.5568$$
+$$P(C) = P(C \mid L)\,P(L) + P(C \mid \neg L)\,P(\neg L) = 0.8 \times 0.398 + 0.1 \times 0.602 = 0.3184 + 0.0602 = 0.3786$$
 
-**Weather.** Sunny (1, 2, 3, 6, 9, 10): 5 Yes, 1 No, entropy $\approx 0.6500$. Rainy (4, 5, 7, 8): 2 Yes, 2 No, entropy 1.
+**(iv) $P(R \mid L)$ by Bayes' theorem (3 marks).** $P(L, R)$ is the two rows with R true: $0.108 + 0.108 = 0.216$. So
 
-$$\text{Gain}(\text{Weather}) = 0.8813 - \left(\tfrac{6}{10} \times 0.6500 + \tfrac{4}{10} \times 1\right) \approx 0.0913$$
+$$P(R \mid L) = \frac{P(L, R)}{P(L)} = \frac{0.216}{0.398} \approx 0.543$$
 
-**Step 3: the root (1 mark).** The biggest gain is **Exam soon (0.5568)**. Its Yes branch is pure: **Exam soon = Yes → Attends**.
+Knowing he was late raises the chance it rained from 0.3 to about 0.54: evidence flows backwards along the arrow.
 
-**Step 4: the No branch (3 marks).** Students 2, 4, 6, 8: 1 Yes, 3 No, entropy 0.8113.
-
-- **Distance:** Near (student 2): Yes, pure. Far (4, 6, 8): all No, pure. Gain $= 0.8113 - 0 = 0.8113$.
-- **Weather:** Sunny (2, 6): 1 Yes, 1 No, entropy 1. Rainy (4, 8): both No, entropy 0. Gain $= 0.8113 - \tfrac24 \times 1 = 0.3113$.
-
-Distance wins, and both its branches are pure, so the tree is finished.
-
-**Step 5: the tree (1 mark).**
-
-![The Saturday class tree built with information gain: Exam soon at the root; Yes gives Yes; No goes to Distance (Near gives Yes, Far gives No). Weather is never used.](../../machine-learning/images/paper-ml-m4-saturday-tree.svg)
-
-As rules: **if an exam is soon, the student attends; if not, they attend only if they live near.** Weather isn't used.
-
-**What to check in your drawing:** Exam soon at the root; its Yes branch ends in an Attends = Yes leaf; its No branch leads to a Distance node with Near → Yes and Far → No; every branch is labelled.
-
-**Revise:** [[machine-learning/06-classical-ml/11-decision-trees-3|Decision Trees 3]], [[machine-learning/06-classical-ml/15-decision-trees-7|Decision Trees 7]].
+**Revise:** [[machine-learning/06-classical-ml/22-bayesian-networks-2|Bayesian Networks 2]] (the burglary examples, and summing out variables).
 
 </details>
 
 ## Question 2
 
-### (a) Five regression metrics
-<!-- q: open id="fcf06ef7" marks="11" -->
+### (a) Building a pattern-recognition system
+<!-- q: open id="69da9b8a" marks="5" -->
 
-A model predicts the daily number of plates a canteen sells:
-
-| Day | 1 | 2 | 3 | 4 | 5 | 6 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Actual | 50 | 40 | 60 | 80 | 70 | 100 |
-| Predicted | 45 | 44 | 63 | 72 | 70 | 106 |
-
-Calculate the MAE, MSE, RMSE, R² and MAPE. (11 marks)
+List and explain, in order, the five steps of building a pattern-recognition system, using a system that sorts fresh tomatoes from spoilt ones as your example. (5 marks)
 
 <details><summary>Solution</summary>
 
-**Step 1: the errors (1 mark).** Actual − predicted: 5, −4, −3, 8, 0, −6.
+One mark per step, in this order:
 
-**MAE (2 marks).** $\frac{5 + 4 + 3 + 8 + 0 + 6}{6} = \frac{26}{6} \approx 4.33$ plates.
+1. **Data collection:** gather many tomatoes, measure them, and label each fresh or spoilt, for training and for testing.
+2. **Feature choice:** decide which measurements matter, such as colour and firmness, not the crate number.
+3. **Model choice:** pick the kind of model to use, such as a nearest-mean classifier, KNN or a decision tree, to suit the data and the problem.
+4. **Training the classifier:** fit the chosen model to the labelled training tomatoes, so it learns the pattern that separates the classes.
+5. **Evaluation:** test it on tomatoes it hasn't seen, and measure how often it is right. If it isn't good enough, go back to an earlier step; otherwise stop.
 
-**MSE (2 marks).** Squares: 25, 16, 9, 64, 0, 36, adding to 150. $\text{MSE} = \frac{150}{6} = 25$.
+The order matters: you can't choose features before you have data, and evaluating on the training data would hide overfitting.
 
-**RMSE (1 mark).** $\sqrt{25} = 5$ plates.
-
-**R² (3 marks).** The mean of the actual values is $\frac{400}{6} \approx 66.67$. The total sum of squares, $\sum(A_i - \bar A)^2$, is about 2333.33. So
-
-$$R^2 = 1 - \frac{\sum(A_i - P_i)^2}{\sum(A_i - \bar A)^2} = 1 - \frac{150}{2333.33} \approx 0.936$$
-
-**MAPE (2 marks).** Percentage errors $\left|\frac{A_i - P_i}{A_i}\right| \times 100$: 10%, 10%, 5%, 10%, 0%, 6%. Mean: $\frac{41}{6} \approx 6.83\%$.
-
-**Revise:** [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]].
+**Revise:** [[machine-learning/06-classical-ml/32-pattern-recognition-1|Pattern Recognition 1]].
 
 </details>
 
-### (b) Reading the metrics
-<!-- q: open id="d6d5e24e" marks="4" -->
+### (b) A nearest-mean classifier
+<!-- q: open id="44294880" marks="5" -->
 
-A canteen forecast model has MAE 4.33 plates, RMSE 5 plates, R² 0.936 and MAPE 6.83%. Interpret these four numbers for the canteen manager, and say why the RMSE is bigger than the MAE. (4 marks)
+Tomatoes are scored from 1 to 10 for colour and firmness. Fresh: (7, 8), (8, 9), (9, 7). Spoilt: (3, 2), (2, 4), (4, 3). Train a nearest-mean (minimum-distance) classifier and use it to classify a new tomato scoring (5, 7). Is the classifier parametric? (5 marks)
 
 <details><summary>Solution</summary>
 
-1. **MAE (1 mark):** on a typical day the forecast is about 4 plates off.
-2. **RMSE bigger (1 mark):** squaring the errors before averaging weights big misses more heavily, so RMSE is always at least the MAE. Here the 8-plate miss on day 4 pulls it up to 5. The closer the two are, the more evenly spread the errors.
-3. **R² (1 mark):** the model explains about 94% of the day-to-day variation in sales, much better than always predicting the average.
-4. **MAPE (1 mark):** the forecast is off by about 7% of the day's sales on average. The manager can cook to the forecast and add a buffer of about 7–10%.
+**Training (2 marks).** Fresh mean $= \left(\frac{7 + 8 + 9}{3}, \frac{8 + 9 + 7}{3}\right) = (8, 8)$. Spoilt mean $= \left(\frac{3 + 2 + 4}{3}, \frac{2 + 4 + 3}{3}\right) = (3, 3)$.
 
-**Revise:** [[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]].
+**Classifying (2 marks).** Distance to fresh: $\sqrt{(5 - 8)^2 + (7 - 8)^2} = \sqrt{10} \approx 3.16$. Distance to spoilt: $\sqrt{(5 - 3)^2 + (7 - 3)^2} = \sqrt{20} \approx 4.47$. The nearer mean is fresh, so the tomato is classed **fresh**.
+
+**Parametric? (1 mark)** Yes. After training the whole model is a fixed number of values, two means, however many tomatoes it was trained on. That fixed set of parameters is what makes it parametric.
+
+**Revise:** [[machine-learning/06-classical-ml/33-pattern-recognition-2|Pattern Recognition 2]] (a worked statistical model).
+
+</details>
+
+### (c) Cohen's kappa
+<!-- q: open id="03e8a256" marks="5" -->
+
+A classifier is tested on 100 cases: 50 true positives, 10 false negatives, 8 false positives and 32 true negatives. Calculate its accuracy and Cohen's kappa, and explain why kappa is lower. (5 marks)
+
+<details><summary>Solution</summary>
+
+1. **Observed agreement (1 mark).** $p_o = \frac{50 + 32}{100} = 0.82$, which is the accuracy.
+2. **The totals (1 mark).** Actually positive $50 + 10 = 60$; predicted positive $50 + 8 = 58$. Actually negative $8 + 32 = 40$; predicted negative $10 + 32 = 42$.
+3. **Chance agreement (1 mark).** $p_e = \frac{60 \times 58 + 40 \times 42}{100^2} = \frac{3480 + 1680}{10000} = 0.516$.
+4. **Kappa (1 mark).** $\kappa = \frac{p_o - p_e}{1 - p_e} = \frac{0.82 - 0.516}{0.484} \approx 0.63$.
+5. **Why lower (1 mark).** A classifier that guessed at random, with the same share of "positive" answers, would already agree with the truth 51.6% of the time. Kappa only counts the agreement beyond that luck, so it's an honest measure, especially when one class is more common.
+
+**Revise:** [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-3|Parametric and Non-Parametric Classifiers 3]] (Cohen's kappa).
 
 </details>
 
 ## Question 3
 
-### (a) Log loss
-<!-- q: open id="5ed17a0e" marks="8" -->
+A one-feature problem has two classes. Class A has the values 1, 3, 3, 11, 12. Class B has 6, 7, 7, 8, 7. A new example has the value **8.8**.
 
-Two models give the probability of class 1 for four test cases whose true classes are 1, 0, 1, 1:
+### (a) Two kinds of classifier
+<!-- q: open id="89a97c62" marks="4" -->
 
-| Case | True class | Model X | Model Y |
-| --- | --- | --- | --- |
-| 1 | 1 | 0.9 | 0.6 |
-| 2 | 0 | 0.2 | 0.4 |
-| 3 | 1 | 0.7 | 0.95 |
-| 4 | 1 | 0.6 | 0.1 |
-
-Using natural logarithms, calculate each model's log loss, $-\frac{1}{N}\sum \ln(\text{probability given to the true class})$. Which model is better, and what does case 4 show about log loss? (8 marks)
+What is the difference between a parametric and a non-parametric classifier? Give two examples of each, and one advantage of each kind. (4 marks)
 
 <details><summary>Solution</summary>
 
-The probability given to the true class is $p$ when the class is 1, and $1 - p$ when it is 0.
+- **Parametric (1 mark):** it assumes a fixed form for the data (for example, each class is a Gaussian) and learns a fixed number of parameters, however much data there is. Examples: a Gaussian (Bayes) classifier, naive Bayes, logistic regression, the nearest-mean classifier.
+- **Non-parametric (1 mark):** it assumes no fixed form, and its model grows with the data. Examples: KNN, the Parzen window, decision trees.
+- **Advantages (2 marks).** Parametric: fast and needs little data, if its assumption is right. Non-parametric: flexible, so it follows any shape of data, but it needs more data and more memory.
 
-**Model X (3 marks).** True-class probabilities 0.9, 0.8, 0.7, 0.6. Losses: $-\ln 0.9 \approx 0.105$, $-\ln 0.8 \approx 0.223$, $-\ln 0.7 \approx 0.357$, $-\ln 0.6 \approx 0.511$. Log loss $= \frac{1.196}{4} \approx 0.299$.
-
-**Model Y (3 marks).** True-class probabilities 0.6, 0.6, 0.95, 0.1. Losses: 0.511, 0.511, 0.051, $-\ln 0.1 \approx 2.303$. Log loss $= \frac{3.376}{4} \approx 0.844$.
-
-**Which is better (1 mark).** Model X: lower log loss is better, and 0.299 is much lower than 0.844.
-
-**Case 4 (1 mark).** Model Y was confident and wrong, giving the true class only 0.1. That one case costs 2.303, more than all of X's losses together. Log loss punishes confident mistakes very heavily, which is why it's used when the probabilities themselves matter, not just the predicted class.
-
-**Revise:** [[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]] (log loss).
+**Revise:** [[machine-learning/06-classical-ml/35-parametric-and-non-parametric-classifiers-1|Parametric and Non-Parametric Classifiers 1]].
 
 </details>
 
-### (b) Many trees
-<!-- q: open id="7d49dc2f" marks="7" -->
+### (b) Fit a Gaussian to each class
+<!-- q: open id="3f44b625" marks="6" -->
 
-On the same data, a single deep decision tree scores 100% training accuracy and 72% test accuracy, and a random forest scores 96% training and 85% test accuracy. Explain the result. Describe how a random forest is built, and contrast bagging with boosting. (7 marks)
+Using the two classes above (A: 1, 3, 3, 11, 12; B: 6, 7, 7, 8, 7), fit a Gaussian to each class (mean and variance, dividing by $n$), and use the densities $p(x) = \frac{1}{\sqrt{2\pi\sigma^2}}e^{-(x - \mu)^2/2\sigma^2}$ to classify the new value 8.8. (6 marks)
 
 <details><summary>Solution</summary>
 
-1. **The result (2 marks).** The single tree overfits: perfect on training data, 28 points worse on test data. The forest's gap is only 11 points and its test score is 13 points higher, because averaging many trees cancels out much of each tree's overfitting (it lowers the variance).
-2. **A random forest (2 marks).** Build many decision trees, each on a bootstrap sample of the data (rows drawn at random with replacement), and at each split let the tree consider only a random subset of the features. Predict by majority vote (or by averaging, for regression). The two kinds of randomness make the trees different, so their mistakes don't all agree.
-3. **Bagging vs boosting (3 marks).** Bagging (as in random forests) trains the models independently, in parallel, on different samples, and averages them; it mainly reduces variance. Boosting (as in gradient boosting) trains models one after another, each one fixing the errors of those before it, and adds them up; it mainly reduces bias, and is usually the strongest choice on tabular data, but it's easier to overfit and needs careful tuning.
+**Class A (2 marks).** Mean $= \frac{1 + 3 + 3 + 11 + 12}{5} = 6$. Squared distances from 6: 25, 9, 9, 25, 36, adding to 104. Variance $= 104 / 5 = 20.8$.
 
-**Revise:** [[machine-learning/06-classical-ml/16-decision-trees-8|Decision Trees 8]] (random forests, gradient boosting, bagging vs boosting).
+**Class B (2 marks).** Mean $= \frac{6 + 7 + 7 + 8 + 7}{5} = 7$. Squared distances: 1, 0, 0, 1, 0, adding to 2. Variance $= 2 / 5 = 0.4$.
+
+**Densities at 8.8 (2 marks).**
+
+- A: $\frac{1}{\sqrt{2\pi \times 20.8}}\,e^{-2.8^2 / 41.6} = \frac{0.828}{11.43} \approx 0.072$.
+- B: $\frac{1}{\sqrt{2\pi \times 0.4}}\,e^{-1.8^2 / 0.8} = \frac{0.0174}{1.585} \approx 0.011$.
+
+A's density is higher, so the Gaussian classifier says **A**. B's bell curve is so narrow that 8.8, only 1.8 from its mean, is already far out in its tail.
+
+**Revise:** [[machine-learning/06-classical-ml/36-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]].
+
+</details>
+
+### (c) A Parzen window and KNN
+<!-- q: open id="2feccdb3" marks="5" -->
+
+For the same two classes (A: 1, 3, 3, 11, 12; B: 6, 7, 7, 8, 7) and the new value 8.8: estimate each class's density with a Parzen window of width 2 centred on 8.8, and classify with KNN, $k = 3$. Compare with the Gaussian classifier, which says A, and explain the difference. (5 marks)
+
+<details><summary>Solution</summary>
+
+**Parzen window (2 marks).** The window runs from 7.8 to 9.8. Class A has no points in it: density $= 0 / (5 \times 2) = 0$. Class B has one, the 8: density $= 1 / (5 \times 2) = 0.1$. It says **B**.
+
+**KNN (1 mark).** The three nearest values are 8 (0.8 away) and two of the 7s (1.8 away), all B. A's nearest is 11, 2.2 away. It says **B**.
+
+**Why they differ (2 marks).** The Gaussian classifier assumed each class is one bell curve. Class A isn't: it is two separate bunches (around 2 and around 11), so its fitted Gaussian is centred on 6, where A has no points, and is very wide. That wrong assumption gives A a high density at 8.8. The non-parametric methods look only at the actual points near 8.8, which are all B. When the parametric assumption is wrong, the parametric classifier is confidently wrong.
+
+**Revise:** [[machine-learning/06-classical-ml/36-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]].
 
 </details>
 
 ## Question 4
 
-### (a) Self-organising systems
-<!-- q: open id="dbb7fcbb" marks="4" -->
+### (a) Support vector machines
+<!-- q: open id="96911e0e" marks="5" -->
 
-What is a self-organising system? Name and explain the three components of a self-organising system, and give one example from nature and one from AI. (4 marks)
+With the aid of a diagram, explain the margin and the support vectors of a support vector machine, and explain what the kernel trick is and why it's useful. (5 marks)
 
 <details><summary>Solution</summary>
 
-- **Definition (1 mark).** A system in which order emerges from many simple parts acting on local rules, with no central controller telling them what to do.
-- **Three components (2 marks).** **Local interactions:** each part acts only on what its neighbours are doing now. **Feedback loops:** positive feedback spreads and strengthens a pattern, negative feedback keeps it stable, and the system needs both. **Emergence:** the pattern that appears at the level of the whole system. The first two are the mechanism; emergence is the result.
-- **Examples (1 mark).** Nature: ants finding the shortest path to food with pheromone trails, or a flock of birds. AI: the self-organising map, or swarm algorithms such as ant colony and particle swarm optimisation.
+1. **Margin (1 mark).** An SVM separates two classes with the boundary that leaves the widest possible gap, the margin, between the boundary and the nearest points of each class. A wide margin generalises better to new points.
+2. **Support vectors (1 mark).** The training points that lie on the edge of the margin. They alone decide where the boundary goes: moving any other point (without crossing the margin) changes nothing.
+3. **Diagram (1 mark).**
 
-**Revise:** [[machine-learning/11-other-architectures/04-self-organising-systems-1|Self-Organising Systems 1]].
+![Two classes of points with the SVM boundary x + y = 6 between them and dashed margin lines on either side touching four circled support vectors.](../../machine-learning/images/svm-margin.svg)
+
+4. **Kernel trick (2 marks).** When the classes can't be separated by a straight line, map the data into a higher-dimensional space where they can. A kernel function $K(x, y)$ gives the dot product $\phi(x) \cdot \phi(y)$ in that space directly from the original points, without ever computing $\phi$. So the SVM gets a curved boundary at little extra cost. Common kernels: linear, polynomial, RBF and sigmoid.
+
+**What to check in your drawing:** two classes of points; a boundary line between them; two dashed margin lines, parallel to it and equally far on each side; the support vectors on the margin lines marked.
+
+**Revise:** [[machine-learning/06-classical-ml/26-kernel-machines-2|Kernel Machines 2]].
 
 </details>
 
-### (b) One SOM step
-<!-- q: open id="ecf9aab5" marks="7" -->
+### (b) A kernel by hand
+<!-- q: open id="d7253dc5" marks="6" -->
 
-A self-organising map is a chain of three nodes: node 1 at $(2, 6)$, node 2 at $(4, 4)$ and node 3 at $(6, 2)$; node 2 is the neighbour of both others. A data point $x = (5, 5)$ arrives. The winner moves with rate 0.4 and its neighbours with rate 0.2, using $w \leftarrow w + \text{rate} \times (x - w)$. Find the winner and the new position of every node. (7 marks)
+Take the degree-2 polynomial kernel $K(x, y) = (x \cdot y)^2$ on 2D points, with $x = (2, 1)$ and $y = (3, 2)$. Compute $K(x, y)$ directly. Then write down the 3D mapping $\phi$ that goes with this kernel, map both points, take $\phi(x) \cdot \phi(y)$, and show the two answers agree. A linear SVM has the boundary $x_1 + x_2 - 6 = 0$, with positive values on the class "Yes" side. Classify the points $(2, 3)$ and $(5, 4)$, and say what is special about $(3, 3)$. (6 marks)
 
 <details><summary>Solution</summary>
 
-**Finding the winner (3 marks).** Squared distances to $(5, 5)$:
+**The kernel way (1 mark).** $x \cdot y = 2 \times 3 + 1 \times 2 = 8$, so $K(x, y) = 8^2 = 64$.
 
-| Node | Weight | Squared distance |
-| --- | --- | --- |
-| 1 | (2, 6) | 9 + 1 = 10 |
-| 2 | (4, 4) | 1 + 1 = 2 |
-| 3 | (6, 2) | 1 + 9 = 10 |
+**The long way (3 marks).** The mapping is $\phi(v) = (v_1^2,\ \sqrt2\,v_1 v_2,\ v_2^2)$ (1 mark). So $\phi(x) = (4,\ 2\sqrt2,\ 1) \approx (4, 2.828, 1)$ and $\phi(y) = (9,\ 6\sqrt2,\ 4) \approx (9, 8.485, 4)$.
 
-**Node 2 wins.** (The smallest squared distance is also the smallest distance, so no square root is needed.)
+$$\phi(x) \cdot \phi(y) = 4 \times 9 + 2\sqrt2 \times 6\sqrt2 + 1 \times 4 = 36 + 24 + 4 = 64$$
 
-**Moving the nodes (4 marks).**
+They agree. The kernel needed one dot product in 2D and a square; the long way needed a trip to 3D. With more features and higher degrees the gap grows enormously, which is the whole point of the trick.
 
-1. Node 2, rate 0.4: $(4, 4) + 0.4 \times (1, 1) = (4.4, 4.4)$.
-2. Node 1, rate 0.2: $(2, 6) + 0.2 \times (3, -1) = (2.6, 5.8)$.
-3. Node 3, rate 0.2: $(6, 2) + 0.2 \times (-1, 3) = (5.8, 2.6)$.
+**The boundary (2 marks).** $(2, 3)$: $2 + 3 - 6 = -1 < 0$, so **not Yes**. $(5, 4)$: $5 + 4 - 6 = 3 > 0$, so **Yes**. $(3, 3)$: $3 + 3 - 6 = 0$, so it lies exactly on the boundary and the SVM can't decide.
 
-The whole chain bends towards $x$, the winner the most. Over many points, with the rate and neighbourhood shrinking, the chain spreads out over the data in order.
-
-**Revise:** [[machine-learning/11-other-architectures/05-self-organising-systems-2|Self-Organising Systems 2]] (a SOM step by hand).
+**Revise:** [[machine-learning/06-classical-ml/25-kernel-machines-1|Kernel Machines 1]].
 
 </details>
 
-### (c) Swarm intelligence
-<!-- q: open id="14bd4d57" marks="4" -->
+### (c) Choosing a classifier
+<!-- q: open id="9dc13f3a" marks="4" -->
 
-Explain swarm intelligence, and describe how ant colony optimisation finds a short route. Give one advantage and one challenge of self-organising methods. (4 marks)
+For each problem, say whether you'd try an SVM, KNN or naive Bayes first, and why: (i) sorting 20,000 customer emails into complaint or enquiry from their words; (ii) a medical study with 300 patients and 40 clean numeric measurements, where the classes are well separated; (iii) a first quick baseline on 500 rows with 3 features; (iv) 5 million rows of sensor data. (4 marks)
 
 <details><summary>Solution</summary>
 
-- **Swarm intelligence (1 mark).** Many simple agents, each following local rules, together solve a problem none of them could solve alone.
-- **Ant colony optimisation (2 marks).** Artificial ants walk routes and lay "pheromone" on the edges they use, more on shorter routes. Later ants prefer edges with more pheromone, and the pheromone evaporates over time, so short routes get stronger and long ones fade. The colony converges on a short route.
-- **Advantage and challenge (1 mark).** Advantage: robust and scalable, with no single point of failure, and it adapts when things change. Challenge: hard to predict, tune or prove correct, and it can settle on a good-but-not-best answer.
+1. **Emails: naive Bayes.** Text gives many sparse word counts, which is what naive Bayes handles best, and it trains in one pass.
+2. **300 patients, 40 features: SVM.** Small-to-medium data, many dimensions and a clear margin suit an SVM.
+3. **Quick baseline: KNN.** Small, low-dimensional data, and nothing to train: a dead-simple baseline.
+4. **5 million rows: not an SVM and not KNN.** An SVM's training time and KNN's prediction time both grow badly with the number of rows. Naive Bayes copes, and gradient boosting would usually be the stronger choice on tabular data.
 
-**Revise:** [[machine-learning/11-other-architectures/06-self-organising-systems-3|Self-Organising Systems 3]].
+One mark each.
+
+**Revise:** [[machine-learning/06-classical-ml/26-kernel-machines-2|Kernel Machines 2]] (choosing between SVM, KNN and naive Bayes).
 
 </details>
 
 ## Question 5
 
-### (a) The rational decision-making model
-<!-- q: open id="45fdd581" marks="9" -->
+### (a) How LVQ works
+<!-- q: open id="fc40c9a6" marks="3" -->
 
-A student is choosing a laptop by the rational decision-making model, with three criteria: battery life (B), price (P) and performance (Pe). She compares them in pairs; in the table each cell compares the row's criterion with the column's, and +1 means the column criterion matters more:
-
-| | B | P | Pe |
-| --- | --- | --- | --- |
-| **B** | | −1 | −1 |
-| **P** | +1 | | −1 |
-| **Pe** | +1 | +1 | |
-
-She turns the order into weights 0.5, 0.3 and 0.2, and ranks three laptops on each criterion (1 = best):
-
-| Laptop | Battery | Price | Performance |
-| --- | --- | --- | --- |
-| A | 1 | 3 | 2 |
-| B | 3 | 1 | 1 |
-| C | 2 | 2 | 3 |
-
-List the six steps of the model. Total the comparison table, say which criterion gets which weight, and find the laptop she should choose. (9 marks)
+Explain how learning vector quantisation (LVQ) trains its prototypes and makes a prediction, and how it differs from KNN. (3 marks)
 
 <details><summary>Solution</summary>
 
-**The six steps (3 marks):** define the problem; identify the decision criteria; allocate weights to the criteria; develop the alternatives; evaluate the alternatives; select the best alternative.
+- **Training (1 mark).** Each class gets one or more prototypes. For each training point, find the nearest prototype: if it has the same class, move it a little closer; if not, move it a little away. Shrink the learning rate after each pass and repeat.
+- **Prediction (1 mark).** Give a new point the class of its nearest prototype.
+- **Versus KNN (1 mark).** KNN keeps every training point and compares with all of them at prediction time; LVQ keeps only a few learned prototypes, so it uses far less memory and predicts faster.
 
-**Totals (2 marks).** Add each column: B $= +1 + 1 = +2$, P $= -1 + 1 = 0$, Pe $= -1 - 1 = -2$. So battery matters most, then price, then performance: **B = 0.5, P = 0.3, Pe = 0.2**.
-
-**Weighted scores (3 marks).** Multiply each rank by its weight and add; because rank 1 is best, the lowest total wins.
-
-| Laptop | B (0.5) | P (0.3) | Pe (0.2) | Total |
-| --- | --- | --- | --- | --- |
-| A | 0.5 | 0.9 | 0.4 | **1.8** |
-| B | 1.5 | 0.3 | 0.2 | 2.0 |
-| C | 1.0 | 0.6 | 0.6 | 2.2 |
-
-**Choice (1 mark).** **Laptop A (1.8).** It's the most expensive, but it wins on battery life, the criterion she said matters most.
-
-**Revise:** [[machine-learning/11-other-architectures/08-rational-decision-making-2|Rational Decision Making 2]].
+**Revise:** [[machine-learning/06-classical-ml/07-learning-vector-quantization-1|Learning Vector Quantization]].
 
 </details>
 
-### (b) Marginal analysis
-<!-- q: open id="5887cab9" marks="6" -->
+### (b) Two LVQ updates
+<!-- q: open id="afe5f525" marks="6" -->
 
-A restaurant is deciding how many extra delivery riders to hire for weekends. Each rider costs ₦12,000 a weekend. The extra profit each additional rider brings is ₦30,000 for the first, ₦22,000 for the second, ₦15,000 for the third and ₦9,000 for the fourth. State the marginal rule, decide how many riders to hire, and give the total net benefit. Why does the extra profit fall with each rider? (6 marks)
+An LVQ model has two prototypes: $w_1 = (2, 2)$ for class Ripe and $w_2 = (6, 5)$ for class Unripe. The learning rate is $\alpha = 0.2$, with the update $w \leftarrow w + \alpha(x - w)$ for the same class and $w \leftarrow w - \alpha(x - w)$ for a different class. Two training points arrive in turn: $x_1 = (3, 1)$, Ripe, then $x_2 = (4, 4)$, Ripe. Give the prototypes after each. (6 marks)
 
 <details><summary>Solution</summary>
 
-**The rule (1 mark).** Take one more step only while its marginal benefit is bigger than its marginal cost.
+**Point 1, $x_1 = (3, 1)$, Ripe (3 marks).**
 
-**The table (2 marks).**
+- Distances: to $w_1$, $\sqrt{1 + 1} \approx 1.41$; to $w_2$, $\sqrt{9 + 16} = 5$. Nearest: $w_1$.
+- Same class (Ripe), so move closer: $w_1 = (2, 2) + 0.2\,(1, -1) = (2.2, 1.8)$. $w_2$ is unchanged.
 
-| Rider | Marginal benefit | Marginal cost | Net |
-| --- | --- | --- | --- |
-| 1st | ₦30,000 | ₦12,000 | +₦18,000 |
-| 2nd | ₦22,000 | ₦12,000 | +₦10,000 |
-| 3rd | ₦15,000 | ₦12,000 | +₦3,000 |
-| 4th | ₦9,000 | ₦12,000 | −₦3,000 |
+**Point 2, $x_2 = (4, 4)$, Ripe (3 marks).**
 
-**Decision (2 marks).** Hire **3 riders**; the fourth costs ₦3,000 more than it brings. Total net benefit: $18{,}000 + 10{,}000 + 3{,}000 = $ **₦31,000** a weekend.
+- Distances: to $w_1 = (2.2, 1.8)$, $\sqrt{1.8^2 + 2.2^2} = \sqrt{8.08} \approx 2.84$; to $w_2 = (6, 5)$, $\sqrt{4 + 1} \approx 2.24$. Nearest: $w_2$.
+- Different class (Unripe vs Ripe), so move away: $x_2 - w_2 = (-2, -1)$, and $w_2 = (6, 5) - 0.2\,(-2, -1) = (6.4, 5.2)$.
 
-**Why it falls (1 mark).** Diminishing returns: the first rider clears the backlog of orders, and each extra rider has fewer waiting orders left to deliver.
+Final prototypes: $w_1 = (2.2, 1.8)$ and $w_2 = (6.4, 5.2)$. The Unripe prototype was pushed away from a Ripe point that had wandered too near it.
 
-**Revise:** [[machine-learning/11-other-architectures/07-rational-decision-making-1|Rational Decision Making 1]] (marginal analysis).
+**Revise:** [[machine-learning/06-classical-ml/07-learning-vector-quantization-1|Learning Vector Quantization]] (the update rule).
+
+</details>
+
+### (c) PCA
+<!-- q: open id="1aa2033a" marks="6" -->
+
+Explain what principal component analysis (PCA) does and give two reasons to use it. A dataset with 4 features has covariance eigenvalues 4.2, 1.5, 0.2 and 0.1. Find each component's share, and how many components keep at least 95% of the variance. (6 marks)
+
+<details><summary>Solution</summary>
+
+**What it does (2 marks).** PCA finds new directions, the principal components, along which the data varies most: the eigenvectors of the data's covariance, ordered by their eigenvalues. It then projects the data onto the top few, turning many correlated features into fewer uncorrelated ones while keeping as much of the variation as possible. It is unsupervised: it doesn't look at the labels.
+
+**Two reasons (1 mark):** to visualise high-dimensional data in 2D or 3D; to speed up training and reduce overfitting with fewer features; to remove noise, which lives in the small-variance components.
+
+**Shares (2 marks).** The total is $4.2 + 1.5 + 0.2 + 0.1 = 6.0$:
+
+| Component | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- |
+| Share | 4.2/6 = 70% | 1.5/6 = 25% | 0.2/6 ≈ 3.33% | 0.1/6 ≈ 1.67% |
+
+**How many (1 mark).** The first two together keep $70\% + 25\% = 95\%$, so **2 components**: the data drops from 4 features to 2 and loses only 5% of its variation.
+
+**Revise:** [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca|Dimensionality Reduction: PCA]].
 
 </details>
 
 ## Question 6
 
-### (a) Four kinds of learning
-<!-- q: open id="2ac57419" marks="6" -->
+### (a) Inducing a rule
+<!-- q: open id="0e20b064" marks="9" -->
 
-For each task, name the kind of learning (supervised, unsupervised, semi-supervised, self-supervised or reinforcement) and say why: (i) predicting house prices from 5,000 past sales with their prices; (ii) grouping a shop's customers with no labels at all; (iii) a scam-SMS filter trained on 200 labelled messages and 50,000 unlabelled ones; (iv) a language model that learns by predicting the next word of millions of web pages; (v) a robot learning to walk by being rewarded for distance travelled; (vi) sorting news articles into topics nobody has named yet. (6 marks)
+Name and explain the four parts of an inductive logic programming (ILP) problem. Then, given the background knowledge `parent(emeka, ada)`, `parent(ada, bola)`, `parent(bola, chidi)` and `parent(bola, dayo)`, the positive examples `grandparent(ada, chidi)` and `grandparent(ada, dayo)`, and the negative examples `grandparent(bola, chidi)` and `grandparent(ada, bola)`, induce a rule for `grandparent(X, Z)`. Show that it covers both positives and neither negative, and show why the rule `grandparent(X, Z) :- parent(X, Y).` is rejected. (9 marks)
 
 <details><summary>Solution</summary>
 
-One mark each:
+**The four parts (4 marks, 1 each).**
 
-1. **Supervised:** every example has the answer (the price), and the model learns input → answer.
-2. **Unsupervised:** no labels; the model finds groups (clustering) on its own.
-3. **Semi-supervised:** a few labelled examples and many unlabelled ones, used together (for example, self-training labels the confident unlabelled messages and retrains).
-4. **Self-supervised:** the labels come from the data itself: hide the next word, then predict it. No human labels needed.
-5. **Reinforcement:** no right answers, only a reward signal for the robot's actions, learned by trial and error.
-6. **Unsupervised:** the topics aren't known in advance, so the model must discover the groups.
+1. **Background knowledge B:** the facts and rules already known, here the `parent` facts.
+2. **Positive examples E+:** facts the learned rule must explain.
+3. **Negative examples E−:** facts the rule must not cover.
+4. **Hypothesis H:** the learned rules, which together with B entail every positive example and no negative one.
 
-**Revise:** [[machine-learning/01-foundations-of-ml/04-types-of-learning-1|Types of Learning 1]] to [[machine-learning/01-foundations-of-ml/07-types-of-learning-4|Types of Learning 4]].
+**The rule (2 marks).** A grandparent is a parent of a parent:
+
+```prolog
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+```
+
+**Checking it (2 marks).**
+
+- `grandparent(ada, chidi)`: `parent(ada, bola)` and `parent(bola, chidi)`, with Y = bola. Covered ✓.
+- `grandparent(ada, dayo)`: `parent(ada, bola)` and `parent(bola, dayo)`. Covered ✓.
+- `grandparent(bola, chidi)`: bola's children are chidi and dayo, and neither is a parent of chidi. Not covered ✓.
+- `grandparent(ada, bola)`: ada's only child is bola, and bola isn't bola's own parent. Not covered ✓.
+
+(It also derives `grandparent(emeka, bola)`, a new fact that is true.)
+
+**The too-general rule (1 mark).** `grandparent(X, Z) :- parent(X, Y).` says anyone with a child is a grandparent of everybody. It covers `grandparent(ada, bola)`, because `parent(ada, bola)` is true, and that is a negative example, so it must be rejected and the rule made more specific.
+
+**Revise:** [[machine-learning/06-classical-ml/31-inductive-logic-programming|Inductive Logic Programming]].
 
 </details>
 
-### (b) Reinforcement learning
-<!-- q: open id="72bff2d1" marks="5" -->
+### (b) Logistic regression
+<!-- q: open id="56b9b69c" marks="6" -->
 
-Explain the reinforcement learning paradigm, defining agent, environment, state, action, reward and policy, using a game-playing agent as your example. What is the exploration–exploitation trade-off? (5 marks)
-
-<details><summary>Solution</summary>
-
-- **The paradigm (1 mark).** An agent learns by acting and seeing the results, not from labelled answers. It tries to collect as much reward as possible over time.
-- **The terms (3 marks, half a mark each).** The **agent** is the player program. The **environment** is the game. The **state** is the current position on the board. An **action** is a move. The **reward** is the signal after a move (+1 for a win, −1 for a loss, 0 otherwise). The **policy** is the agent's rule for choosing an action in each state, and learning means improving it.
-- **Exploration vs exploitation (1 mark).** Exploiting means playing the move it currently thinks is best; exploring means trying other moves that might turn out better. Only exploiting can get stuck on a mediocre strategy; only exploring never cashes in, so the agent must balance the two.
-
-**Revise:** [[machine-learning/11-other-architectures/03-reinforcement-learning|Reinforcement Learning]].
-
-</details>
-
-### (c) Recommendation systems
-<!-- q: open id="342b9308" marks="4" -->
-
-Contrast collaborative filtering with content-based filtering, explain the cold-start problem, and say what the feedback-loop problem of recommenders is. (4 marks)
+A logistic regression model predicts whether a student passes from $x_1$, hours studied per day, and $x_2$, assignments handed in, with $z = 0.8x_1 + 0.5x_2 - 4$ and $\sigma(z) = \frac{1}{1 + e^{-z}}$. Find the probability of passing, and the predicted class, for a student with $x_1 = 3$, $x_2 = 2$ and for one with $x_1 = 4$, $x_2 = 3$. Describe the decision boundary, and say why logistic regression is called a linear classifier. (6 marks)
 
 <details><summary>Solution</summary>
 
-1. **Collaborative filtering (1 mark):** "users like you also liked". It recommends what similar users chose, using only the pattern of who liked what, with no knowledge of the items themselves.
-2. **Content-based filtering (1 mark):** "similar to what you liked". It recommends items whose features (genre, ingredients, author) match items the user already liked.
-3. **Cold start (1 mark):** a new user or a new item has no history, so collaborative filtering has nothing to go on. Content-based features, popular items, or asking the user a few questions help.
-4. **Feedback loop (1 mark):** the system only learns from what it showed, so it keeps recommending what is already popular or what the user already saw. That narrows choices and hides new items, unless it deliberately mixes in some exploration.
+**Student 1 (2 marks).** $z = 0.8 \times 3 + 0.5 \times 2 - 4 = -0.6$. $\sigma(-0.6) = \frac{1}{1 + e^{0.6}} = \frac{1}{1 + 1.8221} \approx 0.354$. Below 0.5, so **fail** (class 0).
 
-**Revise:** [[machine-learning/11-other-architectures/02-recommendation-systems|Recommendation Systems]].
+**Student 2 (2 marks).** $z = 0.8 \times 4 + 0.5 \times 3 - 4 = 0.7$. $\sigma(0.7) = \frac{1}{1 + e^{-0.7}} = \frac{1}{1 + 0.4966} \approx 0.668$. Above 0.5, so **pass** (class 1).
+
+**The boundary (2 marks).** $\sigma(z) = 0.5$ exactly when $z = 0$, so the boundary is the straight line $0.8x_1 + 0.5x_2 = 4$; for example, it passes through $(5, 0)$. Students on one side are predicted to pass, on the other to fail. Because the boundary is a straight line (a flat plane with more features), logistic regression is a linear classifier, even though the sigmoid itself is a curve.
+
+**Revise:** [[machine-learning/06-classical-ml/24-linear-models-2|Linear Models 2]].
 
 </details>
 
 ## About this paper
 
-New questions in the exact format of the SSG 535 exam: six 15-mark questions, any four, in 2 hours, mixing the whole course: decision trees with information gain and ensembles, regression metrics and log loss, self-organising systems, rational decision making, the kinds of learning, reinforcement learning and recommenders. Every number in the worked answers, and the tree picture, is computed and checked by `scripts/diagrams/ml_papers.py` (its `mock4()` function).
+New questions in the exact format of the 2025/26 SSG 535 exam: six 15-mark questions, any four, in 2 hours. It covers the topics Mocks 1 and 3 left out. The PCA and kernel questions no longer give their formulas: [[machine-learning/06-classical-ml/25-kernel-machines-1|Kernel Machines 1]] and [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca|PCA]] now work both by hand, so you're expected to know them. Every number in the worked answers, and the network picture, is computed and checked by `scripts/diagrams/ml_papers.py` (its `mock4()` function).

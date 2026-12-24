@@ -47,7 +47,7 @@ SUBTOPICS = {
       ("Random forests", DT + "16-decision-trees-8#Random forests — many trees, averaged", "A random forest trains many trees on random samples of the rows and lets them vote.", False),
     ], past=[
       ("Question 1: decision tree on the Buy Laptop table (2025/26)", MLB + "Question 1: Decision tree (SSG 535, 2025/26)"),
-      ("Section B Question One: entropy and Gini on the Play table (year unknown)", MLB + "Section B Question One: a decision tree with entropy and Gini (20 marks)"),
+      ("Section B Question One: entropy and Gini on the Play table (2024/25)", MLB + "Section B Question One: a decision tree with entropy and Gini (20 marks)"),
       ("Question 6: overfitting and a decision tree workflow (2025/26)", MLB + "Question 6: Overfitting and a decision tree workflow (SSG 535, 2025/26)"),
     ], practice=[
       ("Information gain of one split", MLB + "Information gain of one split"),
@@ -70,7 +70,7 @@ SUBTOPICS = {
       ("Distance measures", DT + "06-distance-measures#The four distance measures", "Euclidean, Manhattan, Minkowski and Hamming distance are the ways of saying how close two rows are.", False),
     ], past=[
       ("Question 4: instance-based learning and kernel machines (2025/26)", MLB + "Question 4: Instance-based learning and kernel machines (SSG 535, 2025/26)"),
-      ("Section B Question Three: define instance-based learning and ILP (year unknown)", MLB + "Section B Question Three (a)–(c): instance-based learning and ILP (10 marks)"),
+      ("Section B Question Three: define instance-based learning and ILP (2024/25)", MLB + "Section B Question Three (a)–(c): instance-based learning and ILP (10 marks)"),
     ], practice=[
       ("KNN regression and Bayes on one word", MLB + "KNN regression and Bayes on one word"),
     ]),
@@ -98,7 +98,7 @@ SUBTOPICS = {
       ("Applications", DT + "31-inductive-logic-programming#Applications of ILP", "ILP is used where the answer must be a readable rule, such as in drug discovery.", False),
     ], past=[
       ("Question 5(b): learning the sibling rule (2025/26)", MLB + "Question 5: Clustering and ILP (SSG 535, 2025/26)"),
-      ("Section B Question Three (c): define ILP (year unknown)", MLB + "Section B Question Three (a)–(c): instance-based learning and ILP (10 marks)"),
+      ("Section B Question Three (c): define ILP (2024/25)", MLB + "Section B Question Three (a)–(c): instance-based learning and ILP (10 marks)"),
     ]),
     "Evaluation": dict(subs=[
       ("Regression or classification?", "machine-learning/01-foundations-of-ml/04-types-of-learning-1#Seeing classification against regression", "Classification predicts a category, like spam or not spam; regression predicts a number, like a price.", True),
@@ -113,9 +113,9 @@ SUBTOPICS = {
       ("Overfitting and underfitting", EV + "06-overfitting-and-regularization-1#Under-fitting vs over-fitting", "An overfit model scores far higher on training data than test data; an underfit one scores low on both.", True),
       ("Cross-validation", EV + "08-validation-and-tuning-1#K-fold cross-validation step by step", "K-fold cross-validation tests the model K times, each time holding out a different slice of the data.", False),
     ], past=[
-      ("Section B Question Two (b): two regression and two classification use cases (year unknown)", MLB + "Section B Question Two (b): regression and classification use cases (10 marks)"),
-      ("Practice question 1: MAPE, R² and RMSE", MLB + "Regression metrics: MAPE, R² and RMSE (SSG 535 practice question 1)"),
-      ("Practice question 2: choosing a model by its metrics", MLB + "Choosing a model by its metrics (SSG 535 practice question 2)"),
+      ("Section B Question Two (b): two regression and two classification use cases (2024/25)", MLB + "Section B Question Two (b): regression and classification use cases (10 marks)"),
+      ("Section B Question Two (a): MAPE, R² and RMSE (2024/25, also practice question 1)", MLB + "Regression metrics: MAPE, R² and RMSE (SSG 535 practice question 1)"),
+      ("Section B Question Three (d): choosing a model by its metrics (2024/25, also practice question 2)", MLB + "Choosing a model by its metrics (SSG 535 practice question 2)"),
       ("Question 2: sales forecast MSE, RMSE, MAE and R² (2025/26)", MLB + "Question 2: Sales forecast error metrics (SSG 535, 2025/26)"),
       ("Question 3: confusion matrix for 100 patients (2025/26)", MLB + "Question 3: Confusion matrix for 100 patients (SSG 535, 2025/26)"),
       ("Question 6(a): which model overfits (2025/26)", MLB + "Question 6: Overfitting and a decision tree workflow (SSG 535, 2025/26)"),
@@ -274,8 +274,11 @@ SUBTOPICS = {
 PAPERS = {
   "SSG 535": [
     ("Mock Exam 1: the real SSG 535 2025/26 paper", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-1"),
-    ("The SSG 535 past paper (year unknown): 30 multiple-choice questions and Section B", MLB + "SSG 535 past paper (year unknown)"),
-    ("Mock Exam 2", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-2"), ("Mock Exam 3", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-3"), ("Mock Exam 4", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-4"),
+    ("Mock Exam 2: the real SSG 535 2024/25 paper", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-2"),
+    ("Mock Exam 3: Gini trees, naive Bayes, KNN and clustering", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-3"),
+    ("Mock Exam 4: Bayesian networks, kernels, LVQ and PCA", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-4"),
+    ("Mock Exam 5: the whole course, mixed", "old-unilag-systems-engineering/500l/ssg-535-mock-exam-5"),
+    ("The SSG 535 question bank", "machine-learning/question-bank"),
   ],
   "SSG 518": [
     ("Mock Exam 1: the real SSG 518 2025/26 paper", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-1"),

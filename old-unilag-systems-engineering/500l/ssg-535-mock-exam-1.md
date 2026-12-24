@@ -138,7 +138,7 @@ Age has the highest gain, so **Age is the best attribute for the root node.**
 
 All 10 days are classified correctly by this tree, because every leaf is pure.
 
-![The Buy Laptop decision tree: Age at the root; Youth goes to Student (No gives No, Yes gives Yes); Middle gives Yes; Senior goes to Credit Rating (Excellent gives No, Fair gives Yes).](images/paper-ml-laptop-tree.svg)
+![The Buy Laptop decision tree: Age at the root; Youth goes to Student (No gives No, Yes gives Yes); Middle gives Yes; Senior goes to Credit Rating (Excellent gives No, Fair gives Yes).](../../machine-learning/images/paper-ml-laptop-tree.svg)
 
 **What to check in your drawing:**
 
