@@ -60,6 +60,7 @@ You meet research everywhere at university: a final-year project, a seminar pape
 - [[research/mock-exam-2|Mock Exam 2]]: a second 3-hour whole-subject paper in the same format, with new questions.
 - [[research/mock-exam-3|Mock Exam 3]]: a third 3-hour whole-subject paper in the same format, with new questions.
 - [[research/question-bank|Research and Paper Writing Question Bank]]: extra worked practice questions for every part, with fresh numbers. No timer, no points.
+- **Studying GEG 411 Technical Communications?** Its three mock exams, starting with the real 2025/26 paper, are on [[old-unilag-systems-engineering/400l/geg-411-technical-communications|the GEG 411 course page]].
 - [[research/geg-411-question-bank|GEG 411 Question Bank]]: four GEG 411 Technical Communications past papers with model answers, each linked to its lesson.
 - **Checkpoint exams**: 1-hour papers after lessons 06, 13 and 20, each covering everything so far. Each sits in the lesson list above at its point: [[research/checkpoint-1|Checkpoint 1]], [[research/checkpoint-2|Checkpoint 2]] and [[research/checkpoint-3|Checkpoint 3]].
 

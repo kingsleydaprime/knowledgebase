@@ -254,10 +254,6 @@ Empirical (2 marks): experiments and results carry it, so the Results section gr
 
 </details>
 
-## About this mock exam
-
-Format: there is no past paper for this subject in the vault's sources (checked: `sources/` holds no SSG 530 or SSG 418 paper — SSG 530 appears only as a course listing, and the one past paper there is SSG 535, for machine learning), so this is a standard 3-hour whole-subject paper in university format — six case questions, answer any four, 20 marks each — written from the lessons, as the subject standard directs when no real exam exists to copy. Every number is asserted in `scripts/diagrams/research.py` (`wave28_mock_checks`, plus the earlier functions); the chart critique in Question 6 is drawn by the same script (`mock1_chart_critique`).
-
 ### (d) When to cite
 <!-- q: mcq id="8c7060e0" marks="5" -->
 
@@ -359,10 +355,6 @@ Her report has 6 pages of front matter (title page showing no number, then i–v
 **Revise:** [[research/22-what-reports-are|22 — What Reports Are]].
 
 </details>
-
-## About this mock exam
-
-Format: there is no past paper for this subject in the vault's sources (checked: `sources/` holds no SSG 530 or SSG 418 paper — SSG 530 appears only as a course listing), so this is a standard 3-hour whole-subject paper in university format — six case questions, answer any four, 20 marks each — written from the lessons. Every number is asserted in `scripts/diagrams/research.py` (`wave28_mock_checks`, `wave28_mock23_checks`, plus the earlier functions, including the gauge-calibration asserts); the decision-matrix bars in Question 5 are drawn by the same script (`mock3_stove_matrix`).
 
 ### (b) Theory depth
 <!-- q: exact id="7f0e00b7" marks="5" answer="22.1" -->

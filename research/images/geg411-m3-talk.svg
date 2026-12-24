@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" width="720" height="170" role="img">
+<title>The ten minutes of the talk: opening 1, three points of 2 minutes each, close 1 and questions 2</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="30.0" y="28.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">A ten-minute talk</text>
+<rect x="30.0" y="48.0" width="63.0" height="56.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="62.0" y="73.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Opening</text>
+<text x="62.0" y="92.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 min</text>
+<rect x="96.0" y="48.0" width="129.0" height="56.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="161.0" y="73.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Point 1</text>
+<text x="161.0" y="92.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 min</text>
+<rect x="228.0" y="48.0" width="129.0" height="56.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="293.0" y="73.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Point 2</text>
+<text x="293.0" y="92.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 min</text>
+<rect x="360.0" y="48.0" width="129.0" height="56.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="425.0" y="73.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Point 3</text>
+<text x="425.0" y="92.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 min</text>
+<rect x="492.0" y="48.0" width="63.0" height="56.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="524.0" y="73.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Close</text>
+<text x="524.0" y="92.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 min</text>
+<rect x="558.0" y="48.0" width="129.0" height="56.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.18"/>
+<text x="623.0" y="73.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Questions</text>
+<text x="623.0" y="92.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 min</text>
+<line x1="30.0" y1="110.0" x2="30.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="30.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="96.0" y1="110.0" x2="96.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="96.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="162.0" y1="110.0" x2="162.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="162.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="228.0" y1="110.0" x2="228.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="228.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="294.0" y1="110.0" x2="294.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="294.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="360.0" y1="110.0" x2="360.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="360.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="426.0" y1="110.0" x2="426.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="426.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="492.0" y1="110.0" x2="492.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="492.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="558.0" y1="110.0" x2="558.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="558.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="624.0" y1="110.0" x2="624.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="624.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="690.0" y1="110.0" x2="690.0" y2="118.0" stroke="#6b7280" stroke-width="1"/>
+<text x="690.0" y="134.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<text x="360.0" y="158.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">minutes from the start</text>
+</svg>

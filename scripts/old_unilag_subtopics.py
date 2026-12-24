@@ -1178,8 +1178,10 @@ PAPERS.update({
 
 TCB = "research/geg-411-question-bank#"
 PAPERS.update({
-  "GEG 411": [("2025/26 paper", TCB + "2025/26 paper"), ("2024/25 paper", TCB + "2024/25 paper"),
-              ("2023/24 paper", TCB + "2023/24 paper"), ("2021/22 paper", TCB + "2021/22 paper")],
+  "GEG 411": [("Mock Exam 1: the real GEG 411 2025/26 paper", "old-unilag-systems-engineering/400l/geg-411-mock-exam-1"),
+              ("Mock Exam 2", "old-unilag-systems-engineering/400l/geg-411-mock-exam-2"), ("Mock Exam 3", "old-unilag-systems-engineering/400l/geg-411-mock-exam-3"),
+              ("2024/25 paper", TCB + "2024/25 paper"), ("2023/24 paper", TCB + "2023/24 paper"),
+              ("2021/22 paper", TCB + "2021/22 paper")],
 })
 
 

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img">
+<title>The five chapters of a project report in order, each with its main sub-headings, between the abstract and the references and appendices</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="18.0" width="680.0" height="40.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="34.0" y="43.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Abstract</text>
+<text x="236.0" y="43.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">problem, method, results, recommendation, in one page</text>
+<line x1="120.0" y1="58.0" x2="120.0" y2="70.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="70.0" x2="123.7" y2="61.8" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="70.0" x2="116.3" y2="61.8" stroke="#6b7280" stroke-width="1.4"/>
+<rect x="20.0" y="71.0" width="680.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="34.0" y="96.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1. Introduction</text>
+<text x="236.0" y="96.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">background · problem · aim and objectives · scope · significance</text>
+<line x1="120.0" y1="111.0" x2="120.0" y2="123.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="123.0" x2="123.7" y2="114.8" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="123.0" x2="116.3" y2="114.8" stroke="#6b7280" stroke-width="1.4"/>
+<rect x="20.0" y="124.0" width="680.0" height="40.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="34.0" y="149.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2. Literature review</text>
+<text x="236.0" y="149.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">key ideas · what others did · the gap</text>
+<line x1="120.0" y1="164.0" x2="120.0" y2="176.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="176.0" x2="123.7" y2="167.8" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="176.0" x2="116.3" y2="167.8" stroke="#6b7280" stroke-width="1.4"/>
+<rect x="20.0" y="177.0" width="680.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="34.0" y="202.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3. Methodology</text>
+<text x="236.0" y="202.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the design · data collection · analysis · validation</text>
+<line x1="120.0" y1="217.0" x2="120.0" y2="229.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="229.0" x2="123.7" y2="220.8" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="229.0" x2="116.3" y2="220.8" stroke="#6b7280" stroke-width="1.4"/>
+<rect x="20.0" y="230.0" width="680.0" height="40.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="34.0" y="255.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4. Results and discussion</text>
+<text x="236.0" y="255.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">tables and figures · what they mean</text>
+<line x1="120.0" y1="270.0" x2="120.0" y2="282.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="282.0" x2="123.7" y2="273.8" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="282.0" x2="116.3" y2="273.8" stroke="#6b7280" stroke-width="1.4"/>
+<rect x="20.0" y="283.0" width="680.0" height="40.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="34.0" y="308.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">5. Summary and conclusion</text>
+<text x="236.0" y="308.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">conclusion for each objective · recommendations</text>
+<line x1="120.0" y1="323.0" x2="120.0" y2="335.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="335.0" x2="123.7" y2="326.8" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="335.0" x2="116.3" y2="326.8" stroke="#6b7280" stroke-width="1.4"/>
+<rect x="20.0" y="336.0" width="680.0" height="40.0" fill="#6b7280" stroke="#6b7280" stroke-width="1.5" fill-opacity="0.13"/>
+<text x="34.0" y="361.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">References, appendices</text>
+<text x="236.0" y="361.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">every source cited · code, raw data, calculations</text>
+</svg>
