@@ -1,0 +1,21 @@
+{
+  "lesson": "builds/dynamic-language-in-python/03-python-values-in-disguise/index.md",
+  "run": [
+    [
+      "sh",
+      "test.sh",
+      "./suya.py"
+    ],
+    [
+      "./suya.py",
+      "fizzbuzz.suya"
+    ]
+  ],
+  "embedded": [
+    "busy.suya",
+    "fizzbuzz.suya",
+    "interp.py",
+    "scope.py",
+    "value.py"
+  ]
+}

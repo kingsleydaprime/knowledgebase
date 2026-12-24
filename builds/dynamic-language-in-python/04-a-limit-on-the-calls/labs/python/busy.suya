@@ -1,0 +1,8 @@
+# Makes a new text a million times, and keeps only the last one.
+let i = 0;
+let plate = "";
+while i < 1000000 {
+    plate = "plate " + i;
+    i = i + 1;
+}
+print plate;

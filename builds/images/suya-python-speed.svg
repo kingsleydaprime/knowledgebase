@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 244" width="640" height="244" role="img">
+<title>Time for fib(27): C 0.12 seconds, C++ 0.19, Rust 0.20, Go 0.31, Python 4.4</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="80.0" y="36.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<rect x="90.0" y="14.0" width="12.3" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="112.3" y="36.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.12 s</text>
+<text x="80.0" y="82.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">C++</text>
+<rect x="90.0" y="60.0" width="19.4" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="119.4" y="82.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.19 s</text>
+<text x="80.0" y="128.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Rust</text>
+<rect x="90.0" y="106.0" width="20.5" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="120.5" y="128.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.20 s</text>
+<text x="80.0" y="174.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Go</text>
+<rect x="90.0" y="152.0" width="31.7" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="131.7" y="174.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.31 s</text>
+<text x="80.0" y="220.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Python</text>
+<rect x="90.0" y="198.0" width="450.0" height="32.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="550.0" y="220.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">4.4 s</text>
+</svg>

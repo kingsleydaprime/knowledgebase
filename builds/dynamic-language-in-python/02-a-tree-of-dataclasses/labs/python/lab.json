@@ -1,0 +1,18 @@
+{
+  "lesson": "builds/dynamic-language-in-python/02-a-tree-of-dataclasses/index.md",
+  "run": [
+    [
+      "sh",
+      "test.sh",
+      "./suya.py"
+    ],
+    [
+      "./suya.py",
+      "price.suya"
+    ]
+  ],
+  "embedded": [
+    "parser.py",
+    "tree.py"
+  ]
+}

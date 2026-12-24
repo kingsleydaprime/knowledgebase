@@ -133,5 +133,6 @@ Checked against the [roadmap.sh Python track](https://roadmap.sh/python). Its to
 ## Related
 
 - [[languages/index|languages/]] — all the language subjects
+- [[builds/dynamic-language-in-python/index|A Dynamic Language in Python]]: use Python to build a small programming language, in five lessons
 - [[backend/frameworks/index|Choosing a Python framework]]
 - [[languages/06-python/interview/index|Python interview prep]]: what interviewers ask about all this.

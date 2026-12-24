@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 268" width="640" height="268" role="img">
+<title>One Suya call of sum takes five Python calls: call, exec_all, execute, evaluate for the plus, and evaluate for the next call</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="24.0" width="190.0" height="200.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="109.0" y="112.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">one Suya call</text>
+<text x="109.0" y="138.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">sum(3)</text>
+<rect x="236.0" y="24.0" width="390.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="252.0" y="47.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">call</text>
+<text x="350.0" y="47.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">makes the new scope</text>
+<rect x="236.0" y="64.0" width="390.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="252.0" y="87.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">exec_all</text>
+<text x="350.0" y="87.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">goes through the statements</text>
+<rect x="236.0" y="104.0" width="390.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="252.0" y="127.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">execute</text>
+<text x="350.0" y="127.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">return ...</text>
+<rect x="236.0" y="144.0" width="390.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="252.0" y="167.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">evaluate</text>
+<text x="350.0" y="167.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">n + ...</text>
+<rect x="236.0" y="184.0" width="390.0" height="36.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="252.0" y="207.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">evaluate</text>
+<text x="350.0" y="207.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">sum(n - 1)</text>
+<text x="431.0" y="250.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">five Python calls, and then sum(2) needs five more</text>
+</svg>

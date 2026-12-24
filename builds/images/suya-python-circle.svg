@@ -1,0 +1,46 @@
+<svg role="img" width="501pt" height="167pt"
+ viewBox="0.00 0.00 501.00 167.00" xmlns="http://www.w3.org/2000/svg">
+<title>The scope points to its names, the names point to f, and f points to the scope. Each has a count of 1, and that 1 comes from inside the circle, so 0 are left</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 149)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-149 482.5,-149 482.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M85.75,-68C85.75,-68 12,-68 12,-68 6,-68 0,-62 0,-56 0,-56 0,-12 0,-12 0,-6 6,0 12,0 12,0 85.75,0 85.75,0 91.75,0 97.75,-6 97.75,-12 97.75,-12 97.75,-56 97.75,-56 97.75,-62 91.75,-68 85.75,-68"/>
+<text xml:space="preserve" text-anchor="middle" x="48.88" y="-50.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">the scope</text>
+<text xml:space="preserve" text-anchor="middle" x="48.88" y="-35.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">count: 1</text>
+<text xml:space="preserve" text-anchor="middle" x="48.88" y="-20.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">from inside: 1</text>
+<text xml:space="preserve" text-anchor="middle" x="48.88" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">left: 0</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M283.75,-131C283.75,-131 210,-131 210,-131 204,-131 198,-125 198,-119 198,-119 198,-75 198,-75 198,-69 204,-63 210,-63 210,-63 283.75,-63 283.75,-63 289.75,-63 295.75,-69 295.75,-75 295.75,-75 295.75,-119 295.75,-119 295.75,-125 289.75,-131 283.75,-131"/>
+<text xml:space="preserve" text-anchor="middle" x="246.88" y="-113.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">its names</text>
+<text xml:space="preserve" text-anchor="middle" x="246.88" y="-98.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">count: 1</text>
+<text xml:space="preserve" text-anchor="middle" x="246.88" y="-83.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">from inside: 1</text>
+<text xml:space="preserve" text-anchor="middle" x="246.88" y="-68.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">left: 0</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M98.32,-49.57C125.75,-58.39 160.21,-69.47 188.93,-78.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="187.73,-81.25 196.2,-81.03 189.44,-75.92 187.73,-81.25"/>
+<text xml:space="preserve" text-anchor="middle" x="147.88" y="-81.32" font-family="Helvetica,Arial,sans-serif" font-size="11.00">names</text>
+<text xml:space="preserve" text-anchor="middle" x="147.88" y="-70.07" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> </text>
+</g>
+<g id="node3" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M452.5,-68C452.5,-68 378.75,-68 378.75,-68 372.75,-68 366.75,-62 366.75,-56 366.75,-56 366.75,-12 366.75,-12 366.75,-6 372.75,0 378.75,0 378.75,0 452.5,0 452.5,0 458.5,0 464.5,-6 464.5,-12 464.5,-12 464.5,-56 464.5,-56 464.5,-62 458.5,-68 452.5,-68"/>
+<text xml:space="preserve" text-anchor="middle" x="415.62" y="-50.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">function f</text>
+<text xml:space="preserve" text-anchor="middle" x="415.62" y="-35.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">count: 1</text>
+<text xml:space="preserve" text-anchor="middle" x="415.62" y="-20.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">from inside: 1</text>
+<text xml:space="preserve" text-anchor="middle" x="415.62" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">left: 0</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M296.11,-78.78C315.29,-71.53 337.52,-63.13 357.51,-55.58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="358.3,-58.27 364.8,-52.83 356.32,-53.03 358.3,-58.27"/>
+<text xml:space="preserve" text-anchor="middle" x="331.25" y="-77.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00">f</text>
+<text xml:space="preserve" text-anchor="middle" x="331.25" y="-66.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> </text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M366.12,-28.24C344.6,-25.96 318.95,-23.62 295.75,-22.5 252.36,-20.41 241.41,-20.82 198,-22.5 168.14,-23.66 134.98,-26.12 107.61,-28.47"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="107.42,-25.68 99.69,-29.17 107.91,-31.26 107.42,-25.68"/>
+<text xml:space="preserve" text-anchor="middle" x="246.88" y="-34.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00">home</text>
+<text xml:space="preserve" text-anchor="middle" x="246.88" y="-23.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> </text>
+</g>
+</g>
+</svg>
