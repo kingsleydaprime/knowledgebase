@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" width="420" height="170" role="img">
+<title>The characters 1, 5, 0, 0 and a semicolon in boxes, with start under the first box and i under the semicolon</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="30.0" width="56.0" height="50.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="78.0" y="63.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="112.0" y="30.0" width="56.0" height="50.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="140.0" y="63.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5</text>
+<rect x="174.0" y="30.0" width="56.0" height="50.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="202.0" y="63.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<rect x="236.0" y="30.0" width="56.0" height="50.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="264.0" y="63.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<rect x="298.0" y="30.0" width="56.0" height="50.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="326.0" y="63.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">;</text>
+<path d="M 78 104 L 78 88 M 73 94 L 78 88 L 83 94" stroke="#059669" stroke-width="2" fill="none"/>
+<text x="78.0" y="120.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">start</text>
+<path d="M 326 104 L 326 88 M 321 94 L 326 88 L 331 94" stroke="#dc2626" stroke-width="2" fill="none"/>
+<text x="326.0" y="120.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">i</text>
+<text x="200.0" y="152.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the token is everything from start up to i: 1500</text>
+</svg>

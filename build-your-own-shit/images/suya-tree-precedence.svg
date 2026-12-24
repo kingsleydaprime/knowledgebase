@@ -1,0 +1,39 @@
+<svg role="img" width="205pt" height="194pt"
+ viewBox="0.00 0.00 205.00 194.00" xmlns="http://www.w3.org/2000/svg">
+<title>The tree for 1 + 2 * 3</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-176 187,-176 187,18 -18,18"/>
+<g id="node1" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="64" cy="-140" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="64" y="-134.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">+</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M42,-97C42,-97 12,-97 12,-97 6,-97 0,-91 0,-85 0,-85 0,-73 0,-73 0,-67 6,-61 12,-61 12,-61 42,-61 42,-61 48,-61 54,-67 54,-73 54,-73 54,-85 54,-85 54,-91 48,-97 42,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-73.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">1</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.66,-124.11C49.61,-116.06 43.34,-106.05 38.04,-97.61"/>
+</g>
+<g id="node3" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="101" cy="-79" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="101" y="-73.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">*</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M73.34,-124.11C78.99,-115.1 86.17,-103.65 91.79,-94.68"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M74,-36C74,-36 44,-36 44,-36 38,-36 32,-30 32,-24 32,-24 32,-12 32,-12 32,-6 38,0 44,0 44,0 74,0 74,0 80,0 86,-6 86,-12 86,-12 86,-24 86,-24 86,-30 80,-36 74,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="59" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">2</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M90.83,-63.72C85.01,-55.53 77.65,-45.2 71.47,-36.52"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M157,-36C157,-36 127,-36 127,-36 121,-36 115,-30 115,-24 115,-24 115,-12 115,-12 115,-6 121,0 127,0 127,0 157,0 157,0 163,0 169,-6 169,-12 169,-12 169,-24 169,-24 169,-30 163,-36 157,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="142" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">3</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M111.13,-63.42C116.83,-55.23 123.96,-44.95 129.94,-36.35"/>
+</g>
+</g>
+</svg>

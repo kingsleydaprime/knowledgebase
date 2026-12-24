@@ -31,6 +31,8 @@ By the end **you will run a non-trivial program written in your own language.** 
 
 **[Crafting Interpreters](https://craftinginterpreters.com) is the companion to this guide.** It builds exactly this — a tree-walker in Java, then a bytecode VM in C — and it's free. This guide is the language-agnostic map; that book is the detailed walkthrough.
 
+**Want every line shown and explained, in Go?** [[build-your-own-shit/25-your-own-language-in-go-1/index|Your Own Language in Go]] builds milestones 1 to 7 of this guide in four lessons.
+
 ## The build order
 <!-- bite: 8f371632-44d4-46c2-866b-abb5f402c98b -->
 

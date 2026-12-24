@@ -1,0 +1,54 @@
+<svg role="img" width="543pt" height="192pt"
+ viewBox="0.00 0.00 543.00 192.00" xmlns="http://www.w3.org/2000/svg">
+<title>table_one points to a scope with Table 1 and orders = 2, table_two points to a scope with Table 2 and orders = 1, and both scopes point to the outermost scope</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 174)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-174 525.25,-174 525.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M77.5,-140.5C77.5,-140.5 12,-140.5 12,-140.5 6,-140.5 0,-134.5 0,-128.5 0,-128.5 0,-114.5 0,-114.5 0,-108.5 6,-102.5 12,-102.5 12,-102.5 77.5,-102.5 77.5,-102.5 83.5,-102.5 89.5,-108.5 89.5,-114.5 89.5,-114.5 89.5,-128.5 89.5,-128.5 89.5,-134.5 83.5,-140.5 77.5,-140.5"/>
+<text xml:space="preserve" text-anchor="middle" x="44.75" y="-123.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">table_one</text>
+<text xml:space="preserve" text-anchor="middle" x="44.75" y="-108.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">function add</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M287,-156C287,-156 205.75,-156 205.75,-156 199.75,-156 193.75,-150 193.75,-144 193.75,-144 193.75,-99 193.75,-99 193.75,-93 199.75,-87 205.75,-87 205.75,-87 287,-87 287,-87 293,-87 299,-93 299,-99 299,-99 299,-144 299,-144 299,-150 293,-156 287,-156"/>
+<text xml:space="preserve" text-anchor="middle" x="246.38" y="-138.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">scope</text>
+<text xml:space="preserve" text-anchor="middle" x="246.38" y="-107.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">table = Table 1</text>
+<text xml:space="preserve" text-anchor="middle" x="246.38" y="-92.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">orders = 2</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M90.05,-121.5C117.74,-121.5 153.79,-121.5 184.19,-121.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="183.91,-124.3 191.91,-121.5 183.91,-118.7 183.91,-124.3"/>
+<text xml:space="preserve" text-anchor="middle" x="141.62" y="-122.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00">made in</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M77.5,-53.5C77.5,-53.5 12,-53.5 12,-53.5 6,-53.5 0,-47.5 0,-41.5 0,-41.5 0,-27.5 0,-27.5 0,-21.5 6,-15.5 12,-15.5 12,-15.5 77.5,-15.5 77.5,-15.5 83.5,-15.5 89.5,-21.5 89.5,-27.5 89.5,-27.5 89.5,-41.5 89.5,-41.5 89.5,-47.5 83.5,-53.5 77.5,-53.5"/>
+<text xml:space="preserve" text-anchor="middle" x="44.75" y="-36.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">table_two</text>
+<text xml:space="preserve" text-anchor="middle" x="44.75" y="-21.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">function add</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M287,-69C287,-69 205.75,-69 205.75,-69 199.75,-69 193.75,-63 193.75,-57 193.75,-57 193.75,-12 193.75,-12 193.75,-6 199.75,0 205.75,0 205.75,0 287,0 287,0 293,0 299,-6 299,-12 299,-12 299,-57 299,-57 299,-63 293,-69 287,-69"/>
+<text xml:space="preserve" text-anchor="middle" x="246.38" y="-51.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">scope</text>
+<text xml:space="preserve" text-anchor="middle" x="246.38" y="-20.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">table = Table 2</text>
+<text xml:space="preserve" text-anchor="middle" x="246.38" y="-5.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">orders = 1</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M90.05,-34.5C117.74,-34.5 153.79,-34.5 184.19,-34.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="183.91,-37.3 191.91,-34.5 183.91,-31.7 183.91,-37.3"/>
+<text xml:space="preserve" text-anchor="middle" x="141.62" y="-35.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00">made in</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M495.25,-119.5C495.25,-119.5 378,-119.5 378,-119.5 372,-119.5 366,-113.5 366,-107.5 366,-107.5 366,-47.5 366,-47.5 366,-41.5 372,-35.5 378,-35.5 378,-35.5 495.25,-35.5 495.25,-35.5 501.25,-35.5 507.25,-41.5 507.25,-47.5 507.25,-47.5 507.25,-107.5 507.25,-107.5 507.25,-113.5 501.25,-119.5 495.25,-119.5"/>
+<text xml:space="preserve" text-anchor="middle" x="436.62" y="-102.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">outermost scope</text>
+<text xml:space="preserve" text-anchor="middle" x="436.62" y="-71.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">make_counter</text>
+<text xml:space="preserve" text-anchor="middle" x="436.62" y="-56.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">table_one, table_two</text>
+<text xml:space="preserve" text-anchor="middle" x="436.62" y="-41.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">fib</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M299.31,-109.36C316.98,-105.23 337.14,-100.52 356.44,-96.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="356.91,-98.77 364.06,-94.23 355.63,-93.32 356.91,-98.77"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M299.31,-46.36C316.98,-50.4 337.14,-55 356.44,-59.41"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="355.63,-62.1 364.06,-61.15 356.88,-56.64 355.63,-62.1"/>
+</g>
+</g>
+</svg>

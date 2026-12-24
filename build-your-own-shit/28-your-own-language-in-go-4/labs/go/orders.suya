@@ -1,0 +1,21 @@
+# One counter for each table. Each one remembers its own number.
+fn make_counter(table) {
+    let orders = 0;
+    fn add() {
+        orders = orders + 1;
+        return table + ": " + orders;
+    }
+    return add;
+}
+
+let table_one = make_counter("Table 1");
+let table_two = make_counter("Table 2");
+print table_one();
+print table_one();
+print table_two();
+
+fn fib(n) {
+    if n < 2 { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+print fib(20);

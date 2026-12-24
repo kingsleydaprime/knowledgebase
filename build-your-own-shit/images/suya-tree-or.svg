@@ -1,0 +1,39 @@
+<svg role="img" width="205pt" height="194pt"
+ viewBox="0.00 0.00 205.00 194.00" xmlns="http://www.w3.org/2000/svg">
+<title>The tree for n less than 2 or ok</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176.4)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-176.4 187,-176.4 187,18 -18,18"/>
+<g id="node1" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="105" cy="-140.2" rx="18.2" ry="18.2"/>
+<text xml:space="preserve" text-anchor="middle" x="105" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="14.00">or</text>
+</g>
+<g id="node2" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="68" cy="-79" rx="18" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="68" y="-73.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">&lt;</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M95.47,-123.95C89.9,-115.05 82.91,-103.85 77.37,-94.99"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M157,-97C157,-97 127,-97 127,-97 121,-97 115,-91 115,-85 115,-85 115,-73 115,-73 115,-67 121,-61 127,-61 127,-61 157,-61 157,-61 163,-61 169,-67 169,-73 169,-73 169,-85 169,-85 169,-91 163,-97 157,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="142" y="-73.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">ok</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M114.53,-123.95C119.58,-115.87 125.81,-105.9 131.06,-97.5"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M42,-36C42,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 42,0 42,0 48,0 54,-6 54,-12 54,-12 54,-24 54,-24 54,-30 48,-36 42,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">n</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M57.87,-63.42C52.17,-55.23 45.04,-44.95 39.06,-36.35"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M125,-36C125,-36 95,-36 95,-36 89,-36 83,-30 83,-24 83,-24 83,-12 83,-12 83,-6 89,0 95,0 95,0 125,0 125,0 131,0 137,-6 137,-12 137,-12 137,-24 137,-24 137,-30 131,-36 125,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="110" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">2</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M78.17,-63.72C83.99,-55.53 91.35,-45.2 97.53,-36.52"/>
+</g>
+</g>
+</svg>
