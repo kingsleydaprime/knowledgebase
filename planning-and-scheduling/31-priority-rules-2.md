@@ -55,7 +55,7 @@ Scaling RAF and SAF is the currency conversion: each becomes "percent of the big
 ## Seeing the ranking CAF produces
 <!-- bite: a8530c3a-c47c-4ce4-8a07-790f905c9bfc -->
 
-![Scaled CAF ranking of the eight 2019/20 tasks: D and H tie at 100, then E 71.2, C 68.6, B 62.3, G 58.4, F 53.4 and A 48.1](images/ps-caf-rank.svg)
+![Scaled CAF ranking of the eight 2019/20 tasks: D and H tie at 100, then E 71.2, C 68.5, B 62.3, G 58.4, F 53.4 and A 48.1](images/ps-caf-rank.svg)
 
 That bar chart is the finished ranking of worked example 1 below — every value computed from the raw RAF and SAF scores by steps 2 to 5 above. Read it after working task A through by hand.
 
@@ -99,9 +99,9 @@ The 2019/20 paper (Question 1c) gives eight development tasks with PERT times in
 | --- | --- | --- | --- | --- | --- |
 | A | 0.171 | 36.2 | 46.8 | 40.5 | 48.1 |
 | B | 0.242 | 51.2 | 54.3 | 52.5 | 62.3 |
-| C | 0.333 | 70.5 | 38.6 | 57.7 | 68.6 |
+| C | 0.333 | 70.5 | 38.6 | 57.7 | 68.5 |
 | D | 0.473 | 100.0 | 60.5 | 84.2 | 100.0 |
-| E | 0.309 | 65.3 | 51.9 | 60.0 | 71.2 |
+| E | 0.309 | 65.3 | 51.9 | 59.9 | 71.2 |
 | F | 0.131 | 27.6 | 71.0 | 45.0 | 53.4 |
 | G | 0.342 | 72.2 | 14.5 | 49.1 | 58.4 |
 | H | 0.473 | 100.0 | 60.5 | 84.2 | 100.0 |

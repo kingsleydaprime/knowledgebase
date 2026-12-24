@@ -742,7 +742,7 @@ SUBTOPICS.update({
 
 PAPERS.update({
   "SSG 513": [("2019/20 paper", PSB + "2019/20 paper"), ("2020/21 marking scheme", PSB + "2020/21 marking scheme"),
-              ("2023/24 paper", PSB + "2023/24 paper"), ("2024/25 paper", PSB + "2024/25 paper"),
+              ("2023/24 paper", PSB + "2023/24 paper"), ("2024/25 paper", PSB + "2024/25 paper"), ("2025/26 paper", PSB + "2025/26 paper"),
               ("Class exercises and assignments", PSB + "Class exercises and assignments")],
   "SSG 517": [("The SSG 517 2025/26 paper", SIB + "SSG 517, 2025/26 paper"), ("The 2024/25 paper", SIB + "SSG 517, 2024/25 paper: data collection"),
               ("SSG 418 practice questions", SIB + "SSG 418 practice questions"), ("Likely questions beyond these papers", SIB + "Likely questions beyond these papers")],
@@ -1108,9 +1108,11 @@ SUBTOPICS.update({
 _G = "old-unilag-systems-engineering/500l/"
 PAPERS.update({
   "SSG 513": [
-    ("Mock Exam 1: the real SSG 513 2024/25 paper", _G + "ssg-513-mock-exam-1"),
-    ("The SSG 513 question bank: the 2019/20 to 2024/25 papers and practice questions", "planning-and-scheduling/ssg-513-question-bank"),
-    ("Mock Exam 2", _G + "ssg-513-mock-exam-2"), ("Mock Exam 3", _G + "ssg-513-mock-exam-3"),
+    ("Mock Exam 1: the real 2025/26 paper", _G + "ssg-513-mock-exam-1"),
+    ("Mock Exam 2: the real 2024/25 paper", _G + "ssg-513-mock-exam-2"),
+    ("Mock Exam 3: the real 2023/24 paper", _G + "ssg-513-mock-exam-3"),
+    ("Mock Exam 4", _G + "ssg-513-mock-exam-4"), ("Mock Exam 5", _G + "ssg-513-mock-exam-5"),
+    ("The SSG 513 question bank: the 2019/20 to 2025/26 papers and practice questions", "planning-and-scheduling/ssg-513-question-bank"),
     ("Checkpoint 1: projects, breakdown and networks", "planning-and-scheduling/checkpoint-1"),
     ("Checkpoint 2: networks, CPM and PERT", "planning-and-scheduling/checkpoint-2"),
     ("Checkpoint 3: crashing, resources and priority rules", "planning-and-scheduling/checkpoint-3"),

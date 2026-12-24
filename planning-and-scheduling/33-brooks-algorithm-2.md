@@ -64,7 +64,7 @@ Task F in this lesson is that big bus: long, hungry for both staff types, and bu
 | --- | --- | --- | --- | --- |
 | A | 5.83 | - | 4, 5 | 48.1 |
 | B | 4.33 | - | 6, 3 | 62.3 |
-| C | 3.00 | A | 4, 5 | 68.6 |
+| C | 3.00 | A | 4, 5 | 68.5 |
 | D | 2.17 | B | 5, 4 | 100.0 |
 | E | 2.83 | B | 3, 5 | 71.2 |
 | F | 10.33 | - | 6, 6 | 53.4 |
@@ -93,7 +93,7 @@ Task F in this lesson is that big bus: long, hungry for both staff types, and bu
 
 **TNOW = 7.17** (E finishes). Free: (4, 5). F needs 6 Type 1: hold.
 
-**TNOW = 12.33** (A finishes). Free: (8, 10). Ready: C, F. C (68.6) needs (4, 5): start C, 12.33 to 15.33. Free: (4, 5). F: hold.
+**TNOW = 12.33** (A finishes). Free: (8, 10). Ready: C, F. C (68.5) needs (4, 5): start C, 12.33 to 15.33. Free: (4, 5). F: hold.
 
 **TNOW = 15.33** (C finishes). Free: (8, 10). Ready: H, F. H (100) needs (5, 4): start H, 15.33 to 17.50. Free: (3, 6). F: hold.
 

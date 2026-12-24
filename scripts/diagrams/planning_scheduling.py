@@ -176,7 +176,7 @@ def check_lessons():
     assert 0.5 * 5 + 0.5 * 15 == 10 and close((1 / 5) * (4 / 8 + 5 / 10), 0.2) and close(6 + 0.6 / 6, 6.1)
     c = caf_table(TASKS_1920, [8, 10], 0.6)
     want = {'A': (0.171, 36.2, 46.8, 40.5, 48.1), 'B': (0.242, 51.2, 54.3, 52.5, 62.3),
-            'C': (0.333, 70.5, 38.6, 57.7, 68.6), 'D': (0.473, 100.0, 60.5, 84.2, 100.0),
+            'C': (0.333, 70.5, 38.6, 57.7, 68.5), 'D': (0.473, 100.0, 60.5, 84.2, 100.0),
             'E': (0.309, 65.3, 51.9, 60.0, 71.2), 'F': (0.131, 27.6, 71.0, 45.0, 53.4),
             'G': (0.342, 72.2, 14.5, 49.1, 58.4), 'H': (0.473, 100.0, 60.5, 84.2, 100.0)}
     for k, (raf, sraf, ssaf, caf, scaf) in want.items():
@@ -1421,8 +1421,8 @@ def priority_rules_pic():
 
 
 def caf_rank():
-    vals = [('D', 100.0), ('H', 100.0), ('E', 71.2), ('C', 68.6), ('B', 62.3), ('G', 58.4), ('F', 53.4), ('A', 48.1)]
-    s = Svg(640, 360, 'Scaled CAF ranking of the eight 2019/20 tasks: D and H tie at 100, then E 71.2, C 68.6, B 62.3, G 58.4, F 53.4 and A 48.1')
+    vals = [('D', 100.0), ('H', 100.0), ('E', 71.2), ('C', 68.5), ('B', 62.3), ('G', 58.4), ('F', 53.4), ('A', 48.1)]
+    s = Svg(640, 360, 'Scaled CAF ranking of the eight 2019/20 tasks: D and H tie at 100, then E 71.2, C 68.5, B 62.3, G 58.4, F 53.4 and A 48.1')
     s.text(320, 30, 'Scaled CAF by task (2019/20, w = 0.6 on RAF)', size=14, weight='bold')
     for i, (lab, v) in enumerate(vals):
         y = 56 + i * 36
@@ -1785,39 +1785,9 @@ if __name__ == '__main__':
     cp3_gantt()
 
 
-# ---------- Mock Exam 1 (2024/25 rework) numbers (appended) ----------
+# ---------- Mock Exam 4 numbers and sketch (appended) ----------
 
-def check_mock1():
-    # Dangote refinery AOA network from the bank: durations in hours, dummies 0
-    ref = {(1, 2): 24, (2, 3): 16, (2, 6): 16, (2, 8): 40, (2, 9): 24, (3, 4): 16, (3, 5): 8,
-           (4, 5): 0, (5, 7): 6, (6, 7): 0, (6, 14): 12, (7, 14): 36, (8, 14): 8, (9, 10): 16,
-           (9, 13): 4, (10, 11): 16, (10, 12): 24, (11, 12): 0, (12, 13): 8, (13, 14): 16, (14, 15): 8}
-    e, l, a, T = aoa(ref)
-    assert T == 120
-    assert [k for k, v in a.items() if v['TF'] == 0] == [(1, 2), (2, 9), (9, 10), (10, 12), (12, 13), (13, 14), (14, 15)]
-    for ij in [(2, 3), (3, 4), (4, 5), (5, 7), (7, 14)]:
-        assert a[ij]['TF'] == 14, ij
-    for ij in [(2, 6), (6, 7)]:
-        assert a[ij]['TF'] == 36, ij
-    for ij in [(2, 8), (8, 14)]:
-        assert a[ij]['TF'] == 40, ij
-    assert a[(3, 5)]['TF'] == 22 and a[(6, 14)]['TF'] == 60 and a[(9, 13)]['TF'] == 44
-    assert a[(10, 11)]['TF'] == 8 and a[(11, 12)]['TF'] == 8
-    assert e[15] == 120 and l[1] == 0
-    # Mock 1 scoring part (d): fresh candidate set standing in for the paper's twelve (data not in the bank)
-    score = lambda p, pay, cost: (p + 2 * pay) / cost  # noqa: E731
-    assert close(score(0.7, 10, 5), 4.14) and close(score(0.9, 8, 4), 4.225)
-    assert close(score(0.6, 14, 7), 4.0857, 1e-3) and close(score(0.5, 6, 2), 6.25)
-    print('Mock Exam 1 numbers check out')
-
-
-if __name__ == '__main__':
-    check_mock1()
-
-
-# ---------- Mock Exam 2 numbers and sketch (appended) ----------
-
-def check_mock2():
+def check_mock4():
     # Q1 CAF for the four fresh tasks, then the Brooks run on them
     tasks = {'P': (2, 4, 6, [4, 5]), 'Q': (1, 2, 3, [6, 3]), 'R': (3, 5, 7, [3, 6]), 'S': (2, 2, 2, [5, 5])}
     c = caf_table(tasks, [8, 10], 0.6)
@@ -1846,27 +1816,27 @@ def check_mock2():
     # Q5 mixed numbers
     assert 285 - 300 == -15 and close(285 / 310, 0.9194, 1e-3)
     assert close((0.75 + 30) / 6, 5.125) and close(6 + 12 / 0.75, 22)
-    print('Mock Exam 2 numbers check out')
+    print('Mock Exam 4 numbers check out')
 
 
-def mock2_aoa():
+def mock4_aoa():
     arrows = {(1, 2): '3', (1, 3): '5', (2, 3): 'dummy 0', (2, 4): '4', (3, 4): '2', (4, 5): '3'}
     e, l, _, _ = aoa({(1, 2): 3, (1, 3): 5, (2, 3): 0, (2, 4): 4, (3, 4): 2, (4, 5): 3})
     labels = {k: f'{k}\\n{e[k]} | {l[k]}' for k in e}
-    aoa_graph(arrows, 'ps-mock2-aoa.svg',
+    aoa_graph(arrows, 'ps-mock4-aoa.svg',
               'An arrow network sketch answer: 1-2 runs 3 days, 1-3 runs 5, a dummy runs 2 to 3, 2-4 runs 4, 3-4 runs 2 and 4-5 runs 3; '
               'event times are 0 and 0, 3 and 3, 5 and 5, 7 and 7, and 10 and 10; every arrow except the dummy is critical in orange',
               dummies={(2, 3)}, crit={(1, 2), (1, 3), (2, 4), (3, 4), (4, 5)}, event_labels=labels)
 
 
 if __name__ == '__main__':
-    check_mock2()
-    mock2_aoa()
+    check_mock4()
+    mock4_aoa()
 
 
-# ---------- Mock Exam 3 numbers and sketch (appended) ----------
+# ---------- Mock Exam 5 numbers and sketch (appended) ----------
 
-def check_mock3():
+def check_mock5():
     # Q1 chain crashing run
     acts = {'A': (3, []), 'B': (4, ['A']), 'C': (2, ['B'])}
     cr = {'A': (2, 1000, 1200), 'B': (2, 2000, 3000), 'C': (1, 1500, 1600)}
@@ -1887,18 +1857,18 @@ def check_mock3():
     assert s == {'A': (0, 3), 'B': (3, 5), 'C': (0, 4), 'D': (4, 6)}
     # Q5 line-of-balance and time-location readings
     assert 1 + 20 / 1.25 == 17 and close(8 * 0.6, 4.8)
-    print('Mock Exam 3 numbers check out')
+    print('Mock Exam 5 numbers check out')
 
 
-def mock3_crash():
+def mock5_crash():
     acts = {'A': (3, []), 'B': (4, ['A']), 'C': (2, ['B'])}
     cr = {'A': (2, 1000, 1200), 'B': (2, 2000, 3000), 'C': (1, 1500, 1600)}
     rows = crash_table(acts, cr, 300)
     rows_k = [(d, dc, tc / 1000) for d, dc, tc, _ in rows]
-    crash_curve(rows_k, 'ps-mock3-crash.svg',
+    crash_curve(rows_k, 'ps-mock5-crash.svg',
                 'Total cost in thousands of naira against duration for a three-activity chain: 7.2 at 9 days falling to an optimum of 6.9 at 7 days then rising to 7.3 at full crash on day 5')
 
 
 if __name__ == '__main__':
-    check_mock3()
-    mock3_crash()
+    check_mock5()
+    mock5_crash()

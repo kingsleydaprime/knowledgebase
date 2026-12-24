@@ -35,7 +35,7 @@ The subject has eight parts. Part 1 covers projects and project management, incl
 
 Part 3 draws network diagrams and dependencies, and ends with Checkpoint 1. Part 4 is the critical path method. Part 5 covers PERT, and ends with Checkpoint 2. Part 6 is crashing a project to finish sooner. Part 7 fits work to limited resources, covering allocation, smoothing and levelling, priority rules and **Brooks' Algorithm** in its two lessons, and ends with Checkpoint 3. Part 8 gathers project scoring models, chart forms, master scheduling, Microsoft Project and the PMT tool, earned value, leadership, teams, partnering and project closure.
 
-Each checkpoint is a 1-hour test on everything so far: after lessons 11, 23 and 33. For the SSG 513 exam, the question bank holds every question from the 2019/20, 2020/21, 2023/24 and 2024/25 papers, each pointing to the lesson that teaches it. Three mock exams give you 3-hour timed papers in the real format, with worked answers.
+Each checkpoint is a 1-hour test on everything so far: after lessons 11, 23 and 33. For the SSG 513 exam, the question bank holds every question from the 2019/20, 2020/21, 2023/24, 2024/25 and 2025/26 papers, each pointing to the lesson that teaches it. Five mock exams give you timed papers of 2 hours 30 minutes, with worked answers: the real 2025/26, 2024/25 and 2023/24 papers, and two more in the same format.
 
 ## Check your understanding
 <!-- bite: df453221-dcb3-46ee-a456-aebd6d93e19c -->

@@ -9,9 +9,9 @@ Every question from the SSG 513 (Techniques of Planning and Scheduling) papers t
 
 **How to use this:** attempt each question closed-book, on paper, as if in the exam. Then open the Check block, and if you're off, go to the linked lesson. The value is in the attempt.
 
-**Paper format:** every paper says **answer Question 1 and any two others**. Question 1 is worth 40 marks, the others 30.
+**Paper format:** the 2025/26 paper says **answer any four questions out of six**, 25 marks each, in 2 hours 30 minutes. The papers before it say **answer Question 1 and any two others**, with Question 1 worth 40 marks and the others 30. The 2025/26, 2024/25 and 2023/24 papers are worked in full as Mock Exams 1 to 3 on the [[old-unilag-systems-engineering/500l/ssg-513-techniques-of-planning-and-scheduling|SSG 513 course page]].
 
-**The most repeated items, so learn these cold:** the PERT A to J table (three papers), the A to D crash table (three papers), the four dependencies (four papers), the three-point estimate with a diagram (three papers), the resource short notes (three papers), the five characteristics (three papers), and the level-of-activity diagram (three papers).
+**The most repeated items, so learn these cold:** the PERT A to J table (three papers), the A to D crash table (four papers), the four precedence relationships (five papers), the three-point estimate with a diagram (four papers), the resource short notes (four papers), the characteristics of a project (four papers), and the level-of-activity diagram (four papers).
 
 ---
 
@@ -32,7 +32,7 @@ Every question from the SSG 513 (Techniques of Planning and Scheduling) papers t
 ### Question 2 (30 marks)
 
 - **(a)** Short notes: resource allocation, resource loading, resource scheduling. → [[planning-and-scheduling/27-resources-1|27 — Resources 1]]
-- **(b)** Explain the four types of dependency. → [[planning-and-scheduling/11-types-of-dependency|11 — Types of Dependency]]
+- **(b)** List the four dependency relationships in precedence diagramming (FS, SS, FF, SF). → [[planning-and-scheduling/12-precedence-relationships-1|12 — Precedence Relationships 1]]
 - **(c)** Crash table: A (3 days, crash 1, N4,000 to N14,000), B after A (7 to 3, N1,000 to N11,000), C after A (4 to 2, N4,000 to N18,000), D after C (5 to 2, N2,000 to N13,000). Fixed cost N4,500 per day. Draw the network, find the normal duration, the cost slopes and the normal total cost. (14) → [[planning-and-scheduling/25-crashing-2|25 — Crashing 2]]
 
   <details><summary>Check</summary>
@@ -134,7 +134,7 @@ Expected times P 3.67, Q 3.00, R 9.83, S 6.17, T 2.00, U 15.83, V 2.00, W 7.67; 
 ### Question 2 (30 marks)
 
 - **(a)** Resource short notes. → [[planning-and-scheduling/27-resources-1|27]]
-- **(b)** The four types of dependency. → [[planning-and-scheduling/11-types-of-dependency|11]]
+- **(b)** The four dependency relationships in precedence diagramming (FS, SS, FF, SF). → [[planning-and-scheduling/12-precedence-relationships-1|12]]
 - **(c)** The A to D crash table (A 4/2, B 8/5, C 5/4, D 5/3; costs as in lesson 25; fixed N3,500 per day). → [[planning-and-scheduling/25-crashing-2|25 — Crashing 2]]
 
   <details><summary>Check</summary>
@@ -208,7 +208,7 @@ Expected times P 3.67, Q 3.00, R 9.83, S 6.17, T 2.00, U 15.83, V 2.00, W 7.67; 
 
 - **(a)** Characteristics of a project. → [[planning-and-scheduling/01-what-a-project-is|01]]
 - **(b)** The five process groups. → [[planning-and-scheduling/04-pmbok-1|04]]
-- **(c)** The types of dependency. → [[planning-and-scheduling/11-types-of-dependency|11]]
+- **(c)** The four dependency relationships in precedence diagramming (FS, SS, FF, SF). → [[planning-and-scheduling/12-precedence-relationships-1|12]]
 - **(d)** PERT with a = t² − t, m = t, b = t² + t: find the expected time, standard deviation and the probability of finishing by t² + 2t. → [[planning-and-scheduling/22-pert-4|22]]
 
   <details><summary>Check</summary>
@@ -251,6 +251,54 @@ Expected times P 3.67, Q 3.00, R 9.83, S 6.17, T 2.00, U 15.83, V 2.00, W 7.67; 
   </details>
 
 - **(c)** The A to D crash table (as 2023/24 Question 2c). → [[planning-and-scheduling/25-crashing-2|25]]
+
+---
+
+## 2025/26 paper
+
+This paper changed the format: **answer any four questions out of six**, 25 marks each. It is worked in full in [[old-unilag-systems-engineering/500l/ssg-513-mock-exam-1|Mock Exam 1]].
+
+### Question 1 (25 marks)
+
+- **(a)** Seven characteristics of a project. (5) → [[planning-and-scheduling/01-what-a-project-is|01]]
+- **(b)** Explain rolling wave planning. (4) → [[planning-and-scheduling/07-rolling-wave-planning-and-reserves|07]]
+- **(c)** Four engineers work $x$ days at $(h + 2)$ hours, $(x - 1)$ days at $(h - 1)$ hours, $(x + 2)$ days at $h/2$ hours and $(x + 3)$ days at $(h + 4)$ hours. Find the total workload $W$ in terms of $x$ and $h$, then $h$ in terms of $x$ when $W = 200$. (10) → [[planning-and-scheduling/27-resources-1|27]]
+
+  <details><summary>Check</summary>
+
+  $W = 3.5xh + 5x + 3h + 13$, and $h = (374 - 10x)/(7x + 6)$.
+
+  </details>
+
+- **(d)** Level of activity, with a diagram. (6) → [[planning-and-scheduling/04-pmbok-1|04]]
+
+### Question 2 (25 marks)
+
+- **(a)** The three-point estimate, with a diagram. (6) → [[planning-and-scheduling/19-pert-1|19]]
+- **(b)** PERT with a parameter $t$. (6) → [[planning-and-scheduling/22-pert-4|22]] (Check as in 2024/25 Question 2d.)
+- **(c)** The PERT A to J network. (13) → [[planning-and-scheduling/20-pert-2|20]] (Check as in 2019/20 Question 5b.)
+
+### Question 3 (25 marks)
+
+- **(a)** Short notes: resource scheduling, allocation and loading. (6) → [[planning-and-scheduling/27-resources-1|27]]
+- **(b)** The network of 2023/24 Question 3c, now with a node diagram as well as the arrow diagram. (19) → [[planning-and-scheduling/16-critical-path-method-3|16]]
+
+### Question 4 (25 marks)
+
+- **(a)** Define ACTRES, ROT, scaled SAF, scaled RAF and scaled CAF. (5) → [[planning-and-scheduling/30-priority-rules-1|30]] and [[planning-and-scheduling/31-priority-rules-2|31]]
+- **(b)** The eight development tasks: scaled RAF, scaled SAF, scaled CAF and Brooks' algorithm. (20) → [[planning-and-scheduling/31-priority-rules-2|31]] and [[planning-and-scheduling/33-brooks-algorithm-2|33]] (Check as in 2019/20 Question 1c.)
+
+### Question 5 (25 marks)
+
+- **(a)** The triple constraint. (5) → [[planning-and-scheduling/03-the-triple-constraint|03]]
+- **(b)** The A to D crash table, with a fixed cost of N4,500 per day. (11) → [[planning-and-scheduling/25-crashing-2|25]] (Check as in 2019/20 Question 2c.)
+- **(c)** The Ota-Idiroko bridge, eleven activities A to K: the duration, and the probability that all paths finish by $T_e + 2$. (9) → [[planning-and-scheduling/21-pert-3|21]] (The same numbers as 2024/25 Question 3b.)
+
+### Question 6 (25 marks)
+
+- **(a)** The significance of resource-constraining. (3) → [[planning-and-scheduling/28-resources-2|28]]
+- **(b)** Four dependency relationships in precedence diagramming. (4) → [[planning-and-scheduling/12-precedence-relationships-1|12]]
+- **(c)** The software project crashing question. (18) → [[planning-and-scheduling/26-crashing-3|26]] (Check as in 2023/24 Question 1b.)
 
 ---
 
@@ -638,4 +686,4 @@ Week $\mathbf{10}$: start offset $2 + 10/1.25 = 2 + 8 = 10$.
 
 ## About this question bank
 
-Rebuilt from the author's SSG 513 study notes, section 9, which collect the four papers, the 2020/21 marking scheme, the class exercises and both assignments. Every figure in the Check blocks was recomputed in code, not copied from a marking scheme; where a scheme disagrees, the bank says so. The Part 1–8 sections at the end add new practice questions written from the lessons, with worked solutions; their figures are asserted in `scripts/diagrams/planning_scheduling.py` like the lessons'.
+Rebuilt from the author's SSG 513 study notes, section 9, which collect the 2019/20, 2023/24 and 2024/25 papers, the 2020/21 marking scheme, the class exercises and both assignments. Every figure in the Check blocks was recomputed in code, not copied from a marking scheme; where a scheme disagrees, the bank says so. The Part 1–8 sections at the end add new practice questions written from the lessons, with worked solutions; their figures are asserted in `scripts/diagrams/planning_scheduling.py` like the lessons'.
