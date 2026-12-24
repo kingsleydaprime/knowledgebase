@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 172" width="660" height="172" role="img">
+<title>fn bill(plates: number, price: number): number loses its names and becomes fn(number, number): number</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="24.0" y="30.0" width="32.0" height="38.0" fill="#d1fae5" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="40.0" y="55.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">fn</text>
+<rect x="60.0" y="30.0" width="54.0" height="38.0" fill="#e5e7eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="87.0" y="55.0" font-size="17" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">bill</text>
+<line x1="65.0" y1="49.0" x2="109.0" y2="49.0" stroke="#dc2626" stroke-width="2"/>
+<rect x="118.0" y="30.0" width="21.0" height="38.0" fill="#d1fae5" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="128.5" y="55.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">(</text>
+<rect x="143.0" y="30.0" width="87.0" height="38.0" fill="#e5e7eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="186.5" y="55.0" font-size="17" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plates:</text>
+<line x1="148.0" y1="49.0" x2="225.0" y2="49.0" stroke="#dc2626" stroke-width="2"/>
+<rect x="234.0" y="30.0" width="76.0" height="38.0" fill="#d1fae5" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="272.0" y="55.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">number</text>
+<rect x="314.0" y="30.0" width="21.0" height="38.0" fill="#d1fae5" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="324.5" y="55.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">,</text>
+<rect x="339.0" y="30.0" width="76.0" height="38.0" fill="#e5e7eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="377.0" y="55.0" font-size="17" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">price:</text>
+<line x1="344.0" y1="49.0" x2="410.0" y2="49.0" stroke="#dc2626" stroke-width="2"/>
+<rect x="419.0" y="30.0" width="76.0" height="38.0" fill="#d1fae5" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="457.0" y="55.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">number</text>
+<rect x="499.0" y="30.0" width="21.0" height="38.0" fill="#d1fae5" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="509.5" y="55.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">)</text>
+<rect x="524.0" y="30.0" width="98.0" height="38.0" fill="#d1fae5" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="573.0" y="55.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">: number</text>
+<text x="330.0" y="98.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">take away the names</text>
+<line x1="330.0" y1="104.0" x2="330.0" y2="122.0" stroke="#059669" stroke-width="1.8"/>
+<path d="M 325 116 L 330 122 L 335 116" stroke="#059669" stroke-width="1.8" fill="none"/>
+<text x="330.0" y="150.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">fn(number, number): number</text>
+</svg>

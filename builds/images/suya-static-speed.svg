@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 152" width="640" height="152" role="img">
+<title>Time for fib(27): dynamic 0.188 seconds, types with all checks kept 0.191, types with the checks taken out 0.183</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="204.0" y="36.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">dynamic</text>
+<rect x="214.0" y="14.0" width="324.8" height="32.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="548.8" y="36.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.188 s</text>
+<text x="204.0" y="82.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">types, all checks kept</text>
+<rect x="214.0" y="60.0" width="330.0" height="32.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="554.0" y="82.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.191 s</text>
+<text x="204.0" y="128.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">types, checks taken out</text>
+<rect x="214.0" y="106.0" width="316.2" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="540.2" y="128.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0.183 s</text>
+</svg>

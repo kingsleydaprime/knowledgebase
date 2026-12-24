@@ -1,0 +1,13 @@
+# What a table pays. Delivery is free from ₦5000.
+fn delivery(total: number): number {
+    if total >= 5000 { return 0; }
+    return 500;
+}
+
+fn bill(plates: number, price: number): number {
+    let total = plates * price;
+    return total + delivery(total);
+}
+
+print "₦" + bill(2, 1500);
+print "₦" + bill(4, 1500);

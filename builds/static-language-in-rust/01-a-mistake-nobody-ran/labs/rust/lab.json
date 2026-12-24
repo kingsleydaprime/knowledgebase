@@ -1,0 +1,26 @@
+{
+  "lesson": "builds/static-language-in-rust/01-a-mistake-nobody-ran/index.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "sh",
+      "-c",
+      "cargo run --quiet shop.suya 2>&1 | grep -qxF 'line 3: * needs number, but got text'"
+    ]
+  ],
+  "embedded": [
+    "shop.suya",
+    "src/check.rs",
+    "src/tests.rs",
+    "src/types.rs"
+  ]
+}

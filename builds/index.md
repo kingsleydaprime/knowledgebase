@@ -31,6 +31,12 @@ You build a small language called Suya, with variables, choices, loops and funct
 - [[builds/dynamic-language-in-cpp/index|A Dynamic Language in C++]]: 5 lessons. The same language, where things are freed at the closing brace, until a function needs one of them later.
 - [[builds/dynamic-language-in-python/index|A Dynamic Language in Python]]: 5 lessons. The same language with the least code, where Python frees everything for you and takes its price in speed.
 
+**A static language** (theory: [[compilers/05-type-systems-and-checking|Type Systems and Checking]])
+
+You give Suya types, such as `let price: number = 1500;`, and a checker that refuses a wrong program before its first line runs. It starts from a finished dynamic Suya.
+
+- [[builds/static-language-in-rust/index|A Static Language in Rust]]: 5 lessons. Do the dynamic one in Rust first, because this one continues its code.
+
 ## Related
 
 - [[languages/index|Languages]]: learn the language first, then build with it here.

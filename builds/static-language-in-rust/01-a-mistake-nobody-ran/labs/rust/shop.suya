@@ -1,0 +1,5 @@
+print "The shop is open.";
+if 1 > 2 {
+    print "rice" * 2;
+}
+print "The shop is closed.";

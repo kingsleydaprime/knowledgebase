@@ -97,7 +97,7 @@ They're often presented as competitors and mostly aren't.
 ## About this subject
 
 - **Level:** beginner to advanced.
-- **Sources:** cross-referenced against [roadmap.sh Rust](https://roadmap.sh/rust). A full project after the capstone: [[builds/dynamic-language-in-rust/index|A Dynamic Language in Rust]], in five lessons.
+- **Sources:** cross-referenced against [roadmap.sh Rust](https://roadmap.sh/rust). A full project after the capstone: [[builds/dynamic-language-in-rust/index|A Dynamic Language in Rust]], in five lessons, and then [[builds/static-language-in-rust/index|A Static Language in Rust]], which adds types to it in five more.
 - **Checked:** every complete programme was compiled and run on rustc 1.96.0, and intentional failures quote real compiler output. thiserror, anyhow, tokio and a real C FFI demo were run offline. Benchmark claims are measured pairs, or labelled modelled where they were not measured.
 - **Not covered yet:** embedded and `no_std` (it would connect to [[hardware/index|hardware/]]); WebAssembly; advanced type-level programming (GATs, HRTBs, typestate); `serde` in depth.
 
@@ -106,3 +106,4 @@ They're often presented as competitors and mostly aren't.
 - [[languages/index|Languages]] — the language/framework split rule
 - [[languages/02-go/index|Go]] · [[languages/01-java/index|Java]] — the other language courses
 - [[builds/dynamic-language-in-rust/index|A Dynamic Language in Rust]] — use Rust to build a small programming language
+- [[builds/static-language-in-rust/index|A Static Language in Rust]] — add a type checker to that language

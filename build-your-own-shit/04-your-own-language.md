@@ -33,6 +33,8 @@ By the end **you will run a non-trivial program written in your own language.** 
 
 **Want every line shown and explained?** [[builds/dynamic-language-in-go/index|A Dynamic Language in Go]], [[builds/dynamic-language-in-rust/index|A Dynamic Language in Rust]], [[builds/dynamic-language-in-c/index|A Dynamic Language in C]], [[builds/dynamic-language-in-cpp/index|A Dynamic Language in C++]] and [[builds/dynamic-language-in-python/index|A Dynamic Language in Python]] each build milestones 1 to 7 of this guide, a few files at a time. Pick the language you know.
 
+**Want types too?** [[builds/static-language-in-rust/index|A Static Language in Rust]] continues the Rust one, and adds a checker that finds mistakes before the program runs.
+
 ## The build order
 <!-- bite: 8f371632-44d4-46c2-866b-abb5f402c98b -->
 
