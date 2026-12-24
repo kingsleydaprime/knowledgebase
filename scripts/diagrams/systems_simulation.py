@@ -3671,7 +3671,7 @@ def ss22_m1_flow():
             'd [label="DISPOSE\\nCustomers leave", fillcolor="#fee2e2"];',
             'c -> p; p -> d;']
     dot_graph(body, 'ss-m1-arena-flow.svg',
-              'The mock 1 bank flowchart: CREATE with exponential arrivals of mean 5 minutes feeds PROCESS where '
+              'The bank flowchart: CREATE with exponential arrivals of mean 5 minutes feeds PROCESS where '
               'the teller seizes, delays NORM(4,1) and releases, then DISPOSE removes the customer',
               rankdir='LR')
 
@@ -3687,7 +3687,7 @@ def ss22_m2_pics():
     r = hand_sim([0, 2, 5, 11], [4, 3, 2, 2])
     assert [x[3] for x in r] == [4, 7, 9, 13] and [x[4] for x in r] == [0, 2, 2, 0]
     timeline(r, 'ss-m2-timeline.svg',
-             'A timeline for mock 2 from minute 0 to 13: customer 1 is served 0 to 4, customer 2 waits 2 to 4 and '
+             'A timeline from minute 0 to 13: customer 1 is served 0 to 4, customer 2 waits 2 to 4 and '
              'is served 4 to 7, customer 3 waits 5 to 7 and is served 7 to 9, and customer 4 is served 11 to 13 '
              'with no wait', 13)
     body = ['g [label="GENERATE 1.667,1", fillcolor="#fef3c7"];',
@@ -3700,12 +3700,12 @@ def ss22_m2_pics():
             'gate -> occ [label=" no, both busy"]; occ -> tr;',
             'tr -> gate [style=dashed, color="#b45309", constraint=false];']
     dot_graph(body, 'ss-m2-gpss.svg',
-              'Mock 2 telephone block diagram: GENERATE flows to a GATE checking the two-line storage; a free line '
+              'Telephone block diagram: GENERATE flows to a GATE checking the two-line storage; a free line '
               'goes through ENTER, ADVANCE 3,1, LEAVE, TABULATE and TERMINATE, while both lines busy sends the '
               'caller to Occupied for the redial wait and back through TRANSFER to the GATE')
 
 def ss22_m3_trajectory():
-    s = Svg(600, 380, 'Answer trajectory sketch for mock 3: the exact RC rise from 0 toward 10 volts over 4 seconds '
+    s = Svg(600, 380, 'Answer trajectory sketch: the exact RC rise from 0 toward 10 volts over 4 seconds '
                       'passing through 3.93 volts at t 1, with Euler h 1 points at 5 and 7.5 volts above the curve '
                       'at t 1 and t 2')
     p = Plot(s, 80, 35, 420, 280, 0, 4, 0, 11)

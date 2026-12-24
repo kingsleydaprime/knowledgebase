@@ -1,0 +1,41 @@
+<svg role="img" width="348pt" height="187pt"
+ viewBox="0.00 0.00 348.00 187.00" xmlns="http://www.w3.org/2000/svg">
+<title>State chart of the battery with three states, idle, charging and discharging: solar surplus starts charging, a shortage starts discharging, a full battery goes from charging to idle and an empty one from discharging to idle</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 168.76)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-168.76 329.76,-168.76 329.76,18 -18,18"/>
+<g id="node1" class="node">
+<ellipse fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" cx="27" cy="-70" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-64.97" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Idle</text>
+</g>
+<g id="node2" class="node">
+<ellipse fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" cx="262.51" cy="-122" rx="40.08" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="262.51" y="-116.97" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Charging</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M44.01,-84.38C57.96,-95.89 79.29,-111.21 101,-118 136.89,-129.23 179.54,-129.74 211.85,-127.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="212.03,-131.2 221.74,-126.96 211.51,-124.21 212.03,-131.2"/>
+<text xml:space="preserve" text-anchor="middle" x="133.62" y="-140.31" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">more solar</text>
+<text xml:space="preserve" text-anchor="middle" x="133.62" y="-129.06" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">than demand</text>
+</g>
+<g id="node3" class="node">
+<ellipse fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" cx="262.51" cy="-18" rx="49.26" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="262.51" y="-12.97" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Discharging</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M52.99,-64.44C89.99,-56.2 160.21,-40.56 208.88,-29.72"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="209.36,-33.2 218.36,-27.61 207.84,-26.37 209.36,-33.2"/>
+<text xml:space="preserve" text-anchor="middle" x="133.62" y="-65.23" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">less solar</text>
+<text xml:space="preserve" text-anchor="middle" x="133.62" y="-53.98" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">than demand</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M226.09,-114.11C182.29,-104.36 108.13,-87.85 64.05,-78.03"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="64.99,-74.65 54.47,-75.89 63.47,-81.48 64.99,-74.65"/>
+<text xml:space="preserve" text-anchor="middle" x="133.62" y="-101.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">battery full</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M216.78,-10.7C183.94,-7.06 138.68,-5.66 101,-17.75 82.55,-23.67 64.81,-36.16 51.43,-47.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="49.23,-44.72 44.05,-53.97 53.86,-49.97 49.23,-44.72"/>
+<text xml:space="preserve" text-anchor="middle" x="133.62" y="-18.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">battery empty</text>
+</g>
+</g>
+</svg>

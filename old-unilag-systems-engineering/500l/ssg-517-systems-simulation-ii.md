@@ -148,10 +148,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[old-unilag-systems-engineering/500l/ssg-517-mock-exam-1|Mock Exam 1: the 2025/26 SSG 517 paper format]]
+- [[old-unilag-systems-engineering/500l/ssg-517-mock-exam-1|Mock Exam 1: the real 2025/26 paper]]
+- [[old-unilag-systems-engineering/500l/ssg-517-mock-exam-2|Mock Exam 2: the real 2024/25 paper]]
+- [[old-unilag-systems-engineering/500l/ssg-517-mock-exam-3|Mock Exam 3: queues, GPSS and random numbers]]
+- [[old-unilag-systems-engineering/500l/ssg-517-mock-exam-4|Mock Exam 4: output, data and continuous systems]]
 - [[systems-simulation/ssg-517-question-bank|The SSG 418 and SSG 517 question bank]]
-- [[old-unilag-systems-engineering/500l/ssg-517-mock-exam-2|Mock Exam 2: queues, GPSS and random numbers]]
-- [[old-unilag-systems-engineering/500l/ssg-517-mock-exam-3|Mock Exam 3: output, data and continuous systems]]
 
 ## About this page
 

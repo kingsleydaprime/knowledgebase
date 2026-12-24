@@ -169,7 +169,7 @@ If busy periods also bring longer service, the two effects pile on top of each o
 5. **Averaging a mixture into one curve.** Worked example 2's mean of $25$ minutes describes almost no real treatment; keep the humps separate.
 6. **One rate for a peaked day.** Worked example 3's lunchtime $25$/hour is the hour that sizes the system; averaging it into the day staffs for a fiction.
 
-Every challenge here starts with how the data was collected in the first place. Next lesson covers collecting and preparing data in practice, using the 2024/25 paper's hospital and kiosk questions.
+Every challenge here starts with how the data was collected in the first place. Next lesson covers collecting and preparing data in practice, using the 2024/25 paper's hospital and bank questions.
 
 ## Limits: fixes are models too, with their own risks
 <!-- bite: d4092f2e-4655-45da-8665-c7ab6ec7cfd9 -->

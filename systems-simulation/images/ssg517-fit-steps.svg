@@ -1,0 +1,71 @@
+<svg role="img" width="334pt" height="440pt"
+ viewBox="0.00 0.00 334.00 440.00" xmlns="http://www.w3.org/2000/svg">
+<title>Flow of the fitting method: clean the data and split it by hour, draw a histogram, choose candidate distributions, estimate parameters, test the fit; if it passes use it, if not try another candidate, and if none fits use the empirical distribution</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 421.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-421.5 316.25,-421.5 316.25,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M173.38,-403.5C173.38,-403.5 87.62,-403.5 87.62,-403.5 81.62,-403.5 75.62,-397.5 75.62,-391.5 75.62,-391.5 75.62,-379.5 75.62,-379.5 75.62,-373.5 81.62,-367.5 87.62,-367.5 87.62,-367.5 173.38,-367.5 173.38,-367.5 179.38,-367.5 185.38,-373.5 185.38,-379.5 185.38,-379.5 185.38,-391.5 185.38,-391.5 185.38,-397.5 179.38,-403.5 173.38,-403.5"/>
+<text xml:space="preserve" text-anchor="middle" x="130.5" y="-386.85" font-family="Helvetica,Arial,sans-serif" font-size="12.00">1. Clean the data,</text>
+<text xml:space="preserve" text-anchor="middle" x="130.5" y="-374.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00">split it by hour</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M179.75,-340.5C179.75,-340.5 81.25,-340.5 81.25,-340.5 75.25,-340.5 69.25,-334.5 69.25,-328.5 69.25,-328.5 69.25,-316.5 69.25,-316.5 69.25,-310.5 75.25,-304.5 81.25,-304.5 81.25,-304.5 179.75,-304.5 179.75,-304.5 185.75,-304.5 191.75,-310.5 191.75,-316.5 191.75,-316.5 191.75,-328.5 191.75,-328.5 191.75,-334.5 185.75,-340.5 179.75,-340.5"/>
+<text xml:space="preserve" text-anchor="middle" x="130.5" y="-317.48" font-family="Helvetica,Arial,sans-serif" font-size="12.00">2. Draw a histogram</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M130.5,-367.18C130.5,-362.59 130.5,-357.5 130.5,-352.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="134,-352.59 130.5,-342.59 127,-352.59 134,-352.59"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M186.5,-277.5C186.5,-277.5 74.5,-277.5 74.5,-277.5 68.5,-277.5 62.5,-271.5 62.5,-265.5 62.5,-265.5 62.5,-253.5 62.5,-253.5 62.5,-247.5 68.5,-241.5 74.5,-241.5 74.5,-241.5 186.5,-241.5 186.5,-241.5 192.5,-241.5 198.5,-247.5 198.5,-253.5 198.5,-253.5 198.5,-265.5 198.5,-265.5 198.5,-271.5 192.5,-277.5 186.5,-277.5"/>
+<text xml:space="preserve" text-anchor="middle" x="130.5" y="-260.85" font-family="Helvetica,Arial,sans-serif" font-size="12.00">3. Choose a candidate</text>
+<text xml:space="preserve" text-anchor="middle" x="130.5" y="-248.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00">distribution</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M130.5,-304.18C130.5,-299.59 130.5,-294.5 130.5,-289.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="134,-289.59 130.5,-279.59 127,-289.59 134,-289.59"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M194.75,-214.5C194.75,-214.5 66.25,-214.5 66.25,-214.5 60.25,-214.5 54.25,-208.5 54.25,-202.5 54.25,-202.5 54.25,-190.5 54.25,-190.5 54.25,-184.5 60.25,-178.5 66.25,-178.5 66.25,-178.5 194.75,-178.5 194.75,-178.5 200.75,-178.5 206.75,-184.5 206.75,-190.5 206.75,-190.5 206.75,-202.5 206.75,-202.5 206.75,-208.5 200.75,-214.5 194.75,-214.5"/>
+<text xml:space="preserve" text-anchor="middle" x="130.5" y="-191.47" font-family="Helvetica,Arial,sans-serif" font-size="12.00">4. Estimate its parameters</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M130.5,-241.18C130.5,-236.59 130.5,-231.5 130.5,-226.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="134,-226.59 130.5,-216.59 127,-226.59 134,-226.59"/>
+</g>
+<g id="node5" class="node">
+<polygon fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" points="130.5,-151.5 35.75,-118 130.5,-84.5 225.25,-118 130.5,-151.5"/>
+<text xml:space="preserve" text-anchor="middle" x="130.5" y="-119.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">5. Does it pass</text>
+<text xml:space="preserve" text-anchor="middle" x="130.5" y="-106.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">the fit test?</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M130.5,-178.14C130.5,-173.66 130.5,-168.62 130.5,-163.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="134,-163.47 130.5,-153.47 127,-163.47 134,-163.47"/>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#059669" stroke-dasharray="5,2" d="M173.52,-136.62C191.1,-146.21 209.6,-159.98 219.5,-178.5 227.04,-192.61 227.94,-200.91 219.5,-214.5 214.28,-222.9 206.93,-229.75 198.66,-235.32"/>
+<polygon fill="#059669" stroke="#059669" points="197.1,-232.17 190.3,-240.3 200.68,-238.19 197.1,-232.17"/>
+<text xml:space="preserve" text-anchor="middle" x="261.87" y="-191.68" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#059669"> no, try another</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M103,-36C103,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 103,0 103,0 109,0 115,-6 115,-12 115,-12 115,-24 115,-24 115,-30 109,-36 103,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="57.5" y="-12.97" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Use it in the model</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M111.13,-91C100.7,-76.99 87.85,-59.74 77.34,-45.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="80.19,-43.6 71.41,-37.67 74.57,-47.78 80.19,-43.6"/>
+<text xml:space="preserve" text-anchor="middle" x="105.94" y="-55.42" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> yes</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fde68a" stroke="#1f2933" stroke-width="1.2" d="M255.38,-36C255.38,-36 151.62,-36 151.62,-36 145.62,-36 139.62,-30 139.62,-24 139.62,-24 139.62,-12 139.62,-12 139.62,-6 145.62,0 151.62,0 151.62,0 255.38,0 255.38,0 261.38,0 267.38,-6 267.38,-12 267.38,-12 267.38,-24 267.38,-24 267.38,-30 261.38,-36 255.38,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="203.5" y="-19.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">None fits: sample the</text>
+<text xml:space="preserve" text-anchor="middle" x="203.5" y="-6.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">data itself (empirical)</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M149.87,-91C160.3,-76.99 173.15,-59.74 183.66,-45.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="186.43,-47.78 189.59,-37.67 180.81,-43.6 186.43,-47.78"/>
+<text xml:space="preserve" text-anchor="middle" x="211.76" y="-61.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> no, and no</text>
+<text xml:space="preserve" text-anchor="middle" x="211.76" y="-49.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">candidate left</text>
+</g>
+</g>
+</svg>

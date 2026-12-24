@@ -1,6 +1,6 @@
 <svg role="img" width="496pt" height="72pt"
  viewBox="0.00 0.00 496.00 72.00" xmlns="http://www.w3.org/2000/svg">
-<title>The mock 1 bank flowchart: CREATE with exponential arrivals of mean 5 minutes feeds PROCESS where the teller seizes, delays NORM(4,1) and releases, then DISPOSE removes the customer</title>
+<title>The bank flowchart: CREATE with exponential arrivals of mean 5 minutes feeds PROCESS where the teller seizes, delays NORM(4,1) and releases, then DISPOSE removes the customer</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 54)">
 <polygon fill="white" stroke="none" points="-18,18 -18,-54 478.25,-54 478.25,18 -18,18"/>
 <g id="node1" class="node">

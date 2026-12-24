@@ -1,6 +1,6 @@
 <svg role="img" width="337pt" height="491pt"
  viewBox="0.00 0.00 337.00 491.00" xmlns="http://www.w3.org/2000/svg">
-<title>Mock 2 telephone block diagram: GENERATE flows to a GATE checking the two-line storage; a free line goes through ENTER, ADVANCE 3,1, LEAVE, TABULATE and TERMINATE, while both lines busy sends the caller to Occupied for the redial wait and back through TRANSFER to the GATE</title>
+<title>Telephone block diagram: GENERATE flows to a GATE checking the two-line storage; a free line goes through ENTER, ADVANCE 3,1, LEAVE, TABULATE and TERMINATE, while both lines busy sends the caller to Occupied for the redial wait and back through TRANSFER to the GATE</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 473.25)">
 <polygon fill="white" stroke="none" points="-18,18 -18,-473.25 318.78,-473.25 318.78,18 -18,18"/>
 <g id="node1" class="node">

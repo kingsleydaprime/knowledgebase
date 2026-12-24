@@ -1,0 +1,61 @@
+<svg role="img" width="391pt" height="344pt"
+ viewBox="0.00 0.00 391.00 344.00" xmlns="http://www.w3.org/2000/svg">
+<title>Flow diagram of the microgrid for one hour: if solar covers the demand, supply the load and charge the battery with what is left; if not, use the battery if it has enough charge, otherwise buy from the main grid</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 325.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-325.5 373.38,-325.5 373.38,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M147.38,-307.5C147.38,-307.5 24.12,-307.5 24.12,-307.5 18.12,-307.5 12.12,-301.5 12.12,-295.5 12.12,-295.5 12.12,-283.5 12.12,-283.5 12.12,-277.5 18.12,-271.5 24.12,-271.5 24.12,-271.5 147.38,-271.5 147.38,-271.5 153.38,-271.5 159.38,-277.5 159.38,-283.5 159.38,-283.5 159.38,-295.5 159.38,-295.5 159.38,-301.5 153.38,-307.5 147.38,-307.5"/>
+<text xml:space="preserve" text-anchor="middle" x="85.75" y="-290.85" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Next hour: read</text>
+<text xml:space="preserve" text-anchor="middle" x="85.75" y="-278.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00">solar power and demand</text>
+</g>
+<g id="node2" class="node">
+<polygon fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" points="85.75,-244.5 0,-211 85.75,-177.5 171.5,-211 85.75,-244.5"/>
+<text xml:space="preserve" text-anchor="middle" x="85.75" y="-212.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Solar covers</text>
+<text xml:space="preserve" text-anchor="middle" x="85.75" y="-199.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">the demand?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M85.75,-271.14C85.75,-266.66 85.75,-261.62 85.75,-256.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="89.25,-256.47 85.75,-246.47 82.25,-256.47 89.25,-256.47"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M105.12,-129.88C105.12,-129.88 16.38,-129.88 16.38,-129.88 10.38,-129.88 4.38,-123.88 4.38,-117.88 4.38,-117.88 4.38,-95.62 4.38,-95.62 4.38,-89.62 10.38,-83.62 16.38,-83.62 16.38,-83.62 105.12,-83.62 105.12,-83.62 111.12,-83.62 117.12,-89.62 117.12,-95.62 117.12,-95.62 117.12,-117.88 117.12,-117.88 117.12,-123.88 111.12,-129.88 105.12,-129.88"/>
+<text xml:space="preserve" text-anchor="middle" x="60.75" y="-114.47" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Supply the load;</text>
+<text xml:space="preserve" text-anchor="middle" x="60.75" y="-101.72" font-family="Helvetica,Arial,sans-serif" font-size="12.00">charge the battery</text>
+<text xml:space="preserve" text-anchor="middle" x="60.75" y="-88.97" font-family="Helvetica,Arial,sans-serif" font-size="12.00">with what is left</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M78.38,-179.87C75.41,-167.7 71.96,-153.6 68.91,-141.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="72.37,-140.55 66.6,-131.67 65.57,-142.21 72.37,-140.55"/>
+<text xml:space="preserve" text-anchor="middle" x="83.75" y="-154.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> yes</text>
+</g>
+<g id="node4" class="node">
+<polygon fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" points="239.75,-140.25 142,-106.75 239.75,-73.25 337.5,-106.75 239.75,-140.25"/>
+<text xml:space="preserve" text-anchor="middle" x="239.75" y="-108.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Enough charge</text>
+<text xml:space="preserve" text-anchor="middle" x="239.75" y="-95.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">in the battery?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M116.91,-189.31C140.14,-173.89 172.11,-152.66 197.61,-135.73"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="199.38,-138.75 205.78,-130.31 195.51,-132.92 199.38,-138.75"/>
+<text xml:space="preserve" text-anchor="middle" x="174.87" y="-154.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> no</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M212.62,-36C212.62,-36 138.88,-36 138.88,-36 132.88,-36 126.88,-30 126.88,-24 126.88,-24 126.88,-12 126.88,-12 126.88,-6 132.88,0 138.88,0 138.88,0 212.62,0 212.62,0 218.62,0 224.62,-6 224.62,-12 224.62,-12 224.62,-24 224.62,-24 224.62,-30 218.62,-36 212.62,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="175.75" y="-12.97" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Use the battery</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M220.55,-79.72C212.57,-68.91 203.33,-56.39 195.32,-45.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="198.31,-43.68 189.56,-37.71 192.68,-47.84 198.31,-43.68"/>
+<text xml:space="preserve" text-anchor="middle" x="215.58" y="-49.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> yes</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.2" d="M343.38,-36C343.38,-36 262.12,-36 262.12,-36 256.12,-36 250.12,-30 250.12,-24 250.12,-24 250.12,-12 250.12,-12 250.12,-6 256.12,0 262.12,0 262.12,0 343.38,0 343.38,0 349.38,0 355.38,-6 355.38,-12 355.38,-12 355.38,-24 355.38,-24 355.38,-30 349.38,-36 343.38,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="302.75" y="-19.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Buy the rest from</text>
+<text xml:space="preserve" text-anchor="middle" x="302.75" y="-6.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">the main grid</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M258.99,-79.25C266.7,-68.65 275.56,-56.45 283.28,-45.81"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="286.06,-47.94 289.1,-37.8 280.39,-43.83 286.06,-47.94"/>
+<text xml:space="preserve" text-anchor="middle" x="288.07" y="-49.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> no</text>
+</g>
+</g>
+</svg>

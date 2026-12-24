@@ -106,14 +106,14 @@ If you're revising for the SSG 418 or SSG 517 exam, the [[systems-simulation/ssg
 
 ### Exam support (SSG 418 and SSG 517)
 
-- [[systems-simulation/ssg-517-question-bank|SSG 418 and SSG 517 question bank]]: the 2025/26 SSG 517 paper, the 2024/25 data-collection questions, the SSG 418 practice questions and likely questions, unsolved, each pointing to the lesson that teaches it.
+- [[systems-simulation/ssg-517-question-bank|SSG 418 and SSG 517 question bank]]: the 2025/26 and 2024/25 SSG 517 papers, the SSG 418 practice questions and likely questions, unsolved, each pointing to the lesson that teaches it.
 
 ## Test yourself
 
 - **Question bank**: [[systems-simulation/ssg-517-question-bank|SSG 418 and SSG 517 Question Bank]]: the collected past papers and practice questions, unsolved, plus new solved practice for every part of the subject, each pointing to the lesson that teaches it.
 - **Checkpoint exams**: 1-hour papers after lessons 14, 25 and 37, each covering everything so far. Each sits in the lesson list above at the end of its lessons: [[systems-simulation/checkpoint-1|Checkpoint 1]], [[systems-simulation/checkpoint-2|Checkpoint 2]] and [[systems-simulation/checkpoint-3|Checkpoint 3]].
 
-The 3 mock exams in the real exam's format are on the course page, [[old-unilag-systems-engineering/500l/ssg-517-systems-simulation-ii|SSG 517 Systems Simulation II]], because they follow that course's paper.
+The 4 mock exams (the real 2025/26 and 2024/25 papers, then 2 of ours) are on the course page, [[old-unilag-systems-engineering/500l/ssg-517-systems-simulation-ii|SSG 517 Systems Simulation II]], because they follow that course's paper.
 
 ## Key ideas to remember
 

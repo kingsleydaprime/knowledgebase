@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What good input data is
 <!-- bite: 2a2844f3-506e-44bc-b2a5-eceefc349fc8 -->
 
-Lessons 29 to 31 assumed you already had data. But the model is only as honest as its data, so how do you collect it right and clean it before you fit? This lesson is about getting it and preparing it. It follows the 2024/25 paper's hospital and kiosk questions, using the author's own handwritten answers, so it doubles as exam practice.
+Lessons 29 to 31 assumed you already had data. But the model is only as honest as its data, so how do you collect it right and clean it before you fit? This lesson is about getting it and preparing it. It follows the 2024/25 paper's hospital and bank questions, using the author's own handwritten answers, so it doubles as exam practice.
 
 ## Think of it like this
 <!-- bite: c9a41dbe-57d1-46c9-9e9d-e98820ac9987 -->

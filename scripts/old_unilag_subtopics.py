@@ -688,6 +688,7 @@ SUBTOPICS.update({
     ], past=[
       ("2025/26 Q1: a manufacturing system", SIB + "Question 1: a manufacturing system"),
       ("2025/26 Q5: developing a smart microgrid model", SIB + "Question 5: developing a smart microgrid model"),
+      ("2024/25 Q5: a fleet of warehouse robots", SIB + "2024/25 Question 5: a fleet of warehouse robots"),
     ], practice=[
       ("SSG 418 Q1: a car assembly line", SIB + "Q1 (repeated as Q8): a car assembly line"),
     ]),
@@ -723,7 +724,10 @@ SUBTOPICS.update({
       S("The validation methods", SIM + "34-verification-and-validation-2#The validation methods", "Face validity, testing assumptions and comparing outputs with the real system.", True),
       S("Calibration", SIM + "34-verification-and-validation-2#Calibration", "Adjusting the model until its outputs match the real system's.", True),
       S("The limits of validation", SIM + "35-verification-and-validation-3#Credibility costs money", "No model is fully valid; more confidence costs more time and money.", True),
-    ], past=[("2025/26 Q2: credibility of a logistics model", SIB + "Question 2: credibility of a logistics model")]),
+    ], past=[
+      ("2025/26 Q2: credibility of a logistics model", SIB + "Question 2: credibility of a logistics model"),
+      ("2024/25 Q4: credibility of a supply chain model", SIB + "2024/25 Question 4: credibility of a supply chain model"),
+    ]),
     "Analysis of simulation input data": dict(subs=[
       S("The four steps of input analysis", SIM + "29-input-analysis-1#The four steps", "Collect the data, pick a distribution, estimate its parameters and test the fit.", True),
       S("Choosing a distribution", SIM + "30-input-analysis-2#Worked example 2: matching data to a distribution", "The shape of the data and how it arises suggest which distribution to try.", True),
@@ -732,7 +736,9 @@ SUBTOPICS.update({
     ], past=[
       ("2025/26 Q3: input modelling for urban traffic", SIB + "Question 3: input modelling for urban traffic"),
       ("2025/26 Q4: data challenges in a hospital model", SIB + "Question 4: data challenges in a hospital model"),
-      ("2024/25: data collection for a hospital and a kiosk", SIB + "SSG 517, 2024/25 paper: data collection"),
+      ("2024/25 Q1: data for an emergency department", SIB + "2024/25 Question 1: data for an emergency department"),
+      ("2024/25 Q2: customer arrivals at a bank", SIB + "2024/25 Question 2: customer arrivals at a bank"),
+      ("2024/25 Q3: fitting distributions for a call center", SIB + "2024/25 Question 3: fitting distributions for a call center"),
     ], practice=[("SSG 418 Q4: delivery times under uncertain weather", SIB + "Q4: delivery times under uncertain weather")]),
     "Analysis of simulation output data": dict(subs=[
       S("Replications", SIM + "36-output-analysis#Replications", "A model is run many times with different random numbers, because one run proves little."),
@@ -746,7 +752,7 @@ PAPERS.update({
   "SSG 513": [("2019/20 paper", PSB + "2019/20 paper"), ("2020/21 marking scheme", PSB + "2020/21 marking scheme"),
               ("2023/24 paper", PSB + "2023/24 paper"), ("2024/25 paper", PSB + "2024/25 paper"), ("2025/26 paper", PSB + "2025/26 paper"),
               ("Class exercises and assignments", PSB + "Class exercises and assignments")],
-  "SSG 517": [("The SSG 517 2025/26 paper", SIB + "SSG 517, 2025/26 paper"), ("The 2024/25 paper", SIB + "SSG 517, 2024/25 paper: data collection"),
+  "SSG 517": [("The SSG 517 2025/26 paper", SIB + "SSG 517, 2025/26 paper"), ("The 2024/25 paper", SIB + "SSG 517, 2024/25 paper"),
               ("SSG 418 practice questions", SIB + "SSG 418 practice questions"), ("Likely questions beyond these papers", SIB + "Likely questions beyond these papers")],
 })
 
@@ -1120,10 +1126,11 @@ PAPERS.update({
     ("Checkpoint 3: crashing, resources and priority rules", "planning-and-scheduling/checkpoint-3"),
   ],
   "SSG 517": [
-    ("Mock Exam 1: the 2025/26 SSG 517 paper format", _G + "ssg-517-mock-exam-1"),
+    ("Mock Exam 1: the real 2025/26 paper", _G + "ssg-517-mock-exam-1"),
+    ("Mock Exam 2: the real 2024/25 paper", _G + "ssg-517-mock-exam-2"),
+    ("Mock Exam 3: queues, GPSS and random numbers", _G + "ssg-517-mock-exam-3"),
+    ("Mock Exam 4: output, data and continuous systems", _G + "ssg-517-mock-exam-4"),
     ("The SSG 418 and SSG 517 question bank", "systems-simulation/ssg-517-question-bank"),
-    ("Mock Exam 2: queues, GPSS and random numbers", _G + "ssg-517-mock-exam-2"),
-    ("Mock Exam 3: output, data and continuous systems", _G + "ssg-517-mock-exam-3"),
   ],
   "ECN 451": [
     ("Mock Exam 1: the real 2025/2026 paper (set as GEG 501)", _G + "ecn-451-mock-exam-1"),

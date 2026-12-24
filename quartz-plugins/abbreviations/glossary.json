@@ -415,6 +415,7 @@
   "FAQ": "frequently asked questions",
   "FBX": "a common 3D interchange format for models, materials and animation (from FilmBox)",
   "FC": "first cost, the purchase and installation cost of an asset",
+  "FCFS": "first come, first served: customers are served in the order they arrive (the same rule as FIFO)",
   "FDM": "finite difference method",
   "FE": "Fundamentals of Engineering, the US licensing exam whose review slides the economics notes use",
   "FEA": "finite element analysis: predicting stress and deflection by splitting a part into many small elements",

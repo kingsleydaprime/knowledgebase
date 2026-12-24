@@ -1,0 +1,94 @@
+<svg role="img" width="494pt" height="541pt"
+ viewBox="0.00 0.00 494.00 541.00" xmlns="http://www.w3.org/2000/svg">
+<title>Conceptual model of the robot warehouse: an order arrives and waits for a free robot, the robot drives to storage, picks the goods and drives to a packing station, where they are packed and leave; the robot then checks its battery and either goes to charge or becomes free for the next order</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 523.25)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-523.25 476.12,-523.25 476.12,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="#9ca3af" stroke-dasharray="5,2" d="M20,-8C20,-8 354,-8 354,-8 360,-8 366,-14 366,-20 366,-20 366,-435.25 366,-435.25 366,-441.25 360,-447.25 354,-447.25 354,-447.25 20,-447.25 20,-447.25 14,-447.25 8,-441.25 8,-435.25 8,-435.25 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="187" y="-431.85" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Warehouse floor (system boundary)</text>
+</g>
+<g id="node1" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M181.5,-505.25C181.5,-505.25 120.5,-505.25 120.5,-505.25 114.5,-505.25 108.5,-499.25 108.5,-493.25 108.5,-493.25 108.5,-481.25 108.5,-481.25 108.5,-475.25 114.5,-469.25 120.5,-469.25 120.5,-469.25 181.5,-469.25 181.5,-469.25 187.5,-469.25 193.5,-475.25 193.5,-481.25 193.5,-481.25 193.5,-493.25 193.5,-493.25 193.5,-499.25 187.5,-505.25 181.5,-505.25"/>
+<text xml:space="preserve" text-anchor="middle" x="151" y="-482.23" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Order arrives</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fde68a" stroke="#1f2933" stroke-width="1.2" d="M187.12,-418.5C187.12,-418.5 114.88,-418.5 114.88,-418.5 108.88,-418.5 102.88,-412.5 102.88,-406.5 102.88,-406.5 102.88,-394.5 102.88,-394.5 102.88,-388.5 108.88,-382.5 114.88,-382.5 114.88,-382.5 187.12,-382.5 187.12,-382.5 193.12,-382.5 199.12,-388.5 199.12,-394.5 199.12,-394.5 199.12,-406.5 199.12,-406.5 199.12,-412.5 193.12,-418.5 187.12,-418.5"/>
+<text xml:space="preserve" text-anchor="middle" x="151" y="-401.85" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Queue: wait for</text>
+<text xml:space="preserve" text-anchor="middle" x="151" y="-389.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00">a free robot</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M151,-468.69C151,-457.67 151,-443.19 151,-430.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="154.5,-430.55 151,-420.55 147.5,-430.55 154.5,-430.55"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M208.12,-355.5C208.12,-355.5 93.88,-355.5 93.88,-355.5 87.88,-355.5 81.88,-349.5 81.88,-343.5 81.88,-343.5 81.88,-331.5 81.88,-331.5 81.88,-325.5 87.88,-319.5 93.88,-319.5 93.88,-319.5 208.12,-319.5 208.12,-319.5 214.12,-319.5 220.12,-325.5 220.12,-331.5 220.12,-331.5 220.12,-343.5 220.12,-343.5 220.12,-349.5 214.12,-355.5 208.12,-355.5"/>
+<text xml:space="preserve" text-anchor="middle" x="151" y="-338.85" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Robot drives to storage</text>
+<text xml:space="preserve" text-anchor="middle" x="151" y="-326.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00">and picks the goods</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M151,-382.18C151,-377.59 151,-372.5 151,-367.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="154.5,-367.59 151,-357.59 147.5,-367.59 154.5,-367.59"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M191.62,-292.5C191.62,-292.5 110.38,-292.5 110.38,-292.5 104.38,-292.5 98.38,-286.5 98.38,-280.5 98.38,-280.5 98.38,-268.5 98.38,-268.5 98.38,-262.5 104.38,-256.5 110.38,-256.5 110.38,-256.5 191.62,-256.5 191.62,-256.5 197.62,-256.5 203.62,-262.5 203.62,-268.5 203.62,-268.5 203.62,-280.5 203.62,-280.5 203.62,-286.5 197.62,-292.5 191.62,-292.5"/>
+<text xml:space="preserve" text-anchor="middle" x="151" y="-275.85" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Robot drives to a</text>
+<text xml:space="preserve" text-anchor="middle" x="151" y="-263.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00">packing station</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M151,-319.18C151,-314.59 151,-309.5 151,-304.46"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="154.5,-304.59 151,-294.59 147.5,-304.59 154.5,-304.59"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M318.75,-203.75C318.75,-203.75 229.25,-203.75 229.25,-203.75 223.25,-203.75 217.25,-197.75 217.25,-191.75 217.25,-191.75 217.25,-179.75 217.25,-179.75 217.25,-173.75 223.25,-167.75 229.25,-167.75 229.25,-167.75 318.75,-167.75 318.75,-167.75 324.75,-167.75 330.75,-173.75 330.75,-179.75 330.75,-179.75 330.75,-191.75 330.75,-191.75 330.75,-197.75 324.75,-203.75 318.75,-203.75"/>
+<text xml:space="preserve" text-anchor="middle" x="274" y="-180.72" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Goods are packed</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M175.89,-255.94C194.31,-242.95 219.63,-225.1 239.93,-210.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="241.75,-213.78 247.91,-205.15 237.72,-208.05 241.75,-213.78"/>
+</g>
+<g id="node6" class="node">
+<polygon fill="#fef3c7" stroke="#1f2933" stroke-width="1.2" points="104,-219.25 16,-185.75 104,-152.25 192,-185.75 104,-219.25"/>
+<text xml:space="preserve" text-anchor="middle" x="104" y="-187.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Robot battery</text>
+<text xml:space="preserve" text-anchor="middle" x="104" y="-174.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00">low?</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M141.49,-255.94C136.52,-246.77 130.24,-235.18 124.24,-224.11"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="127.43,-222.64 119.59,-215.52 121.27,-225.98 127.43,-222.64"/>
+</g>
+<g id="node9" class="node">
+<path fill="#e5e7eb" stroke="#1f2933" stroke-width="1.2" d="M446.12,-115C446.12,-115 385.88,-115 385.88,-115 379.88,-115 373.88,-109 373.88,-103 373.88,-103 373.88,-91 373.88,-91 373.88,-85 379.88,-79 385.88,-79 385.88,-79 446.12,-79 446.12,-79 452.12,-79 458.12,-85 458.12,-91 458.12,-91 458.12,-103 458.12,-103 458.12,-109 452.12,-115 446.12,-115"/>
+<text xml:space="preserve" text-anchor="middle" x="416" y="-91.97" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Order leaves</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M302.74,-167.19C324.29,-154.03 354.02,-135.86 377.61,-121.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="379.31,-124.52 386.02,-116.32 375.66,-118.54 379.31,-124.52"/>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.2" d="M147.88,-115C147.88,-115 116.12,-115 116.12,-115 110.12,-115 104.12,-109 104.12,-103 104.12,-103 104.12,-91 104.12,-91 104.12,-85 110.12,-79 116.12,-79 116.12,-79 147.88,-79 147.88,-79 153.88,-79 159.88,-85 159.88,-91 159.88,-91 159.88,-103 159.88,-103 159.88,-109 153.88,-115 147.88,-115"/>
+<text xml:space="preserve" text-anchor="middle" x="132" y="-91.97" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Charge</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M113.48,-155.38C116.52,-145.95 119.89,-135.52 122.91,-126.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="126.16,-127.48 125.9,-116.88 119.5,-125.33 126.16,-127.48"/>
+<text xml:space="preserve" text-anchor="middle" x="131.89" y="-128.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> yes</text>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.2" d="M99.38,-52C99.38,-52 40.62,-52 40.62,-52 34.62,-52 28.62,-46 28.62,-40 28.62,-40 28.62,-28 28.62,-28 28.62,-22 34.62,-16 40.62,-16 40.62,-16 99.38,-16 99.38,-16 105.38,-16 111.38,-22 111.38,-28 111.38,-28 111.38,-40 111.38,-40 111.38,-46 105.38,-52 99.38,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="70" y="-28.98" font-family="Helvetica,Arial,sans-serif" font-size="12.00">Robot is free</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" d="M91.11,-156.82C85.87,-144.29 80.29,-129.17 77,-115 73.12,-98.28 71.35,-79.15 70.56,-63.78"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="74.06,-63.76 70.18,-53.9 67.07,-64.03 74.06,-63.76"/>
+<text xml:space="preserve" text-anchor="middle" x="84.5" y="-92.17" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> no</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#1f2933" d="M114.4,-78.68C108.69,-73.06 102.23,-66.71 96.04,-60.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="98.52,-58.15 88.94,-53.63 93.61,-63.14 98.52,-58.15"/>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" stroke="#059669" stroke-dasharray="5,2" d="M111.78,-39.01C174.52,-47.52 291.21,-73.64 343,-152.25 399.51,-238.02 312.08,-289.96 233,-355.5 223.38,-363.47 212.09,-370.64 201.02,-376.77"/>
+<polygon fill="#059669" stroke="#059669" points="199.5,-373.61 192.3,-381.39 202.78,-379.8 199.5,-373.61"/>
+<text xml:space="preserve" text-anchor="middle" x="404.91" y="-233.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#059669"> takes the next order</text>
+</g>
+</g>
+</svg>

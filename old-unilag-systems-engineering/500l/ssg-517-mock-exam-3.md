@@ -1,11 +1,11 @@
 ---
-id: b26774fa-f989-48f5-9320-38526883115a
+id: b1170b8c-01fa-4089-b60b-68b0ccef2838
 kind: exam
 minutes: 120
 choose: 4
 ---
 
-# SSG 517 Mock Exam 3: Output, Data and Continuous Systems
+# SSG 517 Mock Exam 3: Queues, GPSS and Random Numbers
 
 A 2-hour mock in the SSG 517 format: answer four questions out of six, 15 marks each split 5 + 5 + 5, every question a short case study with fresh numbers. Sit it closed book, on paper, in one go.
 
@@ -13,269 +13,265 @@ A 2-hour mock in the SSG 517 format: answer four questions out of six, 15 marks 
 
 ## Question 1
 
-### (a) A fresh confidence interval
-<!-- q: exact id="66b15f88" marks="5" answer="0.936018" sigfigs="3" -->
+### (a) The third departure
+<!-- q: exact id="59a1c681" marks="5" answer="9" -->
 
-$20$ replications give a mean wait of $7.5$ minutes with standard deviation $2$ minutes. The $t$ value for $19$ degrees of freedom at $95\\%$ is $2.093$. What is the $95\\%$ half-width, in minutes? (5 marks)
-
-<details><summary>Solution</summary>
-
-Formula: half-width $= t \\cdot s/\\sqrt{n} = 2.093 \\times 2/\\sqrt{20} \\approx 4.186/4.472 \\approx \\mathbf{0.94}$ minutes (2 marks for the formula, 2 for substitution, 1 for the value), giving roughly $6.56$ to $8.44$ minutes.
-
-**Revise:** [[systems-simulation/36-output-analysis|36 — Output Analysis]].
-
-</details>
-
-### (b) Buying a narrower interval
-<!-- q: exact id="a2f3a52b" marks="5" answer="80" -->
-
-About how many replications in total would halve the half-width of part (a)? (5 marks)
+One server, FIFO: customers arrive at minutes $0$, $2$, $5$, $11$ with service times $4$, $3$, $2$, $2$ minutes. At what minute does the third customer leave? (5 marks)
 
 <details><summary>Solution</summary>
 
-Half-width shrinks like $1/\\sqrt{n}$ (2 marks), so halving it needs $2^2 = 4$ times the runs (2 marks): $20 \\times 4 = \\mathbf{80}$ replications (1 mark).
-
-**Revise:** [[systems-simulation/36-output-analysis|36 — Output Analysis]].
-
-</details>
-
-### (c) Warm‑up or not?
-<!-- q: open id="e5ee3a95" marks="5" -->
-
-Decide for each: (i) a bank that opens empty at 8 am and closes at 4 pm; (ii) a warehouse that runs non‑stop and is rarely empty at midnight. Warm‑up period or not, and why? (5 marks)
-
-<details><summary>Solution</summary>
-
-(i) No warm‑up (2 marks): the bank is a terminating simulation — each replication is one real day starting empty, exactly as the real bank does. (ii) Warm‑up and discard (3 marks): the warehouse is steady‑state, and starting every run with empty shelves that the real warehouse rarely has would bias early averages; discard the opening stretch, then average. Warm‑up is for artificial starts, not real ones.
-
-**Revise:** [[systems-simulation/36-output-analysis|36 — Output Analysis]].
-
-</details>
-
-## Question 2
-
-### (a) Matching distributions to hospital inputs
-<!-- q: mcq id="58fa89dd" marks="5" -->
-
-Which pairing of hospital-model inputs to distributions is correct?
-
-- [ ] Arrivals per hour: Normal; consultation time: Poisson
-- [x] Arrivals per hour: Poisson (counts); consultation time: gamma or lognormal (positive, skewed times)
-- [ ] Arrivals per hour: Exponential (counts); consultation time: Binomial
-- [ ] Both: Uniform, since nobody knows them exactly
-
-<details><summary>Solution</summary>
-
-Counts are discrete and point Poisson (with exponential gaps between arrivals); consultation times are continuous, positive and skewed, pointing to gamma/Weibull/lognormal rather than a normal that can go negative. Each pairing earns its marks; swapping discrete and continuous families loses them.
-
-**Revise:** [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2]].
-
-</details>
-
-### (b) A two‑hump treatment mixture
-<!-- q: exact id="c97e204c" marks="5" answer="20.8" -->
-Treatment times mix quick cases near $8$ minutes (probability $0.6$) with long cases near $40$ minutes (probability $0.4$). What is the overall mean treatment time, in minutes? (5 marks)
-
-<details><summary>Solution</summary>
-
-Formula: mixture mean $= 0.6 \\times 8 + 0.4 \\times 40 = 4.8 + 16 = \\mathbf{20.8}$ minutes (2 marks for the weighted formula, 2 for substitution, 1 for the value) — a mean almost no actual treatment takes, which is why the mixture stays split.
-
-**Revise:** [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]].
-
-</details>
-
-### (c) Expected arrivals in a peak window
-<!-- q: exact id="78424fdf" marks="5" answer="45" -->
-
-A clinic's NHPP rate is $30$ arrivals per hour between 12:00 and 13:30. How many arrivals are expected in that window? (5 marks)
-
-<details><summary>Solution</summary>
-
-Formula: expected $=$ rate $\\times$ period length $= 30 \\times 1.5 = \\mathbf{45}$ arrivals, at the constant rate held within the period — the per‑period NHPP handling of lesson 29, not one daily average.
-
-**Revise:** [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]].
-
-</details>
-
-## Question 3
-
-### (a) Euler on a decaying tank
-<!-- q: exact id="36088863" marks="5" answer="2.5" -->
-
-Euler on $dy/dt = -y/2$ with $h = 1$ from $y(0) = 10$: what is $y(2)$? (5 marks)
-
-<details><summary>Solution</summary>
-
-$y(1) = 10 + 1 \\times (-5) = 5$ (2 marks); slope at $5$ is $-2.5$, so $y(2) = 5 - 2.5 = \\mathbf{2.5}$ (3 marks for the second step and value), against exact $10e^{-1} \\approx 3.6788$.
-
-**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
-
-</details>
-
-### (b) RK4 on the same decay
-<!-- q: exact id="22cf5061" marks="5" answer="6.067708" sigfigs="3" -->
-
-RK4 on $dy/dt = -y/2$ with $h = 1$ from $y(0) = 10$: what is $y(1)$, to three significant figures? (5 marks)
-
-<details><summary>Solution</summary>
-
-Slopes: $k_1 = -5$, $k_2 = f(7.5) = -3.75$, $k_3 = f(8.125) = -4.0625$, $k_4 = f(5.9375) = -2.9688$ (3 marks for the four slopes). Increment $= (-5 + 2(-3.75) + 2(-4.0625) - 2.9688)/6 \\approx -3.9323$, so $y(1) \\approx 10 - 3.9323 = \\mathbf{6.07}$ (2 marks), against Euler's $5$ and exact $6.0653$ at $t = 1$.
-
-**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
-
-</details>
-
-### (c) Sketching the exact trajectory
-<!-- q: sketch id="282506b5" marks="5" -->
-
-Sketch $y(t) = 10(1 - e^{-t/2})$ volts for $0 \\le t \\le 4$ seconds, marking the points at $t = 1$ and $t = 2$. (5 marks)
-
-<details><summary>Solution</summary>
-
-![Answer trajectory sketch for mock 3: the exact RC rise from 0 toward 10 volts over 4 seconds passing through 3.93 volts at t 1, with Euler h 1 points at 5 and 7.5 volts above the curve at t 1 and t 2.](../../systems-simulation/images/ss-m3-trajectory.svg)
-
-What to check:
-- starts at $(0, 0)$, concave‑down rise toward $10$ without reaching it;
-- marked points $(1, 3.93)$ and $(2, 6.32)$ on the curve;
-- flattening slope throughout — the exact curve, not Euler's overshooting steps.
-
-**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
-
-</details>
-
-## Question 4
-
-### (a) GPSS operand range
-<!-- q: exact id="43838fb6" marks="5" answer="16" -->
-
-A drill model uses `GENERATE 20,4`. What is the smallest possible inter‑arrival time, in time units? (5 marks)
-
-<details><summary>Solution</summary>
-
-Formula: lower bound $= A - B = 20 - 4 = \\mathbf{16}$ time units (arrivals uniform from $16$ to $24$).
-
-**Revise:** [[systems-simulation/25-gpss-1|25 — GPSS/H 1]].
-
-</details>
-
-### (b) Expected utilisation
-<!-- q: exact id="3eb94078" marks="5" answer="0.75" accept="3/4|75%" -->
-
-The same drill is served by `ADVANCE 15,5`, one server. What utilisation should a long run expect? (5 marks)
-
-<details><summary>Solution</summary>
-
-Formula: expected utilisation $=$ mean service $/$ mean inter‑arrival $= 15/20 = \\mathbf{0.75}$ (2 marks for the ratio, 1 for each mean identified as the $A$ operands, 1 for the value).
-
-**Revise:** [[systems-simulation/14-measuring-a-queue-1|14 — Measuring a Queue 1]].
-
-</details>
-
-### (c) Reading the report
-<!-- q: open id="3429cf0d" marks="5" -->
-
-The drill report of part (b) shows utilisation $0.71$ after $100$ castings. A student declares the model buggy. Assess the claim. (5 marks)
-
-<details><summary>Solution</summary>
-
-Probably not buggy (2 marks): expected utilisation is $0.75$ and one run of $100$ castings is a random sample, so a reported $0.71$ sits within sampling variation of the expectation — the same judgement as the drill report's $0.879$ against $0.9$ in lesson 24. Before declaring a bug (2 marks): check the block counts all reach the run count, the queue/facility names pair correctly, and the `GENERATE` operands match the question (a common trap). A utilisation near half the expectation, by contrast, would indict the model (1 mark).
-
-**Revise:** [[systems-simulation/26-gpss-2|26 — GPSS/H 2]].
-
-</details>
-
-## Question 5
-
-### (a) An analytic gap
-<!-- q: exact id="b5f0f293" marks="5" answer="0.1" accept="10%|10" -->
-
-An analytic formula gives an average wait of $30$ minutes for a test case; the simulation reports $27$ minutes. What is the percentage gap, relative to the formula? (5 marks)
-
-<details><summary>Solution</summary>
-
-Formula: gap $= (30 - 27)/30 \\times 100 = \\mathbf{10\\%}$ (2 marks for the relative‑gap formula, 1 for substitution, 2 for the value with its judgement: a $10\\%$ gap on one run is a prompt to check replications and half‑widths, not yet a verdict).
-
-**Revise:** [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]].
-
-</details>
-
-### (b) Which validation is this?
-<!-- q: mcq id="d6041dc7" marks="5" -->
-
-A model is built on January–March data and then asked to reproduce April–June waits it has never seen. Which validation method is this?
-
-- [ ] Face validity
-- [ ] Sensitivity analysis
-- [x] Historical data validation
-- [ ] Comparison with analytic results
-
-<details><summary>Solution</summary>
-
-Historical data validation: built on part of the data, tested on the rest — the held‑back months are what make the test honest, exactly as calibration's held‑back data does in part (c)'s lesson.
-
-**Revise:** [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]].
-
-</details>
-
-### (c) Held‑back data in calibration
-<!-- q: open id="7ca5a07b" marks="5" -->
-
-During calibration of a stock model, every adjustment is judged against the same six months of sales. Why must some later months be kept aside, and what goes wrong if none are? (5 marks)
-
-<details><summary>Solution</summary>
-
-Calibration tunes the model until it fits the data it is judged on (2 marks). Held‑back months the tuner never saw test whether it learned the system or merely memorised those six months (2 marks). With no held‑back data, a perfect fit proves only overfitting, and the first unusual month exposes it (1 mark).
-
-**Revise:** [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]].
-
-</details>
-
-## Question 6
-
-### (a) A traced departure
-<!-- q: exact id="85877dc0" marks="5" answer="11" -->
-
-One server, in arrival order: arrivals at $1$, $3$, $8$ minutes with services $4$, $2$, $3$ minutes. At what minute does the third customer leave? (5 marks)
-
-<details><summary>Solution</summary>
-
-Customer 1: $1$ to $5$ (1 mark). Customer 2: starts $\\max(3, 5) = 5$, leaves $7$ (2 marks). Customer 3: starts $\\max(8, 7) = 8$, leaves $8 + 3 = \\mathbf{11}$ minutes (2 marks).
+Customer 1: $0$ to $4$ (1 mark). Customer 2: starts $\max(2, 4) = 4$, leaves $7$ (2 marks). Customer 3: starts $\max(5, 7) = 7$, leaves $7 + 2 = \mathbf{9}$ minutes (2 marks for the start rule applied again).
 
 **Revise:** [[systems-simulation/11-discrete-event-simulation|11 — Discrete-Event Simulation]].
 
 </details>
 
-### (b) Playback speed distortion
-<!-- q: mcq id="6105d501" marks="5" -->
+### (b) Mean delay for the same run
+<!-- q: exact id="f4e2188e" marks="5" answer="1" -->
 
-A $15$‑simulation‑minute bank day is played back in $3$ wall‑clock seconds, and a manager says the waits looked trivial. What is the chief reason the impression misleads?
-
-- [ ] The animation omitted the queue
-- [x] Playback ran at $5\\times$ speed: a $2$‑minute wait occupies $0.4$ wall seconds, so felt patience is the player's clock, not the system's
-- [ ] The teller was too fast
-- [ ] Statistics were not collected
+Same data: arrivals $0$, $2$, $5$, $11$ and services $4$, $3$, $2$, $2$ minutes, one server FIFO. What is the mean delay, in minutes? (5 marks)
 
 <details><summary>Solution</summary>
 
-Speed distortion (lesson 42): $15/3 = 5\\times$ playback compresses every wait fivefold on screen. The simulation minutes are unchanged; only the viewing clock moved, and any shown animation must state its factor.
+Delays (start $-$ arrival): $0$, $2$, $2$, $0$ (3 marks for the three starts, including customer 4 starting at its arrival $11$). Mean delay $= (0 + 2 + 2 + 0)/4 = \mathbf{1}$ minute (2 marks for the sum and division).
 
-**Revise:** [[systems-simulation/44-animating-simulation-models|44 — Animating Simulation Models]].
+**Revise:** [[systems-simulation/14-measuring-a-queue-1|14 — Measuring a Queue 1]].
 
 </details>
 
-### (c) Three paradigms, one queue, honestly run?
-<!-- q: open id="8b7a96ae" marks="5" -->
+### (c) The run on a timeline
+<!-- q: sketch id="411adc35" marks="5" -->
 
-Lessons 39–41 trace the same bank through SLX blocks, ProModel locations and Extend blocks. A report claims "the model was run in all three packages and they agreed on departures $5$, $10$, $15$". Assess the claim against this subject's evidence. (5 marks)
+Draw the run of part (a) on a timeline from $0$ to $13$, one row per customer, showing waiting and service. (5 marks)
 
 <details><summary>Solution</summary>
 
-The departures are right (1 mark) — arrivals $0$, $3$, $4$ with service $5$ give $5$, $10$, $15$ in every paradigm — but the runs never happened (2 marks): no SLX, ProModel or Extend installation exists in this vault, and each lesson ran a labelled Python hand‑simulation of the same logic instead, printing those very departures. Agreement across the three paradigm traces (2 marks) therefore evidences the shared queue arithmetic and its Python checks, not three package executions; claiming package runs would invent evidence the subject deliberately does not manufacture.
+![A timeline from minute 0 to 13: customer 1 is served 0 to 4, customer 2 waits 2 to 4 and is served 4 to 7, customer 3 waits 5 to 7 and is served 7 to 9, and customer 4 is served 11 to 13 with no wait.](../../systems-simulation/images/ss-m2-timeline.svg)
 
-**Revise:** [[systems-simulation/41-slx|41 — SLX]], [[systems-simulation/42-promodel|42 — ProModel]] and [[systems-simulation/43-extend|43 — Extend]].
+What to check:
+- customer 1 served $0$–$4$ with no wait;
+- customer 2 waiting $2$–$4$, then served $4$–$7$;
+- customer 3 waiting $5$–$7$, then served $7$–$9$;
+- customer 4 served $11$–$13$ with no wait after the idle gap $9$–$11$.
+
+**Revise:** [[systems-simulation/15-measuring-a-queue-2|15 — Measuring a Queue 2]].
+
+</details>
+
+## Question 2
+
+### (a) How many servers for stability?
+<!-- q: exact id="6dd24776" marks="5" answer="3" -->
+
+Customers arrive at $\lambda = 9$ per minute; each server handles $\mu = 4$ per minute. What is the fewest number of identical servers, sharing one line, that keeps the queue stable? (5 marks)
+
+<details><summary>Solution</summary>
+
+Offered load $a = 9/4 = 2.25$ (2 marks). Stability needs $\rho = a/c < 1$, i.e. $c > 2.25$ (2 marks), so $c = \mathbf{3}$ servers, giving $\rho = 0.75$ (1 mark). Two servers give $\rho = 1.125 > 1$: unstable.
+
+**Revise:** [[systems-simulation/17-the-mmc-queue|17 — The M/M/c Queue]].
+
+</details>
+
+### (b) Probability the system is empty
+<!-- q: exact id="f53c2090" marks="5" answer="0.0748" sigfigs="2" -->
+
+Same queue with $c = 3$: $\lambda = 9$, $\mu = 4$ per minute. What is $P_0$, the probability the system is empty? (5 marks)
+
+<details><summary>Solution</summary>
+
+$a = 2.25$, $\rho = 0.75$ (1 mark). Sum $n = 0..2$: $1 + 2.25 + 2.53125 = 5.78125$ (2 marks). Last term: $(a^3/3!)/(1-\rho) = (11.3906/6)/0.25 \approx 1.8984/0.25 \approx 7.5938$ (1 mark). $P_0 = 1/(5.78125 + 7.5938) \approx \mathbf{0.075}$ (1 mark).
+
+**Revise:** [[systems-simulation/17-the-mmc-queue|17 — The M/M/c Queue]].
+
+</details>
+
+### (c) Average wait for the same queue
+<!-- q: exact id="540fbede" marks="5" answer="0.1893" sigfigs="2" -->
+
+Same queue: $P(\text{wait}) \approx 7.5938 \times P_0 \approx 0.568$. What is $W_q$, the average wait in the queue, in minutes? (5 marks)
+
+<details><summary>Solution</summary>
+
+$L_q = P(\text{wait}) \times \rho/(1-\rho) \approx 0.568 \times 3 \approx 1.703$ customers (3 marks: formula, substitution, value). $W_q = L_q/\lambda \approx 1.703/9 \approx \mathbf{0.19}$ minutes (2 marks).
+
+**Revise:** [[systems-simulation/17-the-mmc-queue|17 — The M/M/c Queue]].
+
+</details>
+
+## Question 3
+
+### (a) The telephone block diagram
+<!-- q: sketch id="9aabd8aa" marks="5" -->
+
+Draw the block diagram for this telephone model: `GENERATE 1.667,1`; `GATE SNF Sets,Occupied`; `ENTER Sets`; `ADVANCE 3,1`; `LEAVE Sets`; `TABULATE Transit`; `TERMINATE 1`; with `Occupied: ADVANCE 5,1` then `TRANSFER ,Again`. `Sets` is a storage of capacity $2$. (5 marks)
+
+<details><summary>Solution</summary>
+
+![Telephone block diagram: GENERATE flows to a GATE checking the two-line storage; a free line goes through ENTER, ADVANCE 3,1, LEAVE, TABULATE and TERMINATE, while both lines busy sends the caller to Occupied for the redial wait and back through TRANSFER to the GATE.](../../systems-simulation/images/ss-m2-gpss.svg)
+
+What to check:
+- GATE as the decision diamond, with the yes path ENTER → ADVANCE → LEAVE → TABULATE → TERMINATE;
+- the no path Occupied (ADVANCE 5,1) → TRANSFER back to the GATE, forming the redial loop;
+- TABULATE immediately before TERMINATE, so $M1$ covers the whole attempt history.
+
+**Revise:** [[systems-simulation/26-gpss-2|26 — GPSS/H 2]].
+
+</details>
+
+### (b) One blocked caller's total time
+<!-- q: exact id="76bba2b0" marks="5" answer="6" -->
+
+In the model of part (a), a caller finds both lines busy, waits a drawn $4$ minutes in `Occupied`, then on the retry talks for a drawn $2$ minutes. What total time $M1$ is tabulated at `TABULATE Transit`? (5 marks)
+
+<details><summary>Solution</summary>
+
+$M1$ counts everything since creation (2 marks): redial wait $4$ (2 marks) plus talk time $2$ (1 mark) $= \mathbf{6}$ minutes. Tabulating just before TERMINATE is what lets it include the failed first attempt.
+
+**Revise:** [[systems-simulation/26-gpss-2|26 — GPSS/H 2]].
+
+</details>
+
+### (c) Adding a third line
+<!-- q: open id="f8039247" marks="5" -->
+
+The storage `Sets` is changed from capacity $2$ to capacity $3$. Explain two effects on the model and its tabulated transit times. (5 marks)
+
+<details><summary>Solution</summary>
+
+Fewer calls find all lines busy (2 marks): the GATE's no‑path to Occupied is taken less often, so fewer redial waits of about $5$ minutes are added into $M1$ and the tabulated transit‑time distribution shifts down and concentrates near the talk time (2 marks). Utilisation per line also falls (1 mark) — the same offered load spread over three lines instead of two — which the report's storage utilisation would show.
+
+**Revise:** [[systems-simulation/26-gpss-2|26 — GPSS/H 2]].
+
+</details>
+
+## Question 4
+
+### (a) One congruential step
+<!-- q: exact id="ccbd7b6e" marks="5" answer="38" -->
+
+Use the linear congruential method with $X_0 = 21$, $a = 11$, $c = 7$, $m = 100$. What is $X_1$? (5 marks)
+
+<details><summary>Solution</summary>
+
+Formula: $X_1 = (11 \times 21 + 7) \bmod 100 = 238 \bmod 100 = \mathbf{38}$ (full product 2 marks, remainder 2 marks, value 1 mark).
+
+**Revise:** [[systems-simulation/19-random-numbers-2|19 — Random Numbers 2]].
+
+</details>
+
+### (b) A KS gap
+<!-- q: exact id="c5424f2f" marks="5" answer="0.183333" sigfigs="2" -->
+
+Three random numbers are $0.15$, $0.5$, $0.85$. In the Kolmogorov‑Smirnov test, what is $D^+$? (5 marks)
+
+<details><summary>Solution</summary>
+
+Sorted, with $i/N = 1/3, 2/3, 1$: gaps $i/N - R_{(i)}$ are $0.183$, $0.167$, $0.15$ (3 marks for the three gaps). Largest: $D^+ \approx \mathbf{0.18}$ (2 marks).
+
+**Revise:** [[systems-simulation/21-testing-random-numbers-1|21 — Testing Random Numbers 1]].
+
+</details>
+
+### (c) A chi‑square statistic
+<!-- q: exact id="3d19140d" marks="5" answer="10.6" -->
+$60$ random numbers in $6$ equal classes give observed counts $18$, $12$, $10$, $8$, $7$, $5$. What is the chi‑square statistic? (5 marks)
+
+<details><summary>Solution</summary>
+
+Each class expects $60/6 = 10$ (1 mark). Squared deviations: $64, 4, 0, 4, 9, 25$, adding to $106$ (2 marks). $\chi_0^2 = 106/10 = \mathbf{10.6}$ (2 marks). Against $11.07$ for $5$ degrees of freedom at $\alpha = 0.05$ that would not reject uniformity — but the statistic itself is what was asked.
+
+**Revise:** [[systems-simulation/22-testing-random-numbers-2|22 — Testing Random Numbers 2]].
+
+</details>
+
+## Question 5
+
+### (a) The officer's utilisation
+<!-- q: exact id="60b9c7bd" marks="5" answer="0.75" accept="3/4|75%" -->
+
+Passengers arrive at a security desk with EXPO$(4)$ minutes between them; the check takes TRIA$(1, 2, 6)$ minutes. What utilisation should the officer have? (5 marks)
+
+<details><summary>Solution</summary>
+
+Triangular mean $= (1 + 2 + 6)/3 = 3$ minutes (2 marks). Utilisation $\approx$ mean service $/$ mean gap $= 3/4 = \mathbf{0.75}$ (3 marks: formula, substitution, value).
+
+**Revise:** [[systems-simulation/40-arena-4|40 — Arena 4]].
+
+</details>
+
+### (b) Expected denials
+<!-- q: exact id="ae44bec6" marks="5" answer="15" -->
+
+The desk's DECIDE by chance denies $5\%$ of passengers. Of $300$ passengers reaching it, how many are expected to be denied? (5 marks)
+
+<details><summary>Solution</summary>
+
+Formula: expected count $=$ total $\times$ probability $= 300 \times 0.05 = \mathbf{15}$ passengers (285 cleared), the expectation the two DISPOSE counts should hover around across replications.
+
+**Revise:** [[systems-simulation/40-arena-4|40 — Arena 4]].
+
+</details>
+
+### (c) Modelling walk‑aways
+<!-- q: open id="3f2afcca" marks="5" -->
+
+Passengers who see $6$ or more already waiting leave without joining. Write the Arena condition for this balking rule and say where its DISPOSE sits. (5 marks)
+
+<details><summary>Solution</summary>
+
+A condition‑based DECIDE **before** the PROCESS (2 marks), testing `NQ(queue) >= 6` on arrival (2 marks): true sends the passenger to its own Balked DISPOSE so lost customers are counted (1 mark); false continues into the queue and service as usual. Placing it after PROCESS would count nobody lost, since the decision must precede joining.
+
+**Revise:** [[systems-simulation/40-arena-4|40 — Arena 4]].
+
+</details>
+
+## Question 6
+
+### (a) One Euler step on the RC equation
+<!-- q: exact id="ffedb898" marks="5" answer="5" -->
+
+Euler on $dy/dt = (10 - y)/2$ with $h = 1$ from $y(0) = 0$: what is $y(1)$, in volts? (5 marks)
+
+<details><summary>Solution</summary>
+
+Slope at $0$: $(10 - 0)/2 = 5$ (2 marks). $y(1) = 0 + 1 \times 5 = \mathbf{5}$ volts (3 marks: step formula, substitution, value) — against exact $3.9347$, the usual Euler overshoot on this curve.
+
+**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
+
+</details>
+
+### (b) Why RK4 improves on it
+<!-- q: open id="3679950b" marks="5" -->
+
+Explain, with the RC numbers of part (a), why RK4 at the same step landed at $3.9323$ volts instead of Euler's $5$ volts. (5 marks)
+
+<details><summary>Solution</summary>
+
+Euler travels the whole step along the starting slope $5$, the steepest point of this concave‑down curve, so it overshoots (2 marks). RK4 samples four slopes — start $5$, two midpoints $3.75$ and $4.0625$, trial endpoint $2.9688$ — and steps by their weighted average $(5 + 2(3.75) + 2(4.0625) + 2.9688)/6 \approx 3.9323$ (2 marks for the sampled slopes and averaging), landing within $0.003$ of exact $3.9347$ (1 mark). Four evaluations buy the falling slope inside the step.
+
+**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
+
+</details>
+
+### (c) Stability at a reckless step
+<!-- q: mcq id="c59bfeeb" marks="5" -->
+
+Euler on $dy/dt = -y/2$ from $y(0) = 10$ is run with $h = 5$, producing $10, -15, 22.5, -33.75, \ldots$ What is the diagnosis?
+
+- [ ] The exact solution oscillates
+- [x] The step is unstable for this dynamics: each step multiplies the error by $1 - h/2 = -1.5$, flipping sign and growing
+- [ ] RK4 would diverge identically at every step size
+- [ ] The initial condition should have been $0$
+
+<details><summary>Solution</summary>
+
+Instability (lesson 45): at $h = 5$ Euler's amplification per step is $-1.5$, so the stepped values alternate and grow instead of decaying — a step‑size failure, not a property of the exact decay $10e^{-t/2}$.
+
+**Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
 
 </details>
 
 ## About this mock exam
 
-Format: the SSG 517 format evidenced in the question bank (2 hours, answer four of six, 15 marks split 5 + 5 + 5), applied to fresh case studies spanning output analysis, input data, continuous stepping, GPSS, verification and the language/animation lessons. Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; the trajectory picture comes from the same script.
+New questions in the format of the 2025/26 SSG 517 paper (2 hours, answer four of six, 15 marks split 5 + 5 + 5), applied to fresh case studies spanning lessons 09–45. Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; both pictures come from the same script run on the questions' own data.

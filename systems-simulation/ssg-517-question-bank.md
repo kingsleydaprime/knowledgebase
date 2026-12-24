@@ -5,7 +5,7 @@ kind: reference
 
 # SSG 418 and SSG 517 Question Bank
 
-Every past and practice question from SSG 418 (Systems Simulation 1: the 2021/22 and 2023/24 papers and the practice questions) and SSG 517 (Systems Simulation 2) that the author collected, in one place. The questions are left unsolved on purpose, and each one points to the lesson that teaches it.
+Every past and practice question from SSG 418 (Systems Simulation 1: the 2021/22 and 2023/24 papers and the practice questions) and SSG 517 (Systems Simulation 2: the 2024/25 and 2025/26 papers) that the author collected, in one place. The questions are left unsolved on purpose, and each one points to the lesson that teaches it. The two SSG 517 papers are solved in the mock exams.
 
 **How to use this:** attempt each question closed-book, on paper, as if in the exam. Then open the linked lesson and compare. The value is in the attempt.
 
@@ -15,59 +15,106 @@ Every past and practice question from SSG 418 (Systems Simulation 1: the 2021/22
 
 ## SSG 517, 2025/26 paper
 
-**Format:** answer four questions out of six in 2 hours; 15 marks each, split 5 + 5 + 5. Every question is a short case study. The wording below is rebuilt from the answer outlines in the author's notes, so check it against the paper itself.
+**Format:** answer any four questions out of six in 2 hours; 15 marks each, split 5 + 5 + 5. Every question is a short case study. The whole paper, with worked answers, is [[old-unilag-systems-engineering/500l/ssg-517-mock-exam-1|SSG 517 Mock Exam 1]].
 
 ### Question 1: a manufacturing system
 
-A plant produces in batches, its machines break down at random, customer demand is random, and demand is seasonal.
+A medium-scale manufacturing firm produces consumer goods in batches using semi-automated machines. Finished products are stored in a warehouse and dispatched based on stochastic customer demand. The system is affected by machine breakdowns, variable processing times, and seasonal demand fluctuations.
 
-- **(a)** Identify four input variables and three performance measures for a simulation of the system. → [[systems-simulation/28-model-building-2|28 — Model Building 2]]
-- **(b)** Explain the relationships between production rate, inventory level and customer demand, and how variability affects them. → [[systems-simulation/28-model-building-2|28 — Model Building 2]]
-- **(c)** Describe a conceptual model of the system, with its boundary, entities, resources, decision points and feedback. → [[systems-simulation/27-model-building-1|27 — Model Building 1]] and [[systems-simulation/07-types-and-components-of-simulation-models|07 — Types and Components of Simulation Models]]
+- **(a)** Identify and classify: (i) four key input variables (deterministic or stochastic); (ii) three relevant performance measures for evaluating system efficiency. (5 marks) → [[systems-simulation/28-model-building-2|28 — Model Building 2]]
+- **(b)** Analyse the relationships among production rate, inventory level, and customer demand. Explain how variability in one affects the others and overall system performance. (5 marks) → [[systems-simulation/28-model-building-2|28 — Model Building 2]]
+- **(c)** Develop a conceptual model of the system using a structured flow diagram or well-labelled process description. Clearly indicate system boundaries, feedback loops, and decision points. (5 marks) → [[systems-simulation/27-model-building-1|27 — Model Building 1]], [[systems-simulation/28-model-building-2|28 — Model Building 2]]
 
 ### Question 2: credibility of a logistics model
 
-Stakeholders doubt the outputs of a delivery network simulation.
+A logistics company has developed a simulation model to evaluate delivery performance across multiple distribution centres. However, stakeholders question the reliability of the model outputs.
 
-- **(a)** Distinguish verification, validation and calibration in this context. → [[systems-simulation/33-verification-and-validation-1|33 — Verification and Validation 1]]
-- **(b)** Explain face validity and why it matters here. → [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]]
-- **(c)** Describe how you would calibrate the model iteratively. → [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]]
+- **(a)** Clearly distinguish between verification, validation, and calibration within the context of this logistics simulation. (5 marks) → [[systems-simulation/33-verification-and-validation-1|33 — Verification and Validation 1]]
+- **(b)** Explain the concept of face validity and assess its importance in gaining stakeholder confidence in this case. (5 marks) → [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]]
+- **(c)** Describe the iterative calibration process and explain how it can be applied to improve the accuracy and credibility of the logistics simulation model. (5 marks) → [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]]
 
 ### Question 3: input modelling for urban traffic
 
-- **(a)** What is input analysis, and why is it important for a traffic model? → [[systems-simulation/29-input-analysis-1|29 — Input Analysis 1]]
-- **(b)** Distinguish discrete and continuous input variables, with traffic examples and suitable distributions. → [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2]]
-- **(c)** Give three factors that influence the choice of an input distribution. → [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2]]
+A transport planning agency is developing a simulation model for urban traffic flow. Data collected includes vehicle arrival times, travel speeds, and trip durations, all exhibiting variability.
+
+- **(a)** Explain the concept of input analysis and justify its importance in ensuring realistic simulation outcomes for this system. (5 marks) → [[systems-simulation/29-input-analysis-1|29 — Input Analysis 1]]
+- **(b)** Distinguish between discrete and continuous probability distributions, providing two relevant examples of each from the traffic system. (5 marks) → [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2]]
+- **(c)** Discuss three key factors that influence the choice of an appropriate probability distribution for modelling input data in this case. (5 marks) → [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2]]
 
 ### Question 4: data challenges in a hospital model
 
-- **(a)** Explain the challenges of insufficient data and of nonstationary data. → [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]]
-- **(b)** Explain how correlated data affects the model if it is ignored. → [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]]
-- **(c)** Describe techniques for handling correlated data and mixture distributions. → [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]]
+A healthcare system simulation is being developed to model patient flow in a busy urban hospital. However, the available data is incomplete, time-dependent, and exhibits interdependencies among variables.
+
+- **(a)** Discuss the challenges posed by: (i) lack of sufficient data; (ii) nonstationary (time-varying) data and their implications on model accuracy. (5 marks) → [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]]
+- **(b)** Explain how multivariate or correlated data (e.g., patient arrival rates and service times) can influence simulation outputs and decision-making. (5 marks) → [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]]
+- **(c)** Recommend appropriate modelling techniques for handling: (i) correlated data; (ii) mixture distributions, with brief justification. (5 marks) → [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]]
 
 ### Question 5: developing a smart microgrid model
 
-- **(a)** Define input parameters, performance measures, system variables and simulation assumptions, with examples from the microgrid. → [[systems-simulation/07-types-and-components-of-simulation-models|07 — Types and Components of Simulation Models]] and [[systems-simulation/28-model-building-2|28 — Model Building 2]]
-- **(b)** Describe five steps in developing the model, one sentence each about the microgrid. → [[systems-simulation/27-model-building-1|27 — Model Building 1]]
-- **(c)** Explain two techniques for representing the model, and when each is used. → [[systems-simulation/27-model-building-1|27 — Model Building 1]] (ways to write the model down)
+A smart microgrid system is to be simulated to evaluate energy distribution efficiency under varying demand and renewable energy supply conditions.
+
+- **(a)** Define the following within the context of the microgrid simulation: (i) input parameters; (ii) performance measures; (iii) system variables; (iv) simulation assumptions. (5 marks) → [[systems-simulation/07-types-and-components-of-simulation-models|07 — Types and Components of Simulation Models]], [[systems-simulation/28-model-building-2|28 — Model Building 2]]
+- **(b)** Outline and explain five key steps involved in developing the simulation model for this system. (5 marks) → [[systems-simulation/27-model-building-1|27 — Model Building 1]]
+- **(c)** Discuss two appropriate representation techniques (e.g., flow diagrams, entity-relationship models, or state charts) and justify when each should be used in this case. (5 marks) → [[systems-simulation/27-model-building-1|27 — Model Building 1]]
 
 ### Question 6: a bank queue in Arena
 
-Inter-arrival times are exponential with mean 5 minutes, service times are normal with mean 4 and standard deviation 1 minute, one teller, first come first served.
+A bank branch operates a single-server queue for customer service. Customer interarrival times follow an exponential distribution (mean = 5 minutes), while service times follow a normal distribution (mean = 4 minutes, standard deviation = 1 minute). The queue discipline is First-Come, First-Served (FCFS).
 
-- **(a)** Describe the Arena modules and the flow of the model. → [[systems-simulation/37-arena-1|37 — Arena 1]] and [[systems-simulation/39-arena-3|39 — Arena 3]]
-- **(b)** Explain how you would set up the run: replication length, number of replications and time units. → [[systems-simulation/39-arena-3|39 — Arena 3]]
-- **(c)** Name three output measures and explain the decision each supports. → [[systems-simulation/39-arena-3|39 — Arena 3]]
+- **(a)** Describe how you would implement this system in Arena, including: (i) modules required (e.g., Create, Process, Dispose); (ii) logical flow of entities through the system; (iii) specification of arrival and service time distributions. (5 marks) → [[systems-simulation/37-arena-1|37 — Arena 1]], [[systems-simulation/39-arena-3|39 — Arena 3]]
+- **(b)** Explain how you would: (i) define resources and queues; (ii) set appropriate run parameters (replication length and number of replications); (iii) configure the collection of output statistics. (5 marks) → [[systems-simulation/39-arena-3|39 — Arena 3]]
+- **(c)** Identify three key performance measures obtainable from Arena (e.g., average waiting time, resource utilisation, queue length) and explain their relevance for operational decision-making in the bank. (5 marks) → [[systems-simulation/39-arena-3|39 — Arena 3]]
 
 ---
 
-## SSG 517, 2024/25 paper: data collection
+## SSG 517, 2024/25 paper
 
-- **(a)** For a hospital simulation, what data would you collect, and from what sources? → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]
-- **(b)** What challenges arise in collecting it, and what methods make it accurate and representative? → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]
-- **(c)** For a kiosk queue, compare three methods of collecting data, with a strength and a weakness of each. → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]
-- **(d)** What are the implications of missing or inconsistent data, and how would you handle them? → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]
-- **(e)** Describe a framework for preprocessing the data. → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]
+**Format:** answer any three questions out of five in 2 hours; 20 marks each. Every question is a short case study. The whole paper, with worked answers, is [[old-unilag-systems-engineering/500l/ssg-517-mock-exam-2|SSG 517 Mock Exam 2]].
+
+### 2024/25 Question 1: data for an emergency department
+
+A mid-sized urban hospital is experiencing long patient wait times in its emergency department. The hospital administration wants to use simulation to analyze patient flow and identify potential bottlenecks.
+
+- **(a)** Identify and classify at least five key types of data required for the simulation, explaining their relevance. (5 marks) → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]
+- **(b)** Evaluate the possible sources of this data and analyze challenges associated with data collection. (4 marks) → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]
+- **(c)** Propose systematic methods to enhance the accuracy and representativeness of the collected data. (5 marks) → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]], [[systems-simulation/28-model-building-2|28 — Model Building 2]] (collecting data well)
+- **(d)** Develop and justify a validation approach to ensure the simulation results reflect actual hospital performance. (6 marks) → [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]]
+
+### 2024/25 Question 2: customer arrivals at a bank
+
+A commercial bank has noticed fluctuating customer wait times at different hours of the day. You have been asked to develop a simulation model to analyze the customer arrival process.
+
+- **(a)** Compare and justify different data collection methods for recording customer arrival patterns. (4 marks) → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]
+- **(b)** Analyze the implications of missing or inconsistent data and formulate appropriate handling techniques. (4 marks) → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]
+- **(c)** Develop a data preprocessing framework, explaining its importance for accurate simulation results. (6 marks) → [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]]
+- **(d)** Recommend an appropriate probability distribution to model customer arrivals, providing a reasoned justification for your choice. (6 marks) → [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2]], [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]]
+
+### 2024/25 Question 3: fitting distributions for a call center
+
+A customer service call center records call arrival times and service durations for a week to optimize resource allocation and minimize wait times.
+
+- **(a)** Design a systematic approach for identifying the best-fit probability distribution for call arrival times and service durations. (5 marks) → [[systems-simulation/29-input-analysis-1|29 — Input Analysis 1]], [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2]]
+- **(b)** Select and justify appropriate statistical tests for validating the chosen probability distributions. (5 marks) → [[systems-simulation/29-input-analysis-1|29 — Input Analysis 1]], [[systems-simulation/22-testing-random-numbers-2|22 — Testing Random Numbers 2]] (the chi-square test), [[systems-simulation/21-testing-random-numbers-1|21 — Testing Random Numbers 1]] (the KS test)
+- **(c)** Critically examine potential challenges in fitting the probability distributions and propose strategies to overcome them. (5 marks) → [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]]
+- **(d)** Evaluate the impact of probability distribution selection on the accuracy and reliability of the simulation model. (5 marks) → [[systems-simulation/30-input-analysis-2|30 — Input Analysis 2]], [[systems-simulation/39-arena-3|39 — Arena 3]] (the Pollaczek-Khinchine formula)
+
+### 2024/25 Question 4: credibility of a supply chain model
+
+A simulation model for a supply chain network has been developed, but stakeholders are sceptical about its accuracy.
+
+- **(a)** Define and differentiate the concepts of model verification and validation in simulation. (4 marks) → [[systems-simulation/33-verification-and-validation-1|33 — Verification and Validation 1]]
+- **(b)** Outline a structured validation process to ensure the model accurately represents the real-world system. (4 marks) → [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]]
+- **(c)** Compare at least three techniques for assessing simulation results against actual system performance. (6 marks) → [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]], [[systems-simulation/36-output-analysis|36 — Output Analysis]]
+- **(d)** Propose strategies to address discrepancies between model predictions and real-world data, justifying your approach. (6 marks) → [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]], [[systems-simulation/35-verification-and-validation-3|35 — Verification and Validation 3]]
+
+### 2024/25 Question 5: a fleet of warehouse robots
+
+A warehouse uses a fleet of autonomous robots to move goods from storage to packing stations. The warehouse wants to optimize the efficiency of its autonomous robotic fleet through simulation.
+
+- **(a)** Develop a conceptual model for simulating the warehouse operations, detailing its key components. (4 marks) → [[systems-simulation/27-model-building-1|27 — Model Building 1]], [[systems-simulation/03-systems-and-their-components|03 — Systems and Their Components]]
+- **(b)** Identify and justify key variables and assumptions required for the simulation. (4 marks) → [[systems-simulation/28-model-building-2|28 — Model Building 2]]
+- **(c)** Define key performance metrics that should be tracked in the simulation and analyze their impact on system optimization. (6 marks) → [[systems-simulation/14-measuring-a-queue-1|14 — Measuring a Queue 1]], [[systems-simulation/17-the-mmc-queue|17 — The M/M/c Queue]]
+- **(d)** Evaluate potential challenges in implementing the simulation and recommend mitigation strategies. (6 marks) → [[systems-simulation/35-verification-and-validation-3|35 — Verification and Validation 3]], [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]]
 
 ---
 

@@ -13,7 +13,7 @@ A 1-hour test on lessons 01 to 37: the whole subject so far in outline — syste
 ## Question 1
 <!-- q: mcq id="b2938207" marks="3" -->
 
-A clinic model is designed to send $30\\%$ of patients to X‑ray, but a trace shows the code sends $3\\%$. Which check found this?
+A clinic model is designed to send $30\%$ of patients to X‑ray, but a trace shows the code sends $3\%$. Which check found this?
 
 - [x] Verification: the program doesn't match its design
 - [ ] Validation: the model doesn't match reality
@@ -22,7 +22,7 @@ A clinic model is designed to send $30\\%$ of patients to X‑ray, but a trace s
 
 <details><summary>Solution</summary>
 
-Verification. Program against design is verification's comparison; whether $30\\%$ matches the real clinic is validation's later question.
+Verification. Program against design is verification's comparison; whether $30\%$ matches the real clinic is validation's later question.
 
 **Revise:** [[systems-simulation/33-verification-and-validation-1|33 — Verification and Validation 1]].
 
@@ -43,7 +43,7 @@ Verification. Program against design is verification's comparison; whether $30\\
 
 ## Question 3
 <!-- q: exact id="3a09632e" marks="3" answer="2.287346" sigfigs="3" -->
-$12$ replications give a mean wait of $15$ minutes with standard deviation $3.6$ minutes. The $t$ value for $11$ degrees of freedom at $95\\%$ is $2.201$. What is the $95\\%$ half-width? (3 marks)
+$12$ replications give a mean wait of $15$ minutes with standard deviation $3.6$ minutes. The $t$ value for $11$ degrees of freedom at $95\%$ is $2.201$. What is the $95\%$ half-width? (3 marks)
 
 <details><summary>Solution</summary>
 
@@ -56,7 +56,7 @@ Formula: half-width $= t \cdot s/\sqrt{n} = 2.201 \times 3.6/\sqrt{12} \approx \
 ## Question 4
 <!-- q: sketch id="58a65e0f" marks="3" -->
 
-Using Question 3's numbers (mean $15$ minutes, half-width $2.29$ minutes), sketch the $95\\%$ confidence interval on a number line from $10$ to $20$ minutes. (3 marks)
+Using Question 3's numbers (mean $15$ minutes, half-width $2.29$ minutes), sketch the $95\%$ confidence interval on a number line from $10$ to $20$ minutes. (3 marks)
 
 <details><summary>Solution</summary>
 
@@ -65,7 +65,7 @@ Using Question 3's numbers (mean $15$ minutes, half-width $2.29$ minutes), sketc
 What to check:
 - the mean $15$ marked inside the interval, not at an end;
 - ends at $15 - 2.29 = 12.71$ and $15 + 2.29 = 17.29$;
-- symmetric about the mean, labelled $95\\%$.
+- symmetric about the mean, labelled $95\%$.
 
 **Revise:** [[systems-simulation/36-output-analysis|36 — Output Analysis]].
 
@@ -77,7 +77,7 @@ A calibrated model's route time is $54$ minutes against a real $60$ minutes. By 
 
 <details><summary>Solution</summary>
 
-Formula: error $= (\text{real} - \text{model})/\text{real} = (60 - 54)/60 = \mathbf{10\\%}$ fast.
+Formula: error $= (\text{real} - \text{model})/\text{real} = (60 - 54)/60 = \mathbf{10\%}$ fast.
 
 **Revise:** [[systems-simulation/34-verification-and-validation-2|34 — Verification and Validation 2]].
 
