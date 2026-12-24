@@ -1,0 +1,28 @@
+{
+  "lesson": "build-your-own-shit/31-your-own-language-in-rust-3/index.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "cargo",
+      "run",
+      "--quiet",
+      "fizzbuzz.suya"
+    ]
+  ],
+  "embedded": [
+    "src/env.rs",
+    "src/interp.rs",
+    "src/main.rs",
+    "fizzbuzz.suya",
+    "src/tests.rs"
+  ]
+}

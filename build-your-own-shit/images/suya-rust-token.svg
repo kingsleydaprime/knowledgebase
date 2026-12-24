@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 130" width="560" height="130" role="img">
+<title>Four tokens drawn as trays: Number with 1500 inside, Name with price inside, Word with a semicolon inside, and End with nothing inside</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="24.0" width="118.0" height="80.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="79.0" y="46.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Number</text>
+<rect x="40.0" y="60.0" width="78.0" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="79.0" y="81.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1500</text>
+<rect x="154.0" y="24.0" width="118.0" height="80.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="213.0" y="46.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Name</text>
+<rect x="174.0" y="60.0" width="78.0" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="213.0" y="81.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">price</text>
+<rect x="288.0" y="24.0" width="118.0" height="80.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="347.0" y="46.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Word</text>
+<rect x="308.0" y="60.0" width="78.0" height="32.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="347.0" y="81.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">;</text>
+<rect x="422.0" y="24.0" width="118.0" height="80.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="481.0" y="46.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">End</text>
+</svg>

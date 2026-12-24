@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210" width="520" height="210" role="img">
+<title>Four stack sizes for 1,000 nested calls: 2 MB and 4 MB crashed, 8 MB and 16 MB gave our message</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="66.0" y="41.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">2 MB</text>
+<rect x="80.0" y="20.0" width="32.0" height="30.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="122.0" y="40.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">crashed</text>
+<text x="66.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">4 MB</text>
+<rect x="80.0" y="64.0" width="64.0" height="30.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="154.0" y="84.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">crashed</text>
+<text x="66.0" y="129.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">8 MB</text>
+<rect x="80.0" y="108.0" width="128.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="218.0" y="128.0" font-size="13" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">reached our limit</text>
+<text x="66.0" y="173.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">16 MB</text>
+<rect x="80.0" y="152.0" width="256.0" height="30.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="346.0" y="172.0" font-size="13" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">reached our limit</text>
+</svg>

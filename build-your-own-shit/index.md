@@ -63,6 +63,11 @@ Each guide works in any programming language, and follows the same plan:
 26. [[build-your-own-shit/26-your-own-language-in-go-2/index|Your Own Language in Go 2]]: a parser that builds the tree, so `1 + 2 * 3` is 7.
 27. [[build-your-own-shit/27-your-own-language-in-go-3/index|Your Own Language in Go 3]]: variables, choices and loops, and your first real program in your own language.
 28. [[build-your-own-shit/28-your-own-language-in-go-4/index|Your Own Language in Go 4]]: functions, recursion and closures. A working language in about 750 lines.
+29. [[build-your-own-shit/29-your-own-language-in-rust-1/index|Your Own Language in Rust 1]]: the same small language in Rust. Words that carry their values, cut out without copying.
+30. [[build-your-own-shit/30-your-own-language-in-rust-2/index|Your Own Language in Rust 2]]: a tree of enums, and why it needs boxes.
+31. [[build-your-own-shit/31-your-own-language-in-rust-3/index|Your Own Language in Rust 3]]: running programs, and sharing a scope with `Rc` and `RefCell`.
+32. [[build-your-own-shit/32-your-own-language-in-rust-4/index|Your Own Language in Rust 4]]: functions and closures, by following the compiler's list.
+33. [[build-your-own-shit/33-your-own-language-in-rust-5/index|Your Own Language in Rust 5]]: a stack that runs out, a memory leak, and Go and Rust side by side.
 
 ## Related
 
@@ -74,6 +79,6 @@ Each guide works in any programming language, and follows the same plan:
 
 ## About this section
 
-- **The rule for what gets a guide:** build a small version of something you rely on, so the real thing stops being opaque. All 24 guides are written, and guide 4 also has a full walkthrough in Go (25–28), added in December 2026.
+- **The rule for what gets a guide:** build a small version of something you rely on, so the real thing stops being opaque. All 24 guides are written, and guide 4 also has full walkthroughs in Go (25–28) and Rust (29–33), added in December 2026.
 - **How it grew:** the first guides came with the original courses. In August 2026 came the neural network, memory allocator, physics engine and React guides, plus three for the web3 course. In September 2026 six more (TCP/IP, Raft, compressor, ray tracer, debugger and LLM) gave courses that had no build guide one.
 - **Considered and not written:** a text editor (overlaps the shell), a BitTorrent client (more plumbing than insight), a web browser (too big to finish), and projects that are really just following a tutorial. A CHIP-8 emulator is left out because guide 17's Python emulator already covers it.

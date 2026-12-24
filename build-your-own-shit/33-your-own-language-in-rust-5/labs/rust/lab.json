@@ -1,0 +1,24 @@
+{
+  "lesson": "build-your-own-shit/33-your-own-language-in-rust-5/index.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "cargo",
+      "run",
+      "--quiet",
+      "orders.suya"
+    ]
+  ],
+  "embedded": [
+    "src/main.rs"
+  ]
+}

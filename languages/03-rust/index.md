@@ -97,7 +97,7 @@ They're often presented as competitors and mostly aren't.
 ## About this subject
 
 - **Level:** beginner to advanced.
-- **Sources:** cross-referenced against [roadmap.sh Rust](https://roadmap.sh/rust). No real Rust project sits behind these lessons yet; the first one belongs in [[project-ideas|Project Ideas]].
+- **Sources:** cross-referenced against [roadmap.sh Rust](https://roadmap.sh/rust). A full project after the capstone: [[build-your-own-shit/29-your-own-language-in-rust-1/index|Your Own Language in Rust]], in five lessons.
 - **Checked:** every complete programme was compiled and run on rustc 1.96.0, and intentional failures quote real compiler output. thiserror, anyhow, tokio and a real C FFI demo were run offline. Benchmark claims are measured pairs, or labelled modelled where they were not measured.
 - **Not covered yet:** embedded and `no_std` (it would connect to [[hardware/index|hardware/]]); WebAssembly; advanced type-level programming (GATs, HRTBs, typestate); `serde` in depth.
 
@@ -105,4 +105,4 @@ They're often presented as competitors and mostly aren't.
 - [[backend/frameworks/axum/index|Rust Backends]] — Axum and Actix
 - [[languages/index|Languages]] — the language/framework split rule
 - [[languages/02-go/index|Go]] · [[languages/01-java/index|Java]] — the other language courses
-- [[project-ideas|Project Ideas]] — where the first Rust project goes
+- [[build-your-own-shit/29-your-own-language-in-rust-1/index|Your Own Language in Rust]] — use Rust to build a small programming language

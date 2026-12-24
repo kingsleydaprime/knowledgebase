@@ -1,9 +1,11 @@
-"""Draw the pictures for "Your Own Language in Go" (build-your-own-shit 25-28).
+"""Draw the pictures for "Your Own Language" in Go (build-your-own-shit 25-28) and in Rust (29-33).
 
     python3 scripts/diagrams/suya_language.py      # run from the vault root; needs Go
 
 Output: build-your-own-shit/images/suya-*.svg. The trees are not typed in by hand: the lesson's own Go
-parser is run on each expression, its answer is asserted, and that answer is what gets drawn.
+parser is run on each expression, its answer is asserted, and that answer is what gets drawn. The Rust
+lessons reuse those pictures and add suya-rust-*. The stack sizes were measured on 2026-12-24 (rustc 1.96, Linux,
+debug build): 1,000 nested Suya calls overflowed 2 and 4 MB and fitted in 8 and 16 MB.
 """
 import os
 import re
@@ -112,3 +114,57 @@ assert suya(4, 'fn make() { let n = 0; fn up() { n = n + 1; return n; } return u
 assert suya(4, 'fn double(n) { return n * 2; } let price = 1500; print "Two plates: " + double(price);') == 'Two plates: 3000'
 scopes()
 closures()
+
+
+# ---------------------------------------------------------------- Rust
+
+def rust_tokens():
+    s = Svg(560, 130, 'Four tokens drawn as trays: Number with 1500 inside, Name with price inside, Word with a semicolon inside, '
+            'and End with nothing inside')
+    for i, (kind, inside) in enumerate((('Number', '1500'), ('Name', 'price'), ('Word', ';'), ('End', ''))):
+        x = 20 + i * 134
+        s.rect(x, 24, 118, 80, '#dbeafe', INK)
+        s.text(x + 59, 46, kind, 14, weight='bold')
+        if inside:
+            s.rect(x + 20, 60, 78, 32, '#d1fae5', INK)
+            s.text(x + 59, 81, inside, 14)
+    s.save('suya-rust-token.svg', OUT)
+
+
+def rust_rest():
+    text = 'let x = 5'
+    s = Svg(520, 190, 'The text let x = 5 shown three times, with rest covering all of it, then all after let, then all after the space')
+    for row, (start, note) in enumerate(((0, 'at the start'), (3, 'after let'), (4, 'after the space'))):
+        assert text[start:] in ('let x = 5', ' x = 5', 'x = 5')
+        y = 20 + row * 54
+        for i, c in enumerate(text):
+            s.rect(20 + i * 36, y, 34, 34, PIX2 if i >= start else '#e5e7eb', INK)
+            s.text(37 + i * 36, y + 23, c, 16, weight='bold')
+        s.text(360, y + 23, note, 13, anchor='start')
+    s.text(20, 184, 'blue: rest, the part not read yet', 12, anchor='start')
+    s.save('suya-rust-rest.svg', OUT)
+
+
+def rust_stack():
+    results = {2: False, 4: False, 8: True, 16: True}
+    s = Svg(520, 210, 'Four stack sizes for 1,000 nested calls: 2 MB and 4 MB crashed, 8 MB and 16 MB gave our message')
+    for i, (mb, fits) in enumerate(results.items()):
+        y = 20 + i * 44
+        s.text(66, y + 21, f'{mb} MB', 14, anchor='end', weight='bold')
+        s.rect(80, y, mb * 16, 30, '#d1fae5' if fits else '#fee2e2', INK)
+        s.text(90 + mb * 16, y + 20, 'reached our limit' if fits else 'crashed', 13, ACCENT if fits else TRUE, anchor='start')
+    s.save('suya-rust-stack.svg', OUT)
+
+
+rust_tokens()
+rust_rest()
+rust_stack()
+save_dot(f'''digraph {{ rankdir=LR; ranksep=0.8; {HEAD}
+run [label="the running code", fillcolor="#d1fae5"]; inner [label="an inner scope", fillcolor="#fef3c7"];
+rc [label="Rc, count = 2\\n\\nRefCell: one writer at a time\\n\\na = 1\\nprice = 1500", fillcolor="#dbeafe"];
+run -> rc; inner -> rc; }}''', 'suya-rust-rc.svg', 'The running code and an inner scope both point to one Rc with a count of 2, which holds '
+         'a RefCell around the names a = 1 and price = 1500', OUT)
+save_dot(f'''digraph {{ rankdir=LR; ranksep=1.3; {HEAD}
+scope [label="scope, count = 1\\n\\na = 1\\nf", fillcolor="#fef3c7"]; f [label="function f, count = 1\\n\\ncode\\nscope it was made in", fillcolor="#d1fae5"];
+scope -> f [label="holds"]; f -> scope [label="points back"]; }}''', 'suya-rust-cycle.svg',
+         'A scope holds the function f, and f points back to the scope, so each count stays at 1', OUT)
