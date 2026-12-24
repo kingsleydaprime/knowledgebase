@@ -4,295 +4,627 @@ id: 62405d33-1750-4fae-87c2-65cfe7c82267
 
 # Security 2: Limits, Uploads and the Boring Things
 
-**A limit is a promise about what the server will put up with: how big a body may be, how long a request may take to arrive, how large a file may be.**
+**Every limit you don't choose yourself is a limit an attacker gets to find.**
 
 ## Before you start
 <!-- bite: 06350dd2-b036-4964-a3e8-614c1252d154 -->
 
-You should have the security headers, CORS mapping and token buckets from [[backend/frameworks/spring-boot/04-who-can-do-what/032-security-1|Security 1]].
+You should have the headers and rate limits from [[backend/frameworks/spring-boot/04-who-can-do-what/032-security-1|Security 1]].
 
 After this lesson you will be able to:
 
-1. Set size limits and timeouts as Boot properties, so slow or huge requests can't tie the server up — and say honestly which door has no one-line equivalent here.
-2. Accept a photo upload safely: permission first, size limits, real type checks by magic bytes, safe names.
-3. Name the everyday habits (HTTPS, secret-free logs, patched dependencies) that stop most attacks.
+1. Limit how big a request may be, and how long we wait for it.
+2. Take a photo from outside safely: ask who it is first, then check what the file really is.
+3. Name the boring habits that stop most attacks.
 
 ## What a limit is
 <!-- bite: 2433e25d-2c17-469a-91d0-4380113641b0 -->
 
-Headers, CORS and rate limits are in place. But one huge request, or one that dribbles in a byte a minute, can still tie the server up, and Mama wants photos uploaded by strangers. So how big may a request be, and how do you accept a file you can't trust? Every limit you don't choose is one an attacker chooses for you.
+A supplier comes to Mama Put with a sack. "It's rice," he says. Mama doesn't just take it. Is he a supplier she knows? Does the sack fit in her store? Then she opens it and looks, because a label costs nothing to write.
 
-This is part 2 of 2. We set the limits, accept dish photos safely, and finish with the boring things that matter most.
+Our API has to do the same with everything that comes in. Who is sending it? How big is it? And is it really what it says it is?
+
+This is part 2 of 2 on security. At the end, every dish can have a photo.
 
 ## Where we stopped
 <!-- bite: 666a6161-7932-4d67-bea6-9cca67964a1f -->
 
-Part 1 stopped password guessing and other websites. Two attacks from the start of the security lessons are left: requests that are huge or painfully slow, and "photos" that are really something else.
+Part 1 limited how *many* requests somebody may send. But one request can be enough, if it's big. We sent 20 logins at once to the app from part 1. In each one, the "email" was 18 MB long. This is what the log said, again and again:
+
+```text
+Handler dispatch failed: java.lang.OutOfMemoryError: Java heap space
+```
+
+Twenty requests are nothing for our rate limit. While the app was choking on them, everybody else's requests could fail too.
 
 ## Terms used in this lesson
 <!-- bite: c22e7da2-7396-4e07-8676-e6d8ecc97113 -->
 
-1. **Magic bytes**: These are the first few bytes of a file, which say what kind of file it really is. A JPEG always starts with `FF D8 FF`, whatever its name says.
-2. **Multipart**: This is the form encoding for file uploads (`multipart/form-data`): the request is split into parts, one per form field, and a file arrives as one part. Spring hands each file part to the handler as a `MultipartFile`.
+1. **Body**: This is the part of a request that carries the data, after the headers.
+2. **Multipart**: This is the format for sending files (`multipart/form-data`). The body is cut into parts, and each file is one part.
+3. **Magic bytes**: These are the first few bytes of a file, which show what kind of file it is. Every JPEG starts with `FF D8 FF`, whatever its name says.
 
-## Step 1: size limits and timeouts, as properties
+## Step 1: a limit for the body
 <!-- bite: fdb5b39a-0198-44cf-9cee-e9aa883534ac -->
 
-Every limit is a promise about what the server will put up with. Write them down on purpose instead of accepting defaults. In Boot these are properties, in `application.properties` beside the datasource lines — named here as settings to assert on the pinned line, which is on this batch's live-check list:
+Spring Boot has a setting for the size of uploaded files. For a JSON body it has none. Didn't we limit the email to 254 characters? Yes, but that check runs after the whole body has been read into memory. By then it's too late.
+
+So we count while we read. `shared/BodyLimitFilter.java`:
+
+```java
+package com.mamaput.mamaput.shared;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.web.servlet.HandlerExceptionResolver;
+
+/** Reads the body once, up to a limit, and keeps it, so that everybody after us can read it again. */
+@Component
+@Order(6)
+public class BodyLimitFilter extends OncePerRequestFilter {
+
+    static final int MOST_BYTES = 100 * 1024;
+
+    private final HandlerExceptionResolver errors;
+
+    public BodyLimitFilter(@Qualifier("handlerExceptionResolver") HandlerExceptionResolver errors) {
+        this.errors = errors;
+    }
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain chain) throws ServletException, IOException {
+        String type = request.getContentType();
+        if (type != null && type.toLowerCase().startsWith("multipart/")) {
+            chain.doFilter(request, response);   // files have their own limit
+            return;
+        }
+        byte[] body = request.getInputStream().readNBytes(MOST_BYTES + 1);
+        if (body.length > MOST_BYTES) {
+            errors.resolveException(request, response, null,
+                    new TooLargeException("The request body can be at most 100 KB."));
+        } else {
+            chain.doFilter(new SavedBodyRequest(request, body), response);
+        }
+    }
+}
+```
+
+We ask for one byte more than we allow. If we get it, the body is too big, and we never read the rest. That works even when the sender doesn't say how long the body is.
+
+100 KB is a lot of room. An order has about 30 bytes.
+
+The kind of error is new. In `ErrorKind`, after `CONFLICT`:
+
+```java
+    TOO_LARGE(413),
+```
+
+and `shared/TooLargeException.java`:
+
+```java
+package com.mamaput.mamaput.shared;
+
+public class TooLargeException extends ApiException {
+
+    public TooLargeException(String message) {
+        super(ErrorKind.TOO_LARGE, "too-large", message);
+    }
+}
+```
+
+## Step 1: a body you can read twice
+<!-- bite: 26e8e3ac-141f-410d-9976-3dd0e4f64d77 -->
+
+There's a catch. A body comes over the network, and it can be read only once. If our filter reads it, nothing is left for the controller. So the filter passes on a request that remembers the bytes. `shared/SavedBodyRequest.java`:
+
+```java
+package com.mamaput.mamaput.shared;
+
+import jakarta.servlet.ReadListener;
+import jakarta.servlet.ServletInputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequestWrapper;
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+
+/** The same request, but its body can be read as often as we like. */
+class SavedBodyRequest extends HttpServletRequestWrapper {
+
+    private final byte[] body;
+
+    SavedBodyRequest(HttpServletRequest request, byte[] body) {
+        super(request);
+        this.body = body;
+    }
+
+    @Override
+    public ServletInputStream getInputStream() {
+        ByteArrayInputStream bytes = new ByteArrayInputStream(body);
+        return new ServletInputStream() {
+            @Override
+            public int read() {
+                return bytes.read();
+            }
+
+            @Override
+            public int read(byte[] target, int offset, int length) {
+                return bytes.read(target, offset, length);
+            }
+
+            @Override
+            public boolean isFinished() {
+                return bytes.available() == 0;
+            }
+
+            @Override
+            public boolean isReady() {
+                return true;
+            }
+
+            @Override
+            public void setReadListener(ReadListener listener) {
+                throw new UnsupportedOperationException("the whole body is already here");
+            }
+        };
+    }
+
+    @Override
+    public BufferedReader getReader() {
+        return new BufferedReader(new InputStreamReader(getInputStream(), StandardCharsets.UTF_8));
+    }
+}
+```
+
+`HttpServletRequestWrapper` passes every question on to the real request. We only change the answer to "give me the body". Each time, there's a fresh copy to read from the start.
+
+It looks like a lot of work for a limit. But the next lessons need the body twice too, and now they get it for free.
+
+We sent the same 20 huge logins again. The app refused all of them in 1.7 seconds, and there was no `OutOfMemoryError`.
+
+**What does it cost?** The app now holds each body in memory for a moment. At 100 KB that's fine. For files it wouldn't be, so the filter lets multipart requests through, and those get their own limit next.
+
+## Step 2: limits for files and for time
+<!-- bite: 575d18b8-eee9-4af2-b207-6184e8b9fc4c -->
+
+Four settings, in `application.properties`:
 
 ```properties
 spring.servlet.multipart.max-file-size=2MB
 spring.servlet.multipart.max-request-size=3MB
+spring.servlet.multipart.resolve-lazily=true
 server.tomcat.connection-timeout=10s
 ```
 
-**File size.** The upload below is capped at 2 MB (2,097,152 bytes), and the whole multipart request at 3 MB, so headroom around the one file part exists but a flood does not. A bigger upload is refused by the multipart machinery before handler code runs; if that refusal surfaces inside the dispatch (see Step 2's honesty note), one advice door answers it in the shared shape:
+The first two limit one file, and the whole request with everything in it.
 
-```java
-    @ExceptionHandler(MultipartException.class)
-    public ResponseEntity<Problem> multipartTooLarge(MultipartException ex) {
-        return problem(413, "file-too-large", "File too large", "Photos can be at most 2 MB.");
-    }
+**The third one matters more than it looks.** Without it, Spring reads the whole upload *before* our gate asks who is sending it. We tried both, with a 3 MB file and no login:
+
+```text
+resolve-lazily=false (the default)   413 too-large
+resolve-lazily=true                  401 login-required
 ```
 
-(with `import org.springframework.web.multipart.MultipartException;` in `ApiErrors`.) The `413` needs its kind beside it for the day a service raises it directly (Step 2 does): `ErrorKind` gains `PAYLOAD_TOO_LARGE(413)` — the second new constant this batch, each declared in the open with the lesson that first spends it.
+The 413 gives it away: a stranger made us take in the file first. With `true`, Spring waits until somebody asks for the file, and the gate has spoken by then.
 
-**The honest Spring difference on JSON bodies.** Express's parser cap and Flask's `MAX_CONTENT_LENGTH` bound *every* body, JSON included. Boot has no one-line equivalent for a request body Jackson is streaming: there is no `spring.jackson` byte cap to set. Mama Put's JSON door is instead bounded field by field — the Bean Validation lengths from Input Validation 1 (names ≤80 characters, passwords ≤128, and so on through every door record) — and the multipart caps above bound the one door that carries files. A hard JSON-byte cap, if abuse ever demanded one, would be a filter of our own (Reading 034's cached-body filter shows the seam it would sit in); it is not smuggled in here as a property that does not exist.
+**The fourth is for people who go silent.** We wait at most 10 seconds for the next bit of a request, then we give up.
 
-**Time.** A slow client can open a connection and send one byte a minute, holding a Tomcat thread hostage. Enough of those and the thread pool is gone. `server.tomcat.connection-timeout` above bounds how long the connector waits for a request to arrive complete; a proxy in front usually has its own timeouts too, and ours are the backstop. (Which phases of a dribble this property actually cuts, on the pinned line, is a live-check item — the setting is printed as a setting, and the rate limits from Security 1 bound how many such connections one caller can hold meanwhile.)
+But notice the word *next*. Somebody who sends one byte every few seconds never goes silent. We set the limit to 3 seconds, sent one byte a second, and the connection was still open when we stopped after 14. Our app uses virtual threads, so a waiting request costs little. Still, Tomcat accepts only 8,192 connections at once, and an attacker can try to fill them. A good reverse proxy helps here, because it collects the slow request itself and gives us the whole thing at once.
 
-## Step 2: dish photos, uploaded safely
+## Step 3: what an upload can lie about
 <!-- bite: ca4e8b36-34c9-4cda-98f7-644cff38df0d -->
 
-Mama wants a photo for each dish: `POST /menu/{dishId}/photo` — on **every** menu mount (legacy, `/v1`, `/v2`), permission-gated by `menu:write` like every other menu write. The file name lands in a new column, migration `V009` continuing this subject's Flyway sequence:
+The person who uploads a file chooses everything about it. Here are the lies, and what we do about each:
 
-```sql
-ALTER TABLE dishes ADD COLUMN photo text;
-```
+| The upload says | It could be | So we |
+|---|---|---|
+| "I'm small" | 2 GB | count the bytes |
+| "I'm `image/jpeg`" | a web page with a script | look at the first bytes |
+| "My name is `../../pom.xml`" | a way out of our folder, over our own files | make up a name ourselves |
+| "Mama sent me" | anybody | ask for the permission first |
 
-The `Dish` record gains the nullable column as its last component, both row mappers (PostgreSQL and in-memory) read and write it, and both view records gain the same component — `DishV2View` shown, `DishV1View` identically, each with its existing viewer-aware factory threading the value through:
+And the picture below shows the order. The cheap questions come first, and we look at the file only when they're all answered.
+
+![A photo on its way in. First question: may this person change the menu? If not, 401 or 403, and we don't read the file. Second: is it at most 2 megabytes? If not, 413. Third: do the first bytes say JPEG, PNG or WebP? If not, 400 unsupported-photo. Only then do we save it, under a name we made up.](../../../images/sb6-upload.svg)
+
+## Step 3: check the photo
+<!-- bite: 23eca6d9-3c87-43a1-aca2-d8c468d02251 -->
+
+`menu/PhotoService.java` looks at the file:
 
 ```java
-public record DishV2View(
-        long id, String name, Money price, boolean available,
-        @JsonInclude(JsonInclude.Include.NON_NULL) Integer portionsLeft,
-        String photo) {
+package com.mamaput.mamaput.menu;
+
+import java.nio.charset.StandardCharsets;
+import org.springframework.stereotype.Service;
+
+@Service
+public class PhotoService {
+
+    private final MenuRepository menuRepository;
+    private final PhotoStorage storage;
+
+    public PhotoService(MenuRepository menuRepository, PhotoStorage storage) {
+        this.menuRepository = menuRepository;
+        this.storage = storage;
+    }
+
+    public Dish setPhoto(long dishId, byte[] photo) {
+        if (menuRepository.findById(dishId).isEmpty()) {
+            throw new DishNotFoundException(dishId);   // before we save anything
+        }
+        String name = storage.save(photo, realType(photo));
+        return menuRepository.setPhoto(dishId, name)
+                .orElseThrow(() -> new DishNotFoundException(dishId));
+    }
+
+    /** Looks at the first bytes. What the sender says about the file doesn't count. */
+    static String realType(byte[] file) {
+        // ISO_8859_1 turns every byte into exactly one character, so text can stand for bytes here.
+        String start = new String(file, 0, Math.min(file.length, 12), StandardCharsets.ISO_8859_1);
+        if (start.startsWith("\u00FF\u00D8\u00FF")) {
+            return "jpg";
+        }
+        if (start.startsWith("\u0089PNG\r\n\u001A\n")) {
+            return "png";
+        }
+        if (start.startsWith("RIFF") && start.endsWith("WEBP")) {
+            return "webp";
+        }
+        throw new UnsupportedPhotoException();
+    }
+}
 ```
 
-Uploads are where many apps get hurt. Every part of an upload is chosen by the person sending it: the file's name, the type it *claims* to be, its size, and what's actually inside. We trust none of it. The storage seam — sniff by magic bytes, name it ourselves, write it under our folder — in one small component:
+A WebP file starts with `RIFF`, then four bytes for its size, then `WEBP`. A sound file starts with `RIFF` too, so we have to look at both words.
+
+Its refusal is `menu/UnsupportedPhotoException.java`:
+
+```java
+package com.mamaput.mamaput.menu;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class UnsupportedPhotoException extends ApiException {
+
+    public UnsupportedPhotoException() {
+        super(ErrorKind.INVALID, "unsupported-photo", "The photo must be a JPEG, PNG or WebP image.");
+    }
+}
+```
+
+`menu/PhotoStorage.java` puts the file on the disk:
 
 ```java
 package com.mamaput.mamaput.menu;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+/** Keeps photos in a folder on this computer's disk. */
 @Component
 public class PhotoStorage {
 
-    private static final byte[] JPEG = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF};
-    private static final byte[] PNG = {
-            (byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n'};
-
     private final Path folder;
 
-    public PhotoStorage(@Value("${mama.put.photo-folder:uploads/photos}") String folder) {
-        this.folder = Path.of(folder);
+    public PhotoStorage(@Value("${mama.put.photo-folder}") Path folder) {
+        this.folder = folder;
     }
 
-    public String save(byte[] data) throws IOException {
-        String extension = sniffExtension(data);
-        if (extension == null) {
-            throw new UnsupportedImageException();
-        }
-        Files.createDirectories(folder);
+    /** Saves the photo under a new name of our own, and returns that name. */
+    public String save(byte[] photo, String extension) {
         String name = UUID.randomUUID() + "." + extension;
-        Files.write(folder.resolve(name), data);
+        try {
+            Files.createDirectories(folder);
+            Files.write(folder.resolve(name), photo);
+        } catch (IOException ex) {
+            throw new UncheckedIOException(ex);
+        }
         return name;
-    }
-
-    /** The real type, from the first bytes. WebP must show both halves of its signature. */
-    static String sniffExtension(byte[] data) {
-        if (startsWith(data, JPEG)) {
-            return "jpg";
-        }
-        if (startsWith(data, PNG)) {
-            return "png";
-        }
-        if (data.length >= 12 && data[0] == 'R' && data[1] == 'I' && data[2] == 'F'
-                && data[3] == 'F' && data[8] == 'W' && data[9] == 'E' && data[10] == 'B'
-                && data[11] == 'P') {
-            return "webp";
-        }
-        return null;
-    }
-
-    private static boolean startsWith(byte[] data, byte[] prefix) {
-        if (data.length < prefix.length) {
-            return false;
-        }
-        for (int i = 0; i < prefix.length; i++) {
-            if (data[i] != prefix[i]) {
-                return false;
-            }
-        }
-        return true;
     }
 }
 ```
 
-with its refusal in the established shape (`menu/UnsupportedImageException.java`: kind `INVALID`, code `unsupported-image`, "The photo must be a JPEG, PNG or WebP image.").
+The name is random, so nobody can guess it, and two photos never clash. The ending comes from what we *saw*, not from what the sender said.
 
-`MenuService.setPhoto` does the policy-and-size half and stores the name through a new `MenuRepository.setPhoto(dishId, fileName)` (one guarded `UPDATE ... RETURNING` in PostgreSQL, the record replaced in the in-memory twin):
+Saving is a class of its own for a reason. A photo on this computer's disk is lost when the computer is replaced, and a second copy of the app can't see it. Real apps put photos into **object storage**, a service that only keeps files. When we get there, only this class changes.
+
+## Step 3: remember it in the database
+<!-- bite: 091ad70f-13a7-4bbc-9eba-07f3e9333547 -->
+
+A new migration, `V009__dish_photos.sql`:
+
+```sql
+ALTER TABLE dishes ADD COLUMN photo text;
+```
+
+`Dish` gets one more part at the end, `String photo`. It may be `null`. Now nothing compiles any more, and that's useful: the compiler takes you to every place that makes a `Dish`. A new dish gets `null`. Every copy of a dish passes on `dish.photo()`, or in `MenuService.change`, `current.photo()`. If you wrote `null` there, changing a price would lose the photo.
+
+`MenuRepository` gets one method:
 
 ```java
-    public Dish setPhoto(AuthUser actor, long dishId, byte[] data) throws IOException {
-        if (!policy.can(actor, Action.MENU_WRITE)) {
-            throw new NotAllowedException();
-        }
-        if (data.length > 2_000_000) {
-            throw new FileTooLargeException();
-        }
-        String fileName = photoStorage.save(data);
-        return menuRepository.setPhoto(dishId, fileName)
-                .orElseThrow(() -> new DishNotFoundException(dishId));
+    /** The dish with its new photo, or empty if there's no such dish. */
+    Optional<Dish> setPhoto(long dishId, String photo);
+```
+
+In `PgMenuRepository`, add `photo` to the end of `COLUMNS`, read it in `toDish` with `rs.getString("photo")`, and add:
+
+```java
+    @Override
+    public Optional<Dish> setPhoto(long dishId, String photo) {
+        List<Dish> rows = jdbc.query(
+                "UPDATE dishes SET photo = :photo WHERE id = :dishId RETURNING " + COLUMNS,
+                Map.of("dishId", dishId, "photo", photo),
+                (rs, rowNum) -> toDish(rs));
+        return rows.stream().findFirst();
     }
 ```
 
-(`FileTooLargeException` is kind `PAYLOAD_TOO_LARGE` — this lesson's new `ErrorKind` constant — code `file-too-large`, "Photos can be at most 2 MB." The 2,000,000 is `2 * 1024 * 1024`'s decimal cousin, kept under the multipart cap whichever trips first; both doors answer the same problem.)
-
-And one representative handler — `MenuV2Controller` shown; the legacy and v1 controllers gain the identical handler under their mounts, with their own view factories:
+And in `InMemoryMenuRepository`:
 
 ```java
-    @PostMapping(value = "/{dishId}/photo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public synchronized Optional<Dish> setPhoto(long dishId, String photo) {
+        return findById(dishId).map(dish -> {
+            Dish updated = new Dish(dish.id(), dish.name(), dish.priceNaira(),
+                    dish.available(), dish.portionsLeft(), photo);
+            replace(updated);
+            return updated;
+        });
+    }
+```
+
+## Step 4: the route
+<!-- bite: a1231d26-c2b8-4871-b0e7-cdff8a8bf0b0 -->
+
+In `MenuV2Controller`, which gets `PhotoService` through its constructor:
+
+```java
+    @PostMapping(path = "/{dishId}/photo", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @RequiresPermission(Action.MENU_WRITE)
-    public Envelope<DishV2View> uploadPhoto(AuthUser currentUser,
-                                            @PathVariable long dishId,
-                                            @RequestParam("photo") MultipartFile photo)
-            throws IOException {
-        if (photo == null || photo.isEmpty()) {
-            throw new PhotoRequiredException();
-        }
-        Dish dish = menuService.setPhoto(currentUser, dishId, photo.getBytes());
-        boolean kitchenViewer = currentUser
-                .map(user -> policy.can(user, Action.MENU_WRITE))
-                .orElse(false);
-        return new Envelope<>(DishV2View.of(dish, kitchenViewer), null);
+    public Envelope<DishV2View> setPhoto(@PathVariable long dishId,
+                                          @RequestParam MultipartFile photo) throws IOException {
+        return new Envelope<>(DishV2View.of(photoService.setPhoto(dishId, photo.getBytes()), true), null);
     }
 ```
 
-(`PhotoRequiredException`: kind `INVALID`, code `photo-required`, "Send the image in a field called 'photo'." The `throws IOException` is honest plumbing: reading the uploaded bytes is file work, and if it fails the advice's catch-all logs it and answers 500 `internal-error`.)
+`MenuV1Controller` gets the same with `DishV1View`. In the old `MenuController`, the return type is `Envelope<?>`, and `present(request, ..., true)` picks the view, as in its other methods.
 
-Each line stops a real attack:
+Both views show the address of the photo, or leave the field out:
 
-1. **Permission is checked before any byte is read by our code.** `@RequiresPermission` is read by the gate interceptor in `preHandle`, which runs before handler argument resolution hands anyone a `MultipartFile` — so a customer is refused 403 before `photo.getBytes()` is ever called, and `setPhoto` asks the policy a second time inside the service (Authorization 2's defence in depth). The honesty note, stated plainly: whether the container has already *spooled* the part to a temp file by the time the gate refuses is Boot-and-Tomcat behaviour on the pinned line (live-check list) — this subject's promise is refusal-before-read, and the 2 MB cap bounds the worst case either way.
-2. **Size is capped twice, on purpose:** the multipart properties (413 before our code runs, when the refusal surfaces in the dispatch) and the explicit check in `setPhoto`, so the limit survives even if someone later raises the properties for another feature.
-3. **Magic bytes decide the type.** The client says `Content-Type: image/jpeg` and names it `jollof.jpg`. Both are just claims. An HTML page renamed to `.jpg` starts with `<`, not `0xFF 0xD8`, and `sniffExtension` returns `null`. WebP needs both halves of its signature (`RIFF` at byte 0, `WEBP` at offset 8), which is why that branch checks twelve bytes, not four.
-4. **We make the file name** with `UUID.randomUUID()`. A client-chosen name like `../../Application.java` could write *outside* the photos folder and overwrite our code. A random name can't, and nobody can guess other photos' names either.
-5. **The extension comes from the real type**, not from what was uploaded.
+```java
+        @JsonInclude(JsonInclude.Include.NON_NULL)
+        String photo) {
+```
 
-Serve them back from the same folder with a resource handler in `WebConfig` (`/photos/**` is machinery, mounted once, serving files our code named — because of `nosniff` from Security 1, a browser treats each one as exactly the image type the server says):
+```java
+                dish.photo() == null ? null : "/photos/" + dish.photo());
+```
+
+Add `"photo"` to `DISH_FIELDS` in `ListMenuQuery` too, so `?fields=name,photo` works.
+
+Uploads can go wrong in three new ways. In `ApiErrors`:
+
+```java
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<Problem> uploadTooLarge(MaxUploadSizeExceededException ex) {
+        return apiError(new TooLargeException("A photo can be at most 2 MB."));
+    }
+
+    @ExceptionHandler({MissingServletRequestPartException.class, MultipartException.class})
+    public ResponseEntity<Problem> badUpload(Exception ex) {
+        return problem(400, "invalid-upload", "Invalid upload",
+                "Send the photo as multipart/form-data, in a field called photo.");
+    }
+
+    @ExceptionHandler(HttpMediaTypeNotSupportedException.class)
+    public ResponseEntity<Problem> wrongContentType(HttpMediaTypeNotSupportedException ex) {
+        return problem(415, "unsupported-content-type", "Unsupported content type",
+                "This route doesn't accept " + ex.getContentType() + ".");
+    }
+```
+
+Without them, all three would be a 500, as if *we* had done something wrong.
+
+## Step 4: show the photos
+<!-- bite: 0091b3e7-13d6-4a51-945f-28c41c840a60 -->
+
+The files lie in a folder. In `application.properties`, say which one:
+
+```properties
+mama.put.photo-folder=${PHOTO_FOLDER:uploads/photos}
+```
+
+`WebConfig` takes it through its constructor, as `@Value("${mama.put.photo-folder}") String photoFolder`, and lets everybody read from it:
 
 ```java
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/photos/**")
-                .addResourceLocations("file:uploads/photos/");
+                .addResourceLocations("file:" + photoFolder + "/")
+                .setCacheControl(CacheControl.maxAge(Duration.ofDays(365)).cachePublic());
     }
 ```
 
-(The folder path is relative to the working directory the app starts in — the same `uploads/photos` the `PhotoStorage` bean writes. Object storage replaces the disk in Scaling Out 2.)
+Last time we said "don't keep a copy" for every answer. Photos are the first exception. Everybody may see them, and a file never changes, because a new photo gets a new name. So phones may keep them for a year.
 
-The pin moves with the route table, derived in the open: **36 + 3 (one photo operation per menu mount) = 39** — the contract test's count moves in this same change:
+Add `uploads/` to `.gitignore`. Mama's photos don't belong in your code.
 
-```java
-        assertEquals(39, countOperations(document));   // 36 (Authorization 2) + 3 photo operations
-```
-
-and the route audit's permission set grows by its three photo mappings in the same commit (21 permission handlers in all now; the login set is unchanged at 5, every handler still classified exactly once out of 39). The static `/photos/` handler is excluded from the pin for the same stated reason springdoc's own routes were — it is machinery serving files, not an API operation.
-
-Two steps further, for later. Real systems **re-encode** every uploaded image (with a library like Thumbnailator or TwelveMonkeys), which throws away anything hidden inside it and strips the location data phones put in photos. And they store files in **object storage** (Amazon S3, Cloudflare R2, Google Cloud Storage), not on the server's own disk, so every copy of the app sees every photo. When we put the app in containers in Production Config and Docker 3, the local disk stops being a safe place for anything that must last.
-
-## Seeing a photo checked
-<!-- bite: d3c40d5c-b624-4824-abd8-ba1aa9432ff4 -->
-
-The four checks a photo passes through, in order, and where each failure goes.
-
-![A dish photo checked at every step: the permission gate refuses before any bytes are read, the 2 MB cap answers 413, magic-byte sniffing decides the real type so an HTML file renamed .jpg is refused 400 unsupported-image, and the photo is saved under a random name of our own with the extension from the real type.](../../../images/sb6-upload.svg)
-
-## Step 3: the boring things that matter
-<!-- bite: 029ce3bc-1c8d-44ac-b9a7-2139d2cc321d -->
-
-1. **HTTPS everywhere.** Tokens and passwords travel in every request. In production, the proxy handles HTTPS, and HSTS (from Security 1) keeps browsers on it.
-2. **Never log secrets.** No `Authorization` headers, no passwords, no refresh tokens in logs. Our logger from Middleware prints method, path, status, duration and request ID — and nothing else — by construction; it never sees a header or a body. When Observability 1 adds fields, they get redacted there. (LoginGuard's bucket counts are the model: a count and an email the caller already sent, never a password.)
-3. **Keep dependencies patched.** Maven's versions plugin (`versions-maven-plugin`'s `display-dependency-updates` goal) lists dependencies with newer versions available; Boot's parent manages most of ours in one place, so an upgrade is usually one parent line. Most attacks on small companies use bugs that already have fixes. In CI and Deployment 3, a bot opens a pull request when an update is available.
-4. **Pin what you ship — the honest Maven version.** There is no lockfile in Maven-land: `pom.xml` plus Boot's parent pinning plus the wrapper's Maven version are the partial equivalent (the parent's managed versions are the lock for framework libraries; the wrapper pins the tool). State it as the difference it is, rather than claiming a lockfile this build system doesn't have.
-5. **Give each part the least power it needs.** The app's database user should not be allowed to drop tables. (Production Config and Docker 2 does this with a separate migration user.)
-
-## Trying it
-<!-- bite: 01a920ed-7276-4f11-8b20-d522ee5d010e -->
+Now give a cook's token and a picture, and then a web page that calls itself a photo:
 
 ```bash
-# a real JPEG, from a customer token, and from a staff token:
-curl -s -X POST http://localhost:8080/v2/menu/1/photo \
-  -H "Authorization: Bearer $TOKEN" -F photo=@rice.jpg
-# customer: 403 not-allowed (STAFF_TOKEN: 200, the dish JSON now carrying "photo")
-printf '<html>not a photo</html>' > fake.jpg
-curl -s -X POST http://localhost:8080/v2/menu/1/photo \
-  -H "Authorization: Bearer $STAFF_TOKEN" -F photo=@fake.jpg
-# 400 unsupported-image
+curl -X POST http://localhost:8080/v2/menu/1/photo -H "Authorization: Bearer $STAFF_TOKEN" -F photo=@rice.png
+
+echo '<html><script>alert(1)</script>' > fake.jpg
+curl -X POST http://localhost:8080/v2/menu/1/photo -H "Authorization: Bearer $STAFF_TOKEN" -F photo=@fake.jpg
 ```
+
+```text
+{"data":{"id":1,"name":"Jollof rice","price":{"amount":150000,"currency":"NGN"},"available":true,"portionsLeft":40,"photo":"/photos/40ea6965-55b6-48b9-afc6-4095c4714db1.png"}}
+
+"status":400,"detail":"The photo must be a JPEG, PNG or WebP image.","code":"unsupported-photo"
+```
+
+## Step 4: the tests
+<!-- bite: d38e1425-a547-49be-bd21-e580035ef523 -->
+
+Save this as `PhotoServiceTest.java` in the `menu` test folder:
+
+```java
+package com.mamaput.mamaput.menu;
+
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class PhotoServiceTest {
+
+    private static final byte[] PNG = bytes("\u0089PNG\r\n\u001A\n and the rest of the picture");
+
+    @TempDir
+    Path folder;
+
+    private final InMemoryMenuRepository menu = new InMemoryMenuRepository();
+    private PhotoService photos;
+
+    @BeforeEach
+    void setUp() {
+        photos = new PhotoService(menu, new PhotoStorage(folder));
+    }
+
+    private static byte[] bytes(String text) {
+        return text.getBytes(StandardCharsets.ISO_8859_1);
+    }
+
+    private long savedFiles() throws IOException {
+        try (var files = Files.list(folder)) {
+            return files.count();
+        }
+    }
+
+    @Test
+    void theFirstBytesDecideTheType() {
+        assertEquals("png", PhotoService.realType(PNG));
+        assertEquals("jpg", PhotoService.realType(bytes("\u00FF\u00D8\u00FF\u00E0 more")));
+        assertEquals("webp", PhotoService.realType(bytes("RIFF1234WEBPVP8 ")));
+        for (String fake : new String[] {"", "\u00FF\u00D8", "<html><script>", "GIF89a", "RIFF1234WAVEfmt "}) {
+            assertThrows(UnsupportedPhotoException.class, () -> PhotoService.realType(bytes(fake)));
+        }
+    }
+
+    @Test
+    void savesThePhotoUnderOurOwnName() throws IOException {
+        Dish dish = photos.setPhoto(1, PNG);
+        assertTrue(dish.photo().matches("[0-9a-f-]{36}\\.png"), dish.photo());
+        assertArrayEquals(PNG, Files.readAllBytes(folder.resolve(dish.photo())));
+        assertEquals(dish, menu.findById(1).orElseThrow());
+    }
+
+    @Test
+    void refusedPhotosLeaveNoFile() throws IOException {
+        assertThrows(UnsupportedPhotoException.class, () -> photos.setPhoto(1, bytes("<html>")));
+        assertThrows(DishNotFoundException.class, () -> photos.setPhoto(99, PNG));
+        assertEquals(0, savedFiles());
+    }
+}
+```
+
+Four older tests need a change:
+
+1. **`RouteAuditTest`**: Add `"POST /menu/{dishId}/photo"` to `CHANGES_THE_MENU`, and the same for `/v1` and `/v2`. The number becomes 36 + 3 = 39.
+2. **`OpenApiContractTest`**: Also 39, and both views now have a field `"photo"`.
+3. **`MenuControllerTest`**: Add a `@MockitoBean PhotoService`, and `null` at the end of its `new Dish(...)`.
+4. **`OrdersServiceTest`**: Its fake repository needs `setPhoto`, and its dish a `null` too.
+
+## What we still don't catch
+<!-- bite: d3c40d5c-b624-4824-abd8-ba1aa9432ff4 -->
+
+1. **The first bytes can be real and the rest can be anything.** A file can start like a JPEG and carry a script further on. `nosniff` from part 1 makes the browser treat it as a picture only. The strong cure is to open the picture in our code and save it again as a new one, which throws everything else away. We don't do that yet. When you do, limit the width and height too: a tiny file can unpack into a picture that fills your memory.
+2. **Photos can say where they were taken.** Phones often write the place into the file. Saving the picture again removes that as well.
+3. **A very big upload gets no polite answer.** For 3 MB, the sender sees our 413. At 20 MB we close the connection while they're still sending, and they only see that it broke. Let the app check the size before it sends.
+4. **Old photos stay on the disk.** When Mama changes a photo, nobody deletes the old file. Somebody who still has its address can still open it.
+
+## Step 5: the boring things that matter
+<!-- bite: 029ce3bc-1c8d-44ac-b9a7-2139d2cc321d -->
+
+Most real break-ins use no clever trick. They use something somebody forgot.
+
+1. **HTTPS everywhere.** Tokens and passwords travel in every request. Without HTTPS, anybody on the same Wi-Fi can read them.
+2. **Never log a secret.** No passwords, no tokens, no `Authorization` header. Logs get copied and shared much more than databases do. Ours prints the method, the path, the status and the time, and that's all.
+3. **Keep your libraries fresh.** Most attacks use a hole that was already fixed. `./mvnw versions:display-dependency-updates` lists what has a newer version. Spring Boot chooses most of our versions, so one line in `pom.xml` updates many at once.
+4. **Give each part only the power it needs.** The app's database user needs to read and write rows. It doesn't need to delete tables.
 
 ## The Java in this lesson
 <!-- bite: cf00c4e7-4b05-4d9c-8354-589282a1d7a6 -->
 
-1. **`@RequestParam("photo") MultipartFile photo`**: Boot's multipart support hands the handler one part as a `MultipartFile` — the bytes, the claimed content type and the claimed name, all three still untrusted claims until `sniffExtension` speaks.
-2. **`photo.getBytes()`**: Reads the part's bytes into memory in one call. Fine at a 2 MB cap (the cap is what makes the simple version safe); the `throws IOException` on the handler is the honest signature of file work.
-3. **`(byte) 0xFF` in a `byte[]` literal**: Java bytes are signed, so the JPEG signature's `0xFF` needs the cast; the comparison in `startsWith` is byte-for-byte, which is exactly the magic-byte test.
-4. **`UUID.randomUUID() + "." + extension`**: A random 128-bit name. Unguessable, collision-proof at our volumes, and containing no client input whatsoever — the extension is from the snapped real type.
-5. **`Files.createDirectories(folder)` before `Files.write`**: The uploads folder is created by the app's own code, so a fresh checkout (or a fresh container) works without anyone pre-making the directory by hand.
-6. **`registry.addResourceHandler("/photos/**")`**: MVC's static-resource seam pointed at our folder — the Boot-shaped equivalent of a static mount, excluded from the operations pin as machinery.
+1. **`readNBytes(n)`**: Reads at most `n` bytes, and stops earlier if the body ends.
+2. **`class SavedBodyRequest extends HttpServletRequestWrapper`**: A wrapper holds another object and passes everything on. You override only what you want to change.
+3. **`new ServletInputStream() { ... }`**: A class without a name, written where it's needed.
+4. **`"\u00FF"`**: This is the character with the number 255. In `ISO_8859_1`, each of the 256 possible bytes is one character, so a text can hold any bytes.
+5. **`MultipartFile`**: One uploaded file. `getBytes()` reads it into memory, which is fine because it's at most 2 MB.
+6. **`@TempDir`**: JUnit makes an empty folder for each test and deletes it afterwards.
 
 ## Your project so far
 <!-- bite: 985fe6bb-fba0-4454-94bb-5535a1504133 -->
 
 ```text
 mama-put/
-├── uploads/photos/                     ← NEW: uploaded photos (git-ignored; object storage later)
-├── src/main/resources/
-│   ├── db/migration/
-│   │   └── V009__dish_photos.sql       ← NEW: dishes.photo
-│   └── application.properties          ← + multipart caps, connection timeout, photo folder
-└── src/main/java/com/mamaput/mamaput/
-    ├── shared/
-    │   ├── ErrorKind.java              ← + PAYLOAD_TOO_LARGE(413)
-    │   ├── ApiErrors.java              ← + MultipartException door (413 file-too-large)
-    │   └── WebConfig.java              ← + addResourceHandlers (/photos/**)
-    └── menu/
-        ├── Dish.java                   ← + nullable photo (last component)
-        ├── DishV1View.java · DishV2View.java ← + photo component
-        ├── PhotoStorage.java           ← NEW: magic-byte sniff, random names, folder writes
-        ├── UnsupportedImageException.java · PhotoRequiredException.java · FileTooLargeException.java ← NEW
-        ├── MenuRepository.java         ← + setPhoto (Pg UPDATE...RETURNING; in-memory twin)
-        ├── MenuService.java            ← + setPhoto(actor, dishId, bytes): policy, size, store
-        └── MenuController.java · v1/ · v2/ ← POST /{dishId}/photo on all three mounts (pin 39)
+├── .gitignore                              ← + uploads/
+├── uploads/photos/                         ← the photos (never in git)
+└── src/
+    ├── main/resources/
+    │   ├── application.properties          ← + file sizes, waiting time, photo folder
+    │   └── db/migration/V009__dish_photos.sql   ← NEW
+    ├── main/java/com/mamaput/mamaput/
+    │   ├── shared/
+    │   │   ├── BodyLimitFilter.java        ← NEW: 100 KB, @Order(6)
+    │   │   ├── SavedBodyRequest.java       ← NEW: a body you can read twice
+    │   │   ├── TooLargeException.java      ← NEW, and ErrorKind has 413
+    │   │   ├── ApiErrors.java              ← + three upload errors
+    │   │   └── WebConfig.java              ← + /photos/**
+    │   ├── menu/
+    │   │   ├── PhotoService.java · PhotoStorage.java · UnsupportedPhotoException.java   ← NEW
+    │   │   ├── Dish.java                   ← + photo, and every place that makes a Dish
+    │   │   ├── MenuRepository.java · Pg… · InMemory…   ← + setPhoto
+    │   │   ├── DishV1View.java · DishV2View.java · ListMenuQuery.java   ← + photo
+    │   │   └── the three menu controllers  ← + POST /{dishId}/photo
+    └── test/java/com/mamaput/mamaput/
+        ├── menu/PhotoServiceTest.java      ← NEW
+        └── RouteAuditTest.java · OpenApiContractTest.java · MenuControllerTest.java · OrdersServiceTest.java
 ```
-
-Only the new and changed files are shown.
 
 ## Common pitfalls
 <!-- bite: 4bf70eeb-151c-4d78-b200-ebdfa3527b41 -->
 
-1. **Trusting an upload's name, size or claimed type.** Check the magic bytes, set limits twice, and make your own name.
-2. **Accepting an upload before checking permission.** The gate refuses in `preHandle`, before argument resolution reads the part; the service asks again. (Whether the container spooled bytes meanwhile is named, not hidden.)
-3. **Saving uploads where the app serves code, or with the client's file name.** That's how files get overwritten or run.
-4. **Logging tokens or passwords.** Logs get shared, copied and leaked far more casually than databases. Our logger's field list is the defence, by construction.
-5. **No limits at all, "because the defaults are fine".** Choose every limit on purpose, as a property with a reason.
-6. **Claiming a JSON body cap that Boot doesn't have.** There is no `spring.jackson` byte limit; the door is Bean Validation's field lengths, and a byte cap would be a filter. Say which door each limit lives behind.
+1. **Believing a file's name or type.** The sender wrote both.
+2. **Reading an upload before asking who sent it.** That's Spring's default. Set `resolve-lazily=true`.
+3. **Checking a length after reading everything.** The memory is already gone.
+4. **Saving uploads next to your code, or under the sender's name.** That's how your own files get overwritten.
+5. **Losing the photo when something else changes.** Every copy of a dish must pass it on.
 
 ## Check your understanding
 <!-- bite: dec85bd5-f511-46c5-b5cd-e3e764d961ff -->
@@ -300,43 +632,38 @@ Only the new and changed files are shown.
 Try each one before you open the answer.
 
 1. <!-- q: open id="21ecc23d" -->
-   Someone uploads `photo.jpg` with `Content-Type: image/jpeg`, but the file is an HTML page. Which check stops it, and what would have happened without `nosniff`?
+   Someone uploads `photo.jpg` with `Content-Type: image/jpeg`, but the file is an HTML page. What stops it, and what does `nosniff` add?
 
    <details><summary>Answer</summary>
 
-   `sniffExtension` finds no image signature in the first bytes, so `PhotoStorage.save` refuses it with `unsupported-image`. Without that check *and* without `nosniff`, a browser opening the "photo" might sniff it as HTML and run any script inside it, on our domain.
+   `realType` looks at the first bytes, finds no picture, and refuses with `unsupported-photo`. If a file ever got past that, `nosniff` tells the browser to believe our `Content-Type` and show it as a picture, so a script inside doesn't run.
 
    </details>
 
 2. <!-- q: exact id="160b65b7" answer="2097152" accept="2,097,152" -->
-   The photo cap is 2 MB, as `2 * 1024 * 1024` bytes. How many bytes is the multipart `max-file-size` in this lesson's properties?
+   Spring counts 1 MB as 1024 × 1024 bytes. How many bytes may a photo have, at most?
 
    <details><summary>Answer</summary>
 
-   2 × 1024 × 1024 = 2,097,152 bytes (the service's decimal twin, 2,000,000, sits just under it).
+   2 × 1024 × 1024 = 2,097,152 bytes. We sent a photo of exactly that size, and it was accepted.
 
    </details>
 
 3. <!-- q: exact id="b7567862" answer="413" -->
-   Mama uploads a 3 MB photo with a staff token. What status does she get?
+   Mama uploads a 3 MB photo with an admin token. What status does she get?
 
    <details><summary>Answer</summary>
 
-   413 `file-too-large` — from the multipart cap's advice door when the refusal surfaces inside the dispatch, or from `setPhoto`'s own check; both doors answer the same problem.
+   413. She may change the menu, but the file is over 2 MB.
 
    </details>
 
-4. <!-- q: mcq id="3954efc2" -->
-   Why does the photo route check permission before `photo.getBytes()` is called?
-
-   - [x] So strangers can't make the server read their bytes at all — the gate refuses in preHandle, before argument resolution
-   - [ ] Because MultipartFile needs the current user
-   - [ ] Because permission checks are faster after uploads
-   - [ ] It doesn't matter which comes first
+4. <!-- q: exact id="0d6be1f4" answer="403" -->
+   Ada, a customer, uploads the same 3 MB photo. What status does she get, with our settings?
 
    <details><summary>Answer</summary>
 
-   Check who they are, then accept their bytes. The gate interceptor reads `@RequiresPermission` before MVC resolves handler arguments, so a customer gets 403 before `getBytes()` runs; the service's own `can()` check is the second lock.
+   403. With `resolve-lazily=true`, the gate answers before Spring reads the file, so nobody ever learns how big it was.
 
    </details>
 
@@ -350,45 +677,46 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The client's name could overwrite another file (`../../Application.java`), clash with another dish's photo, or carry an extension that runs. Our own name, with an extension from the real type, avoids all three.
+   A name like `../../pom.xml` points out of the folder, two people can send the same name, and an ending like `.html` changes how a browser treats the file. A name of our own has none of these problems.
 
    </details>
 
-6. <!-- q: exact id="359913a1" answer="39" -->
-   The pin was 36 operations after Authorization 2, and Security 1 added no routes. This lesson adds one photo operation on each of the three menu mounts. What does the contract test assert now?
+6. <!-- q: open id="6e90b2c3" -->
+   We already limit the email to 254 characters. Why did an 18 MB "email" still hurt the app?
 
    <details><summary>Answer</summary>
 
-   39 = 36 + 3. The count moves in the same change that adds the handlers, derived from the mount table — and idempotency next adds none.
+   The check runs after the whole body has been read and turned into a Java object. The memory is used up before anybody counts the characters. A limit has to work while we read.
 
    </details>
 
 ## Practice
 <!-- bite: 2a6adb3a-e401-4a25-94ad-6e12598c3e26 -->
 
-1. Move the photo size, the folder path and the connection timeout into the environment (the properties already read defaults), and run the three `curl`s from Trying it against your settings.
-2. Run `./mvnw versions:display-dependency-updates` (declaring the plugin first if your build asks) and read what it reports. Update nothing yet; write down what it would change.
+1. Set `spring.servlet.multipart.resolve-lazily=false`, start the app, and send a 3 MB file without a token. Which status do you get? Set it back.
+2. In `MenuService.change`, pass `null` instead of `current.photo()`. Upload a photo, change the price, and look at the answer. Which test should have caught this? Write it.
+3. Delete the old file when a dish gets a new photo. Think about the order: what if the database fails after you've deleted it?
 
-**Done when** a renamed HTML file is refused as `unsupported-image` from a staff token, a customer gets 403 before any of that, a 3 MB photo gets 413, and the pin reads 39 with the audit's permission set at 21.
+**Done when** you've seen the 413 turn into a 401, your new test fails with `null` and passes without it, and the folder holds one file for each dish.
 
 ## Before moving on
 <!-- bite: 8184d1ca-61cc-4800-9157-d4541d801540 -->
 
-Mama Put API can now stand on a busy road: headers that keep browsers safe, CORS for its own websites only, rate limits that make guessing hopeless, uploads it actually checks, and limits on everything.
+Mama Put can stand on the busy road now. It limits how many, how big and how slow, and it looks into every sack.
 
-But there's one attack that isn't an attack at all. Ada's phone goes into a tunnel just as she taps "Place order". The request reaches us, we create the order, but the answer never reaches her phone. Her app does what good apps do: it tries again. Now Ada has two orders, and in Payments and Webhooks 1, she'll have paid twice. No firewall stops this. The fix is making "place order" safe to repeat.
+But one problem isn't an attack at all. Ada taps "Place order" just as her bus drives into a tunnel. We get the order and cook it, but our answer never reaches her phone. Her app does what a good app does, and tries again. Now Ada has two orders, and nobody did anything wrong.
 
-**Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/034-idempotency-1|Idempotency 1: Keys and the Store]]. Which requests are already safe to repeat, the `Idempotency-Key` header, and the store that remembers each key.
+**Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/034-idempotency-1|Idempotency 1: Keys and the Store]]. We make "place order" safe to repeat.
 
 ## Related
 <!-- bite: 53f37aad-9e08-49a2-adde-e5f4969f2ba2 -->
 
 - [[backend/frameworks/spring-boot/04-who-can-do-what/032-security-1|Previous: Security 1]]
-- [[backend/08-cross-cutting/05-security-headers-and-cors-1/index|Security Headers and CORS]] · [[backend/03-api-engineering/06-rate-limiting-1/index|Rate Limiting]] · [[backend/08-cross-cutting/07-file-uploads-1/index|File Uploads]] — the ideas in any framework
-- [[cybersecurity/index|Cybersecurity]] — the attacks in more depth
+- [[backend/08-cross-cutting/07-file-uploads-1/index|File Uploads]]: the idea in any framework
+- [[cybersecurity/index|Cybersecurity]]: the attacks in more depth
 
 ## About this lesson
 <!-- bite: ac513506-de8b-4c3c-8ca5-ec52b60e69ea -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/04-who-can-do-what/031-security-2|Security 2: Limits, Uploads and the Boring Things]]. Written from that lesson in Spring idiom (multipart caps and a Tomcat connection timeout as Boot properties, with the missing JSON-byte-cap door taught honestly instead of invented, hand-rolled magic-byte sniffing with random UUID names and permission-before-read by gate-interceptor order, `PAYLOAD_TOO_LARGE(413)` added to `ErrorKind`, static serving of `/photos/**` through `addResourceHandlers`, and the pin moving 36 → 39 derived from the three photo mounts), against the post-Security-1 state, and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the signature checks, byte arithmetic and pin derivation were modelled in the batch diagram script (`scripts/diagrams/spring_batch6.py`, asserted before drawing) — but no Maven resolution, no multipart parsing, no spooling behaviour, no resource-handler serving and no HTTP answer was observed, there being no Spring jars locally and no network installs; the `spring.servlet.multipart.*` and `server.tomcat.connection-timeout` property spellings, whether a too-large part surfaces as `MultipartException` inside the dispatch, and the versions-plugin goal spelling head this batch's live-check list. Lessons pin `postgres:17`. The SQL for `V009` was also run on a labelled scratch `postgres:16-alpine` (the official `postgres:17` run is queued live).
-- **Level:** Intermediate → Advanced. Lesson 33, part 2 of 2 on security, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers body and file size limits, connection timeouts, safe photo uploads (permission before bytes, magic bytes, random names, real extensions), the 413 doors, static photo serving, and the everyday basics: HTTPS, secret-free logs, patched dependencies and least privilege.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6, with 256 MB for the app. All the tests pass, and the answers shown are from real runs. We ran the 20 huge logins with and without the limit, uploads with both settings of `resolve-lazily`, and slow and silent connections with the waiting time set to 3 seconds. **Not run:** `versions:display-dependency-updates`, and opening a photo in a browser.
+- **Level:** Intermediate → Advanced. Lesson 33, part 2 of 2 on security, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers a size limit for JSON bodies, limits for files and for time, safe photo uploads, serving them, and the everyday habits.

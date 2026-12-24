@@ -2,18 +2,10 @@
 
     python3 scripts/diagrams/spring_batch6.py      # run from the vault root
 
-Output: backend/images/sb6-*.svg. Where a picture makes a claim the lessons also make (the
-600-per-900-seconds general limit and the 5-per-900-seconds login bucket, the 2 MB photo cap and
-its magic-byte signatures, the operations pin moving 36 -> 39 on the photo route and then holding
-through idempotency and testing, the 13 public / 5 login / 21 permission route classification, the
-21 policy cells, the raw-bytes fingerprint, and the generated permissions-table case count), the
-claim is worked out here by a tiny model and asserted before anything is drawn, so a picture
-cannot disagree with its lesson.
+Output: backend/images/sb6-*.svg. Where a picture shows a number the lessons also use (the request
+and login limits, the 39 operations), a small model here checks it before anything is drawn.
 
-Authoring note (2026-12-15): no Maven and no Spring jars were available locally and no network
-installs were made, so every Spring MVC, filter-ordering, Bucket4j-not-taken, multipart, MockMvc,
-Testcontainers and springdoc behaviour pictured here is this subject's chosen shape, not observed
-framework behaviour. Every such behaviour is on this batch's live-check entry.
+The lessons themselves were run on Spring Boot 4.2.1 on 2026-12-24: see labs/java/check.py.
 """
 import hashlib
 import os
@@ -196,187 +188,119 @@ def idempotency_model():
     assert fingerprint('POST', '/orders', body) != fingerprint('GET', '/orders', body)
 
 
-# ---------------------------------------------------------------- 036-037 testing
-
-ACTIONS = ['menu:write', 'order:place', 'order:read', 'order:list', 'order:list-all',
-           'order:update-status', 'user:change-role']
-ROLES = ['customer', 'staff', 'admin']
-
-
-def policy_cells():
-    """Lesson 030's 21 cells, re-derived: batch 6 adds gates, never actions."""
-    def is_staff(role):
-        return role in ('staff', 'admin')
-
-    def can(role, action, owns=False):
-        table = {
-            'menu:write': is_staff(role),
-            'order:place': True,
-            'order:read': is_staff(role) or owns,
-            'order:list': True,
-            'order:list-all': is_staff(role),
-            'order:update-status': is_staff(role),
-            'user:change-role': role == 'admin',
-        }
-        return table[action]
-
-    cells = {(r, a): can(r, a) for r in ROLES for a in ACTIONS}
-    assert len(cells) == 21
-    assert can('customer', 'menu:write') is False        # the photo gate refuses customers at 403
-    assert can('customer', 'order:read', owns=False) is False
-    assert can('admin', 'user:change-role') is True
-    return cells
-
-
-# (actor, method, path, expected status) — the exact table lesson 037 prints.
-PERMISSION_CASES = [
-    ('anonymous', 'GET', '/v2/menu', 200),
-    ('anonymous', 'POST', '/orders', 401),
-    ('anonymous', 'POST', '/v2/menu', 401),
-    ('anonymous', 'GET', '/orders/summary', 401),
-    ('customer', 'POST', '/v2/menu', 403),
-    ('customer', 'DELETE', '/v2/menu/1', 403),
-    ('customer', 'POST', '/v2/menu/1/photo', 403),
-    ('customer', 'PATCH', '/orders/{order}/status', 403),
-    ('customer', 'GET', '/orders/summary', 403),
-    ('customer', 'PATCH', '/admin/users/{target}/role', 403),
-    ('customer', 'GET', '/orders/{own}', 200),
-    ('customer', 'GET', '/orders/{other}', 404),
-    ('customer', 'POST', '/orders', 201),
-    ('staff', 'POST', '/v2/menu', 201),
-    ('staff', 'PATCH', '/orders/{order}/status', 200),
-    ('staff', 'GET', '/orders/summary', 200),
-    ('staff', 'PATCH', '/admin/users/{target}/role', 403),
-    ('staff', 'GET', '/orders/{other}', 200),
-    ('admin', 'PATCH', '/admin/users/{target}/role', 200),
-    ('admin', 'POST', '/v2/menu', 201),
-]
-
-
-def testing_model():
-    policy_cells()
-    classification()
-    assert len(PERMISSION_CASES) == 20
-    actors = {}
-    for actor, *_ in PERMISSION_CASES:
-        actors[actor] = actors.get(actor, 0) + 1
-    assert actors == {'anonymous': 4, 'customer': 9, 'staff': 5, 'admin': 2}, actors
-    # Lesson 017's race, carried into 037: 28 pending + 2 + 2 breaks the 30-plate limit,
-    # so exactly one of the two serializable transactions is refused (SQLSTATE 40001).
-    assert 28 + 2 + 2 == 32 > 30
-
-
 # ---------------------------------------------------------------- the pictures
 
 def cors():
     assert inventory('security1') == 36                    # CORS adds no routes
-    graph('cors', 'What CORS does and does not do: a page on evil.example can send a request in '
-          "Ada's browser, but the browser hides the answer unless our server lists that origin; "
-          'a page on kitchen.mamaput.example is listed and can read it; the phone app and curl '
-          'never ask about CORS, so only authentication decides for them', f'''
-      evil [label="a page on evil.example\\nthe browser hides the response (no allow-list entry)"];
-      kitchen [label="the kitchen dashboard origin\\nlisted: browser JavaScript may read answers"];
-      phone [label="the phone app and curl\\nno Origin asking: auth and limits decide, CORS silent"];
-      evil -> kitchen -> phone;''')
+    ok, bad = FILL['ok'], '#fee2e2'
+    graph('cors', 'Three callers and one API: the kitchen dashboard is on our list, so its page may read the answer; '
+          'evil.example is not, so Spring answers 403; the phone app and curl send no Origin, so CORS never looks at them', f'''
+      a [label="Mama's dashboard, in a browser\nkitchen.mamaput.example"];
+      b [label="a stranger's page, in a browser\nevil.example"];
+      c [label="the phone app, or curl\nnot a web page"];
+      q1 [label="is this website\non our list?"];
+      q2 [label="no Origin header:\nCORS doesn't look"];
+      yes [label="the page may\nread the answer", fillcolor="{ok}"];
+      no [label="403\nInvalid CORS request", fillcolor="{bad}"];
+      only [label="only the login and\nthe limits decide", fillcolor="{FILL['svc']}"];
+      a -> q1; b -> q1; q1 -> yes [label=" yes "]; q1 -> no [label=" no "]; c -> q2 -> only;''')
 
 
 def rate_limits():
     bucket_model()
     assert inventory('security1') == 36
-    graph('rate-limits', 'Two token buckets: everything shares 600 tokens per client IP refilling '
-          '600 per 900 seconds (about 40 a minute); login failures spend from a per-email bucket '
-          'of 5 refilling over 900 seconds, so the sixth wrong password inside the window gets '
-          '429 too-many-requests with RateLimit headers; with no proxy in front yet the client '
-          'address is the peer address and forwarded headers are ignored', f'''
-      gen [label="general bucket per client IP\\n600 tokens, refill 600 per 900 s (about 40/min)"];
-      login [label="login bucket per email\\n5 failure tokens, one back every 180 s"];
-      sixth [label="sixth wrong password in the window\\n429 too-many-requests, Retry-After set", fillcolor="#fee2e2"];
-      gen -> login -> sixth;''')
+    ok, bad = FILL['ok'], '#fee2e2'
+    graph('rate-limits', 'Three limits on the way to a login: 600 requests for each address, 60 logins and sign-ups for each '
+          'address, 5 wrong passwords for each email; an empty bucket gives 429 before any password is hashed', f'''
+      ask [label="POST /auth/login"];
+      one [label="1. this address:\n600 requests in 15 minutes"];
+      two [label="2. this address:\n60 logins in 15 minutes"];
+      three [label="3. this email:\n5 wrong passwords,\nthen one more every 3 minutes"];
+      hash [label="check the password\n(slow, two at a time)", fillcolor="{ok}"];
+      no [label="429 with Retry-After\nnothing was hashed", fillcolor="{bad}"];
+      ask -> one -> two -> three -> hash;
+      one -> no [label=" empty "]; two -> no [label=" empty "]; three -> no [label=" empty "];
+      {{ rank=same; two; no }}''', rankdir='TB')
 
 
 def upload():
     upload_model()
     assert inventory('security2') == 39
-    graph('upload', 'A dish photo checked at every step: the permission gate refuses before any '
-          'bytes are read, the 2 MB cap answers 413, magic-byte sniffing decides the real type '
-          'so an HTML file renamed .jpg is refused 400 unsupported-image, and the photo is saved '
-          'under a random name of our own with the extension from the real type', f'''
-      gate [label="permission gate first\\nMENU_WRITE checked before MultipartFile is read"];
-      size [label="2 MB cap (2,097,152 bytes)\\na 3 MB photo gets 413 file-too-large"];
-      sniff [label="magic bytes: JPEG, PNG or WebP\\nHTML renamed .jpg gets 400 unsupported-image", fillcolor="#fee2e2"];
-      name [label="our own random file name\\nextension from the real type, never the client's"];
-      gate -> size -> sniff -> name;''')
+    ok, bad = FILL['ok'], '#fee2e2'
+    graph('upload', 'A photo on its way in: may this person change the menu (no: 401 or 403, the file is not read), is it at most '
+          '2 MB (no: 413), do the first bytes say JPEG, PNG or WebP (no: 400), and only then is it saved under our own name', f'''
+      q1 [label="1. May this person\nchange the menu?"];
+      q2 [label="2. Is it at most 2 MB?"];
+      q3 [label="3. Do the first bytes say\nJPEG, PNG or WebP?"];
+      a1 [label="401 or 403\nwe don't read the file", fillcolor="{bad}"];
+      a2 [label="413 too-large", fillcolor="{bad}"];
+      a3 [label="400 unsupported-photo", fillcolor="{bad}"];
+      yes [label="save it, under a name\nwe made up", fillcolor="{ok}"];
+      {{ rank=same; q1; a1 }} {{ rank=same; q2; a2 }} {{ rank=same; q3; a3 }}
+      q1 -> a1 [label=" no "]; q2 -> a2 [label=" no "]; q3 -> a3 [label=" no "];
+      q1 -> q2 [label="  yes"]; q2 -> q3 [label="  yes"]; q3 -> yes [label="  yes"];''', rankdir='TB')
 
 
 def idempotency_retry():
     idempotency_model()
     assert inventory('idempotency1') == 39                 # the store adds no routes
-    graph('idempotency-retry', "Ada in a tunnel: her first POST /orders with key 9b2f creates "
-          'order 41 but the 201 is lost; her app retries with the same key and the same bytes, '
-          'and the server replays the stored 201 for order 41 with Idempotent-Replayed true '
-          'instead of making a second order', f'''
-      first [label="first attempt: claim (user, key), run, store the 201\\nthe answer is lost in the tunnel"];
-      retry [label="retry: same user, same key, same bytes\\nthe stored answer is replayed"];
-      done [label="one order, portions taken once\\nIdempotent-Replayed: true on the replay", fillcolor="{FILL['ok']}"];
-      first -> retry -> done;''')
+    ok, bad = FILL['ok'], '#fee2e2'
+    graph('idempotency-retry', "Ada's phone and our API: the first POST with key 9b2f places order 41, but the 201 is lost; "
+          'the retry with the same key gets the saved 201 again, and there is one order', f'''
+      p1 [label="phone: POST /orders\nkey 9b2f"]; s1 [label="API: new key\nplace order 41, save the answer"];
+      p2 [label="phone: hears nothing", fillcolor="{bad}"]; s2 [label="API: 201, order 41"];
+      p3 [label="phone: the same request\nkey 9b2f"]; s3 [label="API: I know this key\nno work"];
+      p4 [label="phone: order 41, thank you", fillcolor="{ok}"]; s4 [label="API: the saved 201, order 41"];
+      {{ rank=same; p1; s1 }} {{ rank=same; p2; s2 }} {{ rank=same; p3; s3 }} {{ rank=same; p4; s4 }}
+      p1 -> p2 -> p3 -> p4 [style=dotted, arrowhead=none]; s1 -> s2 -> s3 -> s4 [style=dotted, arrowhead=none];
+      p1 -> s1; s2 -> p2 [label="  lost in the tunnel  ", style=dashed, color="#b91c1c", constraint=false];
+      p3 -> s3; s4 -> p4 [constraint=false];''', rankdir='TB', extra='nodesep=1.9;')
 
 
 def idempotency_cases():
     idempotency_model()
     assert inventory('idempotency2') == 39
-    graph('idempotency-cases', 'The four cases for an Idempotency-Key: a new key is claimed and '
-          'the work runs; a finished key with the same fingerprint replays the stored answer; '
-          'a key still in progress gets 409 request-in-progress with Retry-After 2; a key reused '
-          'with different bytes gets 422 idempotency-key-reused; any answer of 400 or more '
-          'releases the key instead of storing it', f'''
-      new [label="new key: claim and run\\nstore the answer only if it is under 400"];
-      done [label="finished key, same bytes: replay\\nstored status, body and headers, plus Idempotent-Replayed"];
-      prog [label="key still in progress: 409 request-in-progress\\nRetry-After 2, try again shortly"];
-      reused [label="same key, different bytes: 422 idempotency-key-reused\\na client bug, never guessed at", fillcolor="#fee2e2"];
-      new -> done -> prog -> reused;''')
+    ok, bad = FILL['ok'], '#fee2e2'
+    graph('idempotency-cases', 'What happens to a key: new, do the work and save the answer if it is below 400, or forget the key; '
+          'finished, send the saved answer again; still working, 409; another request, 422', f'''
+      ask [label="a request\nwith a key"];
+      new [label="Yours\nwe've never seen it"]; done [label="Finished\nwe've answered it"];
+      prog [label="StillWorking"]; other [label="OtherRequest\nsame key, other bytes"];
+      work [label="do the work"];
+      again [label="the saved answer\nIdempotent-Replayed: true", fillcolor="{ok}"];
+      wait [label="409, Retry-After: 2", fillcolor="{bad}"];
+      no [label="422 idempotency-key-reused", fillcolor="{bad}"];
+      keep [label="save the answer", fillcolor="{ok}"]; forget [label="forget the key,\nso it can try again"];
+      ask -> new; ask -> done; ask -> prog; ask -> other;
+      new -> work; done -> again; prog -> wait; other -> no;
+      work -> keep [label=" below 400 "]; work -> forget [label=" 400 or more "];''')
 
 
 def test_kinds():
-    testing_model()
     assert inventory('testing1') == 39
-    graph('test-kinds', 'Four kinds of test for Mama Put: many unit tests (wrong business rules, '
-          'hand fakes, a fake clock) and HTTP tests through the whole app with MockMvc and no '
-          'port (routes, filter order, statuses and shapes), contract tests (the document pin and '
-          'security schemes against the served OpenAPI document), and fewer integration tests on '
-          'a real database (wrong SQL, missing constraints, races)', f'''
-      unit [label="unit tests: policy cells, services, buckets\\nhand fakes and a fake clock, no container"];
-      http [label="HTTP tests: MockMvc through the real filter chain\\nno port, no socket, in-memory repositories"];
-      contract [label="contract tests: pin 39 and the bearer scheme\\nthe served document against the route table", fillcolor="{FILL['ok']}"];
-      integ [label="integration tests: Testcontainers Postgres 17\\nreal commits, real races, fewer of them"];
-      unit -> http -> contract -> integ;''')
-
-
-def permissions():
-    testing_model()
-    graph('permissions', 'The permissions table: 20 generated cases over four actor classes '
-          '(anonymous 4, customer 9, staff 5, admin 2) assert the exact status each route '
-          'answers, from the 401s of the login gate through customer 403s and the 404 for '
-          "someone else's order to staff and admin successes; one wrong policy cell reddens "
-          'exactly the named rows', f'''
-      tbl [label="20 cases: anonymous 4, customer 9, staff 5, admin 2\\nroute x actor class, expected status"];
-      pass [label="green: the policy table and the running app agree\\n39 operations: 13 public, 5 login, 21 permission", fillcolor="{FILL['ok']}"];
-      fail [label="one cell flipped (staff may change roles)\\nexactly the named rows redden", fillcolor="#fee2e2"];
-      tbl -> pass; {''}
-      tbl -> fail;''')
+    here = FILL['ok']
+    rows = [('unit test', 1, 'fastest'), ('HTTP test', 3, ''), ('contract test', 3, '+ compare with the docs'),
+            ('integration test', 4, 'finds what only a database shows')]
+    parts = ['filters and\\ncontrollers', 'services', 'stores\\nin memory', 'real\\nPostgreSQL']
+    runs = {'unit test': {1}, 'HTTP test': {0, 1, 2}, 'contract test': {0, 1, 2}, 'integration test': {0, 1, 3}}
+    cells = ''.join(f'<td bgcolor="#f3f4f6">{p.replace(chr(92) + "n", "<br/>")}</td>' for p in parts)
+    body = f'<tr><td border="0"></td>{cells}<td border="0"></td></tr>'
+    for name, _, note in rows:
+        cells = ''.join(f'<td bgcolor="{here if i in runs[name] else "white"}">{"runs" if i in runs[name] else ""}</td>'
+                        for i in range(4))
+        body += f'<tr><td border="0" align="left"><b>{name}</b></td>{cells}<td border="0" align="left">{note}</td></tr>'
+    graph('test-kinds', 'How much of the app each kind of test runs: a unit test one class, HTTP and contract tests the filters, '
+          'controllers, services and stores in memory, an integration test the real PostgreSQL', f'''
+      t [shape=plain, style="", label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8">{body}</table>>];''')
 
 
 def test_db():
-    testing_model()
-    graph('test-db', 'Integration tests on a throwaway container: Testcontainers starts '
-          'postgres 17 for the test class and wires its datasource, Flyway runs versions 1 to 9 '
-          'against it, ordinary tests roll back, but the race test opts out of the test-managed '
-          'transaction so two real connections really commit and the serializable refusal '
-          'for the 32nd plate can be observed', f'''
-      cont [label="Testcontainers: postgres 17, started per class\\nno shared development database to empty"];
-      mig [label="Flyway runs V001 to V010\\nthe schema the tests race against"];
-      tx [label="the trap: a test-managed transaction hides commits\\nthe race test opts out so both connections commit"];
-      race [label="28 pending + 2 + 2 = 32 over the 30 limit\\nexactly one refusal, SQLSTATE 40001", fillcolor="#fee2e2"];
-      cont -> mig -> tx -> race;''')
+    ok, bad = FILL['ok'], '#fee2e2'
+    graph('test-db', 'Two databases on one PostgreSQL: the app uses mama_put with the real orders, and the tests use mama_put_test, '
+          'so a test that deletes everything can never touch the real one', f'''
+      app [label="the app\n./mvnw spring-boot:run"]; tests [label="the tests\n./mvnw test"];
+      real [label="mama_put\nMama's real orders", shape=cylinder, style=filled]; test [label="mama_put_test\nmay be emptied any time", shape=cylinder, style=filled, fillcolor="{ok}"];
+      app -> real; tests -> test; tests -> real [label=" never ", style=dashed, color="#b91c1c", fontcolor="#b91c1c"];''')
 
 
 if __name__ == '__main__':
@@ -386,5 +310,4 @@ if __name__ == '__main__':
     idempotency_retry()
     idempotency_cases()
     test_kinds()
-    permissions()
     test_db()

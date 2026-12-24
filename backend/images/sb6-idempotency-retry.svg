@@ -1,30 +1,78 @@
-<svg role="img" width="919pt" height="73pt"
- viewBox="0.00 0.00 919.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Ada in a tunnel: her first POST /orders with key 9b2f creates order 41 but the 201 is lost; her app retries with the same key and the same bytes, and the server replays the stored 201 for order 41 with Idempotent-Replayed true instead of making a second order</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 900.55,-55.08 900.55,18 -18,18"/>
+<svg role="img" width="690pt" height="281pt"
+ viewBox="0.00 0.00 690.00 281.00" xmlns="http://www.w3.org/2000/svg">
+<title>Ada's phone and our API: the first POST with key 9b2f places order 41, but the 201 is lost; the retry with the same key gets the saved 201 again, and there is one order</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 263.16)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-263.16 672.35,-263.16 672.35,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M295.35,-37.08C295.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 295.35,0 295.35,0 301.35,0 307.35,-6 307.35,-12 307.35,-12 307.35,-25.08 307.35,-25.08 307.35,-31.08 301.35,-37.08 295.35,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="153.67" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">first attempt: claim (user, key), run, store the 201</text>
-<text xml:space="preserve" text-anchor="middle" x="153.67" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the answer is lost in the tunnel</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M157.73,-245.16C157.73,-245.16 35.62,-245.16 35.62,-245.16 29.62,-245.16 23.63,-239.16 23.63,-233.16 23.63,-233.16 23.63,-220.08 23.63,-220.08 23.63,-214.08 29.63,-208.08 35.63,-208.08 35.63,-208.08 157.73,-208.08 157.73,-208.08 163.73,-208.08 169.73,-214.08 169.73,-220.08 169.73,-220.08 169.73,-233.16 169.73,-233.16 169.73,-239.16 163.73,-245.16 157.73,-245.16"/>
+<text xml:space="preserve" text-anchor="middle" x="96.68" y="-227.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone: POST /orders</text>
+<text xml:space="preserve" text-anchor="middle" x="96.68" y="-214.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">key 9b2f</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M579.95,-37.08C579.95,-37.08 351.35,-37.08 351.35,-37.08 345.35,-37.08 339.35,-31.08 339.35,-25.08 339.35,-25.08 339.35,-12 339.35,-12 339.35,-6 345.35,0 351.35,0 351.35,0 579.95,0 579.95,0 585.95,0 591.95,-6 591.95,-12 591.95,-12 591.95,-25.08 591.95,-25.08 591.95,-31.08 585.95,-37.08 579.95,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="465.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">retry: same user, same key, same bytes</text>
-<text xml:space="preserve" text-anchor="middle" x="465.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the stored answer is replayed</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M642.35,-245.16C642.35,-245.16 455,-245.16 455,-245.16 449,-245.16 443,-239.16 443,-233.16 443,-233.16 443,-220.08 443,-220.08 443,-214.08 449,-208.08 455,-208.08 455,-208.08 642.35,-208.08 642.35,-208.08 648.35,-208.08 654.35,-214.08 654.35,-220.08 654.35,-220.08 654.35,-233.16 654.35,-233.16 654.35,-239.16 648.35,-245.16 642.35,-245.16"/>
+<text xml:space="preserve" text-anchor="middle" x="548.67" y="-227.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">API: new key</text>
+<text xml:space="preserve" text-anchor="middle" x="548.67" y="-214.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">place order 41, save the answer</text>
 </g>
-<g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M307.85,-18.54C315.14,-18.54 322.44,-18.54 329.68,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="329.3,-21.34 337.3,-18.54 329.3,-15.74 329.3,-21.34"/>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M169.95,-226.62C257.7,-226.62 345.46,-226.62 433.21,-226.62"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="433.01,-229.42 441.01,-226.62 433.01,-223.82 433.01,-229.42"/>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M870.55,-37.08C870.55,-37.08 635.95,-37.08 635.95,-37.08 629.95,-37.08 623.95,-31.08 623.95,-25.08 623.95,-25.08 623.95,-12 623.95,-12 623.95,-6 629.95,0 635.95,0 635.95,0 870.55,0 870.55,0 876.55,0 882.55,-6 882.55,-12 882.55,-12 882.55,-25.08 882.55,-25.08 882.55,-31.08 876.55,-37.08 870.55,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="753.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one order, portions taken once</text>
-<text xml:space="preserve" text-anchor="middle" x="753.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Idempotent&#45;Replayed: true on the replay</text>
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M158.1,-175.08C158.1,-175.08 35.25,-175.08 35.25,-175.08 29.25,-175.08 23.25,-169.08 23.25,-163.08 23.25,-163.08 23.25,-151.08 23.25,-151.08 23.25,-145.08 29.25,-139.08 35.25,-139.08 35.25,-139.08 158.1,-139.08 158.1,-139.08 164.1,-139.08 170.1,-145.08 170.1,-151.08 170.1,-151.08 170.1,-163.08 170.1,-163.08 170.1,-169.08 164.1,-175.08 158.1,-175.08"/>
+<text xml:space="preserve" text-anchor="middle" x="96.68" y="-151.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone: hears nothing</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M96.68,-207.52C96.68,-197.52 96.68,-185.16 96.68,-175.3"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M601.85,-175.08C601.85,-175.08 495.5,-175.08 495.5,-175.08 489.5,-175.08 483.5,-169.08 483.5,-163.08 483.5,-163.08 483.5,-151.08 483.5,-151.08 483.5,-145.08 489.5,-139.08 495.5,-139.08 495.5,-139.08 601.85,-139.08 601.85,-139.08 607.85,-139.08 613.85,-145.08 613.85,-151.08 613.85,-151.08 613.85,-163.08 613.85,-163.08 613.85,-169.08 607.85,-175.08 601.85,-175.08"/>
+<text xml:space="preserve" text-anchor="middle" x="548.67" y="-151.48" font-family="Helvetica,Arial,sans-serif" font-size="13.00">API: 201, order 41</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M548.67,-207.52C548.67,-197.52 548.67,-185.16 548.67,-175.3"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M169.35,-106.08C169.35,-106.08 24,-106.08 24,-106.08 18,-106.08 12,-100.08 12,-94.08 12,-94.08 12,-81 12,-81 12,-75 18,-69 24,-69 24,-69 169.35,-69 169.35,-69 175.35,-69 181.35,-75 181.35,-81 181.35,-81 181.35,-94.08 181.35,-94.08 181.35,-100.08 175.35,-106.08 169.35,-106.08"/>
+<text xml:space="preserve" text-anchor="middle" x="96.68" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone: the same request</text>
+<text xml:space="preserve" text-anchor="middle" x="96.68" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">key 9b2f</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M592.33,-18.54C599.59,-18.54 606.91,-18.54 614.22,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="613.94,-21.34 621.94,-18.54 613.94,-15.74 613.94,-21.34"/>
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M96.68,-138.69C96.68,-128.84 96.68,-116.54 96.68,-106.58"/>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M482.88,-157.08C402.72,-157.08 267.23,-157.08 179.9,-157.08"/>
+<polygon fill="#b91c1c" stroke="#b91c1c" points="180.07,-154.28 172.07,-157.08 180.07,-159.88 180.07,-154.28"/>
+<text xml:space="preserve" text-anchor="middle" x="326.8" y="-160.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;lost in the tunnel &#160;</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M604.85,-106.08C604.85,-106.08 492.5,-106.08 492.5,-106.08 486.5,-106.08 480.5,-100.08 480.5,-94.08 480.5,-94.08 480.5,-81 480.5,-81 480.5,-75 486.5,-69 492.5,-69 492.5,-69 604.85,-69 604.85,-69 610.85,-69 616.85,-75 616.85,-81 616.85,-81 616.85,-94.08 616.85,-94.08 616.85,-100.08 610.85,-106.08 604.85,-106.08"/>
+<text xml:space="preserve" text-anchor="middle" x="548.67" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">API: I know this key</text>
+<text xml:space="preserve" text-anchor="middle" x="548.67" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no work</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M548.67,-138.69C548.67,-128.84 548.67,-116.54 548.67,-106.58"/>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#1f2933" d="M181.87,-87.54C278.11,-87.54 374.35,-87.54 470.58,-87.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="470.38,-90.34 478.38,-87.54 470.38,-84.74 470.38,-90.34"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M169.35,-36C169.35,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 169.35,0 169.35,0 175.35,0 181.35,-6 181.35,-12 181.35,-12 181.35,-24 181.35,-24 181.35,-30 175.35,-36 169.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="90.68" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">phone: order 41, thank you</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M95.07,-68.44C94.18,-58.44 93.08,-46.08 92.2,-36.22"/>
+</g>
+<g id="node8" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M634.22,-36C634.22,-36 467.12,-36 467.12,-36 461.12,-36 455.12,-30 455.12,-24 455.12,-24 455.12,-12 455.12,-12 455.12,-6 461.12,0 467.12,0 467.12,0 634.22,0 634.22,0 640.22,0 646.22,-6 646.22,-12 646.22,-12 646.22,-24 646.22,-24 646.22,-30 640.22,-36 634.22,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="550.67" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">API: the saved 201, order 41</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="1,5" d="M549.21,-68.44C549.51,-58.44 549.87,-46.08 550.17,-36.22"/>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" stroke="#1f2933" d="M454.51,-18C366.74,-18 278.96,-18 191.19,-18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="191.38,-15.2 183.38,-18 191.38,-20.8 191.38,-15.2"/>
 </g>
 </g>
 </svg>

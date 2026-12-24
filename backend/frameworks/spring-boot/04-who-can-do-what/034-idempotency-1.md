@@ -9,182 +9,179 @@ id: 647fb410-184b-4312-bf99-54f4d3cc5a8f
 ## Before you start
 <!-- bite: 9f9fc1cb-a89b-4cc5-9b47-32c20f94a9cb -->
 
-You should have logins and permissions from [[backend/frameworks/spring-boot/04-who-can-do-what/031-authorization-2|Authorization 2]] and the security limits from [[backend/frameworks/spring-boot/04-who-can-do-what/033-security-2|Security 2]].
+You should have the app from [[backend/frameworks/spring-boot/04-who-can-do-what/033-security-2|Security 2]].
 
 After this lesson you will be able to:
 
-1. Say which HTTP methods are already idempotent, and why POST isn't.
-2. Explain how an `Idempotency-Key` header makes a POST safe to retry.
-3. Build the table and the store that claim each key atomically and remember its answer — in PostgreSQL, because this subject has no Redis yet (the JDBC store is the shape; when Redis arrives in Part 4, the store swaps behind the same interface).
+1. Say which HTTP methods are safe to repeat, and why POST isn't.
+2. Explain how an idempotency key makes a POST safe to repeat.
+3. Build a store that gives each key to exactly one request, even when 20 ask at once.
 
 ## What idempotency is
 <!-- bite: 0ac2b4a3-23f3-4309-bb33-de226766f447 -->
 
-Ada taps "Place order" in a tunnel. The order is made, the answer is lost, and her app tries again. So how can the server tell "Ada wants two orders" from "Ada's phone asked twice"? Making an API request idempotent means that if a client sends the same request again, because it never got the answer, nothing happens twice: no second order, no second payment. You've seen the opposite. A slow website, a "Pay" button pressed twice, and two charges on your card. Somewhere, a backend wasn't idempotent.
+That's a big word for a small thing. Think of a light switch marked "on" and "off". Press "on" three times, and the light is on, just as if you'd pressed once. That's idempotent. Now think of a switch that flips the light each time. Press it three times, and you'd better have counted.
 
-This is part 1 of 2. Here we see which methods need help, plan the key, and build the store. Part 2 writes the filter that uses it, and the database constraint that backs it up.
+"Place an order" is like the second switch. Every press makes one more order. In these two lessons we turn it into the first kind.
+
+This is part 1 of 2. Here we choose the key and build the store. Part 2 puts it in front of the orders.
 
 ## Where we stopped
 <!-- bite: 7d9a719f-02ec-40c9-8b40-b9a82e3fbe7d -->
 
-Security 2 ended with Ada in a tunnel:
+Ada is on a bus.
 
 1. She taps "Place order". The request reaches us.
-2. We take the portions, write the order, and send back `201`.
-3. The answer is lost: the train went under a hill.
-4. Ada's app waits, gives up, and tries again. A good app *should* retry: most failures are brief.
-5. We take the portions again and write a **second** order.
+2. We take the portions, save the order and answer `201`.
+3. The bus drives into a tunnel, and the answer is lost.
+4. Her app waits, hears nothing, and tries again. It *should* do that, because most problems on the way are short.
+5. We take the portions again and save a **second** order.
 
-From our side, both requests looked perfectly valid. Nothing in the lessons so far can tell "Ada wants two plates" from "Ada's phone asked twice". And it doesn't only happen to apps in tunnels: proxies retry, load balancers retry, people double-tap.
+Both requests looked perfect. Nothing in them says "this is the same tap as before". And it's not only tunnels. People tap twice, and a server between Ada and us may repeat a request too.
 
 ## Think of it like this
 <!-- bite: 61294a53-f467-455c-88df-f76d2bcd579e -->
 
-Ada sends her little brother to Mama Put with a paper: "1 jollof, for Ada". On the way back, he drops the food. He runs back and hands Mama the same paper again.
+Ada sends her little brother to Mama with a paper: "2 jollof, for Ada". On the way home he drops the food. He runs back and shows the same paper.
 
-If Mama just reads the paper, she cooks and charges a second plate. But Ada's papers are numbered: this one says **"Order slip 7"**. Mama keeps every slip she's served in a box. She checks: "Slip 7? I already served this one. Here's the same plate again, and you've already paid." No second charge.
+If Mama only reads the paper, she sells two more plates. But Ada writes a number on every paper: **slip 7**. Mama keeps each slip in a box, together with what she gave for it. "Slip 7? You've had that. It's already paid."
 
-The slip number is the **idempotency key**. The box is our database table.
+The number is the **idempotency key**. The box is a table in our database.
 
-**Where the picture stops working.** Mama would cook a fresh plate. An API **replays the same answer**: the same order, with the same id, so Ada's phone ends up exactly where it would have been if the first answer had arrived.
+**Where the picture stops working.** The brother needs new food. Ada's phone doesn't. It only missed our answer, so we send the same answer once more: the same order, with the same number.
 
 ## Terms used in idempotency
 <!-- bite: 08c45001-f346-4475-94e6-d4a7e7cdb658 -->
 
-1. **Idempotent**: This describes an operation where doing it many times has the same effect as doing it once. Setting a light switch to "on" is idempotent; flicking it is not.
-2. **Retry**: This is sending the same request again because the first answer didn't arrive, or was an error that might be temporary.
-3. **Idempotency key**: This is a unique value the client creates for one action (one tap of "Place order") and sends with every retry of that action, in the `Idempotency-Key` header. A new action gets a new key.
-4. **Replay**: This is answering a retry with the stored answer from the first time, instead of doing the work again.
-5. **Request fingerprint**: This is a hash of the request's method, path and body, stored with the key, so we can tell if someone reuses a key for a *different* request.
+1. **Idempotent**: This describes something you can repeat without changing the result.
+2. **Retry**: This is sending the same request again, because the first answer didn't come.
+3. **Idempotency key**: This is a random value that the phone makes for one action, like one tap on "Place order". It sends the key with that request and with every retry of it. The next action gets a new key.
+4. **Replay**: This is answering a retry with the answer we saved, without doing the work again.
+5. **Fingerprint**: This is a short text made from the whole request with a hash function. If anything in the request changes, the fingerprint changes too.
 
-## Step 1: which methods are already safe?
+## Step 1: which requests are already safe?
 <!-- bite: 4248dd4e-ea00-477c-971c-a9f01fe1b61d -->
 
-The HTTP rules already say which methods must be idempotent:
+HTTP has rules about this, one for each method:
 
-1. **GET**: reading the menu twice changes nothing. Idempotent.
-2. **PUT**: "set dish 3 to *exactly this*". Doing it twice leaves the same dish. Idempotent.
-3. **DELETE**: "remove dish 3". The second time, it's already gone; the *effect* is the same. (The second answer may be 404 instead of 204, and that's fine: idempotency is about the effect, not the answer.)
-4. **PATCH**: depends. `{"status": "ready"}` set twice is the same; "add one to the quantity" twice is not. Ours only set values, so they're idempotent.
-5. **POST**: "create a new order". Twice means two orders. **Not idempotent.**
+1. **GET** only reads. Safe to repeat.
+2. **PUT** says "make it exactly like this". The second time changes nothing. Safe.
+3. **DELETE** says "this shall be gone". The second time it's already gone. The answer may change from 204 to 404, but the effect is the same. Safe.
+4. **PATCH** depends. "The status is ready" is safe. "Add one plate" is not.
+5. **POST** makes something new each time. **Not safe.**
 
-That's why clients, proxies and libraries happily retry GET, PUT and DELETE, and should be careful with POST. Our job is to make the POSTs that matter (placing an order today, paying in Payments and Webhooks 1) safe to retry too.
+Browsers and other programs know these rules. They may repeat a GET by themselves, but not a POST. So it's our job to make the important POSTs safe.
 
 ## Step 2: the plan
 <!-- bite: 93338047-1fbe-4621-9506-064f99e81636 -->
 
-The client creates a key, usually a UUID, when the customer taps "Place order", and sends it on the first attempt and every retry:
+The phone makes a key when Ada taps, and sends it in a header:
 
 ```text
 POST /orders
 Authorization: Bearer eyJ...
 Idempotency-Key: 9b2f6c1e-4a0d-4f5b-8f33-1c7e2a9d5b10
-Content-Type: application/json
 
 {"dishId":1,"quantity":2}
 ```
 
-When it arrives, our filter does one of four things (part 2 writes it; the store below is built to answer exactly these):
+When it arrives, we look into our box. There are exactly four cases:
 
-1. **A new key**: claim it, do the work, store the answer, send it.
-2. **A key we've finished**: send the stored answer again, without doing anything.
-3. **A key still in progress** (the retry arrived before the first one finished): answer `409 Conflict`, "still working on it, try again in a moment".
-4. **A key we've seen, but with different bytes** (same key, now asking for 5 plates): refuse with `422`. Reusing a key for a different request is a bug in the client, and guessing what it meant would be worse.
+1. **We've never seen this key.** It's yours. Do the work, and save the answer.
+2. **We've seen it, and we're finished.** Send the saved answer again.
+3. **We've seen it, and we're still working.** The retry was faster than we are. Say "try again in a moment".
+4. **We've seen it, but with another request.** The same key now asks for 5 plates. That's a mistake in the app, and we don't guess what it meant.
 
-The key belongs to the **user**: Ada's key `abc` and Bayo's key `abc` are different keys. Otherwise one customer could replay another's order.
+And a key belongs to one person. Ada's `slip-7` and Bayo's `slip-7` are different keys. Otherwise Bayo could send Ada's key and read her order.
 
 ## Seeing a retry replayed
 <!-- bite: 0f630eb4-b600-442c-a9e6-871a5df40fa3 -->
 
-Here is Ada's tunnel again, with a key. The second request does no work at all.
-
-![Ada in a tunnel: her first POST /orders with key 9b2f creates order 41 but the 201 is lost; her app retries with the same key and the same bytes, and the server replays the stored 201 for order 41 with Idempotent-Replayed true instead of making a second order.](../../../images/sb6-idempotency-retry.svg)
+![Ada's phone and our API, from top to bottom. The phone sends POST /orders with key 9b2f. The API places order 41 and saves the answer, but the 201 is lost in the tunnel. The phone sends the same request with the same key. The API finds the key, does no work, and sends the saved 201 for order 41 again. There is one order.](../../../images/sb6-idempotency-retry.svg)
 
 ## Step 3: the table
 <!-- bite: a81d8db5-fbac-41f9-a7e7-197af232a470 -->
 
-Flyway continues this subject's sequence (`V001`–`V009` already ran; V009 added the dish photo in Security 2). `src/main/resources/db/migration/V010__idempotency_keys.sql`:
+A new migration, `V010__idempotency_keys.sql`:
 
 ```sql
 CREATE TABLE idempotency_keys (
-  user_id          bigint NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-  key              text   NOT NULL,
-  fingerprint      text   NOT NULL,
-  state            text   NOT NULL DEFAULT 'in_progress' CHECK (state IN ('in_progress', 'done')),
-  response_status  integer,
-  response_body    text,
-  response_headers jsonb  NOT NULL DEFAULT '{}'::jsonb,
-  created_at       timestamptz NOT NULL DEFAULT now(),
+  user_id      bigint      NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  key          text        NOT NULL,
+  fingerprint  text        NOT NULL,
+  claimed_at   timestamptz NOT NULL DEFAULT now(),
+  status       integer,          -- empty while the work is still going on
+  body         text,
+  location     text,
   PRIMARY KEY (user_id, key)
 );
 
 ALTER TABLE orders ADD COLUMN idempotency_key text;
-CREATE UNIQUE INDEX orders_customer_idempotency_idx
-  ON orders (customer_id, idempotency_key)
-  WHERE idempotency_key IS NOT NULL;
+CREATE UNIQUE INDEX orders_customer_key_idx ON orders (customer_id, idempotency_key);
 ```
 
-Two layers, on purpose:
+There are two protections in this file, and that's on purpose:
 
-1. **`idempotency_keys`** stores each key and its answer — status, raw body **text**, and the headers a replay must reproduce (content type, location) — so we can **replay** the exact response. It works for any route the filter scopes to.
-2. **The unique index on `orders`** makes a second order with the same key **impossible**, at the database level. If anything ever goes wrong with the first layer (part 2 shows the crash gap), the database still refuses the duplicate.
+1. **The table** is the box with the slips. With the saved answer, a retry gets exactly the same bytes as the first time.
+2. **The unique index on `orders`** is a rule of the database: one customer can't have two orders with the same key. Even if our Java is wrong one day, the second order can't be saved. Old orders have no key, and a unique index lets many empty values in.
 
-`response_body` is `text`, not `jsonb`: replays must be byte-identical to what was sent, whitespace included, and the fingerprint is over raw bytes for the same reason. (Express stored parsed JSON and fingerprinted a stable re-serialisation; byte-identity is this subject's stricter, simpler contract — part 2 pins the difference.)
+**A warning for big tables.** Making a unique index stops all writing to `orders` until it's done. On our table that's a moment. If you have millions of orders, build it `CONCURRENTLY`, as in [[backend/frameworks/spring-boot/03-designing-the-api-properly/021-indexes-and-query-plans-2|Indexes and Query Plans 2]].
 
-## Step 4: the store
-<!-- bite: 52da9610-0a8e-4328-a797-ed1428f3e3c7 -->
+## Step 4: four answers, and the compiler knows them
+<!-- bite: 357c8d0b-8dff-4ebe-9047-d4c26b74c641 -->
 
-In `shared/`, behind the interface every repository in this subject already uses — a PostgreSQL implementation on `NamedParameterJdbcTemplate` (Data with PostgreSQL 2's named binds), and a synchronized in-memory twin under the `!postgres` profile for no-database runs and tests. The claim outcome is a **sealed interface**: Java 21's spelling of a discriminated union, which part 2's filter will switch over exhaustively — no `default` branch to forget, the Authorization 1 completeness habit applied to our own types.
+`shared/IdempotencyStore.java` says what the store can do:
 
 ```java
 package com.mamaput.mamaput.shared;
 
-import java.util.Map;
-
+/** Remembers which requests we have already answered, and with what. */
 public interface IdempotencyStore {
 
-    enum State {
-        IN_PROGRESS, DONE;
+    /** After this many seconds without an answer, we believe that the work has crashed. */
+    int GIVE_UP_AFTER_SECONDS = 60;
 
-        static State of(String wire) {
-            return "done".equals(wire) ? DONE : IN_PROGRESS;
-        }
+    /** What we find when a request comes with a key. There are exactly these four. */
+    sealed interface Claim permits Yours, StillWorking, Finished, OtherRequest {
     }
 
-    record IdempotencyRecord(
-            String fingerprint,
-            State state,
-            Integer responseStatus,
-            String responseBody,
-            Map<String, String> responseHeaders) {
+    /** The key is new. Do the work, then call finish or release. */
+    record Yours() implements Claim {
     }
 
-    sealed interface Claim permits Claimed, Existing {
+    /** The same request is being worked on right now. */
+    record StillWorking() implements Claim {
     }
 
-    record Claimed() implements Claim {
+    /** The same request was answered before. This was the answer. */
+    record Finished(int status, String body, String location) implements Claim {
     }
 
-    record Existing(IdempotencyRecord record) implements Claim {
+    /** The key belongs to a different request. */
+    record OtherRequest() implements Claim {
     }
 
     Claim claim(long userId, String key, String fingerprint);
 
-    void complete(long userId, String key, int status, String body,
-                  Map<String, String> headers);
+    void finish(long userId, String key, Finished answer);
 
+    /** Forgets the key, so that it can be used again. */
     void release(long userId, String key);
 }
 ```
 
-`PgIdempotencyStore` — the claim is the heart, and it is the same trick you've now seen three times (the last plate in Data with PostgreSQL 3, the refresh-token rotation in Authentication 2):
+The four cases from our plan are now four small types. The word `sealed` means: these four, and no others, ever. So in part 2, the compiler can check that we handle each one. Leave one out and the code doesn't compile.
+
+## Step 4: one question, one owner
+<!-- bite: 52da9610-0a8e-4328-a797-ed1428f3e3c7 -->
+
+`shared/PgIdempotencyStore.java` does the work:
 
 ```java
 package com.mamaput.mamaput.shared;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -195,60 +192,57 @@ import org.springframework.stereotype.Repository;
 public class PgIdempotencyStore implements IdempotencyStore {
 
     private final NamedParameterJdbcTemplate jdbc;
-    private final ObjectMapper objectMapper;
 
-    public PgIdempotencyStore(NamedParameterJdbcTemplate jdbc, ObjectMapper objectMapper) {
+    public PgIdempotencyStore(NamedParameterJdbcTemplate jdbc) {
         this.jdbc = jdbc;
-        this.objectMapper = objectMapper;
     }
 
     @Override
     public Claim claim(long userId, String key, String fingerprint) {
-        Map<String, Object> params =
-                Map.of("userId", userId, "key", key, "fingerprint", fingerprint);
-        int inserted = jdbc.update(
-                "INSERT INTO idempotency_keys (user_id, key, fingerprint) "
-                        + "VALUES (:userId, :key, :fingerprint) "
-                        + "ON CONFLICT (user_id, key) DO NOTHING",
-                params);
-        if (inserted == 1) {
-            return new Claimed();
+        Map<String, Object> params = Map.of("userId", userId, "key", key, "fingerprint", fingerprint,
+                "seconds", GIVE_UP_AFTER_SECONDS);
+        while (true) {
+            int mine = jdbc.update("""
+                    INSERT INTO idempotency_keys AS old (user_id, key, fingerprint)
+                    VALUES (:userId, :key, :fingerprint)
+                    ON CONFLICT (user_id, key) DO UPDATE SET claimed_at = now()
+                    WHERE old.status IS NULL
+                      AND old.fingerprint = :fingerprint
+                      AND old.claimed_at < now() - make_interval(secs => :seconds)
+                    """, params);
+            if (mine == 1) {
+                return new Yours();
+            }
+            List<Claim> found = jdbc.query("""
+                    SELECT fingerprint, status, body, location
+                    FROM idempotency_keys WHERE user_id = :userId AND key = :key
+                    """, params, (rs, rowNum) -> {
+                        if (!rs.getString("fingerprint").equals(fingerprint)) {
+                            return new OtherRequest();
+                        }
+                        Integer status = rs.getObject("status", Integer.class);
+                        return status == null ? new StillWorking()
+                                : new Finished(status, rs.getString("body"), rs.getString("location"));
+                    });
+            if (!found.isEmpty()) {
+                return found.getFirst();
+            }
+            // Between our two questions, the other request released the key. So we try to get it again.
         }
-        // Still in progress: take over the claim only if it is stale (its worker died) —
-        // the conditional-update shape from Data with PostgreSQL 3.
-        int taken = jdbc.update(
-                "UPDATE idempotency_keys "
-                        + "SET fingerprint = :fingerprint, created_at = now() "
-                        + "WHERE user_id = :userId AND key = :key "
-                        + "AND state = 'in_progress' "
-                        + "AND created_at < now() - interval '60 seconds'",
-                params);
-        if (taken == 1) {
-            return new Claimed();
-        }
-        IdempotencyRecord record = jdbc.queryForObject(
-                "SELECT fingerprint, state, response_status, response_body, "
-                        + "CAST(response_headers AS text) AS headers "
-                        + "FROM idempotency_keys WHERE user_id = :userId AND key = :key",
-                params,
-                (rs, rowNum) -> new IdempotencyRecord(
-                        rs.getString("fingerprint"),
-                        State.of(rs.getString("state")),
-                        rs.getObject("response_status", Integer.class),
-                        rs.getString("response_body"),
-                        readHeaders(rs.getString("headers"))));
-        return new Existing(record);
     }
 
     @Override
-    public void complete(long userId, String key, int status, String body,
-                         Map<String, String> headers) {
-        jdbc.update(
-                "UPDATE idempotency_keys SET state = 'done', response_status = :status, "
-                        + "response_body = :body, response_headers = CAST(:headers AS jsonb) "
-                        + "WHERE user_id = :userId AND key = :key",
-                Map.of("userId", userId, "key", key, "status", status, "body", body,
-                        "headers", writeHeaders(headers)));
+    public void finish(long userId, String key, Finished answer) {
+        Map<String, Object> params = new HashMap<>();   // Map.of doesn't take null, and location can be null
+        params.put("userId", userId);
+        params.put("key", key);
+        params.put("status", answer.status());
+        params.put("body", answer.body());
+        params.put("location", answer.location());
+        jdbc.update("""
+                UPDATE idempotency_keys SET status = :status, body = :body, location = :location
+                WHERE user_id = :userId AND key = :key
+                """, params);
     }
 
     @Override
@@ -256,37 +250,204 @@ public class PgIdempotencyStore implements IdempotencyStore {
         jdbc.update("DELETE FROM idempotency_keys WHERE user_id = :userId AND key = :key",
                 Map.of("userId", userId, "key", key));
     }
+}
+```
 
-    private Map<String, String> readHeaders(String json) {
-        try {
-            return json == null ? Map.of()
-                    : objectMapper.readValue(json, new TypeReference<>() {
-                    });
-        } catch (JsonProcessingException ex) {
-            throw new IllegalStateException("stored idempotency headers unreadable", ex);
-        }
+The `INSERT` is the heart of it. Read it as one sentence: "Put this key in. If it's already there, take it over, but only if its owner has gone silent for a minute." The database says how many rows it touched. One means the key is ours. Zero means somebody else has it.
+
+Why not look first and insert after? You know this one by now. Two retries that arrive together would both look, both see nothing, and both start. We tried it with 20 at once, and ten of them were told "it's yours". With one `INSERT`, the database lets exactly one win.
+
+**Why take a key over at all?** Because the app can crash in the middle of the work. Then nobody ever finishes that key, and without this rule Ada would hear "still working on it" for ever.
+
+**What does the minute cost?** After a crash, Ada waits up to 60 seconds. And if one order ever took *longer* than a minute without crashing, two would be working on it at once. Our orders take a few milliseconds, and the unique index is still there. For slow work, choose a longer time.
+
+## Step 4: the store without a database
+<!-- bite: 69775a10-d869-4487-80dc-b85caa9e4197 -->
+
+Like our other stores, this one has a twin that keeps everything in memory. `shared/InMemoryIdempotencyStore.java`:
+
+```java
+package com.mamaput.mamaput.shared;
+
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.Map;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("!postgres")
+public class InMemoryIdempotencyStore implements IdempotencyStore {
+
+    private record Id(long userId, String key) {
     }
 
-    private String writeHeaders(Map<String, String> headers) {
-        try {
-            return objectMapper.writeValueAsString(headers);
-        } catch (JsonProcessingException ex) {
-            throw new IllegalStateException("idempotency headers unserialisable", ex);
+    /** answer is null while the work is still going on. */
+    private record Row(String fingerprint, Instant claimedAt, Finished answer) {
+    }
+
+    private final Map<Id, Row> rows = new HashMap<>();
+
+    @Override
+    public synchronized Claim claim(long userId, String key, String fingerprint) {
+        Id id = new Id(userId, key);
+        Row row = rows.get(id);
+        if (row != null && !row.fingerprint().equals(fingerprint)) {
+            return new OtherRequest();
+        }
+        if (row != null && row.answer() != null) {
+            return row.answer();
+        }
+        if (row != null && row.claimedAt().isAfter(Instant.now().minusSeconds(GIVE_UP_AFTER_SECONDS))) {
+            return new StillWorking();
+        }
+        rows.put(id, new Row(fingerprint, Instant.now(), null));
+        return new Yours();
+    }
+
+    @Override
+    public synchronized void finish(long userId, String key, Finished answer) {
+        rows.computeIfPresent(new Id(userId, key),
+                (id, row) -> new Row(row.fingerprint(), row.claimedAt(), answer));
+    }
+
+    @Override
+    public synchronized void release(long userId, String key) {
+        rows.remove(new Id(userId, key));
+    }
+}
+```
+
+`synchronized` does here what the database does in the other one: one at a time.
+
+## Step 5: twenty at once
+<!-- bite: eab86003-19bd-4b8e-aa58-e225a6ca837f -->
+
+Does the database really pick only one? Ask it. Make a test folder `shared`, and save this as `IdempotencyStoreTest.java`:
+
+```java
+package com.mamaput.mamaput.shared;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import com.mamaput.mamaput.shared.IdempotencyStore.Claim;
+import com.mamaput.mamaput.shared.IdempotencyStore.Finished;
+import com.mamaput.mamaput.shared.IdempotencyStore.OtherRequest;
+import com.mamaput.mamaput.shared.IdempotencyStore.StillWorking;
+import com.mamaput.mamaput.shared.IdempotencyStore.Yours;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+
+/** Runs against the real database, because the database decides who gets a key. */
+@SpringBootTest
+@ActiveProfiles("postgres")
+class IdempotencyStoreTest {
+
+    @Autowired
+    IdempotencyStore store;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    long ada;
+    long bayo;
+
+    @BeforeEach
+    void addTwoPeople() {
+        ada = addUser("ada@store.test");
+        bayo = addUser("bayo@store.test");
+    }
+
+    private long addUser(String email) {
+        return jdbc.queryForObject("INSERT INTO users (email, name, password_hash) "
+                + "VALUES (?, 'Test', 'x') RETURNING id", Long.class, email);
+    }
+
+    @AfterEach
+    void cleanUp() {
+        jdbc.update("DELETE FROM users WHERE email LIKE '%@store.test'");   // their keys go with them
+    }
+
+    @Test
+    void aKeyIsYoursOnce() {
+        assertEquals(new Yours(), store.claim(ada, "slip-7", "two plates"));
+        assertEquals(new StillWorking(), store.claim(ada, "slip-7", "two plates"));
+        assertEquals(new OtherRequest(), store.claim(ada, "slip-7", "five plates"));
+        assertEquals(new Yours(), store.claim(bayo, "slip-7", "two plates"));
+
+        Finished answer = new Finished(201, "{\"data\": 1}", null);
+        store.finish(ada, "slip-7", answer);
+        assertEquals(answer, store.claim(ada, "slip-7", "two plates"));
+        assertEquals(new OtherRequest(), store.claim(ada, "slip-7", "five plates"));
+
+        store.release(bayo, "slip-7");
+        assertEquals(new Yours(), store.claim(bayo, "slip-7", "five plates"));
+    }
+
+    @Test
+    void aCrashedClaimCanBeTakenOver() {
+        store.claim(ada, "slip-8", "two plates");
+        jdbc.update("UPDATE idempotency_keys SET claimed_at = now() - interval '61 seconds'");
+        assertEquals(new OtherRequest(), store.claim(ada, "slip-8", "five plates"));
+        assertEquals(new Yours(), store.claim(ada, "slip-8", "two plates"));
+        assertEquals(new StillWorking(), store.claim(ada, "slip-8", "two plates"));
+    }
+
+    @Test
+    void twentyAtOnceGiveOneOwner() throws Exception {
+        for (int round = 1; round <= 20; round++) {   // a race needs luck, so we give it twenty chances
+            String key = "crowd-" + round;
+            CyclicBarrier startLine = new CyclicBarrier(20);
+            List<Future<Claim>> claims = new ArrayList<>();
+            try (var threads = Executors.newFixedThreadPool(20)) {
+                for (int i = 0; i < 20; i++) {
+                    claims.add(threads.submit(() -> {
+                        startLine.await();   // nobody runs before all twenty are here
+                        return store.claim(ada, key, "two plates");
+                    }));
+                }
+            }
+            int owners = 0;
+            for (Future<Claim> claim : claims) {
+                if (claim.get().equals(new Yours())) {
+                    owners++;
+                }
+            }
+            assertEquals(1, owners);
         }
     }
 }
 ```
 
-`INSERT ... ON CONFLICT DO NOTHING` either inserts the key — meaning **we** are the first and own it — or does nothing because it's already there. Two retries arriving at the same instant can't both "own" the key: the primary key makes Postgres pick exactly one. The in-memory twin (`InMemoryIdempotencyStore`, `@Profile("!postgres")`, a synchronized `HashMap` keyed by user id and key) answers the same three methods with the same stale-takeover rule against its own timestamps, so Testing 1's HTTP tests run the real filter against it with no database alive.
+## Step 5: can this test fail?
+<!-- bite: a7749f11-70e9-41cb-9bac-5ca09ec9c5d3 -->
+
+`@ActiveProfiles("postgres")` makes this test use the real store. The database makes the decision here, so a fake can't tell us anything.
+
+**Why the start line, and twenty rounds?** Our first version of this test had neither. It passed, and it also passed when we broke the store on purpose. The 20 threads started one after another, so the first was done before the others came. A race test that can't fail is worth nothing. So break your code once, and see that the test notices.
+
+And look at `aCrashedClaimCanBeTakenOver`. We don't wait a minute. We change the time in the row, as if a minute had passed.
+
+No route uses the store yet, so no older test changes, and there are still 39 routes.
 
 ## The Java in this lesson
 <!-- bite: c5a9f1e7-4e0a-4b57-8935-a44e0211e969 -->
 
-1. **`sealed interface Claim permits Claimed, Existing`**: A closed set of outcomes the compiler knows whole. Part 2 switches over it with no `default` — add a third outcome tomorrow and every switch refuses to compile until it is handled.
-2. **`record Claimed()` / `record Existing(...)`**: Two one-line outcome types. The empty one carries nothing because claiming is the whole answer; the other carries the stored row.
-3. **`ON CONFLICT (user_id, key) DO NOTHING` returning a row count**: One statement decides ownership. `jdbc.update` returning 1 is "we inserted it"; 0 is "someone else holds this key" — no check-then-insert window for a race to live in.
-4. **`CAST(response_headers AS text)`**: Reading a `jsonb` column back as its JSON text, so the `ObjectMapper` that wrote it reads it — the column stays the database's, the parsing stays ours.
-5. **`interval '60 seconds'` in the takeover**: The staleness test runs on the database's clock (`now()`), so every app copy agrees on when a claim is abandoned — no cross-process clock argument.
+1. **`sealed interface Claim permits ...`**: Only the types on the list may be a `Claim`.
+2. **`record Yours()`**: A record with nothing inside. Its name says everything. Two of them are always equal, which makes the test easy to write.
+3. **`"""`**: A text block. It holds several lines, just as you see them.
+4. **`make_interval(secs => :seconds)`**: This is PostgreSQL, not Java. It turns the number 60 into 60 seconds of time.
+5. **`computeIfPresent`**: Changes the value for a key, but only if the key is there.
 
 ## Your project so far
 <!-- bite: 4c3df28a-6336-44ae-a695-5ebbcc696624 -->
@@ -295,25 +456,23 @@ public class PgIdempotencyStore implements IdempotencyStore {
 mama-put/
 └── src/
     ├── main/resources/db/migration/
-    │   └── V010__idempotency_keys.sql   ← NEW: idempotency_keys; orders.idempotency_key, unique per customer
-    └── main/java/com/mamaput/mamaput/
-        └── shared/
-            ├── IdempotencyStore.java          ← NEW: claim/complete/release, sealed Claim outcomes
-            ├── PgIdempotencyStore.java        ← NEW @Profile("postgres"): named binds, stale takeover
-            └── InMemoryIdempotencyStore.java  ← NEW @Profile("!postgres"): synchronized twin
+    │   └── V010__idempotency_keys.sql         ← NEW: the box, and one order per key
+    ├── main/java/com/mamaput/mamaput/shared/
+    │   ├── IdempotencyStore.java              ← NEW: four possible answers
+    │   ├── PgIdempotencyStore.java            ← NEW
+    │   └── InMemoryIdempotencyStore.java      ← NEW: its twin without a database
+    └── test/java/com/mamaput/mamaput/shared/
+        └── IdempotencyStoreTest.java          ← NEW
 ```
-
-Only the new files are shown. No route uses the store yet; part 2 writes the filter. The route inventory is unchanged — a store adds no operations, so the pin stays 39.
 
 ## Common pitfalls
 <!-- bite: ee7c593a-d8b4-4270-847e-6a7f556aeda7 -->
 
-1. **A new key per retry.** Then every retry looks new, and you're back to duplicates. One key per *action*.
-2. **Keys that aren't scoped to the user.** One customer could replay another's response. Key on `(user_id, key)`.
-3. **Check-then-insert for claiming keys.** Two retries at the same instant both see "no key" and both run. Let the primary key decide, in one statement.
-4. **Storing the response as parsed JSON.** Replays go out byte-identical or they are not the same answer. Text in, text out.
-5. **Keeping keys forever.** The table grows without end. Keep them for a day or so; we add a cleanup job in Background Jobs and Queues 1. (The 60-second takeover above only rescues claims whose worker died mid-flight.)
-6. **A store with no in-memory twin.** Then every HTTP test needs a database, and the fast suite stops being fast. The twin is cheap insurance, bought now.
+1. **A new key for each retry.** Then every retry looks like a new order. One key for one *tap*.
+2. **Keys without an owner.** Then one customer can read another's answer.
+3. **Looking first and inserting after.** Two at once both see nothing.
+4. **No way out after a crash.** The key stays "still working" for ever.
+5. **Keeping keys for ever.** The table only grows. We delete old ones in [[backend/frameworks/spring-boot/05-what-real-products-need/041-background-jobs-1|Background Jobs and Queues 1]].
 
 ## Check your understanding
 <!-- bite: 030ace0b-06a3-4c30-9d67-c8933b44c723 -->
@@ -330,7 +489,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Sending POST twice creates two orders. GET, PUT and DELETE have the same effect the second time.
+   Sending POST twice makes two orders. The other three have the same effect the second time.
 
    </details>
 
@@ -344,7 +503,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   One key per *action*: the first tap and its three retries share a key, and the second tap gets a new one.
+   One key for each tap. The three retries belong to the first tap, so they carry its key.
 
    </details>
 
@@ -353,62 +512,62 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Keys are scoped to the user, stored as `(user_id, key)`. Otherwise one customer could send another's key and be replayed their order, details and all.
+   Otherwise Bayo could send Ada's key and get her saved answer, with her order in it.
 
    </details>
 
 4. <!-- q: open id="56557985" -->
-   Two retries with the same new key arrive at the same instant. Why does the store claim keys with `INSERT ... ON CONFLICT DO NOTHING` instead of "look for the key, then insert it"?
+   Two retries with the same new key arrive at the same instant. Why does the store use one `INSERT ... ON CONFLICT` instead of "look for the key, then insert it"?
 
    <details><summary>Answer</summary>
 
-   Look-then-insert is a race: both see "no key" and both run the work. With one `INSERT`, the primary key decides: exactly one insert wins the claim, the other gets a row count of 0 and knows it lost.
+   Both could look before either has inserted. Both see nothing, and both do the work. With one `INSERT`, the database decides, and exactly one wins.
 
    </details>
 
 5. <!-- q: gap id="b4fe46a7" answers="fingerprint" -->
-   A hash of the request's method, path and body, stored with the key so we notice a key reused for a different request, is called a request ___.
+   A short text made from the whole request with a hash function, so we notice when a key is used for a different request, is called a ___.
 
    <details><summary>Answer</summary>
 
-   A request fingerprint — SHA-256 hex (64 characters) over the raw bytes, as part 2 computes it.
+   A fingerprint.
 
    </details>
 
 6. <!-- q: exact id="6c3833de" answer="60" -->
-   A claim sits `in_progress` because its worker died. After how many seconds may a retry take the claim over, under the store's stale rule?
+   The app crashes while it works on Ada's order. After how many seconds can a retry take over the key?
 
    <details><summary>Answer</summary>
 
-   60 — the conditional takeover requires `created_at < now() - interval '60 seconds'`, judged on the database's clock.
+   60. The `INSERT` takes a key over only if it was claimed more than 60 seconds ago and has no answer yet.
 
    </details>
 
 ## Practice
 <!-- bite: 4f39b91c-9f0e-4c38-ae9f-78516da6dc2d -->
 
-1. Run `./mvnw flyway:migrate` (or `./mvnw spring-boot:run` and let Boot migrate) to apply `V010`.
-2. In a scratch test, call the store's `claim` twice in a row with the same user and key, then once with a different user and the same key, and print each result.
+1. In `PgIdempotencyStore`, replace everything from `ON CONFLICT` to the end of that SQL with `ON CONFLICT (user_id, key) DO NOTHING`. Run `IdempotencyStoreTest`. Which test fails, and what would Ada have noticed? Put it back.
+2. Which other routes of ours are POSTs? For each one, say what happens if it arrives twice, and whether a key would help.
 
-**Done when** the first claim says `Claimed`, the second says `Existing` (in progress), and the different user's claim says `Claimed` too.
+**Done when** you can say why the crash test failed, and you've found the route besides orders where a repeat hurts most.
 
 ## Before moving on
 <!-- bite: 6c7689df-4a6a-494d-9529-8e280d2dc6db -->
 
-We know which requests need help, the client has a key per action, and the store can claim a key exactly once and remember its answer.
+We have a box for the slips, and each slip goes to exactly one request.
 
-But nothing calls the store yet. A retry still makes a second order.
+But nobody asks the box yet. If Ada retries now, she still gets two orders.
 
-**Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/035-idempotency-2|Idempotency 2: Replays, Races and a Database Backstop]]. The filter that handles all four cases, and a unique constraint that holds even if the stored answer is lost.
+**Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/035-idempotency-2|Idempotency 2: Replays, Races and a Database Backstop]]. We put the store in front of the orders, and see what happens when everything goes wrong at once.
 
 ## Related
 <!-- bite: 36b5188e-74d3-4609-ab3b-dabd9e6a883c -->
 
-- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]]: the idea in any framework
 - [[backend/frameworks/spring-boot/04-who-can-do-what/033-security-2|Previous: Security 2]]
+- [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and Retries]]: the idea in any framework
 
 ## About this lesson
 <!-- bite: 6bb7c6f3-09f4-44e9-be37-4186c6639ad8 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/04-who-can-do-what/032-idempotency-1|Idempotency 1: Keys and the Store]]. Written from that lesson in Spring idiom (a PostgreSQL store behind a profile-selected interface pair — this subject has no Redis yet, so the counterparts' shared-store shape becomes a JDBC store — with the claim outcome as a sealed interface, the 60-second stale takeover carried from the Flask sibling's store aloud against Express's wait-for-cleanup, raw-text stored answers for byte-identical replays, and both database layers in one `V010` migration), against the post-Security-2 state (pin 39, unchanged), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the key, fingerprint and inventory claims were modelled in the batch diagram script (`scripts/diagrams/spring_batch6.py`, asserted before drawing) — but no Maven resolution, no `NamedParameterJdbcTemplate` execution, no `ON CONFLICT` row count and no stored-answer round trip was observed, there being no Spring jars locally and no network installs; the `jsonb` text cast and the sealed-interface spellings head this batch's live-check list. The SQL for `V010` (and `V009` before it) was also run on a labelled scratch `postgres:16-alpine` (the official `postgres:17` run is queued live). Lessons pin `postgres:17`.
-- **Level:** Advanced. Lesson 34, part 1 of 2 on idempotency, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers idempotent and non-idempotent methods, the `Idempotency-Key` header, keys scoped to the user, and a key store claimed atomically with `INSERT … ON CONFLICT DO NOTHING` plus stale takeover.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All the tests pass, with 20 requests asking for one key at the same time. We removed the takeover on purpose, and the crash test failed. Building the index on a table with millions of orders was not tried.
+- **Level:** Advanced. Lesson 34, part 1 of 2 on idempotency, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers which HTTP methods are safe to repeat, idempotency keys, and a store in which the database gives each key to one request.

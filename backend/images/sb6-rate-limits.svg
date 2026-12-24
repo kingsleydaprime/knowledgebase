@@ -1,30 +1,68 @@
-<svg role="img" width="889pt" height="73pt"
- viewBox="0.00 0.00 889.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Two token buckets: everything shares 600 tokens per client IP refilling 600 per 900 seconds (about 40 a minute); login failures spend from a per-email bucket of 5 refilling over 900 seconds, so the sixth wrong password inside the window gets 429 too-many-requests with RateLimit headers; with no proxy in front yet the client address is the peer address and forwarded headers are ignored</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 871.3,-55.08 871.3,18 -18,18"/>
+<svg role="img" width="394pt" height="386pt"
+ viewBox="0.00 0.00 394.00 386.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three limits on the way to a login: 600 requests for each address, 60 logins and sign-ups for each address, 5 wrong passwords for each email; an empty bucket gives 429 before any password is hashed</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 368.32)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-368.32 376.48,-368.32 376.48,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M282.6,-37.08C282.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 282.6,0 282.6,0 288.6,0 294.6,-6 294.6,-12 294.6,-12 294.6,-25.08 294.6,-25.08 294.6,-31.08 288.6,-37.08 282.6,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="147.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">general bucket per client IP</text>
-<text xml:space="preserve" text-anchor="middle" x="147.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">600 tokens, refill 600 per 900 s (about 40/min)</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M232.48,-350.32C232.48,-350.32 134.38,-350.32 134.38,-350.32 128.38,-350.32 122.38,-344.32 122.38,-338.32 122.38,-338.32 122.38,-326.32 122.38,-326.32 122.38,-320.32 128.38,-314.32 134.38,-314.32 134.38,-314.32 232.48,-314.32 232.48,-314.32 238.48,-314.32 244.48,-320.32 244.48,-326.32 244.48,-326.32 244.48,-338.32 244.48,-338.32 244.48,-344.32 238.48,-350.32 232.48,-350.32"/>
+<text xml:space="preserve" text-anchor="middle" x="183.43" y="-326.72" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST /auth/login</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M560.45,-37.08C560.45,-37.08 338.6,-37.08 338.6,-37.08 332.6,-37.08 326.6,-31.08 326.6,-25.08 326.6,-25.08 326.6,-12 326.6,-12 326.6,-6 332.6,0 338.6,0 338.6,0 560.45,0 560.45,0 566.45,0 572.45,-6 572.45,-12 572.45,-12 572.45,-25.08 572.45,-25.08 572.45,-31.08 566.45,-37.08 560.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="449.52" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">login bucket per email</text>
-<text xml:space="preserve" text-anchor="middle" x="449.52" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 failure tokens, one back every 180 s</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M262.85,-281.32C262.85,-281.32 104,-281.32 104,-281.32 98,-281.32 92,-275.32 92,-269.32 92,-269.32 92,-256.24 92,-256.24 92,-250.24 98,-244.24 104,-244.24 104,-244.24 262.85,-244.24 262.85,-244.24 268.85,-244.24 274.85,-250.24 274.85,-256.24 274.85,-256.24 274.85,-269.32 274.85,-269.32 274.85,-275.32 268.85,-281.32 262.85,-281.32"/>
+<text xml:space="preserve" text-anchor="middle" x="183.43" y="-263.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. this address:</text>
+<text xml:space="preserve" text-anchor="middle" x="183.43" y="-250.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">600 requests in 15 minutes</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M294.89,-18.54C302.22,-18.54 309.56,-18.54 316.84,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="316.51,-21.34 324.51,-18.54 316.51,-15.74 316.51,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M183.43,-313.93C183.43,-307 183.43,-298.86 183.43,-291.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="186.23,-291.33 183.43,-283.33 180.63,-291.33 186.23,-291.33"/>
 </g>
 <g id="node3" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M841.3,-37.08C841.3,-37.08 616.45,-37.08 616.45,-37.08 610.45,-37.08 604.45,-31.08 604.45,-25.08 604.45,-25.08 604.45,-12 604.45,-12 604.45,-6 610.45,0 616.45,0 616.45,0 841.3,0 841.3,0 847.3,0 853.3,-6 853.3,-12 853.3,-12 853.3,-25.08 853.3,-25.08 853.3,-31.08 847.3,-37.08 841.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="728.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sixth wrong password in the window</text>
-<text xml:space="preserve" text-anchor="middle" x="728.88" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">429 too&#45;many&#45;requests, Retry&#45;After set</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M146.85,-200.99C146.85,-200.99 12,-200.99 12,-200.99 6,-200.99 0,-194.99 0,-188.99 0,-188.99 0,-175.91 0,-175.91 0,-169.91 6,-163.91 12,-163.91 12,-163.91 146.85,-163.91 146.85,-163.91 152.85,-163.91 158.85,-169.91 158.85,-175.91 158.85,-175.91 158.85,-188.99 158.85,-188.99 158.85,-194.99 152.85,-200.99 146.85,-200.99"/>
+<text xml:space="preserve" text-anchor="middle" x="79.43" y="-183.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. this address:</text>
+<text xml:space="preserve" text-anchor="middle" x="79.43" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">60 logins in 15 minutes</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M572.98,-18.54C580.23,-18.54 587.53,-18.54 594.81,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="594.51,-21.34 602.51,-18.54 594.51,-15.74 594.51,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M159.3,-243.61C144.87,-232.74 126.35,-218.8 110.79,-207.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.7,-205.01 104.62,-202.43 109.33,-209.48 112.7,-205.01"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M346.48,-200.99C346.48,-200.99 230.38,-200.99 230.38,-200.99 224.38,-200.99 218.38,-194.99 218.38,-188.99 218.38,-188.99 218.38,-175.91 218.38,-175.91 218.38,-169.91 224.38,-163.91 230.38,-163.91 230.38,-163.91 346.48,-163.91 346.48,-163.91 352.48,-163.91 358.48,-169.91 358.48,-175.91 358.48,-175.91 358.48,-188.99 358.48,-188.99 358.48,-194.99 352.48,-200.99 346.48,-200.99"/>
+<text xml:space="preserve" text-anchor="middle" x="288.43" y="-183.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">429 with Retry&#45;After</text>
+<text xml:space="preserve" text-anchor="middle" x="288.43" y="-170.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nothing was hashed</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M207.78,-243.61C222.36,-232.74 241.04,-218.8 256.76,-207.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="258.25,-209.45 262.99,-202.42 254.9,-204.96 258.25,-209.45"/>
+<text xml:space="preserve" text-anchor="middle" x="259.84" y="-217.79" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> empty </text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M273.73,-120.66C273.73,-120.66 93.12,-120.66 93.12,-120.66 87.12,-120.66 81.13,-114.66 81.13,-108.66 81.13,-108.66 81.13,-82.08 81.13,-82.08 81.13,-76.08 87.13,-70.08 93.13,-70.08 93.13,-70.08 273.73,-70.08 273.73,-70.08 279.73,-70.08 285.73,-76.08 285.73,-82.08 285.73,-82.08 285.73,-108.66 285.73,-108.66 285.73,-114.66 279.73,-120.66 273.73,-120.66"/>
+<text xml:space="preserve" text-anchor="middle" x="183.43" y="-103.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. this email:</text>
+<text xml:space="preserve" text-anchor="middle" x="183.43" y="-89.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 wrong passwords,</text>
+<text xml:space="preserve" text-anchor="middle" x="183.43" y="-76.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">then one more every 3 minutes</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M101.48,-163.41C114.39,-152.84 131.04,-139.22 145.96,-127.02"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="147.53,-129.36 151.95,-122.12 143.98,-125.02 147.53,-129.36"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M159.33,-182.45C175.42,-182.45 192.33,-182.45 208.42,-182.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="208.28,-185.25 216.28,-182.45 208.28,-179.65 208.28,-185.25"/>
+<text xml:space="preserve" text-anchor="middle" x="188.61" y="-186.25" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> empty </text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M241.48,-37.08C241.48,-37.08 125.38,-37.08 125.38,-37.08 119.38,-37.08 113.38,-31.08 113.38,-25.08 113.38,-25.08 113.38,-12 113.38,-12 113.38,-6 119.38,0 125.38,0 125.38,0 241.48,0 241.48,0 247.48,0 253.48,-6 253.48,-12 253.48,-12 253.48,-25.08 253.48,-25.08 253.48,-31.08 247.48,-37.08 241.48,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="183.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">check the password</text>
+<text xml:space="preserve" text-anchor="middle" x="183.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(slow, two at a time)</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M183.43,-69.45C183.43,-62.32 183.43,-54.5 183.43,-47.22"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="186.23,-47.24 183.43,-39.24 180.63,-47.24 186.23,-47.24"/>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M214.02,-121.16C228.23,-132.68 245.05,-146.3 259.09,-157.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="257,-159.59 264.98,-162.45 260.53,-155.24 257,-159.59"/>
+<text xml:space="preserve" text-anchor="middle" x="262.95" y="-137.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> empty </text>
 </g>
 </g>
 </svg>

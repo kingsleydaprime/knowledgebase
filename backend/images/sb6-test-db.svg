@@ -1,39 +1,42 @@
-<svg role="img" width="1232pt" height="73pt"
- viewBox="0.00 0.00 1232.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Integration tests on a throwaway container: Testcontainers starts postgres 17 for the test class and wires its datasource, Flyway runs versions 1 to 9 against it, ordinary tests roll back, but the race test opts out of the test-managed transaction so two real connections really commit and the serializable refusal for the 32nd plate can be observed</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1214.4,-55.08 1214.4,18 -18,18"/>
+<svg role="img" width="426pt" height="163pt"
+ viewBox="0.00 0.00 426.00 163.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two databases on one PostgreSQL: the app uses mama_put with the real orders, and the tests use mama_put_test, so a test that deletes everything can never touch the real one</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 144.99)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-144.99 408.2,-144.99 408.2,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M280.35,-37.08C280.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 280.35,0 280.35,0 286.35,0 292.35,-6 292.35,-12 292.35,-12 292.35,-25.08 292.35,-25.08 292.35,-31.08 286.35,-37.08 280.35,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="146.17" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Testcontainers: postgres 17, started per class</text>
-<text xml:space="preserve" text-anchor="middle" x="146.17" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no shared development database to empty</text>
-</g>
-<g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M534.2,-37.08C534.2,-37.08 336.35,-37.08 336.35,-37.08 330.35,-37.08 324.35,-31.08 324.35,-25.08 324.35,-25.08 324.35,-12 324.35,-12 324.35,-6 330.35,0 336.35,0 336.35,0 534.2,0 534.2,0 540.2,0 546.2,-6 546.2,-12 546.2,-12 546.2,-25.08 546.2,-25.08 546.2,-31.08 540.2,-37.08 534.2,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="435.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Flyway runs V001 to V010</text>
-<text xml:space="preserve" text-anchor="middle" x="435.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the schema the tests race against</text>
-</g>
-<g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M292.83,-18.54C300.15,-18.54 307.46,-18.54 314.69,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="314.28,-21.34 322.28,-18.54 314.28,-15.74 314.28,-21.34"/>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M144.6,-120.03C144.6,-120.03 12,-120.03 12,-120.03 6,-120.03 0,-114.03 0,-108.03 0,-108.03 0,-94.95 0,-94.95 0,-88.95 6,-82.95 12,-82.95 12,-82.95 144.6,-82.95 144.6,-82.95 150.6,-82.95 156.6,-88.95 156.6,-94.95 156.6,-94.95 156.6,-108.03 156.6,-108.03 156.6,-114.03 150.6,-120.03 144.6,-120.03"/>
+<text xml:space="preserve" text-anchor="middle" x="78.3" y="-102.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the app</text>
+<text xml:space="preserve" text-anchor="middle" x="78.3" y="-89.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">./mvnw spring&#45;boot:run</text>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M892.3,-37.08C892.3,-37.08 590.2,-37.08 590.2,-37.08 584.2,-37.08 578.2,-31.08 578.2,-25.08 578.2,-25.08 578.2,-12 578.2,-12 578.2,-6 584.2,0 590.2,0 590.2,0 892.3,0 892.3,0 898.3,0 904.3,-6 904.3,-12 904.3,-12 904.3,-25.08 904.3,-25.08 904.3,-31.08 898.3,-37.08 892.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="741.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the trap: a test&#45;managed transaction hides commits</text>
-<text xml:space="preserve" text-anchor="middle" x="741.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the race test opts out so both connections commit</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M373.33,-122.35C373.33,-124.91 343.1,-126.99 305.9,-126.99 268.7,-126.99 238.48,-124.91 238.48,-122.35 238.48,-122.35 238.48,-80.64 238.48,-80.64 238.48,-78.08 268.7,-76 305.9,-76 343.1,-76 373.33,-78.08 373.33,-80.64 373.33,-80.64 373.33,-122.35 373.33,-122.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M373.33,-122.35C373.33,-119.79 343.1,-117.72 305.9,-117.72 268.7,-117.72 238.48,-119.79 238.48,-122.35"/>
+<text xml:space="preserve" text-anchor="middle" x="305.9" y="-102.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama_put</text>
+<text xml:space="preserve" text-anchor="middle" x="305.9" y="-89.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Mama&#39;s real orders</text>
 </g>
-<g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M546.45,-18.54C553.61,-18.54 560.92,-18.54 568.28,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="568.13,-21.34 576.13,-18.54 568.13,-15.74 568.13,-21.34"/>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M156.94,-101.49C180.13,-101.49 205.52,-101.49 228.62,-101.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="228.51,-104.29 236.51,-101.49 228.51,-98.69 228.51,-104.29"/>
 </g>
-<g id="node4" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M1184.4,-37.08C1184.4,-37.08 948.3,-37.08 948.3,-37.08 942.3,-37.08 936.3,-31.08 936.3,-25.08 936.3,-25.08 936.3,-12 936.3,-12 936.3,-6 942.3,0 948.3,0 948.3,0 1184.4,0 1184.4,0 1190.4,0 1196.4,-6 1196.4,-12 1196.4,-12 1196.4,-25.08 1196.4,-25.08 1196.4,-31.08 1190.4,-37.08 1184.4,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1066.35" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">28 pending + 2 + 2 = 32 over the 30 limit</text>
-<text xml:space="preserve" text-anchor="middle" x="1066.35" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">exactly one refusal, SQLSTATE 40001</text>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M110.48,-51.03C110.48,-51.03 46.13,-51.03 46.13,-51.03 40.13,-51.03 34.13,-45.03 34.13,-39.03 34.13,-39.03 34.13,-25.95 34.13,-25.95 34.13,-19.95 40.13,-13.95 46.13,-13.95 46.13,-13.95 110.48,-13.95 110.48,-13.95 116.48,-13.95 122.48,-19.95 122.48,-25.95 122.48,-25.95 122.48,-39.03 122.48,-39.03 122.48,-45.03 116.48,-51.03 110.48,-51.03"/>
+<text xml:space="preserve" text-anchor="middle" x="78.3" y="-33.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the tests</text>
+<text xml:space="preserve" text-anchor="middle" x="78.3" y="-20.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">./mvnw test</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M904.75,-18.54C912.04,-18.54 919.33,-18.54 926.56,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="926.16,-21.34 934.16,-18.54 926.16,-15.74 926.16,-21.34"/>
+<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M123.07,-45.88C153.19,-55.09 193.98,-67.57 229.3,-78.37"/>
+<polygon fill="#b91c1c" stroke="#b91c1c" points="228.23,-80.97 236.7,-80.63 229.87,-75.62 228.23,-80.97"/>
+<text xml:space="preserve" text-anchor="middle" x="189.1" y="-69.86" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#b91c1c"> never </text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M390.2,-46.35C390.2,-48.91 352.42,-50.98 305.9,-50.98 259.38,-50.98 221.6,-48.91 221.6,-46.35 221.6,-46.35 221.6,-4.63 221.6,-4.63 221.6,-2.08 259.38,0 305.9,0 352.42,0 390.2,-2.08 390.2,-4.63 390.2,-4.63 390.2,-46.35 390.2,-46.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M390.2,-46.35C390.2,-43.79 352.42,-41.72 305.9,-41.72 259.38,-41.72 221.6,-43.79 221.6,-46.35"/>
+<text xml:space="preserve" text-anchor="middle" x="305.9" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama_put_test</text>
+<text xml:space="preserve" text-anchor="middle" x="305.9" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">may be emptied any time</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M123.07,-31.13C148.26,-30.35 180.93,-29.34 211.61,-28.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="211.64,-31.19 219.55,-28.14 211.46,-25.59 211.64,-31.19"/>
 </g>
 </g>
 </svg>

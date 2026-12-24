@@ -367,5 +367,71 @@
       "src/main/java/com/mamaput/mamaput/admin/UserNotFoundException.java",
       "src/test/java/com/mamaput/mamaput/orders/OrderOwnershipTest.java"
     ]
+  },
+  "032": {
+    "base": "031",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/auth/PasswordLimits.java",
+      "src/main/java/com/mamaput/mamaput/shared/CorsConfig.java",
+      "src/main/java/com/mamaput/mamaput/shared/RateLimitFilter.java",
+      "src/main/java/com/mamaput/mamaput/shared/SecurityHeadersFilter.java",
+      "src/main/java/com/mamaput/mamaput/shared/TokenBucket.java",
+      "src/main/java/com/mamaput/mamaput/shared/TokenBuckets.java",
+      "src/main/java/com/mamaput/mamaput/shared/TooManyRequestsException.java",
+      "src/test/java/com/mamaput/mamaput/auth/LoginLimitTest.java"
+    ]
+  },
+  "033": {
+    "base": "032",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/PhotoService.java",
+      "src/main/java/com/mamaput/mamaput/menu/PhotoStorage.java",
+      "src/main/java/com/mamaput/mamaput/menu/UnsupportedPhotoException.java",
+      "src/main/java/com/mamaput/mamaput/shared/BodyLimitFilter.java",
+      "src/main/java/com/mamaput/mamaput/shared/SavedBodyRequest.java",
+      "src/main/java/com/mamaput/mamaput/shared/TooLargeException.java",
+      "src/main/resources/db/migration/V009__dish_photos.sql",
+      "src/test/java/com/mamaput/mamaput/menu/PhotoServiceTest.java"
+    ]
+  },
+  "034": {
+    "base": "033",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/shared/IdempotencyStore.java",
+      "src/main/java/com/mamaput/mamaput/shared/InMemoryIdempotencyStore.java",
+      "src/main/java/com/mamaput/mamaput/shared/PgIdempotencyStore.java",
+      "src/main/resources/db/migration/V010__idempotency_keys.sql",
+      "src/test/java/com/mamaput/mamaput/shared/IdempotencyStoreTest.java"
+    ]
+  },
+  "035": {
+    "base": "034",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/shared/IdempotencyException.java",
+      "src/main/java/com/mamaput/mamaput/shared/IdempotencyFilter.java",
+      "src/test/java/com/mamaput/mamaput/orders/RepeatedOrderTest.java"
+    ]
+  },
+  "036": {
+    "base": "035",
+    "remove": [],
+    "embedded": [
+      "src/test/java/com/mamaput/mamaput/TestUsers.java",
+      "src/test/java/com/mamaput/mamaput/orders/OrdersHttpTest.java",
+      "src/test/java/com/mamaput/mamaput/shared/FakeClock.java",
+      "src/test/java/com/mamaput/mamaput/shared/TokenBucketTest.java"
+    ]
+  },
+  "037": {
+    "base": "036",
+    "remove": [],
+    "embedded": [
+      "src/test/java/com/mamaput/mamaput/PermissionsTableTest.java",
+      "src/test/java/com/mamaput/mamaput/orders/LastPlatesTest.java"
+    ]
   }
 }

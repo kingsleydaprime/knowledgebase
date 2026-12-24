@@ -1,39 +1,73 @@
-<svg role="img" width="1286pt" height="73pt"
- viewBox="0.00 0.00 1286.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Four kinds of test for Mama Put: many unit tests (wrong business rules, hand fakes, a fake clock) and HTTP tests through the whole app with MockMvc and no port (routes, filter order, statuses and shapes), contract tests (the document pin and security schemes against the served OpenAPI document), and fewer integration tests on a real database (wrong SQL, missing constraints, races)</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1267.65,-55.08 1267.65,18 -18,18"/>
+<svg role="img" width="681pt" height="207pt"
+ viewBox="0.00 0.00 681.00 207.00" xmlns="http://www.w3.org/2000/svg">
+<title>How much of the app each kind of test runs: a unit test one class, HTTP and contract tests the filters, controllers, services and stores in memory, an integration test the real PostgreSQL</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 189)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-189 662.75,-189 662.75,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M257.1,-37.08C257.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 257.1,0 257.1,0 263.1,0 269.1,-6 269.1,-12 269.1,-12 269.1,-25.08 269.1,-25.08 269.1,-31.08 263.1,-37.08 257.1,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="134.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unit tests: policy cells, services, buckets</text>
-<text xml:space="preserve" text-anchor="middle" x="134.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">hand fakes and a fake clock, no container</text>
-</g>
-<g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M601.7,-37.08C601.7,-37.08 313.1,-37.08 313.1,-37.08 307.1,-37.08 301.1,-31.08 301.1,-25.08 301.1,-25.08 301.1,-12 301.1,-12 301.1,-6 307.1,0 313.1,0 313.1,0 601.7,0 601.7,0 607.7,0 613.7,-6 613.7,-12 613.7,-12 613.7,-25.08 613.7,-25.08 613.7,-31.08 607.7,-37.08 601.7,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="457.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">HTTP tests: MockMvc through the real filter chain</text>
-<text xml:space="preserve" text-anchor="middle" x="457.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no port, no socket, in&#45;memory repositories</text>
-</g>
-<g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M269.3,-18.54C276.55,-18.54 283.88,-18.54 291.22,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="291.01,-21.34 299.01,-18.54 291.01,-15.74 291.01,-21.34"/>
-</g>
-<g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M920.8,-37.08C920.8,-37.08 657.7,-37.08 657.7,-37.08 651.7,-37.08 645.7,-31.08 645.7,-25.08 645.7,-25.08 645.7,-12 645.7,-12 645.7,-6 651.7,0 657.7,0 657.7,0 920.8,0 920.8,0 926.8,0 932.8,-6 932.8,-12 932.8,-12 932.8,-25.08 932.8,-25.08 932.8,-31.08 926.8,-37.08 920.8,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="789.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">contract tests: pin 39 and the bearer scheme</text>
-<text xml:space="preserve" text-anchor="middle" x="789.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the served document against the route table</text>
-</g>
-<g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M614.15,-18.54C621.42,-18.54 628.72,-18.54 635.98,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="635.64,-21.34 643.64,-18.54 635.64,-15.74 635.64,-21.34"/>
-</g>
-<g id="node4" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1237.65,-37.08C1237.65,-37.08 976.8,-37.08 976.8,-37.08 970.8,-37.08 964.8,-31.08 964.8,-25.08 964.8,-25.08 964.8,-12 964.8,-12 964.8,-6 970.8,0 976.8,0 976.8,0 1237.65,0 1237.65,0 1243.65,0 1249.65,-6 1249.65,-12 1249.65,-12 1249.65,-25.08 1249.65,-25.08 1249.65,-31.08 1243.65,-37.08 1237.65,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1107.22" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">integration tests: Testcontainers Postgres 17</text>
-<text xml:space="preserve" text-anchor="middle" x="1107.22" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">real commits, real races, fewer of them</text>
-</g>
-<g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M933.45,-18.54C940.68,-18.54 947.95,-18.54 955.21,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="954.87,-21.34 962.87,-18.54 954.87,-15.74 954.87,-21.34"/>
+<polygon fill="#f3f4f6" stroke="none" points="112.75,-126 112.75,-171 193,-171 193,-126 112.75,-126"/>
+<polygon fill="none" stroke="#1f2933" points="112.75,-126 112.75,-171 193,-171 193,-126 112.75,-126"/>
+<text xml:space="preserve" text-anchor="start" x="123.62" y="-152.25" font-family="Helvetica,Arial,sans-serif" font-size="13.00">filters and</text>
+<text xml:space="preserve" text-anchor="start" x="121.75" y="-138.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">controllers</text>
+<polygon fill="#f3f4f6" stroke="none" points="193,-126 193,-171 260.5,-171 260.5,-126 193,-126"/>
+<polygon fill="none" stroke="#1f2933" points="193,-126 193,-171 260.5,-171 260.5,-126 193,-126"/>
+<text xml:space="preserve" text-anchor="start" x="202" y="-145.5" font-family="Helvetica,Arial,sans-serif" font-size="13.00">services</text>
+<polygon fill="#f3f4f6" stroke="none" points="260.5,-126 260.5,-171 340,-171 340,-126 260.5,-126"/>
+<polygon fill="none" stroke="#1f2933" points="260.5,-126 260.5,-171 340,-171 340,-126 260.5,-126"/>
+<text xml:space="preserve" text-anchor="start" x="281.88" y="-152.25" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stores</text>
+<text xml:space="preserve" text-anchor="start" x="269.5" y="-138.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">in memory</text>
+<polygon fill="#f3f4f6" stroke="none" points="340,-126 340,-171 430,-171 430,-126 340,-126"/>
+<polygon fill="none" stroke="#1f2933" points="340,-126 340,-171 430,-171 430,-126 340,-126"/>
+<text xml:space="preserve" text-anchor="start" x="373.75" y="-152.25" font-family="Helvetica,Arial,sans-serif" font-size="13.00">real</text>
+<text xml:space="preserve" text-anchor="start" x="349" y="-138.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgreSQL</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-105.65" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="13.00">unit test</text>
+<polygon fill="white" stroke="none" points="112.75,-94.5 112.75,-126 193,-126 193,-94.5 112.75,-94.5"/>
+<polygon fill="none" stroke="#1f2933" points="112.75,-94.5 112.75,-126 193,-126 193,-94.5 112.75,-94.5"/>
+<polygon fill="#d1fae5" stroke="none" points="193,-94.5 193,-126 260.5,-126 260.5,-94.5 193,-94.5"/>
+<polygon fill="none" stroke="#1f2933" points="193,-94.5 193,-126 260.5,-126 260.5,-94.5 193,-94.5"/>
+<text xml:space="preserve" text-anchor="start" x="213.62" y="-107.25" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<polygon fill="white" stroke="none" points="260.5,-94.5 260.5,-126 340,-126 340,-94.5 260.5,-94.5"/>
+<polygon fill="none" stroke="#1f2933" points="260.5,-94.5 260.5,-126 340,-126 340,-94.5 260.5,-94.5"/>
+<polygon fill="white" stroke="none" points="340,-94.5 340,-126 430,-126 430,-94.5 340,-94.5"/>
+<polygon fill="none" stroke="#1f2933" points="340,-94.5 340,-126 430,-126 430,-94.5 340,-94.5"/>
+<text xml:space="preserve" text-anchor="start" x="438" y="-107.25" font-family="Helvetica,Arial,sans-serif" font-size="13.00">fastest</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-74.15" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="13.00">HTTP test</text>
+<polygon fill="#d1fae5" stroke="none" points="112.75,-63 112.75,-94.5 193,-94.5 193,-63 112.75,-63"/>
+<polygon fill="none" stroke="#1f2933" points="112.75,-63 112.75,-94.5 193,-94.5 193,-63 112.75,-63"/>
+<text xml:space="preserve" text-anchor="start" x="139.75" y="-75.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<polygon fill="#d1fae5" stroke="none" points="193,-63 193,-94.5 260.5,-94.5 260.5,-63 193,-63"/>
+<polygon fill="none" stroke="#1f2933" points="193,-63 193,-94.5 260.5,-94.5 260.5,-63 193,-63"/>
+<text xml:space="preserve" text-anchor="start" x="213.62" y="-75.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<polygon fill="#d1fae5" stroke="none" points="260.5,-63 260.5,-94.5 340,-94.5 340,-63 260.5,-63"/>
+<polygon fill="none" stroke="#1f2933" points="260.5,-63 260.5,-94.5 340,-94.5 340,-63 260.5,-63"/>
+<text xml:space="preserve" text-anchor="start" x="287.12" y="-75.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<polygon fill="white" stroke="none" points="340,-63 340,-94.5 430,-94.5 430,-63 340,-63"/>
+<polygon fill="none" stroke="#1f2933" points="340,-63 340,-94.5 430,-94.5 430,-63 340,-63"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-42.65" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="13.00">contract test</text>
+<polygon fill="#d1fae5" stroke="none" points="112.75,-31.5 112.75,-63 193,-63 193,-31.5 112.75,-31.5"/>
+<polygon fill="none" stroke="#1f2933" points="112.75,-31.5 112.75,-63 193,-63 193,-31.5 112.75,-31.5"/>
+<text xml:space="preserve" text-anchor="start" x="139.75" y="-44.25" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<polygon fill="#d1fae5" stroke="none" points="193,-31.5 193,-63 260.5,-63 260.5,-31.5 193,-31.5"/>
+<polygon fill="none" stroke="#1f2933" points="193,-31.5 193,-63 260.5,-63 260.5,-31.5 193,-31.5"/>
+<text xml:space="preserve" text-anchor="start" x="213.62" y="-44.25" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<polygon fill="#d1fae5" stroke="none" points="260.5,-31.5 260.5,-63 340,-63 340,-31.5 260.5,-31.5"/>
+<polygon fill="none" stroke="#1f2933" points="260.5,-31.5 260.5,-63 340,-63 340,-31.5 260.5,-31.5"/>
+<text xml:space="preserve" text-anchor="start" x="287.12" y="-44.25" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<polygon fill="white" stroke="none" points="340,-31.5 340,-63 430,-63 430,-31.5 340,-31.5"/>
+<polygon fill="none" stroke="#1f2933" points="340,-31.5 340,-63 430,-63 430,-31.5 340,-31.5"/>
+<text xml:space="preserve" text-anchor="start" x="438" y="-44.25" font-family="Helvetica,Arial,sans-serif" font-size="13.00">+ compare with the docs</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-11.15" font-family="Helvetica,Arial,sans-serif" font-weight="bold" font-size="13.00">integration test</text>
+<polygon fill="#d1fae5" stroke="none" points="112.75,0 112.75,-31.5 193,-31.5 193,0 112.75,0"/>
+<polygon fill="none" stroke="#1f2933" points="112.75,0 112.75,-31.5 193,-31.5 193,0 112.75,0"/>
+<text xml:space="preserve" text-anchor="start" x="139.75" y="-12.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<polygon fill="#d1fae5" stroke="none" points="193,0 193,-31.5 260.5,-31.5 260.5,0 193,0"/>
+<polygon fill="none" stroke="#1f2933" points="193,0 193,-31.5 260.5,-31.5 260.5,0 193,0"/>
+<text xml:space="preserve" text-anchor="start" x="213.62" y="-12.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<polygon fill="white" stroke="none" points="260.5,0 260.5,-31.5 340,-31.5 340,0 260.5,0"/>
+<polygon fill="none" stroke="#1f2933" points="260.5,0 260.5,-31.5 340,-31.5 340,0 260.5,0"/>
+<polygon fill="#d1fae5" stroke="none" points="340,0 340,-31.5 430,-31.5 430,0 340,0"/>
+<polygon fill="none" stroke="#1f2933" points="340,0 340,-31.5 430,-31.5 430,0 340,0"/>
+<text xml:space="preserve" text-anchor="start" x="371.88" y="-12.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+<text xml:space="preserve" text-anchor="start" x="438" y="-12.75" font-family="Helvetica,Arial,sans-serif" font-size="13.00">finds what only a database shows</text>
 </g>
 </g>
 </svg>

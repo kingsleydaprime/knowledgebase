@@ -1,39 +1,99 @@
-<svg role="img" width="1382pt" height="73pt"
- viewBox="0.00 0.00 1382.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>The four cases for an Idempotency-Key: a new key is claimed and the work runs; a finished key with the same fingerprint replays the stored answer; a key still in progress gets 409 request-in-progress with Retry-After 2; a key reused with different bytes gets 422 idempotency-key-reused; any answer of 400 or more releases the key instead of storing it</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1363.65,-55.08 1363.65,18 -18,18"/>
+<svg role="img" width="745pt" height="290pt"
+ viewBox="0.00 0.00 745.00 290.00" xmlns="http://www.w3.org/2000/svg">
+<title>What happens to a key: new, do the work and save the answer if it is below 400, or forget the key; finished, send the saved answer again; still working, 409; another request, 422</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 271.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-271.54 726.65,-271.54 726.65,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M236.1,-37.08C236.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 236.1,0 236.1,0 242.1,0 248.1,-6 248.1,-12 248.1,-12 248.1,-25.08 248.1,-25.08 248.1,-31.08 242.1,-37.08 236.1,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="124.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new key: claim and run</text>
-<text xml:space="preserve" text-anchor="middle" x="124.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">store the answer only if it is under 400</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M68.1,-122.08C68.1,-122.08 12,-122.08 12,-122.08 6,-122.08 0,-116.08 0,-110.08 0,-110.08 0,-97 0,-97 0,-91 6,-85 12,-85 12,-85 68.1,-85 68.1,-85 74.1,-85 80.1,-91 80.1,-97 80.1,-97 80.1,-110.08 80.1,-110.08 80.1,-116.08 74.1,-122.08 68.1,-122.08"/>
+<text xml:space="preserve" text-anchor="middle" x="40.05" y="-104.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a request</text>
+<text xml:space="preserve" text-anchor="middle" x="40.05" y="-91.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">with a key</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M641.45,-37.08C641.45,-37.08 292.1,-37.08 292.1,-37.08 286.1,-37.08 280.1,-31.08 280.1,-25.08 280.1,-25.08 280.1,-12 280.1,-12 280.1,-6 286.1,0 292.1,0 292.1,0 641.45,0 641.45,0 647.45,0 653.45,-6 653.45,-12 653.45,-12 653.45,-25.08 653.45,-25.08 653.45,-31.08 647.45,-37.08 641.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="466.77" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">finished key, same bytes: replay</text>
-<text xml:space="preserve" text-anchor="middle" x="466.77" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stored status, body and headers, plus Idempotent&#45;Replayed</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M241.95,-223.08C241.95,-223.08 132.6,-223.08 132.6,-223.08 126.6,-223.08 120.6,-217.08 120.6,-211.08 120.6,-211.08 120.6,-198 120.6,-198 120.6,-192 126.6,-186 132.6,-186 132.6,-186 241.95,-186 241.95,-186 247.95,-186 253.95,-192 253.95,-198 253.95,-198 253.95,-211.08 253.95,-211.08 253.95,-217.08 247.95,-223.08 241.95,-223.08"/>
+<text xml:space="preserve" text-anchor="middle" x="187.27" y="-205.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Yours</text>
+<text xml:space="preserve" text-anchor="middle" x="187.27" y="-192.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">we&#39;ve never seen it</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M248.54,-18.54C255.71,-18.54 262.99,-18.54 270.34,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="270.16,-21.34 278.16,-18.54 270.16,-15.74 270.16,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M56.94,-122.47C70.59,-137.82 91.45,-159.17 113.1,-173.54 117.27,-176.31 121.72,-178.91 126.3,-181.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="124.88,-183.76 133.28,-184.85 127.39,-178.76 124.88,-183.76"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M958.3,-37.08C958.3,-37.08 697.45,-37.08 697.45,-37.08 691.45,-37.08 685.45,-31.08 685.45,-25.08 685.45,-25.08 685.45,-12 685.45,-12 685.45,-6 691.45,0 697.45,0 697.45,0 958.3,0 958.3,0 964.3,0 970.3,-6 970.3,-12 970.3,-12 970.3,-25.08 970.3,-25.08 970.3,-31.08 964.3,-37.08 958.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="827.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">key still in progress: 409 request&#45;in&#45;progress</text>
-<text xml:space="preserve" text-anchor="middle" x="827.88" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Retry&#45;After 2, try again shortly</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M238.2,-161.08C238.2,-161.08 136.35,-161.08 136.35,-161.08 130.35,-161.08 124.35,-155.08 124.35,-149.08 124.35,-149.08 124.35,-136 124.35,-136 124.35,-130 130.35,-124 136.35,-124 136.35,-124 238.2,-124 238.2,-124 244.2,-124 250.2,-130 250.2,-136 250.2,-136 250.2,-149.08 250.2,-149.08 250.2,-155.08 244.2,-161.08 238.2,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="187.27" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Finished</text>
+<text xml:space="preserve" text-anchor="middle" x="187.27" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">we&#39;ve answered it</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M653.9,-18.54C661.23,-18.54 668.55,-18.54 675.8,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="675.44,-21.34 683.44,-18.54 675.44,-15.74 675.44,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M80.73,-114.2C91.31,-117.04 103.06,-120.19 114.78,-123.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="113.8,-125.98 122.25,-125.35 115.25,-120.57 113.8,-125.98"/>
 </g>
 <g id="node4" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M1333.65,-37.08C1333.65,-37.08 1014.3,-37.08 1014.3,-37.08 1008.3,-37.08 1002.3,-31.08 1002.3,-25.08 1002.3,-25.08 1002.3,-12 1002.3,-12 1002.3,-6 1008.3,0 1014.3,0 1014.3,0 1333.65,0 1333.65,0 1339.65,0 1345.65,-6 1345.65,-12 1345.65,-12 1345.65,-25.08 1345.65,-25.08 1345.65,-31.08 1339.65,-37.08 1333.65,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1173.98" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same key, different bytes: 422 idempotency&#45;key&#45;reused</text>
-<text xml:space="preserve" text-anchor="middle" x="1173.98" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a client bug, never guessed at</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M220.95,-98.54C220.95,-98.54 153.6,-98.54 153.6,-98.54 147.6,-98.54 141.6,-92.54 141.6,-86.54 141.6,-86.54 141.6,-74.54 141.6,-74.54 141.6,-68.54 147.6,-62.54 153.6,-62.54 153.6,-62.54 220.95,-62.54 220.95,-62.54 226.95,-62.54 232.95,-68.54 232.95,-74.54 232.95,-74.54 232.95,-86.54 232.95,-86.54 232.95,-92.54 226.95,-98.54 220.95,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="187.27" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">StillWorking</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M970.82,-18.54C977.98,-18.54 985.21,-18.54 992.46,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="992.14,-21.34 1000.14,-18.54 992.14,-15.74 992.14,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M80.73,-97.26C96.46,-94.76 114.81,-91.86 131.75,-89.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="132.04,-91.96 139.5,-87.95 131.16,-86.43 132.04,-91.96"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M249.45,-37.08C249.45,-37.08 125.1,-37.08 125.1,-37.08 119.1,-37.08 113.1,-31.08 113.1,-25.08 113.1,-25.08 113.1,-12 113.1,-12 113.1,-6 119.1,0 125.1,0 125.1,0 249.45,0 249.45,0 255.45,0 261.45,-6 261.45,-12 261.45,-12 261.45,-25.08 261.45,-25.08 261.45,-31.08 255.45,-37.08 249.45,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="187.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OtherRequest</text>
+<text xml:space="preserve" text-anchor="middle" x="187.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same key, other bytes</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M64.16,-84.49C77.87,-73.72 95.88,-60.47 113.1,-50.54 118.43,-47.47 124.1,-44.5 129.85,-41.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="130.88,-44.3 136.91,-38.35 128.49,-39.24 130.88,-44.3"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M423.3,-222.54C423.3,-222.54 356.7,-222.54 356.7,-222.54 350.7,-222.54 344.7,-216.54 344.7,-210.54 344.7,-210.54 344.7,-198.54 344.7,-198.54 344.7,-192.54 350.7,-186.54 356.7,-186.54 356.7,-186.54 423.3,-186.54 423.3,-186.54 429.3,-186.54 435.3,-192.54 435.3,-198.54 435.3,-198.54 435.3,-210.54 435.3,-210.54 435.3,-216.54 429.3,-222.54 423.3,-222.54"/>
+<text xml:space="preserve" text-anchor="middle" x="390" y="-198.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">do the work</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M254.56,-204.54C280.68,-204.54 310.3,-204.54 335.08,-204.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="334.8,-207.34 342.8,-204.54 334.8,-201.74 334.8,-207.34"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M466.8,-161.08C466.8,-161.08 313.2,-161.08 313.2,-161.08 307.2,-161.08 301.2,-155.08 301.2,-149.08 301.2,-149.08 301.2,-136 301.2,-136 301.2,-130 307.2,-124 313.2,-124 313.2,-124 466.8,-124 466.8,-124 472.8,-124 478.8,-130 478.8,-136 478.8,-136 478.8,-149.08 478.8,-149.08 478.8,-155.08 472.8,-161.08 466.8,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="390" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the saved answer</text>
+<text xml:space="preserve" text-anchor="middle" x="390" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Idempotent&#45;Replayed: true</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M250.69,-142.54C263.71,-142.54 277.74,-142.54 291.69,-142.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="291.32,-145.34 299.32,-142.54 291.32,-139.74 291.32,-145.34"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M442.42,-98.54C442.42,-98.54 337.57,-98.54 337.57,-98.54 331.57,-98.54 325.57,-92.54 325.57,-86.54 325.57,-86.54 325.57,-74.54 325.57,-74.54 325.57,-68.54 331.57,-62.54 337.57,-62.54 337.57,-62.54 442.42,-62.54 442.42,-62.54 448.42,-62.54 454.42,-68.54 454.42,-74.54 454.42,-74.54 454.42,-86.54 454.42,-86.54 454.42,-92.54 448.42,-98.54 442.42,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="390" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">409, Retry&#45;After: 2</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M233.57,-80.54C257.88,-80.54 288.43,-80.54 316,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="315.71,-83.34 323.71,-80.54 315.71,-77.74 315.71,-83.34"/>
+</g>
+<g id="node9" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M473.55,-36.54C473.55,-36.54 306.45,-36.54 306.45,-36.54 300.45,-36.54 294.45,-30.54 294.45,-24.54 294.45,-24.54 294.45,-12.54 294.45,-12.54 294.45,-6.54 300.45,-0.54 306.45,-0.54 306.45,-0.54 473.55,-0.54 473.55,-0.54 479.55,-0.54 485.55,-6.54 485.55,-12.54 485.55,-12.54 485.55,-24.54 485.55,-24.54 485.55,-30.54 479.55,-36.54 473.55,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="390" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">422 idempotency&#45;key&#45;reused</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" d="M261.88,-18.54C269.28,-18.54 276.88,-18.54 284.52,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="284.33,-21.34 292.33,-18.54 284.33,-15.74 284.33,-21.34"/>
+</g>
+<g id="node10" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M692.15,-253.54C692.15,-253.54 598.55,-253.54 598.55,-253.54 592.55,-253.54 586.55,-247.54 586.55,-241.54 586.55,-241.54 586.55,-229.54 586.55,-229.54 586.55,-223.54 592.55,-217.54 598.55,-217.54 598.55,-217.54 692.15,-217.54 692.15,-217.54 698.15,-217.54 704.15,-223.54 704.15,-229.54 704.15,-229.54 704.15,-241.54 704.15,-241.54 704.15,-247.54 698.15,-253.54 692.15,-253.54"/>
+<text xml:space="preserve" text-anchor="middle" x="645.35" y="-229.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">save the answer</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#1f2933" d="M435.71,-210.01C474.83,-214.8 532.24,-221.82 576.93,-227.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="576.48,-230.06 584.77,-228.25 577.16,-224.5 576.48,-230.06"/>
+<text xml:space="preserve" text-anchor="middle" x="533.8" y="-226.31" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> below 400 </text>
+</g>
+<g id="node11" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M696.65,-192.08C696.65,-192.08 594.05,-192.08 594.05,-192.08 588.05,-192.08 582.05,-186.08 582.05,-180.08 582.05,-180.08 582.05,-167 582.05,-167 582.05,-161 588.05,-155 594.05,-155 594.05,-155 696.65,-155 696.65,-155 702.65,-155 708.65,-161 708.65,-167 708.65,-167 708.65,-180.08 708.65,-180.08 708.65,-186.08 702.65,-192.08 696.65,-192.08"/>
+<text xml:space="preserve" text-anchor="middle" x="645.35" y="-174.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">forget the key,</text>
+<text xml:space="preserve" text-anchor="middle" x="645.35" y="-161.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">so it can try again</text>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" stroke="#1f2933" d="M435.71,-199.07C473.51,-194.44 528.37,-187.73 572.35,-182.35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="572.45,-185.16 580.05,-181.41 571.77,-179.6 572.45,-185.16"/>
+<text xml:space="preserve" text-anchor="middle" x="533.8" y="-191.7" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> 400 or more </text>
 </g>
 </g>
 </svg>

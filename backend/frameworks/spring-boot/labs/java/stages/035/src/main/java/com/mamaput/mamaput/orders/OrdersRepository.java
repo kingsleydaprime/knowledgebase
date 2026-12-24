@@ -1,0 +1,36 @@
+package com.mamaput.mamaput.orders;
+
+import java.util.OptionalInt;
+import java.util.Optional;
+
+public interface OrdersRepository {
+
+    /** The most plates that may wait at once. */
+    int KITCHEN_LIMIT = 30;
+
+    /** The order this customer already placed with this key, if there is one. */
+    Optional<Order> findByKey(long customerId, String key);
+
+    /** Empty means the guarded take refused: dish gone, finished, or too few portions. */
+    Optional<Order> placeTakingPortions(long dishId, int quantity, long customerId, String key);
+
+    Optional<Order> findById(long orderId);
+
+    Optional<Order> updateStatus(long orderId, String status);
+
+    /** The order, locked until the transaction ends. Only useful inside a transaction. */
+    Optional<Order> findByIdForUpdate(long orderId);
+
+    /** Takes delta portions (gives them back when negative). The price today, or empty if refused. */
+    OptionalInt adjustPortions(long dishId, int delta);
+
+    boolean setQuantity(long orderId, int quantity, int totalNaira);
+
+    KitchenSummary summary();
+
+    /** How many plates are waiting, over all pending orders. */
+    long pendingPlates();
+
+    /** Only this customer's orders, or everybody's when customerId is null. */
+    CursorPage listOldestFirst(ListOrdersQuery query, Long customerId);
+}

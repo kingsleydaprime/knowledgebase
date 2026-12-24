@@ -4,331 +4,262 @@ id: 7a1008e0-d77c-44fb-9bf4-525c961c51d4
 
 # Testing 1: Unit and HTTP Tests
 
-**A test is a small program that runs a piece of your code with known inputs and checks the result, so the computer, not you, does the "did I break anything?" checking, every time you change something.**
+**A test is a small program that runs a piece of your code and checks the result, so that you don't have to.**
 
 ## Before you start
 <!-- bite: 043399f5-f534-41e7-997d-041e7ef378df -->
 
-You should have idempotent orders from [[backend/frameworks/spring-boot/04-who-can-do-what/035-idempotency-2|Idempotency 2]]. You've already written tests twice: a hand-built service test with a fake repository in [[backend/frameworks/spring-boot/02-the-core-backend/007-wiring-dependencies|Wiring Dependencies]], and a startup-inventory audit in [[backend/frameworks/spring-boot/04-who-can-do-what/029-authentication-3|Authentication 3]].
+You should have the app from [[backend/frameworks/spring-boot/04-who-can-do-what/035-idempotency-2|Idempotency 2]]. PostgreSQL must be running, because our app connects to it when it starts, also in tests.
 
 After this lesson you will be able to:
 
-1. Choose the right kind of test for each thing: unit, HTTP, integration and contract.
-2. Write unit tests for the business rules with JUnit 5 and hand fakes — the policy switch, the services, the token bucket against a fake clock.
-3. Test the whole app, filters and all, with MockMvc and no port — and say honestly where the slice test from Wiring Dependencies stops and the harness stops being the real server.
+1. Choose the right kind of test for what you want to know.
+2. Test rules that depend on time, without waiting.
+3. Send requests through the whole app in a test, without opening a port.
+4. Say what such a test can't see.
 
 ## What a test is
 <!-- bite: 74f33a08-f080-4d24-8b64-da421b95fc0e -->
 
-For many lessons we've checked Mama Put API by hand with `curl`. Change one line tomorrow and you'd have to run a hundred of those checks again. So how do we hand that checking to the computer? This lesson and the next turn our `curl` checks into tests that run in seconds, so you can change code without being afraid of it.
+You've already written tests, about one in each lesson. They were small helpers on the way. Now we look at them properly: which kinds there are, what each kind is good at, and where it lies to you.
 
-This is part 1 of 2. Here we choose which tests to write and write unit and HTTP tests. Part 2 adds a permissions table, contract tests and integration tests on a real database.
+This is part 1 of 2. Here we do the fast ones: unit tests and HTTP tests. Part 2 checks every role on every route, compares our answers with the docs, and uses the real database.
 
 ## Where we stopped
 <!-- bite: 42fb2286-2536-401e-b758-c35b01300c4d -->
 
-Count the `curl` checks from the who-can-do-what arc alone: wrong passwords, refresh token reuse, Ada reading Bayo's order, the demoted cook whose token still worked (it didn't), six wrong passwords then a 429, an HTML file renamed `.jpg`, a replayed idempotency key, a finished dish refusing then succeeding after restock. Easily a hundred across the subject.
+Count what we checked by hand in the last lessons: a wrong password, then six of them, Ada reading Bayo's order, a web page that calls itself a photo, a repeated order, a dish that's sold out. It's easily a hundred things.
 
-Tomorrow you change one line in the auth service. Which of those checks might it break? You don't know, so either you run them all by hand (you won't), or you ship and hope. Tests end that choice.
+Tomorrow you change one line in `AuthService`. Which of the hundred did you break? You can run all the `curl`s again, which you won't. Or you can hope.
 
 ## Think of it like this
 <!-- bite: 8edb1c51-bcf1-4723-9d83-90de7e519e0a -->
 
-Before Mama Put opens each morning, Mama tastes every pot. Not a whole plate, just a spoon from each. If the stew is too salty, she finds out now, not from a customer at lunch.
+Before she opens in the morning, Mama tastes every pot. Not a plate, only a spoon. If there's too much salt, she wants to know *now*, and not from a customer.
 
-Tests are those spoons. A quick taste of every important thing, every time anything changes, before customers find the problem.
+Tests are those spoons.
 
-**Where the picture stops working.** Mama tastes what she cooked today. Tests also taste what you cooked *last month*: every old bug you fixed gets a test, so it can never quietly come back.
+**Where the picture stops working.** Mama tastes today's food. Tests also taste what you cooked months ago. Every bug you ever fixed can have its own spoon, so it never comes back unnoticed.
 
 ## Terms used in testing
 <!-- bite: 9d11552f-e0b6-44b4-950c-4eb3680c1eb1 -->
 
-1. **Unit test**: This tests one small piece, like the orders service or the policy switch, on its own, with fakes standing in for what it depends on. It runs in milliseconds.
-2. **HTTP test**: This sends real requests through the whole Spring MVC dispatch (filters, interceptors, routing, validation, the advice) but with in-memory repositories. Ours use **MockMvc**, which hands the request to the dispatcher inside the test JVM — no socket, no port.
-3. **Fixture**: This is the data a test starts from, like "a dish with 1 portion left and a customer called Ada".
-4. **Slice test**: This is Wiring Dependencies' `@WebMvcTest`: only the web slice of the context loads, and services are replaced by mocks.
+1. **Unit test**: This tests one small piece alone. Whatever that piece needs is replaced by something simple.
+2. **Fake**: This is a simple stand-in that really works, like our stores that keep everything in memory.
+3. **Mock**: This is a stand-in that does nothing by itself. You tell it, "when somebody calls this, answer that."
+4. **HTTP test**: This sends a request through the app, as a phone would, and looks at the answer.
+5. **Integration test**: This tests our code together with something real from outside, like PostgreSQL.
+6. **MockMvc**: This is Spring's tool that hands a request straight to the app, without a network.
 
-## Step 1: which tests, how many
+## Step 1: which kind for what?
 <!-- bite: 26531606-1206-4233-81b6-b6b3928a8855 -->
 
-Different tests catch different bugs, at different costs:
+Each kind sees different mistakes, and costs a different amount of time:
 
-| Kind | Example | Speed class | Catches |
-|---|---|---|---|
-| Unit | "21 plates is `bad-quantity`" | milliseconds | wrong business rules |
-| HTTP | "`POST /orders` without a token is 401 with the problem shape" | fast | wrong routes, filter order, status codes, response shapes |
-| Contract | "the document still counts 39 operations and one bearer scheme" | fast | docs and code drifting apart |
-| Integration | "20 parallel orders for 5 portions give exactly 5" | slowest | wrong SQL, missing constraints, races |
+| Kind | A question it answers | It finds |
+|---|---|---|
+| Unit | "Are 21 plates refused?" | wrong rules |
+| HTTP | "Does ordering without a login give 401?" | wrong routes, filters, status codes, JSON |
+| Contract | "Do our answers match the docs?" | docs that are no longer true |
+| Integration | "Do 20 customers get only 5 plates?" | wrong SQL, races |
 
-Write **many** unit and HTTP tests, because they're fast and pinpoint the problem. Write **fewer** integration tests, for the things only a real database can show: SQL, constraints, transactions and races. That's the usual shape, sometimes drawn as a pyramid: lots at the bottom, fewer at the top. (The speeds are classes, not promises — measure your own suite; the shape is the decision.)
+So how many of each? **Many of the fast ones, and few of the slow ones.** This is what we measured on our laptop:
+
+| Test class | Tests | Time |
+|---|---|---|
+| `OrdersServiceTest` (unit) | 4 | 0.01 seconds |
+| `OrdersHttpTest` (HTTP) | 4 | 1.8 seconds |
+| `AuthServiceTest` (unit, but it really hashes passwords) | 4 | 4.9 seconds |
+
+The app itself needs a few seconds more to start for the HTTP tests. Spring starts it once and keeps it for the next test class, if that one uses the same settings.
+
+The last line shows something else: "unit" doesn't always mean fast. Real password hashing is slow on purpose. That's why `LoginLimitTest` uses a fake encoder, and why only one class tests the real one.
 
 ## Seeing the four kinds
 <!-- bite: 87bee2fb-7df0-430b-a297-7c87b8b2dcbb -->
 
-The same four kinds as the table, cheapest first.
+![Four kinds of test and how much of the app each one runs. A unit test runs one class, with fakes around it. An HTTP test runs filters, controllers and services, with stores in memory. A contract test runs the same and compares the answers with the docs. An integration test also runs the real PostgreSQL. The first is the fastest, and the last finds what only a database can show.](../../../images/sb6-test-kinds.svg)
 
-![Four kinds of test for Mama Put: many unit tests (wrong business rules, hand fakes, a fake clock) and HTTP tests through the whole app with MockMvc and no port (routes, filter order, statuses and shapes), contract tests (the document pin and security schemes against the served OpenAPI document), and fewer integration tests on a real database (wrong SQL, missing constraints, races).](../../../images/sb6-test-kinds.svg)
-
-## Step 2: the runner — already installed
-<!-- bite: d01f851b-1761-432c-a591-f644b25f890c -->
-
-No new dependency: Wiring Dependencies added `spring-boot-starter-test` (test scope), which brings **JUnit 5** (the runner and assertions), AssertJ, Mockito and MockMvc. Surefire runs classes named `*Test` under `./mvnw test`; classes named `*IT` belong to the integration phase (`./mvnw verify`, the failsafe plugin the parent configures) — that naming split is Testing 2's Testcontainers suite, kept out of the fast run by giving it the other suffix rather than a separate command to remember.
-
-```bash
-./mvnw test                        # every *Test: unit, HTTP, contract, audit
-./mvnw test -Dtest=OrdersHttpTest  # one class, while you write it
-```
-
-Tests live in `src/test/java` mirroring the package they test, beside the code — the audit test from Authentication 3 is already there (`RouteAuditTest`, a full-context test), and this lesson's first job is to say so out loud: it now runs as one member of the suite `./mvnw test` executes on every build, not as a snippet you run by hand.
-
-## Step 3: unit tests for the rules
+## Step 2: rules, one at a time
 <!-- bite: d9c2e822-655f-4e8c-ba9a-282160e061aa -->
 
-Wiring Dependencies' fake — grown up. The orders service now demands the actor (Authorization 2) and takes the idempotency key (Idempotency 2), the `Dish` record carries its photo, and the fake has to grow `setPhoto` or stop compiling — the fake breaking loudly when an interface grows is the compile gate doing honest work:
+`OrdersServiceTest` has been with us since [[backend/frameworks/spring-boot/02-the-core-backend/007-wiring-dependencies|Wiring Dependencies]]. It has only two tests. Let's make it say all our rules. This is the new second half:
 
 ```java
-package com.mamaput.mamaput.orders;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import com.mamaput.mamaput.auth.AuthUser;
-import com.mamaput.mamaput.auth.Policy;
-import com.mamaput.mamaput.auth.Role;
-import com.mamaput.mamaput.menu.Dish;
-import com.mamaput.mamaput.menu.MenuRepository;
-import com.mamaput.mamaput.menu.MenuService;
-import java.util.List;
-import java.util.Optional;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
-class OrdersServiceTest {
-
-    // A fake menu store under the real MenuService: dish 1 has 3 portions, dish 2 is finished.
-    static class FakeMenuRepository implements MenuRepository {
-
-        private final List<Dish> dishes = List.of(
-                new Dish(1, "Jollof rice", 1500, true, 3, null),
-                new Dish(2, "Egusi", 2500, false, 0, null));
-
-        @Override
-        public List<Dish> list() {
-            return dishes;
-        }
-
-        @Override
-        public Optional<Dish> findById(long dishId) {
-            return dishes.stream().filter(d -> d.id() == dishId).findFirst();
-        }
-
-        @Override
-        public Dish create(String name, int priceNaira) {
-            throw new UnsupportedOperationException();
-        }
-
-        @Override
-        public boolean replace(Dish dish) {
-            throw new UnsupportedOperationException();
-        }
-
-        @Override
-        public boolean remove(long dishId) {
-            throw new UnsupportedOperationException();
-        }
-
-        @Override
-        public Optional<Dish> setPhoto(long dishId, String fileName) {
-            throw new UnsupportedOperationException();
-        }
-    }
-
     private static final AuthUser ADA = new AuthUser(1, Role.CUSTOMER);
-    private static final AuthUser BAYO = new AuthUser(2, Role.CUSTOMER);
+
     private OrdersService orders;
 
     @BeforeEach
-    void buildService() {
-        orders = new OrdersService(new InMemoryOrdersRepository(),
-                new MenuService(new FakeMenuRepository()), new Policy());
+    void buildTheService() {
+        // null: these tests never start a transaction.
+        orders = new OrdersService(new InMemoryOrdersRepository(new FakeMenuRepository()),
+                new MenuService(new FakeMenuRepository()), null, new Policy());
     }
 
     @Test
-    void chargesPriceTimesQuantity() {
-        Order order = orders.place(ADA, new PlaceOrder(1, 2), "key-0001");
-        assertEquals(3000, order.totalNaira());
+    void theTotalIsPriceTimesQuantity() {
+        Order order = orders.place(ADA, new PlaceOrder(8, 3), "a-new-key");
+        assertEquals(4500, order.totalNaira());
     }
 
     @Test
-    void refusesMoreThanTwentyPlates() {
-        assertThrows(BadQuantityException.class,
-                () -> orders.place(ADA, new PlaceOrder(1, 21), "key-0002"));
-    }
-
-    @Test
-    void refusesAFinishedDish() {
+    void cannotOrderAFinishedDish() {
         assertThrows(DishUnavailableException.class,
-                () -> orders.place(ADA, new PlaceOrder(2, 1), "key-0003"));
+                () -> orders.place(ADA, new PlaceOrder(9, 1), "a-new-key"));
     }
 
     @Test
-    void hidesOtherCustomersOrdersAsNotFound() {
-        Order bayos = orders.place(BAYO, new PlaceOrder(1, 1), "key-0004");
-        assertThrows(OrderNotFoundException.class, () -> orders.get(ADA, bayos.id()));
-        assertEquals(bayos.id(), orders.get(new AuthUser(3, Role.STAFF), bayos.id()).id());
+    void cannotOrderTwentyOnePlates() {
+        assertThrows(BadQuantityException.class,
+                () -> orders.place(ADA, new PlaceOrder(8, 21), "a-new-key"));
     }
-}
+
+    @Test
+    void cannotOrderMoreThanThereIs() {
+        assertThrows(NotEnoughPortionsException.class,
+                () -> orders.place(ADA, new PlaceOrder(8, 6), "a-new-key"));
+    }
 ```
 
-Look at the shape every test has:
-
-1. **Arrange**: `@BeforeEach` builds a fresh service for **every** test, so no test can leave orders behind for the next one. Tests that depend on each other's leftovers are the biggest cause of flaky tests.
-2. **Act**: one call, like `orders.place(ADA, new PlaceOrder(1, 21), "key-0002")`.
-3. **Assert**: check the result, here with `assertThrows`, which passes only if the call fails with that exception type.
-
-The test names read as the rules: "charges price times quantity", "refuses more than twenty plates". A failing test tells you which rule broke, in words.
-
-The policy switch itself — Authorization 1's exhaustive `can()` — gets the same treatment, cell by cell, because a switch can be *complete* and still *wrong*:
+In the fake store above it, dish 8 is new, and `replace` now returns `true` instead of throwing:
 
 ```java
-package com.mamaput.mamaput.auth;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import org.junit.jupiter.api.Test;
-
-class PolicyTest {
-
-    private final Policy policy = new Policy();
-
-    private static AuthUser actor(long id, Role role) {
-        return new AuthUser(id, role);
-    }
-
-    @Test
-    void theMenuWriteRow() {
-        assertFalse(policy.can(actor(1, Role.CUSTOMER), Action.MENU_WRITE));
-        assertTrue(policy.can(actor(2, Role.STAFF), Action.MENU_WRITE));
-        assertTrue(policy.can(actor(3, Role.ADMIN), Action.MENU_WRITE));
-    }
-
-    @Test
-    void orderReadNeedsOwnershipForCustomers() {
-        AuthUser ada = actor(1, Role.CUSTOMER);
-        assertTrue(policy.can(ada, Action.ORDER_READ, 1L));
-        assertFalse(policy.can(ada, Action.ORDER_READ, 2L));
-        assertFalse(policy.can(ada, Action.ORDER_READ, null));
-        assertTrue(policy.can(actor(9, Role.STAFF), Action.ORDER_READ, 2L));
-    }
-
-    @Test
-    void roleChangeIsAdminOnly() {
-        assertFalse(policy.can(actor(2, Role.STAFF), Action.USER_CHANGE_ROLE));
-        assertTrue(policy.can(actor(3, Role.ADMIN), Action.USER_CHANGE_ROLE));
-    }
-
-    @Test
-    void everyCellIsDecided() {
-        // 3 roles x 7 actions = 21 decisions; the switch's completeness is the compiler's,
-        // the table's correctness is this test's job. Spot rows above pin the corners.
-        assertEquals(21, Role.values().length * Action.values().length);
-    }
-}
+            if (dishId == 8) {
+                return Optional.of(new Dish(8, "Ofada", 1500, true, 5, null));
+            }
+            return dishId == 9 ? Optional.of(new Dish(9, "Asun", 2000, false, 0, null)) : Optional.empty();
 ```
 
-And the token bucket from Security 1, against the fake clock its constructor was shaped for — deterministic, no sleeping, no argon2 anywhere near it:
+Every good test has the same three parts:
+
+1. **Prepare**: `@BeforeEach` builds everything new for each test. So no test finds the leftovers of another one.
+2. **Do one thing**: one order.
+3. **Check**: the total, or the refusal.
+
+And read the names aloud: "cannot order more than there is". When that one turns red, you know what broke before you've opened the file.
+
+## Step 3: time without waiting
+<!-- bite: 3a68741a-4cbc-4d40-b3f9-6ff2202ebb14 -->
+
+After five wrong passwords, the next guess must wait 3 minutes. Will your test wait 3 minutes too? In [[backend/frameworks/spring-boot/04-who-can-do-what/032-security-1|Security 1]] we let `TokenBucket` take its clock from outside. Here's why. In the `shared` test folder, `FakeClock.java`:
 
 ```java
 package com.mamaput.mamaput.shared;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
-import org.junit.jupiter.api.Test;
 
-class TokenBucketTest {
+/** A clock that stands still until a test moves it. */
+public class FakeClock extends Clock {
 
-    static final class MutableClock extends Clock {
+    private Instant now = Instant.parse("2026-01-01T12:00:00Z");
 
-        private Instant now;
-
-        MutableClock(Instant start) {
-            this.now = start;
-        }
-
-        void advanceSeconds(long seconds) {
-            now = now.plusSeconds(seconds);
-        }
-
-        @Override
-        public Instant instant() {
-            return now;
-        }
-
-        @Override
-        public ZoneId getZone() {
-            return ZoneOffset.UTC;
-        }
-
-        @Override
-        public Clock withZone(ZoneId zone) {
-            return this;
-        }
+    public void forward(Duration time) {
+        now = now.plus(time);
     }
 
-    @Test
-    void burstsThenRefillsContinuously() {
-        MutableClock clock = new MutableClock(Instant.parse("2026-01-01T00:00:00Z"));
-        TokenBucket bucket = new TokenBucket(5, 900, clock);
-        for (int i = 0; i < 5; i++) {
-            assertTrue(bucket.take().allowed());
-        }
-        assertFalse(bucket.take().allowed());
-        clock.advanceSeconds(180);          // one token per 900/5 seconds
-        assertTrue(bucket.take().allowed());
-        assertFalse(bucket.peek());
+    @Override
+    public Instant instant() {
+        return now;
     }
 
-    @Test
-    void peekSpendsNothing() {
-        MutableClock clock = new MutableClock(Instant.parse("2026-01-01T00:00:00Z"));
-        TokenBucket bucket = new TokenBucket(5, 900, clock);
-        assertTrue(bucket.peek());
-        assertTrue(bucket.peek());
-        assertTrue(bucket.take().allowed());   // still the first token
+    @Override
+    public ZoneId getZone() {
+        return ZoneOffset.UTC;
+    }
+
+    @Override
+    public Clock withZone(ZoneId zone) {
+        return this;
     }
 }
 ```
 
-(An `AuthService` test follows the same pattern with a fake `PasswordEncoder` — an eight-line test double whose `encode` prefixes and `matches` compares — so the auth rules run without argon2's deliberate 50 ms; the real encoder is exercised once, in Authentication 1's Practice, by design.)
+## Step 3: 179 seconds, and one more
+<!-- bite: 3c5fee0b-a13e-4f42-b6a2-5a40049a20ef -->
 
-## Step 4: HTTP tests — and which harness, decided out loud
-<!-- bite: e7f3fc98-428c-47a0-b4a0-5f252a6084fc -->
+It stands still until the test moves it. And `TokenBucketTest.java`:
 
-Unit tests can't see a mistake like "the gate interceptor was registered after the version interceptor" or "`POST /orders` forgot `@RequiresLogin`". For that, send real requests through the real dispatch. Boot offers two MockMvc harnesses, and choosing between them is this lesson's second decision:
+```java
+package com.mamaput.mamaput.shared;
 
-1. **The slice** (`@WebMvcTest`, Wiring Dependencies' Step 3): loads only the web slice — controllers, the advice, `WebConfig`'s interceptors — with services replaced by Mockito mocks. Fast, and honest for *controller-contract* questions (statuses, JSON field names) against a stubbed service. Its caveats, restated at subject scale: unstubbed mock calls return `null` and fail confusingly far from the cause, and a slice that does not load servlet **filters** cannot see filter order at all — yet this subject's security now lives in filters (headers, limits, authentication, idempotency). A slice test that imports none of them proves your controllers against a chain that production does not run.
-2. **The full context** (`@SpringBootTest` + `@AutoConfigureMockMvc`): starts the whole application — every filter, interceptor, service and the in-memory repositories (the default profile) — and dispatches MockMvc requests through the real `DispatcherServlet`. No port opens; nothing listens. This is the harness for everything this arc built, and the one `RouteAuditTest` already uses.
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-The full context needs its database machinery stood down honestly: test properties exclude the DataSource and Flyway auto-configurations, so no connection is ever attempted and the in-memory twins are the only candidates:
+import java.time.Duration;
+import org.junit.jupiter.api.Test;
 
-```properties
-# src/test/resources/application.properties
-spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,org.springframework.boot.autoconfigure.flyway.FlywayAutoConfiguration
-mama.put.jwt-secret=test-secret-that-is-long-enough-for-hs256
+class TokenBucketTest {
+
+    private static final Duration WINDOW = Duration.ofMinutes(15);
+
+    private final FakeClock clock = new FakeClock();
+    private final TokenBucket bucket = new TokenBucket(5, WINDOW, clock);
+
+    private void empty() {
+        for (int i = 0; i < 5; i++) {
+            assertTrue(bucket.take().allowed());
+        }
+    }
+
+    @Test
+    void theSixthMustWaitThreeMinutes() {
+        empty();
+        assertEquals(new TokenBucket.Take(false, 0, 180), bucket.take());
+        clock.forward(Duration.ofSeconds(179));
+        assertFalse(bucket.take().allowed());
+        clock.forward(Duration.ofSeconds(1));
+        assertTrue(bucket.take().allowed());
+        assertFalse(bucket.take().allowed());
+    }
+
+    @Test
+    void aTokenComesBack() {
+        empty();
+        bucket.giveBack();
+        assertTrue(bucket.take().allowed());
+        assertFalse(bucket.take().allowed());
+    }
+
+    @Test
+    void neverHoldsMoreThanFive() {
+        clock.forward(Duration.ofDays(1));
+        empty();
+        assertFalse(bucket.take().allowed());
+        clock.forward(Duration.ofDays(1));
+        bucket.giveBack();
+        empty();
+        assertFalse(bucket.take().allowed());
+    }
+
+    @Test
+    void fullBucketsAreThrownAway() {
+        TokenBuckets buckets = new TokenBuckets(5, WINDOW, clock);
+        buckets.of("quiet").take();
+        for (int i = 0; i < 5; i++) {
+            buckets.of("busy").take();
+        }
+        clock.forward(Duration.ofMinutes(4));   // enough to refill one token, not five
+        buckets.of("new");
+        assertEquals(2, buckets.size());        // "quiet" is gone
+        assertFalse(buckets.of("busy").isFull());
+    }
+}
 ```
 
-(The secret is a test-only value, ≥32 characters so Authentication 2's startup refusal passes, committed like every other test fixture and useless outside tests. The exclusion class names are settings to assert on the pinned line — live-check list.)
+179 seconds: still closed. One more: open. A real clock could never test that so exactly, and this takes a hundredth of a second.
 
-And the harness-vs-real line, stated once so nobody over-trusts green tests: **MockMvc is a harness, not the server.** It dispatches on the test thread through the real servlet filters and MVC, but there is no socket, no Tomcat thread pool, no connection to dribble, no multipart spooling under memory pressure, and no second app copy sharing a database. Everything those would show belongs to the real-socket run (a `@SpringBootTest(webEnvironment = RANDOM_PORT)` test with a real HTTP client is the named option when a lesson ever needs it) and to Testing 2's database tests. MockMvc proves the dispatch; it does not prove the container.
+It works for everything that depends on time. If a class asks the computer for the time by itself, you can't test it like this. So let it take a `Clock`.
 
-Tokens in tests are signed directly, never by logging in per test — the auth routes have their own tests; every other test just needs "a logged-in customer". One small helper in the test sources:
+## Step 4: people for our tests
+<!-- bite: 51460524-2b11-4491-a063-3e802572c767 -->
+
+For HTTP tests we need people who are logged in. Going through `/auth/login` each time would hash a password each time, a third of a second. We don't have to: the test can make a token itself. Put `TestUsers.java` into the test folder next to `RouteAuditTest`:
 
 ```java
 package com.mamaput.mamaput;
@@ -339,155 +270,207 @@ import com.mamaput.mamaput.auth.Role;
 import com.mamaput.mamaput.auth.User;
 import com.mamaput.mamaput.auth.UsersRepository;
 import java.util.UUID;
+import org.springframework.stereotype.Component;
 
-/** Test-only: creates a user at the requested role and signs a token for them. */
-public final class TestUsers {
+/** Makes people for tests, and tokens for them, without hashing a password. */
+@Component
+public class TestUsers {
 
-    private TestUsers() {
+    private final UsersRepository users;
+    private final AccessTokens accessTokens;
+
+    public TestUsers(UsersRepository users, AccessTokens accessTokens) {
+        this.users = users;
+        this.accessTokens = accessTokens;
     }
 
-    public static String tokenFor(AccessTokens tokens, UsersRepository users, Role role) {
-        User user = users.create(
-                role.wire() + "-" + UUID.randomUUID() + "@test.example", role.name(), "x");
+    public AuthUser add(Role role) {
+        User user = users.create(UUID.randomUUID() + "@test.example", "Test", "no-password");
         users.updateRole(user.id(), role);
-        return tokens.sign(new AuthUser(user.id(), role));
+        return new AuthUser(user.id(), role);
+    }
+
+    /** What goes into the Authorization header. */
+    public String bearer(AuthUser user) {
+        return "Bearer " + accessTokens.sign(user);
     }
 }
 ```
 
-Now, real requests through the whole chain:
+`@Component` works in the test folder too. Spring finds the class when tests run, and it's never part of the real app.
+
+## Step 5: a request through the whole app
+<!-- bite: e7f3fc98-428c-47a0-b4a0-5f252a6084fc -->
+
+A unit test can't see that somebody forgot `@RequiresLogin`, or that two filters stand in the wrong order. For that, a request must go all the way. Save this as `OrdersHttpTest.java` in the `orders` test folder:
 
 ```java
 package com.mamaput.mamaput.orders;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mamaput.mamaput.TestUsers;
-import com.mamaput.mamaput.auth.AccessTokens;
 import com.mamaput.mamaput.auth.Role;
-import com.mamaput.mamaput.auth.UsersRepository;
+import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
-import org.springframework.test.web.servlet.MvcResult;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 class OrdersHttpTest {
 
+    private static final String ONE_JOLLOF = """
+            {"dishId": 1, "quantity": 1}""";
+
     @Autowired
     MockMvc mockMvc;
 
     @Autowired
-    AccessTokens tokens;
+    TestUsers testUsers;
 
-    @Autowired
-    UsersRepository users;
+    String ada;
 
-    @Autowired
-    ObjectMapper objectMapper;
+    @BeforeEach
+    void addAda() {
+        ada = testUsers.bearer(testUsers.add(Role.CUSTOMER));
+    }
 
-    private static MockHttpServletRequestBuilder placeOrder(String token, String key, String body) {
-        return post("/orders")
-                .header("Authorization", "Bearer " + token)
-                .header("Idempotency-Key", key)
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(body);
+    private MockHttpServletRequestBuilder order(String key, String body) {
+        return post("/orders").header("Authorization", ada).header("Idempotency-Key", key)
+                .contentType(MediaType.APPLICATION_JSON).content(body);
+    }
+
+    private static String newKey() {
+        return UUID.randomUUID().toString();
     }
 
     @Test
-    void placingAnOrderNeedsALogin() throws Exception {
-        mockMvc.perform(post("/orders")
-                        .header("Idempotency-Key", "test-key-0001")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"dishId\":1,\"quantity\":1}"))
+    void orderingNeedsALogin() throws Exception {
+        mockMvc.perform(post("/orders").contentType(MediaType.APPLICATION_JSON).content(ONE_JOLLOF))
                 .andExpect(status().isUnauthorized())
-                .andExpect(jsonPath("$.code").value("login-required"))
-                .andExpect(content().contentTypeCompatibleWith("application/problem+json"))
-                .andExpect(header().exists("WWW-Authenticate"));
+                .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+                .andExpect(header().exists("WWW-Authenticate"))
+                .andExpect(jsonPath("$.code").value("login-required"));
     }
 
     @Test
-    void sameKeyReplaysTheSameOrder() throws Exception {
-        String token = TestUsers.tokenFor(tokens, users, Role.CUSTOMER);
-        String body = "{\"dishId\":1,\"quantity\":2}";
-
-        MvcResult first = mockMvc.perform(placeOrder(token, "test-key-0002", body))
+    void aRetryGetsTheFirstAnswerAgain() throws Exception {
+        String key = newKey();
+        String first = mockMvc.perform(order(key, ONE_JOLLOF))
                 .andExpect(status().isCreated())
-                .andReturn();
-        MvcResult second = mockMvc.perform(placeOrder(token, "test-key-0002", body))
+                .andExpect(header().doesNotExist("Idempotent-Replayed"))
+                .andReturn().getResponse().getContentAsString();
+        mockMvc.perform(order(key, ONE_JOLLOF))
                 .andExpect(status().isCreated())
                 .andExpect(header().string("Idempotent-Replayed", "true"))
-                .andReturn();
-
-        JsonNode firstOrder = objectMapper.readTree(first.getResponse().getContentAsString()).path("data");
-        JsonNode secondOrder = objectMapper.readTree(second.getResponse().getContentAsString()).path("data");
-        assertEquals(firstOrder.path("id").asLong(), secondOrder.path("id").asLong());
+                .andExpect(content().string(first));
     }
 
     @Test
-    void aBadQuantityIsNamedInTheProblem() throws Exception {
-        String token = TestUsers.tokenFor(tokens, users, Role.CUSTOMER);
-        mockMvc.perform(placeOrder(token, "test-key-0003", "{\"dishId\":1,\"quantity\":0}"))
+    void aBadQuantityIsNamed() throws Exception {
+        mockMvc.perform(order(newKey(), """
+                        {"dishId": 1, "quantity": 0}"""))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.code").value("invalid-request"))
                 .andExpect(jsonPath("$.errors[0].path").value("quantity"));
     }
+
+    @Test
+    void somebodyElsesOrderIsNotFound() throws Exception {
+        String where = mockMvc.perform(order(newKey(), ONE_JOLLOF)).andReturn().getResponse().getHeader("Location");
+        mockMvc.perform(get(where).header("Authorization", ada)).andExpect(status().isOk());
+        String bayo = testUsers.bearer(testUsers.add(Role.CUSTOMER));
+        mockMvc.perform(get(where).header("Authorization", bayo)).andExpect(status().isNotFound());
+    }
 }
 ```
 
-Three things to notice. The 401 test sends a key but **no token**: the idempotency filter passes through unclaimed (no `currentUser` attribute), and the gate's `login-required` is what answers — the ordering argument from Idempotency 2, asserted. The replay test builds a fresh request builder per send (a performed builder is spent state; reusing one drifts). And the bad-body test asserts Spring's door honestly: `quantity: 0` is a Bean Validation violation (`@Positive`), so the answer is `invalid-request` naming `quantity` — where a `"two"` in place of a number would instead fail Jackson binding and answer `malformed-json`, Errors 2's other door. Each expectation is the subject's own vocabulary, checked against the running chain.
+`@SpringBootTest` starts the whole app, and MockMvc gives it the request. Every filter, the gate, the controller and the service do their real work. The stores are the ones in memory, because we don't switch on the `postgres` profile.
+
+Notice what we check: the status, the code, a header, a field. That's what the phone sees. We don't check which method called which. If you tidy up the code tomorrow and the phone notices nothing, these tests shouldn't notice either.
+
+Then we did what you should do with every new test. We broke the app, with the idempotency filter before the login, and ran it:
+
+```text
+OrdersHttpTest.aRetryGetsTheFirstAnswerAgain:69 Response header 'Idempotent-Replayed' expected:<true> but was:<null>
+```
+
+## Step 6: all of the app, or only a slice?
+<!-- bite: 2a625ac3-bd3a-4e71-9c78-8666ca0c9c81 -->
+
+`MenuControllerTest` starts differently, with `@WebMvcTest(MenuController.class)`. That's a **slice**. It starts one controller, the filters and the error handler, but no services and no stores. You put mocks in their place.
+
+Which one should you take?
+
+1. **The slice** is good for one question about one controller: "is the total in `meta`?" But look how our `MenuControllerTest` has grown. Each time a filter needed something new, we had to add another mock, though the menu hadn't changed.
+2. **The whole app** needs no mocks, and it tests how the parts fit together. It starts more slowly.
+
+For this app we use the whole app for new HTTP tests. In a very big app, where starting takes a minute, slices pay off.
+
+Be careful with mocks in general. A mock says whatever you told it to say, even when the real thing no longer does. Then the test is green, and the app is broken. We prefer fakes.
+
+## What MockMvc can't see
+<!-- bite: 2b5b48ae-c21b-4468-9c98-f1dd0ef2b284 -->
+
+MockMvc has no network and no Tomcat. So nothing that Tomcat does is tested. We sent a 3 MB photo to the real app and got 413. Through MockMvc, the same photo was accepted, because Tomcat does the counting.
+
+The same goes for time limits, slow connections and broken headers. For those you need the real app on a real port. That's what `curl` is still good for.
+
+## Running them
+<!-- bite: d01f851b-1761-432c-a591-f644b25f890c -->
+
+```bash
+./mvnw test                            # everything
+./mvnw test -Dtest=TokenBucketTest     # one class, while you're working on it
+```
+
+Maven runs every class whose name ends in `Test`. Give a class another name, and it silently never runs. If you ever wonder, look at the number of tests in the last lines. After this lesson it's 43.
 
 ## The Java in this lesson
 <!-- bite: 1e550110-1dbb-4f30-af7d-662b3cfbe8f6 -->
 
-1. **`@BeforeEach` building a fresh service**: Fresh fakes per test method — the arrange step owns isolation, so test order cannot matter.
-2. **`assertThrows(Type.class, executable)`**: JUnit's "this call must throw this type". The lambda is the call under test; a wrong type, or no throw, fails with both named.
-3. **`extends Clock` with an advancing `instant()`**: The fake-clock seam Security 1's `TokenBucket` constructor was shaped for. `withZone` returning `this` is the standard cheat — the zone is never consulted by the bucket, which reads instants only.
-4. **`@SpringBootTest` + `@AutoConfigureMockMvc`**: The full-context harness — real filters, real dispatch, in-memory repositories, no socket. (`@WebMvcTest` is the slice; Step 4 argues when each earns its keep.)
-5. **`mockMvc.perform(builder).andExpect(...).andReturn()`**: The fluent chain asserts the answer as it arrives *and* hands back the raw result for assertions on parsed JSON — the two assertion styles side by side.
-6. **`jsonPath("$.errors[0].path")`**: `InputIssue`'s `path` component (Errors 1) is the field the door names — the same vocabulary the phone team reads.
+1. **`@BeforeEach`**: This method runs before every single test in the class.
+2. **`assertThrows(Type.class, () -> ...)`**: The test passes only if this code throws an exception of that type.
+3. **`extends Clock`**: Java's own `Clock` is made to be replaced. We write our own and decide what time it is.
+4. **`mockMvc.perform(...).andExpect(...)`**: Send, then check. You can put as many checks in a row as you like.
+5. **`jsonPath("$.errors[0].path")`**: Finds a place in the JSON. `$` is the whole answer, and `[0]` is the first one in a list.
 
 ## Your project so far
 <!-- bite: 3095131e-811a-4e23-b7b3-0d5d439eda08 -->
 
 ```text
 mama-put/
-└── src/test/
-    ├── resources/
-    │   └── application.properties        ← NEW: datasource/Flyway excluded, test JWT secret
-    └── java/com/mamaput/mamaput/
-        ├── TestUsers.java                ← NEW: tokenFor(tokens, users, role) test helper
-        ├── RouteAuditTest.java           ← (Authentication 3 — now a suite member, pin 39 untouched)
-        ├── auth/PolicyTest.java          ← NEW: policy cells, corner rows, completeness count
-        ├── orders/
-        │   ├── OrdersServiceTest.java    ← NEW: hand fakes, actor-first signatures, ownership
-        │   └── OrdersHttpTest.java       ← NEW: MockMvc full-chain tests (401, replay, bad body)
-        └── shared/TokenBucketTest.java   ← NEW: fake-clock burst and refill arithmetic
+└── src/test/java/com/mamaput/mamaput/
+    ├── TestUsers.java                 ← NEW: people and tokens for tests
+    ├── orders/
+    │   ├── OrdersServiceTest.java     ← four rules now
+    │   └── OrdersHttpTest.java        ← NEW: requests through the whole app
+    └── shared/
+        ├── FakeClock.java             ← NEW: time that waits for us
+        └── TokenBucketTest.java       ← NEW
 ```
 
-Only the test tree changed. No production file moved, and no route was added — the pin stays 39, and `./mvnw test` now runs all of it.
+Only tests changed. The app is the same as before.
 
 ## Common pitfalls
 <!-- bite: 3d0d3922-aa6a-4f22-b551-5001972c1650 -->
 
-1. **Tests that share state.** One test's leftover order makes another pass or fail. Fresh fakes and a fresh context state per test method; never order-dependent tests.
-2. **Real argon2 in every HTTP test.** Hundreds of tests at ~50 ms each. Sign test tokens directly (the auth routes have their own tests), and exercise the real encoder once.
-3. **Testing how, not what.** Checking which methods were called breaks on every refactor. Check what the caller sees: statuses, codes, ids.
-4. **Trusting the slice to prove the chain.** A `@WebMvcTest` that doesn't load the filters cannot see filter order — and this subject's security lives in filters. Full-context MockMvc for chain questions; slices for controller contracts.
-5. **Mistaking MockMvc for the server.** No socket, no threads racing, no spooling. Green MockMvc tests prove dispatch, not container behaviour.
-6. **Only the happy path.** Most bugs live in errors and edge cases: the 401, the 404 for someone else's order, the 21st plate, the sixth wrong password.
+1. **A test that has never been red.** Break the code once. If the test stays green, it tests nothing.
+2. **Tests that need each other's leftovers.** They fail when they run in another order. Build everything new each time.
+3. **Waiting for real time.** Hand in a clock.
+4. **Checking how instead of what.** "It called `findById` once" breaks when you tidy up, and says nothing about the rule.
+5. **Only testing what goes well.** Most bugs live in the refusals: the 401, the 21st plate, somebody else's order.
 
 ## Check your understanding
 <!-- bite: 5395ff33-4057-4ed4-b4ea-04e14807f4ff -->
@@ -495,94 +478,95 @@ Only the test tree changed. No production file moved, and no route was added —
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="e99fff4f" -->
-   Which kind of test catches "the gate interceptor was registered after the version interceptor"?
+   Somebody puts the idempotency filter before the login filter. Which kind of test catches it?
 
-   - [x] An HTTP test through the full context
-   - [ ] A unit test of the policy switch
-   - [ ] A `PolicyTest` cell assertion
-   - [ ] A contract test on the OpenAPI count
+   - [x] An HTTP test through the whole app
+   - [ ] A unit test of the policy
+   - [ ] A unit test of the token bucket
+   - [ ] None, because the app still starts
 
    <details><summary>Answer</summary>
 
-   Only a request through the whole chain — filters, interceptors in their registered order, the advice — sees the wrong door answering first. Unit tests never leave the service.
+   Only a request that goes through all the filters shows that their order is wrong.
 
    </details>
 
 2. <!-- q: open id="a9347701" -->
-   Why does `TestUsers.tokenFor` sign tokens directly instead of calling `/auth/login` in every test?
+   Why does `TestUsers` make tokens directly instead of calling `/auth/login` in every test?
 
    <details><summary>Answer</summary>
 
-   The auth routes have their own tests. Every other test just needs a logged-in user; logging in per test would pay argon2's cost hundreds of times and make every test fail when login breaks, hiding where the real problem is.
+   Logging in hashes a password, and that takes a third of a second each time. And if the login broke, every test would fail, and you couldn't see where the real problem is. The login has its own tests.
 
    </details>
 
-3. <!-- q: exact id="1cf6f6ba" answer="15" -->
-   An HTTP suite has 300 tests that each hash a password with real argon2 at 50 ms. How many seconds does hashing alone add to the run?
+3. <!-- q: exact id="1cf6f6ba" answer="100" -->
+   300 tests each hash one password. One hash takes a third of a second. How many seconds does that add?
 
    <details><summary>Answer</summary>
 
-   300 × 50 ms = 15,000 ms = 15 seconds. That's why the suite signs tokens directly and fakes the encoder in unit tests, testing the real one once.
+   300 / 3 = 100 seconds. Nobody runs tests that take that long, and then they don't help.
 
    </details>
 
 4. <!-- q: open id="822519e8" -->
-   A `@WebMvcTest` slice test passes for `POST /orders`, but the idempotency filter is never loaded by the slice. What class of bug sails through green, and which harness catches it?
+   All tests are green, but in the real app a 3 MB photo gives a different answer than in the test. Why?
 
    <details><summary>Answer</summary>
 
-   Anything whose home is a servlet filter — header order, rate limiting, authentication stashing, idempotent replay — because the slice loads the web layer without those filters unless they are explicitly imported. The full-context `@SpringBootTest` + MockMvc harness runs the real chain and catches it.
+   The size limit is Tomcat's work, and MockMvc runs without Tomcat. Things like that need a check against the running app.
 
    </details>
 
 5. <!-- q: mcq id="2663fdca" -->
    A test checks "the service called `findById` exactly once". Why is that weaker than "placing 21 plates is refused"?
 
-   - [x] It tests *how* the code works, not *what* the caller sees — tidy the code and it breaks, while saying nothing about whether the rule holds
+   - [x] It tests *how* the code works, not *what* the caller sees
    - [ ] It is slower than the refusal test
    - [ ] It needs a database
    - [ ] It cannot run without a port
 
    <details><summary>Answer</summary>
 
-   Behaviour assertions survive refactors; call-count assertions break on every tidy-up while the behaviour stays identical — and they never check the rule itself.
+   It breaks as soon as you tidy up the code, even when everything still works. And it doesn't tell you whether the rule holds.
 
    </details>
 
 6. <!-- q: open id="fc22019b" -->
-   `TokenBucketTest` advances a fake clock by 180 seconds instead of sleeping. Why 180, and what does the fake make possible that a real clock would not?
+   `TokenBucketTest` moves the clock by 179 seconds, checks, and then moves it by one more. Why not just 180?
 
    <details><summary>Answer</summary>
 
-   The bucket refills 5 tokens per 900 seconds — one per 180 — so exactly one token returns. The injected `Clock` seam makes refill arithmetic deterministic and instant: no sleeping, no timing flakiness, and the *peek* path testable at exact boundaries.
+   With only 180, a bucket that refills too early would pass too. The 179 shows that it's still closed, and the last second shows that it opens exactly then.
 
    </details>
 
 ## Practice
 <!-- bite: 5ebe07c4-b61f-45a3-913e-140154ef27ce -->
 
-1. Turn three more `curl` checks into tests: the sixth wrong password is 429 (`AuthService` with the real `LoginGuard` and a fake encoder), a deduped signup race answer, and `GET /orders/{other}` as a customer is 404 through MockMvc.
-2. Break something on purpose (exclude a filter from the full context, or swap two `@Order` values), run `./mvnw test`, then put it back.
+1. Write an HTTP test: a customer who tries to restock gets 403, and somebody from the staff gets 200.
+2. Write one for the menu: a customer doesn't see `portionsLeft`, and the staff does.
+3. Remove `@RequiresPermission` from one route, run all the tests, and see who complains. Put it back.
 
-**Done when** `./mvnw test` passes in seconds with no database running, and the broken chain made exactly the tests you predicted fail, with names that tell you what's wrong.
+**Done when** each of your tests was red once, because you broke something, and all of them are green now.
 
 ## Before moving on
 <!-- bite: 494c5507-b31c-468e-a9e4-9ae03f47aa35 -->
 
-The rules have unit tests and every route can be tested through the real chain with no port and no database, in seconds.
+Our rules have tests, and requests go through the whole app in a second or two.
 
-But three kinds of bug still slip through: a role that can do one thing too many, a response that no longer matches the docs, and SQL that only fails on a real database.
+Three kinds of mistakes still get through: a role that can do one thing too many, an answer that no longer matches the docs, and SQL that only fails on a real database.
 
-**Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/037-testing-2|Testing 2: Permissions, Contracts and a Real Database]]. A table that tests every role against every route, contract tests grown from the API Docs pin, and integration tests that race real transactions in a throwaway container.
+**Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/037-testing-2|Testing 2: Permissions, Contracts and a Real Database]]. One table for all roles and routes, and 20 customers who want the last 5 plates.
 
 ## Related
 <!-- bite: c5798fc8-03bc-4845-b545-96e8a54a606c -->
 
-- [[backend/15-testing-and-hardening/02-testing-a-backend/index|Testing a Backend]]: the idea in any framework
 - [[backend/frameworks/spring-boot/04-who-can-do-what/035-idempotency-2|Previous: Idempotency 2]]
+- [[backend/15-testing-and-hardening/02-testing-a-backend/index|Testing a Backend]]: the idea in any framework
 
 ## About this lesson
 <!-- bite: 8a7101a7-d64e-43ca-b6c0-ab9efe5103e4 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/04-who-can-do-what/034-testing-1|Testing 1: Unit and HTTP Tests]]. Written from that lesson in Spring idiom (JUnit 5 from the starter Wiring Dependencies already added, hand fakes at subject scale — the orders service with actor-first signatures and a fake that had to grow `setPhoto`, the policy switch cell by cell, the token bucket against a fake `Clock` — and full-context MockMvc chosen aloud over the `@WebMvcTest` slice for chain questions, with the harness-vs-real-server line stated and signed test tokens replacing per-test logins), against the post-Idempotency-2 state (pin 39, unchanged), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 (JUnit, MockMvc builders and matchers stubbed by hand), and the test-kind and bucket claims were modelled in the batch diagram script (`scripts/diagrams/spring_batch6.py`, asserted before drawing) — but no Maven resolution, no Surefire run, no context startup, no MockMvc dispatch and no HTTP answer was observed, there being no Spring jars locally and no network installs; the `spring.autoconfigure.exclude` class spellings, what a `@WebMvcTest` slice does and does not load on the pinned line, and surefire/failsafe naming behaviour head this batch's live-check list. Lessons pin `postgres:17`.
-- **Level:** Intermediate → Advanced. Lesson 36, part 1 of 2 on testing, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers unit, HTTP, integration and contract tests and how many of each, JUnit 5 with hand fakes (policy, services, token bucket against a fake clock), full-context MockMvc versus slice tests argued aloud, signed test tokens, and the harness-versus-real-server line.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All 43 tests pass, and the times are from one run on one laptop, so yours will differ. We broke the filter order and the bucket on purpose, and the tests noticed. The practice tasks were not run.
+- **Level:** Intermediate → Advanced. Lesson 36, part 1 of 2 on testing, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the kinds of tests, fakes and mocks, a clock for tests, HTTP tests with MockMvc through the whole app, slices, and what MockMvc can't see.

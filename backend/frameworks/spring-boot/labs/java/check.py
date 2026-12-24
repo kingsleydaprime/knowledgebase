@@ -34,6 +34,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+import uuid
 
 HERE = pathlib.Path(__file__).resolve().parent
 SUBJECT = HERE.parent.parent
@@ -46,6 +47,7 @@ KEY = {"X-Staff-Key": "jollof123"}
 PROFILES = {"015a": "jpa", "015b": "jpa", "015c": "jooq", "015d": "jooq"}  # every other stage uses postgres
 PROBLEM = "application/problem+json"
 JWT_SECRET = "only-for-these-checks-0123456789-0123456789"
+LIMITS = {"REQUESTS_PER_ADDRESS": "2000", "PASSWORDS_PER_ADDRESS": "100"}  # these checks send more than a customer does
 SUNSET = "2099-06-01T00:00:00Z"  # instead of the lesson's 2027 date, so these checks still pass after it
 
 
@@ -135,14 +137,17 @@ def psql(pg: int, db: str, *args: str) -> str:
 
 
 def send(port: int, method: str, path: str, body=None, headers=None):
-    data = body.encode() if isinstance(body, str) else None if body is None else json.dumps(body).encode()
-    request = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data=data, method=method,
-                                     headers={"Content-Type": "application/json", **(headers or {})})
+    data = body if isinstance(body, bytes) else body.encode() if isinstance(body, str) else None if body is None else json.dumps(body).encode()
+    headers = {"Content-Type": "application/json", **(headers or {})}
+    if (method, path) == ("POST", "/orders"):
+        headers.setdefault("Idempotency-Key", str(uuid.uuid4()))   # needed from 035 on, and nobody minds it before
+    headers = {name: value for name, value in headers.items() if value is not None}
+    request = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data=data, method=method, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=15) as answer:
-            return answer.status, answer.read().decode(), answer.headers
+            return answer.status, answer.read().decode(errors="replace"), answer.headers
     except urllib.error.HTTPError as answer:
-        return answer.code, answer.read().decode(), answer.headers
+        return answer.code, answer.read().decode(errors="replace"), answer.headers
 
 
 def bearer(token: str) -> dict:
@@ -164,7 +169,7 @@ def sign_up(ok, email: str, **more) -> dict:
     return json.loads(ok("POST", "/auth/signup", 201, '"expiresIn":900', b=body))["data"]
 
 
-def account_requests(ok, sql, together, same) -> None:
+def account_requests(stage, ok, sql, together, same) -> None:
     refused = {"WWW-Authenticate": 'Bearer realm="mama-put"'}
     pair = sign_up(ok, " Ada@Example.com ", role="admin")
     ada = bearer(pair["accessToken"])
@@ -197,9 +202,10 @@ def account_requests(ok, sql, together, same) -> None:
     ok("POST", "/auth/login", 200, "accessToken", b=login[2])
     sql("SELECT left(password_hash, 8) FROM users WHERE id = 1", "{argon2}")
     # On a busy computer some of them may be told to try again. None may crash (the app has 256 MB).
+    # From 032 on, only five may try at the same moment (one of them is still paying for the wrong password above).
     answers = together(*[login] * 20)
-    same("answers to twenty logins at once", set(answers) - {200, 503}, set())
-    same("most of them got in", answers.count(200) >= 5, True)
+    same("answers to twenty logins at once", set(answers) - {200, 503, *[429] * (stage >= "032")}, set())
+    same("enough of them got in", answers.count(200) >= 4, True)
 
     first = {"refreshToken": pair["refreshToken"]}
     second = {"refreshToken": json.loads(ok("POST", "/auth/refresh", 200, b=first))["data"]["refreshToken"]}
@@ -262,7 +268,118 @@ def ownership_requests(ok, sql, same) -> None:
     ok("PATCH", "/admin/users/999/role", 404, "user-not-found", b={"role": "staff"}, h=mama)
 
 
-def requests_for(stage: str, ok, race, sql, together, get, same, plan, port) -> None:
+PNG = b"\x89PNG\r\n\x1a\n and the rest of the picture"
+
+
+def upload(data: bytes, who: dict, field="photo") -> dict:
+    """What to pass to ok() to send a file as a form. The name and the type it claims are never to be trusted."""
+    head = f'--cut\r\nContent-Disposition: form-data; name="{field}"; filename="../../jollof.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'
+    return {"b": head.encode() + data + b"\r\n--cut--\r\n", "h": who | {"Content-Type": "multipart/form-data; boundary=cut"}}
+
+
+def photo_requests(ok, sql, same, port, photos) -> None:
+    ada, tunde = bearer(make_token()), bearer(make_token(sub="100"))
+    names = []
+    for mount in ("/menu", "/v1/menu", "/v2/menu"):
+        route = f"{mount}/1/photo"
+        for who, status in (({}, 401), (ada, 403)):
+            ok("POST", route, status, **upload(PNG, who))
+            ok("POST", route, status, **upload(PNG + bytes(2_500_000), who))   # not 413: we ask who it is before we read it
+        photo = json.loads(ok("POST", route, 200, "portionsLeft", **upload(PNG, tunde)))["data"]["photo"]
+        ok("GET", photo, 200, hd={"Content-Type": "image/png", "X-Content-Type-Options": "nosniff", "Cache-Control": "max-age=31536000, public"})
+        same("the menu shows it", json.loads(ok("GET", f"{mount}/1", 200))["data"]["photo"], photo)
+        names.append(photo.removeprefix("/photos/"))
+    route = "/v2/menu/1/photo"
+    ok("POST", route, 413, "too-large", "A photo can be at most 2 MB.", ct=PROBLEM, **upload(PNG + bytes(2_500_000), tunde))
+    ok("POST", route, 400, "unsupported-photo", **upload(b"<html><script>alert(1)</script>", tunde))
+    ok("POST", route, 400, "invalid-upload", **upload(PNG, tunde, field="file"))
+    ok("POST", "/v2/menu/99/photo", 404, "dish-not-found", **upload(PNG, tunde))
+    ok("POST", route, 415, "unsupported-content-type", b={"photo": "x"}, h=tunde)
+    ok("PATCH", "/menu/1", 200, names[-1], b={"name": "Jollof rice"}, h=tunde)   # changing a dish keeps its photo
+    same("files in the folder", sorted(p.name for p in photos.iterdir()), sorted(names))
+    for path in ("/photos/", "/photos/nope.png"):
+        ok("GET", path, 404, "route-not-found")
+    ok("GET", "/photos/..%2f..%2fpom.xml", 400)
+    big = json.dumps({"dishId": 1, "quantity": 0, "x": "a" * 110_000})
+    ok("POST", "/orders", 413, "too-large", "at most 100 KB", b=big, h=ada, ct=PROBLEM)
+    ok("POST", "/orders", 400, "invalid-request", b=big[:90_000] + '"}', h=ada)
+    chunked = subprocess.run(["curl", "-s", "-H", "Transfer-Encoding: chunked", "-H", "Content-Type: application/json", "--data-binary", "@-",
+                              f"http://127.0.0.1:{port}/orders"], input=big, capture_output=True, text=True).stdout
+    same("too big without saying so first", "too-large" in chunked, True)
+
+
+def repeat_requests(ok, sql, same, port) -> None:
+    keyed = lambda key, who="1": bearer(make_token(sub=who)) | {"Idempotency-Key": key}
+    left = lambda: json.loads(ok("GET", "/v2/menu/1", 200, h=bearer(make_token(sub="100"))))["data"]["portionsLeft"]
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40 WHERE id = 1", "")
+    two = {"dishId": 1, "quantity": 2}
+    first = ok("POST", "/orders", 201, b=two, h=keyed("tunnel-0001"), hd={"Idempotent-Replayed": ""})
+    where = f"/orders/{json.loads(first)['data']['id']}"
+    again = ok("POST", "/orders", 201, b=two, h=keyed("tunnel-0001"), hd={
+        "Idempotent-Replayed": "true", "Location": where, "Content-Type": "application/json"})
+    same("the same answer, byte for byte", again, first)
+    same("portions taken once", left(), 38)
+    for other in ({"dishId": 1, "quantity": 5}, '{ "dishId": 1, "quantity": 2 }'):
+        ok("POST", "/orders", 422, "idempotency-key-reused", b=other, h=keyed("tunnel-0001"), ct=PROBLEM)
+    same("Bayo's own order", ok("POST", "/orders", 201, b=two, h=keyed("tunnel-0001", "102")) == first, False)
+    ok("POST", "/orders", 400, "missing-header", b=two, h=keyed(None))
+    ok("POST", "/orders", 400, "Idempotency-Key must be 8 to 128", b=two, h=keyed("a b"))
+    ok("POST", "/orders", 401, "login-required", b=two)
+    ok("POST", "/orders", 415, b="x" * 200_000, h=keyed("a-file-0001") | {"Content-Type": "multipart/form-data; boundary=a"})
+    for crowd in range(5):
+        with cf.ThreadPoolExecutor(20) as pool:
+            jobs = [pool.submit(send, port, "POST", "/orders", {"dishId": 1, "quantity": 1}, keyed(f"crowd-000{crowd}")) for _ in range(20)]
+            got = [job.result()[0] for job in jobs]
+        same("twenty with one key", (set(got) - {201, 409}, 201 in got), (set(), True))
+    sql("SELECT count(*) FROM orders WHERE idempotency_key LIKE 'crowd-%'", "5")
+    same("portions after two orders and five crowds", left(), 31)
+    # A refusal frees the key, so the same request can work later.
+    sold_out = {"dishId": 3, "quantity": 1}
+    ok("POST", "/orders", 422, "dish-unavailable", b=sold_out, h=keyed("sold-out-01"))
+    sql("UPDATE dishes SET available = true, portions_left = 5 WHERE id = 3", "")
+    ok("POST", "/orders", 201, b=sold_out, h=keyed("sold-out-01"), hd={"Idempotent-Replayed": ""})
+    # A crash after the order was saved, but before the answer was.
+    sql("UPDATE idempotency_keys SET status = NULL, body = NULL, location = NULL WHERE user_id = 1 AND key = 'tunnel-0001'", "")
+    ok("POST", "/orders", 409, "request-in-progress", b=two, h=keyed("tunnel-0001"), hd={"Retry-After": "2"}, ct=PROBLEM)
+    sql("UPDATE idempotency_keys SET claimed_at = now() - interval '61 seconds' WHERE key = 'tunnel-0001'", "")
+    ok("POST", "/orders", 201, f'"id":{where.split("/")[-1]},', b=two, h=keyed("tunnel-0001"), hd={"Idempotent-Replayed": ""})
+    same("no portions taken again", left(), 31)
+
+
+def security_requests(ok, together, same, port) -> None:
+    """Last of all: this uses up what the limits allow."""
+    ok("GET", "/v2/menu/1", 200, hd={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Cache-Control": "no-store",
+                                     "Referrer-Policy": "no-referrer", "RateLimit-Limit": LIMITS["REQUESTS_PER_ADDRESS"]})
+    kitchen, allow = "https://kitchen.mamaput.example", "Access-Control-Allow-Origin"
+    asking = {"Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "authorization,content-type"}
+    ok("OPTIONS", "/orders", 200, h={"Origin": kitchen} | asking, hd={allow: kitchen, "Access-Control-Max-Age": "600"})
+    ok("GET", "/v2/menu/1", 200, h={"Origin": kitchen}, hd={allow: kitchen})
+    ok("GET", "/orders", 401, h={"Origin": kitchen}, hd={allow: kitchen})
+    for method in ("OPTIONS", "GET", "POST"):
+        ok(method, "/v2/menu/1", 403, "Invalid CORS request", h={"Origin": "https://evil.example"} | asking, hd={allow: ""})
+
+    sign_up(ok, "chidi@example.com")
+    login = lambda n: ("POST", "/auth/login", {"email": "chidi@example.com", "password": f"wrong-password-{n}"})
+    same("twenty wrong logins at once", sorted(together(*map(login, range(20)))), [401] * 5 + [429] * 15)
+    right = {"email": "chidi@example.com", "password": "jollof-is-life"}
+    ok("POST", "/auth/login", 429, "too-many-requests", "Too many wrong passwords", b=right, ct=PROBLEM)
+    ok("POST", "/auth/login", 401, "wrong-email-or-password", b=right | {"email": "nobody2@example.com"})
+    answers = [send(port, *login(n)) for n in range(int(LIMITS["PASSWORDS_PER_ADDRESS"]))]   # refused, but each one counts
+    same("all refused", {status for status, _, _ in answers}, {429})
+    same("the address has had enough", "from your network" in answers[-1][1], True)
+    same("it says when to come back", 1 <= int(answers[-1][2]["Retry-After"]) <= 900, True)
+
+    fake = [("GET", "/v2/menu/1", None, {"X-Forwarded-For": f"1.2.3.{n}"}) for n in range(50)]
+    with cf.ThreadPoolExecutor(20) as pool:
+        for _ in range(int(LIMITS["REQUESTS_PER_ADDRESS"]) // 50 + 1):
+            last = [job.result()[0] for job in [pool.submit(send, port, *call) for call in fake]]
+            if 429 in last:
+                break
+    same("a flood is refused", 429 in last, True)
+    ok("GET", "/v2/menu/1", 429, "too-many-requests", "requestId", h={"Origin": kitchen}, hd={allow: kitchen}, ct=PROBLEM)
+
+
+def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, photos) -> None:
     """ok(method, path, status, *texts the answer must contain, b=body, h=headers to send, ct=content type,
     hd=headers the answer must have).
 
@@ -524,13 +641,14 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port) -> 
         ok("POST", "/orders", 422, "kitchen-full", b={"dishId": 1, "quantity": 1})
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
-    elif stage in ("023", "024", "025", "027", "028", "029", "030", "031"):
+    elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.ng/docs/moving-to-v2>; rel="deprecation"'}
         ok("GET", "/v1/menu/1", 200, v1, hd=old)
-        ok("GET", "/v2/menu/1", 200, v2, hd={"Sunset": "", "Vary": ""})
-        ok("GET", "/menu/1", 200, v1, hd=old | {"Vary": "Api-Version, Accept"})
+        cors = "Origin, Access-Control-Request-Method, Access-Control-Request-Headers" if stage >= "032" else ""
+        ok("GET", "/v2/menu/1", 200, v2, hd={"Sunset": "", "Vary": cors})
+        ok("GET", "/menu/1", 200, v1, hd=old | {"Vary": f"{cors}, Api-Version, Accept".lstrip(", ")})
         ok("GET", "/menu/1", 200, v2, h={"Api-Version": "2"})
         ok("GET", "/menu/1", 200, v2, h={"Accept": "application/vnd.mamaput.v2+json"})
         ok("GET", "/menu/1?api-version=2", 200, v2)
@@ -566,7 +684,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port) -> 
         for bad in ({"amount": 90050, "currency": "NGN"}, {"amount": 90000, "currency": "USD"}, {"amount": 90000}, None):
             ok("POST", "/v2/menu", 400, "invalid-request", b=new2 | {"price": bad}, h=staff)
         if stage >= "029":
-            account_requests(ok, sql, together, same)
+            account_requests(stage, ok, sql, together, same)
         me = bearer(make_token()) if stage >= "029" else None
         ok("POST", "/orders", 201, b={"dishId": 1, "quantity": 1}, h=me, hd={"Location": "/orders/1"})
         if stage >= "029":
@@ -574,7 +692,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port) -> 
         if stage != "023":
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
-            same("operations in the document", len(operations), 36 if stage >= "031" else 35 if stage >= "029" else 30)
+            same("operations in the document", len(operations), 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -588,7 +706,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port) -> 
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "031": 18}[stage])
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -605,6 +723,15 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port) -> 
             sql("UPDATE orders SET customer_id = NULL; DELETE FROM users; SELECT count(*) FROM refresh_tokens", "0")
         if stage >= "031":
             ownership_requests(ok, sql, same)
+        if stage >= "033":
+            photo_requests(ok, sql, same, port, photos)
+        if stage >= "035":
+            repeat_requests(ok, sql, same, port)
+        if stage >= "034":
+            sql("INSERT INTO idempotency_keys (user_id, key, fingerprint) VALUES (102, 'table', 'x')", "")
+            sql("SELECT status IS NULL, now() - claimed_at < interval '1 minute' FROM idempotency_keys WHERE key = 'table'", "t|t")
+        if stage >= "032":
+            security_requests(ok, together, same, port)
     elif stage != "001":
         raise SystemExit(f"no requests written for stage {stage}: add them to requests_for()")
 
@@ -615,7 +742,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     assemble(stage, project)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("SPRING_", "POSTGRES_", "DATABASE_"))}
     # Short-lived programs: skip the slow, thorough compiling Java does for servers that run for days.
-    env["MAMAPUT_V1_SUNSET"], env["JWT_SECRET"] = SUNSET, JWT_SECRET
+    env |= LIMITS | {"MAMAPUT_V1_SUNSET": SUNSET, "JWT_SECRET": JWT_SECRET}
     env["JAVA_TOOL_OPTIONS"] = "-XX:+UseSerialGC"
     if stage < "027":  # from 027 on, that thorough compiling is what makes password hashing quick
         env["JAVA_TOOL_OPTIONS"] += " -XX:TieredStopAtLevel=1"
@@ -623,6 +750,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         for db in (f"test_{name}", f"run_{name}"):
             psql(pg, "postgres", "-c", f"CREATE DATABASE {db}")
         env["DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/test_{name}"
+        env["TEST_DATABASE_URL"] = env["DATABASE_URL"]   # from 037 on, the tests only look at this one
     # `package` compiles, runs the stage's own tests, and makes the jar.
     built = subprocess.run(["./mvnw", "-B", "-ntp", "-q", "package"], cwd=project, env=env,
                            capture_output=True, text=True, timeout=600)
@@ -641,7 +769,9 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if again.returncode or not saved or made != saved:
             problems.append(f"{stage}: the jOOQ generator gave other classes: {again.stdout[-300:]}")
 
-    port, log = free_port(), BUILD / f"{stage}.txt"
+    port, log, photos = free_port(), BUILD / f"{stage}.txt", BUILD / f"{stage}-photos"
+    shutil.rmtree(photos, ignore_errors=True)
+    env["PHOTO_FOLDER"] = str(photos)
     env["SERVER_PORT"] = str(port)
     if database:
         env["DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/run_{name}"
@@ -708,7 +838,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
             time.sleep(0.2)
         if database:
             psql(pg, f"run_{name}", "-f", str(HERE / SEED))
-        requests_for(stage, ok, race, sql, together, get, same, plan, port)
+        requests_for(stage, ok, race, sql, together, get, same, plan, port, photos)
     except Exception as error:  # one broken stage must not hide the others
         problems.append(f"{stage}: {type(error).__name__}: {error} {getattr(error, 'stderr', '') or ''}")
     finally:
