@@ -1,0 +1,33 @@
+{
+  "lesson": "builds/dynamic-language-in-go/03-running-programs/index.md",
+  "run": [
+    [
+      "go",
+      "vet",
+      "./..."
+    ],
+    [
+      "sh",
+      "-c",
+      "test -z \"$(gofmt -l .)\""
+    ],
+    [
+      "go",
+      "test",
+      "./..."
+    ],
+    [
+      "go",
+      "run",
+      ".",
+      "fizzbuzz.suya"
+    ]
+  ],
+  "embedded": [
+    "env.go",
+    "interp.go",
+    "main.go",
+    "fizzbuzz.suya",
+    "suya_test.go"
+  ]
+}

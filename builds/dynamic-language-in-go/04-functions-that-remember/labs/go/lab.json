@@ -1,0 +1,31 @@
+{
+  "lesson": "builds/dynamic-language-in-go/04-functions-that-remember/index.md",
+  "run": [
+    [
+      "go",
+      "vet",
+      "./..."
+    ],
+    [
+      "sh",
+      "-c",
+      "test -z \"$(gofmt -l .)\""
+    ],
+    [
+      "go",
+      "test",
+      "./..."
+    ],
+    [
+      "go",
+      "run",
+      ".",
+      "orders.suya"
+    ]
+  ],
+  "embedded": [
+    "orders.suya",
+    "functions.go",
+    "suya_test.go"
+  ]
+}

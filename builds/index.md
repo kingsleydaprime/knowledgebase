@@ -1,0 +1,41 @@
+---
+subject_group: true
+---
+
+# Builds
+
+## What this section is
+
+**Each subject here builds one real thing in one programming language, from an empty folder to a working program.**
+
+You type every file, and every file is explained. By the end you have something that runs, such as your own programming language, and you know what each line in it does.
+
+The same thing can be built in several languages. That's on purpose. Building it again in another language shows you what that language does for you, and what it leaves to you.
+
+## Builds and guides
+
+- **A guide**, in [[build-your-own-shit/index|Build Your Own]], says what your version must do: an HTTP server must read a request, send a response, and so on. It works for any language, and you write the code.
+- **A build**, here, does it with you, step by step, in one language.
+
+Use either one first, or both side by side.
+
+## The builds
+
+**A dynamic language** (guide: [[build-your-own-shit/04-your-own-language|Programming Language]])
+
+You build a small language called Suya, with variables, choices, loops and functions that remember things. It is **dynamic**: a mistake such as `"rice" * 2` is found while the program runs. A **static** language finds it before the program starts.
+
+- [[builds/dynamic-language-in-go/index|A Dynamic Language in Go]]: 4 lessons. The quickest way in, because Go looks after memory for you.
+- [[builds/dynamic-language-in-rust/index|A Dynamic Language in Rust]]: 5 lessons. The same language, where the compiler checks your work and memory is your business.
+
+## Related
+
+- [[languages/index|Languages]]: learn the language first, then build with it here.
+- [[compilers/index|Compilers]]: the theory behind the language builds.
+
+---
+
+## About this section
+
+- **How it grows:** a build gets its folder when its lessons are written, so everything listed here is ready.
+- **Pictures** in `builds/images/` are shared by every version of the same build.

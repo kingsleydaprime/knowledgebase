@@ -167,7 +167,8 @@ Where a folder is a plan rather than a course, it says so in its first paragraph
 ## Related
 
 - [[project-ideas|Project Ideas]] — the reps, graded 🟢🟡🔴 with a *done when* for each
-- [[build-your-own-shit/index|build-your-own-shit/]] — the deep systems reps, as full guides
+- [[build-your-own-shit/index|build-your-own-shit/]] — the deep systems reps, as guides: what to cover, in any language
+- [[builds/index|builds/]] — the same builds done step by step, one subject per project and language
 - [[PRIMETECHIE|The Primetechie Path]] — where all of this sits as rank gates
 - [[INTERVIEW|Interview Prep]] — `dsa/`, `os/` and `networking/` all have banks
 - [[BUILD-PLAN|Build Plan]] — what is being worked on next

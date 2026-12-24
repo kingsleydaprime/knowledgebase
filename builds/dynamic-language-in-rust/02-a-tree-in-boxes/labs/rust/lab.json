@@ -1,0 +1,28 @@
+{
+  "lesson": "builds/dynamic-language-in-rust/02-a-tree-in-boxes/index.md",
+  "run": [
+    [
+      "cargo",
+      "fmt",
+      "--check"
+    ],
+    [
+      "cargo",
+      "test",
+      "--quiet"
+    ],
+    [
+      "cargo",
+      "run",
+      "--quiet",
+      "price.suya"
+    ]
+  ],
+  "embedded": [
+    "src/value.rs",
+    "src/ast.rs",
+    "src/parser.rs",
+    "src/main.rs",
+    "src/tests.rs"
+  ]
+}

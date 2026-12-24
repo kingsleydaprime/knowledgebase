@@ -2,9 +2,11 @@
 
 ## What this section is
 
-**Step-by-step guides for building your own simple version of tools you use every day, such as a web server, Git, a database, a shell or even a CPU, so they stop being mysterious.**
+**Guides that tell you what to cover when you build your own simple version of the tools you use every day, such as a web server, Git, a database, a shell or even a CPU, so they stop being mysterious.**
 
 Reading about how a database works is useful. Building a small one and watching it survive being killed halfway through a save is when it really sinks in. That's what these guides are for: everywhere else in the vault is reading, and this is where reading turns into building.
+
+A guide is a map: it says what your version must do and in what order, and you write the code. To build one together, with every line explained in one language, go to [[builds/index|Builds]].
 
 Each guide works in any programming language, and follows the same plan:
 1. **What you're building,** and what you're deliberately leaving out.
@@ -59,15 +61,6 @@ Each guide works in any programming language, and follows the same plan:
 22. [[build-your-own-shit/22-your-own-ray-tracer|Ray Tracer]]: a program that draws realistic 3D pictures by following rays of light.
 23. [[build-your-own-shit/23-your-own-debugger|Debugger]]: pause a running program, step through its code and read its variables. `gdb` is there to check against at every step.
 24. [[build-your-own-shit/24-your-own-llm|LLM]]: a small language model, from splitting text into tokens to generating text. The sequel to guide 10.
-25. [[build-your-own-shit/25-your-own-language-in-go-1/index|Your Own Language in Go 1]]: what "built with Go" means, and a lexer that cuts code into words. Guide 4 done step by step, in four parts.
-26. [[build-your-own-shit/26-your-own-language-in-go-2/index|Your Own Language in Go 2]]: a parser that builds the tree, so `1 + 2 * 3` is 7.
-27. [[build-your-own-shit/27-your-own-language-in-go-3/index|Your Own Language in Go 3]]: variables, choices and loops, and your first real program in your own language.
-28. [[build-your-own-shit/28-your-own-language-in-go-4/index|Your Own Language in Go 4]]: functions, recursion and closures. A working language in about 750 lines.
-29. [[build-your-own-shit/29-your-own-language-in-rust-1/index|Your Own Language in Rust 1]]: the same small language in Rust. Words that carry their values, cut out without copying.
-30. [[build-your-own-shit/30-your-own-language-in-rust-2/index|Your Own Language in Rust 2]]: a tree of enums, and why it needs boxes.
-31. [[build-your-own-shit/31-your-own-language-in-rust-3/index|Your Own Language in Rust 3]]: running programs, and sharing a scope with `Rc` and `RefCell`.
-32. [[build-your-own-shit/32-your-own-language-in-rust-4/index|Your Own Language in Rust 4]]: functions and closures, by following the compiler's list.
-33. [[build-your-own-shit/33-your-own-language-in-rust-5/index|Your Own Language in Rust 5]]: a stack that runs out, a memory leak, and Go and Rust side by side.
 
 ## Related
 
@@ -79,6 +72,6 @@ Each guide works in any programming language, and follows the same plan:
 
 ## About this section
 
-- **The rule for what gets a guide:** build a small version of something you rely on, so the real thing stops being opaque. All 24 guides are written, and guide 4 also has full walkthroughs in Go (25–28) and Rust (29–33), added in December 2026.
+- **The rule for what gets a guide:** build a small version of something you rely on, so the real thing stops being opaque. All 24 guides are written. Since December 2026 the full step-by-step builds are subjects of their own, in [[builds/index|Builds]].
 - **How it grew:** the first guides came with the original courses. In August 2026 came the neural network, memory allocator, physics engine and React guides, plus three for the web3 course. In September 2026 six more (TCP/IP, Raft, compressor, ray tracer, debugger and LLM) gave courses that had no build guide one.
 - **Considered and not written:** a text editor (overlaps the shell), a BitTorrent client (more plumbing than insight), a web browser (too big to finish), and projects that are really just following a tutorial. A CHIP-8 emulator is left out because guide 17's Python emulator already covers it.

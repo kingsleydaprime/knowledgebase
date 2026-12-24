@@ -1,8 +1,8 @@
-"""Draw the pictures for "Your Own Language" in Go (build-your-own-shit 25-28) and in Rust (29-33).
+"""Draw the pictures for the dynamic-language builds (builds/dynamic-language-in-go and -rust).
 
     python3 scripts/diagrams/suya_language.py      # run from the vault root; needs Go
 
-Output: build-your-own-shit/images/suya-*.svg. The trees are not typed in by hand: the lesson's own Go
+Output: builds/images/suya-*.svg, shared by every language's version. The trees are not typed in by hand: the lesson's own Go
 parser is run on each expression, its answer is asserted, and that answer is what gets drawn. The Rust
 lessons reuse those pictures and add suya-rust-*. The stack sizes were measured on 2026-12-24 (rustc 1.96, Linux,
 debug build): 1,000 nested Suya calls overflowed 2 and 4 MB and fitted in 8 and 16 MB.
@@ -16,8 +16,9 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from svgkit import ACCENT, FONT, INK, PIX2, TRUE, Svg, flowchart, save_dot  # noqa: E402
 
-BYOS = 'build-your-own-shit'
-OUT = os.path.join(BYOS, 'images')
+GO = os.path.join('builds', 'dynamic-language-in-go')
+OUT = os.path.join('builds', 'images')
+LAB = {2: '02-building-the-tree', 3: '03-running-programs', 4: '04-functions-that-remember'}
 HEAD = (f'bgcolor="white"; pad=0.25; node [fontname="{FONT}", fontsize=14, style="rounded,filled", shape=box, '
         f'color="{INK}", penwidth=1.3]; edge [fontname="{FONT}", fontsize=11, color="{INK}", arrowsize=0.8];')
 
@@ -27,7 +28,7 @@ def suya(lesson, source):
     with tempfile.NamedTemporaryFile('w', suffix='.suya') as f:
         f.write(source)
         f.flush()
-        lab = os.path.join(BYOS, f'{24 + lesson}-your-own-language-in-go-{lesson}', 'labs', 'go')
+        lab = os.path.join(GO, LAB[lesson], 'labs', 'go')
         return subprocess.run(['go', 'run', '.', f.name], cwd=lab, capture_output=True, text=True, check=True).stdout.strip()
 
 
@@ -82,7 +83,7 @@ inner -> outer [label="not here? look outside"]; }}''', 'suya-scopes.svg',
 
 
 def closures():
-    lab = os.path.join(BYOS, '28-your-own-language-in-go-4', 'labs', 'go', 'orders.suya')
+    lab = os.path.join(GO, LAB[4], 'labs', 'go', 'orders.suya')
     with open(lab) as f:
         assert suya(4, f.read()) == 'Table 1: 1\nTable 1: 2\nTable 2: 1\n6765'
     save_dot(f'''digraph {{ rankdir=LR; ranksep=0.9; {HEAD}
@@ -104,7 +105,7 @@ cursor()
 tree('tree-precedence', '1 + 2 * 3;', '(+ 1 (* 2 3))', 'The tree for 1 + 2 * 3')
 tree('tree-left', '10 - 3 - 2;', '(- (- 10 3) 2)', 'The tree for 10 - 3 - 2')
 tree('tree-or', 'n < 2 or ok;', '(or (< n 2) ok)', 'The tree for n less than 2 or ok')
-# quiz answers in lesson 26
+# quiz answers in lesson 02
 for src, want in (('8 * 2 - 5;', '(- (* 8 2) 5)'), ('20 / 5 / 2;', '(/ (/ 20 5) 2)'), ('2 * 3 + 4;', '(+ (* 2 3) 4)'),
                   ('(1 + 2) * 3;', '(* (+ 1 2) 3)'), ('4 + 6 / 2 - 1;', '(- (+ 4 (/ 6 2)) 1)')):
     assert suya(2, src) == want
